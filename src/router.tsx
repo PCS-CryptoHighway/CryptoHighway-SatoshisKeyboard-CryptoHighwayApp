@@ -119,6 +119,12 @@ const launchRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Launch'), 'Launch'),
 })
 
+const lfaRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/lfa',
+  component: lazyRouteComponent(() => import('./screens/Lfa'), 'Lfa'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -139,6 +145,7 @@ const routeTree = rootRoute.addChildren([
   eventsRoute,
   manipulationRoute,
   launchRoute,
+  lfaRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

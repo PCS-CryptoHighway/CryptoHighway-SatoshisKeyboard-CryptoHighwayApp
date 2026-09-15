@@ -13,7 +13,7 @@ import { demoAddress, makeHandle } from '../sim/handles'
 import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
-import type { ClosedTrade, Position } from '../sim/perps'
+import { closePosition, openPosition, type ClosedTrade, type CloseReason, type Position } from '../sim/perps'
 import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
 import { nextCutoffAt, utcMidnight } from '../sim/competition'
 import { PLAYER_TEAM_ID } from '../sim/craft-field'
@@ -24,6 +24,29 @@ import { RESERVED_TICKERS, STEP_MS, applyPlayerTrade, initialToken, playerLaunch
 import { LOOKBACK_MS, MANIP_BY_ID, bookAt, crowdReaction, liquidationPrice, positionPnl, priceNow, walkBook, type Fill, type Impact, type ManipInstrumentId, type ManipPosition } from '../sim/manip-market'
 import { previewForge } from './forgeRules'
 import { findTokenDef, tokenStateAt } from './tokens'
+import { MARKET_BY_ID, type MarketId } from '../config/markets'
+import {
+  FOCUS,
+  LFA_BASE_BY_ID,
+  LFA_MAX_PLUS,
+  focusClose,
+  focusDropCombo,
+  focusEndPoints,
+  focusQuality,
+  gradeOf,
+  loadoutEffects,
+  plusChanceBps,
+  plusCostGold,
+  reflexQuality,
+  reforgeAffix,
+  reforgeCostGold,
+  rollDrop,
+  runGold,
+  type FocusCloseResult,
+  type LfaDrop,
+  type LfaGrade,
+  type LfaItemStats,
+} from '../sim/lfa'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 3
@@ -276,6 +299,60 @@ export type LaunchResult = { status: 'ok'; def: TokenDef } | { status: 'no-walle
 
 export type TokenTradeResult = { status: 'ok'; quote: number; tokens: number; fee: number; pnl: number | null } | { status: 'gone' | 'no-funds' | 'no-tokens' }
 
+// An LFA item: its powers work only inside LFA.
+export type LfaItem = LfaItemStats & { id: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'reflex' | 'focus'; reforges: number }
+
+export type LfaRun = {
+  id: string
+  kind: 'reflex' | 'focus'
+  at: number
+  score: number
+  grade: LfaGrade
+  maxCombo: number
+  hits: number
+  misses: number
+  gold: number
+  drops: number
+  coin?: MarketId
+  trades?: number
+  pnl?: number
+  pnlPct?: number
+}
+
+export type FocusTradeLog = { at: number; side: 'long' | 'short'; pnl: number; win: boolean; combo: number; points: number }
+
+// A timed session locked onto one coin, with its own stake.
+export type FocusSession = {
+  id: string
+  coin: MarketId
+  startedAt: number
+  endsAt: number
+  stake: number
+  balance: number
+  keyboardId: string
+  leverage: number
+  position: Position | null
+  trades: number
+  wins: number
+  combo: number
+  maxCombo: number
+  points: number
+  gold: number
+  drops: number
+  lockOnUntil: number | null
+  lucky: boolean
+  usedActives: string[]
+  log: FocusTradeLog[]
+}
+
+export type LfaState = { items: LfaItem[]; loadout: Array<string | null>; runs: LfaRun[]; firstDropDone: boolean; focus: FocusSession | null }
+
+export type LfaGrant = { gold: number; item: LfaItem | null }
+
+export type FocusTradeResult =
+  | { status: 'ok'; closed: ClosedTrade | null; opened: boolean; outcome: FocusCloseResult | null; drop: LfaDrop | null; grant: LfaGrant | null }
+  | { status: 'no-session' | 'no-price' | 'ended' }
+
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
@@ -338,6 +415,8 @@ type GameState = {
   manipSelected: ManipInstrumentId
   launchSelected: string | null
   manipShow: ManipShow | null
+  lfa: LfaState
+  forceLfaRelic: boolean
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -422,6 +501,18 @@ type GameState = {
   forceTokenFlow: (kind: 'rug' | 'whale', tokenId: string, now: number) => void
   markManipSeen: (key: string) => void
   showManip: (show: ManipShow | null) => void
+
+  grantLfaDrop: (drop: LfaDrop, source: 'reflex' | 'focus', now: number) => LfaGrant
+  finishReflexRun: (r: { id: string; score: number; maxCombo: number; hits: number; misses: number; wrong: number; avgReactionRatio: number; drops: number; pouchGold: number; now: number }) => LfaRun
+  equipLfa: (slot: number, itemId: string | null) => void
+  reforgeLfa: (itemId: string) => 'ok' | 'no-gold' | 'missing'
+  plusLfa: (itemId: string) => { status: 'success' | 'fail'; rollBps: number; chanceBps: number } | { status: 'no-gold' | 'max' | 'missing' }
+  convertLfa: (itemId: string, h2o: number, now: number) => boolean
+  startFocus: (args: { coin: MarketId; durationMs: number; now: number }) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-funds' | 'no-gold' | 'busy'
+  focusTrade: (args: { action: 'long' | 'short' | 'close'; price: number; now: number; reason?: CloseReason }) => FocusTradeResult
+  triggerFocusActive: (itemId: string, now: number) => boolean
+  finishFocus: (price: number, now: number) => LfaRun | null
+  setForceLfaRelic: (on: boolean) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
@@ -433,6 +524,13 @@ const EMPTY_MANIP: ManipState = { impacts: [], positions: [], closed: [], orders
 // Pushes older than the lookback have faded out of every price.
 function pruneImpacts(impacts: Impact[], now: number): Impact[] {
   return impacts.filter((e) => e.at > now - LOOKBACK_MS).slice(-400)
+}
+
+const EMPTY_LFA: LfaState = { items: [], loadout: [null, null, null], runs: [], firstDropDone: false, focus: null }
+
+// The equipped LFA items, slot order.
+export function lfaLoadout(lfa: LfaState): LfaItem[] {
+  return lfa.loadout.map((id) => lfa.items.find((i) => i.id === id)).filter((i): i is LfaItem => i != null)
 }
 
 function advanceDice(dice: DiceState, used: number): DiceState {
@@ -510,6 +608,8 @@ export const useGame = create<GameState>()(
       manipSelected: 'KEYS',
       launchSelected: null,
       manipShow: null,
+      lfa: EMPTY_LFA,
+      forceLfaRelic: false,
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -1303,6 +1403,242 @@ export const useGame = create<GameState>()(
 
       showManip: (show) => set({ manipShow: show }),
 
+      // Gold goes straight to the balance; an item lands in the first free loadout slot.
+      grantLfaDrop: (drop, source, now) => {
+        const s = get()
+        if (drop.kind === 'none') return { gold: 0, item: null }
+        if (drop.kind === 'gold') {
+          set({ balances: { ...s.balances, gold: cents(s.balances.gold + drop.gold) } })
+          return { gold: drop.gold, item: null }
+        }
+        const serial = 1_000 + s.serialCounter + 1
+        const item: LfaItem = {
+          id: `lfa-${now}-${serial}`,
+          baseId: drop.baseId,
+          rarity: drop.rarity,
+          plus: 0,
+          roll: drop.roll,
+          affix: drop.affix,
+          affixRoll: drop.affixRoll,
+          season: 1,
+          serial,
+          nft: null,
+          acquiredAt: now,
+          source,
+          reforges: 0,
+        }
+        const loadout = [...s.lfa.loadout]
+        const free = loadout.indexOf(null)
+        if (free >= 0) loadout[free] = item.id
+        set({ serialCounter: s.serialCounter + 1, forceLfaRelic: false, lfa: { ...s.lfa, items: [item, ...s.lfa.items].slice(0, 80), loadout, firstDropDone: true } })
+        return { gold: 0, item }
+      },
+
+      finishReflexRun: (r) => {
+        const s = get()
+        const effects = loadoutEffects(lfaLoadout(s.lfa))
+        const grade = gradeOf(reflexQuality(r))
+        const endGold = r.hits > 0 ? runGold(grade, effects.goldPct) : 0
+        const run: LfaRun = { id: r.id, kind: 'reflex', at: r.now, score: r.score, grade, maxCombo: r.maxCombo, hits: r.hits, misses: r.misses + r.wrong, gold: cents(endGold + r.pouchGold), drops: r.drops }
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold + endGold) }, lfa: { ...s.lfa, runs: [run, ...s.lfa.runs].slice(0, 60) } })
+        return run
+      },
+
+      equipLfa: (slot, itemId) => {
+        const s = get()
+        if (slot < 0 || slot >= s.lfa.loadout.length) return
+        const loadout = s.lfa.loadout.map((id) => (id === itemId ? null : id))
+        loadout[slot] = itemId
+        set({ lfa: { ...s.lfa, loadout } })
+      },
+
+      // Rerolls the secondary power with the forge's verifiable dice. The item never burns.
+      reforgeLfa: (itemId) => {
+        const s = get()
+        const it = s.lfa.items.find((i) => i.id === itemId)
+        if (!it) return 'missing'
+        const cost = reforgeCostGold(it.rarity)
+        if (s.balances.gold + 1e-9 < cost) return 'no-gold'
+        const next = reforgeAffix(rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce), rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce + 1))
+        set({
+          balances: { ...s.balances, gold: cents(s.balances.gold - cost) },
+          dice: advanceDice(s.dice, 2),
+          lfa: { ...s.lfa, items: s.lfa.items.map((i) => (i.id === itemId ? { ...i, ...next, reforges: i.reforges + 1 } : i)) },
+        })
+        return 'ok'
+      },
+
+      // A + attempt: one verifiable roll against the level's chance. A failed attempt keeps the item as it was.
+      plusLfa: (itemId) => {
+        const s = get()
+        const it = s.lfa.items.find((i) => i.id === itemId)
+        if (!it) return { status: 'missing' }
+        if (it.plus >= LFA_MAX_PLUS) return { status: 'max' }
+        const cost = plusCostGold(it.plus)
+        if (s.balances.gold + 1e-9 < cost) return { status: 'no-gold' }
+        const chanceBps = plusChanceBps(it.plus)
+        const roll = rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce)
+        const success = roll < chanceBps
+        set({
+          balances: { ...s.balances, gold: cents(s.balances.gold - cost) },
+          dice: advanceDice(s.dice, 1),
+          lfa: success ? { ...s.lfa, items: s.lfa.items.map((i) => (i.id === itemId ? { ...i, plus: i.plus + 1 } : i)) } : s.lfa,
+        })
+        return { status: success ? 'success' : 'fail', rollBps: roll, chanceBps }
+      },
+
+      convertLfa: (itemId, h2o, now) => {
+        const s = get()
+        const it = s.lfa.items.find((i) => i.id === itemId)
+        if (!it || it.nft || s.balances.h2o + 1e-9 < h2o) return false
+        const nft: NftInfo = { mint: demoMintAddress(`${s.worldSeed}:lfa:${itemId}`), mintedAt: now, h2oPaid: h2o }
+        set({ balances: { ...s.balances, h2o: cents(s.balances.h2o - h2o) }, lfa: { ...s.lfa, items: s.lfa.items.map((i) => (i.id === itemId ? { ...i, nft } : i)) } })
+        return true
+      },
+
+      // A focus session takes its stake from the shared balance and one battery: 1 gold per 1x.
+      startFocus: ({ coin, durationMs, now }) => {
+        const s = get()
+        if (!s.wallet) return 'no-wallet'
+        if (s.lfa.focus) return 'busy'
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        if (!kb) return 'no-keyboard'
+        const leverage = leverageOf(kb.tier, kb.plus)
+        const gold = batteryCost('play', leverage).gold
+        if (s.balances.usd + 1e-9 < FOCUS.stake) return 'no-funds'
+        if (s.balances.gold + 1e-9 < gold) return 'no-gold'
+        const focus: FocusSession = {
+          id: `focus-${now}`,
+          coin,
+          startedAt: now,
+          endsAt: now + durationMs,
+          stake: FOCUS.stake,
+          balance: FOCUS.stake,
+          keyboardId: kb.id,
+          leverage,
+          position: null,
+          trades: 0,
+          wins: 0,
+          combo: 0,
+          maxCombo: 0,
+          points: 0,
+          gold: 0,
+          drops: 0,
+          lockOnUntil: null,
+          lucky: false,
+          usedActives: [],
+          log: [],
+        }
+        set({ balances: { ...s.balances, usd: cents(s.balances.usd - FOCUS.stake), gold: cents(s.balances.gold - gold) }, lfa: { ...s.lfa, focus } })
+        return 'ok'
+      },
+
+      // Long, short or close at the live price. A switch closes first; each close feeds the focus combo.
+      focusTrade: ({ action, price, now, reason = 'manual' }) => {
+        const s = get()
+        const f = s.lfa.focus
+        if (!f) return { status: 'no-session' }
+        if (reason === 'manual' && now >= f.endsAt) return { status: 'ended' }
+        if (!(price > 0)) return { status: 'no-price' }
+        let session: FocusSession = f
+        let closed: ClosedTrade | null = null
+        let outcome: FocusCloseResult | null = null
+        let drop: LfaDrop | null = null
+        if (f.position) {
+          const effects = loadoutEffects(lfaLoadout(s.lfa))
+          closed = closePosition(f.position, price, now, reason)
+          outcome = focusClose({ combo: f.combo, pnlNet: closed.pnlNet, balanceBefore: f.balance, keepLossPct: effects.keepLossPct, lockOn: f.lockOnUntil != null && now < f.lockOnUntil, pointsPct: effects.pointsPct })
+          session = {
+            ...f,
+            position: null,
+            balance: cents(closed.payout),
+            trades: f.trades + 1,
+            wins: f.wins + (outcome.win ? 1 : 0),
+            combo: outcome.comboAfter,
+            maxCombo: Math.max(f.maxCombo, outcome.comboAfter),
+            points: f.points + outcome.points,
+            log: [{ at: now, side: f.position.side, pnl: closed.pnlNet, win: outcome.win, combo: outcome.comboAfter, points: outcome.points }, ...f.log].slice(0, 30),
+          }
+          if (outcome.win && outcome.comboAfter >= 2) {
+            drop = rollDrop({ seed: s.worldSeed, runId: f.id, index: session.trades, combo: focusDropCombo(outcome.comboAfter), bonusPct: effects.dropPct + (f.lucky ? 100 : 0), force: s.forceLfaRelic ? 'relic' : null })
+            session = { ...session, lucky: false }
+          }
+        }
+        const opened = action !== 'close' && reason === 'manual' && session.balance >= 1
+        if (opened) {
+          session = {
+            ...session,
+            position: openPosition({ id: `${f.id}-${session.trades + 1}`, market: MARKET_BY_ID[f.coin], side: action, margin: session.balance, leverage: f.leverage, markPrice: price, now, keyboardId: f.keyboardId }),
+          }
+        }
+        set({ lfa: { ...s.lfa, focus: session } })
+        let grant: LfaGrant | null = null
+        if (drop && drop.kind !== 'none') {
+          const g = get().grantLfaDrop(drop, 'focus', now)
+          grant = g
+          set((st) => ({ lfa: { ...st.lfa, focus: st.lfa.focus ? { ...st.lfa.focus, drops: st.lfa.focus.drops + 1, gold: cents(st.lfa.focus.gold + g.gold) } : null } }))
+        }
+        return { status: 'ok', closed, opened, outcome, drop, grant }
+      },
+
+      // Lock-on and Lucky Strike are the actives that work in a focus session; each once per session.
+      triggerFocusActive: (itemId, now) => {
+        const s = get()
+        const f = s.lfa.focus
+        const it = s.lfa.items.find((i) => i.id === itemId)
+        if (!f || !it || f.usedActives.includes(itemId) || !s.lfa.loadout.includes(itemId)) return false
+        const active = LFA_BASE_BY_ID[it.baseId].active
+        if (active.id !== 'lock-on' && active.id !== 'lucky-strike') return false
+        set({
+          lfa: {
+            ...s.lfa,
+            focus: { ...f, usedActives: [...f.usedActives, itemId], lockOnUntil: active.id === 'lock-on' ? now + active.durationMs : f.lockOnUntil, lucky: active.id === 'lucky-strike' || f.lucky },
+          },
+        })
+        return true
+      },
+
+      // Closes what's open, returns the balance, grades the session and pays its gold.
+      finishFocus: (price, now) => {
+        const before = get().lfa.focus
+        if (!before) return null
+        if (before.position) {
+          if (!(price > 0)) return null
+          get().focusTrade({ action: 'close', price, now, reason: now >= before.endsAt ? 'strike-timer' : 'manual' })
+        }
+        const s = get()
+        const f = s.lfa.focus
+        if (!f) return null
+        const effects = loadoutEffects(lfaLoadout(s.lfa))
+        const pnl = cents(f.balance - f.stake)
+        const pnlPct = (pnl / f.stake) * 100
+        const grade = gradeOf(focusQuality({ maxCombo: f.maxCombo, wins: f.wins, trades: f.trades, pnlPct }))
+        const endGold = f.trades > 0 ? runGold(grade, effects.goldPct) : 0
+        const run: LfaRun = {
+          id: f.id,
+          kind: 'focus',
+          at: now,
+          score: f.points + focusEndPoints(pnlPct, effects.pointsPct),
+          grade,
+          maxCombo: f.maxCombo,
+          hits: f.wins,
+          misses: f.trades - f.wins,
+          gold: cents(endGold + f.gold),
+          drops: f.drops,
+          coin: f.coin,
+          trades: f.trades,
+          pnl,
+          pnlPct,
+        }
+        set({
+          balances: { ...s.balances, usd: cents(s.balances.usd + f.balance), gold: cents(s.balances.gold + endGold) },
+          lfa: { ...s.lfa, focus: null, runs: [run, ...s.lfa.runs].slice(0, 60) },
+        })
+        return run
+      },
+
+      setForceLfaRelic: (on) => set({ forceLfaRelic: on }),
+
       // Unclaimed gifts go back to the sender when they expire.
       expireGifts: (now) => {
         const s = get()
@@ -1376,6 +1712,7 @@ export const useGame = create<GameState>()(
         manip: s.manip,
         manipSelected: s.manipSelected,
         launchSelected: s.launchSelected,
+        lfa: s.lfa,
       }),
     },
   ),

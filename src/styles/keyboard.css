@@ -169,6 +169,47 @@
   }
 }
 
+/* Laser Focus Again: a target burns on a keycap until it fades. */
+.kb .key.target .keycap {
+  fill: #2a0e06;
+  stroke: #ff5a1f;
+  stroke-width: 2.5;
+  transition: none;
+}
+.kb .key.target .dish {
+  fill: #ff5a1f;
+  transition: none;
+  animation: lfa-fade var(--life, 1200ms) linear forwards;
+}
+.kb .key.target .legend {
+  fill: #ffe0a8;
+  transition: none;
+}
+.kb .key.hit .keycap {
+  fill: #ffb000;
+  stroke: #fff1c9;
+  transition: none;
+}
+.kb .key.hit .legend {
+  fill: #0a0806;
+  transition: none;
+}
+.kb .key.faded .keycap {
+  stroke: #5c3e00;
+  transition: none;
+}
+@keyframes lfa-fade {
+  0% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0.1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kb .keycap,
   .kb .dish,

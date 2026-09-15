@@ -42,6 +42,7 @@ const TRIAL_JUMPS = [
   { id: 'm4', min: 4, label: '4:00 · Starter pack', to: '/packs' },
   { id: 'm6', min: 6, label: '6:00 · Terminal with trial Paragon', to: '/terminal' },
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
+  { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfa' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
   { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
   { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
@@ -61,6 +62,7 @@ export function PresenterPanel() {
   const usForced = useGame((s) => s.usMarketForced)
   const jackpotNext = useGame((s) => s.forceArcadeJackpot)
   const manipSelected = useGame((s) => s.manipSelected)
+  const lfaRelic = useGame((s) => s.forceLfaRelic)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -253,6 +255,15 @@ export function PresenterPanel() {
           <Btn onClick={() => useGame.getState().pushManipImpact('whale-sell', clock.now())}>Whale sells</Btn>
           <Btn onClick={() => pushLaunch('whale')}>Whale graduates a launch</Btn>
           <Btn onClick={() => pushLaunch('rug')}>Creator rugs a launch</Btn>
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Laser Focus Again</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn active={lfaRelic} onClick={() => useGame.getState().setForceLfaRelic(!lfaRelic)}>
+            Next LFA drop: relic
+          </Btn>
         </div>
       </div>
 

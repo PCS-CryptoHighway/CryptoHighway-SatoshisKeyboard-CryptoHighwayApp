@@ -3,19 +3,21 @@ import { useEffect, useRef } from 'react'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
 import { applyTick, fetchCandles, simCandles, type Candle } from '../../sim/candles'
-import { markPosition, trailStopPrice } from '../../sim/perps'
+import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { subscribePrice } from '../../sim/prices'
 import { useGame } from '../../store/store'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
 
-export function PriceChart({ marketId }: { marketId: MarketId }) {
+export function PriceChart({ marketId, position: override }: { marketId: MarketId; position?: Position | null }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
   const lastRef = useRef<Candle | undefined>(undefined)
   const linesRef = useRef<IPriceLine[]>([])
-  const position = useGame((s) => s.positions.find((p) => p.marketId === marketId))
+  const stored = useGame((s) => s.positions.find((p) => p.marketId === marketId))
+  // A focus session passes its own position; the terminal's lives in the store.
+  const position = override !== undefined ? override : stored
 
   useEffect(() => {
     const host = hostRef.current

@@ -16,6 +16,8 @@ export type SoundName =
   | 'rarity'
   | 'crate'
   | 'fire'
+  | 'zap'
+  | 'target'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
@@ -154,6 +156,20 @@ function synthesize(ac: AudioContext) {
       return (roar * 6 + crackle) * Math.min(1, t / 0.2) * Math.exp(-Math.max(0, t - 0.9) / 0.25)
     }),
   )
+
+  // Zap: a laser hit, a fast falling chirp with a bright edge.
+  let zapPhase = 0
+  buffers.set(
+    'zap',
+    render(ac, 0.12, (t) => {
+      const f = 2600 * Math.exp(-t / 0.03) + 420
+      zapPhase += (2 * Math.PI * f) / sr
+      return (Math.sin(zapPhase) + 0.3 * Math.sign(Math.sin(zapPhase))) * Math.exp(-t / 0.045) + noise() * Math.exp(-t / 0.003) * 0.3
+    }),
+  )
+
+  // Target: a faint high blip when a laser target lights.
+  buffers.set('target', render(ac, 0.05, (t) => Math.sin(2 * Math.PI * 1760 * t) * Math.min(1, t / 0.004) * Math.exp(-t / 0.018)))
 
   // Wake: a rising hum with a warm swell.
   let phase = 0

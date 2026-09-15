@@ -20,6 +20,7 @@ const NAV = [
   { to: '/terminal', label: 'TERMINAL' },
   { to: '/arcade', label: 'ARCADE' },
   { to: '/manipulation', label: 'MANIPULATION' },
+  { to: '/lfa', label: 'LFA' },
   { to: '/forge', label: 'FORGE' },
   { to: '/packs', label: 'PACKS' },
   { to: '/leaderboards', label: 'BOARDS' },

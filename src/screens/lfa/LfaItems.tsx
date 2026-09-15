@@ -1,0 +1,215 @@
+import { useState } from 'react'
+import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
+import { pushToast } from '../../components/fx/toastStore'
+import { Info } from '../../components/info/Info'
+import { LfaGlyph } from '../../components/lfa/LfaGlyph'
+import { DEMO } from '../../config/demo-params'
+import { clock } from '../../core/clock'
+import { fmtAmount, fmtInt } from '../../core/format'
+import { play } from '../../fx/audio'
+import { emitAt } from '../../fx/particles'
+import { RARITY_LABEL } from '../../sim/cosmetics'
+import { shortAddress } from '../../sim/handles'
+import { LFA_AFFIXES, LFA_BASE_BY_ID, LFA_MAX_PLUS, affixValue, passiveValue, plusChanceBps, plusCostGold, reforgeCostGold, type LfaItemStats } from '../../sim/lfa'
+import { mintCostH2O } from '../../sim/nft'
+import { useQuote, useWatchSymbols } from '../../store/prices'
+import { useGame, type LfaItem } from '../../store/store'
+
+const SOL = ['SOLUSDT']
+
+export function itemName(it: Pick<LfaItem, 'baseId' | 'plus'>): string {
+  return `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`
+}
+
+export function passiveText(it: LfaItemStats): string {
+  const p = LFA_BASE_BY_ID[it.baseId].passive
+  const v = passiveValue(it)
+  return `${p.unit === 'ms' ? `+${fmtInt(v)} ms` : `+${v}%`} ${p.label}`
+}
+
+export function affixText(it: LfaItemStats): string {
+  const a = LFA_AFFIXES[it.affix]
+  const v = affixValue(it)
+  return `${a.unit === 'ms' ? `+${fmtInt(v)} ms` : `+${v}%`} ${a.label}`
+}
+
+// Loadout, the item shelf and what can be done to an item: equip, +, reforge, convert.
+export function LfaItems() {
+  const items = useGame((s) => s.lfa.items)
+  const loadout = useGame((s) => s.lfa.loadout)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  useWatchSymbols(SOL)
+  const sol = useQuote('SOLUSDT')
+  const mintH2O = mintCostH2O(DEMO.nft.mintSol, sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct)
+  const selected = items.find((i) => i.id === selectedId) ?? items[0] ?? null
+
+  const equip = (it: LfaItem) => {
+    const free = loadout.indexOf(null)
+    useGame.getState().equipLfa(free >= 0 ? free : 0, it.id)
+    play('click', { gain: 0.5 })
+  }
+
+  const plus = (it: LfaItem, target: Element | null) => {
+    const r = useGame.getState().plusLfa(it.id)
+    if (r.status === 'no-gold') {
+      pushToast({ tone: 'risk', title: `A + attempt costs ${fmtInt(plusCostGold(it.plus))} gold` })
+      return
+    }
+    if (r.status !== 'success' && r.status !== 'fail') return
+    play('hammer', { gain: 0.6 })
+    if (r.status === 'success') {
+      play('stamp', { gain: 0.6 })
+      emitAt(target, 'spark', 36, 1.2)
+      pushToast({ tone: 'good', title: `${LFA_BASE_BY_ID[it.baseId].name} +${it.plus + 1}`, body: `Roll ${fmtInt(r.rollBps)} under ${fmtInt(r.chanceBps)}: both powers 4% stronger.` })
+    } else {
+      play('hiss', { gain: 0.4 })
+      emitAt(target, 'steam', 14, 0.8)
+      pushToast({ tone: 'info', title: 'Phew, item intact', body: `Roll ${fmtInt(r.rollBps)}, needed under ${fmtInt(r.chanceBps)}. It stays at +${it.plus}.` })
+    }
+  }
+
+  const reforge = (it: LfaItem, target: Element | null) => {
+    const r = useGame.getState().reforgeLfa(it.id)
+    if (r === 'no-gold') {
+      pushToast({ tone: 'risk', title: `Reforging costs ${fmtInt(reforgeCostGold(it.rarity))} gold` })
+      return
+    }
+    if (r !== 'ok') return
+    const after = useGame.getState().lfa.items.find((i) => i.id === it.id)
+    play('hammer', { gain: 0.5, rate: 1.2 })
+    emitAt(target, 'ember', 24, 1)
+    if (after) pushToast({ tone: 'good', title: 'Reforged', body: `Secondary power: ${affixText(after)}` })
+  }
+
+  const convert = (it: LfaItem, target: Element | null) => {
+    if (!useGame.getState().convertLfa(it.id, mintH2O, clock.now())) {
+      pushToast({ tone: 'risk', title: `Converting needs ${fmtAmount(mintH2O, 1)} H2O` })
+      return
+    }
+    play('stamp')
+    play('chime', { gain: 0.6 })
+    emitAt(target, 'spark', 30, 1)
+    pushToast({ tone: 'good', title: 'Minted as a Metaplex Core NFT', body: `${fmtAmount(mintH2O, 1)} H2O paid for the mint` })
+  }
+
+  return (
+    <section className="rounded-lg border border-line bg-panel p-3 text-xs">
+      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        LOADOUT · POWERS WORK ONLY IN LFA <Info id="lfa.items" />
+      </p>
+      <ul className="grid gap-1.5">
+        {loadout.map((id, slot) => {
+          const it = items.find((i) => i.id === id)
+          return (
+            <li key={slot} className="flex items-center gap-2 rounded-md border border-line px-2 py-1.5">
+              <kbd className="grid h-6 w-6 shrink-0 place-items-center rounded-sm border border-amber-dim font-mono text-[11px] font-bold text-amber">{slot + 1}</kbd>
+              {it ? (
+                <>
+                  <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-bold text-amber">{itemName(it)}</span>
+                    <span className="block truncate text-[10px] text-amber-dim">
+                      {LFA_BASE_BY_ID[it.baseId].active.name} · {passiveText(it)}
+                    </span>
+                  </span>
+                  <button type="button" aria-label="Unequip" onPointerDown={() => useGame.getState().equipLfa(slot, null)} className="px-1 text-amber-dim hover:text-amber">
+                    ✕
+                  </button>
+                </>
+              ) : (
+                <span className="text-amber-faint">Empty slot</span>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+
+      <p className="mb-1 mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        YOUR LFA ITEMS · {items.length} <Info id="lfa.drops" />
+      </p>
+      {items.length === 0 ? (
+        <p className="text-amber-dim">No items yet. Build a combo: every tenth combo rolls a drop, and your first drop is an item.</p>
+      ) : (
+        <ul className="max-h-[210px] space-y-1 overflow-y-auto pr-1">
+          {items.map((it) => (
+            <li key={it.id}>
+              <button
+                type="button"
+                onPointerDown={() => setSelectedId(it.id)}
+                className={`flex w-full items-center gap-2 rounded-md border px-2 py-1 text-left ${selected?.id === it.id ? 'border-amber bg-amber/10' : 'border-transparent hover:border-line'}`}
+              >
+                <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={26} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-amber">{itemName(it)}</span>
+                  <span className="block text-[10px]" style={{ color: RARITY_COLOR[it.rarity] }}>
+                    {RARITY_LABEL[it.rarity]} · No. {fmtInt(it.serial)}
+                    {it.nft ? ' · Core NFT' : ''}
+                  </span>
+                </span>
+                {loadout.includes(it.id) && <span className="text-[9px] tracking-[0.15em] text-data">EQUIPPED</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {selected && (
+        <div className="mt-2 rounded-md border border-line p-2.5">
+          <div className="flex items-center gap-2.5">
+            <LfaGlyph baseId={selected.baseId} rarity={selected.rarity} size={46} />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-amber">{itemName(selected)}</p>
+              <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
+                {RARITY_LABEL[selected.rarity]} · Season {selected.season} · No. {fmtInt(selected.serial)}
+              </p>
+            </div>
+          </div>
+          <dl className="mt-2 space-y-1">
+            <div className="flex justify-between gap-3">
+              <dt className="text-amber-dim">Passive</dt>
+              <dd className="text-right">{passiveText(selected)}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="flex items-center gap-1 text-amber-dim">
+                Active <Info id="lfa.powers" />
+              </dt>
+              <dd className="text-right">
+                <b className="text-amber">{LFA_BASE_BY_ID[selected.baseId].active.name}</b>: {LFA_BASE_BY_ID[selected.baseId].active.describe}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-amber-dim">Secondary</dt>
+              <dd className="text-right">{affixText(selected)}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-amber-dim">Form</dt>
+              <dd className="text-right">{selected.nft ? <span className="text-data">Core NFT {shortAddress(selected.nft.mint)}</span> : 'In-game item'}</dd>
+            </div>
+          </dl>
+          <div className="mt-2 grid grid-cols-2 gap-1.5">
+            <button type="button" disabled={loadout.includes(selected.id)} onPointerDown={() => equip(selected)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40">
+              {loadout.includes(selected.id) ? 'Equipped' : 'Equip'}
+            </button>
+            <button
+              type="button"
+              disabled={selected.plus >= LFA_MAX_PLUS}
+              onPointerDown={(e) => plus(selected, e.currentTarget)}
+              className="pressable rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber disabled:opacity-40"
+            >
+              {selected.plus >= LFA_MAX_PLUS ? 'At +10' : `+${selected.plus + 1} · ${fmtInt(plusCostGold(selected.plus))} gold · ${plusChanceBps(selected.plus) / 100}%`}
+            </button>
+            <button type="button" onPointerDown={(e) => reforge(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber">
+              Reforge · {fmtInt(reforgeCostGold(selected.rarity))} gold
+            </button>
+            <button type="button" disabled={selected.nft != null} onPointerDown={(e) => convert(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40">
+              {selected.nft ? 'Core NFT' : `To NFT · ${fmtAmount(mintH2O, 1)} H2O`}
+            </button>
+          </div>
+          <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-dim">
+            + and reforge roll the forge’s verifiable dice; nothing burns. <Info id="lfa.plus" /> <Info id="lfa.reforge" /> <Info id="inventory.nft" />
+          </p>
+        </div>
+      )}
+    </section>
+  )
+}

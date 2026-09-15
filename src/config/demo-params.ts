@@ -36,7 +36,7 @@ export const DEMO = {
   nft: { mintSol: 0.003, h2oUsd: 0.1, marginPct: 5, solUsdFallback: 150 },
   packs: { giftPackValueGold: 200 },
   // Craft lanes pay 625 KEYS a day each (design doc). Play pools and weekly or monthly KEYS are demo values.
-  rewards: { playH2OPool: 1_000, playGoldPool: 500, arcadeH2OPool: 400, arcadeGoldPool: 250, manipH2OPool: 400, manipGoldPool: 250, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
+  rewards: { playH2OPool: 1_000, playGoldPool: 500, arcadeH2OPool: 400, arcadeGoldPool: 250, manipH2OPool: 400, manipGoldPool: 250, lfaH2OPool: 400, lfaGoldPool: 250, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
   // Daily Streak gold grows with the streak; the design leaves the amounts open.
   streak: { baseGold: 10, stepGold: 2, capGold: 60 },
   invite: { inviterGold: 100, inviteeGold: 100, joinAfterMs: 6_000, playAfterMs: 14_000 },

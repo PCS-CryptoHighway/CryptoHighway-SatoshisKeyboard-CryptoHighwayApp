@@ -29,7 +29,7 @@ export function trialPhase(startedAt: number | null, now: number): TrialPhase | 
   return { elapsed, remaining, unlocked, next, ending: remaining > 0 && remaining <= DEMO.trial.endWarnMs, ended: remaining <= 0 }
 }
 
-export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend' | '/launch' | '/manipulation'
+export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend' | '/launch' | '/manipulation' | '/lfa'
 
 // What happens when, done = the player already did it.
 export type PathCheck = {
@@ -41,6 +41,7 @@ export type PathCheck = {
   boardsSeen: boolean
   legendSeen: boolean
   manipTried: boolean
+  lfaPlayed: boolean
 }
 
 export type PathStep = {
@@ -63,7 +64,7 @@ export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'merge-fall', fromMin: 9, toMin: 10, title: 'A quick Merge Fall', body: 'Falling keycaps merge. First cosmetic drop.', route: null, module: 'mergeFall', done: () => false },
   { id: 'ancient', fromMin: 10, toMin: 10, title: 'Trial Ancient unlocks', body: 'Worn dark metal, a steady light, up to 25x.', route: null, module: 'terminal', done: (_c, m) => m >= 10 },
   { id: 'duel', fromMin: 10, toMin: 14, title: 'PvP duel', body: 'One on one, three minutes, ELO on the line.', route: null, module: 'duel', done: () => false },
-  { id: 'lfa', fromMin: 14, toMin: 17, title: 'Laser Focus Again', body: 'Lit targets on the keycaps, then a focus session.', route: null, module: 'lfa', done: () => false },
+  { id: 'lfa', fromMin: 14, toMin: 17, title: 'Laser Focus Again', body: 'Lit targets on the keycaps, then a focus session.', route: '/lfa', module: 'lfa', done: (c) => c.lfaPlayed },
   { id: 'craft', fromMin: 17, toMin: 20, title: 'Taste Craft', body: 'The screen goes quiet. Trial keyboards don’t count here.', route: '/terminal', module: 'craft', done: (c) => c.craftTasted },
   { id: 'legendary', fromMin: 20, toMin: 20, title: 'Trial Legendary unlocks', body: 'Engraved code lines glowing, up to 50x.', route: null, module: 'terminal', done: (_c, m) => m >= 20 },
   { id: 'manipulation', fromMin: 20, toMin: 24, title: 'Manipulation mode', body: 'A virtual token launch, a whale pump, a rug.', route: '/launch', module: 'manipulation', done: (c) => c.manipTried },

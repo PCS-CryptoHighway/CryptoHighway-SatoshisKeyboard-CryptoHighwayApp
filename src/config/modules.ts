@@ -10,7 +10,7 @@ export const MODULE_BUILT = {
   legend: true,
   mergeFall: false,
   duel: false,
-  lfa: false,
+  lfa: true,
   manipulation: true,
   royale: false,
 } satisfies Record<string, boolean>

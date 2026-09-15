@@ -14,7 +14,7 @@ import { inviteStage } from '../sim/growth'
 import { trialPhase } from '../sim/trial'
 import { checkTriggers, closePosition, markPosition, nextTrailAnchor, type CloseReason, type Position } from '../sim/perps'
 import { getQuote, usePrices, useWatchSymbols } from './prices'
-import { fmtPrice, fmtUsd } from '../core/format'
+import { fmtInt, fmtPrice, fmtUsd } from '../core/format'
 import { marketCap } from '../sim/bonding-curve'
 import { recentChange, rugDrop } from '../sim/launchpad'
 import { MANIP_BY_ID, allImpacts, crossedLiquidation, priceNow } from '../sim/manip-market'
@@ -69,14 +69,16 @@ export function useGameEngine() {
   const positions = useGame((s) => s.positions)
   const arcade = useGame((s) => s.arcade)
   const eventMarkets = useGame((s) => s.eventMarkets)
+  const focusCoin = useGame((s) => s.lfa.focus?.coin)
 
   const symbols = useMemo(() => {
     const set = new Set<string>()
     for (const p of positions) set.add(MARKET_BY_ID[p.marketId].symbol)
     for (const e of arcade) if (!e.settlement) set.add(ARCADE_MARKET_BY_ID[e.market].symbol)
     for (const m of eventMarkets) if (!m.resolved && m.line) set.add(m.line.symbol)
+    if (focusCoin) set.add(MARKET_BY_ID[focusCoin].symbol)
     return [...set].sort()
-  }, [positions, arcade, eventMarkets])
+  }, [positions, arcade, eventMarkets, focusCoin])
   useWatchSymbols(symbols)
 
   useEffect(
@@ -137,6 +139,17 @@ export function useGameEngine() {
         } else if (entry.lockPrice != null && entry.finalPools && now >= entry.closeAt) {
           const close = entry.forced ? entry.lockPrice * (entry.side === 'up' ? 1.0004 : 0.9996) : q.price
           game.settleArcade(entry.roundId, close, settle(entry.finalPools, entry.side, entry.stake, entry.lockPrice, close))
+        }
+      }
+
+      // LFA focus session: a liquidation empties the session balance.
+      const focus = game.lfa.focus
+      if (focus?.position) {
+        const q = getQuote(MARKET_BY_ID[focus.coin].symbol)
+        if (q && checkTriggers(focus.position, q.price, now) === 'liquidation') {
+          game.focusTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
+          play('clang', { gain: 0.5, rate: 0.8 })
+          pushToast({ tone: 'risk', title: 'Focus session liquidated', body: 'The session balance is gone; the session ends.' })
         }
       }
 
@@ -215,6 +228,17 @@ export function useGameEngine() {
         }
       }
       lastWhaleCheck = now
+      // An LFA focus session ends on time, or when its balance is gone, wherever the player is.
+      const focus = s.lfa.focus
+      if (focus && (now >= focus.endsAt || (!focus.position && focus.balance < 1))) {
+        const q = getQuote(MARKET_BY_ID[focus.coin].symbol)
+        if (q || !focus.position) {
+          const run = s.finishFocus(q?.price ?? 0, now)
+          if (run && window.location.pathname !== '/lfa') {
+            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0)} · ${fmtInt(run.score)} points` })
+          }
+        }
+      }
       s.settleVotes(now)
       s.expireGifts(now)
       for (const invite of s.invites) if (!invite.rewarded && inviteStage(invite.createdAt, now) === 'playing') s.rewardInvite(invite.id)

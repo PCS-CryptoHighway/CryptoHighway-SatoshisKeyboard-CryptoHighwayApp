@@ -10,6 +10,7 @@ import type { Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { protectionFor } from '../sim/legend'
 import { manipBoard } from '../sim/manip-board'
+import { lfaBoard } from '../sim/lfa'
 import { laneReward, rentInKeys } from '../sim/rewards'
 import { getQuote } from './prices'
 import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
@@ -30,6 +31,7 @@ export function buildCutoffRecord(a: {
   arcade?: { rank: number | null }
   // So does manipulation mode's.
   manip?: { rank: number | null }
+  lfa?: { rank: number | null }
   weekly: PeriodLanes | null
   monthly: PeriodLanes | null
   firstKeysPaid: boolean
@@ -75,6 +77,10 @@ export function buildCutoffRecord(a: {
   if (a.manip?.rank) {
     const rank = a.manip.rank
     lines.push({ lane: 'manip', label: 'Play · manipulation mode', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.manipH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.manipGoldPool) * 100) / 100, share: null })
+  }
+  if (a.lfa?.rank) {
+    const rank = a.lfa.rank
+    lines.push({ lane: 'lfa', label: 'Play · LFA', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.lfaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.lfaGoldPool) * 100) / 100, share: null })
   }
   if (a.weekly) {
     lane('weeklyTradeAvg', 'Weekly · trade PnL average', a.weekly.tradeAvg)
@@ -216,6 +222,15 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       manip = { rank: board.you?.rank ?? null }
     }
 
+    const lfaDay = s.lfa.runs.filter((r) => r.at > windowStart && r.at <= cutoffAt)
+    let lfa: { rank: number | null } = { rank: null }
+    if (lfaDay.length > 0) {
+      const equipped = s.keyboards.find((k) => k.id === s.equippedId)
+      const best = Math.max(...lfaDay.map((r) => r.score))
+      const board = lfaBoard({ seed: s.worldSeed, dayKey: utcDayKey(windowStart), dayStart: windowStart, now: cutoffAt, you: { handle: s.wallet.handle, tier: equipped?.tier ?? tier, plus: equipped?.plus ?? plus, score: best, runs: lfaDay.length }, top: 1 })
+      lfa = { rank: board.you?.rank ?? null }
+    }
+
     const periodLanes = async (key: string, days: number, since: number, pool: number): Promise<PeriodLanes> => {
       const past = s.cutoffs.filter((c) => c.windowStart >= since)
       const trades = past.reduce((n, c) => n + c.craftTrades, 0) + craftTrades.length
@@ -242,6 +257,7 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       play,
       arcade,
       manip,
+      lfa,
       weekly,
       monthly,
       firstKeysPaid: s.competition.firstKeysPaid,
