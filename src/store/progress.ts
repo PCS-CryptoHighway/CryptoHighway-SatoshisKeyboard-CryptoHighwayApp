@@ -1,0 +1,30 @@
+import { profitableDayRun, type QuestSnapshot } from '../sim/growth'
+import type { PathCheck } from '../sim/trial'
+import type { useGame } from './store'
+
+type State = ReturnType<typeof useGame.getState>
+
+export function questSnapshot(s: State): QuestSnapshot {
+  const real = s.history.filter((t) => !t.waived)
+  return {
+    closedTrades: real.length,
+    profitableDayRun: profitableDayRun(s.history),
+    forges: s.forgeLog.length,
+    packs: s.packOpenings.length,
+    craftTrades: real.filter((t) => t.mode === 'craft').length,
+    streakDays: s.streak.days,
+    rewards: s.cutoffs.filter((c) => c.totalKey > 0 || c.h2o > 0 || c.gold > 0).length,
+  }
+}
+
+export function pathCheck(s: State): PathCheck {
+  return {
+    arcadeSettled: s.arcade.some((e) => e.settlement != null),
+    forged: s.forgeLog.length > 0,
+    packOpened: s.packOpenings.length > 0,
+    traded: s.history.some((t) => !t.waived),
+    craftTasted: s.craftIntroSeen || s.history.some((t) => t.mode === 'craft'),
+    boardsSeen: s.visited.includes('boards'),
+    legendSeen: s.visited.includes('legend'),
+  }
+}

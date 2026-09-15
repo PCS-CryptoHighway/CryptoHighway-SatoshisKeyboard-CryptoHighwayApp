@@ -7,7 +7,7 @@ import { fmtAmount, fmtInt, fmtKeys, fmtPct, fmtSignedUsd, fmtUsd } from '../cor
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { shortAddress } from '../sim/handles'
-import { fmtLeverage, keyboardName, type Mode } from '../sim/keyboard'
+import { displayName, fmtLeverage, type Mode } from '../sim/keyboard'
 import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '../sim/trade-log'
 import { useGame } from '../store/store'
 
@@ -145,7 +145,7 @@ export function Profile() {
             </p>
             <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet?.handle ?? 'guest'}</h1>
             <p className="flex flex-wrap items-center gap-x-3 text-xs text-amber-dim">
-              {keyboard && <span>{keyboardName(keyboard.tier, keyboard.plus)}</span>}
+              {keyboard && <span>{displayName(keyboard)}</span>}
               {wallet && <span className="font-mono">{shortAddress(wallet.address)}</span>}
               {streak.days > 0 && (
                 <span className="flex items-center gap-1">

@@ -89,6 +89,16 @@ export function CutoffCinematic() {
                 Token account rent · −{fmtKeys(record.rentKey, 2)} from your first KEYS reward <Info id="craft.cutoff" />
               </p>
             )}
+            {record.keeper === 'protected' && (
+              <p className="flex items-center gap-1.5 text-data">
+                Satoshi’s Keyboard shield · −{fmtKeys(record.protectionKey ?? 0, 2)} · safe until the next cutoff <Info id="legend.shield" />
+              </p>
+            )}
+            {record.keeper === 'vulnerable' && (
+              <p className="flex items-center gap-1.5 text-ember">
+                No Craft reward: Satoshi’s Keyboard has no shield until the next cutoff <Info id="legend.shield" />
+              </p>
+            )}
             <p className="font-forge text-2xl font-bold text-amber">{record.summary}</p>
             {(record.totalKey > 0 || record.h2o > 0 || record.gold > 0) && (
               <p className="text-data">

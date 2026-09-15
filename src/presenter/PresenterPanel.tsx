@@ -8,6 +8,7 @@ import { jumpToBeat } from '../screens/onboarding/jump'
 import { useOnboarding } from '../screens/onboarding/onboarding'
 import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
+import { rivalHandle } from '../sim/legend'
 import { runCutoff } from '../store/cutoff'
 import { useGame } from '../store/store'
 
@@ -31,6 +32,20 @@ function Btn({ onClick, children, active = false }: { onClick: () => void; child
   )
 }
 
+// Rows of the first 30 minutes the presenter can jump to.
+const TRIAL_JUMPS = [
+  { id: 'm0', min: 0, label: '0:00 · Trial Paragon', to: '/terminal' },
+  { id: 'm2', min: 2, label: '2:00 · First forge', to: '/forge' },
+  { id: 'm4', min: 4, label: '4:00 · Starter pack', to: '/packs' },
+  { id: 'm6', min: 6, label: '6:00 · Terminal with trial Paragon', to: '/terminal' },
+  { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
+  { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
+  { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
+  { id: 'm24', min: 24, label: '24:00 · Countdown to the cutoff', to: '/leaderboards' },
+  { id: 'm27', min: 27, label: '27:00 · Satoshi’s Keyboard', to: '/legend' },
+  { id: 'm29', min: 29.5, label: '29:30 · Trial ends in 0:30', to: '/terminal' },
+] as const
+
 // Hidden presenter dock: Option+Shift+D or ?presenter=1. Never visible to viewers otherwise.
 export function PresenterPanel() {
   const open = useGame((s) => s.presenterOpen)
@@ -38,6 +53,7 @@ export function PresenterPanel() {
   const infoMode = useGame((s) => s.infoMode)
   const forceRelic = useGame((s) => s.forceRelic)
   const forceTop = useGame((s) => s.forceCutoffTop)
+  const botProtected = useGame((s) => s.legend.botProtected)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -59,6 +75,8 @@ export function PresenterPanel() {
   const sim = simWorkerStatus()
   const speed = clock.speed()
   const gameTime = new Date(clock.now()).toISOString().slice(11, 19)
+  const trialStart = useGame.getState().trialStartedAt
+  const trialMinute = trialStart == null ? 'not started' : `minute ${Math.max(0, Math.floor((clock.now() - trialStart) / 60_000))}`
 
   const jump = async (target: BeatId) => {
     if (pathname !== '/') {
@@ -72,6 +90,22 @@ export function PresenterPanel() {
     useOnboarding.getState().reset()
     useOnboarding.getState().patch({ replay: true })
     void navigate({ to: '/' })
+  }
+
+  const jumpTrial = (id: string) => {
+    const row = TRIAL_JUMPS.find((j) => j.id === id)
+    if (!row) return
+    const now = clock.now()
+    const game = useGame.getState()
+    if (!game.wallet) game.connectWallet('passkey', now)
+    game.setOnboardingDone(true)
+    game.setTrialStart(now - row.min * 60_000, now)
+    void navigate({ to: row.to })
+  }
+
+  const rivalClaims = () => {
+    const now = clock.now()
+    useGame.getState().loseThrone(rivalHandle(useGame.getState().worldSeed, now), 1 + Math.floor(Math.random() * 400), now)
   }
 
   return (
@@ -109,6 +143,24 @@ export function PresenterPanel() {
       </div>
 
       <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">First 30 minutes · {trialMinute}</div>
+        <select
+          value=""
+          onChange={(e) => {
+            if (e.target.value) jumpTrial(e.target.value)
+          }}
+          className="w-full rounded-sm border border-line bg-panel-2 px-2 py-1 text-amber"
+        >
+          <option value="">Jump to minute…</option>
+          {TRIAL_JUMPS.map((j) => (
+            <option key={j.id} value={j.id}>
+              {j.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="mb-3 space-y-1">
         <div className="text-amber-dim">Time · game {gameTime} UTC</div>
         <div className="flex flex-wrap gap-1">
           {[1, 10, 60, 600].map((s) => (
@@ -131,6 +183,17 @@ export function PresenterPanel() {
         <div className="tabular-nums">audio output ≈ {audioLatencyMs().toFixed(1)} ms</div>
         <div className="tabular-nums">
           sim worker {sim.ready ? 'ready' : 'starting'} · round trip {Number.isNaN(sim.rttMs) ? '—' : `${sim.rttMs.toFixed(1)} ms`}
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Satoshi’s Keyboard</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn onClick={() => useGame.getState().grantPalKeyboard(clock.now())}>+PAL keyboard</Btn>
+          <Btn active={botProtected} onClick={() => useGame.getState().setBotProtected(!botProtected)}>
+            Keeper shielded
+          </Btn>
+          <Btn onClick={rivalClaims}>Rival claims it</Btn>
         </div>
       </div>
 

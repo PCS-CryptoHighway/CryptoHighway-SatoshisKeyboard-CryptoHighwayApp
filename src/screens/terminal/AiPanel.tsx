@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { play } from '../../fx/audio'
 import { parseCommand, type AgentAction } from '../../sim/agent'
-import { keyboardName, leverageOf } from '../../sim/keyboard'
+import { displayName, leverageOf } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 
 type Message = { id: number; from: 'ai' | 'you'; text: string }
@@ -25,7 +25,7 @@ export function AiPanel({ onAction, defaultOpen = true }: { onAction: (action: A
     if (!text) return
     const s = useGame.getState()
     const kb = s.keyboards.find((k) => k.id === s.equippedId)
-    const out = parseCommand(text, { leverage: kb ? leverageOf(kb.tier, kb.plus) : null, keyboardName: kb ? keyboardName(kb.tier, kb.plus) : null })
+    const out = parseCommand(text, { leverage: kb ? leverageOf(kb.tier, kb.plus) : null, keyboardName: kb ? displayName(kb) : null })
     setMessages((m) => [...m, { id: seq.current++, from: 'you' as const, text }, { id: seq.current++, from: 'ai' as const, text: out.reply }].slice(-40))
     setInput('')
     play('click', { gain: 0.3 })

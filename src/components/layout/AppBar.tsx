@@ -1,14 +1,18 @@
 import { Link } from '@tanstack/react-router'
-import { useState, type ReactNode } from 'react'
+import { DropdownMenu, Popover } from 'radix-ui'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { DEMO } from '../../config/demo-params'
 import { clock } from '../../core/clock'
 import { fmtAmount, fmtClock, fmtDuration, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
+import { play } from '../../fx/audio'
 import { nextCutoffAt } from '../../sim/competition'
 import { shortAddress } from '../../sim/handles'
-import { fmtLeverage, keyboardName, leverageOf, tierName } from '../../sim/keyboard'
+import { displayName, fmtLeverage, leverageOf, tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
+import { TrialPath } from '../trial/TrialPath'
 import { WalletSheet } from '../wallet/WalletSheet'
 import { NoticeBell } from './NoticeBell'
 
@@ -18,6 +22,15 @@ const NAV = [
   { to: '/packs', label: 'PACKS' },
   { to: '/inventory', label: 'INVENTORY' },
   { to: '/leaderboards', label: 'BOARDS' },
+  { to: '/legend', label: 'LEGEND' },
+] as const
+
+const MORE = [
+  { to: '/council', label: 'COUNCIL' },
+  { to: '/vote', label: 'VOTE' },
+  { to: '/hall', label: 'HALL OF CHAMPIONS' },
+  { to: '/streak', label: 'STREAK & QUESTS' },
+  { to: '/invite', label: 'INVITE & GIFT' },
   { to: '/profile', label: 'PROFILE' },
   { to: '/transparency', label: 'TRANSPARENCY' },
 ] as const
@@ -47,14 +60,31 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const windowStart = useGame((s) => s.competition.windowStart)
   const now = useClockNow(500)
   const [walletOpen, setWalletOpen] = useState(false)
-  const trial = keyboards.find((k) => k.trialEndsAt != null && k.trialEndsAt > now)
+  const [pathOpen, setPathOpen] = useState(false)
+  const trials = keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
+  // The newest trial keyboard names the chip: Paragon, then Ancient, then Legendary.
+  const trial = trials[trials.length - 1]
+  const trialLeft = trial?.trialEndsAt != null ? trial.trialEndsAt - now : 0
+  const ending = trial != null && trialLeft <= DEMO.trial.endWarnMs
+  const secondsLeft = Math.ceil(trialLeft / 1000)
+  const lastBeat = useRef(-1)
+
+  // The last 30 seconds of the trial beat like a heart.
+  useEffect(() => {
+    if (!ending || secondsLeft === lastBeat.current) return
+    if (secondsLeft % 10 === 0 || secondsLeft <= 5) {
+      lastBeat.current = secondsLeft
+      play('heartbeat', { gain: 0.55 })
+    }
+  }, [ending, secondsLeft])
 
   const trialLive = (): Array<[string, string]> => {
-    const t = useGame.getState().keyboards.find((k) => k.trialEndsAt != null && k.trialEndsAt > clock.now())
+    const all = useGame.getState().keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > clock.now())
+    const t = all[all.length - 1]
     if (!t || t.trialEndsAt == null) return [['Status', 'No active trial']]
     return [
       ['Remaining', fmtClock(t.trialEndsAt - clock.now())],
-      ['Keyboard', keyboardName(t.tier, t.plus)],
+      ['Keyboard', displayName(t)],
       ['Leverage', fmtLeverage(leverageOf(t.tier, t.plus))],
     ]
   }
@@ -71,15 +101,24 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
         </span>
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim hover:text-amber"
-              activeProps={{ className: 'bg-amber/10 text-amber' }}
-            >
+            <Link key={n.to} to={n.to} className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim hover:text-amber" activeProps={{ className: 'bg-amber/10 text-amber' }}>
               {n.label}
             </Link>
           ))}
+          <DropdownMenu.Root modal={false}>
+            <DropdownMenu.Trigger className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">MORE ▾</DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content align="start" sideOffset={6} className="z-[62] min-w-[210px] rounded-md border border-line bg-panel p-1 font-mono shadow-2xl">
+                {MORE.map((m) => (
+                  <DropdownMenu.Item key={m.to} asChild>
+                    <Link to={m.to} className="block rounded-sm px-2.5 py-1.5 text-[11px] tracking-[0.15em] text-amber-dim outline-none data-[highlighted]:bg-amber/10 data-[highlighted]:text-amber" activeProps={{ className: 'text-amber' }}>
+                      {m.label}
+                    </Link>
+                  </DropdownMenu.Item>
+                ))}
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
         </nav>
 
         <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 sm:gap-4">
@@ -90,9 +129,16 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
           {trial && trial.trialEndsAt != null && (
             <Stat>
-              <span className="rounded-sm border border-amber-dim px-1.5 py-0.5">
-                <span className="text-amber-dim">TRIAL</span> {fmtClock(trial.trialEndsAt - now)} · {tierName(trial.tier)}
-              </span>
+              <Popover.Root open={pathOpen} onOpenChange={setPathOpen}>
+                <Popover.Trigger className={`rounded-sm border px-1.5 py-0.5 ${ending ? 'animate-pulse border-ember font-bold text-ember' : 'border-amber-dim text-amber hover:border-amber'}`}>
+                  <span className={ending ? '' : 'text-amber-dim'}>{ending ? 'TRIAL ENDS' : 'TRIAL'}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Content align="end" sideOffset={6} className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
+                    <TrialPath onGo={() => setPathOpen(false)} />
+                  </Popover.Content>
+                </Popover.Portal>
+              </Popover.Root>
               <Info id="bar.trial" live={trialLive} />
             </Stat>
           )}
@@ -110,8 +156,10 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           </Stat>
           {streak.days > 0 && (
             <Stat>
-              <Flame />
-              <span>Day {streak.days}</span>
+              <Link to="/streak" className="flex items-center gap-1.5 hover:text-amber">
+                <Flame />
+                <span>Day {streak.days}</span>
+              </Link>
               <Info id="bar.streak" />
             </Stat>
           )}
@@ -124,18 +172,14 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
               <NoticeBell />
             </Stat>
           ) : (
-            <button
-              type="button"
-              onPointerDown={() => setWalletOpen(true)}
-              className="pressable shrink-0 rounded-sm bg-amber px-2.5 py-1 text-[11px] font-bold text-ink"
-            >
+            <button type="button" onPointerDown={() => setWalletOpen(true)} className="pressable shrink-0 rounded-sm bg-amber px-2.5 py-1 text-[11px] font-bold text-ink">
               Connect
             </button>
           )}
         </div>
       </div>
       <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label="Main">
-        {NAV.map((n) => (
+        {[...NAV, ...MORE].map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
             {n.label}
           </Link>

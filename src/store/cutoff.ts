@@ -7,6 +7,7 @@ import { DAY_MS, closesMonth, closesWeek, monthKey, weekKey } from '../sim/compe
 import { teamNames, type CraftBoards, type LaneBoard } from '../sim/craft-field'
 import type { Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
+import { protectionFor } from '../sim/legend'
 import { laneReward, rentInKeys } from '../sim/rewards'
 import { getQuote } from './prices'
 import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
@@ -29,6 +30,8 @@ export function buildCutoffRecord(a: {
   solUsd: number
   craftTrades: number
   forced?: boolean
+  // The player holds Satoshi's Keyboard: its 1 KEYS shield comes out of this reward.
+  keeper?: boolean
 }): CutoffRecord {
   const lines: RewardLine[] = []
   const lane = (id: string, label: string, board: LaneBoard | undefined) => {
@@ -70,7 +73,9 @@ export function buildCutoffRecord(a: {
 
   const grossKey = lines.reduce((n, l) => n + l.key, 0)
   const rentKey = !a.firstKeysPaid && grossKey > 0 ? Math.min(grossKey, toKey(rentInKeys(a.solUsd, DEMO.rewards.keysUsd))) : 0
-  const totalKey = grossKey - rentKey
+  const afterRent = grossKey - rentKey
+  const shield = a.keeper ? protectionFor(afterRent) : { protected: false, feeKey: 0 }
+  const totalKey = afterRent - shield.feeKey
   const h2o = Math.round(lines.reduce((n, l) => n + l.h2o, 0) * 100) / 100
   const gold = Math.round(lines.reduce((n, l) => n + l.gold, 0) * 100) / 100
   const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 2)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 2)} gold` : ''].filter(Boolean)
@@ -94,6 +99,8 @@ export function buildCutoffRecord(a: {
     account: a.craft?.account.you?.value ?? null,
     craftTrades: a.craftTrades,
     forced: a.forced ?? false,
+    protectionKey: shield.feeKey,
+    keeper: a.keeper ? (shield.protected ? 'protected' : 'vulnerable') : null,
   }
 }
 
@@ -208,6 +215,7 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       solUsd: getQuote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback,
       craftTrades: craftTrades.length,
       forced,
+      keeper: s.legend.chain[0]?.you === true,
     })
     useGame.getState().applyCutoff(record)
     if (forced) useGame.setState({ forceCutoffTop: false })

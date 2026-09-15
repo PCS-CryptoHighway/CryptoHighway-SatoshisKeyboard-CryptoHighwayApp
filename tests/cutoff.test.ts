@@ -95,3 +95,22 @@ describe('presenter top 3 override', () => {
     expect(f.team.yourReward).toBeGreaterThan(0)
   })
 })
+
+describe('keeper shield at the cutoff', () => {
+  it('takes 1 KEYS out of the reward before it is sent', () => {
+    const plain = buildCutoffRecord({ ...base, firstKeysPaid: true })
+    const kept = buildCutoffRecord({ ...base, firstKeysPaid: true, keeper: true })
+    expect(kept.keeper).toBe('protected')
+    expect(kept.protectionKey).toBe(100_000_000)
+    expect(kept.totalKey).toBe(plain.totalKey - 100_000_000)
+  })
+
+  it('leaves the keeper without a shield when no Craft reward landed', () => {
+    const none = { ...craft, tradeAvg: lane(500, 0), team: { ...craft.team, you: null, yourShare: 0, yourReward: 0 } }
+    const r = buildCutoffRecord({ ...base, craft: none, firstKeysPaid: true, keeper: true })
+    expect(r.grossKey).toBe(0)
+    expect(r.keeper).toBe('vulnerable')
+    expect(r.protectionKey).toBe(0)
+  })
+})
+

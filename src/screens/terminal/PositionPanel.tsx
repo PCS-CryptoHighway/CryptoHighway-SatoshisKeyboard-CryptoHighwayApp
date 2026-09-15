@@ -7,7 +7,7 @@ import { clock } from '../../core/clock'
 import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { emit } from '../../fx/particles'
-import { fmtLeverage, keyboardName } from '../../sim/keyboard'
+import { displayName, fmtLeverage } from '../../sim/keyboard'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { closeWithFeedback } from '../../store/engine'
 import { getQuote, useQuote } from '../../store/prices'
@@ -58,7 +58,7 @@ function PositionCard({ pos }: { pos: Position }) {
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
             {pos.side === 'long' ? '↑ LONG' : '↓ SHORT'} {market.id} · {fmtLeverage(pos.leverage)} · {(pos.mode ?? 'play').toUpperCase()}
           </div>
-          <div className="text-[10px] text-amber-dim">{keyboard ? keyboardName(keyboard.tier, keyboard.plus) : 'keyboard'}</div>
+          <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : 'keyboard'}</div>
         </div>
         <div className="text-right">
           <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>

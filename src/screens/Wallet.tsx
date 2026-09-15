@@ -7,7 +7,7 @@ import { DEMO } from '../config/demo-params'
 import { KEY_PER_KEYS, fmtAmount, fmtKeys, fmtUsd } from '../core/format'
 import { COSMETIC_BY_ID, KIND_LABEL } from '../sim/cosmetics'
 import { shortAddress } from '../sim/handles'
-import { keyboardName, tierName } from '../sim/keyboard'
+import { displayName, tierName } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { TOKEN_ACCOUNT_RENT_SOL } from '../sim/rewards'
 import { useGame, type NftInfo, type WalletKind } from '../store/store'
@@ -60,7 +60,7 @@ export function Wallet() {
   const firstKeysPaid = useGame((s) => s.competition.firstKeysPaid)
 
   const nfts: NftRow[] = [
-    ...keyboards.flatMap((k) => (k.nft ? [{ id: k.id, name: keyboardName(k.tier, k.plus), kind: 'Keyboard', nft: k.nft, icon: <KeyboardIcon tier={k.tier} size={28} /> }] : [])),
+    ...keyboards.flatMap((k) => (k.nft ? [{ id: k.id, name: displayName(k), kind: 'Keyboard', nft: k.nft, icon: <KeyboardIcon tier={k.tier} size={28} /> }] : [])),
     ...masters.flatMap((m) => (m.nft ? [{ id: m.id, name: `${tierName(m.tier)} Master +${m.plus}`, kind: 'Master', nft: m.nft, icon: <KeyboardIcon tier={m.tier} size={28} /> }] : [])),
     ...cosmetics.flatMap((c) => {
       if (!c.nft) return []

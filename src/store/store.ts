@@ -14,8 +14,11 @@ import { demoMintAddress } from '../sim/nft'
 import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
 import type { ClosedTrade, Position } from '../sim/perps'
 import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
-import { utcMidnight } from '../sim/competition'
+import { nextCutoffAt, utcMidnight } from '../sim/competition'
 import { PLAYER_TEAM_ID } from '../sim/craft-field'
+import { STREAK_MILESTONES, streakGold } from '../sim/growth'
+import { LEGEND_PRICE_KEY, type KeeperRecord } from '../sim/legend'
+import { TRIAL_UNLOCKS, trialIdOf } from '../sim/trial'
 import { previewForge } from './forgeRules'
 
 const STORAGE_KEY = 'sk:state:v2'
@@ -61,13 +64,15 @@ export type Keyboard = {
   keysSpent: number
   positions: number
   bestRank: number | null
+  // The one Satoshi's Keyboard: a Primal Ancient Legendary that paid 21,000,000 key.
+  legend?: boolean
 }
 
 export type Master = { id: string; tier: Tier; plus: number; season: number; serial: number; nft: NftInfo | null; keysSpent: number }
 
 export type Scrolls = { copy: number; boost: number; copyNft: number; boostNft: number }
 
-export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' }
+export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' | 'streak' }
 
 export type DiceState = { serverSeed: string; hash: string; clientSeed: string; nonce: number; revealed: SeedCommit[] }
 
@@ -151,9 +156,41 @@ export type CutoffRecord = {
   craftTrades: number
   // Presenter override: the ranks were set from the presenter panel.
   forced?: boolean
+  // Satoshi's Keyboard shield taken from the reward before it was sent, in key.
+  protectionKey?: number
+  keeper?: 'protected' | 'vulnerable' | null
 }
 
 export type Competition = { windowStart: number; startBalance: number; firstKeysPaid: boolean; teamId: number | null }
+
+export type LegendState = {
+  // Keepers after the demo world's own history, newest first: the player and whoever took it from them.
+  chain: KeeperRecord[]
+  // Whether the keeper who isn't the player earned a shield at the last cutoff (presenter switch).
+  botProtected: boolean
+  // The player's shield, paid from a Craft reward at a cutoff, holds until the next cutoff.
+  playerProtectedUntil: number | null
+}
+
+export type ThroneShow = { kind: 'claimed' | 'lost'; keeperNo: number; from: string; to: string; at: number }
+
+export type VoteEntry = { proposalId: string; optionId: string; lockedKey: number; weightKey: number; at: number; endsAt: number; returned: boolean }
+
+export type InviteEntry = { id: string; handle: string; createdAt: number; rewarded: boolean }
+
+export type GiftEntry = {
+  id: string
+  code: string
+  h2o: number
+  feeH2O: number
+  createdAt: number
+  expiresAt: number
+  status: 'waiting' | 'claimed' | 'returned' | 'clawed-back'
+  settledAt: number | null
+  friend: string | null
+}
+
+export type StreakPing = { days: number; gold: number; milestone: number | null; at: number }
 
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
@@ -195,6 +232,20 @@ type GameState = {
   cutoffs: CutoffRecord[]
   notices: Notice[]
   cutoffShow: CutoffRecord | null
+  trialGranted: string[]
+  trialEndedAt: number | null
+  trialUnlockShow: { tier: Tier; plus: number } | null
+  trialEndShow: { tiers: Tier[]; at: number } | null
+  legend: LegendState
+  throneShow: ThroneShow | null
+  votes: VoteEntry[]
+  questsClaimed: string[]
+  streakMilestones: number[]
+  streakPing: StreakPing | null
+  invites: InviteEntry[]
+  gifts: GiftEntry[]
+  notifyOptIn: boolean
+  visited: string[]
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -239,6 +290,28 @@ type GameState = {
   dismissCutoffShow: () => void
   pushNotice: (notice: Omit<Notice, 'id' | 'read'>) => void
   markNoticesRead: () => void
+
+  grantTrialUnlock: (tier: Tier, plus: number, now: number, show: boolean) => void
+  endTrial: (now: number, show: boolean) => void
+  setTrialStart: (startedAt: number, now: number) => void
+  dismissTrialUnlock: () => void
+  dismissTrialEnd: () => void
+  markVisited: (key: string) => void
+  claimQuest: (id: string, gold: number) => boolean
+  setNotifyOptIn: (on: boolean) => void
+  claimThrone: (args: { keyboardId: string; fromHandle: string; fromNo: number; now: number }) => 'ok' | 'no-pal' | 'no-keys' | 'protected'
+  loseThrone: (rival: string, palSerial: number, now: number) => boolean
+  setBotProtected: (on: boolean) => void
+  grantPalKeyboard: (now: number) => void
+  dismissThroneShow: () => void
+  castVote: (vote: Omit<VoteEntry, 'returned'>) => 'ok' | 'voted' | 'no-keys' | 'no-weight'
+  settleVotes: (now: number) => number
+  sendInvite: (handle: string, now: number) => void
+  rewardInvite: (id: string) => void
+  sendGift: (args: { h2o: number; feeH2O: number; code: string; now: number }) => boolean
+  claimGift: (id: string, friend: string, now: number) => void
+  clawBackGift: (id: string, now: number) => void
+  expireGifts: (now: number) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
@@ -298,6 +371,20 @@ export const useGame = create<GameState>()(
       cutoffs: [],
       notices: [],
       cutoffShow: null,
+      trialGranted: [],
+      trialEndedAt: null,
+      trialUnlockShow: null,
+      trialEndShow: null,
+      legend: { chain: [], botProtected: false, playerProtectedUntil: null },
+      throneShow: null,
+      votes: [],
+      questsClaimed: [],
+      streakMilestones: [],
+      streakPing: null,
+      invites: [],
+      gifts: [],
+      notifyOptIn: false,
+      visited: [],
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -323,6 +410,8 @@ export const useGame = create<GameState>()(
           trialStartedAt: now,
           keyboards: [...s.keyboards, newKeyboard({ id: TRIAL_PARAGON_ID, tier: t.tier, plus: t.plus, serial: 0, trialEndsAt: now + DEMO.trial.durationMs })],
           equippedId: TRIAL_PARAGON_ID,
+          trialGranted: [TRIAL_PARAGON_ID],
+          trialEndedAt: null,
         })
       },
 
@@ -358,7 +447,20 @@ export const useGame = create<GameState>()(
         const today = utcDayKey(now)
         if (s.streak.lastDay === today) return s.streak.days
         const days = s.streak.lastDay === utcDayKey(now - 86_400_000) ? s.streak.days + 1 : 1
-        set({ streak: { days, lastDay: today } })
+        const gold = streakGold(days)
+        // Milestones (day 7, 30, 100) add a streak cosmetic and a badge.
+        const milestone = STREAK_MILESTONES.find((m) => m.day === days && !s.streakMilestones.includes(m.day)) ?? null
+        const earned: OwnedCosmetic[] = milestone
+          ? [milestone.cosmeticId, milestone.badgeId].map((defId, i) => ({ id: `streak-${milestone.day}-${i}-${now}`, defId, season: 1, serial: 1_000 + s.serialCounter + i + 1, nft: null, acquiredAt: now, source: 'streak' as const }))
+          : []
+        set({
+          streak: { days, lastDay: today },
+          balances: { ...s.balances, gold: cents(s.balances.gold + gold) },
+          streakMilestones: milestone ? [...s.streakMilestones, milestone.day] : s.streakMilestones,
+          cosmetics: earned.length > 0 ? [...earned, ...s.cosmetics] : s.cosmetics,
+          serialCounter: s.serialCounter + earned.length,
+          streakPing: { days, gold, milestone: milestone?.day ?? null, at: now },
+        })
         return days
       },
 
@@ -656,6 +758,7 @@ export const useGame = create<GameState>()(
         set({
           balances: { ...s.balances, key: s.balances.key + record.totalKey, h2o: cents(s.balances.h2o + record.h2o), gold: cents(s.balances.gold + record.gold) },
           competition: { ...s.competition, windowStart: record.cutoffAt, startBalance: s.balances.usd, firstKeysPaid: s.competition.firstKeysPaid || record.grossKey > 0 },
+          legend: record.keeper ? { ...s.legend, playerProtectedUntil: record.keeper === 'protected' ? nextCutoffAt(record.cutoffAt) : null } : s.legend,
           cutoffs: [record, ...s.cutoffs].slice(0, 60),
           notices: [
             { id: `n-${record.id}`, kind: 'reward' as const, title: rewarded ? 'Rewards landed in your wallet' : 'Cutoff: no reward this time', body: record.summary, at: record.cutoffAt, read: false },
@@ -671,6 +774,184 @@ export const useGame = create<GameState>()(
         set((s) => ({ notices: [{ ...notice, id: `n-${notice.at}-${Math.random().toString(36).slice(2, 8)}`, read: false }, ...s.notices].slice(0, 40) })),
 
       markNoticesRead: () => set((s) => ({ notices: s.notices.map((n) => (n.read ? n : { ...n, read: true })) })),
+
+      grantTrialUnlock: (tier, plus, now, show) => {
+        const s = get()
+        const id = trialIdOf(tier)
+        if (s.trialStartedAt == null || s.trialEndedAt != null || s.trialGranted.includes(id)) return
+        const endsAt = s.trialStartedAt + DEMO.trial.durationMs
+        if (now >= endsAt) return
+        set({
+          keyboards: s.keyboards.some((k) => k.id === id) ? s.keyboards : [...s.keyboards, newKeyboard({ id, tier, plus, serial: 0, trialEndsAt: endsAt })],
+          trialGranted: [...s.trialGranted, id],
+          trialUnlockShow: show ? { tier, plus } : s.trialUnlockShow,
+        })
+      },
+
+      // Minute 30: every trial keyboard turns to embers and flows back to the forge.
+      endTrial: (now, show) => {
+        const s = get()
+        if (s.trialEndedAt != null) return
+        const tiers = s.keyboards.filter((k) => k.trialEndsAt != null).map((k) => k.tier)
+        const keyboards = s.keyboards.filter((k) => k.trialEndsAt == null)
+        const equippedId = keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards.find((k) => k.id === STANDARD_ID)?.id ?? keyboards[0]?.id ?? null)
+        set({ keyboards, equippedId, trialEndedAt: now, trialUnlockShow: null, trialEndShow: show && tiers.length > 0 ? { tiers, at: now } : null })
+      },
+
+      // Presenter: put the first 30 minutes at any minute.
+      setTrialStart: (startedAt, now) => {
+        const s = get()
+        const elapsed = now - startedAt
+        const endsAt = startedAt + DEMO.trial.durationMs
+        const due = TRIAL_UNLOCKS.filter((u) => u.atMs <= elapsed)
+        const dueIds = new Set(due.map((u) => trialIdOf(u.tier)))
+        const dropped = new Set(s.keyboards.filter((k) => k.trialEndsAt != null && !dueIds.has(k.id)).map((k) => k.id))
+        const refund = s.positions.filter((p) => dropped.has(p.keyboardId)).reduce((n, p) => n + p.margin, 0)
+        let keyboards = s.keyboards.filter((k) => !dropped.has(k.id)).map((k) => (k.trialEndsAt != null ? { ...k, trialEndsAt: endsAt } : k))
+        for (const u of due) {
+          const id = trialIdOf(u.tier)
+          if (!keyboards.some((k) => k.id === id)) keyboards = [...keyboards, newKeyboard({ id, tier: u.tier, plus: u.plus, serial: 0, trialEndsAt: endsAt })]
+        }
+        const latest = due[due.length - 1]
+        set({
+          trialStartedAt: startedAt,
+          trialEndedAt: null,
+          trialGranted: [...dueIds],
+          keyboards,
+          positions: s.positions.filter((p) => !dropped.has(p.keyboardId)),
+          balances: { ...s.balances, usd: cents(s.balances.usd + refund) },
+          equippedId: latest ? trialIdOf(latest.tier) : keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards[0]?.id ?? null),
+          trialUnlockShow: null,
+          trialEndShow: null,
+        })
+      },
+
+      dismissTrialUnlock: () => set({ trialUnlockShow: null }),
+      dismissTrialEnd: () => set({ trialEndShow: null }),
+
+      markVisited: (key) => {
+        if (!get().visited.includes(key)) set((s) => ({ visited: [...s.visited, key] }))
+      },
+
+      claimQuest: (id, gold) => {
+        const s = get()
+        if (s.questsClaimed.includes(id)) return false
+        set({ questsClaimed: [...s.questsClaimed, id], balances: { ...s.balances, gold: cents(s.balances.gold + gold) } })
+        return true
+      },
+
+      setNotifyOptIn: (on) => set({ notifyOptIn: on }),
+
+      // Any Primal Ancient Legendary plus 21,000,000 key takes the keyboard from a keeper without a shield.
+      claimThrone: ({ keyboardId, fromHandle, fromNo, now }) => {
+        const s = get()
+        const kb = s.keyboards.find((k) => k.id === keyboardId)
+        if (!kb || kb.tier !== 'pal' || kb.trialEndsAt != null || kb.legend) return 'no-pal'
+        const current = s.legend.chain[0]
+        if (current?.you || s.legend.botProtected) return 'protected'
+        if (s.balances.key < LEGEND_PRICE_KEY) return 'no-keys'
+        const no = fromNo + 1
+        const record: KeeperRecord = { no, handle: s.wallet?.handle ?? 'you', since: now, until: null, how: `Claimed from Keeper No. ${fromNo} on a vulnerable day`, palSerial: kb.serial, you: true }
+        set({
+          keyboards: s.keyboards.map((k) => (k.id === keyboardId ? { ...k, legend: true, keysSpent: k.keysSpent + LEGEND_PRICE_KEY } : k)),
+          balances: { ...s.balances, key: s.balances.key - LEGEND_PRICE_KEY },
+          legend: { ...s.legend, chain: [record, ...s.legend.chain.map((r, i) => (i === 0 ? { ...r, until: now } : r))], playerProtectedUntil: null },
+          equippedId: keyboardId,
+          throneShow: { kind: 'claimed', keeperNo: no, from: fromHandle, to: record.handle, at: now },
+        })
+        return 'ok'
+      },
+
+      // A rival PAL owner pays on a day the player's shield is down: the player loses the keyboard and the PAL inside it.
+      loseThrone: (rival, palSerial, now) => {
+        const s = get()
+        const current = s.legend.chain[0]
+        if (!current?.you) return false
+        if (s.legend.playerProtectedUntil != null && s.legend.playerProtectedUntil > now) return false
+        const kb = s.keyboards.find((k) => k.legend)
+        const refund = kb ? s.positions.filter((p) => p.keyboardId === kb.id).reduce((n, p) => n + p.margin, 0) : 0
+        const keyboards = s.keyboards.filter((k) => !k.legend)
+        const record: KeeperRecord = { no: current.no + 1, handle: rival, since: now, until: null, how: `Claimed from Keeper No. ${current.no} on a vulnerable day`, palSerial, you: false }
+        set({
+          keyboards,
+          positions: kb ? s.positions.filter((p) => p.keyboardId !== kb.id) : s.positions,
+          balances: { ...s.balances, usd: cents(s.balances.usd + refund) },
+          equippedId: keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards[0]?.id ?? null),
+          legend: { chain: [record, { ...current, until: now }, ...s.legend.chain.slice(1)], botProtected: false, playerProtectedUntil: null },
+          throneShow: { kind: 'lost', keeperNo: record.no, from: current.handle, to: rival, at: now },
+        })
+        return true
+      },
+
+      setBotProtected: (on) => set((s) => ({ legend: { ...s.legend, botProtected: on } })),
+
+      // Presenter: a forged Primal Ancient Legendary, as if the whole ladder had been climbed.
+      grantPalKeyboard: (now) => {
+        const s = get()
+        const id = `pal-${now}`
+        const serial = 1_000 + s.serialCounter + 1
+        const nft: NftInfo = { mint: demoMintAddress(`${s.worldSeed}:pal:${id}`), mintedAt: now, h2oPaid: 3.2 }
+        set({ keyboards: [...s.keyboards, newKeyboard({ id, tier: 'pal', plus: 0, serial, nft, keysSpent: 14_265 * KEY_PER_KEYS })], serialCounter: s.serialCounter + 1 })
+      },
+
+      dismissThroneShow: () => set({ throneShow: null }),
+
+      castVote: (vote) => {
+        const s = get()
+        if (s.votes.some((v) => v.proposalId === vote.proposalId)) return 'voted'
+        if (vote.lockedKey > s.balances.key) return 'no-keys'
+        if (vote.weightKey <= 0) return 'no-weight'
+        set({ votes: [{ ...vote, returned: false }, ...s.votes].slice(0, 40), balances: { ...s.balances, key: s.balances.key - vote.lockedKey } })
+        return 'ok'
+      },
+
+      // Locked KEYS come back when the vote ends.
+      settleVotes: (now) => {
+        const s = get()
+        const due = s.votes.filter((v) => !v.returned && v.endsAt <= now)
+        if (due.length === 0) return 0
+        const back = due.reduce((n, v) => n + v.lockedKey, 0)
+        set({ votes: s.votes.map((v) => (!v.returned && v.endsAt <= now ? { ...v, returned: true } : v)), balances: { ...s.balances, key: s.balances.key + back } })
+        return back
+      },
+
+      sendInvite: (handle, now) => set((s) => ({ invites: [{ id: `invite-${now}`, handle, createdAt: now, rewarded: false }, ...s.invites].slice(0, 20) })),
+
+      rewardInvite: (id) => {
+        const s = get()
+        const invite = s.invites.find((i) => i.id === id)
+        if (!invite || invite.rewarded) return
+        set({ invites: s.invites.map((i) => (i.id === id ? { ...i, rewarded: true } : i)), balances: { ...s.balances, gold: cents(s.balances.gold + DEMO.invite.inviterGold) } })
+      },
+
+      sendGift: ({ h2o, feeH2O, code, now }) => {
+        const s = get()
+        if (h2o <= 0 || s.balances.h2o + 1e-9 < h2o + feeH2O) return false
+        const gift: GiftEntry = { id: `gift-${now}`, code, h2o, feeH2O, createdAt: now, expiresAt: now + DEMO.gift.expiryMs, status: 'waiting', settledAt: null, friend: null }
+        set({ gifts: [gift, ...s.gifts].slice(0, 20), balances: { ...s.balances, h2o: cents(s.balances.h2o - h2o - feeH2O) } })
+        return true
+      },
+
+      claimGift: (id, friend, now) =>
+        set((s) => ({ gifts: s.gifts.map((g) => (g.id === id && g.status === 'waiting' ? { ...g, status: 'claimed' as const, settledAt: now, friend } : g)) })),
+
+      clawBackGift: (id, now) => {
+        const s = get()
+        const gift = s.gifts.find((g) => g.id === id && g.status === 'waiting')
+        if (!gift) return
+        set({ gifts: s.gifts.map((g) => (g.id === id ? { ...g, status: 'clawed-back' as const, settledAt: now } : g)), balances: { ...s.balances, h2o: cents(s.balances.h2o + gift.h2o) } })
+      },
+
+      // Unclaimed gifts go back to the sender when they expire.
+      expireGifts: (now) => {
+        const s = get()
+        const due = s.gifts.filter((g) => g.status === 'waiting' && g.expiresAt <= now)
+        if (due.length === 0) return
+        set({
+          gifts: s.gifts.map((g) => (g.status === 'waiting' && g.expiresAt <= now ? { ...g, status: 'returned' as const, settledAt: now } : g)),
+          balances: { ...s.balances, h2o: cents(s.balances.h2o + due.reduce((n, g) => n + g.h2o, 0)) },
+        })
+      },
     }),
     {
       name: STORAGE_KEY,
@@ -719,6 +1000,16 @@ export const useGame = create<GameState>()(
         competition: s.competition,
         cutoffs: s.cutoffs,
         notices: s.notices,
+        trialGranted: s.trialGranted,
+        trialEndedAt: s.trialEndedAt,
+        legend: s.legend,
+        votes: s.votes,
+        questsClaimed: s.questsClaimed,
+        streakMilestones: s.streakMilestones,
+        invites: s.invites,
+        gifts: s.gifts,
+        notifyOptIn: s.notifyOptIn,
+        visited: s.visited,
       }),
     },
   ),

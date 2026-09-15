@@ -149,10 +149,34 @@
   transition: none;
 }
 
+/* Satoshi's Keyboard: whole again, a slow beam crosses the case. */
+.kb.legend .legend-sweep {
+  animation: legend-sweep 5.2s linear infinite;
+  pointer-events: none;
+}
+.kb.legend .keycap {
+  stroke-width: 2;
+}
+.kb.legend .engrave-glow {
+  opacity: 1;
+}
+@keyframes legend-sweep {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(var(--sweep-to, 1400px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .kb .keycap,
   .kb .dish,
   .kb .legend {
     transition-delay: 0ms !important;
+  }
+  .kb.legend .legend-sweep {
+    animation: none;
+    opacity: 0;
   }
 }

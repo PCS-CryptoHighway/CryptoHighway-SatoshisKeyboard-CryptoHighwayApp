@@ -37,6 +37,11 @@ export function keyboardName(tier: Tier, plus: number): string {
   return tier === 'pal' ? "Satoshi's Keyboard Primal Ancient Legendary" : `Satoshi's Keyboard ${tierName(tier)} +${plus}`
 }
 
+// The one Satoshi's Keyboard carries no suffix at all.
+export function displayName(kb: { tier: Tier; plus: number; legend?: boolean }): string {
+  return kb.legend ? "Satoshi's Keyboard" : keyboardName(kb.tier, kb.plus)
+}
+
 export function nextTier(tier: Tier): Tier | null {
   const i = TIERS.findIndex((t) => t.id === tier)
   return i >= 0 && i < TIERS.length - 1 ? TIERS[i + 1].id : null

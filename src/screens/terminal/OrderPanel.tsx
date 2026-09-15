@@ -8,7 +8,7 @@ import { clock } from '../../core/clock'
 import { fmtAmount, fmtPrice, fmtUsd } from '../../core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
-import { batteryCost, fmtLeverage, keyboardName, leverageOf } from '../../sim/keyboard'
+import { batteryCost, displayName, fmtLeverage, leverageOf } from '../../sim/keyboard'
 import { networkFeeInH2O } from '../../sim/nft'
 import { openPosition, quote as quoteCosts, type Side } from '../../sim/perps'
 import { getQuote, useQuote } from '../../store/prices'
@@ -190,7 +190,7 @@ export function OrderPanel() {
           </div>
           <p className="mt-1 text-amber-dim">
             One battery opens one position: {batteryText}
-            {craft ? ` + ${fmtAmount(fee, 2)} H2O network fee` : ''} on {keyboardName(keyboard.tier, keyboard.plus)}.
+            {craft ? ` + ${fmtAmount(fee, 2)} H2O network fee` : ''} on {displayName(keyboard)}.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {canAffordBattery ? (

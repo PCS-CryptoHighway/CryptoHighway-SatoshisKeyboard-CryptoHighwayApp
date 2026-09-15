@@ -15,6 +15,12 @@ export type TierLook = {
   describe: string
 }
 
+// The one Satoshi's Keyboard: nothing leaks any more, the whole case holds the light.
+export const LEGEND_LOOK: TierLook = {
+  caseTop: '#1b1406', caseBottom: '#0b0803', caseEdge: '#ffd27a', cap: '#15100a', capEdge: '#ffb000', dish: '#1f170b', legend: '#fff1c9',
+  glow: '#ffc233', glowBase: 0.85, describe: 'Whole again: gold light under every key, and a slow beam crossing the case.',
+}
+
 export const TIER_LOOK: Record<Tier, TierLook> = {
   standard: {
     caseTop: '#2c2822', caseBottom: '#1f1c18', caseEdge: '#3a352d', cap: '#3b362e', capEdge: '#2a2620', dish: '#433d34', legend: '#6b6255',

@@ -17,7 +17,7 @@ import { emit } from '../fx/particles'
 import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL } from '../sim/cosmetics'
 import { globalLevel } from '../sim/forge'
 import { shortAddress } from '../sim/handles'
-import { fmtLeverage, keyboardName, leverageOf, tierName } from '../sim/keyboard'
+import { displayName, fmtLeverage, leverageOf, tierName } from '../sim/keyboard'
 import { mintCostH2O } from '../sim/nft'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, type NftInfo } from '../store/store'
@@ -144,8 +144,8 @@ export function Inventory() {
         accent={TIER_LOOK[kb.tier].caseEdge}
         front={
           <>
-            <KeyboardArt tier={kb.tier} alive={false} />
-            <div className="mt-3 text-center font-forge text-base font-bold">{keyboardName(kb.tier, kb.plus)}</div>
+            <KeyboardArt tier={kb.tier} legend={kb.legend} alive={false} />
+            <div className="mt-3 text-center font-forge text-base font-bold">{displayName(kb)}</div>
             <div className="text-center text-[11px] text-amber-dim">
               {fmtLeverage(leverageOf(kb.tier, kb.plus))} · level {globalLevel(kb)} · {TIER_LOOK[kb.tier].describe}
             </div>

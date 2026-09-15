@@ -59,6 +59,42 @@ const transparencyRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Transparency'), 'Transparency'),
 })
 
+const legendRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/legend',
+  component: lazyRouteComponent(() => import('./screens/Legend'), 'Legend'),
+})
+
+const councilRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/council',
+  component: lazyRouteComponent(() => import('./screens/Council'), 'Council'),
+})
+
+const voteRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/vote',
+  component: lazyRouteComponent(() => import('./screens/Vote'), 'Vote'),
+})
+
+const hallRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/hall',
+  component: lazyRouteComponent(() => import('./screens/Hall'), 'Hall'),
+})
+
+const streakRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/streak',
+  component: lazyRouteComponent(() => import('./screens/Streak'), 'Streak'),
+})
+
+const inviteRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/invite',
+  component: lazyRouteComponent(() => import('./screens/Invite'), 'Invite'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -69,6 +105,12 @@ const routeTree = rootRoute.addChildren([
   walletRoute,
   profileRoute,
   transparencyRoute,
+  legendRoute,
+  councilRoute,
+  voteRoute,
+  hallRoute,
+  streakRoute,
+  inviteRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

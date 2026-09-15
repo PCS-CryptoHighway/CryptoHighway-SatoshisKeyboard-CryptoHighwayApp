@@ -2,7 +2,7 @@ import { memo, useEffect, useId, useImperativeHandle, useMemo, useRef, type CSSP
 import { emit } from '../../fx/particles'
 import type { Tier } from '../../sim/keyboard'
 import '../../styles/keyboard.css'
-import { TIER_LOOK } from './tierPalette'
+import { LEGEND_LOOK, TIER_LOOK } from './tierPalette'
 
 export type { Tier }
 
@@ -101,6 +101,8 @@ const BY_CODE = new Map(PLACED.map((k) => [k.code, k]))
 
 type Props = {
   tier?: Tier
+  // The one Satoshi's Keyboard.
+  legend?: boolean
   awake?: boolean
   origin?: string | null
   className?: string
@@ -109,11 +111,11 @@ type Props = {
   ref?: Ref<KeyboardApi>
 }
 
-function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, className = '', alive = true, ref }: Props) {
+function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, origin = null, className = '', alive = true, ref }: Props) {
   const rootRef = useRef<SVGSVGElement>(null)
   const timers = useRef(new Map<string, number>())
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
-  const look = TIER_LOOK[tier]
+  const look = legend ? LEGEND_LOOK : TIER_LOOK[tier]
 
   const delays = useMemo(() => {
     const from = BY_CODE.get(origin ?? 'Space') ?? BY_CODE.get('Space')!
@@ -160,7 +162,7 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
   }, [])
 
   useEffect(() => {
-    if (tier !== 'pal' || !alive) return
+    if ((tier !== 'pal' && !legend) || !alive) return
     const id = window.setInterval(() => {
       const svg = rootRef.current
       if (!svg || document.hidden) return
@@ -168,10 +170,10 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
       if (r.width < 120 || r.bottom < 0 || r.top > window.innerHeight) return
       const k = PLACED[Math.floor(Math.random() * PLACED.length)]
       const scale = r.width / WIDTH
-      emit('ember', r.left + (k.x + k.width) * scale, r.top + (k.y + Math.random() * k.height) * scale, 1, 0.6)
-    }, 380)
+      emit(legend ? 'spark' : 'ember', r.left + (k.x + k.width) * scale, r.top + (k.y + Math.random() * k.height) * scale, 1, legend ? 0.4 : 0.6)
+    }, legend ? 700 : 380)
     return () => window.clearInterval(id)
-  }, [tier, alive])
+  }, [tier, alive, legend])
 
   const vars = {
     '--kb-case-top': look.caseTop,
@@ -185,17 +187,17 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
     '--glow-tier': String(look.glowBase),
   } as CSSProperties
 
-  const engraved = tier === 'legendary' || tier === 'ancient-legendary'
-  const cracked = tier === 'primal' || tier === 'pal'
+  const engraved = legend || tier === 'legendary' || tier === 'ancient-legendary'
+  const cracked = !legend && (tier === 'primal' || tier === 'pal')
 
   return (
     <svg
       ref={rootRef}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className={`kb tier-${tier} ${awake ? 'awake' : ''} ${className}`}
+      className={`kb tier-${tier} ${legend ? 'legend' : ''} ${awake ? 'awake' : ''} ${className}`}
       style={vars}
       role="img"
-      aria-label={`Satoshi's Keyboard, ${tier} tier. ${look.describe}`}
+      aria-label={legend ? `Satoshi's Keyboard. ${look.describe}` : `Satoshi's Keyboard, ${tier} tier. ${look.describe}`}
     >
       <defs>
         <filter id={`glow-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
@@ -208,6 +210,13 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
           <stop offset="0" style={{ stopColor: 'var(--kb-case-top)' }} />
           <stop offset="1" style={{ stopColor: 'var(--kb-case-bottom)' }} />
         </linearGradient>
+        {legend && (
+          <linearGradient id={`sweep-${uid}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#fff1c9" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff1c9" stopOpacity="0.38" />
+            <stop offset="1" stopColor="#fff1c9" stopOpacity="0" />
+          </linearGradient>
+        )}
         {tier === 'ancient' && (
           <pattern id={`wear-${uid}`} width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
             <line x1="0" y1="0" x2="0" y2="18" stroke="#ffffff" strokeWidth="0.6" opacity="0.05" />
@@ -224,7 +233,7 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
       <g className="emberlayer" filter={`url(#glow-${uid})`}>
         <rect x={PAD + 40} y={PAD + 30} width={COLS * U - 80} height={ROWS.length * U - 60} rx="12" fill="#ff5a1f" />
       </g>
-      {tier === 'pal' && <rect className="seams" x={PAD - 2} y={PAD - 2} width={COLS * U + 4} height={ROWS.length * U + 4} rx="10" fill="#ff6a1f" />}
+      {tier === 'pal' && !legend && <rect className="seams" x={PAD - 2} y={PAD - 2} width={COLS * U + 4} height={ROWS.length * U + 4} rx="10" fill="#ff6a1f" />}
 
       {PLACED.map((k) => (
         <g key={k.code} className="key" data-code={k.code} style={{ '--d': `${delays.get(k.code) ?? 0}ms` } as CSSProperties}>
@@ -272,6 +281,10 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
             ))}
           </g>
         </g>
+      )}
+
+      {legend && (
+        <rect className="legend-sweep" x={-180} y="2" width="160" height={HEIGHT - 4} fill={`url(#sweep-${uid})`} style={{ '--sweep-to': `${WIDTH + 360}px` } as CSSProperties} />
       )}
 
       <rect className="flashlayer" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill="#ffd27a" />

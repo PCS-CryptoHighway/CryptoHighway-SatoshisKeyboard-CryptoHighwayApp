@@ -8,7 +8,9 @@ import { fmtSignedUsd } from '../core/format'
 import { pushToast } from '../components/fx/toastStore'
 import { play } from '../fx/audio'
 import { crowdPools, makeRound, settle, withStake } from '../sim/arcade'
-import { tierName } from '../sim/keyboard'
+import { DEMO } from '../config/demo-params'
+import { inviteStage } from '../sim/growth'
+import { trialPhase } from '../sim/trial'
 import { checkTriggers, closePosition, markPosition, nextTrailAnchor, type CloseReason, type Position } from '../sim/perps'
 import { getQuote, usePrices, useWatchSymbols } from './prices'
 import { fmtPrice } from '../core/format'
@@ -110,17 +112,37 @@ export function useGameEngine() {
         }
       }
 
-      for (const kb of game.keyboards) {
-        if (kb.trialEndsAt == null || now < kb.trialEndsAt) continue
-        const open = game.positions.find((p) => p.keyboardId === kb.id)
-        const q = open ? getQuote(MARKET_BY_ID[open.marketId].symbol) : undefined
-        if (open && q) closeWithFeedback(open, q.price, now, 'trial-ended')
-        if (open && !q) continue
-        useGame.getState().removeKeyboard(kb.id)
-        play('whoosh', { gain: 0.5 })
-        pushToast({ tone: 'info', title: `Trial ${tierName(kb.tier)} returned to the forge`, body: 'Want it back? Forge it.' })
-      }
     }, 250)
+    return () => window.clearInterval(id)
+  }, [])
+
+  // The first 30 minutes (Ancient at 10, Legendary at 20, embers at 30), vote locks, gift expiry and invite rewards.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const now = clock.now()
+      const s = useGame.getState()
+      const phase = trialPhase(s.trialStartedAt, now)
+      if (phase && s.trialEndedAt == null) {
+        if (phase.ended) {
+          let waiting = false
+          for (const p of s.positions) {
+            const kb = s.keyboards.find((k) => k.id === p.keyboardId)
+            if (!kb || kb.trialEndsAt == null) continue
+            const q = getQuote(MARKET_BY_ID[p.marketId].symbol)
+            if (q) closeWithFeedback(p, q.price, now, 'trial-ended')
+            else waiting = true
+          }
+          // A trial that ended while the page was closed goes back quietly.
+          const stale = s.trialStartedAt != null && now - (s.trialStartedAt + DEMO.trial.durationMs) > 5 * 60_000
+          if (!waiting) useGame.getState().endTrial(now, !stale)
+        } else {
+          for (const u of phase.unlocked) useGame.getState().grantTrialUnlock(u.tier, u.plus, now, u.atMs > 0)
+        }
+      }
+      s.settleVotes(now)
+      s.expireGifts(now)
+      for (const invite of s.invites) if (!invite.rewarded && inviteStage(invite.createdAt, now) === 'playing') s.rewardInvite(invite.id)
+    }, 1_000)
     return () => window.clearInterval(id)
   }, [])
 

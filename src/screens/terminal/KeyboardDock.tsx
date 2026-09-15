@@ -7,7 +7,7 @@ import { fmtClock } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
-import { fmtLeverage, keyboardName, leverageOf, tierName } from '../../sim/keyboard'
+import { displayName, fmtLeverage, leverageOf, tierName } from '../../sim/keyboard'
 import { markPosition } from '../../sim/perps'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
@@ -53,8 +53,8 @@ export function KeyboardDock() {
         <span>EQUIPPED KEYBOARD</span>
         <Info id="terminal.heat" />
       </h2>
-      <KeyboardArt ref={kbRef} tier={equipped.tier} awake={equipped.tier !== 'standard' || position != null} />
-      <div className="mt-2 text-xs font-bold leading-snug">{keyboardName(equipped.tier, equipped.plus)}</div>
+      <KeyboardArt ref={kbRef} tier={equipped.tier} legend={equipped.legend} awake={equipped.tier !== 'standard' || position != null} />
+      <div className="mt-2 text-xs font-bold leading-snug">{displayName(equipped)}</div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-dim">
         <span className="flex items-center gap-1 text-amber">
           {fmtLeverage(leverageOf(equipped.tier, equipped.plus))} <Info id="terminal.leverage" />

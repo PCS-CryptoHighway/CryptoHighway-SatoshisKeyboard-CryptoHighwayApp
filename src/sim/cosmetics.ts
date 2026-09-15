@@ -29,7 +29,17 @@ export const COSMETICS: readonly CosmeticDef[] = [
   { id: 'pfp-lost-keyboard', kind: 'pfp', name: 'The Lost Keyboard', rarity: 'relic', blurb: 'The one that went dark.' },
 ]
 
-export const COSMETIC_BY_ID = Object.fromEntries(COSMETICS.map((c) => [c.id, c])) as Record<string, CosmeticDef>
+// Earned only at Daily Streak milestones, never from packs.
+export const STREAK_COSMETICS: readonly CosmeticDef[] = [
+  { id: 'caps-pilot-light', kind: 'keycaps', name: 'Pilot Light', rarity: 'rare', blurb: 'Seven days lit. A small flame under every cap.' },
+  { id: 'badge-streak-7', kind: 'badge', name: 'Seven Sunrises', rarity: 'rare', blurb: 'A week without a missed day.' },
+  { id: 'anim-steady-flame', kind: 'animation', name: 'Steady Flame', rarity: 'epic', blurb: 'Thirty days in, the flame stops flickering.' },
+  { id: 'badge-streak-30', kind: 'badge', name: 'Thirty Candles', rarity: 'epic', blurb: 'A month of opening the terminal.' },
+  { id: 'frame-eternal-flame', kind: 'frame', name: 'Hundred-Day Flame', rarity: 'relic', blurb: 'A frame that has burned for a hundred days.' },
+  { id: 'badge-streak-100', kind: 'badge', name: 'Hundred Days', rarity: 'relic', blurb: 'Every single day for a hundred days.' },
+]
+
+export const COSMETIC_BY_ID = Object.fromEntries([...COSMETICS, ...STREAK_COSMETICS].map((c) => [c.id, c])) as Record<string, CosmeticDef>
 
 export function cosmeticsOfRarity(rarity: Rarity): CosmeticDef[] {
   return COSMETICS.filter((c) => c.rarity === rarity)

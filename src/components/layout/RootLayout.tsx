@@ -1,12 +1,19 @@
-import { Outlet } from '@tanstack/react-router'
+import { Outlet, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { ParticleLayer } from '../../fx/particles'
 import { PresenterPanel } from '../../presenter/PresenterPanel'
 import { useGameEngine } from '../../store/engine'
 import { useGame } from '../../store/store'
 import { CutoffCinematic } from '../fx/CutoffCinematic'
+import { StreakToaster } from '../fx/StreakToaster'
+import { ThroneCinematic } from '../fx/ThroneCinematic'
 import { Toasts } from '../fx/Toasts'
+import { TrialEndCinematic } from '../fx/TrialEndCinematic'
+import { TrialUnlockCinematic } from '../fx/TrialUnlockCinematic'
 import { InfoSheetHost } from '../info/InfoSheetHost'
+
+// Pages the first 30 minutes checks off when you open them.
+const VISITS: Record<string, string> = { '/leaderboards': 'boards', '/legend': 'legend', '/council': 'council', '/hall': 'hall', '/vote': 'vote' }
 
 function isTyping(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null
@@ -15,6 +22,12 @@ function isTyping(target: EventTarget | null): boolean {
 
 export function RootLayout() {
   useGameEngine()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+
+  useEffect(() => {
+    const key = VISITS[pathname]
+    if (key) useGame.getState().markVisited(key)
+  }, [pathname])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -42,7 +55,11 @@ export function RootLayout() {
       <Outlet />
       <ParticleLayer />
       <Toasts />
+      <StreakToaster />
       <CutoffCinematic />
+      <TrialUnlockCinematic />
+      <TrialEndCinematic />
+      <ThroneCinematic />
       <InfoSheetHost />
       <PresenterPanel />
     </div>

@@ -80,3 +80,7 @@ export function fmtDuration(ms: number): string {
   const mmss = `${m.toString().padStart(h > 0 ? 2 : 1, '0')}:${s.toString().padStart(2, '0')}`
   return h > 0 ? `${h}:${mmss}` : mmss
 }
+
+export function fmtDays(n: number): string {
+  return `${fmtInt(n)} ${n === 1 ? 'day' : 'days'}`
+}

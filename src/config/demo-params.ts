@@ -12,6 +12,7 @@ export const DEMO = {
   },
   trial: {
     durationMs: 30 * 60_000,
+    endWarnMs: 30_000,
     unlocks: [
       { tier: 'paragon', plus: 30, atMs: 0 },
       { tier: 'ancient', plus: 150, atMs: 10 * 60_000 },
@@ -36,6 +37,11 @@ export const DEMO = {
   packs: { giftPackValueGold: 200 },
   // Craft lanes pay 625 KEYS a day each (design doc). Play pools and weekly or monthly KEYS are demo values.
   rewards: { playH2OPool: 1_000, playGoldPool: 500, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
+  // Daily Streak gold grows with the streak; the design leaves the amounts open.
+  streak: { baseGold: 10, stepGold: 2, capGold: 60 },
+  invite: { inviterGold: 100, inviteeGold: 100, joinAfterMs: 6_000, playAfterMs: 14_000 },
+  gift: { expiryMs: 72 * 3_600_000, claimAfterMs: 9_000 },
+  seasons: { lengthDays: 60, championKeys: 5_000, disputeDays: 7 },
   field: { playersLive: 3_000 },
   session: { keyTtlMs: 24 * 60 * 60_000 },
   cutoffUtcHour: 0,
