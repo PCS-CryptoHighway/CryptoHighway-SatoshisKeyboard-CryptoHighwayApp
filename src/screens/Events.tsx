@@ -1,0 +1,218 @@
+import { Link } from '@tanstack/react-router'
+import { motion } from 'motion/react'
+import { useEffect, useState } from 'react'
+import { pushToast } from '../components/fx/toastStore'
+import { Info } from '../components/info/Info'
+import { AppBar } from '../components/layout/AppBar'
+import { clock } from '../core/clock'
+import { fmtDuration, fmtPrice, fmtSignedUsd, fmtUsd } from '../core/format'
+import { useClockNow } from '../core/useTicker'
+import { DAY_MS } from '../sim/competition'
+import { play } from '../fx/audio'
+import { emitAt } from '../fx/particles'
+import { CRYPTO_LINES, cryptoMarket, demoMarkets, demoYesCents, lineYesCents, type EventCategory, type EventMarket } from '../sim/events'
+import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
+import { useGame } from '../store/store'
+
+const WATCH = CRYPTO_LINES.map((c) => c.symbol)
+const AMOUNTS = [10, 50, 100, 250] as const
+const CATEGORY: Record<EventCategory, { label: string; note: string }> = {
+  crypto: { label: 'CRYPTO', note: 'resolves with the Binance price' },
+  economics: { label: 'ECONOMICS', note: 'demo event, simulated result' },
+  sports: { label: 'SPORTS', note: 'demo event, simulated result' },
+}
+
+function useYesCents() {
+  const seed = useGame((s) => s.worldSeed)
+  const prices = usePrices((s) => s.quotes)
+  return (m: EventMarket, now: number): number => {
+    if (m.resolved) return m.resolved.yes ? 100 : 0
+    if (m.line) {
+      const def = CRYPTO_LINES.find((c) => c.symbol === m.line?.symbol)
+      return lineYesCents(prices[m.line.symbol]?.price ?? m.line.price, m.line.price, m.closesAt - now, def?.hourlyVol ?? 0.008)
+    }
+    return demoYesCents(m, seed, now)
+  }
+}
+
+export function Events() {
+  const seed = useGame((s) => s.worldSeed)
+  const markets = useGame((s) => s.eventMarkets)
+  const positions = useGame((s) => s.eventPositions)
+  const usd = useGame((s) => s.balances.usd)
+  const wallet = useGame((s) => s.wallet)
+  const now = useClockNow(1_000)
+  const yesCents = useYesCents()
+  const [picked, setPicked] = useState<{ id: string; side: 'yes' | 'no' } | null>(null)
+  const [amount, setAmount] = useState<number>(50)
+  useWatchSymbols(WATCH)
+  const haveQuotes = usePrices((s) => WATCH.filter((w) => s.quotes[w]).length)
+  const minute = Math.floor(now / 60_000)
+
+  // One open line per coin, and the day's demo events.
+  useEffect(() => {
+    const game = useGame.getState()
+    const t = clock.now()
+    const known = new Map(game.eventMarkets.map((m) => [m.id, m]))
+    const fresh: EventMarket[] = []
+    for (const c of CRYPTO_LINES) {
+      const q = getQuote(c.symbol)
+      if (!q || game.eventMarkets.some((m) => m.line?.symbol === c.symbol && !m.resolved)) continue
+      const line = cryptoMarket(c.symbol, q.price, t)
+      // An hour settled early from the presenter panel lists the next hour instead.
+      fresh.push(known.has(line.id) ? cryptoMarket(c.symbol, q.price, t, 1) : line)
+    }
+    const today = demoMarkets(seed, t)
+    fresh.push(...(today.every((m) => known.get(m.id)?.resolved) ? demoMarkets(seed, t + DAY_MS) : today))
+    game.listEventMarkets(fresh)
+  }, [seed, minute, haveQuotes])
+
+  const open = markets.filter((m) => !m.resolved).sort((a, b) => a.closesAt - b.closesAt)
+  const resolved = markets.filter((m) => m.resolved).slice(0, 8)
+  const byId = new Map(markets.map((m) => [m.id, m]))
+
+  const buy = (m: EventMarket, side: 'yes' | 'no', target: Element | null) => {
+    const result = useGame.getState().buyEvent({ marketId: m.id, side, usd: amount, priceCents: yesCents(m, clock.now()), now: clock.now() })
+    if (result === 'ok') {
+      play('thock', { gain: 0.7 })
+      play('chime', { gain: 0.4 })
+      emitAt(target, 'spark', 18, 0.8)
+      setPicked(null)
+    } else {
+      play('hiss', { gain: 0.4 })
+      pushToast({ tone: 'risk', title: result === 'closed' ? 'This market has closed' : 'Not enough virtual dollars' })
+    }
+  }
+
+  return (
+    <div className="min-h-dvh">
+      <AppBar />
+      <main className="mx-auto max-w-[1100px] px-3 py-4">
+        <header className="mb-4">
+          <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
+            EVENT MARKETS <span className="rounded-sm border border-data px-1.5 py-0.5 tracking-[0.2em] text-data">NEXT UPDATE</span>
+            <span className="rounded-sm border border-line px-1.5 py-0.5 tracking-[0.2em]">DEMO EVENTS</span>
+            <Info id="events.page" />
+          </p>
+          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Call it before it happens</h1>
+          <p className="mt-1 max-w-[62ch] text-sm text-amber/85">
+            YES or NO on crypto, economics and sports. The price is the chance, and a right share pays $1. <Link to="/arcade" className="text-amber underline decoration-amber-dim underline-offset-2">Back to the Arcade</Link>
+          </p>
+        </header>
+
+        <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+          <section className="space-y-2">
+            {open.length === 0 && <p className="text-xs text-amber-dim">Listing today’s events…</p>}
+            {open.map((m) => {
+              const yes = yesCents(m, now)
+              const isPicked = picked?.id === m.id
+              const side = picked?.side ?? 'yes'
+              const price = side === 'yes' ? yes : 100 - yes
+              const shares = amount / (price / 100)
+              const q = m.line ? getQuote(m.line.symbol) : undefined
+              return (
+                <article key={m.id} className={`rounded-lg border bg-panel p-3 text-xs ${isPicked ? 'border-amber' : 'border-line'}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.18em]">
+                    <span className={m.category === 'crypto' ? 'text-data' : 'text-amber-dim'}>
+                      {CATEGORY[m.category].label} · {CATEGORY[m.category].note.toUpperCase()}
+                    </span>
+                    <span className="tabular-nums text-amber-dim">closes in {fmtDuration(m.closesAt - now)}</span>
+                  </div>
+                  <h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>
+                  <p className="text-amber-dim">
+                    {m.detail}
+                    {q && m.line ? ` Now $${fmtPrice(q.price)}.` : ''}
+                  </p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {(['yes', 'no'] as const).map((s) => {
+                      const cents = s === 'yes' ? yes : 100 - yes
+                      const chosen = isPicked && picked?.side === s
+                      return (
+                        <button
+                          key={s}
+                          type="button"
+                          disabled={!wallet}
+                          onPointerDown={() => setPicked(chosen ? null : { id: m.id, side: s })}
+                          className={`rounded-md border-2 px-3 py-2 font-bold tabular-nums disabled:opacity-40 ${s === 'yes' ? 'border-data text-data' : 'border-ember text-ember'} ${chosen ? 'bg-amber/15' : 'bg-panel-2'}`}
+                        >
+                          {s.toUpperCase()} {cents}¢
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-ember">
+                    <motion.div className="absolute inset-y-0 left-0 w-full origin-left bg-data" initial={false} animate={{ scaleX: yes / 100 }} transition={{ duration: 0.6 }} />
+                  </div>
+                  {isPicked && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-2">
+                      {AMOUNTS.map((a) => (
+                        <button key={a} type="button" onPointerDown={() => setAmount(a)} className={`rounded-sm border px-2 py-1 tabular-nums ${amount === a ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
+                          ${a}
+                        </button>
+                      ))}
+                      <span className="tabular-nums text-amber-dim">
+                        {shares.toFixed(2)} shares · pays {fmtUsd(shares)} if {side.toUpperCase()}
+                        <Info id="events.contract" className="ml-1 align-middle" />
+                      </span>
+                      <button type="button" disabled={usd + 1e-9 < amount} onPointerDown={(e) => buy(m, side, e.currentTarget)} className="pressable ml-auto rounded-md bg-amber px-3 py-1.5 font-bold text-ink disabled:opacity-40">
+                        Buy {side.toUpperCase()} · {fmtUsd(amount)}
+                      </button>
+                    </div>
+                  )}
+                </article>
+              )
+            })}
+            {!wallet && <p className="text-xs text-amber-dim">Connect a wallet to buy.</p>}
+          </section>
+
+          <aside className="space-y-3 text-xs">
+            <section className="rounded-lg border border-line bg-panel p-3">
+              <p className="text-[10px] tracking-[0.22em] text-amber-dim">YOUR POSITIONS</p>
+              {positions.length === 0 ? (
+                <p className="mt-1 text-amber-dim">No positions yet.</p>
+              ) : (
+                <ul className="mt-1 space-y-1.5">
+                  {positions.slice(0, 12).map((p) => {
+                    const m = byId.get(p.marketId)
+                    const valueNow = m && !m.resolved ? (p.shares * (p.side === 'yes' ? yesCents(m, now) : 100 - yesCents(m, now))) / 100 : null
+                    return (
+                      <li key={p.id} className="border-b border-line/60 pb-1.5 last:border-b-0">
+                        <p className="truncate text-amber">{m?.title ?? 'Closed market'}</p>
+                        <p className="flex justify-between tabular-nums">
+                          <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
+                            {p.side.toUpperCase()} · {p.shares.toFixed(2)} @ {p.priceCents}¢
+                          </span>
+                          <span className={p.payout == null ? 'text-amber-dim' : p.payout > 0 ? 'text-data' : 'text-ember'}>
+                            {p.payout == null ? `now ${fmtUsd(valueNow ?? 0)}` : `${fmtSignedUsd(p.payout - p.cost)}`}
+                          </span>
+                        </p>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
+            <section className="rounded-lg border border-line bg-panel p-3">
+              <p className="text-[10px] tracking-[0.22em] text-amber-dim">RESOLVED</p>
+              {resolved.length === 0 ? (
+                <p className="mt-1 text-amber-dim">Nothing has closed yet.</p>
+              ) : (
+                <ul className="mt-1 space-y-1">
+                  {resolved.map((m) => (
+                    <li key={m.id} className="flex justify-between gap-2">
+                      <span className="min-w-0 truncate text-amber-dim">{m.title}</span>
+                      <span className={`shrink-0 font-bold ${m.resolved?.yes ? 'text-data' : 'text-ember'}`}>
+                        {m.resolved?.yes ? 'YES' : 'NO'}
+                        {m.resolved?.price != null ? ` · $${fmtPrice(m.resolved.price)}` : ''}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  )
+}

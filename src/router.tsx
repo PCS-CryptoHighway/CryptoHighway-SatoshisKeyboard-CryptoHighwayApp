@@ -95,6 +95,18 @@ const inviteRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Invite'), 'Invite'),
 })
 
+const arcadeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/arcade',
+  component: lazyRouteComponent(() => import('./screens/Arcade'), 'Arcade'),
+})
+
+const eventsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/events',
+  component: lazyRouteComponent(() => import('./screens/Events'), 'Events'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -111,6 +123,8 @@ const routeTree = rootRoute.addChildren([
   hallRoute,
   streakRoute,
   inviteRoute,
+  arcadeRoute,
+  eventsRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

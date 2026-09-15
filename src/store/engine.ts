@@ -2,12 +2,13 @@ import { useEffect, useMemo } from 'react'
 import { callSim } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
 import { runCutoff } from './cutoff'
+import { ARCADE_MARKET_BY_ID, poolScale } from '../config/arcade-markets'
 import { MARKET_BY_ID } from '../config/markets'
 import { clock } from '../core/clock'
 import { fmtSignedUsd } from '../core/format'
 import { pushToast } from '../components/fx/toastStore'
 import { play } from '../fx/audio'
-import { crowdPools, makeRound, settle, withStake } from '../sim/arcade'
+import { crowdPools, jackpotPools, makeRound, settle, withStake } from '../sim/arcade'
 import { DEMO } from '../config/demo-params'
 import { inviteStage } from '../sim/growth'
 import { trialPhase } from '../sim/trial'
@@ -47,13 +48,15 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
 export function useGameEngine() {
   const positions = useGame((s) => s.positions)
   const arcade = useGame((s) => s.arcade)
+  const eventMarkets = useGame((s) => s.eventMarkets)
 
   const symbols = useMemo(() => {
     const set = new Set<string>()
     for (const p of positions) set.add(MARKET_BY_ID[p.marketId].symbol)
-    for (const e of arcade) if (!e.settlement) set.add(MARKET_BY_ID[e.market].symbol)
+    for (const e of arcade) if (!e.settlement) set.add(ARCADE_MARKET_BY_ID[e.market].symbol)
+    for (const m of eventMarkets) if (!m.resolved && m.line) set.add(m.line.symbol)
     return [...set].sort()
-  }, [positions, arcade])
+  }, [positions, arcade, eventMarkets])
   useWatchSymbols(symbols)
 
   useEffect(
@@ -101,14 +104,19 @@ export function useGameEngine() {
 
       for (const entry of game.arcade) {
         if (entry.settlement) continue
-        const q = getQuote(MARKET_BY_ID[entry.market].symbol)
+        const q = getQuote(ARCADE_MARKET_BY_ID[entry.market].symbol)
         if (!q) continue
+        const roundMs = entry.closeAt - entry.lockAt
         if (entry.lockPrice == null && now >= entry.lockAt) {
-          const round = makeRound(entry.market, entry.lockAt, entry.closeAt - entry.lockAt)
-          const finalPools = withStake(crowdPools(game.worldSeed, round, entry.lockAt), entry.side, entry.stake)
-          game.patchArcade(entry.roundId, { lockPrice: q.price, finalPools })
+          const round = makeRound(entry.market, entry.lockAt, roundMs)
+          const crowd = crowdPools(game.worldSeed, round, entry.lockAt, poolScale(entry.market, roundMs))
+          // Presenter: the next entry to lock lands on the smaller side and wins it.
+          const forced = useGame.getState().forceArcadeJackpot
+          if (forced) useGame.getState().setForceArcadeJackpot(false)
+          game.patchArcade(entry.roundId, { lockPrice: q.price, finalPools: withStake(forced ? jackpotPools(crowd, entry.side) : crowd, entry.side, entry.stake), forced: forced || undefined })
         } else if (entry.lockPrice != null && entry.finalPools && now >= entry.closeAt) {
-          game.settleArcade(entry.roundId, q.price, settle(entry.finalPools, entry.side, entry.stake, entry.lockPrice, q.price))
+          const close = entry.forced ? entry.lockPrice * (entry.side === 'up' ? 1.0004 : 0.9996) : q.price
+          game.settleArcade(entry.roundId, close, settle(entry.finalPools, entry.side, entry.stake, entry.lockPrice, close))
         }
       }
 
@@ -137,6 +145,16 @@ export function useGameEngine() {
           if (!waiting) useGame.getState().endTrial(now, !stale)
         } else {
           for (const u of phase.unlocked) useGame.getState().grantTrialUnlock(u.tier, u.plus, now, u.atMs > 0)
+        }
+      }
+      // Event markets close with their result: the Binance price for crypto lines, the simulated result for demo events.
+      for (const m of s.eventMarkets) {
+        if (m.resolved || now < m.closesAt) continue
+        if (m.line) {
+          const q = getQuote(m.line.symbol)
+          if (q) s.resolveEventMarket(m.id, q.price > m.line.price, q.price, now)
+        } else if (m.simulatedYes != null) {
+          s.resolveEventMarket(m.id, m.simulatedYes, null, now)
         }
       }
       s.settleVotes(now)

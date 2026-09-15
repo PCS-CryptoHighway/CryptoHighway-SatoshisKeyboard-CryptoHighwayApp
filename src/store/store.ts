@@ -1,12 +1,13 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
+import type { ArcadeMarketId } from '../config/arcade-markets'
 import { DEMO } from '../config/demo-params'
-import type { MarketId } from '../config/markets'
 import { KEY_PER_KEYS } from '../core/format'
 import { createRng } from '../core/rng'
 import { sha256Hex } from '../core/sha256'
 import type { ArcadeSide, Pools, Settlement } from '../sim/arcade'
 import { randomSeedHex, rollBps, type SeedCommit } from '../sim/dice'
+import { eventPayout, type EventMarket } from '../sim/events'
 import type { ForgeItemKind, Forgeable, StepCost } from '../sim/forge'
 import { demoAddress, makeHandle } from '../sim/handles'
 import { batteryCost, leverageOf, type Mode, type Tier } from '../sim/keyboard'
@@ -116,7 +117,7 @@ export type PackOpening = {
 
 export type ArcadeEntry = {
   roundId: string
-  market: MarketId
+  market: ArcadeMarketId
   side: ArcadeSide
   stake: number
   lockAt: number
@@ -125,7 +126,11 @@ export type ArcadeEntry = {
   closePrice: number | null
   finalPools: Pools | null
   settlement: Settlement | null
+  // Presenter override: this round was forced to a jackpot and won't match the live price.
+  forced?: boolean
 }
+
+export type EventPosition = { id: string; marketId: string; side: 'yes' | 'no'; shares: number; cost: number; priceCents: number; at: number; payout: number | null }
 
 // usd, gold and h2o as amounts; key as integer key (1 KEYS = 100,000,000 key).
 export type Balances = { usd: number; gold: number; h2o: number; key: number }
@@ -246,6 +251,10 @@ type GameState = {
   gifts: GiftEntry[]
   notifyOptIn: boolean
   visited: string[]
+  usMarketForced: boolean
+  forceArcadeJackpot: boolean
+  eventMarkets: EventMarket[]
+  eventPositions: EventPosition[]
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -312,6 +321,12 @@ type GameState = {
   claimGift: (id: string, friend: string, now: number) => void
   clawBackGift: (id: string, now: number) => void
   expireGifts: (now: number) => void
+
+  setUsMarketForced: (on: boolean) => void
+  setForceArcadeJackpot: (on: boolean) => void
+  listEventMarkets: (markets: EventMarket[]) => void
+  buyEvent: (args: { marketId: string; side: 'yes' | 'no'; usd: number; priceCents: number; now: number }) => 'ok' | 'closed' | 'no-funds'
+  resolveEventMarket: (id: string, yes: boolean, price: number | null, now: number) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
@@ -385,6 +400,10 @@ export const useGame = create<GameState>()(
       gifts: [],
       notifyOptIn: false,
       visited: [],
+      usMarketForced: false,
+      forceArcadeJackpot: false,
+      eventMarkets: [],
+      eventPositions: [],
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -942,6 +961,48 @@ export const useGame = create<GameState>()(
         set({ gifts: s.gifts.map((g) => (g.id === id ? { ...g, status: 'clawed-back' as const, settledAt: now } : g)), balances: { ...s.balances, h2o: cents(s.balances.h2o + gift.h2o) } })
       },
 
+      setUsMarketForced: (on) => set({ usMarketForced: on }),
+      setForceArcadeJackpot: (on) => set({ forceArcadeJackpot: on }),
+
+      listEventMarkets: (markets) => {
+        const s = get()
+        const known = new Set(s.eventMarkets.map((m) => m.id))
+        const fresh = markets.filter((m) => !known.has(m.id))
+        if (fresh.length === 0) return
+        const all = [...fresh, ...s.eventMarkets]
+        set({ eventMarkets: [...all.filter((m) => !m.resolved), ...all.filter((m) => m.resolved).slice(0, 30)] })
+      },
+
+      // A share of the chosen side at the price on screen; it pays $1 if that side is right.
+      buyEvent: ({ marketId, side, usd, priceCents, now }) => {
+        const s = get()
+        const market = s.eventMarkets.find((m) => m.id === marketId)
+        if (!market || market.resolved || now >= market.closesAt) return 'closed'
+        if (usd <= 0 || s.balances.usd + 1e-9 < usd) return 'no-funds'
+        const paid = side === 'yes' ? priceCents : 100 - priceCents
+        const position: EventPosition = { id: `event-${now}`, marketId, side, shares: Math.floor((usd / (paid / 100)) * 100) / 100, cost: usd, priceCents: paid, at: now, payout: null }
+        set({ eventPositions: [position, ...s.eventPositions].slice(0, 60), balances: { ...s.balances, usd: cents(s.balances.usd - usd) } })
+        return 'ok'
+      },
+
+      resolveEventMarket: (id, yes, price, now) => {
+        const s = get()
+        const market = s.eventMarkets.find((m) => m.id === id)
+        if (!market || market.resolved) return
+        let paid = 0
+        const eventPositions = s.eventPositions.map((p) => {
+          if (p.marketId !== id || p.payout != null) return p
+          const payout = eventPayout(p.shares, p.side, yes)
+          paid += payout
+          return { ...p, payout }
+        })
+        set({
+          eventMarkets: s.eventMarkets.map((m) => (m.id === id ? { ...m, resolved: { yes, at: now, price } } : m)),
+          eventPositions,
+          balances: { ...s.balances, usd: cents(s.balances.usd + paid) },
+        })
+      },
+
       // Unclaimed gifts go back to the sender when they expire.
       expireGifts: (now) => {
         const s = get()
@@ -1010,6 +1071,8 @@ export const useGame = create<GameState>()(
         gifts: s.gifts,
         notifyOptIn: s.notifyOptIn,
         visited: s.visited,
+        eventMarkets: s.eventMarkets,
+        eventPositions: s.eventPositions,
       }),
     },
   ),

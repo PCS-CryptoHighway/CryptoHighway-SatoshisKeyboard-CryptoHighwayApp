@@ -114,3 +114,14 @@ describe('keeper shield at the cutoff', () => {
   })
 })
 
+describe('Arcade lane at the cutoff', () => {
+  it('pays H2O and gold on the Arcade board curve', () => {
+    const r = buildCutoffRecord({ ...base, firstKeysPaid: true, arcade: { rank: 3 } })
+    const line = r.lines.find((l) => l.lane === 'arcade')
+    expect(line?.key).toBe(0)
+    expect(line?.h2o).toBeGreaterThan(0)
+    expect(line?.gold).toBeGreaterThan(0)
+    expect(buildCutoffRecord({ ...base, firstKeysPaid: true }).lines.some((l) => l.lane === 'arcade')).toBe(false)
+  })
+})
+

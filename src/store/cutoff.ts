@@ -2,6 +2,7 @@ import { DEMO } from '../config/demo-params'
 import { KEY_PER_KEYS, fmtAmount, fmtKeys } from '../core/format'
 import { createRng } from '../core/rng'
 import { sha256Hex } from '../core/sha256'
+import { arcadeBoard } from '../sim/arcade'
 import { callSim } from '../sim/bridge'
 import { DAY_MS, closesMonth, closesWeek, monthKey, weekKey } from '../sim/competition'
 import { teamNames, type CraftBoards, type LaneBoard } from '../sim/craft-field'
@@ -24,6 +25,8 @@ export function buildCutoffRecord(a: {
   scheduled: boolean
   craft: CraftBoards | null
   play: { rank: number | null; value: number | null }
+  // The Arcade board pays H2O and gold like every Play module.
+  arcade?: { rank: number | null }
   weekly: PeriodLanes | null
   monthly: PeriodLanes | null
   firstKeysPaid: boolean
@@ -62,6 +65,10 @@ export function buildCutoffRecord(a: {
     gold: playRank ? Math.round(laneReward(playRank, DEMO.rewards.playGoldPool) * 100) / 100 : 0,
     share: null,
   })
+  if (a.arcade?.rank) {
+    const rank = a.arcade.rank
+    lines.push({ lane: 'arcade', label: 'Play · Arcade', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.arcadeH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.arcadeGoldPool) * 100) / 100, share: null })
+  }
   if (a.weekly) {
     lane('weeklyTradeAvg', 'Weekly · trade PnL average', a.weekly.tradeAvg)
     lane('weeklyAccount', 'Weekly · account %', a.weekly.account)
@@ -185,6 +192,14 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       play = { rank: rng.int(4, 9), value: Math.max(play.value ?? 0, rng.range(4, 9)) }
     }
 
+    const arcadeRounds = s.arcade.filter((e) => e.settlement && e.closeAt > windowStart && e.closeAt <= cutoffAt)
+    let arcade: { rank: number | null } = { rank: null }
+    if (arcadeRounds.length > 0) {
+      const profit = arcadeRounds.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0)
+      const board = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(windowStart), dayStart: windowStart, now: cutoffAt, you: { handle: s.wallet.handle, profit, rounds: arcadeRounds.length }, top: 1 })
+      arcade = { rank: board.you?.rank ?? null }
+    }
+
     const periodLanes = async (key: string, days: number, since: number, pool: number): Promise<PeriodLanes> => {
       const past = s.cutoffs.filter((c) => c.windowStart >= since)
       const trades = past.reduce((n, c) => n + c.craftTrades, 0) + craftTrades.length
@@ -209,6 +224,7 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       scheduled,
       craft,
       play,
+      arcade,
       weekly,
       monthly,
       firstKeysPaid: s.competition.firstKeysPaid,

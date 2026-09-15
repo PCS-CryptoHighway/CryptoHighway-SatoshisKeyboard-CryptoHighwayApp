@@ -29,7 +29,7 @@ export function trialPhase(startedAt: number | null, now: number): TrialPhase | 
   return { elapsed, remaining, unlocked, next, ending: remaining > 0 && remaining <= DEMO.trial.endWarnMs, ended: remaining <= 0 }
 }
 
-export type PathRoute = '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend'
+export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend'
 
 // What happens when, done = the player already did it.
 export type PathCheck = {
@@ -55,7 +55,7 @@ export type PathStep = {
 
 // The first 30 minutes of the design, row by row. Steps for modules that aren't in this build stay hidden.
 export const TRIAL_PATH: readonly PathStep[] = [
-  { id: 'arcade', fromMin: 1, toMin: 2, title: 'Arcade result', body: 'If the smaller side wins, it takes the jackpot.', route: null, module: 'arcade', done: (c) => c.arcadeSettled },
+  { id: 'arcade', fromMin: 1, toMin: 2, title: 'Arcade result', body: 'If the smaller side wins, it takes the jackpot.', route: '/arcade', module: 'arcade', done: (c) => c.arcadeSettled },
   { id: 'forge', fromMin: 2, toMin: 4, title: 'Your first forge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge', module: 'forge', done: (c) => c.forged },
   { id: 'pack', fromMin: 4, toMin: 6, title: 'Free starter pack', body: 'Shake the crate. Sell back at 85% the moment it opens.', route: '/packs', module: 'packs', done: (c) => c.packOpened },
   { id: 'terminal', fromMin: 6, toMin: 9, title: 'Trade with trial Paragon', body: 'Stop-loss, take-profit and an AI command: “long sol 250”.', route: '/terminal', module: 'terminal', done: (c) => c.traded },

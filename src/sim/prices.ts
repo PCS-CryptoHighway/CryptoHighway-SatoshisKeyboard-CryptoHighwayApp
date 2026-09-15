@@ -1,5 +1,6 @@
 // Live prices from Binance's free public streams, with automatic fallbacks:
 // stream.binance.com -> data-stream.binance.vision -> simulated walk (clearly labeled SIM).
+// Symbols starting with SIM: never touch Binance: demo prices for markets the prototype doesn't fetch.
 
 export type FeedStatus = 'connecting' | 'live' | 'sim'
 export type PriceTick = { symbol: string; price: number; ts: number; status: FeedStatus }
@@ -9,7 +10,21 @@ const WS_ENDPOINTS = ['wss://stream.binance.com:9443/stream?streams=', 'wss://da
 const REST_PRICE = 'https://data-api.binance.vision/api/v3/ticker/price?symbol='
 const STALE_MS = 15_000
 const RETRY_LIVE_MS = 30_000
-const SIM_ANCHORS: Record<string, number> = { BTCUSDT: 100_000, ETHUSDT: 4_000, SOLUSDT: 200, JUPUSDT: 1 }
+const CONNECT_TIMEOUT_MS = 8_000
+// Quiet markets (few trades a minute) are topped up from the REST ticker so their price keeps moving.
+const POLL_MS = 5_000
+const SIM_ANCHORS: Record<string, number> = {
+  BTCUSDT: 100_000,
+  ETHUSDT: 4_000,
+  SOLUSDT: 200,
+  JUPUSDT: 1,
+  PAXGUSDT: 3_400,
+  AAPLBUSDT: 235,
+  NVDABUSDT: 180,
+  'SIM:SPCXUSD': 212,
+  'SIM:KEYSUSD': 1.04,
+  'SIM:H2OUSD': 0.1012,
+}
 
 class SymbolFeed {
   readonly symbol: string
@@ -23,6 +38,8 @@ class SymbolFeed {
   private staleTimer: ReturnType<typeof setInterval> | null = null
   private simTimer: ReturnType<typeof setInterval> | null = null
   private retryTimer: ReturnType<typeof setTimeout> | null = null
+  private connectTimer: ReturnType<typeof setTimeout> | null = null
+  private pollTimer: ReturnType<typeof setInterval> | null = null
 
   constructor(symbol: string) {
     this.symbol = symbol
@@ -45,8 +62,19 @@ class SymbolFeed {
   }
 
   private start() {
+    if (this.symbol.startsWith('SIM:')) {
+      this.goSim()
+      return
+    }
     void this.fetchSnapshot()
     this.connect()
+    // A symbol with no price at all (not listed, or blocked) falls back to the labeled simulation.
+    this.connectTimer = setTimeout(() => {
+      if (this.status === 'connecting' && this.price === 0) this.goSim()
+    }, CONNECT_TIMEOUT_MS)
+    this.pollTimer = setInterval(() => {
+      if (Date.now() - this.lastMessage > POLL_MS) void this.poll()
+    }, POLL_MS)
     this.staleTimer = setInterval(() => {
       if (this.status === 'live' && Date.now() - this.lastMessage > STALE_MS) this.goSim()
     }, 2_000)
@@ -58,10 +86,33 @@ class SymbolFeed {
     if (this.staleTimer) clearInterval(this.staleTimer)
     if (this.simTimer) clearInterval(this.simTimer)
     if (this.retryTimer) clearTimeout(this.retryTimer)
+    if (this.connectTimer) clearTimeout(this.connectTimer)
+    if (this.pollTimer) clearInterval(this.pollTimer)
+    this.connectTimer = null
+    this.pollTimer = null
     this.staleTimer = null
     this.simTimer = null
     this.retryTimer = null
     this.status = 'connecting'
+  }
+
+  private async poll() {
+    try {
+      const res = await fetch(REST_PRICE + this.symbol)
+      if (!res.ok) return
+      const json = (await res.json()) as { price?: string }
+      const price = Number(json.price)
+      if (!(price > 0) || this.listeners.size === 0) return
+      this.lastMessage = Date.now()
+      if (this.status !== 'live') {
+        this.status = 'live'
+        if (this.simTimer) clearInterval(this.simTimer)
+        this.simTimer = null
+      }
+      this.emit(price, Date.now())
+    } catch {
+      // the stream or the simulation covers a failed poll
+    }
   }
 
   private async fetchSnapshot() {

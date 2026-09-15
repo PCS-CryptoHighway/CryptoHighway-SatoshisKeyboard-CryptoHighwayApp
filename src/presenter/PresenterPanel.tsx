@@ -10,6 +10,7 @@ import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
 import { rivalHandle } from '../sim/legend'
 import { runCutoff } from '../store/cutoff'
+import { getQuote } from '../store/prices'
 import { useGame } from '../store/store'
 
 function Btn({ onClick, children, active = false }: { onClick: () => void; children: ReactNode; active?: boolean }) {
@@ -54,6 +55,8 @@ export function PresenterPanel() {
   const forceRelic = useGame((s) => s.forceRelic)
   const forceTop = useGame((s) => s.forceCutoffTop)
   const botProtected = useGame((s) => s.legend.botProtected)
+  const usForced = useGame((s) => s.usMarketForced)
+  const jackpotNext = useGame((s) => s.forceArcadeJackpot)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -101,6 +104,20 @@ export function PresenterPanel() {
     game.setOnboardingDone(true)
     game.setTrialStart(now - row.min * 60_000, now)
     void navigate({ to: row.to })
+  }
+
+  const resolveEvents = () => {
+    const now = clock.now()
+    const game = useGame.getState()
+    for (const m of game.eventMarkets) {
+      if (m.resolved) continue
+      if (m.line) {
+        const q = getQuote(m.line.symbol)
+        if (q) game.resolveEventMarket(m.id, q.price > m.line.price, q.price, now)
+      } else if (m.simulatedYes != null) {
+        game.resolveEventMarket(m.id, m.simulatedYes, null, now)
+      }
+    }
   }
 
   const rivalClaims = () => {
@@ -183,6 +200,19 @@ export function PresenterPanel() {
         <div className="tabular-nums">audio output ≈ {audioLatencyMs().toFixed(1)} ms</div>
         <div className="tabular-nums">
           sim worker {sim.ready ? 'ready' : 'starting'} · round trip {Number.isNaN(sim.rttMs) ? '—' : `${sim.rttMs.toFixed(1)} ms`}
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Arcade and events</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn active={usForced} onClick={() => useGame.getState().setUsMarketForced(!usForced)}>
+            US exchange open
+          </Btn>
+          <Btn active={jackpotNext} onClick={() => useGame.getState().setForceArcadeJackpot(!jackpotNext)}>
+            Next round: jackpot
+          </Btn>
+          <Btn onClick={resolveEvents}>Resolve events now</Btn>
         </div>
       </div>
 

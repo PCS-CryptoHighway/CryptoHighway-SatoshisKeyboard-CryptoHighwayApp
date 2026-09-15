@@ -18,14 +18,16 @@ import { NoticeBell } from './NoticeBell'
 
 const NAV = [
   { to: '/terminal', label: 'TERMINAL' },
+  { to: '/arcade', label: 'ARCADE' },
   { to: '/forge', label: 'FORGE' },
   { to: '/packs', label: 'PACKS' },
-  { to: '/inventory', label: 'INVENTORY' },
   { to: '/leaderboards', label: 'BOARDS' },
   { to: '/legend', label: 'LEGEND' },
 ] as const
 
 const MORE = [
+  { to: '/inventory', label: 'INVENTORY' },
+  { to: '/events', label: 'EVENT MARKETS' },
   { to: '/council', label: 'COUNCIL' },
   { to: '/vote', label: 'VOTE' },
   { to: '/hall', label: 'HALL OF CHAMPIONS' },

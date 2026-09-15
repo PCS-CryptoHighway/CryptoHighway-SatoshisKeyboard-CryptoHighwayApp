@@ -17,6 +17,21 @@ export async function fetchCandles(symbol: string, limit = 300, signal?: AbortSi
   }
 }
 
+// Closed rounds straight from Binance klines: a round went up when its candle closed above its open.
+export async function fetchRoundResults(symbol: string, interval: '1m' | '5m' | '15m', limit: number, now: number, signal?: AbortSignal): Promise<Array<{ closeAt: number; result: 'up' | 'down' | 'flat' }> | null> {
+  try {
+    const res = await fetch(`${KLINES}?symbol=${symbol}&interval=${interval}&limit=${limit + 1}`, { signal })
+    if (!res.ok) return null
+    const rows = (await res.json()) as Array<[number, string, string, string, string, string, number]>
+    return rows
+      .filter((r) => r[6] < now)
+      .slice(-limit)
+      .map((r) => ({ closeAt: r[6] + 1, result: +r[4] > +r[1] ? 'up' : +r[4] < +r[1] ? 'down' : 'flat' }))
+  } catch {
+    return null
+  }
+}
+
 // Folds a trade tick into the current candle, or starts the next one.
 export function applyTick(last: Candle | undefined, price: number, tsMs: number): { candle: Candle; isNew: boolean } | null {
   const time = Math.floor(tsMs / 60_000) * 60
