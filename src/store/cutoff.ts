@@ -1,0 +1,217 @@
+import { DEMO } from '../config/demo-params'
+import { KEY_PER_KEYS, fmtAmount, fmtKeys } from '../core/format'
+import { createRng } from '../core/rng'
+import { sha256Hex } from '../core/sha256'
+import { callSim } from '../sim/bridge'
+import { DAY_MS, closesMonth, closesWeek, monthKey, weekKey } from '../sim/competition'
+import { teamNames, type CraftBoards, type LaneBoard } from '../sim/craft-field'
+import type { Tier } from '../sim/keyboard'
+import { demoMintAddress } from '../sim/nft'
+import { laneReward, rentInKeys } from '../sim/rewards'
+import { getQuote } from './prices'
+import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
+
+type PeriodLanes = { tradeAvg: LaneBoard; account: LaneBoard }
+
+const toKey = (keys: number) => Math.round(keys * KEY_PER_KEYS)
+
+// Pure: final boards in, the lines and totals that land in the wallet out.
+export function buildCutoffRecord(a: {
+  id: string
+  cutoffAt: number
+  windowStart: number
+  scheduled: boolean
+  craft: CraftBoards | null
+  play: { rank: number | null; value: number | null }
+  weekly: PeriodLanes | null
+  monthly: PeriodLanes | null
+  firstKeysPaid: boolean
+  solUsd: number
+  craftTrades: number
+  forced?: boolean
+}): CutoffRecord {
+  const lines: RewardLine[] = []
+  const lane = (id: string, label: string, board: LaneBoard | undefined) => {
+    const you = board?.you ?? null
+    lines.push({ lane: id, label, rank: you?.rank ?? null, value: you?.value ?? null, key: toKey(board?.yourReward ?? 0), h2o: 0, gold: 0, share: null })
+  }
+  lane('tradeAvg', 'Craft · trade PnL average', a.craft?.tradeAvg)
+  lane('account', 'Craft · account %', a.craft?.account)
+  const team = a.craft?.team
+  lines.push({
+    lane: 'team',
+    label: team?.you ? `Craft · team ${team.you.name}` : 'Craft · team',
+    rank: team?.you?.rank ?? null,
+    value: team?.you?.score ?? null,
+    key: toKey(team?.yourReward ?? 0),
+    h2o: 0,
+    gold: 0,
+    share: team?.you ? team.yourShare : null,
+  })
+  const playRank = a.play.rank
+  lines.push({
+    lane: 'play',
+    label: 'Play · cryptomarket',
+    rank: playRank,
+    value: a.play.value,
+    key: 0,
+    h2o: playRank ? Math.round(laneReward(playRank, DEMO.rewards.playH2OPool) * 100) / 100 : 0,
+    gold: playRank ? Math.round(laneReward(playRank, DEMO.rewards.playGoldPool) * 100) / 100 : 0,
+    share: null,
+  })
+  if (a.weekly) {
+    lane('weeklyTradeAvg', 'Weekly · trade PnL average', a.weekly.tradeAvg)
+    lane('weeklyAccount', 'Weekly · account %', a.weekly.account)
+  }
+  if (a.monthly) {
+    lane('monthlyTradeAvg', 'Monthly · trade PnL average', a.monthly.tradeAvg)
+    lane('monthlyAccount', 'Monthly · account %', a.monthly.account)
+  }
+
+  const grossKey = lines.reduce((n, l) => n + l.key, 0)
+  const rentKey = !a.firstKeysPaid && grossKey > 0 ? Math.min(grossKey, toKey(rentInKeys(a.solUsd, DEMO.rewards.keysUsd))) : 0
+  const totalKey = grossKey - rentKey
+  const h2o = Math.round(lines.reduce((n, l) => n + l.h2o, 0) * 100) / 100
+  const gold = Math.round(lines.reduce((n, l) => n + l.gold, 0) * 100) / 100
+  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 2)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 2)} gold` : ''].filter(Boolean)
+  const digest = sha256Hex(`${a.id}:${totalKey}:${h2o}:${gold}`)
+
+  return {
+    id: a.id,
+    cutoffAt: a.cutoffAt,
+    windowStart: a.windowStart,
+    scheduled: a.scheduled,
+    lines,
+    grossKey,
+    rentKey,
+    totalKey,
+    h2o,
+    gold,
+    summary: parts.length ? parts.join(' · ') : 'No rank in a paid top 100 this time.',
+    txSignature: demoMintAddress(`${digest}:a`) + demoMintAddress(`${digest}:b`),
+    confirmMs: 400 + (parseInt(digest.slice(0, 4), 16) % 1_600),
+    tradeAvg: a.craft?.tradeAvg.you?.value ?? null,
+    account: a.craft?.account.you?.value ?? null,
+    craftTrades: a.craftTrades,
+    forced: a.forced ?? false,
+  }
+}
+
+// Presenter override: slots the player into the paid top 3 so the payout can be shown live. Never lowers a real rank.
+export function presenterTopRanks(craft: CraftBoards, player: { handle: string; tier: Tier; plus: number; teamId?: number | null; teamName?: string }, seed: string): CraftBoards {
+  const rng = createRng(`${seed}:presenter-top`)
+  const slot = (lane: LaneBoard): LaneBoard => {
+    const rank = rng.int(2, 3)
+    if (lane.you && lane.you.rank <= rank) return lane
+    const above = lane.rows[rank - 2]?.value ?? 5
+    const below = lane.rows[rank - 1]?.value ?? above - 1
+    const base = lane.you ?? { handle: player.handle, tier: player.tier, plus: player.plus, trades: 1, you: true }
+    return { ...lane, you: { ...base, rank, value: (above + below) / 2 }, yourReward: laneReward(rank) }
+  }
+  const team = craft.team
+  const teamRank = rng.int(2, 3)
+  // With no closed trade in the window the board has no row for the player's team yet.
+  const yours = team.you ?? (player.teamId != null && player.teamName ? { rank: Number.POSITIVE_INFINITY, teamId: player.teamId, name: player.teamName, score: 0, members: 6, you: true } : null)
+  let forcedTeam = team
+  if (yours && yours.rank > teamRank) {
+    const above = team.rows[teamRank - 2]?.score ?? 3
+    const below = team.rows[teamRank - 1]?.score ?? above - 0.5
+    const share = Math.max(team.yourShare, rng.range(0.2, 0.34))
+    forcedTeam = { ...team, you: { ...yours, rank: teamRank, score: (above + below) / 2 }, yourShare: share, yourReward: laneReward(teamRank) * share }
+  }
+  return { ...craft, tradeAvg: slot(craft.tradeAvg), account: slot(craft.account), team: forcedTeam }
+}
+
+let running = false
+
+// Freezes the boards, computes every reward the player earned and sends it to their wallet.
+export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<void> {
+  if (running) return
+  running = true
+  try {
+    const s = useGame.getState()
+    const windowStart = s.competition.windowStart
+    if (!s.wallet) {
+      useGame.setState((st) => ({ competition: { ...st.competition, windowStart: cutoffAt } }))
+      return
+    }
+    const kb = s.keyboards.find((k) => k.id === s.equippedId && k.trialEndsAt == null) ?? s.keyboards.find((k) => k.trialEndsAt == null)
+    const tier = kb?.tier ?? 'standard'
+    const plus = kb?.plus ?? 0
+    const inWindow = s.history.filter((t) => !t.waived && t.closedAt >= windowStart && t.closedAt <= cutoffAt)
+    const craftTrades = inWindow.filter((t) => t.mode === 'craft')
+    const playTrades = inWindow.filter((t) => (t.mode ?? 'play') === 'play')
+
+    const forced = s.forceCutoffTop
+    const rawCraft = await callSim('craftBoards', {
+      seed: s.worldSeed,
+      windowStart,
+      now: cutoffAt,
+      top: 3,
+      player: {
+        handle: s.wallet.handle,
+        tier,
+        plus,
+        startBalance: s.competition.startBalance,
+        teamId: s.competition.teamId,
+        trades: craftTrades.map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
+      },
+    })
+    const craft = forced ? presenterTopRanks(rawCraft, { handle: s.wallet.handle, tier, plus, teamId: s.competition.teamId, teamName: s.competition.teamId != null ? teamNames(s.worldSeed)[s.competition.teamId] : undefined }, `${s.worldSeed}:${cutoffAt}`) : rawCraft
+
+    let play: { rank: number | null; value: number | null } = { rank: null, value: null }
+    if (playTrades.length > 0) {
+      const pnlPct = (playTrades.reduce((n, t) => n + t.pnlNet, 0) / Math.max(1, s.competition.startBalance)) * 100
+      const board = await callSim('playBoard', {
+        seed: s.worldSeed,
+        dayKey: utcDayKey(windowStart),
+        dayStart: windowStart,
+        now: cutoffAt,
+        playersLive: DEMO.field.playersLive,
+        you: { handle: s.wallet.handle, tier, plus, pnlPct },
+        top: 1,
+      })
+      play = { rank: board.you?.rank ?? null, value: pnlPct }
+    }
+    if (forced) {
+      const rng = createRng(`${s.worldSeed}:${cutoffAt}:presenter-play`)
+      play = { rank: rng.int(4, 9), value: Math.max(play.value ?? 0, rng.range(4, 9)) }
+    }
+
+    const periodLanes = async (key: string, days: number, since: number, pool: number): Promise<PeriodLanes> => {
+      const past = s.cutoffs.filter((c) => c.windowStart >= since)
+      const trades = past.reduce((n, c) => n + c.craftTrades, 0) + craftTrades.length
+      const account = past.reduce((n, c) => n + (c.account ?? 0), 0) + (craft.account.you?.value ?? 0)
+      const weighted = past.reduce((n, c) => n + (c.tradeAvg ?? 0) * c.craftTrades, 0) + (craft.tradeAvg.you?.value ?? 0) * craftTrades.length
+      const player = (value: number) => (trades > 0 ? { handle: s.wallet!.handle, tier, plus, value, trades } : null)
+      const [tradeAvg, acct] = await Promise.all([
+        callSim('periodBoard', { seed: s.worldSeed, periodKey: key, days, lane: 'tradeAvg', pool, player: player(trades ? weighted / trades : 0), top: 3 }),
+        callSim('periodBoard', { seed: s.worldSeed, periodKey: key, days, lane: 'account', pool, player: player(account), top: 3 }),
+      ])
+      return { tradeAvg, account: acct }
+    }
+
+    const weekly = scheduled && closesWeek(cutoffAt) ? await periodLanes(weekKey(cutoffAt - DAY_MS), 7, cutoffAt - 7 * DAY_MS, DEMO.rewards.weeklyPool) : null
+    const monthStart = Date.parse(`${monthKey(cutoffAt - DAY_MS)}-01T00:00:00Z`)
+    const monthly = scheduled && closesMonth(cutoffAt) ? await periodLanes(monthKey(cutoffAt - DAY_MS), Math.round((cutoffAt - monthStart) / DAY_MS), monthStart, DEMO.rewards.monthlyPool) : null
+
+    const record = buildCutoffRecord({
+      id: `cutoff-${windowStart}-${cutoffAt}`,
+      cutoffAt,
+      windowStart,
+      scheduled,
+      craft,
+      play,
+      weekly,
+      monthly,
+      firstKeysPaid: s.competition.firstKeysPaid,
+      solUsd: getQuote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback,
+      craftTrades: craftTrades.length,
+      forced,
+    })
+    useGame.getState().applyCutoff(record)
+    if (forced) useGame.setState({ forceCutoffTop: false })
+  } finally {
+    running = false
+  }
+}

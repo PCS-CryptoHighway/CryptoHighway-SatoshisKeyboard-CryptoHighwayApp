@@ -1,4 +1,5 @@
 import type { Market, MarketId } from '../config/markets'
+import type { Mode } from './keyboard'
 
 // Virtual perpetual positions priced like Jupiter Perps: open and close fee, price impact fee,
 // hourly borrow fee and swap-style slippage. Every cost is shown before the position opens.
@@ -24,6 +25,8 @@ export type Position = {
   markAtOpen: number
   openedAt: number
   keyboardId: string
+  // Play or Craft. Craft trades count in the KEYS lanes; older records default to Play.
+  mode: Mode
   // First Strike: costs are gifted. The real amounts stay on record so the player sees what they would be.
   waived: boolean
   openFee: number
@@ -80,6 +83,7 @@ export type ClosedTrade = {
   closedAt: number
   reason: CloseReason
   keyboardId: string
+  mode: Mode
   waived: boolean
   payout: number
   pnlNet: number
@@ -136,6 +140,7 @@ export type OpenArgs = {
   markPrice: number
   now: number
   keyboardId: string
+  mode?: Mode
   waived?: boolean
   tp?: number | null
   sl?: number | null
@@ -159,6 +164,7 @@ export function openPosition(a: OpenArgs): Position {
     markAtOpen: a.markPrice,
     openedAt: a.now,
     keyboardId: a.keyboardId,
+    mode: a.mode ?? 'play',
     waived,
     openFee: q.openFee,
     impactFee: q.impactFee,
@@ -255,6 +261,7 @@ export function closePosition(pos: Position, price: number, now: number, reason:
     closedAt: now,
     reason,
     keyboardId: pos.keyboardId,
+    mode: pos.mode ?? 'play',
     waived: pos.waived,
     payout,
     pnlNet,

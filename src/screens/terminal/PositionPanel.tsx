@@ -56,7 +56,7 @@ function PositionCard({ pos }: { pos: Position }) {
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
-            {pos.side === 'long' ? '↑ LONG' : '↓ SHORT'} {market.id} · {fmtLeverage(pos.leverage)}
+            {pos.side === 'long' ? '↑ LONG' : '↓ SHORT'} {market.id} · {fmtLeverage(pos.leverage)} · {(pos.mode ?? 'play').toUpperCase()}
           </div>
           <div className="text-[10px] text-amber-dim">{keyboard ? keyboardName(keyboard.tier, keyboard.plus) : 'keyboard'}</div>
         </div>

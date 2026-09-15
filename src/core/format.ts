@@ -70,3 +70,13 @@ export function fmtAmount(n: number, maxDigits = 2): string {
   const s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: maxDigits })
   return n < 0 ? MINUS + s : s
 }
+
+// Durations such as a cutoff countdown: h:mm:ss, or m:ss under an hour.
+export function fmtDuration(ms: number): string {
+  const total = Math.max(0, Math.ceil(ms / 1000))
+  const h = Math.floor(total / 3600)
+  const m = Math.floor((total % 3600) / 60)
+  const s = total % 60
+  const mmss = `${m.toString().padStart(h > 0 ? 2 : 1, '0')}:${s.toString().padStart(2, '0')}`
+  return h > 0 ? `${h}:${mmss}` : mmss
+}

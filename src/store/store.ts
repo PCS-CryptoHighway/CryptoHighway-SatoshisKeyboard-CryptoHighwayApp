@@ -14,6 +14,8 @@ import { demoMintAddress } from '../sim/nft'
 import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
 import type { ClosedTrade, Position } from '../sim/perps'
 import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
+import { utcMidnight } from '../sim/competition'
+import { PLAYER_TEAM_ID } from '../sim/craft-field'
 import { previewForge } from './forgeRules'
 
 const STORAGE_KEY = 'sk:state:v2'
@@ -50,7 +52,9 @@ export type Keyboard = {
   plus: number
   season: number
   serial: number
+  // Play batteries cost gold; Craft batteries cost gold and H2O.
   batteries: number
+  craftBatteries: number
   trialEndsAt: number | null
   nft: NftInfo | null
   // Governance weight: KEYS spent on this item's forge, in key.
@@ -121,6 +125,36 @@ export type ArcadeEntry = {
 // usd, gold and h2o as amounts; key as integer key (1 KEYS = 100,000,000 key).
 export type Balances = { usd: number; gold: number; h2o: number; key: number }
 
+export type TerminalMode = 'play' | 'craft'
+
+export type Notice = { id: string; kind: 'liquidation' | 'reward' | 'dropped'; title: string; body: string; at: number; read: boolean }
+
+export type RewardLine = { lane: string; label: string; rank: number | null; value: number | null; key: number; h2o: number; gold: number; share: number | null }
+
+export type CutoffRecord = {
+  id: string
+  cutoffAt: number
+  windowStart: number
+  scheduled: boolean
+  lines: RewardLine[]
+  grossKey: number
+  rentKey: number
+  // KEYS that landed, in key, after the first-reward rent.
+  totalKey: number
+  h2o: number
+  gold: number
+  summary: string
+  txSignature: string
+  confirmMs: number
+  tradeAvg: number | null
+  account: number | null
+  craftTrades: number
+  // Presenter override: the ranks were set from the presenter panel.
+  forced?: boolean
+}
+
+export type Competition = { windowStart: number; startBalance: number; firstKeysPaid: boolean; teamId: number | null }
+
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
@@ -131,6 +165,7 @@ type GameState = {
   infoMode: boolean
   presenterOpen: boolean
   forceRelic: boolean
+  forceCutoffTop: boolean
 
   onboardingDone: boolean
   firstStrikeRewarded: boolean
@@ -153,6 +188,13 @@ type GameState = {
   packOpenings: PackOpening[]
   giftPackOpened: boolean
   serialCounter: number
+  terminalMode: TerminalMode
+  craftIntroSeen: boolean
+  craftPrivacy: { hideLive: boolean; blockCopy: boolean }
+  competition: Competition
+  cutoffs: CutoffRecord[]
+  notices: Notice[]
+  cutoffShow: CutoffRecord | null
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -167,9 +209,9 @@ type GameState = {
   markStreak: (now: number) => number
   equip: (keyboardId: string) => void
   removeKeyboard: (keyboardId: string) => void
-  loadBattery: (keyboardId: string, mode: Mode) => boolean
+  loadBattery: (keyboardId: string, mode: Mode, feeH2O?: number) => boolean
   buyDemoGold: (amount: number) => void
-  openPosition: (pos: Position) => 'ok' | 'no-battery' | 'busy' | 'no-funds'
+  openPosition: (pos: Position) => 'ok' | 'no-battery' | 'busy' | 'no-funds' | 'trial-in-craft'
   patchPosition: (id: string, patch: Partial<Position>) => void
   settlePosition: (trade: ClosedTrade) => SignedTrade | null
   enterArcade: (entry: ArcadeEntry) => 'ok' | 'already' | 'no-gold' | 'no-funds'
@@ -187,11 +229,20 @@ type GameState = {
   grantKeys: (keys: number) => void
   grantScrolls: (copy: number, boost: number) => void
   setForceRelic: (on: boolean) => void
+  setForceCutoffTop: (on: boolean) => void
   maxStandardItems: () => void
+
+  setTerminalMode: (mode: TerminalMode) => void
+  markCraftIntroSeen: () => void
+  setCraftPrivacy: (patch: Partial<{ hideLive: boolean; blockCopy: boolean }>) => void
+  applyCutoff: (record: CutoffRecord) => void
+  dismissCutoffShow: () => void
+  pushNotice: (notice: Omit<Notice, 'id' | 'read'>) => void
+  markNoticesRead: () => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
-  return { season: 1, batteries: 0, trialEndsAt: null, nft: null, keysSpent: 0, positions: 0, bestRank: null, ...partial }
+  return { season: 1, batteries: 0, craftBatteries: 0, trialEndsAt: null, nft: null, keysSpent: 0, positions: 0, bestRank: null, ...partial }
 }
 
 function advanceDice(dice: DiceState, used: number): DiceState {
@@ -217,6 +268,7 @@ export const useGame = create<GameState>()(
       infoMode: false,
       presenterOpen: false,
       forceRelic: false,
+      forceCutoffTop: false,
 
       onboardingDone: false,
       firstStrikeRewarded: false,
@@ -239,6 +291,13 @@ export const useGame = create<GameState>()(
       packOpenings: [],
       giftPackOpened: false,
       serialCounter: 0,
+      terminalMode: 'play',
+      craftIntroSeen: false,
+      craftPrivacy: { hideLive: false, blockCopy: false },
+      competition: { windowStart: utcMidnight(Date.now()), startBalance: DEMO.starterPack.usd, firstKeysPaid: false, teamId: PLAYER_TEAM_ID },
+      cutoffs: [],
+      notices: [],
+      cutoffShow: null,
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -313,15 +372,18 @@ export const useGame = create<GameState>()(
         set({ keyboards, equippedId: s.equippedId === keyboardId ? (keyboards[0]?.id ?? null) : s.equippedId })
       },
 
-      loadBattery: (keyboardId, mode) => {
+      loadBattery: (keyboardId, mode, feeH2O = 0) => {
         const s = get()
         const kb = s.keyboards.find((k) => k.id === keyboardId)
         if (!kb) return false
         const cost = batteryCost(mode, leverageOf(kb.tier, kb.plus))
-        if (s.balances.gold + 1e-9 < cost.gold || s.balances.h2o + 1e-9 < cost.h2o) return false
+        const h2o = cost.h2o + feeH2O
+        if (s.balances.gold + 1e-9 < cost.gold || s.balances.h2o + 1e-9 < h2o) return false
         set({
-          balances: { ...s.balances, gold: cents(s.balances.gold - cost.gold), h2o: cents(s.balances.h2o - cost.h2o) },
-          keyboards: s.keyboards.map((k) => (k.id === keyboardId ? { ...k, batteries: k.batteries + 1 } : k)),
+          balances: { ...s.balances, gold: cents(s.balances.gold - cost.gold), h2o: cents(s.balances.h2o - h2o) },
+          keyboards: s.keyboards.map((k) =>
+            k.id !== keyboardId ? k : mode === 'craft' ? { ...k, craftBatteries: (k.craftBatteries ?? 0) + 1 } : { ...k, batteries: k.batteries + 1 },
+          ),
         })
         return true
       },
@@ -331,13 +393,21 @@ export const useGame = create<GameState>()(
       openPosition: (pos) => {
         const s = get()
         const kb = s.keyboards.find((k) => k.id === pos.keyboardId)
-        if (!kb || kb.batteries < 1) return 'no-battery'
+        const craft = pos.mode === 'craft'
+        if (kb && craft && kb.trialEndsAt != null) return 'trial-in-craft'
+        if (!kb || (craft ? (kb.craftBatteries ?? 0) : kb.batteries) < 1) return 'no-battery'
         if (s.positions.some((p) => p.keyboardId === pos.keyboardId)) return 'busy'
         if (s.balances.usd + 1e-9 < pos.margin) return 'no-funds'
         set({
           positions: [...s.positions, pos],
           balances: { ...s.balances, usd: cents(s.balances.usd - pos.margin) },
-          keyboards: s.keyboards.map((k) => (k.id === kb.id ? { ...k, batteries: k.batteries - 1, positions: k.positions + 1 } : k)),
+          keyboards: s.keyboards.map((k) =>
+            k.id !== kb.id
+              ? k
+              : craft
+                ? { ...k, craftBatteries: (k.craftBatteries ?? 0) - 1, positions: k.positions + 1 }
+                : { ...k, batteries: k.batteries - 1, positions: k.positions + 1 },
+          ),
         })
         return 'ok'
       },
@@ -568,11 +638,39 @@ export const useGame = create<GameState>()(
       grantKeys: (keys) => set((s) => ({ balances: { ...s.balances, key: s.balances.key + Math.round(keys * KEY_PER_KEYS) } })),
       grantScrolls: (copy, boost) => set((s) => ({ scrolls: { ...s.scrolls, copy: s.scrolls.copy + copy, boost: s.scrolls.boost + boost } })),
       setForceRelic: (on) => set({ forceRelic: on }),
+      setForceCutoffTop: (on) => set({ forceCutoffTop: on }),
       maxStandardItems: () =>
         set((s) => ({
           keyboards: s.keyboards.map((k) => (k.tier === 'standard' && k.trialEndsAt == null ? { ...k, plus: 10 } : k)),
           masters: s.masters.map((m) => (m.tier === 'standard' ? { ...m, plus: 10 } : m)),
         })),
+
+      setTerminalMode: (mode) => set({ terminalMode: mode }),
+      markCraftIntroSeen: () => set({ craftIntroSeen: true }),
+      setCraftPrivacy: (patch) => set((s) => ({ craftPrivacy: { ...s.craftPrivacy, ...patch } })),
+
+      applyCutoff: (record) => {
+        const s = get()
+        if (s.cutoffs.some((c) => c.id === record.id)) return
+        const rewarded = record.totalKey > 0 || record.h2o > 0 || record.gold > 0
+        set({
+          balances: { ...s.balances, key: s.balances.key + record.totalKey, h2o: cents(s.balances.h2o + record.h2o), gold: cents(s.balances.gold + record.gold) },
+          competition: { ...s.competition, windowStart: record.cutoffAt, startBalance: s.balances.usd, firstKeysPaid: s.competition.firstKeysPaid || record.grossKey > 0 },
+          cutoffs: [record, ...s.cutoffs].slice(0, 60),
+          notices: [
+            { id: `n-${record.id}`, kind: 'reward' as const, title: rewarded ? 'Rewards landed in your wallet' : 'Cutoff: no reward this time', body: record.summary, at: record.cutoffAt, read: false },
+            ...s.notices,
+          ].slice(0, 40),
+          cutoffShow: record,
+        })
+      },
+
+      dismissCutoffShow: () => set({ cutoffShow: null }),
+
+      pushNotice: (notice) =>
+        set((s) => ({ notices: [{ ...notice, id: `n-${notice.at}-${Math.random().toString(36).slice(2, 8)}`, read: false }, ...s.notices].slice(0, 40) })),
+
+      markNoticesRead: () => set((s) => ({ notices: s.notices.map((n) => (n.read ? n : { ...n, read: true })) })),
     }),
     {
       name: STORAGE_KEY,
@@ -615,6 +713,12 @@ export const useGame = create<GameState>()(
         packOpenings: s.packOpenings,
         giftPackOpened: s.giftPackOpened,
         serialCounter: s.serialCounter,
+        terminalMode: s.terminalMode,
+        craftIntroSeen: s.craftIntroSeen,
+        craftPrivacy: s.craftPrivacy,
+        competition: s.competition,
+        cutoffs: s.cutoffs,
+        notices: s.notices,
       }),
     },
   ),

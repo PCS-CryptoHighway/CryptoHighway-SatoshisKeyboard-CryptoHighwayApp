@@ -9,8 +9,8 @@ type Message = { id: number; from: 'ai' | 'you'; text: string }
 
 const GREETING = 'Terminal is live. Leverage comes from the keyboard you equip. Try: long sol 250 · tp 210 · close.'
 
-export function AiPanel({ onAction }: { onAction: (action: AgentAction) => void }) {
-  const [open, setOpen] = useState(true)
+export function AiPanel({ onAction, defaultOpen = true }: { onAction: (action: AgentAction) => void; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
   const [messages, setMessages] = useState<Message[]>([{ id: 0, from: 'ai', text: GREETING }])
   const [input, setInput] = useState('')
   const listRef = useRef<HTMLDivElement>(null)

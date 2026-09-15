@@ -2,12 +2,14 @@ import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
+import { DEMO } from '../../config/demo-params'
 import { MARKET_BY_ID } from '../../config/markets'
 import { clock } from '../../core/clock'
 import { fmtAmount, fmtPrice, fmtUsd } from '../../core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { batteryCost, fmtLeverage, keyboardName, leverageOf } from '../../sim/keyboard'
+import { networkFeeInH2O } from '../../sim/nft'
 import { openPosition, quote as quoteCosts, type Side } from '../../sim/perps'
 import { getQuote, useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
@@ -56,18 +58,26 @@ function Field({ label, value, onChange, placeholder, suffix }: { label: string;
 export function OrderPanel() {
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
+  const mode = useGame((s) => s.terminalMode)
   const market = MARKET_BY_ID[marketId]
   const live = useQuote(market.symbol)
+  const sol = useQuote('SOLUSDT')
   const usd = useGame((s) => s.balances.usd)
   const gold = useGame((s) => s.balances.gold)
+  const h2o = useGame((s) => s.balances.h2o)
   const keyboard = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId))
   const busy = useGame((s) => s.positions.some((p) => p.keyboardId === s.equippedId))
   const [batteryFor, setBatteryFor] = useState<Side | null>(null)
 
+  const craft = mode === 'craft'
+  const trialInCraft = craft && keyboard?.trialEndsAt != null
   const leverage = keyboard ? leverageOf(keyboard.tier, keyboard.plus) : null
   const margin = Number(form.margin)
   const costs = live && leverage && margin > 0 ? quoteCosts(market, form.side, margin, leverage, live.price) : null
-  const battery = leverage ? batteryCost('play', leverage) : null
+  const battery = leverage ? batteryCost(mode, leverage) : null
+  const fee = craft ? networkFeeInH2O(sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct) : 0
+  const loaded = keyboard ? (craft ? (keyboard.craftBatteries ?? 0) : keyboard.batteries) : 0
+  const canAffordBattery = battery != null && gold + 1e-9 >= battery.gold && h2o + 1e-9 >= battery.h2o + fee
   const patch = useTerminal.getState().patchForm
 
   const open = (side: Side, target?: HTMLElement | null) => {
@@ -76,6 +86,10 @@ export function OrderPanel() {
     const game = useGame.getState()
     const kb = game.keyboards.find((k) => k.id === game.equippedId)
     if (!kb || !q) return
+    if (craft && kb.trialEndsAt != null) {
+      pushToast({ tone: 'risk', title: 'Trial keyboards stay in Play', body: 'Equip your own keyboard to compete for KEYS.' })
+      return
+    }
     const lev = leverageOf(kb.tier, kb.plus)
     if (!(margin > 0)) {
       pushToast({ tone: 'risk', title: 'Enter a margin first' })
@@ -88,24 +102,26 @@ export function OrderPanel() {
       pushToast({ tone: 'risk', title: problem })
       return
     }
-    if (kb.batteries < 1) {
+    if ((craft ? (kb.craftBatteries ?? 0) : kb.batteries) < 1) {
       setBatteryFor(side)
       play('tick', { gain: 0.4 })
       return
     }
     const now = clock.now()
-    const pos = openPosition({ id: `pos-${now}`, market, side, margin, leverage: lev, markPrice: q.price, now, keyboardId: kb.id, tp, sl, trailPct: optionalNumber(form.trailPct) })
+    const pos = openPosition({ id: `pos-${now}`, market, side, margin, leverage: lev, markPrice: q.price, now, keyboardId: kb.id, mode, tp, sl, trailPct: optionalNumber(form.trailPct) })
     const result = game.openPosition(pos)
     if (result === 'ok') {
-      play('click')
+      play('click', { gain: craft ? 0.5 : 1 })
       play('thock', { gain: 0.8 })
       game.markStreak(now)
       setBatteryFor(null)
       const r = target?.getBoundingClientRect()
-      if (r) emit('spark', r.left + r.width / 2, r.top + r.height / 2, 24, 1)
-      pushToast({ tone: 'good', title: `Opened ${side.toUpperCase()} ${market.id} · ${fmtLeverage(lev)}`, body: `Entry $${fmtPrice(pos.entryPrice)} · size ${fmtUsd(pos.size)}` })
+      if (r && !craft) emit('spark', r.left + r.width / 2, r.top + r.height / 2, 24, 1)
+      pushToast({ tone: 'good', title: `Opened ${side.toUpperCase()} ${market.id} · ${fmtLeverage(lev)} · ${mode.toUpperCase()}`, body: `Entry $${fmtPrice(pos.entryPrice)} · size ${fmtUsd(pos.size)}` })
     } else if (result === 'no-battery') {
       setBatteryFor(side)
+    } else if (result === 'trial-in-craft') {
+      pushToast({ tone: 'risk', title: 'Trial keyboards stay in Play' })
     } else {
       pushToast({ tone: 'risk', title: result === 'busy' ? 'One position per keyboard' : 'Not enough virtual dollars', body: result === 'busy' ? 'Close it or equip another keyboard.' : undefined })
     }
@@ -114,8 +130,8 @@ export function OrderPanel() {
   const loadAndOpen = (side: Side) => {
     const game = useGame.getState()
     if (!keyboard) return
-    if (!game.loadBattery(keyboard.id, 'play')) {
-      pushToast({ tone: 'risk', title: 'Not enough gold for a battery' })
+    if (!game.loadBattery(keyboard.id, mode, fee)) {
+      pushToast({ tone: 'risk', title: craft ? 'Not enough gold or H2O for a Craft battery' : 'Not enough gold for a battery' })
       return
     }
     play('clang', { gain: 0.25, rate: 1.8 })
@@ -130,14 +146,24 @@ export function OrderPanel() {
     )
   }
 
+  const batteryText = battery ? (craft ? `${fmtAmount(battery.gold, 1)} gold + ${fmtAmount(battery.h2o, 1)} H2O` : `${fmtAmount(battery.gold, 1)} gold`) : ''
+
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>NEW POSITION · PLAY · {market.id}</span>
+        <span>
+          NEW POSITION · {mode.toUpperCase()} · {market.id}
+        </span>
         <span className="flex items-center gap-1 text-amber">
           {fmtLeverage(leverage)} <Info id="terminal.leverage" />
         </span>
       </h2>
+
+      {trialInCraft && (
+        <p className="mb-2 flex items-center gap-1.5 rounded-sm border border-ember/60 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">
+          Trial keyboards stay in Play. Equip your own keyboard to compete for KEYS. <Info id="craft.trial" />
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         {(['long', 'short'] as const).map((side) => (
@@ -145,7 +171,7 @@ export function OrderPanel() {
             key={side}
             type="button"
             whileTap={{ y: 4 }}
-            disabled={busy}
+            disabled={busy || trialInCraft}
             onPointerDown={(e) => open(side, e.currentTarget)}
             className={`flex flex-col items-center rounded-lg border-2 py-2.5 font-bold shadow-[0_6px_0_#2a1f0c] disabled:opacity-40 ${
               side === 'long' ? 'border-data text-data' : 'border-ember text-ember'
@@ -160,13 +186,14 @@ export function OrderPanel() {
       {batteryFor && (
         <div className="mt-3 rounded-md border border-amber bg-amber/5 p-2.5 text-xs">
           <div className="flex items-center justify-between font-bold">
-            Battery empty <Info id="terminal.battery" />
+            {craft ? 'Craft battery empty' : 'Battery empty'} <Info id={craft ? 'craft.battery' : 'terminal.battery'} />
           </div>
           <p className="mt-1 text-amber-dim">
-            One battery opens one position: {battery ? `${fmtAmount(battery.gold, 1)} gold` : ''} on {keyboardName(keyboard.tier, keyboard.plus)}.
+            One battery opens one position: {batteryText}
+            {craft ? ` + ${fmtAmount(fee, 2)} H2O network fee` : ''} on {keyboardName(keyboard.tier, keyboard.plus)}.
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {battery && gold + 1e-9 >= battery.gold ? (
+            {canAffordBattery ? (
               <button type="button" onPointerDown={() => loadAndOpen(batteryFor)} className="pressable rounded-sm bg-amber px-3 py-1.5 font-bold text-ink">
                 Load and open {batteryFor.toUpperCase()}
               </button>
@@ -179,6 +206,7 @@ export function OrderPanel() {
               Not now
             </button>
           </div>
+          {craft && !canAffordBattery && battery && h2o + 1e-9 < battery.h2o + fee && <p className="mt-1.5 text-[11px] text-ember">Not enough H2O. Earn it on Play leaderboards or open the Craft battery with fewer x.</p>}
         </div>
       )}
 
@@ -218,7 +246,8 @@ export function OrderPanel() {
           <Row label="Close fee (est.)" value={fmtUsd(costs.closeFee)} />
           <Row label="Borrow" value={`${fmtUsd(costs.borrowPerHour)} / h`} />
           <Row label="Liquidation" value={<span className="text-ember">${fmtPrice(costs.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
-          <Row label="Battery" value={battery ? `${fmtAmount(battery.gold, 1)} gold · ${keyboard.batteries} loaded` : '—'} info={<Info id="terminal.battery" />} />
+          <Row label="Battery" value={`${batteryText} · ${loaded} loaded`} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          {craft && <Row label="Network fee" value={`${fmtAmount(fee, 2)} H2O · Kora pays the SOL`} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">
             On Jupiter Perps this position would cost about {fmtUsd(costs.openCosts + costs.closeFee)} to open and close, plus borrow. Demo parameters.
           </p>

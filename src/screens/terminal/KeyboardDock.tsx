@@ -60,7 +60,7 @@ export function KeyboardDock() {
           {fmtLeverage(leverageOf(equipped.tier, equipped.plus))} <Info id="terminal.leverage" />
         </span>
         <span className="flex items-center gap-1">
-          batteries {equipped.batteries} <Info id="terminal.battery" />
+          batteries {equipped.batteries} Play · {equipped.craftBatteries ?? 0} Craft <Info id="terminal.battery" />
         </span>
         {equipped.trialEndsAt != null && (
           <span className="flex items-center gap-1">

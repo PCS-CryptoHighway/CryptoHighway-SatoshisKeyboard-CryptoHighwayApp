@@ -1,20 +1,25 @@
 import { Link } from '@tanstack/react-router'
 import { useState, type ReactNode } from 'react'
 import { clock } from '../../core/clock'
-import { fmtAmount, fmtClock, fmtUsd } from '../../core/format'
+import { fmtAmount, fmtClock, fmtDuration, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
+import { nextCutoffAt } from '../../sim/competition'
 import { shortAddress } from '../../sim/handles'
 import { fmtLeverage, keyboardName, leverageOf, tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { WalletSheet } from '../wallet/WalletSheet'
+import { NoticeBell } from './NoticeBell'
 
 const NAV = [
   { to: '/terminal', label: 'TERMINAL' },
   { to: '/forge', label: 'FORGE' },
   { to: '/packs', label: 'PACKS' },
   { to: '/inventory', label: 'INVENTORY' },
+  { to: '/leaderboards', label: 'BOARDS' },
+  { to: '/profile', label: 'PROFILE' },
+  { to: '/transparency', label: 'TRANSPARENCY' },
 ] as const
 
 export function Flame({ className = '' }: { className?: string }) {
@@ -39,6 +44,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const balances = useGame((s) => s.balances)
   const keyboards = useGame((s) => s.keyboards)
   const streak = useGame((s) => s.streak)
+  const windowStart = useGame((s) => s.competition.windowStart)
   const now = useClockNow(500)
   const [walletOpen, setWalletOpen] = useState(false)
   const trial = keyboards.find((k) => k.trialEndsAt != null && k.trialEndsAt > now)
@@ -63,7 +69,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">
           PROTOTYPE <Info id="landing.prototype" />
         </span>
-        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -77,6 +83,11 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
         </nav>
 
         <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 sm:gap-4">
+          {nextCutoffAt(windowStart) - now <= 60_000 && (
+            <Link to="/leaderboards" className="shrink-0 animate-pulse rounded-sm border border-ember px-2 py-0.5 text-[11px] font-bold tabular-nums text-ember">
+              CUTOFF {fmtDuration(nextCutoffAt(windowStart) - now)}
+            </Link>
+          )}
           {trial && trial.trialEndsAt != null && (
             <Stat>
               <span className="rounded-sm border border-amber-dim px-1.5 py-0.5">
@@ -106,10 +117,11 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
           {wallet ? (
             <Stat>
-              <span className="rounded-sm border border-line bg-panel px-2 py-0.5 text-amber">
+              <Link to="/wallet" className="rounded-sm border border-line bg-panel px-2 py-0.5 text-amber hover:border-amber-dim">
                 {wallet.handle} <span className="hidden text-amber-dim xl:inline">{shortAddress(wallet.address)}</span>
-              </span>
+              </Link>
               <Info id="bar.wallet" />
+              <NoticeBell />
             </Stat>
           ) : (
             <button
@@ -122,7 +134,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
         </div>
       </div>
-      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 md:hidden" aria-label="Main">
+      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label="Main">
         {NAV.map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
             {n.label}

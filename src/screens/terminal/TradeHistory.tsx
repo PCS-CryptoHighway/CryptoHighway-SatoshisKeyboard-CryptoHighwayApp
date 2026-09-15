@@ -60,7 +60,8 @@ export function TradeHistory() {
               {history.slice(0, 12).map((t) => (
                 <tr key={t.id} className="border-t border-line">
                   <td className="py-1.5">
-                    <span className={t.side === 'long' ? 'text-data' : 'text-ember'}>{t.side.toUpperCase()}</span> {t.marketId} {fmtLeverage(t.leverage)}
+                    <span className={t.side === 'long' ? 'text-data' : 'text-ember'}>{t.side.toUpperCase()}</span> {t.marketId} {fmtLeverage(t.leverage)}{' '}
+                    <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{(t.mode ?? 'play').toUpperCase()}</span>
                     <div className="text-[10px] text-amber-dim">{REASON[t.reason]}</div>
                   </td>
                   <td className="py-1.5">

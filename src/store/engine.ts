@@ -1,4 +1,7 @@
 import { useEffect, useMemo } from 'react'
+import { callSim } from '../sim/bridge'
+import { nextCutoffAt } from '../sim/competition'
+import { runCutoff } from './cutoff'
 import { MARKET_BY_ID } from '../config/markets'
 import { clock } from '../core/clock'
 import { fmtSignedUsd } from '../core/format'
@@ -6,9 +9,13 @@ import { pushToast } from '../components/fx/toastStore'
 import { play } from '../fx/audio'
 import { crowdPools, makeRound, settle, withStake } from '../sim/arcade'
 import { tierName } from '../sim/keyboard'
-import { checkTriggers, closePosition, nextTrailAnchor, type CloseReason, type Position } from '../sim/perps'
+import { checkTriggers, closePosition, markPosition, nextTrailAnchor, type CloseReason, type Position } from '../sim/perps'
 import { getQuote, usePrices, useWatchSymbols } from './prices'
+import { fmtPrice } from '../core/format'
 import { useGame } from './store'
+
+const warnedLiquidation = new Set<string>()
+const lastRanks = new Map<string, number>()
 
 const REASON_TITLE: Record<CloseReason, string> = {
   liquidation: 'Liquidated',
@@ -63,7 +70,23 @@ export function useGameEngine() {
             }
           }
           const reason = checkTriggers(current, q.price, now)
-          if (reason) closeWithFeedback(current, q.price, now, reason)
+          if (reason) {
+            closeWithFeedback(current, q.price, now, reason)
+            continue
+          }
+          // Notification when the price has covered three quarters of the way to liquidation.
+          if (!current.waived && !warnedLiquidation.has(current.id)) {
+            const m = markPosition(current, q.price, now)
+            const room = Math.abs(current.entryPrice - m.liqPrice)
+            if (room > 0 && Math.abs(q.price - m.liqPrice) / room < 0.25) {
+              warnedLiquidation.add(current.id)
+              play('heartbeat', { gain: 0.7 })
+              const title = `Liquidation is close · ${current.marketId} ${current.side.toUpperCase()}`
+              const body = `Price $${fmtPrice(q.price)}, liquidation at $${fmtPrice(m.liqPrice)}.`
+              useGame.getState().pushNotice({ kind: 'liquidation', title, body, at: now })
+              pushToast({ tone: 'risk', title, body })
+            }
+          }
         }
       }),
     [],
@@ -98,6 +121,62 @@ export function useGameEngine() {
         pushToast({ tone: 'info', title: `Trial ${tierName(kb.tier)} returned to the forge`, body: 'Want it back? Forge it.' })
       }
     }, 250)
+    return () => window.clearInterval(id)
+  }, [])
+
+  // Daily cutoff at 00:00 UTC on the game clock.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const { competition } = useGame.getState()
+      if (competition.windowStart > clock.now()) {
+        // The presenter can send the clock back to real time; a window never starts in the future.
+        useGame.setState({ competition: { ...competition, windowStart: clock.now() } })
+      } else {
+        const due = nextCutoffAt(competition.windowStart)
+        if (clock.now() >= due) void runCutoff(due, true)
+      }
+    }, 1_000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  // Notification when the player drops out of a paid top 100.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const s = useGame.getState()
+      const windowStart = s.competition.windowStart
+      const trades = s.history.filter((t) => t.mode === 'craft' && !t.waived && t.closedAt >= windowStart)
+      if (!s.wallet || trades.length === 0) return
+      const kb = s.keyboards.find((k) => k.id === s.equippedId)
+      void callSim('craftBoards', {
+        seed: s.worldSeed,
+        windowStart,
+        now: clock.now(),
+        top: 0,
+        player: {
+          handle: s.wallet.handle,
+          tier: kb?.tier ?? 'standard',
+          plus: kb?.plus ?? 0,
+          startBalance: s.competition.startBalance,
+          teamId: s.competition.teamId,
+          trades: trades.map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
+        },
+      }).then((b) => {
+        for (const [lane, label, rank] of [
+          ['tradeAvg', 'trade PnL average', b.tradeAvg.you?.rank],
+          ['account', 'account %', b.account.you?.rank],
+        ] as const) {
+          if (rank == null) continue
+          const key = `${windowStart}:${lane}`
+          const before = lastRanks.get(key)
+          lastRanks.set(key, rank)
+          if (before != null && before <= 100 && rank > 100) {
+            const title = `Out of the top 100 · ${label}`
+            useGame.getState().pushNotice({ kind: 'dropped', title, body: `You slipped from #${before} to #${rank}.`, at: clock.now() })
+            pushToast({ tone: 'risk', title, body: `#${before} → #${rank}` })
+          }
+        }
+      })
+    }, 10_000)
     return () => window.clearInterval(id)
   }, [])
 }

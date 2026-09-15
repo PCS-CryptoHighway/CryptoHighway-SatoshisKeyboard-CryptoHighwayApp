@@ -35,7 +35,41 @@ const inventoryRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Inventory'), 'Inventory'),
 })
 
-const routeTree = rootRoute.addChildren([landingRoute, terminalRoute, forgeRoute, packsRoute, inventoryRoute])
+const leaderboardsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/leaderboards',
+  component: lazyRouteComponent(() => import('./screens/Leaderboards'), 'Leaderboards'),
+})
+
+const walletRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/wallet',
+  component: lazyRouteComponent(() => import('./screens/Wallet'), 'Wallet'),
+})
+
+const profileRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/profile',
+  component: lazyRouteComponent(() => import('./screens/Profile'), 'Profile'),
+})
+
+const transparencyRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/transparency',
+  component: lazyRouteComponent(() => import('./screens/Transparency'), 'Transparency'),
+})
+
+const routeTree = rootRoute.addChildren([
+  landingRoute,
+  terminalRoute,
+  forgeRoute,
+  packsRoute,
+  inventoryRoute,
+  leaderboardsRoute,
+  walletRoute,
+  profileRoute,
+  transparencyRoute,
+])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })
 

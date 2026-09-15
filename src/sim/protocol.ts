@@ -1,3 +1,4 @@
+import type { craftBoards, periodBoard } from './craft-field'
 import type { playBoard, strikeField } from './field'
 
 // Messages between the main thread and the simulation worker.
@@ -5,10 +6,14 @@ import type { playBoard, strikeField } from './field'
 export type SimRequest =
   | ({ kind: 'strikeField' } & Parameters<typeof strikeField>[0])
   | ({ kind: 'playBoard' } & Parameters<typeof playBoard>[0])
+  | ({ kind: 'craftBoards' } & Parameters<typeof craftBoards>[0])
+  | ({ kind: 'periodBoard' } & Parameters<typeof periodBoard>[0])
 
 export type SimResults = {
   strikeField: ReturnType<typeof strikeField>
   playBoard: ReturnType<typeof playBoard>
+  craftBoards: ReturnType<typeof craftBoards>
+  periodBoard: ReturnType<typeof periodBoard>
 }
 
 export type ToWorker =

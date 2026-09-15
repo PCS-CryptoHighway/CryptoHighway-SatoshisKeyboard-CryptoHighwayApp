@@ -4,6 +4,7 @@ import { ParticleLayer } from '../../fx/particles'
 import { PresenterPanel } from '../../presenter/PresenterPanel'
 import { useGameEngine } from '../../store/engine'
 import { useGame } from '../../store/store'
+import { CutoffCinematic } from '../fx/CutoffCinematic'
 import { Toasts } from '../fx/Toasts'
 import { InfoSheetHost } from '../info/InfoSheetHost'
 
@@ -41,6 +42,7 @@ export function RootLayout() {
       <Outlet />
       <ParticleLayer />
       <Toasts />
+      <CutoffCinematic />
       <InfoSheetHost />
       <PresenterPanel />
     </div>

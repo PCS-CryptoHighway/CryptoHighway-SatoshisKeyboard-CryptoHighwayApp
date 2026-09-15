@@ -34,6 +34,8 @@ export const DEMO = {
   },
   nft: { mintSol: 0.003, h2oUsd: 0.1, marginPct: 5, solUsdFallback: 150 },
   packs: { giftPackValueGold: 200 },
+  // Craft lanes pay 625 KEYS a day each (design doc). Play pools and weekly or monthly KEYS are demo values.
+  rewards: { playH2OPool: 1_000, playGoldPool: 500, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
   field: { playersLive: 3_000 },
   session: { keyTtlMs: 24 * 60 * 60_000 },
   cutoffUtcHour: 0,

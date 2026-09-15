@@ -4,13 +4,17 @@ import { MARKET_BY_ID } from '../config/markets'
 import { fmtPrice } from '../core/format'
 import type { AgentAction } from '../sim/agent'
 import { useQuote } from '../store/prices'
+import { useGame } from '../store/store'
 import { AiPanel } from './terminal/AiPanel'
 import { BoardPanel } from './terminal/BoardPanel'
+import { CraftPanel } from './terminal/CraftPanel'
 import { KeyboardDock } from './terminal/KeyboardDock'
 import { MarketList } from './terminal/MarketList'
+import { ModeSwitch } from './terminal/ModeSwitch'
 import { OrderPanel } from './terminal/OrderPanel'
 import { PositionPanel } from './terminal/PositionPanel'
 import { PriceChart } from './terminal/PriceChart'
+import { TokenCard } from './terminal/TokenCard'
 import { TradeHistory } from './terminal/TradeHistory'
 import { useTerminal } from './terminal/terminalStore'
 
@@ -57,8 +61,9 @@ function ChartHeader() {
 
 export function Terminal() {
   const marketId = useTerminal((s) => s.marketId)
+  const craft = useGame((s) => s.terminalMode === 'craft')
   return (
-    <div className="min-h-dvh">
+    <div className={`min-h-dvh transition-colors duration-700 ${craft ? 'bg-black' : ''}`}>
       <AppBar />
       <main className="mx-auto grid max-w-[1600px] gap-3 px-3 py-3 lg:grid-cols-[230px_minmax(0,1fr)_300px] xl:grid-cols-[250px_minmax(0,1fr)_330px]">
         <aside className="order-2 flex flex-col gap-3 lg:order-1">
@@ -66,9 +71,14 @@ export function Terminal() {
             <MarketList />
           </div>
           <KeyboardDock />
+          <TokenCard />
         </aside>
 
         <section className="order-1 flex min-w-0 flex-col gap-3 lg:order-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <ModeSwitch />
+            <span className="text-[10px] tracking-[0.3em] text-amber-dim">{craft ? 'QUIET · NO CHAT · NO SOCIAL FEED' : 'OPEN · SOCIAL · FUN'}</span>
+          </div>
           <div className="lg:hidden">
             <MarketList />
           </div>
@@ -84,8 +94,17 @@ export function Terminal() {
         </section>
 
         <aside className="order-3 flex flex-col gap-3">
-          <AiPanel onAction={applyAgentAction} />
-          <BoardPanel />
+          {craft ? (
+            <>
+              <CraftPanel />
+              <AiPanel key="craft-ai" onAction={applyAgentAction} defaultOpen={false} />
+            </>
+          ) : (
+            <>
+              <AiPanel key="play-ai" onAction={applyAgentAction} />
+              <BoardPanel />
+            </>
+          )}
         </aside>
       </main>
     </div>

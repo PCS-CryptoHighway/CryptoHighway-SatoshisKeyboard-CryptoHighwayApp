@@ -7,6 +7,8 @@ import { audioLatencyMs, setMuted } from '../fx/audio'
 import { jumpToBeat } from '../screens/onboarding/jump'
 import { useOnboarding } from '../screens/onboarding/onboarding'
 import { simWorkerStatus } from '../sim/bridge'
+import { nextCutoffAt } from '../sim/competition'
+import { runCutoff } from '../store/cutoff'
 import { useGame } from '../store/store'
 
 function Btn({ onClick, children, active = false }: { onClick: () => void; children: ReactNode; active?: boolean }) {
@@ -35,6 +37,7 @@ export function PresenterPanel() {
   const audioOn = useGame((s) => s.audioOn)
   const infoMode = useGame((s) => s.infoMode)
   const forceRelic = useGame((s) => s.forceRelic)
+  const forceTop = useGame((s) => s.forceCutoffTop)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -145,6 +148,11 @@ export function PresenterPanel() {
           Next pack: relic
         </Btn>
         <Btn onClick={() => useGame.getState().maxStandardItems()}>Standard items +10</Btn>
+        <Btn active={forceTop} onClick={() => useGame.getState().setForceCutoffTop(!forceTop)}>
+          Next cutoff: top 3
+        </Btn>
+        <Btn onClick={() => void runCutoff(clock.now(), false)}>Cutoff now</Btn>
+        <Btn onClick={() => clock.jump(Math.max(0, nextCutoffAt(useGame.getState().competition.windowStart) - clock.now() - 10_000))}>10 s to cutoff</Btn>
         <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
       </div>
     </aside>

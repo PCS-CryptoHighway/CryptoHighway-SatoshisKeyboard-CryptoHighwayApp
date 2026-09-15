@@ -19,3 +19,10 @@ export function demoMintAddress(seed: string): string {
   }
   return out
 }
+
+// Solana base plus priority fee for one transaction, paid by Kora and charged to the player in H2O.
+export const NETWORK_FEE_SOL = 0.000015
+
+export function networkFeeInH2O(solUsd: number, h2oUsd: number, marginPct: number): number {
+  return Math.ceil(((NETWORK_FEE_SOL * solUsd) / h2oUsd) * (1 + marginPct / 100) * 100) / 100
+}
