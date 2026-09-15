@@ -36,11 +36,23 @@ export const DEMO = {
   nft: { mintSol: 0.003, h2oUsd: 0.1, marginPct: 5, solUsdFallback: 150 },
   packs: { giftPackValueGold: 200 },
   // Craft lanes pay 625 KEYS a day each (design doc). Play pools and weekly or monthly KEYS are demo values.
-  rewards: { playH2OPool: 1_000, playGoldPool: 500, arcadeH2OPool: 400, arcadeGoldPool: 250, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
+  rewards: { playH2OPool: 1_000, playGoldPool: 500, arcadeH2OPool: 400, arcadeGoldPool: 250, manipH2OPool: 400, manipGoldPool: 250, weeklyPool: 1_250, monthlyPool: 2_500, keysUsd: 1 },
   // Daily Streak gold grows with the streak; the design leaves the amounts open.
   streak: { baseGold: 10, stepGold: 2, capGold: 60 },
   invite: { inviterGold: 100, inviteeGold: 100, joinAfterMs: 6_000, playAfterMs: 14_000 },
   gift: { expiryMs: 72 * 3_600_000, claimAfterMs: 9_000 },
+  // Manipulation mode: a position costs 1 gold per 1x and no H2O (design doc). Margins, fees and schedules are demo values.
+  manipulation: {
+    margins: [100, 500, 1_000, 5_000],
+    liquidationLossPct: 90,
+    launchFeeGold: 20,
+    devBuys: [0, 250, 1_000, 5_000],
+    buys: [50, 250, 1_000, 5_000],
+    vestPcts: [0, 10, 20, 50, 80],
+    vestCliffDays: 7,
+    vestDays: 30,
+    feedWindowMs: 90 * 60_000,
+  },
   seasons: { lengthDays: 60, championKeys: 5_000, disputeDays: 7 },
   field: { playersLive: 3_000 },
   session: { keyTtlMs: 24 * 60 * 60_000 },

@@ -26,5 +26,6 @@ export function pathCheck(s: State): PathCheck {
     craftTasted: s.craftIntroSeen || s.history.some((t) => t.mode === 'craft'),
     boardsSeen: s.visited.includes('boards'),
     legendSeen: s.visited.includes('legend'),
+    manipTried: s.manip.orders.length > 0 || s.manip.tokenTrades.length > 0 || s.manip.launches.length > 0,
   }
 }

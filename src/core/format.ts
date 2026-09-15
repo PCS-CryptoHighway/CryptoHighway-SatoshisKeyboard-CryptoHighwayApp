@@ -84,3 +84,21 @@ export function fmtDuration(ms: number): string {
 export function fmtDays(n: number): string {
   return `${fmtInt(n)} ${n === 1 ? 'day' : 'days'}`
 }
+
+// Large amounts such as market caps and token counts: 950, 12.3K, 4.56M, 1.2B.
+export function fmtCompact(n: number): string {
+  const a = Math.abs(n)
+  const [div, suffix] = a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : a >= 1e3 ? [1e3, 'K'] : [1, '']
+  const v = a / div
+  const s = v.toLocaleString('en-US', { maximumFractionDigits: div === 1 ? 0 : v >= 100 ? 0 : v >= 10 ? 1 : 2 })
+  return (n < 0 ? MINUS : '') + s + suffix
+}
+
+// How long ago: 42s, 7m, 3h 05m.
+export function fmtAgo(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  if (s < 60) return `${s}s`
+  const m = Math.floor(s / 60)
+  if (m < 60) return `${m}m`
+  return `${Math.floor(m / 60)}h ${(m % 60).toString().padStart(2, '0')}m`
+}

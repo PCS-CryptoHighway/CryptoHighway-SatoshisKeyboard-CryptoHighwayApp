@@ -107,6 +107,18 @@ const eventsRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Events'), 'Events'),
 })
 
+const manipulationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/manipulation',
+  component: lazyRouteComponent(() => import('./screens/Manipulation'), 'Manipulation'),
+})
+
+const launchRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/launch',
+  component: lazyRouteComponent(() => import('./screens/Launch'), 'Launch'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -125,6 +137,8 @@ const routeTree = rootRoute.addChildren([
   inviteRoute,
   arcadeRoute,
   eventsRoute,
+  manipulationRoute,
+  launchRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

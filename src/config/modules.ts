@@ -11,7 +11,7 @@ export const MODULE_BUILT = {
   mergeFall: false,
   duel: false,
   lfa: false,
-  manipulation: false,
+  manipulation: true,
   royale: false,
 } satisfies Record<string, boolean>
 

@@ -10,7 +10,7 @@ import { randomSeedHex, rollBps, type SeedCommit } from '../sim/dice'
 import { eventPayout, type EventMarket } from '../sim/events'
 import type { ForgeItemKind, Forgeable, StepCost } from '../sim/forge'
 import { demoAddress, makeHandle } from '../sim/handles'
-import { batteryCost, leverageOf, type Mode, type Tier } from '../sim/keyboard'
+import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
 import type { ClosedTrade, Position } from '../sim/perps'
@@ -20,7 +20,10 @@ import { PLAYER_TEAM_ID } from '../sim/craft-field'
 import { STREAK_MILESTONES, streakGold } from '../sim/growth'
 import { LEGEND_PRICE_KEY, type KeeperRecord } from '../sim/legend'
 import { TRIAL_UNLOCKS, trialIdOf } from '../sim/trial'
+import { RESERVED_TICKERS, STEP_MS, applyPlayerTrade, initialToken, playerLaunch, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef } from '../sim/launchpad'
+import { LOOKBACK_MS, MANIP_BY_ID, bookAt, crowdReaction, liquidationPrice, positionPnl, priceNow, walkBook, type Fill, type Impact, type ManipInstrumentId, type ManipPosition } from '../sim/manip-market'
 import { previewForge } from './forgeRules'
+import { findTokenDef, tokenStateAt } from './tokens'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 3
@@ -197,6 +200,82 @@ export type GiftEntry = {
 
 export type StreakPing = { days: number; gold: number; milestone: number | null; at: number }
 
+export type ManipCloseReason = 'manual' | 'liquidation' | 'trial-ended'
+
+// Every order in the simulated market, kept for the records that open after the cutoff.
+export type ManipOrderRecord = {
+  id: string
+  instrumentId: ManipInstrumentId
+  side: 'buy' | 'sell'
+  kind: 'open' | 'close' | 'liquidation'
+  notional: number
+  avgPrice: number
+  midBefore: number
+  midAfter: number
+  levels: number
+  at: number
+  positionId: string
+}
+
+export type ManipClosed = {
+  id: string
+  instrumentId: ManipInstrumentId
+  side: 'long' | 'short'
+  margin: number
+  leverage: number
+  entry: number
+  exit: number
+  pnl: number
+  payout: number
+  reason: ManipCloseReason
+  openedAt: number
+  closedAt: number
+}
+
+// Tokens the player holds; dev = the launch bag bought with their own dev buy.
+export type TokenBag = { tokenId: string; tokens: number; cost: number; dev: boolean }
+
+// Realized simulated profit: what the manipulation board counts.
+export type ManipRealized = { at: number; pnl: number; source: 'position' | 'token' | 'launch-bag' | 'fees'; ref: string }
+
+export type ManipState = {
+  // Pushes on the simulated market: the player's orders, the crowd's answers to them and presenter pushes.
+  impacts: Impact[]
+  positions: ManipPosition[]
+  closed: ManipClosed[]
+  orders: ManipOrderRecord[]
+  launches: TokenDef[]
+  tokenTrades: PlayerTokenTrade[]
+  bags: TokenBag[]
+  realized: ManipRealized[]
+  feesClaimed: Record<string, number>
+  forced: ForcedFlow[]
+  // Graduations and rugs already celebrated.
+  seen: string[]
+}
+
+export type ManipShow = {
+  kind: 'graduated' | 'rugged'
+  tokenId: string
+  ticker: string
+  name: string
+  role: 'creator' | 'holder' | 'rugger' | 'watcher'
+  marketCap: number
+  // Graduation: the last three minutes. Rug: from the last trade before it.
+  change: number
+  proceeds: number | null
+  at: number
+}
+
+export type ManipOpenResult =
+  | { status: 'ok'; position: ManipPosition; fill: Fill; midBefore: number; reaction: Impact | null }
+  | { status: 'no-keyboard' | 'no-funds' | 'too-big' }
+  | { status: 'no-gold'; gold: number }
+
+export type LaunchResult = { status: 'ok'; def: TokenDef } | { status: 'no-wallet' | 'bad-name' | 'bad-ticker' | 'taken' | 'no-gold' | 'no-funds' }
+
+export type TokenTradeResult = { status: 'ok'; quote: number; tokens: number; fee: number; pnl: number | null } | { status: 'gone' | 'no-funds' | 'no-tokens' }
+
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
@@ -255,6 +334,10 @@ type GameState = {
   forceArcadeJackpot: boolean
   eventMarkets: EventMarket[]
   eventPositions: EventPosition[]
+  manip: ManipState
+  manipSelected: ManipInstrumentId
+  launchSelected: string | null
+  manipShow: ManipShow | null
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -327,10 +410,29 @@ type GameState = {
   listEventMarkets: (markets: EventMarket[]) => void
   buyEvent: (args: { marketId: string; side: 'yes' | 'no'; usd: number; priceCents: number; now: number }) => 'ok' | 'closed' | 'no-funds'
   resolveEventMarket: (id: string, yes: boolean, price: number | null, now: number) => void
+
+  selectManip: (id: ManipInstrumentId) => void
+  selectLaunch: (id: string | null) => void
+  openManip: (args: { instrumentId: ManipInstrumentId; side: 'long' | 'short'; margin: number; now: number }) => ManipOpenResult
+  closeManip: (positionId: string, now: number, reason: ManipCloseReason) => ManipClosed | null
+  pushManipImpact: (kind: 'pump' | 'dump' | 'whale-buy' | 'whale-sell', now: number) => void
+  launchToken: (args: { name: string; ticker: string; devBuy: number; antiSniper: boolean; vestPct: number; now: number }) => LaunchResult
+  tradeToken: (args: { tokenId: string; side: 'buy' | 'sell'; quote?: number; tokens?: number; dev?: boolean; now: number }) => TokenTradeResult
+  claimCreatorFees: (tokenId: string, now: number) => number
+  forceTokenFlow: (kind: 'rug' | 'whale', tokenId: string, now: number) => void
+  markManipSeen: (key: string) => void
+  showManip: (show: ManipShow | null) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
   return { season: 1, batteries: 0, craftBatteries: 0, trialEndsAt: null, nft: null, keysSpent: 0, positions: 0, bestRank: null, ...partial }
+}
+
+const EMPTY_MANIP: ManipState = { impacts: [], positions: [], closed: [], orders: [], launches: [], tokenTrades: [], bags: [], realized: [], feesClaimed: {}, forced: [], seen: [] }
+
+// Pushes older than the lookback have faded out of every price.
+function pruneImpacts(impacts: Impact[], now: number): Impact[] {
+  return impacts.filter((e) => e.at > now - LOOKBACK_MS).slice(-400)
 }
 
 function advanceDice(dice: DiceState, used: number): DiceState {
@@ -404,6 +506,10 @@ export const useGame = create<GameState>()(
       forceArcadeJackpot: false,
       eventMarkets: [],
       eventPositions: [],
+      manip: EMPTY_MANIP,
+      manipSelected: 'KEYS',
+      launchSelected: null,
+      manipShow: null,
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -1003,6 +1109,200 @@ export const useGame = create<GameState>()(
         })
       },
 
+      selectManip: (id) => set({ manipSelected: id }),
+      selectLaunch: (id) => set({ launchSelected: id }),
+
+      // A market order on a virtual copy: it walks the simulated book at the keyboard's leverage and moves the price.
+      openManip: ({ instrumentId, side, margin, now }) => {
+        const s = get()
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        if (!kb) return { status: 'no-keyboard' }
+        const leverage = leverageOf(kb.tier, kb.plus)
+        const gold = batteryCost('play', leverage).gold
+        if (!(margin > 0) || s.balances.usd + 1e-9 < margin) return { status: 'no-funds' }
+        if (s.balances.gold + 1e-9 < gold) return { status: 'no-gold', gold }
+        const inst = MANIP_BY_ID[instrumentId]
+        const mid = priceNow(s.worldSeed, inst, now, s.manip.impacts)
+        const requested = margin * leverage
+        const fill = walkBook(bookAt(s.worldSeed, inst, mid, now), inst, mid, side === 'long' ? 'buy' : 'sell', requested)
+        if (fill.notional < requested * 0.999) return { status: 'too-big' }
+        const id = `manip-${now}-${s.manip.orders.length}`
+        const position: ManipPosition = {
+          id,
+          instrumentId,
+          side,
+          margin,
+          leverage,
+          notional: fill.notional,
+          qty: fill.qty,
+          entry: fill.avgPrice,
+          liq: liquidationPrice(side, fill.avgPrice, leverage),
+          openedAt: now,
+          gold,
+          keyboardId: kb.id,
+          keyboardName: displayName(kb),
+        }
+        const push: Impact = { instrumentId, at: now, kind: 'you', logImpact: fill.logImpact, rampMs: 0, halfLifeMs: inst.halfLifeMs, size: fill.notional }
+        const reaction = crowdReaction(s.worldSeed, inst, id, now, fill.logImpact)
+        const order: ManipOrderRecord = { id: `${id}:open`, instrumentId, side: side === 'long' ? 'buy' : 'sell', kind: 'open', notional: fill.notional, avgPrice: fill.avgPrice, midBefore: mid, midAfter: fill.lastPrice, levels: fill.levels, at: now, positionId: id }
+        set({
+          balances: { ...s.balances, usd: cents(s.balances.usd - margin), gold: cents(s.balances.gold - gold) },
+          manip: {
+            ...s.manip,
+            positions: [...s.manip.positions, position],
+            impacts: pruneImpacts([...s.manip.impacts, push, ...(reaction ? [reaction] : [])], now),
+            orders: [order, ...s.manip.orders].slice(0, 120),
+          },
+        })
+        return { status: 'ok', position, fill, midBefore: mid, reaction }
+      },
+
+      // Closing walks the book the other way. A liquidation loses the margin, and its forced close still hits the book.
+      closeManip: (positionId, now, reason) => {
+        const s = get()
+        const pos = s.manip.positions.find((p) => p.id === positionId)
+        if (!pos) return null
+        const inst = MANIP_BY_ID[pos.instrumentId]
+        const mid = priceNow(s.worldSeed, inst, now, s.manip.impacts)
+        const side = pos.side === 'long' ? 'sell' : 'buy'
+        const fill = walkBook(bookAt(s.worldSeed, inst, mid, now), inst, mid, side, pos.qty, 'qty')
+        const liquidated = reason === 'liquidation'
+        const exit = liquidated ? pos.liq : fill.avgPrice
+        const payout = liquidated ? 0 : cents(Math.max(0, pos.margin + positionPnl(pos, exit)))
+        const closed: ManipClosed = {
+          id: pos.id,
+          instrumentId: pos.instrumentId,
+          side: pos.side,
+          margin: pos.margin,
+          leverage: pos.leverage,
+          entry: pos.entry,
+          exit,
+          pnl: cents(payout - pos.margin),
+          payout,
+          reason,
+          openedAt: pos.openedAt,
+          closedAt: now,
+        }
+        const push: Impact = { instrumentId: pos.instrumentId, at: now, kind: liquidated ? 'liquidation' : 'you', logImpact: fill.logImpact, rampMs: 0, halfLifeMs: inst.halfLifeMs, size: fill.notional }
+        const order: ManipOrderRecord = { id: `${pos.id}:${liquidated ? 'liquidation' : 'close'}`, instrumentId: pos.instrumentId, side, kind: liquidated ? 'liquidation' : 'close', notional: fill.notional, avgPrice: fill.avgPrice, midBefore: mid, midAfter: fill.lastPrice, levels: fill.levels, at: now, positionId: pos.id }
+        set({
+          balances: { ...s.balances, usd: cents(s.balances.usd + payout) },
+          manip: {
+            ...s.manip,
+            positions: s.manip.positions.filter((p) => p.id !== pos.id),
+            closed: [closed, ...s.manip.closed].slice(0, 60),
+            impacts: pruneImpacts([...s.manip.impacts, push], now),
+            orders: [order, ...s.manip.orders].slice(0, 120),
+            realized: [{ at: now, pnl: closed.pnl, source: 'position' as const, ref: pos.id }, ...s.manip.realized].slice(0, 300),
+          },
+        })
+        return closed
+      },
+
+      // Presenter: a pump, a dump or a whale on the instrument open in manipulation mode.
+      pushManipImpact: (kind, now) => {
+        const s = get()
+        const inst = MANIP_BY_ID[s.manipSelected]
+        const whale = kind === 'whale-buy' || kind === 'whale-sell'
+        const magnitude = whale ? 0.05 : 0.12
+        const push: Impact = {
+          instrumentId: inst.id,
+          at: now,
+          kind,
+          logImpact: kind === 'pump' || kind === 'whale-buy' ? magnitude : -magnitude,
+          rampMs: whale ? 0 : 50_000,
+          halfLifeMs: inst.halfLifeMs * (whale ? 1 : 1.5),
+          size: inst.depth * (whale ? 14 : 9),
+        }
+        set({ manip: { ...s.manip, impacts: pruneImpacts([...s.manip.impacts, push], now) } })
+      },
+
+      launchToken: ({ name, ticker, devBuy, antiSniper, vestPct, now }) => {
+        const s = get()
+        if (!s.wallet) return { status: 'no-wallet' }
+        const cleanName = name.trim().replace(/\s+/g, ' ')
+        const cleanTicker = ticker.trim().toUpperCase()
+        if (!/^[A-Za-z0-9 ]{2,24}$/.test(cleanName)) return { status: 'bad-name' }
+        if (!/^[A-Z0-9]{2,6}$/.test(cleanTicker)) return { status: 'bad-ticker' }
+        if (RESERVED_TICKERS.has(cleanTicker) || s.manip.launches.some((d) => d.ticker === cleanTicker)) return { status: 'taken' }
+        const fee = DEMO.manipulation.launchFeeGold
+        if (s.balances.gold + 1e-9 < fee) return { status: 'no-gold' }
+        if (devBuy < 0 || s.balances.usd + 1e-9 < devBuy) return { status: 'no-funds' }
+        const def = playerLaunch({ seed: s.worldSeed, id: `you-${now}`, ticker: cleanTicker, name: cleanName, creator: s.wallet.handle, launchedAt: now, antiSniper, vestPct, devBuy })
+        const devTokens = initialToken(def).devTokens
+        set({
+          balances: { ...s.balances, usd: cents(s.balances.usd - devBuy), gold: cents(s.balances.gold - fee) },
+          launchSelected: def.id,
+          manip: {
+            ...s.manip,
+            launches: [def, ...s.manip.launches].slice(0, 40),
+            bags: devTokens > 0 ? [{ tokenId: def.id, tokens: devTokens, cost: devBuy, dev: true }, ...s.manip.bags] : s.manip.bags,
+          },
+        })
+        return { status: 'ok', def }
+      },
+
+      // A trade on the bonding curve (or the pool after graduation), applied to the same replayed state everyone sees.
+      tradeToken: ({ tokenId, side, quote = 0, tokens = 0, dev = false, now }) => {
+        const s = get()
+        const def = findTokenDef(s.worldSeed, tokenId, s.manip.launches)
+        if (!def || now < def.launchedAt) return { status: 'gone' }
+        const bag = s.manip.bags.find((b) => b.tokenId === tokenId && b.dev === dev) ?? null
+        if (side === 'buy' && (dev || !(quote > 0) || s.balances.usd + 1e-9 < quote)) return { status: 'no-funds' }
+        if (side === 'sell' && (!bag || !(tokens > 0))) return { status: 'no-tokens' }
+        const handle = s.wallet?.handle ?? 'you'
+        const state = tokenStateAt(s.worldSeed, def, now, s.manip.tokenTrades, handle, s.manip.forced)
+        const trade: PlayerTokenTrade = { tokenId, at: now, side, quote: side === 'buy' ? quote : 0, tokens: side === 'sell' && bag ? Math.min(tokens, bag.tokens) : 0, dev }
+        const fill = applyPlayerTrade(def, state, trade, handle)
+        let bags = s.manip.bags
+        let realized = s.manip.realized
+        let usd = s.balances.usd
+        let pnl: number | null = null
+        if (side === 'buy') {
+          usd -= quote
+          bags = bag ? bags.map((b) => (b === bag ? { ...b, tokens: b.tokens + fill.tokens, cost: b.cost + quote } : b)) : [{ tokenId, tokens: fill.tokens, cost: quote, dev: false }, ...bags]
+        } else if (bag) {
+          const costOut = bag.cost * Math.min(1, fill.tokens / bag.tokens)
+          pnl = fill.quote - costOut
+          usd += fill.quote
+          const left = bag.tokens - fill.tokens
+          bags = left < 1 ? bags.filter((b) => b !== bag) : bags.map((b) => (b === bag ? { ...b, tokens: left, cost: b.cost - costOut } : b))
+          realized = [{ at: now, pnl, source: dev ? ('launch-bag' as const) : ('token' as const), ref: tokenId }, ...realized].slice(0, 300)
+        }
+        set({ balances: { ...s.balances, usd: cents(usd) }, manip: { ...s.manip, bags, realized, tokenTrades: [...s.manip.tokenTrades, trade].slice(-400) } })
+        return { status: 'ok', quote: fill.quote, tokens: fill.tokens, fee: fill.fee, pnl }
+      },
+
+      // Half of every trading fee on the player's own launch, before and after graduation.
+      claimCreatorFees: (tokenId, now) => {
+        const s = get()
+        const def = s.manip.launches.find((d) => d.id === tokenId)
+        if (!def || now < def.launchedAt) return 0
+        const state = tokenStateAt(s.worldSeed, def, now, s.manip.tokenTrades, s.wallet?.handle ?? 'you', s.manip.forced)
+        const already = s.manip.feesClaimed[tokenId] ?? 0
+        const amount = Math.floor((state.curve.creatorFees - already) * 100) / 100
+        if (amount < 0.01) return 0
+        set({
+          balances: { ...s.balances, usd: cents(s.balances.usd + amount) },
+          manip: {
+            ...s.manip,
+            feesClaimed: { ...s.manip.feesClaimed, [tokenId]: already + amount },
+            realized: [{ at: now, pnl: amount, source: 'fees' as const, ref: tokenId }, ...s.manip.realized].slice(0, 300),
+          },
+        })
+        return amount
+      },
+
+      // Presenter: lands on the next simulation step, so the live state and every replay agree.
+      forceTokenFlow: (kind, tokenId, now) =>
+        set((s) => ({ manip: { ...s.manip, forced: [...s.manip.forced, { tokenId, kind, at: (stepOf(now) + 1) * STEP_MS }].slice(-60) } })),
+
+      markManipSeen: (key) => {
+        if (!get().manip.seen.includes(key)) set((s) => ({ manip: { ...s.manip, seen: [...s.manip.seen, key].slice(-200) } }))
+      },
+
+      showManip: (show) => set({ manipShow: show }),
+
       // Unclaimed gifts go back to the sender when they expire.
       expireGifts: (now) => {
         const s = get()
@@ -1073,6 +1373,9 @@ export const useGame = create<GameState>()(
         visited: s.visited,
         eventMarkets: s.eventMarkets,
         eventPositions: s.eventPositions,
+        manip: s.manip,
+        manipSelected: s.manipSelected,
+        launchSelected: s.launchSelected,
       }),
     },
   ),

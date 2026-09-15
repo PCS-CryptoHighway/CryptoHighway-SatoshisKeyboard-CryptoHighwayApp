@@ -29,7 +29,7 @@ export function trialPhase(startedAt: number | null, now: number): TrialPhase | 
   return { elapsed, remaining, unlocked, next, ending: remaining > 0 && remaining <= DEMO.trial.endWarnMs, ended: remaining <= 0 }
 }
 
-export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend'
+export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend' | '/launch' | '/manipulation'
 
 // What happens when, done = the player already did it.
 export type PathCheck = {
@@ -40,6 +40,7 @@ export type PathCheck = {
   craftTasted: boolean
   boardsSeen: boolean
   legendSeen: boolean
+  manipTried: boolean
 }
 
 export type PathStep = {
@@ -65,7 +66,7 @@ export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'lfa', fromMin: 14, toMin: 17, title: 'Laser Focus Again', body: 'Lit targets on the keycaps, then a focus session.', route: null, module: 'lfa', done: () => false },
   { id: 'craft', fromMin: 17, toMin: 20, title: 'Taste Craft', body: 'The screen goes quiet. Trial keyboards don’t count here.', route: '/terminal', module: 'craft', done: (c) => c.craftTasted },
   { id: 'legendary', fromMin: 20, toMin: 20, title: 'Trial Legendary unlocks', body: 'Engraved code lines glowing, up to 50x.', route: null, module: 'terminal', done: (_c, m) => m >= 20 },
-  { id: 'manipulation', fromMin: 20, toMin: 24, title: 'Manipulation mode', body: 'A virtual token launch, a whale pump, a rug.', route: null, module: 'manipulation', done: () => false },
+  { id: 'manipulation', fromMin: 20, toMin: 24, title: 'Manipulation mode', body: 'A virtual token launch, a whale pump, a rug.', route: '/launch', module: 'manipulation', done: (c) => c.manipTried },
   { id: 'royale', fromMin: 24, toMin: 27, title: 'Battle royale lobby', body: 'Twenty players, the lowest PnL out every minute.', route: null, module: 'royale', done: () => false },
   { id: 'boards', fromMin: 24, toMin: 27, title: 'Countdown to the cutoff', body: 'Who is on top right now, and what they would earn.', route: '/leaderboards', module: 'boards', done: (c) => c.boardsSeen },
   { id: 'legend', fromMin: 27, toMin: 29.5, title: 'Satoshi’s Keyboard', body: 'Keeper No. 7 may be vulnerable today. Then the council and the hall.', route: '/legend', module: 'legend', done: (c) => c.legendSeen },

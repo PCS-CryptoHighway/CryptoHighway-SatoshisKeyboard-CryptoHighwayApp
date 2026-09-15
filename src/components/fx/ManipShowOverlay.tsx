@@ -1,0 +1,99 @@
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect } from 'react'
+import { fmtCompact, fmtSignedUsd } from '../../core/format'
+import { play } from '../../fx/audio'
+import { emit } from '../../fx/particles'
+import { useGame, type ManipShow } from '../../store/store'
+
+const CRACKS = [
+  'M500 300 L430 212 L446 140 L382 62 L398 0',
+  'M500 300 L588 252 L642 270 L760 182 L1000 150',
+  'M500 300 L560 382 L538 452 L622 600',
+  'M500 300 L398 338 L330 320 L180 420 L0 444',
+  'M430 212 L330 190 L250 96',
+  'M588 252 L620 150 L702 88',
+  'M560 382 L680 420 L760 522',
+  'M398 338 L380 450 L290 560',
+]
+
+function subtitle(show: ManipShow): string {
+  if (show.kind === 'graduated') {
+    if (show.role === 'creator') return 'Your launch filled its curve. Half of every trade’s fee keeps coming to you.'
+    if (show.role === 'holder') return 'A token in your bag filled its curve and moved to the pool.'
+    return 'It filled its curve and moved to the pool.'
+  }
+  if (show.role === 'rugger') return `You sold your launch bag${show.proceeds != null ? `: ${fmtSignedUsd(show.proceeds)}` : ''}. Everyone sees it in the records after the cutoff.`
+  const fell = Math.max(0, Math.round(-show.change * 100))
+  const sold = 'The creator sold the launch bag.'
+  if (fell === 0) return sold
+  return show.role === 'holder' ? `${sold} The price fell ${fell}%, and your bag with it.` : `${sold} The price fell ${fell}%.`
+}
+
+// Rocket graduation and cracking rug: the launchpad's two big moments, on any screen.
+export function ManipShowOverlay() {
+  const show = useGame((s) => s.manipShow)
+
+  useEffect(() => {
+    if (!show) return
+    if (show.kind === 'graduated') {
+      play('whoosh', { gain: 0.8 })
+      play('chime', { gain: 0.5 })
+      emit('ember', window.innerWidth / 2, window.innerHeight * 0.85, 90, 1.6)
+    } else {
+      play('clang', { gain: 0.55, rate: 0.7 })
+      play('hiss', { gain: 0.5 })
+    }
+    const t = window.setTimeout(() => useGame.getState().showManip(null), 3_800)
+    return () => window.clearTimeout(t)
+  }, [show])
+
+  const dismiss = () => useGame.getState().showManip(null)
+
+  return (
+    <AnimatePresence>
+      {show?.kind === 'graduated' && (
+        <motion.div
+          key={`graduated-${show.at}`}
+          initial={{ opacity: 0.3 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onPointerDown={dismiss}
+          className="fixed inset-0 z-[71] flex flex-col items-center justify-center overflow-hidden bg-black/60 px-4 text-center"
+        >
+          <motion.svg viewBox="0 0 64 150" width="96" height="225" className="absolute" initial={{ y: 320 }} animate={{ y: -900 }} transition={{ duration: 3, ease: [0.55, 0, 0.9, 0.5] }} aria-hidden="true">
+            <motion.path d="M20 92h24c0 20-6 38-12 56-6-18-12-36-12-56z" fill="#ff5a1f" animate={{ opacity: [1, 0.55, 1] }} transition={{ repeat: Infinity, duration: 0.18 }} />
+            <path d="M26 92h12c0 12-3 22-6 34-3-12-6-22-6-34z" fill="#ffb000" />
+            <path d="M32 2c12 14 18 32 18 52v38H14V54C14 34 20 16 32 2z" fill="#1a140c" stroke="#ffb000" strokeWidth="2" />
+            <circle cx="32" cy="46" r="7" fill="#0a0806" stroke="#8cc6d9" strokeWidth="2" />
+            <path d="M14 72 2 96h12zM50 72l12 24H50z" fill="#b57a00" />
+          </motion.svg>
+          <p className="glow relative font-forge text-5xl font-bold tracking-[0.2em] text-amber sm:text-7xl">GRADUATED</p>
+          <p className="relative mt-2 text-xl font-bold text-data">${show.ticker} moved to the pool</p>
+          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(show)}</p>
+          <p className="relative mt-1 text-xs tabular-nums text-amber-dim">market cap ${fmtCompact(show.marketCap)} · virtual token</p>
+        </motion.div>
+      )}
+      {show?.kind === 'rugged' && (
+        <motion.div
+          key={`rugged-${show.at}`}
+          initial={{ opacity: 0.3 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onPointerDown={dismiss}
+          className="fixed inset-0 z-[71] flex animate-shake flex-col items-center justify-center overflow-hidden bg-black/70 px-4 text-center"
+        >
+          <svg viewBox="0 0 1000 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+            {CRACKS.map((d, i) => (
+              <motion.path key={d} d={d} fill="none" stroke="#ff5a1f" strokeWidth={i < 4 ? 3 : 1.5} strokeLinejoin="bevel" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0.05 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: 'easeOut' }} />
+            ))}
+          </svg>
+          <p className="relative font-forge text-5xl font-bold tracking-[0.2em] text-ember sm:text-7xl">RUGGED</p>
+          <p className="relative mt-2 text-xl font-bold text-amber">
+            ${show.ticker} · {show.name}
+          </p>
+          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(show)}</p>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

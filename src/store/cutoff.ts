@@ -9,6 +9,7 @@ import { teamNames, type CraftBoards, type LaneBoard } from '../sim/craft-field'
 import type { Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { protectionFor } from '../sim/legend'
+import { manipBoard } from '../sim/manip-board'
 import { laneReward, rentInKeys } from '../sim/rewards'
 import { getQuote } from './prices'
 import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
@@ -27,6 +28,8 @@ export function buildCutoffRecord(a: {
   play: { rank: number | null; value: number | null }
   // The Arcade board pays H2O and gold like every Play module.
   arcade?: { rank: number | null }
+  // So does manipulation mode's.
+  manip?: { rank: number | null }
   weekly: PeriodLanes | null
   monthly: PeriodLanes | null
   firstKeysPaid: boolean
@@ -68,6 +71,10 @@ export function buildCutoffRecord(a: {
   if (a.arcade?.rank) {
     const rank = a.arcade.rank
     lines.push({ lane: 'arcade', label: 'Play · Arcade', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.arcadeH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.arcadeGoldPool) * 100) / 100, share: null })
+  }
+  if (a.manip?.rank) {
+    const rank = a.manip.rank
+    lines.push({ lane: 'manip', label: 'Play · manipulation mode', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.manipH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.manipGoldPool) * 100) / 100, share: null })
   }
   if (a.weekly) {
     lane('weeklyTradeAvg', 'Weekly · trade PnL average', a.weekly.tradeAvg)
@@ -200,6 +207,15 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       arcade = { rank: board.you?.rank ?? null }
     }
 
+    const manipDay = s.manip.realized.filter((r) => r.at > windowStart && r.at <= cutoffAt)
+    let manip: { rank: number | null } = { rank: null }
+    if (manipDay.length > 0) {
+      const pnlPct = (manipDay.reduce((n, r) => n + r.pnl, 0) / Math.max(1, s.competition.startBalance)) * 100
+      const equipped = s.keyboards.find((k) => k.id === s.equippedId)
+      const board = manipBoard({ seed: s.worldSeed, dayKey: utcDayKey(windowStart), dayStart: windowStart, now: cutoffAt, you: { handle: s.wallet.handle, tier: equipped?.tier ?? tier, plus: equipped?.plus ?? plus, pnlPct, orders: manipDay.length }, top: 1 })
+      manip = { rank: board.you?.rank ?? null }
+    }
+
     const periodLanes = async (key: string, days: number, since: number, pool: number): Promise<PeriodLanes> => {
       const past = s.cutoffs.filter((c) => c.windowStart >= since)
       const trades = past.reduce((n, c) => n + c.craftTrades, 0) + craftTrades.length
@@ -225,6 +241,7 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       craft,
       play,
       arcade,
+      manip,
       weekly,
       monthly,
       firstKeysPaid: s.competition.firstKeysPaid,

@@ -9,9 +9,11 @@ import { useOnboarding } from '../screens/onboarding/onboarding'
 import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
 import { rivalHandle } from '../sim/legend'
+import { MANIP_BY_ID } from '../sim/manip-market'
 import { runCutoff } from '../store/cutoff'
 import { getQuote } from '../store/prices'
 import { useGame } from '../store/store'
+import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
 
 function Btn({ onClick, children, active = false }: { onClick: () => void; children: ReactNode; active?: boolean }) {
   return (
@@ -42,6 +44,7 @@ const TRIAL_JUMPS = [
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
   { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
+  { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
   { id: 'm24', min: 24, label: '24:00 · Countdown to the cutoff', to: '/leaderboards' },
   { id: 'm27', min: 27, label: '27:00 · Satoshi’s Keyboard', to: '/legend' },
   { id: 'm29', min: 29.5, label: '29:30 · Trial ends in 0:30', to: '/terminal' },
@@ -57,6 +60,7 @@ export function PresenterPanel() {
   const botProtected = useGame((s) => s.legend.botProtected)
   const usForced = useGame((s) => s.usMarketForced)
   const jackpotNext = useGame((s) => s.forceArcadeJackpot)
+  const manipSelected = useGame((s) => s.manipSelected)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -118,6 +122,30 @@ export function PresenterPanel() {
         game.resolveEventMarket(m.id, m.simulatedYes, null, now)
       }
     }
+  }
+
+  // The launch to push: the one open on the launchpad, or the newest crowd launch that still can be.
+  const launchTarget = (kind: 'rug' | 'whale'): string | null => {
+    const g = useGame.getState()
+    const now = clock.now()
+    const handle = g.wallet?.handle ?? 'you'
+    const usable = (id: string | null): string | null => {
+      const def = id ? findTokenDef(g.worldSeed, id, g.manip.launches) : null
+      if (!def || def.launchedAt > now || (kind === 'rug' && def.you)) return null
+      const st = tokenStateAt(g.worldSeed, def, now, g.manip.tokenTrades, handle, g.manip.forced)
+      if (kind === 'rug') return st.ruggedAt == null && st.devTokens > 0 ? def.id : null
+      return st.graduatedAt == null ? def.id : null
+    }
+    return usable(g.launchSelected) ?? feedTokens(g.worldSeed, now, g.manip.launches).map((d) => usable(d.id)).find((id) => id != null) ?? null
+  }
+
+  const pushLaunch = (kind: 'rug' | 'whale') => {
+    const id = launchTarget(kind)
+    if (!id) return
+    // Put it on screen, so the graduation or the rug gets its moment.
+    useGame.getState().selectLaunch(id)
+    useGame.getState().forceTokenFlow(kind, id, clock.now())
+    if (pathname !== '/launch') void navigate({ to: '/launch' })
   }
 
   const rivalClaims = () => {
@@ -213,6 +241,18 @@ export function PresenterPanel() {
             Next round: jackpot
           </Btn>
           <Btn onClick={resolveEvents}>Resolve events now</Btn>
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Manipulation mode · {MANIP_BY_ID[manipSelected].short}</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn onClick={() => useGame.getState().pushManipImpact('pump', clock.now())}>Pump</Btn>
+          <Btn onClick={() => useGame.getState().pushManipImpact('dump', clock.now())}>Dump</Btn>
+          <Btn onClick={() => useGame.getState().pushManipImpact('whale-buy', clock.now())}>Whale buys</Btn>
+          <Btn onClick={() => useGame.getState().pushManipImpact('whale-sell', clock.now())}>Whale sells</Btn>
+          <Btn onClick={() => pushLaunch('whale')}>Whale graduates a launch</Btn>
+          <Btn onClick={() => pushLaunch('rug')}>Creator rugs a launch</Btn>
         </div>
       </div>
 

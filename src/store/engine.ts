@@ -14,11 +14,16 @@ import { inviteStage } from '../sim/growth'
 import { trialPhase } from '../sim/trial'
 import { checkTriggers, closePosition, markPosition, nextTrailAnchor, type CloseReason, type Position } from '../sim/perps'
 import { getQuote, usePrices, useWatchSymbols } from './prices'
-import { fmtPrice } from '../core/format'
-import { useGame } from './store'
+import { fmtPrice, fmtUsd } from '../core/format'
+import { marketCap } from '../sim/bonding-curve'
+import { recentChange, rugDrop } from '../sim/launchpad'
+import { MANIP_BY_ID, allImpacts, crossedLiquidation, priceNow } from '../sim/manip-market'
+import { findTokenDef, tokenStateAt } from './tokens'
+import { useGame, type ManipCloseReason } from './store'
 
 const warnedLiquidation = new Set<string>()
 const lastRanks = new Map<string, number>()
+let lastWhaleCheck = 0
 
 const REASON_TITLE: Record<CloseReason, string> = {
   liquidation: 'Liquidated',
@@ -42,6 +47,21 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
     body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet)} after costs`,
   })
   return signed
+}
+
+const MANIP_TITLE: Record<ManipCloseReason, string> = { manual: 'Position closed', liquidation: 'Liquidated', 'trial-ended': 'Trial ended, position closed' }
+
+export function closeManipWithFeedback(positionId: string, now: number, reason: ManipCloseReason) {
+  const closed = useGame.getState().closeManip(positionId, now, reason)
+  if (!closed) return null
+  if (reason === 'liquidation') play('clang', { gain: 0.5, rate: 0.8 })
+  else play(closed.pnl >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
+  pushToast({
+    tone: reason === 'liquidation' || closed.pnl < 0 ? 'risk' : 'good',
+    title: `${MANIP_TITLE[reason]} · ${MANIP_BY_ID[closed.instrumentId].short} ${closed.side.toUpperCase()}`,
+    body: reason === 'liquidation' ? 'Margin lost. The forced close hit the simulated book.' : `${fmtSignedUsd(closed.pnl)} in the simulated market`,
+  })
+  return closed
 }
 
 // Runs the rules that must keep working on every screen: triggers, liquidations, Arcade locks and results, trial expiry.
@@ -120,6 +140,12 @@ export function useGameEngine() {
         }
       }
 
+      // Manipulation mode: liquidations against the simulated price; trial keyboards take their positions with them.
+      for (const pos of game.manip.positions) {
+        const price = priceNow(game.worldSeed, MANIP_BY_ID[pos.instrumentId], now, useGame.getState().manip.impacts)
+        if (crossedLiquidation(pos, price)) closeManipWithFeedback(pos.id, now, 'liquidation')
+        else if (!game.keyboards.some((k) => k.id === pos.keyboardId)) closeManipWithFeedback(pos.id, now, 'trial-ended')
+      }
     }, 250)
     return () => window.clearInterval(id)
   }, [])
@@ -157,6 +183,38 @@ export function useGameEngine() {
           s.resolveEventMarket(m.id, m.simulatedYes, null, now)
         }
       }
+      // The player's own tokens: a graduation or a rug gets its moment on any screen.
+      const m = s.manip
+      const handle = s.wallet?.handle ?? 'you'
+      for (const id of new Set([...m.launches.map((d) => d.id), ...m.bags.map((b) => b.tokenId)])) {
+        const def = findTokenDef(s.worldSeed, id, m.launches)
+        if (!def || def.launchedAt > now) continue
+        const st = tokenStateAt(s.worldSeed, def, now, m.tokenTrades, handle, m.forced)
+        for (const kind of ['graduated', 'rugged'] as const) {
+          const at = kind === 'graduated' ? st.graduatedAt : st.ruggedAt
+          const key = `${kind}:${id}`
+          if (at == null || m.seen.includes(key)) continue
+          s.markManipSeen(key)
+          if (now - at > 120_000) continue
+          // Only the player can rug their own launch.
+          const rugger = kind === 'rugged' && def.you
+          const proceeds = rugger ? (m.realized.find((r) => r.ref === id && r.source === 'launch-bag')?.pnl ?? null) : null
+          s.showManip({ kind, tokenId: id, ticker: def.ticker, name: def.name, role: rugger ? 'rugger' : def.you ? 'creator' : 'holder', marketCap: marketCap(st.curve), change: kind === 'rugged' ? rugDrop(st) : recentChange(st, now, 3 * 60_000), proceeds, at: now })
+        }
+      }
+      // A whale in an instrument the player holds sounds the alarm on every screen but manipulation mode's own.
+      if (m.positions.length > 0 && window.location.pathname !== '/manipulation') {
+        const since = Math.max(lastWhaleCheck, now - 5_000)
+        for (const id of new Set(m.positions.map((p) => p.instrumentId))) {
+          const inst = MANIP_BY_ID[id]
+          for (const e of allImpacts(s.worldSeed, inst, since, now, m.impacts)) {
+            if ((e.kind !== 'whale-buy' && e.kind !== 'whale-sell') || e.at <= since || e.at > now) continue
+            play('clang', { gain: 0.35, rate: 0.6 })
+            pushToast({ tone: 'risk', title: `Whale alarm · ${inst.short}`, body: `A whale ${e.kind === 'whale-buy' ? 'bought' : 'sold'} about ${fmtUsd(e.size)} at once. You have a position there.` })
+          }
+        }
+      }
+      lastWhaleCheck = now
       s.settleVotes(now)
       s.expireGifts(now)
       for (const invite of s.invites) if (!invite.rewarded && inviteStage(invite.createdAt, now) === 'playing') s.rewardInvite(invite.id)

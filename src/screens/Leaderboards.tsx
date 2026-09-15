@@ -7,6 +7,7 @@ import { clock } from '../core/clock'
 import { KEY_PER_KEYS, fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtSignedUsd, fmtUsd } from '../core/format'
 import { useClockNow } from '../core/useTicker'
 import { arcadeBoard, type ArcadeBoardRow } from '../sim/arcade'
+import { manipBoard, type ManipBoardRow } from '../sim/manip-board'
 import { callSim } from '../sim/bridge'
 import { DAY_MS, monthKey, nextCutoffAt, utcMidnight, weekKey } from '../sim/competition'
 import type { LaneBoard, TeamBoard } from '../sim/craft-field'
@@ -14,7 +15,7 @@ import { laneReward } from '../sim/rewards'
 import type { Tier } from '../sim/keyboard'
 import { useGame, utcDayKey } from '../store/store'
 
-type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'volume' | 'winRate'
+type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'volume' | 'winRate'
 type Period = 'daily' | 'weekly' | 'monthly' | 'all'
 
 type Row = { rank: number; handle: string; tier: Tier; plus: number; value: number; you: boolean; reward: string }
@@ -25,6 +26,7 @@ const LANES: Array<{ id: Lane; label: string; group: 'CRAFT · KEYS' | 'PLAY' | 
   { id: 'team', label: 'Team', group: 'CRAFT · KEYS' },
   { id: 'play', label: 'Cryptomarket', group: 'PLAY' },
   { id: 'arcade', label: 'Arcade', group: 'PLAY' },
+  { id: 'manip', label: 'Manipulation', group: 'PLAY' },
   { id: 'volume', label: 'Volume', group: 'NO REWARD' },
   { id: 'winRate', label: 'Win rate', group: 'NO REWARD' },
 ]
@@ -84,6 +86,17 @@ export function Leaderboards() {
         const b = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && rounds.length > 0 ? { handle: s.wallet.handle, profit, rounds: rounds.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arcadeH2OPool), 1)} H2O` : '')
         const map = (r: ArcadeBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: 'standard', plus: 0, value: r.profit, you: r.you, reward: reward(r.rank) })
+        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
+        return
+      }
+      if (lane === 'manip') {
+        const start = s.competition.windowStart
+        const realized = s.manip.realized.filter((r) => r.at > start)
+        const pnlPct = (realized.reduce((n, r) => n + r.pnl, 0) / Math.max(1, s.competition.startBalance)) * 100
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        const b = manipBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && realized.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct, orders: realized.length } : null, top: 20 })
+        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.manipH2OPool), 1)} H2O` : '')
+        const map = (r: ManipBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.pnlPct, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
         return
       }
@@ -281,7 +294,7 @@ export function Leaderboards() {
                     </div>
                   </div>
                 )}
-                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : 'Close a Craft trade to appear here.'}</p>}
+                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : 'Close a Craft trade to appear here.'}</p>}
               </>
             )}
           </section>

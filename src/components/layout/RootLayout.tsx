@@ -5,6 +5,7 @@ import { PresenterPanel } from '../../presenter/PresenterPanel'
 import { useGameEngine } from '../../store/engine'
 import { useGame } from '../../store/store'
 import { CutoffCinematic } from '../fx/CutoffCinematic'
+import { ManipShowOverlay } from '../fx/ManipShowOverlay'
 import { StreakToaster } from '../fx/StreakToaster'
 import { ThroneCinematic } from '../fx/ThroneCinematic'
 import { Toasts } from '../fx/Toasts'
@@ -60,6 +61,7 @@ export function RootLayout() {
       <TrialUnlockCinematic />
       <TrialEndCinematic />
       <ThroneCinematic />
+      <ManipShowOverlay />
       <InfoSheetHost />
       <PresenterPanel />
     </div>
