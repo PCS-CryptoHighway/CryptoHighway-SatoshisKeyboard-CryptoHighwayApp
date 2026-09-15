@@ -60,7 +60,7 @@ export function LfaItems() {
     if (r.status === 'success') {
       play('stamp', { gain: 0.6 })
       emitAt(target, 'spark', 36, 1.2)
-      pushToast({ tone: 'good', title: `${LFA_BASE_BY_ID[it.baseId].name} +${it.plus + 1}`, body: `Roll ${fmtInt(r.rollBps)} under ${fmtInt(r.chanceBps)}: both powers 4% stronger.` })
+      pushToast({ tone: 'good', title: `${LFA_BASE_BY_ID[it.baseId].name} +${it.plus + 1}`, body: `Roll ${fmtInt(r.rollBps)} under ${fmtInt(r.chanceBps)}: passive and secondary powers 4% stronger.` })
     } else {
       play('hiss', { gain: 0.4 })
       emitAt(target, 'steam', 14, 0.8)
@@ -128,7 +128,7 @@ export function LfaItems() {
         YOUR LFA ITEMS · {items.length} <Info id="lfa.drops" />
       </p>
       {items.length === 0 ? (
-        <p className="text-amber-dim">No items yet. Build a combo: every tenth combo rolls a drop, and your first drop is an item.</p>
+        <p className="text-amber-dim">No items yet. Build a combo: a drop rolls the first time a run’s combo reaches 10, 20, 30 and 40, and your first reflex roll is a sure item.</p>
       ) : (
         <ul className="max-h-[210px] space-y-1 overflow-y-auto pr-1">
           {items.map((it) => (
@@ -166,7 +166,9 @@ export function LfaItems() {
           </div>
           <dl className="mt-2 space-y-1">
             <div className="flex justify-between gap-3">
-              <dt className="text-amber-dim">Passive</dt>
+              <dt className="flex items-center gap-1 text-amber-dim">
+                Passive <Info id="lfa.items" />
+              </dt>
               <dd className="text-right">{passiveText(selected)}</dd>
             </div>
             <div className="flex justify-between gap-3">
@@ -178,7 +180,9 @@ export function LfaItems() {
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-amber-dim">Secondary</dt>
+              <dt className="flex items-center gap-1 text-amber-dim">
+                Secondary <Info id="lfa.reforge" />
+              </dt>
               <dd className="text-right">{affixText(selected)}</dd>
             </div>
             <div className="flex justify-between gap-3">

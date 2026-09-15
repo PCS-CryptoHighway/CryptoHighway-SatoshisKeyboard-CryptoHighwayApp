@@ -32,7 +32,7 @@ export const MANIP_INSTRUMENTS: readonly ManipInstrument[] = [
   { id: 'H2O', name: 'Sim H2O', short: 'sH2O', unit: '1 sim H2O', anchor: 0.1, vol: 0.2, depth: 1_400, tick: 0.0012, halfLifeMs: 5 * 60_000 },
   { id: 'GOLD', name: 'Sim gold', short: 'sGOLD', unit: '100 sim gold', anchor: 1, vol: 0.18, depth: 900, tick: 0.0015, halfLifeMs: 6 * 60_000 },
   { id: 'PARAGON', name: 'Sim Paragon keyboard', short: 'sPARAGON', unit: 'floor of one sim Paragon keyboard NFT', anchor: 120, vol: 0.3, depth: 480, tick: 0.004, halfLifeMs: 12 * 60_000 },
-  { id: 'PAL', name: 'Sim PAL keyboard', short: 'sPAL', unit: 'floor of one sim Primal Ancient Legendary keyboard NFT', anchor: 14_000, vol: 0.34, depth: 2_600, tick: 0.006, halfLifeMs: 20 * 60_000 },
+  { id: 'PAL', name: 'Sim Primal Ancient Legendary keyboard', short: 'sPAL', unit: 'floor of one sim Primal Ancient Legendary keyboard NFT', anchor: 14_000, vol: 0.34, depth: 2_600, tick: 0.006, halfLifeMs: 20 * 60_000 },
   { id: 'RELIC', name: 'Sim relic cosmetic', short: 'sRELIC', unit: 'floor of one sim relic cosmetic NFT', anchor: 45, vol: 0.38, depth: 260, tick: 0.005, halfLifeMs: 15 * 60_000 },
 ]
 

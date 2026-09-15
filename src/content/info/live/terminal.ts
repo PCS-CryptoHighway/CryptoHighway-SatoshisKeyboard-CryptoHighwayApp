@@ -1,0 +1,343 @@
+import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '../../../config/arcade-markets'
+import { DEMO } from '../../../config/demo-params'
+import { MARKETS, MARKET_BY_ID } from '../../../config/markets'
+import { fmtAgo, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../../core/format'
+import { nextCutoffAt } from '../../../sim/competition'
+import { batteryCost, displayName, fmtLeverage, leverageOf } from '../../../sim/keyboard'
+import { NETWORK_FEE_SOL, networkFeeInH2O } from '../../../sim/nft'
+import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '../../../sim/perps'
+import { nextUsMarketChange, usMarketOpen } from '../../../sim/usMarket'
+import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
+
+// Live values for the terminal, Craft, leaderboards, Arcade and event market sheets.
+
+const DAY = 86_400_000
+const THIN: ArcadeMarketId[] = ['KEYS', 'H2O', 'SPCX']
+
+// 2 days 4:05:09 past a day, h:mm:ss under it.
+const span = (ms: number) => (ms >= DAY ? `${fmtDays(Math.floor(ms / DAY))} ${fmtDuration(ms % DAY)}` : fmtDuration(ms))
+const onOff = (on: boolean) => (on ? 'on' : 'off')
+const feedLabel = (status: string) => (status === 'live' ? 'LIVE' : status === 'sim' ? 'SIM' : 'connecting')
+
+const equipped = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)
+
+// The position on the equipped keyboard (or the first open one), marked at the live price.
+function marked(ctx: LiveCtx, equippedOnly = false) {
+  const pos = ctx.game.positions.find((p) => p.keyboardId === ctx.game.equippedId) ?? (equippedOnly ? undefined : ctx.game.positions[0])
+  const quote = pos ? ctx.quote(MARKET_BY_ID[pos.marketId].symbol) : undefined
+  return pos && quote ? { pos, m: markPosition(pos, quote.price, ctx.now) } : null
+}
+
+const cutoffIn = (ctx: LiveCtx) => span(nextCutoffAt(ctx.game.competition.windowStart) - ctx.now)
+
+// Closed trades of one mode since the last cutoff, gifted First Strike trades left out, as the cutoff counts them.
+const sinceCutoff = (ctx: LiveCtx, mode: 'play' | 'craft') =>
+  ctx.game.history.filter((t) => (t.mode ?? 'play') === mode && !t.waived && t.closedAt >= ctx.game.competition.windowStart)
+
+const dayPct = (ctx: LiveCtx, pnl: number) => fmtPct((pnl / Math.max(1, ctx.game.competition.startBalance)) * 100)
+
+function monthCosts(ctx: LiveCtx): number {
+  const d = new Date(ctx.now)
+  const start = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)
+  return ctx.game.history.filter((t) => t.closedAt >= start).reduce((n, t) => n + t.costs.total, 0)
+}
+
+const feedRows: LiveFn = (ctx) =>
+  MARKETS.map((m): [string, string] => {
+    const q = ctx.quote(m.symbol)
+    return [m.id, q ? `$${fmtPrice(q.price)} · ${feedLabel(q.status)}` : '—']
+  })
+
+const batteryRows: LiveFn = (ctx) => {
+  const kb = equipped(ctx)
+  if (!kb) return []
+  const leverage = leverageOf(kb.tier, kb.plus)
+  const play = batteryCost('play', leverage)
+  const craft = batteryCost('craft', leverage)
+  const { gold, h2o } = ctx.game.balances
+  return [
+    ['Loaded', `${fmtInt(kb.batteries)} Play · ${fmtInt(kb.craftBatteries ?? 0)} Craft`],
+    ['Play battery', `${fmtAmount(play.gold, 1)} gold`],
+    ['Craft battery', `${fmtAmount(craft.gold, 1)} gold + ${fmtAmount(craft.h2o, 1)} H2O`],
+    ['You hold', `${fmtAmount(gold)} gold · ${fmtAmount(h2o)} H2O`],
+  ]
+}
+
+const arcadeDay: LiveFn = (ctx) => {
+  const day = ctx.game.arcade.filter((e) => e.settlement && e.closeAt > ctx.game.competition.windowStart)
+  return [
+    ['Arcade profit today', fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0))],
+    ['Rounds today', fmtInt(day.length)],
+    ['Cutoff in', cutoffIn(ctx)],
+  ]
+}
+
+export const TERMINAL_LIVE: LiveMap = {
+  'terminal.markets': feedRows,
+  'terminal.feed': feedRows,
+  'terminal.leverage': (ctx) => {
+    const kb = equipped(ctx)
+    return kb ? [['Keyboard', displayName(kb)], ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus))]] : []
+  },
+  'terminal.equip': (ctx) => {
+    const kb = equipped(ctx)
+    return [
+      ['Keyboards', fmtInt(ctx.game.keyboards.length)],
+      ['Equipped', kb ? displayName(kb) : 'none'],
+      ['Open positions', fmtInt(ctx.game.positions.length)],
+    ]
+  },
+  'terminal.side': (ctx) => {
+    const kb = equipped(ctx)
+    if (!kb) return []
+    const craft = ctx.game.terminalMode === 'craft'
+    return [
+      ['Mode', craft ? 'Craft' : 'Play'],
+      ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus))],
+      ['Batteries loaded', fmtInt(craft ? (kb.craftBatteries ?? 0) : kb.batteries)],
+    ]
+  },
+  'terminal.battery': batteryRows,
+  'terminal.margin': (ctx) => [
+    ['Virtual balance', fmtUsd(ctx.game.balances.usd)],
+    ['In open positions', fmtUsd(ctx.game.positions.reduce((n, p) => n + p.margin, 0))],
+  ],
+  'terminal.costs': (ctx) => {
+    const x = marked(ctx)
+    const rows: LiveRows = x
+      ? x.pos.waived
+        ? [['This position', 'costs gifted']]
+        : [
+            ['Paid at open', fmtUsd(x.pos.openFee + x.pos.impactFee + x.pos.entrySlippageUsd)],
+            ['Borrow so far', fmtUsd(x.m.borrow)],
+            ['Close fee now', fmtUsd(x.m.closeFee)],
+          ]
+      : []
+    return [...rows, ['Costs this month', fmtUsd(monthCosts(ctx))]]
+  },
+  'terminal.liquidation': (ctx) => {
+    const x = marked(ctx)
+    return x
+      ? [
+          ['Mark', `$${fmtPrice(x.m.price)}`],
+          ['Liquidation', `$${fmtPrice(x.m.liqPrice)}`],
+          ['Equity', fmtUsd(x.m.equity)],
+          ['Liquidates at equity', fmtUsd(x.pos.size * MAINTENANCE_RATE)],
+        ]
+      : []
+  },
+  'terminal.orders': (ctx) => {
+    const pos = ctx.game.positions.find((p) => p.keyboardId === ctx.game.equippedId) ?? ctx.game.positions[0]
+    if (!pos) return []
+    const trail = trailStopPrice(pos)
+    return [
+      ['Stop-loss', pos.sl != null ? `$${fmtPrice(pos.sl)}` : 'off'],
+      ['Take-profit', pos.tp != null ? `$${fmtPrice(pos.tp)}` : 'off'],
+      ['Trailing stop', trail != null ? `$${fmtPrice(trail)} · ${fmtNum(pos.trailPct ?? 0, 2)}%` : 'off'],
+    ]
+  },
+  'terminal.position': (ctx) => {
+    const x = marked(ctx)
+    return x
+      ? [
+          ['Net PnL', `${fmtSignedUsd(x.m.pnlNet)} · ${fmtPct(x.m.pnlPct)}`],
+          ['Held', fmtAgo(x.m.heldMs)],
+          ['Open positions', fmtInt(ctx.game.positions.length)],
+        ]
+      : []
+  },
+  'terminal.close': (ctx) => {
+    const x = marked(ctx)
+    return x
+      ? [
+          ['Back to your balance now', fmtUsd(Math.max(0, x.m.equity))],
+          ['Net PnL', fmtSignedUsd(x.m.pnlNet)],
+          ['Close fee', fmtUsd(x.m.closeFee)],
+        ]
+      : []
+  },
+  'terminal.heat': (ctx) => {
+    const x = marked(ctx, true)
+    return x ? [['Net PnL %', fmtPct(x.m.pnlPct)], ['Heat', fmtNum(Math.max(-1, Math.min(1, x.m.pnlPct / 5)), 2)]] : []
+  },
+  'terminal.history': (ctx) => {
+    const last = ctx.game.history[0]
+    return [
+      ['Signed records', fmtInt(ctx.game.history.length)],
+      ['Costs this month', fmtUsd(monthCosts(ctx))],
+      ['Last close', last ? `${fmtAgo(ctx.now - last.closedAt)} ago` : 'none yet'],
+      ['Session key', last?.sessionKeyId ?? '—'],
+    ]
+  },
+  'terminal.leaderboard': (ctx) => {
+    const trades = sinceCutoff(ctx, 'play')
+    return [
+      ['Your day %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
+      ['Play trades closed', fmtInt(trades.length)],
+      ['Balance at the last cutoff', fmtUsd(ctx.game.competition.startBalance)],
+      ['Cutoff in', cutoffIn(ctx)],
+    ]
+  },
+
+  'craft.mode': (ctx) => {
+    const { gold, h2o, key } = ctx.game.balances
+    return [
+      ['Mode', ctx.game.terminalMode === 'craft' ? 'Craft' : 'Play'],
+      ['Balances', `${fmtAmount(gold)} gold · ${fmtAmount(h2o)} H2O · ${fmtKeys(key)}`],
+    ]
+  },
+  'craft.battery': batteryRows,
+  'craft.fee': (ctx) => {
+    const quote = ctx.quote('SOLUSDT')
+    const sol = quote?.price ?? DEMO.nft.solUsdFallback
+    return [
+      ['SOL price', quote ? `$${fmtPrice(sol)}` : `$${fmtPrice(sol)} (fallback)`],
+      ['Network fee', `${NETWORK_FEE_SOL} SOL = ${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct))} H2O`],
+    ]
+  },
+  'craft.trial': (ctx) => {
+    const kb = equipped(ctx)
+    return kb ? [['Equipped', displayName(kb)], ['Craft', kb.trialEndsAt == null ? 'allowed' : `blocked · trial ends in ${fmtDuration(kb.trialEndsAt - ctx.now)}`]] : []
+  },
+  'craft.lanes': (ctx) => {
+    const trades = sinceCutoff(ctx, 'craft')
+    return [
+      ['Craft trades today', fmtInt(trades.length)],
+      ['Trade PnL average', trades.length ? fmtPct(trades.reduce((n, t) => n + t.pnlPct, 0) / trades.length) : '—'],
+      ['Account %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
+      ['Cutoff in', cutoffIn(ctx)],
+    ]
+  },
+  'craft.team': (ctx) => [
+    ['Your account % today', dayPct(ctx, sinceCutoff(ctx, 'craft').reduce((n, t) => n + t.pnlNet, 0))],
+    ['Cutoff in', cutoffIn(ctx)],
+  ],
+  'craft.privacy': (ctx) => [
+    ['Hide live positions', onOff(ctx.game.craftPrivacy.hideLive)],
+    ['Block copying', onOff(ctx.game.craftPrivacy.blockCopy)],
+  ],
+  'craft.cutoff': (ctx) => [
+    ['Next cutoff in', cutoffIn(ctx)],
+    ['Last cutoff', ctx.game.cutoffs[0]?.summary ?? 'none yet'],
+    ['KEYS token account', ctx.game.competition.firstKeysPaid ? 'open' : 'opens with your first KEYS reward'],
+  ],
+
+  'boards.periods': (ctx) => {
+    const d = new Date(ctx.now)
+    const midnight = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
+    const monday = midnight + ((8 - d.getUTCDay()) % 7 || 7) * DAY
+    const firstOfMonth = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)
+    return [
+      ['Daily cutoff in', cutoffIn(ctx)],
+      ['Weekly board closes in', span(monday - ctx.now)],
+      ['Monthly board closes in', span(firstOfMonth - ctx.now)],
+    ]
+  },
+  'boards.unrewarded': (ctx) => {
+    const trades = sinceCutoff(ctx, 'craft')
+    return [
+      ['Your volume', fmtUsd(trades.reduce((n, t) => n + t.size, 0))],
+      ['Your win rate', trades.length ? `${fmtNum((trades.filter((t) => t.pnlNet > 0).length / trades.length) * 100, 0)}%` : '—'],
+      ['Trades counted', fmtInt(trades.length)],
+    ]
+  },
+  'boards.play': (ctx) => {
+    const last = ctx.game.cutoffs[0]
+    return [
+      ['Your Play trades today', fmtInt(sinceCutoff(ctx, 'play').length)],
+      ['Last cutoff', last ? (last.h2o > 0 || last.gold > 0 ? `${fmtAmount(last.h2o)} H2O · ${fmtAmount(last.gold)} gold` : 'no Play reward') : 'none yet'],
+      ['Cutoff in', cutoffIn(ctx)],
+    ]
+  },
+  'boards.records': (ctx) => {
+    const last = ctx.game.cutoffs[0]
+    return [
+      ['Your signed records', fmtInt(ctx.game.history.length)],
+      ['Last cutoff', last ? `${fmtAgo(ctx.now - last.cutoffAt)} ago` : 'none yet'],
+    ]
+  },
+
+  'arcade.page': (ctx) => {
+    const open = usMarketOpen(ctx.now) || ctx.game.usMarketForced
+    return [...arcadeDay(ctx), ['Stock pools', open ? 'open' : 'paused, US exchange closed']]
+  },
+  'arcade.board': arcadeDay,
+  'arcade.round': (ctx) => {
+    const e = ctx.game.arcade.find((x) => !x.settlement)
+    if (!e) return []
+    return [
+      ['Your round', `${ARCADE_MARKET_BY_ID[e.market].name} ${Math.round((e.closeAt - e.lockAt) / 60_000)} min · ${e.side.toUpperCase()} ${fmtUsd(e.stake)}`],
+      e.lockPrice == null ? ['Locks in', fmtDuration(e.lockAt - ctx.now)] : ['Lock price', `$${fmtPrice(e.lockPrice)}`],
+      ['Closes in', fmtDuration(e.closeAt - ctx.now)],
+    ]
+  },
+  'arcade.running': (ctx) => {
+    const e = ctx.game.arcade.find((x) => !x.settlement && x.lockPrice != null)
+    if (!e || e.lockPrice == null) return []
+    const price = ctx.quote(ARCADE_MARKET_BY_ID[e.market].symbol)?.price
+    return [
+      ['Your running round', `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake)}`],
+      ['Lock price', `$${fmtPrice(e.lockPrice)}`],
+      ['Price now', price != null ? `$${fmtPrice(price)}` : '—'],
+      ['Ahead', price == null || price === e.lockPrice ? 'level' : price > e.lockPrice ? 'UP' : 'DOWN'],
+    ]
+  },
+  'arcade.pool': (ctx) => {
+    const e = ctx.game.arcade.find((x) => x.finalPools != null)
+    const pools = e?.finalPools
+    if (!e || !pools) return []
+    const side = e.side === 'up' ? pools.up : pools.down
+    return [
+      ['Last locked pool', fmtUsd(pools.up + pools.down)],
+      [`Your side, ${e.side.toUpperCase()}`, fmtUsd(side)],
+      ['Multiple if it wins', side > 0 ? `×${fmtNum((pools.up + pools.down) / side, 2)}` : '—'],
+    ]
+  },
+  'arcade.stocks': (ctx) => {
+    const open = usMarketOpen(ctx.now)
+    const next = nextUsMarketChange(ctx.now)
+    return [
+      ['US exchange', open ? 'open' : ctx.game.usMarketForced ? 'closed · opened by the presenter' : 'closed'],
+      [next.opens ? 'Opens in' : 'Closes in', span(next.at - ctx.now)],
+    ]
+  },
+  'arcade.thin': (ctx) =>
+    THIN.map((id): [string, string] => {
+      const market = ARCADE_MARKET_BY_ID[id]
+      const q = ctx.quote(market.symbol)
+      return [market.name, q ? `$${fmtPrice(q.price)} · ${feedLabel(q.status)}` : '—']
+    }),
+  'arcade.history': (ctx) => {
+    let streak = 0
+    for (const e of ctx.game.arcade) {
+      if (!e.settlement) continue
+      if (e.settlement.outcome !== 'win') break
+      streak++
+    }
+    const settled = ctx.game.arcade.filter((e) => e.settlement)
+    return [
+      ['Entries kept', fmtInt(ctx.game.arcade.length)],
+      ['Wins in a row', fmtInt(streak)],
+      ['Profit on those rounds', fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0))],
+    ]
+  },
+  'events.page': (ctx) => {
+    const open = ctx.game.eventPositions.filter((p) => p.payout == null)
+    const settled = ctx.game.eventPositions.filter((p) => p.payout != null)
+    return [
+      ['Open positions', fmtInt(open.length)],
+      ['Virtual dollars in', fmtUsd(open.reduce((n, p) => n + p.cost, 0))],
+      ['Settled PnL', fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0))],
+    ]
+  },
+  'events.contract': (ctx) => {
+    const p = ctx.game.eventPositions[0]
+    if (!p) return []
+    return [
+      ['Last buy', `${p.side.toUpperCase()} ${fmtNum(p.shares, 2)} @ ${p.priceCents}¢`],
+      ['Cost', fmtUsd(p.cost)],
+      ['Pays if right', fmtUsd(p.shares)],
+      ['Result', p.payout == null ? 'open' : fmtSignedUsd(p.payout - p.cost)],
+    ]
+  },
+}

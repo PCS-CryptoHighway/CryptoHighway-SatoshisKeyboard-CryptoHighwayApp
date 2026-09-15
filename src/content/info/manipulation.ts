@@ -3,6 +3,7 @@ import type { InfoEntry } from './types'
 export const MANIPULATION_INFO = {
   'manip.page': {
     title: 'Manipulation mode',
+    chain: 'both',
     what: 'A Play module with the game’s own simulated order book, where orders really move the price and manipulation is done with game money.',
     how: [
       'Virtual copies of gold, H2O, KEYS, key, keyboard NFTs and cosmetics trade here with virtual dollars.',
@@ -12,62 +13,75 @@ export const MANIPULATION_INFO = {
       'Virtual token launches on Jupiter Studio’s bonding-curve rules are part of the mode.',
     ],
     connects: {
-      product: 'Game server: the simulated order book, its matching engine and the board. The reward rule is added to the H2O program before it is locked.',
+      product:
+        'Game server, off-chain: the simulated order book, its matching engine and the board. The board’s H2O comes on-chain from the H2O program; the reward rule is added before the program is locked.',
       prototype: 'The crowd, its market makers and its whales are simulated in your browser from the demo world seed.',
     },
     tradeoffs: [
       'Organized groups can steer the simulated price and move profit to each other; launching a token and trading against the players who buy it makes that very easy, and that profit can reach the module’s H2O board.',
-      'A new player can be crushed among PAL owners.',
+      'A new player can be crushed among Primal Ancient Legendary owners.',
       'Simulated prices can drift away from reality.',
-      'The first release grows.',
+      'It makes the first release bigger.',
     ],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.copies': {
     title: 'Virtual copies',
+    chain: 'off-chain',
     what: 'Simulated instruments named after the game’s items. A sim copy is never the item itself.',
     how: [
-      'Tickers start with s: sKEYS is not KEYS, sPAL is not a PAL keyboard.',
+      'Tickers start with s: sKEYS is not KEYS, and sPAL is not a Primal Ancient Legendary keyboard.',
       'Buying sKEYS doesn’t touch your KEYS balance, and selling sPAL doesn’t touch your keyboards.',
       'Keyboard and cosmetic instruments trade a simulated floor price.',
       '1 sim KEYS = 100,000,000 sim key, like the real unit.',
     ],
-    connects: { product: 'Game server, off-chain; no Solana transaction and no SOL needed.', prototype: 'Started near the game’s own demo prices, then free to drift.' },
+    connects: {
+      product: 'Game server, off-chain; no Solana transaction and no SOL needed.',
+      prototype:
+        'Demo start prices: sKEYS $1.04, sH2O $0.10, 100 sim gold $1, sPARAGON $120, sPAL $14,000, sRELIC $45. The crowd’s valuation swings in a band around them (sKEYS about −15% to +17%, sRELIC about −32% to +46%), with fading pushes on top.',
+    },
     tradeoffs: ['A sim price can say an item is worth far more or far less than it is.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.market': {
     title: 'One market that never resets',
+    chain: 'off-chain',
     what: 'Every player trades against the same simulated prices, day after day.',
     how: [
       'No daily reopen and no reset to a real price: every moment continues the last.',
-      'A day’s manipulation carries into the next days.',
+      'The cutoff resets nothing: a push is still in the price after midnight until market makers pull it back.',
       'Market makers slowly pull a pushed price back toward the crowd’s own valuation.',
       'Candles are one minute long; the chart covers the last two hours.',
     ],
     connects: {
-      product: 'One shared order book on the game server.',
-      prototype: 'A slow crowd valuation plus every push (yours, the whales’, pumps and dumps), each fading at its instrument’s pace.',
+      product: 'One shared order book on the game server, off-chain.',
+      prototype:
+        'A slow crowd valuation plus every push. Yours, the whales’ and the crowd’s answers fade with a half-life of 4 to 20 minutes by instrument, the crowd’s own pumps and dumps with 6 to 30; all are gone within 4 hours.',
     },
     tradeoffs: ['Prices can drift from reality over time.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.book': {
     title: 'Simulated order book',
+    chain: 'off-chain',
     what: 'Resting orders on both sides of the price. A market order eats them level by level.',
     how: [
       'The deeper your order goes, the worse your average fill.',
       'The price moves to the last level you touched: that is your impact.',
-      'Beyond the visible levels the book keeps thinning; past a 50x move up or a 98% move down it runs out.',
+      'Past the book’s 12 levels (8 are shown) it keeps thinning; past a 50x move up or a 98% move down it runs out.',
       'Thin instruments such as relics and Paragon floors move with small orders; sKEYS needs deep pockets.',
-      'No trading fee here: the spread and your own impact are the cost.',
+      'No trading fee (demo rule): the spread and your own impact are the cost.',
     ],
-    connects: { product: 'Game server matching engine; every order and match is recorded.', prototype: 'Demo market-maker depth per instrument; level sizes breathe every second.' },
+    connects: {
+      product: 'Game server matching engine, off-chain; every order and match is recorded.',
+      prototype: 'Demo market-maker depth per instrument; level sizes breathe every second.',
+    },
     tradeoffs: ['Whoever brings the most leverage moves the price the most.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.position': {
     title: 'Positions in manipulation mode',
+    chain: 'off-chain',
     what: 'Long or short a virtual copy with your equipped keyboard’s leverage.',
     how: [
       'Cost: 1 gold per 1x of leverage and no H2O. A 5.0x keyboard pays 5 gold a position.',
@@ -76,36 +90,46 @@ export const MANIPULATION_INFO = {
       'Liquidation when the loss reaches 90% of the margin (demo value): the margin is lost and the forced close hits the book.',
       'Trial keyboards count here, like in every Play module; their positions close when the trial ends.',
     ],
-    connects: { product: 'Game server, virtual dollars.', prototype: 'Liquidations checked four times a second against the simulated price.' },
+    connects: { product: 'Game server, off-chain, with virtual dollars.', prototype: 'Liquidations checked four times a second against the simulated price.' },
     tradeoffs: ['A 50x keyboard can push a thin book far enough to liquidate everyone on the other side.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.whale': {
     title: 'Whale alarm, pumps and dumps',
+    chain: 'off-chain',
     what: 'Big players in the simulated crowd push prices hard.',
     how: [
-      'A whale hits the book at once; a pump or a dump builds over a minute or more.',
+      'A whale hits the book at once; a crowd pump or dump builds over one to three minutes, and the crowd’s answer to your push over 20 to 60 seconds.',
       'Every push fades as market makers step back in.',
       'When you push hard, the crowd may chase you, or sell into you.',
-      'The alarm shows every push of the last 30 seconds. A whale in an instrument you hold also sounds on other screens.',
+      'The alarm shows up to five whales, pumps and dumps from the last 30 seconds, never your own orders. A whale in an instrument you hold also sounds on other screens.',
     ],
-    connects: { product: 'Real players’ orders.', prototype: 'Demo crowd: at most one big push per instrument every five minutes, decided by the world seed.' },
+    connects: {
+      product: 'Real players’ orders on the game server, off-chain.',
+      prototype: 'Demo crowd: at most one big push per instrument every five minutes, decided by the world seed.',
+    },
     decisionRef: 'Design doc · Manipulation mode',
   },
   'manip.records': {
     title: 'Records open after the cutoff',
+    chain: 'off-chain',
     what: 'Every order and every match in the simulated market becomes public after each daily cutoff.',
     how: [
       'During the day the tape shows prices and sizes, not names.',
       'After the cutoff anyone can see who pushed what, and recompute the board.',
       'Coordinated pumps, rugs and profit transfers leave a trail.',
     ],
-    connects: { product: 'Order and match log published by the game server after the cutoff.', prototype: 'Your own orders, plus the demo crowd’s biggest pushes of the previous day with names.' },
+    connects: {
+      product: 'Order and match log published by the game server after the cutoff; off-chain.',
+      prototype:
+        'Your own orders, plus the demo crowd’s five biggest pushes of the previous day with names. Token trades name only you and the creator; other names and launch-bag sales don’t open in this prototype.',
+    },
     tradeoffs: ['The records reveal a strategy only the day after it worked.'],
     decisionRef: 'Design doc · Architecture (price data)',
   },
   'manip.board': {
     title: 'Manipulation board',
+    chain: 'both',
     what: 'Today’s simulated profit as a percent of your account at the start of the day.',
     how: [
       'Counts closed positions, sold tokens, sold launch bags and claimed creator fees.',
@@ -113,12 +137,16 @@ export const MANIPULATION_INFO = {
       'Pays H2O and gold on the 1/rank curve, plus cosmetics and prestige NFTs, like every Play module. No KEYS.',
       'It never counts toward Craft’s KEYS lanes.',
     ],
-    connects: { product: 'Game server; H2O from the H2O treasury program, with the rule added before its lock.', prototype: 'Demo pools: 400 H2O and 250 gold a day; demo players.' },
+    connects: {
+      product: 'Game server, off-chain; the H2O comes on-chain from the H2O treasury program, with the rule added before its lock. gold stays off-chain.',
+      prototype: 'Demo pools: 400 H2O and 250 gold a day to the top 100, as pool ÷ (H100 × rank); no cosmetics or prestige NFTs yet; demo players.',
+    },
     tradeoffs: ['Profit moved between coordinated accounts can land on this board.'],
     decisionRef: 'Design doc · Manipulation mode; Leaderboards and rewards',
   },
   'launch.page': {
     title: 'Virtual token launch',
+    chain: 'off-chain',
     what: 'Launch a virtual token on Jupiter Studio’s bonding-curve rules, inside manipulation mode.',
     how: [
       'Pick a name and a ticker, an optional dev buy, anti-sniper protection and vesting.',
@@ -128,8 +156,8 @@ export const MANIPULATION_INFO = {
       'Launch fee: 20 gold (demo value). Tickers of real tokens and of the game’s tokens are taken.',
     ],
     connects: {
-      product: 'Game server with virtual dollars, following Studio’s rules; Studio itself isn’t called and nothing is minted.',
-      prototype: 'The demo crowd launches a token every few minutes; snipers, whales, graduations and rugs are simulated.',
+      product: 'Game server, off-chain, with virtual dollars, following Studio’s rules; Studio itself isn’t called and nothing is minted.',
+      prototype: 'The demo crowd launches a token every six minutes; snipers, whales, graduations and rugs are simulated.',
     },
     tradeoffs: [
       'Launching a token and trading against the players who buy it moves profit very easily.',
@@ -137,8 +165,54 @@ export const MANIPULATION_INFO = {
     ],
     decisionRef: 'Design doc · Manipulation mode; Jupiter license',
   },
+  'launch.feed': {
+    title: 'Live launches',
+    chain: 'off-chain',
+    what: 'The virtual tokens launched in the last 90 minutes, newest first. Your own launches stay on the list.',
+    how: [
+      'Each card shows the market cap, holders, the 5-minute change and how much of the curve is filled.',
+      'ANTI-SNIPER and VESTED tags show what the creator chose at launch.',
+      'Pick a card to see its chart and trade it.',
+    ],
+    connects: {
+      product: 'Every player’s launches, from the game server, off-chain.',
+      prototype: 'The demo crowd launches a token every six minutes from the world seed; your own launches are added on top.',
+    },
+    decisionRef: 'Design doc · Manipulation mode',
+  },
+  'launch.status': {
+    title: 'Status and holders',
+    chain: 'off-chain',
+    what: 'A one-word read on where a launch stands, and how many accounts hold it.',
+    how: [
+      'NEW: launched less than 2 minutes ago.',
+      'PUMPING or DUMPING: up or down more than 15% over the last 5 minutes.',
+      'ON THE CURVE: still selling on the bonding curve without a big move.',
+      'GRADUATED: filled its curve and trades on the pool. RUGGED: the creator sold the launch bag into the crowd; it overrides every other status.',
+      'Holders count the accounts that bought and still hold.',
+    ],
+    connects: {
+      product: 'Game server, off-chain; holders are real players’ accounts.',
+      prototype: 'Status comes from the token’s candles. Holders is a simulated count: most crowd buys add one, bigger crowd sales remove one.',
+    },
+    decisionRef: 'Design doc · Manipulation mode',
+  },
+  'launch.bags': {
+    title: 'Your tokens',
+    chain: 'off-chain',
+    what: 'The virtual tokens you launched or bought, and what they would bring if you sold them now.',
+    how: [
+      'Value if sold now: selling the whole bag at once walks down the curve (or the pool) and pays the trading fee.',
+      'Next to it, the profit or loss against what you paid.',
+      'Your launch bag, bought with your dev buy, is kept apart from tokens you bought later.',
+      'Only a sale counts on today’s manipulation board.',
+    ],
+    connects: { product: 'Game server, off-chain, with virtual dollars.', prototype: 'Kept in this browser; each token replays from its launch to price your bag.' },
+    decisionRef: 'Design doc · Manipulation mode',
+  },
   'launch.curve': {
     title: 'Bonding curve',
+    chain: 'off-chain',
     what: 'A price that rises with every buy and falls with every sell, until the token graduates.',
     how: [
       'Constant product on virtual reserves: $30,000 and 1.125 billion tokens to start.',
@@ -147,51 +221,59 @@ export const MANIPULATION_INFO = {
       'At graduation the $60,000 and 250 million tokens seed a pool at the same price: a market cap of about $240,000.',
       'Vesting shrinks both parts in proportion. Numbers are demo values.',
     ],
-    connects: { product: 'Studio’s dynamic bonding curve rules, on the game server.', prototype: 'The same math in your browser.' },
+    connects: { product: 'Game server, off-chain: Studio’s dynamic bonding curve math with virtual dollars.', prototype: 'The same math in your browser.' },
     tradeoffs: ['The first buyers get the cheapest tokens, which is what snipers are for.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'launch.graduation': {
     title: 'Graduation',
+    chain: 'off-chain',
     what: 'A token that fills its curve moves to a pool.',
     how: ['It happens the moment the curve has raised $60,000.', 'The price doesn’t jump: the pool opens at the curve’s last price.', 'After graduation trades run on the pool. Most launches never get there.'],
-    connects: { product: 'Studio’s migration to a pool, simulated with virtual dollars.', prototype: 'Simulated pool.' },
+    connects: { product: 'Game server, off-chain: Studio’s migration to a pool, simulated with virtual dollars.', prototype: 'Simulated pool.' },
     decisionRef: 'Design doc · Manipulation mode',
   },
   'launch.fees': {
     title: 'Creator fees',
+    chain: 'off-chain',
     what: 'Half of every trading fee goes to the token’s creator.',
     how: [
       'Trading fee: 1% of each trade (demo value), more in the anti-sniper minute.',
       'Half to the creator, before and after graduation.',
       'Fees are claimed into the virtual dollar balance and count on the manipulation board.',
     ],
-    connects: { product: 'Studio’s creator share of the pool fee.', prototype: 'Accrued on every simulated trade.' },
+    connects: { product: 'Game server, off-chain: Studio’s creator share of the fee, paid in virtual dollars.', prototype: 'Accrued on every simulated trade.' },
     tradeoffs: ['Creators earn on volume even when their buyers lose.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'launch.sniper': {
     title: 'Anti-sniper fee',
+    chain: 'off-chain',
     what: 'Snipers buy in the first seconds of a launch. An optional fee makes that expensive.',
     how: ['With protection on, the fee starts at 50% and falls to 1% over the first minute (demo schedule).', 'Without it, bots buy in the first 15 seconds at the lowest prices.', 'The extra fee is a trading fee like any other, so half of it goes to the creator.'],
-    connects: { product: 'Studio’s anti-sniper tools.', prototype: 'Simulated snipers; far fewer come when protection is on.' },
+    connects: {
+      product: 'Game server, off-chain: modeled on Studio’s anti-sniper fee.',
+      prototype: 'Without protection 1 to 3 snipers buy every 5 seconds for the first 15 seconds; with it, each of those 5-second steps has a 30% chance of one.',
+    },
     tradeoffs: ['Honest early buyers pay the high fee too.', 'Snipers who pay it make the creator money.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'launch.vesting': {
     title: 'Vesting',
+    chain: 'off-chain',
     what: 'Part of the supply, from 0 to 80%, locked for the creator.',
     how: [
       'Locked tokens can’t be sold until they unlock: a 7-day cliff, then 30 days linear (demo schedule).',
       'The curve and the pool share the rest, so each token costs more and the market cap is higher for the same raise.',
       'The crowd trusts a vested launch a little more.',
     ],
-    connects: { product: 'Studio’s vesting option.', prototype: 'Nothing unlocks during a demo session.' },
+    connects: { product: 'Game server, off-chain: modeled on Studio’s vesting option; nothing is locked on-chain.', prototype: 'Nothing unlocks during a demo session.' },
     tradeoffs: ['Vesting doesn’t stop a rug: the dev buy is never locked.'],
     decisionRef: 'Design doc · Manipulation mode',
   },
   'launch.rug': {
     title: 'Rugs',
+    chain: 'off-chain',
     what: 'The creator sells the launch bag at once and the price collapses.',
     how: [
       'Your launch bag is what your dev buy got at launch.',
@@ -200,7 +282,10 @@ export const MANIPULATION_INFO = {
       'It pays you and costs everyone who bought.',
       'The sale is in the records everyone can read after the cutoff.',
     ],
-    connects: { product: 'Game server, virtual dollars.', prototype: 'About a quarter of the demo crowd’s unvested launches are rugs.' },
+    connects: {
+      product: 'Game server, off-chain, with virtual dollars.',
+      prototype: 'About a quarter of the demo crowd’s unvested launches are rugs, and about one in seven vested ones. A rug shows as RUG on the token’s trade list.',
+    },
     tradeoffs: ['A rug is profitable here, as on real launchpads; the open records are the deterrent.'],
     decisionRef: 'Design doc · Manipulation mode',
   },

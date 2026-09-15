@@ -276,14 +276,18 @@ export function FocusSession() {
             <p className="text-amber-dim">{fmtUsd(equity)}</p>
           </div>
           <div>
-            <p className="text-[10px] tracking-[0.2em] text-amber-dim">FOCUS COMBO</p>
+            <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+              FOCUS COMBO <Info id="lfa.focus" />
+            </p>
             <p className={`text-lg font-bold ${focus.combo >= 3 ? 'glow text-amber' : 'text-amber'}`}>×{focus.combo}</p>
             <p className="text-amber-dim">{comboMultiplier(focus.combo + 1).toFixed(1)}x next</p>
           </div>
           <div>
             <p className="text-[10px] tracking-[0.2em] text-amber-dim">POINTS</p>
             <p className="text-lg font-bold text-amber">{fmtInt(focus.points)}</p>
-            <p className="text-amber-dim">drop {Math.round(nextChance * 100)}% from ×2</p>
+            <p className="flex items-center gap-1 text-amber-dim">
+              drop {Math.round(nextChance * 100)}% from ×2 <Info id="lfa.drops" />
+            </p>
           </div>
         </div>
       </div>
@@ -297,7 +301,7 @@ export function FocusSession() {
         )}
       </div>
 
-      <div ref={actionRef} className="mt-3 grid grid-cols-3 gap-2">
+      <div ref={actionRef} data-no-info-press className="mt-3 grid grid-cols-3 gap-2">
         <button type="button" onPointerDown={() => act('long')} className={`pressable rounded-md border-2 border-data py-3 font-bold tracking-[0.15em] text-data ${focus.position?.side === 'long' ? 'bg-data/20' : 'bg-panel-2'}`}>
           ↑ LONG
           <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↑ or L</span>
@@ -328,21 +332,26 @@ export function FocusSession() {
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-          {loadoutIds.map((id, slot) => {
-            const it = items.find((i) => i.id === id)
-            const active = it ? LFA_BASE_BY_ID[it.baseId].active : null
-            const usable = active != null && (active.id === 'lock-on' || active.id === 'lucky-strike')
-            const spent = it != null && focus.usedActives.includes(it.id)
-            return (
-              <button key={slot} type="button" disabled={!usable || spent} onPointerDown={() => activate(slot)} className={`rounded-md border px-1.5 py-1 text-left ${usable && !spent ? 'border-amber-dim' : 'border-line opacity-45'}`}>
-                <span className="block truncate font-bold text-amber">
-                  {slot + 1} · {active ? active.name : 'Empty'}
-                </span>
-                <span className="block truncate text-[10px] text-amber-dim">{it ? (usable ? itemName(it) : 'reflex only') : '—'}</span>
-              </button>
-            )
-          })}
+        <div>
+          <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
+            ITEM POWERS · ONCE PER SESSION <Info id="lfa.powers" />
+          </p>
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {loadoutIds.map((id, slot) => {
+              const it = items.find((i) => i.id === id)
+              const active = it ? LFA_BASE_BY_ID[it.baseId].active : null
+              const usable = active != null && (active.id === 'lock-on' || active.id === 'lucky-strike')
+              const spent = it != null && focus.usedActives.includes(it.id)
+              return (
+                <button key={slot} type="button" disabled={!usable || spent} onPointerDown={() => activate(slot)} className={`rounded-md border px-1.5 py-1 text-left ${usable && !spent ? 'border-amber-dim' : 'border-line opacity-45'}`}>
+                  <span className="block truncate font-bold text-amber">
+                    {slot + 1} · {active ? active.name : 'Empty'}
+                  </span>
+                  <span className="block truncate text-[10px] text-amber-dim">{it ? (usable ? itemName(it) : 'reflex only') : '—'}</span>
+                </button>
+              )
+            })}
+          </div>
         </div>
         <ul className="max-h-[120px] space-y-0.5 overflow-y-auto tabular-nums">
           {focus.log.length === 0 ? (

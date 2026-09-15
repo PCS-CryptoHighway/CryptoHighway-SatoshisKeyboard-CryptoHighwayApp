@@ -3,7 +3,8 @@ import type { InfoEntry } from './types'
 export const BAR_INFO = {
   'bar.usd': {
     title: 'Virtual dollars',
-    what: 'Your virtual balance, shared by every mode: Play, Craft, Arcade and the manipulation mode.',
+    chain: 'off-chain',
+    what: 'Your virtual balance, shared by Play, Craft, Arcade, LFA focus sessions and the manipulation mode. PvP Arena matches use their own equal $1,000.',
     how: [
       'It accumulates. There is no daily reset.',
       'If it reaches zero you refill it with gold, and modules can farm it too.',
@@ -11,27 +12,29 @@ export const BAR_INFO = {
     ],
     connects: {
       product: 'Off-chain on the game server: balances change many times a second.',
-      prototype: 'Stored in this browser. Starter pack: $10,000 (demo value).',
+      prototype: 'Stored in this browser. Starter pack: $10,000 (demo value). Refilling it with gold is not built yet.',
     },
     tradeoffs: ['The lesson of opportunity cost is missing from the game.'],
     decisionRef: 'Design doc · Leaderboards and rewards',
   },
   'bar.gold': {
     title: 'gold',
+    chain: 'off-chain',
     what: 'The universal fuel. Off-chain and not transferable.',
     how: [
       'Play battery: 1 gold per 1x of leverage. Craft battery: 1 gold + 1 H2O per 1x.',
-      'Sources: the one-time starter pack, leaderboard rewards, forge milestones, LFA combo quality, session time (daily cap per account), events and purchases.',
+      'Sources: the one-time starter pack, leaderboard rewards, quests, the Daily Streak, invites once the friend plays, forge milestones, LFA combo quality, session time (daily cap per account), events and purchases.',
       'No daily login gold, because that is what feeds bot farms.',
     ],
     connects: {
       product: 'Off-chain on the game server. Players don’t trade it, so a chain adds nothing.',
-      prototype: 'Demo balance. Starter pack 300 gold; First Strike +50 or +25 (demo values).',
+      prototype: 'Demo balance. Starter pack 300 gold; +50 or +25 for your first strike (demo values).',
     },
     decisionRef: 'Design doc · Three currencies',
   },
   'bar.h2o': {
     title: 'H2O · Water',
+    chain: 'on-chain',
     what: 'The water that cools the AI inside your keyboard. An SPL token on Solana with a fixed supply.',
     how: [
       'Spent on Craft batteries, scroll and cosmetic packs, and minting items as NFTs.',
@@ -47,6 +50,7 @@ export const BAR_INFO = {
   },
   'bar.trial': {
     title: 'Trial keyboards',
+    chain: 'off-chain',
     what: 'Keyboards you borrow during your first 30 minutes.',
     how: [
       'Paragon at minute 0, Ancient at minute 10, Legendary at minute 20.',
@@ -63,21 +67,23 @@ export const BAR_INFO = {
   },
   'bar.streak': {
     title: 'Daily Streak',
+    chain: 'off-chain',
     what: 'A streak across the whole game.',
     how: [
       'Opening one position a day keeps it. Winning isn’t required.',
-      'Longer streaks earn more daily gold. Milestones such as day 7, 30 and 100 give streak cosmetics and badges.',
+      'Longer streaks earn more daily gold: 10 on day 1, +2 a day, up to 60 (demo values). Days 7, 30 and 100 add a streak cosmetic and a badge.',
       'The same streak decides the 21 council seats among Primal Ancient Legendary owners.',
       'Days roll over at 00:00 UTC (demo value).',
     ],
     connects: {
       product: 'Game server. gold is off-chain, so streak rewards don’t touch KEYS emission or the H2O treasury.',
-      prototype: 'Stored in this browser.',
+      prototype: 'Stored in this browser. A terminal position or an Arcade entry keeps it; manipulation, LFA and PvP Arena orders don’t count yet.',
     },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },
   'bar.wallet': {
     title: 'Your wallet',
+    chain: 'on-chain',
     what: 'Your wallet, shown inside the game like a profile.',
     how: [
       'KEYS, H2O and NFTs are read from the chain and shown here.',
@@ -91,11 +97,13 @@ export const BAR_INFO = {
   },
   'bar.standard': {
     title: 'Your own keyboard',
+    chain: 'off-chain',
     what: "Satoshi's Keyboard Standard +0: faded plastic, no light. Yours to keep.",
     how: [
       'Standard runs from 1.0x to 2.0x in 10 + levels.',
       'After +10 the keyboard transforms into Paragon; the transformation adds no leverage and the counter resets.',
-      'Forge: gold + virtual $ + the same item (or a Copy Scroll) + a Boost Scroll = 100% success. Without a Boost Scroll the chance drops; on failure the item never burns.',
+      'Forge: gold + virtual dollars + the same item (or a Copy Scroll) + a Boost Scroll = 100% success. Without a Boost Scroll the chance drops (here 90% for a Standard level and 50% for a transformation, demo values); on failure the item never burns.',
+      'Forge your Quantum Reforge Master first: no keyboard goes above its Master’s level. Standard’s 10 levels cost no KEYS; every step from the Paragon transformation on does.',
     ],
     connects: {
       product: 'Standard items stay in the game and can’t be sold. At the Paragon transformation the keyboard becomes a Metaplex Core NFT, minted with H2O.',

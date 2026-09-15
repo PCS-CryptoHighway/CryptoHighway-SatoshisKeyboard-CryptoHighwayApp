@@ -53,7 +53,9 @@ export function CutoffCinematic() {
       aria-label="Daily cutoff"
     >
       <div className="w-full max-w-[560px]">
-        <p className="text-[10px] tracking-[0.4em] text-amber-dim">{record.scheduled ? 'DAILY CUTOFF · 00:00 UTC' : 'CUTOFF · RUN BY THE PRESENTER'}</p>
+        <p className="flex items-center gap-1.5 text-[10px] tracking-[0.4em] text-amber-dim">
+          {record.scheduled ? 'DAILY CUTOFF · 00:00 UTC' : 'CUTOFF · RUN BY THE PRESENTER'} <Info id="craft.cutoff" />
+        </p>
         <h2 className="mt-1 font-forge text-4xl font-bold tracking-[0.12em] sm:text-5xl">Cutoff</h2>
         <div className="mt-4 space-y-1 text-sm text-amber/90">
           {SCRIPT.slice(0, step).map((line) => (
@@ -100,9 +102,10 @@ export function CutoffCinematic() {
               </p>
             )}
             <p className="font-forge text-2xl font-bold text-amber">{record.summary}</p>
-            {(record.totalKey > 0 || record.h2o > 0 || record.gold > 0) && (
-              <p className="text-data">
+            {(record.totalKey > 0 || record.h2o > 0) && (
+              <p className="flex flex-wrap items-center gap-1.5 text-data">
                 Landed in your wallet in {(record.confirmMs / 1000).toFixed(1)} s · tx {shortAddress(record.txSignature)}
+                {record.gold > 0 ? ' · gold credited in the game' : ''} <Info id="craft.cutoff" />
               </p>
             )}
           </motion.div>

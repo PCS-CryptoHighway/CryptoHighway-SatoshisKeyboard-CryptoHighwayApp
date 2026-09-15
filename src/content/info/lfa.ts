@@ -3,6 +3,7 @@ import type { InfoEntry } from './types'
 export const LFA_INFO = {
   'lfa.page': {
     title: 'Laser Focus Again',
+    chain: 'both',
     what: 'A Play module in two parts: a reflex game on the keycaps and a focus session on one coin.',
     how: [
       'Reflex: laser targets light on the keycaps, and you press them before they fade. Hits in a row stretch the combo window.',
@@ -23,6 +24,7 @@ export const LFA_INFO = {
   },
   'lfa.reflex': {
     title: 'Reflex run',
+    chain: 'off-chain',
     what: 'Press the lit keycaps before the laser fades.',
     how: [
       'A run lasts 45 seconds.',
@@ -37,6 +39,7 @@ export const LFA_INFO = {
   },
   'lfa.combo': {
     title: 'Combo window',
+    chain: 'off-chain',
     what: 'Hits in a row keep the combo alive and stretch its window.',
     how: [
       'The window starts at 1.7 seconds; every hit in a row adds 0.04, up to 2.8.',
@@ -49,19 +52,21 @@ export const LFA_INFO = {
   },
   'lfa.drops': {
     title: 'Drops',
+    chain: 'off-chain',
     what: 'Gold pouches and LFA items, better with a better combo.',
     how: [
-      'Reflex: a roll at every tenth combo, at most four a run (combo 10, 20, 30 and 40). Focus: a roll at every profitable close from a focus combo of 2.',
-      'Chance: 10% + 1% per combo, up to 60%, and up to 75% with drop powers.',
+      'Reflex: a roll the first time your combo reaches 10, 20, 30 and 40 in a run: at most four, never twice at one level. Focus: a roll at every profitable close from a focus combo of 2.',
+      'Chance: 10% + 1% per combo, up to 60%; drop powers raise it by their percent, up to 75%. A focus combo counts five times: a focus combo of 2 rolls at 20%.',
       'Just under half the drops are gold pouches of 3 to 15; better combos shift item odds toward rare, epic and relic.',
-      'Your first drop in LFA is always an item (demo rule).',
+      'Until you get your first LFA item, your next reflex drop roll is a sure item (demo rule). Focus sessions roll normally.',
     ],
     connects: { product: 'Game server rolls the drops.', prototype: 'Seeded rolls you can’t choose; the presenter can force a relic.' },
     tradeoffs: ['Drops that grow with skill also grow with bots.'],
-    decisionRef: 'Design doc · Items and NFTs (LFA items)',
+    decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.grade': {
     title: 'Run grade',
+    chain: 'off-chain',
     what: 'Combo quality, turned into a grade and gold.',
     how: [
       'Reflex: half your best combo (full at 40), three tenths accuracy, a fifth speed.',
@@ -70,16 +75,17 @@ export const LFA_INFO = {
       'Gold at the end: S 20, A 10, B 5, C 2, plus run-gold powers. A run without a hit or a trade pays nothing.',
     ],
     connects: { product: 'Game server.', prototype: 'Demo weights and amounts.' },
-    decisionRef: 'Design doc · Currencies (gold from LFA combo quality)',
+    decisionRef: 'Design doc · Three currencies (gold from LFA combo quality)',
   },
   'lfa.focus': {
     title: 'Focus session',
+    chain: 'off-chain',
     what: 'A timed session locked onto one coin.',
     how: [
       'Pick a coin and 1, 3 or 5 minutes. The session takes a $1,000 stake from your shared balance.',
       'One battery powers it: 1 gold per 1x of your keyboard’s leverage, no H2O.',
-      'Every order uses the whole session balance at your leverage, with Play’s costs: fees, price impact and slippage.',
-      'Each profitable close scores 250 × the combo multiplier and builds the focus combo; a loss breaks it.',
+      'Every order uses the whole session balance at your leverage, with Play’s costs: fees, price impact, slippage and borrow.',
+      'Each profitable close scores 250 × the combo multiplier and builds the focus combo; a loss breaks it unless a Steady Scope covers a small one.',
       'At the end the balance comes back and profit adds 1,000 points per 1%. A liquidation ends the session.',
     ],
     connects: {
@@ -91,11 +97,12 @@ export const LFA_INFO = {
   },
   'lfa.items': {
     title: 'LFA items',
+    chain: 'both',
     what: 'Items with powers that work only inside LFA.',
     how: [
       'Five kinds: Focus Lens, Laser Diode, Keycap Sigil, Heat Sink and Steady Scope.',
       'Each has a passive power, an active power and a secondary power.',
-      'Rarity multiplies the passive: common 1x, rare 1.25x, epic 1.5x, relic 2x. Each + adds 4% to both powers.',
+      'Rarity multiplies the passive: common 1x, rare 1.25x, epic 1.5x, relic 2x. Each + makes the passive and secondary powers 4% stronger; the active doesn’t change.',
       'Three slots. A new item goes into the first free slot.',
       'Season and serial number are set when the item drops and carry into the NFT.',
     ],
@@ -104,11 +111,12 @@ export const LFA_INFO = {
       prototype: 'Demo item kinds and values.',
     },
     tradeoffs: ['An unconverted item can’t be sold.'],
-    decisionRef: 'Design doc · Items and NFTs (LFA items)',
+    decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.powers': {
     title: 'Active powers',
-    what: 'Once per run or session, from the slot’s key.',
+    chain: 'off-chain',
+    what: 'Once per run or session, from the slot’s key. Slow Glow, Overcharge and Cool Head work in reflex runs, Lock-on in focus sessions, Lucky Strike in both.',
     how: [
       'Slow Glow (Focus Lens): for 6 seconds new targets burn twice as long.',
       'Overcharge (Laser Diode): the next 8 hits add 2 to the combo.',
@@ -117,37 +125,43 @@ export const LFA_INFO = {
       'Lock-on (Steady Scope): in a focus session, profitable closes add 2 to the combo for 30 seconds.',
     ],
     connects: { product: 'Game server.', prototype: 'Keys 1, 2 and 3, or the slot buttons.' },
-    decisionRef: 'Design doc · Items and NFTs (LFA items)',
+    decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.reforge': {
     title: 'Reforge',
+    chain: 'off-chain',
     what: 'Rerolls an item’s secondary power.',
     how: ['Two rolls of the forge’s verifiable dice pick the power and how strong it is.', 'Costs 25 gold × the rarity multiplier (demo).', 'The item never burns.'],
     connects: { product: 'Game server with the committed server seed.', prototype: 'The same dice as the forge.' },
-    decisionRef: 'Design doc · Items and NFTs (LFA items)',
+    decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.plus': {
     title: '+ levels',
-    what: 'Each + makes both powers 4% stronger.',
+    chain: 'off-chain',
+    what: 'Each + makes the passive and secondary powers 4% stronger.',
     how: [
       'Up to +10. The chance falls from 90% at +0 to 22% at +9.',
-      'Cost: 15 gold × 1.5 per level (demo).',
+      'Cost: 15 gold, times 1.5 for each level already reached: 15 at +0, 23 at +1, 577 at +9 (demo).',
       'A failed attempt keeps the item as it was: nothing burns.',
       'One roll of the forge’s verifiable dice.',
     ],
     connects: { product: 'Game server with the committed server seed.', prototype: 'The same dice as the forge.' },
-    decisionRef: 'Design doc · Items and NFTs (LFA items)',
+    decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.board': {
     title: 'LFA board',
+    chain: 'both',
     what: 'Today’s best LFA score.',
     how: [
       'Your best reflex run or focus session of the day.',
       'Resets at the daily cutoff.',
-      'Pays H2O and gold on the 1/rank curve, plus cosmetics, like every Play module. No KEYS.',
-      'Keyboards don’t change a reflex score; items do.',
+      'Pays H2O and gold to the top 100 on the 1/rank curve, plus cosmetics, like every Play module. No KEYS.',
+      'Keyboards don’t change a reflex score; items do. A focus score rides your keyboard’s leverage.',
     ],
-    connects: { product: 'Game server; H2O from the H2O treasury program.', prototype: 'Demo pools: 400 H2O and 250 gold a day; demo players.' },
+    connects: {
+      product: 'Game server; H2O from the H2O treasury program.',
+      prototype: 'Demo pools: 400 H2O and 250 gold a day; demo players. The cutoff pays H2O and gold only; board cosmetics aren’t simulated.',
+    },
     decisionRef: 'Design doc · Modes and modules (LFA)',
   },
 } satisfies Record<string, InfoEntry>

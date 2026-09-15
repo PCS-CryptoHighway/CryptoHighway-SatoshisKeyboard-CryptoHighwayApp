@@ -20,6 +20,9 @@ import { recentChange, rugDrop } from '../sim/launchpad'
 import { MANIP_BY_ID, allImpacts, crossedLiquidation, priceNow } from '../sim/manip-market'
 import { findTokenDef, tokenStateAt } from './tokens'
 import { useGame, type ManipCloseReason } from './store'
+import { AGENT_SAYS } from '../sim/agent'
+import { agentSay } from './agentRuntime'
+import { chatReact } from './chatRuntime'
 
 const warnedLiquidation = new Set<string>()
 const lastRanks = new Map<string, number>()
@@ -46,6 +49,10 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
     title: `${REASON_TITLE[reason]} · ${pos.marketId} ${pos.side.toUpperCase()}`,
     body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet)} after costs`,
   })
+  // Play chat notices your trades. Craft stays private, and the First Strike has its own moment.
+  if ((pos.mode ?? 'play') === 'play' && !pos.waived && reason !== 'strike-timer' && reason !== 'trial-ended') {
+    chatReact({ kind: 'your-close', market: pos.marketId, pnl: trade.pnlNet, liquidated: reason === 'liquidation' }, `close-${pos.id}`)
+  }
   return signed
 }
 
@@ -116,6 +123,7 @@ export function useGameEngine() {
               const body = `Price $${fmtPrice(q.price)}, liquidation at $${fmtPrice(m.liqPrice)}.`
               useGame.getState().pushNotice({ kind: 'liquidation', title, body, at: now })
               pushToast({ tone: 'risk', title, body })
+              agentSay(AGENT_SAYS.liquidationClose(current.marketId, current.side, q.price, m.liqPrice), { kind: 'alert' })
             }
           }
         }
@@ -340,6 +348,7 @@ export function useGameEngine() {
             const title = `Out of the top 100 · ${label}`
             useGame.getState().pushNotice({ kind: 'dropped', title, body: `You slipped from #${before} to #${rank}.`, at: clock.now() })
             pushToast({ tone: 'risk', title, body: `#${before} → #${rank}` })
+            agentSay(AGENT_SAYS.rankDropped(label, before, rank), { kind: 'alert' })
           }
         }
       })

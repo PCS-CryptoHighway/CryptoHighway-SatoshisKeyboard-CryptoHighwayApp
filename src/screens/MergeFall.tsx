@@ -431,7 +431,9 @@ export function MergeFall() {
           <section className="rounded-lg border border-line bg-panel p-3">
             <div className="mx-auto grid max-w-[520px] grid-cols-3 gap-2 text-xs">
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-amber-dim">SCORE</p>
+                <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+                  SCORE <Info id="mf.score" />
+                </p>
                 <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(view.score)}</p>
                 <p className="text-[10px] tabular-nums text-amber-dim">
                   {view.merges} merges{view.drops > 0 ? ` · ${view.drops} drops` : ''}
@@ -445,7 +447,9 @@ export function MergeFall() {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-amber-dim">NEXT</p>
+                <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+                  NEXT <Info id="mf.next" />
+                </p>
                 <div className="flex items-center gap-2">
                   <div className="h-9 w-9 shrink-0">{phase === 'live' && <Keycap tier={view.next} />}</div>
                   <span className="min-w-0 truncate text-amber-dim">{phase === 'live' ? tierName(nextTier) : '—'}</span>
@@ -466,6 +470,7 @@ export function MergeFall() {
 
             <div
               ref={wellRef}
+              data-no-info-press
               className="relative mx-auto mt-3 aspect-[6/9] w-full max-w-[340px] touch-none select-none overflow-hidden rounded-lg border-2 border-amber-dim bg-ink"
               onPointerDown={(e) => {
                 const s = g.current

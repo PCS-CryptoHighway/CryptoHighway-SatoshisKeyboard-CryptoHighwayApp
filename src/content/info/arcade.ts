@@ -3,22 +3,28 @@ import type { InfoEntry } from './types'
 export const ARCADE_INFO = {
   'arcade.page': {
     title: 'Arcade',
+    chain: 'both',
     what: 'Up or down rounds on live prices, a Play module in Jupiter Prediction Arcade format.',
     how: [
-      '22 pools at once: 1-minute rounds on BTC and SOL, 5- and 15-minute rounds on all ten markets.',
+      '22 pools: 1-minute rounds on BTC and SOL, 5- and 15-minute rounds on all ten markets; the six stock pools pause while the US exchange is closed.',
       'The same virtual dollar balance as Play, Craft and manipulation mode.',
       'Its own leaderboard pays H2O, gold, cosmetics and prestige NFTs, like every Play module. No KEYS.',
       'Chance is part of the fun.',
     ],
     connects: {
       product: 'Game server; the reward rule is written into the H2O program before it is locked.',
-      prototype: 'Demo crowd stakes and demo leaderboard; prices below.',
+      prototype: 'Demo crowd stakes and a demo leaderboard (400 H2O and 250 gold a day, no NFTs); live Binance prices for seven markets, labeled simulations for SpaceX, KEYS and H2O.',
     },
-    tradeoffs: ['More than twenty pools are open at once, and with the first release’s few players most of them stay shallow.'],
+    tradeoffs: [
+      'More than twenty pools are open at once, and with the first release’s few players most of them stay shallow.',
+      'With no money barrier, many accounts can farm the Arcade’s H2O.',
+      'Jupiter’s license bans promoting gambling; written approval is sought before the closed beta.',
+    ],
     decisionRef: 'Design doc · Arcade module',
   },
   'arcade.round': {
     title: 'Arcade round',
+    chain: 'off-chain',
     what: 'Will the price be higher or lower when the round closes than at its lock?',
     how: [
       'You enter the next round only, and there is no cancel after entry.',
@@ -34,43 +40,91 @@ export const ARCADE_INFO = {
     tradeoffs: ['In a lopsided pool the smaller side can take ~10x in a minute.', 'Sub-accounts can move virtual dollars to a main account in lopsided rounds.'],
     decisionRef: 'Design doc · Arcade module',
   },
+  'arcade.running': {
+    title: 'Running round',
+    chain: 'off-chain',
+    what: 'The round that has locked and is heading for its close.',
+    how: [
+      'The moving line is the live price; the flat line is the lock price.',
+      '“UP is ahead” means the price is above the lock right now; the result is fixed only at the close.',
+      'You can’t enter or leave a running round: stakes went in before the lock.',
+      'The lock price shows once this page has seen the lock, or when you are in the round.',
+    ],
+    connects: {
+      product: 'The game server locks and settles every round with the live price.',
+      prototype: 'Lock and close prices come from this browser’s price feed; the chart keeps the last 90 seconds.',
+    },
+    decisionRef: 'Design doc · Arcade module',
+  },
   'arcade.pool': {
     title: 'Shared pool',
+    chain: 'off-chain',
     what: 'Every stake in the round sits in one pot.',
     how: [
       'The losers’ stakes go to the winners in proportion to what they put in.',
       'Payout multiple = whole pool ÷ your side’s pool, stake included.',
       'When the smaller side wins, it’s a jackpot.',
       'If the close equals the lock price, everyone gets their stake back.',
+      'No fee comes out of winnings (Jupiter takes 1%; the design sets none yet).',
     ],
     connects: {
       product: 'Game server, virtual dollars.',
-      prototype: 'Demo crowd stakes grow and swing until the lock, then freeze. Deeper markets draw bigger crowds.',
+      prototype: 'Demo crowd stakes grow and swing until the lock, then freeze. Deeper markets and longer rounds draw bigger crowds.',
     },
     decisionRef: 'Design doc · Arcade module',
   },
+  'arcade.feed': {
+    title: 'Live entries',
+    chain: 'off-chain',
+    what: 'Other players entering the next round, as it happens.',
+    how: ['Each line is a player, a side and a stake.', 'The pool bar above holds the actual totals; the feed only shows the crowd moving.'],
+    connects: {
+      product: 'The game server streams entries, like the live trade feed on Jupiter’s Prediction Arcade.',
+      prototype: 'Demo entries, a new line every 1.4 seconds; they aren’t tied to the pool totals.',
+    },
+    decisionRef: 'Design doc · Arcade module; Jupiter Prediction Arcade (live trade feed)',
+  },
+  'arcade.history': {
+    title: 'Your rounds',
+    chain: 'off-chain',
+    what: 'Your latest Arcade entries and their results.',
+    how: [
+      'Each line shows the pool, your side and stake, then “waiting for lock”, “running” or the profit.',
+      'Profit is the payout minus your stake; the 1 gold entry isn’t in it, and a refund shows $0.00.',
+      '“Wins in a row” counts your latest settled rounds back to the first loss or refund.',
+      'Tap a line to open its pool.',
+    ],
+    connects: { product: 'The game server’s round history.', prototype: 'The last 12 of up to 50 entries kept in this browser.' },
+    decisionRef: 'Design doc · Arcade module; Presentation prototype (streaks and jackpot)',
+  },
   'arcade.stocks': {
     title: 'Stock rounds',
+    chain: 'off-chain',
     what: 'Apple, NVIDIA and SpaceX rounds run only while the US exchange is open.',
     how: [
-      'Weekdays 9:30 to 16:00 New York time, about 16:30 to 23:00 in Turkey.',
-      'When the US changes its clocks the Turkey-time window shifts by an hour.',
-      'No stock rounds at night or on weekends.',
+      'Weekdays 9:30 to 16:00 New York time: 13:30 to 20:00 UTC in US summer time, 14:30 to 21:00 UTC in winter.',
+      'A round opens only if the exchange is open from its lock to its close.',
+      'No stock rounds outside those hours or on weekends.',
     ],
-    connects: { product: 'Exchange-hours prices.', prototype: 'New York time from the time zone database; exchange holidays aren’t modeled.' },
+    connects: {
+      product: 'Binance bStocks for Apple and NVIDIA, Jupiter’s SPCX for SpaceX; the game server schedules the rounds.',
+      prototype: 'New York time from the time zone database; exchange holidays aren’t modeled; the presenter can open the exchange.',
+    },
     tradeoffs: ['Token prices of gold and stocks can drift from the real asset.'],
     decisionRef: 'Design doc · Arcade module',
   },
   'arcade.thin': {
     title: 'Thin markets',
+    chain: 'both',
     what: 'KEYS, H2O and SpaceX trade in thin pools.',
     how: ['One big buy can move the price enough to decide a round.', 'The company’s for-sale KEYS stock also moves the KEYS price.'],
-    connects: { product: 'Jupiter prices.', prototype: 'Simulated prices, labeled SIM.' },
+    connects: { product: 'Jupiter prices from thin on-chain pools.', prototype: 'Simulated prices, labeled SIM.' },
     tradeoffs: ['A round on a thin market can be bought.'],
     decisionRef: 'Design doc · Arcade module',
   },
   'arcade.streak': {
     title: 'Round streaks',
+    chain: 'off-chain',
     what: 'The last results of each pool, and how many in a row went the same way.',
     how: ['“UP x3” means the last three rounds all closed higher than they locked.', 'Past rounds don’t change the next one’s odds; the crowd often thinks they do.'],
     connects: { product: 'Game server round history.', prototype: 'Binance candles for markets Binance serves; simulated history otherwise.' },
@@ -78,17 +132,19 @@ export const ARCADE_INFO = {
   },
   'arcade.board': {
     title: 'Arcade leaderboard',
+    chain: 'both',
     what: 'Today’s Arcade profit, ranked.',
     how: [
       'Resets at the daily cutoff.',
-      'Pays H2O and gold on the same steep 1/rank curve, plus cosmetics and prestige NFTs like every Play module.',
+      'Pays H2O and gold on the same steep 1/rank curve; the product adds cosmetics and prestige NFTs, like every Play module.',
       'Arcade profit never counts toward Craft’s KEYS lanes.',
     ],
-    connects: { product: 'Game server; H2O from the H2O treasury program.', prototype: 'Demo pools: 400 H2O and 250 gold a day; demo players.' },
+    connects: { product: 'Game server; H2O from the H2O treasury program.', prototype: 'Demo pools: 400 H2O and 250 gold a day to the top 100; 1,400 demo players join as the day goes on.' },
     decisionRef: 'Design doc · Leaderboards and rewards',
   },
   'events.page': {
     title: 'Event markets',
+    chain: 'off-chain',
     what: 'Jupiter Predict’s sports, economics and crypto events inside the Arcade.',
     how: [
       'Buy YES or NO with virtual dollars.',
@@ -105,9 +161,13 @@ export const ARCADE_INFO = {
   },
   'events.contract': {
     title: 'YES and NO contracts',
+    chain: 'off-chain',
     what: 'A share that pays $1 if its side is right, and nothing if not.',
     how: ['YES price + NO price = $1.', 'Shares = what you spend ÷ the price.', 'Your profit if right: shares × $1 − what you spent.'],
-    connects: { product: 'Jupiter Predict order book.', prototype: 'Fills at the price on screen; demo prices move with the chance of the event.' },
+    connects: {
+      product: 'Jupiter Predict order book.',
+      prototype: 'Fills at the price on screen, shares rounded down to 0.01. Crypto lines price the chance from the live Binance price and the time left; demo events drift toward a result drawn when they were listed.',
+    },
     decisionRef: 'Design doc · Event markets',
   },
 } satisfies Record<string, InfoEntry>

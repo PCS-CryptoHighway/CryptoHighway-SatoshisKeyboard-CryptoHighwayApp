@@ -50,8 +50,11 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
           </button>
         ))}
       </div>
-      <p className="mt-1 text-[10px] text-amber-faint">
-        + chain fee {priceText(pack.chainFee[currency], currency)} · sell-back at opening {priceText(buybackAmount(pack, currency), currency)}
+      <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
+        <span>
+          + chain fee {priceText(pack.chainFee[currency], currency)} · sell-back at opening {priceText(buybackAmount(pack, currency), currency)}
+        </span>
+        <Info id="packs.buyback" />
       </p>
 
       <div className="mt-3 rounded-md border border-line p-2">

@@ -3,11 +3,13 @@ import { Info } from '../components/info/Info'
 import { CosmeticGlyph } from '../components/cosmetics/CosmeticGlyph'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
+import { LfaGlyph } from '../components/lfa/LfaGlyph'
 import { DEMO } from '../config/demo-params'
-import { KEY_PER_KEYS, fmtAmount, fmtKeys, fmtUsd } from '../core/format'
+import { KEY_PER_KEYS, fmtAmount, fmtInt, fmtKeys, fmtUsd } from '../core/format'
 import { COSMETIC_BY_ID, KIND_LABEL } from '../sim/cosmetics'
 import { shortAddress } from '../sim/handles'
 import { displayName, tierName } from '../sim/keyboard'
+import { LFA_BASE_BY_ID } from '../sim/lfa'
 import { demoMintAddress } from '../sim/nft'
 import { TOKEN_ACCOUNT_RENT_SOL } from '../sim/rewards'
 import { useGame, type NftInfo, type WalletKind } from '../store/store'
@@ -56,6 +58,8 @@ export function Wallet() {
   const keyboards = useGame((s) => s.keyboards)
   const masters = useGame((s) => s.masters)
   const cosmetics = useGame((s) => s.cosmetics)
+  const lfaItems = useGame((s) => s.lfa.items)
+  const scrolls = useGame((s) => s.scrolls)
   const cutoffs = useGame((s) => s.cutoffs)
   const firstKeysPaid = useGame((s) => s.competition.firstKeysPaid)
 
@@ -67,7 +71,19 @@ export function Wallet() {
       const def = COSMETIC_BY_ID[c.defId]
       return [{ id: c.id, name: def?.name ?? 'Cosmetic', kind: def ? KIND_LABEL[def.kind] : 'Cosmetic', nft: c.nft, icon: def ? <CosmeticGlyph kind={def.kind} rarity={def.rarity} size={28} /> : null }]
     }),
+    ...lfaItems.flatMap((it) =>
+      it.nft
+        ? [{ id: it.id, name: `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`, kind: 'LFA item', nft: it.nft, icon: <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} /> }]
+        : [],
+    ),
   ].sort((a, b) => b.nft.mintedAt - a.nft.mintedAt)
+
+  // Converted scrolls are counted, not minted one by one with a record, in this demo.
+  const scrollNfts = [
+    { id: 'copy', name: 'Copy Scroll', count: scrolls.copyNft },
+    { id: 'boost', name: 'Boost Scroll', count: scrolls.boostNft },
+  ].filter((s) => s.count > 0)
+  const nftTotal = nfts.length + scrolls.copyNft + scrolls.boostNft
 
   const activity: Tx[] = [
     ...cutoffs.flatMap((c) => {
@@ -104,7 +120,9 @@ export function Wallet() {
             )}
           </div>
           <p className="text-right text-[10px] text-amber-faint">
-            on chain, at demo prices
+            <span className="inline-flex items-center gap-1">
+              on chain, at demo prices <Info id="wallet.value" />
+            </span>
             <br />
             <span className="text-lg font-bold tabular-nums text-amber">{fmtUsd(keysValue + h2oValue)}</span>
           </p>
@@ -114,11 +132,11 @@ export function Wallet() {
           <div className="space-y-4">
             <section className="rounded-lg border border-line bg-panel px-3 py-1">
               <ul>
-                <TokenRow symbol="SOL" name="SOL" info={<Info id="wallet.sol" />} note="none needed: fees are paid in H2O" amount="0" value="$0.00" />
+                <TokenRow symbol="SOL" name="SOL" info={<Info id="wallet.sol" />} note="none needed: Kora pays network fees" amount="0" value="$0.00" />
                 <TokenRow
                   symbol="KEYS"
                   name="KEYS"
-                  info={<Info id="craft.lanes" />}
+                  info={<Info id="wallet.keys" />}
                   note={firstKeysPaid ? 'token account open' : 'token account opens with your first reward'}
                   amount={fmtKeys(balances.key, 2)}
                   value={`${fmtUsd(keysValue)} at $${DEMO.rewards.keysUsd.toFixed(2)}`}
@@ -133,7 +151,7 @@ export function Wallet() {
               </p>
               <p className="mt-1 text-amber/90">
                 {firstKeysPaid
-                  ? `Open. Its rent of ${TOKEN_ACCOUNT_RENT_SOL} SOL came out of your first KEYS reward; every reward since arrives in full.`
+                  ? `Open. Its rent of ${TOKEN_ACCOUNT_RENT_SOL} SOL came out of your first KEYS reward; later rewards arrive in full, apart from the Keeper’s 1 KEYS shield.`
                   : `Not open yet. Your first KEYS reward opens it and pays its ${TOKEN_ACCOUNT_RENT_SOL} SOL rent, once.`}
               </p>
             </section>
@@ -167,9 +185,9 @@ export function Wallet() {
           <div className="space-y-4">
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                NFTS · {nfts.length} <Info id="wallet.nfts" />
+                NFTS · {nftTotal} <Info id="wallet.nfts" />
               </p>
-              {nfts.length === 0 ? (
+              {nftTotal === 0 ? (
                 <p className="mt-1 text-amber-dim">None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.</p>
               ) : (
                 <ul className="mt-1">
@@ -183,6 +201,18 @@ export function Wallet() {
                         </span>
                       </span>
                       <span className="text-right text-[10px] tabular-nums text-amber-dim">{fmtAmount(n.nft.h2oPaid, 2)} H2O</span>
+                    </li>
+                  ))}
+                  {scrollNfts.map((s) => (
+                    <li key={`scroll-${s.id}`} className="flex items-center gap-3 border-b border-line/60 py-2 last:border-b-0">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center text-base text-amber-dim" aria-hidden="true">
+                        ▤
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-amber">{s.name}</span>
+                        <span className="block text-[10px] text-amber-faint">Scroll · Core NFT</span>
+                      </span>
+                      <span className="text-right text-[10px] tabular-nums text-amber-dim">×{fmtInt(s.count)}</span>
                     </li>
                   ))}
                 </ul>

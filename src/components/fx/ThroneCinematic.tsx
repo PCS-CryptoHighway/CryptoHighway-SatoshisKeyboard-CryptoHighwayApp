@@ -87,7 +87,7 @@ export function ThroneCinematic() {
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <h2 className="mt-4 font-forge text-3xl font-bold sm:text-4xl">{show.to} claimed it</h2>
               <p className="mt-1 text-sm text-amber/90">Keeper No. {show.keeperNo}. They paid 21,000,000 key with a Primal Ancient Legendary on a day your shield was down.</p>
-              <p className="mt-1 text-sm text-ember">You lost the keyboard and the PAL inside it.</p>
+              <p className="mt-1 text-sm text-ember">You lost the keyboard and the Primal Ancient Legendary inside it.</p>
             </motion.div>
           )}
           {step >= 5 && (

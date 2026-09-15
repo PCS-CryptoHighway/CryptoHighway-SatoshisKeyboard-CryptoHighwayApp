@@ -40,7 +40,7 @@ export function TradeHistory() {
         <Info id="terminal.history" />
       </h2>
       <p className="mb-2 text-[11px]">
-        This month you paid <b className="text-amber">{fmtUsd(monthCosts)}</b> in costs.
+        This month you paid <b className="text-amber">{fmtUsd(monthCosts)}</b> in costs. <Info id="terminal.costs" className="ml-1 align-middle" />
       </p>
       {history.length === 0 ? (
         <p className="text-xs text-amber-dim">Closed trades appear here, each signed with its price and timestamp.</p>

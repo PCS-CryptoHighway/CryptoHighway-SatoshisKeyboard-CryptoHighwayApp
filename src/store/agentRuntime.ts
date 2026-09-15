@@ -1,0 +1,251 @@
+import { useEffect, useMemo } from 'react'
+import { create } from 'zustand'
+import { pushToast } from '../components/fx/toastStore'
+import { MARKET_BY_ID, MARKETS, type MarketId } from '../config/markets'
+import { clock } from '../core/clock'
+import { fmtPct, fmtPrice } from '../core/format'
+import { play } from '../fx/audio'
+import { useTerminal } from '../screens/terminal/terminalStore'
+import {
+  AGENT_SAYS,
+  WATCH_WINDOW_MS,
+  conditionMet,
+  parseCommand,
+  readMarket,
+  readingText,
+  scopeOf,
+  watchMove,
+  type AgentAction,
+  type AgentContext,
+  type AgentRoute,
+} from '../sim/agent'
+import { fetchCandles, simCandles, type Candle } from '../sim/candles'
+import { QUESTS } from '../sim/growth'
+import { displayName, leverageOf } from '../sim/keyboard'
+import { markPosition } from '../sim/perps'
+import { getQuote, useWatchSymbols } from './prices'
+import { questSnapshot } from './progress'
+import { useRealTx } from './realTx'
+import { useGame } from './store'
+
+// The keyboard's AI at runtime: its message log, what its commands do, and what it keeps an eye on.
+
+export type AgentMessage = {
+  id: number
+  from: 'ai' | 'you'
+  text: string
+  at: number
+  kind?: 'reading' | 'alert' | 'tx'
+  spark?: number[]
+  suggest?: { to: AgentRoute; label: string }
+}
+
+export const useAgentFeed = create<{ messages: AgentMessage[]; typing: boolean; unread: number }>()(() => ({ messages: [], typing: false, unread: 0 }))
+
+let seq = 1
+
+function push(message: Omit<AgentMessage, 'id' | 'at'>) {
+  useAgentFeed.setState((s) => ({
+    messages: [...s.messages, { ...message, id: seq++, at: Date.now() }].slice(-60),
+    unread: message.from === 'ai' ? s.unread + 1 : s.unread,
+  }))
+}
+
+export function agentSay(text: string, extra: Pick<AgentMessage, 'kind' | 'spark' | 'suggest'> = {}) {
+  push({ from: 'ai', text, ...extra })
+}
+
+export function markAgentRead() {
+  useAgentFeed.setState({ unread: 0 })
+}
+
+export function agentContext(): AgentContext {
+  const s = useGame.getState()
+  const now = clock.now()
+  const kb = s.keyboards.find((k) => k.id === s.equippedId) ?? null
+  const prices: Partial<Record<MarketId, number>> = {}
+  for (const m of MARKETS) {
+    const q = getQuote(m.symbol)
+    if (q) prices[m.id] = q.price
+  }
+  const trials = s.keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
+  const trial = trials[trials.length - 1]
+  const snapshot = questSnapshot(s)
+  return {
+    leverage: kb ? leverageOf(kb.tier, kb.plus) : null,
+    keyboardName: kb ? displayName(kb) : null,
+    tier: kb?.tier ?? null,
+    mode: s.terminalMode,
+    marketId: useTerminal.getState().marketId,
+    prices,
+    balances: s.wallet ? s.balances : undefined,
+    positions: s.positions.flatMap((p) => {
+      const q = getQuote(MARKET_BY_ID[p.marketId].symbol)
+      if (!q) return []
+      const m = markPosition(p, q.price, now)
+      return [{ marketId: p.marketId, side: p.side, leverage: p.leverage, pnlNet: m.pnlNet, pnlPct: m.pnlPct, liqPrice: m.liqPrice, price: q.price }]
+    }),
+    watches: s.agent.watches,
+    conditions: s.agent.conditions,
+    quests: s.wallet ? QUESTS.map((q) => ({ title: q.title, value: q.value(snapshot), goal: q.goal, gold: q.gold, claimed: s.questsClaimed.includes(q.id) })) : undefined,
+    trial: trial?.trialEndsAt != null ? { tier: trial.tier, leftMs: trial.trialEndsAt - now } : null,
+    trialKeyboard: kb?.trialEndsAt != null,
+  }
+}
+
+const candleCache = new Map<MarketId, { at: number; candles: Candle[] }>()
+
+async function candlesFor(market: MarketId): Promise<{ candles: Candle[]; sim: boolean }> {
+  const hit = candleCache.get(market)
+  if (hit && Date.now() - hit.at < 30_000) return { candles: hit.candles, sim: false }
+  const symbol = MARKET_BY_ID[market].symbol
+  const live = await fetchCandles(symbol, 120).catch(() => null)
+  if (live && live.length >= 30) {
+    candleCache.set(market, { at: Date.now(), candles: live })
+    return { candles: live, sim: false }
+  }
+  const price = getQuote(symbol)?.price ?? 100
+  return { candles: simCandles(price, 120, Date.now(), `${useGame.getState().worldSeed}:${market}`), sim: true }
+}
+
+async function analyze(market: MarketId) {
+  useAgentFeed.setState({ typing: true })
+  try {
+    const ctx = agentContext()
+    const { candles, sim } = await candlesFor(market)
+    const price = getQuote(MARKET_BY_ID[market].symbol)?.price ?? candles[candles.length - 1]?.close ?? 0
+    const reading = readMarket(candles, price)
+    if (!reading) {
+      agentSay(`I can’t read ${market} yet. Give the feed a few seconds.`)
+      return
+    }
+    let other: { market: MarketId; change1h: number } | null = null
+    if (scopeOf(ctx.tier).crossMarket && market !== 'BTC') {
+      const btc = await candlesFor('BTC')
+      const btcPrice = getQuote(MARKET_BY_ID.BTC.symbol)?.price ?? btc.candles[btc.candles.length - 1]?.close
+      const r = btcPrice ? readMarket(btc.candles, btcPrice) : null
+      if (r) other = { market: 'BTC', change1h: r.change1h }
+    }
+    const note = sim ? '\nBinance candles didn’t answer, so this reading uses simulated candles (SIM).' : ''
+    agentSay(readingText(market, reading, ctx, other) + note, { kind: 'reading', spark: candles.slice(-60).map((c) => c.close) })
+  } finally {
+    useAgentFeed.setState({ typing: false })
+  }
+}
+
+// What a command does. Filling forms, arming keys, switching screens and modes, watching: never a trade.
+export function runAgentAction(action: AgentAction, navigate: (to: AgentRoute) => void) {
+  const game = useGame.getState()
+  const terminal = useTerminal.getState()
+  switch (action.type) {
+    case 'prefill':
+      terminal.fillForm(
+        { ...(action.marketId ? { marketId: action.marketId } : {}), ...(action.side ? { side: action.side } : {}), ...(action.margin ? { margin: String(action.margin) } : {}) },
+        'SK·AI',
+      )
+      return
+    case 'triggers':
+      terminal.fillForm(
+        {
+          ...(action.tp != null ? { tp: String(action.tp) } : {}),
+          ...(action.sl != null ? { sl: String(action.sl) } : {}),
+          ...(action.trailPct != null ? { trailPct: String(action.trailPct) } : {}),
+        },
+        'SK·AI',
+      )
+      return
+    case 'close':
+      terminal.armClose()
+      return
+    case 'mode':
+      terminal.requestMode(action.to)
+      return
+    case 'navigate':
+      navigate(action.to)
+      return
+    case 'watch': {
+      const kb = game.keyboards.find((k) => k.id === game.equippedId)
+      game.setWatches([...new Set([...game.agent.watches, ...action.markets])].slice(0, scopeOf(kb?.tier).watches))
+      return
+    }
+    case 'unwatch':
+      game.setWatches(game.agent.watches.filter((m) => !action.markets.includes(m)))
+      return
+    case 'condition':
+      game.addCondition({ ...action.condition, id: `cond-${Date.now()}-${seq}`, createdAt: clock.now() })
+      return
+    case 'clear-conditions':
+      game.clearConditions()
+      return
+    case 'analyze':
+      void analyze(action.marketId)
+      return
+    case 'realtx':
+      useRealTx.getState().open(action.tx)
+      return
+  }
+}
+
+export function askAgent(input: string, navigate: (to: AgentRoute) => void) {
+  const text = input.trim()
+  if (!text) return
+  push({ from: 'you', text })
+  const out = parseCommand(text, agentContext())
+  agentSay(out.reply, out.suggest ? { suggest: out.suggest } : {})
+  if (out.action) runAgentAction(out.action, navigate)
+}
+
+// Presenter: a watched-market alert right now.
+export function demoWatchAlert(market: MarketId, pct: number) {
+  agentSay(AGENT_SAYS.watchMove(market, pct), { kind: 'alert' })
+  play('tick', { gain: 0.35 })
+  if (window.location.pathname !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct)} in 5 minutes`, body: 'A market your AI watches moved fast.' })
+}
+
+// Watched markets and waiting conditions, checked every second wherever the player is.
+export function useAgentEngine() {
+  const watches = useGame((s) => s.agent.watches)
+  const conditionKey = useGame((s) => s.agent.conditions.map((c) => c.market).join(','))
+  const symbols = useMemo(() => {
+    const markets = new Set<MarketId>([...watches, ...(conditionKey ? (conditionKey.split(',') as MarketId[]) : [])])
+    return [...markets].map((m) => MARKET_BY_ID[m].symbol)
+  }, [watches, conditionKey])
+  useWatchSymbols(symbols)
+
+  useEffect(() => {
+    const history = new Map<MarketId, Array<{ at: number; price: number }>>()
+    const lastAlert = new Map<MarketId, number>()
+    const id = window.setInterval(() => {
+      const s = useGame.getState()
+      const real = Date.now()
+      for (const m of new Set<MarketId>([...s.agent.watches, ...s.agent.conditions.map((c) => c.market)])) {
+        const q = getQuote(MARKET_BY_ID[m].symbol)
+        if (!q) continue
+        const h = history.get(m) ?? []
+        h.push({ at: real, price: q.price })
+        while (h.length > 0 && real - h[0]!.at > WATCH_WINDOW_MS + 5_000) h.shift()
+        history.set(m, h)
+      }
+      for (const m of s.agent.watches) {
+        const pct = watchMove(m, history.get(m) ?? [], real)
+        if (pct == null || real - (lastAlert.get(m) ?? 0) < WATCH_WINDOW_MS) continue
+        lastAlert.set(m, real)
+        demoWatchAlert(m, pct)
+      }
+      for (const c of s.agent.conditions) {
+        const q = getQuote(MARKET_BY_ID[c.market].symbol)
+        if (!q || !conditionMet(c, q.price)) continue
+        useGame.getState().removeCondition(c.id)
+        if (c.then) useTerminal.getState().fillForm({ marketId: c.market, side: c.then }, 'SK·AI')
+        agentSay(AGENT_SAYS.conditionHit(c, q.price), { kind: 'alert' })
+        play('chime', { gain: 0.4 })
+        pushToast({
+          tone: 'info',
+          title: `SK·AI · ${c.market} ${c.op} $${fmtPrice(c.price)}`,
+          body: c.then ? `${c.then.toUpperCase()} ${c.market} is on the order form. The key is yours.` : `Now $${fmtPrice(q.price)}.`,
+        })
+      }
+    }, 1_000)
+    return () => window.clearInterval(id)
+  }, [])
+}

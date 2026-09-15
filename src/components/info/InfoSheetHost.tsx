@@ -1,7 +1,13 @@
 import { Dialog } from 'radix-ui'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
-import { INFO, type InfoEntry } from '../../content/info'
+import { INFO, type InfoChain, type InfoEntry } from '../../content/info'
+import { INFO_LIVE } from '../../content/info/live'
+import { clock } from '../../core/clock'
+import { getQuote } from '../../store/prices'
+import { useGame } from '../../store/store'
 import { useInfoSheet } from './infoStore'
+
+const CHAIN_LABEL: Record<InfoChain, string> = { 'on-chain': 'ON-CHAIN · SOLANA', 'off-chain': 'OFF-CHAIN', both: 'ON-CHAIN AND OFF-CHAIN' }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -19,14 +25,23 @@ export function InfoSheetHost() {
   const [values, setValues] = useState<Array<[string, string]>>([])
 
   useEffect(() => {
-    if (!live) {
+    const registered = openId ? INFO_LIVE[openId] : undefined
+    if (!live && !registered) {
       setValues([])
       return
     }
-    setValues(live())
-    const timer = window.setInterval(() => setValues(live()), 250)
+    // Live values never break a sheet.
+    const read = () => {
+      try {
+        setValues(live ? live() : registered!({ game: useGame.getState(), now: clock.now(), quote: getQuote }))
+      } catch {
+        setValues([])
+      }
+    }
+    read()
+    const timer = window.setInterval(read, 250)
     return () => window.clearInterval(timer)
-  }, [live])
+  }, [live, openId])
 
   const entry: InfoEntry | null = openId ? INFO[openId] : null
 
@@ -38,8 +53,8 @@ export function InfoSheetHost() {
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60" />
-        <Dialog.Content className="fixed inset-x-0 bottom-0 z-[61] max-h-[82vh] overflow-y-auto border-t border-line bg-panel p-5 font-mono text-sm leading-relaxed text-amber shadow-[0_-20px_60px_rgba(0,0,0,0.6)] sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[440px] sm:border-l sm:border-t-0">
+        <Dialog.Overlay className="fixed inset-0 z-[90] bg-black/60" />
+        <Dialog.Content className="fixed inset-x-0 bottom-0 z-[91] max-h-[82vh] overflow-y-auto border-t border-line bg-panel p-5 font-mono text-sm leading-relaxed text-amber shadow-[0_-20px_60px_rgba(0,0,0,0.6)] sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[440px] sm:border-l sm:border-t-0">
           {entry && (
             <>
               <div className="mb-3 flex items-start justify-between gap-4">
@@ -48,6 +63,7 @@ export function InfoSheetHost() {
                   ✕
                 </Dialog.Close>
               </div>
+              {entry.chain && <p className="mb-3 inline-block rounded-sm border border-line px-1.5 py-0.5 text-[10px] tracking-[0.22em] text-amber-dim">{CHAIN_LABEL[entry.chain]}</p>}
               <Dialog.Description className="mb-4 text-amber">{entry.what}</Dialog.Description>
 
               <Section title="How it works">

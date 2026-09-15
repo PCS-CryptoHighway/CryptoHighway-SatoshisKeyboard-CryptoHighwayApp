@@ -9,7 +9,7 @@ import { fmtAmount, fmtPrice } from '../core/format'
 import { play, unlockAudio } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import type { FeedStatus } from '../sim/prices'
-import { getQuote, useQuote, useWatchSymbols } from '../store/prices'
+import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { ArcadeStage } from './onboarding/ArcadeStage'
 import { ConnectStage } from './onboarding/ConnectStage'
@@ -216,15 +216,6 @@ export function Landing() {
   const compact = at(beat) >= at('strike-live')
   const down = quote != null && quote.price < quote.prev
 
-  const priceLive = (): Array<[string, string]> => {
-    const q = getQuote(BTC)
-    return [
-      ['Price', q ? `$${fmtPrice(q.price)}` : '—'],
-      ['Status', q ? q.status.toUpperCase() : 'CONNECTING'],
-      ['Stream', 'btcusdt@aggTrade'],
-    ]
-  }
-
   return (
     <div className="min-h-dvh">
       {showAppBar ? (
@@ -269,7 +260,7 @@ export function Landing() {
             </span>
             <span className="flex items-center gap-2">
               <StatusBadge status={quote?.status ?? 'connecting'} />
-              <Info id="landing.price" live={priceLive} />
+              <Info id="landing.price" />
             </span>
           </div>
 

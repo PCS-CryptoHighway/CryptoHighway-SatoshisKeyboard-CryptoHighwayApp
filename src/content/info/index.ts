@@ -1,4 +1,5 @@
 import { ACCOUNT_INFO } from './account'
+import { AGENT_INFO } from './agent'
 import { ARENA_INFO } from './arena'
 import { ARCADE_INFO } from './arcade'
 import { BAR_INFO } from './bar'
@@ -14,12 +15,13 @@ import { LFA_INFO } from './lfa'
 import { MANIPULATION_INFO } from './manipulation'
 import { MERGE_FALL_INFO } from './merge-fall'
 import { PACKS_INFO } from './packs'
+import { SOCIAL_INFO } from './social'
 import { STRIKE_INFO } from './strike'
 import { TERMINAL_INFO } from './terminal'
 import type { InfoEntry } from './types'
 import { WALLET_INFO } from './wallet'
 
-export type { InfoEntry } from './types'
+export type { InfoChain, InfoEntry } from './types'
 
 export const INFO = {
   ...LANDING_INFO,
@@ -41,6 +43,8 @@ export const INFO = {
   ...LFA_INFO,
   ...MERGE_FALL_INFO,
   ...ARENA_INFO,
+  ...AGENT_INFO,
+  ...SOCIAL_INFO,
 } satisfies Record<string, InfoEntry>
 
 export type InfoId = keyof typeof INFO

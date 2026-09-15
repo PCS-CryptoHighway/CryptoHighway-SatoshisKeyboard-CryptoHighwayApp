@@ -1,0 +1,162 @@
+import { DEMO } from '../../../config/demo-params'
+import { FORGE_PARAMS } from '../../../config/forge'
+import { KEY_PER_KEYS, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtUsd } from '../../../core/format'
+import { COUNCIL_SEATS, council, dayIndex, hallOfChampions, palOwners, voteWeek } from '../../../sim/community'
+import { DAY_MS, nextCutoffAt, utcMidnight } from '../../../sim/competition'
+import { globalLevel, keysForFullCurve, nextStep, stepCost } from '../../../sim/forge'
+import { TIER_BY_ID, displayName, fmtLeverage, leverageOf, tierName } from '../../../sim/keyboard'
+import { LEGEND_PRICE_KEY, PROTECTION_KEY, daysHeld, worldKeepers } from '../../../sim/legend'
+import { mintCostH2O } from '../../../sim/nft'
+import type { LiveCtx, LiveFn, LiveMap } from './types'
+
+// The demo world is fixed to the day the player connected a wallet (or started the trial), as on the legend, vote and hall pages.
+const anchorDay = ({ game, now }: LiveCtx) => utcMidnight(game.wallet?.connectedAt ?? game.trialStartedAt ?? now)
+
+// Spans longer than a day: 3 days 4:05:12.
+const span = (ms: number) => {
+  const left = Math.max(0, ms)
+  return `${fmtDays(Math.floor(left / DAY_MS))} ${fmtDuration(left % DAY_MS)}`
+}
+
+// The Core NFT mint, priced in H2O from the live SOL price.
+const mintCost: LiveFn = ({ game, quote }) => {
+  const solUsd = quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback
+  return [
+    ['SOL price', fmtUsd(solUsd)],
+    ['Mint cost now', `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 1)} H2O`],
+    ['Your H2O', fmtAmount(game.balances.h2o, 1)],
+  ]
+}
+
+// The verifiable dice the forge and the packs share.
+const dice: LiveFn = ({ game }) => {
+  const every = DEMO.forge.seedRotateEvery
+  return [
+    ['Committed seed hash', `${game.dice.hash.slice(0, 16)}…`],
+    ['Your seed', game.dice.clientSeed],
+    ['Next nonce', fmtInt(game.dice.nonce)],
+    ['Rolls until the seed is revealed', fmtInt(every - (game.dice.nonce % every))],
+  ]
+}
+
+// Vote weight as the vote page counts it: the keyboards' forge KEYS plus locked KEYS.
+const voteWeight: LiveFn = ({ game }) => {
+  const forgeKey = game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0)
+  const lockedKey = game.votes.filter((v) => !v.returned).reduce((n, v) => n + v.lockedKey, 0)
+  return [
+    ['Keyboards’ forge KEYS', fmtKeys(forgeKey, 2)],
+    ['Locked for votes', fmtKeys(lockedKey, 2)],
+    ['KEYS in wallet', fmtKeys(game.balances.key, 2)],
+  ]
+}
+
+// Whoever holds Satoshi's Keyboard now: the player's own chain first, then the demo world's history.
+const keeper: LiveFn = (ctx) => {
+  const current = ctx.game.legend.chain[0] ?? worldKeepers(ctx.game.worldSeed, anchorDay(ctx))[0]
+  if (!current) return []
+  return [
+    ['Keeper', `No. ${fmtInt(current.no)} · ${current.handle}`],
+    ['Held', fmtDays(daysHeld(current, ctx.now))],
+  ]
+}
+
+// Live values for the forge, packs, inventory, legend and community sheets.
+export const FORGE_LIVE: LiveMap = {
+  'forge.recipe': ({ game }) => [
+    ['Copy Scrolls', fmtInt(game.scrolls.copy + game.scrolls.copyNft)],
+    ['Boost Scrolls', fmtInt(game.scrolls.boost + game.scrolls.boostNft)],
+    ['gold', fmtAmount(game.balances.gold)],
+    ['Virtual $', fmtUsd(game.balances.usd)],
+  ],
+  'forge.keys': ({ game }) => [
+    ['First KEYS step', fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), 4)],
+    ['Ratio per step', fmtNum(FORGE_PARAMS.keysRatio, 5)],
+    ['One full curve', `${fmtInt(keysForFullCurve(FORGE_PARAMS))} KEYS`],
+    ['Your KEYS', fmtKeys(game.balances.key, 4)],
+  ],
+  'forge.master': ({ game }) => {
+    const master = game.masters[0]
+    if (!master) return []
+    const key = stepCost(nextStep(master), FORGE_PARAMS).key
+    return [
+      ['Master', `${tierName(master.tier)} +${fmtInt(master.plus)}`],
+      ['Caps items at level', fmtInt(globalLevel(master))],
+      ['KEYS for its next step', key > 0 ? fmtKeys(key, 4) : 'none'],
+    ]
+  },
+  'forge.dice': dice,
+  'forge.transform': ({ game }) => {
+    const kb = game.keyboards.find((k) => k.id === game.equippedId && k.trialEndsAt == null)
+    if (!kb) return []
+    return [
+      ['Equipped keyboard', displayName(kb)],
+      ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus))],
+      ['Levels before it transforms', kb.tier === 'pal' ? 'none: the top of the ladder' : fmtInt(TIER_BY_ID[kb.tier].levels - kb.plus)],
+    ]
+  },
+  'forge.nft': mintCost,
+  'forge.hot': ({ game }) => [['Successes in a row', fmtInt(game.forgeHot)]],
+  'packs.odds': dice,
+  'packs.currency': ({ game }) => [
+    ['gold', fmtAmount(game.balances.gold)],
+    ['H2O', fmtAmount(game.balances.h2o)],
+    ['KEYS', fmtKeys(game.balances.key, 2)],
+  ],
+  'packs.gift': ({ game }) => [['Gift pack', game.giftPackOpened ? 'opened' : 'not opened yet']],
+  'inventory.weight': ({ game }) => [
+    ['Keyboards’ forge KEYS', fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), 4)],
+    ['Master’s forge KEYS, not counted', fmtKeys(game.masters[0]?.keysSpent ?? 0, 4)],
+  ],
+  'inventory.nft': mintCost,
+  'inventory.cosmetics': ({ game }) => [
+    ['Owned', fmtInt(game.cosmetics.length)],
+    ['Converted to Core NFTs', fmtInt(game.cosmetics.filter((c) => c.nft != null).length)],
+  ],
+  'legend.page': keeper,
+  'legend.keeper': keeper,
+  'legend.handoff': ({ game }) => [
+    ['Price', `${fmtInt(LEGEND_PRICE_KEY)} key (${fmtKeys(LEGEND_PRICE_KEY, 2)})`],
+    ['Your KEYS', fmtKeys(game.balances.key, 2)],
+    ['Your Primal Ancient Legendary keyboards', fmtInt(game.keyboards.filter((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend).length)],
+  ],
+  'legend.shield': ({ game, now }) => {
+    const yours = game.legend.chain[0]?.you === true
+    const shielded = yours ? (game.legend.playerProtectedUntil ?? 0) > now : game.legend.botProtected
+    return [
+      ['Keeper today', shielded ? 'protected' : 'vulnerable'],
+      ['Next cutoff in', fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
+      ['Daily shield', fmtKeys(PROTECTION_KEY, 0)],
+    ]
+  },
+  'legend.weight': ({ game }) => {
+    const held = game.keyboards.find((k) => k.legend)
+    return held ? [['Its weight now', fmtKeys(held.keysSpent, 2)]] : []
+  },
+  'council.seats': ({ game, now }) => {
+    const { seats } = council(palOwners(game.worldSeed, dayIndex(now)))
+    return [
+      ['Your Daily Streak', fmtDays(game.streak.days)],
+      ['Seat 21 holds', fmtDays(seats[COUNCIL_SEATS - 1]?.streak ?? 0)],
+    ]
+  },
+  'vote.page': ({ now }) => [['Closes in', span(voteWeek(now).endsAt - now)]],
+  'vote.weight': voteWeight,
+  'vote.lock': voteWeight,
+  'hall.season': (ctx) => {
+    const { live } = hallOfChampions(ctx.game.worldSeed, anchorDay(ctx), DEMO.seasons.lengthDays)
+    const day = Math.min(DEMO.seasons.lengthDays, Math.floor((ctx.now - live.from) / DAY_MS) + 1)
+    return [
+      ['Live season', `Season ${fmtInt(live.season)} · day ${fmtInt(day)} of ${fmtInt(DEMO.seasons.lengthDays)}`],
+      ['Ends in', span(live.to - ctx.now)],
+    ]
+  },
+  'hall.dispute': (ctx) => {
+    const season = hallOfChampions(ctx.game.worldSeed, anchorDay(ctx), DEMO.seasons.lengthDays).seasons[0]
+    if (!season) return []
+    const left = season.to + DEMO.seasons.disputeDays * DAY_MS - ctx.now
+    return [
+      [`Season ${fmtInt(season.season)} reward`, `${fmtInt(DEMO.seasons.championKeys)} KEYS`],
+      ['Dispute window', left > 0 ? `${span(left)} left` : 'closed'],
+    ]
+  },
+}

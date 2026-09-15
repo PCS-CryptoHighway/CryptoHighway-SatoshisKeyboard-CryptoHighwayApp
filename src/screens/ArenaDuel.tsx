@@ -129,7 +129,9 @@ export function ArenaDuel() {
 
   const recent = (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-      <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">YOUR DUELS</p>
+      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        YOUR DUELS <Info id="arena.elo" />
+      </p>
       {duels.length === 0 ? (
         <p className="text-amber-dim">No duels yet.</p>
       ) : (
@@ -179,8 +181,11 @@ export function ArenaDuel() {
                     </span>
                     <Info id="arena.elo" />
                   </p>
-                  <p className="text-amber-dim tabular-nums">
-                    +{result.gold} gold · +{result.points} arena points · {result.trades} {result.trades === 1 ? 'trade' : 'trades'}
+                  <p className="flex items-center justify-center gap-1.5 text-amber-dim tabular-nums">
+                    <span>
+                      +{result.gold} gold · +{result.points} arena points · {result.trades} {result.trades === 1 ? 'trade' : 'trades'}
+                    </span>
+                    <Info id="arena.rewards" />
                   </p>
                   <button type="button" onPointerDown={() => start(result.market, result.durationMs)} className="pressable mt-2 rounded-md border border-amber px-4 py-1.5 font-bold tracking-[0.12em] text-amber">
                     REMATCH · {result.market} · {result.durationMs / 60_000} MIN
@@ -215,7 +220,9 @@ export function ArenaDuel() {
                   <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage)}` : 'none equipped'}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <dt className="text-amber-dim">Battery</dt>
+                  <dt className="flex items-center gap-1 text-amber-dim">
+                    Battery <Info id="arena.page" />
+                  </dt>
                   <dd>{batteryCost('play', leverage).gold} gold · no H2O</dd>
                 </div>
               </dl>
@@ -275,9 +282,12 @@ export function ArenaDuel() {
                   <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
                 </div>
               </div>
-              <button type="button" onPointerDown={forfeit} className={`text-[11px] tracking-wider underline underline-offset-2 ${forfeitArmed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-faint hover:text-amber'}`}>
-                {forfeitArmed ? 'Press again to forfeit' : 'Forfeit'}
-              </button>
+              <span className="flex items-center gap-1.5">
+                <button type="button" onPointerDown={forfeit} className={`text-[11px] tracking-wider underline underline-offset-2 ${forfeitArmed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-faint hover:text-amber'}`}>
+                  {forfeitArmed ? 'Press again to forfeit' : 'Forfeit'}
+                </button>
+                <Info id="arena.duel" />
+              </span>
             </div>
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -331,7 +341,7 @@ export function ArenaDuel() {
                 <li>Same market and the same {fmtUsd(ARENA.balance)} balance for both.</li>
                 <li>Each side trades with their own keyboard’s leverage.</li>
                 <li>The higher percent PnL at the bell wins; a draw within 0.01 points.</li>
-                <li>Win 10 gold, draw 5, loss 2 · ELO moves by the expected result.</li>
+                <li>Win 10 gold, draw 5, loss 0 · ELO moves by the expected result.</li>
               </ul>
             </section>
             {recent}

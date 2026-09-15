@@ -132,7 +132,9 @@ export function Council() {
             </div>
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
-              <p className="text-[10px] tracking-[0.22em] text-amber-dim">NEXT IN LINE</p>
+              <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                NEXT IN LINE <Info id="council.seats" />
+              </p>
               <ol className="mt-1 space-y-0.5 tabular-nums">
                 {waitlist.map((w, i) => (
                   <li key={w.handle} className="flex justify-between">

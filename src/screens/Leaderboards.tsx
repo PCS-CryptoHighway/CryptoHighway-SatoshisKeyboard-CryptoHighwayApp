@@ -295,9 +295,14 @@ export function Leaderboards() {
               <p className="text-amber-dim">Loading the board…</p>
             ) : (
               <>
-                <p className="mb-2 text-[10px] tracking-[0.2em] text-amber-dim">
-                  {fmtInt(board.ranked)} RANKED
-                  {lastCutoff && (lane === 'tradeAvg' || lane === 'account') ? ' · YESTERDAY’S WINNER RECORDS ARE OPEN' : ''}
+                <p className="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
+                  <span>{fmtInt(board.ranked)} RANKED</span>
+                  {lastCutoff && (lane === 'tradeAvg' || lane === 'account') && (
+                    <>
+                      <span>· WINNER RECORDS OPEN AFTER EACH CUTOFF</span>
+                      <Info id="boards.records" />
+                    </>
+                  )}
                 </p>
                 <ol className="space-y-1">
                   {board.rows.map((r) => (

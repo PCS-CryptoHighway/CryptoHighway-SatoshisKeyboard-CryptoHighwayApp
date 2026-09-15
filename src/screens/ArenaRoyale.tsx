@@ -247,9 +247,12 @@ export function ArenaRoyale() {
                   </button>
                 </div>
               ) : (
-                <button type="button" disabled={!wallet} onPointerDown={join} className="pressable mt-4 rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-                  {wallet ? `JOIN · ${batteryCost('play', leverage).gold} GOLD BATTERY` : 'Connect a wallet to join'}
-                </button>
+                <div className="mt-4 flex items-center justify-center gap-1.5">
+                  <button type="button" disabled={!wallet} onPointerDown={join} className="pressable rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
+                    {wallet ? `JOIN · ${batteryCost('play', leverage).gold} GOLD BATTERY` : 'Connect a wallet to join'}
+                  </button>
+                  <Info id="arena.page" />
+                </div>
               )}
               <p className="mx-auto mt-3 max-w-[60ch] text-[11px] text-amber-dim">
                 Everyone gets {fmtUsd(ARENA.balance)} and their own keyboard’s leverage ({equipped || royale ? fmtLeverage(leverage) : '—'} for you). ↑ or L long, ↓ or S short, Space or X close.
@@ -359,9 +362,12 @@ export function ArenaRoyale() {
                 <p className={`glow font-forge text-3xl font-bold ${verdict(place).tone}`}>{verdict(place).title}</p>
                 <p className="mt-1 text-amber">{finished ? (place === 1 ? `You outlasted ${ARENA.royalePlayers - 1} players` : `Winner: ${winnerRow?.handle ?? '—'}`) : `${standing.length} still standing`}</p>
                 {record && (
-                  <p className="mt-1 tabular-nums text-amber-dim">
-                    +{record.gold} gold · +{fmtInt(record.points)} arena points
-                    {record.cosmetic ? ` · ${COSMETIC_BY_ID[record.cosmetic]?.name ?? 'cosmetic'}` : ''}
+                  <p className="mt-1 flex items-center justify-center gap-1.5 tabular-nums text-amber-dim">
+                    <span>
+                      +{record.gold} gold · +{fmtInt(record.points)} arena points
+                      {record.cosmetic ? ` · ${COSMETIC_BY_ID[record.cosmetic]?.name ?? 'cosmetic'}` : ''}
+                    </span>
+                    <Info id="arena.rewards" />
                   </p>
                 )}
                 <button type="button" onPointerDown={leave} className="pressable mt-2 rounded-md border border-amber px-4 py-1.5 font-bold tracking-[0.12em] text-amber">

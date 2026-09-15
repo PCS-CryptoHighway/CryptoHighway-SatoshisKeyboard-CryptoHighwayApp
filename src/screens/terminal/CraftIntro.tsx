@@ -2,8 +2,8 @@ import { Dialog } from 'radix-ui'
 import { Info } from '../../components/info/Info'
 
 const POINTS = [
-  { title: 'KEYS come from here, and only here.', body: 'Three daily lanes pay 625 KEYS each to their top 100: trade PnL average, account %, and team.', info: 'craft.lanes' },
-  { title: 'A Craft battery costs gold and H2O.', body: 'Leverage × 1 gold + leverage × 1 H2O. The H2O goes back to the treasury in one on-chain transaction.', info: 'craft.battery' },
+  { title: 'KEYS come from here, and only here.', body: 'Three daily lanes pay 625 KEYS each: trade PnL average and account % to their top 100 players, team to the top 100 teams.', info: 'craft.lanes' },
+  { title: 'A Craft battery costs gold and H2O.', body: 'Leverage × 1 gold + leverage × 1 H2O, plus the network fee in H2O. The battery’s H2O goes back to the treasury in one on-chain transaction.', info: 'craft.battery' },
   { title: 'You never need SOL.', body: 'Kora pays the Solana fee and takes the same value in H2O. Every confirmation shows it on its own line.', info: 'craft.fee' },
   { title: 'Trial keyboards stay in Play.', body: 'The forge cost is what keeps fake accounts out of the KEYS lanes.', info: 'craft.trial' },
   { title: 'Quiet by design.', body: 'Hide your live positions and turn off copying. Winners’ trade records open to everyone after each cutoff.', info: 'craft.privacy' },

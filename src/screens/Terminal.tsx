@@ -1,8 +1,8 @@
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
+import { ChatPanel } from '../components/social/ChatPanel'
 import { MARKET_BY_ID } from '../config/markets'
 import { fmtPrice } from '../core/format'
-import type { AgentAction } from '../sim/agent'
 import { useQuote } from '../store/prices'
 import { useGame } from '../store/store'
 import { AiPanel } from './terminal/AiPanel'
@@ -12,27 +12,12 @@ import { KeyboardDock } from './terminal/KeyboardDock'
 import { MarketList } from './terminal/MarketList'
 import { ModeSwitch } from './terminal/ModeSwitch'
 import { OrderPanel } from './terminal/OrderPanel'
+import { PerpsFlowPanel } from './terminal/PerpsFlowPanel'
 import { PositionPanel } from './terminal/PositionPanel'
 import { PriceChart } from './terminal/PriceChart'
 import { TokenCard } from './terminal/TokenCard'
 import { TradeHistory } from './terminal/TradeHistory'
 import { useTerminal } from './terminal/terminalStore'
-
-function applyAgentAction(action: AgentAction) {
-  const t = useTerminal.getState()
-  if (action.type === 'prefill') {
-    if (action.marketId) t.setMarket(action.marketId)
-    t.patchForm({ ...(action.side ? { side: action.side } : {}), ...(action.margin ? { margin: String(action.margin) } : {}) })
-  } else if (action.type === 'triggers') {
-    t.patchForm({
-      ...(action.tp != null ? { tp: String(action.tp) } : {}),
-      ...(action.sl != null ? { sl: String(action.sl) } : {}),
-      ...(action.trailPct != null ? { trailPct: String(action.trailPct) } : {}),
-    })
-  } else {
-    t.armClose()
-  }
-}
 
 function ChartHeader() {
   const marketId = useTerminal((s) => s.marketId)
@@ -71,6 +56,7 @@ export function Terminal() {
             <MarketList />
           </div>
           <KeyboardDock />
+          <PerpsFlowPanel />
           <TokenCard />
         </aside>
 
@@ -97,12 +83,13 @@ export function Terminal() {
           {craft ? (
             <>
               <CraftPanel />
-              <AiPanel key="craft-ai" onAction={applyAgentAction} defaultOpen={false} />
+              <AiPanel key="craft-ai" mode="craft" />
             </>
           ) : (
             <>
-              <AiPanel key="play-ai" onAction={applyAgentAction} />
+              <AiPanel key="play-ai" mode="play" />
               <BoardPanel />
+              <ChatPanel />
             </>
           )}
         </aside>

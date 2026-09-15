@@ -149,7 +149,7 @@ export function Profile() {
               {wallet && <span className="font-mono">{shortAddress(wallet.address)}</span>}
               {streak.days > 0 && (
                 <span className="flex items-center gap-1">
-                  <Flame /> Day {streak.days}
+                  <Flame /> Day {streak.days} <Info id="bar.streak" />
                 </span>
               )}
               {!wallet && <span>Connect from the top bar to keep this profile.</span>}
@@ -180,7 +180,9 @@ export function Profile() {
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
               {tiles.map(([label, value, sub]) => (
                 <div key={label} className="bg-panel px-3 py-2.5">
-                  <dt className="text-[10px] tracking-[0.15em] text-amber-dim">{label.toUpperCase()}</dt>
+                  <dt className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
+                    {label.toUpperCase()} <Info id="profile.stats" />
+                  </dt>
                   <dd className={`text-lg font-bold tabular-nums ${label === 'Net PnL' ? (stats.net >= 0 ? 'text-data' : 'text-ember') : 'text-amber'}`}>{value}</dd>
                   {sub && <dd className="text-[10px] text-amber-faint">{sub}</dd>}
                 </div>

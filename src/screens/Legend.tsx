@@ -132,11 +132,11 @@ export function Legend() {
                 {shielded
                   ? 'A 1 KEYS shield came out of a Craft reward at the last cutoff. Nobody can take it until the next cutoff.'
                   : yours
-                    ? 'No shield: any PAL owner who pays today takes it from you. Earn a reward in any Craft KEYS lane at the cutoff to raise the shield.'
-                    : 'No Craft reward at the last cutoff, so no shield. Any PAL owner who pays today takes it.'}
+                    ? 'No shield: any Primal Ancient Legendary owner who pays today takes it from you. Earn a reward in any Craft KEYS lane at the cutoff to raise the shield.'
+                    : 'No Craft reward at the last cutoff, so no shield. Any Primal Ancient Legendary owner who pays today takes it.'}
               </p>
               <p className="mt-2 text-xs tabular-nums text-amber-dim">
-                next cutoff in <b className="text-amber">{fmtDuration(cutoffIn)}</b> · {fmtInt(watching.length)} PAL owners watching: {watching.slice(0, 3).join(', ')}
+                next cutoff in <b className="text-amber">{fmtDuration(cutoffIn)}</b> <Info id="craft.cutoff" className="align-middle" /> · {fmtInt(watching.length)} Primal Ancient Legendary owners watching: {watching.slice(0, 3).join(', ')}
                 {watching.length > 3 ? '…' : ''}
               </p>
             </div>
@@ -185,7 +185,7 @@ export function Legend() {
 
         <section className="mt-8 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { title: 'The handoff', body: 'PAL plus 21,000,000 key. The PAL burns into the keyboard; the old keeper loses everything.', info: <Info id="legend.handoff" /> },
+            { title: 'The handoff', body: 'A Primal Ancient Legendary plus 21,000,000 key. It burns into the keyboard; the old keeper loses everything.', info: <Info id="legend.handoff" /> },
             { title: 'The daily shield', body: '1 KEYS a day, only from a Craft reward. No reward, no shield.', info: <Info id="legend.shield" /> },
             { title: 'What the keeper gets', body: 'A unique look, the Keeper title everywhere, a permanent record, vote weight. 250x, nothing more.', info: <Info id="legend.keeper" /> },
             { title: 'The vault rule', body: 'Updatable in the free version; audited and locked once there is revenue.', info: <Info id="legend.vault" /> },
@@ -201,7 +201,7 @@ export function Legend() {
 
         <section className="mt-8">
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.3em] text-amber-dim">
-            EVERY KEEPER · A PERMANENT RECORD <Info id="legend.weight" />
+            EVERY KEEPER · A PERMANENT RECORD <Info id="legend.record" />
           </p>
           <ol className="mt-2 divide-y divide-line/60 rounded-md border border-line bg-panel text-xs">
             {keepers.map((k) => (
@@ -213,7 +213,7 @@ export function Legend() {
                     {k.until == null ? ' · holds it now' : ''}
                   </span>
                   <span className="block truncate text-[10px] text-amber-dim">
-                    {k.how} · burned PAL No. {k.palSerial}
+                    {k.how} · burned Primal Ancient Legendary No. {k.palSerial}
                   </span>
                 </span>
                 <span className="text-right tabular-nums text-amber-dim">
@@ -234,13 +234,13 @@ export function Legend() {
             <Dialog.Title className="font-forge text-2xl font-bold">Claim Satoshi’s Keyboard?</Dialog.Title>
             <Dialog.Description className="mt-1 text-xs text-amber-dim">From Keeper No. {current.no}, {current.handle}.</Dialog.Description>
             <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-amber/90">
-              <li>{pal ? `${displayName(pal)} No. ${pal.serial}` : 'Your PAL'} burns into Satoshi’s Keyboard. It will not come back as a PAL.</li>
-              <li>You pay 21,000,000 key (0.21 KEYS). It goes to the game’s for-sale stock.</li>
+              <li>{pal ? `${displayName(pal)} No. ${pal.serial}` : 'Your Primal Ancient Legendary'} burns into Satoshi’s Keyboard. It will not come back as a Primal Ancient Legendary.</li>
+              <li>You pay 21,000,000 key (0.21 KEYS). It goes to the company’s for-sale stock.</li>
               <li>Whoever pays on a day your shield is down takes it, and you lose both.</li>
             </ul>
             <div className="mt-4 flex gap-2">
               <button type="button" onPointerDown={claim} className="pressable flex-1 rounded-md bg-ember px-3 py-2.5 font-bold text-ink">
-                Burn my PAL and claim
+                Burn my Primal Ancient Legendary and claim
               </button>
               <Dialog.Close className="rounded-md border border-line px-3 py-2 text-sm text-amber">Not now</Dialog.Close>
             </div>

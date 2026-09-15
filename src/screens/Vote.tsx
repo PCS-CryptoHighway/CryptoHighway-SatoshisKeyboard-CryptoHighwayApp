@@ -75,8 +75,8 @@ export function Vote() {
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Your KEYS, your say</h1>
             <p className="mt-1 max-w-[62ch] text-sm text-amber/85">Only topics that don’t touch the economy. The council prepares the options; the market set needs nobody.</p>
           </div>
-          <p className="text-sm tabular-nums text-amber-dim">
-            closes Monday 00:00 UTC in <b className="text-amber">{fmtSpan(week.endsAt - now)}</b>
+          <p className="flex items-center gap-1.5 text-sm tabular-nums text-amber-dim">
+            closes Monday 00:00 UTC in <b className="text-amber">{fmtSpan(week.endsAt - now)}</b> <Info id="vote.page" />
           </p>
         </header>
 
@@ -179,7 +179,9 @@ export function Vote() {
         {!wallet && <p className="mt-3 text-xs text-amber-dim">Connect a wallet to vote.</p>}
 
         <section className="mt-6 rounded-lg border border-line bg-panel p-3 text-xs">
-          <p className="text-[10px] tracking-[0.22em] text-amber-dim">LAST WEEK’S RESULTS</p>
+          <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+            LAST WEEK’S RESULTS <Info id="vote.results" />
+          </p>
           <ul className="mt-2 divide-y divide-line/60">
             {past.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
@@ -238,7 +240,9 @@ export function Vote() {
               <dd className="text-right">{fmtKeys(forgeKey, 2)}</dd>
               <dt className="text-amber-dim">Locked now</dt>
               <dd className="text-right">{fmtKeys(lockKey, 2)}</dd>
-              <dt className="font-bold">Weight</dt>
+              <dt className="flex items-center gap-1.5 font-bold">
+                Weight <Info id="vote.weight" />
+              </dt>
               <dd className="text-right font-bold">{fmtKeys(weight, 2)}</dd>
             </dl>
             <p className="mt-2 text-[10px] text-amber-dim">Locked in Jupiter Lock until Monday 00:00 UTC. No early exit. The lock’s network fee comes out of key. (Demo: nothing is on chain.)</p>

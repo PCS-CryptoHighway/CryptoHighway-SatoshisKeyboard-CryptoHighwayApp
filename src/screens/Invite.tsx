@@ -116,7 +116,9 @@ export function Invite() {
                     <li key={inv.id} className="rounded-md border border-line p-2">
                       <div className="flex items-center justify-between gap-2">
                         <b className="text-amber">{inv.handle}</b>
-                        <span className={inv.rewarded ? 'text-data' : 'text-amber-dim'}>{inv.rewarded ? `+${DEMO.invite.inviterGold} gold for you · +${DEMO.invite.inviteeGold} for them` : 'reward waits for their first game'}</span>
+                        <span className={`flex items-center gap-1.5 ${inv.rewarded ? 'text-data' : 'text-amber-dim'}`}>
+                          {inv.rewarded ? `+${DEMO.invite.inviterGold} gold for you · +${DEMO.invite.inviteeGold} for them` : 'reward waits for their first game'} <Info id="invite.page" />
+                        </span>
                       </div>
                       <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] tracking-[0.15em]">
                         {STAGES.map((s, i) => (
@@ -155,8 +157,8 @@ export function Invite() {
                 </button>
               ))}
             </div>
-            <p className="mt-2 tabular-nums text-amber-dim">
-              Network fee {fmtAmount(fee, 2)} H2O · you have {fmtAmount(h2o, 2)} H2O · no other fee
+            <p className="mt-2 flex flex-wrap items-center gap-1.5 tabular-nums text-amber-dim">
+              Network fee {fmtAmount(fee, 2)} H2O · you have {fmtAmount(h2o, 2)} H2O · no other fee <Info id="craft.fee" />
             </p>
             <button
               type="button"

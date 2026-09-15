@@ -1,19 +1,20 @@
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { DropdownMenu, Popover } from 'radix-ui'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { DEMO } from '../../config/demo-params'
-import { clock } from '../../core/clock'
 import { fmtAmount, fmtClock, fmtDuration, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { nextCutoffAt } from '../../sim/competition'
 import { shortAddress } from '../../sim/handles'
-import { displayName, fmtLeverage, leverageOf, tierName } from '../../sim/keyboard'
+import { tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { TrialPath } from '../trial/TrialPath'
 import { WalletSheet } from '../wallet/WalletSheet'
+import { useChat } from '../../store/chatRuntime'
+import { ChatPanel } from '../social/ChatPanel'
 import { NoticeBell } from './NoticeBell'
 
 const NAV = [
@@ -59,6 +60,30 @@ function Stat({ children, attr }: { children: ReactNode; attr?: Record<string, s
   )
 }
 
+// Play chat from any screen. The Craft terminal has none.
+function ChatButton() {
+  const craft = useGame((s) => s.terminalMode === 'craft')
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const mentions = useChat((s) => s.mentions)
+  const [open, setOpen] = useState(false)
+  if (craft && pathname === '/terminal') return null
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger aria-label={`Play chat${mentions > 0 ? `, ${mentions} mentions` : ''}`} className="relative shrink-0 rounded-sm px-1.5 py-1 text-amber-dim hover:text-amber">
+        <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
+          <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
+        {mentions > 0 && <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber" />}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(360px,calc(100vw-24px))] font-mono text-amber shadow-2xl">
+          <ChatPanel tall />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
 export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const wallet = useGame((s) => s.wallet)
   const balances = useGame((s) => s.balances)
@@ -84,17 +109,6 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
       play('heartbeat', { gain: 0.55 })
     }
   }, [ending, secondsLeft])
-
-  const trialLive = (): Array<[string, string]> => {
-    const all = useGame.getState().keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > clock.now())
-    const t = all[all.length - 1]
-    if (!t || t.trialEndsAt == null) return [['Status', 'No active trial']]
-    return [
-      ['Remaining', fmtClock(t.trialEndsAt - clock.now())],
-      ['Keyboard', displayName(t)],
-      ['Leverage', fmtLeverage(leverageOf(t.tier, t.plus))],
-    ]
-  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
@@ -130,9 +144,12 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
 
         <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 sm:gap-4">
           {nextCutoffAt(windowStart) - now <= 60_000 && (
-            <Link to="/leaderboards" className="shrink-0 animate-pulse rounded-sm border border-ember px-2 py-0.5 text-[11px] font-bold tabular-nums text-ember">
-              CUTOFF {fmtDuration(nextCutoffAt(windowStart) - now)}
-            </Link>
+            <Stat>
+              <Link to="/leaderboards" className="shrink-0 animate-pulse rounded-sm border border-ember px-2 py-0.5 text-[11px] font-bold tabular-nums text-ember">
+                CUTOFF {fmtDuration(nextCutoffAt(windowStart) - now)}
+              </Link>
+              <Info id="craft.cutoff" />
+            </Stat>
           )}
           {trial && trial.trialEndsAt != null && (
             <Stat>
@@ -141,12 +158,12 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                   <span className={ending ? '' : 'text-amber-dim'}>{ending ? 'TRIAL ENDS' : 'TRIAL'}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
                 </Popover.Trigger>
                 <Popover.Portal>
-                  <Popover.Content align="end" sideOffset={6} className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
+                  <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
                     <TrialPath onGo={() => setPathOpen(false)} />
                   </Popover.Content>
                 </Popover.Portal>
               </Popover.Root>
-              <Info id="bar.trial" live={trialLive} />
+              <Info id="bar.trial" />
             </Stat>
           )}
           <Stat>
@@ -176,12 +193,16 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                 {wallet.handle} <span className="hidden text-amber-dim xl:inline">{shortAddress(wallet.address)}</span>
               </Link>
               <Info id="bar.wallet" />
+              <ChatButton />
               <NoticeBell />
             </Stat>
           ) : (
-            <button type="button" onPointerDown={() => setWalletOpen(true)} className="pressable shrink-0 rounded-sm bg-amber px-2.5 py-1 text-[11px] font-bold text-ink">
-              Connect
-            </button>
+            <Stat>
+              <button type="button" onPointerDown={() => setWalletOpen(true)} className="pressable shrink-0 rounded-sm bg-amber px-2.5 py-1 text-[11px] font-bold text-ink">
+                Connect
+              </button>
+              <Info id="wallet.connect" />
+            </Stat>
           )}
         </div>
       </div>

@@ -11,8 +11,12 @@ import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
 import { rivalHandle } from '../sim/legend'
 import { MANIP_BY_ID } from '../sim/manip-market'
+import { demoWatchAlert } from '../store/agentRuntime'
+import { chatBurst } from '../store/chatRuntime'
 import { runCutoff } from '../store/cutoff'
+import { forceWhaleLiquidation } from '../store/perpsFlow'
 import { getQuote } from '../store/prices'
+import { useRealTx } from '../store/realTx'
 import { useGame } from '../store/store'
 import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
 
@@ -314,6 +318,16 @@ export function PresenterPanel() {
           >
             End duel now
           </Btn>
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">AI agent and social</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn onClick={() => forceWhaleLiquidation('SOL')}>Whale liquidation</Btn>
+          <Btn onClick={() => chatBurst()}>Chat burst</Btn>
+          <Btn onClick={() => demoWatchAlert('SOL', 1.24)}>AI watch alert</Btn>
+          <Btn onClick={() => useRealTx.getState().open({ from: 'SOL', to: 'H2O', amount: 10, amountIn: 'to' })}>Real swap screen</Btn>
         </div>
       </div>
 

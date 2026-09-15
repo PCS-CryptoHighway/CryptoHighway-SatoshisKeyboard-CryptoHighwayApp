@@ -424,7 +424,8 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     }
   }, [])
 
-  const nextTier = Math.min(REFLEX.maxRolls, Math.floor(hud.combo / REFLEX.dropEvery) + 1) * REFLEX.dropEvery
+  // A run rolls the first time its combo reaches 10, 20, 30 and 40, so the next roll follows the rolls already made.
+  const nextTier = (Math.min(REFLEX.maxRolls - 1, rolls) + 1) * REFLEX.dropEvery
   const rollsLeft = REFLEX.maxRolls - rolls
   const effects = loadoutEffects(loadout.filter((x): x is LfaItem => x != null))
 
@@ -436,7 +437,9 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
           <p className={`text-2xl font-bold tabular-nums ${phase === 'live' && hud.left < 5_000 ? 'text-ember' : 'text-amber'}`}>{(Math.max(0, hud.left) / 1000).toFixed(1)}</p>
         </div>
         <div>
-          <p className="text-[10px] tracking-[0.2em] text-amber-dim">SCORE</p>
+          <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+            SCORE <Info id="lfa.reflex" />
+          </p>
           <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(hud.score)}</p>
         </div>
         <div>
@@ -465,6 +468,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
 
       <div
         ref={wrapRef}
+        data-no-info-press
         className="relative mt-3"
         onPointerDown={(e) => {
           if (phase !== 'live') return
@@ -509,7 +513,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
             {phase === 'idle' && (
               <>
                 <p className="font-forge text-2xl font-bold text-amber sm:text-3xl">Hit the laser before it fades</p>
-                <p className="max-w-[46ch] text-xs text-amber/85">Press the lit key or tap it. Hits in a row stretch the combo window; every tenth combo rolls a drop. Keys 1, 2 and 3 fire your item powers.</p>
+                <p className="max-w-[46ch] text-xs text-amber/85">Press the lit key or tap it. Hits in a row stretch the combo window; a drop rolls the first time a run’s combo reaches 10, 20, 30 and 40. Keys 1, 2 and 3 fire your item powers.</p>
                 <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
                   START · 45 SECONDS
                 </button>
@@ -544,7 +548,10 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         )}
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
+      <p className="mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
+        ITEM POWERS · ONCE PER RUN <Info id="lfa.powers" />
+      </p>
+      <div className="mt-1 grid grid-cols-3 gap-2 text-[11px]">
         {loadout.map((it, slot) => {
           const active = it ? LFA_BASE_BY_ID[it.baseId].active : null
           const spent = it != null && used.includes(it.id)

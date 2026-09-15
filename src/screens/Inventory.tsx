@@ -176,7 +176,7 @@ export function Inventory() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  Governance weight <Info id="inventory.weight" />
+                  Governance weight {kb.legend ? <Info id="legend.weight" /> : <Info id="inventory.weight" />}
                 </span>
                 <span>{fmtKeys(kb.keysSpent, 4)}</span>
               </div>
@@ -198,7 +198,9 @@ export function Inventory() {
             <div className="mt-3 text-center font-forge text-base font-bold">
               Quantum Reforge Master {tierName(master.tier)} +{master.plus}
             </div>
-            <div className="text-center text-[11px] text-amber-dim">Caps every item at level {globalLevel(master)}</div>
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-amber-dim">
+              Caps every item at level {globalLevel(master)} <Info id="forge.master" />
+            </div>
           </>
         }
         back={
@@ -209,7 +211,7 @@ export function Inventory() {
             <div className="mt-2 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  Governance weight <Info id="inventory.weight" />
+                  Forge KEYS spent <Info id="inventory.weight" />
                 </span>
                 <span>{fmtKeys(master.keysSpent, 4)}</span>
               </div>
@@ -241,8 +243,10 @@ export function Inventory() {
               Season {cosmetic.season} · No. {cosmetic.serial.toLocaleString('en-US')}
             </div>
             <div className="mt-2 space-y-1.5">
-              <div className="flex justify-between">
-                <span className="text-amber-dim">Source</span>
+              <div className="flex items-center justify-between">
+                <span className="flex items-center gap-1.5 text-amber-dim">
+                  Source <Info id="inventory.cosmetics" />
+                </span>
                 <span>{cosmetic.source === 'gift' ? 'Gift pack' : cosmetic.source === 'streak' ? 'Daily Streak' : cosmetic.source === 'merge-fall' ? 'Merge Fall' : cosmetic.source === 'arena' ? 'PvP Arena' : 'Pack'}</span>
               </div>
               <NftLine nft={cosmetic.nft} />
@@ -334,36 +338,41 @@ export function Inventory() {
                       ] as const
                     ).map(([id, name, blurb, plain, nft]) => (
                       <div key={id} className="rounded-md border border-line bg-panel-2 p-3 text-xs">
-                        <div className="font-forge text-base font-bold">{name}</div>
+                        <div className="flex items-center gap-1.5 font-forge text-base font-bold">
+                          {name} {id === 'copy' ? <Info id="forge.copy" /> : <Info id="forge.boost" />}
+                        </div>
                         <p className="text-[11px] text-amber-dim">{blurb}</p>
                         <p className="mt-2 tabular-nums">
                           {plain} in-game · {nft} Core NFT
                         </p>
-                        <button
-                          type="button"
-                          disabled={plain < 1}
-                          onPointerDown={(e) => {
-                            const target = e.currentTarget
-                            if (!useGame.getState().convertScroll(id, mintH2O)) {
-                              pushToast({ tone: 'risk', title: `Converting needs ${fmtAmount(mintH2O, 1)} H2O` })
-                              return
-                            }
-                            play('stamp')
-                            play('chime', { gain: 0.5 })
-                            sparkAt(target)
-                            pushToast({ tone: 'good', title: `${name} minted as a Core NFT`, body: `${fmtAmount(mintH2O, 1)} H2O paid for the mint` })
-                          }}
-                          className="mt-2 flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim disabled:opacity-40"
-                        >
-                          Convert one to Core NFT · {fmtAmount(mintH2O, 1)} H2O
-                        </button>
+                        <div className="mt-2 flex items-center gap-2">
+                          <button
+                            type="button"
+                            disabled={plain < 1}
+                            onPointerDown={(e) => {
+                              const target = e.currentTarget
+                              if (!useGame.getState().convertScroll(id, mintH2O)) {
+                                pushToast({ tone: 'risk', title: `Converting needs ${fmtAmount(mintH2O, 1)} H2O` })
+                                return
+                              }
+                              play('stamp')
+                              play('chime', { gain: 0.5 })
+                              sparkAt(target)
+                              pushToast({ tone: 'good', title: `${name} minted as a Core NFT`, body: `${fmtAmount(mintH2O, 1)} H2O paid for the mint` })
+                            }}
+                            className="flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim disabled:opacity-40"
+                          >
+                            Convert one to Core NFT · {fmtAmount(mintH2O, 1)} H2O
+                          </button>
+                          <Info id="inventory.nft" />
+                        </div>
                       </div>
                     ))}
                   </div>
                 )}
                 {tab === 'cosmetics' &&
                   (cosmetics.length === 0 ? (
-                    <p className="text-xs text-amber-dim">No cosmetics yet. Open a pack, or win them on Play leaderboards.</p>
+                    <p className="text-xs text-amber-dim">No cosmetics yet. Open a pack, keep a Daily Streak, or win them in Merge Fall and PvP Arena.</p>
                   ) : (
                     <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 xl:grid-cols-4">
                       {cosmetics.map((c) => {

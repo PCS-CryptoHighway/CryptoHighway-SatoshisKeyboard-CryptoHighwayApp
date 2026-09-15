@@ -67,6 +67,8 @@ import {
   type ArenaOutcome,
   type Contender,
 } from '../sim/arena'
+import type { AgentCondition } from '../sim/agent'
+import { toggleFollow as toggleFollowList } from '../sim/social'
 import { seedHash, unitHash } from '../sim/hash'
 
 const STORAGE_KEY = 'sk:state:v2'
@@ -442,6 +444,11 @@ export type RoyaleRecord = { id: string; at: number; market: MarketId; place: nu
 
 export type ArenaState = { elo: number; duels: DuelRecord[]; royales: RoyaleRecord[]; duel: DuelSession | null; royale: RoyaleSession | null }
 
+// The keyboard's AI: whether its panel is open in each mode, the markets it watches and the conditions it waits on.
+export type AgentState = { panel: { play: boolean; craft: boolean }; watches: MarketId[]; conditions: AgentCondition[] }
+
+export type FollowEntry = { handle: string; tier: Tier; plus: number }
+
 export type RoyaleTickResult = { outs: RoyaleOut[]; record: RoyaleRecord | null }
 
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
@@ -513,6 +520,8 @@ type GameState = {
   forceMergePrimal: number
   mergeVolSpikeUntil: number
   arena: ArenaState
+  agent: AgentState
+  social: { following: FollowEntry[] }
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -551,6 +560,12 @@ type GameState = {
   maxStandardItems: () => void
 
   setTerminalMode: (mode: TerminalMode) => void
+  setAgentPanel: (mode: TerminalMode, open: boolean) => void
+  setWatches: (markets: MarketId[]) => void
+  addCondition: (condition: AgentCondition) => void
+  removeCondition: (id: string) => void
+  clearConditions: () => void
+  toggleFollow: (entry: FollowEntry) => void
   markCraftIntroSeen: () => void
   setCraftPrivacy: (patch: Partial<{ hideLive: boolean; blockCopy: boolean }>) => void
   applyCutoff: (record: CutoffRecord) => void
@@ -726,6 +741,8 @@ export const useGame = create<GameState>()(
       forceMergePrimal: 0,
       mergeVolSpikeUntil: 0,
       arena: { elo: ARENA.eloStart, duels: [], royales: [], duel: null, royale: null },
+      agent: { panel: { play: true, craft: false }, watches: [], conditions: [] },
+      social: { following: [] },
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -1089,6 +1106,12 @@ export const useGame = create<GameState>()(
         })),
 
       setTerminalMode: (mode) => set({ terminalMode: mode }),
+      setAgentPanel: (mode, open) => set((s) => ({ agent: { ...s.agent, panel: { ...s.agent.panel, [mode]: open } } })),
+      setWatches: (markets) => set((s) => ({ agent: { ...s.agent, watches: [...new Set(markets)] } })),
+      addCondition: (condition) => set((s) => ({ agent: { ...s.agent, conditions: [...s.agent.conditions, condition] } })),
+      removeCondition: (id) => set((s) => ({ agent: { ...s.agent, conditions: s.agent.conditions.filter((c) => c.id !== id) } })),
+      clearConditions: () => set((s) => ({ agent: { ...s.agent, conditions: [] } })),
+      toggleFollow: (entry) => set((s) => ({ social: { following: toggleFollowList(s.social.following, entry) } })),
       markCraftIntroSeen: () => set({ craftIntroSeen: true }),
       setCraftPrivacy: (patch) => set((s) => ({ craftPrivacy: { ...s.craftPrivacy, ...patch } })),
 
@@ -2086,6 +2109,8 @@ export const useGame = create<GameState>()(
         lfa: s.lfa,
         mergeFall: s.mergeFall,
         arena: s.arena,
+        agent: s.agent,
+        social: s.social,
       }),
     },
   ),

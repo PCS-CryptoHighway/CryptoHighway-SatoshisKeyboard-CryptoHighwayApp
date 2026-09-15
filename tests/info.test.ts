@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { INFO } from '../src/content/info'
+import { INFO_LIVE } from '../src/content/info/live'
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -23,6 +24,15 @@ describe('info sheets', () => {
       expect(entry.connects.prototype.trim(), id).not.toBe('')
       expect(entry.decisionRef.trim(), id).not.toBe('')
     }
+  })
+
+  it('every entry says whether it lives on-chain, off-chain or both', () => {
+    for (const [id, entry] of Object.entries(INFO)) expect(['on-chain', 'off-chain', 'both'], id).toContain(entry.chain)
+  })
+
+  it('live values belong to real sheets', () => {
+    expect(Object.keys(INFO_LIVE).length).toBeGreaterThan(100)
+    for (const id of Object.keys(INFO_LIVE)) expect(Object.keys(INFO), id).toContain(id)
   })
 
   it('every i on screen opens a sheet', () => {

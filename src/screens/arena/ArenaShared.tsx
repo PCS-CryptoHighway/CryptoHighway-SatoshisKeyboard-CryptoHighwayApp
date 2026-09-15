@@ -96,7 +96,7 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
 // Big trade keys shared by duels and royales.
 export function TradeKeys({ position, onAct, disabled = false }: { position: Position | null; onAct: (a: TradeAction) => void; disabled?: boolean }) {
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div data-no-info-press className="grid grid-cols-3 gap-2">
       <button type="button" disabled={disabled} onPointerDown={() => onAct('long')} className={`pressable rounded-md border-2 border-data py-3 font-bold tracking-[0.15em] text-data disabled:opacity-40 ${position?.side === 'long' ? 'bg-data/20' : 'bg-panel-2'}`}>
         ↑ LONG
         <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↑ or L</span>

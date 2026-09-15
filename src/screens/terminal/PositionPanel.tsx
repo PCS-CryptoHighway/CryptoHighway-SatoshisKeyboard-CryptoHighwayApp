@@ -94,12 +94,16 @@ function PositionCard({ pos }: { pos: Position }) {
           <dd>{fmtUsd(paid)}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-amber-dim">borrow so far</dt>
+          <dt className="flex items-center gap-1 text-amber-dim">
+            borrow so far <Info id="terminal.costs" />
+          </dt>
           <dd>{m ? fmtUsd(m.borrow) : '—'}</dd>
         </div>
         {pos.trailPct != null && (
           <div className="col-span-2 flex justify-between">
-            <dt className="text-amber-dim">trailing stop at</dt>
+            <dt className="flex items-center gap-1 text-amber-dim">
+              trailing stop at <Info id="terminal.orders" />
+            </dt>
             <dd>${fmtPrice(trailStopPrice(pos) ?? 0)}</dd>
           </div>
         )}
@@ -129,11 +133,12 @@ function PositionCard({ pos }: { pos: Position }) {
           Update orders
         </button>
         <Info id="terminal.orders" />
+        <Info id="terminal.close" className="ml-auto" />
         <motion.button
           type="button"
           whileTap={{ y: 3 }}
           onPointerDown={(e) => close(e.currentTarget)}
-          className={`ml-auto rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_#2a1f0c] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
+          className={`rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_#2a1f0c] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
         >
           CLOSE
         </motion.button>

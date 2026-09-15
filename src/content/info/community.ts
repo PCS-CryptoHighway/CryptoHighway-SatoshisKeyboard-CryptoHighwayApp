@@ -3,6 +3,7 @@ import type { InfoEntry } from './types'
 export const COMMUNITY_INFO = {
   'council.page': {
     title: 'Design council',
+    chain: 'both',
     what: 'A 21-seat advisory council, like the 21 of the legend.',
     how: [
       'Before anything new ships, the council is consulted and its members test the design-stage versions.',
@@ -14,18 +15,20 @@ export const COMMUNITY_INFO = {
   },
   'council.seats': {
     title: 'Who sits',
+    chain: 'off-chain',
     what: 'Seats go to Primal Ancient Legendary owners with the longest unbroken Daily Streak.',
     how: [
       'Fixed at 21 seats.',
       'Break your streak and you lose the seat immediately.',
-      'The seat passes to the PAL owner with the next longest streak, so the council is always full.',
-      'A PAL can be bought, but a streak can’t, so a seat can’t be bought on its own.',
+      'The seat passes to the Primal Ancient Legendary owner with the next longest streak, so the council is always full.',
+      'A Primal Ancient Legendary can be bought, but a streak can’t, so a seat can’t be bought on its own.',
     ],
-    connects: { product: 'Game server.', prototype: 'Seeded PAL owners; streaks break on fixed demo days.' },
+    connects: { product: 'Game server.', prototype: '47 seeded Primal Ancient Legendary owners whose streaks break on fixed demo days; your seat uses your own Daily Streak.' },
     decisionRef: 'Design doc · Design council and voting',
   },
   'council.power': {
     title: 'What the council can do',
+    chain: 'both',
     what: 'Advise. The final call stays with the company.',
     how: [
       'Its only binding power: approving disqualification notes the company proposes.',
@@ -37,6 +40,7 @@ export const COMMUNITY_INFO = {
   },
   'vote.page': {
     title: 'Player vote',
+    chain: 'both',
     what: 'Binding and narrow: only topics that don’t touch the economy.',
     how: [
       'Season theme and events: options by the council, applied on the company’s public word.',
@@ -44,36 +48,45 @@ export const COMMUNITY_INFO = {
       'Next module priority: options by the council, applied on the company’s public word.',
       'Craft’s weekly market set: every market that passes the bar is a candidate, and code applies the result automatically.',
     ],
-    connects: { product: 'Vote count on chain; locks in Jupiter Lock.', prototype: 'Demo proposals and demo weights; votes run Monday to Monday, 00:00 UTC.' },
+    connects: {
+      product: 'Vote count on chain; locks in Jupiter Lock.',
+      prototype: 'Demo proposals and demo weights; votes run Monday to Monday, 00:00 UTC. The four markets with the most weight enter next week’s Craft set (demo count).',
+    },
     tradeoffs: ['Only the market set is binding by code. Theme, cosmetics and module order rest on the company’s word, because people, not code, build modules.'],
     decisionRef: 'Design doc · Design council and voting',
   },
   'vote.weight': {
     title: 'Vote weight',
+    chain: 'on-chain',
     what: 'One unit: KEYS.',
     how: [
       'A keyboard weighs as much as the KEYS spent on its forge.',
       'KEYS locked for the vote add one to one and come back when it ends, like JUP staked on Jupiter.',
       'One unit means no ratio to tune, and splitting KEYS across keyboards gains nothing.',
     ],
-    connects: { product: 'Forge records and Jupiter Lock.', prototype: 'Your keyboards’ forge KEYS plus what you lock here.' },
+    connects: {
+      product: 'Forge records and Jupiter Lock.',
+      prototype: 'Your keyboards’ forge KEYS, failed strikes and Satoshi’s Keyboard’s 0.21 KEYS included, plus what you lock here. The Master doesn’t count (demo assumption).',
+    },
     tradeoffs: ['No KEYS are spent on a Standard keyboard, so a new player without KEYS has no vote.'],
     decisionRef: 'Design doc · Design council and voting',
   },
   'vote.lock': {
     title: 'Locking KEYS',
+    chain: 'on-chain',
     what: 'Where locked KEYS wait during a vote.',
     how: [
       'The lock is in Jupiter Lock: open source, audited twice by OtterSec and Sec3; you see your lock there.',
       'No early exit.',
       'The network fee for the lock comes out of key.',
     ],
-    connects: { product: 'Jupiter Lock.', prototype: 'The lock is simulated; KEYS leave your balance and come back when the vote ends.' },
+    connects: { product: 'Jupiter Lock.', prototype: 'The lock is simulated: KEYS leave your balance, come back when the vote ends, and no network fee is charged.' },
     tradeoffs: ['The count depends on an outside program; if it changes, an update may be needed.'],
     decisionRef: 'Design doc · Design council and voting',
   },
   'vote.company': {
     title: 'The company doesn’t vote',
+    chain: 'on-chain',
     what: 'The company publicly commits not to vote with the KEYS it buys back.',
     how: [
       'On Jupiter, team wallets’ voting power broke trust and paused voting.',
@@ -84,6 +97,7 @@ export const COMMUNITY_INFO = {
   },
   'vote.markets': {
     title: 'Market set candidates',
+    chain: 'both',
     what: 'Which markets can enter Craft’s weekly set.',
     how: [
       'A Pyth price, verified on Jupiter, above the organic score bar, and enough volume and pool depth.',
@@ -94,8 +108,24 @@ export const COMMUNITY_INFO = {
     tradeoffs: ['An outside score is part of the bar.'],
     decisionRef: 'Design doc · Design council and voting',
   },
+  'vote.results': {
+    title: 'Last week’s results',
+    chain: 'both',
+    what: 'What last week’s vote decided.',
+    how: [
+      'Theme, cosmetic and module results are applied on the company’s public word.',
+      'The market set result is applied by code, automatically, for the next week.',
+      'KEYS locked for those votes came back when they ended.',
+    ],
+    connects: {
+      product: 'Votes counted on chain; the market set applied by code.',
+      prototype: 'Demo results from demo weights. The four markets with the most weight enter next week’s Craft set (demo count).',
+    },
+    decisionRef: 'Design doc · Design council and voting',
+  },
   'hall.page': {
     title: 'Hall of Champions',
+    chain: 'on-chain',
     what: 'The season winners of the two individual lanes, written permanently.',
     how: [
       'Trade PnL average and account %: each season’s first place is written on chain.',
@@ -105,30 +135,52 @@ export const COMMUNITY_INFO = {
     connects: { product: 'On-chain record.', prototype: 'Demo seasons of 60 days.' },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },
+  'hall.season': {
+    title: 'Seasons',
+    chain: 'both',
+    what: 'Seasons run on top of the daily, weekly, monthly and all-time lanes.',
+    how: [
+      'A season lasts two or three months.',
+      'At its end: a large KEYS reward on top of the daily distribution, a special NFT and a permanent badge.',
+      'The season KEYS reward waits seven days for disputes; daily, weekly and monthly rewards are paid at the cutoff.',
+      'The winners of the two individual lanes enter the Hall of Champions.',
+    ],
+    connects: {
+      product: 'Rankings on the game server; the reward from the KEYS treasury program and the hall record on chain.',
+      prototype: 'Demo seasons of 60 days, with Season 3 live. The season reward is a demo 5,000 KEYS.',
+    },
+    decisionRef: 'Design doc · Seasons, invites and the purchase moment',
+  },
   'hall.record': {
     title: 'Records are never deleted',
+    chain: 'on-chain',
     what: 'What happens when a champion’s cheating comes out later.',
     how: [
       'The record stays in place and a disqualification note is added next to it.',
       'The company proposes the note with evidence from the open records; the council approves it on chain. Neither can add it alone.',
       'The runner-up is added as that season’s champion.',
     ],
-    connects: { product: 'On-chain note and approval.', prototype: 'A demo disqualification in Season 1.' },
+    connects: { product: 'On-chain note and approval.', prototype: 'A demo disqualification in Season 1. The 17-of-21 approval is demo; the design sets no threshold.' },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },
   'hall.dispute': {
     title: 'Seven-day dispute window',
+    chain: 'on-chain',
     what: 'The season KEYS reward waits seven days.',
     how: [
       'If cheating is proven and the council approves in time, the reward goes to the player who earned it.',
       'If no approval comes, it goes to the champion.',
       'Daily, weekly and monthly rewards are paid at the cutoff, straight away.',
     ],
-    connects: { product: 'Treasury program, written before the treasury is locked.', prototype: 'Demo reward amount: 5,000 KEYS.' },
+    connects: {
+      product: 'Treasury program, written before the treasury is locked.',
+      prototype: 'Demo: a 5,000 KEYS season reward shows as waiting while Season 2’s window is open; nothing is paid out here.',
+    },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },
   'hall.design': {
     title: 'The champion’s cosmetic',
+    chain: 'both',
     what: 'The two individual season champions each design a cosmetic for the next season.',
     how: [
       'Concept, color, name and story are theirs; the game’s designers draw it in amber phosphor.',

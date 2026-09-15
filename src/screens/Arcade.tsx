@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Sparkline } from '../components/fx/Sparkline'
 import { pushToast } from '../components/fx/toastStore'
-import { Info } from '../components/info/Info'
+import { Info, useLongPressInfo } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, poolIdOf, poolScale, type ArcadePool } from '../config/arcade-markets'
 import { DEMO } from '../config/demo-params'
@@ -105,11 +105,17 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
   const mineRunning = entries.find((e) => e.roundId === running.id)
   const crowd = crowdPools(seed, next, now, poolScale(pool.market, pool.roundMs))
   const pools = mineNext ? withStake(crowd, mineNext.side, mineNext.stake) : crowd
+  // The card is a button, so its sheet opens on a long press instead of a nested i.
+  const longPress = useLongPressInfo('arcade.pool')
 
   return (
     <button
       type="button"
-      onPointerDown={onSelect}
+      {...longPress}
+      onPointerDown={() => {
+        longPress.onPointerDown()
+        onSelect()
+      }}
       className={`flex flex-col gap-1.5 rounded-md border p-2.5 text-left transition-colors ${selected ? 'border-amber bg-amber/10' : 'border-line bg-panel hover:border-amber-dim'} ${allowed ? '' : 'opacity-55'}`}
     >
       <span className="flex items-center justify-between gap-2 text-[10px] tracking-[0.18em]">
@@ -256,9 +262,9 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
 
       <Sparkline points={points} baseline={runningLock} height={64} className="mt-1" />
       <p className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="text-amber-dim">
+        <span className="flex items-center gap-1 text-amber-dim">
           running round · closes in {fmtDuration(running.closeAt - now)}
-          {runningLock != null ? ` · lock $${fmtPrice(runningLock)}` : ''}
+          {runningLock != null ? ` · lock $${fmtPrice(runningLock)}` : ''} <Info id="arcade.running" />
         </span>
         <span className={runningSide === 'up' ? 'text-data' : runningSide === 'down' ? 'text-ember' : 'text-amber-dim'}>{runningSide ? `${runningSide.toUpperCase()} is ahead` : ''}</span>
       </p>
@@ -299,7 +305,9 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
             </button>
           ))}
         </div>
-        <span className="text-amber-dim">entry {DEMO.arcade.entryGold} gold · no cancel after entry</span>
+        <span className="flex items-center gap-1.5 text-amber-dim">
+          entry {DEMO.arcade.entryGold} gold · no cancel after entry <Info id="arcade.round" />
+        </span>
       </div>
       <p className="mt-2 text-center text-xs">
         {mineNext ? (
@@ -314,15 +322,20 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       </p>
 
       <div className="mt-3 grid grid-cols-[1fr_auto] items-start gap-3 border-t border-line pt-2 text-[11px]">
-        <ul className="space-y-0.5 tabular-nums" aria-label="Live entries">
-          <AnimatePresence initial={false}>
-            {feed.map((f) => (
-              <motion.li key={f.key} initial={{ x: -8 }} animate={{ x: 0 }} className="truncate">
-                <span className="text-amber-dim">{f.handle}</span> <span className={f.side === 'up' ? 'text-data' : 'text-ember'}>{f.side.toUpperCase()}</span> ${f.stake}
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </ul>
+        <div className="min-w-0">
+          <p className="mb-0.5 flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
+            LIVE ENTRIES <Info id="arcade.feed" />
+          </p>
+          <ul className="space-y-0.5 tabular-nums" aria-label="Live entries">
+            <AnimatePresence initial={false}>
+              {feed.map((f) => (
+                <motion.li key={f.key} initial={{ x: -8 }} animate={{ x: 0 }} className="truncate">
+                  <span className="text-amber-dim">{f.handle}</span> <span className={f.side === 'up' ? 'text-data' : 'text-ember'}>{f.side.toUpperCase()}</span> ${f.stake}
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+        </div>
         <div className="text-right">
           <p className="flex items-center justify-end gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
             LAST ROUNDS <Info id="arcade.streak" />
@@ -469,7 +482,9 @@ export function Arcade() {
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <div className="flex items-center justify-between">
-                <p className="text-[10px] tracking-[0.22em] text-amber-dim">YOUR ROUNDS</p>
+                <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                  YOUR ROUNDS <Info id="arcade.history" />
+                </p>
                 {winStreak >= 2 && (
                   <span className="flex items-center gap-1 font-bold text-amber">
                     <Flame /> {winStreak} wins in a row
@@ -522,7 +537,7 @@ export function Arcade() {
                   <span>{fmtSignedUsd(board.you.profit)}</span>
                 </p>
               )}
-              <p className="mt-1 text-[10px] text-amber-faint">{fmtInt(board.total)} players today · pays H2O, gold and cosmetics at the cutoff</p>
+              <p className="mt-1 text-[10px] text-amber-faint">{fmtInt(board.total)} players today · pays H2O and gold at the cutoff</p>
             </section>
           </aside>
         </div>

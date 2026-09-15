@@ -88,7 +88,7 @@ function Identity() {
       </div>
       <p className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-dim">
         Starter pack: +{fmtUsd(DEMO.starterPack.usd)} · +{DEMO.starterPack.gold} gold · +{DEMO.starterPack.h2o} H2O
-        <Info id="bar.gold" />
+        <Info id="wallet.starter" />
       </p>
       <div className="mt-1 grid w-full gap-3 sm:grid-cols-[1fr_auto]">
         <p className="flex items-start gap-3 rounded-md border border-line bg-panel/90 px-3 py-2 text-left text-sm text-data">

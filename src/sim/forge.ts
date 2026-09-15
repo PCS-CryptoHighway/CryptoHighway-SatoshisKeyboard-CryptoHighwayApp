@@ -87,7 +87,7 @@ export function capProblem(kind: ForgeItemKind, step: ForgeStep, master: Forgeab
   if (kind === 'master' || step.type === 'max') return null
   if (!master) return 'You need a Quantum Reforge Master to forge.'
   if (step.type === 'level' && globalLevel(step.to) > globalLevel(master)) {
-    return `Your Master is at level ${globalLevel(master)}. Forge the Master first: one to that, one to this.`
+    return `Your Master is at level ${globalLevel(master)}. Forge the Master first: no item goes above its level, so strike the Master, then the item.`
   }
   if (step.type === 'transform' && tierIndex(master.tier) < tierIndex(step.to.tier)) {
     return `A ${tierName(step.to.tier)} keyboard needs a ${tierName(step.to.tier)} Master first.`

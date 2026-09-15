@@ -22,7 +22,7 @@ function subtitle(show: ManipShow): string {
     if (show.role === 'holder') return 'A token in your bag filled its curve and moved to the pool.'
     return 'It filled its curve and moved to the pool.'
   }
-  if (show.role === 'rugger') return `You sold your launch bag${show.proceeds != null ? `: ${fmtSignedUsd(show.proceeds)}` : ''}. Everyone sees it in the records after the cutoff.`
+  if (show.role === 'rugger') return `You sold your launch bag${show.proceeds != null ? `: ${fmtSignedUsd(show.proceeds)}` : ''}. It shows as RUG on the token’s trade list.`
   const fell = Math.max(0, Math.round(-show.change * 100))
   const sold = 'The creator sold the launch bag.'
   if (fell === 0) return sold

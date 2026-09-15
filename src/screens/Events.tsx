@@ -167,7 +167,9 @@ export function Events() {
 
           <aside className="space-y-3 text-xs">
             <section className="rounded-lg border border-line bg-panel p-3">
-              <p className="text-[10px] tracking-[0.22em] text-amber-dim">YOUR POSITIONS</p>
+              <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                YOUR POSITIONS <Info id="events.contract" />
+              </p>
               {positions.length === 0 ? (
                 <p className="mt-1 text-amber-dim">No positions yet.</p>
               ) : (
@@ -193,7 +195,9 @@ export function Events() {
               )}
             </section>
             <section className="rounded-lg border border-line bg-panel p-3">
-              <p className="text-[10px] tracking-[0.22em] text-amber-dim">RESOLVED</p>
+              <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                RESOLVED <Info id="events.page" />
+              </p>
               {resolved.length === 0 ? (
                 <p className="mt-1 text-amber-dim">Nothing has closed yet.</p>
               ) : (

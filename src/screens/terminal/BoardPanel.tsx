@@ -1,49 +1,76 @@
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { DEMO } from '../../config/demo-params'
-import { MARKET_BY_ID } from '../../config/markets'
+import { MARKET_BY_ID, MARKETS, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
-import { fmtInt, fmtPct } from '../../core/format'
+import { fmtAgo, fmtInt, fmtPct, fmtPrice } from '../../core/format'
+import { useClockNow } from '../../core/useTicker'
+import { play } from '../../fx/audio'
+import { AGENT_SAYS } from '../../sim/agent'
 import { callSim } from '../../sim/bridge'
-import { tierName } from '../../sim/keyboard'
-import { markPosition } from '../../sim/perps'
+import { fmtLeverage, leverageOf, tierName, type Tier } from '../../sim/keyboard'
 import type { SimResults } from '../../sim/protocol'
-import { getQuote } from '../../store/prices'
+import { SOCIAL, botPosition, entryFromOffset, positionPnlPct } from '../../sim/social'
+import { agentSay } from '../../store/agentRuntime'
+import { getQuote, useWatchSymbols } from '../../store/prices'
 import { useGame, utcDayKey } from '../../store/store'
+import { useTerminal } from './terminalStore'
 
 type Board = SimResults['playBoard']
+type Player = { handle: string; tier: Tier; plus: number }
+type Held = { key: string; market: MarketId; side: 'long' | 'short'; leverage: number; openedAt: number; entry: number; pnlPct: number }
 
-// Account-based percent for the day: closed trades plus open positions, against the starter balance.
-function yourDayPnlPct(now: number): number {
+const SYMBOLS = MARKETS.map((m) => m.symbol)
+// Each demo position's entry, fixed the first time anyone sees it.
+const entries = new Map<string, number>()
+
+// The cutoff's rule: net PnL of Play trades closed since the last cutoff, against the virtual balance at that cutoff.
+function yourDayPnlPct(): number {
   const s = useGame.getState()
-  const dayStart = Date.parse(`${utcDayKey(now)}T00:00:00Z`)
-  const realized = s.history.filter((t) => t.closedAt >= dayStart).reduce((n, t) => n + t.pnlNet, 0)
-  const unrealized = s.positions.reduce((n, p) => {
-    const q = getQuote(MARKET_BY_ID[p.marketId].symbol)
-    return q ? n + markPosition(p, q.price, now).pnlNet : n
-  }, 0)
-  return ((realized + unrealized) / DEMO.starterPack.usd) * 100
+  const realized = s.history.filter((t) => (t.mode ?? 'play') === 'play' && !t.waived && t.closedAt >= s.competition.windowStart).reduce((n, t) => n + t.pnlNet, 0)
+  return (realized / Math.max(1, s.competition.startBalance)) * 100
+}
+
+function heldBy(seed: string, player: Player, now: number): Held | null {
+  const p = botPosition(seed, player.handle, player.tier, player.plus, now)
+  if (!p) return null
+  const q = getQuote(MARKET_BY_ID[p.market].symbol)
+  if (!q) return null
+  let entry = entries.get(p.key)
+  if (entry == null) {
+    entry = entryFromOffset(p, q.price)
+    entries.set(p.key, entry)
+    if (entries.size > 500) entries.delete(entries.keys().next().value!)
+  }
+  const pnlPct = positionPnlPct(p, entry, q.price)
+  return pnlPct <= -100 ? null : { key: p.key, market: p.market, side: p.side, leverage: p.leverage, openedAt: p.openedAt, entry, pnlPct }
 }
 
 export function BoardPanel() {
   const wallet = useGame((s) => s.wallet)
+  const seed = useGame((s) => s.worldSeed)
+  const following = useGame((s) => s.social.following)
   const [board, setBoard] = useState<Board | null>(null)
+  const [openHandle, setOpenHandle] = useState<string | null>(null)
+  const now = useClockNow(1_000)
+  const lastKeys = useRef(new Map<string, string>())
+  useWatchSymbols(SYMBOLS)
 
   useEffect(() => {
     let cancelled = false
     const refresh = () => {
       const s = useGame.getState()
-      const now = clock.now()
-      const dayKey = utcDayKey(now)
+      const windowStart = s.competition.windowStart
       const kb = s.keyboards.find((k) => k.id === s.equippedId)
       void callSim('playBoard', {
         seed: s.worldSeed,
-        dayKey,
-        dayStart: Date.parse(`${dayKey}T00:00:00Z`),
-        now,
+        dayKey: utcDayKey(windowStart),
+        dayStart: windowStart,
+        now: clock.now(),
         playersLive: DEMO.field.playersLive,
-        you: s.wallet ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct: yourDayPnlPct(now) } : null,
+        you: s.wallet ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct: yourDayPnlPct() } : null,
         top: 8,
       }).then((b) => {
         if (!cancelled) setBoard(b)
@@ -57,7 +84,74 @@ export function BoardPanel() {
     }
   }, [])
 
+  // The AI mentions a followed player's new position once it appears.
+  useEffect(() => {
+    for (const f of following) {
+      const held = heldBy(seed, f, now)
+      const key = held?.key ?? 'flat'
+      const before = lastKeys.current.get(f.handle)
+      lastKeys.current.set(f.handle, key)
+      if (before != null && before !== key && held) {
+        agentSay(`${f.handle} just opened ${held.side.toUpperCase()} ${held.market} at ${fmtLeverage(held.leverage)}. Copy it from the board if you like.`)
+      }
+    }
+  }, [now, following, seed])
+
+  const copy = (handle: string, held: Held) => {
+    const s = useGame.getState()
+    const kb = s.keyboards.find((k) => k.id === s.equippedId)
+    useTerminal.getState().fillForm({ marketId: held.market, side: held.side }, handle)
+    agentSay(AGENT_SAYS.copied(handle, held.market, held.side, kb ? leverageOf(kb.tier, kb.plus) : null))
+    play('thock', { gain: 0.6 })
+    pushToast({ tone: 'info', title: `Copied ${handle}: ${held.side.toUpperCase()} ${held.market}`, body: 'Market and side are on your order form. Your keyboard sets the leverage; the key is yours.' })
+  }
+
+  const follow = (player: Player) => {
+    const s = useGame.getState()
+    const was = s.social.following.some((f) => f.handle === player.handle)
+    if (!was && s.social.following.length >= SOCIAL.maxFollowing) {
+      pushToast({ tone: 'info', title: `You follow ${SOCIAL.maxFollowing} players already`, body: 'Unfollow someone first.' })
+      return
+    }
+    s.toggleFollow({ handle: player.handle, tier: player.tier, plus: player.plus })
+    play(was ? 'tick' : 'chime', { gain: 0.3 })
+  }
+
+  const detail = (player: Player, held: Held | null) => {
+    const followed = following.some((f) => f.handle === player.handle)
+    return (
+      <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
+        <p className="text-amber-dim">
+          {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus))}
+        </p>
+        <p className={held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-dim'}>
+          {held ? `${held.side.toUpperCase()} ${held.market} · entry $${fmtPrice(held.entry)} · ${fmtAgo(now - held.openedAt)} · ${fmtPct(held.pnlPct)}` : 'No open position right now.'}
+        </p>
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onPointerDown={() => follow(player)}
+            className={`rounded-sm border px-2 py-0.5 font-bold tracking-[0.12em] ${followed ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:text-amber'}`}
+          >
+            {followed ? 'FOLLOWING' : 'FOLLOW'}
+          </button>
+          <button
+            type="button"
+            disabled={!held}
+            onPointerDown={() => {
+              if (held) copy(player.handle, held)
+            }}
+            className="rounded-sm border border-data-dim px-2 py-0.5 font-bold tracking-[0.12em] text-data disabled:opacity-40"
+          >
+            COPY{held ? ` ${held.side.toUpperCase()} ${held.market}` : ''}
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   const max = board ? Math.max(0.01, ...board.rows.map((r) => Math.abs(r.pnlPct))) : 1
+  const offBoard = following.filter((f) => !board?.rows.some((r) => r.handle === f.handle))
 
   return (
     <section className="rounded-md border border-line bg-panel p-3">
@@ -65,31 +159,79 @@ export function BoardPanel() {
         <span>PLAY · CRYPTOMARKET · TODAY</span>
         <Info id="terminal.leaderboard" />
       </h2>
-      <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-        {fmtInt(board?.total ?? DEMO.field.playersLive)} players
+      <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
+        <span className="flex items-center gap-2 text-data">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
+          {fmtInt(board?.total ?? DEMO.field.playersLive)} players
+        </span>
+        <span className="flex items-center gap-1.5 text-[10px] text-amber-faint">
+          tap a row: follow, copy <Info id="social.board" />
+        </span>
       </div>
       {!board ? (
         <p className="text-xs text-amber-dim">Loading the board…</p>
       ) : (
-        <ol className="space-y-1">
-          {board.rows.map((row) => (
-            <motion.li key={row.handle} layout transition={{ type: 'spring', stiffness: 500, damping: 40 }} className="relative overflow-hidden rounded-sm px-1.5 py-1 text-[11px] tabular-nums">
-              <span
-                className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-700 ${row.pnlPct >= 0 ? 'bg-data/10' : 'bg-ember/10'}`}
-                style={{ transform: `scaleX(${Math.abs(row.pnlPct) / max})` }}
-              />
-              <span className="relative flex items-center gap-2">
-                <span className="w-5 text-amber-dim">{row.rank}</span>
-                <span className="min-w-0 flex-1 truncate">{row.handle}</span>
-                <span className="hidden text-[9px] text-amber-faint xl:inline">
-                  {tierName(row.tier)} +{row.plus}
-                </span>
-                <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct)}</span>
-              </span>
-            </motion.li>
-          ))}
+        <ol className="space-y-px">
+          {board.rows.map((row) => {
+            const held = heldBy(seed, row, now)
+            const followed = following.some((f) => f.handle === row.handle)
+            const expanded = openHandle === row.handle
+            return (
+              <motion.li key={row.handle} layout transition={{ type: 'spring', stiffness: 500, damping: 40 }}>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onPointerDown={() => setOpenHandle(expanded ? null : row.handle)}
+                  className="relative flex w-full items-center gap-2 overflow-hidden rounded-sm px-1.5 py-1 text-left text-[11px] tabular-nums hover:bg-amber/5"
+                >
+                  <span
+                    className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-700 ${row.pnlPct >= 0 ? 'bg-data/10' : 'bg-ember/10'}`}
+                    style={{ transform: `scaleX(${Math.abs(row.pnlPct) / max})` }}
+                  />
+                  <span className="relative w-5 text-amber-dim">{row.rank}</span>
+                  <span className="relative min-w-0 flex-1 truncate">
+                    {row.handle}
+                    {followed && <span className="text-amber"> ★</span>}
+                  </span>
+                  <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
+                    {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : 'flat'}
+                  </span>
+                  <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct)}</span>
+                </button>
+                {expanded && detail(row, held)}
+              </motion.li>
+            )
+          })}
         </ol>
+      )}
+      {offBoard.length > 0 && (
+        <div className="mt-2 border-t border-line pt-2">
+          <p className="mb-1 text-[10px] tracking-[0.22em] text-amber-dim">FOLLOWING</p>
+          <ul className="space-y-px">
+            {offBoard.map((f) => {
+              const held = heldBy(seed, f, now)
+              const expanded = openHandle === f.handle
+              return (
+                <li key={f.handle}>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    onPointerDown={() => setOpenHandle(expanded ? null : f.handle)}
+                    className="flex w-full items-center gap-2 rounded-sm px-1.5 py-1 text-left text-[11px] tabular-nums hover:bg-amber/5"
+                  >
+                    <span className="min-w-0 flex-1 truncate">
+                      {f.handle} <span className="text-amber">★</span>
+                    </span>
+                    <span className={`shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
+                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct)}` : 'flat'}
+                    </span>
+                  </button>
+                  {expanded && detail(f, held)}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       )}
       <div className="mt-2 border-t border-line pt-2 text-[11px]">
         {board?.you ? (

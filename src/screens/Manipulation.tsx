@@ -306,8 +306,10 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
         ))}
       </div>
       <dl className="mt-3 space-y-1 tabular-nums">
-        <div className="flex justify-between gap-2">
-          <dt className="text-amber-dim">Keyboard</dt>
+        <div className="flex items-center justify-between gap-2">
+          <dt className="flex shrink-0 items-center gap-1 text-amber-dim">
+            Keyboard <Info id="terminal.leverage" />
+          </dt>
           <dd className="truncate text-right">{kbName ? `${kbName} · ${fmtLeverage(leverage)}` : 'none equipped'}</dd>
         </div>
         <div className="flex justify-between gap-2">
@@ -421,7 +423,9 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
         <b className={pnl >= 0 ? 'text-data' : 'text-ember'}>
           {fmtSignedUsd(pnl)} ({fmtPct((pnl / pos.margin) * 100, 1)})
         </b>
-        <span className="block text-[10px] text-amber-dim">closing now ≈ {fmtSignedUsd(closing)}</span>
+        <span className="flex items-center justify-end gap-1 text-[10px] text-amber-dim">
+          closing now ≈ {fmtSignedUsd(closing)} <Info id="manip.book" />
+        </span>
       </span>
       <button
         type="button"

@@ -18,16 +18,21 @@ const DAILY = CRAFT_LANES * LANE_POOL_KEYS
 // The panel pretends the game has been live for this many days.
 const DEMO_DAY = 214
 
-type Day = { start: number; budget: number; h2oSales: number; referral: number; platform: number; short: number }
+type Revenue = { start: number; total: number; h2oSales: number; referral: number; platform: number }
+type Day = { start: number; budget: number; short: number; revenue: Revenue }
 
-// A day's revenue is the next day's announced buyback budget.
-function dayModel(seed: string, start: number): Day {
+function revenueOf(seed: string, start: number): Revenue {
   const rng = createRng(`${seed}:transparency:${utcDayKey(start)}`)
   const h2oSales = Math.max(400, 1_640 + rng.normal() * 430)
   const referral = Math.max(80, 390 + rng.normal() * 130)
   const platform = Math.max(60, 300 + rng.normal() * 100)
-  const budget = h2oSales + referral + platform
-  return { start, budget, h2oSales, referral, platform, short: Math.max(0, DAILY - budget) }
+  return { start, total: h2oSales + referral + platform, h2oSales, referral, platform }
+}
+
+// A day's revenue is the next day's announced buyback budget.
+function dayModel(seed: string, start: number): Day {
+  const revenue = revenueOf(seed, start - DAY_MS)
+  return { start, budget: revenue.total, short: Math.max(0, DAILY - revenue.total), revenue }
 }
 
 // Sellers reach the 1 USDT order unevenly, busier in the European and US sessions.
@@ -164,6 +169,8 @@ export function Transparency() {
     return {
       history,
       today: dayModel(seed, todayStart),
+      // Today's revenue, earned through the day, is tomorrow's budget.
+      revenueToday: revenueOf(seed, todayStart),
       curve: fillCurve(seed, todayStart),
       stockOpen: Math.round(r.range(36_000, 52_000)),
       stockDrift: r.range(600, 1_700),
@@ -192,16 +199,16 @@ export function Transparency() {
   const day = model.history[selected]!
 
   // Today's budget is yesterday's revenue, capped at what was distributed.
-  const yesterday = model.history[model.history.length - 1]!
-  const target = Math.min(DAILY, yesterday.budget)
+  const target = Math.min(DAILY, model.today.budget)
   const filled = target * curveAt(model.curve, frac)
-  const revenueSoFar = model.today.budget * frac
+  const revenueSoFar = model.revenueToday.total * frac
   const reserve = target - filled + revenueSoFar
   const stock = model.stockOpen + model.stockDrift * frac
   const keysTreasury = SUPPLY - DAILY * (DEMO_DAY - 1)
-  const h2oTreasury = model.h2oTreasuryOpen - (model.today.h2oSales * frac) / DEMO.nft.h2oUsd
-  const referralToday = model.today.referral * frac
-  const referral30 = model.history.reduce((n, d) => n + d.referral, 0)
+  const h2oTreasury = model.h2oTreasuryOpen - (model.revenueToday.h2oSales * frac) / DEMO.nft.h2oUsd
+  const referralToday = model.revenueToday.referral * frac
+  // The last 30 full days of referral revenue, yesterday's included.
+  const referral30 = [...model.history.slice(1), model.today].reduce((n, d) => n + d.revenue.referral, 0)
   const locked = model.lockedOpen + model.lockedDrift * frac
   const weakDays = model.history.filter((d) => d.short > 0).length
 
@@ -250,7 +257,7 @@ export function Transparency() {
           <section className="rounded-lg border border-line bg-panel px-3 py-1">
             <ul>
               <Figure label="BUYBACK RESERVE" info={<Info id="transparency.reserve" />} value={`${fmtInt(Math.round(reserve))} USDC`} sub="not deposited anywhere" address={addresses.reserve} />
-              <Figure label="KEYS FOR SALE" info={<Info id="transparency.stock" />} value={`${fmtInt(Math.round(stock))} KEYS`} sub="from KEYS packs" address={addresses.market} />
+              <Figure label="KEYS FOR SALE" info={<Info id="transparency.stock" />} value={`${fmtInt(Math.round(stock))} KEYS`} sub="buyback, forge, packs, fees" address={addresses.market} />
               <Figure label="KEYS TREASURY" info={<Info id="transparency.treasuries" />} value={`${fmtInt(keysTreasury)} KEYS`} sub={`next payout ${fmtInt(DAILY)} at 00:00 UTC`} address={addresses.keysTreasury} />
               <Figure label="H2O TREASURY" info={<Info id="transparency.treasuries" />} value={`${fmtInt(Math.round(h2oTreasury))} H2O`} sub="sells H2O, pays H2O rewards" address={addresses.h2oTreasury} />
               <Figure
@@ -276,11 +283,12 @@ export function Transparency() {
           <div className="mt-1 grid gap-x-6 gap-y-1 text-xs tabular-nums sm:grid-cols-2">
             <p>
               <b className="text-amber">{fmtDay(day.start)}</b>
-              <span className="text-amber-dim"> · revenue </span>
+              <span className="text-amber-dim"> · budget </span>
               {fmtInt(Math.round(day.budget))} USDT
             </p>
             <p className="text-amber-dim">
-              H2O sales {fmtInt(Math.round(day.h2oSales))} · referral {fmtInt(Math.round(day.referral))} · platform fee {fmtInt(Math.round(day.platform))}
+              {fmtDay(day.revenue.start)} revenue: H2O sales {fmtInt(Math.round(day.revenue.h2oSales))} · referral {fmtInt(Math.round(day.revenue.referral))} · platform fee{' '}
+              {fmtInt(Math.round(day.revenue.platform))}
             </p>
             {day.short > 0 ? (
               <p className="text-ember sm:col-span-2">

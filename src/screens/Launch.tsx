@@ -151,7 +151,7 @@ function LaunchForm() {
         ))}
       </div>
       <p className="mt-3 tabular-nums text-amber-dim">
-        Costs {DEMO.manipulation.launchFeeGold} gold (demo){devBuy > 0 ? ` + ${fmtUsd(devBuy)} dev buy` : ''}. Opens at ${fmtCompact(marketCap(newCurve(vestPct)))} market cap.
+        Costs {DEMO.manipulation.launchFeeGold} gold (demo){devBuy > 0 ? ` + ${fmtUsd(devBuy)} dev buy` : ''}. Opens at ${fmtCompact(marketCap(newCurve(vestPct)))} market cap. <Info id="launch.curve" className="align-middle" />
       </p>
       <button type="button" disabled={!wallet || usd + 1e-9 < devBuy} onPointerDown={(e) => launch(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold tracking-[0.1em] text-ink disabled:opacity-40">
         {wallet ? `Launch $${ticker || '…'}` : 'Connect a wallet to launch'}
@@ -170,7 +170,9 @@ function YourTokens({ now }: { now: number }) {
   const ids = [...new Set([...launches.map((d) => d.id), ...bags.map((b) => b.tokenId)])]
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-      <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">YOUR TOKENS</p>
+      <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        YOUR TOKENS <Info id="launch.bags" />
+      </p>
       {ids.length === 0 ? (
         <p className="text-amber-dim">Your launches and bags show up here.</p>
       ) : (
@@ -309,6 +311,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
             <b className="text-lg text-amber">${def.ticker}</b>
             <span className="text-sm text-amber-dim">{def.name}</span>
             <StatusChip status={status} />
+            <Info id="launch.status" />
           </p>
           <p className="text-[11px] text-amber-dim">
             by {def.you ? 'you' : def.creator} · {fmtAgo(now - def.launchedAt)} ago · virtual token, nothing minted
@@ -318,7 +321,9 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
 
       <div className="mt-3 grid grid-cols-3 gap-2 tabular-nums">
         <div>
-          <p className="text-[10px] tracking-[0.15em] text-amber-dim">PRICE</p>
+          <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
+            PRICE <Info id="launch.curve" />
+          </p>
           <p className="font-bold text-amber">${fmtPrice(price)}</p>
         </div>
         <div>
@@ -379,7 +384,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
         </div>
         <p className="mt-1.5 tabular-nums text-amber-dim">
           ≈ {fmtCompact(buyPreview.out)} tokens · moves the price {fmtPct(buyMove * 100, 1)}
-          {buyPreview.graduatedNow ? ' · this buy graduates it' : ''}
+          {buyPreview.graduatedNow ? ' · this buy graduates it' : ''} <Info id="launch.curve" className="align-middle" />
         </p>
         <button type="button" disabled={!wallet || usd + 1e-9 < amount} onPointerDown={(e) => trade({ side: 'buy', quote: amount }, e.currentTarget)} className="pressable mt-2 w-full rounded-md bg-data px-3 py-1.5 font-bold text-ink disabled:opacity-40">
           {wallet ? `Buy · ${fmtUsd(amount)}` : 'Connect a wallet to trade'}
@@ -395,7 +400,9 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
             </span>
           </p>
           <p className="mt-0.5 flex justify-between gap-2">
-            <span className="text-amber-dim">if sold now</span>
+            <span className="flex items-center gap-1 text-amber-dim">
+              if sold now <Info id="launch.bags" />
+            </span>
             <b className={bagValue >= bag.cost ? 'text-data' : 'text-ember'}>
               {fmtUsd(bagValue)} ({fmtSignedUsd(bagValue - bag.cost)})
             </b>
@@ -440,7 +447,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
                 {confirmRug ? `Confirm: sell it all for ≈ ${fmtUsd(launchBagValue)}` : `${isRug ? 'Rug: sell' : 'Sell'} the launch bag · price ${fmtPct(bagDrop * 100, 0)}`}
               </button>
               <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-dim">
-                {confirmRug ? (isRug ? 'Everyone who bought loses, and the sale opens in the records after the cutoff.' : 'The sale opens in the records after the cutoff.') : 'A bag that knocks a fifth off the price in one sale is a rug.'} <Info id="launch.rug" />
+                {confirmRug ? (isRug ? 'Everyone who bought loses, and the sale shows as RUG on the trade list.' : 'The sale shows on the trade list as yours.') : 'A bag that knocks a fifth off the price in one sale is a rug.'} <Info id="launch.rug" />
               </p>
             </>
           ) : (
@@ -456,7 +463,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
 
       <div className="mt-3">
         <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-          TRADES · NAMES OPEN AFTER THE CUTOFF <Info id="manip.records" />
+          TRADES · CROWD NAMES STAY HIDDEN <Info id="manip.records" />
         </p>
         <ul className="mt-1 space-y-px tabular-nums">
           {state.trades
@@ -551,7 +558,7 @@ export function Launch() {
           </div>
           <section className="min-w-0">
             <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-              LIVE LAUNCHES · LAST 90 MINUTES <Info id="launch.curve" />
+              LIVE LAUNCHES · LAST 90 MINUTES <Info id="launch.feed" />
             </p>
             <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
               {feed.map(({ def, state }) => (

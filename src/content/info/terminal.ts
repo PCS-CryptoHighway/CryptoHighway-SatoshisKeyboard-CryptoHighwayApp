@@ -3,10 +3,11 @@ import type { InfoEntry } from './types'
 export const TERMINAL_INFO = {
   'terminal.chart': {
     title: 'Price chart',
+    chain: 'off-chain',
     what: 'One-minute candles for the selected market.',
     how: [
       'History comes from Binance klines; each new trade then updates the live candle.',
-      'Dashed lines mark your entry, liquidation, take-profit and stop-loss.',
+      'Your entry is a solid line; liquidation and take-profit are dashed; stop-loss and trailing stop are dotted.',
       'Up candles are cool blue, down candles are ember. No green anywhere.',
     ],
     connects: {
@@ -18,19 +19,38 @@ export const TERMINAL_INFO = {
   },
   'terminal.markets': {
     title: 'Markets',
-    what: 'The markets you can trade in Play.',
+    chain: 'both',
+    what: 'The markets you can trade in Play and Craft.',
     how: [
       'Play has a liquidity floor: tokens below a set volume and pool depth can’t be traded.',
       'Craft’s market set changes every week by vote; every market that passes the criteria is a candidate.',
     ],
     connects: {
-      product: 'Binance stream for BTC, ETH, SOL, JUP, PAXG and bStocks; Jupiter for the rest.',
-      prototype: 'BTC, ETH, SOL and JUP from Binance.',
+      product: 'Binance stream for BTC, ETH, SOL, JUP, PAXG and bStocks; Jupiter for the rest. The weekly Craft set follows an on-chain KEYS vote lock.',
+      prototype: 'BTC, ETH, SOL and JUP from Binance in both modes; no liquidity floor or weekly vote yet. A SIM tag means Binance gave no price, so a labeled simulation took over.',
     },
     decisionRef: 'Design doc · Architecture (market list)',
   },
+  'terminal.feed': {
+    title: 'LIVE and SIM prices',
+    chain: 'off-chain',
+    what: 'Where the price on screen comes from right now.',
+    how: [
+      'LIVE: each trade on Binance’s free public stream updates the price within milliseconds.',
+      'A quiet market is topped up from Binance’s REST price every 5 seconds.',
+      'SIM: with no price within 8 seconds, or 15 seconds of silence, a labeled random walk takes over from the last price (±0.03% every 250 ms).',
+      'While SIM shows, positions, triggers and Arcade rounds run on the simulated price.',
+    ],
+    connects: {
+      product: 'Binance’s free websocket for everything Binance lists; Jupiter’s free plan for KEYS, H2O and long-tail tokens. If the Binance stream drops, prices fall back to Jupiter.',
+      prototype: 'stream.binance.com, then data-stream.binance.vision, then the labeled simulation; after both streams fail it retries in 30 seconds. SpaceX, KEYS and H2O are always simulated: the prototype makes no Jupiter calls.',
+    },
+    tradeoffs: ['Binance prices can’t be verified on-chain, and Binance’s API is closed to US IP addresses.', 'Jupiter prices update every few seconds, and the free plan may not keep up as traffic grows.'],
+    decisionRef: 'Design doc · Free version (live price: Binance + Jupiter)',
+  },
   'terminal.leverage': {
     title: 'Leverage is equipment',
+    chain: 'both',
     what: 'The equipped keyboard fixes your leverage. There is no slider.',
     how: [
       'Standard 1x–2x · 10 levels',
@@ -48,24 +68,59 @@ export const TERMINAL_INFO = {
     },
     decisionRef: 'Design doc · Keyboard and forge',
   },
+  'terminal.equip': {
+    title: 'Your keyboards',
+    chain: 'both',
+    what: 'Pick which keyboard to equip. Each keyboard is its own character.',
+    how: [
+      'Each keyboard carries its own position, its own batteries and its own leverage.',
+      'The equipped keyboard sets the leverage and the batteries of your next position.',
+      'Open positions stay on the keyboard that opened them when you switch.',
+      'Trial keyboards are marked trial: Play only, and they go back to the forge when the trial ends.',
+    ],
+    connects: {
+      product: 'The game server tracks what is equipped; from the Paragon transformation a keyboard is a Metaplex Core NFT in your wallet.',
+      prototype: 'Keyboards are kept in this browser. The waterblock, which raises a keyboard’s one-position cap, isn’t built yet.',
+    },
+    decisionRef: 'Design doc · Keyboard and forge (the keyboard is a character)',
+  },
+  'terminal.side': {
+    title: 'Long or short',
+    chain: 'off-chain',
+    what: 'The direction of your position.',
+    how: [
+      'Long gains when the price rises, short gains when it falls: PnL is size × the price move in percent, before costs.',
+      'Both use the equipped keyboard’s leverage, and each opening spends one battery.',
+      'A take-profit must sit above the price for a long and below it for a short; a stop-loss the other way round.',
+      'Pressing the key opens the position at once; with no battery loaded, the battery window opens instead.',
+    ],
+    connects: {
+      product: 'A virtual perpetual position on the game server, priced like Jupiter Perps.',
+      prototype: 'Opens in this browser at the live Binance price with demo slippage and fees.',
+    },
+    decisionRef: 'Design doc · Architecture (positions and costs: long and short, liquidation)',
+  },
   'terminal.battery': {
     title: 'Battery · AI Token Credit',
+    chain: 'both',
     what: 'One battery is one position.',
     how: [
       'Play: leverage × 1 gold. Craft: leverage × 1 gold + leverage × 1 H2O. A 250x Craft battery is 250 gold + 250 H2O.',
-      'A battery is used up when its position closes, whatever the result. Liquidation burns it.',
+      'A battery is spent when its position opens and never comes back, whatever the result. Liquidation burns it.',
       'Upgrading a keyboard keeps loaded batteries; they open at the new leverage.',
+      'Batteries on a keyboard used up as forge material are lost with it.',
       'The price is fixed in tokens: the same H2O buys the same batteries whatever H2O trades at.',
       'When batteries run out, a small window refills them on the spot.',
     ],
     connects: {
-      product: 'Buying a battery returns its H2O to the treasury in one on-chain transaction; opening the position is then instant.',
-      prototype: 'Batteries are paid from demo balances. Using one on every close is a prototype assumption.',
+      product: 'Play batteries are gold and stay off-chain. A Craft battery’s H2O returns to the treasury in one on-chain transaction; opening the position is then instant.',
+      prototype: 'Batteries are paid from demo balances. Spending one on every position, not only on liquidation, is a prototype assumption.',
     },
     decisionRef: 'Design doc · Battery',
   },
   'terminal.margin': {
     title: 'Margin',
+    chain: 'off-chain',
     what: 'The virtual dollars you put into the position.',
     how: ['Position size = margin × keyboard leverage.', 'Costs come out of the margin; closing returns what is left plus or minus PnL.'],
     connects: { product: 'Off-chain virtual balance.', prototype: 'Your demo balance in this browser.' },
@@ -73,12 +128,13 @@ export const TERMINAL_INFO = {
   },
   'terminal.costs': {
     title: 'Costs',
+    chain: 'both',
     what: 'What this position costs, before you open it.',
     how: [
-      'Open fee and close fee: 0.06% of size each (demo).',
-      'Price impact fee grows with size.',
-      'Slippage: the fill is slightly worse than the price you see.',
-      'Borrow fee accrues every hour the position stays open.',
+      'Open fee 0.06% of size; close fee 0.06% of the position’s value at close (demo).',
+      'Price impact: 1 basis point per $2.5M of size on BTC ($1.5M on ETH, $1M on SOL, $150K on JUP), charged on the whole size.',
+      'Slippage against you at open and at close: 1 basis point on BTC and ETH, 2 on SOL, 6 on JUP (demo).',
+      'Borrow, Jupiter Perps’ version of funding, accrues continuously: 0.0012% of size an hour on BTC, 0.0014% on ETH, 0.0018% on SOL, 0.003% on JUP (demo).',
       'What sinks new traders isn’t guessing direction; it’s the costs they never see.',
     ],
     connects: {
@@ -89,18 +145,21 @@ export const TERMINAL_INFO = {
   },
   'terminal.liquidation': {
     title: 'Liquidation price',
+    chain: 'off-chain',
     what: 'If the price reaches this line, the position is liquidated.',
     how: [
       'Liquidation happens when equity falls to 0.2% of position size (demo maintenance margin).',
       'The margin is lost, the battery burns and the loss counts on the leaderboard. Hiding losses is impossible.',
       'Higher leverage puts the line closer to the price.',
-      'A notification warns you as liquidation gets near.',
+      'Borrow pulls the line toward the price the longer the position stays open.',
+      'A notification fires once the price has covered three quarters of the way from entry to liquidation.',
     ],
     connects: { product: 'Game server risk engine.', prototype: 'Checked on every price update in this browser, on every screen.' },
     decisionRef: 'Design doc · Battery; Architecture',
   },
   'terminal.orders': {
     title: 'Stop-loss, take-profit, trailing stop',
+    chain: 'off-chain',
     what: 'The same virtual order types as Jupiter.',
     how: [
       'Stop-loss closes when the price moves against you to your level.',
@@ -116,47 +175,68 @@ export const TERMINAL_INFO = {
   },
   'terminal.position': {
     title: 'Open position',
-    what: 'Your live position on the equipped keyboard.',
+    chain: 'off-chain',
+    what: 'Your live positions, one per keyboard.',
     how: [
       'One position per keyboard in the first release; the waterblock raises the cap later.',
       'Net PnL includes every cost paid so far and the cost of closing right now.',
+      'PnL % is net PnL ÷ margin.',
       'The borrow fee counter runs while the position is open.',
     ],
     connects: { product: 'Off-chain positions, signed trade records.', prototype: 'Stored in this browser.' },
     decisionRef: 'Design doc · Keyboard and forge; Architecture',
   },
+  'terminal.close': {
+    title: 'Close',
+    chain: 'off-chain',
+    what: 'Close the position now, at the market.',
+    how: [
+      'It fills at the mark price with slippage against you and the close fee.',
+      'You get back what is left of the margin plus or minus PnL; the result lands in your virtual balance and your signed trade record.',
+      'The battery doesn’t come back.',
+      'When the AI prepares a close, the key pulses for 8 seconds; only your press closes the position.',
+    ],
+    connects: {
+      product: 'The game server closes the virtual position and signs the record.',
+      prototype: 'Closes in this browser at the live price and signs the record with the demo session secret.',
+    },
+    decisionRef: 'Design doc · Architecture (positions and costs; trade record); AI agent (the player pulls the trigger)',
+  },
   'terminal.history': {
     title: 'Signed trade record',
+    chain: 'off-chain',
     what: 'Every closed trade, signed with its price and timestamp.',
     how: [
       'Your session key signs each record, so anyone can recompute the leaderboard.',
       'Winners’ records are opened after each cutoff.',
       'Verify recomputes the signature right here.',
-      'Month-end summary: “you paid this much in costs.”',
+      'The line above the table is this month’s cost total so far; the product also sends a month-end summary.',
     ],
     connects: {
       product: 'Session-key signatures on off-chain records.',
-      prototype: 'HMAC-SHA256 with a demo session secret.',
+      prototype: 'HMAC-SHA256 with a demo session secret over id, market, side, leverage, margin, size, entry and exit price, open and close time, reason, payout and net PnL. Mode and costs aren’t signed yet; the browser keeps the last 100.',
     },
     decisionRef: 'Design doc · Architecture (trade record)',
   },
   'terminal.leaderboard': {
     title: 'Play daily leaderboard',
-    what: 'Play cryptomarket, ranked by percent PnL for the day, live.',
+    chain: 'both',
+    what: 'Play cryptomarket, ranked live by the day’s PnL %: net PnL of Play trades closed since the last cutoff ÷ your virtual balance at that cutoff.',
     how: [
       'Rewards: H2O, gold and cosmetic and prestige NFTs. No KEYS: KEYS come only from Craft’s cryptomarket.',
       'Trial keyboards count here, in Play.',
       'No minimum trade count: a single trade can place you.',
     ],
     connects: {
-      product: 'Redis sorted set on the game server, pushed over a websocket.',
-      prototype: '3,000 demo players computed in a Web Worker.',
+      product: 'Redis sorted set on the game server, pushed over a websocket; H2O paid by the H2O treasury program.',
+      prototype: '3,000 demo players computed in a Web Worker. The top 100 share 1,000 H2O and 500 gold a day on the 1/rank curve (demo); no NFTs are paid.',
     },
     tradeoffs: ['One lucky high-leverage position can take the top of the day.'],
     decisionRef: 'Design doc · Leaderboards and rewards',
   },
   'terminal.heat': {
     title: 'Heating keyboard',
+    chain: 'off-chain',
     what: 'The keyboard shows how your position feels.',
     how: ['Profit warms it amber, then ember.', 'Loss dims it and lets off steam.', 'Visual only: effects never change the rules.'],
     connects: { product: 'Client-side effect.', prototype: 'CSS variables on the keyboard art, updated with the price.' },

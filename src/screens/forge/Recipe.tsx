@@ -115,7 +115,9 @@ export function Recipe({ pre }: { pre: ForgePreview }) {
       </div>
 
       <div className="mt-3 flex items-end justify-between">
-        <span className="text-amber-dim">Chance of success</span>
+        <span className="flex items-center gap-1.5 text-amber-dim">
+          Chance of success <Info id="forge.chance" />
+        </span>
         <span className={`font-forge text-2xl font-bold ${pre.chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{(pre.chance / 100).toFixed(pre.chance % 100 ? 1 : 0)}%</span>
       </div>
       <p className="mt-1 text-[10px] text-amber-faint">On failure the item never burns. Materials and costs are spent.</p>

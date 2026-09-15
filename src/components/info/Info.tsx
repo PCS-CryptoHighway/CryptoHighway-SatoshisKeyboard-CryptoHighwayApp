@@ -14,6 +14,7 @@ export function Info({ id, live, className = '' }: InfoProps) {
     <button
       type="button"
       aria-label="What is this?"
+      data-info-id={id}
       onPointerDown={(e) => {
         e.stopPropagation()
         open(id, live)
@@ -47,6 +48,7 @@ export function useLongPressInfo(id: InfoId, live?: LiveValues) {
   }
 
   return {
+    'data-long-press-info': '',
     onPointerDown: () => {
       cancel()
       timer.current = window.setTimeout(() => {

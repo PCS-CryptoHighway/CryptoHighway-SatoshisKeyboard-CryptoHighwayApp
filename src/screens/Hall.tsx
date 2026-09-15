@@ -89,8 +89,9 @@ export function Hall() {
         </header>
 
         <section className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber bg-amber/5 px-4 py-3 text-xs">
-          <span>
+          <span className="flex flex-wrap items-center gap-x-1.5">
             <b className="text-amber">SEASON {live.season}</b> <span className="text-amber-dim">· day {liveDay} of {DEMO.seasons.lengthDays} · ends in {fmtSpan(live.to - now)}</span>
+            <Info id="hall.season" />
           </span>
           <Link to="/leaderboards" className="rounded-sm border border-amber-dim px-2 py-1 text-amber hover:border-amber">
             See who leads

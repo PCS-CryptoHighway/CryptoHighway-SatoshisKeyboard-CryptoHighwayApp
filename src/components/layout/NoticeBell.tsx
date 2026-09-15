@@ -1,5 +1,6 @@
 import { Popover } from 'radix-ui'
 import { useGame, type Notice } from '../../store/store'
+import { Info } from '../info/Info'
 
 const KIND_COLOR: Record<Notice['kind'], string> = { liquidation: 'text-ember', reward: 'text-data', dropped: 'text-amber' }
 const KIND_LABEL: Record<Notice['kind'], string> = { liquidation: 'LIQUIDATION', reward: 'REWARD', dropped: 'RANK' }
@@ -21,8 +22,10 @@ export function NoticeBell() {
         {unread > 0 && <span className="absolute -right-0.5 -top-0.5 min-w-[14px] rounded-full bg-ember px-1 text-center text-[9px] font-bold leading-[14px] text-ink">{unread}</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={6} className="z-[62] w-[min(340px,calc(100vw-24px))] rounded-md border border-line bg-panel p-2 font-mono text-xs text-amber shadow-2xl">
-          <p className="px-1 pb-1.5 text-[10px] tracking-[0.25em] text-amber-dim">NOTIFICATIONS · WEB PUSH IN THE PRODUCT</p>
+        <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(340px,calc(100vw-24px))] rounded-md border border-line bg-panel p-2 font-mono text-xs text-amber shadow-2xl">
+          <p className="flex items-center justify-between gap-2 px-1 pb-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
+            NOTIFICATIONS · WEB PUSH IN THE PRODUCT <Info id="notify.page" />
+          </p>
           {notices.length === 0 ? (
             <p className="px-1 py-2 text-amber-dim">Nothing yet. You’ll hear about rewards, close liquidations and your top 100 spot.</p>
           ) : (

@@ -1,14 +1,16 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Info } from '../../components/info/Info'
 import { play } from '../../fx/audio'
 import { useGame, type TerminalMode } from '../../store/store'
 import { CraftIntro } from './CraftIntro'
+import { useTerminal } from './terminalStore'
 
 // Play ↔ Craft. The move into Craft darkens the whole screen for a moment: Craft's identity starts in the first second.
 export function ModeSwitch() {
   const mode = useGame((s) => s.terminalMode)
+  const request = useTerminal((s) => s.modeRequest)
   const [veil, setVeil] = useState(false)
   const [introOpen, setIntroOpen] = useState(false)
 
@@ -22,6 +24,11 @@ export function ModeSwitch() {
     }, 260)
     window.setTimeout(() => setVeil(false), 720)
   }
+
+  // The AI asks for a mode; the switch makes it, veil and all.
+  useEffect(() => {
+    if (request && Date.now() - request.at < 2_000) switchTo(request.to)
+  }, [request?.at])
 
   return (
     <div className="flex items-center gap-2">

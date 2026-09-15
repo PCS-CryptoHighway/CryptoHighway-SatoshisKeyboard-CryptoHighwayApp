@@ -118,7 +118,9 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
       <div className="relative flex w-full items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="truncate font-forge text-base font-bold text-amber sm:text-lg">{title}</h2>
-          <p className="text-[10px] tracking-[0.2em] text-amber-dim">{item.nft ? 'CORE NFT' : 'IN-GAME ITEM'} · SEASON {item.season} · NO. {item.serial}</p>
+          <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
+            {item.nft ? 'CORE NFT' : 'IN-GAME ITEM'} · SEASON {item.season} · NO. {item.serial} <Info id="inventory.nft" />
+          </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {hot >= 2 && (

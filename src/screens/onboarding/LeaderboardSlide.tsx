@@ -55,7 +55,7 @@ export function LeaderboardSlide() {
           </div>
           <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            {fmtInt(DEMO.field.playersLive)} players live
+            {fmtInt(DEMO.field.playersLive)} players live <Info id="strike.result" />
           </div>
           <ol className="space-y-1">
             {field.top.map((row, i) => (

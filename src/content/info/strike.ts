@@ -3,12 +3,13 @@ import type { InfoEntry } from './types'
 export const STRIKE_INFO = {
   'strike.offer': {
     title: 'First Strike',
+    chain: 'off-chain',
     what: 'A 15-second position before any sign-up.',
     how: [
       'Pick LONG (price goes up) or SHORT (price goes down).',
       'A trial Paragon +30 opens it at 5.0x with $1,000 of virtual money, so the position size is $5,000.',
       'It closes after 15 seconds, or earlier if you close it.',
-      'Win: +50 gold. Loss: +25 gold. Nothing burns and no real money moves.',
+      'Your first strike pays +50 gold for a win and +25 gold otherwise, flat included; later strikes pay none. Nothing burns and no real money moves.',
       'Connect a wallet to keep the gold and the trial keyboard.',
     ],
     connects: {
@@ -19,6 +20,7 @@ export const STRIKE_INFO = {
   },
   'strike.trial': {
     title: 'Trial Paragon',
+    chain: 'off-chain',
     what: 'A Paragon keyboard you borrow for your first 30 minutes.',
     how: [
       'Paragon: metal edge and a faint amber leak between the keys.',
@@ -35,12 +37,13 @@ export const STRIKE_INFO = {
   },
   'strike.pnl': {
     title: 'Live PnL',
+    chain: 'off-chain',
     what: 'Your profit or loss, recalculated on every Bitcoin trade.',
     how: [
-      'PnL = position size × price change since entry.',
+      'PnL = position size × percent price change since entry; a SHORT gains when the price falls. The percent shown is PnL ÷ your $1,000 margin.',
       'Size here = $1,000 margin × 5.0x = $5,000, so a 0.1% move is $5.',
       'The keyboard warms amber in profit and vents steam in loss.',
-      'Favorable trades in a row build a combo. Effects never change the rules.',
+      'Price ticks in your favor in a row build a combo, shown from ×3. Effects never change the rules.',
     ],
     connects: {
       product: 'Off-chain: prices change many times a second and every tick can’t be written on-chain.',
@@ -50,6 +53,7 @@ export const STRIKE_INFO = {
   },
   'strike.costs': {
     title: 'Costs on us',
+    chain: 'both',
     what: 'First Strike costs are gifted, so the first 15 seconds are about the market.',
     how: [
       'A normal position pays an open fee, a price impact fee, slippage, an hourly borrow fee and a close fee.',
@@ -65,24 +69,26 @@ export const STRIKE_INFO = {
   },
   'strike.result': {
     title: 'Where you finished',
+    chain: 'off-chain',
     what: 'How your First Strike ended and how it compares.',
     how: [
       'Percentile: the share of players who struck this minute and did worse than you.',
-      'Other players paid their costs; your First Strike didn’t.',
+      'Everyone ranked here struck this minute with the same trial Paragon +30, and their costs were gifted too.',
       'Rank moves from where 0% PnL sits to where your result sits.',
     ],
     connects: {
       product: 'Live leaderboard on the game server.',
-      prototype: '3,000 demo players; their results come from the same Bitcoin move plus noise, computed in a Web Worker.',
+      prototype: '1,800 demo strikers (60% of the 3,000 players live): the same Bitcoin move over a random slice of the minute plus noise, computed in a Web Worker.',
     },
     decisionRef: 'Presentation prototype · demo player field',
   },
   'strike.leaderboard': {
     title: 'Live leaderboard',
+    chain: 'off-chain',
     what: 'Everyone who struck this minute, ranked by percent PnL.',
     how: [
       'Every leaderboard is live: who is where and what PnL they made, as it happens.',
-      'Rewards are paid by rank at the cutoff and land in the winner’s wallet within seconds.',
+      'This First Strike board pays nothing. Daily boards pay by rank at the 00:00 UTC cutoff, landing in the winner’s wallet within seconds.',
       'Play leaderboards pay H2O, gold and cosmetic and prestige NFTs. KEYS come only from Craft’s cryptomarket.',
     ],
     connects: {

@@ -78,6 +78,8 @@ export function OrderPanel() {
   const fee = craft ? networkFeeInH2O(sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct) : 0
   const loaded = keyboard ? (craft ? (keyboard.craftBatteries ?? 0) : keyboard.batteries) : 0
   const canAffordBattery = battery != null && gold + 1e-9 >= battery.gold && h2o + 1e-9 >= battery.h2o + fee
+  const filledAt = useTerminal((s) => s.filledAt)
+  const filledBy = useTerminal((s) => s.filledBy)
   const patch = useTerminal.getState().patchForm
 
   const open = (side: Side, target?: HTMLElement | null) => {
@@ -165,6 +167,15 @@ export function OrderPanel() {
         </p>
       )}
 
+      {filledBy && Date.now() - filledAt < 6_000 && (
+        <p className="mb-2 flex items-center justify-between gap-2 rounded-sm border border-data-dim bg-data/10 px-2 py-1 text-[11px] text-data">
+          {filledBy === 'SK·AI' ? 'SK·AI filled this order. The key is yours.' : `Copied from ${filledBy}: market and side. Your keyboard sets the leverage.`}
+          <Info id={filledBy === 'SK·AI' ? 'agent.panel' : 'social.board'} />
+        </p>
+      )}
+      <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-amber-dim">
+        SIDE <Info id="terminal.side" />
+      </p>
       <div className="grid grid-cols-2 gap-2">
         {(['long', 'short'] as const).map((side) => (
           <motion.button
@@ -224,6 +235,7 @@ export function OrderPanel() {
                 {f === 1 ? 'MAX' : `${f * 100}%`}
               </button>
             ))}
+            <Info id="terminal.margin" className="self-center" />
           </div>
         </div>
         <Field label="TAKE-PROFIT" value={form.tp} onChange={(v) => patch({ tp: v })} placeholder="price" />
@@ -244,7 +256,7 @@ export function OrderPanel() {
           <Row label="Price impact" value={fmtUsd(costs.impactFee)} />
           <Row label="Slippage (est.)" value={fmtUsd(costs.slippageUsd)} />
           <Row label="Close fee (est.)" value={fmtUsd(costs.closeFee)} />
-          <Row label="Borrow" value={`${fmtUsd(costs.borrowPerHour)} / h`} />
+          <Row label="Borrow" value={`${fmtUsd(costs.borrowPerHour)} / h`} info={<Info id="terminal.costs" />} />
           <Row label="Liquidation" value={<span className="text-ember">${fmtPrice(costs.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
           <Row label="Battery" value={`${batteryText} · ${loaded} loaded`} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
           {craft && <Row label="Network fee" value={`${fmtAmount(fee, 2)} H2O · Kora pays the SOL`} info={<Info id="craft.fee" />} />}

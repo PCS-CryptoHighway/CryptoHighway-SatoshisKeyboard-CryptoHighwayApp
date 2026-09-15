@@ -84,6 +84,7 @@ export function KeyboardDock() {
               {k.trialEndsAt != null ? ' · trial' : ''}
             </button>
           ))}
+          <Info id="terminal.equip" className="self-center" />
         </div>
       )}
     </section>

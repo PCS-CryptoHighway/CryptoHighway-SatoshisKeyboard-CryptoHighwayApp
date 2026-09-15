@@ -80,7 +80,9 @@ export function Streak() {
           </div>
 
           <div className="rounded-lg border border-line bg-panel p-3 text-xs">
-            <p className="text-[10px] tracking-[0.22em] text-amber-dim">LAST 28 DAYS</p>
+            <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+              LAST 28 DAYS <Info id="streak.page" />
+            </p>
             <div className="mt-2 grid grid-cols-7 gap-1">
               {Array.from({ length: 28 }, (_, i) => {
                 const dayStart = utcMidnight(now) - (27 - i) * DAY_MS
