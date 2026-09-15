@@ -9,10 +9,10 @@ export const MODULE_BUILT = {
   boards: true,
   legend: true,
   mergeFall: true,
-  duel: false,
+  duel: true,
   lfa: true,
   manipulation: true,
-  royale: false,
+  royale: true,
 } satisfies Record<string, boolean>
 
 export type ModuleId = keyof typeof MODULE_BUILT

@@ -243,7 +243,7 @@ export function Inventory() {
             <div className="mt-2 space-y-1.5">
               <div className="flex justify-between">
                 <span className="text-amber-dim">Source</span>
-                <span>{cosmetic.source === 'gift' ? 'Gift pack' : cosmetic.source === 'streak' ? 'Daily Streak' : cosmetic.source === 'merge-fall' ? 'Merge Fall' : 'Pack'}</span>
+                <span>{cosmetic.source === 'gift' ? 'Gift pack' : cosmetic.source === 'streak' ? 'Daily Streak' : cosmetic.source === 'merge-fall' ? 'Merge Fall' : cosmetic.source === 'arena' ? 'PvP Arena' : 'Pack'}</span>
               </div>
               <NftLine nft={cosmetic.nft} />
             </div>

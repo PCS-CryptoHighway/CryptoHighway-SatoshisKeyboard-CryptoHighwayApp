@@ -5,7 +5,7 @@ import { runCutoff } from './cutoff'
 import { ARCADE_MARKET_BY_ID, poolScale } from '../config/arcade-markets'
 import { MARKET_BY_ID } from '../config/markets'
 import { clock } from '../core/clock'
-import { fmtSignedUsd } from '../core/format'
+import { fmtOrdinal, fmtSignedUsd } from '../core/format'
 import { pushToast } from '../components/fx/toastStore'
 import { play } from '../fx/audio'
 import { crowdPools, jackpotPools, makeRound, settle, withStake } from '../sim/arcade'
@@ -70,6 +70,8 @@ export function useGameEngine() {
   const arcade = useGame((s) => s.arcade)
   const eventMarkets = useGame((s) => s.eventMarkets)
   const focusCoin = useGame((s) => s.lfa.focus?.coin)
+  const duelMarket = useGame((s) => s.arena.duel?.market)
+  const royaleMarket = useGame((s) => (s.arena.royale && !s.arena.royale.finished ? s.arena.royale.market : undefined))
 
   const symbols = useMemo(() => {
     const set = new Set<string>()
@@ -77,8 +79,10 @@ export function useGameEngine() {
     for (const e of arcade) if (!e.settlement) set.add(ARCADE_MARKET_BY_ID[e.market].symbol)
     for (const m of eventMarkets) if (!m.resolved && m.line) set.add(m.line.symbol)
     if (focusCoin) set.add(MARKET_BY_ID[focusCoin].symbol)
+    if (duelMarket) set.add(MARKET_BY_ID[duelMarket].symbol)
+    if (royaleMarket) set.add(MARKET_BY_ID[royaleMarket].symbol)
     return [...set].sort()
-  }, [positions, arcade, eventMarkets, focusCoin])
+  }, [positions, arcade, eventMarkets, focusCoin, duelMarket, royaleMarket])
   useWatchSymbols(symbols)
 
   useEffect(
@@ -139,6 +143,26 @@ export function useGameEngine() {
         } else if (entry.lockPrice != null && entry.finalPools && now >= entry.closeAt) {
           const close = entry.forced ? entry.lockPrice * (entry.side === 'up' ? 1.0004 : 0.9996) : q.price
           game.settleArcade(entry.roundId, close, settle(entry.finalPools, entry.side, entry.stake, entry.lockPrice, close))
+        }
+      }
+
+      // Arena: a liquidation empties the duel or royale balance.
+      const duel = game.arena.duel
+      if (duel?.position) {
+        const q = getQuote(MARKET_BY_ID[duel.market].symbol)
+        if (q && checkTriggers(duel.position, q.price, now) === 'liquidation') {
+          game.duelTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
+          play('clang', { gain: 0.5, rate: 0.8 })
+          pushToast({ tone: 'risk', title: 'Duel: liquidated', body: 'Your duel balance is gone. The duel runs to the end.' })
+        }
+      }
+      const royale = game.arena.royale
+      if (royale?.position) {
+        const q = getQuote(MARKET_BY_ID[royale.market].symbol)
+        if (q && checkTriggers(royale.position, q.price, now) === 'liquidation') {
+          game.royaleTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
+          play('clang', { gain: 0.5, rate: 0.8 })
+          pushToast({ tone: 'risk', title: 'Royale: liquidated', body: 'Your royale balance is gone; the next elimination will likely be you.' })
         }
       }
 
@@ -228,6 +252,27 @@ export function useGameEngine() {
         }
       }
       lastWhaleCheck = now
+      // Arena: duels end on time and royales knock someone out every tick, wherever the player is.
+      const duelNow = s.arena.duel
+      if (duelNow && now >= duelNow.endsAt) {
+        const q = getQuote(MARKET_BY_ID[duelNow.market].symbol)
+        if (q || !duelNow.position) {
+          const record = s.finishDuel(q?.price ?? 0, now)
+          if (record && !window.location.pathname.startsWith('/arena')) {
+            pushToast({ tone: record.outcome === 1 ? 'good' : record.outcome === 0 ? 'risk' : 'info', title: `Duel ${record.outcome === 1 ? 'won' : record.outcome === 0 ? 'lost' : 'drawn'} · ELO ${record.eloAfter - record.eloBefore >= 0 ? '+' : ''}${record.eloAfter - record.eloBefore}`, body: `You ${record.youPct.toFixed(2)}% · ${record.opponent.handle} ${record.themPct.toFixed(2)}%` })
+          }
+        }
+      }
+      const royaleNow = s.arena.royale
+      if (royaleNow && !royaleNow.finished && now >= royaleNow.startsAt) {
+        const q = getQuote(MARKET_BY_ID[royaleNow.market].symbol)
+        if (q) {
+          const tick = s.royaleTick(q.price, now)
+          if (tick.record && !window.location.pathname.startsWith('/arena')) {
+            pushToast({ tone: tick.record.place <= 3 ? 'good' : 'info', title: tick.record.place === 1 ? 'You won the battle royale' : `Out of the royale · ${fmtOrdinal(tick.record.place)}`, body: `+${tick.record.gold} gold` })
+          }
+        }
+      }
       // An LFA focus session ends on time, or when its balance is gone, wherever the player is.
       const focus = s.lfa.focus
       if (focus && (now >= focus.endsAt || (!focus.position && focus.balance < 1))) {

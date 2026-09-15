@@ -131,6 +131,18 @@ const mergeFallRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/MergeFall'), 'MergeFall'),
 })
 
+const arenaDuelRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/arena/duel',
+  component: lazyRouteComponent(() => import('./screens/ArenaDuel'), 'ArenaDuel'),
+})
+
+const arenaRoyaleRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/arena/royale',
+  component: lazyRouteComponent(() => import('./screens/ArenaRoyale'), 'ArenaRoyale'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -153,6 +165,8 @@ const routeTree = rootRoute.addChildren([
   launchRoute,
   lfaRoute,
   mergeFallRoute,
+  arenaDuelRoute,
+  arenaRoyaleRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

@@ -102,3 +102,10 @@ export function fmtAgo(ms: number): string {
   if (m < 60) return `${m}m`
   return `${Math.floor(m / 60)}h ${(m % 60).toString().padStart(2, '0')}m`
 }
+
+// Places: 1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st.
+export function fmtOrdinal(n: number): string {
+  const mod100 = n % 100
+  const suffix = mod100 >= 11 && mod100 <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'
+  return `${fmtInt(n)}${suffix}`
+}

@@ -1,5 +1,6 @@
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
+import { MARKET_BY_ID } from '../config/markets'
 import { BEATS, type BeatId } from '../config/onboarding-beats'
 import { clock } from '../core/clock'
 import { latencyStats } from '../core/input-latency'
@@ -43,11 +44,13 @@ const TRIAL_JUMPS = [
   { id: 'm6', min: 6, label: '6:00 · Terminal with trial Paragon', to: '/terminal' },
   { id: 'm9', min: 9, label: '9:00 · A quick Merge Fall', to: '/merge-fall' },
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
+  { id: 'm11', min: 10.5, label: '10:30 · PvP duel', to: '/arena/duel' },
   { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfa' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
   { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
   { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
   { id: 'm24', min: 24, label: '24:00 · Countdown to the cutoff', to: '/leaderboards' },
+  { id: 'm25', min: 25, label: '25:00 · Battle royale lobby', to: '/arena/royale' },
   { id: 'm27', min: 27, label: '27:00 · Satoshi’s Keyboard', to: '/legend' },
   { id: 'm29', min: 29.5, label: '29:30 · Trial ends in 0:30', to: '/terminal' },
 ] as const
@@ -66,6 +69,7 @@ export function PresenterPanel() {
   const lfaRelic = useGame((s) => s.forceLfaRelic)
   const primalNext = useGame((s) => s.forceMergePrimal)
   const spikeUntil = useGame((s) => s.mergeVolSpikeUntil)
+  const royaleFast = useGame((s) => s.arena.royale?.intervalMs === 10_000)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -278,6 +282,37 @@ export function PresenterPanel() {
           </Btn>
           <Btn active={spikeUntil > clock.now()} onClick={() => useGame.getState().setMergeVolSpike(spikeUntil > clock.now() ? 0 : clock.now() + 30_000)}>
             BTC volatility spike
+          </Btn>
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">PvP Arena</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn
+            onClick={() => {
+              const game = useGame.getState()
+              const now = clock.now()
+              if (!game.arena.royale || game.arena.royale.finished) game.joinRoyale(now)
+              useGame.getState().startRoyaleNow(now)
+              void navigate({ to: '/arena/royale' })
+            }}
+          >
+            Start royale now
+          </Btn>
+          <Btn active={royaleFast} onClick={() => useGame.getState().setRoyaleFast(!royaleFast, clock.now())}>
+            Fast eliminations
+          </Btn>
+          <Btn
+            onClick={() => {
+              const duel = useGame.getState().arena.duel
+              const q = duel ? getQuote(MARKET_BY_ID[duel.market].symbol) : undefined
+              if (!duel || (duel.position && !q)) return
+              useGame.getState().finishDuel(q?.price ?? 0, clock.now())
+              void navigate({ to: '/arena/duel' })
+            }}
+          >
+            End duel now
           </Btn>
         </div>
       </div>

@@ -28,6 +28,8 @@ export function pathCheck(s: State): PathCheck {
     legendSeen: s.visited.includes('legend'),
     lfaPlayed: s.lfa.runs.length > 0,
     mergePlayed: s.mergeFall.games.length > 0,
+    duelPlayed: s.arena.duels.length > 0,
+    royaleJoined: s.arena.royale != null || s.arena.royales.length > 0,
     manipTried: s.manip.orders.length > 0 || s.manip.tokenTrades.length > 0 || s.manip.launches.length > 0,
   }
 }

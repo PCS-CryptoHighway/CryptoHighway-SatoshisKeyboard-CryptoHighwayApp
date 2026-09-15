@@ -13,7 +13,7 @@ import { demoAddress, makeHandle } from '../sim/handles'
 import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '../sim/keyboard'
 import { demoMintAddress } from '../sim/nft'
 import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
-import { closePosition, openPosition, type ClosedTrade, type CloseReason, type Position } from '../sim/perps'
+import { closePosition, markPosition, openPosition, type ClosedTrade, type CloseReason, type Position } from '../sim/perps'
 import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
 import { nextCutoffAt, utcMidnight } from '../sim/competition'
 import { PLAYER_TEAM_ID } from '../sim/craft-field'
@@ -48,6 +48,26 @@ import {
   type LfaItemStats,
 } from '../sim/lfa'
 import { mfDropRoll, mfGold } from '../sim/merge-fall'
+import {
+  ARENA,
+  botPnlPct,
+  duelGold,
+  duelOpponent,
+  duelOutcome,
+  duelPoints,
+  eloDelta,
+  nextOut,
+  placeForOut,
+  royaleBots,
+  royaleCosmetic,
+  royaleGold,
+  royalePoints,
+  royaleSchedule,
+  type ArenaBot,
+  type ArenaOutcome,
+  type Contender,
+} from '../sim/arena'
+import { seedHash, unitHash } from '../sim/hash'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 3
@@ -100,7 +120,7 @@ export type Master = { id: string; tier: Tier; plus: number; season: number; ser
 
 export type Scrolls = { copy: number; boost: number; copyNft: number; boostNft: number }
 
-export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' | 'streak' | 'merge-fall' }
+export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' | 'streak' | 'merge-fall' | 'arena' }
 
 export type DiceState = { serverSeed: string; hash: string; clientSeed: string; nonce: number; revealed: SeedCommit[] }
 
@@ -358,6 +378,72 @@ export type MergeFallGame = { id: string; at: number; score: number; highestTier
 
 export type MergeFallState = { games: MergeFallGame[]; firstDropDone: boolean }
 
+// A duel: both sides play the same market with the same balance, each with their own keyboard's leverage.
+export type DuelSession = {
+  id: string
+  market: MarketId
+  startedAt: number
+  endsAt: number
+  durationMs: number
+  startPrice: number
+  balance: number
+  keyboardId: string
+  leverage: number
+  position: Position | null
+  trades: number
+  opponent: ArenaBot
+  elo: number
+}
+
+export type DuelRecord = {
+  id: string
+  at: number
+  market: MarketId
+  durationMs: number
+  youPct: number
+  themPct: number
+  outcome: ArenaOutcome
+  eloBefore: number
+  eloAfter: number
+  opponent: { handle: string; tier: Tier; elo: number }
+  gold: number
+  points: number
+  trades: number
+  // Given up before the bell: a loss that pays no gold and no arena points.
+  forfeit?: boolean
+}
+
+export type RoyaleOut = { id: string; at: number; pnlPct: number; place: number }
+
+// A battle royale seat. slot names the scheduled royale and its field; startsAt can be moved by the presenter.
+export type RoyaleSession = {
+  id: string
+  slot: number
+  startsAt: number
+  market: MarketId
+  startPrice: number | null
+  balance: number
+  keyboardId: string
+  leverage: number
+  gold: number
+  position: Position | null
+  trades: number
+  intervalMs: number
+  nextOutAt: number
+  outs: RoyaleOut[]
+  yourPlace: number | null
+  finished: boolean
+  recorded: boolean
+  // Set when one stands: the winner and their PnL, frozen at the finish.
+  winner?: { id: string; pnlPct: number } | null
+}
+
+export type RoyaleRecord = { id: string; at: number; market: MarketId; place: number; gold: number; points: number; cosmetic: string | null; pnlPct: number }
+
+export type ArenaState = { elo: number; duels: DuelRecord[]; royales: RoyaleRecord[]; duel: DuelSession | null; royale: RoyaleSession | null }
+
+export type RoyaleTickResult = { outs: RoyaleOut[]; record: RoyaleRecord | null }
+
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
@@ -426,6 +512,7 @@ type GameState = {
   // Presenter: Primal keycaps still to serve, and a simulated BTC volatility spike.
   forceMergePrimal: number
   mergeVolSpikeUntil: number
+  arena: ArenaState
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -528,6 +615,16 @@ type GameState = {
   takeForcedPrimal: () => boolean
   setForceMergePrimal: (count: number) => void
   setMergeVolSpike: (until: number) => void
+
+  startDuel: (args: { market: MarketId; durationMs: number; price: number; now: number }) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'no-price' | 'busy'
+  duelTrade: (args: { action: 'long' | 'short' | 'close'; price: number; now: number; reason?: CloseReason }) => ClosedTrade | null
+  finishDuel: (price: number, now: number, forfeit?: boolean) => DuelRecord | null
+  joinRoyale: (now: number) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'busy'
+  leaveRoyale: (now: number) => void
+  royaleTrade: (args: { action: 'long' | 'short' | 'close'; price: number; now: number; reason?: CloseReason }) => ClosedTrade | null
+  royaleTick: (price: number, now: number) => RoyaleTickResult
+  setRoyaleFast: (on: boolean, now: number) => void
+  startRoyaleNow: (now: number) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
@@ -628,6 +725,7 @@ export const useGame = create<GameState>()(
       mergeFall: { games: [], firstDropDone: false },
       forceMergePrimal: 0,
       mergeVolSpikeUntil: 0,
+      arena: { elo: ARENA.eloStart, duels: [], royales: [], duel: null, royale: null },
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -1686,6 +1784,232 @@ export const useGame = create<GameState>()(
       setForceMergePrimal: (count) => set({ forceMergePrimal: Math.max(0, count) }),
       setMergeVolSpike: (until) => set({ mergeVolSpikeUntil: until }),
 
+      // Both duelists get the same balance on the same market. One battery (1 gold per 1x) powers your keyboard.
+      startDuel: ({ market, durationMs, price, now }) => {
+        const s = get()
+        if (!s.wallet) return 'no-wallet'
+        if (s.arena.duel) return 'busy'
+        if (!(price > 0)) return 'no-price'
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        if (!kb) return 'no-keyboard'
+        const leverage = leverageOf(kb.tier, kb.plus)
+        const gold = batteryCost('play', leverage).gold
+        if (s.balances.gold + 1e-9 < gold) return 'no-gold'
+        const id = `duel-${now}`
+        const duel: DuelSession = {
+          id,
+          market,
+          startedAt: now,
+          endsAt: now + durationMs,
+          durationMs,
+          startPrice: price,
+          balance: ARENA.balance,
+          keyboardId: kb.id,
+          leverage,
+          position: null,
+          trades: 0,
+          opponent: duelOpponent(s.worldSeed, id, s.arena.elo),
+          elo: s.arena.elo,
+        }
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold - gold) }, arena: { ...s.arena, duel } })
+        return 'ok'
+      },
+
+      // Long, short or close with the whole duel balance. A switch closes first.
+      duelTrade: ({ action, price, now, reason = 'manual' }) => {
+        const s = get()
+        const d = s.arena.duel
+        if (!d || !(price > 0) || (reason === 'manual' && now >= d.endsAt)) return null
+        let next: DuelSession = d
+        let closed: ClosedTrade | null = null
+        if (d.position) {
+          closed = closePosition(d.position, price, now, reason)
+          next = { ...next, position: null, balance: cents(closed.payout), trades: d.trades + 1 }
+        }
+        if (action !== 'close' && reason === 'manual' && next.balance >= 1) {
+          next = { ...next, position: openPosition({ id: `${d.id}-${next.trades + 1}`, market: MARKET_BY_ID[d.market], side: action, margin: next.balance, leverage: d.leverage, markPrice: price, now, keyboardId: d.keyboardId }) }
+        }
+        set({ arena: { ...s.arena, duel: next } })
+        return closed
+      },
+
+      // The higher percent PnL wins; the ELO league moves by the expected result. A forfeit is a loss that pays nothing.
+      finishDuel: (price, now, forfeit = false) => {
+        const before = get().arena.duel
+        if (!before) return null
+        if (before.position) {
+          if (!(price > 0)) return null
+          get().duelTrade({ action: 'close', price, now, reason: 'strike-timer' })
+        }
+        const s = get()
+        const d = s.arena.duel
+        if (!d) return null
+        const youPct = ((d.balance - ARENA.balance) / ARENA.balance) * 100
+        const themPct = botPnlPct(d.opponent, Math.min(now, d.endsAt) - d.startedAt, price > 0 ? price / d.startPrice - 1 : 0)
+        const outcome = forfeit ? 0 : duelOutcome(youPct, themPct)
+        const delta = eloDelta(d.elo, d.opponent.elo, outcome)
+        const gold = forfeit ? 0 : duelGold(outcome)
+        const record: DuelRecord = {
+          id: d.id,
+          at: now,
+          market: d.market,
+          durationMs: d.durationMs,
+          youPct,
+          themPct,
+          outcome,
+          eloBefore: d.elo,
+          eloAfter: d.elo + delta,
+          opponent: { handle: d.opponent.handle, tier: d.opponent.tier, elo: d.opponent.elo },
+          gold,
+          points: forfeit ? 0 : duelPoints(outcome, d.elo, d.opponent.elo),
+          trades: d.trades,
+          forfeit,
+        }
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold + gold) }, arena: { ...s.arena, elo: d.elo + delta, duel: null, duels: [record, ...s.arena.duels].slice(0, 60) } })
+        return record
+      },
+
+      // A seat in the next scheduled royale. One battery (1 gold per 1x), refunded if you leave before it starts.
+      joinRoyale: (now) => {
+        const s = get()
+        if (!s.wallet) return 'no-wallet'
+        if (s.arena.royale && !s.arena.royale.finished) return 'busy'
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        if (!kb) return 'no-keyboard'
+        const leverage = leverageOf(kb.tier, kb.plus)
+        const gold = batteryCost('play', leverage).gold
+        if (s.balances.gold + 1e-9 < gold) return 'no-gold'
+        const { startsAt, market } = royaleSchedule(now)
+        const royale: RoyaleSession = {
+          id: `royale-${startsAt}-${Math.round(now)}`,
+          slot: startsAt,
+          startsAt,
+          market,
+          startPrice: null,
+          balance: ARENA.balance,
+          keyboardId: kb.id,
+          leverage,
+          gold,
+          position: null,
+          trades: 0,
+          intervalMs: ARENA.eliminationMs,
+          nextOutAt: startsAt + ARENA.eliminationMs,
+          outs: [],
+          yourPlace: null,
+          finished: false,
+          recorded: false,
+          winner: null,
+        }
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold - gold) }, arena: { ...s.arena, royale } })
+        return 'ok'
+      },
+
+      leaveRoyale: (now) => {
+        const s = get()
+        const r = s.arena.royale
+        if (!r || (!r.finished && r.yourPlace == null && now >= r.startsAt)) return
+        const refund = !r.finished && now < r.startsAt ? r.gold : 0
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold + refund) }, arena: { ...s.arena, royale: null } })
+      },
+
+      royaleTrade: ({ action, price, now, reason = 'manual' }) => {
+        const s = get()
+        const r = s.arena.royale
+        if (!r || r.finished || r.yourPlace != null || now < r.startsAt || !(price > 0)) return null
+        let next: RoyaleSession = r
+        let closed: ClosedTrade | null = null
+        if (r.position) {
+          closed = closePosition(r.position, price, now, reason)
+          next = { ...next, position: null, balance: cents(closed.payout), trades: r.trades + 1 }
+        }
+        if (action !== 'close' && reason === 'manual' && next.balance >= 1) {
+          next = { ...next, position: openPosition({ id: `${r.id}-${next.trades + 1}`, market: MARKET_BY_ID[r.market], side: action, margin: next.balance, leverage: r.leverage, markPrice: price, now, keyboardId: r.keyboardId }) }
+        }
+        set({ arena: { ...s.arena, royale: next } })
+        return closed
+      },
+
+      // Every elimination tick the lowest PnL still standing is out, until one stands. Rewards land once your place is known.
+      royaleTick: (price, now) => {
+        const result: RoyaleTickResult = { outs: [], record: null }
+        let r = get().arena.royale
+        if (!r || !(price > 0) || now < r.startsAt) return result
+        if (r.startPrice == null) r = { ...r, startPrice: price }
+        const bots = royaleBots(get().worldSeed, r.slot)
+        for (let guard = 0; !r.finished && now >= r.nextOutAt && guard < ARENA.royalePlayers; guard++) {
+          const at: number = r.nextOutAt
+          const ret = price / (r.startPrice ?? price) - 1
+          const gone = new Set(r.outs.map((o) => o.id))
+          const yourEquity = r.position ? markPosition(r.position, price, at).equity : r.balance
+          const field: Contender[] = [
+            ...bots.map((b) => ({ id: b.id, pnlPct: botPnlPct(b, at - r!.startsAt, ret), out: gone.has(b.id) })),
+            { id: 'you', pnlPct: (yourEquity / ARENA.balance - 1) * 100, out: r.yourPlace != null },
+          ]
+          const outId = nextOut(field)
+          if (!outId) break
+          const out: RoyaleOut = { id: outId, at, pnlPct: field.find((c) => c.id === outId)!.pnlPct, place: placeForOut(r.outs.length) }
+          let next: RoyaleSession = { ...r, outs: [...r.outs, out], nextOutAt: at + r.intervalMs }
+          const closeYours = () => {
+            if (!next.position) return
+            const closed = closePosition(next.position, price, now, 'manual')
+            next = { ...next, position: null, balance: cents(closed.payout), trades: next.trades + 1 }
+          }
+          if (outId === 'you') {
+            closeYours()
+            next = { ...next, yourPlace: out.place }
+          }
+          const standing = field.filter((c) => !c.out && c.id !== outId)
+          if (standing.length === 1) {
+            next = { ...next, finished: true, winner: { id: standing[0]!.id, pnlPct: standing[0]!.pnlPct } }
+            if (standing[0]!.id === 'you') {
+              closeYours()
+              next = { ...next, yourPlace: 1 }
+            }
+          }
+          result.outs.push(out)
+          r = next
+        }
+        const s = get()
+        if (r.yourPlace != null && !r.recorded) {
+          const place = r.yourPlace
+          const gold = royaleGold(place)
+          const rarity = royaleCosmetic(place)
+          let cosmetics = s.cosmetics
+          let serialCounter = s.serialCounter
+          let cosmetic: string | null = null
+          if (rarity) {
+            const def = pickCosmetic(rarity, Math.floor(unitHash(seedHash(`${s.worldSeed}:${r.id}:podium`), place) * 10_000))
+            serialCounter += 1
+            cosmetics = [{ id: `arena-${now}-${serialCounter}`, defId: def.id, season: 1, serial: 1_000 + serialCounter, nft: null, acquiredAt: now, source: 'arena' as const }, ...cosmetics]
+            cosmetic = def.id
+          }
+          const record: RoyaleRecord = { id: r.id, at: now, market: r.market, place, gold, points: royalePoints(place), cosmetic, pnlPct: (r.balance / ARENA.balance - 1) * 100 }
+          result.record = record
+          set({ balances: { ...s.balances, gold: cents(s.balances.gold + gold) }, cosmetics, serialCounter, arena: { ...s.arena, royale: { ...r, recorded: true }, royales: [record, ...s.arena.royales].slice(0, 40) } })
+        } else {
+          set({ arena: { ...s.arena, royale: r } })
+        }
+        return result
+      },
+
+      // Presenter: eliminations every 10 seconds instead of every minute.
+      setRoyaleFast: (on, now) => {
+        const s = get()
+        const r = s.arena.royale
+        if (!r || r.finished) return
+        const intervalMs = on ? ARENA.fastEliminationMs : ARENA.eliminationMs
+        const base = Math.max(now, r.startsAt)
+        set({ arena: { ...s.arena, royale: { ...r, intervalMs, nextOutAt: on ? Math.min(r.nextOutAt, base + intervalMs) : Math.max(r.nextOutAt, base + intervalMs) } } })
+      },
+
+      // Presenter: the lobby fills and the royale starts now.
+      startRoyaleNow: (now) => {
+        const s = get()
+        const r = s.arena.royale
+        if (!r || r.finished || now >= r.startsAt) return
+        set({ arena: { ...s.arena, royale: { ...r, startsAt: now, nextOutAt: now + r.intervalMs } } })
+      },
+
       // Unclaimed gifts go back to the sender when they expire.
       expireGifts: (now) => {
         const s = get()
@@ -1761,6 +2085,7 @@ export const useGame = create<GameState>()(
         launchSelected: s.launchSelected,
         lfa: s.lfa,
         mergeFall: s.mergeFall,
+        arena: s.arena,
       }),
     },
   ),

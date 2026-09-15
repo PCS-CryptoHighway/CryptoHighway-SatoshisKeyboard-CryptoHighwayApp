@@ -1,4 +1,5 @@
 import { ACCOUNT_INFO } from './account'
+import { ARENA_INFO } from './arena'
 import { ARCADE_INFO } from './arcade'
 import { BAR_INFO } from './bar'
 import { BOARDS_INFO } from './boards'
@@ -39,6 +40,7 @@ export const INFO = {
   ...MANIPULATION_INFO,
   ...LFA_INFO,
   ...MERGE_FALL_INFO,
+  ...ARENA_INFO,
 } satisfies Record<string, InfoEntry>
 
 export type InfoId = keyof typeof INFO

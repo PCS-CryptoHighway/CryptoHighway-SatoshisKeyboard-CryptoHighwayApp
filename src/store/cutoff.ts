@@ -12,6 +12,7 @@ import { protectionFor } from '../sim/legend'
 import { manipBoard } from '../sim/manip-board'
 import { lfaBoard } from '../sim/lfa'
 import { mergeFallBoard } from '../sim/merge-fall'
+import { arenaBoard } from '../sim/arena'
 import { laneReward, rentInKeys } from '../sim/rewards'
 import { getQuote } from './prices'
 import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
@@ -34,6 +35,7 @@ export function buildCutoffRecord(a: {
   manip?: { rank: number | null }
   lfa?: { rank: number | null }
   mergeFall?: { rank: number | null }
+  arena?: { rank: number | null }
   weekly: PeriodLanes | null
   monthly: PeriodLanes | null
   firstKeysPaid: boolean
@@ -87,6 +89,10 @@ export function buildCutoffRecord(a: {
   if (a.mergeFall?.rank) {
     const rank = a.mergeFall.rank
     lines.push({ lane: 'mergeFall', label: 'Play · Merge Fall', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.mergeH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.mergeGoldPool) * 100) / 100, share: null })
+  }
+  if (a.arena?.rank) {
+    const rank = a.arena.rank
+    lines.push({ lane: 'arena', label: 'Play · PvP Arena', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.arenaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.arenaGoldPool) * 100) / 100, share: null })
   }
   if (a.weekly) {
     lane('weeklyTradeAvg', 'Weekly · trade PnL average', a.weekly.tradeAvg)
@@ -246,6 +252,15 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       mergeFall = { rank: board.you?.rank ?? null }
     }
 
+    const arenaDay = [...s.arena.duels, ...s.arena.royales].filter((m) => m.at > windowStart && m.at <= cutoffAt)
+    let arena: { rank: number | null } = { rank: null }
+    if (arenaDay.length > 0) {
+      const equipped = s.keyboards.find((k) => k.id === s.equippedId)
+      const points = arenaDay.reduce((n, m) => n + m.points, 0)
+      const board = arenaBoard({ seed: s.worldSeed, dayKey: utcDayKey(windowStart), dayStart: windowStart, now: cutoffAt, you: { handle: s.wallet.handle, tier: equipped?.tier ?? tier, plus: equipped?.plus ?? plus, points, matches: arenaDay.length }, top: 1 })
+      arena = { rank: board.you?.rank ?? null }
+    }
+
     const periodLanes = async (key: string, days: number, since: number, pool: number): Promise<PeriodLanes> => {
       const past = s.cutoffs.filter((c) => c.windowStart >= since)
       const trades = past.reduce((n, c) => n + c.craftTrades, 0) + craftTrades.length
@@ -274,6 +289,7 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
       manip,
       lfa,
       mergeFall,
+      arena,
       weekly,
       monthly,
       firstKeysPaid: s.competition.firstKeysPaid,
