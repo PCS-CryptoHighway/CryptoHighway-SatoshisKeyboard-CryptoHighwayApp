@@ -1,0 +1,102 @@
+import { Dialog } from 'radix-ui'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { INFO, type InfoEntry } from '../../content/info'
+import { useInfoSheet } from './infoStore'
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mb-4">
+      <h3 className="mb-1.5 text-[10px] uppercase tracking-[0.22em] text-amber-dim">{title}</h3>
+      <div className="text-amber/90">{children}</div>
+    </section>
+  )
+}
+
+export function InfoSheetHost() {
+  const openId = useInfoSheet((s) => s.openId)
+  const live = useInfoSheet((s) => s.live)
+  const close = useInfoSheet((s) => s.close)
+  const [values, setValues] = useState<Array<[string, string]>>([])
+
+  useEffect(() => {
+    if (!live) {
+      setValues([])
+      return
+    }
+    setValues(live())
+    const timer = window.setInterval(() => setValues(live()), 250)
+    return () => window.clearInterval(timer)
+  }, [live])
+
+  const entry: InfoEntry | null = openId ? INFO[openId] : null
+
+  return (
+    <Dialog.Root
+      open={entry !== null}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) close()
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/60" />
+        <Dialog.Content className="fixed inset-x-0 bottom-0 z-[61] max-h-[82vh] overflow-y-auto border-t border-line bg-panel p-5 font-mono text-sm leading-relaxed text-amber shadow-[0_-20px_60px_rgba(0,0,0,0.6)] sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[440px] sm:border-l sm:border-t-0">
+          {entry && (
+            <>
+              <div className="mb-3 flex items-start justify-between gap-4">
+                <Dialog.Title className="text-base font-bold tracking-wide">{entry.title}</Dialog.Title>
+                <Dialog.Close aria-label="Close" className="px-1 text-amber-dim hover:text-amber">
+                  ✕
+                </Dialog.Close>
+              </div>
+              <Dialog.Description className="mb-4 text-amber">{entry.what}</Dialog.Description>
+
+              <Section title="How it works">
+                <ul className="list-disc space-y-1 pl-4">
+                  {entry.how.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </Section>
+
+              <Section title="Where it connects">
+                <p>
+                  <span className="text-amber-dim">In the product: </span>
+                  {entry.connects.product}
+                </p>
+                <p className="mt-1.5">
+                  <span className="text-amber-dim">In this prototype: </span>
+                  {entry.connects.prototype}
+                </p>
+              </Section>
+
+              {entry.tradeoffs && entry.tradeoffs.length > 0 && (
+                <Section title="Trade-offs">
+                  <ul className="list-disc space-y-1 pl-4">
+                    {entry.tradeoffs.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </Section>
+              )}
+
+              {values.length > 0 && (
+                <Section title="Live values">
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                    {values.map(([label, value]) => (
+                      <Fragment key={label}>
+                        <dt className="text-amber-dim">{label}</dt>
+                        <dd className="tabular-nums text-data">{value}</dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </Section>
+              )}
+
+              <p className="mt-5 text-[11px] text-amber-faint">Decision ref · {entry.decisionRef}</p>
+            </>
+          )}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}

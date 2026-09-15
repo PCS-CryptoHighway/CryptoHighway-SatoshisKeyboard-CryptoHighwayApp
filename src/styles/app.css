@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0806;
+  --color-panel: #120e09;
+  --color-panel-2: #1a140c;
+  --color-amber: #ffb000;
+  --color-amber-dim: #b57a00;
+  --color-amber-faint: #5c3e00;
+  --color-data: #8cc6d9;
+  --color-data-dim: #4f7f8f;
+  --color-ember: #ff5a1f;
+  --color-line: rgb(255 176 0 / 0.14);
+
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-forge: "Cinzel", "Times New Roman", serif;
+
+  --animate-blink: blink 1.05s steps(1) infinite;
+  --animate-pulse-amber: pulse-amber 1.6s ease-in-out infinite;
+  --animate-shake: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes pulse-amber {
+    0%,
+    100% {
+      opacity: 0.55;
+      text-shadow: 0 0 0 transparent;
+    }
+    50% {
+      opacity: 1;
+      text-shadow: 0 0 14px rgb(255 176 0 / 0.55);
+    }
+  }
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translate3d(-1px, 0, 0);
+    }
+    20%,
+    80% {
+      transform: translate3d(2px, 0, 0);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translate3d(-4px, 0, 0);
+    }
+    40%,
+    60% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-amber);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: rgb(255 176 0 / 0.3);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Faint CRT scanlines over the terminal layer. */
+.crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgb(0 0 0 / 0.18) 3px);
+  z-index: 40;
+}
+
+.glow {
+  text-shadow: 0 0 10px rgb(255 176 0 / 0.45);
+}
+
+/* Same-frame press feedback: only compositor properties. */
+.pressable {
+  transition: transform 90ms ease-out, filter 90ms ease-out;
+  will-change: transform;
+}
+.pressable.is-pressed {
+  transform: translate3d(0, 2px, 0) scale(0.97);
+  filter: brightness(1.35);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

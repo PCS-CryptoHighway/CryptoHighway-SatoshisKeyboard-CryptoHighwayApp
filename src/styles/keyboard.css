@@ -1,0 +1,118 @@
+.kb {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.kb .case {
+  stroke: var(--kb-case-edge);
+  stroke-width: 2;
+}
+
+.kb .keycap {
+  fill: var(--kb-cap);
+  stroke: var(--kb-cap-edge);
+  stroke-width: 1.5;
+  transition: fill 420ms ease, stroke 420ms ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.kb .dish {
+  fill: var(--kb-dish);
+  transition: fill 420ms ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.kb .legend {
+  fill: var(--kb-legend);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: fill 420ms ease;
+  transition-delay: var(--d, 0ms);
+}
+
+.kb .key {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 90ms ease-out;
+  cursor: pointer;
+}
+
+.kb .glowlayer {
+  opacity: 0;
+  transition: opacity 1200ms ease 250ms;
+}
+
+/* Standard: faded plastic, no light. */
+.kb.tier-standard {
+  --kb-case-top: #2c2822;
+  --kb-case-bottom: #1f1c18;
+  --kb-case-edge: #3a352d;
+  --kb-cap: #3b362e;
+  --kb-cap-edge: #2a2620;
+  --kb-dish: #433d34;
+  --kb-legend: #6b6255;
+}
+
+/* Paragon: metal edge, a faint amber leak between the keys. */
+.kb.tier-paragon {
+  --kb-case-top: #2f2a24;
+  --kb-case-bottom: #1c1915;
+  --kb-case-edge: #a08f6a;
+  --kb-cap: #342f29;
+  --kb-cap-edge: #6f624a;
+  --kb-dish: #3c362f;
+  --kb-legend: #a08b62;
+}
+.kb.tier-paragon .glowlayer {
+  opacity: 0.25;
+}
+
+/* Wake: light travels from the pressed key across every keycap. */
+.kb.awake .keycap {
+  stroke: #ffb000;
+}
+.kb.awake .dish {
+  fill: #2a2112;
+}
+.kb.awake .legend {
+  fill: #ffb000;
+}
+.kb.awake .glowlayer {
+  opacity: 0.5;
+}
+
+/* Same-frame press feedback. */
+.kb .key.flash {
+  transform: translate3d(0, 3px, 0);
+  transition: none;
+}
+.kb .key.flash .keycap {
+  fill: #ffb000;
+  stroke: #ffd27a;
+  transition: none;
+}
+.kb .key.flash .dish {
+  fill: #ffc233;
+  transition: none;
+}
+.kb .key.flash .legend {
+  fill: #0a0806;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb .keycap,
+  .kb .dish,
+  .kb .legend,
+  .kb .glowlayer {
+    transition-delay: 0ms !important;
+  }
+}
