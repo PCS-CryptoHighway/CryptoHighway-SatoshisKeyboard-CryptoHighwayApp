@@ -64,3 +64,9 @@ export function fmtClock(ms: number): string {
   const s = total % 60
   return `${m}:${s.toString().padStart(2, '0')}`
 }
+
+// Amounts such as gold and H2O: no trailing zeros, up to maxDigits decimals.
+export function fmtAmount(n: number, maxDigits = 2): string {
+  const s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: maxDigits })
+  return n < 0 ? MINUS + s : s
+}

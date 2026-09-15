@@ -1,4 +1,7 @@
 .kb {
+  --glow-base: 0;
+  --heat-pos: 0;
+  --heat-neg: 0;
   display: block;
   width: 100%;
   height: auto;
@@ -10,6 +13,7 @@
 .kb .case {
   stroke: var(--kb-case-edge);
   stroke-width: 2;
+  transition: stroke 600ms ease;
 }
 
 .kb .keycap {
@@ -45,9 +49,33 @@
   cursor: pointer;
 }
 
+/* Light that leaks between the keys. Heat raises it; loss lowers it. */
 .kb .glowlayer {
+  opacity: calc(var(--glow-base) + var(--heat-pos) * 0.45 - var(--heat-neg) * 0.25);
+  transition: opacity 500ms ease;
+}
+
+.kb .emberlayer {
+  opacity: calc(max(0, var(--heat-pos) - 0.5) * 1.3);
+  transition: opacity 500ms ease;
+}
+
+.kb .flashlayer {
   opacity: 0;
-  transition: opacity 1200ms ease 250ms;
+  pointer-events: none;
+}
+
+.kb.pulse .flashlayer {
+  animation: kb-flash 900ms ease-out;
+}
+
+@keyframes kb-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Standard: faded plastic, no light. */
@@ -63,19 +91,23 @@
 
 /* Paragon: metal edge, a faint amber leak between the keys. */
 .kb.tier-paragon {
+  --glow-base: 0.25;
   --kb-case-top: #2f2a24;
   --kb-case-bottom: #1c1915;
-  --kb-case-edge: #a08f6a;
+  --kb-case-edge: #b3a07a;
   --kb-cap: #342f29;
   --kb-cap-edge: #6f624a;
   --kb-dish: #3c362f;
   --kb-legend: #a08b62;
 }
-.kb.tier-paragon .glowlayer {
-  opacity: 0.25;
-}
 
-/* Wake: light travels from the pressed key across every keycap. */
+/* Awake: light travels from the pressed key across every keycap. */
+.kb.awake {
+  --glow-base: 0.5;
+}
+.kb.awake.tier-paragon {
+  --glow-base: 0.4;
+}
 .kb.awake .keycap {
   stroke: #ffb000;
 }
@@ -85,8 +117,8 @@
 .kb.awake .legend {
   fill: #ffb000;
 }
-.kb.awake .glowlayer {
-  opacity: 0.5;
+.kb.awake.tier-paragon .case {
+  stroke: #d9c08a;
 }
 
 /* Same-frame press feedback. */
@@ -111,8 +143,7 @@
 @media (prefers-reduced-motion: reduce) {
   .kb .keycap,
   .kb .dish,
-  .kb .legend,
-  .kb .glowlayer {
+  .kb .legend {
     transition-delay: 0ms !important;
   }
 }

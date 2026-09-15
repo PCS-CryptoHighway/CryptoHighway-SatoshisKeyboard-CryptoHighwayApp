@@ -1,7 +1,11 @@
+import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
+import { BEATS, type BeatId } from '../config/onboarding-beats'
 import { clock } from '../core/clock'
 import { latencyStats } from '../core/input-latency'
 import { audioLatencyMs, setMuted } from '../fx/audio'
+import { jumpToBeat } from '../screens/onboarding/jump'
+import { useOnboarding } from '../screens/onboarding/onboarding'
 import { simWorkerStatus } from '../sim/bridge'
 import { useGame } from '../store/store'
 
@@ -30,6 +34,9 @@ export function PresenterPanel() {
   const open = useGame((s) => s.presenterOpen)
   const audioOn = useGame((s) => s.audioOn)
   const infoMode = useGame((s) => s.infoMode)
+  const beat = useOnboarding((s) => s.beat)
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const navigate = useNavigate()
   const [, setTick] = useState(0)
 
   useEffect(() => {
@@ -49,16 +56,52 @@ export function PresenterPanel() {
   const speed = clock.speed()
   const gameTime = new Date(clock.now()).toISOString().slice(11, 19)
 
+  const jump = async (target: BeatId) => {
+    if (pathname !== '/') {
+      useOnboarding.getState().patch({ replay: true })
+      await navigate({ to: '/' })
+    }
+    window.setTimeout(() => jumpToBeat(target), 80)
+  }
+
+  const replayMinute = () => {
+    useOnboarding.getState().reset()
+    useOnboarding.getState().patch({ replay: true })
+    void navigate({ to: '/' })
+  }
+
   return (
     <aside
       data-presenter
-      className="fixed right-3 top-10 z-[70] w-[280px] rounded-md border border-line bg-panel/95 p-3 font-mono text-[11px] text-amber shadow-2xl backdrop-blur"
+      className="fixed right-3 top-14 z-[70] max-h-[calc(100vh-4rem)] w-[290px] overflow-y-auto rounded-md border border-line bg-panel/95 p-3 font-mono text-[11px] text-amber shadow-2xl backdrop-blur"
     >
       <div className="mb-2 flex items-center justify-between">
         <span className="tracking-[0.25em] text-amber-dim">PRESENTER</span>
         <button type="button" onPointerDown={() => useGame.getState().togglePresenter()} className="text-amber-dim hover:text-amber">
           ✕
         </button>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">First minute · now {beat}</div>
+        <select
+          value=""
+          onChange={(e) => {
+            if (e.target.value) void jump(e.target.value as BeatId)
+          }}
+          className="w-full rounded-sm border border-line bg-panel-2 px-2 py-1 text-amber"
+        >
+          <option value="">Jump to beat…</option>
+          {BEATS.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.label}
+            </option>
+          ))}
+        </select>
+        <div className="flex flex-wrap gap-1 pt-1">
+          <Btn onClick={replayMinute}>Replay first minute</Btn>
+          <Btn onClick={() => void navigate({ to: '/terminal' })}>Terminal</Btn>
+        </div>
       </div>
 
       <div className="mb-3 space-y-1">
@@ -70,6 +113,7 @@ export function PresenterPanel() {
             </Btn>
           ))}
           <Btn onClick={() => clock.jump(60_000)}>+1m</Btn>
+          <Btn onClick={() => clock.jump(600_000)}>+10m</Btn>
           <Btn onClick={() => clock.jump(3_600_000)}>+1h</Btn>
           <Btn onClick={() => clock.reset()}>Real</Btn>
         </div>
@@ -93,14 +137,7 @@ export function PresenterPanel() {
         <Btn active={!audioOn} onClick={() => useGame.getState().setAudioOn(!audioOn)}>
           Mute
         </Btn>
-        <Btn
-          onClick={() => {
-            useGame.getState().setLandingDone(false)
-            window.location.assign('/')
-          }}
-        >
-          Replay landing
-        </Btn>
+        <Btn onClick={() => useGame.getState().buyDemoGold(500)}>+500 gold</Btn>
         <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
       </div>
     </aside>

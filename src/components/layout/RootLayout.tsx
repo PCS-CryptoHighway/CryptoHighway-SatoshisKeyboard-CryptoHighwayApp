@@ -1,16 +1,20 @@
 import { Outlet } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { useGame } from '../../store/store'
 import { ParticleLayer } from '../../fx/particles'
-import { InfoSheetHost } from '../info/InfoSheetHost'
 import { PresenterPanel } from '../../presenter/PresenterPanel'
+import { useGameEngine } from '../../store/engine'
+import { useGame } from '../../store/store'
+import { Toasts } from '../fx/Toasts'
+import { InfoSheetHost } from '../info/InfoSheetHost'
 
 function isTyping(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null
-  return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
+  return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)
 }
 
 export function RootLayout() {
+  useGameEngine()
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e.target)) return
@@ -33,9 +37,10 @@ export function RootLayout() {
   }, [])
 
   return (
-    <div className="crt relative min-h-full overflow-hidden">
+    <div className="crt relative min-h-full overflow-x-clip">
       <Outlet />
       <ParticleLayer />
+      <Toasts />
       <InfoSheetHost />
       <PresenterPanel />
     </div>

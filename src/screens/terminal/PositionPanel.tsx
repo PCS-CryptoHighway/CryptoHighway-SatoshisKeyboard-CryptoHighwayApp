@@ -1,0 +1,160 @@
+import { motion } from 'motion/react'
+import { useState } from 'react'
+import { pushToast } from '../../components/fx/toastStore'
+import { Info } from '../../components/info/Info'
+import { MARKET_BY_ID } from '../../config/markets'
+import { clock } from '../../core/clock'
+import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/format'
+import { useClockNow } from '../../core/useTicker'
+import { emit } from '../../fx/particles'
+import { fmtLeverage, keyboardName } from '../../sim/keyboard'
+import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
+import { closeWithFeedback } from '../../store/engine'
+import { getQuote, useQuote } from '../../store/prices'
+import { useGame } from '../../store/store'
+import { optionalNumber, triggerProblem } from './OrderPanel'
+import { useTerminal } from './terminalStore'
+
+function PositionCard({ pos }: { pos: Position }) {
+  const market = MARKET_BY_ID[pos.marketId]
+  const live = useQuote(market.symbol)
+  const now = useClockNow(250)
+  const keyboard = useGame((s) => s.keyboards.find((k) => k.id === pos.keyboardId))
+  const armedAt = useTerminal((s) => s.armedClose)
+  const [tp, setTp] = useState(pos.tp?.toString() ?? '')
+  const [sl, setSl] = useState(pos.sl?.toString() ?? '')
+  const [trail, setTrail] = useState(pos.trailPct?.toString() ?? '')
+
+  const m = live ? markPosition(pos, live.price, now) : null
+  const armed = now - armedAt < 8_000 && armedAt > 0
+
+  const close = (target: HTMLElement) => {
+    const q = getQuote(market.symbol)
+    if (!q) return
+    const r = target.getBoundingClientRect()
+    emit('spark', r.left + r.width / 2, r.top + r.height / 2, 30, 1.1)
+    closeWithFeedback(pos, q.price, clock.now(), 'manual')
+  }
+
+  const applyTriggers = () => {
+    const q = getQuote(market.symbol)
+    if (!q) return
+    const next = { tp: optionalNumber(tp), sl: optionalNumber(sl), trailPct: optionalNumber(trail) }
+    const problem = triggerProblem(pos.side, q.price, next.tp, next.sl)
+    if (problem) {
+      pushToast({ tone: 'risk', title: problem })
+      return
+    }
+    useGame.getState().patchPosition(pos.id, { ...next, trailAnchor: next.trailPct != null && pos.trailPct == null ? q.price : pos.trailAnchor })
+    pushToast({ tone: 'info', title: 'Orders updated' })
+  }
+
+  const paid = pos.waived ? 0 : pos.openFee + pos.impactFee + pos.entrySlippageUsd
+
+  return (
+    <div className="rounded-md border border-line bg-panel-2 p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="text-xs">
+          <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
+            {pos.side === 'long' ? '↑ LONG' : '↓ SHORT'} {market.id} · {fmtLeverage(pos.leverage)}
+          </div>
+          <div className="text-[10px] text-amber-dim">{keyboard ? keyboardName(keyboard.tier, keyboard.plus) : 'keyboard'}</div>
+        </div>
+        <div className="text-right">
+          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>
+          <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
+            {m ? fmtPct(m.pnlPct) : ''} <Info id="terminal.position" />
+          </div>
+        </div>
+      </div>
+
+      <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
+        <div className="flex justify-between">
+          <dt className="text-amber-dim">entry</dt>
+          <dd>${fmtPrice(pos.entryPrice)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-amber-dim">mark</dt>
+          <dd>{live ? `$${fmtPrice(live.price)}` : '—'}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-amber-dim">size</dt>
+          <dd>{fmtUsd(pos.size)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="flex items-center gap-1 text-amber-dim">
+            liq <Info id="terminal.liquidation" />
+          </dt>
+          <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice)}` : '—'}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="flex items-center gap-1 text-amber-dim">
+            costs paid <Info id="terminal.costs" />
+          </dt>
+          <dd>{fmtUsd(paid)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-amber-dim">borrow so far</dt>
+          <dd>{m ? fmtUsd(m.borrow) : '—'}</dd>
+        </div>
+        {pos.trailPct != null && (
+          <div className="col-span-2 flex justify-between">
+            <dt className="text-amber-dim">trailing stop at</dt>
+            <dd>${fmtPrice(trailStopPrice(pos) ?? 0)}</dd>
+          </div>
+        )}
+      </dl>
+
+      <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
+        {(
+          [
+            ['TP', tp, setTp],
+            ['SL', sl, setSl],
+            ['TRAIL %', trail, setTrail],
+          ] as const
+        ).map(([label, value, set]) => (
+          <label key={label} className="flex flex-col gap-0.5 text-amber-dim">
+            {label}
+            <input
+              inputMode="decimal"
+              value={value}
+              onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ''))}
+              className="rounded-sm border border-line bg-ink px-1.5 py-1 text-xs text-amber focus:border-amber-dim focus:outline-none"
+            />
+          </label>
+        ))}
+      </div>
+      <div className="mt-2 flex items-center gap-2">
+        <button type="button" onPointerDown={applyTriggers} className="rounded-sm border border-line px-2 py-1.5 text-[11px] text-amber hover:border-amber-dim">
+          Update orders
+        </button>
+        <Info id="terminal.orders" />
+        <motion.button
+          type="button"
+          whileTap={{ y: 3 }}
+          onPointerDown={(e) => close(e.currentTarget)}
+          className={`ml-auto rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_#2a1f0c] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
+        >
+          CLOSE
+        </motion.button>
+      </div>
+    </div>
+  )
+}
+
+export function PositionPanel() {
+  const positions = useGame((s) => s.positions)
+  return (
+    <section className="flex flex-col gap-2 rounded-md border border-line bg-panel p-3">
+      <h2 className="flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+        <span>OPEN POSITIONS</span>
+        <Info id="terminal.position" />
+      </h2>
+      {positions.length === 0 ? (
+        <p className="text-xs text-amber-dim">No open position. The keyboard is cool and waiting.</p>
+      ) : (
+        positions.map((p) => <PositionCard key={p.id} pos={p} />)
+      )}
+    </section>
+  )
+}

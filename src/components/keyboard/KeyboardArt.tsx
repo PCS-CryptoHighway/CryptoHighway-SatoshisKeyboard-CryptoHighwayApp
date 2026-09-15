@@ -1,12 +1,17 @@
 import { memo, useId, useImperativeHandle, useMemo, useRef, type CSSProperties, type Ref } from 'react'
+import type { Tier } from '../../sim/keyboard'
 import '../../styles/keyboard.css'
 
-export type Tier = 'standard' | 'paragon' | 'ancient' | 'legendary' | 'ancient-legendary' | 'primal' | 'pal'
+export type { Tier }
 
 export type KeyboardApi = {
   flash: (code: string) => void
   keyElement: (code: string) => Element | null
   codeFromTarget: (target: EventTarget | null) => string | null
+  // -1 (deep loss) to 1 (strong profit). Written straight to CSS variables, no render.
+  setHeat: (heat: number) => void
+  pulse: () => void
+  element: () => SVGSVGElement | null
 }
 
 type KeyDef = { code: string; label: string; w: number }
@@ -96,33 +101,44 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
     return new Map(PLACED.map((k) => [k.code, Math.round((Math.hypot(k.cx - from.cx, k.cy - from.cy) / U) * 55)]))
   }, [origin])
 
-  useImperativeHandle(
-    ref,
-    () => {
-      const find = (code: string) =>
-        rootRef.current?.querySelector(`[data-code="${code}"]`) ?? rootRef.current?.querySelector('[data-code="Space"]') ?? null
-      return {
-        flash(code) {
-          const el = find(code)
-          if (!el) return
-          el.classList.add('flash')
-          const key = el.getAttribute('data-code') ?? code
-          const prev = timers.current.get(key)
-          if (prev) window.clearTimeout(prev)
-          timers.current.set(
-            key,
-            window.setTimeout(() => el.classList.remove('flash'), 110),
-          )
-        },
-        keyElement: find,
-        codeFromTarget(target) {
-          const el = (target as Element | null)?.closest?.('[data-code]')
-          return el?.getAttribute('data-code') ?? null
-        },
-      }
-    },
-    [],
-  )
+  useImperativeHandle(ref, () => {
+    const find = (code: string) =>
+      rootRef.current?.querySelector(`[data-code="${code}"]`) ?? rootRef.current?.querySelector('[data-code="Space"]') ?? null
+    return {
+      flash(code) {
+        const el = find(code)
+        if (!el) return
+        el.classList.add('flash')
+        const key = el.getAttribute('data-code') ?? code
+        const prev = timers.current.get(key)
+        if (prev) window.clearTimeout(prev)
+        timers.current.set(
+          key,
+          window.setTimeout(() => el.classList.remove('flash'), 110),
+        )
+      },
+      keyElement: find,
+      codeFromTarget(target) {
+        const el = (target as Element | null)?.closest?.('[data-code]')
+        return el?.getAttribute('data-code') ?? null
+      },
+      setHeat(heat) {
+        const svg = rootRef.current
+        if (!svg) return
+        const h = Math.max(-1, Math.min(1, heat))
+        svg.style.setProperty('--heat-pos', Math.max(0, h).toFixed(3))
+        svg.style.setProperty('--heat-neg', Math.max(0, -h).toFixed(3))
+      },
+      pulse() {
+        const svg = rootRef.current
+        if (!svg) return
+        svg.classList.remove('pulse')
+        void svg.getBoundingClientRect()
+        svg.classList.add('pulse')
+      },
+      element: () => rootRef.current,
+    }
+  }, [])
 
   return (
     <svg
@@ -147,6 +163,9 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
       <g className="glowlayer" filter={`url(#glow-${uid})`}>
         <rect x={PAD} y={PAD} width={COLS * U} height={ROWS.length * U} rx="12" fill="#ffb000" />
       </g>
+      <g className="emberlayer" filter={`url(#glow-${uid})`}>
+        <rect x={PAD + 40} y={PAD + 30} width={COLS * U - 80} height={ROWS.length * U - 60} rx="12" fill="#ff5a1f" />
+      </g>
 
       {PLACED.map((k) => (
         <g key={k.code} className="key" data-code={k.code} style={{ '--d': `${delays.get(k.code) ?? 0}ms` } as CSSProperties}>
@@ -159,6 +178,8 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
           )}
         </g>
       ))}
+
+      <rect className="flashlayer" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill="#ffd27a" />
     </svg>
   )
 }
