@@ -27,6 +27,7 @@ export function pathCheck(s: State): PathCheck {
     boardsSeen: s.visited.includes('boards'),
     legendSeen: s.visited.includes('legend'),
     lfaPlayed: s.lfa.runs.length > 0,
+    mergePlayed: s.mergeFall.games.length > 0,
     manipTried: s.manip.orders.length > 0 || s.manip.tokenTrades.length > 0 || s.manip.launches.length > 0,
   }
 }

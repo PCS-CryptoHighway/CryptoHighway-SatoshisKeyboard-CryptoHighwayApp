@@ -9,6 +9,7 @@ import { useClockNow } from '../core/useTicker'
 import { arcadeBoard, type ArcadeBoardRow } from '../sim/arcade'
 import { manipBoard, type ManipBoardRow } from '../sim/manip-board'
 import { lfaBoard, type LfaBoardRow } from '../sim/lfa'
+import { mergeFallBoard, type MfBoardRow } from '../sim/merge-fall'
 import { callSim } from '../sim/bridge'
 import { DAY_MS, monthKey, nextCutoffAt, utcMidnight, weekKey } from '../sim/competition'
 import type { LaneBoard, TeamBoard } from '../sim/craft-field'
@@ -16,7 +17,7 @@ import { laneReward } from '../sim/rewards'
 import type { Tier } from '../sim/keyboard'
 import { useGame, utcDayKey } from '../store/store'
 
-type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'volume' | 'winRate'
+type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'volume' | 'winRate'
 type Period = 'daily' | 'weekly' | 'monthly' | 'all'
 
 type Row = { rank: number; handle: string; tier: Tier; plus: number; value: number; you: boolean; reward: string }
@@ -29,6 +30,7 @@ const LANES: Array<{ id: Lane; label: string; group: 'CRAFT · KEYS' | 'PLAY' | 
   { id: 'arcade', label: 'Arcade', group: 'PLAY' },
   { id: 'manip', label: 'Manipulation', group: 'PLAY' },
   { id: 'lfa', label: 'LFA', group: 'PLAY' },
+  { id: 'mergeFall', label: 'Merge Fall', group: 'PLAY' },
   { id: 'volume', label: 'Volume', group: 'NO REWARD' },
   { id: 'winRate', label: 'Win rate', group: 'NO REWARD' },
 ]
@@ -61,7 +63,7 @@ function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; yo
 function formatValue(lane: Lane, v: number) {
   if (lane === 'volume') return fmtUsd(v)
   if (lane === 'arcade') return fmtSignedUsd(v)
-  if (lane === 'lfa') return `${fmtInt(v)} pts`
+  if (lane === 'lfa' || lane === 'mergeFall') return `${fmtInt(v)} pts`
   if (lane === 'winRate') return `${v.toFixed(0)}%`
   return fmtPct(v)
 }
@@ -89,6 +91,16 @@ export function Leaderboards() {
         const b = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && rounds.length > 0 ? { handle: s.wallet.handle, profit, rounds: rounds.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arcadeH2OPool), 1)} H2O` : '')
         const map = (r: ArcadeBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: 'standard', plus: 0, value: r.profit, you: r.you, reward: reward(r.rank) })
+        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
+        return
+      }
+      if (lane === 'mergeFall') {
+        const start = s.competition.windowStart
+        const games = s.mergeFall.games.filter((g) => g.at > start)
+        const kb = s.keyboards.find((k) => k.id === s.equippedId)
+        const b = mergeFallBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && games.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...games.map((g) => g.score)), games: games.length } : null, top: 20 })
+        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.mergeH2OPool), 1)} H2O` : '')
+        const map = (r: MfBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.score, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
         return
       }
@@ -307,7 +319,7 @@ export function Leaderboards() {
                     </div>
                   </div>
                 )}
-                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : lane === 'lfa' ? 'Finish an LFA run or focus session to appear here.' : 'Close a Craft trade to appear here.'}</p>}
+                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : lane === 'lfa' ? 'Finish an LFA run or focus session to appear here.' : lane === 'mergeFall' ? 'Finish a Merge Fall game to appear here.' : 'Close a Craft trade to appear here.'}</p>}
               </>
             )}
           </section>

@@ -41,6 +41,7 @@ const TRIAL_JUMPS = [
   { id: 'm2', min: 2, label: '2:00 · First forge', to: '/forge' },
   { id: 'm4', min: 4, label: '4:00 · Starter pack', to: '/packs' },
   { id: 'm6', min: 6, label: '6:00 · Terminal with trial Paragon', to: '/terminal' },
+  { id: 'm9', min: 9, label: '9:00 · A quick Merge Fall', to: '/merge-fall' },
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
   { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfa' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
@@ -63,6 +64,8 @@ export function PresenterPanel() {
   const jackpotNext = useGame((s) => s.forceArcadeJackpot)
   const manipSelected = useGame((s) => s.manipSelected)
   const lfaRelic = useGame((s) => s.forceLfaRelic)
+  const primalNext = useGame((s) => s.forceMergePrimal)
+  const spikeUntil = useGame((s) => s.mergeVolSpikeUntil)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -263,6 +266,18 @@ export function PresenterPanel() {
         <div className="flex flex-wrap gap-1">
           <Btn active={lfaRelic} onClick={() => useGame.getState().setForceLfaRelic(!lfaRelic)}>
             Next LFA drop: relic
+          </Btn>
+        </div>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Merge Fall</div>
+        <div className="flex flex-wrap gap-1">
+          <Btn active={primalNext > 0} onClick={() => useGame.getState().setForceMergePrimal(primalNext > 0 ? 0 : 2)}>
+            Next 2 keycaps: Primal
+          </Btn>
+          <Btn active={spikeUntil > clock.now()} onClick={() => useGame.getState().setMergeVolSpike(spikeUntil > clock.now() ? 0 : clock.now() + 30_000)}>
+            BTC volatility spike
           </Btn>
         </div>
       </div>

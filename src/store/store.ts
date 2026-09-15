@@ -47,6 +47,7 @@ import {
   type LfaGrade,
   type LfaItemStats,
 } from '../sim/lfa'
+import { mfDropRoll, mfGold } from '../sim/merge-fall'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 3
@@ -99,7 +100,7 @@ export type Master = { id: string; tier: Tier; plus: number; season: number; ser
 
 export type Scrolls = { copy: number; boost: number; copyNft: number; boostNft: number }
 
-export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' | 'streak' }
+export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' | 'streak' | 'merge-fall' }
 
 export type DiceState = { serverSeed: string; hash: string; clientSeed: string; nonce: number; revealed: SeedCommit[] }
 
@@ -353,6 +354,10 @@ export type FocusTradeResult =
   | { status: 'ok'; closed: ClosedTrade | null; opened: boolean; outcome: FocusCloseResult | null; drop: LfaDrop | null; grant: LfaGrant | null }
   | { status: 'no-session' | 'no-price' | 'ended' }
 
+export type MergeFallGame = { id: string; at: number; score: number; highestTier: number; merges: number; maxChain: number; pals: number; drops: number; gold: number; durationMs: number }
+
+export type MergeFallState = { games: MergeFallGame[]; firstDropDone: boolean }
+
 export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
 export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
@@ -417,6 +422,10 @@ type GameState = {
   manipShow: ManipShow | null
   lfa: LfaState
   forceLfaRelic: boolean
+  mergeFall: MergeFallState
+  // Presenter: Primal keycaps still to serve, and a simulated BTC volatility spike.
+  forceMergePrimal: number
+  mergeVolSpikeUntil: number
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -513,6 +522,12 @@ type GameState = {
   triggerFocusActive: (itemId: string, now: number) => boolean
   finishFocus: (price: number, now: number) => LfaRun | null
   setForceLfaRelic: (on: boolean) => void
+
+  mergeFallDrop: (args: { gameId: string; index: number; tier: number; now: number }) => OwnedCosmetic | null
+  finishMergeFall: (game: Omit<MergeFallGame, 'gold'>) => MergeFallGame
+  takeForcedPrimal: () => boolean
+  setForceMergePrimal: (count: number) => void
+  setMergeVolSpike: (until: number) => void
 }
 
 function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
@@ -610,6 +625,9 @@ export const useGame = create<GameState>()(
       manipShow: null,
       lfa: EMPTY_LFA,
       forceLfaRelic: false,
+      mergeFall: { games: [], firstDropDone: false },
+      forceMergePrimal: 0,
+      mergeVolSpikeUntil: 0,
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -1639,6 +1657,35 @@ export const useGame = create<GameState>()(
 
       setForceLfaRelic: (on) => set({ forceLfaRelic: on }),
 
+      // A merge that makes Ancient or higher may drop a cosmetic; the first Merge Fall drop is guaranteed.
+      mergeFallDrop: ({ gameId, index, tier, now }) => {
+        const s = get()
+        const roll = mfDropRoll({ seed: s.worldSeed, gameId, index, tier, guaranteed: !s.mergeFall.firstDropDone && tier >= 2 })
+        if (!roll) return null
+        const def = pickCosmetic(roll.rarity, roll.pickBps)
+        const serial = 1_000 + s.serialCounter + 1
+        const owned: OwnedCosmetic = { id: `mf-${now}-${serial}`, defId: def.id, season: 1, serial, nft: null, acquiredAt: now, source: 'merge-fall' }
+        set({ cosmetics: [owned, ...s.cosmetics], serialCounter: s.serialCounter + 1, mergeFall: { ...s.mergeFall, firstDropDone: true } })
+        return owned
+      },
+
+      finishMergeFall: (g) => {
+        const s = get()
+        const game: MergeFallGame = { ...g, gold: mfGold(g.score) }
+        set({ balances: { ...s.balances, gold: cents(s.balances.gold + game.gold) }, mergeFall: { ...s.mergeFall, games: [game, ...s.mergeFall.games].slice(0, 60) } })
+        return game
+      },
+
+      takeForcedPrimal: () => {
+        const n = get().forceMergePrimal
+        if (n <= 0) return false
+        set({ forceMergePrimal: n - 1 })
+        return true
+      },
+
+      setForceMergePrimal: (count) => set({ forceMergePrimal: Math.max(0, count) }),
+      setMergeVolSpike: (until) => set({ mergeVolSpikeUntil: until }),
+
       // Unclaimed gifts go back to the sender when they expire.
       expireGifts: (now) => {
         const s = get()
@@ -1713,6 +1760,7 @@ export const useGame = create<GameState>()(
         manipSelected: s.manipSelected,
         launchSelected: s.launchSelected,
         lfa: s.lfa,
+        mergeFall: s.mergeFall,
       }),
     },
   ),

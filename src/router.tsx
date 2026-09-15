@@ -125,6 +125,12 @@ const lfaRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Lfa'), 'Lfa'),
 })
 
+const mergeFallRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/merge-fall',
+  component: lazyRouteComponent(() => import('./screens/MergeFall'), 'MergeFall'),
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -146,6 +152,7 @@ const routeTree = rootRoute.addChildren([
   manipulationRoute,
   launchRoute,
   lfaRoute,
+  mergeFallRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })

@@ -11,6 +11,7 @@ import { LANDING_INFO } from './landing'
 import { LEGEND_INFO } from './legend'
 import { LFA_INFO } from './lfa'
 import { MANIPULATION_INFO } from './manipulation'
+import { MERGE_FALL_INFO } from './merge-fall'
 import { PACKS_INFO } from './packs'
 import { STRIKE_INFO } from './strike'
 import { TERMINAL_INFO } from './terminal'
@@ -37,6 +38,7 @@ export const INFO = {
   ...GROWTH_INFO,
   ...MANIPULATION_INFO,
   ...LFA_INFO,
+  ...MERGE_FALL_INFO,
 } satisfies Record<string, InfoEntry>
 
 export type InfoId = keyof typeof INFO

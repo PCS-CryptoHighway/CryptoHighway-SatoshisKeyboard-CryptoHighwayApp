@@ -29,7 +29,7 @@ export function trialPhase(startedAt: number | null, now: number): TrialPhase | 
   return { elapsed, remaining, unlocked, next, ending: remaining > 0 && remaining <= DEMO.trial.endWarnMs, ended: remaining <= 0 }
 }
 
-export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend' | '/launch' | '/manipulation' | '/lfa'
+export type PathRoute = '/arcade' | '/forge' | '/packs' | '/terminal' | '/leaderboards' | '/legend' | '/launch' | '/manipulation' | '/lfa' | '/merge-fall'
 
 // What happens when, done = the player already did it.
 export type PathCheck = {
@@ -42,6 +42,7 @@ export type PathCheck = {
   legendSeen: boolean
   manipTried: boolean
   lfaPlayed: boolean
+  mergePlayed: boolean
 }
 
 export type PathStep = {
@@ -61,7 +62,7 @@ export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'forge', fromMin: 2, toMin: 4, title: 'Your first forge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge', module: 'forge', done: (c) => c.forged },
   { id: 'pack', fromMin: 4, toMin: 6, title: 'Free starter pack', body: 'Shake the crate. Sell back at 85% the moment it opens.', route: '/packs', module: 'packs', done: (c) => c.packOpened },
   { id: 'terminal', fromMin: 6, toMin: 9, title: 'Trade with trial Paragon', body: 'Stop-loss, take-profit and an AI command: “long sol 250”.', route: '/terminal', module: 'terminal', done: (c) => c.traded },
-  { id: 'merge-fall', fromMin: 9, toMin: 10, title: 'A quick Merge Fall', body: 'Falling keycaps merge. First cosmetic drop.', route: null, module: 'mergeFall', done: () => false },
+  { id: 'merge-fall', fromMin: 9, toMin: 10, title: 'A quick Merge Fall', body: 'Falling keycaps merge. First cosmetic drop.', route: '/merge-fall', module: 'mergeFall', done: (c) => c.mergePlayed },
   { id: 'ancient', fromMin: 10, toMin: 10, title: 'Trial Ancient unlocks', body: 'Worn dark metal, a steady light, up to 25x.', route: null, module: 'terminal', done: (_c, m) => m >= 10 },
   { id: 'duel', fromMin: 10, toMin: 14, title: 'PvP duel', body: 'One on one, three minutes, ELO on the line.', route: null, module: 'duel', done: () => false },
   { id: 'lfa', fromMin: 14, toMin: 17, title: 'Laser Focus Again', body: 'Lit targets on the keycaps, then a focus session.', route: '/lfa', module: 'lfa', done: (c) => c.lfaPlayed },

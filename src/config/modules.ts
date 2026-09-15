@@ -8,7 +8,7 @@ export const MODULE_BUILT = {
   craft: true,
   boards: true,
   legend: true,
-  mergeFall: false,
+  mergeFall: true,
   duel: false,
   lfa: true,
   manipulation: true,

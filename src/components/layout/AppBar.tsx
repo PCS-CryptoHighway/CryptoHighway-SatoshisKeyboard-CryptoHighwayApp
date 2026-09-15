@@ -31,6 +31,7 @@ const MORE = [
   { to: '/inventory', label: 'INVENTORY' },
   { to: '/events', label: 'EVENT MARKETS' },
   { to: '/launch', label: 'TOKEN LAUNCH' },
+  { to: '/merge-fall', label: 'MERGE FALL' },
   { to: '/council', label: 'COUNCIL' },
   { to: '/vote', label: 'VOTE' },
   { to: '/hall', label: 'HALL OF CHAMPIONS' },
