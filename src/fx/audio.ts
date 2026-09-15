@@ -11,6 +11,11 @@ export type SoundName =
   | 'whoosh'
   | 'clang'
   | 'wake'
+  | 'hammer'
+  | 'stamp'
+  | 'rarity'
+  | 'crate'
+  | 'fire'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
@@ -107,6 +112,47 @@ function synthesize(ac: AudioContext) {
   buffers.set(
     'clang',
     render(ac, 2.2, (t) => partials.reduce((sum, [f, a, d]) => sum + a * Math.sin(2 * Math.PI * f * t) * Math.exp(-t / d), 0) + noise() * Math.exp(-t / 0.01) * 0.5),
+  )
+
+  // Hammer: a heavy body hit with a short metallic ring.
+  const hammerRes = resonator(150, sr, 0.994)
+  buffers.set(
+    'hammer',
+    render(ac, 0.7, (t) => hammerRes(noise() * Math.exp(-t / 0.009)) * 1.6 + Math.sin(2 * Math.PI * 660 * t) * Math.exp(-t / 0.14) * 0.5 + Math.sin(2 * Math.PI * 1483 * t) * Math.exp(-t / 0.07) * 0.3),
+  )
+
+  // Stamp: a dull thump for the + seal.
+  buffers.set('stamp', render(ac, 0.25, (t) => Math.sin(2 * Math.PI * 88 * t) * Math.exp(-t / 0.05) + noise() * Math.exp(-t / 0.004) * 0.6))
+
+  // Rarity: a rising shimmer, played faster for rarer items.
+  let shimmer = 0
+  buffers.set(
+    'rarity',
+    render(ac, 1.1, (t) => {
+      const f = 520 + 1900 * Math.pow(t / 1.1, 1.6)
+      shimmer += (2 * Math.PI * f) / sr
+      const env = Math.min(1, t / 0.06) * Math.exp(-Math.max(0, t - 0.75) / 0.12)
+      return (Math.sin(shimmer) + 0.4 * Math.sin(shimmer * 2.02) + 0.2 * Math.sin(shimmer * 3.01)) * env * (0.8 + 0.2 * Math.sin(2 * Math.PI * 7 * t))
+    }),
+  )
+
+  // Crate: a box rattling before it opens.
+  const crateRes = resonator(420, sr, 0.97)
+  const hits = [0, 0.07, 0.15, 0.21, 0.32, 0.38]
+  buffers.set(
+    'crate',
+    render(ac, 0.55, (t) => crateRes(hits.reduce((sum, h) => sum + (t >= h ? noise() * Math.exp(-(t - h) / 0.012) : 0), 0)) * 2),
+  )
+
+  // Fire: a low roar with crackles.
+  let roar = 0
+  buffers.set(
+    'fire',
+    render(ac, 1.4, (t) => {
+      roar = roar * 0.985 + noise() * 0.015
+      const crackle = Math.random() < 0.0009 ? noise() * 1.5 : 0
+      return (roar * 6 + crackle) * Math.min(1, t / 0.2) * Math.exp(-Math.max(0, t - 0.9) / 0.25)
+    }),
   )
 
   // Wake: a rising hum with a warm swell.

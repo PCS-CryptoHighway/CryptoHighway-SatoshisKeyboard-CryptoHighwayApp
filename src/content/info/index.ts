@@ -1,6 +1,9 @@
 import { ARCADE_INFO } from './arcade'
 import { BAR_INFO } from './bar'
+import { FORGE_INFO } from './forge'
+import { INVENTORY_INFO } from './inventory'
 import { LANDING_INFO } from './landing'
+import { PACKS_INFO } from './packs'
 import { STRIKE_INFO } from './strike'
 import { TERMINAL_INFO } from './terminal'
 import type { InfoEntry } from './types'
@@ -15,6 +18,9 @@ export const INFO = {
   ...BAR_INFO,
   ...ARCADE_INFO,
   ...TERMINAL_INFO,
+  ...FORGE_INFO,
+  ...PACKS_INFO,
+  ...INVENTORY_INFO,
 } satisfies Record<string, InfoEntry>
 
 export type InfoId = keyof typeof INFO

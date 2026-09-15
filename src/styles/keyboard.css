@@ -1,5 +1,5 @@
 .kb {
-  --glow-base: 0;
+  --glow-base: var(--glow-tier, 0);
   --heat-pos: 0;
   --heat-neg: 0;
   display: block;
@@ -60,6 +60,38 @@
   transition: opacity 500ms ease;
 }
 
+.kb .chin-text {
+  fill: var(--kb-legend);
+  opacity: 0.35;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.35em;
+}
+
+/* Legendary: code engraved in the metal, the light reads out of the lines. */
+.kb .engrave {
+  fill: var(--kb-glow);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.kb .engrave-glow {
+  opacity: 0.7;
+}
+.kb.tier-ancient-legendary .engrave-glow {
+  opacity: 1;
+}
+
+/* Primal: light pulses through the cracks like a heartbeat. */
+.kb .cracks {
+  animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+/* Primal Ancient Legendary: embers in every seam. */
+.kb .seams {
+  animation: ember-flicker 1.6s ease-in-out infinite;
+}
+
 .kb .flashlayer {
   opacity: 0;
   pointer-events: none;
@@ -78,43 +110,20 @@
   }
 }
 
-/* Standard: faded plastic, no light. */
-.kb.tier-standard {
-  --kb-case-top: #2c2822;
-  --kb-case-bottom: #1f1c18;
-  --kb-case-edge: #3a352d;
-  --kb-cap: #3b362e;
-  --kb-cap-edge: #2a2620;
-  --kb-dish: #433d34;
-  --kb-legend: #6b6255;
-}
-
-/* Paragon: metal edge, a faint amber leak between the keys. */
-.kb.tier-paragon {
-  --glow-base: 0.25;
-  --kb-case-top: #2f2a24;
-  --kb-case-bottom: #1c1915;
-  --kb-case-edge: #b3a07a;
-  --kb-cap: #342f29;
-  --kb-cap-edge: #6f624a;
-  --kb-dish: #3c362f;
-  --kb-legend: #a08b62;
-}
-
-/* Awake: light travels from the pressed key across every keycap. */
-.kb.awake {
+/* Awake: in the first minute light travels from the pressed key across every keycap. */
+.kb.awake.tier-standard {
   --glow-base: 0.5;
 }
 .kb.awake.tier-paragon {
   --glow-base: 0.4;
 }
-.kb.awake .keycap {
+.kb.awake:is(.tier-standard, .tier-paragon) .keycap {
   stroke: #ffb000;
 }
-.kb.awake .dish {
+.kb.awake:is(.tier-standard, .tier-paragon) .dish {
   fill: #2a2112;
 }
-.kb.awake .legend {
+.kb.awake:is(.tier-standard, .tier-paragon) .legend {
   fill: #ffb000;
 }
 .kb.awake.tier-paragon .case {

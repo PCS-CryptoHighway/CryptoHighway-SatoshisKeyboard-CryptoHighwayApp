@@ -19,6 +19,42 @@
   --animate-pulse-amber: pulse-amber 1.6s ease-in-out infinite;
   --animate-shake: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   --animate-flicker: flicker 1.3s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.15s ease-in-out infinite;
+  --animate-ember-flicker: ember-flicker 1.6s ease-in-out infinite;
+
+  @keyframes heartbeat {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    12% {
+      opacity: 1;
+    }
+    24% {
+      opacity: 0.5;
+    }
+    36% {
+      opacity: 0.95;
+    }
+    60% {
+      opacity: 0.4;
+    }
+  }
+  @keyframes ember-flicker {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    30% {
+      opacity: 1;
+    }
+    55% {
+      opacity: 0.6;
+    }
+    80% {
+      opacity: 0.95;
+    }
+  }
 
   @keyframes flicker {
     0%,

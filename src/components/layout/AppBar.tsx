@@ -10,6 +10,13 @@ import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { WalletSheet } from '../wallet/WalletSheet'
 
+const NAV = [
+  { to: '/terminal', label: 'TERMINAL' },
+  { to: '/forge', label: 'FORGE' },
+  { to: '/packs', label: 'PACKS' },
+  { to: '/inventory', label: 'INVENTORY' },
+] as const
+
 export function Flame({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 20" className={`h-4 w-3.5 origin-bottom animate-flicker ${className}`} aria-hidden="true">
@@ -56,6 +63,18 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">
           PROTOTYPE <Info id="landing.prototype" />
         </span>
+        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim hover:text-amber"
+              activeProps={{ className: 'bg-amber/10 text-amber' }}
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 sm:gap-4">
           {trial && trial.trialEndsAt != null && (
@@ -103,6 +122,13 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
         </div>
       </div>
+      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 md:hidden" aria-label="Main">
+        {NAV.map((n) => (
+          <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
+            {n.label}
+          </Link>
+        ))}
+      </nav>
       <WalletSheet open={walletOpen} onOpenChange={setWalletOpen} onConnected={onConnected} />
     </header>
   )

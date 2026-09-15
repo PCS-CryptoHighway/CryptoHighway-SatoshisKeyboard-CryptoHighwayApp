@@ -1,6 +1,8 @@
-import { memo, useId, useImperativeHandle, useMemo, useRef, type CSSProperties, type Ref } from 'react'
+import { memo, useEffect, useId, useImperativeHandle, useMemo, useRef, type CSSProperties, type Ref } from 'react'
+import { emit } from '../../fx/particles'
 import type { Tier } from '../../sim/keyboard'
 import '../../styles/keyboard.css'
+import { TIER_LOOK } from './tierPalette'
 
 export type { Tier }
 
@@ -64,8 +66,22 @@ const U = 56
 const GAP = 6
 const PAD = 22
 const COLS = 15
+const CHIN = 44
 const WIDTH = COLS * U + PAD * 2
-const HEIGHT = ROWS.length * U + PAD * 2
+const KEYS_BOTTOM = PAD + ROWS.length * U
+const HEIGHT = KEYS_BOTTOM + PAD + CHIN
+
+// Genesis block fields: the engraved lines of Legendary and Ancient Legendary keyboards.
+const ENGRAVED = [
+  'nVersion=1  hashPrevBlock=00000000  nTime=1231006505  nBits=0x1d00ffff  nNonce=2083236893',
+  'hashMerkleRoot=4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b  reward=50',
+]
+
+const CRACKS = [
+  'M118 348 L150 300 L138 262 L184 210 L174 168 L212 128',
+  'M702 22 L690 72 L732 112 L716 162 L760 214 L748 250',
+  'M428 364 L452 322 L438 292 L480 262 L472 232',
+]
 
 type PlacedKey = KeyDef & { x: number; y: number; width: number; height: number; cx: number; cy: number }
 
@@ -88,13 +104,16 @@ type Props = {
   awake?: boolean
   origin?: string | null
   className?: string
+  // Primal Ancient Legendary leaks embers into the particle layer while alive.
+  alive?: boolean
   ref?: Ref<KeyboardApi>
 }
 
-function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, className = '', ref }: Props) {
+function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, className = '', alive = true, ref }: Props) {
   const rootRef = useRef<SVGSVGElement>(null)
   const timers = useRef(new Map<string, number>())
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+  const look = TIER_LOOK[tier]
 
   const delays = useMemo(() => {
     const from = BY_CODE.get(origin ?? 'Space') ?? BY_CODE.get('Space')!
@@ -140,32 +159,72 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
     }
   }, [])
 
+  useEffect(() => {
+    if (tier !== 'pal' || !alive) return
+    const id = window.setInterval(() => {
+      const svg = rootRef.current
+      if (!svg || document.hidden) return
+      const r = svg.getBoundingClientRect()
+      if (r.width < 120 || r.bottom < 0 || r.top > window.innerHeight) return
+      const k = PLACED[Math.floor(Math.random() * PLACED.length)]
+      const scale = r.width / WIDTH
+      emit('ember', r.left + (k.x + k.width) * scale, r.top + (k.y + Math.random() * k.height) * scale, 1, 0.6)
+    }, 380)
+    return () => window.clearInterval(id)
+  }, [tier, alive])
+
+  const vars = {
+    '--kb-case-top': look.caseTop,
+    '--kb-case-bottom': look.caseBottom,
+    '--kb-case-edge': look.caseEdge,
+    '--kb-cap': look.cap,
+    '--kb-cap-edge': look.capEdge,
+    '--kb-dish': look.dish,
+    '--kb-legend': look.legend,
+    '--kb-glow': look.glow,
+    '--glow-tier': String(look.glowBase),
+  } as CSSProperties
+
+  const engraved = tier === 'legendary' || tier === 'ancient-legendary'
+  const cracked = tier === 'primal' || tier === 'pal'
+
   return (
     <svg
       ref={rootRef}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       className={`kb tier-${tier} ${awake ? 'awake' : ''} ${className}`}
+      style={vars}
       role="img"
-      aria-label={`Satoshi's Keyboard, ${tier} tier`}
+      aria-label={`Satoshi's Keyboard, ${tier} tier. ${look.describe}`}
     >
       <defs>
         <filter id={`glow-${uid}`} x="-10%" y="-10%" width="120%" height="120%">
           <feGaussianBlur stdDeviation="9" />
         </filter>
+        <filter id={`soft-${uid}`} x="-5%" y="-50%" width="110%" height="200%">
+          <feGaussianBlur stdDeviation="2.4" />
+        </filter>
         <linearGradient id={`case-${uid}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: 'var(--kb-case-top)' }} />
           <stop offset="1" style={{ stopColor: 'var(--kb-case-bottom)' }} />
         </linearGradient>
+        {tier === 'ancient' && (
+          <pattern id={`wear-${uid}`} width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+            <line x1="0" y1="0" x2="0" y2="18" stroke="#ffffff" strokeWidth="0.6" opacity="0.05" />
+          </pattern>
+        )}
       </defs>
 
       <rect className="case" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill={`url(#case-${uid})`} />
+      {tier === 'ancient' && <rect x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill={`url(#wear-${uid})`} />}
 
       <g className="glowlayer" filter={`url(#glow-${uid})`}>
-        <rect x={PAD} y={PAD} width={COLS * U} height={ROWS.length * U} rx="12" fill="#ffb000" />
+        <rect x={PAD} y={PAD} width={COLS * U} height={ROWS.length * U} rx="12" style={{ fill: 'var(--kb-glow)' }} />
       </g>
       <g className="emberlayer" filter={`url(#glow-${uid})`}>
         <rect x={PAD + 40} y={PAD + 30} width={COLS * U - 80} height={ROWS.length * U - 60} rx="12" fill="#ff5a1f" />
       </g>
+      {tier === 'pal' && <rect className="seams" x={PAD - 2} y={PAD - 2} width={COLS * U + 4} height={ROWS.length * U + 4} rx="10" fill="#ff6a1f" />}
 
       {PLACED.map((k) => (
         <g key={k.code} className="key" data-code={k.code} style={{ '--d': `${delays.get(k.code) ?? 0}ms` } as CSSProperties}>
@@ -178,6 +237,42 @@ function KeyboardArtImpl({ tier = 'standard', awake = false, origin = null, clas
           )}
         </g>
       ))}
+
+      {engraved ? (
+        <g>
+          <g className="engrave-glow" filter={`url(#soft-${uid})`}>
+            {ENGRAVED.map((line, i) => (
+              <text key={i} className="engrave" x={WIDTH / 2} y={KEYS_BOTTOM + PAD + 14 + i * 16} textAnchor="middle">
+                {line}
+              </text>
+            ))}
+          </g>
+          {ENGRAVED.map((line, i) => (
+            <text key={i} className="engrave" x={WIDTH / 2} y={KEYS_BOTTOM + PAD + 14 + i * 16} textAnchor="middle">
+              {line}
+            </text>
+          ))}
+        </g>
+      ) : (
+        <text className="chin-text" x={WIDTH / 2} y={KEYS_BOTTOM + PAD + 22} textAnchor="middle">
+          SATOSHI&apos;S KEYBOARD
+        </text>
+      )}
+
+      {cracked && (
+        <g className="cracks" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <g filter={`url(#soft-${uid})`} style={{ stroke: 'var(--kb-glow)' }} strokeWidth="7">
+            {CRACKS.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+          <g stroke="#ffd27a" strokeWidth="2">
+            {CRACKS.map((d) => (
+              <path key={d} d={d} />
+            ))}
+          </g>
+        </g>
+      )}
 
       <rect className="flashlayer" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill="#ffd27a" />
     </svg>

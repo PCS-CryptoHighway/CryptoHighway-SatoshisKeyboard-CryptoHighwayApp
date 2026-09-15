@@ -34,6 +34,7 @@ export function PresenterPanel() {
   const open = useGame((s) => s.presenterOpen)
   const audioOn = useGame((s) => s.audioOn)
   const infoMode = useGame((s) => s.infoMode)
+  const forceRelic = useGame((s) => s.forceRelic)
   const beat = useOnboarding((s) => s.beat)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
@@ -138,6 +139,12 @@ export function PresenterPanel() {
           Mute
         </Btn>
         <Btn onClick={() => useGame.getState().buyDemoGold(500)}>+500 gold</Btn>
+        <Btn onClick={() => useGame.getState().grantKeys(10)}>+10 KEYS</Btn>
+        <Btn onClick={() => useGame.getState().grantScrolls(5, 5)}>+5 scrolls</Btn>
+        <Btn active={forceRelic} onClick={() => useGame.getState().setForceRelic(!forceRelic)}>
+          Next pack: relic
+        </Btn>
+        <Btn onClick={() => useGame.getState().maxStandardItems()}>Standard items +10</Btn>
         <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
       </div>
     </aside>

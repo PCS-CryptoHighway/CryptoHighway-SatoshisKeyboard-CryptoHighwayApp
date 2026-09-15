@@ -2,22 +2,34 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { DEMO } from '../config/demo-params'
 import type { MarketId } from '../config/markets'
+import { KEY_PER_KEYS } from '../core/format'
 import { createRng } from '../core/rng'
+import { sha256Hex } from '../core/sha256'
 import type { ArcadeSide, Pools, Settlement } from '../sim/arcade'
+import { randomSeedHex, rollBps, type SeedCommit } from '../sim/dice'
+import type { ForgeItemKind, Forgeable, StepCost } from '../sim/forge'
 import { demoAddress, makeHandle } from '../sim/handles'
 import { batteryCost, leverageOf, type Mode, type Tier } from '../sim/keyboard'
+import { demoMintAddress } from '../sim/nft'
+import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
 import type { ClosedTrade, Position } from '../sim/perps'
 import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
+import { previewForge } from './forgeRules'
 
 const STORAGE_KEY = 'sk:state:v2'
+const STORE_VERSION = 3
 
 export const TRIAL_PARAGON_ID = 'trial-paragon'
 export const STANDARD_ID = 'standard-1'
+export const MASTER_ID = 'master-1'
 
 function newWorldSeed(): string {
-  const bytes = new Uint8Array(8)
-  crypto.getRandomValues(bytes)
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  return randomSeedHex(8)
+}
+
+function newDice(): DiceState {
+  const serverSeed = randomSeedHex(16)
+  return { serverSeed, hash: sha256Hex(serverSeed), clientSeed: randomSeedHex(6), nonce: 0, revealed: [] }
 }
 
 const cents = (n: number) => Math.round(n * 100) / 100
@@ -30,6 +42,8 @@ export type WalletKind = 'passkey' | 'social-google' | 'social-x' | 'social-appl
 
 export type Wallet = { kind: WalletKind; handle: string; address: string; connectedAt: number; sessionExpiresAt: number }
 
+export type NftInfo = { mint: string; mintedAt: number; h2oPaid: number }
+
 export type Keyboard = {
   id: string
   tier: Tier
@@ -38,6 +52,57 @@ export type Keyboard = {
   serial: number
   batteries: number
   trialEndsAt: number | null
+  nft: NftInfo | null
+  // Governance weight: KEYS spent on this item's forge, in key.
+  keysSpent: number
+  positions: number
+  bestRank: number | null
+}
+
+export type Master = { id: string; tier: Tier; plus: number; season: number; serial: number; nft: NftInfo | null; keysSpent: number }
+
+export type Scrolls = { copy: number; boost: number; copyNft: number; boostNft: number }
+
+export type OwnedCosmetic = { id: string; defId: string; season: number; serial: number; nft: NftInfo | null; acquiredAt: number; source: 'pack' | 'gift' }
+
+export type DiceState = { serverSeed: string; hash: string; clientSeed: string; nonce: number; revealed: SeedCommit[] }
+
+export type ForgeLogEntry = {
+  at: number
+  kind: ForgeItemKind
+  itemId: string
+  step: 'level' | 'transform'
+  from: Forgeable
+  to: Forgeable
+  outcome: 'success' | 'fail'
+  chanceBps: number
+  rollBps: number
+  nonce: number
+  hash: string
+  clientSeed: string
+  cost: StepCost
+  boost: boolean
+  mintH2O: number
+}
+
+export type PackOpening = {
+  id: string
+  packId: PackDef['id']
+  currency: PackCurrency
+  price: number
+  chainFee: number
+  gift: boolean
+  oddsId: string
+  rollBps: number
+  pickBps: number | null
+  nonce: number
+  hash: string
+  clientSeed: string
+  reward: { type: 'scrolls'; copy: number; boost: number } | { type: 'cosmetic'; cosmeticId: string; ownedId: string }
+  soldBack: boolean
+  // Presenter override: this roll was forced and will not verify.
+  forced: boolean
+  at: number
 }
 
 export type ArcadeEntry = {
@@ -53,7 +118,11 @@ export type ArcadeEntry = {
   settlement: Settlement | null
 }
 
-export type Balances = { usd: number; gold: number; h2o: number }
+// usd, gold and h2o as amounts; key as integer key (1 KEYS = 100,000,000 key).
+export type Balances = { usd: number; gold: number; h2o: number; key: number }
+
+export type ForgeResult = { status: 'blocked'; reason: string } | { status: 'done'; entry: ForgeLogEntry; minted: NftInfo | null }
+export type PackResult = { status: 'blocked'; reason: string } | { status: 'done'; opening: PackOpening }
 
 type GameState = {
   schema: number
@@ -61,18 +130,29 @@ type GameState = {
   audioOn: boolean
   infoMode: boolean
   presenterOpen: boolean
+  forceRelic: boolean
 
   onboardingDone: boolean
   firstStrikeRewarded: boolean
   wallet: Wallet | null
   balances: Balances
   keyboards: Keyboard[]
+  masters: Master[]
+  scrolls: Scrolls
+  cosmetics: OwnedCosmetic[]
   equippedId: string | null
   positions: Position[]
   history: SignedTrade[]
   arcade: ArcadeEntry[]
   streak: { days: number; lastDay: string | null }
   trialStartedAt: number | null
+  dice: DiceState
+  forgeHot: number
+  forgeKitGranted: boolean
+  forgeLog: ForgeLogEntry[]
+  packOpenings: PackOpening[]
+  giftPackOpened: boolean
+  serialCounter: number
 
   setAudioOn: (on: boolean) => void
   toggleInfoMode: () => void
@@ -95,28 +175,70 @@ type GameState = {
   enterArcade: (entry: ArcadeEntry) => 'ok' | 'already' | 'no-gold' | 'no-funds'
   patchArcade: (roundId: string, patch: Partial<ArcadeEntry>) => void
   settleArcade: (roundId: string, closePrice: number, settlement: Settlement) => void
+
+  setClientSeed: (seed: string) => void
+  grantForgeKit: () => boolean
+  forgeStrike: (args: { kind: ForgeItemKind; id: string; boost: boolean; material: 'copy' | string; solUsd: number; now: number }) => ForgeResult
+  openPack: (args: { packId: PackDef['id']; currency: PackCurrency; gift: boolean; now: number }) => PackResult
+  sellBack: (openingId: string) => boolean
+  convertCosmetic: (ownedId: string, h2o: number, now: number) => boolean
+  convertScroll: (kind: 'copy' | 'boost', h2o: number) => boolean
+
+  grantKeys: (keys: number) => void
+  grantScrolls: (copy: number, boost: number) => void
+  setForceRelic: (on: boolean) => void
+  maxStandardItems: () => void
+}
+
+function newKeyboard(partial: Pick<Keyboard, 'id' | 'tier' | 'plus' | 'serial'> & Partial<Keyboard>): Keyboard {
+  return { season: 1, batteries: 0, trialEndsAt: null, nft: null, keysSpent: 0, positions: 0, bestRank: null, ...partial }
+}
+
+function advanceDice(dice: DiceState, used: number): DiceState {
+  const nonce = dice.nonce + used
+  if (Math.floor(nonce / DEMO.forge.seedRotateEvery) === Math.floor(dice.nonce / DEMO.forge.seedRotateEvery)) return { ...dice, nonce }
+  // Rotate: reveal the used seed so every past roll can be checked, and commit to a new one.
+  const fresh = randomSeedHex(16)
+  return {
+    serverSeed: fresh,
+    hash: sha256Hex(fresh),
+    clientSeed: dice.clientSeed,
+    nonce,
+    revealed: [{ serverSeed: dice.serverSeed, hash: dice.hash }, ...dice.revealed].slice(0, 20),
+  }
 }
 
 export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
-      schema: 2,
+      schema: STORE_VERSION,
       worldSeed: newWorldSeed(),
       audioOn: true,
       infoMode: false,
       presenterOpen: false,
+      forceRelic: false,
 
       onboardingDone: false,
       firstStrikeRewarded: false,
       wallet: null,
-      balances: { usd: 0, gold: 0, h2o: 0 },
+      balances: { usd: 0, gold: 0, h2o: 0, key: 0 },
       keyboards: [],
+      masters: [],
+      scrolls: { copy: 0, boost: 0, copyNft: 0, boostNft: 0 },
+      cosmetics: [],
       equippedId: null,
       positions: [],
       history: [],
       arcade: [],
       streak: { days: 0, lastDay: null },
       trialStartedAt: null,
+      dice: newDice(),
+      forgeHot: 0,
+      forgeKitGranted: false,
+      forgeLog: [],
+      packOpenings: [],
+      giftPackOpened: false,
+      serialCounter: 0,
 
       setAudioOn: (on) => set({ audioOn: on }),
       toggleInfoMode: () => set((s) => ({ infoMode: !s.infoMode })),
@@ -140,10 +262,7 @@ export const useGame = create<GameState>()(
         const t = DEMO.firstStrike.trial
         set({
           trialStartedAt: now,
-          keyboards: [
-            ...s.keyboards,
-            { id: TRIAL_PARAGON_ID, tier: t.tier, plus: t.plus, season: 1, serial: 0, batteries: 0, trialEndsAt: now + DEMO.trial.durationMs },
-          ],
+          keyboards: [...s.keyboards, newKeyboard({ id: TRIAL_PARAGON_ID, tier: t.tier, plus: t.plus, serial: 0, trialEndsAt: now + DEMO.trial.durationMs })],
           equippedId: TRIAL_PARAGON_ID,
         })
       },
@@ -153,11 +272,7 @@ export const useGame = create<GameState>()(
         const gold = s.firstStrikeRewarded ? 0 : won ? DEMO.firstStrike.rewardGold.win : DEMO.firstStrike.rewardGold.loss
         set({
           firstStrikeRewarded: true,
-          balances: {
-            usd: s.wallet ? s.balances.usd : cents(DEMO.firstStrike.margin + pnl),
-            gold: s.balances.gold + gold,
-            h2o: s.balances.h2o,
-          },
+          balances: { ...s.balances, usd: s.wallet ? s.balances.usd : cents(DEMO.firstStrike.margin + pnl), gold: s.balances.gold + gold },
         })
         return gold
       },
@@ -166,25 +281,15 @@ export const useGame = create<GameState>()(
         const s = get()
         if (s.wallet) return s.wallet
         const rng = createRng(`${s.worldSeed}:wallet:${kind}`)
-        const wallet: Wallet = {
-          kind,
-          handle: makeHandle(rng),
-          address: demoAddress(rng),
-          connectedAt: now,
-          sessionExpiresAt: now + DEMO.session.keyTtlMs,
-        }
-        const keyboards = s.keyboards.some((k) => k.id === STANDARD_ID)
-          ? s.keyboards
-          : [...s.keyboards, { id: STANDARD_ID, tier: 'standard' as const, plus: 0, season: 1, serial: rng.int(1, 9_999), batteries: 0, trialEndsAt: null }]
+        const wallet: Wallet = { kind, handle: makeHandle(rng), address: demoAddress(rng), connectedAt: now, sessionExpiresAt: now + DEMO.session.keyTtlMs }
+        const keyboards = s.keyboards.some((k) => k.id === STANDARD_ID) ? s.keyboards : [...s.keyboards, newKeyboard({ id: STANDARD_ID, tier: 'standard', plus: 0, serial: rng.int(1_000, 9_999) })]
+        const masters = s.masters.length > 0 ? s.masters : [{ id: MASTER_ID, tier: 'standard' as const, plus: 0, season: 1, serial: rng.int(1_000, 9_999), nft: null, keysSpent: 0 }]
         set({
           wallet,
           keyboards,
+          masters,
           equippedId: s.equippedId ?? STANDARD_ID,
-          balances: {
-            usd: DEMO.starterPack.usd,
-            gold: s.balances.gold + DEMO.starterPack.gold,
-            h2o: s.balances.h2o + DEMO.starterPack.h2o,
-          },
+          balances: { usd: DEMO.starterPack.usd, gold: s.balances.gold + DEMO.starterPack.gold, h2o: s.balances.h2o + DEMO.starterPack.h2o, key: s.balances.key },
         })
         return wallet
       },
@@ -232,7 +337,7 @@ export const useGame = create<GameState>()(
         set({
           positions: [...s.positions, pos],
           balances: { ...s.balances, usd: cents(s.balances.usd - pos.margin) },
-          keyboards: s.keyboards.map((k) => (k.id === kb.id ? { ...k, batteries: k.batteries - 1 } : k)),
+          keyboards: s.keyboards.map((k) => (k.id === kb.id ? { ...k, batteries: k.batteries - 1, positions: k.positions + 1 } : k)),
         })
         return 'ok'
       },
@@ -274,10 +379,217 @@ export const useGame = create<GameState>()(
           balances: { ...s.balances, usd: cents(s.balances.usd + settlement.payout) },
         })
       },
+
+      setClientSeed: (seed) => set((s) => ({ dice: { ...s.dice, clientSeed: seed.slice(0, 64) || s.dice.clientSeed } })),
+
+      grantForgeKit: () => {
+        const s = get()
+        if (s.forgeKitGranted || !s.wallet) return false
+        const kit = DEMO.forge.kit
+        set({ forgeKitGranted: true, scrolls: { ...s.scrolls, copy: s.scrolls.copy + kit.copy, boost: s.scrolls.boost + kit.boost } })
+        return true
+      },
+
+      forgeStrike: ({ kind, id, boost, material, solUsd, now }) => {
+        const s = get()
+        const pre = previewForge(s, { kind, id, boost, material, solUsd })
+        const { item, step } = pre
+        if (pre.problem || !item || !step || step.type === 'max') return { status: 'blocked', reason: pre.problem ?? 'Nothing to forge.' }
+        const { cost, chance, minting, mintH2O, duplicate } = pre
+        const roll = rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce)
+        const success = roll < chance
+        const minted: NftInfo | null = success && minting ? { mint: demoMintAddress(`${s.worldSeed}:${kind}:${id}`), mintedAt: now, h2oPaid: mintH2O } : null
+
+        const spendScroll = (have: number, haveNft: number) => (have > 0 ? { plain: have - 1, nft: haveNft } : { plain: have, nft: haveNft - 1 })
+        const copies = material === 'copy' ? spendScroll(s.scrolls.copy, s.scrolls.copyNft) : { plain: s.scrolls.copy, nft: s.scrolls.copyNft }
+        const boosts = boost ? spendScroll(s.scrolls.boost, s.scrolls.boostNft) : { plain: s.scrolls.boost, nft: s.scrolls.boostNft }
+
+        const upgrade = <T extends Keyboard | Master>(it: T): T =>
+          it.id !== id ? it : { ...it, ...(success ? step.to : {}), keysSpent: it.keysSpent + cost.key, nft: minted ?? it.nft }
+
+        const entry: ForgeLogEntry = {
+          at: now,
+          kind,
+          itemId: id,
+          step: step.type,
+          from: step.from,
+          to: step.to,
+          outcome: success ? 'success' : 'fail',
+          chanceBps: chance,
+          rollBps: roll,
+          nonce: s.dice.nonce,
+          hash: s.dice.hash,
+          clientSeed: s.dice.clientSeed,
+          cost,
+          boost,
+          mintH2O: minted ? mintH2O : 0,
+        }
+
+        set({
+          keyboards: (kind === 'keyboard' ? s.keyboards.map(upgrade) : s.keyboards).filter((k) => k.id !== duplicate?.id),
+          masters: kind === 'master' ? s.masters.map(upgrade) : s.masters,
+          scrolls: { copy: copies.plain, copyNft: copies.nft, boost: boosts.plain, boostNft: boosts.nft },
+          balances: {
+            usd: cents(s.balances.usd - cost.usd),
+            gold: cents(s.balances.gold - cost.gold),
+            h2o: cents(s.balances.h2o - (minted ? mintH2O : 0)),
+            key: s.balances.key - cost.key,
+          },
+          dice: advanceDice(s.dice, 1),
+          forgeHot: success ? s.forgeHot + 1 : 0,
+          forgeLog: [entry, ...s.forgeLog].slice(0, 60),
+          equippedId: s.equippedId === duplicate?.id ? id : s.equippedId,
+        })
+        return { status: 'done', entry, minted }
+      },
+
+      openPack: ({ packId, currency, gift, now }) => {
+        const s = get()
+        const pack = PACK_BY_ID[packId]
+        if (!s.wallet) return { status: 'blocked', reason: 'Connect a wallet to open packs.' }
+        if (gift && (s.giftPackOpened || packId !== 'cosmetic')) return { status: 'blocked', reason: 'The gift pack is already open.' }
+        const price = gift ? 0 : pack.price[currency]
+        const fee = gift ? 0 : pack.chainFee[currency]
+        const total = price + fee
+        const balance = currency === 'gold' ? s.balances.gold : currency === 'h2o' ? s.balances.h2o : s.balances.key / KEY_PER_KEYS
+        if (balance + 1e-9 < total) return { status: 'blocked', reason: `Not enough ${currency === 'keys' ? 'KEYS' : currency === 'h2o' ? 'H2O' : 'gold'}.` }
+
+        const roll = s.forceRelic ? 9_999 : rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce)
+        const row = pickOdds(pack, roll)
+        let pickBps: number | null = null
+        let serialCounter = s.serialCounter
+        let cosmetics = s.cosmetics
+        let scrolls = s.scrolls
+        let reward: PackOpening['reward']
+        if (row.reward.type === 'cosmetic') {
+          pickBps = rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce + 1)
+          const def = pickCosmetic(row.reward.rarity, pickBps)
+          serialCounter += 1
+          const owned: OwnedCosmetic = { id: `cos-${now}-${s.dice.nonce}`, defId: def.id, season: 1, serial: 1_000 + serialCounter, nft: null, acquiredAt: now, source: gift ? 'gift' : 'pack' }
+          cosmetics = [owned, ...s.cosmetics]
+          reward = { type: 'cosmetic', cosmeticId: def.id, ownedId: owned.id }
+        } else {
+          scrolls = { ...s.scrolls, copy: s.scrolls.copy + row.reward.copy, boost: s.scrolls.boost + row.reward.boost }
+          reward = { type: 'scrolls', copy: row.reward.copy, boost: row.reward.boost }
+        }
+
+        const opening: PackOpening = {
+          id: `pack-${now}-${s.dice.nonce}`,
+          packId,
+          currency: gift ? 'gold' : currency,
+          price,
+          chainFee: fee,
+          gift,
+          oddsId: row.id,
+          rollBps: roll,
+          pickBps,
+          nonce: s.dice.nonce,
+          hash: s.dice.hash,
+          clientSeed: s.dice.clientSeed,
+          reward,
+          soldBack: false,
+          forced: s.forceRelic,
+          at: now,
+        }
+
+        set({
+          balances: {
+            ...s.balances,
+            gold: currency === 'gold' ? cents(s.balances.gold - total) : s.balances.gold,
+            h2o: currency === 'h2o' ? cents(s.balances.h2o - total) : s.balances.h2o,
+            key: currency === 'keys' ? s.balances.key - Math.round(total * KEY_PER_KEYS) : s.balances.key,
+          },
+          cosmetics,
+          scrolls,
+          serialCounter,
+          giftPackOpened: s.giftPackOpened || gift,
+          forceRelic: false,
+          dice: advanceDice(s.dice, pickBps == null ? 1 : 2),
+          packOpenings: [opening, ...s.packOpenings].slice(0, 30),
+        })
+        return { status: 'done', opening }
+      },
+
+      // Only the latest opening, and only while its item is untouched.
+      sellBack: (openingId) => {
+        const s = get()
+        const o = s.packOpenings[0]
+        if (!o || o.id !== openingId || o.soldBack) return false
+        const pack = PACK_BY_ID[o.packId]
+        const refund = o.gift ? Math.round(DEMO.packs.giftPackValueGold * BUYBACK_RATE * 100) / 100 : buybackAmount(pack, o.currency)
+        let cosmetics = s.cosmetics
+        let scrolls = s.scrolls
+        if (o.reward.type === 'cosmetic') {
+          const ownedId = o.reward.ownedId
+          const owned = s.cosmetics.find((c) => c.id === ownedId)
+          if (!owned || owned.nft) return false
+          cosmetics = s.cosmetics.filter((c) => c.id !== ownedId)
+        } else {
+          if (s.scrolls.copy < o.reward.copy || s.scrolls.boost < o.reward.boost) return false
+          scrolls = { ...s.scrolls, copy: s.scrolls.copy - o.reward.copy, boost: s.scrolls.boost - o.reward.boost }
+        }
+        const currency = o.gift ? 'gold' : o.currency
+        set({
+          cosmetics,
+          scrolls,
+          balances: {
+            ...s.balances,
+            gold: currency === 'gold' ? cents(s.balances.gold + refund) : s.balances.gold,
+            h2o: currency === 'h2o' ? cents(s.balances.h2o + refund) : s.balances.h2o,
+            key: currency === 'keys' ? s.balances.key + Math.round(refund * KEY_PER_KEYS) : s.balances.key,
+          },
+          packOpenings: s.packOpenings.map((p, i) => (i === 0 ? { ...p, soldBack: true } : p)),
+        })
+        return true
+      },
+
+      convertCosmetic: (ownedId, h2o, now) => {
+        const s = get()
+        const owned = s.cosmetics.find((c) => c.id === ownedId)
+        if (!owned || owned.nft || s.balances.h2o + 1e-9 < h2o) return false
+        const nft: NftInfo = { mint: demoMintAddress(`${s.worldSeed}:cosmetic:${ownedId}`), mintedAt: now, h2oPaid: h2o }
+        set({
+          cosmetics: s.cosmetics.map((c) => (c.id === ownedId ? { ...c, nft } : c)),
+          balances: { ...s.balances, h2o: cents(s.balances.h2o - h2o) },
+        })
+        return true
+      },
+
+      convertScroll: (kind, h2o) => {
+        const s = get()
+        if (s.scrolls[kind] < 1 || s.balances.h2o + 1e-9 < h2o) return false
+        set({
+          scrolls: kind === 'copy' ? { ...s.scrolls, copy: s.scrolls.copy - 1, copyNft: s.scrolls.copyNft + 1 } : { ...s.scrolls, boost: s.scrolls.boost - 1, boostNft: s.scrolls.boostNft + 1 },
+          balances: { ...s.balances, h2o: cents(s.balances.h2o - h2o) },
+        })
+        return true
+      },
+
+      grantKeys: (keys) => set((s) => ({ balances: { ...s.balances, key: s.balances.key + Math.round(keys * KEY_PER_KEYS) } })),
+      grantScrolls: (copy, boost) => set((s) => ({ scrolls: { ...s.scrolls, copy: s.scrolls.copy + copy, boost: s.scrolls.boost + boost } })),
+      setForceRelic: (on) => set({ forceRelic: on }),
+      maxStandardItems: () =>
+        set((s) => ({
+          keyboards: s.keyboards.map((k) => (k.tier === 'standard' && k.trialEndsAt == null ? { ...k, plus: 10 } : k)),
+          masters: s.masters.map((m) => (m.tier === 'standard' ? { ...m, plus: 10 } : m)),
+        })),
     }),
     {
       name: STORAGE_KEY,
+      version: STORE_VERSION,
       storage: createJSONStorage(() => localStorage),
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Record<string, unknown>
+        if (version < 3) {
+          const keyboards = (p.keyboards as Keyboard[] | undefined) ?? []
+          p.keyboards = keyboards.map((k) => newKeyboard(k))
+          const balances = (p.balances as Partial<Balances> | undefined) ?? {}
+          p.balances = { usd: balances.usd ?? 0, gold: balances.gold ?? 0, h2o: balances.h2o ?? 0, key: 0 }
+          if (p.wallet) p.masters = [{ id: MASTER_ID, tier: 'standard', plus: 0, season: 1, serial: 1_000 + Math.floor(Math.random() * 9_000), nft: null, keysSpent: 0 }]
+          p.schema = STORE_VERSION
+        }
+        return p as unknown as GameState
+      },
       partialize: (s) => ({
         schema: s.schema,
         worldSeed: s.worldSeed,
@@ -287,12 +599,22 @@ export const useGame = create<GameState>()(
         wallet: s.wallet,
         balances: s.balances,
         keyboards: s.keyboards,
+        masters: s.masters,
+        scrolls: s.scrolls,
+        cosmetics: s.cosmetics,
         equippedId: s.equippedId,
         positions: s.positions,
         history: s.history,
         arcade: s.arcade,
         streak: s.streak,
         trialStartedAt: s.trialStartedAt,
+        dice: s.dice,
+        forgeHot: s.forgeHot,
+        forgeKitGranted: s.forgeKitGranted,
+        forgeLog: s.forgeLog,
+        packOpenings: s.packOpenings,
+        giftPackOpened: s.giftPackOpened,
+        serialCounter: s.serialCounter,
       }),
     },
   ),

@@ -17,7 +17,25 @@ const terminalRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Terminal'), 'Terminal'),
 })
 
-const routeTree = rootRoute.addChildren([landingRoute, terminalRoute])
+const forgeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/forge',
+  component: lazyRouteComponent(() => import('./screens/Forge'), 'Forge'),
+})
+
+const packsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/packs',
+  component: lazyRouteComponent(() => import('./screens/Packs'), 'Packs'),
+})
+
+const inventoryRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/inventory',
+  component: lazyRouteComponent(() => import('./screens/Inventory'), 'Inventory'),
+})
+
+const routeTree = rootRoute.addChildren([landingRoute, terminalRoute, forgeRoute, packsRoute, inventoryRoute])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })
 
