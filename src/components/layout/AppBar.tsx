@@ -11,7 +11,7 @@ import { tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
-import { FirstSteps } from '../guide/FirstSteps'
+import { FirstSteps, useFirstSteps } from '../guide/FirstSteps'
 import { WalletSheet } from '../wallet/WalletSheet'
 import { useChat } from '../../store/chatRuntime'
 import { ChatPanel } from '../social/ChatPanel'
@@ -93,6 +93,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const now = useClockNow(500)
   const [walletOpen, setWalletOpen] = useState(false)
   const [pathOpen, setPathOpen] = useState(false)
+  const guide = useFirstSteps()
   const trials = keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
   // The newest trial keyboard names the chip: Paragon, then Ancient, then Legendary.
   const trial = trials[trials.length - 1]
@@ -151,21 +152,33 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
               <Info id="craft.cutoff" />
             </Stat>
           )}
-          {trial && trial.trialEndsAt != null && (
-            <Stat>
-              <Popover.Root open={pathOpen} onOpenChange={setPathOpen}>
-                <Popover.Trigger className={`rounded-sm border px-1.5 py-0.5 ${ending ? 'animate-pulse border-ember font-bold text-ember' : 'border-amber-dim text-amber hover:border-amber'}`}>
-                  <span className={ending ? '' : 'text-amber-dim'}>{ending ? 'TRIAL ENDS' : 'TRIAL'}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
-                </Popover.Trigger>
-                <Popover.Portal>
-                  <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
-                    <FirstSteps onGo={() => setPathOpen(false)} />
-                  </Popover.Content>
-                </Popover.Portal>
-              </Popover.Root>
-              <Info id="bar.trial" />
-            </Stat>
-          )}
+          {/* One chip, always in the same place: the trial clock while it runs, the guide for good afterwards. */}
+          <Stat>
+            <Popover.Root open={pathOpen} onOpenChange={setPathOpen}>
+              <Popover.Trigger
+                aria-label={trial ? 'Your first 30 minutes' : 'Your first steps'}
+                className={`shrink-0 rounded-sm border px-1.5 py-0.5 data-[state=open]:border-amber ${
+                  ending ? 'animate-pulse border-ember font-bold text-ember' : trial ? 'border-amber-dim text-amber hover:border-amber' : 'border-line text-amber-dim hover:border-amber hover:text-amber'
+                }`}
+              >
+                {trial ? (
+                  <>
+                    <span className={ending ? '' : 'text-amber-dim'}>{ending ? 'TRIAL ENDS' : 'TRIAL'}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
+                  </>
+                ) : (
+                  <>
+                    <span className="tracking-[0.15em]">GUIDE</span> {guide.next ? `${guide.done.length}/${guide.steps.length}` : '✓'}
+                  </>
+                )}
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
+                  <FirstSteps onGo={() => setPathOpen(false)} />
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover.Root>
+            <Info id={trial ? 'bar.trial' : 'trial.path'} />
+          </Stat>
           <Stat>
             <CountUp value={balances.usd} format={fmtUsd} className="text-amber" />
             <Info id="bar.usd" />

@@ -35,7 +35,7 @@ function dayModel(seed: string, start: number): Day {
   return { start, budget: revenue.total, short: Math.max(0, DAILY - revenue.total), revenue }
 }
 
-// Sellers reach the 1 USDT order unevenly, busier in the European and US sessions.
+// Sellers reach the 1 USDC order unevenly, busier in the European and US sessions.
 function fillCurve(seed: string, dayStart: number): number[] {
   const rng = createRng(`${seed}:buyback-fill:${utcDayKey(dayStart)}`)
   const buckets = 288
@@ -64,7 +64,7 @@ const PARTICLES = Array.from({ length: 16 }, (_, i) => ({ id: i, row: (i * 3) % 
 function Vacuum({ running, asks }: { running: boolean; asks: Array<{ price: string; size: string }> }) {
   const reduce = useReducedMotion()
   return (
-    <svg viewBox="0 0 480 150" className="h-auto w-full text-amber" role="img" aria-label="Sell orders at 1.00 USDT flowing into the buyback order">
+    <svg viewBox="0 0 480 150" className="h-auto w-full text-amber" role="img" aria-label="Sell orders at 1.00 USDC flowing into the buyback order">
       <defs>
         <linearGradient id="vacuum-cone" x1="0" x2="1">
           <stop offset="0" stopColor="currentColor" stopOpacity="0" />
@@ -131,7 +131,7 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
   const bw = (W - P * 2) / days.length
   const y = (v: number) => base - (v / max) * (base - 14)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Buyback budget against the 1,875 USDT need over the last 30 days">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Buyback budget against the 1,875 USDC need over the last 30 days">
       {days.map((d, i) => {
         const weak = d.short > 0
         const on = selected === i
@@ -144,7 +144,7 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
       })}
       <line x1={P} x2={W - P} y1={y(DAILY)} y2={y(DAILY)} className="stroke-amber" strokeDasharray="5 4" />
       <text x={W - P} y={y(DAILY) - 5} textAnchor="end" className="fill-amber text-[10px]">
-        need {fmtInt(DAILY)} USDT
+        need {fmtInt(DAILY)} USDC
       </text>
       <line x1={P} x2={W - P} y1={base} y2={base} className="stroke-line" />
       <text x={P} y={H - 6} className="fill-amber-dim text-[10px]">
@@ -238,7 +238,7 @@ export function Transparency() {
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
               <span className="font-forge text-4xl font-bold tabular-nums text-amber">{fmtInt(Math.floor(filled))}</span>
-              <span className="text-sm text-amber-dim">of {fmtInt(Math.round(target))} KEYS bought back at 1.00 USDT</span>
+              <span className="text-sm text-amber-dim">of {fmtInt(Math.round(target))} KEYS bought back at 1.00 USDC</span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-panel-2">
               <div className="h-full origin-left rounded-full bg-amber transition-transform duration-700" style={{ transform: `scaleX(${target > 0 ? filled / target : 0})` }} />
@@ -284,7 +284,7 @@ export function Transparency() {
             <p>
               <b className="text-amber">{fmtDay(day.start)}</b>
               <span className="text-amber-dim"> · budget </span>
-              {fmtInt(Math.round(day.budget))} USDT
+              {fmtInt(Math.round(day.budget))} USDC
             </p>
             <p className="text-amber-dim">
               {fmtDay(day.revenue.start)} revenue: H2O sales {fmtInt(Math.round(day.revenue.h2oSales))} · referral {fmtInt(Math.round(day.revenue.referral))} · platform fee{' '}
@@ -292,10 +292,10 @@ export function Transparency() {
             </p>
             {day.short > 0 ? (
               <p className="text-ember sm:col-span-2">
-                Short by {fmtInt(Math.round(day.short))} USDT: {fmtInt(Math.round(day.short))} of that day’s {fmtInt(DAILY)} KEYS stayed in circulation.
+                Short by {fmtInt(Math.round(day.short))} USDC: {fmtInt(Math.round(day.short))} of that day’s {fmtInt(DAILY)} KEYS stayed in circulation.
               </p>
             ) : (
-              <p className="text-data sm:col-span-2">Covered: all {fmtInt(DAILY)} KEYS distributed that day were bought back at 1 USDT.</p>
+              <p className="text-data sm:col-span-2">Covered: all {fmtInt(DAILY)} KEYS distributed that day were bought back at 1 USDC.</p>
             )}
           </div>
         </section>
@@ -311,7 +311,7 @@ export function Transparency() {
                 <tr className="border-b border-line">
                   <th className="py-1.5 font-normal">PERIOD</th>
                   <th className="py-1.5 text-right font-normal">KEYS DISTRIBUTED</th>
-                  <th className="py-1.5 text-right font-normal">BUYBACK AT 1 USDT</th>
+                  <th className="py-1.5 text-right font-normal">BUYBACK AT 1 USDC</th>
                 </tr>
               </thead>
               <tbody>
@@ -323,7 +323,7 @@ export function Transparency() {
                   <tr key={label} className="border-b border-line/60">
                     <td className="py-1.5 text-amber-dim">{label}</td>
                     <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))}</td>
-                    <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))} USDT</td>
+                    <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))} USDC</td>
                   </tr>
                 ))}
                 <tr>

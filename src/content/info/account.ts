@@ -32,7 +32,7 @@ export const ACCOUNT_INFO = {
       'Exactly 21,000,000 KEYS with 8 decimals. The smallest unit is the key: 1 KEYS = 100,000,000 key.',
       'KEYS leave the treasury only as rewards: Craft’s three cryptomarket lanes pay 625 KEYS each a day, plus weekly, monthly and season rewards. No presale, team share or airdrop.',
       'Used to forge from the Paragon transformation on, buy packs, trade keyboards and Masters on the marketplace, and lock for votes. KEYS spent in the game never burn; they join the company’s stock for sale.',
-      'Every day the company bids 1 USDT for as many KEYS as were distributed, up to that day’s announced budget.',
+      'Every day the company bids 1 USDC for as many KEYS as were distributed, up to that day’s announced budget.',
     ],
     connects: {
       product: 'On-chain SPL token with mint and freeze authority removed. The KEYS treasury program pays the rewards; it can be updated now and is locked once revenue arrives.',
@@ -160,9 +160,9 @@ export const ACCOUNT_INFO = {
   'transparency.buyback': {
     title: 'Daily buyback',
     chain: 'on-chain',
-    what: 'Every day the company bids 1 USDT for as many KEYS as were distributed, up to that day’s announced budget.',
+    what: 'Every day the company bids 1 USDC for as many KEYS as were distributed, up to that day’s announced budget.',
     how: [
-      'The buy side is the company’s 1 USDT order on the KEYS market.',
+      'The buy side is the company’s 1 USDC order on the KEYS market.',
       'Sellers fill the bid in the order they placed; at the same price nobody jumps the queue, the company included.',
       'The budget is announced every day.',
       'The sentence is “every day we buy back at $1 with the announced budget”, never “the $1 floor is guaranteed”.',
@@ -175,7 +175,7 @@ export const ACCOUNT_INFO = {
     title: 'Buyback reserve',
     chain: 'on-chain',
     what: 'USDC waiting to buy back KEYS.',
-    how: ['Filled by gold and H2O sales, USDC batteries, packs, referral fees and the platform fee.', 'Spent on the daily buyback at 1 USDT per KEYS.', 'It is not deposited in any protocol.'],
+    how: ['Filled by gold and H2O sales, USDC batteries, packs, referral fees and the platform fee.', 'Spent on the daily buyback at 1 USDC per KEYS.', 'It is not deposited in any protocol.'],
     connects: {
       product: 'A company wallet on Solana, shown by address.',
       prototype: 'Demo figure: today’s unspent budget plus today’s revenue so far (H2O sales, referral and platform fees only).',
@@ -188,7 +188,7 @@ export const ACCOUNT_INFO = {
     chain: 'on-chain',
     what: 'The game’s own stock of KEYS for sale.',
     how: [
-      'Filled by KEYS bought back at 1 USDT, KEYS spent on forging, Satoshi’s Keyboard, its daily shield and KEYS packs, plus marketplace commissions and fees taken in key.',
+      'Filled by KEYS bought back at 1 USDC, KEYS spent on forging, Satoshi’s Keyboard, its daily shield and KEYS packs, plus marketplace commissions and fees taken in key.',
       'The 85% sell-back on KEYS packs is paid from this stock, so no KEYS leave the treasury.',
       'The company sells at a price it sets; there is no fixed price.',
       'The company’s sell orders wait in the same queue as players’ orders.',
@@ -235,7 +235,7 @@ export const ACCOUNT_INFO = {
   'transparency.history': {
     title: 'Last 30 days',
     chain: 'on-chain',
-    what: 'Each bar is one day’s buyback budget against the 1,875 USDT it needed.',
+    what: 'Each bar is one day’s buyback budget against the 1,875 USDC it needed.',
     how: [
       'A day’s budget is the previous day’s revenue.',
       'Dashed line: the need, equal to the KEYS distributed that day.',
@@ -253,7 +253,7 @@ export const ACCOUNT_INFO = {
     how: [
       'Three Craft lanes (trade PnL average, account % and team) pay 625 KEYS each: at least 1,875 KEYS a day.',
       '684,375 KEYS a year, so the 21 million last about 31 years (11,200 days).',
-      'Buyback load at 1 USDT: 1,875 USDT a day, 56,250 a month, 684,375 a year.',
+      'Buyback load at 1 USDC: 1,875 USDC a day, 56,250 a month, 684,375 a year.',
       'Weekly, monthly and season rewards come on top.',
     ],
     connects: { product: 'KEYS treasury program and the daily buyback.', prototype: 'The design doc’s figures.' },

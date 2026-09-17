@@ -10,9 +10,8 @@ import { Info } from '../info/Info'
 
 const fmtMin = (m: number) => (Number.isInteger(m) ? `${m}` : `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, '0')}`)
 
-// While the trial runs this is the first 30 minutes, minute by minute. Afterwards it stays as a guide:
-// what you have done, what is left, and one tap to each screen. It never disappears.
-export function FirstSteps({ onGo }: { onGo?: () => void }) {
+// The state behind the list: the top bar reads it for its chip, the list itself for every row.
+export function useFirstSteps() {
   const startedAt = useGame((s) => s.trialStartedAt)
   const endedAt = useGame((s) => s.trialEndedAt)
   const check = useGame(useShallow(pathCheck))
@@ -24,7 +23,15 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
   // Once the trial is over, the rows that were only trial-clock moments have nothing left to tap.
   const steps = visiblePath().filter((s) => live || s.route != null || s.done(check, elapsedMin))
   const done = steps.filter((s) => s.done(check, elapsedMin))
-  const nextId = steps.find((s) => !s.done(check, elapsedMin))?.id ?? null
+  const next = steps.find((s) => !s.done(check, elapsedMin)) ?? null
+  return { steps, done, next, live, remaining, elapsedMin, check }
+}
+
+// While the trial runs this is the first 30 minutes, minute by minute. Afterwards it stays as a guide:
+// what you have done, what is left, and one tap to each screen. It never disappears.
+export function FirstSteps({ onGo }: { onGo?: () => void }) {
+  const { steps, done, next, live, remaining, elapsedMin, check } = useFirstSteps()
+  const nextId = next?.id ?? null
 
   return (
     <div className="font-mono text-xs">
