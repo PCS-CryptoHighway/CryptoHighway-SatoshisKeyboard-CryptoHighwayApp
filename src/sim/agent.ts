@@ -84,6 +84,8 @@ export type AgentContext = {
   quests?: ReadonlyArray<{ title: string; value: number; goal: number; gold: number; claimed: boolean }>
   trial?: { tier: Tier; leftMs: number } | null
   trialKeyboard?: boolean
+  // The first steps: how many are done and what the next one is.
+  guide?: { done: number; total: number; next: { title: string; body: string; route: AgentRoute | null } | null }
 }
 
 const ROUTES: ReadonlyArray<{ to: AgentRoute; label: string; words: RegExp }> = [
@@ -295,6 +297,16 @@ export function parseCommand(input: string, ctx: AgentContext): AgentReply {
   }
   if (tradeVerb && /\b(h2o|keys|usdc)\b/.test(text)) {
     return { reply: 'Game or real? In the game, gold loads batteries and opens packs. For a real swap from your own wallet say "buy 10 H2O on Jupiter".', action: null }
+  }
+
+  if (/\bguide\b|\bwhat next\b|\bwhat should i do\b|\bfirst steps?\b|\bnext step\b/.test(text)) {
+    const guide = ctx.guide
+    if (!guide || guide.total === 0) return { reply: 'Your first steps begin with the First Strike on the landing page.', action: null }
+    if (!guide.next) return { reply: `All ${guide.total} first steps are done. Your quests and your first week keep going.`, action: null, suggest: { to: '/streak', label: 'Open quests' } }
+    const where = guide.next.route
+    const line = `${guide.done} of ${guide.total} done. Next: ${guide.next.title}. ${guide.next.body}`
+    if (!where) return { reply: line, action: null, suggest: { to: '/streak', label: 'Open the guide' } }
+    return { reply: `${line} Opening it.`, action: { type: 'navigate', to: where } }
   }
 
   if (words[0] === 'close') {

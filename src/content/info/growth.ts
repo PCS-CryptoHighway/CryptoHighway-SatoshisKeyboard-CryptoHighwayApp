@@ -2,13 +2,15 @@ import type { InfoEntry } from './types'
 
 export const GROWTH_INFO = {
   'trial.path': {
-    title: 'Your first 30 minutes',
+    title: 'Your first steps',
     chain: 'off-chain',
-    what: 'Every minute of the trial has a hook, one system at a time.',
+    what: 'Every minute of the trial has a hook, one system at a time, and the list stays afterwards as your guide.',
     how: [
       'Trial Paragon at minute 0, Ancient at 10, Legendary at 20.',
       'In between: the Arcade result, the first forge, a starter pack, the terminal, a quick Merge Fall, a PvP duel, Laser Focus Again, a taste of Craft, manipulation mode, the battle royale lobby, the countdown to the cutoff and Satoshi’s Keyboard.',
       'At minute 30 the trial keyboards turn to embers and flow back to the forge.',
+      'The list doesn’t go with them: it stays on the streak and quests page as your first steps, ticked as you go, whether you come back in an hour or in a month.',
+      'Ask the AI "guide" or "what next" and it names the next step and opens that screen.',
     ],
     connects: {
       product: 'Game server, off-chain.',

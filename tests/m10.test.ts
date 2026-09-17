@@ -44,6 +44,17 @@ describe('the keyboard AI', () => {
     expect(quests.suggest?.to).toBe('/streak')
   })
 
+  it('points at the next first step and opens that screen', () => {
+    const guide = { done: 3, total: 13, next: { title: 'Your first forge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge' as const } }
+    const out = parseCommand('what next', { ...base, guide })
+    expect(out.action).toEqual({ type: 'navigate', to: '/forge' })
+    expect(out.reply).toContain('3 of 13 done')
+    expect(out.reply).toContain('Your first forge')
+    const allDone = parseCommand('guide', { ...base, guide: { done: 13, total: 13, next: null } })
+    expect(allDone.action).toBeNull()
+    expect(allDone.suggest?.to).toBe('/streak')
+  })
+
   it('never trades on its own', () => {
     const out = parseCommand('trade for me', base)
     expect(out.action).toBeNull()

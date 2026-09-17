@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useShallow } from 'zustand/react/shallow'
+import { FirstSteps } from '../components/guide/FirstSteps'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { fmtDays, fmtDuration } from '../core/format'
@@ -57,6 +58,10 @@ export function Streak() {
               .
             </p>
           </div>
+        </section>
+
+        <section className="mt-6 rounded-lg border border-line bg-panel p-3">
+          <FirstSteps />
         </section>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">

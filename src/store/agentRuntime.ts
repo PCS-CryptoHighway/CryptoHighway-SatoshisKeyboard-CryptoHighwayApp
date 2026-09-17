@@ -21,10 +21,11 @@ import {
 } from '../sim/agent'
 import { fetchCandles, simCandles, type Candle } from '../sim/candles'
 import { QUESTS } from '../sim/growth'
+import { visiblePath } from '../sim/trial'
 import { displayName, leverageOf } from '../sim/keyboard'
 import { markPosition } from '../sim/perps'
 import { getQuote, useWatchSymbols } from './prices'
-import { questSnapshot } from './progress'
+import { pathCheck, questSnapshot } from './progress'
 import { useRealTx } from './realTx'
 import { useGame } from './store'
 
@@ -71,6 +72,11 @@ export function agentContext(): AgentContext {
   const trials = s.keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
   const trial = trials[trials.length - 1]
   const snapshot = questSnapshot(s)
+  const steps = visiblePath()
+  const check = pathCheck(s)
+  const elapsedMin = s.trialStartedAt == null ? 0 : Math.max(0, ((s.trialEndedAt ?? now) - s.trialStartedAt) / 60_000)
+  const doneSteps = steps.filter((step) => step.done(check, elapsedMin))
+  const nextStep = steps.find((step) => !step.done(check, elapsedMin) && step.route != null) ?? null
   return {
     leverage: kb ? leverageOf(kb.tier, kb.plus) : null,
     keyboardName: kb ? displayName(kb) : null,
@@ -90,6 +96,7 @@ export function agentContext(): AgentContext {
     quests: s.wallet ? QUESTS.map((q) => ({ title: q.title, value: q.value(snapshot), goal: q.goal, gold: q.gold, claimed: s.questsClaimed.includes(q.id) })) : undefined,
     trial: trial?.trialEndsAt != null ? { tier: trial.tier, leftMs: trial.trialEndsAt - now } : null,
     trialKeyboard: kb?.trialEndsAt != null,
+    guide: { done: doneSteps.length, total: steps.length, next: nextStep ? { title: nextStep.title, body: nextStep.body, route: nextStep.route } : null },
   }
 }
 

@@ -11,7 +11,7 @@ import { tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
-import { TrialPath } from '../trial/TrialPath'
+import { FirstSteps } from '../guide/FirstSteps'
 import { WalletSheet } from '../wallet/WalletSheet'
 import { useChat } from '../../store/chatRuntime'
 import { ChatPanel } from '../social/ChatPanel'
@@ -159,7 +159,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                 </Popover.Trigger>
                 <Popover.Portal>
                   <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
-                    <TrialPath onGo={() => setPathOpen(false)} />
+                    <FirstSteps onGo={() => setPathOpen(false)} />
                   </Popover.Content>
                 </Popover.Portal>
               </Popover.Root>
