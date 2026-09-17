@@ -956,7 +956,10 @@ export const useGame = create<GameState>()(
         }
 
         set({
-          keyboards: (kind === 'keyboard' ? s.keyboards.map(upgrade) : s.keyboards).filter((k) => k.id !== duplicate?.id),
+          // The copy is used up; its batteries move to the keyboard that survives.
+          keyboards: (kind === 'keyboard' ? s.keyboards.map(upgrade) : s.keyboards)
+            .map((k) => (duplicate && k.id === id ? { ...k, batteries: k.batteries + duplicate.batteries, craftBatteries: (k.craftBatteries ?? 0) + (duplicate.craftBatteries ?? 0) } : k))
+            .filter((k) => k.id !== duplicate?.id),
           masters: kind === 'master' ? s.masters.map(upgrade) : s.masters,
           scrolls: { copy: copies.plain, copyNft: copies.nft, boost: boosts.plain, boostNft: boosts.nft },
           balances: {
@@ -1393,6 +1396,7 @@ export const useGame = create<GameState>()(
             orders: [order, ...s.manip.orders].slice(0, 120),
           },
         })
+        get().markStreak(now)
         return { status: 'ok', position, fill, midBefore: mid, reaction }
       },
 
@@ -1669,6 +1673,7 @@ export const useGame = create<GameState>()(
           log: [],
         }
         set({ balances: { ...s.balances, usd: cents(s.balances.usd - FOCUS.stake), gold: cents(s.balances.gold - gold) }, lfa: { ...s.lfa, focus } })
+        get().markStreak(now)
         return 'ok'
       },
 
@@ -1835,6 +1840,7 @@ export const useGame = create<GameState>()(
           elo: s.arena.elo,
         }
         set({ balances: { ...s.balances, gold: cents(s.balances.gold - gold) }, arena: { ...s.arena, duel } })
+        get().markStreak(now)
         return 'ok'
       },
 
@@ -1924,6 +1930,7 @@ export const useGame = create<GameState>()(
           winner: null,
         }
         set({ balances: { ...s.balances, gold: cents(s.balances.gold - gold) }, arena: { ...s.arena, royale } })
+        get().markStreak(now)
         return 'ok'
       },
 

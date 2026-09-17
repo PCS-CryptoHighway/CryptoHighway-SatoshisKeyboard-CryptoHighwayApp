@@ -21,6 +21,8 @@ beforeEach(() => {
   useGame.setState(useGame.getInitialState(), true)
   useGame.setState({ worldSeed: 'royale-test' })
   useGame.getState().connectWallet('passkey', T0)
+  // The Daily Streak pays once a day; count it here so a seat or a duel doesn't move the gold these checks compare.
+  useGame.getState().markStreak(T0)
 })
 
 describe('battle royale in the store', () => {
@@ -82,6 +84,12 @@ describe('battle royale in the store', () => {
     expect(r.finished).toBe(true)
     expect(r.outs).toHaveLength(19)
     expect(r.position).toBeNull()
+  })
+
+  it('counts a royale seat as the day’s position for the Daily Streak', () => {
+    useGame.setState({ streak: { days: 0, lastDay: null } })
+    expect(useGame.getState().joinRoyale(T0)).toBe('ok')
+    expect(useGame.getState().streak.days).toBe(1)
   })
 })
 

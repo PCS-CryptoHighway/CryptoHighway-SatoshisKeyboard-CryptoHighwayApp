@@ -6,15 +6,24 @@ import type { ClosedTrade } from './perps'
 
 export type SignedTrade = ClosedTrade & { sessionKeyId: string; signature: string }
 
-const SIGNED_FIELDS = [
+// Records signed before the mode, the percent and the costs joined the list.
+const SIGNED_FIELDS_V1 = [
   'id', 'marketId', 'side', 'leverage', 'margin', 'size', 'entryPrice', 'exitPrice', 'openedAt', 'closedAt', 'reason', 'payout', 'pnlNet',
 ] as const
 
+const SIGNED_FIELDS = [...SIGNED_FIELDS_V1, 'mode', 'waived', 'pnlPct'] as const
+
+function fields(t: ClosedTrade, keys: readonly (keyof ClosedTrade)[]): string {
+  return keys
+    .map((k) => {
+      const v = t[k]
+      return `${k}=${typeof v === 'number' ? v.toFixed(8) : String(v)}`
+    })
+    .join('|')
+}
+
 export function canonicalTrade(t: ClosedTrade): string {
-  return SIGNED_FIELDS.map((k) => {
-    const v = t[k]
-    return `${k}=${typeof v === 'number' ? v.toFixed(8) : v}`
-  }).join('|')
+  return `${fields(t, SIGNED_FIELDS)}|costs=${t.costs.total.toFixed(8)}`
 }
 
 export function sessionSecret(worldSeed: string, address: string): string {
@@ -30,5 +39,8 @@ export function signTrade(t: ClosedTrade, secret: string): SignedTrade {
 }
 
 export function verifyTrade(t: SignedTrade, secret: string): boolean {
-  return t.sessionKeyId === sessionKeyId(secret) && t.signature === hmacSha256Hex(secret, canonicalTrade(t))
+  if (t.sessionKeyId !== sessionKeyId(secret)) return false
+  if (t.signature === hmacSha256Hex(secret, canonicalTrade(t))) return true
+  // Older records were signed before the mode, the percent and the costs were part of the record.
+  return t.signature === hmacSha256Hex(secret, fields(t, SIGNED_FIELDS_V1))
 }

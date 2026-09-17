@@ -3,6 +3,7 @@ import type { Rarity } from './cosmetics'
 import { makeHandle } from './handles'
 import { seedHash, unitHash } from './hash'
 import type { Tier } from './keyboard'
+import { botPlays } from './board-pace'
 
 // Laser Focus Again, a Play module in two parts. Reflex: laser targets light up on the keycaps and must be
 // pressed before they fade; hits in a row keep the combo window open and stretch it. Focus: a timed session
@@ -289,7 +290,7 @@ export function lfaBoard(args: {
 }): { rows: LfaBoardRow[]; you: LfaBoardRow | null; total: number } {
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = lfaBots(args.seed, args.dayKey, args.bots ?? 1_200).map((b) => {
-    const runs = Math.floor(b.pace * dayFrac)
+    const runs = botPlays(b.handle, b.pace, dayFrac)
     const score = runs > 0 ? Math.round(4_000 + 92_000 * b.skill ** 2.2 * (1 - Math.exp(-runs / 6))) : 0
     return { handle: b.handle, tier: b.tier, plus: b.plus, score, runs, you: false }
   })

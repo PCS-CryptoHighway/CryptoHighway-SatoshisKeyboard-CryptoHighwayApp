@@ -1,4 +1,5 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
+import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import type { InfoId } from '../../content/info'
 import { ParticleLayer } from '../../fx/particles'
@@ -121,19 +122,22 @@ export function RootLayout() {
   }, [])
 
   return (
-    <div className="crt relative min-h-full overflow-x-clip">
-      <Outlet />
-      <ParticleLayer />
-      <Toasts />
-      <StreakToaster />
-      <CutoffCinematic />
-      <TrialUnlockCinematic />
-      <TrialEndCinematic />
-      <ThroneCinematic />
-      <ManipShowOverlay />
-      <RealTxSheet />
-      <InfoSheetHost />
-      <PresenterPanel />
-    </div>
+    // Reduced motion is the player's own setting: motion animations follow it, like the CSS ones do.
+    <MotionConfig reducedMotion="user">
+      <div className="crt relative min-h-full overflow-x-clip">
+        <Outlet />
+        <ParticleLayer />
+        <Toasts />
+        <StreakToaster />
+        <CutoffCinematic />
+        <TrialUnlockCinematic />
+        <TrialEndCinematic />
+        <ThroneCinematic />
+        <ManipShowOverlay />
+        <RealTxSheet />
+        <InfoSheetHost />
+        <PresenterPanel />
+      </div>
+    </MotionConfig>
   )
 }

@@ -2,6 +2,10 @@ import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState, type ReactNode } from 'react'
 import { MARKET_BY_ID } from '../config/markets'
 import { BEATS, type BeatId } from '../config/onboarding-beats'
+import { SCENES, type SceneId } from '../config/scenes'
+import { fmtDuration } from '../core/format'
+import { markPosition } from '../sim/perps'
+import { closeWithFeedback } from '../store/engine'
 import { clock } from '../core/clock'
 import { latencyStats } from '../core/input-latency'
 import { audioLatencyMs, setMuted } from '../fx/audio'
@@ -11,7 +15,7 @@ import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
 import { rivalHandle } from '../sim/legend'
 import { MANIP_BY_ID } from '../sim/manip-market'
-import { demoWatchAlert } from '../store/agentRuntime'
+import { askAgent, demoWatchAlert } from '../store/agentRuntime'
 import { chatBurst } from '../store/chatRuntime'
 import { runCutoff } from '../store/cutoff'
 import { forceWhaleLiquidation } from '../store/perpsFlow'
@@ -78,6 +82,7 @@ export function PresenterPanel() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
   const [, setTick] = useState(0)
+  const [scene, setScene] = useState<SceneId | null>(null)
 
   useEffect(() => {
     if (!open) return
@@ -161,6 +166,71 @@ export function PresenterPanel() {
     if (pathname !== '/launch') void navigate({ to: '/launch' })
   }
 
+  // The player's open position hits its liquidation price right now.
+  const forceLiquidation = () => {
+    const pos = useGame.getState().positions[0]
+    if (!pos) return
+    const now = clock.now()
+    const q = getQuote(MARKET_BY_ID[pos.marketId].symbol)
+    const mark = markPosition(pos, q?.price ?? pos.entryPrice, now)
+    closeWithFeedback(pos, mark.liqPrice, now, 'liquidation')
+  }
+
+  // One click sets the world up and opens the right screen.
+  const runScene = async (id: SceneId) => {
+    setScene(id)
+    const now = clock.now()
+    // A scene starts on a clean screen: whatever cinematic is open gets dismissed first.
+    const open = useGame.getState()
+    open.dismissCutoffShow()
+    open.dismissTrialUnlock()
+    open.dismissTrialEnd()
+    open.dismissThroneShow()
+    open.showManip(null)
+    if (id === 'wake') {
+      replayMinute()
+      return
+    }
+    if (!useGame.getState().wallet) useGame.getState().connectWallet('passkey', now)
+    useGame.getState().setOnboardingDone(true)
+    if (id === 'floor') {
+      const g = useGame.getState()
+      if (g.trialStartedAt == null) g.setTrialStart(now - 6 * 60_000, now)
+      if (g.balances.gold < 50) g.buyDemoGold(500)
+      g.setTerminalMode('play')
+      g.setAgentPanel('play', true)
+      g.setWatches(['SOL'])
+      await navigate({ to: '/terminal' })
+      window.setTimeout(() => {
+        askAgent('brief sol', (to) => void navigate({ to }))
+        chatBurst()
+        forceWhaleLiquidation('SOL')
+      }, 900)
+      return
+    }
+    if (id === 'craft') {
+      const g = useGame.getState()
+      const own = g.keyboards.find((k) => k.trialEndsAt == null)
+      if (own) g.equip(own.id)
+      g.setTerminalMode('craft')
+      g.markCraftIntroSeen()
+      g.setForceCutoffTop(true)
+      await navigate({ to: '/terminal' })
+      clock.jump(Math.max(0, nextCutoffAt(useGame.getState().competition.windowStart) - clock.now() - 10_000))
+      return
+    }
+    if (id === 'launch') {
+      await navigate({ to: '/launch' })
+      window.setTimeout(() => pushLaunch('whale'), 700)
+      return
+    }
+    const game = useGame.getState()
+    if (!game.arena.royale || game.arena.royale.finished) game.joinRoyale(clock.now())
+    useGame.getState().startRoyaleNow(clock.now())
+    useGame.getState().setRoyaleFast(true, clock.now())
+    await navigate({ to: '/arena/royale' })
+  }
+
   const rivalClaims = () => {
     const now = clock.now()
     useGame.getState().loseThrone(rivalHandle(useGame.getState().worldSeed, now), 1 + Math.floor(Math.random() * 400), now)
@@ -176,6 +246,18 @@ export function PresenterPanel() {
         <button type="button" onPointerDown={() => useGame.getState().togglePresenter()} className="text-amber-dim hover:text-amber">
           ✕
         </button>
+      </div>
+
+      <div className="mb-3 space-y-1">
+        <div className="text-amber-dim">Scenes</div>
+        <div className="flex flex-wrap gap-1">
+          {SCENES.map((s) => (
+            <Btn key={s.id} active={scene === s.id} onClick={() => void runScene(s.id)}>
+              {s.label}
+            </Btn>
+          ))}
+        </div>
+        {scene != null && <div className="text-[10px] leading-snug text-amber-faint">{SCENES.find((s) => s.id === scene)?.note}</div>}
       </div>
 
       <div className="mb-3 space-y-1">
@@ -230,6 +312,9 @@ export function PresenterPanel() {
           <Btn onClick={() => clock.jump(600_000)}>+10m</Btn>
           <Btn onClick={() => clock.jump(3_600_000)}>+1h</Btn>
           <Btn onClick={() => clock.reset()}>Real</Btn>
+        </div>
+        <div className="text-[10px] tabular-nums text-amber-faint">
+          a day passes in {fmtDuration(86_400_000 / speed)} · cutoff in {fmtDuration(nextCutoffAt(useGame.getState().competition.windowStart) - clock.now())}
         </div>
       </div>
 
@@ -361,6 +446,16 @@ export function PresenterPanel() {
         </Btn>
         <Btn onClick={() => void runCutoff(clock.now(), false)}>Cutoff now</Btn>
         <Btn onClick={() => clock.jump(Math.max(0, nextCutoffAt(useGame.getState().competition.windowStart) - clock.now() - 10_000))}>10 s to cutoff</Btn>
+        <Btn onClick={forceLiquidation}>Liquidate my position</Btn>
+        <Btn
+          onClick={() => {
+            const g = useGame.getState()
+            if (g.trialStartedAt != null) g.setTrialStart(g.trialStartedAt + 5 * 60_000, clock.now())
+          }}
+        >
+          Trial +5 min
+        </Btn>
+        <Btn onClick={() => useGame.getState().endTrial(clock.now(), true)}>End trial</Btn>
         <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
       </div>
     </aside>

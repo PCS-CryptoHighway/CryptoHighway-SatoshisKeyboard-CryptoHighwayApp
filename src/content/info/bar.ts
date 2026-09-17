@@ -77,7 +77,7 @@ export const BAR_INFO = {
     ],
     connects: {
       product: 'Game server. gold is off-chain, so streak rewards don’t touch KEYS emission or the H2O treasury.',
-      prototype: 'Stored in this browser. A terminal position or an Arcade entry keeps it; manipulation, LFA and PvP Arena orders don’t count yet.',
+      prototype: 'Stored in this browser. A terminal position, an Arcade entry, a manipulation position, an LFA focus session, a duel or a royale seat all keep it.',
     },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },

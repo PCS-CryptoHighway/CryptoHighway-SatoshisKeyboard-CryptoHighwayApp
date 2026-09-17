@@ -137,7 +137,7 @@ export const ACCOUNT_INFO = {
       'Each trade is signed with your session key the moment it closes.',
       'Signed: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.',
       'Verify recomputes every signature right here. Change a signed number and its signature fails. Try it.',
-      'Percent PnL, the Play or Craft label and the cost breakdown are not signed; percent PnL follows from the signed net PnL and margin.',
+      'Percent PnL, the Play or Craft label, the gifted-costs flag and the cost total are signed as well; records signed before those fields were added still verify against the earlier list.',
       'Only closed trades are on the card.',
     ],
     connects: { product: 'Session key signatures; winners’ records open to everyone after each cutoff.', prototype: 'Signed with a demo session secret in this browser.' },

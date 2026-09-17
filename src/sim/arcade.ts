@@ -1,6 +1,7 @@
 import type { ArcadeMarketId } from '../config/arcade-markets'
 import { createRng } from '../core/rng'
 import { makeHandle } from './handles'
+import { botPlays } from './board-pace'
 
 // Up or down rounds in Jupiter Prediction Arcade format. Everyone in a round shares one pool:
 // the losers' stakes go to the winners in proportion to what they put in. Entry closes at the lock.
@@ -114,7 +115,7 @@ export function arcadeBoard(args: {
 }): { rows: ArcadeBoardRow[]; you: ArcadeBoardRow | null; total: number } {
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = arcadeBots(args.seed, args.dayKey, args.bots ?? 1_400).map((b) => {
-    const rounds = Math.floor(b.pace * dayFrac)
+    const rounds = botPlays(b.handle, b.pace, dayFrac)
     return { handle: b.handle, profit: Math.round(b.stake * b.z * Math.sqrt(rounds) * 100) / 100, rounds, you: false }
   })
   if (args.you) scored.push({ ...args.you, you: true })

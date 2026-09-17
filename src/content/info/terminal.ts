@@ -214,7 +214,7 @@ export const TERMINAL_INFO = {
     ],
     connects: {
       product: 'Session-key signatures on off-chain records.',
-      prototype: 'HMAC-SHA256 with a demo session secret over id, market, side, leverage, margin, size, entry and exit price, open and close time, reason, payout and net PnL. Mode and costs aren’t signed yet; the browser keeps the last 100.',
+      prototype: 'HMAC-SHA256 with a demo session secret over id, market, side, leverage, margin, size, entry and exit price, open and close time, reason, payout and net PnL. Percent PnL, the Play or Craft mode, the gifted-costs flag and the cost total are signed too, and records signed before those fields were added still verify.',
     },
     decisionRef: 'Design doc · Architecture (trade record)',
   },

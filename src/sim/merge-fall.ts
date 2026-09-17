@@ -3,6 +3,7 @@ import type { Rarity } from './cosmetics'
 import { makeHandle } from './handles'
 import { seedHash, unitHash } from './hash'
 import type { Tier } from './keyboard'
+import { botPlays } from './board-pace'
 
 // Merge Fall, a Play module: keycaps fall into a box, and two keycaps of the same tier that touch become one
 // keycap of the next tier, from Standard up to Primal Ancient Legendary. The box overflowing ends the game.
@@ -223,7 +224,7 @@ export function mergeFallBoard(args: {
 }): { rows: MfBoardRow[]; you: MfBoardRow | null; total: number } {
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = mfBots(args.seed, args.dayKey, args.bots ?? 1_000).map((b) => {
-    const games = Math.floor(b.pace * dayFrac)
+    const games = botPlays(b.handle, b.pace, dayFrac)
     const score = games > 0 ? Math.round(1_500 + 60_000 * b.skill ** 2.4 * (1 - Math.exp(-games / 5))) : 0
     return { handle: b.handle, tier: b.tier, plus: b.plus, score, games, you: false }
   })

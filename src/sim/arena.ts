@@ -4,6 +4,7 @@ import type { Rarity } from './cosmetics'
 import { makeHandle } from './handles'
 import { seedHash, valueNoise } from './hash'
 import { leverageOf, type Tier } from './keyboard'
+import { botPlays } from './board-pace'
 
 // PvP Arena, a Play module in two formats. Duel: one on one for 1, 3 or 5 minutes; both play the same market with
 // the same virtual balance and their own keyboard's leverage, the higher percent PnL wins, and an ELO league ranks
@@ -200,7 +201,7 @@ export function arenaBoard(args: {
 }): { rows: ArenaBoardRow[]; you: ArenaBoardRow | null; total: number } {
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = boardBots(args.seed, args.dayKey, args.bots ?? 1_000).map((b) => {
-    const matches = Math.floor(b.pace * dayFrac)
+    const matches = botPlays(b.handle, b.pace, dayFrac)
     return { handle: b.handle, tier: b.tier, plus: b.plus, points: Math.round(matches * (30 + 190 * b.skill ** 1.5)), matches, you: false }
   })
   if (args.you) scored.push({ ...args.you, you: true })
