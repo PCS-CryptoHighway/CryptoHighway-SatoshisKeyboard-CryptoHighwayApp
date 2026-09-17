@@ -12,6 +12,8 @@ export const DEMO = {
   },
   trial: {
     durationMs: 30 * 60_000,
+    // From the guide, later: each trial keyboard comes back for five minutes, once a day.
+    replayMs: 5 * 60_000,
     endWarnMs: 30_000,
     unlocks: [
       { tier: 'paragon', plus: 30, atMs: 0 },

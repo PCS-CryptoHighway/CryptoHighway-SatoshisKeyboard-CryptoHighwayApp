@@ -55,6 +55,8 @@ export type PathStep = {
   body: string
   route: PathRoute | null
   module: ModuleId
+  // Steps that hand a trial keyboard back for five minutes, from the guide, long after the trial.
+  replay?: Tier
   done: (c: PathCheck, elapsedMin: number) => boolean
 }
 
@@ -63,13 +65,13 @@ export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'arcade', fromMin: 1, toMin: 2, title: 'Arcade result', body: 'If the smaller side wins, it takes the jackpot.', route: '/arcade', module: 'arcade', done: (c) => c.arcadeSettled },
   { id: 'forge', fromMin: 2, toMin: 4, title: 'Your first forge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge', module: 'forge', done: (c) => c.forged },
   { id: 'pack', fromMin: 4, toMin: 6, title: 'Free starter pack', body: 'Shake the crate. Sell back at 85% the moment it opens.', route: '/packs', module: 'packs', done: (c) => c.packOpened },
-  { id: 'terminal', fromMin: 6, toMin: 9, title: 'Trade with trial Paragon', body: 'Stop-loss, take-profit and an AI command: “long sol 250”.', route: '/terminal', module: 'terminal', done: (c) => c.traded },
+  { id: 'terminal', fromMin: 6, toMin: 9, title: 'Trade with trial Paragon', body: 'Stop-loss, take-profit and an AI command: “long sol 250”.', route: '/terminal', module: 'terminal', replay: 'paragon', done: (c) => c.traded },
   { id: 'merge-fall', fromMin: 9, toMin: 10, title: 'A quick Merge Fall', body: 'Falling keycaps merge. First cosmetic drop.', route: '/merge-fall', module: 'mergeFall', done: (c) => c.mergePlayed },
-  { id: 'ancient', fromMin: 10, toMin: 10, title: 'Trial Ancient unlocks', body: 'Worn dark metal, a steady light, up to 25x.', route: null, module: 'terminal', done: (_c, m) => m >= 10 },
+  { id: 'ancient', fromMin: 10, toMin: 10, title: 'Trial Ancient unlocks', body: 'Worn dark metal, a steady light, up to 25x.', route: null, module: 'terminal', replay: 'ancient', done: (_c, m) => m >= 10 },
   { id: 'duel', fromMin: 10, toMin: 14, title: 'PvP duel', body: 'One on one, three minutes, ELO on the line.', route: '/arena/duel', module: 'duel', done: (c) => c.duelPlayed },
   { id: 'lfa', fromMin: 14, toMin: 17, title: 'Laser Focus Again', body: 'Lit targets on the keycaps, then a focus session.', route: '/lfa', module: 'lfa', done: (c) => c.lfaPlayed },
   { id: 'craft', fromMin: 17, toMin: 20, title: 'Taste Craft', body: 'The screen goes quiet. Trial keyboards don’t count here.', route: '/terminal', module: 'craft', done: (c) => c.craftTasted },
-  { id: 'legendary', fromMin: 20, toMin: 20, title: 'Trial Legendary unlocks', body: 'Engraved code lines glowing, up to 50x.', route: null, module: 'terminal', done: (_c, m) => m >= 20 },
+  { id: 'legendary', fromMin: 20, toMin: 20, title: 'Trial Legendary unlocks', body: 'Engraved code lines glowing, up to 50x.', route: null, module: 'terminal', replay: 'legendary', done: (_c, m) => m >= 20 },
   { id: 'manipulation', fromMin: 20, toMin: 24, title: 'Manipulation mode', body: 'A virtual token launch, a whale pump, a rug.', route: '/launch', module: 'manipulation', done: (c) => c.manipTried },
   { id: 'royale', fromMin: 24, toMin: 27, title: 'Battle royale lobby', body: 'Twenty players, the lowest PnL out every minute.', route: '/arena/royale', module: 'royale', done: (c) => c.royaleJoined },
   { id: 'boards', fromMin: 24, toMin: 27, title: 'Countdown to the cutoff', body: 'Who is on top right now, and what they would earn.', route: '/leaderboards', module: 'boards', done: (c) => c.boardsSeen },

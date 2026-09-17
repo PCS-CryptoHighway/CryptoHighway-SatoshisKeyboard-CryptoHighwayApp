@@ -1,11 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { useShallow } from 'zustand/react/shallow'
 import { DEMO } from '../../config/demo-params'
+import { clock } from '../../core/clock'
 import { fmtClock } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { visiblePath } from '../../sim/trial'
 import { pathCheck } from '../../store/progress'
-import { useGame } from '../../store/store'
+import { useGame, utcDayKey } from '../../store/store'
 import { Info } from '../info/Info'
 
 const fmtMin = (m: number) => (Number.isInteger(m) ? `${m}` : `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, '0')}`)
@@ -21,7 +22,7 @@ export function useFirstSteps() {
   const live = startedAt != null && endedAt == null && remaining > 0
   const elapsedMin = startedAt == null ? 0 : Math.max(0, ((endedAt ?? now) - startedAt) / 60_000)
   // Once the trial is over, the rows that were only trial-clock moments have nothing left to tap.
-  const steps = visiblePath().filter((s) => live || s.route != null || s.done(check, elapsedMin))
+  const steps = visiblePath().filter((s) => live || s.route != null || s.replay != null || s.done(check, elapsedMin))
   const done = steps.filter((s) => s.done(check, elapsedMin))
   const next = steps.find((s) => !s.done(check, elapsedMin)) ?? null
   return { steps, done, next, live, remaining, elapsedMin, check }
@@ -32,6 +33,11 @@ export function useFirstSteps() {
 export function FirstSteps({ onGo }: { onGo?: () => void }) {
   const { steps, done, next, live, remaining, elapsedMin, check } = useFirstSteps()
   const nextId = next?.id ?? null
+  // Long after the trial, each trial keyboard can be borrowed again: five minutes, once a day, one at a time.
+  const replays = useGame((s) => s.trialReplays)
+  const hasWallet = useGame((s) => s.wallet != null)
+  const trialLive = useGame((s) => s.keyboards.some((k) => k.trialEndsAt != null))
+  const today = utcDayKey(clock.now())
 
   return (
     <div className="font-mono text-xs">
@@ -44,6 +50,10 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
       <ol className="space-y-1">
         {steps.map((step, i) => {
           const isDone = step.done(check, elapsedMin)
+          const replayTier = step.replay ?? null
+          const lastReplay = replayTier ? replays[replayTier] : undefined
+          const usedToday = lastReplay != null && utcDayKey(lastReplay) === today
+          const canTry = replayTier != null && hasWallet && !trialLive && !usedToday
           const current = live ? !isDone && elapsedMin >= step.fromMin && elapsedMin < Math.max(step.toMin, step.fromMin + 0.5) : step.id === nextId
           return (
             <li
@@ -58,20 +68,44 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
                 </span>
                 <span className="block truncate text-[10px] text-amber-dim">{step.body}</span>
               </span>
-              {step.route && !isDone ? (
-                <Link
-                  to={step.route}
-                  onClick={() => {
-                    if (step.id === 'craft') useGame.getState().setTerminalMode('craft')
-                    onGo?.()
-                  }}
-                  className="rounded-sm border border-amber-dim px-1.5 py-0.5 text-[10px] text-amber hover:border-amber"
-                >
-                  GO
-                </Link>
-              ) : (
-                <span />
-              )}
+              <span className="flex items-center gap-1">
+                {replayTier && !live && (
+                  <button
+                    type="button"
+                    disabled={!canTry}
+                    onPointerDown={
+                      canTry
+                        ? () => {
+                            useGame.getState().replayTrial(replayTier, clock.now())
+                            onGo?.()
+                          }
+                        : undefined
+                    }
+                    title={
+                      usedToday
+                        ? 'One replay a day for each trial keyboard.'
+                        : trialLive
+                          ? 'A trial keyboard is already out.'
+                          : 'Five minutes with this keyboard. Play modules only; batteries still cost gold.'
+                    }
+                    className={`rounded-sm border px-1.5 py-0.5 text-[10px] ${canTry ? 'border-amber-dim text-amber hover:border-amber' : 'border-line text-amber-dim/60'}`}
+                  >
+                    {usedToday ? 'TOMORROW' : 'TRY 5 MIN'}
+                  </button>
+                )}
+                {step.route && !isDone && (
+                  <Link
+                    to={step.route}
+                    onClick={() => {
+                      if (step.id === 'craft') useGame.getState().setTerminalMode('craft')
+                      onGo?.()
+                    }}
+                    className="rounded-sm border border-amber-dim px-1.5 py-0.5 text-[10px] text-amber hover:border-amber"
+                  >
+                    GO
+                  </Link>
+                )}
+              </span>
             </li>
           )
         })}

@@ -11,6 +11,7 @@ export const GROWTH_INFO = {
       'At minute 30 the trial keyboards turn to embers and flow back to the forge.',
       'The list doesn’t go with them: it stays on the streak and quests page as your first steps, ticked as you go, whether you come back in an hour or in a month.',
       'Ask the AI "guide" or "what next" and it names the next step and opens that screen.',
+      'The three trial keyboard rows keep a TRY 5 MIN button: each one comes back for five minutes, once a day. What it earns is yours for real; batteries still cost gold and Craft stays closed to it.',
     ],
     connects: {
       product: 'Game server, off-chain.',
@@ -27,6 +28,7 @@ export const GROWTH_INFO = {
       'Valid only in Play modules.',
       'Not an NFT: it can’t be traded or forged.',
       'It doesn’t count in Craft’s KEYS lanes, because the forge cost is the defense against fake accounts.',
+      'Long after the trial, the guide lends each one back for five minutes, once a day.',
     ],
     connects: { product: 'Game server, off-chain.', prototype: 'Trial Ancient +150 (25x) and trial Legendary +250 (50x), the top of their bands.' },
     decisionRef: 'Design doc · First release (trial keyboards)',

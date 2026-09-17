@@ -88,7 +88,7 @@ export function TrialEndCinematic() {
       aria-label="The trial ends"
     >
       <div className="mx-auto w-full max-w-[600px] text-center">
-        <p className="text-[10px] tracking-[0.4em] text-ember">MINUTE 30</p>
+        <p className="text-[10px] tracking-[0.4em] text-ember">{show.replay ? 'FIVE MINUTES UP' : 'MINUTE 30'}</p>
         <h2 className="mt-1 font-forge text-4xl font-bold tracking-[0.1em] sm:text-5xl">The trial ends</h2>
 
         <div className="mt-6 flex items-end justify-center gap-6">

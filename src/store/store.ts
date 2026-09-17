@@ -493,8 +493,10 @@ type GameState = {
   cutoffShow: CutoffRecord | null
   trialGranted: string[]
   trialEndedAt: number | null
-  trialUnlockShow: { tier: Tier; plus: number } | null
-  trialEndShow: { tiers: Tier[]; at: number } | null
+  // When each trial keyboard was last replayed from the guide: one a day for each.
+  trialReplays: Partial<Record<Tier, number>>
+  trialUnlockShow: { tier: Tier; plus: number; replay?: boolean } | null
+  trialEndShow: { tiers: Tier[]; at: number; replay?: boolean } | null
   legend: LegendState
   throneShow: ThroneShow | null
   votes: VoteEntry[]
@@ -576,6 +578,8 @@ type GameState = {
   grantTrialUnlock: (tier: Tier, plus: number, now: number, show: boolean) => void
   endTrial: (now: number, show: boolean) => void
   setTrialStart: (startedAt: number, now: number) => void
+  replayTrial: (tier: Tier, now: number, force?: boolean) => 'ok' | 'busy' | 'used' | 'no-wallet'
+  endTrialReplay: (now: number) => void
   dismissTrialUnlock: () => void
   dismissTrialEnd: () => void
   markVisited: (key: string) => void
@@ -715,6 +719,7 @@ export const useGame = create<GameState>()(
       cutoffShow: null,
       trialGranted: [],
       trialEndedAt: null,
+      trialReplays: {},
       trialUnlockShow: null,
       trialEndShow: null,
       legend: { chain: [], botProtected: false, playerProtectedUntil: null },
@@ -1163,6 +1168,43 @@ export const useGame = create<GameState>()(
         const keyboards = s.keyboards.filter((k) => k.trialEndsAt == null)
         const equippedId = keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards.find((k) => k.id === STANDARD_ID)?.id ?? keyboards[0]?.id ?? null)
         set({ keyboards, equippedId, trialEndedAt: now, trialUnlockShow: null, trialEndShow: show && tiers.length > 0 ? { tiers, at: now } : null })
+      },
+
+      // The guide hands a trial keyboard back for five minutes, once a day for each tier. What it earns is
+      // real: gold, H2O, cosmetics and PnL all count, batteries still cost gold, and Craft stays closed to it.
+      replayTrial: (tier, now, force = false) => {
+        const s = get()
+        if (!s.wallet) return 'no-wallet'
+        const unlock = TRIAL_UNLOCKS.find((u) => u.tier === tier)
+        if (!unlock) return 'used'
+        if (s.keyboards.some((k) => k.trialEndsAt != null && k.trialEndsAt > now) && !force) return 'busy'
+        const last = s.trialReplays[tier]
+        if (!force && last != null && utcDayKey(last) === utcDayKey(now)) return 'used'
+        const id = trialIdOf(tier)
+        // A forced replay from the presenter panel clears whatever trial keyboard is still out, margin returned.
+        const dropped = new Set(s.keyboards.filter((k) => k.trialEndsAt != null).map((k) => k.id))
+        const refund = s.positions.filter((p) => dropped.has(p.keyboardId)).reduce((n, p) => n + p.margin, 0)
+        set({
+          keyboards: [...s.keyboards.filter((k) => !dropped.has(k.id)), newKeyboard({ id, tier, plus: unlock.plus, serial: 0, trialEndsAt: now + DEMO.trial.replayMs })],
+          positions: s.positions.filter((p) => !dropped.has(p.keyboardId)),
+          balances: { ...s.balances, usd: cents(s.balances.usd + refund) },
+          equippedId: id,
+          terminalMode: 'play',
+          trialReplays: force ? s.trialReplays : { ...s.trialReplays, [tier]: now },
+          trialUnlockShow: { tier, plus: unlock.plus, replay: true },
+        })
+        return 'ok'
+      },
+
+      // A replay runs out the way the first 30 minutes did: embers, and back to your own keyboard.
+      endTrialReplay: (now) => {
+        const s = get()
+        const over = s.keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt <= now)
+        if (over.length === 0) return
+        const ids = new Set(over.map((k) => k.id))
+        const keyboards = s.keyboards.filter((k) => !ids.has(k.id))
+        const equippedId = keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards.find((k) => k.id === STANDARD_ID)?.id ?? keyboards[0]?.id ?? null)
+        set({ keyboards, equippedId, trialUnlockShow: null, trialEndShow: { tiers: over.map((k) => k.tier), at: now, replay: true } })
       },
 
       // Presenter: put the first 30 minutes at any minute.
@@ -2100,6 +2142,7 @@ export const useGame = create<GameState>()(
         notices: s.notices,
         trialGranted: s.trialGranted,
         trialEndedAt: s.trialEndedAt,
+        trialReplays: s.trialReplays,
         legend: s.legend,
         votes: s.votes,
         questsClaimed: s.questsClaimed,

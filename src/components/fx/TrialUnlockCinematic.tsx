@@ -17,6 +17,7 @@ import { TIER_LOOK } from '../keyboard/tierPalette'
 export function TrialUnlockCinematic() {
   const show = useGame((s) => s.trialUnlockShow)
   const startedAt = useGame((s) => s.trialStartedAt)
+  const keyboards = useGame((s) => s.keyboards)
   const kbRef = useRef<KeyboardApi>(null)
   const artRef = useRef<HTMLDivElement>(null)
 
@@ -34,7 +35,9 @@ export function TrialUnlockCinematic() {
 
   if (!show) return null
   const minute = Math.round((TRIAL_UNLOCKS.find((u) => u.tier === show.tier)?.atMs ?? 0) / 60_000)
-  const remaining = startedAt != null ? startedAt + DEMO.trial.durationMs - clock.now() : 0
+  // A replay has its own five minutes; the first 30 count down from their own start.
+  const endsAt = keyboards.find((k) => k.id === trialIdOf(show.tier))?.trialEndsAt ?? (startedAt != null ? startedAt + DEMO.trial.durationMs : null)
+  const remaining = endsAt != null ? endsAt - clock.now() : 0
   const close = (equip: boolean) => {
     const game = useGame.getState()
     if (equip) {
@@ -53,7 +56,7 @@ export function TrialUnlockCinematic() {
       aria-label={`Trial ${tierName(show.tier)} unlocked`}
     >
       <div className="w-full max-w-[540px] text-center">
-        <p className="text-[10px] tracking-[0.4em] text-amber-dim">MINUTE {minute} · TRIAL KEYBOARD UNLOCKED</p>
+        <p className="text-[10px] tracking-[0.4em] text-amber-dim">{show.replay ? 'TRIAL REPLAY · FIVE MINUTES' : `MINUTE ${minute} · TRIAL KEYBOARD UNLOCKED`}</p>
         <motion.h2
           initial={{ scale: 1.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}

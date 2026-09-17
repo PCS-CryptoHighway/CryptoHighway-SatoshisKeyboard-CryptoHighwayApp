@@ -218,6 +218,18 @@ export function useGameEngine() {
           for (const u of phase.unlocked) useGame.getState().grantTrialUnlock(u.tier, u.plus, now, u.atMs > 0)
         }
       }
+      // A replay from the guide: five minutes with one trial keyboard, ending the same way.
+      if (s.trialEndedAt != null && s.keyboards.some((k) => k.trialEndsAt != null && k.trialEndsAt <= now)) {
+        let waiting = false
+        for (const p of s.positions) {
+          const kb = s.keyboards.find((k) => k.id === p.keyboardId)
+          if (!kb || kb.trialEndsAt == null || kb.trialEndsAt > now) continue
+          const q = getQuote(MARKET_BY_ID[p.marketId].symbol)
+          if (q) closeWithFeedback(p, q.price, now, 'trial-ended')
+          else waiting = true
+        }
+        if (!waiting) useGame.getState().endTrialReplay(now)
+      }
       // Event markets close with their result: the Binance price for crypto lines, the simulated result for demo events.
       for (const m of s.eventMarkets) {
         if (m.resolved || now < m.closesAt) continue

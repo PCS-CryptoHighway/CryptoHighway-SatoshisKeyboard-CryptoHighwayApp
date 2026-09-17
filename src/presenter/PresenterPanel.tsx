@@ -13,6 +13,7 @@ import { jumpToBeat } from '../screens/onboarding/jump'
 import { useOnboarding } from '../screens/onboarding/onboarding'
 import { simWorkerStatus } from '../sim/bridge'
 import { nextCutoffAt } from '../sim/competition'
+import { tierName } from '../sim/keyboard'
 import { rivalHandle } from '../sim/legend'
 import { MANIP_BY_ID } from '../sim/manip-market'
 import { askAgent, demoWatchAlert } from '../store/agentRuntime'
@@ -456,6 +457,11 @@ export function PresenterPanel() {
           Trial +5 min
         </Btn>
         <Btn onClick={() => useGame.getState().endTrial(clock.now(), true)}>End trial</Btn>
+        {(['paragon', 'ancient', 'legendary'] as const).map((tier) => (
+          <Btn key={tier} onClick={() => useGame.getState().replayTrial(tier, clock.now(), true)}>
+            Replay trial: {tierName(tier)}
+          </Btn>
+        ))}
         <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
       </div>
     </aside>

@@ -57,6 +57,7 @@ export const BAR_INFO = {
       'Valid only in Play modules. Not NFTs; they can’t be traded or forged.',
       'They don’t count in Craft’s KEYS lanes, because the forge cost is the sybil defense.',
       'At minute 30 they turn to embers and flow back to the forge: “Want them back? Forge them.”',
+      'Afterwards the guide lends each one back for five minutes, once a day; this chip counts that down too.',
     ],
     connects: {
       product: 'Granted and expired by the game server.',
