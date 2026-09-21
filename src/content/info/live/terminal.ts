@@ -1,5 +1,6 @@
 import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '../../../config/arcade-markets'
 import { DEMO } from '../../../config/demo-params'
+import type { Mode } from '../../../sim/keyboard'
 import { MARKETS, MARKET_BY_ID } from '../../../config/markets'
 import { fmtAgo, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../../core/format'
 import { nextCutoffAt } from '../../../sim/competition'
@@ -31,8 +32,8 @@ function marked(ctx: LiveCtx, equippedOnly = false) {
 const cutoffIn = (ctx: LiveCtx) => span(nextCutoffAt(ctx.game.competition.windowStart) - ctx.now)
 
 // Closed trades of one mode since the last cutoff, gifted First Strike trades left out, as the cutoff counts them.
-const sinceCutoff = (ctx: LiveCtx, mode: 'play' | 'craft') =>
-  ctx.game.history.filter((t) => (t.mode ?? 'play') === mode && !t.waived && t.closedAt >= ctx.game.competition.windowStart)
+const sinceCutoff = (ctx: LiveCtx, mode: Mode) =>
+  ctx.game.history.filter((t) => (t.mode ?? 'fun') === mode && !t.waived && t.closedAt >= ctx.game.competition.windowStart)
 
 const dayPct = (ctx: LiveCtx, pnl: number) => fmtPct((pnl / Math.max(1, ctx.game.competition.startBalance)) * 100)
 
@@ -52,8 +53,8 @@ const batteryRows: LiveFn = (ctx) => {
   const kb = equipped(ctx)
   if (!kb) return []
   const leverage = leverageOf(kb.tier, kb.plus)
-  const play = batteryCost('play', leverage)
-  const craft = batteryCost('craft', leverage)
+  const play = batteryCost('fun', leverage)
+  const craft = batteryCost('ranked', leverage)
   const { gold, h2o } = ctx.game.balances
   return [
     ['Loaded', `${fmtInt(kb.batteries)} Play · ${fmtInt(kb.craftBatteries ?? 0)} Craft`],
@@ -90,7 +91,7 @@ export const TERMINAL_LIVE: LiveMap = {
   'terminal.side': (ctx) => {
     const kb = equipped(ctx)
     if (!kb) return []
-    const craft = ctx.game.terminalMode === 'craft'
+    const craft = ctx.game.terminalMode === 'ranked'
     return [
       ['Mode', craft ? 'Craft' : 'Play'],
       ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus))],
@@ -170,7 +171,7 @@ export const TERMINAL_LIVE: LiveMap = {
     ]
   },
   'terminal.leaderboard': (ctx) => {
-    const trades = sinceCutoff(ctx, 'play')
+    const trades = sinceCutoff(ctx, 'fun')
     return [
       ['Your day %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
       ['Play trades closed', fmtInt(trades.length)],
@@ -182,7 +183,7 @@ export const TERMINAL_LIVE: LiveMap = {
   'craft.mode': (ctx) => {
     const { gold, h2o, key } = ctx.game.balances
     return [
-      ['Mode', ctx.game.terminalMode === 'craft' ? 'Craft' : 'Play'],
+      ['Mode', ctx.game.terminalMode === 'ranked' ? 'Craft' : 'Play'],
       ['Balances', `${fmtAmount(gold)} gold · ${fmtAmount(h2o)} H2O · ${fmtKeys(key)}`],
     ]
   },
@@ -200,7 +201,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return kb ? [['Equipped', displayName(kb)], ['Craft', kb.trialEndsAt == null ? 'allowed' : `blocked · trial ends in ${fmtDuration(kb.trialEndsAt - ctx.now)}`]] : []
   },
   'craft.lanes': (ctx) => {
-    const trades = sinceCutoff(ctx, 'craft')
+    const trades = sinceCutoff(ctx, 'ranked')
     return [
       ['Craft trades today', fmtInt(trades.length)],
       ['Trade PnL average', trades.length ? fmtPct(trades.reduce((n, t) => n + t.pnlPct, 0) / trades.length) : '—'],
@@ -209,7 +210,7 @@ export const TERMINAL_LIVE: LiveMap = {
     ]
   },
   'craft.team': (ctx) => [
-    ['Your account % today', dayPct(ctx, sinceCutoff(ctx, 'craft').reduce((n, t) => n + t.pnlNet, 0))],
+    ['Your account % today', dayPct(ctx, sinceCutoff(ctx, 'ranked').reduce((n, t) => n + t.pnlNet, 0))],
     ['Cutoff in', cutoffIn(ctx)],
   ],
   'craft.privacy': (ctx) => [
@@ -234,7 +235,7 @@ export const TERMINAL_LIVE: LiveMap = {
     ]
   },
   'boards.unrewarded': (ctx) => {
-    const trades = sinceCutoff(ctx, 'craft')
+    const trades = sinceCutoff(ctx, 'ranked')
     return [
       ['Your volume', fmtUsd(trades.reduce((n, t) => n + t.size, 0))],
       ['Your win rate', trades.length ? `${fmtNum((trades.filter((t) => t.pnlNet > 0).length / trades.length) * 100, 0)}%` : '—'],
@@ -244,7 +245,7 @@ export const TERMINAL_LIVE: LiveMap = {
   'boards.play': (ctx) => {
     const last = ctx.game.cutoffs[0]
     return [
-      ['Your Play trades today', fmtInt(sinceCutoff(ctx, 'play').length)],
+      ['Your Play trades today', fmtInt(sinceCutoff(ctx, 'fun').length)],
       ['Last cutoff', last ? (last.h2o > 0 || last.gold > 0 ? `${fmtAmount(last.h2o)} H2O · ${fmtAmount(last.gold)} gold` : 'no Play reward') : 'none yet'],
       ['Cutoff in', cutoffIn(ctx)],
     ]

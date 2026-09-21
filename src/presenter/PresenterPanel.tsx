@@ -54,7 +54,7 @@ const TRIAL_JUMPS = [
   { id: 'm9', min: 9, label: '9:00 · A quick Merge Fall', to: '/merge-fall' },
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
   { id: 'm11', min: 10.5, label: '10:30 · PvP duel', to: '/arena/duel' },
-  { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfa' },
+  { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfk' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
   { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
   { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
@@ -198,8 +198,8 @@ export function PresenterPanel() {
       const g = useGame.getState()
       if (g.trialStartedAt == null) g.setTrialStart(now - 6 * 60_000, now)
       if (g.balances.gold < 50) g.buyDemoGold(500)
-      g.setTerminalMode('play')
-      g.setAgentPanel('play', true)
+      g.setTerminalMode('fun')
+      g.setAgentPanel('fun', true)
       g.setWatches(['SOL'])
       await navigate({ to: '/terminal' })
       window.setTimeout(() => {
@@ -213,7 +213,7 @@ export function PresenterPanel() {
       const g = useGame.getState()
       const own = g.keyboards.find((k) => k.trialEndsAt == null)
       if (own) g.equip(own.id)
-      g.setTerminalMode('craft')
+      g.setTerminalMode('ranked')
       g.markCraftIntroSeen()
       g.setForceCutoffTop(true)
       await navigate({ to: '/terminal' })
@@ -359,7 +359,7 @@ export function PresenterPanel() {
         <div className="text-amber-dim">Laser Focus Again</div>
         <div className="flex flex-wrap gap-1">
           <Btn active={lfaRelic} onClick={() => useGame.getState().setForceLfaRelic(!lfaRelic)}>
-            Next LFA drop: relic
+            Next LFK drop: relic
           </Btn>
         </div>
       </div>

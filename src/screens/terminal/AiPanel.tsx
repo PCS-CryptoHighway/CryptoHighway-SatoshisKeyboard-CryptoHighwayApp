@@ -79,7 +79,7 @@ export function AiPanel({ mode }: { mode: TerminalMode }) {
   }
 
   return (
-    <section className={`flex flex-col rounded-md border bg-panel p-3 ${mode === 'craft' ? 'border-line' : 'border-data-dim'}`}>
+    <section className={`flex flex-col rounded-md border bg-panel p-3 ${mode === 'ranked' ? 'border-line' : 'border-data-dim'}`}>
       <h2 className="mb-1 flex items-center justify-between text-[10px] tracking-[0.22em] text-data-dim">
         <span className="flex items-center gap-2">
           SK·AI <Info id="agent.panel" />

@@ -41,7 +41,7 @@ export const INVENTORY_INFO = {
     what: 'Items start in the game. Some become Metaplex Core NFTs.',
     how: [
       'Keyboards and Masters convert at their Paragon transformation.',
-      'Cosmetics, badges, frames, profile pictures, scrolls, season NFTs and LFA items convert whenever you choose, paid in H2O.',
+      'Cosmetics, badges, frames, profile pictures, scrolls, season NFTs and LFK items convert whenever you choose, paid in H2O.',
       'Standard and unconverted items don’t show in your wallet, can’t be sold on a market and can’t be collateral.',
     ],
     connects: {

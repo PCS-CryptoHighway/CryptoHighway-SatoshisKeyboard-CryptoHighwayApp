@@ -249,7 +249,7 @@ export function ArenaRoyale() {
               ) : (
                 <div className="mt-4 flex items-center justify-center gap-1.5">
                   <button type="button" disabled={!wallet} onPointerDown={join} className="pressable rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-                    {wallet ? `JOIN · ${batteryCost('play', leverage).gold} GOLD BATTERY` : 'Connect a wallet to join'}
+                    {wallet ? `JOIN · ${batteryCost('fun', leverage).gold} GOLD BATTERY` : 'Connect a wallet to join'}
                   </button>
                   <Info id="arena.page" />
                 </div>

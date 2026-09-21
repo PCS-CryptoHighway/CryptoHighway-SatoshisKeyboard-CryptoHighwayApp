@@ -35,7 +35,7 @@ function BoardCard({ now }: { now: number }) {
   return (
     <div className="flex items-start gap-1.5">
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
-        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S LFA BOARD</p>
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S LFK BOARD</p>
         <p className="mt-0.5 tabular-nums">
           {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">not ranked yet</span>} <span className="text-amber-dim">of {fmtInt(board.total)}</span> · best{' '}
           <span className="text-amber">{fmtInt(best)}</span>

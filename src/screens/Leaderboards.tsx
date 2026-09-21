@@ -30,7 +30,7 @@ const LANES: Array<{ id: Lane; label: string; group: 'CRAFT · KEYS' | 'PLAY' | 
   { id: 'play', label: 'Cryptomarket', group: 'PLAY' },
   { id: 'arcade', label: 'Arcade', group: 'PLAY' },
   { id: 'manip', label: 'Manipulation', group: 'PLAY' },
-  { id: 'lfa', label: 'LFA', group: 'PLAY' },
+  { id: 'lfa', label: 'LFK', group: 'PLAY' },
   { id: 'mergeFall', label: 'Merge Fall', group: 'PLAY' },
   { id: 'arena', label: 'PvP Arena', group: 'PLAY' },
   { id: 'volume', label: 'Volume', group: 'NO REWARD' },
@@ -48,7 +48,7 @@ function craftPlayer() {
     plus: kb?.plus ?? 0,
     startBalance: s.competition.startBalance,
     teamId: s.competition.teamId,
-    trades: s.history.filter((t) => t.mode === 'craft' && !t.waived && t.closedAt >= start).map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
+    trades: s.history.filter((t) => t.mode === 'ranked' && !t.waived && t.closedAt >= start).map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
   }
 }
 
@@ -139,7 +139,7 @@ export function Leaderboards() {
       }
       if (lane === 'play') {
         const start = s.competition.windowStart
-        const playTrades = s.history.filter((h) => (h.mode ?? 'play') === 'play' && !h.waived && h.closedAt >= start)
+        const playTrades = s.history.filter((h) => (h.mode ?? 'fun') === 'fun' && !h.waived && h.closedAt >= start)
         const pnlPct = (playTrades.reduce((n, h) => n + h.pnlNet, 0) / Math.max(1, s.competition.startBalance)) * 100
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
         const b = await callSim('playBoard', {
@@ -336,7 +336,7 @@ export function Leaderboards() {
                     </div>
                   </div>
                 )}
-                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : lane === 'lfa' ? 'Finish an LFA run or focus session to appear here.' : lane === 'mergeFall' ? 'Finish a Merge Fall game to appear here.' : lane === 'arena' ? 'Finish a duel or a battle royale to appear here.' : 'Close a Craft trade to appear here.'}</p>}
+                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : lane === 'lfa' ? 'Finish an LFK run or focus session to appear here.' : lane === 'mergeFall' ? 'Finish a Merge Fall game to appear here.' : lane === 'arena' ? 'Finish a duel or a battle royale to appear here.' : 'Close a Craft trade to appear here.'}</p>}
               </>
             )}
           </section>

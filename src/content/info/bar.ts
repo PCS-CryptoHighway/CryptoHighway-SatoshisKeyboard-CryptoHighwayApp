@@ -4,7 +4,7 @@ export const BAR_INFO = {
   'bar.usd': {
     title: 'Virtual dollars',
     chain: 'off-chain',
-    what: 'Your virtual balance, shared by Play, Craft, Arcade, LFA focus sessions and the manipulation mode. PvP Arena matches use their own equal $1,000.',
+    what: 'Your virtual balance, shared by Play, Craft, Arcade, LFK focus sessions and the manipulation mode. PvP Arena matches use their own equal $1,000.',
     how: [
       'It accumulates. There is no daily reset.',
       'If it reaches zero you refill it with gold, and modules can farm it too.',
@@ -23,7 +23,7 @@ export const BAR_INFO = {
     what: 'The universal fuel. Off-chain and not transferable.',
     how: [
       'Play battery: 1 gold per 1x of leverage. Craft battery: 1 gold + 1 H2O per 1x.',
-      'Sources: the one-time starter pack, leaderboard rewards, quests, the Daily Streak, invites once the friend plays, forge milestones, LFA combo quality, session time (daily cap per account), events and purchases.',
+      'Sources: the one-time starter pack, leaderboard rewards, quests, the Daily Streak, invites once the friend plays, forge milestones, LFK combo quality, session time (daily cap per account), events and purchases.',
       'No daily login gold, because that is what feeds bot farms.',
     ],
     connects: {
@@ -78,7 +78,7 @@ export const BAR_INFO = {
     ],
     connects: {
       product: 'Game server. gold is off-chain, so streak rewards don’t touch KEYS emission or the H2O treasury.',
-      prototype: 'Stored in this browser. A terminal position, an Arcade entry, a manipulation position, an LFA focus session, a duel or a royale seat all keep it.',
+      prototype: 'Stored in this browser. A terminal position, an Arcade entry, a manipulation position, an LFK focus session, a duel or a royale seat all keep it.',
     },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },

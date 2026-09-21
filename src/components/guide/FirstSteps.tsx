@@ -97,7 +97,7 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
                   <Link
                     to={step.route}
                     onClick={() => {
-                      if (step.id === 'craft') useGame.getState().setTerminalMode('craft')
+                      if (step.id === 'ranked') useGame.getState().setTerminalMode('ranked')
                       onGo?.()
                     }}
                     className="rounded-sm border border-amber-dim px-1.5 py-0.5 text-[10px] text-amber hover:border-amber"

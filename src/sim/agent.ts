@@ -37,7 +37,7 @@ export type AgentRoute =
   | '/events'
   | '/manipulation'
   | '/launch'
-  | '/lfa'
+  | '/lfk'
   | '/merge-fall'
   | '/arena/duel'
   | '/arena/royale'
@@ -59,7 +59,7 @@ export type AgentAction =
   | { type: 'prefill'; marketId?: MarketId; side?: Side; margin?: number }
   | { type: 'triggers'; tp?: number; sl?: number; trailPct?: number }
   | { type: 'close' }
-  | { type: 'mode'; to: 'play' | 'craft' }
+  | { type: 'mode'; to: 'fun' | 'ranked' }
   | { type: 'navigate'; to: AgentRoute }
   | { type: 'watch'; markets: MarketId[] }
   | { type: 'unwatch'; markets: MarketId[] }
@@ -74,7 +74,7 @@ export type AgentContext = {
   leverage: number | null
   keyboardName: string | null
   tier?: Tier | null
-  mode?: 'play' | 'craft'
+  mode?: 'fun' | 'ranked'
   marketId?: MarketId
   prices?: Partial<Record<MarketId, number>>
   balances?: { usd: number; gold: number; h2o: number; key: number }
@@ -92,7 +92,7 @@ const ROUTES: ReadonlyArray<{ to: AgentRoute; label: string; words: RegExp }> = 
   { to: '/arena/royale', label: 'the battle royale lobby', words: /\broyale\b/ },
   { to: '/arena/duel', label: 'the PvP Arena', words: /\bduels?\b|\barena\b|\bpvp\b/ },
   { to: '/merge-fall', label: 'Merge Fall', words: /\bmerge ?fall\b/ },
-  { to: '/lfa', label: 'Laser Focus Again', words: /\blfa\b|\blaser focus\b/ },
+  { to: '/lfk', label: 'Laser Focus Again', words: /\blfk\b|\blfa\b|\blaser focus\b/ },
   { to: '/launch', label: 'the token launchpad', words: /\blaunch(pad)?\b/ },
   { to: '/manipulation', label: 'manipulation mode', words: /\bmanipulation\b/ },
   { to: '/events', label: 'event markets', words: /\bevent markets?\b|\bevents\b/ },
@@ -321,12 +321,16 @@ export function parseCommand(input: string, ctx: AgentContext): AgentReply {
     return { reply: `${label} is on the order form.`, action }
   }
 
-  const mode = text.match(/^(?:(?:switch|go|change|move|back)\s+(?:to\s+|into\s+)?)?(craft|play)(?:\s+mode)?$/)
+  // The old words still work: the modes are Fun and Ranked now, but a player's
+  // fingers are used to typing "play" and "craft". The old word maps to the new
+  // mode; the reply always uses the new name.
+  const mode = text.match(/^(?:(?:switch|go|change|move|back)\s+(?:to\s+|into\s+)?)?(ranked|craft|fun|play)(?:\s+mode)?$/)
   if (mode) {
-    const to = mode[1] as 'play' | 'craft'
-    if (ctx.mode === to) return { reply: `We’re already in ${to === 'craft' ? 'Craft' : 'Play'}.`, action: null }
-    const note = to === 'craft' ? (ctx.trialKeyboard ? ' Trial keyboards stay in Play: equip your own keyboard to compete for KEYS.' : ' Quiet now. KEYS are earned here.') : ' Lights on.'
-    return { reply: `Switching to ${to === 'craft' ? 'Craft' : 'Play'}.${note}`, action: { type: 'mode', to } }
+    const to: 'fun' | 'ranked' = mode[1] === 'ranked' || mode[1] === 'craft' ? 'ranked' : 'fun'
+    const ad = to === 'ranked' ? 'Ranked' : 'Fun'
+    if (ctx.mode === to) return { reply: `We’re already in ${ad}.`, action: null }
+    const note = to === 'ranked' ? (ctx.trialKeyboard ? ' Trial keyboards stay in Fun: equip your own keyboard to compete for KEYS.' : ' Quiet now. KEYS are earned here.') : ' Lights on.'
+    return { reply: `Switching to ${ad}.${note}`, action: { type: 'mode', to } }
   }
 
   if (/\b(clear|cancel|remove|delete|stop)\b.*\b(alerts?|conditions?)\b/.test(text)) {

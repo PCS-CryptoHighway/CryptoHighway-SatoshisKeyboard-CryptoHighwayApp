@@ -50,7 +50,7 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
     body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet)} after costs`,
   })
   // Play chat notices your trades. Craft stays private, and the First Strike has its own moment.
-  if ((pos.mode ?? 'play') === 'play' && !pos.waived && reason !== 'strike-timer' && reason !== 'trial-ended') {
+  if ((pos.mode ?? 'fun') === 'fun' && !pos.waived && reason !== 'strike-timer' && reason !== 'trial-ended') {
     chatReact({ kind: 'your-close', market: pos.marketId, pnl: trade.pnlNet, liquidated: reason === 'liquidation' }, `close-${pos.id}`)
   }
   return signed
@@ -299,7 +299,7 @@ export function useGameEngine() {
         const q = getQuote(MARKET_BY_ID[focus.coin].symbol)
         if (q || !focus.position) {
           const run = s.finishFocus(q?.price ?? 0, now)
-          if (run && window.location.pathname !== '/lfa') {
+          if (run && window.location.pathname !== '/lfk') {
             pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0)} · ${fmtInt(run.score)} points` })
           }
         }
@@ -331,7 +331,7 @@ export function useGameEngine() {
     const id = window.setInterval(() => {
       const s = useGame.getState()
       const windowStart = s.competition.windowStart
-      const trades = s.history.filter((t) => t.mode === 'craft' && !t.waived && t.closedAt >= windowStart)
+      const trades = s.history.filter((t) => t.mode === 'ranked' && !t.waived && t.closedAt >= windowStart)
       if (!s.wallet || trades.length === 0) return
       const kb = s.keyboards.find((k) => k.id === s.equippedId)
       void callSim('craftBoards', {

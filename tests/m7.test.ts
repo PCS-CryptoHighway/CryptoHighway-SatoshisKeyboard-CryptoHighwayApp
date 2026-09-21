@@ -156,6 +156,6 @@ describe('LFA board and cutoff', () => {
   })
 
   it('shows the LFA step in the first 30 minutes', () => {
-    expect(visiblePath().find((s) => s.id === 'lfa')?.route).toBe('/lfa')
+    expect(visiblePath().find((s) => s.id === 'lfa')?.route).toBe('/lfk')
   })
 })

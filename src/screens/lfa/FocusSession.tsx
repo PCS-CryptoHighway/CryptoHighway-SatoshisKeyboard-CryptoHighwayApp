@@ -239,7 +239,7 @@ export function FocusSession() {
           </div>
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">Battery</dt>
-            <dd>{batteryCost('play', leverage).gold} gold · no H2O</dd>
+            <dd>{batteryCost('fun', leverage).gold} gold · no H2O</dd>
           </div>
         </dl>
         <button type="button" disabled={!wallet} onPointerDown={start} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">

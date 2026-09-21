@@ -34,7 +34,7 @@ describe('the keyboard AI', () => {
     const gold = parseCommand('gold', { ...base, balances: { usd: 10_000, gold: 300, h2o: 40, key: 0 } })
     expect(gold.reply).toContain('60 Play batteries')
     expect(gold.suggest?.to).toBe('/wallet')
-    expect(parseCommand('craft', { ...base, mode: 'play' }).action).toEqual({ type: 'mode', to: 'craft' })
+    expect(parseCommand('ranked', { ...base, mode: 'fun' }).action).toEqual({ type: 'mode', to: 'ranked' })
     expect(parseCommand('open forge', base).action).toEqual({ type: 'navigate', to: '/forge' })
     const royale = parseCommand('join royale', base)
     expect(royale.action).toEqual({ type: 'navigate', to: '/arena/royale' })

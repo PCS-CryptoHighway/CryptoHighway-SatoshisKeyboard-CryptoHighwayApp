@@ -24,7 +24,7 @@ export const PLAY_LIVE: LiveMap = {
     return [
       ['Runs today', fmtInt(runs.length)],
       ['Best today', best(runs.map((r) => r.score), '—')],
-      ['LFA items', fmtInt(lfa.items.length)],
+      ['LFK items', fmtInt(lfa.items.length)],
       ['Focus session', lfa.focus ? `${lfa.focus.coin} · ${fmtClock(lfa.focus.endsAt - ctx.now)} left` : 'none running'],
     ]
   },

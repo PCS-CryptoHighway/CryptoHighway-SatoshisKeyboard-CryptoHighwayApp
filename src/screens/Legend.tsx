@@ -174,7 +174,7 @@ export function Legend() {
             {yours && (
               <p className="mt-4 text-xs text-amber/90">
                 The keyboard is yours at 250x. Keep it by winning:{' '}
-                <Link to="/terminal" onClick={() => useGame.getState().setTerminalMode('craft')} className="text-amber underline decoration-amber-dim underline-offset-2">
+                <Link to="/terminal" onClick={() => useGame.getState().setTerminalMode('ranked')} className="text-amber underline decoration-amber-dim underline-offset-2">
                   trade in Craft
                 </Link>{' '}
                 and finish in a paid rank before the cutoff.

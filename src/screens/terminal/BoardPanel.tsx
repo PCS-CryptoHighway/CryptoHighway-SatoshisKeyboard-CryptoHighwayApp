@@ -29,7 +29,7 @@ const entries = new Map<string, number>()
 // The cutoff's rule: net PnL of Play trades closed since the last cutoff, against the virtual balance at that cutoff.
 function yourDayPnlPct(): number {
   const s = useGame.getState()
-  const realized = s.history.filter((t) => (t.mode ?? 'play') === 'play' && !t.waived && t.closedAt >= s.competition.windowStart).reduce((n, t) => n + t.pnlNet, 0)
+  const realized = s.history.filter((t) => (t.mode ?? 'fun') === 'fun' && !t.waived && t.closedAt >= s.competition.windowStart).reduce((n, t) => n + t.pnlNet, 0)
   return (realized / Math.max(1, s.competition.startBalance)) * 100
 }
 

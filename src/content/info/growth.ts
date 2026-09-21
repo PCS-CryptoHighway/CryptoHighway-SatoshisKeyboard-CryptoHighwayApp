@@ -54,7 +54,7 @@ export const GROWTH_INFO = {
     ],
     connects: {
       product: 'Game server. gold is off-chain, so the streak touches neither KEYS emission nor the H2O treasury.',
-      prototype: 'Stored in this browser. A terminal position, an Arcade entry, a manipulation position, an LFA focus session, a duel or a royale seat all keep it.',
+      prototype: 'Stored in this browser. A terminal position, an Arcade entry, a manipulation position, an LFK focus session, a duel or a royale seat all keep it.',
     },
     decisionRef: 'Design doc · Seasons, invites and the purchase moment',
   },

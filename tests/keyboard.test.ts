@@ -26,7 +26,7 @@ describe('keyboard ladder', () => {
   })
 
   it('prices a Play battery in gold and a Craft battery in gold and H2O', () => {
-    expect(batteryCost('play', 250)).toEqual({ gold: 250, h2o: 0 })
-    expect(batteryCost('craft', 250)).toEqual({ gold: 250, h2o: 250 })
+    expect(batteryCost('fun', 250)).toEqual({ gold: 250, h2o: 0 })
+    expect(batteryCost('ranked', 250)).toEqual({ gold: 250, h2o: 250 })
   })
 })

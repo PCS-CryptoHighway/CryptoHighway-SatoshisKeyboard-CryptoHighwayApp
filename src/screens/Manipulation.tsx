@@ -253,7 +253,7 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
   const wallet = useGame((s) => s.wallet)
   const usd = useGame((s) => s.balances.usd)
   const gold = useGame((s) => s.balances.gold)
-  const cost = batteryCost('play', leverage).gold
+  const cost = batteryCost('fun', leverage).gold
   const size = margin * leverage
   const fits = preview.notional >= size * 0.999
   const move = pushPct(preview.logImpact)

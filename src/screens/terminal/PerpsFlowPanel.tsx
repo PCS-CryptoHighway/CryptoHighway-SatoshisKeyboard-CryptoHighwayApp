@@ -12,7 +12,7 @@ export function PerpsFlowPanel() {
   usePerpsFlow()
   const events = usePerpsFeed((s) => s.events)
   const flashId = usePerpsFeed((s) => s.flashId)
-  const craft = useGame((s) => s.terminalMode === 'craft')
+  const craft = useGame((s) => s.terminalMode === 'ranked')
   const now = useClockNow(1_000)
   const totals = flowTotals(events, now, 10 * 60_000)
 

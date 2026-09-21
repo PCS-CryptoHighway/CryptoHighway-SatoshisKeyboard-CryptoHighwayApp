@@ -164,7 +164,7 @@ export function openPosition(a: OpenArgs): Position {
     markAtOpen: a.markPrice,
     openedAt: a.now,
     keyboardId: a.keyboardId,
-    mode: a.mode ?? 'play',
+    mode: a.mode ?? 'fun',
     waived,
     openFee: q.openFee,
     impactFee: q.impactFee,

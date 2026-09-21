@@ -6,7 +6,7 @@ export const ACCOUNT_INFO = {
     chain: 'on-chain',
     what: 'What your address holds on chain, and every transaction that touched it.',
     how: [
-      'On chain: KEYS, H2O and NFTs: keyboards, Masters and waterblocks from the Paragon transformation on, and any item you convert (cosmetics, badges, frames, profile pictures, scrolls, season NFTs, LFA items).',
+      'On chain: KEYS, H2O and NFTs: keyboards, Masters and waterblocks from the Paragon transformation on, and any item you convert (cosmetics, badges, frames, profile pictures, scrolls, season NFTs, LFK items).',
       'gold and virtual dollars are game balances on the game server, not in the wallet.',
       'Rewards from the daily cutoff land here within seconds.',
     ],

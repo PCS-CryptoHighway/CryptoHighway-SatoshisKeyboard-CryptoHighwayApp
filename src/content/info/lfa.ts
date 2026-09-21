@@ -8,8 +8,8 @@ export const LFA_INFO = {
     how: [
       'Reflex: laser targets light on the keycaps, and you press them before they fade. Hits in a row stretch the combo window.',
       'Focus: a timed, intense trading session locked onto one coin.',
-      'The better the combo, the higher the drop chance: gold and LFA items fall.',
-      'LFA items have passive and active powers that work only inside LFA; they are reforged, get + levels and convert to NFTs with H2O.',
+      'The better the combo, the higher the drop chance: gold and LFK items fall.',
+      'LFK items have passive and active powers that work only inside LFK; they are reforged, get + levels and convert to NFTs with H2O.',
       'Its own board pays H2O, gold and cosmetics. Play only; trial keyboards count.',
     ],
     connects: {
@@ -18,7 +18,7 @@ export const LFA_INFO = {
     },
     tradeoffs: [
       'A script presses keys faster than any hand: reflex rewards invite bots, so drops and the board need anti-bot checks.',
-      'Better items score more, inside LFA only.',
+      'Better items score more, inside LFK only.',
     ],
     decisionRef: 'Design doc · Modes and modules (LFA)',
   },
@@ -53,12 +53,12 @@ export const LFA_INFO = {
   'lfa.drops': {
     title: 'Drops',
     chain: 'off-chain',
-    what: 'Gold pouches and LFA items, better with a better combo.',
+    what: 'Gold pouches and LFK items, better with a better combo.',
     how: [
       'Reflex: a roll the first time your combo reaches 10, 20, 30 and 40 in a run: at most four, never twice at one level. Focus: a roll at every profitable close from a focus combo of 2.',
       'Chance: 10% + 1% per combo, up to 60%; drop powers raise it by their percent, up to 75%. A focus combo counts five times: a focus combo of 2 rolls at 20%.',
       'Just under half the drops are gold pouches of 3 to 15; better combos shift item odds toward rare, epic and relic.',
-      'Until you get your first LFA item, your next reflex drop roll is a sure item (demo rule). Focus sessions roll normally.',
+      'Until you get your first LFK item, your next reflex drop roll is a sure item (demo rule). Focus sessions roll normally.',
     ],
     connects: { product: 'Game server rolls the drops.', prototype: 'Seeded rolls you can’t choose; the presenter can force a relic.' },
     tradeoffs: ['Drops that grow with skill also grow with bots.'],
@@ -96,9 +96,9 @@ export const LFA_INFO = {
     decisionRef: 'Design doc · Modes and modules (LFA)',
   },
   'lfa.items': {
-    title: 'LFA items',
+    title: 'LFK items',
     chain: 'both',
-    what: 'Items with powers that work only inside LFA.',
+    what: 'Items with powers that work only inside LFK.',
     how: [
       'Five kinds: Focus Lens, Laser Diode, Keycap Sigil, Heat Sink and Steady Scope.',
       'Each has a passive power, an active power and a secondary power.',
@@ -149,9 +149,9 @@ export const LFA_INFO = {
     decisionRef: 'Design doc · NFTs, items and cosmetics (LFA items)',
   },
   'lfa.board': {
-    title: 'LFA board',
+    title: 'LFK board',
     chain: 'both',
-    what: 'Today’s best LFA score.',
+    what: 'Today’s best LFK score.',
     how: [
       'Your best reflex run or focus session of the day.',
       'Resets at the daily cutoff.',

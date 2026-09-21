@@ -72,7 +72,7 @@ import { toggleFollow as toggleFollowList } from '../sim/social'
 import { seedHash, unitHash } from '../sim/hash'
 
 const STORAGE_KEY = 'sk:state:v2'
-const STORE_VERSION = 3
+const STORE_VERSION = 4
 
 export const TRIAL_PARAGON_ID = 'trial-paragon'
 export const STANDARD_ID = 'standard-1'
@@ -184,7 +184,7 @@ export type EventPosition = { id: string; marketId: string; side: 'yes' | 'no'; 
 // usd, gold and h2o as amounts; key as integer key (1 KEYS = 100,000,000 key).
 export type Balances = { usd: number; gold: number; h2o: number; key: number }
 
-export type TerminalMode = 'play' | 'craft'
+export type TerminalMode = 'fun' | 'ranked'
 
 export type Notice = { id: string; kind: 'liquidation' | 'reward' | 'dropped'; title: string; body: string; at: number; read: boolean }
 
@@ -445,7 +445,7 @@ export type RoyaleRecord = { id: string; at: number; market: MarketId; place: nu
 export type ArenaState = { elo: number; duels: DuelRecord[]; royales: RoyaleRecord[]; duel: DuelSession | null; royale: RoyaleSession | null }
 
 // The keyboard's AI: whether its panel is open in each mode, the markets it watches and the conditions it waits on.
-export type AgentState = { panel: { play: boolean; craft: boolean }; watches: MarketId[]; conditions: AgentCondition[] }
+export type AgentState = { panel: { fun: boolean; ranked: boolean }; watches: MarketId[]; conditions: AgentCondition[] }
 
 export type FollowEntry = { handle: string; tier: Tier; plus: number }
 
@@ -710,7 +710,7 @@ export const useGame = create<GameState>()(
       packOpenings: [],
       giftPackOpened: false,
       serialCounter: 0,
-      terminalMode: 'play',
+      terminalMode: 'fun',
       craftIntroSeen: false,
       craftPrivacy: { hideLive: false, blockCopy: false },
       competition: { windowStart: utcMidnight(Date.now()), startBalance: DEMO.starterPack.usd, firstKeysPaid: false, teamId: PLAYER_TEAM_ID },
@@ -746,7 +746,7 @@ export const useGame = create<GameState>()(
       forceMergePrimal: 0,
       mergeVolSpikeUntil: 0,
       arena: { elo: ARENA.eloStart, duels: [], royales: [], duel: null, royale: null },
-      agent: { panel: { play: true, craft: false }, watches: [], conditions: [] },
+      agent: { panel: { fun: true, ranked: false }, watches: [], conditions: [] },
       social: { following: [] },
 
       setAudioOn: (on) => set({ audioOn: on }),
@@ -847,7 +847,7 @@ export const useGame = create<GameState>()(
         set({
           balances: { ...s.balances, gold: cents(s.balances.gold - cost.gold), h2o: cents(s.balances.h2o - h2o) },
           keyboards: s.keyboards.map((k) =>
-            k.id !== keyboardId ? k : mode === 'craft' ? { ...k, craftBatteries: (k.craftBatteries ?? 0) + 1 } : { ...k, batteries: k.batteries + 1 },
+            k.id !== keyboardId ? k : mode === 'ranked' ? { ...k, craftBatteries: (k.craftBatteries ?? 0) + 1 } : { ...k, batteries: k.batteries + 1 },
           ),
         })
         return true
@@ -858,7 +858,7 @@ export const useGame = create<GameState>()(
       openPosition: (pos) => {
         const s = get()
         const kb = s.keyboards.find((k) => k.id === pos.keyboardId)
-        const craft = pos.mode === 'craft'
+        const craft = pos.mode === 'ranked'
         if (kb && craft && kb.trialEndsAt != null) return 'trial-in-craft'
         if (!kb || (craft ? (kb.craftBatteries ?? 0) : kb.batteries) < 1) return 'no-battery'
         if (s.positions.some((p) => p.keyboardId === pos.keyboardId)) return 'busy'
@@ -1189,7 +1189,7 @@ export const useGame = create<GameState>()(
           positions: s.positions.filter((p) => !dropped.has(p.keyboardId)),
           balances: { ...s.balances, usd: cents(s.balances.usd + refund) },
           equippedId: id,
-          terminalMode: 'play',
+          terminalMode: 'fun',
           trialReplays: force ? s.trialReplays : { ...s.trialReplays, [tier]: now },
           trialUnlockShow: { tier, plus: unlock.plus, replay: true },
         })
@@ -1402,7 +1402,7 @@ export const useGame = create<GameState>()(
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
         if (!kb) return { status: 'no-keyboard' }
         const leverage = leverageOf(kb.tier, kb.plus)
-        const gold = batteryCost('play', leverage).gold
+        const gold = batteryCost('fun', leverage).gold
         if (!(margin > 0) || s.balances.usd + 1e-9 < margin) return { status: 'no-funds' }
         if (s.balances.gold + 1e-9 < gold) return { status: 'no-gold', gold }
         const inst = MANIP_BY_ID[instrumentId]
@@ -1689,7 +1689,7 @@ export const useGame = create<GameState>()(
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
         if (!kb) return 'no-keyboard'
         const leverage = leverageOf(kb.tier, kb.plus)
-        const gold = batteryCost('play', leverage).gold
+        const gold = batteryCost('fun', leverage).gold
         if (s.balances.usd + 1e-9 < FOCUS.stake) return 'no-funds'
         if (s.balances.gold + 1e-9 < gold) return 'no-gold'
         const focus: FocusSession = {
@@ -1863,7 +1863,7 @@ export const useGame = create<GameState>()(
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
         if (!kb) return 'no-keyboard'
         const leverage = leverageOf(kb.tier, kb.plus)
-        const gold = batteryCost('play', leverage).gold
+        const gold = batteryCost('fun', leverage).gold
         if (s.balances.gold + 1e-9 < gold) return 'no-gold'
         const id = `duel-${now}`
         const duel: DuelSession = {
@@ -1948,7 +1948,7 @@ export const useGame = create<GameState>()(
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
         if (!kb) return 'no-keyboard'
         const leverage = leverageOf(kb.tier, kb.plus)
-        const gold = batteryCost('play', leverage).gold
+        const gold = batteryCost('fun', leverage).gold
         if (s.balances.gold + 1e-9 < gold) return 'no-gold'
         const { startsAt, market } = royaleSchedule(now)
         const royale: RoyaleSession = {
@@ -2105,6 +2105,23 @@ export const useGame = create<GameState>()(
           const balances = (p.balances as Partial<Balances> | undefined) ?? {}
           p.balances = { usd: balances.usd ?? 0, gold: balances.gold ?? 0, h2o: balances.h2o ?? 0, key: 0 }
           if (p.wallet) p.masters = [{ id: MASTER_ID, tier: 'standard', plus: 0, season: 1, serial: 1_000 + Math.floor(Math.random() * 9_000), nft: null, keysSpent: 0 }]
+          p.schema = STORE_VERSION
+        }
+        if (version < 4) {
+          // Mode names became Fun and Ranked. Records already in this browser
+          // still say 'play' and 'craft'; without this they would read as an
+          // unknown mode and quietly drop out of the Ranked lanes. The numbers
+          // are untouched -- only the name is mapped.
+          const mode = (m: unknown) => (m === 'craft' ? 'ranked' : m === 'play' ? 'fun' : m)
+          const history = (p.history as Array<Record<string, unknown>> | undefined) ?? []
+          for (const t of history) if (t.mode !== undefined) t.mode = mode(t.mode)
+          const positions = (p.positions as Array<Record<string, unknown>> | undefined) ?? []
+          for (const pos of positions) if (pos.mode !== undefined) pos.mode = mode(pos.mode)
+          p.terminalMode = mode(p.terminalMode) ?? 'fun'
+          const agent = p.agent as { panel?: Record<string, unknown> } | undefined
+          if (agent?.panel && ('play' in agent.panel || 'craft' in agent.panel)) {
+            agent.panel = { fun: agent.panel.play ?? true, ranked: agent.panel.craft ?? false }
+          }
           p.schema = STORE_VERSION
         }
         return p as unknown as GameState

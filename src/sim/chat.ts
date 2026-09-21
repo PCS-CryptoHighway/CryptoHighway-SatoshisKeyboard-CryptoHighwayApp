@@ -50,7 +50,7 @@ const AMBIENT = [
   'phew, item intact',
   'boost scroll saved my forge',
   'relic pack?? no way',
-  'LFA combo x17 🔥',
+  'LFK combo x17 🔥',
   'merge fall just gave me a Primal',
   'royale lobby filling up, who’s in',
   'duel me, iron league',

@@ -33,7 +33,7 @@ describe('trial replays from the guide', () => {
     const kb = g().keyboards.find((k) => k.id === trialIdOf('ancient'))!
     expect(kb.trialEndsAt).toBe(T0 + DEMO.trial.replayMs)
     expect(g().equippedId).toBe(kb.id)
-    expect(g().terminalMode).toBe('play')
+    expect(g().terminalMode).toBe('fun')
 
     // One trial keyboard at a time.
     expect(g().replayTrial('legendary', T0 + 1_000)).toBe('busy')

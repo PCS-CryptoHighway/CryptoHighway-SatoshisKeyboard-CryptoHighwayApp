@@ -21,7 +21,7 @@ const NAV = [
   { to: '/terminal', label: 'TERMINAL' },
   { to: '/arcade', label: 'ARCADE' },
   { to: '/manipulation', label: 'MANIPULATION' },
-  { to: '/lfa', label: 'LFA' },
+  { to: '/lfk', label: 'LFK' },
   { to: '/forge', label: 'FORGE' },
   { to: '/packs', label: 'PACKS' },
   { to: '/leaderboards', label: 'BOARDS' },
@@ -62,7 +62,7 @@ function Stat({ children, attr }: { children: ReactNode; attr?: Record<string, s
 
 // Play chat from any screen. The Craft terminal has none.
 function ChatButton() {
-  const craft = useGame((s) => s.terminalMode === 'craft')
+  const craft = useGame((s) => s.terminalMode === 'ranked')
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const mentions = useChat((s) => s.mentions)
   const [open, setOpen] = useState(false)

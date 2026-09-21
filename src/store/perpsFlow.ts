@@ -54,7 +54,7 @@ function announce(fresh: readonly FlowEvent[]) {
   if (liquidations.length === 0) return
   const top = [...liquidations].sort((a, b) => b.position.sizeUsd - a.position.sizeUsd)[0]!
   usePerpsFeed.setState({ flashId: top.id })
-  if (useGame.getState().terminalMode === 'craft' || top.position.sizeUsd < PERPS_FLOW.bigUsd) return
+  if (useGame.getState().terminalMode === 'ranked' || top.position.sizeUsd < PERPS_FLOW.bigUsd) return
   const p = top.position
   play('clang', { gain: 0.25, rate: 1.3 })
   chatReact({ kind: 'liquidation', market: p.market, side: p.side, leverage: p.leverage, sizeUsd: p.sizeUsd, lossUsd: top.lossUsd }, top.id)

@@ -68,7 +68,7 @@ export function CraftPanel() {
           startBalance: s.competition.startBalance,
           teamId: s.competition.teamId,
           trades: s.history
-            .filter((t) => t.mode === 'craft' && !t.waived && t.closedAt >= start)
+            .filter((t) => t.mode === 'ranked' && !t.waived && t.closedAt >= start)
             .map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
         },
       }).then((b) => {

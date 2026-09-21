@@ -69,7 +69,7 @@ export function OrderPanel() {
   const busy = useGame((s) => s.positions.some((p) => p.keyboardId === s.equippedId))
   const [batteryFor, setBatteryFor] = useState<Side | null>(null)
 
-  const craft = mode === 'craft'
+  const craft = mode === 'ranked'
   const trialInCraft = craft && keyboard?.trialEndsAt != null
   const leverage = keyboard ? leverageOf(keyboard.tier, keyboard.plus) : null
   const margin = Number(form.margin)

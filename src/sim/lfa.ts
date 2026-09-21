@@ -278,7 +278,7 @@ function lfaBots(seed: string, dayKey: string, count: number): LfaBot[] {
   return bots
 }
 
-// Today's best LFA score. Reflex skill decides it; keyboards don't.
+// Today's best LFK score. Reflex skill decides it; keyboards don't.
 export function lfaBoard(args: {
   seed: string
   dayKey: string

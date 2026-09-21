@@ -17,10 +17,10 @@ export function ModeSwitch() {
   const switchTo = (next: TerminalMode) => {
     if (next === mode || veil) return
     setVeil(true)
-    play(next === 'craft' ? 'heartbeat' : 'whoosh', { gain: 0.6 })
+    play(next === 'ranked' ? 'heartbeat' : 'whoosh', { gain: 0.6 })
     window.setTimeout(() => {
       useGame.getState().setTerminalMode(next)
-      if (next === 'craft' && !useGame.getState().craftIntroSeen) setIntroOpen(true)
+      if (next === 'ranked' && !useGame.getState().craftIntroSeen) setIntroOpen(true)
     }, 260)
     window.setTimeout(() => setVeil(false), 720)
   }
@@ -33,7 +33,7 @@ export function ModeSwitch() {
   return (
     <div className="flex items-center gap-2">
       <div role="radiogroup" aria-label="Mode" className="flex rounded-md border border-line p-0.5">
-        {(['play', 'craft'] as const).map((m) => (
+        {(['fun', 'ranked'] as const).map((m) => (
           <button
             key={m}
             type="button"
@@ -41,7 +41,7 @@ export function ModeSwitch() {
             aria-checked={mode === m}
             onPointerDown={() => switchTo(m)}
             className={`rounded-sm px-3 py-1 text-[11px] font-bold tracking-[0.25em] transition-colors ${
-              mode === m ? (m === 'craft' ? 'bg-amber-faint text-amber' : 'bg-amber text-ink') : 'text-amber-dim hover:text-amber'
+              mode === m ? (m === 'ranked' ? 'bg-amber-faint text-amber' : 'bg-amber text-ink') : 'text-amber-dim hover:text-amber'
             }`}
           >
             {m.toUpperCase()}

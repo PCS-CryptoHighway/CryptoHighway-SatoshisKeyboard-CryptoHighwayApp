@@ -95,7 +95,7 @@ export function LfaItems() {
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        LOADOUT · POWERS WORK ONLY IN LFA <Info id="lfa.items" />
+        LOADOUT · POWERS WORK ONLY IN LFK <Info id="lfa.items" />
       </p>
       <ul className="grid gap-1.5">
         {loadout.map((id, slot) => {
@@ -125,7 +125,7 @@ export function LfaItems() {
       </ul>
 
       <p className="mb-1 mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        YOUR LFA ITEMS · {items.length} <Info id="lfa.drops" />
+        YOUR LFK ITEMS · {items.length} <Info id="lfa.drops" />
       </p>
       {items.length === 0 ? (
         <p className="text-amber-dim">No items yet. Build a combo: a drop rolls the first time a run’s combo reaches 10, 20, 30 and 40, and your first reflex roll is a sure item.</p>

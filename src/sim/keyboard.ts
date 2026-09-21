@@ -47,11 +47,14 @@ export function nextTier(tier: Tier): Tier | null {
   return i >= 0 && i < TIERS.length - 1 ? TIERS[i + 1].id : null
 }
 
-export type Mode = 'play' | 'craft'
+// Mode names are Fun and Ranked in the product (decision v19). The prototype
+// said 'play' and 'craft'; the numbers did not change, the name did. Values
+// in already-stored records are converted by store.ts's migration (version 4).
+export type Mode = 'fun' | 'ranked'
 
 // One battery is one position. Play: leverage × 1 gold. Craft: leverage × 1 gold + leverage × 1 H2O.
 export function batteryCost(mode: Mode, leverage: number): { gold: number; h2o: number } {
-  return { gold: leverage, h2o: mode === 'craft' ? leverage : 0 }
+  return { gold: leverage, h2o: mode === 'ranked' ? leverage : 0 }
 }
 
 export function fmtLeverage(x: number): string {

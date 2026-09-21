@@ -96,7 +96,7 @@ export const FORGE_INFO = {
     ],
     connects: {
       product: 'Server seed kept secret until reveal; the published record lets anyone check.',
-      prototype: 'The demo server seed lives in this browser and is revealed every 20 rolls; the last 20 are kept. Recompute revealed rolls rechecks forge strikes and pack openings; LFA + and reforge use the same dice but aren’t listed. Presenter overrides are marked and skipped.',
+      prototype: 'The demo server seed lives in this browser and is revealed every 20 rolls; the last 20 are kept. Recompute revealed rolls rechecks forge strikes and pack openings; LFK + and reforge use the same dice but aren’t listed. Presenter overrides are marked and skipped.',
     },
     decisionRef: 'Design doc · Forge',
   },

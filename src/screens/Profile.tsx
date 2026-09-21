@@ -156,7 +156,7 @@ export function Profile() {
             </p>
           </div>
           <div className="ml-auto flex gap-1" role="radiogroup" aria-label="Mode">
-            {(['all', 'play', 'craft'] as const).map((f) => (
+            {(['all', 'fun', 'ranked'] as const).map((f) => (
               <button
                 key={f}
                 type="button"
@@ -231,7 +231,7 @@ export function Profile() {
                 {keyboard && <KeyboardIcon tier={keyboard.tier} size={40} />}
                 <div className="min-w-0">
                   <p className="truncate font-bold text-amber">{wallet?.handle ?? 'guest'}</p>
-                  <p className="text-[10px] text-amber-dim">{filter === 'all' ? 'Play and Craft' : filter === 'play' ? 'Play' : 'Craft'} · closed trades only</p>
+                  <p className="text-[10px] text-amber-dim">{filter === 'all' ? 'Play and Craft' : filter === 'fun' ? 'Play' : 'Craft'} · closed trades only</p>
                 </div>
               </div>
               <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${stats.net >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(stats.net)}</p>

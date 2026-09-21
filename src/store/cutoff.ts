@@ -84,7 +84,7 @@ export function buildCutoffRecord(a: {
   }
   if (a.lfa?.rank) {
     const rank = a.lfa.rank
-    lines.push({ lane: 'lfa', label: 'Play · LFA', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.lfaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.lfaGoldPool) * 100) / 100, share: null })
+    lines.push({ lane: 'lfa', label: 'Play · LFK', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.lfaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.lfaGoldPool) * 100) / 100, share: null })
   }
   if (a.mergeFall?.rank) {
     const rank = a.mergeFall.rank
@@ -178,8 +178,8 @@ export async function runCutoff(cutoffAt: number, scheduled: boolean): Promise<v
     const tier = kb?.tier ?? 'standard'
     const plus = kb?.plus ?? 0
     const inWindow = s.history.filter((t) => !t.waived && t.closedAt >= windowStart && t.closedAt <= cutoffAt)
-    const craftTrades = inWindow.filter((t) => t.mode === 'craft')
-    const playTrades = inWindow.filter((t) => (t.mode ?? 'play') === 'play')
+    const craftTrades = inWindow.filter((t) => t.mode === 'ranked')
+    const playTrades = inWindow.filter((t) => (t.mode ?? 'fun') === 'fun')
 
     const forced = s.forceCutoffTop
     const rawCraft = await callSim('craftBoards', {

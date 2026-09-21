@@ -46,7 +46,7 @@ function ChartHeader() {
 
 export function Terminal() {
   const marketId = useTerminal((s) => s.marketId)
-  const craft = useGame((s) => s.terminalMode === 'craft')
+  const craft = useGame((s) => s.terminalMode === 'ranked')
   return (
     <div className={`min-h-dvh transition-colors duration-700 ${craft ? 'bg-black' : ''}`}>
       <AppBar />
@@ -83,11 +83,11 @@ export function Terminal() {
           {craft ? (
             <>
               <CraftPanel />
-              <AiPanel key="craft-ai" mode="craft" />
+              <AiPanel key="craft-ai" mode="ranked" />
             </>
           ) : (
             <>
-              <AiPanel key="play-ai" mode="play" />
+              <AiPanel key="play-ai" mode="fun" />
               <BoardPanel />
               <ChatPanel />
             </>

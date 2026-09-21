@@ -73,7 +73,7 @@ export function Wallet() {
     }),
     ...lfaItems.flatMap((it) =>
       it.nft
-        ? [{ id: it.id, name: `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`, kind: 'LFA item', nft: it.nft, icon: <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} /> }]
+        ? [{ id: it.id, name: `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`, kind: 'LFK item', nft: it.nft, icon: <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} /> }]
         : [],
     ),
   ].sort((a, b) => b.nft.mintedAt - a.nft.mintedAt)

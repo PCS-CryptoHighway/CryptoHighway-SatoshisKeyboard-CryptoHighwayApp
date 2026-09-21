@@ -121,7 +121,7 @@ const launchRoute = createRoute({
 
 const lfaRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/lfa',
+  path: '/lfk',
   component: lazyRouteComponent(() => import('./screens/Lfa'), 'Lfa'),
 })
 

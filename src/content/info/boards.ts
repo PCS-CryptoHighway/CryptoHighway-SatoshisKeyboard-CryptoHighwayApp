@@ -36,7 +36,7 @@ export const BOARDS_INFO = {
     ],
     connects: {
       product: 'Game server; H2O paid by the H2O treasury program.',
-      prototype: 'Daily demo pools for each top 100 on the same 1/rank curve: cryptomarket 1,000 H2O and 500 gold; Arcade, manipulation mode, LFA, Merge Fall and PvP Arena 400 H2O and 250 gold each. No NFTs are paid at the cutoff.',
+      prototype: 'Daily demo pools for each top 100 on the same 1/rank curve: cryptomarket 1,000 H2O and 500 gold; Arcade, manipulation mode, LFK, Merge Fall and PvP Arena 400 H2O and 250 gold each. No NFTs are paid at the cutoff.',
     },
     decisionRef: 'Design doc · Modes and modules',
   },
