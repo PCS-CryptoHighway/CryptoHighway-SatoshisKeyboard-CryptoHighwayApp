@@ -1,6 +1,7 @@
 import { create } from 'zustand'
+import type { Msg } from '../../i18n/msg'
 
-export type Toast = { id: number; tone: 'info' | 'good' | 'risk'; title: string; body?: string }
+export type Toast = { id: number; tone: 'info' | 'good' | 'risk'; title: Msg; body?: Msg }
 
 export const useToasts = create<{ toasts: Toast[] }>()(() => ({ toasts: [] }))
 
