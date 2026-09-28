@@ -2,6 +2,38 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-ns D1 (landing/strike/wallet/appbar) — dal `sk-w2-ns1` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns1`, Vite 5184
+
+Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D1 + §5. Bağlayıcı: düz anahtar `ns:key`, `keySeparator:false`;
+`bar` Server'ın ayrılmış grubu → web üst çubuğu **`appbar`**; onaysız TR → `tr-pending.json`.
+
+**1 · Kataloglar (4 namespace, 182 EN anahtar).** `landing` 8 · `strike` 64 (ilk strike + tablo + ilk Arcade turu)
+· `wallet` 34 (bağlan teklifi, kimlik, cüzdan sayfası) · `appbar` 76 (nav 20, çip/sayaçlar, rehber + 15 adımın başlık/gövdesi).
+**TR 89 onaylı · 93 pending** (landing 5/3 · strike 54/10 · wallet 6/28 · appbar 24/52). TR yalnız onaylı kaynaktan,
+birebir: iOS `SKUyanis.strings` (uyanış akışının iOS'taki aynısı), iOS `Localizable.strings` `sk.cip/cekmece/bar.*`
+(Server tohumunun kaynağı), Server SK `bar`/`birim`. Büyük harf gösterimde TR yerel büyütme (Dönüşüyor → DÖNÜŞÜYOR).
+iOS metni web cümlesinden farklıysa (ör. "last N h" ↔ "this minute") **pending**, uydurma TR yok.
+- **Canlı dil (plan §0.3) EN doğarken:** "demo data" → "in-game data", SIM rozeti → IN-GAME, "Demo wallet/code" → "In-game …",
+  "Taste Craft" → "Taste Ranked", "Play chat/modules" → "Fun …". Kod adları ve `satoshis-keyboard-demo:` QR kimliği dokunulmadı.
+- `Trans` (react-i18next) üç satırda (`<b>` vurgusu TR'de sözcük sırası değişiyor). `count` yer tutucusu kullanılmadı
+  (i18next çoğul kuralı devreye girmesin): `{{players}}`, `{{n}}`.
+- Rehber adımlarının metni `sim/trial.ts`te (D1'in değil) → katalog anahtarı `guide.step.<id>.*`, `defaultValue` sim metni.
+
+**2 · Bağlama.** `Landing` · `onboarding/{StrikeStage,ArcadeStage,ConnectStage,LeaderboardSlide}` · `wallet/WalletSheet`
+· `layout/AppBar` · `guide/FirstSteps` yalnız metin satırları. **Renk satırlarına dokunulmadı:** `git merge-tree` HEAD ↔
+`origin/sk-w1-tema` **temiz**. `config/onboarding-beats.ts` değişmedi: etiketleri yalnız sunucu paneli okur (presenter yalnız EN, §5.1).
+`jump.ts`te metin yok.
+
+**Kanıt:** `tsc` temiz · **24 süit · 194/194** (190 + yeni `tests/i18n-d1.test.ts` 4: rehber adımı ↔ katalog, TR `<b>` etiketleri,
+EN'de simulated/demo/Play/Craft yok, onaylı TR yerine geçer / pending EN'e düşer; **mutasyon 2/2 kırmızı**, geri alındı) ·
+parite `5 namespaces, 197 EN keys, 93 TR pending` · `vite build` OK · lint `no-literal-string` D1 dosyalarında **160 → 52**
+(kalanlar marka/ticker/sembol/prop kimliği: Passkey dışı cüzdan adları, `BTC / USDT`, `SK·AI`, `✓`, `side="up"` …),
+repo 1.350 → 1.242 · ad taraması 0 · kareler `karne/web/ns1/` 14 × (5173 | EN | TR).
+
+**Açık (bu dilimin dışı):** TR sığma — Arcade çağrısında 4 öğe kırılıyor (OKU.md; hüküm 39, yerleşim) ·
+`DEMO.field.playersLive` ve sim kalabalığı/sohbet satırları (`sim/handles` CHAT_AFTER_*) sahte veri → H (server) ·
+93 pending TR → onay dilimi.
+
 ## 2026-09-28 · W2-altyapı (dilim C) — dal `sk-w2-i18n`, worktree `CryptoHighwayApp-i18n`, Vite 5183
 
 Kaynak: `WEB-MIMARI-NOTU.md` §5 + §8 satır C. Kararlar KARAR 16 (not §9 D1: i18n evi Server).
