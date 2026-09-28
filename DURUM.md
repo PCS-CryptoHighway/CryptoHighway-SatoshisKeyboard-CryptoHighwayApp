@@ -88,4 +88,57 @@ sunucu JUP ve öteki piyasaları taşıyınca yalnız sunucu tarafı değişir �
 393 karesinde market şeridi ve üst menü yana kayıyor: ikisi de koddaki
 `overflow-x-auto` kaydırması (prototip düzeni, bu dilim dokunmadı).
 
+## 2026-09-28 · K10 — OFFLINE grafik satırı, Perps akışı ve rapor kartı OFFLINE (dal `sk-w3-fiyat`)
+
+**Boş grafik artık neden boş olduğunu söylüyor.** Fiyat akışı OFFLINE olunca
+(eşik rozetle aynı: `sim/prices.ts` `STALE_MS`, ölçülen ≤8 sn) grafik alanının
+ortasında tek satır: `OFFLINE · last price $… · 31s ago` (son GERÇEK fiyat +
+o fiyatın alındığı andan beri geçen süre, her saniye) ya da hiç fiyat gelmediyse
+`OFFLINE · no price from the game server yet`. Mum uydurulmaz; TradingView
+logosu (lisans) yerinde. Terminal, Focus, Duel, Royale — `PriceChart` kullanan
+her ekranda aynı.
+
+**Masaüstü sol sütun üretilmiş veriyle gerçek gibi görünmüyor.**
+- `PerpsFlowPanel`: üretilmiş defter (`usePerpsFlow` → `sim/perps-flow`) panel
+  tarafından BAŞLATILMIYOR; rozet `DEMO DATA` → ortak `StatusBadge` OFFLINE;
+  başlık `LIVE FLOW` → `FLOW`; gövde "No live flow… once the game server carries
+  them." Üretici kodu ve presenter'ın `forceWhaleLiquidation`'ı silinmedi
+  (eksiltme yok); sahte tasfiyeye tepki veren sohbet/SK·AI satırı da artık
+  tetiklenmiyor (kaynağı sahteydi).
+- `TokenCard`: `createRng` ile üretilen değerler kalktı; satırlar `—`, rozet
+  OFFLINE, alt satır "No token facts yet…". Eşikler (top 10 < %30, organik skor
+  ≥ 70) `tokenFacts()` sunucu verisi dönünce aynen çalışır.
+- ⓘ metinleri (aynı rol): `content/info/social.ts` `perps.flow` ve
+  `content/info/craft.ts` `token.card` `prototype:` satırları OFFLINE'ı anlatır
+  (eski "DEMO DATA … Binance" satırı gitti) · `content/info/live/agent.ts`
+  akış boşken `Flow · OFFLINE` (sıfır dolar "tasfiye edildi" demez).
+
+**Kanıt:** `tsc` temiz · **23 süit · 190/190** (187 + 3 nöbet:
+`tests/price-feed.test.ts` › "terminal side panels without a server source") ·
+`vite build` OK · F+A (tema) geçici birleşimi scratch'te (itilmedi): tsc 0,
+**24 süit · 195/195** (theme-lint dâhil) · kareler `karne/web/fiyat/k10-*`
+(ns1 yöntemi: 393×852, DPR 2, dokunmatik öykünme, başsız Chrome + CDP; CH
+Default ve amber aynı F+A ağacından, `sk:theme`):
+`k10-offline-393-{ch,amber}.png` (grafik satırı) ·
+`k10-offline-393-panels-{ch,amber}.png` (Perps + rapor kartı) ·
+`k10-offline-desktop-ch.png`. OFFLINE yöntemi F ile aynı
+(`SK_API_TARGET=http://127.0.0.1:9`). Sayfa genişliği 393 = 393 (yatay taşma 0).
+
+⚠ **i18n: bu dalda yok.** `sk-w2-i18n` F'ye girmedi; metinler literal. ns2
+(`sk-w2-ns2` @ 4cffc83) bu üç dosyayı anahtarlamış → birleşimde bu üç dosyada
+çakışma KESİN; çözümde F'nin davranışı + ns2'nin `t()` düzeni birlikte kalır.
+Eklenecek anahtarlar (`terminal` namespace, TR `tr-pending.json`'a):
+
+| Anahtar | EN | Not |
+|---|---|---|
+| `chart.offline.lastPrice` | `· last price ${{price}} · {{age}} ago` | `OFFLINE` sözcüğü `feed.offline` |
+| `chart.offline.noPrice` | `· no price from the game server yet` | |
+| `flow.title` | `JUPITER PERPS · FLOW` | ns2'de "… · LIVE FLOW" → değişir |
+| `flow.offline` | `No live flow. Big positions and liquidations appear here once the game server carries them.` | ns2 `flow.waiting` yerine |
+| `flow.badge` | — (silinir) | rozet `StatusBadge` → `feed.offline` |
+| `token.offline` | `No token facts yet. They appear here once the game server carries them.` | |
+| `token.badge` | — (silinir) | rozet `StatusBadge` → `feed.offline` |
+
+⏸ **Açık:** LIVE karesi — bkz. aşağıdaki satır.
+
 REBOOT öncesi (09-28 03:4x): son commit e0cb0dd (W3-fiyat bitti, itildi), commit'siz dosyalar 0, sıradaki adım: yok — `main`e ff Reader'da (sıra B → F); WS yolu G/H'de canlı denenir.

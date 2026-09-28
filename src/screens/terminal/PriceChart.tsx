@@ -141,8 +141,8 @@ function OfflineLine({ symbol }: { symbol: string }) {
   }, [offline])
   if (!offline) return null
   return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
-      <p className="rounded-sm border border-line bg-panel/90 px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
+      <p className="rounded-sm border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
         <span className="tracking-[0.2em] text-ember">OFFLINE</span>
         {quote ? ` · last price $${fmtPrice(quote.price)} · ${fmtAgo(now - quote.ts)} ago` : ' · no price from the game server yet'}
       </p>
