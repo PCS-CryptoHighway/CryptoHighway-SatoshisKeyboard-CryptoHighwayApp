@@ -1,0 +1,66 @@
+{
+  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys have no approved Turkish yet: they fall back to English and are counted as pending.",
+  "source": "sk-w3-fiyat cc952f9",
+  "pages": {
+    "landing.prototype": {
+      "how": [
+        "No blockchain and no real money in this prototype.",
+        "Prices come from the game server, which reads them from Binance. Everything else is realistic demo data.",
+        "Your progress is stored only in this browser. Reset clears it."
+      ],
+      "connects.here": "Nothing leaves your browser except price requests to the game server."
+    },
+    "landing.price": {
+      "how": [
+        "Source: the game server, which follows Binance’s BTC trades.",
+        "In this prototype: the browser asks the game server for prices every second.",
+        "No fresh price for 5 s switches the badge to OFFLINE; the last real price stays and nothing is simulated. The badge returns to LIVE with the next server price."
+      ],
+      "connects.here": "Your browser talks only to the game server. No API key."
+    },
+    "arcade.page": {
+      "connects.here": "Demo crowd stakes and a demo leaderboard (400 H2O and 250 gold a day, no NFTs); live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE."
+    },
+    "arcade.round": {
+      "connects.here": "Game server prices where the server carries the market; any market without a server price shows OFFLINE and its rounds wait."
+    },
+    "arcade.thin": {
+      "connects.here": "No price source yet: OFFLINE."
+    },
+    "arcade.streak": {
+      "connects.here": "Built from the game server’s price record; a market without one shows no history."
+    },
+    "terminal.chart": {
+      "how": [
+        "History comes from the game server’s price record; each new server price then updates the live candle.",
+        "Your entry is a solid line; liquidation and take-profit are dashed; stop-loss and trailing stop are dotted.",
+        "Up candles are cool blue, down candles are ember. No green anywhere."
+      ],
+      "connects.here": "The game server’s price record (second-level for the last minutes, minute-level before), drawn with TradingView’s open-source Lightweight Charts. No history is invented: if the server is unreachable the chart stays empty and shows OFFLINE."
+    },
+    "terminal.markets": {
+      "connects.here": "BTC, ETH, SOL and JUP from Binance in both modes; no liquidity floor or weekly vote yet. An OFFLINE tag means the game server gave no price for that market; nothing moves until it does."
+    },
+    "terminal.feed": {
+      "title": "LIVE and OFFLINE prices",
+      "how": [
+        "LIVE: the game server’s price, read every second (pushed over its socket once you are signed in).",
+        "OFFLINE: the server gave no fresh price for 5 seconds, or does not carry this market. The last real price stays on screen and nothing is simulated.",
+        "While OFFLINE shows, positions, triggers and Arcade rounds wait for the next real price."
+      ],
+      "connects.here": "The browser calls only the game server (GET /market/prices every second); the server reads the exchanges. SpaceX, KEYS and H2O have no source on the server yet, so they show OFFLINE."
+    },
+    "agent.panel": {
+      "connects.here": "A scripted command parser stands in for the model. Market readings use one-minute candles from the game server. Nothing is downloaded and nothing is sent."
+    },
+    "agent.reading": {
+      "connects.here": "One-minute candles from the game server’s price record; if the server has none, the reading says OFFLINE instead."
+    },
+    "agent.watch": {
+      "connects.here": "Live game server prices, checked every second."
+    },
+    "agent.realtx": {
+      "connects.here": "No chain and no real tokens. KEYS and H2O have no price source yet (OFFLINE), SOL is live from the game server, and nothing is sent after the demo signature."
+    }
+  }
+}
