@@ -38,3 +38,16 @@ yakaladı. Yorumlar İngilizce'ye çevrildi — bu repo İngilizce yazılıyor.
 ⏸ **Dokunulmayanlar (bilerek):** `Lane = … | 'play' | …` liderlik tablosu
 şerit kimliği (mod değil, şerit adı; kalıcı tablo anahtarlarını da etkiler),
 `SceneId`'nin `'craft'`i, ve kod adlarındaki LFA. Bunlar W1'in işi.
+
+## 2026-09-28 · W1-adres (dal `sk-w1-adres`, worktree `CryptoHighwayApp-adres`, Vite 5182) — WEB-MIMARI-NOTU §8 satır B
+
+**B1 · ölçüm + adres katmanı.** `router.update({ basepath })` TanStack
+1.170.36'da (router-core 1.171.30) **çalışıyor** — tarayıcıda ölçüldü:
+`/ranked/terminal` → mod Fun → `/fun/terminal`, eşleşme değişmedi, ara durum
+0,4 ms (aynı JS görevi, boyanmaz); geri/ileri öteki ön eke düşünce mod da
+döner; Link href'leri yeni ön ekle yazılır. Yedek plana ("ön ek yalnız giriş
+takma adı") gerek kalmadı. Vite `base: '/game/'`; dev/preview `/` → 302
+`/fun`, `/fun*` `/ranked*` → index.html (üretimde bunu Server S-web yapar).
+`src/core/appPath.ts` (appPath · modeFromPath · withBase). Kanıt: `curl`
+`/fun` `/ranked` `/fun/terminal` `/ranked/forge` 200 · `tsc` temiz ·
+**23 süit 185/185** (+5 `routing.test`) · ad 0.

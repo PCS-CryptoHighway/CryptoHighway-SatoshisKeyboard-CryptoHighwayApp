@@ -7,13 +7,24 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { router } from './router'
+import { modeFromPath } from './core/appPath'
+import { followMode, router, watchModeAddress } from './router'
 import { startInputLatencyObserver } from './core/input-latency'
 import { startSimWorker } from './sim/bridge'
 import { useGame } from './store/store'
 
 startInputLatencyObserver()
 startSimWorker(useGame.getState().worldSeed)
+
+// The address is the mode: /ranked opens Ranked even if the last visit ended in Fun, and the switch rewrites the address.
+{
+  const entry = modeFromPath(window.location.pathname)
+  if (useGame.getState().terminalMode !== entry) useGame.getState().setTerminalMode(entry)
+  watchModeAddress((mode) => useGame.getState().setTerminalMode(mode))
+  useGame.subscribe((s, prev) => {
+    if (s.terminalMode !== prev.terminalMode) followMode(s.terminalMode)
+  })
+}
 
 const queryClient = new QueryClient()
 const rootEl = document.getElementById('root')

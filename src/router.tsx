@@ -1,5 +1,6 @@
 import { createRootRoute, createRoute, createRouter, lazyRouteComponent } from '@tanstack/react-router'
 import { RootLayout } from './components/layout/RootLayout'
+import { baseFromPath, MODE_BASE, modeFromPath, withBase } from './core/appPath'
 import { Landing } from './screens/Landing'
 
 const rootRoute = createRootRoute({ component: RootLayout })
@@ -169,7 +170,32 @@ const routeTree = rootRoute.addChildren([
   arenaRoyaleRoute,
 ])
 
-export const router = createRouter({ routeTree, defaultPreload: 'intent' })
+// The address the player came in on picks the prefix: /ranked/… opens Ranked, everything else Fun.
+export const router = createRouter({
+  routeTree,
+  defaultPreload: 'intent',
+  basepath: baseFromPath(typeof window === 'undefined' ? '/' : window.location.pathname),
+})
+
+// Fun ↔ Ranked swaps the prefix in place: same screen, same search, no new history entry.
+export function followMode(mode: 'fun' | 'ranked') {
+  const base = MODE_BASE[mode]
+  if (router.basepath === base) return
+  const { pathname, search, hash, state } = router.history.location
+  router.update({ ...router.options, basepath: base })
+  router.history.replace(`${withBase(pathname, base)}${search}${hash}`, state)
+}
+
+// Back and forward can land on the other prefix; the router takes it before it reads the path.
+// Subscribed before the router mounts, so this runs ahead of the router's own load.
+export function watchModeAddress(onMode: (mode: 'fun' | 'ranked') => void): () => void {
+  return router.history.subscribe(() => {
+    const mode = modeFromPath(router.history.location.pathname)
+    if (router.basepath === MODE_BASE[mode]) return
+    router.update({ ...router.options, basepath: MODE_BASE[mode] })
+    onMode(mode)
+  })
+}
 
 declare module '@tanstack/react-router' {
   interface Register {
