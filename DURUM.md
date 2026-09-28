@@ -43,6 +43,13 @@ TS 6 kabul eden ilk sürüm; i18next ailesi RN ile aynı (25), katalog biçimi a
 **Kanıt:** `tsc --noEmit` temiz · **23 süit · 190/190** (180 eski aynen + 10 yeni) ·
 parite satırı `1 namespaces, 15 EN keys, 0 TR pending` · ad taraması `--all` 230 dosya 0 isabet.
 
+**2 · ESLint (not §5.2).** `eslint 10.11.0` + `typescript-eslint 8.70.1` + `eslint-plugin-i18next 6.1.5`;
+`eslint.config.js` yalnız `i18next/no-literal-string` (**warn**, `jsx-only`; M4'te error), `src/presenter/**`
+hariç (presenter yalnız EN, not §5.1). `npm run lint` · `npm run ad-tarama`.
+**Taban ölçümü:** **1.350 uyarı · 65/187 dosya · 0 hata** (en yoğun Launch 69 · Inventory 63 ·
+Manipulation 57 · Arcade 54 · Legend 53 · Transparency 48). D1–D4/E bu sayıyı düşürür; `jsx-only`
+prop/sim metnini saymaz (AGENT_SAYS vb. D4 elle). Kanıt: tsc temiz · 190/190 · `vite build` OK.
+
 ## 2026-09-21 · W0 — mod adları, LFK ve rota
 
 **Mod adları `play`/`craft` → `fun`/`ranked`.** Codemod **kör değil, tip
