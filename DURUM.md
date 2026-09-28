@@ -58,3 +58,13 @@ durumundan okuyanlar (`RootLayout`, `StreakToaster`, `AppBar`,
 `PresenterPanel`) **değişmedi**: `useRouterState().location.pathname` zaten
 ön eksiz (tarayıcıda ölçüldü: `/fun/lfk` → `/lfk`, dört rota). Kanıt: `tsc`
 temiz · 185/185.
+
+**B3 · presenter kapısı + embed + vercel.** §9 D7: presenter yalnız
+`import.meta.env.DEV`de (`RootLayout` `lazy` + Option+Shift+D ve
+`?presenter=1` aynı kapıda); üretim build'inde panele özgü metin **0 dosya**
+(`Replay first minute`, `Resolve events now` dist'te yok), DEV'de
+`?presenter=1` paneli açıyor (tarayıcıda ölçüldü). `PresenterPanel.tsx`
+değişmedi (kapı içeride değil, yükleyende). `src/core/embed.ts`
+`isEmbedded()` (UA `CryptoHighwayRN/` ya da `window.CryptoHighwayShell`).
+`vercel.json` silindi (başlıklar ve CSP artık Server S-web'in). `dist/index.html`
+varlıkları `/game/…`. Kanıt: `tsc` temiz · **187/187** · `vite build` ✓ · ad 0.

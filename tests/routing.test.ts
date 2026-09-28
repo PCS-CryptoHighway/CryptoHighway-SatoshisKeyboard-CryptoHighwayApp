@@ -1,6 +1,7 @@
 import { createMemoryHistory, createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { appPath, baseFromPath, MODE_BASE, modeFromPath, withBase } from '../src/core/appPath'
+import { EMBED_UA, isEmbedded } from '../src/core/embed'
 
 describe('mode addresses: /fun and /ranked', () => {
   it('the address picks the mode; anything else opens Fun', () => {
@@ -72,5 +73,27 @@ describe('router basepath follows the mode', () => {
     expect(r.buildLocation({ to: '/' }).href).toBe('/fun/')
     // The screen does not change: the match stays until the address is replaced.
     expect(r.state.matches.at(-1)?.routeId).toBe('/terminal')
+  })
+})
+
+describe('embedded in the CryptoHighway app shell', () => {
+  const setEnv = (ua: string, shell: boolean) => {
+    vi.stubGlobal('navigator', { userAgent: ua })
+    vi.stubGlobal('window', shell ? { CryptoHighwayShell: {} } : {})
+  }
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('knows the shell by its user agent or its bridge', () => {
+    setEnv(`Mozilla/5.0 (iPhone) ${EMBED_UA}2.0.0`, false)
+    expect(isEmbedded()).toBe(true)
+    setEnv('Mozilla/5.0 (iPhone) Safari/605.1', true)
+    expect(isEmbedded()).toBe(true)
+    setEnv('Mozilla/5.0 (iPhone) Safari/605.1', false)
+    expect(isEmbedded()).toBe(false)
+  })
+
+  it('is never embedded without a window', () => {
+    expect(typeof window).toBe('undefined')
+    expect(isEmbedded()).toBe(false)
   })
 })
