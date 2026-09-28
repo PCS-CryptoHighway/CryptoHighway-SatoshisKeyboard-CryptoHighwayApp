@@ -137,6 +137,12 @@ const arenaDuelRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/ArenaDuel'), 'ArenaDuel'),
 })
 
+const btcFallRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/btcfall',
+  component: lazyRouteComponent(() => import('./games/btcfall/BtcFall'), 'BtcFall'),
+})
+
 const arenaRoyaleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/arena/royale',
@@ -167,6 +173,7 @@ const routeTree = rootRoute.addChildren([
   mergeFallRoute,
   arenaDuelRoute,
   arenaRoyaleRoute,
+  btcFallRoute,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: 'intent' })
