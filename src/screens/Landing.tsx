@@ -8,6 +8,7 @@ import type { BeatId } from '../config/onboarding-beats'
 import { fmtAmount, fmtPrice } from '../core/format'
 import { play, unlockAudio } from '../fx/audio'
 import { emitAt } from '../fx/particles'
+import { useTranslation } from '../i18n'
 import type { FeedStatus } from '../sim/prices'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
@@ -20,9 +21,6 @@ import { useOnboarding } from './onboarding/onboarding'
 const BTC = MARKET_BY_ID.BTC.symbol
 const WATCHED = [BTC]
 
-const LINE1 = '> 2009. Satoshi wrote Bitcoin on this keyboard.'
-const LINE2 = '> Then it went dark.'
-const AI_LINE = "I've been asleep since 2009. The market is live. Want to feel it?"
 
 // Beat timings from the first-60-seconds table (ms from page load).
 const T_LINE1 = 300
@@ -63,16 +61,17 @@ function Cursor() {
 }
 
 function StatusBadge({ status }: { status: FeedStatus }) {
+  const { t } = useTranslation()
   if (status === 'live') {
     return (
       <span className="flex items-center gap-1.5 rounded-sm border border-data-dim px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-data">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-        LIVE
+        {t('landing:status.live')}
       </span>
     )
   }
   if (status === 'sim') {
-    return <span className="rounded-sm border border-amber-faint px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">SIM</span>
+    return <span className="rounded-sm border border-amber-faint px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">{t('landing:status.inGame')}</span>
   }
   return <span className="px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-faint">…</span>
 }
@@ -89,6 +88,10 @@ export function Landing() {
   const [elapsed, setElapsed] = useState(0)
   const [aiChars, setAiChars] = useState(0)
   const [coarse] = useState(() => window.matchMedia('(pointer: coarse)').matches)
+  const { t } = useTranslation()
+  const LINE1 = t('landing:intro.line1')
+  const LINE2 = t('landing:intro.line2')
+  const AI_LINE = t('landing:ai.wake')
   useWatchSymbols(WATCHED)
 
   // A fresh first minute on every visit; players who finished it go to the terminal.
@@ -222,13 +225,13 @@ export function Landing() {
         <AppBar />
       ) : (
         <div className="fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-2 border-b border-line bg-ink/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-amber-dim backdrop-blur">
-          <span>Prototype · no blockchain · no real money · demo data</span>
+          <span>{t('landing:strip')}</span>
           <Info id="landing.prototype" />
         </div>
       )}
       {!showAppBar && gold > 0 && (
         <div data-gold-counter className="fixed right-3 top-10 z-30 flex items-center gap-1.5 rounded-sm border border-amber-dim bg-panel/90 px-2 py-1 text-xs tabular-nums">
-          {fmtAmount(gold)} gold <Info id="bar.gold" />
+          {t('appbar:gold', { amount: fmtAmount(gold) })} <Info id="bar.gold" />
         </div>
       )}
 
@@ -274,7 +277,7 @@ export function Landing() {
 
         <div className={`relative z-10 flex w-full max-w-[980px] flex-col items-center gap-3 ${beat === 'strike-offer' ? 'sm:-mt-12' : ''}`}>
           {beat === 'prompt' && (
-            <span className="animate-pulse-amber text-xs uppercase tracking-[0.3em] sm:text-sm">{coarse ? 'Tap the keyboard' : 'Press any key to wake it'}</span>
+            <span className="animate-pulse-amber text-xs uppercase tracking-[0.3em] sm:text-sm">{coarse ? t('landing:prompt.tap') : t('landing:prompt.press')}</span>
           )}
           {beat === 'awake' && aiChars > 0 && (
             <p className="flex w-full items-start gap-3 text-sm text-data sm:text-base">

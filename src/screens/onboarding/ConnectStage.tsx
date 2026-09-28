@@ -6,16 +6,17 @@ import { WalletSheet } from '../../components/wallet/WalletSheet'
 import { DEMO } from '../../config/demo-params'
 import { fmtAmount, fmtUsd } from '../../core/format'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { fmtLeverage, keyboardName, leverageOf } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 
 const IDENTITY_MS = 8_000
-const AI_TRIAL_LINE = 'Paragon is mine for 30 minutes. Forge your own to keep it.'
 
 function ConnectOffer() {
   const gold = useGame((s) => s.balances.gold)
   const [open, setOpen] = useState(false)
+  const { t } = useTranslation()
 
   useEffect(() => {
     // Replaying the first minute with a wallet already connected: go straight to the Arcade call.
@@ -28,8 +29,8 @@ function ConnectOffer() {
       animate={{ opacity: 1, y: 0 }}
       className="w-full max-w-[560px] rounded-lg border border-amber bg-panel/95 p-4 text-center shadow-2xl sm:p-5"
     >
-      <p className="text-base font-bold sm:text-lg">Keep your gold and trial keyboard</p>
-      <p className="mt-1 text-sm text-amber-dim">Connect in 3 seconds · {fmtAmount(gold)} gold waiting</p>
+      <p className="text-base font-bold sm:text-lg">{t('wallet:offer.title')}</p>
+      <p className="mt-1 text-sm text-amber-dim">{t('wallet:offer.sub', { gold: fmtAmount(gold) })}</p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button
           type="button"
@@ -39,10 +40,10 @@ function ConnectOffer() {
           }}
           className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink"
         >
-          Connect wallet
+          {t('wallet:offer.connect')}
         </button>
         <button type="button" onPointerDown={() => useOnboarding.getState().patch({ beat: 'arcade-call' })} className="px-3 py-2 text-xs text-amber-dim hover:text-amber">
-          Not now
+          {t('common:notNow')}
         </button>
         <Info id="wallet.connect" />
       </div>
@@ -54,6 +55,8 @@ function ConnectOffer() {
 function Identity() {
   const wallet = useGame((s) => s.wallet)
   const [aiChars, setAiChars] = useState(0)
+  const { t } = useTranslation()
+  const AI_TRIAL_LINE = t('wallet:identity.ai')
 
   useEffect(() => {
     const timers: number[] = []
@@ -81,13 +84,13 @@ function Identity() {
 
   return (
     <div className="flex w-full max-w-[760px] flex-col items-center gap-3 text-center">
-      <p className="text-[10px] tracking-[0.3em] text-amber-dim">CONNECTED</p>
+      <p className="text-[10px] tracking-[0.3em] text-amber-dim">{t('wallet:identity.connected')}</p>
       <div className="flex items-center gap-2 text-3xl font-bold sm:text-4xl">
         <GlitchText text={wallet.handle} durationMs={900} className="glow" />
         <Info id="wallet.handle" />
       </div>
       <p className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-dim">
-        Starter pack: +{fmtUsd(DEMO.starterPack.usd)} · +{DEMO.starterPack.gold} gold · +{DEMO.starterPack.h2o} H2O
+        {t('wallet:identity.starter', { usd: fmtUsd(DEMO.starterPack.usd), gold: DEMO.starterPack.gold, h2o: DEMO.starterPack.h2o })}
         <Info id="wallet.starter" />
       </p>
       <div className="mt-1 grid w-full gap-3 sm:grid-cols-[1fr_auto]">
@@ -98,7 +101,7 @@ function Identity() {
         <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel/90 px-3 py-2 text-left text-xs">
           <div>
             <div className="font-bold">{keyboardName('standard', 0)}</div>
-            <div className="text-amber-dim">{fmtLeverage(leverageOf('standard', 0))} · 10 levels + transform</div>
+            <div className="text-amber-dim">{t('wallet:identity.levels', { leverage: fmtLeverage(leverageOf('standard', 0)) })}</div>
           </div>
           <Info id="bar.standard" />
         </div>

@@ -15,6 +15,8 @@ import { fmtClock, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/for
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
+import { Trans } from 'react-i18next'
+import { useTranslation } from '../../i18n'
 import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type Round } from '../../sim/arcade'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
@@ -34,14 +36,15 @@ function useEntry(round: Round | null) {
 function PoolBar({ up, down }: { up: number; down: number }) {
   const total = up + down
   const share = total > 0 ? up / total : 0.5
+  const { t } = useTranslation()
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="text-data">UP {fmtUsd(up)}</span>
+        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
-          pool {fmtUsd(total)} <Info id="arcade.pool" />
+          {t('strike:arcade.pool.total', { amount: fmtUsd(total) })} <Info id="arcade.pool" />
         </span>
-        <span className="text-ember">DOWN {fmtUsd(down)}</span>
+        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down) })}</span>
       </div>
       <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-ember">
         <div className="absolute inset-y-0 left-0 w-full origin-left bg-data transition-transform duration-150" style={{ transform: `scaleX(${share})` }} />
@@ -52,6 +55,7 @@ function PoolBar({ up, down }: { up: number; down: number }) {
 
 function SideButton({ side, multiple, onPick, chosen, disabled }: { side: ArcadeSide; multiple: number; onPick: (s: ArcadeSide) => void; chosen: boolean; disabled: boolean }) {
   const up = side === 'up'
+  const { t } = useTranslation()
   return (
     <motion.button
       type="button"
@@ -62,8 +66,8 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
         up ? 'border-data text-data' : 'border-ember text-ember'
       } ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
-      <span className="text-xl tracking-[0.25em]">{up ? '▲ UP' : '▼ DOWN'}</span>
-      <span className="mt-1 text-xs font-normal tabular-nums text-amber">×{multiple.toFixed(2)} if it wins</span>
+      <span className="text-xl tracking-[0.25em]">{up ? t('strike:arcade.side.up') : t('strike:arcade.side.down')}</span>
+      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('strike:arcade.ifWins', { multiple: multiple.toFixed(2) })}</span>
     </motion.button>
   )
 }
@@ -75,6 +79,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
   const now = useClockNow(100)
   const [stake, setStake] = useState<number>(DEMO.arcade.defaultStake)
   const locked = round != null && now >= round.lockAt
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (!round) useOnboarding.getState().patch({ arcadeRound: newRound() })
@@ -88,7 +93,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       play('clang', { gain: 0.3, rate: 1.6 })
       useOnboarding.getState().patch({ beat: 'arcade-locked' })
     } else {
-      pushToast({ tone: 'info', title: 'Round locked without you', body: 'The next round starts in 0:12.' })
+      pushToast({ tone: 'info', title: t('strike:arcade.toast.lockedWithout'), body: t('strike:arcade.toast.nextRound') })
       useOnboarding.getState().patch({ arcadeRound: newRound() })
     }
   }, [locked])
@@ -112,7 +117,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       play('thock', { gain: 0.7 })
       kbRef.current?.flash(side === 'up' ? 'ArrowRight' : 'ArrowLeft')
     } else {
-      pushToast({ tone: 'risk', title: result === 'no-gold' ? 'Not enough gold for the entry' : result === 'no-funds' ? 'Not enough virtual dollars' : 'Already in this round' })
+      pushToast({ tone: 'risk', title: result === 'no-gold' ? t('strike:arcade.toast.noGold') : result === 'no-funds' ? t('strike:arcade.toast.noFunds') : t('strike:arcade.toast.already') })
     }
   }
 
@@ -133,10 +138,10 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-[640px] rounded-lg border border-line bg-panel/95 p-4 shadow-2xl sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber-dim">
-          ARCADE · BTC 1-MIN ROUND <Info id="arcade.round" />
+          {t('strike:arcade.call.title', { market: 'BTC' })} <Info id="arcade.round" />
         </span>
         <span className="text-sm tabular-nums">
-          starts in <b className="text-amber">{fmtClock(round.lockAt - now)}</b>
+          <Trans i18nKey="strike:arcade.startsIn" values={{ time: fmtClock(round.lockAt - now) }} components={{ b: <b className="text-amber" /> }} />
         </span>
       </div>
       <PoolBar up={pools.up} down={pools.down} />
@@ -158,15 +163,15 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
             </button>
           ))}
         </div>
-        <span className="text-amber-dim">entry {DEMO.arcade.entryGold} gold · stake in virtual $</span>
+        <span className="text-amber-dim">{t('strike:arcade.entry', { gold: DEMO.arcade.entryGold })}</span>
       </div>
       <p className="mt-2 min-h-[1.25rem] text-center text-sm">
         {entry ? (
           <span className="text-data">
-            You’re in: {entry.side.toUpperCase()} {fmtUsd(entry.stake)}. No cancel after entry.
+            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake) })}
           </span>
         ) : (
-          <span className="text-amber-dim">Pick a side before the lock. ↑ and ↓ work too.</span>
+          <span className="text-amber-dim">{t('strike:arcade.pick')}</span>
         )}
       </p>
     </motion.div>
@@ -175,6 +180,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
 
 function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
   const [rect, setRect] = useState<DOMRect | null>(null)
+  const { t } = useTranslation()
   useLayoutEffect(() => {
     const measure = () => setRect(kbRef.current?.keyElement('Escape')?.getBoundingClientRect() ?? null)
     measure()
@@ -195,7 +201,7 @@ function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
       style={{ left: rect.left, top: rect.top - rect.height * 0.9, width: rect.width, height: rect.height * 1.6 }}
     >
       <Flame className="h-7 w-6" />
-      <span className="glow">Day {days}</span>
+      <span className="glow">{t('appbar:day', { days })}</span>
     </motion.div>,
     document.body,
   )
@@ -208,6 +214,7 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
   const quote = useQuote(SYMBOL)
   const now = useClockNow(250)
   const [points, setPoints] = useState<number[]>([])
+  const { t } = useTranslation()
   const price = quote?.price
 
   useEffect(() => {
@@ -235,35 +242,35 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
       <FlameOnKey kbRef={kbRef} days={days} />
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber">
-          LOCKED · BTC 1-MIN ROUND <Info id="arcade.round" />
+          {t('strike:arcade.locked.title', { market: 'BTC' })} <Info id="arcade.round" />
         </span>
         <span className="text-sm tabular-nums">
-          closes in <b className="text-amber">{fmtClock(remaining)}</b>
+          <Trans i18nKey="strike:arcade.closesIn" values={{ time: fmtClock(remaining) }} components={{ b: <b className="text-amber" /> }} />
         </span>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] tabular-nums">
         <div>
-          <div className="text-amber-dim">lock</div>
-          <div>{lock != null ? `$${fmtPrice(lock)}` : 'locking…'}</div>
+          <div className="text-amber-dim">{t('strike:arcade.lock')}</div>
+          <div>{lock != null ? `$${fmtPrice(lock)}` : t('strike:arcade.locking')}</div>
         </div>
         <div className="text-center">
-          <div className="text-amber-dim">now</div>
+          <div className="text-amber-dim">{t('strike:arcade.now')}</div>
           <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown)}</div>
         </div>
         <div className="text-right">
-          <div className="text-amber-dim">you</div>
+          <div className="text-amber-dim">{t('strike:arcade.you')}</div>
           <div>
-            {entry.side.toUpperCase()} {fmtUsd(entry.stake)}
+            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake)}
             {multiple != null && <span className="text-amber-dim"> ×{multiple.toFixed(2)}</span>}
           </div>
         </div>
       </div>
       <Sparkline points={points} baseline={lock} height={72} className="mt-2" />
       <p className={`mt-1 text-center text-sm font-bold ${winning === entry.side ? 'text-data' : winning ? 'text-ember' : 'text-amber-dim'}`}>
-        {winning === entry.side ? 'Winning right now' : winning ? 'Losing right now' : 'Level with the lock'}
+        {winning === entry.side ? t('strike:arcade.winning') : winning ? t('strike:arcade.losing') : t('strike:arcade.level')}
       </p>
       <p className="mt-2 flex items-center justify-center gap-2 text-[11px] text-amber">
-        <Flame /> Day {days} · Daily Streak started <Info id="bar.streak" />
+        <Flame /> {t('strike:arcade.streakStarted', { days })} <Info id="bar.streak" />
       </p>
     </div>
   )
@@ -274,6 +281,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
   const entry = useEntry(round)
   const navigate = useNavigate()
   const s = entry?.settlement ?? null
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (!s) return
@@ -310,25 +318,25 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
       transition={{ type: 'spring', stiffness: 480, damping: 22 }}
       className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${s.outcome === 'win' ? 'border-data' : s.outcome === 'loss' ? 'border-ember' : 'border-amber'}`}
     >
-      <div className="text-[10px] tracking-[0.3em] text-amber-dim">ARCADE · BTC 1-MIN ROUND · RESULT</div>
-      {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">JACKPOT</div>}
+      <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: 'BTC' })}</div>
+      {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('strike:arcade.jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
         {s.outcome === 'win' ? <CountUp value={s.profit} format={fmtSignedUsd} durationMs={900} /> : fmtSignedUsd(s.profit)}
       </div>
       <p className="mt-2 text-sm text-amber/90">
         {s.outcome === 'refund'
-          ? 'Level with the lock: stake returned.'
-          : `Bitcoin went ${s.winningSide}${s.outcome === 'win' && s.jackpot ? ' and the smaller side won' : ''}.`}
+          ? t('strike:arcade.refund')
+          : t(`strike:arcade.${s.outcome === 'win' && s.jackpot ? 'wentJackpot' : 'went'}.${s.winningSide === 'up' ? 'up' : 'down'}`)}
       </p>
       <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
-        lock ${fmtPrice(entry.lockPrice ?? 0)} → close ${fmtPrice(entry.closePrice ?? 0)}
+        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0), close: fmtPrice(entry.closePrice ?? 0) })}
       </p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button type="button" onPointerDown={toTerminal} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
-          Open the terminal
+          {t('strike:arcade.openTerminal')}
         </button>
         <button type="button" onPointerDown={nextRound} className="rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim">
-          Next round in 0:12
+          {t('strike:arcade.nextRound')}
         </button>
       </div>
     </motion.div>

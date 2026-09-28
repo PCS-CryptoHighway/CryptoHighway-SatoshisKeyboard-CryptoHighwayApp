@@ -6,6 +6,7 @@ import { DEMO } from '../../config/demo-params'
 import { fmtInt, fmtPct } from '../../core/format'
 import { createRng } from '../../core/rng'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { CHAT_AFTER_LOSS, CHAT_AFTER_WIN, makeHandle } from '../../sim/handles'
 import { tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
@@ -21,6 +22,7 @@ export function LeaderboardSlide() {
   const [rank, setRank] = useState(0)
   const [chat, setChat] = useState<{ handle: string; line: string } | null>(null)
   const tradeId = outcome?.trade.id
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (!show || !field || !outcome) return
@@ -50,12 +52,12 @@ export function LeaderboardSlide() {
           className="fixed bottom-3 right-3 z-30 w-[min(340px,calc(100vw-24px))] rounded-lg border border-line bg-panel/95 p-3 text-xs shadow-2xl backdrop-blur sm:bottom-auto sm:top-20"
         >
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[10px] tracking-[0.25em] text-amber-dim">FIRST STRIKE · THIS MINUTE</span>
+            <span className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:board.title')}</span>
             <Info id="strike.leaderboard" />
           </div>
           <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            {fmtInt(DEMO.field.playersLive)} players live <Info id="strike.result" />
+            {t('strike:board.live', { players: fmtInt(DEMO.field.playersLive) })} <Info id="strike.result" />
           </div>
           <ol className="space-y-1">
             {field.top.map((row, i) => (
@@ -75,7 +77,7 @@ export function LeaderboardSlide() {
               #<CountUp value={rank} format={fmtInt} durationMs={1_400} />
               {field.rankAfter < field.rankAtZero && <span className="text-data">▲</span>}
             </span>
-            <span className="min-w-0 flex-1 truncate font-bold">{wallet?.handle ?? 'YOU'}</span>
+            <span className="min-w-0 flex-1 truncate font-bold">{wallet?.handle ?? t('strike:board.you')}</span>
             <span className={outcome.trade.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(outcome.trade.pnlPct)}</span>
           </div>
           <AnimatePresence>

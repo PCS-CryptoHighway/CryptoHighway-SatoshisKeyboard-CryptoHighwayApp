@@ -11,6 +11,8 @@ import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emit, emitAt } from '../../fx/particles'
+import { Trans } from 'react-i18next'
+import { useTranslation } from '../../i18n'
 import { callSim } from '../../sim/bridge'
 import { fmtLeverage, leverageOf } from '../../sim/keyboard'
 import { closePosition, markPosition, openPosition, type Side } from '../../sim/perps'
@@ -60,6 +62,7 @@ function beginStrike(side: Side, kbRef: KbRef) {
 
 function StrikeKey({ side, onPick, delay }: { side: Side; onPick: (side: Side) => void; delay: number }) {
   const long = side === 'long'
+  const { t } = useTranslation()
   return (
     <motion.button
       type="button"
@@ -73,8 +76,8 @@ function StrikeKey({ side, onPick, delay }: { side: Side; onPick: (side: Side) =
       }`}
     >
       <span className="text-3xl leading-none sm:text-4xl">{long ? '↑' : '↓'}</span>
-      <span className="mt-1 text-lg tracking-[0.25em] sm:text-xl">{long ? 'LONG' : 'SHORT'}</span>
-      <span className="mt-1 text-[10px] font-normal tracking-wider text-amber-dim">{long ? 'price goes up' : 'price goes down'}</span>
+      <span className="mt-1 text-lg tracking-[0.25em] sm:text-xl">{long ? t('strike:key.long') : t('strike:key.short')}</span>
+      <span className="mt-1 text-[10px] font-normal tracking-wider text-amber-dim">{long ? t('strike:key.long.hint') : t('strike:key.short.hint')}</span>
     </motion.button>
   )
 }
@@ -84,6 +87,7 @@ function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
   const now = useClockNow(50)
   const picked = useRef(false)
   const elapsed = now - ringStart
+  const { t } = useTranslation()
 
   useEffect(() => {
     if (elapsed < DEMO.firstStrike.offerRingMs) return
@@ -126,7 +130,7 @@ function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
         <StrikeKey side="short" onPick={pick} delay={0.08} />
       </div>
       <p className="flex items-center gap-2 text-center text-xs text-amber-dim sm:text-sm">
-        Virtual money. Real market. No sign-up. <Info id="strike.offer" />
+        {t('strike:offer.note')} <Info id="strike.offer" />
       </p>
     </div>
   )
@@ -142,6 +146,7 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
   const lastTick = useRef(0)
   const lastBeat = useRef(-1)
   const finished = useRef(false)
+  const { t } = useTranslation()
 
   const finish = useCallback(
     (reason: 'manual' | 'strike-timer') => {
@@ -227,19 +232,19 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
   return (
     <div className="flex w-full max-w-[760px] flex-col items-center gap-3">
       <div className="flex items-center gap-2 text-[11px] tracking-[0.2em]">
-        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">TRIAL PARAGON {fmtLeverage(LEVERAGE)}</span>
+        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">{t('strike:trial.badge', { leverage: fmtLeverage(LEVERAGE) })}</span>
         <Info id="strike.trial" />
       </div>
       {!strike || !mark ? (
-        <p className="animate-pulse-amber py-6 text-sm tracking-[0.3em]">TRANSFORMING</p>
+        <p className="animate-pulse-amber py-6 text-sm tracking-[0.3em]">{t('strike:transforming')}</p>
       ) : (
         <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-md border border-line bg-panel/90 px-3 py-3 sm:px-5">
           <div className="text-[11px] leading-relaxed sm:text-xs">
             <div className={`font-bold ${strike.position.side === 'long' ? 'text-data' : 'text-ember'}`}>
-              {strike.position.side === 'long' ? '↑ LONG' : '↓ SHORT'} BTC
+              {t(strike.position.side === 'long' ? 'strike:live.long' : 'strike:live.short', { market: MARKET.id })}
             </div>
-            <div className="text-amber-dim">entry ${fmtPrice(strike.position.entryPrice)}</div>
-            <div className="text-amber-dim">size {fmtUsd(strike.position.size)}</div>
+            <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(strike.position.entryPrice) })}</div>
+            <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(strike.position.size) })}</div>
           </div>
           <div className="text-center">
             <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${mark.pnlNet >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(mark.pnlNet)}</div>
@@ -249,7 +254,7 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
             <div className="h-5">
               {combo >= 3 && (
                 <motion.div key={combo} initial={{ scale: 1.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glow text-xs font-bold tracking-[0.3em] text-amber">
-                  COMBO ×{combo}
+                  {t('strike:live.combo', { n: combo })}
                 </motion.div>
               )}
             </div>
@@ -260,13 +265,13 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
               <span className="absolute inset-0 flex items-center justify-center text-sm tabular-nums">{seconds}</span>
             </div>
             <button type="button" onPointerDown={() => finish('manual')} className="text-[10px] tracking-wider text-amber-dim hover:text-amber">
-              CLOSE NOW
+              {t('strike:live.closeNow')}
             </button>
           </div>
         </div>
       )}
       <p className="flex items-center gap-2 text-[11px] text-amber-dim">
-        Costs are on us for your First Strike <Info id="strike.costs" />
+        {t('strike:live.costs')} <Info id="strike.costs" />
       </p>
     </div>
   )
@@ -275,6 +280,7 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
 function FlyingGold({ amount }: { amount: number }) {
   const [path, setPath] = useState<{ from: DOMRect; to: DOMRect } | null>(null)
   const [done, setDone] = useState(false)
+  const { t } = useTranslation()
 
   useLayoutEffect(() => {
     const t = window.setTimeout(() => {
@@ -298,7 +304,7 @@ function FlyingGold({ amount }: { amount: number }) {
         emit('spark', path.to.left + path.to.width / 2, path.to.top + path.to.height / 2, 16, 0.8)
       }}
     >
-      +{amount} gold
+      {t('strike:gold.plus', { amount })}
     </motion.span>,
     document.body,
   )
@@ -306,6 +312,7 @@ function FlyingGold({ amount }: { amount: number }) {
 
 function ResultCard() {
   const outcome = useOnboarding((s) => s.outcome)
+  const { t } = useTranslation()
   if (!outcome) return null
   const { trade, gold, won, field } = outcome
   const flat = Math.abs(trade.pnlNet) < FLAT_USD
@@ -325,7 +332,7 @@ function ResultCard() {
       className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${won ? 'border-data' : flat ? 'border-amber' : 'border-ember'}`}
     >
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">
-        FIRST STRIKE · {trade.side.toUpperCase()} BTC · {fmtLeverage(trade.leverage)}
+        {t('strike:result.title', { side: t(trade.side === 'long' ? 'strike:key.long' : 'strike:key.short'), market: MARKET.id, leverage: fmtLeverage(trade.leverage) })}
       </div>
       <div className={`mt-2 text-4xl font-bold tabular-nums sm:text-5xl ${won ? 'glow text-data' : flat ? 'text-amber' : 'text-ember'}`}>
         {fmtSignedUsd(trade.pnlNet)} <span className="text-2xl sm:text-3xl">({fmtPct(trade.pnlPct)})</span>
@@ -334,30 +341,30 @@ function ResultCard() {
         {won ? (
           field ? (
             <span>
-              You beat <b className="text-amber">{field.percentile}%</b> of players this minute
+              <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile }} components={{ b: <b className="text-amber" /> }} />
             </span>
           ) : (
-            <span className="text-amber-dim">Ranking you against this minute…</span>
+            <span className="text-amber-dim">{t('strike:result.ranking')}</span>
           )
         ) : (
-          <span className="text-amber/90">{flat ? 'Flat: the price held still. Nothing burned, no real money.' : 'nothing burned, no real money'}</span>
+          <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>
         )}
         <Info id="strike.result" />
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         {gold > 0 && (
           <span data-reward-gold className="rounded-sm border border-amber px-2 py-1 text-sm font-bold text-amber">
-            +{gold} gold
+            {t('strike:gold.plus', { amount: gold })}
           </span>
         )}
         {!won && (
           <button type="button" onPointerDown={revenge} className="animate-pulse-amber rounded-sm border border-ember px-3 py-1 text-sm font-bold text-ember">
-            {flat ? 'Again?' : 'Revenge?'}
+            {flat ? t('strike:result.again') : t('strike:result.revenge')}
           </button>
         )}
       </div>
       <p className="mt-3 flex items-center justify-center gap-2 text-[11px] text-amber-dim">
-        Costs on us: this strike would have cost {fmtUsd(trade.giftedCosts)} <Info id="strike.costs" />
+        {t('strike:result.costs', { cost: fmtUsd(trade.giftedCosts) })} <Info id="strike.costs" />
       </p>
       {gold > 0 && <FlyingGold amount={gold} />}
     </motion.div>

@@ -5,6 +5,7 @@ import { DEMO } from '../../config/demo-params'
 import { fmtAmount, fmtClock, fmtDuration, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { nextCutoffAt } from '../../sim/competition'
 import { shortAddress } from '../../sim/handles'
 import { tierName } from '../../sim/keyboard'
@@ -18,29 +19,29 @@ import { ChatPanel } from '../social/ChatPanel'
 import { NoticeBell } from './NoticeBell'
 
 const NAV = [
-  { to: '/terminal', label: 'TERMINAL' },
-  { to: '/arcade', label: 'ARCADE' },
-  { to: '/manipulation', label: 'MANIPULATION' },
-  { to: '/lfk', label: 'LFK' },
-  { to: '/forge', label: 'FORGE' },
-  { to: '/packs', label: 'PACKS' },
-  { to: '/leaderboards', label: 'BOARDS' },
-  { to: '/legend', label: 'LEGEND' },
+  { to: '/terminal', labelKey: 'appbar:nav.terminal' },
+  { to: '/arcade', labelKey: 'appbar:nav.arcade' },
+  { to: '/manipulation', labelKey: 'appbar:nav.manipulation' },
+  { to: '/lfk', labelKey: 'appbar:nav.lfk' },
+  { to: '/forge', labelKey: 'appbar:nav.forge' },
+  { to: '/packs', labelKey: 'appbar:nav.packs' },
+  { to: '/leaderboards', labelKey: 'appbar:nav.boards' },
+  { to: '/legend', labelKey: 'appbar:nav.legend' },
 ] as const
 
 const MORE = [
-  { to: '/inventory', label: 'INVENTORY' },
-  { to: '/events', label: 'EVENT MARKETS' },
-  { to: '/launch', label: 'TOKEN LAUNCH' },
-  { to: '/merge-fall', label: 'MERGE FALL' },
-  { to: '/arena/duel', label: 'PVP ARENA' },
-  { to: '/council', label: 'COUNCIL' },
-  { to: '/vote', label: 'VOTE' },
-  { to: '/hall', label: 'HALL OF CHAMPIONS' },
-  { to: '/streak', label: 'STREAK & QUESTS' },
-  { to: '/invite', label: 'INVITE & GIFT' },
-  { to: '/profile', label: 'PROFILE' },
-  { to: '/transparency', label: 'TRANSPARENCY' },
+  { to: '/inventory', labelKey: 'appbar:nav.inventory' },
+  { to: '/events', labelKey: 'appbar:nav.events' },
+  { to: '/launch', labelKey: 'appbar:nav.launch' },
+  { to: '/merge-fall', labelKey: 'appbar:nav.mergeFall' },
+  { to: '/arena/duel', labelKey: 'appbar:nav.arena' },
+  { to: '/council', labelKey: 'appbar:nav.council' },
+  { to: '/vote', labelKey: 'appbar:nav.vote' },
+  { to: '/hall', labelKey: 'appbar:nav.hall' },
+  { to: '/streak', labelKey: 'appbar:nav.streak' },
+  { to: '/invite', labelKey: 'appbar:nav.invite' },
+  { to: '/profile', labelKey: 'appbar:nav.profile' },
+  { to: '/transparency', labelKey: 'appbar:nav.transparency' },
 ] as const
 
 export function Flame({ className = '' }: { className?: string }) {
@@ -66,10 +67,11 @@ function ChatButton() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const mentions = useChat((s) => s.mentions)
   const [open, setOpen] = useState(false)
+  const { t } = useTranslation()
   if (craft && pathname === '/terminal') return null
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger aria-label={`Play chat${mentions > 0 ? `, ${mentions} mentions` : ''}`} className="relative shrink-0 rounded-sm px-1.5 py-1 text-amber-dim hover:text-amber">
+      <Popover.Trigger aria-label={mentions > 0 ? t('appbar:chat.aria.mentions', { n: mentions }) : t('appbar:chat.aria')} className="relative shrink-0 rounded-sm px-1.5 py-1 text-amber-dim hover:text-amber">
         <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
           <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
         </svg>
@@ -94,6 +96,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const [walletOpen, setWalletOpen] = useState(false)
   const [pathOpen, setPathOpen] = useState(false)
   const guide = useFirstSteps()
+  const { t } = useTranslation()
   const trials = keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
   // The newest trial keyboard names the chip: Paragon, then Ancient, then Legendary.
   const trial = trials[trials.length - 1]
@@ -119,22 +122,22 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           <span className="hidden text-xs font-bold tracking-[0.2em] lg:inline">SATOSHI&apos;S KEYBOARD</span>
         </Link>
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">
-          PROTOTYPE <Info id="landing.prototype" />
+          {t('appbar:prototype')} <Info id="landing.prototype" />
         </span>
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t('appbar:nav.aria')}>
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim hover:text-amber" activeProps={{ className: 'bg-amber/10 text-amber' }}>
-              {n.label}
+              {t(n.labelKey)}
             </Link>
           ))}
           <DropdownMenu.Root modal={false}>
-            <DropdownMenu.Trigger className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">MORE ▾</DropdownMenu.Trigger>
+            <DropdownMenu.Trigger className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">{t('appbar:nav.more')}</DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content align="start" sideOffset={6} className="z-[62] min-w-[210px] rounded-md border border-line bg-panel p-1 font-mono shadow-2xl">
                 {MORE.map((m) => (
                   <DropdownMenu.Item key={m.to} asChild>
                     <Link to={m.to} className="block rounded-sm px-2.5 py-1.5 text-[11px] tracking-[0.15em] text-amber-dim outline-none data-[highlighted]:bg-amber/10 data-[highlighted]:text-amber" activeProps={{ className: 'text-amber' }}>
-                      {m.label}
+                      {t(m.labelKey)}
                     </Link>
                   </DropdownMenu.Item>
                 ))}
@@ -147,7 +150,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           {nextCutoffAt(windowStart) - now <= 60_000 && (
             <Stat>
               <Link to="/leaderboards" className="shrink-0 animate-pulse rounded-sm border border-ember px-2 py-0.5 text-[11px] font-bold tabular-nums text-ember">
-                CUTOFF {fmtDuration(nextCutoffAt(windowStart) - now)}
+                {t('appbar:cutoff', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}
               </Link>
               <Info id="craft.cutoff" />
             </Stat>
@@ -156,18 +159,18 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           <Stat>
             <Popover.Root open={pathOpen} onOpenChange={setPathOpen}>
               <Popover.Trigger
-                aria-label={trial ? 'Your first 30 minutes' : 'Your first steps'}
+                aria-label={trial ? t('appbar:trial.aria') : t('appbar:guide.aria')}
                 className={`shrink-0 rounded-sm border px-1.5 py-0.5 data-[state=open]:border-amber ${
                   ending ? 'animate-pulse border-ember font-bold text-ember' : trial ? 'border-amber-dim text-amber hover:border-amber' : 'border-line text-amber-dim hover:border-amber hover:text-amber'
                 }`}
               >
                 {trial ? (
                   <>
-                    <span className={ending ? '' : 'text-amber-dim'}>{ending ? 'TRIAL ENDS' : 'TRIAL'}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
+                    <span className={ending ? '' : 'text-amber-dim'}>{ending ? t('appbar:trial.ends') : t('appbar:trial')}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
                   </>
                 ) : (
                   <>
-                    <span className="tracking-[0.15em]">GUIDE</span> {guide.next ? `${guide.done.length}/${guide.steps.length}` : '✓'}
+                    <span className="tracking-[0.15em]">{t('appbar:guide')}</span> {guide.next ? `${guide.done.length}/${guide.steps.length}` : '✓'}
                   </>
                 )}
               </Popover.Trigger>
@@ -184,18 +187,18 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
             <Info id="bar.usd" />
           </Stat>
           <Stat attr={{ 'data-gold-counter': '' }}>
-            <CountUp value={balances.gold} format={(n) => `${fmtAmount(n, 1)} gold`} />
+            <CountUp value={balances.gold} format={(n) => t('appbar:gold', { amount: fmtAmount(n, 1) })} />
             <Info id="bar.gold" />
           </Stat>
           <Stat>
-            <CountUp value={balances.h2o} format={(n) => `${fmtAmount(n, 1)} H2O`} className="text-data" />
+            <CountUp value={balances.h2o} format={(n) => t('appbar:h2o', { amount: fmtAmount(n, 1) })} className="text-data" />
             <Info id="bar.h2o" />
           </Stat>
           {streak.days > 0 && (
             <Stat>
               <Link to="/streak" className="flex items-center gap-1.5 hover:text-amber">
                 <Flame />
-                <span>Day {streak.days}</span>
+                <span>{t('appbar:day', { days: streak.days })}</span>
               </Link>
               <Info id="bar.streak" />
             </Stat>
@@ -212,17 +215,17 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           ) : (
             <Stat>
               <button type="button" onPointerDown={() => setWalletOpen(true)} className="pressable shrink-0 rounded-sm bg-amber px-2.5 py-1 text-[11px] font-bold text-ink">
-                Connect
+                {t('appbar:connect')}
               </button>
               <Info id="wallet.connect" />
             </Stat>
           )}
         </div>
       </div>
-      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label="Main">
+      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label={t('appbar:nav.aria')}>
         {[...NAV, ...MORE].map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
-            {n.label}
+            {t(n.labelKey)}
           </Link>
         ))}
       </nav>
