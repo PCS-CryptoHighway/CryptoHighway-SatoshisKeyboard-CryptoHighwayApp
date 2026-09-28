@@ -68,3 +68,14 @@ değişmedi (kapı içeride değil, yükleyende). `src/core/embed.ts`
 `isEmbedded()` (UA `CryptoHighwayRN/` ya da `window.CryptoHighwayShell`).
 `vercel.json` silindi (başlıklar ve CSP artık Server S-web'in). `dist/index.html`
 varlıkları `/game/…`. Kanıt: `tsc` temiz · **187/187** · `vite build` ✓ · ad 0.
+
+**B4 · §9 D6.** `SceneId 'craft'` → `'ranked'` (`config/scenes.ts` — not
+`types/*` diyordu, tip burada yaşıyor; `PresenterPanel` tek karşılaştırma
+satırı). Kalıcı değil (yalnız panelin `useState`i) → göç gerekmedi. `Lane
+'play'` (liderlik şeridi anahtarı, `Leaderboards.tsx`) **kalır**; kod
+adlarındaki LFA ve `decisionRef` kalır. Sahne etiketleri ("Craft and the
+cutoff", "Play terminal alive") metin satırı → W2'nin. Tarayıcı (Vite temiz
+başlatma): Ranked sahnesi → `/ranked/terminal`, Trading floor → `/fun/terminal`,
+Link'ler `/ranked/forge`. ⚠ Ölçüm dersi: HMR sonrası Vite modülleri `?t=`
+ile sunar; konsoldan `import()` ayrı bir router örneği okur → ölçüm önce
+temiz başlatma. Kanıt: `tsc` temiz · 187/187 · ad 0.

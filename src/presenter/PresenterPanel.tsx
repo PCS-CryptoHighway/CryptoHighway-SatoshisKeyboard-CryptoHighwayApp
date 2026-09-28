@@ -209,7 +209,7 @@ export function PresenterPanel() {
       }, 900)
       return
     }
-    if (id === 'craft') {
+    if (id === 'ranked') {
       const g = useGame.getState()
       const own = g.keyboards.find((k) => k.trialEndsAt == null)
       if (own) g.equip(own.id)
