@@ -1,0 +1,17 @@
+{
+  "ok": "Tamam",
+  "cancel": "İptal",
+  "close": "Kapat",
+  "continue": "Devam et",
+  "done": "Tamam",
+  "skip": "Atla",
+  "retry": "Tekrar dene",
+  "retryMore": "Yeniden yüklemeyi dene",
+  "seeAll": "Tümünü Gör",
+  "settings": "Ayarlar",
+  "notNow": "Şimdi değil",
+  "error": "Hata",
+  "language": "Dil",
+  "language.en": "English",
+  "language.tr": "Türkçe"
+}

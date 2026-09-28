@@ -2,6 +2,47 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-altyapı (dilim C) — dal `sk-w2-i18n`, worktree `CryptoHighwayApp-i18n`, Vite 5183
+
+Kaynak: `WEB-MIMARI-NOTU.md` §5 + §8 satır C. Kararlar KARAR 16 (not §9 D1: i18n evi Server).
+
+**İlk ölçüm (not §10 madde 4, `simulated`):** `src`de **77 geçiş · 74 satır · 24 dosya**
+(`grep -rnoi simulated src`); bunların **43 satırı tırnak içi metin** (oyuncunun okuduğu aday).
+En yoğun: `content/info/manipulation.ts` 18 · `sim/events.ts` 11 · `screens/Arcade.tsx` 6 ·
+`store/store.ts` 5 · `store/engine.ts` 5 · `screens/Manipulation.tsx` 4. Büyük harf `SIMULATED` 3 satır.
+Yan ölçüm `demo` (sözcük): 410 satır; 193'ü `DEMO` kod adı (kimlik), **177'si tırnak içi metin**.
+→ Süpürme D1–D4/E dilimlerinin: EN kataloğu doğarken `simulated/demo` → `in-game`, `VIRTUAL $`, `● LIVE DATA`.
+
+**1 · Altyapı.** `i18next 25.10.10` + `react-i18next 16.6.6` (exact pin).
+⚠ Not `^15.7` (RN) diyordu: react-i18next 15 `typescript ^5` ister, bu repo TS **6.0** → 16.6.6
+TS 6 kabul eden ilk sürüm; i18next ailesi RN ile aynı (25), katalog biçimi aynı (JSON v4).
+- `src/i18n/lang.ts`: dil kuralı Server `middleware/resolveLocale.ts` ile birebir (`tr` öneki → tr,
+  gerisi → en); sıra `?lang=` > `localStorage['sk.lang']` > `navigator`. `ACCEPT_LANGUAGE` +
+  `acceptLanguageHeader()` burada; `src/api/client.ts` yalnız bunları yeniden dışa verir (W4 açar).
+- `src/i18n/index.ts`: senkron init, kataloglar `import.meta.glob('./*/*.json')` ile **kendiliğinden**
+  bulunur → D1–D4/E yalnız JSON çifti ekler, `index.ts`e dokunmaz (çakışma yok).
+  **Tüketiciler `src/i18n`den içe aktarır** (`t`, `useTranslation`, `setLang`) — `main.tsx` B'nin, C dokunmaz.
+- **Anahtar biçimi Server S-A2 ile hizalı** (S-A2 oturumunun cevabı, 09-28): **düz anahtar**
+  (`keySeparator:false`, noktalar anahtarın parçası), `ns:key`, dosya = namespace, `{{pN}}` yer tutucu.
+  **Server'ın 12 grup adı ayrılmış:** `bar bilgi birim bolum cekmece cip iz kabuk pending pil rail sekme` —
+  web bu adları yalnız Server dosyasının **birebir kopyası** olarak kullanabilir (test bakar).
+  ⚠ Not §5.1 web için `bar` namespace'i öngörüyordu → D1 ya Server `bar`ı birebir alır ya da web'e
+  özel metni ayrı adla (`appbar`) açar.
+- `src/i18n/{en,tr}/common.json`: 15 anahtar; 11'i iOS 1.3 `common.*` EN/TR metni aynen (tek kaynak),
+  + close / language / language.en / language.tr.
+- `src/i18n/tr-pending.json`: TR'si onaylanmamış anahtarlar `{ns:[key]}` → EN'e düşer, test **sayar**.
+- `tests/setup/i18n.ts` (vitest `setupFiles`): testler EN, senkron.
+- `tests/i18n-parite.test.ts` (10 test): ns kümesi eşit · değer düz ve boş değil · TR + pending = EN ·
+  yer tutucular eşit · Server grup adı → birebir kopya (Server dosyası yoksa **kırmızı**, "ölçülemedi"
+  yeşil sayılmaz) · `t('common:close')` en↔tr değişir · `Accept-Language` canlı dili izler · dil kuralı vektörleri.
+  **Negatif deneme:** EN'e fazladan anahtar → kırmızı; `bar.json` açınca → kırmızı (Server dosyası yok). Geri alındı.
+- `tests/info.test.ts`: Türkçe karakter taraması `src/i18n/tr/**` hariç (tek satır).
+- `scripts/ad-tarama.sh`: desen repo dışından (`SK_AD_DESENI` ya da `~/.config/sk/ad-deseni`);
+  desen yoksa **exit 2 = ölçülemedi**. Hazırlanan dosyalar + commit kimliği; `--all` tüm repo.
+
+**Kanıt:** `tsc --noEmit` temiz · **23 süit · 190/190** (180 eski aynen + 10 yeni) ·
+parite satırı `1 namespaces, 15 EN keys, 0 TR pending` · ad taraması `--all` 230 dosya 0 isabet.
+
 ## 2026-09-21 · W0 — mod adları, LFK ve rota
 
 **Mod adları `play`/`craft` → `fun`/`ranked`.** Codemod **kör değil, tip

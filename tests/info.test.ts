@@ -7,6 +7,8 @@ import { INFO_LIVE } from '../src/content/info/live'
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
+    // Turkish catalogs are the one place Turkish text belongs.
+    if (path === join('src', 'i18n', 'tr')) return []
     if (statSync(path).isDirectory()) return sourceFiles(path)
     return /\.(tsx?|css)$/.test(name) ? [path] : []
   })

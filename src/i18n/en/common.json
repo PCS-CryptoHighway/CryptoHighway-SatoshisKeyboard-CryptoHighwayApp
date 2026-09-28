@@ -1,0 +1,17 @@
+{
+  "ok": "OK",
+  "cancel": "Cancel",
+  "close": "Close",
+  "continue": "Continue",
+  "done": "Done",
+  "skip": "Skip",
+  "retry": "Retry",
+  "retryMore": "Retry loading more",
+  "seeAll": "See All",
+  "settings": "Settings",
+  "notNow": "Not now",
+  "error": "Error",
+  "language": "Language",
+  "language.en": "English",
+  "language.tr": "Türkçe"
+}
