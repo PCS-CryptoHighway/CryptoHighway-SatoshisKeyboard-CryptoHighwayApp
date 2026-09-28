@@ -50,7 +50,9 @@ export const AGENT_LIVE: LiveMap = {
     ['KEYS', priceOf(ctx, 'SIM:KEYSUSD')],
   ],
   'perps.flow': (ctx) => {
-    const totals = flowTotals(usePerpsFeed.getState().events, ctx.now, 10 * 60_000)
+    const events = usePerpsFeed.getState().events
+    if (events.length === 0) return [['Flow', 'OFFLINE']]
+    const totals = flowTotals(events, ctx.now, 10 * 60_000)
     return [
       ['Longs liquidated, 10 min', `$${fmtCompact(totals.longsUsd)}`],
       ['Shorts liquidated, 10 min', `$${fmtCompact(totals.shortsUsd)}`],

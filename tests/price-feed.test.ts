@@ -122,3 +122,27 @@ describe('OFFLINE is honest', () => {
     stops.forEach((s) => s())
   })
 })
+
+describe('terminal side panels without a server source', () => {
+  const read = (name: string) => readFileSync(join('src/screens/terminal', name), 'utf8')
+
+  it('the Perps flow panel does not start the generated book and never says DEMO', () => {
+    const src = read('PerpsFlowPanel.tsx')
+    expect(src).not.toMatch(/usePerpsFlow\(/)
+    expect(src).not.toMatch(/DEMO/)
+    expect(src).toMatch(/<StatusBadge status="offline" \/>/)
+  })
+
+  it('the token report card makes up no numbers and never says DEMO', () => {
+    const src = read('TokenCard.tsx')
+    expect(src).not.toMatch(/createRng|DEMO/)
+    expect(src).toMatch(/<StatusBadge status="offline" \/>/)
+  })
+
+  it('the chart shows OFFLINE with the last real price and its age, nothing drawn in its place', () => {
+    const src = read('PriceChart.tsx')
+    expect(src).toMatch(/useFeedStatus\(symbol\)/)
+    expect(src).toMatch(/last price \$\$\{fmtPrice\(quote\.price\)\} · \$\{fmtAgo\(now - quote\.ts\)\} ago/)
+    expect(src).not.toMatch(/simCandles|createRng|Math\.random/)
+  })
+})

@@ -1,10 +1,12 @@
 import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
+import { fmtAgo, fmtPrice } from '../../core/format'
 import { applyTick, fetchCandles, type Candle } from '../../sim/candles'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { subscribePrice } from '../../sim/prices'
+import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
@@ -116,5 +118,34 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     add(trailStopPrice(position), '#b57a00', 'TRAIL', LineStyle.Dotted)
   }, [lineKey])
 
-  return <div ref={hostRef} className="h-full min-h-[260px] w-full" />
+  return (
+    <div className="relative h-full min-h-[260px] w-full">
+      <div ref={hostRef} className="absolute inset-0" />
+      <OfflineLine symbol={MARKET_BY_ID[marketId].symbol} />
+    </div>
+  )
+}
+
+// OFFLINE over the chart: the last real price and how old it is. Nothing is drawn in its place.
+function OfflineLine({ symbol }: { symbol: string }) {
+  useWatchSymbols([symbol])
+  const status = useFeedStatus(symbol)
+  const quote = useQuote(symbol)
+  const offline = status === 'offline'
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!offline) return
+    setNow(Date.now())
+    const id = window.setInterval(() => setNow(Date.now()), 1_000)
+    return () => window.clearInterval(id)
+  }, [offline])
+  if (!offline) return null
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
+      <p className="rounded-sm border border-line bg-panel/90 px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
+        <span className="tracking-[0.2em] text-ember">OFFLINE</span>
+        {quote ? ` · last price $${fmtPrice(quote.price)} · ${fmtAgo(now - quote.ts)} ago` : ' · no price from the game server yet'}
+      </p>
+    </div>
+  )
 }

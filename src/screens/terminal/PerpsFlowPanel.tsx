@@ -1,15 +1,16 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Info } from '../../components/info/Info'
+import { StatusBadge } from '../../components/layout/StatusBadge'
 import { fmtAgo, fmtCompact, fmtPrice } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { shortAddress } from '../../sim/handles'
 import { PERPS_FLOW, flowTotals } from '../../sim/perps-flow'
-import { usePerpsFeed, usePerpsFlow } from '../../store/perpsFlow'
+import { usePerpsFeed } from '../../store/perpsFlow'
 import { useGame } from '../../store/store'
 
-// Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Play, quiet in Craft.
+// Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Fun, quiet in Ranked.
+// The game server does not carry this flow, so the panel is OFFLINE: the generated book is not started.
 export function PerpsFlowPanel() {
-  usePerpsFlow()
   const events = usePerpsFeed((s) => s.events)
   const flashId = usePerpsFeed((s) => s.flashId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
@@ -19,17 +20,19 @@ export function PerpsFlowPanel() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-1 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>JUPITER PERPS · LIVE FLOW</span>
+        <span>JUPITER PERPS · FLOW</span>
         <span className="flex items-center gap-1.5">
-          <span className="rounded-sm border border-amber-faint px-1 text-[9px] tracking-[0.12em]">DEMO DATA</span>
+          <StatusBadge status="offline" />
           <Info id="perps.flow" />
         </span>
       </h2>
-      <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
-        Liquidated in 10 min · <span className="text-data">longs ${fmtCompact(totals.longsUsd)}</span> · <span className="text-ember">shorts ${fmtCompact(totals.shortsUsd)}</span>
-      </p>
+      {events.length > 0 && (
+        <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
+          Liquidated in 10 min · <span className="text-data">longs ${fmtCompact(totals.longsUsd)}</span> · <span className="text-ember">shorts ${fmtCompact(totals.shortsUsd)}</span>
+        </p>
+      )}
       {events.length === 0 ? (
-        <p className="text-[11px] text-amber-dim">Waiting for the first big position…</p>
+        <p className="text-[11px] text-amber-dim">No live flow. Big positions and liquidations appear here once the game server carries them.</p>
       ) : (
         <ul className="max-h-64 space-y-px overflow-y-auto text-[11px] tabular-nums">
           <AnimatePresence initial={false}>

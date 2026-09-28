@@ -13,7 +13,7 @@ export const SOCIAL_INFO = {
     ],
     connects: {
       product: 'On-chain: read from the Jupiter Perps position accounts, because the Perps API is still being built. Reading them continuously has a running cost.',
-      prototype: 'DEMO DATA: positions and wallet addresses are generated; they liquidate against live Binance prices.',
+      prototype: 'OFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions.',
     },
     tradeoffs: ['Continuous on-chain reads cost money every day.', 'A liquidation feed can tempt players into chasing moves.'],
     decisionRef: 'Design doc · Artifact, screen (real Jupiter Perps flow)',

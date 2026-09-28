@@ -124,7 +124,7 @@ export const CRAFT_INFO = {
     ],
     connects: {
       product: 'Jupiter Tokens API, reporting on-chain mint, freeze and holder data.',
-      prototype: 'Demo values for the selected terminal market, colored by demo thresholds (top 10 holders under 30%, organic score 70 or more). The Arcade doesn’t show the card yet.',
+      prototype: 'OFFLINE: the game server does not carry token facts yet, so every value is a dash rather than a made-up number. When they arrive, green means top 10 holders under 30% and organic score 70 or more. The Arcade doesn’t show the card yet.',
     },
     decisionRef: 'Design doc · Architecture (token report card)',
   },
