@@ -2,6 +2,7 @@ import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, t
 import { useEffect, useRef } from 'react'
 import { priceDigits } from '../../core/format'
 import type { Candle } from '../../sim/candles'
+import { palette } from '../../theme/palette'
 
 export type ChartLine = { price: number; color: string; title: string; dashed?: boolean }
 
@@ -22,24 +23,24 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
       autoSize: true,
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#b57a00',
+        textColor: palette.chart.text,
         fontFamily: "'JetBrains Mono', ui-monospace, monospace",
         fontSize: 11,
         attributionLogo: true,
       },
-      grid: { vertLines: { color: 'rgba(255,176,0,0.05)' }, horzLines: { color: 'rgba(255,176,0,0.05)' } },
-      rightPriceScale: { borderColor: 'rgba(255,176,0,0.14)' },
-      timeScale: { borderColor: 'rgba(255,176,0,0.14)', timeVisible: true, secondsVisible: false },
-      crosshair: { vertLine: { color: 'rgba(255,176,0,0.35)' }, horzLine: { color: 'rgba(255,176,0,0.35)' } },
+      grid: { vertLines: { color: palette.chart.grid }, horzLines: { color: palette.chart.grid } },
+      rightPriceScale: { borderColor: palette.chart.border },
+      timeScale: { borderColor: palette.chart.border, timeVisible: true, secondsVisible: false },
+      crosshair: { vertLine: { color: palette.chart.crosshair }, horzLine: { color: palette.chart.crosshair } },
     })
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: '#8cc6d9',
-      downColor: '#ff5a1f',
-      borderUpColor: '#8cc6d9',
-      borderDownColor: '#ff5a1f',
-      wickUpColor: '#4f7f8f',
-      wickDownColor: '#b8461a',
-      priceLineColor: '#ffb000',
+      upColor: palette.chart.up,
+      downColor: palette.chart.down,
+      borderUpColor: palette.chart.up,
+      borderDownColor: palette.chart.down,
+      wickUpColor: palette.chart.wickUp,
+      wickDownColor: palette.chart.wickDown,
+      priceLineColor: palette.chart.priceLine,
     })
     chartRef.current = chart
     seriesRef.current = series

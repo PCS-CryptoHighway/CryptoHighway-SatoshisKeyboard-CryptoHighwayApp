@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Tier } from '../../sim/keyboard'
 import { TIER_LOOK } from './tierPalette'
+import { palette } from '../../theme/palette'
 
 // Quantum Reforge Master: one oversized keycap. Same tier materials as the keyboard.
 export function MasterArt({ tier, className = '' }: { tier: Tier; className?: string }) {
@@ -32,7 +33,7 @@ export function MasterArt({ tier, className = '' }: { tier: Tier; className?: st
         </g>
       )}
       {tier === 'primal' && <path d="M44 176 L70 150 L84 158 L104 128 L118 140 L140 104" fill="none" stroke={look.glow} strokeWidth="3" className="animate-heartbeat" />}
-      {tier === 'pal' && <path d="M30 170 L52 40 Q55 28 68 28 L152 28 Q165 28 168 40 L190 170 Q192 182 180 182 L40 182 Q28 182 30 170 Z" fill="none" stroke="#ffb000" strokeWidth="2" className="animate-ember-flicker" />}
+      {tier === 'pal' && <path d="M30 170 L52 40 Q55 28 68 28 L152 28 Q165 28 168 40 L190 170 Q192 182 180 182 L40 182 Q28 182 30 170 Z" fill="none" stroke={palette.accent} strokeWidth="2" className="animate-ember-flicker" />}
     </svg>
   )
 }

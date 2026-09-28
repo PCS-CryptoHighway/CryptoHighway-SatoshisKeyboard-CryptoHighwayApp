@@ -68,7 +68,7 @@ function StrikeKey({ side, onPick, delay }: { side: Side; onPick: (side: Side) =
       whileTap={{ y: 6 }}
       transition={{ type: 'spring', stiffness: 380, damping: 17, delay }}
       onPointerDown={() => onPick(side)}
-      className={`flex h-24 w-36 flex-col items-center justify-center rounded-xl border-2 bg-panel-2 font-bold shadow-[0_8px_0_#2a1f0c] sm:h-28 sm:w-52 ${
+      className={`flex h-24 w-36 flex-col items-center justify-center rounded-xl border-2 bg-panel-2 font-bold shadow-[0_8px_0_var(--color-key-shadow)] sm:h-28 sm:w-52 ${
         long ? 'border-data text-data' : 'border-ember text-ember'
       }`}
     >

@@ -1,0 +1,73 @@
+/* Colour tokens: the only raw colours in the stylesheets. Default = CryptoHighway site tokens
+   (Server src/features/app/site.shell.ts); <html data-theme="amber"> = the prototype, unchanged.
+   palette.ts carries the same values for canvas/SVG; tests/theme-lint.test.ts holds them equal. */
+
+@theme {
+  --color-ink: #031822;
+  --color-panel: #0a2230;
+  --color-panel-2: #0f2d3c;
+  --color-panel-deep: #08202c;
+  --color-fg: #dbe7ee;
+  --color-amber: #2DD4A8;
+  --color-amber-dim: #7d95a3;
+  --color-amber-faint: #175347;
+  --color-data: #53EAFD;
+  --color-data-dim: #2a8fa0;
+  --color-ember: #ff7a6b;
+  --color-fire: #ff8a3d;
+  --color-gold: #FFC24B;
+  --color-line: rgba(45,212,168,.25);
+  --color-key-shadow: #0c3a34;
+  --color-key-shadow-data: #0f3a4a;
+
+  --font-mono: "SF Mono", SFMono-Regular, ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-forge: "SF Mono", SFMono-Regular, ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* Keyboard states that have no Tailwind utility (styles/keyboard.css reads them). */
+:root {
+  --kb-awake-dish: #0e3a33;
+  --kb-awake-edge: #a9d0e0;
+  --kb-flash-edge: #8ce7cf;
+  --kb-flash-dish: #b5f5e3;
+  --kb-target-cap: #3a1c10;
+  --kb-target-legend: #ffe1c6;
+  --kb-hit-edge: #e6fff7;
+}
+
+/* CryptoHighway has no serif: forge lettering is the mono family, set heavy. */
+@layer base {
+  :root:not([data-theme="amber"]) .font-forge {
+    font-weight: 700;
+  }
+}
+
+[data-theme="amber"] {
+  --color-ink: #0a0806;
+  --color-panel: #120e09;
+  --color-panel-2: #1a140c;
+  --color-panel-deep: #16110a;
+  --color-fg: #ffb000;
+  --color-amber: #ffb000;
+  --color-amber-dim: #b57a00;
+  --color-amber-faint: #5c3e00;
+  --color-data: #8cc6d9;
+  --color-data-dim: #4f7f8f;
+  --color-ember: #ff5a1f;
+  --color-fire: #ff5a1f;
+  --color-gold: #ffc233;
+  --color-line: rgb(255 176 0 / 0.14);
+  --color-key-shadow: #2a1f0c;
+  --color-key-shadow-data: #1d2d33;
+
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-forge: "Cinzel", "Times New Roman", serif;
+
+  --kb-awake-dish: #2a2112;
+  --kb-awake-edge: #d9c08a;
+  --kb-flash-edge: #ffd27a;
+  --kb-flash-dish: #ffc233;
+  --kb-target-cap: #2a0e06;
+  --kb-target-legend: #ffe0a8;
+  --kb-hit-edge: #fff1c9;
+}

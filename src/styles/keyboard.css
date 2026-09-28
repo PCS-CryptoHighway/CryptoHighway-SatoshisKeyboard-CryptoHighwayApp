@@ -118,16 +118,16 @@
   --glow-base: 0.4;
 }
 .kb.awake:is(.tier-standard, .tier-paragon) .keycap {
-  stroke: #ffb000;
+  stroke: var(--color-amber);
 }
 .kb.awake:is(.tier-standard, .tier-paragon) .dish {
-  fill: #2a2112;
+  fill: var(--kb-awake-dish);
 }
 .kb.awake:is(.tier-standard, .tier-paragon) .legend {
-  fill: #ffb000;
+  fill: var(--color-amber);
 }
 .kb.awake.tier-paragon .case {
-  stroke: #d9c08a;
+  stroke: var(--kb-awake-edge);
 }
 
 /* Same-frame press feedback. */
@@ -136,16 +136,16 @@
   transition: none;
 }
 .kb .key.flash .keycap {
-  fill: #ffb000;
-  stroke: #ffd27a;
+  fill: var(--color-amber);
+  stroke: var(--kb-flash-edge);
   transition: none;
 }
 .kb .key.flash .dish {
-  fill: #ffc233;
+  fill: var(--kb-flash-dish);
   transition: none;
 }
 .kb .key.flash .legend {
-  fill: #0a0806;
+  fill: var(--color-ink);
   transition: none;
 }
 
@@ -171,31 +171,31 @@
 
 /* Laser Focus Again: a target burns on a keycap until it fades. */
 .kb .key.target .keycap {
-  fill: #2a0e06;
-  stroke: #ff5a1f;
+  fill: var(--kb-target-cap);
+  stroke: var(--color-fire);
   stroke-width: 2.5;
   transition: none;
 }
 .kb .key.target .dish {
-  fill: #ff5a1f;
+  fill: var(--color-fire);
   transition: none;
   animation: lfa-fade var(--life, 1200ms) linear forwards;
 }
 .kb .key.target .legend {
-  fill: #ffe0a8;
+  fill: var(--kb-target-legend);
   transition: none;
 }
 .kb .key.hit .keycap {
-  fill: #ffb000;
-  stroke: #fff1c9;
+  fill: var(--color-amber);
+  stroke: var(--kb-hit-edge);
   transition: none;
 }
 .kb .key.hit .legend {
-  fill: #0a0806;
+  fill: var(--color-ink);
   transition: none;
 }
 .kb .key.faded .keycap {
-  stroke: #5c3e00;
+  stroke: var(--color-amber-faint);
   transition: none;
 }
 @keyframes lfa-fade {

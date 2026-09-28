@@ -39,6 +39,7 @@ import {
 } from '../sim/manip-market'
 import { closeManipWithFeedback } from '../store/engine'
 import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
+import { palette } from '../theme/palette'
 
 const HOUR = 3_600_000
 const ALARM_MS = 30_000
@@ -72,8 +73,8 @@ function WhaleGlyph({ className = '' }: { className?: string }) {
 function BigFlame({ delay }: { delay: number }) {
   return (
     <svg viewBox="0 0 16 20" width="26" height="34" className="origin-bottom animate-flicker" style={{ animationDelay: `${delay}s` }} aria-hidden="true">
-      <path d="M8 0c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5C5 9 6.5 10 7 10 6 7 7 3 8 0z" fill="#ff5a1f" />
-      <path d="M8 8c.6 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.2.7-2 1.3-2.6.2 1.1.8 1.6 1.2 1.6-.4-1.4 0-2.8 0-4z" fill="#ffb000" />
+      <path d="M8 0c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5C5 9 6.5 10 7 10 6 7 7 3 8 0z" fill={palette.flame.outer} />
+      <path d="M8 8c.6 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.2.7-2 1.3-2.6.2 1.1.8 1.6 1.2 1.6-.4-1.4 0-2.8 0-4z" fill={palette.flame.core} />
     </svg>
   )
 }
@@ -81,7 +82,7 @@ function BigFlame({ delay }: { delay: number }) {
 function CrackGlyph({ size = 12 }: { size?: number }) {
   return (
     <svg viewBox="0 0 12 12" width={size} height={size} aria-hidden="true">
-      <path d="M6 0 4.5 4 7 5.5 5 8.5 6.5 12M4.5 4 1.5 5M7 5.5l3.5-1" fill="none" stroke="#ff5a1f" strokeWidth="1.2" strokeLinejoin="bevel" />
+      <path d="M6 0 4.5 4 7 5.5 5 8.5 6.5 12M4.5 4 1.5 5M7 5.5l3.5-1" fill="none" stroke={palette.crack} strokeWidth="1.2" strokeLinejoin="bevel" />
     </svg>
   )
 }
@@ -101,7 +102,7 @@ function PumpFlames() {
 function DumpCracks() {
   return (
     <svg viewBox="0 0 400 300" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[2] h-full w-full opacity-60" aria-hidden="true">
-      <path d="M200 0 186 60 214 96 178 150 206 210 188 300M186 60 120 80 60 40M214 96 300 120 360 90M178 150 110 190M206 210 290 240" fill="none" stroke="#ff5a1f" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      <path d="M200 0 186 60 214 96 178 150 206 210 188 300M186 60 120 80 60 40M214 96 300 120 360 90M178 150 110 190M206 210 290 240" fill="none" stroke={palette.crack} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }
@@ -567,8 +568,8 @@ export function Manipulation() {
   const lines: ChartLine[] = positions
     .filter((p) => p.instrumentId === inst.id)
     .flatMap((p) => [
-      { price: p.entry, color: '#ffb000', title: `${p.side.toUpperCase()} ENTRY` },
-      { price: p.liq, color: '#ff5a1f', title: 'LIQ', dashed: true },
+      { price: p.entry, color: palette.chart.priceLine, title: `${p.side.toUpperCase()} ENTRY` },
+      { price: p.liq, color: palette.chart.down, title: 'LIQ', dashed: true },
     ])
 
   // Each new push sounds once: a whale clangs, a pump crackles, a dump hisses.

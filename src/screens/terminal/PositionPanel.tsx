@@ -138,7 +138,7 @@ function PositionCard({ pos }: { pos: Position }) {
           type="button"
           whileTap={{ y: 3 }}
           onPointerDown={(e) => close(e.currentTarget)}
-          className={`rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_#2a1f0c] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
+          className={`rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_var(--color-key-shadow)] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
         >
           CLOSE
         </motion.button>

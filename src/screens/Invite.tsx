@@ -15,12 +15,13 @@ import { makeHandle } from '../sim/handles'
 import { networkFeeInH2O } from '../sim/nft'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, type GiftEntry } from '../store/store'
+import { palette } from '../theme/palette'
 
 function Qr({ text, size = 132 }: { text: string; size?: number }) {
   const [svg, setSvg] = useState('')
   useEffect(() => {
     let alive = true
-    void qrToString(text, { type: 'svg', margin: 1, color: { dark: '#ffb000', light: '#0a0806' } }).then((out: string) => {
+    void qrToString(text, { type: 'svg', margin: 1, color: { dark: palette.accent, light: palette.ink } }).then((out: string) => {
       if (alive) setSvg(out)
     })
     return () => {

@@ -34,6 +34,7 @@ import {
 } from '../sim/merge-fall'
 import { getQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
+import { palette } from '../theme/palette'
 
 const BTC = ['BTCUSDT']
 
@@ -224,7 +225,7 @@ export function MergeFall() {
     setView({ cells: s.cells, piece: s.piece, next: s.next, score: s.score, highest: s.highest, merges: s.merges, drops: s.drops })
   }
 
-  const say = (text: string, color = '#ffb000') => {
+  const say = (text: string, color = palette.accent) => {
     const id = ++seq.current
     setBanner({ id, text, color })
     window.setTimeout(() => setBanner((b) => (b?.id === id ? null : b)), 1_700)
@@ -515,7 +516,7 @@ export function MergeFall() {
               )}
 
               {banner && (
-                <motion.p key={banner.id} initial={{ scale: 1.2, opacity: 0.5 }} animate={{ scale: 1, opacity: 1 }} className="pointer-events-none absolute inset-x-1 top-2 z-[3] text-center text-[12px] font-bold tracking-[0.12em]" style={{ color: banner.color, textShadow: '0 0 8px #0a0806' }}>
+                <motion.p key={banner.id} initial={{ scale: 1.2, opacity: 0.5 }} animate={{ scale: 1, opacity: 1 }} className="pointer-events-none absolute inset-x-1 top-2 z-[3] text-center text-[12px] font-bold tracking-[0.12em]" style={{ color: banner.color, textShadow: `0 0 8px ${palette.ink}` }}>
                   {banner.text}
                 </motion.p>
               )}

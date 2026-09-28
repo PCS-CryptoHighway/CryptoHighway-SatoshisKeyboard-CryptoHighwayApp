@@ -16,6 +16,7 @@ import { WalletSheet } from '../wallet/WalletSheet'
 import { useChat } from '../../store/chatRuntime'
 import { ChatPanel } from '../social/ChatPanel'
 import { NoticeBell } from './NoticeBell'
+import { palette } from '../../theme/palette'
 
 const NAV = [
   { to: '/terminal', label: 'TERMINAL' },
@@ -46,8 +47,8 @@ const MORE = [
 export function Flame({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 16 20" className={`h-4 w-3.5 origin-bottom animate-flicker ${className}`} aria-hidden="true">
-      <path d="M8 0c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5C5 9 6.5 10 7 10 6 7 7 3 8 0z" fill="#ff5a1f" />
-      <path d="M8 8c.6 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.2.7-2 1.3-2.6.2 1.1.8 1.6 1.2 1.6-.4-1.4 0-2.8 0-4z" fill="#ffb000" />
+      <path d="M8 0c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5C5 9 6.5 10 7 10 6 7 7 3 8 0z" fill={palette.flame.outer} />
+      <path d="M8 8c.6 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.2.7-2 1.3-2.6.2 1.1.8 1.6 1.2 1.6-.4-1.4 0-2.8 0-4z" fill={palette.flame.core} />
     </svg>
   )
 }

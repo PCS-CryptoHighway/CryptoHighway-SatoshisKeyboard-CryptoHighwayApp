@@ -26,6 +26,7 @@ import {
 } from '../../sim/lfa'
 import { lfaLoadout, useGame, type LfaItem, type LfaRun } from '../../store/store'
 import { itemName } from './LfaItems'
+import { palette } from '../../theme/palette'
 
 type Target = { code: string; bornAt: number; life: number }
 
@@ -112,7 +113,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     later(() => setPops((p) => p.filter((x) => x.id !== id)), 700)
   }
 
-  const say = (text: string, color = '#ffb000') => {
+  const say = (text: string, color = palette.accent) => {
     const id = ++seq.current
     setBanner({ id, text, color })
     later(() => setBanner((b) => (b?.id === id ? null : b)), 1_600)
@@ -127,7 +128,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     if (r.shield) {
       r.shield = false
       r.windowEnd = t + r.windowMax
-      say('COOL HEAD · COMBO SAVED', '#8cc6d9')
+      say('COOL HEAD · COMBO SAVED', palette.data)
       play('stamp', { gain: 0.5 })
       return
     }
@@ -136,7 +137,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     r.windowMax = comboWindowMs(0, r.effects.windowMs)
     kbRef.current?.setHeat(0)
     if (lost >= 5) {
-      say(`COMBO ${lost} BROKEN`, '#ff5a1f')
+      say(`COMBO ${lost} BROKEN`, palette.ember)
       play('hiss', { gain: 0.35 })
     }
   }
@@ -269,7 +270,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     if (!r || !it || r.used.includes(it.id)) return
     const active = LFA_BASE_BY_ID[it.baseId].active
     if (active.id === 'lock-on') {
-      say('LOCK-ON WORKS IN FOCUS SESSIONS', '#b57a00')
+      say('LOCK-ON WORKS IN FOCUS SESSIONS', palette.accentDim)
       return
     }
     const t = performance.now()
@@ -280,7 +281,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     else if (active.id === 'lucky-strike') r.lucky = true
     else r.shield = true
     play('whoosh', { gain: 0.55 })
-    say(active.name.toUpperCase(), '#8cc6d9')
+    say(active.name.toUpperCase(), palette.data)
   }
 
   const press = (code: string) => {
@@ -482,7 +483,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         <KeyboardArt ref={kbRef} tier={tier} awake={phase === 'live'} alive={false} />
         <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
           {beams.map((b) => (
-            <line key={b.id} x1="0" y1="0" x2={b.x} y2={b.y} stroke="#ff5a1f" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
+            <line key={b.id} x1="0" y1="0" x2={b.x} y2={b.y} stroke={palette.beam} strokeWidth="2" strokeLinecap="round" opacity="0.85" />
           ))}
         </svg>
         <AnimatePresence>

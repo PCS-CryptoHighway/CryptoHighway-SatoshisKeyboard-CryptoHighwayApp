@@ -14,6 +14,7 @@ import { CURVE, buyCurve, curvePrice, feeBpsAt, graduationProgress, marketCap, n
 import { RUG_DROP, recentChange, rugDrop, tokenStatus, type TokenDef, type TokenState, type TokenStatus, type TradeKind } from '../sim/launchpad'
 import { useGame, type LaunchResult } from '../store/store'
 import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
+import { palette } from '../theme/palette'
 
 const STATUS: Record<TokenStatus, { label: string; className: string }> = {
   new: { label: 'NEW', className: 'border-amber text-amber' },
@@ -50,7 +51,7 @@ function RocketGlyph({ size = 11 }: { size?: number }) {
   return (
     <svg viewBox="0 0 12 16" width={size} height={Math.round(size * 1.33)} aria-hidden="true">
       <path d="M6 0c2.4 2.2 3.4 5 3.4 8v3H2.6V8C2.6 5 3.6 2.2 6 0z" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M4.4 12h3.2L6 16z" fill="#ff5a1f" />
+      <path d="M4.4 12h3.2L6 16z" fill={palette.flame.outer} />
     </svg>
   )
 }
@@ -77,7 +78,7 @@ function TokenGlyph({ def, large = false }: { def: TokenDef; large?: boolean }) 
 function CardCrack() {
   return (
     <svg viewBox="0 0 200 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full opacity-50" aria-hidden="true">
-      <path d="M120 0 112 22 126 34 108 52 118 80M112 22 80 30 52 12M126 34 160 44 196 30M108 52 70 64" fill="none" stroke="#ff5a1f" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+      <path d="M120 0 112 22 126 34 108 52 118 80M112 22 80 30 52 12M126 34 160 44 196 30M108 52 70 64" fill="none" stroke={palette.crack} strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }

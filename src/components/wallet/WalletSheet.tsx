@@ -5,6 +5,7 @@ import { clock } from '../../core/clock'
 import { play } from '../../fx/audio'
 import { useGame, type WalletKind } from '../../store/store'
 import { Info } from '../info/Info'
+import { palette } from '../../theme/palette'
 
 type Step = 'choose' | 'confirm' | 'approving' | 'qr'
 
@@ -103,7 +104,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
     void qrToString(`satoshis-keyboard-demo:${worldSeed.slice(0, 12)}`, {
       type: 'svg',
       margin: 1,
-      color: { dark: '#ffb000', light: '#00000000' },
+      color: { dark: palette.accent, light: palette.clear },
     }).then((svg) => {
       if (!cancelled) setQrSvg(svg)
     })

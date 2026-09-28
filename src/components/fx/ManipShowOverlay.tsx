@@ -4,6 +4,7 @@ import { fmtCompact, fmtSignedUsd } from '../../core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { useGame, type ManipShow } from '../../store/store'
+import { palette } from '../../theme/palette'
 
 const CRACKS = [
   'M500 300 L430 212 L446 140 L382 62 L398 0',
@@ -61,11 +62,11 @@ export function ManipShowOverlay() {
           className="fixed inset-0 z-[71] flex flex-col items-center justify-center overflow-hidden bg-black/60 px-4 text-center"
         >
           <motion.svg viewBox="0 0 64 150" width="96" height="225" className="absolute" initial={{ y: 320 }} animate={{ y: -900 }} transition={{ duration: 3, ease: [0.55, 0, 0.9, 0.5] }} aria-hidden="true">
-            <motion.path d="M20 92h24c0 20-6 38-12 56-6-18-12-36-12-56z" fill="#ff5a1f" animate={{ opacity: [1, 0.55, 1] }} transition={{ repeat: Infinity, duration: 0.18 }} />
-            <path d="M26 92h12c0 12-3 22-6 34-3-12-6-22-6-34z" fill="#ffb000" />
-            <path d="M32 2c12 14 18 32 18 52v38H14V54C14 34 20 16 32 2z" fill="#1a140c" stroke="#ffb000" strokeWidth="2" />
-            <circle cx="32" cy="46" r="7" fill="#0a0806" stroke="#8cc6d9" strokeWidth="2" />
-            <path d="M14 72 2 96h12zM50 72l12 24H50z" fill="#b57a00" />
+            <motion.path d="M20 92h24c0 20-6 38-12 56-6-18-12-36-12-56z" fill={palette.flame.outer} animate={{ opacity: [1, 0.55, 1] }} transition={{ repeat: Infinity, duration: 0.18 }} />
+            <path d="M26 92h12c0 12-3 22-6 34-3-12-6-22-6-34z" fill={palette.flame.core} />
+            <path d="M32 2c12 14 18 32 18 52v38H14V54C14 34 20 16 32 2z" fill={palette.rocket.body} stroke={palette.accent} strokeWidth="2" />
+            <circle cx="32" cy="46" r="7" fill={palette.rocket.window} stroke={palette.data} strokeWidth="2" />
+            <path d="M14 72 2 96h12zM50 72l12 24H50z" fill={palette.rocket.fin} />
           </motion.svg>
           <p className="glow relative font-forge text-5xl font-bold tracking-[0.2em] text-amber sm:text-7xl">GRADUATED</p>
           <p className="relative mt-2 text-xl font-bold text-data">${show.ticker} moved to the pool</p>
@@ -84,7 +85,7 @@ export function ManipShowOverlay() {
         >
           <svg viewBox="0 0 1000 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {CRACKS.map((d, i) => (
-              <motion.path key={d} d={d} fill="none" stroke="#ff5a1f" strokeWidth={i < 4 ? 3 : 1.5} strokeLinejoin="bevel" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0.05 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: 'easeOut' }} />
+              <motion.path key={d} d={d} fill="none" stroke={palette.crack} strokeWidth={i < 4 ? 3 : 1.5} strokeLinejoin="bevel" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0.05 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: 'easeOut' }} />
             ))}
           </svg>
           <p className="relative font-forge text-5xl font-bold tracking-[0.2em] text-ember sm:text-7xl">RUGGED</p>

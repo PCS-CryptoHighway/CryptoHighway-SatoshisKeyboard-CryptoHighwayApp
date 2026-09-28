@@ -1,6 +1,7 @@
 import type { CosmeticKind, Rarity } from '../../sim/cosmetics'
+import { palette } from '../../theme/palette'
 
-export const RARITY_COLOR: Record<Rarity, string> = { common: '#b57a00', rare: '#8cc6d9', epic: '#ff5a1f', relic: '#ffd27a' }
+export const RARITY_COLOR: Record<Rarity, string> = palette.rarity
 
 // A simple mark per cosmetic kind, tinted by rarity.
 export function CosmeticGlyph({ kind, rarity, size = 48 }: { kind: CosmeticKind; rarity: Rarity; size?: number }) {

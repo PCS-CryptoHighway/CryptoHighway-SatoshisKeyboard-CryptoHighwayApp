@@ -79,7 +79,7 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
           type="button"
           whileTap={{ y: 3 }}
           onPointerDown={() => onOpen(pack, currency, false)}
-          className="flex-1 rounded-md border-2 border-amber bg-amber/10 px-4 py-2.5 font-forge text-sm font-bold tracking-[0.18em] text-amber shadow-[0_5px_0_#2a1f0c]"
+          className="flex-1 rounded-md border-2 border-amber bg-amber/10 px-4 py-2.5 font-forge text-sm font-bold tracking-[0.18em] text-amber shadow-[0_5px_0_var(--color-key-shadow)]"
         >
           OPEN · {priceText(pack.price[currency], currency)}
         </motion.button>
@@ -89,7 +89,7 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
               type="button"
               whileTap={{ y: 3 }}
               onPointerDown={() => onOpen(pack, 'gold', true)}
-              className="rounded-md border-2 border-data px-4 py-2.5 text-sm font-bold text-data shadow-[0_5px_0_#1d2d33]"
+              className="rounded-md border-2 border-data px-4 py-2.5 text-sm font-bold text-data shadow-[0_5px_0_var(--color-key-shadow-data)]"
             >
               OPEN GIFT PACK
             </motion.button>
