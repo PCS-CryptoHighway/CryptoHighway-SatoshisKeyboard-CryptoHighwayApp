@@ -150,4 +150,16 @@ engellenir (CDP `Network.setBlockedURLs`; sunucuya dokunulmaz) → ≤8 sn sonra
 
 REBOOT öncesi (09-28 03:4x): son commit e0cb0dd (W3-fiyat bitti, itildi), commit'siz dosyalar 0, sıradaki adım: yok — `main`e ff Reader'da (sıra B → F); WS yolu G/H'de canlı denenir.
 
+⏸ **Perps paneli gerçek kaynağa bağlanacak (orkestra 09-28, kod yazılmadı).**
+Sözleşme: Server `origin/sk-m3-akis` @ 73856662 (M3 · S4-D, bayrak
+`SK_FLOW_ENABLED`; henüz `sk`de değil). `GET /sk/flow` →
+`{threshold:{usd:1000,op:"gte",sourceCode}, items:[{id, kind:"open"|"liquidation",
+marketId, side, mode:"fun"|"ranked", leverage, band:{minUsd,maxUsd|null}, at}],
+liq10m:{longs,shorts,count}, windowMs, at}` — kimlik ve tam boyut yok (satırda
+adres/`$size` yerine bant). Boşsa `items: []` → "Waiting for the first big
+position…". WS konu `sk`, kare `sk:update` / `tur:"sk:flow"` gelince REST yeniden
+okunur; `chat:"world"` ise dünya sohbetine sistem satırı (metin istemcide).
+Geçmiş `GET /sk/flow/liquidations`. Ayrıntı: `Server-m3-akis/DURUM.md` › M3 · S4-D.
+Ne zaman: ana sunucu açılıp M3 birleşince, K10 LIVE karesiyle tek turda.
+
 K10 (09-28 19:2x): son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: sunucu dönünce LIVE + canlıdan düşüş karesi (yukarıdaki ⏸); birleştirme Reader'ın (ns2 ile üç dosyada çakışma kesin, anahtar tablosu yukarıda).
