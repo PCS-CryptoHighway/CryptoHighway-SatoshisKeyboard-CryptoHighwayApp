@@ -94,3 +94,5 @@ bir `border-ember/70` · ad taraması 0.
 4. Metin + renk aynı satırda olan 24 satır (tierPalette 8 `describe`,
    ReflexGame 5 / FocusSession 5 `say(…)`, PriceChart 4, Manipulation 2):
    D1–D4 birleşirken kural §8 — renk argümanı A'nın, metin D'nin.
+
+REBOOT öncesi (09-28 03:4x): son commit 167d46f, commit'siz dosyalar 0, sıradaki adım: yok — W1-tema bitti; birleştirme (D1–D4/E sonrası ff) Reader'ın, açık 3 madde B'ye.
