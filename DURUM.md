@@ -51,3 +51,10 @@ takma adı") gerek kalmadı. Vite `base: '/game/'`; dev/preview `/` → 302
 `src/core/appPath.ts` (appPath · modeFromPath · withBase). Kanıt: `curl`
 `/fun` `/ranked` `/fun/terminal` `/ranked/forge` 200 · `tsc` temiz ·
 **23 süit 185/185** (+5 `routing.test`) · ad 0.
+
+**B2 · yol kontrolleri.** `store/engine.ts` (4) + `store/agentRuntime.ts` (1)
+ham `window.location.pathname` → `appPath()` (ön eksiz ekran yolu). Router
+durumundan okuyanlar (`RootLayout`, `StreakToaster`, `AppBar`,
+`PresenterPanel`) **değişmedi**: `useRouterState().location.pathname` zaten
+ön eksiz (tarayıcıda ölçüldü: `/fun/lfk` → `/lfk`, dört rota). Kanıt: `tsc`
+temiz · 185/185.
