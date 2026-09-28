@@ -1,6 +1,7 @@
 import { defineConfig, type Connect } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { versionFile } from './scripts/version-plugin'
 
 // The game answers at /fun and /ranked (and every screen under them); its files live under /game/.
 // In production the server does this (Server src/features/sk-web); here the dev and preview servers do the same.
@@ -26,6 +27,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    versionFile(),
     {
       name: 'sk-mode-addresses',
       configureServer: (server) => void server.middlewares.use(modeAddresses()),
