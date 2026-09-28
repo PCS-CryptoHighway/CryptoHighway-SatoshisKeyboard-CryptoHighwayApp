@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import { subscribePrice, type FeedStatus } from '../sim/prices'
+import { subscribeFeedStatus, subscribePrice, type FeedStatus } from '../sim/prices'
 
 // Live quotes for every watched symbol, coalesced to one store update per frame.
+// `status` is kept apart from quotes: a symbol can be OFFLINE before it ever had a price.
 
 export type Quote = { price: number; prev: number; ts: number; status: FeedStatus }
 
-export const usePrices = create<{ quotes: Record<string, Quote> }>()(() => ({ quotes: {} }))
+export const usePrices = create<{ quotes: Record<string, Quote>; status: Record<string, FeedStatus> }>()(() => ({ quotes: {}, status: {} }))
 
 const watchers = new Map<string, { count: number; stop: () => void }>()
 const pending = new Map<string, Quote>()
@@ -37,13 +38,23 @@ export function watchSymbol(symbol: string): () => void {
   if (existing) {
     existing.count += 1
   } else {
-    const stop = subscribePrice(symbol, (tick) => {
+    const stopPrice = subscribePrice(symbol, (tick) => {
       const before = pending.get(symbol) ?? usePrices.getState().quotes[symbol]
       const prev = before && before.price !== tick.price ? before.price : (before?.prev ?? tick.price)
       pending.set(symbol, { price: tick.price, prev, ts: tick.ts, status: tick.status })
       schedule()
     })
-    watchers.set(symbol, { count: 1, stop })
+    const stopStatus = subscribeFeedStatus(symbol, (status) => {
+      if (usePrices.getState().status[symbol] === status) return
+      usePrices.setState((s) => ({ status: { ...s.status, [symbol]: status } }))
+    })
+    watchers.set(symbol, {
+      count: 1,
+      stop: () => {
+        stopPrice()
+        stopStatus()
+      },
+    })
   }
   let released = false
   return () => {
@@ -65,6 +76,10 @@ export function getQuote(symbol: string): Quote | undefined {
 
 export function useQuote(symbol: string): Quote | undefined {
   return usePrices((s) => s.quotes[symbol])
+}
+
+export function useFeedStatus(symbol: string): FeedStatus {
+  return usePrices((s) => s.status[symbol] ?? 'connecting')
 }
 
 export function useWatchSymbols(symbols: readonly string[]) {

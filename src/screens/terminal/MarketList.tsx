@@ -1,13 +1,14 @@
 import { Info } from '../../components/info/Info'
 import { MARKETS, type Market } from '../../config/markets'
 import { fmtPrice } from '../../core/format'
-import { usePrices, useQuote, useWatchSymbols } from '../../store/prices'
+import { useFeedStatus, usePrices, useQuote, useWatchSymbols } from '../../store/prices'
 import { useTerminal } from './terminalStore'
 
 const SYMBOLS = MARKETS.map((m) => m.symbol)
 
 function MarketRow({ market, active }: { market: Market; active: boolean }) {
   const quote = useQuote(market.symbol)
+  const status = useFeedStatus(market.symbol)
   const down = quote != null && quote.price < quote.prev
   return (
     <button
@@ -23,7 +24,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
       </span>
       <span className="text-right">
         <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? fmtPrice(quote.price) : '—'}</span>
-        {quote?.status === 'sim' && <span className="block text-[9px] tracking-[0.2em] text-amber-dim">SIM</span>}
+        {status === 'offline' && <span className="block text-[9px] tracking-[0.2em] text-ember">OFFLINE</span>}
       </span>
     </button>
   )
@@ -33,13 +34,13 @@ export function MarketList() {
   const marketId = useTerminal((s) => s.marketId)
   useWatchSymbols(SYMBOLS)
   const live = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'live').length)
-  const sim = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'sim').length)
+  const offline = usePrices((s) => SYMBOLS.filter((symbol) => s.status[symbol] === 'offline').length)
   return (
     <section>
       <h2 className="mb-1.5 flex items-center gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         MARKETS <Info id="terminal.markets" />
         <span className="ml-auto flex items-center gap-1.5">
-          {sim > 0 ? `${sim} SIM` : live === SYMBOLS.length ? 'LIVE' : 'CONNECTING'} <Info id="terminal.feed" />
+          {offline > 0 ? `${offline} OFFLINE` : live === SYMBOLS.length ? 'LIVE' : 'CONNECTING'} <Info id="terminal.feed" />
         </span>
       </h2>
       <div className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">

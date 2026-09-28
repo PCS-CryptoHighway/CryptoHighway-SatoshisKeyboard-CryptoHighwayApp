@@ -13,12 +13,12 @@ import { createRng } from '../core/rng'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { arcadeBoard, crowdPools, nextRound, payoutMultiple, runningRound, simulatedResults, streakOf, withStake, type ArcadeSide, type RoundResult } from '../sim/arcade'
+import { arcadeBoard, crowdPools, nextRound, payoutMultiple, runningRound, streakOf, withStake, type ArcadeSide, type RoundResult } from '../sim/arcade'
 import { fetchRoundResults } from '../sim/candles'
 import { makeHandle } from '../sim/handles'
 import { laneReward } from '../sim/rewards'
 import { nextUsMarketChange, usMarketOpen } from '../sim/usMarket'
-import { useQuote, useWatchSymbols } from '../store/prices'
+import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type ArcadeEntry } from '../store/store'
 
 type Filter = 'all' | 60_000 | 300_000 | 900_000
@@ -32,7 +32,7 @@ function roundAllowed(pool: ArcadePool, lockAt: number, closeAt: number, forced:
   return usMarketOpen(lockAt) && usMarketOpen(closeAt - 1)
 }
 
-// Closed rounds: Binance candles where Binance serves the market, simulated history otherwise.
+// Closed rounds: from the game server's price record. A market without one shows no history.
 function useResults(seed: string, now: number): Record<string, RoundResult[]> {
   const [results, setResults] = useState<Record<string, RoundResult[]>>({})
   const fetchedFor = useRef(new Map<string, number>())
@@ -51,14 +51,13 @@ function useResults(seed: string, now: number): Record<string, RoundResult[]> {
       if (fetchedFor.current.get(pool.id) === lastClose) continue
       fetchedFor.current.set(pool.id, lastClose)
       const market = ARCADE_MARKET_BY_ID[pool.market]
-      const simulated = () => simulatedResults(seed, pool.id, lastClose, pool.roundMs, 6).map((r) => r.result)
       if (market.symbol.startsWith('SIM:')) {
-        setResults((r) => ({ ...r, [pool.id]: simulated() }))
+        setResults((r) => ({ ...r, [pool.id]: [] }))
         continue
       }
       const interval = pool.roundMs === 60_000 ? '1m' : pool.roundMs === 300_000 ? '5m' : '15m'
       void fetchRoundResults(market.symbol, interval, 6, t, controller.current?.signal).then((rows) => {
-        setResults((r) => ({ ...r, [pool.id]: rows && rows.length > 0 ? rows.map((x) => x.result) : simulated() }))
+        setResults((r) => ({ ...r, [pool.id]: rows ? rows.map((x) => x.result) : [] }))
       })
     }
   }, [seed, minute])
@@ -98,6 +97,7 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
   const entries = useGame((s) => s.arcade)
   const market = ARCADE_MARKET_BY_ID[pool.market]
   const quote = useQuote(market.symbol)
+  const status = useFeedStatus(market.symbol)
   const next = nextRound(pool.market, pool.roundMs, now)
   const running = runningRound(pool.market, pool.roundMs, now)
   const allowed = roundAllowed(pool, next.lockAt, next.closeAt, usForced)
@@ -122,7 +122,7 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
         <span className="font-bold text-amber">
           {market.name.toUpperCase()} · {minutes(pool.roundMs)}
         </span>
-        <span className={quote?.status === 'live' ? 'text-data' : 'text-amber-dim'}>{quote?.status === 'live' ? 'LIVE' : quote?.status === 'sim' ? 'SIM' : '…'}</span>
+        <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : '…'}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 tabular-nums">
         <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price)}` : '—'}</span>
@@ -177,6 +177,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
   const wallet = useGame((s) => s.wallet)
   const market = ARCADE_MARKET_BY_ID[pool.market]
   const quote = useQuote(market.symbol)
+  const status = useFeedStatus(market.symbol)
   const [stake, setStake] = useState<number>(DEMO.arcade.defaultStake)
   const [points, setPoints] = useState<number[]>([])
   const lockSeen = useRef<{ id: string; price: number } | null>(null)
@@ -242,7 +243,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
         </p>
         <span className="text-[10px] text-amber-faint">
           {market.source}
-          {quote?.status === 'live' ? ' · live' : quote?.status === 'sim' ? ' · simulated' : ''}
+          {status === 'live' ? ' · live' : status === 'offline' ? ' · offline' : ''}
         </span>
       </div>
 

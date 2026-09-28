@@ -15,7 +15,7 @@ const today = <T extends { at: number }>(ctx: LiveCtx, list: readonly T[]): T[] 
 const cutoffIn = (ctx: LiveCtx) => fmtDuration(nextCutoffAt(ctx.game.competition.windowStart) - ctx.now)
 const best = (scores: readonly number[], none: string) => (scores.length > 0 ? fmtInt(Math.max(...scores)) : none)
 const arenaToday = (ctx: LiveCtx) => today(ctx, [...ctx.game.arena.duels, ...ctx.game.arena.royales])
-const feed = (status: string) => (status === 'live' ? 'LIVE' : 'SIM')
+const feed = (status: string) => (status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : 'connecting')
 
 export const PLAY_LIVE: LiveMap = {
   'lfa.page': (ctx) => {

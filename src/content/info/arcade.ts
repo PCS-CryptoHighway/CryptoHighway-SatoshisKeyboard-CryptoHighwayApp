@@ -13,7 +13,7 @@ export const ARCADE_INFO = {
     ],
     connects: {
       product: 'Game server; the reward rule is written into the H2O program before it is locked.',
-      prototype: 'Demo crowd stakes and a demo leaderboard (400 H2O and 250 gold a day, no NFTs); live Binance prices for seven markets, labeled simulations for SpaceX, KEYS and H2O.',
+      prototype: 'Demo crowd stakes and a demo leaderboard (400 H2O and 250 gold a day, no NFTs); live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE.',
     },
     tradeoffs: [
       'More than twenty pools are open at once, and with the first release’s few players most of them stay shallow.',
@@ -35,7 +35,7 @@ export const ARCADE_INFO = {
     ],
     connects: {
       product: 'Settled with the live price: Binance for BTC, ETH, SOL, JUP, gold (PAXG), Apple and NVIDIA (bStocks); Jupiter for SpaceX (SPCX) until Binance lists it, and for KEYS and H2O.',
-      prototype: 'Binance prices where the stream answers; SpaceX, KEYS and H2O, and any stream that doesn’t answer, run on a labeled simulation.',
+      prototype: 'Game server prices where the server carries the market; any market without a server price shows OFFLINE and its rounds wait.',
     },
     tradeoffs: ['In a lopsided pool the smaller side can take ~10x in a minute.', 'Sub-accounts can move virtual dollars to a main account in lopsided rounds.'],
     decisionRef: 'Design doc · Arcade module',
@@ -118,7 +118,7 @@ export const ARCADE_INFO = {
     chain: 'both',
     what: 'KEYS, H2O and SpaceX trade in thin pools.',
     how: ['One big buy can move the price enough to decide a round.', 'The company’s for-sale KEYS stock also moves the KEYS price.'],
-    connects: { product: 'Jupiter prices from thin on-chain pools.', prototype: 'Simulated prices, labeled SIM.' },
+    connects: { product: 'Jupiter prices from thin on-chain pools.', prototype: 'No price source yet: OFFLINE.' },
     tradeoffs: ['A round on a thin market can be bought.'],
     decisionRef: 'Design doc · Arcade module',
   },
@@ -127,7 +127,7 @@ export const ARCADE_INFO = {
     chain: 'off-chain',
     what: 'The last results of each pool, and how many in a row went the same way.',
     how: ['“UP x3” means the last three rounds all closed higher than they locked.', 'Past rounds don’t change the next one’s odds; the crowd often thinks they do.'],
-    connects: { product: 'Game server round history.', prototype: 'Binance candles for markets Binance serves; simulated history otherwise.' },
+    connects: { product: 'Game server round history.', prototype: 'Built from the game server’s price record; a market without one shows no history.' },
     decisionRef: 'Design doc · Arcade module',
   },
   'arcade.board': {

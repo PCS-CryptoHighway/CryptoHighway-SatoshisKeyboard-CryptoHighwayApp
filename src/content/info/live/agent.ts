@@ -46,8 +46,8 @@ export const AGENT_LIVE: LiveMap = {
   'agent.realtx': (ctx) => [
     ['SOL', priceOf(ctx, 'SOLUSDT')],
     ['JUP', priceOf(ctx, 'JUPUSDT')],
-    ['H2O (SIM)', priceOf(ctx, 'SIM:H2OUSD')],
-    ['KEYS (SIM)', priceOf(ctx, 'SIM:KEYSUSD')],
+    ['H2O', priceOf(ctx, 'SIM:H2OUSD')],
+    ['KEYS', priceOf(ctx, 'SIM:KEYSUSD')],
   ],
   'perps.flow': (ctx) => {
     const totals = flowTotals(usePerpsFeed.getState().events, ctx.now, 10 * 60_000)

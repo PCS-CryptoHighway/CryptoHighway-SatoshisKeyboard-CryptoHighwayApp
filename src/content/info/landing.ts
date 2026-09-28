@@ -7,12 +7,12 @@ export const LANDING_INFO = {
     what: "A clickable presentation prototype of Satoshi's Keyboard.",
     how: [
       'No blockchain and no real money in this prototype.',
-      "Prices come from Binance's free public stream. Everything else is realistic demo data.",
+      'Prices come from the game server, which reads them from Binance. Everything else is realistic demo data.',
       'Your progress is stored only in this browser. Reset clears it.',
     ],
     connects: {
       product: 'In the product, rewards are real SPL tokens (KEYS and H2O) and items can become NFTs.',
-      prototype: 'Nothing leaves your browser except public price requests to Binance.',
+      prototype: 'Nothing leaves your browser except price requests to the game server.',
     },
     tradeoffs: ['Where the design leaves a number open, the prototype uses a demo value and says so.'],
     decisionRef: 'Design doc · Presentation prototype',
@@ -38,14 +38,14 @@ export const LANDING_INFO = {
     chain: 'off-chain',
     what: 'The real Bitcoin price, trade by trade.',
     how: [
-      'Source: Binance aggregated trade stream btcusdt@aggTrade.',
-      'In this prototype: stream.binance.com, then data-stream.binance.vision; quiet markets are topped up every 5 s from data-api.binance.vision.',
-      'No price within 8 s, or no stream or REST price for 15 s, switches to a simulated walk (badge shows SIM). Once both streams fail, live data is retried every 30 s.',
+      'Source: the game server, which follows Binance’s BTC trades.',
+      'In this prototype: the browser asks the game server for prices every second.',
+      'No fresh price for 5 s switches the badge to OFFLINE; the last real price stays and nothing is simulated. The badge returns to LIVE with the next server price.',
     ],
     connects: {
       product:
         'Binance for every market it lists (BTC, ETH, SOL, JUP, PAXG for gold, Apple, NVIDIA). Jupiter for KEYS, H2O, SPCX and long-tail tokens, and as the fallback when Binance drops. Pyth on-chain prices as a public anchor.',
-      prototype: "Your browser connects directly to Binance's public stream. No API key.",
+      prototype: 'Your browser talks only to the game server. No API key.',
     },
     tradeoffs: ['Binance prices are not verifiable on-chain.', "Binance's API is closed to US IP addresses."],
     decisionRef: 'Design doc · Free version, live price',

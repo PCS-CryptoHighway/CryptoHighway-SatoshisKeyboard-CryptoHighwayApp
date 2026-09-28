@@ -3,12 +3,12 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { Info } from '../components/info/Info'
 import { KeyboardArt, type KeyboardApi } from '../components/keyboard/KeyboardArt'
 import { AppBar } from '../components/layout/AppBar'
+import { SymbolStatusBadge } from '../components/layout/StatusBadge'
 import { MARKET_BY_ID } from '../config/markets'
 import type { BeatId } from '../config/onboarding-beats'
 import { fmtAmount, fmtPrice } from '../core/format'
 import { play, unlockAudio } from '../fx/audio'
 import { emitAt } from '../fx/particles'
-import type { FeedStatus } from '../sim/prices'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { ArcadeStage } from './onboarding/ArcadeStage'
@@ -60,21 +60,6 @@ function advanceIf(from: BeatId, to: BeatId) {
 
 function Cursor() {
   return <span aria-hidden="true" className="ml-0.5 inline-block h-[1em] w-[0.55em] translate-y-[2px] animate-blink bg-amber" />
-}
-
-function StatusBadge({ status }: { status: FeedStatus }) {
-  if (status === 'live') {
-    return (
-      <span className="flex items-center gap-1.5 rounded-sm border border-data-dim px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-data">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-        LIVE
-      </span>
-    )
-  }
-  if (status === 'sim') {
-    return <span className="rounded-sm border border-amber-faint px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">SIM</span>
-  }
-  return <span className="px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-faint">…</span>
 }
 
 export function Landing() {
@@ -259,7 +244,7 @@ export function Landing() {
               {quote ? `$${fmtPrice(quote.price)}` : '—'}
             </span>
             <span className="flex items-center gap-2">
-              <StatusBadge status={quote?.status ?? 'connecting'} />
+              <SymbolStatusBadge symbol={BTC} />
               <Info id="landing.price" />
             </span>
           </div>

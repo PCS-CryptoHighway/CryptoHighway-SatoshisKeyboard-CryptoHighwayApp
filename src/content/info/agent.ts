@@ -16,7 +16,7 @@ export const AGENT_INFO = {
     connects: {
       product:
         'Off-chain, on your device: a small open model runs in your browser with WebLLM (about 0.4 to 2 GB on first open). No server and no cloud; your messages go nowhere. Real swaps are prepared with Jupiter’s hosted Trading MCP.',
-      prototype: 'A scripted command parser stands in for the model. Market readings use Binance one-minute candles. Nothing is downloaded and nothing is sent.',
+      prototype: 'A scripted command parser stands in for the model. Market readings use one-minute candles from the game server. Nothing is downloaded and nothing is sent.',
     },
     tradeoffs: ['On a browser without WebGPU, or on a weak device, the in-browser AI does not run.', 'A small model can be weak at market analysis; readings describe, they don’t promise.'],
     decisionRef: 'Design doc · AI agent and social; Free version (AI agent in the browser)',
@@ -48,7 +48,7 @@ export const AGENT_INFO = {
     ],
     connects: {
       product: 'Off-chain: computed in your browser from the live price feed.',
-      prototype: 'Binance one-minute klines from data-api.binance.vision; simulated candles, labeled SIM, if Binance doesn’t answer.',
+      prototype: 'One-minute candles from the game server’s price record; if the server has none, the reading says OFFLINE instead.',
     },
     tradeoffs: ['An hour of one-minute candles says little about tomorrow.'],
     decisionRef: 'Design doc · AI agent and social (market advice)',
@@ -62,7 +62,7 @@ export const AGENT_INFO = {
       'At most once every 5 minutes per market. On another screen a toast appears too.',
       'How many markets it watches at once depends on your keyboard’s tier.',
     ],
-    connects: { product: 'Off-chain: runs in your browser on the live price feed; nothing leaves the device.', prototype: 'Live Binance prices, checked every second.' },
+    connects: { product: 'Off-chain: runs in your browser on the live price feed; nothing leaves the device.', prototype: 'Live game server prices, checked every second.' },
     decisionRef: 'Design doc · AI agent and social (watching more markets at higher tiers)',
   },
   'agent.conditions': {
@@ -94,7 +94,7 @@ export const AGENT_INFO = {
     ],
     connects: {
       product: 'On-chain: a Jupiter swap signed by your wallet and confirmed on Solana, prepared through mcp.jup.ag. No separate MCP server is run.',
-      prototype: 'No chain and no real tokens. KEYS and H2O prices are simulated (SIM), SOL and JUP are live, and nothing is sent after the demo signature.',
+      prototype: 'No chain and no real tokens. KEYS and H2O have no price source yet (OFFLINE), SOL is live from the game server, and nothing is sent after the demo signature.',
     },
     tradeoffs: ['A misunderstood command could spend real money. That is why the red screen and the hold exist.'],
     decisionRef: 'Design doc · AI agent and social (real transactions with official Jupiter tools)',

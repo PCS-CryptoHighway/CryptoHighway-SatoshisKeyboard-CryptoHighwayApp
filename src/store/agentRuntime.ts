@@ -19,7 +19,7 @@ import {
   type AgentContext,
   type AgentRoute,
 } from '../sim/agent'
-import { fetchCandles, simCandles, type Candle } from '../sim/candles'
+import { fetchCandles, type Candle } from '../sim/candles'
 import { QUESTS } from '../sim/growth'
 import { visiblePath } from '../sim/trial'
 import { displayName, leverageOf } from '../sim/keyboard'
@@ -102,24 +102,28 @@ export function agentContext(): AgentContext {
 
 const candleCache = new Map<MarketId, { at: number; candles: Candle[] }>()
 
-async function candlesFor(market: MarketId): Promise<{ candles: Candle[]; sim: boolean }> {
+// Candles from the game server; when it has none, there is no reading (OFFLINE), never a made-up one.
+async function candlesFor(market: MarketId): Promise<{ candles: Candle[]; offline: boolean }> {
   const hit = candleCache.get(market)
-  if (hit && Date.now() - hit.at < 30_000) return { candles: hit.candles, sim: false }
+  if (hit && Date.now() - hit.at < 30_000) return { candles: hit.candles, offline: false }
   const symbol = MARKET_BY_ID[market].symbol
   const live = await fetchCandles(symbol, 120).catch(() => null)
   if (live && live.length >= 30) {
     candleCache.set(market, { at: Date.now(), candles: live })
-    return { candles: live, sim: false }
+    return { candles: live, offline: false }
   }
-  const price = getQuote(symbol)?.price ?? 100
-  return { candles: simCandles(price, 120, Date.now(), `${useGame.getState().worldSeed}:${market}`), sim: true }
+  return { candles: [], offline: true }
 }
 
 async function analyze(market: MarketId) {
   useAgentFeed.setState({ typing: true })
   try {
     const ctx = agentContext()
-    const { candles, sim } = await candlesFor(market)
+    const { candles, offline } = await candlesFor(market)
+    if (offline) {
+      agentSay(`${market} is OFFLINE: the game server has no price record for it right now, so there is nothing to read.`)
+      return
+    }
     const price = getQuote(MARKET_BY_ID[market].symbol)?.price ?? candles[candles.length - 1]?.close ?? 0
     const reading = readMarket(candles, price)
     if (!reading) {
@@ -133,8 +137,7 @@ async function analyze(market: MarketId) {
       const r = btcPrice ? readMarket(btc.candles, btcPrice) : null
       if (r) other = { market: 'BTC', change1h: r.change1h }
     }
-    const note = sim ? '\nBinance candles didn’t answer, so this reading uses simulated candles (SIM).' : ''
-    agentSay(readingText(market, reading, ctx, other) + note, { kind: 'reading', spark: candles.slice(-60).map((c) => c.close) })
+    agentSay(readingText(market, reading, ctx, other), { kind: 'reading', spark: candles.slice(-60).map((c) => c.close) })
   } finally {
     useAgentFeed.setState({ typing: false })
   }

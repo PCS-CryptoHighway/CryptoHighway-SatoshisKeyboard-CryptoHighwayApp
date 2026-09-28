@@ -2,7 +2,7 @@ import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, t
 import { useEffect, useRef } from 'react'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
-import { applyTick, fetchCandles, simCandles, type Candle } from '../../sim/candles'
+import { applyTick, fetchCandles, type Candle } from '../../sim/candles'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { subscribePrice } from '../../sim/prices'
 import { useGame } from '../../store/store'
@@ -78,11 +78,9 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     })
 
     void (async () => {
-      let candles = await fetchCandles(market.symbol, 300, controller.signal)
+      // History from the server; without it the chart starts from the live ticks alone.
+      const candles = await fetchCandles(market.symbol, 300, controller.signal)
       if (controller.signal.aborted) return
-      if ((!candles || candles.length === 0) && buffered.length > 0) {
-        candles = simCandles(buffered[buffered.length - 1].price, 300, Date.now(), `${useGame.getState().worldSeed}:${market.id}`)
-      }
       if (candles && candles.length > 0) {
         series.setData(candles.map(toBar))
         lastRef.current = candles[candles.length - 1]
