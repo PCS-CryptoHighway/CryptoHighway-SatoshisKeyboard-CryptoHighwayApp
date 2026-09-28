@@ -111,3 +111,41 @@ parmak bastıkça, son dokunuştan 20 sn geçmeden ve oyun ekranlarında
 Dar dokunuş: `RootLayout.tsx` tek bileşen satırı (B'nin dosyası; ff sırası B → J).
 Kanıt: `tsc` temiz · **24 süit 197/197** (+10 `version.test`) · `vite build` ✓,
 üç damga aynı sha (`8ed1535…-dirty`, commit öncesi).
+
+**J2 · deploy betiği** (`f5fa432`). `scripts/deploy.sh`: temiz ağaç + commit
+`origin/main`de (yalnız `--dry-run` bunu uyarıya indirir) → `VITE_SK_API_BASE`
+**bilerek verilir** (`''` = aynı köken ya da `https://…`; tanımsız ve `/sk-api`
+dev proxy'si reddedilir) → test → build (`SK_BUILD_SHA=HEAD`) → artefakt kapısı
+(version.json + meta + bundle HEAD'i adlandırır · `index.html`in istediği her
+`/game/` varlığı dist'te · değer verildiyse bundle'da) → rsync `web/dist.new` →
+`scripts/lib/web-activate.sh` ssh üstünden. Aktivasyon Server sözleşmesini taşır
+(`Server-web/DURUM.md` S-web-4 + `deploy.sh` S6c): takas, sonra `/fun` hükmü —
+**200** sayfa ve `/game/version.json` yeni sha'yı adlandırmalı · **404** bayrak
+kapalı (kapalı doğar) → diskteki sha kanıt · **401 / 503 / 000 / 5xx → geri
+alma**; eski build kanıtlanana kadar yaşar, başarısız build `dist.failed`te
+kalır. Betik push/merge yapmaz, sunucuda build yapmaz. Kanıt:
+`scripts/deploy-selftest.sh` (sahte curl) **14/14** · mutasyon **5/5 kırmızı**
+(401 kabul · dist.new sha'sız · 200'de sayfa sha'sı yok · takastan önce silme ·
+503 kabul), hepsi geri alındı · dry-run: tanımsız değer ve `/sk-api` reddedildi;
+`VITE_SK_API_BASE=` → 197/197 test, build, 4 varlık, üç damga `f5fa432` ✓.
+
+**J3 · CI + README** (`8b5ea35`). `.github/workflows/ci.yml`: her push/PR'da
+`npm ci` → `npm test` → `npm run build` → version.json + meta = commit →
+`deploy-selftest.sh` (Node 24, checkout/setup-node v5). README "Deploy: Vercel"
+satırı düzeltildi (B `vercel.json`u sildi; build'i oyun sunucusu servis ediyor).
+**Kabul: CI yeşil** — run 36441911247 (`8b5ea35`): 24 süit geçti, build 875 ms,
+nöbet 14/14, iş 33 sn.
+
+⏸ **Açık / ölçülemedi:**
+- Üretim deploy'u **YAPILMADI** (Reader, M8). Gerçek sunucuda aktivasyon
+  **ölçülemedi**; hüküm mantığı yalnız sahte curl ile sınandı (yerel Server 3004
+  kapalı).
+- `VITE_SK_API_BASE=https://…` değeri F (`sk-w3-fiyat`) birleşmeden bundle'a
+  girmez → artefakt kapısı bilerek kırmızı verir; ff sırası B → F → … → J.
+  Hangi değer (aynı köken mi `api.` mı) nginx apex yapılandırmasına bağlı —
+  conf repoda yok, **ölçülemedi** (M8).
+- Server `.gitignore`da `web/` yok → üretimde `web/` izlenmeyen dizin olarak
+  durur; bugün `git pull --ff-only`i bozmaz ama Server sahibi (`sk-web`)
+  `web/` satırını eklemeli.
+- Dar dokunuşlar (sahiplik dışı): `RootLayout.tsx` tek satır, `README.md` Deploy
+  bölümü. `ubuntu-latest` 19 Ekim'de Ubuntu 26'ya geçiyor (GitHub notu).
