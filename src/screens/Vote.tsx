@@ -12,6 +12,7 @@ import { play } from '../fx/audio'
 import { hallOfChampions, pastResults, proposals, voteWeek, voteWeightKey, type Proposal, type VoteOption } from '../sim/community'
 import { utcMidnight } from '../sim/competition'
 import { useGame } from '../store/store'
+import { useTranslation } from '../i18n'
 
 function fmtSpan(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
@@ -21,9 +22,10 @@ function fmtSpan(ms: number): string {
   return `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`
 }
 
-const TOPIC_LABEL: Record<Proposal['topic'], string> = { theme: 'SEASON THEME', cosmetic: 'COSMETIC', module: 'NEXT MODULE', markets: 'CRAFT MARKET SET' }
+// Topic labels: `vote.topic.<topic>` in the community catalog.
 
 export function Vote() {
+  const { t } = useTranslation('community')
   const seed = useGame((s) => s.worldSeed)
   const anchorMs = useGame((s) => s.wallet?.connectedAt ?? s.trialStartedAt)
   const keyboards = useGame((s) => s.keyboards)
@@ -70,42 +72,42 @@ export function Vote() {
         <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              PLAYER VOTE · BINDING, NARROW <Info id="vote.page" />
+              {t('vote.eyebrow')} <Info id="vote.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Your KEYS, your say</h1>
-            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">Only topics that don’t touch the economy. The council prepares the options; the market set needs nobody.</p>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('vote.title')}</h1>
+            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('vote.lead')}</p>
           </div>
           <p className="flex items-center gap-1.5 text-sm tabular-nums text-amber-dim">
-            closes Monday 00:00 UTC in <b className="text-amber">{fmtSpan(week.endsAt - now)}</b> <Info id="vote.page" />
+            {t('vote.closesIn')} <b className="text-amber">{fmtSpan(week.endsAt - now)}</b> <Info id="vote.page" />
           </p>
         </header>
 
         <section className="mb-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line text-xs sm:grid-cols-4">
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
-              FORGE KEYS <Info id="vote.weight" />
+              {t('vote.forgeKeys')} <Info id="vote.weight" />
             </p>
             <p className="text-lg font-bold tabular-nums text-amber">{fmtKeys(forgeKey, 2)}</p>
-            <p className="text-[10px] text-amber-faint">spent on your keyboards’ forge</p>
+            <p className="text-[10px] text-amber-faint">{t('vote.forgeKeysSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
-              LOCKED <Info id="vote.lock" />
+              {t('vote.locked')} <Info id="vote.lock" />
             </p>
             <p className="text-lg font-bold tabular-nums text-amber">{fmtKeys(lockedNow, 2)}</p>
-            <p className="text-[10px] text-amber-faint">returns when each vote ends</p>
+            <p className="text-[10px] text-amber-faint">{t('vote.lockedSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
-            <p className="text-[10px] tracking-[0.15em] text-amber-dim">KEYS IN WALLET</p>
+            <p className="text-[10px] tracking-[0.15em] text-amber-dim">{t('vote.inWallet')}</p>
             <p className="text-lg font-bold tabular-nums text-amber">{fmtKeys(keyBalance, 2)}</p>
-            <p className="text-[10px] text-amber-faint">lock any of it to add weight</p>
+            <p className="text-[10px] text-amber-faint">{t('vote.inWalletSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
-              THE COMPANY <Info id="vote.company" />
+              {t('vote.company')} <Info id="vote.company" />
             </p>
             <p className="text-lg font-bold tabular-nums text-amber">0 KEYS</p>
-            <p className="text-[10px] text-amber-faint">does not vote</p>
+            <p className="text-[10px] text-amber-faint">{t('vote.companySub')}</p>
           </div>
         </section>
 
@@ -116,14 +118,14 @@ export function Vote() {
             return (
               <section key={p.id} className="rounded-lg border border-line bg-panel p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-[10px] tracking-[0.22em] text-amber-dim">{TOPIC_LABEL[p.topic]}</p>
+                  <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t(`vote.topic.${p.topic}`)}</p>
                   <span className={`flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[9px] tracking-[0.15em] ${p.appliedBy === 'code' ? 'border-data text-data' : 'border-amber-dim text-amber-dim'}`}>
-                    {p.appliedBy === 'code' ? 'APPLIED BY CODE' : 'COMPANY’S PUBLIC WORD'}
+                    {p.appliedBy === 'code' ? t('vote.byCode') : t('vote.publicWord')}
                     {p.topic === 'markets' ? <Info id="vote.markets" /> : null}
                   </span>
                 </div>
                 <h2 className="mt-1 text-sm font-bold text-amber">{p.title}</h2>
-                <p className="text-[10px] text-amber-faint">Options: {p.preparedBy}</p>
+                <p className="text-[10px] text-amber-faint">{t('vote.options', { by: p.preparedBy })}</p>
                 <ul className="mt-2 space-y-1.5">
                   {p.options.map((o) => {
                     const w = o.botKey + (mine?.optionId === o.id ? mine.weightKey : 0)
@@ -145,7 +147,7 @@ export function Vote() {
                             <span className="min-w-0">
                               <span className="block truncate font-bold text-amber">
                                 {o.label}
-                                {chosen ? ' · YOUR VOTE' : ''}
+                                {chosen ? t('vote.yourVote') : ''}
                               </span>
                               <span className="block text-[10px] text-amber-dim">{o.detail}</span>
                             </span>
@@ -161,44 +163,46 @@ export function Vote() {
                 </ul>
                 {p.topic === 'cosmetic' && (
                   <p className="mt-2 flex items-center gap-1.5 text-[10px] text-amber-dim">
-                    Two options come from last season’s champions. <Info id="hall.design" />{' '}
+                    {t('vote.fromChampions')} <Info id="hall.design" />{' '}
                     <Link to="/hall" className="text-amber underline decoration-amber-dim underline-offset-2">
-                      Hall of Champions
+                      {t('vote.hallLink')}
                     </Link>
                   </p>
                 )}
                 {mine && (
                   <p className="mt-2 text-[10px] tabular-nums text-amber">
-                    Your weight {fmtKeys(mine.weightKey, 2)} · {fmtKeys(mine.lockedKey, 2)} locked until Monday 00:00 UTC
+                    {t('vote.yourWeight', { weight: fmtKeys(mine.weightKey, 2), locked: fmtKeys(mine.lockedKey, 2) })}
                   </p>
                 )}
               </section>
             )
           })}
         </div>
-        {!wallet && <p className="mt-3 text-xs text-amber-dim">Connect a wallet to vote.</p>}
+        {!wallet && <p className="mt-3 text-xs text-amber-dim">{t('vote.connect')}</p>}
 
         <section className="mt-6 rounded-lg border border-line bg-panel p-3 text-xs">
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-            LAST WEEK’S RESULTS <Info id="vote.results" />
+            {t('vote.results')} <Info id="vote.results" />
           </p>
           <ul className="mt-2 divide-y divide-line/60">
             {past.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span className="min-w-0">
-                  <span className="block text-[10px] tracking-[0.15em] text-amber-faint">{TOPIC_LABEL[r.topic]}</span>
+                  <span className="block text-[10px] tracking-[0.15em] text-amber-faint">{t(`vote.topic.${r.topic}`)}</span>
                   <span className="text-amber">
                     {r.topic === 'markets'
-                      ? `Next week’s Craft set: ${[...r.options]
-                          .sort((a, b) => b.botKey - a.botKey)
-                          .slice(0, 4)
-                          .map((o) => o.label)
-                          .join(', ')}`
-                      : `${r.winner.label} won with ${(r.share * 100).toFixed(0)}%`}
+                      ? t('vote.nextSet', {
+                          markets: [...r.options]
+                            .sort((a, b) => b.botKey - a.botKey)
+                            .slice(0, 4)
+                            .map((o) => o.label)
+                            .join(', '),
+                        })
+                      : t('vote.won', { label: r.winner.label, share: (r.share * 100).toFixed(0) })}
                   </span>
                 </span>
                 <span className={`rounded-sm border px-1.5 py-0.5 text-[9px] tracking-[0.15em] ${r.appliedBy === 'code' ? 'border-data text-data' : 'border-amber-dim text-amber-dim'}`}>
-                  {r.appliedBy === 'code' ? 'APPLIED AUTOMATICALLY' : 'COMPANY’S PUBLIC WORD'}
+                  {r.appliedBy === 'code' ? t('vote.appliedAuto') : t('vote.publicWord')}
                 </span>
               </li>
             ))}
@@ -210,10 +214,10 @@ export function Vote() {
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/80" />
           <Dialog.Content className="fixed inset-x-0 bottom-0 z-[61] rounded-t-lg border-t border-amber bg-ink p-5 font-mono text-amber sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[460px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border">
-            <Dialog.Title className="font-forge text-xl font-bold">Vote: {target?.option.label}</Dialog.Title>
+            <Dialog.Title className="font-forge text-xl font-bold">{t('vote.dialogTitle', { label: target?.option.label ?? '' })}</Dialog.Title>
             <Dialog.Description className="mt-1 text-xs text-amber-dim">{target?.proposal.title}</Dialog.Description>
             <label className="mt-4 block text-[10px] tracking-[0.2em] text-amber-dim" htmlFor="vote-lock">
-              LOCK KEYS FOR THIS VOTE
+              {t('vote.lockLabel')}
             </label>
             <div className="mt-1 flex items-center gap-2">
               <input
@@ -232,27 +236,27 @@ export function Vote() {
                 </button>
               ))}
               <button type="button" onPointerDown={() => setLock(String(Math.floor(keyBalance / 1_000_000) / 100))} className="rounded-sm border border-line px-2 py-0.5 text-[10px] text-amber-dim hover:text-amber">
-                ALL
+                {t('vote.all')}
               </button>
             </div>
             <dl className="mt-3 grid grid-cols-2 gap-y-1 text-xs tabular-nums">
-              <dt className="text-amber-dim">Forge KEYS</dt>
+              <dt className="text-amber-dim">{t('vote.dlForge')}</dt>
               <dd className="text-right">{fmtKeys(forgeKey, 2)}</dd>
-              <dt className="text-amber-dim">Locked now</dt>
+              <dt className="text-amber-dim">{t('vote.dlLocked')}</dt>
               <dd className="text-right">{fmtKeys(lockKey, 2)}</dd>
               <dt className="flex items-center gap-1.5 font-bold">
-                Weight <Info id="vote.weight" />
+                {t('vote.dlWeight')} <Info id="vote.weight" />
               </dt>
               <dd className="text-right font-bold">{fmtKeys(weight, 2)}</dd>
             </dl>
-            <p className="mt-2 text-[10px] text-amber-dim">Locked in Jupiter Lock until Monday 00:00 UTC. No early exit. The lock’s network fee comes out of key. (Demo: nothing is on chain.)</p>
-            {weight <= 0 && <p className="mt-2 text-[11px] text-ember">No weight yet: your keyboards have no forge KEYS. Lock KEYS to vote.</p>}
-            {tooMuch && <p className="mt-2 text-[11px] text-ember">You have {fmtKeys(keyBalance, 2)}.</p>}
+            <p className="mt-2 text-[10px] text-amber-dim">{t('vote.lockNote')}</p>
+            {weight <= 0 && <p className="mt-2 text-[11px] text-ember">{t('vote.noWeight')}</p>}
+            {tooMuch && <p className="mt-2 text-[11px] text-ember">{t('vote.youHave', { n: fmtKeys(keyBalance, 2) })}</p>}
             <div className="mt-4 flex gap-2">
               <button type="button" disabled={weight <= 0 || tooMuch} onPointerDown={confirm} className="pressable flex-1 rounded-md bg-amber px-3 py-2.5 font-bold text-ink disabled:opacity-40">
-                Lock and vote
+                {t('vote.confirm')}
               </button>
-              <Dialog.Close className="rounded-md border border-line px-3 py-2 text-sm text-amber">Cancel</Dialog.Close>
+              <Dialog.Close className="rounded-md border border-line px-3 py-2 text-sm text-amber">{t('common:cancel')}</Dialog.Close>
             </div>
           </Dialog.Content>
         </Dialog.Portal>

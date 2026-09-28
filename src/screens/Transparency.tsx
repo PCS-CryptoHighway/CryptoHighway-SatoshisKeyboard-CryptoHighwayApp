@@ -11,6 +11,7 @@ import { shortAddress } from '../sim/handles'
 import { demoMintAddress } from '../sim/nft'
 import { LANE_POOL_KEYS } from '../sim/rewards'
 import { useGame, utcDayKey } from '../store/store'
+import { i18n, useTranslation } from '../i18n'
 
 const SUPPLY = 21_000_000
 const CRAFT_LANES = 3
@@ -57,14 +58,15 @@ function curveAt(cum: readonly number[], frac: number): number {
   return a + (b - a) * (pos - i)
 }
 
-const fmtDay = (ms: number) => new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const fmtDay = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
 const PARTICLES = Array.from({ length: 16 }, (_, i) => ({ id: i, row: (i * 3) % 5, delay: (i * 0.23) % 2.4, rest: 0.3 + ((i * 5) % 7) * 0.12 }))
 
 function Vacuum({ running, asks }: { running: boolean; asks: Array<{ price: string; size: string }> }) {
+  const { t } = useTranslation('transparency')
   const reduce = useReducedMotion()
   return (
-    <svg viewBox="0 0 480 150" className="h-auto w-full text-amber" role="img" aria-label="Sell orders at 1.00 USDC flowing into the buyback order">
+    <svg viewBox="0 0 480 150" className="h-auto w-full text-amber" role="img" aria-label={t('vacuum.label')}>
       <defs>
         <linearGradient id="vacuum-cone" x1="0" x2="1">
           <stop offset="0" stopColor="currentColor" stopOpacity="0" />
@@ -75,7 +77,7 @@ function Vacuum({ running, asks }: { running: boolean; asks: Array<{ price: stri
         <g key={a.price + i}>
           <rect x={8} y={14 + i * 25} width={150} height={21} rx={2} className="fill-panel-2 stroke-line" />
           <text x={16} y={28 + i * 25} className="fill-amber-dim text-[10px]">
-            ASK {a.price}
+            {t('vacuum.ask', { price: a.price })}
           </text>
           <text x={150} y={28 + i * 25} textAnchor="end" className="fill-amber text-[10px]">
             {a.size}
@@ -85,7 +87,7 @@ function Vacuum({ running, asks }: { running: boolean; asks: Array<{ price: stri
       <path d="M166 8 L392 58 L392 92 L166 142 Z" fill="url(#vacuum-cone)" className={running && !reduce ? 'animate-pulse' : ''} />
       <path d="M392 50 L436 38 L474 38 L474 112 L436 112 L392 100 Z" className="fill-panel-2 stroke-amber" strokeWidth={1.5} />
       <text x={434} y={72} textAnchor="middle" className="fill-amber-dim text-[8px]">
-        BID
+        {t('vacuum.bid')}
       </text>
       <text x={434} y={86} textAnchor="middle" className="fill-amber text-[11px] font-bold">
         1.00
@@ -123,6 +125,7 @@ function Figure({ label, info, value, sub, address }: { label: string; info: Rea
 }
 
 function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; selected: number; onSelect: (i: number) => void }) {
+  const { t } = useTranslation('transparency')
   const W = 600
   const H = 180
   const P = 16
@@ -131,7 +134,7 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
   const bw = (W - P * 2) / days.length
   const y = (v: number) => base - (v / max) * (base - 14)
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Buyback budget against the 1,875 USDC need over the last 30 days">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('chart.label', { need: fmtInt(DAILY) })}>
       {days.map((d, i) => {
         const weak = d.short > 0
         const on = selected === i
@@ -144,7 +147,7 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
       })}
       <line x1={P} x2={W - P} y1={y(DAILY)} y2={y(DAILY)} className="stroke-amber" strokeDasharray="5 4" />
       <text x={W - P} y={y(DAILY) - 5} textAnchor="end" className="fill-amber text-[10px]">
-        need {fmtInt(DAILY)} USDC
+        {t('chart.need', { need: fmtInt(DAILY) })}
       </text>
       <line x1={P} x2={W - P} y1={base} y2={base} className="stroke-line" />
       <text x={P} y={H - 6} className="fill-amber-dim text-[10px]">
@@ -158,6 +161,7 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
 }
 
 export function Transparency() {
+  const { t } = useTranslation('transparency')
   const seed = useGame((s) => s.worldSeed)
   const now = useClockNow(1_000)
   const todayStart = utcMidnight(now)
@@ -219,55 +223,51 @@ export function Transparency() {
         <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              TRANSPARENCY · DAY {DEMO_DAY} · DEMO DATA <Info id="transparency.page" />
+              {t('eyebrow', { day: DEMO_DAY })} <Info id="transparency.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">The buyback, in the open</h1>
-            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">
-              Every day we buy back at $1 with the announced budget. Anyone can check it here, weak days included.
-            </p>
+            <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('title')}</h1>
+            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('lead')}</p>
           </div>
           <p className="flex items-center gap-1.5 text-[10px] text-amber-faint">
-            addresses are demo accounts <Info id="transparency.addresses" />
+            {t('addresses')} <Info id="transparency.addresses" />
           </p>
         </header>
 
         <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
           <section className="rounded-lg border border-line bg-panel p-3">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-              TODAY’S BUYBACK <Info id="transparency.buyback" />
+              {t('today.title')} <Info id="transparency.buyback" />
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
               <span className="font-forge text-4xl font-bold tabular-nums text-amber">{fmtInt(Math.floor(filled))}</span>
-              <span className="text-sm text-amber-dim">of {fmtInt(Math.round(target))} KEYS bought back at 1.00 USDC</span>
+              <span className="text-sm text-amber-dim">{t('today.of', { target: fmtInt(Math.round(target)) })}</span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-panel-2">
               <div className="h-full origin-left rounded-full bg-amber transition-transform duration-700" style={{ transform: `scaleX(${target > 0 ? filled / target : 0})` }} />
             </div>
             <Vacuum running={filled < target - 0.5} asks={model.asks} />
-            <p className="text-[11px] text-amber-dim">
-              Players’ sell orders at 1.00 fill the company’s bid in the order they were placed. The company waits in the same queue.
-            </p>
+            <p className="text-[11px] text-amber-dim">{t('today.queue')}</p>
             {target < DAILY && (
               <p className="mt-2 rounded-sm border border-ember/60 px-2 py-1.5 text-[11px] text-ember">
-                Weak day: yesterday’s revenue covers {fmtInt(Math.round(target))} of {fmtInt(DAILY)} KEYS. {fmtInt(Math.round(DAILY - target))} KEYS stay in circulation.
+                {t('today.weak', { covered: fmtInt(Math.round(target)), need: fmtInt(DAILY), left: fmtInt(Math.round(DAILY - target)) })}
               </p>
             )}
           </section>
 
           <section className="rounded-lg border border-line bg-panel px-3 py-1">
             <ul>
-              <Figure label="BUYBACK RESERVE" info={<Info id="transparency.reserve" />} value={`${fmtInt(Math.round(reserve))} USDC`} sub="not deposited anywhere" address={addresses.reserve} />
-              <Figure label="KEYS FOR SALE" info={<Info id="transparency.stock" />} value={`${fmtInt(Math.round(stock))} KEYS`} sub="buyback, forge, packs, fees" address={addresses.market} />
-              <Figure label="KEYS TREASURY" info={<Info id="transparency.treasuries" />} value={`${fmtInt(keysTreasury)} KEYS`} sub={`next payout ${fmtInt(DAILY)} at 00:00 UTC`} address={addresses.keysTreasury} />
-              <Figure label="H2O TREASURY" info={<Info id="transparency.treasuries" />} value={`${fmtInt(Math.round(h2oTreasury))} H2O`} sub="sells H2O, pays H2O rewards" address={addresses.h2oTreasury} />
+              <Figure label={t('figure.reserve')} info={<Info id="transparency.reserve" />} value={`${fmtInt(Math.round(reserve))} USDC`} sub={t('figure.reserveSub')} address={addresses.reserve} />
+              <Figure label={t('figure.stock')} info={<Info id="transparency.stock" />} value={`${fmtInt(Math.round(stock))} KEYS`} sub={t('figure.stockSub')} address={addresses.market} />
+              <Figure label={t('figure.keysTreasury')} info={<Info id="transparency.treasuries" />} value={`${fmtInt(keysTreasury)} KEYS`} sub={t('figure.keysTreasurySub', { n: fmtInt(DAILY) })} address={addresses.keysTreasury} />
+              <Figure label={t('figure.h2oTreasury')} info={<Info id="transparency.treasuries" />} value={`${fmtInt(Math.round(h2oTreasury))} H2O`} sub={t('figure.h2oTreasurySub')} address={addresses.h2oTreasury} />
               <Figure
-                label="REFERRAL FEES"
+                label={t('figure.referral')}
                 info={<Info id="transparency.referral" />}
                 value={`${fmtAmount(referralToday, 2)} USDC`}
-                sub={`today · ${fmtInt(Math.round(referral30))} USDC in 30 days`}
+                sub={t('figure.referralSub', { n: fmtInt(Math.round(referral30)) })}
                 address={addresses.referral}
               />
-              <Figure label="LOCKED FOR VOTING" info={<Info id="transparency.locked" />} value={`${fmtInt(Math.round(locked))} KEYS`} sub="the company does not vote" address={addresses.vote} />
+              <Figure label={t('figure.locked')} info={<Info id="transparency.locked" />} value={`${fmtInt(Math.round(locked))} KEYS`} sub={t('figure.lockedSub')} address={addresses.vote} />
             </ul>
           </section>
         </div>
@@ -275,67 +275,66 @@ export function Transparency() {
         <section className="mt-4 rounded-lg border border-line bg-panel p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-              LAST 30 DAYS · {weakDays} WEAK {weakDays === 1 ? 'DAY' : 'DAYS'} <Info id="transparency.history" />
+              {t('history.title', { count: weakDays })} <Info id="transparency.history" />
             </p>
-            <p className="text-[10px] text-amber-faint">tap a bar</p>
+            <p className="text-[10px] text-amber-faint">{t('history.tap')}</p>
           </div>
           <HistoryChart days={model.history} selected={selected} onSelect={setPicked} />
           <div className="mt-1 grid gap-x-6 gap-y-1 text-xs tabular-nums sm:grid-cols-2">
             <p>
               <b className="text-amber">{fmtDay(day.start)}</b>
-              <span className="text-amber-dim"> · budget </span>
+              <span className="text-amber-dim">{t('history.budget')}</span>
               {fmtInt(Math.round(day.budget))} USDC
             </p>
             <p className="text-amber-dim">
-              {fmtDay(day.revenue.start)} revenue: H2O sales {fmtInt(Math.round(day.revenue.h2oSales))} · referral {fmtInt(Math.round(day.revenue.referral))} · platform fee{' '}
-              {fmtInt(Math.round(day.revenue.platform))}
+              {t('history.revenue', { day: fmtDay(day.revenue.start), h2o: fmtInt(Math.round(day.revenue.h2oSales)), referral: fmtInt(Math.round(day.revenue.referral)), platform: fmtInt(Math.round(day.revenue.platform)) })}
             </p>
             {day.short > 0 ? (
               <p className="text-ember sm:col-span-2">
-                Short by {fmtInt(Math.round(day.short))} USDC: {fmtInt(Math.round(day.short))} of that day’s {fmtInt(DAILY)} KEYS stayed in circulation.
+                {t('history.short', { short: fmtInt(Math.round(day.short)), need: fmtInt(DAILY) })}
               </p>
             ) : (
-              <p className="text-data sm:col-span-2">Covered: all {fmtInt(DAILY)} KEYS distributed that day were bought back at 1 USDC.</p>
+              <p className="text-data sm:col-span-2">{t('history.covered', { need: fmtInt(DAILY) })}</p>
             )}
           </div>
         </section>
 
         <section className="mt-4 rounded-lg border border-line bg-panel p-3">
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-            EMISSION AND BUYBACK LOAD <Info id="transparency.emission" />
+            {t('emission.title')} <Info id="transparency.emission" />
           </p>
-          <p className="mt-1 text-xs text-amber/85">3 Craft lanes × 625 KEYS: trade PnL average, account % and team. Weekly, monthly and season rewards come on top.</p>
+          <p className="mt-1 text-xs text-amber/85">{t('emission.lead')}</p>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[420px] text-left text-xs tabular-nums">
               <thead className="text-[10px] tracking-[0.15em] text-amber-dim">
                 <tr className="border-b border-line">
-                  <th className="py-1.5 font-normal">PERIOD</th>
-                  <th className="py-1.5 text-right font-normal">KEYS DISTRIBUTED</th>
-                  <th className="py-1.5 text-right font-normal">BUYBACK AT 1 USDC</th>
+                  <th className="py-1.5 font-normal">{t('emission.period')}</th>
+                  <th className="py-1.5 text-right font-normal">{t('emission.distributed')}</th>
+                  <th className="py-1.5 text-right font-normal">{t('emission.buyback')}</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['Day', DAILY],
-                  ['Month (30 days)', DAILY * 30],
-                  ['Year', DAILY * 365],
-                ].map(([label, v]) => (
-                  <tr key={label} className="border-b border-line/60">
-                    <td className="py-1.5 text-amber-dim">{label}</td>
+                  ['day', DAILY],
+                  ['month', DAILY * 30],
+                  ['year', DAILY * 365],
+                ].map(([period, v]) => (
+                  <tr key={period} className="border-b border-line/60">
+                    <td className="py-1.5 text-amber-dim">{t(`emission.${period}`)}</td>
                     <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))}</td>
                     <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))} USDC</td>
                   </tr>
                 ))}
                 <tr>
-                  <td className="py-1.5 text-amber-dim">21 million KEYS last</td>
+                  <td className="py-1.5 text-amber-dim">{t('emission.supplyLasts')}</td>
                   <td className="py-1.5 text-right text-amber" colSpan={2}>
-                    ~{Math.round(SUPPLY / DAILY / 365)} years ({fmtInt(SUPPLY / DAILY)} days)
+                    {t('emission.supplySpan', { years: Math.round(SUPPLY / DAILY / 365), days: fmtInt(SUPPLY / DAILY) })}
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-[11px] text-amber-dim">We never say “the $1 floor is guaranteed”. On a day revenue falls short, the difference stays in circulation and the day stays on this page.</p>
+          <p className="mt-2 text-[11px] text-amber-dim">{t('emission.noFloor')}</p>
         </section>
       </main>
     </div>

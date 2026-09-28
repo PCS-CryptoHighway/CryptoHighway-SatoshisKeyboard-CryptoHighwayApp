@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { fmtDays, fmtInt } from '../core/format'
@@ -7,17 +7,15 @@ import { useClockNow } from '../core/useTicker'
 import { COUNCIL_SEATS, council, dayIndex, palOwners, playerSeat, seatChanges } from '../sim/community'
 import { DAY_MS } from '../sim/competition'
 import { useGame } from '../store/store'
+import { i18n, useTranslation } from '../i18n'
 
-const fmtDay = (day: number) => new Date(day * DAY_MS).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const fmtDay = (day: number) => new Date(day * DAY_MS).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
-// Topics under the council's scope, at design stage (demo).
-const CONSULTATIONS = [
-  { scope: 'Modes and modules', title: 'Merge Fall speed curve', stage: 'Members are testing the design build' },
-  { scope: 'AI agent behavior', title: 'Should the AI read the cost line aloud before a 250x battery?', stage: 'Feedback open' },
-  { scope: 'Season themes and events', title: 'Three theme drafts for Season 4', stage: 'The chosen three go to the player vote' },
-] as const
+// Topics under the council's scope, at design stage (demo). Text: `consult.<id>.{scope,title,stage}`.
+const CONSULTATIONS = ['mergeFall', 'aiCost', 'themes'] as const
 
 export function Council() {
+  const { t } = useTranslation('community')
   const seed = useGame((s) => s.worldSeed)
   const streak = useGame((s) => s.streak.days)
   const hasPal = useGame((s) => s.keyboards.some((k) => k.tier === 'pal' && k.trialEndsAt == null))
@@ -41,24 +39,22 @@ export function Council() {
       <main className="mx-auto max-w-[1100px] px-3 py-4">
         <header className="mb-4">
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-            DESIGN COUNCIL · 21 SEATS <Info id="council.page" />
+            {t('council.eyebrow')} <Info id="council.page" />
           </p>
-          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">The round table</h1>
-          <p className="mt-1 max-w-[64ch] text-sm text-amber/85">
-            Twenty-one Primal Ancient Legendary owners with the longest unbroken Daily Streak. Break the streak and the seat passes on the same day.
-          </p>
+          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('council.title')}</h1>
+          <p className="mt-1 max-w-[64ch] text-sm text-amber/85">{t('council.lead')}</p>
         </header>
 
         <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
           <section className="rounded-lg border border-line bg-panel p-3">
-            <svg viewBox="0 0 420 420" className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label="Twenty-one seats around the council table">
+            <svg viewBox="0 0 420 420" className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={t('council.tableLabel')}>
               <circle cx={C} cy={C} r={112} className="fill-panel-2 stroke-amber-dim" strokeWidth={2} />
               <circle cx={C} cy={C} r={96} fill="none" className="stroke-line" strokeWidth={1} />
               <text x={C} y={C - 4} textAnchor="middle" className="fill-amber font-forge text-[46px] font-bold">
                 21
               </text>
               <text x={C} y={C + 22} textAnchor="middle" className="fill-amber-dim text-[11px] tracking-[0.4em]">
-                SEATS
+                {t('council.seats')}
               </text>
               {seats.map((s, i) => {
                 const a = -Math.PI / 2 + (i / COUNCIL_SEATS) * Math.PI * 2
@@ -81,11 +77,11 @@ export function Council() {
             {seat && (
               <motion.div key={seat.handle} initial={{ y: 4 }} animate={{ y: 0 }} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-xs">
                 <span>
-                  <span className="text-amber-dim">Seat {seat.seat} · </span>
+                  <span className="text-amber-dim">{t('council.seat', { n: seat.seat })}</span>
                   <b className="text-amber">{seat.handle}</b>
                 </span>
                 <span className="flex items-center gap-1 tabular-nums">
-                  <Flame /> {fmtDays(seat.streak)} · since {fmtDay(seat.lastBreakDay)}
+                  <Flame /> {t('council.since', { days: fmtDays(seat.streak), date: fmtDay(seat.lastBreakDay) })}
                 </span>
               </motion.div>
             )}
@@ -94,37 +90,37 @@ export function Council() {
           <section className="space-y-4">
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                YOUR SEAT <Info id="council.seats" />
+                {t('council.yourSeat')} <Info id="council.seats" />
               </p>
               {me.eligible ? (
                 <p className="mt-1 text-sm">
                   {me.seated ? (
-                    <b className="text-data">You hold seat {me.rank}.</b>
+                    <b className="text-data">{t('council.youHold', { n: me.rank })}</b>
                   ) : (
                     <>
-                      <b className="text-amber">Next in line at {me.rank}.</b> <span className="text-amber-dim">Seat 21 needs {fmtDays(me.gap)} more.</span>
+                      <b className="text-amber">{t('council.nextAt', { n: me.rank })}</b> <span className="text-amber-dim">{t('council.gap', { days: fmtDays(me.gap) })}</span>
                     </>
                   )}
                 </p>
               ) : (
                 <p className="mt-1 text-amber/90">
-                  {me.reason} Your streak: <b className="text-amber">{fmtDays(streak)}</b>. Seat 21 holds {fmtDays(lastSeat?.streak ?? 0)}.
+                  {me.reason} {t('council.yourStreak')} <b className="text-amber">{fmtDays(streak)}</b>. {t('council.lastSeat', { days: fmtDays(lastSeat?.streak ?? 0) })}
                 </p>
               )}
             </div>
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                SEAT CHANGES · LAST 14 DAYS <Info id="council.seats" />
+                {t('council.changes')} <Info id="council.seats" />
               </p>
               {changes.length === 0 ? (
-                <p className="mt-1 text-amber-dim">No streak broke at the table in the last 14 days.</p>
+                <p className="mt-1 text-amber-dim">{t('council.noChanges')}</p>
               ) : (
                 <ul className="mt-1 space-y-1">
                   {changes.slice(0, 6).map((c) => (
                     <li key={`${c.day}-${c.lost}`} className="tabular-nums">
                       <span className="text-amber-dim">{fmtDay(c.day)} · </span>
-                      <span className="text-ember">{c.lost}</span> broke a {fmtInt(c.brokenStreak)}-day streak <span className="text-amber-dim">→ seat to</span> <span className="text-data">{c.to}</span> ({fmtDays(c.toStreak)})
+                      <span className="text-ember">{c.lost}</span> {t('council.broke', { n: fmtInt(c.brokenStreak) })} <span className="text-amber-dim">{t('council.seatTo')}</span> <span className="text-data">{c.to}</span> ({fmtDays(c.toStreak)})
                     </li>
                   ))}
                 </ul>
@@ -133,7 +129,7 @@ export function Council() {
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                NEXT IN LINE <Info id="council.seats" />
+                {t('council.nextInLine')} <Info id="council.seats" />
               </p>
               <ol className="mt-1 space-y-0.5 tabular-nums">
                 {waitlist.map((w, i) => (
@@ -153,29 +149,25 @@ export function Council() {
         <section className="mt-5 grid gap-3 text-xs md:grid-cols-2">
           <div className="rounded-lg border border-line bg-panel p-3">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-              WHAT THE COUNCIL DOES <Info id="council.power" />
+              {t('council.does')} <Info id="council.power" />
             </p>
             <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1.5">
-              <dt className="text-amber-dim">Power</dt>
-              <dd>Advice. The final call stays with the company.</dd>
-              <dt className="text-amber-dim">Binding</dt>
-              <dd>Only approving disqualification notes the company proposes.</dd>
-              <dt className="text-amber-dim">In scope</dt>
-              <dd>New modes and modules, visuals and sound, the AI agent’s behavior, season themes and events.</dd>
-              <dt className="text-amber-dim">Out of scope</dt>
-              <dd>The economy, new items and tiers, the Craft market set, the new-player experience.</dd>
-              <dt className="text-amber-dim">Testing</dt>
-              <dd>Design builds only. Released content opens for members and everyone at the same moment.</dd>
+              {(['power', 'binding', 'inScope', 'outScope', 'testing'] as const).map((k) => (
+                <Fragment key={k}>
+                  <dt className="text-amber-dim">{t(`council.${k}.term`)}</dt>
+                  <dd>{t(`council.${k}.def`)}</dd>
+                </Fragment>
+              ))}
             </dl>
           </div>
           <div className="rounded-lg border border-line bg-panel p-3">
-            <p className="text-[10px] tracking-[0.22em] text-amber-dim">ON THE TABLE NOW · DEMO</p>
+            <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('council.onTable')}</p>
             <ul className="mt-2 space-y-2">
               {CONSULTATIONS.map((c) => (
-                <li key={c.title}>
-                  <p className="text-[10px] tracking-[0.15em] text-amber-faint">{c.scope.toUpperCase()}</p>
-                  <p className="font-bold text-amber">{c.title}</p>
-                  <p className="text-amber-dim">{c.stage}</p>
+                <li key={c}>
+                  <p className="text-[10px] tracking-[0.15em] text-amber-faint">{t(`consult.${c}.scope`).toLocaleUpperCase(i18n.language)}</p>
+                  <p className="font-bold text-amber">{t(`consult.${c}.title`)}</p>
+                  <p className="text-amber-dim">{t(`consult.${c}.stage`)}</p>
                 </li>
               ))}
             </ul>

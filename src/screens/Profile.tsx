@@ -10,6 +10,7 @@ import { shortAddress } from '../sim/handles'
 import { displayName, fmtLeverage, type Mode } from '../sim/keyboard'
 import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '../sim/trade-log'
 import { useGame } from '../store/store'
+import { useTranslation } from '../i18n'
 
 type Filter = 'all' | Mode
 
@@ -35,11 +36,12 @@ function summarize(trades: readonly SignedTrade[]) {
 }
 
 function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
+  const { t } = useTranslation('account')
   const points = useMemo(() => {
     let sum = 0
     return [0, ...[...trades].sort((a, b) => a.closedAt - b.closedAt).map((t) => (sum += t.pnlNet))]
   }, [trades])
-  if (points.length < 2) return <p className="py-10 text-center text-xs text-amber-dim">Close a trade to start your curve.</p>
+  if (points.length < 2) return <p className="py-10 text-center text-xs text-amber-dim">{t('profile.curveEmpty')}</p>
   const W = 600
   const H = 190
   const P = 12
@@ -52,7 +54,7 @@ function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
   const last = points[points.length - 1]!
   const up = last >= 0
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Cumulative net PnL ${fmtSignedUsd(last)}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('profile.curveLabel', { value: fmtSignedUsd(last) })}>
       <path d={`${line}L${x(points.length - 1)},${y(0)}L${x(0)},${y(0)}Z`} className={up ? 'fill-data/10' : 'fill-ember/10'} />
       <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} className="stroke-line" strokeDasharray="4 4" />
       <path d={line} fill="none" className={up ? 'stroke-data' : 'stroke-ember'} strokeWidth={2} strokeLinejoin="round" />
@@ -70,6 +72,7 @@ function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
 }
 
 export function Profile() {
+  const { t } = useTranslation('account')
   const wallet = useGame((s) => s.wallet)
   const worldSeed = useGame((s) => s.worldSeed)
   const history = useGame((s) => s.history)
@@ -82,7 +85,7 @@ export function Profile() {
   const [tamper, setTamper] = useState<{ from: number; to: number; ok: boolean } | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
-  const trades = useMemo(() => history.filter((t) => filter === 'all' || (t.mode ?? 'play') === filter), [history, filter])
+  const trades = useMemo(() => history.filter((h) => filter === 'all' || (h.mode ?? 'fun') === filter), [history, filter])
   const stats = useMemo(() => summarize(trades), [trades])
   const keyboard = keyboards.find((k) => k.id === equippedId) ?? keyboards[0] ?? null
   const secrets = useMemo(() => {
@@ -90,9 +93,9 @@ export function Profile() {
     if (wallet) list.push(sessionSecret(worldSeed, wallet.address))
     return new Map(list.map((secret) => [sessionKeyId(secret), secret]))
   }, [worldSeed, wallet])
-  const check = (t: SignedTrade) => {
-    const secret = secrets.get(t.sessionKeyId)
-    return secret != null && verifyTrade(t, secret)
+  const check = (trade: SignedTrade) => {
+    const secret = secrets.get(trade.sessionKeyId)
+    return secret != null && verifyTrade(trade, secret)
   }
 
   const keysEarned = cutoffs.reduce((n, c) => n + c.totalKey, 0)
@@ -124,13 +127,14 @@ export function Profile() {
     play('hiss', { gain: 0.5 })
   }
 
+  // [catalog key, value, note]; labels read `profile.tile.<key>`.
   const tiles: Array<[string, string, string?]> = [
-    ['Closed trades', fmtInt(stats.n)],
-    ['Win rate', `${stats.winRate.toFixed(0)}%`, `${stats.wins} of ${stats.n}`],
-    ['Net PnL', fmtSignedUsd(stats.net), 'after every cost'],
-    ['Average trade', fmtPct(stats.avgPct)],
-    ['Volume', fmtUsd(stats.volume)],
-    ['Liquidations', fmtInt(stats.liquidations)],
+    ['closed', fmtInt(stats.n)],
+    ['winRate', `${stats.winRate.toFixed(0)}%`, t('profile.winsOf', { wins: stats.wins, n: stats.n })],
+    ['net', fmtSignedUsd(stats.net), t('profile.afterCosts')],
+    ['average', fmtPct(stats.avgPct)],
+    ['volume', fmtUsd(stats.volume)],
+    ['liquidations', fmtInt(stats.liquidations)],
   ]
 
   return (
@@ -141,21 +145,21 @@ export function Profile() {
           {keyboard && <KeyboardIcon tier={keyboard.tier} size={56} />}
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              PROFILE · CLOSED TRADES ONLY <Info id="profile.page" />
+              {t('profile.eyebrow')} <Info id="profile.page" />
             </p>
-            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet?.handle ?? 'guest'}</h1>
+            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet?.handle ?? t('profile.guest')}</h1>
             <p className="flex flex-wrap items-center gap-x-3 text-xs text-amber-dim">
               {keyboard && <span>{displayName(keyboard)}</span>}
               {wallet && <span className="font-mono">{shortAddress(wallet.address)}</span>}
               {streak.days > 0 && (
                 <span className="flex items-center gap-1">
-                  <Flame /> Day {streak.days} <Info id="bar.streak" />
+                  <Flame /> {t('profile.streakDay', { n: streak.days })} <Info id="bar.streak" />
                 </span>
               )}
-              {!wallet && <span>Connect from the top bar to keep this profile.</span>}
+              {!wallet && <span>{t('profile.connectHint')}</span>}
             </p>
           </div>
-          <div className="ml-auto flex gap-1" role="radiogroup" aria-label="Mode">
+          <div className="ml-auto flex gap-1" role="radiogroup" aria-label={t('profile.modeLabel')}>
             {(['all', 'fun', 'ranked'] as const).map((f) => (
               <button
                 key={f}
@@ -169,7 +173,7 @@ export function Profile() {
                 }}
                 className={`rounded-sm border px-2.5 py-1 text-[11px] tracking-[0.15em] ${filter === f ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim'}`}
               >
-                {f.toUpperCase()}
+                {t(`profile.filter.${f}`)}
               </button>
             ))}
           </div>
@@ -181,9 +185,9 @@ export function Profile() {
               {tiles.map(([label, value, sub]) => (
                 <div key={label} className="bg-panel px-3 py-2.5">
                   <dt className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
-                    {label.toUpperCase()} <Info id="profile.stats" />
+                    {t(`profile.tile.${label}`)} <Info id="profile.stats" />
                   </dt>
-                  <dd className={`text-lg font-bold tabular-nums ${label === 'Net PnL' ? (stats.net >= 0 ? 'text-data' : 'text-ember') : 'text-amber'}`}>{value}</dd>
+                  <dd className={`text-lg font-bold tabular-nums ${label === 'net' ? (stats.net >= 0 ? 'text-data' : 'text-ember') : 'text-amber'}`}>{value}</dd>
                   {sub && <dd className="text-[10px] text-amber-faint">{sub}</dd>}
                 </div>
               ))}
@@ -191,28 +195,28 @@ export function Profile() {
 
             <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                PnL HISTORY <Info id="profile.chart" />
+                {t('profile.chart')} <Info id="profile.chart" />
               </p>
               <EquityCurve trades={trades} />
             </section>
 
             <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                CLOSED TRADES <Info id="terminal.history" />
+                {t('profile.closedTrades')} <Info id="terminal.history" />
               </p>
               {trades.length === 0 ? (
-                <p className="py-4 text-xs text-amber-dim">No closed trades yet.</p>
+                <p className="py-4 text-xs text-amber-dim">{t('profile.noTrades')}</p>
               ) : (
                 <ul className="mt-1 text-xs">
-                  {trades.slice(0, 14).map((t) => (
-                    <li key={t.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-line/60 py-1.5 tabular-nums last:border-b-0">
-                      <span className="text-amber-faint">{new Date(t.closedAt).toISOString().slice(5, 16).replace('T', ' ')}</span>
+                  {trades.slice(0, 14).map((tr) => (
+                    <li key={tr.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-line/60 py-1.5 tabular-nums last:border-b-0">
+                      <span className="text-amber-faint">{new Date(tr.closedAt).toISOString().slice(5, 16).replace('T', ' ')}</span>
                       <span className="min-w-0 truncate">
-                        {t.marketId} · {t.side} {fmtLeverage(t.leverage)} · <span className="text-amber-dim">{t.mode ?? 'play'}</span>
-                        {t.reason === 'liquidation' ? <span className="text-ember"> · liquidated</span> : null}
+                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage)} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode ?? 'fun'}`)}</span>
+                        {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
-                      <span className={t.pnlNet >= 0 ? 'text-data' : 'text-ember'}>
-                        {fmtSignedUsd(t.pnlNet)} <span className="hidden sm:inline">· {fmtPct(t.pnlPct)}</span>
+                      <span className={tr.pnlNet >= 0 ? 'text-data' : 'text-ember'}>
+                        {fmtSignedUsd(tr.pnlNet)} <span className="hidden sm:inline">· {fmtPct(tr.pnlPct)}</span>
                       </span>
                     </li>
                   ))}
@@ -224,70 +228,70 @@ export function Profile() {
           <aside className="space-y-4">
             <div ref={cardRef} className="rounded-lg border-2 border-amber/70 bg-linear-to-b from-panel-2 to-ink p-4 shadow-[0_0_48px_-14px_rgba(255,176,0,0.45)]">
               <div className="flex items-center justify-between text-[9px] tracking-[0.3em] text-amber-dim">
-                <span>SATOSHI’S KEYBOARD · PnL CARD</span>
+                <span>{t('card.title')}</span>
                 <Info id="profile.card" />
               </div>
               <div className="mt-3 flex items-center gap-3">
                 {keyboard && <KeyboardIcon tier={keyboard.tier} size={40} />}
                 <div className="min-w-0">
-                  <p className="truncate font-bold text-amber">{wallet?.handle ?? 'guest'}</p>
-                  <p className="text-[10px] text-amber-dim">{filter === 'all' ? 'Play and Craft' : filter === 'fun' ? 'Play' : 'Craft'} · closed trades only</p>
+                  <p className="truncate font-bold text-amber">{wallet?.handle ?? t('profile.guest')}</p>
+                  <p className="text-[10px] text-amber-dim">{t(`card.scope.${filter}`)}</p>
                 </div>
               </div>
               <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${stats.net >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(stats.net)}</p>
               <dl className="mt-2 grid grid-cols-3 gap-2 text-xs tabular-nums">
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">TRADES</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.trades')}</dt>
                   <dd className="text-amber">{fmtInt(stats.n)}</dd>
                 </div>
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">WIN RATE</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.winRate')}</dt>
                   <dd className="text-amber">{stats.winRate.toFixed(0)}%</dd>
                 </div>
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">BEST</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.best')}</dt>
                   <dd className="text-amber">{stats.best ? fmtPct(stats.best.pnlPct) : '—'}</dd>
                 </div>
               </dl>
               <p className="mt-3 font-mono text-[10px] text-amber-faint">
-                signed · session key {trades[0] ? trades[0].sessionKeyId.slice(0, 12) : '—'}
+                {t('card.signed', { key: trades[0] ? trades[0].sessionKeyId.slice(0, 12) : '—' })}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" disabled={trades.length === 0} onPointerDown={verifyAll} className="pressable rounded-md bg-amber px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-40">
-                  Verify signatures
+                  {t('card.verify')}
                 </button>
                 <button type="button" disabled={!stats.best} onPointerDown={tamperTest} className="pressable rounded-md border border-line px-3 py-1.5 text-xs text-amber disabled:opacity-40">
-                  Change one number
+                  {t('card.tamper')}
                 </button>
               </div>
               {verdict && (
                 <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`mt-2 text-xs ${verdict.ok === verdict.total ? 'text-data' : 'text-ember'}`}>
-                  {verdict.ok === verdict.total ? '✓' : '✕'} {verdict.ok} of {verdict.total} signatures check out · {verdict.ms.toFixed(1)} ms
+                  {verdict.ok === verdict.total ? '✓' : '✕'} {t('card.verdict', { ok: verdict.ok, total: verdict.total, ms: verdict.ms.toFixed(1) })}
                 </motion.p>
               )}
               {tamper && (
                 <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`mt-2 text-xs ${tamper.ok ? 'text-data' : 'text-ember'}`}>
-                  Best trade {fmtSignedUsd(tamper.from)} → {fmtSignedUsd(tamper.to)}: {tamper.ok ? 'signature still valid' : '✕ signature fails. Nobody can fake this card.'}
+                  {t('card.tamperResult', { from: fmtSignedUsd(tamper.from), to: fmtSignedUsd(tamper.to) })} {tamper.ok ? t('card.stillValid') : t('card.fails')}
                 </motion.p>
               )}
             </div>
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                CUTOFF REWARDS <Info id="craft.cutoff" />
+                {t('cutoffs.title')} <Info id="craft.cutoff" />
               </p>
               <dl className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">KEYS EARNED</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
                   <dd className="text-amber">{fmtKeys(keysEarned, 2)}</dd>
                 </div>
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">H2O EARNED</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.h2o')}</dt>
                   <dd className="text-amber">{fmtAmount(h2oEarned, 2)} H2O</dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">BEST FINISH</dt>
-                  <dd className="text-amber">{bestLine?.rank != null ? `#${fmtInt(bestLine.rank)} · ${bestLine.label}` : 'no cutoff yet'}</dd>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.best')}</dt>
+                  <dd className="text-amber">{bestLine?.rank != null ? `#${fmtInt(bestLine.rank)} · ${bestLine.label}` : t('cutoffs.none')}</dd>
                 </div>
               </dl>
               {cutoffs.length > 0 && (
