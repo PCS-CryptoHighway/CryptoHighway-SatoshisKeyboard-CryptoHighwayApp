@@ -115,7 +115,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
       <div className="flex h-12 items-center gap-3 px-3 sm:px-4">
         <Link to="/terminal" className="flex shrink-0 items-center gap-2 text-amber" aria-label="Satoshi's Keyboard">
-          <img src="/favicon.svg" alt="" className="h-6 w-6" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-6 w-6" />
           <span className="hidden text-xs font-bold tracking-[0.2em] lg:inline">SATOSHI&apos;S KEYBOARD</span>
         </Link>
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">

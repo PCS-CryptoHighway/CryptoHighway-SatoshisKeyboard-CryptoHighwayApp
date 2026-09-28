@@ -45,7 +45,7 @@ export function TrialEndCinematic() {
         setPhase('burn')
         play('fire', { gain: 0.7 })
         play('whoosh', { gain: 0.5 })
-        const target = [...document.querySelectorAll('a[href="/forge"]')].map((el) => el.getBoundingClientRect()).find((r) => r.width > 0)
+        const target = [...document.querySelectorAll('a[href$="/forge"]')].map((el) => el.getBoundingClientRect()).find((r) => r.width > 0)
         const tx = target ? target.left + target.width / 2 : 80
         const ty = target ? target.top + target.height / 2 : 24
         const next: Ember[] = []

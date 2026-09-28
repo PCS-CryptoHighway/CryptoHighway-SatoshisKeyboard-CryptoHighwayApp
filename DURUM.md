@@ -79,3 +79,20 @@ başlatma): Ranked sahnesi → `/ranked/terminal`, Trading floor → `/fun/termi
 Link'ler `/ranked/forge`. ⚠ Ölçüm dersi: HMR sonrası Vite modülleri `?t=`
 ile sunar; konsoldan `import()` ayrı bir router örneği okur → ölçüm önce
 temiz başlatma. Kanıt: `tsc` temiz · 187/187 · ad 0.
+
+**B5 · taban değişikliğinin kırdığı üç adres satırı (dar istisna, sahiplik
+dışı dosyada yalnız adres satırı; A hex / D1 metin satırlarıyla çakışmaz).**
+Üretim önizlemesinde ölçüldü: AppBar logosu `/favicon.svg` → 404 (dosya artık
+`/game/`de). Aynı türden taranıp üçü düzeltildi: `AppBar.tsx:118` logo →
+`import.meta.env.BASE_URL` (ölçüldü: `/game/favicon.svg` yükleniyor) ·
+`TrialEndCinematic.tsx:48` `a[href="/forge"]` → `a[href$="/forge"]` (href'ler
+artık `/fun/forge`) · `store.ts` `resetDemo` `assign('/')` → modun kökü (üretimde
+`/` sitenin tanıtım sayfası). Tarama sonrası kalan mutlak adres 0.
+**Kabul (üretim build'i, `vite preview` 5182):** `/` 302 → `/fun` · `/fun`
+`/ranked` `/fun/terminal` `/ranked/arena/duel` **200** · `/ranked/terminal`
+RANKED seçili açılır · FUN tuşu → `/fun/terminal`, yeni geçmiş kaydı 0, Link
+`/fun/forge` · `?presenter=1` üretimde açmaz · `routing.test` 7 test ·
+**23 süit 187/187** · `tsc` temiz · ad 0. Kare: ölçülemedi (Browser pane
+görünür değil; B adres dilimi, ekran değişmedi).
+⏸ Sahiplik dışında bırakılan: `README.md` "Deploy: Vercel…" satırı artık
+yanlış → J (deploy) dilimi. Sahne etiketleri Craft/Play metni → W2.

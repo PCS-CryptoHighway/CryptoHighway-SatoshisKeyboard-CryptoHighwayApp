@@ -70,6 +70,7 @@ import {
 import type { AgentCondition } from '../sim/agent'
 import { toggleFollow as toggleFollowList } from '../sim/social'
 import { seedHash, unitHash } from '../sim/hash'
+import { baseFromPath } from '../core/appPath'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 4
@@ -761,7 +762,7 @@ export const useGame = create<GameState>()(
         } catch {
           // storage unavailable: nothing to clear
         }
-        window.location.assign('/')
+        window.location.assign(baseFromPath(window.location.pathname))
       },
       setOnboardingDone: (done) => set({ onboardingDone: done }),
 
