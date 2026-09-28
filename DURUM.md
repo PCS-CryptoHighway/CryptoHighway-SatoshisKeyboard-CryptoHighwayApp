@@ -139,6 +139,15 @@ Eklenecek anahtarlar (`terminal` namespace, TR `tr-pending.json`'a):
 | `token.offline` | `No token facts yet. They appear here once the game server carries them.` | |
 | `token.badge` | — (silinir) | rozet `StatusBadge` → `feed.offline` |
 
-⏸ **Açık:** LIVE karesi — bkz. aşağıdaki satır.
+⏸ **Açık: LIVE karesi çekilemedi.** Ana sunucu 19:08–19:23 arası ölçüldü:
+süreç ayakta (`ts-node-dev --respawn src/server.ts`), 3000 portu dinlemiyor,
+`/sk/time` ve `/market/prices` cevapsız. Sunucuyu başlatmak Reader'ın; dokunulmadı.
+Sunucu dönünce yapılacak (tek adım, ~2 dk): F+A ağacında Vite (varsayılan hedef
+3000) → 393 CH karesi LIVE → aynı sekmede yalnız bu sekme için `/sk-api/*`
+engellenir (CDP `Network.setBlockedURLs`; sunucuya dokunulmaz) → ≤8 sn sonra
+`OFFLINE · last price $… · Ns ago` karesi → `karne/web/fiyat/k10-live-*`.
+"Son fiyat · yaş" dalı bu yüzden henüz karede değil; kodu ve nöbeti var.
 
 REBOOT öncesi (09-28 03:4x): son commit e0cb0dd (W3-fiyat bitti, itildi), commit'siz dosyalar 0, sıradaki adım: yok — `main`e ff Reader'da (sıra B → F); WS yolu G/H'de canlı denenir.
+
+K10 (09-28 19:2x): son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: sunucu dönünce LIVE + canlıdan düşüş karesi (yukarıdaki ⏸); birleştirme Reader'ın (ns2 ile üç dosyada çakışma kesin, anahtar tablosu yukarıda).
