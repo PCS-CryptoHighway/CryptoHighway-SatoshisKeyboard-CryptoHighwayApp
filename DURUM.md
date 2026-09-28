@@ -96,3 +96,18 @@ RANKED seçili açılır · FUN tuşu → `/fun/terminal`, yeni geçmiş kaydı 
 görünür değil; B adres dilimi, ekran değişmedi).
 ⏸ Sahiplik dışında bırakılan: `README.md` "Deploy: Vercel…" satırı artık
 yanlış → J (deploy) dilimi. Sahne etiketleri Craft/Play metni → W2.
+
+## 2026-09-28 · W-deploy + CI (dal `sk-deploy` ← `sk-w1-adres` @ 8ed1535, worktree `CryptoHighwayApp-deploy`) — WEB-MIMARI-NOTU §8 satır J
+
+**J1 · sürüm damgası + "New version" toast'u** (`cb031fb`). `scripts/version-plugin.ts`
+tek kaynaktan üç damga: `dist/version.json {sha, builtAt}` · `index.html`
+`<meta name="sk-build">` · bundle `__SK_BUILD_SHA__` (sha = `SK_BUILD_SHA` ya da
+HEAD; commit'siz değişiklik `-dirty` adını alır; dev/test `dev`). `vite.config.ts`
+B'nin `base`inden sonra **tek plugin satırı** (+ import). `NewVersionToast`
+`/game/version.json`u dakikada bir ve sekme dönünce sorar; **işlem ortasında
+asla**: sinematik/sheet/ⓘ açıkken, odak seansı/düello/royale sürerken, yazarken,
+parmak bastıkça, son dokunuştan 20 sn geçmeden ve oyun ekranlarında
+(arcade · merge-fall · lfk · arena · btcfall) bekler; kendiliğinden yenilemez.
+Dar dokunuş: `RootLayout.tsx` tek bileşen satırı (B'nin dosyası; ff sırası B → J).
+Kanıt: `tsc` temiz · **24 süit 197/197** (+10 `version.test`) · `vite build` ✓,
+üç damga aynı sha (`8ed1535…-dirty`, commit öncesi).
