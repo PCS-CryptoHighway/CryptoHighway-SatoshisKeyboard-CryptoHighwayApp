@@ -3,6 +3,7 @@ import { Info } from '../../components/info/Info'
 import { KeyboardIcon } from '../../components/keyboard/KeyboardIcon'
 import { MasterArt } from '../../components/keyboard/MasterArt'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { globalLevel } from '../../sim/forge'
 import { fmtLeverage, leverageOf, tierName } from '../../sim/keyboard'
 import { useGame } from '../../store/store'
@@ -33,6 +34,7 @@ function Row({ active, disabled = false, onPick, icon, title, sub, badge }: { ac
 }
 
 export function ItemPicker() {
+  const { t } = useTranslation('forge')
   const keyboards = useGame((s) => s.keyboards)
   const masters = useGame((s) => s.masters)
   const kind = useForgeSelection((s) => s.kind)
@@ -43,10 +45,10 @@ export function ItemPicker() {
     <section className="flex flex-col gap-3 rounded-lg border border-line bg-panel p-3">
       <div>
         <h2 className="mb-1.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-          <span>QUANTUM REFORGE MASTER</span>
+          <span>{t('picker.master.title')}</span>
           <Info id="forge.master" />
         </h2>
-        {masters.length === 0 && <p className="text-xs text-amber-dim">Connect a wallet to get your Master.</p>}
+        {masters.length === 0 && <p className="text-xs text-amber-dim">{t('picker.master.noWallet')}</p>}
         {masters.map((m) => (
           <Row
             key={m.id}
@@ -57,16 +59,16 @@ export function ItemPicker() {
                 <MasterArt tier={m.tier} />
               </span>
             }
-            title="Quantum Reforge Master"
-            sub={`${tierName(m.tier)} +${m.plus} · level ${globalLevel(m)}`}
-            badge={m.nft ? 'CORE NFT' : 'IN-GAME'}
+            title={t('picker.master.name')}
+            sub={t('picker.master.sub', { tier: tierName(m.tier), plus: m.plus, level: globalLevel(m) })}
+            badge={m.nft ? t('picker.badge.nft') : t('picker.badge.inGame')}
           />
         ))}
       </div>
       <div>
-        <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">KEYBOARDS</h2>
+        <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('picker.keyboards.title')}</h2>
         <div className="flex flex-col gap-1.5">
-          {keyboards.length === 0 && <p className="text-xs text-amber-dim">No keyboards yet.</p>}
+          {keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('picker.keyboards.empty')}</p>}
           {keyboards.map((k) => (
             <Row
               key={k.id}
@@ -74,9 +76,9 @@ export function ItemPicker() {
               disabled={k.trialEndsAt != null}
               onPick={() => select('keyboard', k.id)}
               icon={<KeyboardIcon tier={k.tier} size={36} />}
-              title={`${tierName(k.tier)} +${k.plus}`}
-              sub={k.trialEndsAt != null ? 'Trial · can’t be forged' : `${fmtLeverage(leverageOf(k.tier, k.plus))} · level ${globalLevel(k)}`}
-              badge={k.trialEndsAt != null ? 'TRIAL' : k.nft ? 'CORE NFT' : 'IN-GAME'}
+              title={t('picker.keyboard.name', { tier: tierName(k.tier), plus: k.plus })}
+              sub={k.trialEndsAt != null ? t('picker.keyboard.trial') : t('picker.keyboard.sub', { leverage: fmtLeverage(leverageOf(k.tier, k.plus)), level: globalLevel(k) })}
+              badge={k.trialEndsAt != null ? t('picker.badge.trial') : k.nft ? t('picker.badge.nft') : t('picker.badge.inGame')}
             />
           ))}
         </div>

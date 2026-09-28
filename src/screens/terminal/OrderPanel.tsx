@@ -8,6 +8,7 @@ import { clock } from '../../core/clock'
 import { fmtAmount, fmtPrice, fmtUsd } from '../../core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
+import { t as tGlobal, useTranslation } from '../../i18n'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '../../sim/keyboard'
 import { networkFeeInH2O } from '../../sim/nft'
 import { openPosition, quote as quoteCosts, type Side } from '../../sim/perps'
@@ -21,8 +22,8 @@ export function optionalNumber(s: string): number | null {
 }
 
 export function triggerProblem(side: Side, price: number, tp: number | null, sl: number | null): string | null {
-  if (tp != null && (side === 'long' ? tp <= price : tp >= price)) return `Take-profit must be ${side === 'long' ? 'above' : 'below'} the price for a ${side}.`
-  if (sl != null && (side === 'long' ? sl >= price : sl <= price)) return `Stop-loss must be ${side === 'long' ? 'below' : 'above'} the price for a ${side}.`
+  if (tp != null && (side === 'long' ? tp <= price : tp >= price)) return tGlobal(`terminal:order.problem.tp.${side}`)
+  if (sl != null && (side === 'long' ? sl >= price : sl <= price)) return tGlobal(`terminal:order.problem.sl.${side}`)
   return null
 }
 
@@ -56,6 +57,7 @@ function Field({ label, value, onChange, placeholder, suffix }: { label: string;
 }
 
 export function OrderPanel() {
+  const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
   const mode = useGame((s) => s.terminalMode)
@@ -89,12 +91,12 @@ export function OrderPanel() {
     const kb = game.keyboards.find((k) => k.id === game.equippedId)
     if (!kb || !q) return
     if (craft && kb.trialEndsAt != null) {
-      pushToast({ tone: 'risk', title: 'Trial keyboards stay in Play', body: 'Equip your own keyboard to compete for KEYS.' })
+      pushToast({ tone: 'risk', title: t('order.trialStays'), body: t('order.trialStaysBody') })
       return
     }
     const lev = leverageOf(kb.tier, kb.plus)
     if (!(margin > 0)) {
-      pushToast({ tone: 'risk', title: 'Enter a margin first' })
+      pushToast({ tone: 'risk', title: t('order.enterMargin') })
       return
     }
     const tp = optionalNumber(form.tp)
@@ -119,13 +121,13 @@ export function OrderPanel() {
       setBatteryFor(null)
       const r = target?.getBoundingClientRect()
       if (r && !craft) emit('spark', r.left + r.width / 2, r.top + r.height / 2, 24, 1)
-      pushToast({ tone: 'good', title: `Opened ${side.toUpperCase()} ${market.id} · ${fmtLeverage(lev)} · ${mode.toUpperCase()}`, body: `Entry $${fmtPrice(pos.entryPrice)} · size ${fmtUsd(pos.size)}` })
+      pushToast({ tone: 'good', title: t('order.opened', { side: side.toUpperCase(), market: market.id, leverage: fmtLeverage(lev), mode: t(`mode.${mode}`) }), body: t('order.openedBody', { price: fmtPrice(pos.entryPrice), size: fmtUsd(pos.size) }) })
     } else if (result === 'no-battery') {
       setBatteryFor(side)
     } else if (result === 'trial-in-craft') {
-      pushToast({ tone: 'risk', title: 'Trial keyboards stay in Play' })
+      pushToast({ tone: 'risk', title: t('order.trialStays') })
     } else {
-      pushToast({ tone: 'risk', title: result === 'busy' ? 'One position per keyboard' : 'Not enough virtual dollars', body: result === 'busy' ? 'Close it or equip another keyboard.' : undefined })
+      pushToast({ tone: 'risk', title: result === 'busy' ? t('order.busy') : t('order.noUsd'), body: result === 'busy' ? t('order.busyBody') : undefined })
     }
   }
 
@@ -133,7 +135,7 @@ export function OrderPanel() {
     const game = useGame.getState()
     if (!keyboard) return
     if (!game.loadBattery(keyboard.id, mode, fee)) {
-      pushToast({ tone: 'risk', title: craft ? 'Not enough gold or H2O for a Craft battery' : 'Not enough gold for a battery' })
+      pushToast({ tone: 'risk', title: craft ? t('order.noGoldH2o') : t('order.noGold') })
       return
     }
     play('clang', { gain: 0.25, rate: 1.8 })
@@ -143,18 +145,18 @@ export function OrderPanel() {
   if (!keyboard || leverage == null) {
     return (
       <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
-        No keyboard equipped. Connect a wallet to get your Standard keyboard, or play the first minute for a trial Paragon.
+        {t('order.noKeyboard')}
       </section>
     )
   }
 
-  const batteryText = battery ? (craft ? `${fmtAmount(battery.gold, 1)} gold + ${fmtAmount(battery.h2o, 1)} H2O` : `${fmtAmount(battery.gold, 1)} gold`) : ''
+  const batteryText = battery ? (craft ? t('order.cost.ranked', { gold: fmtAmount(battery.gold, 1), h2o: fmtAmount(battery.h2o, 1) }) : t('order.cost.fun', { gold: fmtAmount(battery.gold, 1) })) : ''
 
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>
-          NEW POSITION · {mode.toUpperCase()} · {market.id}
+          {t('order.title', { mode: t(`mode.${mode}`), market: market.id })}
         </span>
         <span className="flex items-center gap-1 text-amber">
           {fmtLeverage(leverage)} <Info id="terminal.leverage" />
@@ -163,18 +165,18 @@ export function OrderPanel() {
 
       {trialInCraft && (
         <p className="mb-2 flex items-center gap-1.5 rounded-sm border border-ember/60 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">
-          Trial keyboards stay in Play. Equip your own keyboard to compete for KEYS. <Info id="craft.trial" />
+          {t('order.trialStaysLine')} <Info id="craft.trial" />
         </p>
       )}
 
       {filledBy && Date.now() - filledAt < 6_000 && (
         <p className="mb-2 flex items-center justify-between gap-2 rounded-sm border border-data-dim bg-data/10 px-2 py-1 text-[11px] text-data">
-          {filledBy === 'SK·AI' ? 'SK·AI filled this order. The key is yours.' : `Copied from ${filledBy}: market and side. Your keyboard sets the leverage.`}
+          {filledBy === 'SK·AI' ? t('order.filledByAi') : t('order.filledByPlayer', { handle: filledBy })}
           <Info id={filledBy === 'SK·AI' ? 'agent.panel' : 'social.board'} />
         </p>
       )}
       <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-amber-dim">
-        SIDE <Info id="terminal.side" />
+        {t('order.side')} <Info id="terminal.side" />
       </p>
       <div className="grid grid-cols-2 gap-2">
         {(['long', 'short'] as const).map((side) => (
@@ -188,42 +190,44 @@ export function OrderPanel() {
               side === 'long' ? 'border-data text-data' : 'border-ember text-ember'
             } ${form.side === side ? 'bg-amber/10' : 'bg-panel-2'}`}
           >
-            <span className="text-lg tracking-[0.2em]">{side === 'long' ? '↑ LONG' : '↓ SHORT'}</span>
+            <span className="text-lg tracking-[0.2em]">{side === 'long' ? t('side.long') : t('side.short')}</span>
           </motion.button>
         ))}
       </div>
-      {busy && <p className="mt-2 text-[11px] text-amber-dim">This keyboard already carries a position. One position per keyboard.</p>}
+      {busy && <p className="mt-2 text-[11px] text-amber-dim">{t('order.busyLine')}</p>}
 
       {batteryFor && (
         <div className="mt-3 rounded-md border border-amber bg-amber/5 p-2.5 text-xs">
           <div className="flex items-center justify-between font-bold">
-            {craft ? 'Craft battery empty' : 'Battery empty'} <Info id={craft ? 'craft.battery' : 'terminal.battery'} />
+            {craft ? t('order.batteryEmpty.ranked') : t('order.batteryEmpty.fun')} <Info id={craft ? 'craft.battery' : 'terminal.battery'} />
           </div>
           <p className="mt-1 text-amber-dim">
-            One battery opens one position: {batteryText}
-            {craft ? ` + ${fmtAmount(fee, 2)} H2O network fee` : ''} on {displayName(keyboard)}.
+            {t('order.batteryOpens', {
+              cost: craft ? t('order.costWithFee', { cost: batteryText, fee: fmtAmount(fee, 2) }) : batteryText,
+              keyboard: displayName(keyboard),
+            })}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {canAffordBattery ? (
               <button type="button" onPointerDown={() => loadAndOpen(batteryFor)} className="pressable rounded-sm bg-amber px-3 py-1.5 font-bold text-ink">
-                Load and open {batteryFor.toUpperCase()}
+                {t('order.loadAndOpen', { side: batteryFor.toUpperCase() })}
               </button>
             ) : (
               <button type="button" onPointerDown={() => useGame.getState().buyDemoGold(500)} className="pressable rounded-sm bg-amber px-3 py-1.5 font-bold text-ink">
-                Buy 500 gold · demo, nothing is charged
+                {t('order.buyGold')}
               </button>
             )}
             <button type="button" onPointerDown={() => setBatteryFor(null)} className="px-2 text-amber-dim hover:text-amber">
-              Not now
+              {t('common:notNow')}
             </button>
           </div>
-          {craft && !canAffordBattery && battery && h2o + 1e-9 < battery.h2o + fee && <p className="mt-1.5 text-[11px] text-ember">Not enough H2O. Earn it on Play leaderboards or open the Craft battery with fewer x.</p>}
+          {craft && !canAffordBattery && battery && h2o + 1e-9 < battery.h2o + fee && <p className="mt-1.5 text-[11px] text-ember">{t('order.noH2o')}</p>}
         </div>
       )}
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="col-span-2">
-          <Field label="MARGIN" value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
+          <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
           <div className="mt-1 flex gap-1">
             {[0.1, 0.25, 0.5, 1].map((f) => (
               <button
@@ -232,36 +236,36 @@ export function OrderPanel() {
                 onPointerDown={() => patch({ margin: String(Math.floor(usd * f * 100) / 100) })}
                 className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
               >
-                {f === 1 ? 'MAX' : `${f * 100}%`}
+                {f === 1 ? t('order.max') : `${f * 100}%`}
               </button>
             ))}
             <Info id="terminal.margin" className="self-center" />
           </div>
         </div>
-        <Field label="TAKE-PROFIT" value={form.tp} onChange={(v) => patch({ tp: v })} placeholder="price" />
-        <Field label="STOP-LOSS" value={form.sl} onChange={(v) => patch({ sl: v })} placeholder="price" />
+        <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
+        <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
         <div className="col-span-2 sm:col-span-4">
-          <Field label="TRAILING STOP" value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder="distance" suffix="%" />
+          <Field label={t('order.trailingStop')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('order.distancePlaceholder')} suffix="%" />
         </div>
       </div>
       <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
-        Stop-loss, take-profit and trailing stop are optional <Info id="terminal.orders" />
+        {t('order.optional')} <Info id="terminal.orders" />
       </p>
 
       {costs && (
         <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
-          <Row label="Size" value={fmtUsd(costs.size)} info={<Info id="terminal.margin" />} />
-          <Row label="Entry (est.)" value={`$${fmtPrice(costs.entryPrice)}`} />
-          <Row label="Open fee" value={fmtUsd(costs.openFee)} info={<Info id="terminal.costs" />} />
-          <Row label="Price impact" value={fmtUsd(costs.impactFee)} />
-          <Row label="Slippage (est.)" value={fmtUsd(costs.slippageUsd)} />
-          <Row label="Close fee (est.)" value={fmtUsd(costs.closeFee)} />
-          <Row label="Borrow" value={`${fmtUsd(costs.borrowPerHour)} / h`} info={<Info id="terminal.costs" />} />
-          <Row label="Liquidation" value={<span className="text-ember">${fmtPrice(costs.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
-          <Row label="Battery" value={`${batteryText} · ${loaded} loaded`} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
-          {craft && <Row label="Network fee" value={`${fmtAmount(fee, 2)} H2O · Kora pays the SOL`} info={<Info id="craft.fee" />} />}
+          <Row label={t('order.row.size')} value={fmtUsd(costs.size)} info={<Info id="terminal.margin" />} />
+          <Row label={t('order.row.entry')} value={`$${fmtPrice(costs.entryPrice)}`} />
+          <Row label={t('order.row.openFee')} value={fmtUsd(costs.openFee)} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.impact')} value={fmtUsd(costs.impactFee)} />
+          <Row label={t('order.row.slippage')} value={fmtUsd(costs.slippageUsd)} />
+          <Row label={t('order.row.closeFee')} value={fmtUsd(costs.closeFee)} />
+          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(costs.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
+          <Row label={t('order.row.battery')} value={t('order.batteryLoaded', { cost: batteryText, loaded })} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          {craft && <Row label={t('order.row.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(fee, 2) })} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">
-            On Jupiter Perps this position would cost about {fmtUsd(costs.openCosts + costs.closeFee)} to open and close, plus borrow. Demo parameters.
+            {t('order.jupiterCompare', { cost: fmtUsd(costs.openCosts + costs.closeFee) })}
           </p>
         </dl>
       )}

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Info } from '../../components/info/Info'
 import { fmtAgo, fmtCompact, fmtPrice } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
+import { useTranslation } from '../../i18n'
 import { shortAddress } from '../../sim/handles'
 import { PERPS_FLOW, flowTotals } from '../../sim/perps-flow'
 import { usePerpsFeed, usePerpsFlow } from '../../store/perpsFlow'
@@ -9,6 +10,7 @@ import { useGame } from '../../store/store'
 
 // Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Play, quiet in Craft.
 export function PerpsFlowPanel() {
+  const { t } = useTranslation('terminal')
   usePerpsFlow()
   const events = usePerpsFeed((s) => s.events)
   const flashId = usePerpsFeed((s) => s.flashId)
@@ -19,17 +21,17 @@ export function PerpsFlowPanel() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-1 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>JUPITER PERPS · LIVE FLOW</span>
+        <span>{t('flow.title')}</span>
         <span className="flex items-center gap-1.5">
-          <span className="rounded-sm border border-amber-faint px-1 text-[9px] tracking-[0.12em]">DEMO DATA</span>
+          <span className="rounded-sm border border-amber-faint px-1 text-[9px] tracking-[0.12em]">{t('flow.badge')}</span>
           <Info id="perps.flow" />
         </span>
       </h2>
       <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
-        Liquidated in 10 min · <span className="text-data">longs ${fmtCompact(totals.longsUsd)}</span> · <span className="text-ember">shorts ${fmtCompact(totals.shortsUsd)}</span>
+        {t('flow.liquidated')} <span className="text-data">{t('flow.longs', { value: fmtCompact(totals.longsUsd) })}</span> · <span className="text-ember">{t('flow.shorts', { value: fmtCompact(totals.shortsUsd) })}</span>
       </p>
       {events.length === 0 ? (
-        <p className="text-[11px] text-amber-dim">Waiting for the first big position…</p>
+        <p className="text-[11px] text-amber-dim">{t('flow.waiting')}</p>
       ) : (
         <ul className="max-h-64 space-y-px overflow-y-auto text-[11px] tabular-nums">
           <AnimatePresence initial={false}>
@@ -43,10 +45,10 @@ export function PerpsFlowPanel() {
                   layout={!craft}
                   initial={craft ? false : { opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  title={`${shortAddress(p.owner)} · entry $${fmtPrice(p.entry)} · liquidation $${fmtPrice(p.liq)}`}
+                  title={t('flow.rowTitle', { owner: shortAddress(p.owner), entry: fmtPrice(p.entry), liq: fmtPrice(p.liq) })}
                   className={`flex items-center gap-1.5 rounded-sm px-1.5 py-1 ${liquidation ? 'bg-ember/10' : ''} ${liquidation && big && !craft && e.id === flashId ? 'animate-shake' : ''}`}
                 >
-                  <span className={`w-8 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? 'LIQ' : 'OPEN'}</span>
+                  <span className={`w-8 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>
                   <span className="w-8 shrink-0 font-bold">{p.market}</span>
                   <span className={`w-14 shrink-0 ${p.side === 'long' ? 'text-data' : 'text-ember'}`}>
                     {p.side === 'long' ? '↑' : '↓'} {p.leverage}x

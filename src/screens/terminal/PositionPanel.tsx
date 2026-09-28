@@ -7,6 +7,7 @@ import { clock } from '../../core/clock'
 import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { emit } from '../../fx/particles'
+import { useTranslation } from '../../i18n'
 import { displayName, fmtLeverage } from '../../sim/keyboard'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { closeWithFeedback } from '../../store/engine'
@@ -16,6 +17,7 @@ import { optionalNumber, triggerProblem } from './OrderPanel'
 import { useTerminal } from './terminalStore'
 
 function PositionCard({ pos }: { pos: Position }) {
+  const { t } = useTranslation('terminal')
   const market = MARKET_BY_ID[pos.marketId]
   const live = useQuote(market.symbol)
   const now = useClockNow(250)
@@ -46,7 +48,7 @@ function PositionCard({ pos }: { pos: Position }) {
       return
     }
     useGame.getState().patchPosition(pos.id, { ...next, trailAnchor: next.trailPct != null && pos.trailPct == null ? q.price : pos.trailAnchor })
-    pushToast({ tone: 'info', title: 'Orders updated' })
+    pushToast({ tone: 'info', title: t('position.updated') })
   }
 
   const paid = pos.waived ? 0 : pos.openFee + pos.impactFee + pos.entrySlippageUsd
@@ -56,9 +58,9 @@ function PositionCard({ pos }: { pos: Position }) {
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
-            {pos.side === 'long' ? '↑ LONG' : '↓ SHORT'} {market.id} · {fmtLeverage(pos.leverage)} · {(pos.mode ?? 'play').toUpperCase()}
+            {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage)} · {t(`mode.${pos.mode ?? 'fun'}`)}
           </div>
-          <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : 'keyboard'}</div>
+          <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
           <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>
@@ -70,39 +72,39 @@ function PositionCard({ pos }: { pos: Position }) {
 
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
         <div className="flex justify-between">
-          <dt className="text-amber-dim">entry</dt>
+          <dt className="text-amber-dim">{t('position.entry')}</dt>
           <dd>${fmtPrice(pos.entryPrice)}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-amber-dim">mark</dt>
+          <dt className="text-amber-dim">{t('position.mark')}</dt>
           <dd>{live ? `$${fmtPrice(live.price)}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-amber-dim">size</dt>
+          <dt className="text-amber-dim">{t('position.size')}</dt>
           <dd>{fmtUsd(pos.size)}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
-            liq <Info id="terminal.liquidation" />
+            {t('position.liq')} <Info id="terminal.liquidation" />
           </dt>
           <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice)}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
-            costs paid <Info id="terminal.costs" />
+            {t('position.costsPaid')} <Info id="terminal.costs" />
           </dt>
           <dd>{fmtUsd(paid)}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
-            borrow so far <Info id="terminal.costs" />
+            {t('position.borrowSoFar')} <Info id="terminal.costs" />
           </dt>
           <dd>{m ? fmtUsd(m.borrow) : '—'}</dd>
         </div>
         {pos.trailPct != null && (
           <div className="col-span-2 flex justify-between">
             <dt className="flex items-center gap-1 text-amber-dim">
-              trailing stop at <Info id="terminal.orders" />
+              {t('position.trailingAt')} <Info id="terminal.orders" />
             </dt>
             <dd>${fmtPrice(trailStopPrice(pos) ?? 0)}</dd>
           </div>
@@ -112,9 +114,9 @@ function PositionCard({ pos }: { pos: Position }) {
       <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px]">
         {(
           [
-            ['TP', tp, setTp],
-            ['SL', sl, setSl],
-            ['TRAIL %', trail, setTrail],
+            [t('position.tp'), tp, setTp],
+            [t('position.sl'), sl, setSl],
+            [t('position.trail'), trail, setTrail],
           ] as const
         ).map(([label, value, set]) => (
           <label key={label} className="flex flex-col gap-0.5 text-amber-dim">
@@ -130,7 +132,7 @@ function PositionCard({ pos }: { pos: Position }) {
       </div>
       <div className="mt-2 flex items-center gap-2">
         <button type="button" onPointerDown={applyTriggers} className="rounded-sm border border-line px-2 py-1.5 text-[11px] text-amber hover:border-amber-dim">
-          Update orders
+          {t('position.update')}
         </button>
         <Info id="terminal.orders" />
         <Info id="terminal.close" className="ml-auto" />
@@ -140,7 +142,7 @@ function PositionCard({ pos }: { pos: Position }) {
           onPointerDown={(e) => close(e.currentTarget)}
           className={`rounded-md border-2 border-amber px-4 py-1.5 text-sm font-bold tracking-[0.2em] text-amber shadow-[0_5px_0_#2a1f0c] ${armed ? 'animate-pulse-amber bg-amber/15' : 'bg-panel'}`}
         >
-          CLOSE
+          {t('position.close')}
         </motion.button>
       </div>
     </div>
@@ -148,15 +150,16 @@ function PositionCard({ pos }: { pos: Position }) {
 }
 
 export function PositionPanel() {
+  const { t } = useTranslation('terminal')
   const positions = useGame((s) => s.positions)
   return (
     <section className="flex flex-col gap-2 rounded-md border border-line bg-panel p-3">
       <h2 className="flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>OPEN POSITIONS</span>
+        <span>{t('position.title')}</span>
         <Info id="terminal.position" />
       </h2>
       {positions.length === 0 ? (
-        <p className="text-xs text-amber-dim">No open position. The keyboard is cool and waiting.</p>
+        <p className="text-xs text-amber-dim">{t('position.none')}</p>
       ) : (
         positions.map((p) => <PositionCard key={p.id} pos={p} />)
       )}

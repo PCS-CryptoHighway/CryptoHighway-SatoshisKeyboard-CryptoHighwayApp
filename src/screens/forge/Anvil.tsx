@@ -7,6 +7,7 @@ import { KeyboardArt, type KeyboardApi } from '../../components/keyboard/Keyboar
 import { MasterArt } from '../../components/keyboard/MasterArt'
 import { clock } from '../../core/clock'
 import { play, unlockAudio } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { emit } from '../../fx/particles'
 import { fmtLeverage, keyboardName, leverageOf, tierName } from '../../sim/keyboard'
 import type { ForgePreview } from '../../store/forgeRules'
@@ -27,6 +28,7 @@ function HammerIcon() {
 }
 
 export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
+  const { t } = useTranslation('forge')
   const kind = useForgeSelection((s) => s.kind)
   const boost = useForgeSelection((s) => s.boost)
   const material = useForgeSelection((s) => s.material)
@@ -92,7 +94,7 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
         sparks(50, 1.5)
         if (useGame.getState().forgeHot >= 3) play('fire', { gain: 0.5 })
       } else {
-        setStamp({ key: Date.now(), success: false, text: 'phew, item intact' })
+        setStamp({ key: Date.now(), success: false, text: t('anvil.stamp.fail') })
         play('hiss', { gain: 0.6 })
         const r = artRef.current?.getBoundingClientRect()
         if (r) emit('steam', r.left + r.width / 2, r.top + r.height * 0.4, 22, 1)
@@ -102,11 +104,11 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
   }
 
   if (!item) {
-    return <section className="flex min-h-[420px] items-center justify-center rounded-lg border-2 border-line bg-panel-2 text-sm text-amber-dim">Pick an item to forge.</section>
+    return <section className="flex min-h-[420px] items-center justify-center rounded-lg border-2 border-line bg-panel-2 text-sm text-amber-dim">{t('anvil.empty')}</section>
   }
 
   const heat = Math.min(1, hot / 6)
-  const title = kind === 'master' ? `Quantum Reforge Master ${tierName(item.tier)} +${item.plus}` : keyboardName(item.tier, item.plus)
+  const title = kind === 'master' ? t('anvil.masterTitle', { tier: tierName(item.tier), plus: item.plus }) : keyboardName(item.tier, item.plus)
 
   return (
     <section className="relative flex min-h-[420px] flex-col items-center overflow-hidden rounded-lg border-2 border-line bg-panel-2 px-4 pb-4 pt-3">
@@ -119,13 +121,13 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
         <div className="min-w-0">
           <h2 className="truncate font-forge text-base font-bold text-amber sm:text-lg">{title}</h2>
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-            {item.nft ? 'CORE NFT' : 'IN-GAME ITEM'} · SEASON {item.season} · NO. {item.serial} <Info id="inventory.nft" />
+            {t('anvil.meta', { source: item.nft ? t('anvil.source.nft') : t('anvil.source.inGame'), season: item.season, serial: item.serial })} <Info id="inventory.nft" />
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {hot >= 2 && (
             <span className="flex items-center gap-1 text-[11px] font-bold tracking-[0.2em] text-ember">
-              <span className="animate-flicker">HOT FORGE ×{hot}</span>
+              <span className="animate-flicker">{t('anvil.hot', { hot })}</span>
               <Info id="forge.hot" />
             </span>
           )}
@@ -159,10 +161,12 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
         </div>
         <div className="mt-1 text-[11px] text-amber">
           {step?.type === 'level'
-            ? `next: +${step.to.plus}${kind === 'keyboard' ? ` · ${fmtLeverage(leverageOf(step.to.tier, step.to.plus))}` : ''}`
+            ? kind === 'keyboard'
+              ? t('anvil.next.levelLeverage', { plus: step.to.plus, leverage: fmtLeverage(leverageOf(step.to.tier, step.to.plus)) })
+              : t('anvil.next.level', { plus: step.to.plus })
             : step?.type === 'transform'
-              ? `next: transform into ${tierName(step.to.tier)}`
-              : 'the top of the ladder'}
+              ? t('anvil.next.transform', { tier: tierName(step.to.tier) })
+              : t('anvil.next.max')}
         </div>
       </div>
 
@@ -174,10 +178,10 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
         className="relative mt-4 flex items-center gap-3 rounded-lg border-2 border-amber bg-amber/10 px-8 py-3 font-forge text-xl font-bold tracking-[0.2em] text-amber shadow-[0_7px_0_#2a1f0c] disabled:opacity-40"
       >
         <HammerIcon />
-        {step?.type === 'transform' ? 'TRANSFORM' : 'STRIKE'}
+        {step?.type === 'transform' ? t('anvil.transform') : t('anvil.strike')}
       </motion.button>
       <p className="relative mt-2 text-[11px] text-amber-dim">
-        {(pre.chance / 100).toFixed(pre.chance % 100 ? 1 : 0)}% chance · {boost ? 'Boost Scroll makes it certain' : 'no Boost Scroll'}
+        {t('anvil.chance', { chance: (pre.chance / 100).toFixed(pre.chance % 100 ? 1 : 0), boost: boost ? t('anvil.boost.on') : t('anvil.boost.off') })}
       </p>
 
       <TransformCinematic cine={cine} onDone={() => setCine(null)} />

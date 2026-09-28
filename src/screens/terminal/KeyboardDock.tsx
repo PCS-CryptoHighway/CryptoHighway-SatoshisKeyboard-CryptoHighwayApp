@@ -7,12 +7,14 @@ import { fmtClock } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
+import { useTranslation } from '../../i18n'
 import { displayName, fmtLeverage, leverageOf, tierName } from '../../sim/keyboard'
 import { markPosition } from '../../sim/perps'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 
 export function KeyboardDock() {
+  const { t } = useTranslation('terminal')
   const keyboards = useGame((s) => s.keyboards)
   const equippedId = useGame((s) => s.equippedId)
   const positions = useGame((s) => s.positions)
@@ -42,7 +44,7 @@ export function KeyboardDock() {
   if (!equipped) {
     return (
       <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
-        No keyboard yet. Connect a wallet to get your Standard keyboard.
+        {t('dock.noKeyboard')}
       </section>
     )
   }
@@ -50,7 +52,7 @@ export function KeyboardDock() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>EQUIPPED KEYBOARD</span>
+        <span>{t('dock.title')}</span>
         <Info id="terminal.heat" />
       </h2>
       <KeyboardArt ref={kbRef} tier={equipped.tier} legend={equipped.legend} awake={equipped.tier !== 'standard' || position != null} />
@@ -60,11 +62,11 @@ export function KeyboardDock() {
           {fmtLeverage(leverageOf(equipped.tier, equipped.plus))} <Info id="terminal.leverage" />
         </span>
         <span className="flex items-center gap-1">
-          batteries {equipped.batteries} Play · {equipped.craftBatteries ?? 0} Craft <Info id="terminal.battery" />
+          {t('dock.batteries', { fun: equipped.batteries, ranked: equipped.craftBatteries ?? 0 })} <Info id="terminal.battery" />
         </span>
         {equipped.trialEndsAt != null && (
           <span className="flex items-center gap-1">
-            trial {fmtClock(equipped.trialEndsAt - now)} <Info id="bar.trial" />
+            {t('dock.trial', { time: fmtClock(equipped.trialEndsAt - now) })} <Info id="bar.trial" />
           </span>
         )}
       </div>
@@ -81,7 +83,7 @@ export function KeyboardDock() {
               className={`rounded-sm border px-2 py-1 text-[10px] ${k.id === equipped.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
             >
               {tierName(k.tier)} +{k.plus}
-              {k.trialEndsAt != null ? ' · trial' : ''}
+              {k.trialEndsAt != null ? t('dock.trialSuffix') : ''}
             </button>
           ))}
           <Info id="terminal.equip" className="self-center" />

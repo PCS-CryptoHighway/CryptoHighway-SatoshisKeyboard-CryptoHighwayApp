@@ -21,6 +21,7 @@ import { displayName, fmtLeverage, leverageOf, tierName } from '../sim/keyboard'
 import { mintCostH2O } from '../sim/nft'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, type NftInfo } from '../store/store'
+import { useTranslation } from '../i18n'
 import { useForgeSelection } from './forge/forgeSelection'
 
 type Tab = 'keyboards' | 'master' | 'scrolls' | 'cosmetics'
@@ -53,11 +54,12 @@ function ShelfCard({ active, onPick, art, title, sub, badge }: { active: boolean
 }
 
 function NftLine({ nft }: { nft: NftInfo | null }) {
+  const { t } = useTranslation('inventory')
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-amber-dim">Form</span>
+      <span className="text-amber-dim">{t('nft.form')}</span>
       <span className="flex items-center gap-1.5">
-        {nft ? <span className="text-data">Core NFT {shortAddress(nft.mint)}</span> : 'In-game item'}
+        {nft ? <span className="text-data">{t('nft.core', { address: shortAddress(nft.mint) })}</span> : t('nft.inGameItem')}
         <Info id="inventory.nft" />
       </span>
     </div>
@@ -65,13 +67,14 @@ function NftLine({ nft }: { nft: NftInfo | null }) {
 }
 
 function SerialCard({ accent, front, back }: { accent: string; front: ReactNode; back: ReactNode }) {
+  const { t } = useTranslation('inventory')
   const [flipped, setFlipped] = useState(false)
   return (
     <div className="[perspective:1200px]">
       <motion.div
         role="button"
         tabIndex={0}
-        aria-label="Turn the card"
+        aria-label={t('card.turnAria')}
         animate={{ rotateY: flipped ? 180 : 0 }}
         transition={{ type: 'spring', stiffness: 160, damping: 20 }}
         onPointerDown={() => {
@@ -89,7 +92,7 @@ function SerialCard({ accent, front, back }: { accent: string; front: ReactNode;
       >
         <div className="absolute inset-0 flex flex-col rounded-xl border-2 bg-panel-2 p-4 [backface-visibility:hidden]" style={{ borderColor: accent }}>
           {front}
-          <p className="mt-auto text-center text-[10px] tracking-[0.2em] text-amber-faint">TAP TO TURN</p>
+          <p className="mt-auto text-center text-[10px] tracking-[0.2em] text-amber-faint">{t('card.tapToTurn')}</p>
         </div>
         <div className="absolute inset-0 flex flex-col rounded-xl border-2 bg-panel-2 p-4 text-xs [backface-visibility:hidden] [transform:rotateY(180deg)]" style={{ borderColor: accent }}>
           {back}
@@ -100,6 +103,7 @@ function SerialCard({ accent, front, back }: { accent: string; front: ReactNode;
 }
 
 export function Inventory() {
+  const { t } = useTranslation('inventory')
   useWatchSymbols(SOL)
   const sol = useQuote('SOLUSDT')
   const mintH2O = mintCostH2O(DEMO.nft.mintSol, sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct)
@@ -126,10 +130,10 @@ export function Inventory() {
   }
 
   const tabs: Array<[Tab, string, number]> = [
-    ['keyboards', 'KEYBOARDS', keyboards.length],
-    ['master', 'MASTER', masters.length],
-    ['scrolls', 'SCROLLS', scrolls.copy + scrolls.boost + scrolls.copyNft + scrolls.boostNft],
-    ['cosmetics', 'COSMETICS', cosmetics.length],
+    ['keyboards', 'tabs.keyboards', keyboards.length],
+    ['master', 'tabs.master', masters.length],
+    ['scrolls', 'tabs.scrolls', scrolls.copy + scrolls.boost + scrolls.copyNft + scrolls.boostNft],
+    ['cosmetics', 'tabs.cosmetics', cosmetics.length],
   ]
 
   const kb = selected?.kind === 'keyboard' ? keyboards.find((k) => k.id === selected.id) : undefined
@@ -137,7 +141,7 @@ export function Inventory() {
   const cosmetic = selected?.kind === 'cosmetic' ? cosmetics.find((c) => c.id === selected.id) : undefined
   const cosmeticDef = cosmetic ? COSMETIC_BY_ID[cosmetic.defId] : undefined
 
-  let detail: ReactNode = <p className="text-xs text-amber-dim">Pick an item from the shelf.</p>
+  let detail: ReactNode = <p className="text-xs text-amber-dim">{t('detail.empty')}</p>
   if (kb) {
     detail = (
       <SerialCard
@@ -147,14 +151,14 @@ export function Inventory() {
             <KeyboardArt tier={kb.tier} legend={kb.legend} alive={false} />
             <div className="mt-3 text-center font-forge text-base font-bold">{displayName(kb)}</div>
             <div className="text-center text-[11px] text-amber-dim">
-              {fmtLeverage(leverageOf(kb.tier, kb.plus))} · level {globalLevel(kb)} · {TIER_LOOK[kb.tier].describe}
+              {t('keyboard.subtitle', { leverage: fmtLeverage(leverageOf(kb.tier, kb.plus)), level: globalLevel(kb), describe: TIER_LOOK[kb.tier].describe })}
             </div>
           </>
         }
         back={
           <div className="flex h-full flex-col gap-2">
             <div className="text-center font-forge text-2xl font-bold">
-              Season {kb.season} · No. {kb.serial.toLocaleString('en-US')}
+              {t('serial.title', { season: kb.season, serial: kb.serial.toLocaleString('en-US') })}
             </div>
             <div className="flex justify-center">
               <Info id="inventory.serial" />
@@ -162,21 +166,21 @@ export function Inventory() {
             <div className="mt-2 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  History <Info id="inventory.history" />
+                  {t('keyboard.history')} <Info id="inventory.history" />
                 </span>
-                <span>{kb.positions} positions</span>
+                <span>{t('keyboard.positions', { count: kb.positions })}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-amber-dim">Best rank</span>
-                <span>{kb.bestRank ? `#${kb.bestRank}` : 'none yet'}</span>
+                <span className="text-amber-dim">{t('keyboard.bestRank')}</span>
+                <span>{kb.bestRank ? t('keyboard.bestRankValue', { rank: kb.bestRank }) : t('keyboard.noneYet')}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-amber-dim">Seasons won</span>
-                <span>none yet</span>
+                <span className="text-amber-dim">{t('keyboard.seasonsWon')}</span>
+                <span>{t('keyboard.noneYet')}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  Governance weight {kb.legend ? <Info id="legend.weight" /> : <Info id="inventory.weight" />}
+                  {t('keyboard.governanceWeight')} {kb.legend ? <Info id="legend.weight" /> : <Info id="inventory.weight" />}
                 </span>
                 <span>{fmtKeys(kb.keysSpent, 4)}</span>
               </div>
@@ -196,22 +200,22 @@ export function Inventory() {
               <MasterArt tier={master.tier} />
             </div>
             <div className="mt-3 text-center font-forge text-base font-bold">
-              Quantum Reforge Master {tierName(master.tier)} +{master.plus}
+              {t('master.title', { tier: tierName(master.tier), plus: master.plus })}
             </div>
             <div className="flex items-center justify-center gap-1.5 text-[11px] text-amber-dim">
-              Caps every item at level {globalLevel(master)} <Info id="forge.master" />
+              {t('master.caps', { level: globalLevel(master) })} <Info id="forge.master" />
             </div>
           </>
         }
         back={
           <div className="flex h-full flex-col gap-2">
             <div className="text-center font-forge text-2xl font-bold">
-              Season {master.season} · No. {master.serial.toLocaleString('en-US')}
+              {t('serial.title', { season: master.season, serial: master.serial.toLocaleString('en-US') })}
             </div>
             <div className="mt-2 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  Forge KEYS spent <Info id="inventory.weight" />
+                  {t('master.keysSpent')} <Info id="inventory.weight" />
                 </span>
                 <span>{fmtKeys(master.keysSpent, 4)}</span>
               </div>
@@ -232,7 +236,7 @@ export function Inventory() {
             </div>
             <div className="mt-3 text-center font-forge text-lg font-bold">{cosmeticDef.name}</div>
             <div className="text-center text-[11px]" style={{ color: RARITY_COLOR[cosmeticDef.rarity] }}>
-              {RARITY_LABEL[cosmeticDef.rarity]} · {KIND_LABEL[cosmeticDef.kind]}
+              {t('cosmetic.subtitle', { rarity: RARITY_LABEL[cosmeticDef.rarity], kind: KIND_LABEL[cosmeticDef.kind] })}
             </div>
             <div className="mt-1 text-center text-[11px] text-amber-dim">{cosmeticDef.blurb}</div>
           </>
@@ -240,14 +244,14 @@ export function Inventory() {
         back={
           <div className="flex h-full flex-col gap-2">
             <div className="text-center font-forge text-2xl font-bold">
-              Season {cosmetic.season} · No. {cosmetic.serial.toLocaleString('en-US')}
+              {t('serial.title', { season: cosmetic.season, serial: cosmetic.serial.toLocaleString('en-US') })}
             </div>
             <div className="mt-2 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-amber-dim">
-                  Source <Info id="inventory.cosmetics" />
+                  {t('cosmetic.source')} <Info id="inventory.cosmetics" />
                 </span>
-                <span>{cosmetic.source === 'gift' ? 'Gift pack' : cosmetic.source === 'streak' ? 'Daily Streak' : cosmetic.source === 'merge-fall' ? 'Merge Fall' : cosmetic.source === 'arena' ? 'PvP Arena' : 'Pack'}</span>
+                <span>{t(cosmetic.source === 'gift' ? 'cosmetic.source.gift' : cosmetic.source === 'streak' ? 'cosmetic.source.streak' : cosmetic.source === 'merge-fall' ? 'cosmetic.source.mergeFall' : cosmetic.source === 'arena' ? 'cosmetic.source.arena' : 'cosmetic.source.pack')}</span>
               </div>
               <NftLine nft={cosmetic.nft} />
             </div>
@@ -263,16 +267,16 @@ export function Inventory() {
       <main className="mx-auto max-w-[1300px] px-3 py-4">
         <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.35em] text-amber-dim">INVENTORY</p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">The shelf</h1>
+            <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('header.eyebrow')}</p>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
           </div>
           <p className="flex max-w-[52ch] items-center gap-2 text-[11px] text-amber-dim">
-            Standard and unconverted items stay in the game: they don’t show in your wallet and can’t be sold. <Info id="inventory.nft" />
+            {t('header.note')} <Info id="inventory.nft" />
           </p>
         </header>
 
         {!wallet ? (
-          <p className="rounded-lg border border-line bg-panel p-4 text-sm text-amber-dim">Connect a wallet to see your items.</p>
+          <p className="rounded-lg border border-line bg-panel p-4 text-sm text-amber-dim">{t('noWallet')}</p>
         ) : (
           <>
             <div className="mb-3 flex flex-wrap gap-1.5" role="tablist">
@@ -285,7 +289,7 @@ export function Inventory() {
                   onPointerDown={() => setTab(id)}
                   className={`rounded-sm border px-3 py-1.5 text-[11px] tracking-[0.15em] ${tab === id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
                 >
-                  {label} · {count}
+                  {t('tabs.label', { label: t(label), count })}
                 </button>
               ))}
               <span className="ml-auto self-center">
@@ -303,9 +307,9 @@ export function Inventory() {
                         active={kb?.id === k.id}
                         onPick={() => setSelected({ kind: 'keyboard', id: k.id })}
                         art={<KeyboardIcon tier={k.tier} size={72} />}
-                        title={`${tierName(k.tier)} +${k.plus}`}
-                        sub={`${fmtLeverage(leverageOf(k.tier, k.plus))}${k.id === equippedId ? ' · equipped' : ''}`}
-                        badge={k.trialEndsAt != null ? 'TRIAL' : k.nft ? 'CORE NFT' : 'IN-GAME'}
+                        title={t('shelf.itemTitle', { tier: tierName(k.tier), plus: k.plus })}
+                        sub={`${fmtLeverage(leverageOf(k.tier, k.plus))}${k.id === equippedId ? t('shelf.equippedSuffix') : ''}`}
+                        badge={k.trialEndsAt != null ? t('badge.trial') : k.nft ? t('badge.coreNft') : t('badge.inGame')}
                       />
                     ))}
                   </div>
@@ -322,9 +326,9 @@ export function Inventory() {
                             <MasterArt tier={m.tier} />
                           </span>
                         }
-                        title={`${tierName(m.tier)} +${m.plus}`}
-                        sub={`level ${globalLevel(m)}`}
-                        badge={m.nft ? 'CORE NFT' : 'IN-GAME'}
+                        title={t('shelf.itemTitle', { tier: tierName(m.tier), plus: m.plus })}
+                        sub={t('shelf.level', { level: globalLevel(m) })}
+                        badge={m.nft ? t('badge.coreNft') : t('badge.inGame')}
                       />
                     ))}
                   </div>
@@ -333,8 +337,8 @@ export function Inventory() {
                   <div className="grid gap-3 sm:grid-cols-2">
                     {(
                       [
-                        ['copy', 'Copy Scroll', 'Stands in for an identical item in the forge.', scrolls.copy, scrolls.copyNft],
-                        ['boost', 'Boost Scroll', 'Makes a forge strike certain.', scrolls.boost, scrolls.boostNft],
+                        ['copy', t('scroll.copy.name'), t('scroll.copy.blurb'), scrolls.copy, scrolls.copyNft],
+                        ['boost', t('scroll.boost.name'), t('scroll.boost.blurb'), scrolls.boost, scrolls.boostNft],
                       ] as const
                     ).map(([id, name, blurb, plain, nft]) => (
                       <div key={id} className="rounded-md border border-line bg-panel-2 p-3 text-xs">
@@ -343,7 +347,7 @@ export function Inventory() {
                         </div>
                         <p className="text-[11px] text-amber-dim">{blurb}</p>
                         <p className="mt-2 tabular-nums">
-                          {plain} in-game · {nft} Core NFT
+                          {t('scroll.counts', { plain, nft })}
                         </p>
                         <div className="mt-2 flex items-center gap-2">
                           <button
@@ -352,17 +356,17 @@ export function Inventory() {
                             onPointerDown={(e) => {
                               const target = e.currentTarget
                               if (!useGame.getState().convertScroll(id, mintH2O)) {
-                                pushToast({ tone: 'risk', title: `Converting needs ${fmtAmount(mintH2O, 1)} H2O` })
+                                pushToast({ tone: 'risk', title: t('toast.convertNeeds', { cost: fmtAmount(mintH2O, 1) }) })
                                 return
                               }
                               play('stamp')
                               play('chime', { gain: 0.5 })
                               sparkAt(target)
-                              pushToast({ tone: 'good', title: `${name} minted as a Core NFT`, body: `${fmtAmount(mintH2O, 1)} H2O paid for the mint` })
+                              pushToast({ tone: 'good', title: t('toast.scrollMinted', { name }), body: t('toast.mintPaid', { cost: fmtAmount(mintH2O, 1) }) })
                             }}
                             className="flex items-center gap-1.5 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim disabled:opacity-40"
                           >
-                            Convert one to Core NFT · {fmtAmount(mintH2O, 1)} H2O
+                            {t('scroll.convert', { cost: fmtAmount(mintH2O, 1) })}
                           </button>
                           <Info id="inventory.nft" />
                         </div>
@@ -372,7 +376,7 @@ export function Inventory() {
                 )}
                 {tab === 'cosmetics' &&
                   (cosmetics.length === 0 ? (
-                    <p className="text-xs text-amber-dim">No cosmetics yet. Open a pack, keep a Daily Streak, or win them in Merge Fall and PvP Arena.</p>
+                    <p className="text-xs text-amber-dim">{t('cosmetics.empty')}</p>
                   ) : (
                     <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 xl:grid-cols-4">
                       {cosmetics.map((c) => {
@@ -384,8 +388,8 @@ export function Inventory() {
                             onPick={() => setSelected({ kind: 'cosmetic', id: c.id })}
                             art={<CosmeticGlyph kind={def.kind} rarity={def.rarity} size={56} />}
                             title={def.name}
-                            sub={`${RARITY_LABEL[def.rarity]} · No. ${c.serial.toLocaleString('en-US')}`}
-                            badge={c.nft ? 'CORE NFT' : 'IN-GAME'}
+                            sub={t('shelf.cosmeticSub', { rarity: RARITY_LABEL[def.rarity], serial: c.serial.toLocaleString('en-US') })}
+                            badge={c.nft ? t('badge.coreNft') : t('badge.inGame')}
                           />
                         )
                       })}
@@ -399,20 +403,20 @@ export function Inventory() {
                   <div className="flex flex-wrap gap-2 text-xs">
                     {kb.trialEndsAt == null && kb.id !== equippedId && (
                       <button type="button" onPointerDown={() => useGame.getState().equip(kb.id)} className="rounded-sm border border-line px-3 py-1.5 text-amber hover:border-amber-dim">
-                        Equip
+                        {t('action.equip')}
                       </button>
                     )}
                     {kb.trialEndsAt == null && (
                       <button type="button" onPointerDown={() => forgeIt('keyboard', kb.id)} className="rounded-sm border border-amber bg-amber/10 px-3 py-1.5 font-bold text-amber">
-                        Forge it
+                        {t('action.forgeIt')}
                       </button>
                     )}
-                    {kb.trialEndsAt != null && <p className="text-amber-dim">Trial keyboards can’t be forged or traded.</p>}
+                    {kb.trialEndsAt != null && <p className="text-amber-dim">{t('keyboard.trialNote')}</p>}
                   </div>
                 )}
                 {master && (
                   <button type="button" onPointerDown={() => forgeIt('master', master.id)} className="self-start rounded-sm border border-amber bg-amber/10 px-3 py-1.5 text-xs font-bold text-amber">
-                    Forge it
+                    {t('action.forgeIt')}
                   </button>
                 )}
                 {cosmetic && !cosmetic.nft && (
@@ -422,17 +426,17 @@ export function Inventory() {
                     onPointerDown={(e) => {
                       const target = e.currentTarget
                       if (!useGame.getState().convertCosmetic(cosmetic.id, mintH2O, clock.now())) {
-                        pushToast({ tone: 'risk', title: `Converting needs ${fmtAmount(mintH2O, 1)} H2O` })
+                        pushToast({ tone: 'risk', title: t('toast.convertNeeds', { cost: fmtAmount(mintH2O, 1) }) })
                         return
                       }
                       play('stamp')
                       play('chime', { gain: 0.6 })
                       sparkAt(target)
-                      pushToast({ tone: 'good', title: 'Minted as a Metaplex Core NFT', body: `${fmtAmount(mintH2O, 1)} H2O paid for the mint` })
+                      pushToast({ tone: 'good', title: t('toast.cosmeticMinted'), body: t('toast.mintPaid', { cost: fmtAmount(mintH2O, 1) }) })
                     }}
                     className="flex items-center gap-2 self-start rounded-sm border border-amber bg-amber/10 px-3 py-1.5 text-xs font-bold text-amber"
                   >
-                    Convert to Core NFT · {fmtAmount(mintH2O, 1)} H2O
+                    {t('cosmetic.convert', { cost: fmtAmount(mintH2O, 1) })}
                   </button>
                   <Info id="inventory.nft" />
                   </span>

@@ -1,0 +1,13 @@
+{
+  "mode.aria": "Mod",
+  "chart.line.ENTRY": "GİRİŞ",
+  "feed.live": "CANLI",
+  "feed.offline": "ÇEVRİMDIŞI",
+  "feed.connecting": "BAĞLANIYOR",
+  "order.row.size": "Boyut",
+  "position.entry": "giriş",
+  "position.size": "boyut",
+  "position.close": "KAPAT",
+  "position.title": "AÇIK POZİSYONLAR",
+  "history.col.costs": "MALİYETLER"
+}

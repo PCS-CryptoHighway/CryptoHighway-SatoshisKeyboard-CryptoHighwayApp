@@ -1,6 +1,7 @@
 import { Info } from '../../components/info/Info'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { createRng } from '../../core/rng'
+import { useTranslation } from '../../i18n'
 import { useGame } from '../../store/store'
 import { useTerminal } from './terminalStore'
 
@@ -20,21 +21,22 @@ function demoCard(seed: string, id: MarketId): Card {
 
 // Token report card next to the market. Information only: it doesn't filter markets.
 export function TokenCard() {
+  const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const seed = useGame((s) => s.worldSeed)
   const card = demoCard(seed, marketId)
   const rows: Array<[string, string, boolean]> = [
-    ['Mint authority', card.mintOff ? 'off' : 'on', card.mintOff],
-    ['Freeze authority', card.freezeOff ? 'off' : 'on', card.freezeOff],
-    ['Top 10 holders', `${card.top10}%`, card.top10 < 30],
-    ['Organic buyers, 24 h', card.organicBuyers.toLocaleString('en-US'), true],
-    ['Organic score', `${card.organicScore} / 100`, card.organicScore >= 70],
-    ['Jupiter verified', card.verified ? 'yes' : 'no', card.verified],
+    [t('token.mint'), card.mintOff ? t('token.off') : t('token.on'), card.mintOff],
+    [t('token.freeze'), card.freezeOff ? t('token.off') : t('token.on'), card.freezeOff],
+    [t('token.top10'), `${card.top10}%`, card.top10 < 30],
+    [t('token.organicBuyers'), card.organicBuyers.toLocaleString('en-US'), true],
+    [t('token.organicScore'), t('token.score', { score: card.organicScore }), card.organicScore >= 70],
+    [t('token.verified'), card.verified ? t('token.yes') : t('token.no'), card.verified],
   ]
   return (
     <section className="rounded-md border border-line bg-panel p-3 text-[11px]">
       <h2 className="mb-1.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>TOKEN REPORT CARD · {MARKET_BY_ID[marketId].id}</span>
+        <span>{t('token.title', { market: MARKET_BY_ID[marketId].id })}</span>
         <Info id="token.card" />
       </h2>
       <dl className="space-y-1">
@@ -45,7 +47,7 @@ export function TokenCard() {
           </div>
         ))}
       </dl>
-      <p className="mt-1.5 text-[9px] tracking-[0.2em] text-amber-faint">DEMO DATA</p>
+      <p className="mt-1.5 text-[9px] tracking-[0.2em] text-amber-faint">{t('token.badge')}</p>
     </section>
   )
 }

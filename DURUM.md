@@ -2,6 +2,48 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-ns terminal/forge/packs/inventory (dilim D2) — dal `sk-w2-ns2` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns2`, Vite 5185
+
+Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D2 + §5. Model Opus 5.5; forge/packs/inventory üç alt ajana (ayrık dosya), terminal bu oturum.
+
+**1 · Kataloglar.** 4 namespace, **386 anahtar**: `terminal` 212 · `forge` 89 · `packs` 29 · `inventory` 56.
+Düz anahtar (`keySeparator:false`), `ns:key`, adlı yer tutucu (`{{n}}`, `count` kullanılmadı → i18next çoğul
+eki devreye girmez; tekil/çoğul iki anahtar). Server'ın 12 grup adı kullanılmadı.
+Bileşenler `useTranslation('<ns>')` (dil değişince yeniden çizilir); modül düzeyi (`triggerProblem`, AI selamı,
+`priceText`) `t('<ns>:key')`. Grafik çizgi etiketleri (`ENTRY/LIQ/TP/SL/TRAIL`) kimlik kalır, etiket `add` içinde
+`terminal:chart.line.<id>`; `lineKey` dili de taşır. AI çip **komutları** İngilizce kalır (ayrıştırıcı EN), yalnız etiket anahtar.
+
+**2 · Canlı dil süpürmesi (EN kataloğu bu dille doğdu).** Play→Fun **6** · Craft→Ranked **10** (+ `mode ?? 'play'` rozet
+düşüşü → `fun`, 2 yer) · demo→in-game **5** (`DEMO DATA` rozetleri → `IN-GAME`, "Demo parameters", "(demo)") ·
+Forge→**Quantum Reforge 14** (forge 8, inventory 5, terminal 1; M2 D1 / T18). Fiil: iOS'taki gibi "Reforge"
+(`Reforge it`, `reforged`, "Pick an item to reforge").
+
+**3 · TR.** Yalnız onaylı metin: iOS 1.3 `*.strings` + Server `sk-i18n` kataloğu ile **birebir EN eşleşmesi**
+(ya da onaylı cümlenin büyük harfi → `tr` yerel büyük harf), tek aday şartı. **17 anahtar** TR (ör. AÇIK POZİSYONLAR,
+KAPAT, PAKETLER, ENVANTER, SONUÇ, Sanal $). Bağlamı tutmayan 2 eşleşme reddedildi → pending: `TRADE`→"TAKAS"
+(takas ekranının metni), akıştaki `OPEN`→"AÇIK" (durum, olay değil). Kalan **369** `tr-pending.json`'da, EN'e düşer ve sayılır.
+
+**4 · F satırları korundu.** `Terminal.tsx` ChartHeader LIVE/SIM rozeti, `MarketList.tsx` SIM/LIVE/CONNECTING satırları,
+`PriceChart.tsx` mum satırları **dokunulmadı**; anahtarları hazır: `terminal:feed.{live,offline,offlineCount,connecting}`
+(F birleşince 3 satırlık bağlama). Deneme birleştirmesi (`git merge-tree`): **A `sk-w1-tema` · F `sk-w3-fiyat` ·
+B `sk-w1-adres` → çakışma 0** (ilk denemede PriceChart/MarketList bitişik satırdan çakışıyordu; metin düzenlemesi
+bir satır uzağa alındı). **D1 `sk-w2-ns1` → `src/i18n/tr-pending.json` çakışır** (her D dilimi aynı `{}` dosyasına yazar;
+çözüm = iki nesnenin birleşimi, namespace'ler ayrık). D4 `sk-w2-ns4` de yalnız bu dosyada çakışır; D3/E henüz commit'siz.
+
+**Kanıt:** `tsc --noEmit` temiz · vitest **23 süit · 190/190** · parite satırı
+`5 namespaces, 401 EN keys, 369 TR pending` · `vite build` ✓ · lint `no-literal-string` repo **1.350 → 1.092**;
+D2 dosyaları **297 → 39** (kalan 39: kimlik/glyph — `'spring'`, `mode="fun"`, `['long','short']`, `✕ ★ →`, `{n}x`, sınıf adları;
+eslint kuralı büyük harfli metni saymıyor → ayrıca grep: D2'de kalan büyük harf metin yalnız F'nin satırları) ·
+ad taraması 0 · tarayıcı 5185: 4 ekran × EN/TR, konsol hatası 0; `?lang=tr` → "AÇIK POZİSYONLAR", "PAKETLER", "ENVANTER".
+Kareler `karne/web/ns2/{terminal,forge,packs,inventory}-{en,tr}.png` (393×852 @2x, başsız Chrome).
+
+**Açık (D2 dışı, sahibine):** oyuncu hâlâ "Forge" okuyor: `AppBar` sekmesi `FORGE` (D1 `appbar.json` `nav.forge`) ·
+`sim/packs.ts` Scroll Pack blurb'ü "Forge materials…" (§8'de `sim/packs` metninin sahibi yok) · D2 ekranlarında
+başka modülden gelen metin: `sim/keyboard` (`tierName`, `displayName`, `keyboardName`), `sim/cosmetics`
+(`RARITY_LABEL`, `KIND_LABEL`, ad/blurb), `sim/packs` (ad, blurb, oran satırı), `components/keyboard/tierPalette`
+(`describe`), `store/forgeRules` + store (`problem`, `reason`), `sim/agent` (`suggest.label`, D4) · seri no ve
+TokenCard sayıları `toLocaleString('en-US')` (not §5.1: sayılar iki dilde en-US — bilerek).
+
 ## 2026-09-28 · W2-altyapı (dilim C) — dal `sk-w2-i18n`, worktree `CryptoHighwayApp-i18n`, Vite 5183
 
 Kaynak: `WEB-MIMARI-NOTU.md` §5 + §8 satır C. Kararlar KARAR 16 (not §9 D1: i18n evi Server).

@@ -5,6 +5,7 @@ import { clock } from '../../core/clock'
 import { applyTick, fetchCandles, simCandles, type Candle } from '../../sim/candles'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { subscribePrice } from '../../sim/prices'
+import { useTranslation } from '../../i18n'
 import { useGame } from '../../store/store'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
@@ -98,9 +99,10 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     }
   }, [marketId])
 
-  const lineKey = position ? `${position.id}:${position.tp}:${position.sl}:${position.trailPct}:${position.trailAnchor.toPrecision(6)}` : 'none'
+  const { t, i18n } = useTranslation('terminal')
+  const lineKey = position ? `${position.id}:${position.tp}:${position.sl}:${position.trailPct}:${position.trailAnchor.toPrecision(6)}:${i18n.language}` : 'none'
 
-  // lineKey covers every field the lines use; the position object changes on unrelated updates.
+  // lineKey covers every field the lines use (and the language of their labels); the position object changes on unrelated updates.
   useEffect(() => {
     const series = seriesRef.current
     if (!series) return
@@ -109,7 +111,8 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     if (!position) return
     const add = (price: number | null, color: string, title: string, lineStyle: LineStyle) => {
       if (price == null || !(price > 0)) return
-      linesRef.current.push(series.createPriceLine({ price, color, lineWidth: 1, lineStyle, axisLabelVisible: true, title }))
+      // The title passed in is the line's id; its label is `terminal:chart.line.<id>`.
+      linesRef.current.push(series.createPriceLine({ price, color, lineWidth: 1, lineStyle, axisLabelVisible: true, title: t(`chart.line.${title}`) }))
     }
     add(position.entryPrice, '#ffb000', 'ENTRY', LineStyle.Solid)
     add(markPosition(position, position.entryPrice, clock.now()).liqPrice, '#ff5a1f', 'LIQ', LineStyle.Dashed)
