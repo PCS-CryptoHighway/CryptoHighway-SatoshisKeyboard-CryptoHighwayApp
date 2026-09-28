@@ -48,6 +48,8 @@ modify/delete çakışması çıkar → **silme kazanır** (`git rm`); F metni z
 ⚠ Server `tools/sk-icerik/cikar.mjs` yedek aday listesinde `../CryptoHighwayApp` var; `SatoshisKeyboardApp`
 bulunamazsa artık düzyazı olmayan web'e düşer → Server oturumuna bilgi.
 
+**Orkestra KARAR (09-28):** (1) F birleşiminde silme kazanır · (2) `cikar.mjs` yedek adayı Server işi, ayrı verilir · (3) 64 iOS-anlatan satır kabul, override büyümez.
+
 **Açık:** S-A2 `sk`ye birleşince `npm run info:al` (4 etiket TR alır) · M2 içerik birleşince `npm run info:al` ·
 7 web-yalnız etiketin TR'si ve 26 F cümlesinin TR'si için kaynak yok (Server'a önerilir).
 
