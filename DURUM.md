@@ -38,3 +38,52 @@ yakaladı. Yorumlar İngilizce'ye çevrildi — bu repo İngilizce yazılıyor.
 ⏸ **Dokunulmayanlar (bilerek):** `Lane = … | 'play' | …` liderlik tablosu
 şerit kimliği (mod değil, şerit adı; kalıcı tablo anahtarlarını da etkiler),
 `SceneId`'nin `'craft'`i, ve kod adlarındaki LFA. Bunlar W1'in işi.
+
+## 2026-09-28 · W3-fiyat — fiyat yalnız oyun sunucusundan (dal `sk-w3-fiyat`)
+
+**Tarayıcı artık hiçbir borsaya doğrudan gitmiyor.** Tek kaynak oyun
+sunucusu: `src/api/priceFeed.ts` → `GET /market/prices` her 1 sn, grafik
+geçmişi `GET /market/chart` (`1s` son ~10 dk gerçek high/low, `1m` son ~2 saat),
+token gelince `market:price_update` soketi (`setPriceStreamToken`; kimlik
+dilimi G gelene dek çağıran yok, çerçeve ayrıştırıcısı testli).
+`sim/prices.ts` · `sim/candles.ts` imzaları aynı (`subscribePrice`,
+`fetchCandles`, `fetchRoundResults`, `applyTick`).
+
+**Sahte veri kalktı.** SIM rastgele yürüyüşü ve `simCandles` silindi. Sunucu
+5 sn susarsa ya da piyasayı taşımıyorsa durum **OFFLINE**: son gerçek fiyat
+ekranda kalır, yeni fiyat üretilmez. Sunucu bugün yalnız BTC·ETH·SOL taşıyor →
+JUP, PAXG, AAPL, NVDA, SPCX, KEYS, H2O **OFFLINE** (dürüst). Arcade geçmişi ve
+SK·AI okuması veri yoksa boş/OFFLINE der, uydurmaz.
+
+**Kanıt:** `tsc` temiz · `vite build` OK · **23 süit · 187/187** (180 eski +
+7 yeni `tests/price-feed.test.ts`; biri `src/`'de borsa adresi olmadığını
+bekçiler) · kareler `karne/web/fiyat/`: `terminal-live-{desktop,393}.png`
+(yerel 3000'den canlı BTC grafiği + LIVE) · `terminal-offline-{desktop,393}.png`
+(adres istemci tarafında geçersiz: `SK_API_TARGET=http://127.0.0.1:9` →
+4 OFFLINE, grafik boş). Açık sekmede canlı geçiş de ölçüldü: adres bozulunca
+≤8 sn'de OFFLINE, fiyat donuk (5 sn arayla aynı), adres dönünce ≤3 sn'de LIVE.
+Sunucu kapatılmadı, yeniden başlatılmadı, yazılmadı.
+
+⚠ **Sunucu CORS'u tarayıcı kökenini reddediyor** (`localhost:5189` → 500;
+izinli: `cryptohighway.app`, `api.cryptohighway.app`, `localhost:3000`).
+Çözüm istemcide: Vite `/sk-api` → `SK_API_TARGET` (varsayılan
+`http://localhost:3000`) proxy'si `Origin`'i düşürür. Dağıtımda
+`VITE_SK_API_BASE` verilir (J/S işi); CSP `connect-src` Binance yerine
+`api.cryptohighway.app`.
+
+**Sahiplik dışı dar dokunuşlar (açık istisnalar; hepsi aynı rol: fiyat
+rozeti/kaynak metni):**
+
+| Dosya | Ne | Kimin dilimiyle çakışabilir |
+|---|---|---|
+| `vite.config.ts` | `server.proxy` bloğu | B (`base`), J (plugin) — ff sırası B → F; ≤3 satır elle |
+| `vercel.json` | CSP `connect-src` | B dosyayı siliyor → silme kazanır |
+| `screens/{Terminal,Landing,Arcade,MergeFall}.tsx` · `screens/terminal/{PriceChart,MarketList}.tsx` · `components/agent/RealTxSheet.tsx` | `'sim'` → `'offline'`, SIM → OFFLINE, ortak `StatusBadge` | A (hex satırı değil), D1/D2/D4 (metin anahtarlanırken OFFLINE/LIVE da anahtara girer) |
+| `store/agentRuntime.ts` | `candlesFor` sahte mum yerine OFFLINE cevabı | H |
+| `content/info/{terminal,landing,arcade,agent}.ts` · `content/info/live/{terminal,agent,play}.ts` | fiyat yolunu anlatan cümleler | E (ⓘ Server evine taşınınca bu metinler oradan gelir) |
+
+⏸ **Açık kalanlar:** soket yolu canlıda denenmedi (token yok → G/H) ·
+sunucu JUP ve öteki piyasaları taşıyınca yalnız sunucu tarafı değişir ·
+`/market/klines` (S-web-2) gelince `fetchCandles` tek fonksiyon değişir ·
+393 karesinde market şeridi ve üst menü yana kayıyor: ikisi de koddaki
+`overflow-x-auto` kaydırması (prototip düzeni, bu dilim dokunmadı).
