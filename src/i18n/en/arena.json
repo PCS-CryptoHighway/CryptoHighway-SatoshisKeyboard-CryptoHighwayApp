@@ -4,7 +4,7 @@
   "board.ofTotal": "of {{total}}",
   "board.points": "{{points}} pts",
   "board.cutoffIn": "cutoff in {{time}}",
-  "header.kicker": "PVP ARENA · PLAY",
+  "header.kicker": "PVP ARENA · FUN",
   "header.title": "PvP Arena",
   "header.lead": "Same market, same balance, your own keyboard’s leverage. Win the duel on percent PnL, or outlast 19 others in the battle royale.",
   "header.eloLeague": "ELO LEAGUE",
@@ -25,7 +25,6 @@
   "position.open": "{{side}} {{size}} at ${{entry}} · {{pnl}} · liq ${{liq}}",
   "error.noKeyboard": "Equip a keyboard first",
   "error.noGold": "Not enough gold for the battery",
-
   "duel.error.noWallet": "Connect a wallet to duel",
   "duel.error.noPrice": "Waiting for the live price",
   "duel.error.busy": "A duel is already running",
@@ -66,7 +65,6 @@
   "duel.rule.leverage": "Each side trades with their own keyboard’s leverage.",
   "duel.rule.bell": "The higher percent PnL at the bell wins; a draw within 0.01 points.",
   "duel.rule.rewards": "Win 10 gold, draw 5, loss 0 · ELO moves by the expected result.",
-
   "royale.error.noWallet": "Connect a wallet to join",
   "royale.error.busy": "You already have a seat",
   "royale.prize.first": "1st",

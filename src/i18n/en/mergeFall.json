@@ -12,7 +12,7 @@
   "games.gold": "+{{gold}}g",
   "banner.chain": "CHAIN ×{{chain}} · +{{points}}",
   "banner.cosmeticDrop": "COSMETIC DROP · {{name}} · {{rarity}}",
-  "page.kicker": "MERGE FALL · PLAY",
+  "page.kicker": "MERGE FALL · FUN",
   "page.title": "Merge Fall",
   "page.intro": "Falling keycaps merge: two of a tier that touch become one of the next, from Standard up to Primal Ancient Legendary. The calmer BTC is, the slower they fall.",
   "hud.score": "SCORE",

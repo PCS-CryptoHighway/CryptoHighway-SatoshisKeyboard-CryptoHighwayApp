@@ -9,13 +9,12 @@
   "runs.reflex": "Reflex · combo {{combo}}",
   "runs.focus": "Focus {{coin}} · {{pnl}}",
   "runs.gold": "+{{gold}}g",
-  "page.kicker": "LASER FOCUS AGAIN · PLAY",
+  "page.kicker": "LASER FOCUS AGAIN · FUN",
   "page.title": "Laser Focus Again",
   "page.intro": "Laser targets burn on the keycaps: hit them before they fade and keep the combo alive. Then lock onto one coin for a focus session. Better combos, better drops.",
   "tab.reflex": "REFLEX",
   "tab.focus": "FOCUS SESSION",
   "tab.running": "running",
-
   "items.loadout": "LOADOUT · POWERS WORK ONLY IN LFK",
   "items.unequip": "Unequip",
   "items.emptySlot": "Empty slot",
@@ -48,14 +47,12 @@
   "toast.convertNoH2O": "Converting needs {{h2o}} H2O",
   "toast.minted": "Minted as a Metaplex Core NFT",
   "toast.mintedBody": "{{h2o}} H2O paid for the mint",
-
   "banner.drop": "DROP · {{item}} · {{rarity}}",
   "banner.dropGold": "DROP · {{gold}} GOLD",
   "result.gold": "+{{gold}} gold",
   "result.drop": "{{n}} drop",
   "result.drops": "{{n}} drops",
   "slot.empty": "Empty",
-
   "focus.error.noWallet": "Connect a wallet to start a session",
   "focus.error.noKeyboard": "Equip a keyboard first",
   "focus.error.noFunds": "A session needs a {{stake}} stake",
@@ -103,7 +100,6 @@
   "focus.log.combo": "· combo ×{{combo}}",
   "focus.log.kept": "· combo kept",
   "focus.log.broken": "· combo broken",
-
   "reflex.banner.noDrop": "COMBO {{combo}} · NO DROP ({{pct}}%)",
   "reflex.banner.combo": "COMBO {{combo}}",
   "reflex.pop.faded": "faded",

@@ -11,11 +11,10 @@
   "cutoff.noReward": "no reward",
   "cutoff.rent": "Token account rent · −{{amount}} from your first KEYS reward",
   "cutoff.shielded": "Satoshi’s Keyboard shield · −{{amount}} · safe until the next cutoff",
-  "cutoff.vulnerable": "No Craft reward: Satoshi’s Keyboard has no shield until the next cutoff",
+  "cutoff.vulnerable": "No Ranked reward: Satoshi’s Keyboard has no shield until the next cutoff",
   "cutoff.landed": "Landed in your wallet in {{secs}} s · tx {{tx}}",
   "cutoff.goldCredited": " · gold credited in the game",
   "cutoff.recordsOpen": "Winners’ signed trade records are now open to everyone.",
-
   "throne.lostAria": "Satoshi's Keyboard was claimed",
   "throne.shieldWasDown": "YOUR SHIELD WAS DOWN",
   "throne.claimedIt": "{{name}} claimed it",
@@ -25,11 +24,10 @@
   "throne.claimAria": "Claiming Satoshi's Keyboard",
   "throne.open": "THE THRONE IS OPEN",
   "throne.keeperNo": "KEEPER No. {{no}}",
-  "throne.noShield": "NO SHIELD TODAY · NO CRAFT REWARD AT THE LAST CUTOFF",
+  "throne.noShield": "NO SHIELD TODAY · NO RANKED REWARD AT THE LAST CUTOFF",
   "throne.burned": "Primal Ancient Legendary burned · −21,000,000 key (0.21 KEYS) to the for-sale stock",
-  "throne.shieldDownUntil": "Your shield is down until you earn a Craft reward at a cutoff.",
+  "throne.shieldDownUntil": "Your shield is down until you earn a Ranked reward at a cutoff.",
   "throne.hold": "Hold the throne",
-
   "transform.aria": "Transformation into {{tier}}",
   "transform.skip": "SKIP",
   "transform.remembers": "THE KEYBOARD REMEMBERS",
@@ -37,7 +35,6 @@
   "transform.masterName": "Quantum Reforge Master {{tier}} +0",
   "transform.subtitle": "{{name}} · leverage stays at {{leverage}}, the counter resets",
   "transform.minted": "Minted as a Metaplex Core NFT · {{mint}} · {{h2o}} H2O",
-
   "trialEnd.aiPlus": "Want them back? Forge them. Your Standard is +{{plus}} already.",
   "trialEnd.aiZero": "Want them back? Forge them. Your Standard is waiting at +0.",
   "trialEnd.title": "The trial ends",
@@ -55,14 +52,12 @@
   "trialEnd.goToForge": "Go to the forge",
   "trialEnd.keepPlaying": "Keep playing",
   "trialEnd.ownStay": "Your own keyboards stay exactly as they are.",
-
   "trialUnlock.aria": "Trial {{tier}} unlocked",
   "trialUnlock.replay": "TRIAL REPLAY · FIVE MINUTES",
   "trialUnlock.minute": "MINUTE {{minute}} · TRIAL KEYBOARD UNLOCKED",
-  "trialUnlock.timeLeft": "Play modules only · {{time}} left",
+  "trialUnlock.timeLeft": "Fun modules only · {{time}} left",
   "trialUnlock.equip": "Equip it",
   "trialUnlock.later": "Later",
-
   "streak.title": "Day {{days}} streak · +{{gold}} gold",
   "streak.milestone": "Day {{day}} milestone: a streak cosmetic and a badge are in your inventory.",
   "streak.keep": "Open one position tomorrow to keep it."
