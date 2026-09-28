@@ -87,3 +87,5 @@ sunucu JUP ve öteki piyasaları taşıyınca yalnız sunucu tarafı değişir �
 `/market/klines` (S-web-2) gelince `fetchCandles` tek fonksiyon değişir ·
 393 karesinde market şeridi ve üst menü yana kayıyor: ikisi de koddaki
 `overflow-x-auto` kaydırması (prototip düzeni, bu dilim dokunmadı).
+
+REBOOT öncesi (09-28 03:4x): son commit e0cb0dd (W3-fiyat bitti, itildi), commit'siz dosyalar 0, sıradaki adım: yok — `main`e ff Reader'da (sıra B → F); WS yolu G/H'de canlı denenir.
