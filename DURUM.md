@@ -50,6 +50,16 @@ hariç (presenter yalnız EN, not §5.1). `npm run lint` · `npm run ad-tarama`.
 Manipulation 57 · Arcade 54 · Legend 53 · Transparency 48). D1–D4/E bu sayıyı düşürür; `jsx-only`
 prop/sim metnini saymaz (AGENT_SAYS vb. D4 elle). Kanıt: tsc temiz · 190/190 · `vite build` OK.
 
+**3 · Tarayıcı kanıtı (Vite 5183, gerçek tarayıcı, `navigator.language = en-US`).**
+`/?lang=tr` → algılanan `tr`, `t('common:close')` = **Kapat**, `Accept-Language: tr` ·
+`setLang('en')` → **Close**, başlık `en`, `localStorage['sk.lang'] = en` · `setLang('tr')` → **Kapat**,
+`t('common:language.tr')` = Türkçe (noktalı anahtar tek anahtar). Ana sayfa hatasız açılıyor, konsol hatası 0.
+Not: uygulama henüz hiçbir ekranda `t` çağırmıyor (ekran dosyaları D1–D4'ün); kanıt modül düzeyinde.
+
+**Açık / sonraki dilimlere:** D1–D4, E bu dalın ff'inden sonra açılır; her biri yalnız
+`src/i18n/{en,tr}/<ns>.json` çifti + kendi ekran satırları; Server grup adı kullanırsa birebir kopya
+(Server `sk-i18n` dalı `sk`ye birleşmeden bu kopya test edilemez → o ad **açılmaz**). iOS `%@` → `{{pN}}`.
+
 ## 2026-09-21 · W0 — mod adları, LFK ve rota
 
 **Mod adları `play`/`craft` → `fun`/`ranked`.** Codemod **kör değil, tip
