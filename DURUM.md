@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-info (dilim E) — dal `sk-w2-info`, worktree `CryptoHighwayApp-info`, Vite 5188
+
+Kaynak: `WEB-MIMARI-NOTU.md` §5.3 + §8 satır E; karar §9 D1 (Server evi tek kaynak).
+
+**1 · Taşıma betiği (`00f1e51`).** `scripts/info-tr-al.ts` (`npm run info:al` / `info:check`):
+Server `origin/sk` @ `13a91769` → `i18n/{en,tr}/info.json` · `tr-pending.json › info` ·
+`content/info/structure.json` · `content/info/source.json`. İkinci koşu 0 dosya yazdı (idempotent).
+191 sayfa · EN 1535 · TR 1200 · pending 335. Sıradaki: ekran bağlama (alt adım 2).
+
 ## 2026-09-28 · W2-altyapı (dilim C) — dal `sk-w2-i18n`, worktree `CryptoHighwayApp-i18n`, Vite 5183
 
 Kaynak: `WEB-MIMARI-NOTU.md` §5 + §8 satır C. Kararlar KARAR 16 (not §9 D1: i18n evi Server).
