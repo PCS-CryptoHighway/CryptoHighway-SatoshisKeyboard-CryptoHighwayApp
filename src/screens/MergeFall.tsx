@@ -1,4 +1,6 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from '../i18n'
+import { Trans } from '../i18n/msg'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { RARITY_COLOR } from '../components/cosmetics/CosmeticGlyph'
@@ -72,24 +74,25 @@ const cellStyle = (col: number, row: number): CSSProperties => ({
 
 // A keycap in the tier's material and light. The number is its place on the ladder; the ladder names it.
 function Keycap({ tier, ghost = false }: { tier: number; ghost?: boolean }) {
-  const t = MF_TIERS[tier]!
-  const look = TIER_LOOK[t]
+  const { t } = useTranslation('mergeFall')
+  const tn = MF_TIERS[tier]!
+  const look = TIER_LOOK[tn]
   const glow = look.glowBase > 0 ? `0 0 ${Math.round(6 + look.glowBase * 18)}px ${look.glow}${Math.round(look.glowBase * 200).toString(16).padStart(2, '0')}, ` : ''
   return (
     <div
       role="img"
-      aria-label={`${tierName(t)} keycap`}
+      aria-label={t('keycap.aria', { tier: tierName(tn) })}
       className={`relative h-full w-full rounded-[18%] border-2 ${ghost ? 'opacity-25' : ''}`}
       style={{ background: `linear-gradient(${look.caseTop}, ${look.cap})`, borderColor: look.capEdge, boxShadow: `${glow}inset 0 -4px 0 rgba(0,0,0,0.35)` }}
     >
       <div className="absolute inset-[17%] rounded-[16%]" style={{ background: look.dish }} />
-      {(t === 'legendary' || t === 'ancient-legendary') && <div className="absolute inset-x-[22%] bottom-[25%] h-[2px] rounded-full" style={{ background: look.glow, opacity: t === 'ancient-legendary' ? 1 : 0.75 }} />}
-      {t === 'primal' && (
+      {(tn === 'legendary' || tn === 'ancient-legendary') && <div className="absolute inset-x-[22%] bottom-[25%] h-[2px] rounded-full" style={{ background: look.glow, opacity: tn === 'ancient-legendary' ? 1 : 0.75 }} />}
+      {tn === 'primal' && (
         <svg viewBox="0 0 40 40" className="absolute inset-0 h-full w-full animate-heartbeat" aria-hidden="true">
           <path d="M8 33 L16 23 L20 26 L27 13 L32 17" fill="none" stroke={look.glow} strokeWidth="2.2" strokeLinejoin="round" />
         </svg>
       )}
-      {t === 'pal' && <div className="absolute -inset-[2px] animate-ember-flicker rounded-[18%] border-2 border-amber" />}
+      {tn === 'pal' && <div className="absolute -inset-[2px] animate-ember-flicker rounded-[18%] border-2 border-amber" />}
       <span className="absolute inset-0 flex items-center justify-center text-[clamp(11px,3.4vw,18px)] font-bold" style={{ color: look.legend }}>
         {tier + 1}
       </span>
@@ -119,6 +122,7 @@ function useBtcFall() {
 }
 
 function BoardCard({ now }: { now: number }) {
+  const { t } = useTranslation('mergeFall')
   const seed = useGame((s) => s.worldSeed)
   const wallet = useGame((s) => s.wallet)
   const games = useGame((s) => s.mergeFall.games)
@@ -142,13 +146,13 @@ function BoardCard({ now }: { now: number }) {
   return (
     <div className="flex items-start gap-1.5">
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
-        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S MERGE FALL BOARD</p>
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">not ranked yet</span>} <span className="text-amber-dim">of {fmtInt(board.total)}</span> · best{' '}
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span> · {t('board.best')}{' '}
           <span className="text-amber">{fmtInt(best)}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          leader {board.rows[0] ? fmtInt(board.rows[0].score) : '—'} · cutoff in {fmtDuration(nextCutoffAt(windowStart) - now)}
+          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
         </p>
       </Link>
       <Info id="mf.board" />
@@ -157,33 +161,35 @@ function BoardCard({ now }: { now: number }) {
 }
 
 function TierLadder({ highest }: { highest: number }) {
+  const { t } = useTranslation('mergeFall')
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        THE LADDER <Info id="mf.score" /> <Info id="mf.drops" />
+        {t('ladder.title')} <Info id="mf.score" /> <Info id="mf.drops" />
       </p>
       <ul className="space-y-1 tabular-nums">
-        {MF_TIERS.map((t, i) => (
-          <li key={t} className={`flex items-center gap-2 rounded-sm px-1 py-0.5 ${i <= highest ? 'text-amber' : 'text-amber-dim'}`}>
+        {MF_TIERS.map((tn, i) => (
+          <li key={tn} className={`flex items-center gap-2 rounded-sm px-1 py-0.5 ${i <= highest ? 'text-amber' : 'text-amber-dim'}`}>
             <span className="w-4 text-right font-bold">{i + 1}</span>
-            <KeyboardIcon tier={t} size={26} />
-            <span className="min-w-0 flex-1 truncate">{tierName(t)}</span>
+            <KeyboardIcon tier={tn} size={26} />
+            <span className="min-w-0 flex-1 truncate">{tierName(tn)}</span>
             <span className="w-14 text-right">{i === 0 ? '—' : `+${fmtInt(tierPoints(i))}`}</span>
             <span className="w-9 text-right text-[10px] text-amber-dim">{mfDropChance(i) > 0 ? `${Math.round(mfDropChance(i) * 100)}%` : ''}</span>
           </li>
         ))}
       </ul>
-      <p className="mt-1.5 text-[10px] text-amber-faint">points for making the tier · cosmetic drop chance</p>
+      <p className="mt-1.5 text-[10px] text-amber-faint">{t('ladder.foot')}</p>
     </section>
   )
 }
 
 function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: number }) {
+  const { t } = useTranslation('mergeFall')
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-      <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">YOUR GAMES</p>
+      <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('games.title')}</p>
       {games.length === 0 ? (
-        <p className="text-amber-dim">No games yet.</p>
+        <p className="text-amber-dim">{t('games.empty')}</p>
       ) : (
         <ul className="space-y-1 tabular-nums">
           {games.slice(0, 6).map((g) => (
@@ -192,7 +198,7 @@ function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: num
               <span className="min-w-0 flex-1 truncate text-amber-dim">{tierName(MF_TIERS[g.highestTier]!)}</span>
               <span className="text-amber">{fmtInt(g.score)}</span>
               <span className="w-16 text-right text-amber-dim">
-                +{g.gold}g{g.drops > 0 ? ` · ${g.drops}` : ''}
+                {t('games.gold', { gold: g.gold })}{g.drops > 0 ? ` · ${g.drops}` : ''}
               </span>
               <span className="w-10 text-right text-amber-faint">{fmtAgo(now - g.at)}</span>
             </li>
@@ -204,6 +210,7 @@ function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: num
 }
 
 export function MergeFall() {
+  const { t } = useTranslation('mergeFall')
   const games = useGame((s) => s.mergeFall.games)
   const now = useClockNow(1_000)
   const fall = useBtcFall()
@@ -250,7 +257,7 @@ export function MergeFall() {
       play('click', { gain: 0.55, rate: 0.75 + e.toTier * 0.13 })
       if (e.chain >= 2) {
         play('tick', { gain: 0.4, rate: 1 + e.chain * 0.15 })
-        say(`CHAIN ×${e.chain} · +${fmtInt(e.points)}`)
+        say(t('banner.chain', { chain: e.chain, points: fmtInt(e.points) }))
       }
       if (e.toTier >= 2) {
         const owned = useGame.getState().mergeFallDrop({ gameId: s.id, index: s.dropIndex++, tier: e.toTier, now: clock.now() })
@@ -258,7 +265,7 @@ export function MergeFall() {
           const def = COSMETIC_BY_ID[owned.defId]
           s.drops += 1
           play('rarity', { gain: 0.6, rate: def?.rarity === 'relic' ? 1.35 : def?.rarity === 'epic' ? 1.2 : 1 })
-          if (def) say(`COSMETIC DROP · ${def.name} · ${RARITY_LABEL[def.rarity]}`, RARITY_COLOR[def.rarity])
+          if (def) say(t('banner.cosmeticDrop', { name: def.name, rarity: RARITY_LABEL[def.rarity] }), RARITY_COLOR[def.rarity])
         }
       }
       if (e.toTier === PAL_TIER) {
@@ -419,10 +426,10 @@ export function MergeFall() {
         <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-              MERGE FALL · PLAY <Info id="mf.page" />
+              {t('page.kicker')} <Info id="mf.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Merge Fall</h1>
-            <p className="mt-1 max-w-[64ch] text-sm text-amber/85">Falling keycaps merge: two of a tier that touch become one of the next, from Standard up to Primal Ancient Legendary. The calmer BTC is, the slower they fall.</p>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
+            <p className="mt-1 max-w-[64ch] text-sm text-amber/85">{t('page.intro')}</p>
           </div>
           <BoardCard now={now} />
         </header>
@@ -432,15 +439,15 @@ export function MergeFall() {
             <div className="mx-auto grid max-w-[520px] grid-cols-3 gap-2 text-xs">
               <div>
                 <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-                  SCORE <Info id="mf.score" />
+                  {t('hud.score')} <Info id="mf.score" />
                 </p>
                 <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(view.score)}</p>
                 <p className="text-[10px] tabular-nums text-amber-dim">
-                  {view.merges} merges{view.drops > 0 ? ` · ${view.drops} drops` : ''}
+                  {t('hud.merges', { n: view.merges })}{view.drops > 0 ? ` · ${t('hud.drops', { n: view.drops })}` : ''}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-amber-dim">HIGHEST</p>
+                <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('hud.highest')}</p>
                 <p className="flex items-center gap-1.5 font-bold text-amber">
                   <KeyboardIcon tier={MF_TIERS[view.highest]!} size={30} />
                   <span className="min-w-0 truncate">{tierName(MF_TIERS[view.highest]!)}</span>
@@ -448,7 +455,7 @@ export function MergeFall() {
               </div>
               <div>
                 <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-                  NEXT <Info id="mf.next" />
+                  {t('hud.next')} <Info id="mf.next" />
                 </p>
                 <div className="flex items-center gap-2">
                   <div className="h-9 w-9 shrink-0">{phase === 'live' && <Keycap tier={view.next} />}</div>
@@ -464,7 +471,7 @@ export function MergeFall() {
                 {fall.spike && <span className="rounded-sm bg-ember px-1 text-[9px] font-bold text-ink">SPIKE</span>}
               </span>
               <span className="flex items-center gap-1.5 text-amber-dim">
-                a row every <b className="text-amber">{(fall.fallMs / 1000).toFixed(2)} s</b> <Info id="mf.speed" />
+                <Trans t={t} i18nKey="speed.rowEvery" values={{ s: (fall.fallMs / 1000).toFixed(2) }} components={{ b: <b className="text-amber" /> }} /> <Info id="mf.speed" />
               </span>
             </div>
 
@@ -523,8 +530,8 @@ export function MergeFall() {
               {palAt != null && (
                 <motion.div key={palAt} initial={{ opacity: 0.4, scale: 1.2 }} animate={{ opacity: 1, scale: 1 }} className="absolute inset-0 z-[4] flex flex-col items-center justify-center gap-2 bg-ink/80 p-3 text-center">
                   <KeyboardIcon tier="pal" size={110} />
-                  <p className="glow font-forge text-lg font-bold leading-tight text-amber sm:text-xl">PRIMAL ANCIENT LEGENDARY</p>
-                  <p className="text-xs text-amber">A keycap is born. +{fmtInt(tierPoints(PAL_TIER))} and more for the chain.</p>
+                  <p className="glow font-forge text-lg font-bold leading-tight text-amber sm:text-xl">{t('pal.title')}</p>
+                  <p className="text-xs text-amber">{t('pal.body', { points: fmtInt(tierPoints(PAL_TIER)) })}</p>
                   <Info id="mf.pal" />
                 </motion.div>
               )}
@@ -533,19 +540,19 @@ export function MergeFall() {
                 <div className="absolute inset-0 z-[5] flex flex-col items-center justify-center gap-2 bg-ink/90 p-4 text-center">
                   {phase === 'idle' ? (
                     <>
-                      <p className="font-forge text-2xl font-bold text-amber">Two of a tier touch, one of the next stays</p>
-                      <p className="max-w-[34ch] text-xs text-amber/85">← → move · ↓ faster · Space drops at once. On a phone, tap a column. The box overflowing ends the game.</p>
+                      <p className="font-forge text-2xl font-bold text-amber">{t('idle.title')}</p>
+                      <p className="max-w-[34ch] text-xs text-amber/85">{t('idle.body')}</p>
                       <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
-                        START
+                        {t('idle.start')}
                       </button>
                       <p className="flex items-center gap-1.5 text-[10px] text-amber-dim">
-                        or press Space <Info id="mf.merge" />
+                        {t('idle.orSpace')} <Info id="mf.merge" />
                       </p>
                     </>
                   ) : (
                     result && (
                       <>
-                        <p className="text-[10px] tracking-[0.3em] text-ember">THE BOX OVERFLOWED</p>
+                        <p className="text-[10px] tracking-[0.3em] text-ember">{t('over.title')}</p>
                         <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="glow text-4xl font-bold tabular-nums text-amber">
                           {fmtInt(result.score)}
                         </motion.p>
@@ -553,11 +560,11 @@ export function MergeFall() {
                           <KeyboardIcon tier={MF_TIERS[result.highestTier]!} size={28} /> {tierName(MF_TIERS[result.highestTier]!)}
                         </p>
                         <p className="text-xs tabular-nums text-amber-dim">
-                          {result.merges} merges · best chain ×{result.maxChain} · +{result.gold} gold
-                          {result.drops > 0 ? ` · ${result.drops} cosmetic${result.drops === 1 ? '' : 's'}` : ''}
+                          {t('over.line', { merges: result.merges, chain: result.maxChain, gold: result.gold })}
+                          {result.drops > 0 ? ` · ${t(result.drops === 1 ? 'over.cosmetic' : 'over.cosmetics', { n: result.drops })}` : ''}
                         </p>
                         <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
-                          PLAY AGAIN
+                          {t('over.again')}
                         </button>
                       </>
                     )

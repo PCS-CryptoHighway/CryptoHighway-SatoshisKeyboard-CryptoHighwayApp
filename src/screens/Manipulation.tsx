@@ -1,4 +1,6 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from '../i18n'
+import { msg, Trans } from '../i18n/msg'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CandleChart, type ChartLine } from '../components/charts/CandleChart'
@@ -43,7 +45,7 @@ import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
 const HOUR = 3_600_000
 const ALARM_MS = 30_000
 
-const KIND_LABEL: Record<Impact['kind'], string> = { 'whale-buy': 'WHALE BUY', 'whale-sell': 'WHALE SELL', pump: 'PUMP', dump: 'DUMP', you: 'YOU', liquidation: 'LIQUIDATION' }
+const KIND_KEY: Record<Impact['kind'], string> = { 'whale-buy': 'kind.whaleBuy', 'whale-sell': 'kind.whaleSell', pump: 'kind.pump', dump: 'kind.dump', you: 'kind.you', liquidation: 'kind.liquidation' }
 
 const pushPct = (logImpact: number) => (Math.exp(logImpact) - 1) * 100
 const utcTime = (ms: number) => new Date(ms).toISOString().slice(11, 16)
@@ -107,17 +109,18 @@ function DumpCracks() {
 }
 
 function WhaleBanner({ alarm, inst, now }: { alarm: Impact; inst: ManipInstrument; now: number }) {
+  const { t } = useTranslation('manipulation')
   const whale = isWhale(alarm.kind)
   const up = alarm.logImpact >= 0
   const seconds = Math.round(alarm.rampMs / 1000)
   const text =
     alarm.kind === 'whale-buy'
-      ? `A whale bought about ${fmtUsd(alarm.size)} at once.`
+      ? t('whale.bought', { amount: fmtUsd(alarm.size) })
       : alarm.kind === 'whale-sell'
-        ? `A whale sold about ${fmtUsd(alarm.size)} at once.`
+        ? t('whale.sold', { amount: fmtUsd(alarm.size) })
         : up
-          ? `Buyers pile in over ${seconds} seconds.`
-          : `Sellers dump over ${seconds} seconds.`
+          ? t('whale.pump', { seconds })
+          : t('whale.dump', { seconds })
   return (
     <motion.div
       initial={{ y: -10, opacity: 0.4 }}
@@ -128,13 +131,13 @@ function WhaleBanner({ alarm, inst, now }: { alarm: Impact; inst: ManipInstrumen
       {whale ? <WhaleGlyph className="shrink-0 animate-pulse" /> : up ? <Flame /> : <CrackGlyph size={18} />}
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-bold tracking-[0.25em]">
-          {whale ? 'WHALE ALARM' : KIND_LABEL[alarm.kind]} · {inst.short}
+          {whale ? t('whale.alarm') : t(KIND_KEY[alarm.kind])} · {inst.short}
         </p>
         <p className="truncate text-xs text-amber">{text}</p>
       </div>
       <span className="shrink-0 text-right tabular-nums">
         <b className="block text-sm">{fmtPct(pushPct(alarm.logImpact), 1)}</b>
-        <span className="text-[10px] text-amber-dim">{Math.max(0, Math.round((now - alarm.at) / 1000))}s ago</span>
+        <span className="text-[10px] text-amber-dim">{t('time.secondsAgo', { n: Math.max(0, Math.round((now - alarm.at) / 1000)) })}</span>
       </span>
       <Info id="manip.whale" />
     </motion.div>
@@ -142,10 +145,11 @@ function WhaleBanner({ alarm, inst, now }: { alarm: Impact; inst: ManipInstrumen
 }
 
 function AlarmStrip({ alarms, now }: { alarms: readonly Impact[]; now: number }) {
+  const { t } = useTranslation('manipulation')
   return (
     <div className="mb-3 flex min-h-[30px] flex-wrap items-center gap-2 text-[11px]">
       {alarms.length === 0 ? (
-        <span className="text-amber-faint">Quiet book: no whale, pump or dump in the last 30 seconds.</span>
+        <span className="text-amber-faint">{t('alarms.quiet')}</span>
       ) : (
         alarms.slice(0, 5).map((a) => (
           <button
@@ -154,8 +158,8 @@ function AlarmStrip({ alarms, now }: { alarms: readonly Impact[]; now: number })
             onPointerDown={() => useGame.getState().selectManip(a.instrumentId)}
             className={`flex items-center gap-1.5 rounded-md border px-2 py-1 tabular-nums ${isWhale(a.kind) ? 'animate-pulse border-ember text-ember' : a.logImpact >= 0 ? 'border-amber text-amber' : 'border-ember/60 text-ember'}`}
           >
-            <b>{KIND_LABEL[a.kind]}</b> {MANIP_BY_ID[a.instrumentId].short} {fmtPct(pushPct(a.logImpact), 1)}
-            <span className="text-amber-dim">{Math.max(0, Math.round((now - a.at) / 1000))}s</span>
+            <b>{t(KIND_KEY[a.kind])}</b> {MANIP_BY_ID[a.instrumentId].short} {fmtPct(pushPct(a.logImpact), 1)}
+            <span className="text-amber-dim">{t('time.seconds', { n: Math.max(0, Math.round((now - a.at) / 1000)) })}</span>
           </button>
         ))
       )}
@@ -165,10 +169,11 @@ function AlarmStrip({ alarms, now }: { alarms: readonly Impact[]; now: number })
 }
 
 function InstrumentList({ seed, now, player, selected }: { seed: string; now: number; player: readonly Impact[]; selected: ManipInstrumentId }) {
+  const { t } = useTranslation('manipulation')
   return (
     <section className="rounded-lg border border-line bg-panel p-2 text-xs lg:self-start">
       <p className="mb-1 flex items-center gap-1.5 px-1 text-[10px] tracking-[0.22em] text-amber-dim">
-        VIRTUAL COPIES <Info id="manip.copies" />
+        {t('list.title')} <Info id="manip.copies" />
       </p>
       <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
         {MANIP_INSTRUMENTS.map((m) => {
@@ -208,6 +213,7 @@ function InstrumentList({ seed, now, player, selected }: { seed: string; now: nu
 }
 
 function BoardChip({ now }: { now: number }) {
+  const { t } = useTranslation('manipulation')
   const seed = useGame((s) => s.worldSeed)
   const wallet = useGame((s) => s.wallet)
   const realized = useGame((s) => s.manip.realized)
@@ -234,13 +240,13 @@ function BoardChip({ now }: { now: number }) {
   return (
     <div className="flex items-start gap-1.5">
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
-        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S MANIPULATION BOARD</p>
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">not ranked yet</span>} <span className="text-amber-dim">of {fmtInt(board.total)}</span> ·{' '}
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span> ·{' '}
           <span className={pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pnlPct)}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          leader {board.rows[0] ? fmtPct(board.rows[0].pnlPct) : '—'} · cutoff in {fmtDuration(nextCutoffAt(windowStart) - now)}
+          {t('board.leaderCutoff', { pct: board.rows[0] ? fmtPct(board.rows[0].pnlPct) : '—', time: fmtDuration(nextCutoffAt(windowStart) - now) })}
         </p>
       </Link>
       <Info id="manip.board" />
@@ -250,6 +256,7 @@ function BoardChip({ now }: { now: number }) {
 
 function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide: (s: 'long' | 'short') => void; margin: number; setMargin: (m: number) => void; preview: Fill; leverage: number; kbName: string | null }) {
   const { inst, side, setSide, margin, setMargin, preview, leverage, kbName } = props
+  const { t } = useTranslation('manipulation')
   const wallet = useGame((s) => s.wallet)
   const usd = useGame((s) => s.balances.usd)
   const gold = useGame((s) => s.balances.gold)
@@ -265,19 +272,29 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
       play('thock', { gain: 0.8 })
       if (Math.abs(r.fill.logImpact) >= 0.01) play('fire', { gain: 0.45 })
       emitAt(target, 'spark', 22, 1)
-      pushToast({ tone: 'info', title: `${side.toUpperCase()} ${inst.short} · ${fmtLeverage(leverage)}`, body: `Filled ${fmtUsd(r.fill.notional)} at $${fmtPrice(r.fill.avgPrice)}. You moved the price ${fmtPct(pushPct(r.fill.logImpact))}.` })
+      pushToast({
+        tone: 'info',
+        title: msg(side === 'long' ? 'manipulation:toast.openedLong' : 'manipulation:toast.openedShort', { inst: inst.short, leverage: fmtLeverage(leverage) }),
+        body: msg('manipulation:toast.filled', { amount: fmtUsd(r.fill.notional), price: fmtPrice(r.fill.avgPrice), pct: fmtPct(pushPct(r.fill.logImpact)) }),
+      })
       return
     }
     play('hiss', { gain: 0.4 })
     const title =
-      r.status === 'no-funds' ? 'Not enough virtual dollars' : r.status === 'no-gold' ? `This position costs ${fmtAmount(r.gold, 1)} gold` : r.status === 'too-big' ? 'The book can’t take an order this big' : 'Equip a keyboard first'
+      r.status === 'no-funds'
+        ? msg('manipulation:toast.noFunds')
+        : r.status === 'no-gold'
+          ? msg('manipulation:toast.noGold', { gold: fmtAmount(r.gold, 1) })
+          : r.status === 'too-big'
+            ? msg('manipulation:toast.tooBig')
+            : msg('manipulation:toast.noKeyboard')
     pushToast({ tone: 'risk', title })
   }
 
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        MARKET ORDER · {inst.short} <Info id="manip.position" />
+        {t('ticket.title', { inst: inst.short })} <Info id="manip.position" />
       </p>
       <div className="grid grid-cols-2 gap-2">
         {(['long', 'short'] as const).map((s) => (
@@ -287,11 +304,11 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
             onPointerDown={() => setSide(s)}
             className={`rounded-md border-2 py-2 font-bold tracking-[0.15em] ${s === 'long' ? 'border-data text-data' : 'border-ember text-ember'} ${side === s ? (s === 'long' ? 'bg-data/15' : 'bg-ember/15') : 'bg-panel-2 opacity-60'}`}
           >
-            {s === 'long' ? '↑ LONG' : '↓ SHORT'}
+            {s === 'long' ? t('ticket.long') : t('ticket.short')}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[10px] tracking-[0.2em] text-amber-dim">MARGIN</p>
+      <p className="mt-3 text-[10px] tracking-[0.2em] text-amber-dim">{t('ticket.margin')}</p>
       <div className="mt-1 grid grid-cols-4 gap-1">
         {DEMO.manipulation.margins.map((m) => (
           <button
@@ -308,46 +325,47 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
       <dl className="mt-3 space-y-1 tabular-nums">
         <div className="flex items-center justify-between gap-2">
           <dt className="flex shrink-0 items-center gap-1 text-amber-dim">
-            Keyboard <Info id="terminal.leverage" />
+            {t('ticket.keyboard')} <Info id="terminal.leverage" />
           </dt>
-          <dd className="truncate text-right">{kbName ? `${kbName} · ${fmtLeverage(leverage)}` : 'none equipped'}</dd>
+          <dd className="truncate text-right">{kbName ? `${kbName} · ${fmtLeverage(leverage)}` : t('ticket.noKeyboard')}</dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-amber-dim">Size</dt>
+          <dt className="text-amber-dim">{t('ticket.size')}</dt>
           <dd>{fmtUsd(size)}</dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-amber-dim">Average fill</dt>
+          <dt className="text-amber-dim">{t('ticket.avgFill')}</dt>
           <dd>${fmtPrice(preview.avgPrice)}</dd>
         </div>
         <div className="flex items-center justify-between gap-2">
           <dt className="flex items-center gap-1 text-amber-dim">
-            Your impact <Info id="manip.book" />
+            {t('ticket.impact')} <Info id="manip.book" />
           </dt>
           <dd className={move >= 0 ? 'text-data' : 'text-ember'}>
-            {fmtPct(move)} · {fmtInt(preview.levels)} levels
+            {t('ticket.levels', { pct: fmtPct(move), n: fmtInt(preview.levels) })}
           </dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-amber-dim">Liquidation</dt>
+          <dt className="text-amber-dim">{t('ticket.liquidation')}</dt>
           <dd className="text-ember">${fmtPrice(liq)}</dd>
         </div>
         <div className="flex justify-between gap-2">
-          <dt className="text-amber-dim">Cost</dt>
-          <dd className={gold + 1e-9 < cost ? 'text-ember' : ''}>{fmtAmount(cost, 1)} gold · no H2O</dd>
+          <dt className="text-amber-dim">{t('ticket.cost')}</dt>
+          <dd className={gold + 1e-9 < cost ? 'text-ember' : ''}>{t('ticket.costValue', { gold: fmtAmount(cost, 1) })}</dd>
         </div>
       </dl>
       <button type="button" disabled={!wallet || !fits} onPointerDown={(e) => open(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40">
-        {!wallet ? 'Connect a wallet to trade' : !fits ? 'The book can’t take this size' : `Open ${side.toUpperCase()} · ${fmtUsd(margin)}`}
+        {!wallet ? t('ticket.connect') : !fits ? t('ticket.tooBig') : t(side === 'long' ? 'ticket.openLong' : 'ticket.openShort', { amount: fmtUsd(margin) })}
       </button>
       <Link to="/inventory" className="mt-2 block text-center text-[11px] text-amber-dim underline decoration-amber-faint underline-offset-2">
-        Change keyboard
+        {t('ticket.changeKeyboard')}
       </Link>
     </section>
   )
 }
 
 function BookCard({ inst, mid, book, side, preview }: { inst: ManipInstrument; mid: number; book: Book; side: 'long' | 'short'; preview: Fill }) {
+  const { t } = useTranslation('manipulation')
   const shown = 8
   const asks = book.asks.slice(0, shown)
   const bids = book.bids.slice(0, shown)
@@ -366,27 +384,28 @@ function BookCard({ inst, mid, book, side, preview }: { inst: ManipInstrument; m
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-[11px] tabular-nums">
       <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        ORDER BOOK · SIMULATED <Info id="manip.book" />
+        {t('book.title')} <Info id="manip.book" />
       </p>
       <ul>{asks.map((l, i) => row(l, i, true)).reverse()}</ul>
       <p className="my-0.5 flex justify-between border-y border-line px-1 py-0.5">
         <b className="text-amber">${fmtPrice(mid)}</b>
-        <span className="text-amber-dim">spread {(inst.tick * 100).toFixed(2)}%</span>
+        <span className="text-amber-dim">{t('book.spread', { pct: (inst.tick * 100).toFixed(2) })}</span>
       </p>
       <ul>{bids.map((l, i) => row(l, i, false))}</ul>
       <p className="mt-1.5 text-amber-dim">
-        {eaten > shown ? `Your ${side} walks ${fmtInt(eaten - shown)} levels past what’s shown.` : `Your ${side} eats ${eaten} level${eaten === 1 ? '' : 's'}, outlined.`}
+        {eaten > shown ? t('book.walks', { side: t(`sideLower.${side}`), n: fmtInt(eaten - shown) }) : t(eaten === 1 ? 'book.eatsOne' : 'book.eatsMany', { side: t(`sideLower.${side}`), n: eaten })}
       </p>
     </section>
   )
 }
 
 function TapeCard({ seed, inst, now, impacts }: { seed: string; inst: ManipInstrument; now: number; impacts: readonly Impact[] }) {
+  const { t } = useTranslation('manipulation')
   const prints = tapeAt(seed, inst, now, impacts, 12)
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-[11px] tabular-nums">
       <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        TAPE · NO NAMES UNTIL THE CUTOFF <Info id="manip.records" />
+        {t('tape.title')} <Info id="manip.records" />
       </p>
       <ul className="space-y-px">
         {prints.map((p, i) => (
@@ -394,7 +413,7 @@ function TapeCard({ seed, inst, now, impacts }: { seed: string; inst: ManipInstr
             <span className="text-amber-faint">{new Date(p.at).toISOString().slice(14, 19)}</span>
             <span className={p.side === 'buy' ? 'text-data' : 'text-ember'}>{fmtPrice(p.price)}</span>
             <span className="text-amber-dim">${fmtInt(p.size)}</span>
-            <span className="w-20 truncate text-right text-[9px] font-bold tracking-[0.1em] text-amber">{p.kind === 'crowd' ? '' : KIND_LABEL[p.kind]}</span>
+            <span className="w-20 truncate text-right text-[9px] font-bold tracking-[0.1em] text-amber">{p.kind === 'crowd' ? '' : t(KIND_KEY[p.kind])}</span>
           </li>
         ))}
       </ul>
@@ -403,6 +422,7 @@ function TapeCard({ seed, inst, now, impacts }: { seed: string; inst: ManipInstr
 }
 
 function PositionRow({ seed, now, player, pos }: { seed: string; now: number; player: readonly Impact[]; pos: ManipPosition }) {
+  const { t } = useTranslation('manipulation')
   const inst = MANIP_BY_ID[pos.instrumentId]
   const mark = priceWith(seed, inst, now, allImpacts(seed, inst, now, now, player))
   const pnl = positionPnl(pos, mark)
@@ -411,20 +431,20 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-line px-2 py-1.5 tabular-nums">
       <span className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
-        {pos.side.toUpperCase()} {inst.short}
+        {t(`side.${pos.side}`)} {inst.short}
       </span>
       <span className="text-amber-dim">
         {fmtLeverage(pos.leverage)} · {fmtUsd(pos.margin)}
       </span>
       <span className="text-amber-dim">
-        entry ${fmtPrice(pos.entry)} · mark ${fmtPrice(mark)} · liq <span className="text-ember">${fmtPrice(pos.liq)}</span>
+        <Trans t={t} i18nKey="position.prices" values={{ entry: fmtPrice(pos.entry), mark: fmtPrice(mark), liq: fmtPrice(pos.liq) }} components={{ liq: <span className="text-ember" /> }} />
       </span>
       <span className="ml-auto text-right">
         <b className={pnl >= 0 ? 'text-data' : 'text-ember'}>
           {fmtSignedUsd(pnl)} ({fmtPct((pnl / pos.margin) * 100, 1)})
         </b>
         <span className="flex items-center justify-end gap-1 text-[10px] text-amber-dim">
-          closing now ≈ {fmtSignedUsd(closing)} <Info id="manip.book" />
+          {t('position.closingNow', { amount: fmtSignedUsd(closing) })} <Info id="manip.book" />
         </span>
       </span>
       <button
@@ -435,7 +455,7 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
         }}
         className="pressable rounded-sm border border-amber px-2.5 py-1 font-bold text-amber"
       >
-        Close
+        {t('common:close')}
       </button>
     </li>
   )
@@ -444,13 +464,14 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
 function PositionsCard({ seed, now, player }: { seed: string; now: number; player: readonly Impact[] }) {
   const positions = useGame((s) => s.manip.positions)
   const closed = useGame((s) => s.manip.closed)
+  const { t } = useTranslation('manipulation')
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        YOUR POSITIONS · SIMULATED MARKET <Info id="manip.position" />
+        {t('positions.title')} <Info id="manip.position" />
       </p>
       {positions.length === 0 ? (
-        <p className="text-amber-dim">No open position. A market order from the ticket moves the price the moment it fills.</p>
+        <p className="text-amber-dim">{t('positions.empty')}</p>
       ) : (
         <ul className="space-y-1.5">
           {positions.map((p) => (
@@ -463,7 +484,7 @@ function PositionsCard({ seed, now, player }: { seed: string; now: number; playe
           {closed.slice(0, 4).map((c) => (
             <li key={`${c.id}-${c.closedAt}`} className="flex justify-between gap-2 text-amber-dim">
               <span className="truncate">
-                {c.reason === 'liquidation' ? 'LIQUIDATED' : c.reason === 'trial-ended' ? 'TRIAL ENDED' : 'CLOSED'} · {c.side.toUpperCase()} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage)}
+                {c.reason === 'liquidation' ? t('positions.liquidated') : c.reason === 'trial-ended' ? t('positions.trialEnded') : t('positions.closed')} · {t(`side.${c.side}`)} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage)}
               </span>
               <span className={c.pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(c.pnl)}</span>
             </li>
@@ -475,13 +496,14 @@ function PositionsCard({ seed, now, player }: { seed: string; now: number; playe
 }
 
 function OrderLine({ order }: { order: ManipOrderRecord }) {
+  const { t } = useTranslation('manipulation')
   const move = (order.midAfter / order.midBefore - 1) * 100
   return (
     <li className="flex justify-between gap-2">
       <span className="min-w-0 truncate">
-        <span className="text-amber-faint">{utcTime(order.at)}</span> you{' '}
+        <span className="text-amber-faint">{utcTime(order.at)}</span> {t('order.you')}{' '}
         <span className="text-amber-dim">
-          {order.kind} · {order.side} {MANIP_BY_ID[order.instrumentId].short} {fmtUsd(order.notional)}
+          {t(`orderKind.${order.kind}`)} · {t(`sideLower.${order.side}`)} {MANIP_BY_ID[order.instrumentId].short} {fmtUsd(order.notional)}
         </span>
       </span>
       <span className={move >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(move)}</span>
@@ -490,6 +512,7 @@ function OrderLine({ order }: { order: ManipOrderRecord }) {
 }
 
 function RecordsCard({ seed, now }: { seed: string; now: number }) {
+  const { t } = useTranslation('manipulation')
   const orders = useGame((s) => s.manip.orders)
   const windowStart = useGame((s) => s.competition.windowStart)
   const prevStart = windowStart - 24 * HOUR
@@ -506,24 +529,24 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        ORDER AND MATCH RECORDS <Info id="manip.records" />
+        {t('records.title')} <Info id="manip.records" />
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <p className="text-amber">Today · sealed until the cutoff</p>
-          <p className="text-[11px] tabular-nums text-amber-dim">Opens to everyone in {fmtDuration(nextCutoffAt(windowStart) - now)}. Until then only you see your own orders.</p>
-          <ul className="mt-1.5 space-y-0.5 tabular-nums">{today.length === 0 ? <li className="text-amber-faint">No orders from you today.</li> : today.map((o) => <OrderLine key={o.id} order={o} />)}</ul>
+          <p className="text-amber">{t('records.today')}</p>
+          <p className="text-[11px] tabular-nums text-amber-dim">{t('records.opensIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
+          <ul className="mt-1.5 space-y-0.5 tabular-nums">{today.length === 0 ? <li className="text-amber-faint">{t('records.noOrders')}</li> : today.map((o) => <OrderLine key={o.id} order={o} />)}</ul>
         </div>
         <div>
-          <p className="text-amber">Previous day · open</p>
-          <p className="text-[11px] text-amber-dim">The biggest pushes, with names.</p>
+          <p className="text-amber">{t('records.previous')}</p>
+          <p className="text-[11px] text-amber-dim">{t('records.biggest')}</p>
           <ul className="mt-1.5 space-y-0.5 tabular-nums">
             {pushes.map((e) => (
               <li key={`${e.instrumentId}:${e.at}`} className="flex justify-between gap-2">
                 <span className="min-w-0 truncate">
                   <span className="text-amber-faint">{utcTime(e.at)}</span> {e.handle}{' '}
                   <span className="text-amber-dim">
-                    {KIND_LABEL[e.kind].toLowerCase()} {MANIP_BY_ID[e.instrumentId].short}
+                    {t(KIND_KEY[e.kind]).toLowerCase()} {MANIP_BY_ID[e.instrumentId].short}
                   </span>
                 </span>
                 <span className={e.logImpact >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pushPct(e.logImpact), 1)}</span>
@@ -540,6 +563,7 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
 }
 
 export function Manipulation() {
+  const { t } = useTranslation('manipulation')
   const seed = useGame((s) => s.worldSeed)
   const player = useGame((s) => s.manip.impacts)
   const positions = useGame((s) => s.manip.positions)
@@ -597,15 +621,15 @@ export function Manipulation() {
         <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-              MANIPULATION MODE · PLAY
-              <span className="rounded-sm border border-dashed border-data px-1.5 py-0.5 tracking-[0.2em] text-data">SIMULATED MARKET</span>
+              {t('page.kicker')}
+              <span className="rounded-sm border border-dashed border-data px-1.5 py-0.5 tracking-[0.2em] text-data">{t('page.badge')}</span>
               <Info id="manip.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Move the market</h1>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
             <p className="mt-1 max-w-[66ch] text-sm text-amber/85">
-              One shared simulated market of virtual copies. Your orders really move the price, and so do the whales. Nothing real changes hands.{' '}
+              {t('page.intro')}{' '}
               <Link to="/launch" className="text-amber underline decoration-amber-dim underline-offset-2">
-                Launch a token →
+                {t('page.launchLink')}
               </Link>
             </p>
           </div>
@@ -622,7 +646,7 @@ export function Manipulation() {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
                     <b className="text-amber">{inst.short}</b> {inst.name.toUpperCase()}
-                    <span className="rounded-sm border border-dashed border-data px-1 tracking-[0.15em] text-data">SIM</span>
+                    <span className="rounded-sm border border-dashed border-data px-1 tracking-[0.15em] text-data">{t('chart.simBadge')}</span>
                     <Info id="manip.market" />
                   </p>
                   <p className="mt-0.5 text-[11px] text-amber-dim">{inst.unit}</p>
@@ -633,7 +657,7 @@ export function Manipulation() {
                     {dumping && <CrackGlyph size={16} />}${fmtPrice(mid)}
                   </p>
                   <p className="text-[11px] tabular-nums text-amber-dim">
-                    1h <span className={change1h >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(change1h * 100)}</span> · 5m{' '}
+                    {t('chart.h1')} <span className={change1h >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(change1h * 100)}</span> · {t('chart.m5')}{' '}
                     <span className={change5m >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(change5m * 100)}</span>
                   </p>
                 </div>

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from '../../i18n'
 import { DEMO } from '../../config/demo-params'
 import { clock } from '../../core/clock'
 import { fmtClock } from '../../core/format'
@@ -15,6 +16,7 @@ import { TIER_LOOK } from '../keyboard/tierPalette'
 
 // Minute 10 and minute 20: a stronger trial keyboard wakes up.
 export function TrialUnlockCinematic() {
+  const { t } = useTranslation('fx')
   const show = useGame((s) => s.trialUnlockShow)
   const startedAt = useGame((s) => s.trialStartedAt)
   const keyboards = useGame((s) => s.keyboards)
@@ -53,10 +55,10 @@ export function TrialUnlockCinematic() {
       animate={{ opacity: 1 }}
       className="fixed inset-0 z-[72] flex items-center justify-center overflow-y-auto bg-black/92 px-4 py-6 font-mono"
       role="dialog"
-      aria-label={`Trial ${tierName(show.tier)} unlocked`}
+      aria-label={t('trialUnlock.aria', { tier: tierName(show.tier) })}
     >
       <div className="w-full max-w-[540px] text-center">
-        <p className="text-[10px] tracking-[0.4em] text-amber-dim">{show.replay ? 'TRIAL REPLAY · FIVE MINUTES' : `MINUTE ${minute} · TRIAL KEYBOARD UNLOCKED`}</p>
+        <p className="text-[10px] tracking-[0.4em] text-amber-dim">{show.replay ? t('trialUnlock.replay') : t('trialUnlock.minute', { minute })}</p>
         <motion.h2
           initial={{ scale: 1.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -72,15 +74,15 @@ export function TrialUnlockCinematic() {
         <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-xs tabular-nums text-amber-dim">
           <span>{keyboardName(show.tier, show.plus)}</span>
           <span className="font-bold text-amber">{fmtLeverage(leverageOf(show.tier, show.plus))}</span>
-          <span>Play modules only · {fmtClock(remaining)} left</span>
+          <span>{t('trialUnlock.timeLeft', { time: fmtClock(remaining) })}</span>
           <Info id="trial.unlock" />
         </p>
         <div className="mt-5 flex justify-center gap-2">
           <button type="button" onPointerDown={() => close(true)} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
-            Equip it
+            {t('trialUnlock.equip')}
           </button>
           <button type="button" onPointerDown={() => close(false)} className="rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim">
-            Later
+            {t('trialUnlock.later')}
           </button>
         </div>
       </div>

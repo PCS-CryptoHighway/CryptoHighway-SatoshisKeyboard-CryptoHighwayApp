@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from '../i18n'
 import { useMemo, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
@@ -12,6 +13,7 @@ import { LfaItems } from './lfa/LfaItems'
 import { ReflexGame } from './lfa/ReflexGame'
 
 function BoardCard({ now }: { now: number }) {
+  const { t } = useTranslation('lfk')
   const seed = useGame((s) => s.worldSeed)
   const wallet = useGame((s) => s.wallet)
   const runs = useGame((s) => s.lfa.runs)
@@ -35,13 +37,13 @@ function BoardCard({ now }: { now: number }) {
   return (
     <div className="flex items-start gap-1.5">
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
-        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S LFK BOARD</p>
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">not ranked yet</span>} <span className="text-amber-dim">of {fmtInt(board.total)}</span> · best{' '}
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span> · {t('board.best')}{' '}
           <span className="text-amber">{fmtInt(best)}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          leader {board.rows[0] ? fmtInt(board.rows[0].score) : '—'} · cutoff in {fmtDuration(nextCutoffAt(windowStart) - now)}
+          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
         </p>
       </Link>
       <Info id="lfa.board" />
@@ -50,24 +52,25 @@ function BoardCard({ now }: { now: number }) {
 }
 
 function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
+  const { t } = useTranslation('lfk')
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-xs">
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        YOUR RUNS <Info id="lfa.grade" />
+        {t('runs.title')} <Info id="lfa.grade" />
       </p>
       {runs.length === 0 ? (
-        <p className="text-amber-dim">No runs yet.</p>
+        <p className="text-amber-dim">{t('runs.empty')}</p>
       ) : (
         <ul className="space-y-1 tabular-nums">
           {runs.slice(0, 6).map((r) => (
             <li key={r.id} className="flex items-center gap-2">
               <b className="w-5 font-forge text-base text-amber">{r.grade}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
-                {r.kind === 'reflex' ? `Reflex · combo ${r.maxCombo}` : `Focus ${r.coin} · ${fmtSignedUsd(r.pnl ?? 0)}`}
+                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0) })}
               </span>
               <span className="text-amber">{fmtInt(r.score)}</span>
               <span className="w-16 text-right text-amber-dim">
-                +{r.gold}g{r.drops > 0 ? ` · ${r.drops}` : ''}
+                {t('runs.gold', { gold: r.gold })}{r.drops > 0 ? ` · ${r.drops}` : ''}
               </span>
               <span className="w-10 text-right text-amber-faint">{fmtAgo(now - r.at)}</span>
             </li>
@@ -79,6 +82,7 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
 }
 
 export function Lfa() {
+  const { t } = useTranslation('lfk')
   const runs = useGame((s) => s.lfa.runs)
   const focusLive = useGame((s) => s.lfa.focus != null)
   const now = useClockNow(1_000)
@@ -91,26 +95,26 @@ export function Lfa() {
         <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-              LASER FOCUS AGAIN · PLAY <Info id="lfa.page" />
+              {t('page.kicker')} <Info id="lfa.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Laser Focus Again</h1>
-            <p className="mt-1 max-w-[66ch] text-sm text-amber/85">Laser targets burn on the keycaps: hit them before they fade and keep the combo alive. Then lock onto one coin for a focus session. Better combos, better drops.</p>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
+            <p className="mt-1 max-w-[66ch] text-sm text-amber/85">{t('page.intro')}</p>
           </div>
           <BoardCard now={now} />
         </header>
 
         <div className="mb-3 flex gap-1" role="tablist">
-          {(['reflex', 'focus'] as const).map((t) => (
+          {(['reflex', 'focus'] as const).map((id) => (
             <button
-              key={t}
+              key={id}
               type="button"
               role="tab"
-              aria-selected={tab === t}
-              onPointerDown={() => setTab(t)}
-              className={`flex items-center gap-2 rounded-sm border px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] ${tab === t ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
+              aria-selected={tab === id}
+              onPointerDown={() => setTab(id)}
+              className={`flex items-center gap-2 rounded-sm border px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] ${tab === id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
             >
-              {t === 'reflex' ? 'REFLEX' : 'FOCUS SESSION'}
-              {t === 'focus' && focusLive && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" aria-label="running" />}
+              {id === 'reflex' ? t('tab.reflex') : t('tab.focus')}
+              {id === 'focus' && focusLive && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" aria-label={t('tab.running')} />}
             </button>
           ))}
         </div>

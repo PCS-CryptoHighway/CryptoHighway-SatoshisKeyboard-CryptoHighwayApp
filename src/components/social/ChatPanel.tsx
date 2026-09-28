@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from '../../i18n'
+import { msg } from '../../i18n/msg'
 import { DEMO } from '../../config/demo-params'
 import { fmtAgo, fmtInt } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
@@ -12,6 +14,7 @@ import { KeyboardIcon } from '../keyboard/KeyboardIcon'
 
 // Play's open room. Emoji reactions, slow mode, and the keeper's title. Craft has no chat.
 export function ChatPanel({ tall = false }: { tall?: boolean }) {
+  const { t } = useTranslation('social')
   useChatRoom()
   const messages = useChat((s) => s.messages)
   const wallet = useGame((s) => s.wallet)
@@ -33,19 +36,19 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
       setText('')
       stick.current = true
     } else if (result === 'slow') {
-      pushToast({ tone: 'info', title: 'Slow mode: one message every 2 seconds' })
+      pushToast({ tone: 'info', title: msg('social:chat.toast.slow') })
     } else if (result === 'no-wallet') {
-      pushToast({ tone: 'risk', title: 'Connect a wallet to chat' })
+      pushToast({ tone: 'risk', title: msg('social:chat.connect') })
     }
   }
 
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>PLAY CHAT · GLOBAL</span>
+        <span>{t('chat.title')}</span>
         <span className="flex items-center gap-1.5 tracking-normal">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-          {fmtInt(DEMO.field.playersLive)} online <Info id="social.chat" />
+          {t('chat.online', { players: fmtInt(DEMO.field.playersLive) })} <Info id="social.chat" />
         </span>
       </h2>
       <div
@@ -65,7 +68,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
                   <KeyboardIcon tier={m.tier} size={16} />
                 </span>
                 <span className={`min-w-0 truncate font-bold ${m.kind === 'you' ? 'text-amber' : 'text-data'}`}>{m.handle}</span>
-                {m.keeperNo != null && <span className="shrink-0 rounded-sm bg-amber px-1 text-[8px] font-bold tracking-[0.1em] text-ink">KEEPER No. {m.keeperNo}</span>}
+                {m.keeperNo != null && <span className="shrink-0 rounded-sm bg-amber px-1 text-[8px] font-bold tracking-[0.1em] text-ink">{t('chat.keeper', { no: m.keeperNo })}</span>}
                 <span className="ml-auto shrink-0 text-[9px] text-amber-faint">{fmtAgo(now - m.at)}</span>
               </div>
               <p className="break-words text-amber/90">{m.text}</p>
@@ -83,7 +86,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
                 ))}
                 <button
                   type="button"
-                  aria-label="Add a reaction"
+                  aria-label={t('chat.addReaction')}
                   onPointerDown={() => setPicker(picker === m.id ? null : m.id)}
                   className="rounded-full border border-line px-1.5 text-[10px] leading-4 text-amber-faint group-hover:opacity-100 focus:opacity-100 lg:opacity-0"
                 >
@@ -94,7 +97,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
                     <button
                       key={r}
                       type="button"
-                      aria-label={`React ${r}`}
+                      aria-label={t('chat.react', { reaction: r })}
                       onPointerDown={() => {
                         reactToMessage(m.id, r)
                         setPicker(null)
@@ -121,16 +124,16 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
           maxLength={CHAT.maxLength}
           onChange={(e) => setText(e.target.value)}
           disabled={!wallet}
-          placeholder={wallet ? 'Say gm' : 'Connect a wallet to chat'}
-          aria-label="Chat message"
+          placeholder={wallet ? t('chat.placeholder') : t('chat.connect')}
+          aria-label={t('chat.message')}
           className="min-w-0 flex-1 rounded-sm border border-line bg-ink px-2 py-1.5 text-xs text-amber placeholder:text-amber-faint focus:border-amber-dim focus:outline-none disabled:opacity-50"
         />
         <button type="submit" disabled={!wallet} className="rounded-sm border border-amber-dim px-2 text-xs text-amber disabled:opacity-40">
-          Send
+          {t('chat.send')}
         </button>
       </form>
       <p className="mt-1 text-right text-[9px] tabular-nums text-amber-faint">
-        {text.length}/{CHAT.maxLength} · slow mode 2 s
+        {text.length}/{CHAT.maxLength} · {t('chat.slowMode')}
       </p>
     </section>
   )

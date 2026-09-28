@@ -1,5 +1,7 @@
 import { Dialog } from 'radix-ui'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from '../../i18n'
+import { renderMsg } from '../../i18n/msg'
 import { fmtAmount, fmtPrice, fmtUsd } from '../../core/format'
 import { play } from '../../fx/audio'
 import { AGENT_SAYS, describeTx, quoteRealTx, type RealToken } from '../../sim/agent'
@@ -10,7 +12,7 @@ import { Info } from '../info/Info'
 
 const HOLD_MS = 1_200
 const SYMBOLS = ['SOLUSDT', 'JUPUSDT', 'SIM:H2OUSD', 'SIM:KEYSUSD']
-const WALLET_LINES = ['> demo wallet received the transaction', '> simulating on Solana: this prototype has no chain', '> signature created · nothing sent']
+const WALLET_LINES = ['realTx.wallet.received', 'realTx.wallet.simulating', 'realTx.wallet.signed'] as const
 
 type Step = 'review' | 'wallet' | 'done'
 
@@ -28,6 +30,7 @@ function Row({ label, value, note, strong = false }: { label: string; value: str
 
 // Every real transaction gets its own red screen, apart from game orders. The AI prepared it unsigned; only the wallet signs.
 export function RealTxSheet() {
+  const { t } = useTranslation('agent')
   const tx = useRealTx((s) => s.tx)
   const openedAt = useRealTx((s) => s.openedAt)
   const [step, setStep] = useState<Step>('review')
@@ -125,33 +128,33 @@ export function RealTxSheet() {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[57] bg-black/75" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[58] w-[min(440px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md border-2 border-ember bg-ink font-mono text-xs text-amber shadow-[0_0_60px_rgba(255,90,31,0.25)]">
-          <div className="bg-ember px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-ink">REAL TRANSACTION · YOUR WALLET · NOT A GAME ORDER</div>
+          <div className="bg-ember px-3 py-1.5 text-[10px] font-bold tracking-[0.25em] text-ink">{t('realTx.banner')}</div>
           {tx && (
             <div className="p-4">
               <Dialog.Title className="flex items-center gap-2 text-base font-bold">
-                Swap on Jupiter <Info id="agent.realtx" />
+                {t('realTx.title')} <Info id="agent.realtx" />
               </Dialog.Title>
               <Dialog.Description className="mt-1 text-[11px] text-amber-dim">
-                SK·AI prepared {describeTx(tx)} with Jupiter’s hosted Trading MCP (mcp.jup.ag). It is unsigned. SK·AI holds no keys and can’t send it.
+                {t('realTx.description', { tx: renderMsg(t, describeTx(tx)) })}
               </Dialog.Description>
 
               {quote ? (
                 <dl className="mt-3 space-y-1 rounded-sm border border-line p-2 tabular-nums">
-                  <Row label="You pay" value={`${fmtAmount(quote.payAmount, 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue)}`} />
-                  <Row label="You receive" value={`${fmtAmount(quote.getAmount, 4)} ${quote.getToken}`} strong />
-                  <Row label="Minimum after 0.5% slippage" value={`${fmtAmount(quote.minReceived, 4)} ${quote.getToken}`} />
-                  <Row label="Route" value={quote.route.join(' → ')} />
-                  <Row label="Price impact" value={quote.priceImpactPct < 0.001 ? '<0.001%' : `${quote.priceImpactPct.toFixed(3)}%`} />
-                  <Row label="Network fee" value={`${quote.networkFeeSol} SOL`} />
+                  <Row label={t('realTx.row.pay')} value={`${fmtAmount(quote.payAmount, 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue)}`} />
+                  <Row label={t('realTx.row.receive')} value={`${fmtAmount(quote.getAmount, 4)} ${quote.getToken}`} strong />
+                  <Row label={t('realTx.row.minimum')} value={`${fmtAmount(quote.minReceived, 4)} ${quote.getToken}`} />
+                  <Row label={t('realTx.row.route')} value={quote.route.join(' → ')} />
+                  <Row label={t('realTx.row.impact')} value={quote.priceImpactPct < 0.001 ? '<0.001%' : `${quote.priceImpactPct.toFixed(3)}%`} />
+                  <Row label={t('realTx.row.fee')} value={`${quote.networkFeeSol} SOL`} />
                 </dl>
               ) : (
-                <p className="mt-3 text-amber-dim">Loading prices…</p>
+                <p className="mt-3 text-amber-dim">{t('realTx.loading')}</p>
               )}
               <p className="mt-1.5 text-[10px] tabular-nums text-amber-faint">
                 SOL {sol ? `$${fmtPrice(sol.price)} ${sol.status === 'live' ? 'LIVE' : 'SIM'}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price)}` : '…'} · H2O {h2o ? `$${fmtPrice(h2o.price)}` : '…'} SIM · KEYS {keys ? `$${fmtPrice(keys.price)}` : '…'} SIM
               </p>
 
-              <p className="mt-3 rounded-sm border border-ember/70 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">This spends real tokens from your own wallet. Game orders never do. Read it twice.</p>
+              <p className="mt-3 rounded-sm border border-ember/70 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{t('realTx.warning')}</p>
 
               {step === 'review' ? (
                 <div className="mt-3 flex flex-col gap-1.5">
@@ -174,25 +177,25 @@ export function RealTxSheet() {
                     className="relative overflow-hidden rounded-md border-2 border-ember py-2.5 text-[11px] font-bold tracking-[0.2em] text-ember disabled:opacity-40"
                   >
                     <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-ember/30" style={{ width: `${hold * 100}%` }} />
-                    <span className="relative">{hold > 0 ? 'KEEP HOLDING…' : 'HOLD TO SIGN IN YOUR WALLET'}</span>
+                    <span className="relative">{hold > 0 ? t('realTx.holding') : t('realTx.hold')}</span>
                   </button>
                   <button type="button" onPointerDown={dismiss} className="py-1 text-[11px] text-amber-dim hover:text-amber">
-                    Cancel · nothing is signed
+                    {t('realTx.cancel')}
                   </button>
                 </div>
               ) : (
                 <div className="mt-3 rounded-sm border border-line bg-panel p-2 text-[11px]">
                   {WALLET_LINES.slice(0, lines).map((line) => (
                     <p key={line} className="text-data">
-                      {line}
+                      {t(line)}
                     </p>
                   ))}
                   {step === 'wallet' && <p className="animate-blink text-amber">▌</p>}
                   {step === 'done' && (
                     <>
-                      <p className="mt-2 text-amber">Nothing was sent. In the product your wallet signs this transaction and Solana confirms it in seconds.</p>
+                      <p className="mt-2 text-amber">{t('realTx.nothingSent')}</p>
                       <button type="button" onPointerDown={dismiss} className="mt-2 w-full rounded-sm border border-amber py-1.5 font-bold tracking-[0.15em] text-amber">
-                        CLOSE
+                        {t('realTx.close')}
                       </button>
                     </>
                   )}

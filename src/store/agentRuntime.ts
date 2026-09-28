@@ -1,5 +1,8 @@
 import { useEffect, useMemo } from 'react'
 import { create } from 'zustand'
+import type { TFunction } from 'i18next'
+import { t } from '../i18n'
+import { msg, renderMsg, type Msg } from '../i18n/msg'
 import { pushToast } from '../components/fx/toastStore'
 import { MARKET_BY_ID, MARKETS, type MarketId } from '../config/markets'
 import { clock } from '../core/clock'
@@ -8,6 +11,8 @@ import { play } from '../fx/audio'
 import { useTerminal } from '../screens/terminal/terminalStore'
 import {
   AGENT_SAYS,
+  agentText,
+  type AgentText,
   WATCH_WINDOW_MS,
   conditionMet,
   parseCommand,
@@ -31,14 +36,25 @@ import { useGame } from './store'
 
 // The keyboard's AI at runtime: its message log, what its commands do, and what it keeps an eye on.
 
+// `text` is the line in the language it was said in; `msg` (the AI's lines) is the same line as a message,
+// so the feed can re-render it after a language switch: show it with `agentMessageText(t, m)`.
 export type AgentMessage = {
   id: number
   from: 'ai' | 'you'
   text: string
+  msg?: AgentText
   at: number
   kind?: 'reading' | 'alert' | 'tx'
   spark?: number[]
-  suggest?: { to: AgentRoute; label: string }
+  suggest?: { to: AgentRoute; label: string; labelMsg?: Msg }
+}
+
+export function agentMessageText(tr: TFunction, m: Pick<AgentMessage, 'text' | 'msg'>): string {
+  return m.msg != null ? agentText(tr, m.msg) : m.text
+}
+
+export function agentSuggestLabel(tr: TFunction, s: NonNullable<AgentMessage['suggest']>): string {
+  return s.labelMsg != null ? renderMsg(tr, s.labelMsg) : s.label
 }
 
 export const useAgentFeed = create<{ messages: AgentMessage[]; typing: boolean; unread: number }>()(() => ({ messages: [], typing: false, unread: 0 }))
@@ -52,8 +68,8 @@ function push(message: Omit<AgentMessage, 'id' | 'at'>) {
   }))
 }
 
-export function agentSay(text: string, extra: Pick<AgentMessage, 'kind' | 'spark' | 'suggest'> = {}) {
-  push({ from: 'ai', text, ...extra })
+export function agentSay(text: AgentText, extra: Pick<AgentMessage, 'kind' | 'spark' | 'suggest'> = {}) {
+  push({ from: 'ai', text: agentText(t, text), ...(typeof text === 'string' ? {} : { msg: text }), ...extra })
 }
 
 export function markAgentRead() {
@@ -123,7 +139,7 @@ async function analyze(market: MarketId) {
     const price = getQuote(MARKET_BY_ID[market].symbol)?.price ?? candles[candles.length - 1]?.close ?? 0
     const reading = readMarket(candles, price)
     if (!reading) {
-      agentSay(`I can’t read ${market} yet. Give the feed a few seconds.`)
+      agentSay(msg('agent:runtime.cantRead', { market }))
       return
     }
     let other: { market: MarketId; change1h: number } | null = null
@@ -198,7 +214,7 @@ export function askAgent(input: string, navigate: (to: AgentRoute) => void) {
   if (!text) return
   push({ from: 'you', text })
   const out = parseCommand(text, agentContext())
-  agentSay(out.reply, out.suggest ? { suggest: out.suggest } : {})
+  agentSay(out.text, out.suggest ? { suggest: out.suggest } : {})
   if (out.action) runAgentAction(out.action, navigate)
 }
 
@@ -248,8 +264,8 @@ export function useAgentEngine() {
         play('chime', { gain: 0.4 })
         pushToast({
           tone: 'info',
-          title: `SK·AI · ${c.market} ${c.op} $${fmtPrice(c.price)}`,
-          body: c.then ? `${c.then.toUpperCase()} ${c.market} is on the order form. The key is yours.` : `Now $${fmtPrice(q.price)}.`,
+          title: msg(`agent:toast.condition.${c.op}`, { market: c.market, price: fmtPrice(c.price) }),
+          body: c.then ? msg('agent:toast.conditionFilled', { side: c.then.toUpperCase(), market: c.market }) : msg('agent:toast.conditionNow', { price: fmtPrice(q.price) }),
         })
       }
     }, 1_000)

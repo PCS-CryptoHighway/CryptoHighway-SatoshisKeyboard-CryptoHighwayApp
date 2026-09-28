@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from '../../i18n'
 import { play } from '../../fx/audio'
 import { useGame } from '../../store/store'
 import { Info } from '../info/Info'
@@ -33,6 +34,7 @@ const LOSS_STEPS = [200, 1_100, 1_700, 2_600, 3_400]
 
 // The handoff as a boss fight. The payment already decided it; the fight is the ceremony.
 export function ThroneCinematic() {
+  const { t } = useTranslation('fx')
   const show = useGame((s) => s.throneShow)
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
@@ -66,7 +68,7 @@ export function ThroneCinematic() {
         }
       }, at),
     )
-    return () => timers.forEach((t) => window.clearTimeout(t))
+    return () => timers.forEach((id) => window.clearTimeout(id))
   }, [show?.at]) // replays only for a new handoff
 
   if (!show) return null
@@ -74,9 +76,9 @@ export function ThroneCinematic() {
 
   if (show.kind === 'lost') {
     return createPortal(
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[73] flex items-center justify-center overflow-y-auto bg-black px-4 py-8 font-mono text-amber" role="dialog" aria-label="Satoshi's Keyboard was claimed">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[73] flex items-center justify-center overflow-y-auto bg-black px-4 py-8 font-mono text-amber" role="dialog" aria-label={t('throne.lostAria')}>
         <div className="w-full max-w-[560px] text-center">
-          <p className="text-[10px] tracking-[0.4em] text-ember">YOUR SHIELD WAS DOWN</p>
+          <p className="text-[10px] tracking-[0.4em] text-ember">{t('throne.shieldWasDown')}</p>
           <motion.div animate={step === 2 ? { x: [0, -10, 10, -6, 6, 0] } : {}} transition={{ duration: 0.45 }} className="relative mx-auto mt-5 w-full max-w-[440px]">
             <motion.div animate={step >= 3 ? { opacity: 0, scale: 0.9, filter: 'blur(4px)' } : { opacity: 1 }} transition={{ duration: 0.5 }}>
               <KeyboardArt tier="pal" legend alive={false} />
@@ -85,9 +87,9 @@ export function ThroneCinematic() {
           </motion.div>
           {step >= 4 && (
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <h2 className="mt-4 font-forge text-3xl font-bold sm:text-4xl">{show.to} claimed it</h2>
-              <p className="mt-1 text-sm text-amber/90">Keeper No. {show.keeperNo}. They paid 21,000,000 key with a Primal Ancient Legendary on a day your shield was down.</p>
-              <p className="mt-1 text-sm text-ember">You lost the keyboard and the Primal Ancient Legendary inside it.</p>
+              <h2 className="mt-4 font-forge text-3xl font-bold sm:text-4xl">{t('throne.claimedIt', { name: show.to })}</h2>
+              <p className="mt-1 text-sm text-amber/90">{t('throne.lostBody', { no: show.keeperNo })}</p>
+              <p className="mt-1 text-sm text-ember">{t('throne.lostKeyboard')}</p>
             </motion.div>
           )}
           {step >= 5 && (
@@ -100,10 +102,10 @@ export function ThroneCinematic() {
                 }}
                 className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink"
               >
-                Back to the forge
+                {t('throne.backToForge')}
               </button>
               <button type="button" onPointerDown={close} className="rounded-md border border-line px-4 py-2 text-sm text-amber">
-                Close
+                {t('common:close')}
               </button>
             </div>
           )}
@@ -114,9 +116,9 @@ export function ThroneCinematic() {
   }
 
   return createPortal(
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[73] flex items-center justify-center overflow-y-auto bg-black px-4 py-8 font-mono text-amber" role="dialog" aria-label="Claiming Satoshi's Keyboard">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[73] flex items-center justify-center overflow-y-auto bg-black px-4 py-8 font-mono text-amber" role="dialog" aria-label={t('throne.claimAria')}>
       <div className="w-full max-w-[600px] text-center">
-        <p className="text-[10px] tracking-[0.4em] text-amber-dim">THE THRONE IS OPEN</p>
+        <p className="text-[10px] tracking-[0.4em] text-amber-dim">{t('throne.open')}</p>
 
         {step >= 1 && step < 5 && (
           <motion.div
@@ -126,12 +128,12 @@ export function ThroneCinematic() {
             transition={{ duration: 0.4 }}
             className="relative mx-auto mt-4 max-w-[420px] rounded-md border-2 border-ember bg-panel px-4 py-3"
           >
-            <p className="text-[10px] tracking-[0.3em] text-ember">KEEPER No. {show.keeperNo - 1}</p>
+            <p className="text-[10px] tracking-[0.3em] text-ember">{t('throne.keeperNo', { no: show.keeperNo - 1 })}</p>
             <p className="font-forge text-2xl font-bold">{show.from}</p>
             <div className="mt-2 h-2 overflow-hidden rounded-full border border-ember/60 bg-black">
               <div className="h-full w-0 bg-data" />
             </div>
-            <p className="mt-1 text-[10px] tracking-[0.2em] text-ember">NO SHIELD TODAY · NO CRAFT REWARD AT THE LAST CUTOFF</p>
+            <p className="mt-1 text-[10px] tracking-[0.2em] text-ember">{t('throne.noShield')}</p>
             <Shards burst={step >= 4} />
           </motion.div>
         )}
@@ -147,22 +149,22 @@ export function ThroneCinematic() {
 
         {step >= 5 && (
           <p className="mt-3 text-xs tabular-nums text-amber-dim">
-            Primal Ancient Legendary burned · −21,000,000 key (0.21 KEYS) to the for-sale stock <Info id="legend.handoff" />
+            {t('throne.burned')} <Info id="legend.handoff" />
           </p>
         )}
         {step >= 6 && (
           <motion.div initial={{ scale: 2.2, opacity: 0, rotate: -6 }} animate={{ scale: 1, opacity: 1, rotate: -2 }} transition={{ type: 'spring', stiffness: 420, damping: 16 }} className="mx-auto mt-4 inline-block rounded-md border-4 border-amber px-5 py-2">
-            <p className="font-forge text-3xl font-bold tracking-[0.12em] sm:text-4xl">KEEPER No. {show.keeperNo}</p>
+            <p className="font-forge text-3xl font-bold tracking-[0.12em] sm:text-4xl">{t('throne.keeperNo', { no: show.keeperNo })}</p>
             <p className="text-sm">{show.to}</p>
           </motion.div>
         )}
         {step >= 7 && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
             <p className="flex items-center justify-center gap-1.5 text-xs text-ember">
-              Your shield is down until you earn a Craft reward at a cutoff. <Info id="legend.shield" />
+              {t('throne.shieldDownUntil')} <Info id="legend.shield" />
             </p>
             <button type="button" onPointerDown={close} className="pressable mt-4 rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
-              Hold the throne
+              {t('throne.hold')}
             </button>
           </motion.div>
         )}

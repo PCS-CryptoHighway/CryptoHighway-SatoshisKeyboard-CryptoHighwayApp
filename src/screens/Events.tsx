@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
+import { useTranslation } from '../i18n'
+import { msg } from '../i18n/msg'
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
@@ -16,10 +18,10 @@ import { useGame } from '../store/store'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
-const CATEGORY: Record<EventCategory, { label: string; note: string }> = {
-  crypto: { label: 'CRYPTO', note: 'resolves with the Binance price' },
-  economics: { label: 'ECONOMICS', note: 'demo event, simulated result' },
-  sports: { label: 'SPORTS', note: 'demo event, simulated result' },
+const CATEGORY: Record<EventCategory, { labelKey: string; noteKey: string }> = {
+  crypto: { labelKey: 'category.crypto', noteKey: 'category.crypto.note' },
+  economics: { labelKey: 'category.economics', noteKey: 'category.demo.note' },
+  sports: { labelKey: 'category.sports', noteKey: 'category.demo.note' },
 }
 
 function useYesCents() {
@@ -36,6 +38,7 @@ function useYesCents() {
 }
 
 export function Events() {
+  const { t } = useTranslation('events')
   const seed = useGame((s) => s.worldSeed)
   const markets = useGame((s) => s.eventMarkets)
   const positions = useGame((s) => s.eventPositions)
@@ -80,7 +83,7 @@ export function Events() {
       setPicked(null)
     } else {
       play('hiss', { gain: 0.4 })
-      pushToast({ tone: 'risk', title: result === 'closed' ? 'This market has closed' : 'Not enough virtual dollars' })
+      pushToast({ tone: 'risk', title: msg(result === 'closed' ? 'events:toast.closed' : 'events:toast.noFunds') })
     }
   }
 
@@ -90,19 +93,22 @@ export function Events() {
       <main className="mx-auto max-w-[1100px] px-3 py-4">
         <header className="mb-4">
           <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-            EVENT MARKETS <span className="rounded-sm border border-data px-1.5 py-0.5 tracking-[0.2em] text-data">NEXT UPDATE</span>
-            <span className="rounded-sm border border-line px-1.5 py-0.5 tracking-[0.2em]">DEMO EVENTS</span>
+            {t('header.kicker')} <span className="rounded-sm border border-data px-1.5 py-0.5 tracking-[0.2em] text-data">{t('header.nextUpdate')}</span>
+            <span className="rounded-sm border border-line px-1.5 py-0.5 tracking-[0.2em]">{t('header.demoEvents')}</span>
             <Info id="events.page" />
           </p>
-          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Call it before it happens</h1>
+          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
           <p className="mt-1 max-w-[62ch] text-sm text-amber/85">
-            YES or NO on crypto, economics and sports. The price is the chance, and a right share pays $1. <Link to="/arcade" className="text-amber underline decoration-amber-dim underline-offset-2">Back to the Arcade</Link>
+            {t('header.intro')}{' '}
+            <Link to="/arcade" className="text-amber underline decoration-amber-dim underline-offset-2">
+              {t('header.backToArcade')}
+            </Link>
           </p>
         </header>
 
         <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
           <section className="space-y-2">
-            {open.length === 0 && <p className="text-xs text-amber-dim">Listing today’s events…</p>}
+            {open.length === 0 && <p className="text-xs text-amber-dim">{t('list.loading')}</p>}
             {open.map((m) => {
               const yes = yesCents(m, now)
               const isPicked = picked?.id === m.id
@@ -114,14 +120,14 @@ export function Events() {
                 <article key={m.id} className={`rounded-lg border bg-panel p-3 text-xs ${isPicked ? 'border-amber' : 'border-line'}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.18em]">
                     <span className={m.category === 'crypto' ? 'text-data' : 'text-amber-dim'}>
-                      {CATEGORY[m.category].label} · {CATEGORY[m.category].note.toUpperCase()}
+                      {t(CATEGORY[m.category].labelKey)} · {t(CATEGORY[m.category].noteKey).toUpperCase()}
                     </span>
-                    <span className="tabular-nums text-amber-dim">closes in {fmtDuration(m.closesAt - now)}</span>
+                    <span className="tabular-nums text-amber-dim">{t('market.closesIn', { time: fmtDuration(m.closesAt - now) })}</span>
                   </div>
                   <h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>
                   <p className="text-amber-dim">
                     {m.detail}
-                    {q && m.line ? ` Now $${fmtPrice(q.price)}.` : ''}
+                    {q && m.line ? t('market.now', { price: fmtPrice(q.price) }) : ''}
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {(['yes', 'no'] as const).map((s) => {
@@ -135,7 +141,7 @@ export function Events() {
                           onPointerDown={() => setPicked(chosen ? null : { id: m.id, side: s })}
                           className={`rounded-md border-2 px-3 py-2 font-bold tabular-nums disabled:opacity-40 ${s === 'yes' ? 'border-data text-data' : 'border-ember text-ember'} ${chosen ? 'bg-amber/15' : 'bg-panel-2'}`}
                         >
-                          {s.toUpperCase()} {cents}¢
+                          {t(`side.${s}`)} {cents}¢
                         </button>
                       )
                     })}
@@ -151,27 +157,27 @@ export function Events() {
                         </button>
                       ))}
                       <span className="tabular-nums text-amber-dim">
-                        {shares.toFixed(2)} shares · pays {fmtUsd(shares)} if {side.toUpperCase()}
+                        {t('ticket.pays', { shares: shares.toFixed(2), amount: fmtUsd(shares), side: t(`side.${side}`) })}
                         <Info id="events.contract" className="ml-1 align-middle" />
                       </span>
                       <button type="button" disabled={usd + 1e-9 < amount} onPointerDown={(e) => buy(m, side, e.currentTarget)} className="pressable ml-auto rounded-md bg-amber px-3 py-1.5 font-bold text-ink disabled:opacity-40">
-                        Buy {side.toUpperCase()} · {fmtUsd(amount)}
+                        {t('ticket.buy', { side: t(`side.${side}`), amount: fmtUsd(amount) })}
                       </button>
                     </div>
                   )}
                 </article>
               )
             })}
-            {!wallet && <p className="text-xs text-amber-dim">Connect a wallet to buy.</p>}
+            {!wallet && <p className="text-xs text-amber-dim">{t('list.connect')}</p>}
           </section>
 
           <aside className="space-y-3 text-xs">
             <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                YOUR POSITIONS <Info id="events.contract" />
+                {t('positions.title')} <Info id="events.contract" />
               </p>
               {positions.length === 0 ? (
-                <p className="mt-1 text-amber-dim">No positions yet.</p>
+                <p className="mt-1 text-amber-dim">{t('positions.empty')}</p>
               ) : (
                 <ul className="mt-1 space-y-1.5">
                   {positions.slice(0, 12).map((p) => {
@@ -179,13 +185,13 @@ export function Events() {
                     const valueNow = m && !m.resolved ? (p.shares * (p.side === 'yes' ? yesCents(m, now) : 100 - yesCents(m, now))) / 100 : null
                     return (
                       <li key={p.id} className="border-b border-line/60 pb-1.5 last:border-b-0">
-                        <p className="truncate text-amber">{m?.title ?? 'Closed market'}</p>
+                        <p className="truncate text-amber">{m?.title ?? t('positions.closedMarket')}</p>
                         <p className="flex justify-between tabular-nums">
                           <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
-                            {p.side.toUpperCase()} · {p.shares.toFixed(2)} @ {p.priceCents}¢
+                            {t(`side.${p.side}`)} · {p.shares.toFixed(2)} @ {p.priceCents}¢
                           </span>
                           <span className={p.payout == null ? 'text-amber-dim' : p.payout > 0 ? 'text-data' : 'text-ember'}>
-                            {p.payout == null ? `now ${fmtUsd(valueNow ?? 0)}` : `${fmtSignedUsd(p.payout - p.cost)}`}
+                            {p.payout == null ? t('positions.now', { amount: fmtUsd(valueNow ?? 0) }) : `${fmtSignedUsd(p.payout - p.cost)}`}
                           </span>
                         </p>
                       </li>
@@ -196,17 +202,17 @@ export function Events() {
             </section>
             <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                RESOLVED <Info id="events.page" />
+                {t('resolved.title')} <Info id="events.page" />
               </p>
               {resolved.length === 0 ? (
-                <p className="mt-1 text-amber-dim">Nothing has closed yet.</p>
+                <p className="mt-1 text-amber-dim">{t('resolved.empty')}</p>
               ) : (
                 <ul className="mt-1 space-y-1">
                   {resolved.map((m) => (
                     <li key={m.id} className="flex justify-between gap-2">
                       <span className="min-w-0 truncate text-amber-dim">{m.title}</span>
                       <span className={`shrink-0 font-bold ${m.resolved?.yes ? 'text-data' : 'text-ember'}`}>
-                        {m.resolved?.yes ? 'YES' : 'NO'}
+                        {m.resolved?.yes ? t('side.yes') : t('side.no')}
                         {m.resolved?.price != null ? ` · $${fmtPrice(m.resolved.price)}` : ''}
                       </span>
                     </li>

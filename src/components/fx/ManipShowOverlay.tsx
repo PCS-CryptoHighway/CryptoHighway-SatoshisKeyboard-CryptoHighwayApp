@@ -1,4 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
+import type { TFunction } from 'i18next'
+import { useTranslation } from '../../i18n'
 import { useEffect } from 'react'
 import { fmtCompact, fmtSignedUsd } from '../../core/format'
 import { play } from '../../fx/audio'
@@ -16,21 +18,21 @@ const CRACKS = [
   'M398 338 L380 450 L290 560',
 ]
 
-function subtitle(show: ManipShow): string {
+function subtitle(t: TFunction, show: ManipShow): string {
   if (show.kind === 'graduated') {
-    if (show.role === 'creator') return 'Your launch filled its curve. Half of every trade’s fee keeps coming to you.'
-    if (show.role === 'holder') return 'A token in your bag filled its curve and moved to the pool.'
-    return 'It filled its curve and moved to the pool.'
+    if (show.role === 'creator') return t('show.creatorGraduated')
+    if (show.role === 'holder') return t('show.holderGraduated')
+    return t('show.watcherGraduated')
   }
-  if (show.role === 'rugger') return `You sold your launch bag${show.proceeds != null ? `: ${fmtSignedUsd(show.proceeds)}` : ''}. It shows as RUG on the token’s trade list.`
+  if (show.role === 'rugger') return show.proceeds != null ? t('show.ruggerSoldFor', { proceeds: fmtSignedUsd(show.proceeds) }) : t('show.ruggerSold')
   const fell = Math.max(0, Math.round(-show.change * 100))
-  const sold = 'The creator sold the launch bag.'
-  if (fell === 0) return sold
-  return show.role === 'holder' ? `${sold} The price fell ${fell}%, and your bag with it.` : `${sold} The price fell ${fell}%.`
+  if (fell === 0) return t('show.creatorSold')
+  return show.role === 'holder' ? t('show.creatorSoldFellHolder', { pct: fell }) : t('show.creatorSoldFell', { pct: fell })
 }
 
 // Rocket graduation and cracking rug: the launchpad's two big moments, on any screen.
 export function ManipShowOverlay() {
+  const { t } = useTranslation('manipulation')
   const show = useGame((s) => s.manipShow)
 
   useEffect(() => {
@@ -67,10 +69,10 @@ export function ManipShowOverlay() {
             <circle cx="32" cy="46" r="7" fill="#0a0806" stroke="#8cc6d9" strokeWidth="2" />
             <path d="M14 72 2 96h12zM50 72l12 24H50z" fill="#b57a00" />
           </motion.svg>
-          <p className="glow relative font-forge text-5xl font-bold tracking-[0.2em] text-amber sm:text-7xl">GRADUATED</p>
-          <p className="relative mt-2 text-xl font-bold text-data">${show.ticker} moved to the pool</p>
-          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(show)}</p>
-          <p className="relative mt-1 text-xs tabular-nums text-amber-dim">market cap ${fmtCompact(show.marketCap)} · virtual token</p>
+          <p className="glow relative font-forge text-5xl font-bold tracking-[0.2em] text-amber sm:text-7xl">{t('show.graduated')}</p>
+          <p className="relative mt-2 text-xl font-bold text-data">{t('show.movedToPool', { ticker: show.ticker })}</p>
+          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(t, show)}</p>
+          <p className="relative mt-1 text-xs tabular-nums text-amber-dim">{t('show.marketCap', { cap: fmtCompact(show.marketCap) })}</p>
         </motion.div>
       )}
       {show?.kind === 'rugged' && (
@@ -87,11 +89,11 @@ export function ManipShowOverlay() {
               <motion.path key={d} d={d} fill="none" stroke="#ff5a1f" strokeWidth={i < 4 ? 3 : 1.5} strokeLinejoin="bevel" vectorEffect="non-scaling-stroke" initial={{ pathLength: 0.05 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: i * 0.05, ease: 'easeOut' }} />
             ))}
           </svg>
-          <p className="relative font-forge text-5xl font-bold tracking-[0.2em] text-ember sm:text-7xl">RUGGED</p>
+          <p className="relative font-forge text-5xl font-bold tracking-[0.2em] text-ember sm:text-7xl">{t('show.rugged')}</p>
           <p className="relative mt-2 text-xl font-bold text-amber">
             ${show.ticker} · {show.name}
           </p>
-          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(show)}</p>
+          <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(t, show)}</p>
         </motion.div>
       )}
     </AnimatePresence>
