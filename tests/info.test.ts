@@ -1,8 +1,12 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { INFO } from '../src/content/info'
+import overrides from '../src/content/info/web-overrides.json'
+import source from '../src/content/info/source.json'
+import pendingFile from '../src/i18n/tr-pending.json'
+import { INFO, infoEntry, type InfoId } from '../src/content/info'
 import { INFO_LIVE } from '../src/content/info/live'
+import { resources, setLang } from '../src/i18n'
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -17,15 +21,21 @@ function sourceFiles(dir: string): string[] {
 const SOURCES = sourceFiles('src').map((file) => ({ file, text: readFileSync(file, 'utf8') }))
 
 describe('info sheets', () => {
-  it('every entry has every section filled', () => {
-    for (const [id, entry] of Object.entries(INFO)) {
-      expect(entry.title.trim(), id).not.toBe('')
-      expect(entry.what.trim(), id).not.toBe('')
-      expect(entry.how.length, id).toBeGreaterThan(0)
-      expect(entry.connects.product.trim(), id).not.toBe('')
-      expect(entry.connects.prototype.trim(), id).not.toBe('')
-      expect(entry.decisionRef.trim(), id).not.toBe('')
+  it('every entry has every section filled, in both languages', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      setLang(lang)
+      for (const id of Object.keys(INFO) as InfoId[]) {
+        const entry = infoEntry(id)
+        expect(entry.title.trim(), id).not.toBe('')
+        expect(entry.what.trim(), id).not.toBe('')
+        expect(entry.how.length, id).toBeGreaterThan(0)
+        for (const line of entry.how) expect(line.trim(), id).not.toBe('')
+        expect(entry.connects.product.trim(), id).not.toBe('')
+        expect(entry.connects.here.trim(), id).not.toBe('')
+        expect(entry.decisionRef.trim(), id).not.toBe('')
+      }
     }
+    setLang('en')
   })
 
   it('every entry says whether it lives on-chain, off-chain or both', () => {
@@ -45,6 +55,71 @@ describe('info sheets', () => {
     }
     expect(used.size).toBeGreaterThan(0)
     for (const id of used) expect(Object.keys(INFO), id).toContain(id)
+  })
+})
+
+// The sheets' text comes from the server catalog (scripts/info-tr-al.ts, WEB-MIMARI-NOTU §5.3, §9 D1).
+describe('info sheets: server catalog parity', () => {
+  const en = resources.en.info!
+  const tr = resources.tr.info!
+  const pending = new Set((pendingFile as Record<string, string[]>).info ?? [])
+  const ids = Object.keys(INFO)
+  const pageKeys = (catalog: Record<string, string>) => Object.keys(catalog).filter((k) => !k.startsWith('sheet.'))
+
+  it('has all 191 server pages, each in one group', () => {
+    expect(ids.length).toBe(source.pages)
+    expect(source.pages).toBe(191)
+    expect(new Set(ids.map((id) => INFO[id as InfoId].group)).size).toBe(source.groups)
+  })
+
+  it('every EN key belongs to a page (or the sheet labels), and every page has its required keys', () => {
+    const idSet = new Set(ids)
+    for (const key of pageKeys(en)) expect(idSet.has(key.replace(/\.(title|what|how\.\d+|connects\.(product|here)|tradeoffs\.\d+)$/, '')), key).toBe(true)
+    for (const id of ids) for (const field of ['title', 'what', 'how.0', 'connects.product', 'connects.here']) expect(en, `${id}.${field}`).toHaveProperty([`${id}.${field}`])
+  })
+
+  it('numbered lines have no gaps', () => {
+    for (const key of Object.keys(en)) {
+      const m = /^(.*)\.(\d+)$/.exec(key)
+      if (m && m[2] !== '0') expect(en, key).toHaveProperty([`${m[1]}.${Number(m[2]) - 1}`])
+    }
+  })
+
+  it('Turkish never stands in for a pending key, and the counts match the source record', () => {
+    for (const key of pending) expect(tr, key).not.toHaveProperty([key])
+    expect(Object.keys(en).length).toBe(source.keys.en)
+    expect(Object.keys(tr).length).toBe(source.keys.tr)
+    expect(pending.size).toBe(source.keys.pending)
+    expect(Object.values(source.pendingByReason).reduce((a, b) => a + b, 0)).toBe(pending.size)
+  })
+
+  it('a group the server has not approved in Turkish falls back to English, counted', () => {
+    for (const id of ids.filter((i) => source.trWaitingGroups.includes(INFO[i as InfoId].group))) {
+      expect(pending.has(`${id}.title`), id).toBe(true)
+      setLang('tr')
+      expect(infoEntry(id as InfoId).title, id).toBe(en[`${id}.title`])
+      setLang('en')
+    }
+  })
+
+  it('the web overrides (W3-fiyat price path) win in English and wait for Turkish', () => {
+    for (const [id, fields] of Object.entries(overrides.pages)) {
+      for (const [field, value] of Object.entries(fields)) {
+        const lines = Array.isArray(value) ? value.map((v, i) => [`${id}.${field}.${i}`, v] as const) : [[`${id}.${field}`, value] as const]
+        for (const [key, text] of lines) {
+          expect(en[key], key).toBe(text)
+          expect(pending.has(key), key).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('opens a sheet in Turkish where the server approved it', () => {
+    setLang('tr')
+    expect(infoEntry('wallet.connect').title).toBe(tr['wallet.connect.title'])
+    expect(infoEntry('wallet.connect').title).not.toBe(en['wallet.connect.title'])
+    setLang('en')
+    expect(infoEntry('wallet.connect').title).toBe(en['wallet.connect.title'])
   })
 })
 
