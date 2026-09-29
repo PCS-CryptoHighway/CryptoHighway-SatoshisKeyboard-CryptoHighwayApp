@@ -8,6 +8,7 @@ import { clock } from '../../core/clock'
 import { fmtAgo, fmtInt, fmtPct, fmtPrice } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { AGENT_SAYS } from '../../sim/agent'
 import { callSim } from '../../sim/bridge'
 import { fmtLeverage, leverageOf, tierName, type Tier } from '../../sim/keyboard'
@@ -49,6 +50,7 @@ function heldBy(seed: string, player: Player, now: number): Held | null {
 }
 
 export function BoardPanel() {
+  const { t } = useTranslation('terminal')
   const wallet = useGame((s) => s.wallet)
   const seed = useGame((s) => s.worldSeed)
   const following = useGame((s) => s.social.following)
@@ -92,7 +94,7 @@ export function BoardPanel() {
       const before = lastKeys.current.get(f.handle)
       lastKeys.current.set(f.handle, key)
       if (before != null && before !== key && held) {
-        agentSay(`${f.handle} just opened ${held.side.toUpperCase()} ${held.market} at ${fmtLeverage(held.leverage)}. Copy it from the board if you like.`)
+        agentSay(t('board.followedOpened', { handle: f.handle, side: held.side.toUpperCase(), market: held.market, leverage: fmtLeverage(held.leverage) }))
       }
     }
   }, [now, following, seed])
@@ -103,14 +105,14 @@ export function BoardPanel() {
     useTerminal.getState().fillForm({ marketId: held.market, side: held.side }, handle)
     agentSay(AGENT_SAYS.copied(handle, held.market, held.side, kb ? leverageOf(kb.tier, kb.plus) : null))
     play('thock', { gain: 0.6 })
-    pushToast({ tone: 'info', title: `Copied ${handle}: ${held.side.toUpperCase()} ${held.market}`, body: 'Market and side are on your order form. Your keyboard sets the leverage; the key is yours.' })
+    pushToast({ tone: 'info', title: t('board.toast.copied', { handle, side: held.side.toUpperCase(), market: held.market }), body: t('board.toast.copiedBody') })
   }
 
   const follow = (player: Player) => {
     const s = useGame.getState()
     const was = s.social.following.some((f) => f.handle === player.handle)
     if (!was && s.social.following.length >= SOCIAL.maxFollowing) {
-      pushToast({ tone: 'info', title: `You follow ${SOCIAL.maxFollowing} players already`, body: 'Unfollow someone first.' })
+      pushToast({ tone: 'info', title: t('board.toast.followLimit', { max: SOCIAL.maxFollowing }), body: t('board.toast.followLimitBody') })
       return
     }
     s.toggleFollow({ handle: player.handle, tier: player.tier, plus: player.plus })
@@ -125,7 +127,7 @@ export function BoardPanel() {
           {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus))}
         </p>
         <p className={held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-dim'}>
-          {held ? `${held.side.toUpperCase()} ${held.market} · entry $${fmtPrice(held.entry)} · ${fmtAgo(now - held.openedAt)} · ${fmtPct(held.pnlPct)}` : 'No open position right now.'}
+          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry), ago: fmtAgo(now - held.openedAt), pnl: fmtPct(held.pnlPct) }) : t('board.noPosition')}
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           <button
@@ -133,7 +135,7 @@ export function BoardPanel() {
             onPointerDown={() => follow(player)}
             className={`rounded-sm border px-2 py-0.5 font-bold tracking-[0.12em] ${followed ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:text-amber'}`}
           >
-            {followed ? 'FOLLOWING' : 'FOLLOW'}
+            {followed ? t('board.following') : t('board.follow')}
           </button>
           <button
             type="button"
@@ -143,7 +145,7 @@ export function BoardPanel() {
             }}
             className="rounded-sm border border-data-dim px-2 py-0.5 font-bold tracking-[0.12em] text-data disabled:opacity-40"
           >
-            COPY{held ? ` ${held.side.toUpperCase()} ${held.market}` : ''}
+            {held ? t('board.copyHeld', { side: held.side.toUpperCase(), market: held.market }) : t('board.copy')}
           </button>
         </div>
       </div>
@@ -156,20 +158,20 @@ export function BoardPanel() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-1 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>PLAY · CRYPTOMARKET · TODAY</span>
+        <span>{t('board.title')}</span>
         <Info id="terminal.leaderboard" />
       </h2>
       <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
         <span className="flex items-center gap-2 text-data">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-          {fmtInt(board?.total ?? DEMO.field.playersLive)} players
+          {t('board.players', { n: fmtInt(board?.total ?? DEMO.field.playersLive) })}
         </span>
         <span className="flex items-center gap-1.5 text-[10px] text-amber-faint">
-          tap a row: follow, copy <Info id="social.board" />
+          {t('board.hint')} <Info id="social.board" />
         </span>
       </div>
       {!board ? (
-        <p className="text-xs text-amber-dim">Loading the board…</p>
+        <p className="text-xs text-amber-dim">{t('board.loading')}</p>
       ) : (
         <ol className="space-y-px">
           {board.rows.map((row) => {
@@ -194,7 +196,7 @@ export function BoardPanel() {
                     {followed && <span className="text-amber"> ★</span>}
                   </span>
                   <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
-                    {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : 'flat'}
+                    {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('board.flat')}
                   </span>
                   <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct)}</span>
                 </button>
@@ -206,7 +208,7 @@ export function BoardPanel() {
       )}
       {offBoard.length > 0 && (
         <div className="mt-2 border-t border-line pt-2">
-          <p className="mb-1 text-[10px] tracking-[0.22em] text-amber-dim">FOLLOWING</p>
+          <p className="mb-1 text-[10px] tracking-[0.22em] text-amber-dim">{t('board.following')}</p>
           <ul className="space-y-px">
             {offBoard.map((f) => {
               const held = heldBy(seed, f, now)
@@ -223,7 +225,7 @@ export function BoardPanel() {
                       {f.handle} <span className="text-amber">★</span>
                     </span>
                     <span className={`shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
-                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct)}` : 'flat'}
+                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct)}` : t('board.flat')}
                     </span>
                   </button>
                   {expanded && detail(f, held)}
@@ -241,7 +243,7 @@ export function BoardPanel() {
             <span className={board.you.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(board.you.pnlPct)}</span>
           </div>
         ) : (
-          <p className="text-amber-dim">{wallet ? 'Placing you…' : 'Connect a wallet to appear on the board.'}</p>
+          <p className="text-amber-dim">{wallet ? t('board.placing') : t('board.connect')}</p>
         )}
       </div>
     </section>

@@ -3,6 +3,7 @@ import { MARKETS, type Market } from '../../config/markets'
 import { fmtPrice } from '../../core/format'
 import { usePrices, useQuote, useWatchSymbols } from '../../store/prices'
 import { useTerminal } from './terminalStore'
+import { useTranslation } from '../../i18n'
 
 const SYMBOLS = MARKETS.map((m) => m.symbol)
 
@@ -30,6 +31,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
 }
 
 export function MarketList() {
+  const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   useWatchSymbols(SYMBOLS)
   const live = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'live').length)
@@ -37,7 +39,7 @@ export function MarketList() {
   return (
     <section>
       <h2 className="mb-1.5 flex items-center gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        MARKETS <Info id="terminal.markets" />
+        {t('markets.title')} <Info id="terminal.markets" />
         <span className="ml-auto flex items-center gap-1.5">
           {sim > 0 ? `${sim} SIM` : live === SYMBOLS.length ? 'LIVE' : 'CONNECTING'} <Info id="terminal.feed" />
         </span>

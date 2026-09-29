@@ -3,6 +3,7 @@ import { AppBar } from '../components/layout/AppBar'
 import { ChatPanel } from '../components/social/ChatPanel'
 import { MARKET_BY_ID } from '../config/markets'
 import { fmtPrice } from '../core/format'
+import { useTranslation } from '../i18n'
 import { useQuote } from '../store/prices'
 import { useGame } from '../store/store'
 import { AiPanel } from './terminal/AiPanel'
@@ -20,6 +21,7 @@ import { TradeHistory } from './terminal/TradeHistory'
 import { useTerminal } from './terminal/terminalStore'
 
 function ChartHeader() {
+  const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const market = MARKET_BY_ID[marketId]
   const live = useQuote(market.symbol)
@@ -27,7 +29,7 @@ function ChartHeader() {
   return (
     <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel px-3 py-2">
       <div>
-        <div className="text-[10px] tracking-[0.22em] text-amber-dim">{market.id} / USDT · 1 MIN</div>
+        <div className="text-[10px] tracking-[0.22em] text-amber-dim">{t('chart.pair', { market: market.id })}</div>
         <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price)}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
@@ -45,6 +47,7 @@ function ChartHeader() {
 }
 
 export function Terminal() {
+  const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
   return (
@@ -63,7 +66,7 @@ export function Terminal() {
         <section className="order-1 flex min-w-0 flex-col gap-3 lg:order-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <ModeSwitch />
-            <span className="text-[10px] tracking-[0.3em] text-amber-dim">{craft ? 'QUIET · NO CHAT · NO SOCIAL FEED' : 'OPEN · SOCIAL · FUN'}</span>
+            <span className="text-[10px] tracking-[0.3em] text-amber-dim">{craft ? t('mode.ranked.tagline') : t('mode.fun.tagline')}</span>
           </div>
           <div className="lg:hidden">
             <MarketList />

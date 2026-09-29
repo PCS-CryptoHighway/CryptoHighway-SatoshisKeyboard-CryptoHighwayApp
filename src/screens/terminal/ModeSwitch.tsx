@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Info } from '../../components/info/Info'
 import { play } from '../../fx/audio'
+import { useTranslation } from '../../i18n'
 import { useGame, type TerminalMode } from '../../store/store'
 import { CraftIntro } from './CraftIntro'
 import { useTerminal } from './terminalStore'
 
 // Play ↔ Craft. The move into Craft darkens the whole screen for a moment: Craft's identity starts in the first second.
 export function ModeSwitch() {
+  const { t } = useTranslation('terminal')
   const mode = useGame((s) => s.terminalMode)
   const request = useTerminal((s) => s.modeRequest)
   const [veil, setVeil] = useState(false)
@@ -32,7 +34,7 @@ export function ModeSwitch() {
 
   return (
     <div className="flex items-center gap-2">
-      <div role="radiogroup" aria-label="Mode" className="flex rounded-md border border-line p-0.5">
+      <div role="radiogroup" aria-label={t('mode.aria')} className="flex rounded-md border border-line p-0.5">
         {(['fun', 'ranked'] as const).map((m) => (
           <button
             key={m}
@@ -44,7 +46,7 @@ export function ModeSwitch() {
               mode === m ? (m === 'ranked' ? 'bg-amber-faint text-amber' : 'bg-amber text-ink') : 'text-amber-dim hover:text-amber'
             }`}
           >
-            {m.toUpperCase()}
+            {t(`mode.${m}`)}
           </button>
         ))}
       </div>
