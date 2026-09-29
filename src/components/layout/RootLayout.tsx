@@ -1,9 +1,8 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { MotionConfig } from 'motion/react'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import type { InfoId } from '../../content/info'
 import { ParticleLayer } from '../../fx/particles'
-import { PresenterPanel } from '../../presenter/PresenterPanel'
 import { useAgentEngine } from '../../store/agentRuntime'
 import { useGameEngine } from '../../store/engine'
 import { useGame } from '../../store/store'
@@ -17,6 +16,10 @@ import { TrialEndCinematic } from '../fx/TrialEndCinematic'
 import { TrialUnlockCinematic } from '../fx/TrialUnlockCinematic'
 import { InfoSheetHost } from '../info/InfoSheetHost'
 import { useInfoSheet } from '../info/infoStore'
+
+// The presenter panel is a builder's tool until the admin role arrives (W3): dev builds only.
+// In a production build this branch is dead code, so the panel's chunk is never emitted or fetched.
+const PresenterPanel = import.meta.env.DEV ? lazy(() => import('../../presenter/PresenterPanel').then((m) => ({ default: m.PresenterPanel }))) : null
 
 // Pages the first 30 minutes checks off when you open them.
 const VISITS: Record<string, string> = { '/leaderboards': 'boards', '/legend': 'legend', '/council': 'council', '/hall': 'hall', '/vote': 'vote' }
@@ -62,7 +65,7 @@ export function RootLayout() {
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e.target)) return
       // Option+Shift+D opens the hidden presenter panel.
-      if (e.altKey && e.shiftKey && e.code === 'KeyD') {
+      if (PresenterPanel && e.altKey && e.shiftKey && e.code === 'KeyD') {
         e.preventDefault()
         useGame.getState().togglePresenter()
         return
@@ -73,7 +76,7 @@ export function RootLayout() {
       }
     }
     window.addEventListener('keydown', onKey)
-    if (new URLSearchParams(window.location.search).get('presenter') === '1') {
+    if (PresenterPanel && new URLSearchParams(window.location.search).get('presenter') === '1') {
       useGame.setState({ presenterOpen: true })
     }
     return () => window.removeEventListener('keydown', onKey)
@@ -136,7 +139,11 @@ export function RootLayout() {
         <ManipShowOverlay />
         <RealTxSheet />
         <InfoSheetHost />
-        <PresenterPanel />
+        {PresenterPanel && (
+          <Suspense fallback={null}>
+            <PresenterPanel />
+          </Suspense>
+        )}
       </div>
     </MotionConfig>
   )

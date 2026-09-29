@@ -23,6 +23,7 @@ import { useGame, type ManipCloseReason } from './store'
 import { AGENT_SAYS } from '../sim/agent'
 import { agentSay } from './agentRuntime'
 import { chatReact } from './chatRuntime'
+import { appPath } from '../core/appPath'
 
 const warnedLiquidation = new Set<string>()
 const lastRanks = new Map<string, number>()
@@ -260,7 +261,7 @@ export function useGameEngine() {
         }
       }
       // A whale in an instrument the player holds sounds the alarm on every screen but manipulation mode's own.
-      if (m.positions.length > 0 && window.location.pathname !== '/manipulation') {
+      if (m.positions.length > 0 && appPath() !== '/manipulation') {
         const since = Math.max(lastWhaleCheck, now - 5_000)
         for (const id of new Set(m.positions.map((p) => p.instrumentId))) {
           const inst = MANIP_BY_ID[id]
@@ -278,7 +279,7 @@ export function useGameEngine() {
         const q = getQuote(MARKET_BY_ID[duelNow.market].symbol)
         if (q || !duelNow.position) {
           const record = s.finishDuel(q?.price ?? 0, now)
-          if (record && !window.location.pathname.startsWith('/arena')) {
+          if (record && !appPath().startsWith('/arena')) {
             pushToast({ tone: record.outcome === 1 ? 'good' : record.outcome === 0 ? 'risk' : 'info', title: `Duel ${record.outcome === 1 ? 'won' : record.outcome === 0 ? 'lost' : 'drawn'} · ELO ${record.eloAfter - record.eloBefore >= 0 ? '+' : ''}${record.eloAfter - record.eloBefore}`, body: `You ${record.youPct.toFixed(2)}% · ${record.opponent.handle} ${record.themPct.toFixed(2)}%` })
           }
         }
@@ -288,7 +289,7 @@ export function useGameEngine() {
         const q = getQuote(MARKET_BY_ID[royaleNow.market].symbol)
         if (q) {
           const tick = s.royaleTick(q.price, now)
-          if (tick.record && !window.location.pathname.startsWith('/arena')) {
+          if (tick.record && !appPath().startsWith('/arena')) {
             pushToast({ tone: tick.record.place <= 3 ? 'good' : 'info', title: tick.record.place === 1 ? 'You won the battle royale' : `Out of the royale · ${fmtOrdinal(tick.record.place)}`, body: `+${tick.record.gold} gold` })
           }
         }
@@ -299,7 +300,7 @@ export function useGameEngine() {
         const q = getQuote(MARKET_BY_ID[focus.coin].symbol)
         if (q || !focus.position) {
           const run = s.finishFocus(q?.price ?? 0, now)
-          if (run && window.location.pathname !== '/lfk') {
+          if (run && appPath() !== '/lfk') {
             pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0)} · ${fmtInt(run.score)} points` })
           }
         }

@@ -33,6 +33,7 @@ import { getQuote, useWatchSymbols } from './prices'
 import { pathCheck, questSnapshot } from './progress'
 import { useRealTx } from './realTx'
 import { useGame } from './store'
+import { appPath } from '../core/appPath'
 
 // The keyboard's AI at runtime: its message log, what its commands do, and what it keeps an eye on.
 
@@ -222,7 +223,7 @@ export function askAgent(input: string, navigate: (to: AgentRoute) => void) {
 export function demoWatchAlert(market: MarketId, pct: number) {
   agentSay(AGENT_SAYS.watchMove(market, pct), { kind: 'alert' })
   play('tick', { gain: 0.35 })
-  if (window.location.pathname !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct)} in 5 minutes`, body: 'A market your AI watches moved fast.' })
+  if (appPath() !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct)} in 5 minutes`, body: 'A market your AI watches moved fast.' })
 }
 
 // Watched markets and waiting conditions, checked every second wherever the player is.
