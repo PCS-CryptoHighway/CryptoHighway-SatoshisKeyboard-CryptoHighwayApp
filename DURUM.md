@@ -139,14 +139,22 @@ Eklenecek anahtarlar (`terminal` namespace, TR `tr-pending.json`'a):
 | `token.offline` | `No token facts yet. They appear here once the game server carries them.` | |
 | `token.badge` | — (silinir) | rozet `StatusBadge` → `feed.offline` |
 
-⏸ **Açık: LIVE karesi çekilemedi.** Ana sunucu 19:08–19:23 arası ölçüldü:
-süreç ayakta (`ts-node-dev --respawn src/server.ts`), 3000 portu dinlemiyor,
-`/sk/time` ve `/market/prices` cevapsız. Sunucuyu başlatmak Reader'ın; dokunulmadı.
-Sunucu dönünce yapılacak (tek adım, ~2 dk): F+A ağacında Vite (varsayılan hedef
-3000) → 393 CH karesi LIVE → aynı sekmede yalnız bu sekme için `/sk-api/*`
-engellenir (CDP `Network.setBlockedURLs`; sunucuya dokunulmaz) → ≤8 sn sonra
-`OFFLINE · last price $… · Ns ago` karesi → `karne/web/fiyat/k10-live-*`.
-"Son fiyat · yaş" dalı bu yüzden henüz karede değil; kodu ve nöbeti var.
+**LIVE ve düşüş kareleri (09-29 03:4x, ana sunucu 3000 açık, Server sk 24dd510c).**
+F+A ağacı, Vite yerel 3000'e bağlı; düşüş yalnız o sekmede `/sk-api/*` engeliyle
+(CDP `Network.setBlockedURLs`; sunucuya dokunulmadı):
+`k10-393-{ch,amber}-{live,drop}.png` · `k10-desktop-ch-{live,drop}.png`.
+LIVE karesinde grafik sunucu geçmişinden gerçek mumlarla dolu, rozet LIVE;
+drop karesinde mumlar yerinde, ortada `OFFLINE · last price $83,504.01 · 11s ago`
+(başlıktaki son fiyatla aynı). **Geçiş (3/3 ölçüm):** OFFLINE → LIVE ≈ 1,0 sn ·
+LIVE → OFFLINE satırı ≈ 5,8 sn · hiç fiyatsız açılışta satır ≈ 5,3 sn.
+
+⏸ **Bulgu (K10 dışı, kod yazılmadı):** sayfa OFFLINE açılıp sonra LIVE'a
+dönerse grafik geçmişi yeniden çekilmiyor (`PriceChart` `fetchCandles` market
+başına bir kez); yalnız dönüşten sonraki tikler mum olur. Öneri: durum
+`offline → live` olunca `fetchCandles` bir kez daha (tek `useEffect`, F'nin).
+
+⏸ **`/sk/flow` kimlik istiyor** (yerel 3000: 401 `INVALID_CREDENTIAL`). Web'de
+kimlik dilimi (G) yok → Perps paneli bağı G'den sonra; panel o güne dek OFFLINE.
 
 REBOOT öncesi (09-28 03:4x): son commit e0cb0dd (W3-fiyat bitti, itildi), commit'siz dosyalar 0, sıradaki adım: yok — `main`e ff Reader'da (sıra B → F); WS yolu G/H'de canlı denenir.
 
@@ -162,4 +170,4 @@ okunur; `chat:"world"` ise dünya sohbetine sistem satırı (metin istemcide).
 Geçmiş `GET /sk/flow/liquidations`. Ayrıntı: `Server-m3-akis/DURUM.md` › M3 · S4-D.
 Ne zaman: ana sunucu açılıp M3 birleşince, K10 LIVE karesiyle tek turda.
 
-K10 (09-28 19:2x): son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: sunucu dönünce LIVE + canlıdan düşüş karesi (yukarıdaki ⏸); birleştirme Reader'ın (ns2 ile üç dosyada çakışma kesin, anahtar tablosu yukarıda).
+K10 (09-29 03:4x): K10 bitti (OFFLINE + LIVE + düşüş kareleri), son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: yok — açık ⏸: geçmişi yeniden çekme (öneri), `/sk/flow` bağı G'den sonra; birleştirme Reader'ın (sıra C → D1..D4 → E → A → B → F; ns2 ile üç dosyada çakışma, F'nin OFFLINE davranışı kazanır, anahtar tablosu yukarıda).
