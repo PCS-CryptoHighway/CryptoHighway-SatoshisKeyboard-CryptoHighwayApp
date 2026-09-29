@@ -2,6 +2,27 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-ns D3 (boards/account/transparency/legend/community/growth) — dal `sk-w2-ns3` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns3`, Vite 5186
+
+Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D3 + §5. Kod commit `04569a5`.
+- **10 ekran → 6 namespace:** Leaderboards+Hall → `boards` · Wallet+Profile → `account` · Transparency → `transparency` ·
+  Legend → `legend` · Council+Vote → `community` · Streak+Invite → `growth`. Düz anahtar, `keySeparator:false`, Server grup adı yok.
+  "Not now"/"Cancel" → `common:notNow`/`common:cancel` (onaylı TR'li).
+- **EN = prototip metni aynen**, iki istisna: (1) mod adları Play/Craft → **Fun/Ranked** (plan §0.3; W0 bunları kaçırmıştı, 14 dize);
+  (2) yok. **"demo" sözcükleri bilerek KALDI** (11 dize): RNG gelir, bot arkadaş, demo cüzdan gibi üretilmiş içeriği işaretliyor;
+  "in-game" demek üretilmiş veriyi gerçek gibi gösterirdi (her şey gerçek kuralı §5.4 süpürmesinden üstün). W4/W5 server verisi gelince kalkar.
+- **TR:** yalnız iOS 1.3 `tr.lproj`'da aynı EN metin + aynı harf rolüyle gemiye çıkmış **20 anahtar**; kalan **347** `tr-pending.json`da, EN'e düşer ve sayılır.
+- Tarihler canlı dilde (`toLocaleDateString(i18n.language)`, TR karede "24 Eyl"), sayılar en-US.
+- Profile: modu olmayan işlem Fun sayılır (eski `'play'` hiçbir filtreye uymuyordu; Leaderboards kuralıyla aynı).
+- Dokunulmayanlar (A'nın): `Legend` radial rgba satırı, `Profile` gölge rgba satırı, `Hall` `#16110a`, `Invite` QR hex; Invite'te import A'nın ekleme satırından uzakta.
+
+**Kanıt:** `tsc` temiz · **23 süit 190/190** · parite satırı `7 namespaces, 382 EN keys, 347 TR pending` · `vite build` OK ·
+lint bu 10 ekranda **321 → 50** (kalan 50: anahtar adları, `aria-hidden`, rota yolu, `H2O`/`KEYS` birimi, ✓) · repo **1.350 → 1.079** ·
+anahtar taraması: ekranlarda kullanılan her anahtar EN kataloğunda · ad taraması 0 · kareler `karne/web/ns3/<ekran>-{en,tr}.png` (20; headless Chrome 393 geniş).
+
+**Açık / sonraki dilimlere:** sim kaynaklı metin (quest/ilk hafta başlıkları, kozmetik adları, `me.reason`, tasfiye gerekçesi, oy seçenekleri) `sim/*`'de — D3 sahipliği dışı ·
+`core/format` `fmtDays`/`fmtDuration` "day(s)" İngilizce (ortak dosya, sahibi yok) · 347 TR bekleyen → TR denetim oturumu · 393 genişlikte bazı satırlar taşıyor (prototipte de; K denetimi).
+
 ## 2026-09-28 · W2-ns terminal/forge/packs/inventory (dilim D2) — dal `sk-w2-ns2` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns2`, Vite 5185
 
 Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D2 + §5. Model Opus 5.5; forge/packs/inventory üç alt ajana (ayrık dosya), terminal bu oturum.

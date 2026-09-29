@@ -13,16 +13,18 @@ import { LFA_BASE_BY_ID } from '../sim/lfa'
 import { demoMintAddress } from '../sim/nft'
 import { TOKEN_ACCOUNT_RENT_SOL } from '../sim/rewards'
 import { useGame, type NftInfo, type WalletKind } from '../store/store'
+import { useTranslation } from '../i18n'
 
-const WALLET_NAME: Record<WalletKind, string> = {
-  passkey: 'Passkey',
-  'social-google': 'Google sign-in',
-  'social-x': 'X sign-in',
-  'social-apple': 'Apple sign-in',
-  phantom: 'Phantom',
-  jupiter: 'Jupiter Wallet',
-  metamask: 'MetaMask',
-  'jupiter-mobile': 'Jupiter Mobile',
+// Names live in the `account` catalog as `walletKind.<kind>`.
+const WALLET_KINDS: Record<WalletKind, string> = {
+  passkey: 'walletKind.passkey',
+  'social-google': 'walletKind.socialGoogle',
+  'social-x': 'walletKind.socialX',
+  'social-apple': 'walletKind.socialApple',
+  phantom: 'walletKind.phantom',
+  jupiter: 'walletKind.jupiter',
+  metamask: 'walletKind.metamask',
+  'jupiter-mobile': 'walletKind.jupiterMobile',
 }
 
 type Tx = { id: string; at: number; title: string; amount: string; positive: boolean; signature: string; confirmMs: number }
@@ -53,6 +55,7 @@ function TokenRow({ symbol, name, info, note, amount, value }: { symbol: string;
 }
 
 export function Wallet() {
+  const { t } = useTranslation('account')
   const wallet = useGame((s) => s.wallet)
   const balances = useGame((s) => s.balances)
   const keyboards = useGame((s) => s.keyboards)
@@ -64,24 +67,24 @@ export function Wallet() {
   const firstKeysPaid = useGame((s) => s.competition.firstKeysPaid)
 
   const nfts: NftRow[] = [
-    ...keyboards.flatMap((k) => (k.nft ? [{ id: k.id, name: displayName(k), kind: 'Keyboard', nft: k.nft, icon: <KeyboardIcon tier={k.tier} size={28} /> }] : [])),
-    ...masters.flatMap((m) => (m.nft ? [{ id: m.id, name: `${tierName(m.tier)} Master +${m.plus}`, kind: 'Master', nft: m.nft, icon: <KeyboardIcon tier={m.tier} size={28} /> }] : [])),
+    ...keyboards.flatMap((k) => (k.nft ? [{ id: k.id, name: displayName(k), kind: t('nftKind.keyboard'), nft: k.nft, icon: <KeyboardIcon tier={k.tier} size={28} /> }] : [])),
+    ...masters.flatMap((m) => (m.nft ? [{ id: m.id, name: t('nftName.master', { tier: tierName(m.tier), plus: m.plus }), kind: t('nftKind.master'), nft: m.nft, icon: <KeyboardIcon tier={m.tier} size={28} /> }] : [])),
     ...cosmetics.flatMap((c) => {
       if (!c.nft) return []
       const def = COSMETIC_BY_ID[c.defId]
-      return [{ id: c.id, name: def?.name ?? 'Cosmetic', kind: def ? KIND_LABEL[def.kind] : 'Cosmetic', nft: c.nft, icon: def ? <CosmeticGlyph kind={def.kind} rarity={def.rarity} size={28} /> : null }]
+      return [{ id: c.id, name: def?.name ?? t('nftKind.cosmetic'), kind: def ? KIND_LABEL[def.kind] : t('nftKind.cosmetic'), nft: c.nft, icon: def ? <CosmeticGlyph kind={def.kind} rarity={def.rarity} size={28} /> : null }]
     }),
     ...lfaItems.flatMap((it) =>
       it.nft
-        ? [{ id: it.id, name: `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`, kind: 'LFK item', nft: it.nft, icon: <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} /> }]
+        ? [{ id: it.id, name: `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`, kind: t('nftKind.lfk'), nft: it.nft, icon: <LfaGlyph baseId={it.baseId} rarity={it.rarity} size={28} /> }]
         : [],
     ),
   ].sort((a, b) => b.nft.mintedAt - a.nft.mintedAt)
 
   // Converted scrolls are counted, not minted one by one with a record, in this demo.
   const scrollNfts = [
-    { id: 'copy', name: 'Copy Scroll', count: scrolls.copyNft },
-    { id: 'boost', name: 'Boost Scroll', count: scrolls.boostNft },
+    { id: 'copy', name: t('scroll.copy'), count: scrolls.copyNft },
+    { id: 'boost', name: t('scroll.boost'), count: scrolls.boostNft },
   ].filter((s) => s.count > 0)
   const nftTotal = nfts.length + scrolls.copyNft + scrolls.boostNft
 
@@ -89,9 +92,9 @@ export function Wallet() {
     ...cutoffs.flatMap((c) => {
       if (c.totalKey <= 0 && c.h2o <= 0) return []
       const parts = [c.totalKey > 0 ? `+${fmtKeys(c.totalKey, 2)}` : '', c.h2o > 0 ? `+${fmtAmount(c.h2o, 2)} H2O` : ''].filter(Boolean)
-      return [{ id: c.id, at: c.cutoffAt, title: c.rentKey > 0 ? 'Cutoff reward · token account opened' : 'Cutoff reward', amount: parts.join(' · '), positive: true, signature: c.txSignature, confirmMs: c.confirmMs }]
+      return [{ id: c.id, at: c.cutoffAt, title: c.rentKey > 0 ? t('activity.cutoffRent') : t('activity.cutoff'), amount: parts.join(' · '), positive: true, signature: c.txSignature, confirmMs: c.confirmMs }]
     }),
-    ...nfts.map((n) => ({ id: `mint-${n.id}`, at: n.nft.mintedAt, title: `NFT minted · ${n.name}`, amount: `−${fmtAmount(n.nft.h2oPaid, 2)} H2O`, positive: false, ...mintTx(n.nft.mint) })),
+    ...nfts.map((n) => ({ id: `mint-${n.id}`, at: n.nft.mintedAt, title: t('activity.minted', { name: n.name }), amount: `−${fmtAmount(n.nft.h2oPaid, 2)} H2O`, positive: false, ...mintTx(n.nft.mint) })),
   ].sort((a, b) => b.at - a.at)
 
   const keysValue = (balances.key / KEY_PER_KEYS) * DEMO.rewards.keysUsd
@@ -104,24 +107,24 @@ export function Wallet() {
         <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              WALLET · DEMO <Info id="wallet.page" />
+              {t('wallet.eyebrow')} <Info id="wallet.page" />
             </p>
-            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet ? wallet.handle : 'No wallet connected'}</h1>
+            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet ? wallet.handle : t('wallet.none')}</h1>
             {wallet ? (
               <p className="flex flex-wrap items-center gap-x-3 text-xs text-amber-dim">
                 <span className="font-mono text-amber">{shortAddress(wallet.address)}</span>
-                <span>{WALLET_NAME[wallet.kind]}</span>
+                <span>{t(WALLET_KINDS[wallet.kind])}</span>
                 <span className="flex items-center gap-1">
-                  session key until {new Date(wallet.sessionExpiresAt).toISOString().slice(11, 16)} UTC <Info id="wallet.session" />
+                  {t('wallet.sessionUntil', { time: new Date(wallet.sessionExpiresAt).toISOString().slice(11, 16) })} <Info id="wallet.session" />
                 </span>
               </p>
             ) : (
-              <p className="text-xs text-amber-dim">Use Connect in the top bar. It takes three seconds.</p>
+              <p className="text-xs text-amber-dim">{t('wallet.connectHint')}</p>
             )}
           </div>
           <p className="text-right text-[10px] text-amber-faint">
             <span className="inline-flex items-center gap-1">
-              on chain, at demo prices <Info id="wallet.value" />
+              {t('wallet.valueNote')} <Info id="wallet.value" />
             </span>
             <br />
             <span className="text-lg font-bold tabular-nums text-amber">{fmtUsd(keysValue + h2oValue)}</span>
@@ -132,63 +135,61 @@ export function Wallet() {
           <div className="space-y-4">
             <section className="rounded-lg border border-line bg-panel px-3 py-1">
               <ul>
-                <TokenRow symbol="SOL" name="SOL" info={<Info id="wallet.sol" />} note="none needed: Kora pays network fees" amount="0" value="$0.00" />
+                <TokenRow symbol="SOL" name="SOL" info={<Info id="wallet.sol" />} note={t('token.solNote')} amount="0" value="$0.00" />
                 <TokenRow
                   symbol="KEYS"
                   name="KEYS"
                   info={<Info id="wallet.keys" />}
-                  note={firstKeysPaid ? 'token account open' : 'token account opens with your first reward'}
+                  note={firstKeysPaid ? t('token.keysOpen') : t('token.keysOpensLater')}
                   amount={fmtKeys(balances.key, 2)}
-                  value={`${fmtUsd(keysValue)} at $${DEMO.rewards.keysUsd.toFixed(2)}`}
+                  value={t('token.valueAt', { value: fmtUsd(keysValue), price: DEMO.rewards.keysUsd.toFixed(2) })}
                 />
-                <TokenRow symbol="H2O" name="H2O" info={<Info id="bar.h2o" />} note="cools the keyboard’s AI; pays fees and mints" amount={`${fmtAmount(balances.h2o, 2)} H2O`} value={`${fmtUsd(h2oValue)} at $${DEMO.nft.h2oUsd.toFixed(2)}`} />
+                <TokenRow symbol="H2O" name="H2O" info={<Info id="bar.h2o" />} note={t('token.h2oNote')} amount={`${fmtAmount(balances.h2o, 2)} H2O`} value={t('token.valueAt', { value: fmtUsd(h2oValue), price: DEMO.nft.h2oUsd.toFixed(2) })} />
               </ul>
             </section>
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                KEYS TOKEN ACCOUNT <Info id="wallet.rent" />
+                {t('rent.title')} <Info id="wallet.rent" />
               </p>
               <p className="mt-1 text-amber/90">
                 {firstKeysPaid
-                  ? `Open. Its rent of ${TOKEN_ACCOUNT_RENT_SOL} SOL came out of your first KEYS reward; later rewards arrive in full, apart from the Keeper’s 1 KEYS shield.`
-                  : `Not open yet. Your first KEYS reward opens it and pays its ${TOKEN_ACCOUNT_RENT_SOL} SOL rent, once.`}
+                  ? t('rent.open', { sol: TOKEN_ACCOUNT_RENT_SOL })
+                  : t('rent.notOpen', { sol: TOKEN_ACCOUNT_RENT_SOL })}
               </p>
             </section>
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-              <p className="text-[10px] tracking-[0.25em] text-amber-dim">GAME BALANCES · NOT ON CHAIN</p>
+              <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('game.title')}</p>
               <dl className="mt-1 grid grid-cols-2 gap-2 tabular-nums">
                 <div>
                   <dt className="flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
-                    VIRTUAL DOLLARS <Info id="bar.usd" />
+                    {t('game.usd')} <Info id="bar.usd" />
                   </dt>
                   <dd className="text-amber">{fmtUsd(balances.usd)}</dd>
                 </div>
                 <div>
                   <dt className="flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
-                    GOLD <Info id="bar.gold" />
+                    {t('game.gold')} <Info id="bar.gold" />
                   </dt>
-                  <dd className="text-amber">{fmtAmount(balances.gold, 1)} gold</dd>
+                  <dd className="text-amber">{t('game.goldAmount', { n: fmtAmount(balances.gold, 1) })}</dd>
                 </div>
               </dl>
             </section>
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-              <p className="text-[10px] tracking-[0.25em] text-amber-dim">IN PHANTOM</p>
-              <p className="mt-1 text-amber/90">
-                In the product this address opens in Phantom, Jupiter Wallet or any Solana wallet with the same KEYS, H2O and NFTs, and every signature below opens in an explorer. This demo wallet exists only in this browser.
-              </p>
+              <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('phantom.title')}</p>
+              <p className="mt-1 text-amber/90">{t('phantom.body')}</p>
             </section>
           </div>
 
           <div className="space-y-4">
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                NFTS · {nftTotal} <Info id="wallet.nfts" />
+                {t('nfts.title', { n: nftTotal })} <Info id="wallet.nfts" />
               </p>
               {nftTotal === 0 ? (
-                <p className="mt-1 text-amber-dim">None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.</p>
+                <p className="mt-1 text-amber-dim">{t('nfts.empty')}</p>
               ) : (
                 <ul className="mt-1">
                   {nfts.map((n) => (
@@ -197,7 +198,7 @@ export function Wallet() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-amber">{n.name}</span>
                         <span className="block text-[10px] text-amber-faint">
-                          {n.kind} · mint <span className="font-mono">{shortAddress(n.nft.mint)}</span>
+                          {t('nfts.mint', { kind: n.kind })} <span className="font-mono">{shortAddress(n.nft.mint)}</span>
                         </span>
                       </span>
                       <span className="text-right text-[10px] tabular-nums text-amber-dim">{fmtAmount(n.nft.h2oPaid, 2)} H2O</span>
@@ -210,7 +211,7 @@ export function Wallet() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-amber">{s.name}</span>
-                        <span className="block text-[10px] text-amber-faint">Scroll · Core NFT</span>
+                        <span className="block text-[10px] text-amber-faint">{t('nfts.scrollKind')}</span>
                       </span>
                       <span className="text-right text-[10px] tabular-nums text-amber-dim">×{fmtInt(s.count)}</span>
                     </li>
@@ -221,20 +222,20 @@ export function Wallet() {
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                ACTIVITY <Info id="wallet.activity" />
+                {t('activity.title')} <Info id="wallet.activity" />
               </p>
               {activity.length === 0 ? (
-                <p className="mt-1 text-amber-dim">Nothing on chain yet. Your first cutoff reward will show up here within seconds of 00:00 UTC.</p>
+                <p className="mt-1 text-amber-dim">{t('activity.empty')}</p>
               ) : (
                 <ul className="mt-1">
-                  {activity.slice(0, 20).map((t) => (
-                    <li key={t.id} className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-line/60 py-2 last:border-b-0">
-                      <span className="min-w-0 truncate text-amber">{t.title}</span>
-                      <span className={`text-right tabular-nums ${t.positive ? 'text-data' : 'text-amber-dim'}`}>{t.amount}</span>
+                  {activity.slice(0, 20).map((tx) => (
+                    <li key={tx.id} className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-line/60 py-2 last:border-b-0">
+                      <span className="min-w-0 truncate text-amber">{tx.title}</span>
+                      <span className={`text-right tabular-nums ${tx.positive ? 'text-data' : 'text-amber-dim'}`}>{tx.amount}</span>
                       <span className="font-mono text-[10px] text-amber-faint">
-                        {shortAddress(t.signature)} · {new Date(t.at).toISOString().slice(0, 16).replace('T', ' ')}
+                        {shortAddress(tx.signature)} · {new Date(tx.at).toISOString().slice(0, 16).replace('T', ' ')}
                       </span>
-                      <span className="text-right text-[10px] tabular-nums text-amber-faint">confirmed in {(t.confirmMs / 1000).toFixed(1)} s</span>
+                      <span className="text-right text-[10px] tabular-nums text-amber-faint">{t('activity.confirmed', { s: (tx.confirmMs / 1000).toFixed(1) })}</span>
                     </li>
                   ))}
                 </ul>

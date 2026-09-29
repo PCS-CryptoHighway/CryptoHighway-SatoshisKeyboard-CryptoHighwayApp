@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { useEffect, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
@@ -17,25 +18,43 @@ import type { LaneBoard, TeamBoard } from '../sim/craft-field'
 import { laneReward } from '../sim/rewards'
 import type { Tier } from '../sim/keyboard'
 import { useGame, utcDayKey } from '../store/store'
+import { useTranslation } from '../i18n'
 
 type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
 type Period = 'daily' | 'weekly' | 'monthly' | 'all'
 
 type Row = { rank: number; handle: string; tier: Tier; plus: number; value: number; you: boolean; reward: string }
 
-const LANES: Array<{ id: Lane; label: string; group: 'CRAFT · KEYS' | 'PLAY' | 'NO REWARD' }> = [
-  { id: 'tradeAvg', label: 'Trade PnL average', group: 'CRAFT · KEYS' },
-  { id: 'account', label: 'Account %', group: 'CRAFT · KEYS' },
-  { id: 'team', label: 'Team', group: 'CRAFT · KEYS' },
-  { id: 'play', label: 'Cryptomarket', group: 'PLAY' },
-  { id: 'arcade', label: 'Arcade', group: 'PLAY' },
-  { id: 'manip', label: 'Manipulation', group: 'PLAY' },
-  { id: 'lfa', label: 'LFK', group: 'PLAY' },
-  { id: 'mergeFall', label: 'Merge Fall', group: 'PLAY' },
-  { id: 'arena', label: 'PvP Arena', group: 'PLAY' },
-  { id: 'volume', label: 'Volume', group: 'NO REWARD' },
-  { id: 'winRate', label: 'Win rate', group: 'NO REWARD' },
+type Group = 'ranked' | 'fun' | 'unrewarded'
+
+// Labels live in the `boards` catalog: `lane.<id>` and `group.<group>`.
+const LANES: Array<{ id: Lane; group: Group }> = [
+  { id: 'tradeAvg', group: 'ranked' },
+  { id: 'account', group: 'ranked' },
+  { id: 'team', group: 'ranked' },
+  { id: 'play', group: 'fun' },
+  { id: 'arcade', group: 'fun' },
+  { id: 'manip', group: 'fun' },
+  { id: 'lfa', group: 'fun' },
+  { id: 'mergeFall', group: 'fun' },
+  { id: 'arena', group: 'fun' },
+  { id: 'volume', group: 'unrewarded' },
+  { id: 'winRate', group: 'unrewarded' },
 ]
+
+const JOIN_HINT: Record<Lane, string> = {
+  play: 'join.play',
+  arcade: 'join.arcade',
+  manip: 'join.manip',
+  lfa: 'join.lfa',
+  mergeFall: 'join.mergeFall',
+  arena: 'join.arena',
+  tradeAvg: 'join.ranked',
+  account: 'join.ranked',
+  team: 'join.ranked',
+  volume: 'join.ranked',
+  winRate: 'join.ranked',
+}
 
 function craftPlayer() {
   const s = useGame.getState()
@@ -62,15 +81,16 @@ function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; yo
   return { rows: board.rows.map(map), you: board.you ? map(board.you) : null, ranked: board.ranked, ghost: board.ghost ? map(board.ghost) : null }
 }
 
-function formatValue(lane: Lane, v: number) {
+function formatValue(lane: Lane, v: number, t: TFunction) {
   if (lane === 'volume') return fmtUsd(v)
   if (lane === 'arcade') return fmtSignedUsd(v)
-  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return `${fmtInt(v)} pts`
+  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v) })
   if (lane === 'winRate') return `${v.toFixed(0)}%`
   return fmtPct(v)
 }
 
 export function Leaderboards() {
+  const { t } = useTranslation('boards')
   const [lane, setLane] = useState<Lane>('account')
   const [period, setPeriod] = useState<Period>('daily')
   const [board, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number; ghost: Row | null } | null>(null)
@@ -84,13 +104,13 @@ export function Leaderboards() {
     let cancelled = false
     const refresh = async () => {
       const s = useGame.getState()
-      const t = clock.now()
+      const at = clock.now()
       const player = craftPlayer()
       if (lane === 'arcade') {
         const start = s.competition.windowStart
         const rounds = s.arcade.filter((e) => e.settlement && e.closeAt > start)
         const profit = rounds.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0)
-        const b = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && rounds.length > 0 ? { handle: s.wallet.handle, profit, rounds: rounds.length } : null, top: 20 })
+        const b = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && rounds.length > 0 ? { handle: s.wallet.handle, profit, rounds: rounds.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arcadeH2OPool), 1)} H2O` : '')
         const map = (r: ArcadeBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: 'standard', plus: 0, value: r.profit, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
@@ -100,7 +120,7 @@ export function Leaderboards() {
         const start = s.competition.windowStart
         const matches = [...s.arena.duels, ...s.arena.royales].filter((m) => m.at > start)
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = arenaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && matches.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, points: matches.reduce((n, m) => n + m.points, 0), matches: matches.length } : null, top: 20 })
+        const b = arenaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && matches.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, points: matches.reduce((n, m) => n + m.points, 0), matches: matches.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arenaH2OPool), 1)} H2O` : '')
         const map = (r: ArenaBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.points, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
@@ -110,7 +130,7 @@ export function Leaderboards() {
         const start = s.competition.windowStart
         const games = s.mergeFall.games.filter((g) => g.at > start)
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = mergeFallBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && games.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...games.map((g) => g.score)), games: games.length } : null, top: 20 })
+        const b = mergeFallBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && games.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...games.map((g) => g.score)), games: games.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.mergeH2OPool), 1)} H2O` : '')
         const map = (r: MfBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.score, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
@@ -120,7 +140,7 @@ export function Leaderboards() {
         const start = s.competition.windowStart
         const runs = s.lfa.runs.filter((r) => r.at > start)
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = lfaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && runs.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...runs.map((r) => r.score)), runs: runs.length } : null, top: 20 })
+        const b = lfaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && runs.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...runs.map((r) => r.score)), runs: runs.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.lfaH2OPool), 1)} H2O` : '')
         const map = (r: LfaBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.score, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
@@ -131,7 +151,7 @@ export function Leaderboards() {
         const realized = s.manip.realized.filter((r) => r.at > start)
         const pnlPct = (realized.reduce((n, r) => n + r.pnl, 0) / Math.max(1, s.competition.startBalance)) * 100
         const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = manipBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: t, you: s.wallet && realized.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct, orders: realized.length } : null, top: 20 })
+        const b = manipBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && realized.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct, orders: realized.length } : null, top: 20 })
         const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.manipH2OPool), 1)} H2O` : '')
         const map = (r: ManipBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.pnlPct, you: r.you, reward: reward(r.rank) })
         if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
@@ -146,7 +166,7 @@ export function Leaderboards() {
           seed: s.worldSeed,
           dayKey: utcDayKey(start),
           dayStart: start,
-          now: t,
+          now: at,
           playersLive: DEMO.field.playersLive,
           you: s.wallet ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct } : null,
           top: 20,
@@ -157,8 +177,8 @@ export function Leaderboards() {
         return
       }
       if ((lane === 'tradeAvg' || lane === 'account') && period !== 'daily') {
-        const since = period === 'weekly' ? Date.parse(`${weekKey(t)}T00:00:00Z`) : period === 'monthly' ? Date.parse(`${monthKey(t)}-01T00:00:00Z`) : 0
-        const days = period === 'all' ? Math.max(1, s.cutoffs.length + 1) : Math.max(1, Math.ceil((utcMidnight(t) + DAY_MS - since) / DAY_MS))
+        const since = period === 'weekly' ? Date.parse(`${weekKey(at)}T00:00:00Z`) : period === 'monthly' ? Date.parse(`${monthKey(at)}-01T00:00:00Z`) : 0
+        const days = period === 'all' ? Math.max(1, s.cutoffs.length + 1) : Math.max(1, Math.ceil((utcMidnight(at) + DAY_MS - since) / DAY_MS))
         const past = s.cutoffs.filter((c) => c.windowStart >= since)
         const today = player?.trades ?? []
         const trades = past.reduce((n, c) => n + c.craftTrades, 0) + today.length
@@ -167,7 +187,7 @@ export function Leaderboards() {
         const pool = period === 'weekly' ? DEMO.rewards.weeklyPool : period === 'monthly' ? DEMO.rewards.monthlyPool : 0
         const b = await callSim('periodBoard', {
           seed: s.worldSeed,
-          periodKey: period === 'all' ? 'all-time' : period === 'weekly' ? weekKey(t) : monthKey(t),
+          periodKey: period === 'all' ? 'all-time' : period === 'weekly' ? weekKey(at) : monthKey(at),
           days,
           lane,
           pool,
@@ -177,7 +197,7 @@ export function Leaderboards() {
         if (!cancelled) setBoard(fromLane(b, lane, pool))
         return
       }
-      const b = await callSim('craftBoards', { seed: s.worldSeed, windowStart: s.competition.windowStart, now: t, player, top: 20 })
+      const b = await callSim('craftBoards', { seed: s.worldSeed, windowStart: s.competition.windowStart, now: at, player, top: 20 })
       if (cancelled) return
       setTeam(b.team)
       if (lane !== 'team') setBoard(fromLane(b[lane], lane, lane === 'volume' || lane === 'winRate' ? 0 : 625))
@@ -191,7 +211,7 @@ export function Leaderboards() {
   }, [lane, period, periodic, windowStart])
 
   const max = board ? Math.max(0.0001, ...board.rows.map((r) => Math.abs(r.value))) : 1
-  const groups = ['CRAFT · KEYS', 'PLAY', 'NO REWARD'] as const
+  const groups: readonly Group[] = ['ranked', 'fun', 'unrewarded']
 
   return (
     <div className="min-h-dvh">
@@ -199,11 +219,11 @@ export function Leaderboards() {
       <main className="mx-auto max-w-[1100px] px-3 py-4">
         <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.35em] text-amber-dim">LEADERBOARDS</p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Who’s on top, live</h1>
+            <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('eyebrow')}</p>
+            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('title')}</h1>
           </div>
           <p className="flex items-center gap-2 text-sm tabular-nums">
-            cutoff in <b className="text-amber">{fmtDuration(nextCutoffAt(windowStart) - now)}</b> <Info id="craft.cutoff" />
+            {t('cutoffIn')} <b className="text-amber">{fmtDuration(nextCutoffAt(windowStart) - now)}</b> <Info id="craft.cutoff" />
           </p>
         </header>
 
@@ -211,7 +231,7 @@ export function Leaderboards() {
           {groups.map((g) => (
             <div key={g}>
               <p className="mb-1 flex items-center gap-1.5 text-[9px] tracking-[0.25em] text-amber-faint">
-                {g} {g === 'NO REWARD' ? <Info id="boards.unrewarded" /> : g === 'PLAY' ? <Info id="boards.play" /> : <Info id="craft.lanes" />}
+                {t(`group.${g}`)} {g === 'unrewarded' ? <Info id="boards.unrewarded" /> : g === 'fun' ? <Info id="boards.play" /> : <Info id="craft.lanes" />}
               </p>
               <div className="flex gap-1">
                 {LANES.filter((l) => l.group === g).map((l) => (
@@ -225,7 +245,7 @@ export function Leaderboards() {
                     }}
                     className={`rounded-sm border px-2.5 py-1 text-[11px] ${lane === l.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
                   >
-                    {l.label}
+                    {t(`lane.${l.id}`)}
                   </button>
                 ))}
               </div>
@@ -245,7 +265,7 @@ export function Leaderboards() {
                 }}
                 className={`rounded-sm border px-2 py-0.5 text-[10px] tracking-[0.15em] ${period === p ? 'border-amber text-amber' : 'border-line text-amber-dim'}`}
               >
-                {p === 'all' ? 'ALL TIME' : p.toUpperCase()}
+                {t(`period.${p}`)}
               </button>
             ))}
             <Info id="boards.periods" />
@@ -255,31 +275,31 @@ export function Leaderboards() {
         {lane === 'team' ? (
           <section className="rounded-lg border border-line bg-panel p-3 text-xs">
             {!team ? (
-              <p className="text-amber-dim">Loading teams…</p>
+              <p className="text-amber-dim">{t('loadingTeams')}</p>
             ) : (
               <>
                 <ol className="space-y-1">
-                  {team.rows.map((t) => (
-                    <li key={t.teamId} className={`flex items-center gap-3 rounded-sm px-2 py-1.5 tabular-nums ${t.you ? 'border border-amber bg-amber/10' : ''}`}>
-                      <span className="w-8 text-amber-dim">{t.rank === 1 ? '♛' : `#${t.rank}`}</span>
-                      <span className="min-w-0 flex-1 truncate font-bold">{t.name}</span>
-                      <span className="text-amber-dim">{t.members} active</span>
-                      <span className={t.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(t.score)}</span>
-                      <span className="w-24 text-right text-amber">{laneReward(t.rank) > 0 ? fmtKeys(Math.round(laneReward(t.rank) * KEY_PER_KEYS), 1) : ''}</span>
+                  {team.rows.map((tm) => (
+                    <li key={tm.teamId} className={`flex items-center gap-3 rounded-sm px-2 py-1.5 tabular-nums ${tm.you ? 'border border-amber bg-amber/10' : ''}`}>
+                      <span className="w-8 text-amber-dim">{tm.rank === 1 ? '♛' : `#${tm.rank}`}</span>
+                      <span className="min-w-0 flex-1 truncate font-bold">{tm.name}</span>
+                      <span className="text-amber-dim">{t('team.active', { n: tm.members })}</span>
+                      <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score)}</span>
+                      <span className="w-24 text-right text-amber">{laneReward(tm.rank) > 0 ? fmtKeys(Math.round(laneReward(tm.rank) * KEY_PER_KEYS), 1) : ''}</span>
                     </li>
                   ))}
                 </ol>
                 {team.you && (
                   <div className="mt-3 rounded-md border border-line p-2">
                     <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                      YOUR TEAM · {team.you.name} · #{team.you.rank} of {fmtInt(team.ranked)} <Info id="craft.team" />
+                      {t('team.yours', { name: team.you.name, rank: team.you.rank, total: fmtInt(team.ranked) })} <Info id="craft.team" />
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {team.topFive.map((m) => (
                         <li key={m.handle} className={`flex justify-between tabular-nums ${m.you ? 'text-amber' : 'text-amber-dim'}`}>
                           <span>{m.handle}</span>
                           <span>
-                            {fmtPct(m.value)} · share {(m.share * 100).toFixed(0)}%
+                            {t('team.share', { value: fmtPct(m.value), share: (m.share * 100).toFixed(0) })}
                           </span>
                         </li>
                       ))}
@@ -292,14 +312,14 @@ export function Leaderboards() {
         ) : (
           <section className="rounded-lg border border-line bg-panel p-3 text-xs">
             {!board ? (
-              <p className="text-amber-dim">Loading the board…</p>
+              <p className="text-amber-dim">{t('loadingBoard')}</p>
             ) : (
               <>
                 <p className="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                  <span>{fmtInt(board.ranked)} RANKED</span>
+                  <span>{t('rankedCount', { n: fmtInt(board.ranked) })}</span>
                   {lastCutoff && (lane === 'tradeAvg' || lane === 'account') && (
                     <>
-                      <span>· WINNER RECORDS OPEN AFTER EACH CUTOFF</span>
+                      <span>{t('recordsOpen')}</span>
                       <Info id="boards.records" />
                     </>
                   )}
@@ -312,7 +332,7 @@ export function Leaderboards() {
                         <span className="w-8 text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span>
                         <KeyboardIcon tier={r.tier} size={22} />
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
-                        <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value)}</span>
+                        <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value, t)}</span>
                         <span className="hidden w-24 text-right text-amber sm:inline">{r.reward}</span>
                       </span>
                     </li>
@@ -324,19 +344,19 @@ export function Leaderboards() {
                       <div className="flex items-center gap-3 rounded-sm border border-dashed border-line px-2 py-1 tabular-nums opacity-60">
                         <span className="w-8 text-amber-dim">#{fmtInt(board.ghost.rank)}</span>
                         <span className="min-w-0 flex-1 truncate">{board.ghost.handle}</span>
-                        <span>{formatValue(lane, board.ghost.value)}</span>
+                        <span>{formatValue(lane, board.ghost.value, t)}</span>
                         <Info id="craft.ghost" />
                       </div>
                     )}
                     <div className="flex items-center gap-3 rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold tabular-nums">
                       <span className="w-14">#{fmtInt(board.you.rank)}</span>
                       <span className="min-w-0 flex-1 truncate">{board.you.handle}</span>
-                      <span>{formatValue(lane, board.you.value)}</span>
+                      <span>{formatValue(lane, board.you.value, t)}</span>
                       <span className="hidden w-24 text-right sm:inline">{board.you.reward}</span>
                     </div>
                   </div>
                 )}
-                {!board.you && <p className="mt-2 text-amber-dim">{lane === 'play' ? 'Trade in Play to appear here.' : lane === 'arcade' ? 'Play an Arcade round to appear here.' : lane === 'manip' ? 'Close a position or sell a token in manipulation mode to appear here.' : lane === 'lfa' ? 'Finish an LFK run or focus session to appear here.' : lane === 'mergeFall' ? 'Finish a Merge Fall game to appear here.' : lane === 'arena' ? 'Finish a duel or a battle royale to appear here.' : 'Close a Craft trade to appear here.'}</p>}
+                {!board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
               </>
             )}
           </section>

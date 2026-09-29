@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import { toString as qrToString } from 'qrcode'
 import { useEffect, useMemo, useState } from 'react'
 import { pushToast } from '../components/fx/toastStore'
@@ -10,6 +11,7 @@ import { fmtAmount, fmtDuration } from '../core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
+import { useTranslation } from '../i18n'
 import { giftCode, inviteCode, inviteStage } from '../sim/growth'
 import { makeHandle } from '../sim/handles'
 import { networkFeeInH2O } from '../sim/nft'
@@ -27,20 +29,22 @@ function Qr({ text, size = 132 }: { text: string; size?: number }) {
       alive = false
     }
   }, [text])
-  return <div aria-label="QR code" role="img" className="shrink-0 overflow-hidden rounded-sm border border-line" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />
+  const { t } = useTranslation('growth')
+  return <div aria-label={t('invite.qr')} role="img" className="shrink-0 overflow-hidden rounded-sm border border-line" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />
 }
 
 const STAGES = ['sent', 'joined', 'playing'] as const
 const SOL_WATCH = ['SOLUSDT'] as const
 
-function giftStatus(g: GiftEntry, now: number): { label: string; tone: string } {
-  if (g.status === 'claimed') return { label: `Claimed by ${g.friend ?? 'your friend'} in Jupiter Mobile`, tone: 'text-data' }
-  if (g.status === 'returned') return { label: 'Not claimed: returned to you', tone: 'text-amber-dim' }
-  if (g.status === 'clawed-back') return { label: 'Taken back before anyone claimed it', tone: 'text-amber-dim' }
-  return { label: `Waiting to be claimed · returns in ${fmtDuration(g.expiresAt - now)}`, tone: 'text-amber' }
+function giftStatus(g: GiftEntry, now: number, t: TFunction): { label: string; tone: string } {
+  if (g.status === 'claimed') return { label: t('gift.claimedBy', { friend: g.friend ?? t('gift.yourFriend') }), tone: 'text-data' }
+  if (g.status === 'returned') return { label: t('gift.returned'), tone: 'text-amber-dim' }
+  if (g.status === 'clawed-back') return { label: t('gift.clawedBack'), tone: 'text-amber-dim' }
+  return { label: t('gift.waiting', { left: fmtDuration(g.expiresAt - now) }), tone: 'text-amber' }
 }
 
 export function Invite() {
+  const { t } = useTranslation('growth')
   const wallet = useGame((s) => s.wallet)
   const seed = useGame((s) => s.worldSeed)
   const invites = useGame((s) => s.invites)
@@ -62,9 +66,9 @@ export function Invite() {
   const copy = async (text: string, what: string) => {
     try {
       await navigator.clipboard.writeText(text)
-      pushToast({ tone: 'good', title: `${what} copied` })
+      pushToast({ tone: 'good', title: t('toast.copied', { what }) })
     } catch {
-      pushToast({ tone: 'info', title: `Copy it by hand: ${text}` })
+      pushToast({ tone: 'info', title: t('toast.byHand', { text }) })
     }
   }
 
@@ -73,25 +77,25 @@ export function Invite() {
       <AppBar />
       <main className="mx-auto max-w-[1100px] px-3 py-4">
         <header className="mb-4">
-          <p className="text-[10px] tracking-[0.35em] text-amber-dim">INVITE AND GIFT</p>
-          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">Bring someone to the keyboard</h1>
+          <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('invite.eyebrow')}</p>
+          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('invite.title')}</h1>
         </header>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <section className="rounded-lg border border-line bg-panel p-4 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-              INVITE <Info id="invite.page" />
+              {t('invite.section')} <Info id="invite.page" />
             </p>
             <div className="mt-3 flex gap-3">
               <Qr text={`https://${link}`} />
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] tracking-[0.2em] text-amber-dim">YOUR LINK · DEMO</p>
+                <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('invite.yourLink')}</p>
                 <p className="truncate text-sm font-bold text-amber">{link}</p>
-                <button type="button" disabled={!wallet} onPointerDown={() => void copy(`https://${link}`, 'Invite link')} className="mt-2 rounded-sm border border-amber-dim px-2 py-1 text-amber hover:border-amber disabled:opacity-40">
-                  Copy link
+                <button type="button" disabled={!wallet} onPointerDown={() => void copy(`https://${link}`, t('invite.linkWhat'))} className="mt-2 rounded-sm border border-amber-dim px-2 py-1 text-amber hover:border-amber disabled:opacity-40">
+                  {t('invite.copyLink')}
                 </button>
                 <p className="mt-2 text-amber/90">
-                  You both earn {DEMO.invite.inviterGold} gold the moment they start playing. Signing up alone earns nothing, so a bot that never plays earns nothing.
+                  {t('invite.rule', { gold: DEMO.invite.inviterGold })}
                 </p>
               </div>
             </div>
@@ -105,7 +109,7 @@ export function Invite() {
               }}
               className="pressable mt-3 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40"
             >
-              Try it with a demo friend
+              {t('invite.tryDemo')}
             </button>
             {invites.length > 0 && (
               <ul className="mt-3 space-y-2">
@@ -117,13 +121,13 @@ export function Invite() {
                       <div className="flex items-center justify-between gap-2">
                         <b className="text-amber">{inv.handle}</b>
                         <span className={`flex items-center gap-1.5 ${inv.rewarded ? 'text-data' : 'text-amber-dim'}`}>
-                          {inv.rewarded ? `+${DEMO.invite.inviterGold} gold for you · +${DEMO.invite.inviteeGold} for them` : 'reward waits for their first game'} <Info id="invite.page" />
+                          {inv.rewarded ? t('invite.rewarded', { you: DEMO.invite.inviterGold, them: DEMO.invite.inviteeGold }) : t('invite.rewardWaits')} <Info id="invite.page" />
                         </span>
                       </div>
                       <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] tracking-[0.15em]">
                         {STAGES.map((s, i) => (
                           <span key={s} className={`rounded-sm border px-1.5 py-0.5 text-center ${i <= at ? 'border-amber text-amber' : 'border-line text-amber-faint'}`}>
-                            {s === 'sent' ? 'LINK SENT' : s === 'joined' ? 'SIGNED UP' : 'PLAYING'}
+                            {t(`invite.stage.${s}`)}
                           </span>
                         ))}
                       </div>
@@ -136,11 +140,11 @@ export function Invite() {
 
           <section className="rounded-lg border border-line bg-panel p-4 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-              GIFT H2O · JUPITER SEND <Info id="gift.page" />
+              {t('gift.section')} <Info id="gift.page" />
             </p>
-            <p className="mt-2 text-amber/90">For a friend with no wallet yet. They claim it in Jupiter Mobile, which creates their wallet, and they play with it.</p>
+            <p className="mt-2 text-amber/90">{t('gift.lead')}</p>
             <label htmlFor="gift-amount" className="mt-3 block text-[10px] tracking-[0.2em] text-amber-dim">
-              AMOUNT
+              {t('gift.amount')}
             </label>
             <div className="mt-1 flex items-center gap-2">
               <input
@@ -158,7 +162,7 @@ export function Invite() {
               ))}
             </div>
             <p className="mt-2 flex flex-wrap items-center gap-1.5 tabular-nums text-amber-dim">
-              Network fee {fmtAmount(fee, 2)} H2O · you have {fmtAmount(h2o, 2)} H2O · no other fee <Info id="craft.fee" />
+              {t('gift.fee', { fee: fmtAmount(fee, 2), have: fmtAmount(h2o, 2) })} <Info id="craft.fee" />
             </p>
             <button
               type="button"
@@ -172,20 +176,20 @@ export function Invite() {
               }}
               className="pressable mt-3 rounded-md bg-data px-3 py-2 font-bold text-ink disabled:opacity-40"
             >
-              Create gift link
+              {t('gift.create')}
             </button>
 
             {latest && latest.status === 'waiting' && (
               <div className="mt-3 flex gap-3 rounded-md border border-data-dim p-2.5">
                 <Qr text={`JUPITER SEND DEMO ${latest.code}`} size={112} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">INVITE CODE · DEMO</p>
+                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.codeTitle')}</p>
                   <p className="break-all font-bold text-data">{latest.code}</p>
                   <p className="mt-1 flex items-center gap-1.5 text-ember">
-                    The code works like a key: whoever holds it holds the H2O. <Info id="gift.code" />
+                    {t('gift.codeWarning')} <Info id="gift.code" />
                   </p>
-                  <button type="button" onPointerDown={() => void copy(latest.code, 'Invite code')} className="mt-2 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim">
-                    Copy code
+                  <button type="button" onPointerDown={() => void copy(latest.code, t('gift.codeWhat'))} className="mt-2 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim">
+                    {t('gift.copyCode')}
                   </button>
                 </div>
               </div>
@@ -194,7 +198,7 @@ export function Invite() {
             {gifts.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {gifts.map((g, i) => {
-                  const status = giftStatus(g, now)
+                  const status = giftStatus(g, now, t)
                   return (
                     <li key={g.id} className="rounded-md border border-line p-2">
                       <div className="flex items-center justify-between gap-2 tabular-nums">
@@ -211,10 +215,10 @@ export function Invite() {
                             }}
                             className="rounded-sm border border-data px-2 py-1 text-data"
                           >
-                            Friend claims · demo
+                            {t('gift.friendClaims')}
                           </button>
                           <button type="button" onPointerDown={() => useGame.getState().clawBackGift(g.id, clock.now())} className="rounded-sm border border-line px-2 py-1 text-amber-dim hover:text-amber">
-                            Take it back
+                            {t('gift.takeBack')}
                           </button>
                         </div>
                       )}
@@ -224,7 +228,7 @@ export function Invite() {
               </ul>
             )}
             <p className="mt-3 text-[10px] text-amber-faint">
-              Unclaimed gifts return to you after {Math.round(DEMO.gift.expiryMs / 3_600_000)} hours (demo). Claiming works only in Jupiter Mobile. Invite gold still comes when your friend starts playing.
+              {t('gift.footer', { hours: Math.round(DEMO.gift.expiryMs / 3_600_000) })}
             </p>
           </section>
         </div>
