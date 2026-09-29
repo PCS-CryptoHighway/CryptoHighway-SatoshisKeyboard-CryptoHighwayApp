@@ -148,7 +148,7 @@ drop karesinde mumlar yerinde, ortada `OFFLINE · last price $83,504.01 · 11s a
 (başlıktaki son fiyatla aynı). **Geçiş (3/3 ölçüm):** OFFLINE → LIVE ≈ 1,0 sn ·
 LIVE → OFFLINE satırı ≈ 5,8 sn · hiç fiyatsız açılışta satır ≈ 5,3 sn.
 
-⏸ **Bulgu (K10 dışı, kod yazılmadı):** sayfa OFFLINE açılıp sonra LIVE'a
+✅ **Kapandı (K10b, aşağıda).** ~~⏸~~ **Bulgu (K10 dışı, kod yazılmadı):** sayfa OFFLINE açılıp sonra LIVE'a
 dönerse grafik geçmişi yeniden çekilmiyor (`PriceChart` `fetchCandles` market
 başına bir kez); yalnız dönüşten sonraki tikler mum olur. Öneri: durum
 `offline → live` olunca `fetchCandles` bir kez daha (tek `useEffect`, F'nin).
@@ -171,3 +171,27 @@ Geçmiş `GET /sk/flow/liquidations`. Ayrıntı: `Server-m3-akis/DURUM.md` › M
 Ne zaman: ana sunucu açılıp M3 birleşince, K10 LIVE karesiyle tek turda.
 
 K10 (09-29 03:4x): K10 bitti (OFFLINE + LIVE + düşüş kareleri), son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: yok — açık ⏸: geçmişi yeniden çekme (öneri), `/sk/flow` bağı G'den sonra; birleştirme Reader'ın (sıra C → D1..D4 → E → A → B → F; ns2 ile üç dosyada çakışma, F'nin OFFLINE davranışı kazanır, anahtar tablosu yukarıda).
+
+## 2026-09-29 · K10b — OFFLINE → LIVE dönüşünde grafik geçmişi yeniden okunur (dal `sk-w3-fiyat`)
+
+**Sayfa OFFLINE açılıp LIVE'a dönünce grafik artık geçmiş mumlarla doluyor.**
+Grafiğin veri mantığı `PriceChart`'tan çıktı, `sim/candles.ts` › `followCandles`
+oldu (React'siz, testli): ilk okuma + canlı tikler + durum `offline → live`
+olunca geçmiş **bir kez daha** okunur. Market değişimi eskisi gibi (effect
+yeniden kurulur). **Tek okuma kuralı:** yeni okuma eskisini `abort` eder, geç
+gelen eski cevap sürüm sayacıyla atılır; okuma sürerken gelen tikler bekler,
+geçmişten sonra işlenir. LIVE kaldıkça yeni okuma yok. İlk okumadan sonra
+grafik gerçek zamana kayar; yeniden okumada kaydırma yapılmaz.
+
+**Kanıt:** `tsc` temiz · `vite build` OK · **23 süit · 192/192** (190 + 2 yeni
+`tests/price-feed.test.ts` › "chart history after OFFLINE": OFFLINE açılış →
+LIVE → 3 geçmiş mum grafikte + LIVE'ı getiren tik geçmişten sonra; eski okumanın
+geç cevabı atılır). Mutasyon denetimi: yeniden okuma kapatılınca 2 test, sürüm
+koruması kapatılınca yarış testi kırmızı. Kareler `karne/web/fiyat/k10b-*`
+(K10 yöntemi: başsız Chrome + CDP, `/sk-api/*` yalnız o sekmede engellenip 9 sn
+sonra bırakıldı; yerel 3000'e dokunulmadı): `k10b-{393,desktop}-before-*` =
+8755525 ağacı — LIVE'da grafikte tek mum, dönüşte 0 grafik isteği;
+`k10b-{393,desktop}-after-*` = bu commit — LIVE'da grafik geçmişle dolu,
+dönüşten 0,1–0,3 sn sonra tam bir çift istek (`1m` + `1s`).
+
+K10b (09-29 03:5x): bitti, son commit bu satırın commit'i, commit'siz dosyalar 0, sıradaki adım: yok — açık ⏸: `/sk/flow` bağı G'den sonra; birleştirme Reader'ın (sıra aynı).

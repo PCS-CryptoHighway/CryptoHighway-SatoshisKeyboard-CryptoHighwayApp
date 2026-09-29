@@ -1,4 +1,5 @@
 import { coinOf, fetchChart, type ChartPoint } from '../api/priceFeed'
+import { subscribeFeedStatus, subscribePrice, type FeedStatus } from './prices'
 
 // One-minute candles: history from the game server's price record, then built live from price ticks.
 // The server keeps prices, not candles: minutes with second-level prices get their real high and low;
@@ -76,4 +77,74 @@ export function applyTick(last: Candle | undefined, price: number, tsMs: number)
   if (!last || time > last.time) return { candle: { time, open: price, high: price, low: price, close: price }, isNew: true }
   if (time < last.time) return null
   return { candle: { ...last, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price }, isNew: false }
+}
+
+export type CandleSink = {
+  set: (candles: readonly Candle[]) => void
+  update: (candle: Candle) => void
+  loaded: (first: boolean) => void
+}
+
+// History from the server, then candles built from live ticks. When the feed comes back LIVE after OFFLINE,
+// the history is read once more: the minutes missed while offline are on the server's record.
+// One read at a time: a new read aborts the previous one, and a late answer from an old read is dropped.
+export function followCandles(symbol: string, sink: CandleSink, limit = 300): () => void {
+  let last: Candle | undefined
+  let buffered: Array<{ price: number; ts: number }> = []
+  let loading = false
+  let loadedOnce = false
+  let version = 0
+  let controller: AbortController | null = null
+  let status: FeedStatus | null = null
+
+  const apply = (price: number, ts: number) => {
+    const next = applyTick(last, price, ts)
+    if (!next) return
+    last = next.candle
+    sink.update(next.candle)
+  }
+
+  const load = () => {
+    controller?.abort()
+    const ctrl = new AbortController()
+    const v = ++version
+    controller = ctrl
+    loading = true
+    void fetchCandles(symbol, limit, ctrl.signal)
+      .catch(() => null)
+      .then((candles) => {
+        if (ctrl.signal.aborted || v !== version) return
+        controller = null
+        if (candles && candles.length > 0) {
+          sink.set(candles)
+          last = candles[candles.length - 1]
+        }
+        loading = false
+        const pending = buffered
+        buffered = []
+        for (const b of pending) apply(b.price, b.ts)
+        sink.loaded(!loadedOnce)
+        loadedOnce = true
+      })
+  }
+
+  // The first read starts before the subscriptions, so a price already known waits for the history too.
+  load()
+  // Status first: on offline → live the read starts before that tick arrives, so the tick waits for the history.
+  const stopStatus = subscribeFeedStatus(symbol, (next) => {
+    const back = status === 'offline' && next === 'live'
+    status = next
+    if (back) load()
+  })
+  const stopPrice = subscribePrice(symbol, (tick) => {
+    if (loading) buffered.push({ price: tick.price, ts: tick.ts })
+    else apply(tick.price, tick.ts)
+  })
+
+  return () => {
+    version++
+    controller?.abort()
+    stopPrice()
+    stopStatus()
+  }
 }

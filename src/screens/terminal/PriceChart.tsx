@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
 import { fmtAgo, fmtPrice } from '../../core/format'
-import { applyTick, fetchCandles, type Candle } from '../../sim/candles'
+import { followCandles, type Candle } from '../../sim/candles'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
-import { subscribePrice } from '../../sim/prices'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 
@@ -15,7 +14,6 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   const hostRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
-  const lastRef = useRef<Candle | undefined>(undefined)
   const linesRef = useRef<IPriceLine[]>([])
   const stored = useGame((s) => s.positions.find((p) => p.marketId === marketId))
   // A focus session passes its own position; the terminal's lives in the store.
@@ -60,42 +58,15 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   useEffect(() => {
     const series = seriesRef.current
     if (!series) return
-    const market = MARKET_BY_ID[marketId]
-    const controller = new AbortController()
-    const buffered: Array<{ price: number; ts: number }> = []
-    let ready = false
-    lastRef.current = undefined
     series.setData([])
-
-    const apply = (price: number, ts: number) => {
-      const next = applyTick(lastRef.current, price, ts)
-      if (!next) return
-      lastRef.current = next.candle
-      series.update(toBar(next.candle))
-    }
-
-    const unsubscribe = subscribePrice(market.symbol, (tick) => {
-      if (ready) apply(tick.price, tick.ts)
-      else buffered.push({ price: tick.price, ts: tick.ts })
+    // History from the server, read again when the feed comes back LIVE; without it the chart starts from the live ticks alone.
+    return followCandles(MARKET_BY_ID[marketId].symbol, {
+      set: (candles) => series.setData(candles.map(toBar)),
+      update: (candle) => series.update(toBar(candle)),
+      loaded: (first) => {
+        if (first) chartRef.current?.timeScale().scrollToRealTime()
+      },
     })
-
-    void (async () => {
-      // History from the server; without it the chart starts from the live ticks alone.
-      const candles = await fetchCandles(market.symbol, 300, controller.signal)
-      if (controller.signal.aborted) return
-      if (candles && candles.length > 0) {
-        series.setData(candles.map(toBar))
-        lastRef.current = candles[candles.length - 1]
-      }
-      ready = true
-      for (const b of buffered) apply(b.price, b.ts)
-      chartRef.current?.timeScale().scrollToRealTime()
-    })()
-
-    return () => {
-      controller.abort()
-      unsubscribe()
-    }
   }, [marketId])
 
   const lineKey = position ? `${position.id}:${position.tp}:${position.sl}:${position.trailPct}:${position.trailAnchor.toPrecision(6)}` : 'none'

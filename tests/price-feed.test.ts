@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { coinOf, pricesFromFrame } from '../src/api/priceFeed'
-import { candlesFromPoints, roundResultsFromCandles } from '../src/sim/candles'
+import { candlesFromPoints, followCandles, roundResultsFromCandles, type Candle } from '../src/sim/candles'
 import { STALE_MS, subscribeFeedStatus, subscribePrice, type FeedStatus, type PriceTick } from '../src/sim/prices'
 
 const MIN = 60_000
@@ -120,6 +120,105 @@ describe('OFFLINE is honest', () => {
     stops.push(subscribeFeedStatus('SIM:H2OUSD', (s) => sim.push(s)))
     expect(sim).toEqual(['offline'])
     stops.forEach((s) => s())
+  })
+})
+
+describe('chart history after OFFLINE', () => {
+  let serverUp = false
+  let chartCalls: string[] = []
+  // A chart answer that arrives late, whatever the caller did in between (resolve by hand).
+  let slowChart: ((body: string) => void)[] = []
+  let holdChart = false
+  const t0 = 1_790_000_000_000 - (1_790_000_000_000 % MIN)
+  const history = (base: number) => JSON.stringify({ data: [[t0 + 59_000, base], [t0 + MIN + 59_000, base + 10], [t0 + 2 * MIN + 59_000, base + 20]] })
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: t0 + 3 * MIN })
+    serverUp = false
+    chartCalls = []
+    slowChart = []
+    holdChart = false
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        const u = String(url)
+        if (!serverUp) throw new TypeError('fetch failed')
+        if (u.endsWith('/market/prices')) return new Response(JSON.stringify({ data: { BTC: 84_000, ETH: 2_700, SOL: 150 } }), { status: 200 })
+        if (u.includes('/market/chart')) {
+          chartCalls.push(u)
+          if (holdChart) return new Response(await new Promise<string>((r) => slowChart.push(r)), { status: 200 })
+          return new Response(u.includes('interval=1m') ? history(2_600) : '{"data":[]}', { status: 200 })
+        }
+        return new Response('{}', { status: 404 })
+      }),
+    )
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  const sinkLog = () => {
+    const sets: Candle[][] = []
+    const updates: Candle[] = []
+    const loads: boolean[] = []
+    return { sets, updates, loads, sink: { set: (c: readonly Candle[]) => sets.push([...c]), update: (c: Candle) => updates.push(c), loaded: (f: boolean) => loads.push(f) } }
+  }
+
+  it('opened OFFLINE, back LIVE: the history is read once more and the chart fills with past candles', async () => {
+    const log = sinkLog()
+    const statuses: FeedStatus[] = []
+    const stopStatus = subscribeFeedStatus('ETHUSDT', (s) => statuses.push(s))
+    const stop = followCandles('ETHUSDT', log.sink)
+    await vi.advanceTimersByTimeAsync(STALE_MS + 2_000)
+    expect(statuses.at(-1)).toBe('offline')
+    expect(log.sets).toEqual([])
+    expect(log.loads).toEqual([true])
+
+    serverUp = true
+    await vi.advanceTimersByTimeAsync(1_500)
+    expect(statuses.at(-1)).toBe('live')
+    // One more read (1m + 1s), and the past candles are on the chart.
+    expect(chartCalls).toHaveLength(2)
+    expect(log.sets).toHaveLength(1)
+    expect(log.sets[0].map((c) => c.close)).toEqual([2_600, 2_610, 2_620])
+    expect(log.loads).toEqual([true, false])
+    // The tick that brought LIVE back waited for the history and lands after it.
+    expect(log.updates.at(-1)).toMatchObject({ time: (t0 + 3 * MIN) / 1000, close: 2_700 })
+
+    // Staying LIVE reads nothing more.
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(chartCalls).toHaveLength(2)
+    stop()
+    stopStatus()
+  })
+
+  it('one read at a time: a late answer from an older read is dropped', async () => {
+    serverUp = true
+    holdChart = true
+    const log = sinkLog()
+    const stop = followCandles('SOLUSDT', log.sink)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(chartCalls).toHaveLength(2)
+    const first = slowChart.splice(0)
+
+    // The server stops answering prices, then comes back while the first read is still open.
+    serverUp = false
+    await vi.advanceTimersByTimeAsync(STALE_MS + 2_000)
+    serverUp = true
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(chartCalls).toHaveLength(4)
+    const second = slowChart.splice(0)
+    for (const r of second) r(history(140))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(log.sets.map((c) => c.at(-1)?.close)).toEqual([160])
+
+    // The first read answers last, with its own history: nothing changes on the chart.
+    for (const r of first) r(history(1))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(log.sets).toHaveLength(1)
+    expect(log.loads).toEqual([true])
+    stop()
   })
 })
 
