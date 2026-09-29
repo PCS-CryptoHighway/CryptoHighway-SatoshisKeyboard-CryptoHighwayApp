@@ -27,7 +27,7 @@ function Plaque({ c, disputeLeft }: { c: Champion; disputeLeft: number | null })
   const reduce = useReducedMotion()
   const struck = c.disqualified != null
   return (
-    <article className={`relative overflow-hidden rounded-md border-2 p-4 ${struck ? 'border-ember/60' : 'border-amber-dim'} bg-linear-to-b from-panel-2 via-[#16110a] to-ink`}>
+    <article className={`relative overflow-hidden rounded-md border-2 p-4 ${struck ? 'border-ember/60' : 'border-amber-dim'} bg-linear-to-b from-panel-2 via-panel-deep to-ink`}>
       {!reduce && !struck && (
         <motion.span
           aria-hidden="true"

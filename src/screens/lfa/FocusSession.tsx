@@ -20,6 +20,7 @@ import { getQuote, usePrices, useWatchSymbols } from '../../store/prices'
 import { lfaLoadout, useGame, type LfaRun } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
 import { itemName } from './LfaItems'
+import { palette } from '../../theme/palette'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const START_ERROR = {
@@ -50,7 +51,7 @@ export function FocusSession() {
   const seq = useRef(0)
   useWatchSymbols(ALL_SYMBOLS)
 
-  const say = (text: string, color = '#ffb000') => {
+  const say = (text: string, color = palette.accent) => {
     const id = ++seq.current
     setBanner({ id, text, color })
     window.setTimeout(() => setBanner((b) => (b?.id === id ? null : b)), 1_800)
@@ -93,7 +94,7 @@ export function FocusSession() {
     if (action === 'close' && !f.position) return
     const r = useGame.getState().focusTrade({ action, price: q.price, now: clock.now() })
     if (r.status !== 'ok') {
-      if (r.status === 'ended') say('TIME IS UP', '#ff5a1f')
+      if (r.status === 'ended') say('TIME IS UP', palette.ember)
       return
     }
     const target = actionRef.current
@@ -105,10 +106,10 @@ export function FocusSession() {
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
-        say(`${fmtSignedUsd(r.closed.pnlNet)} · COMBO BROKEN`, '#ff5a1f')
+        say(`${fmtSignedUsd(r.closed.pnlNet)} · COMBO BROKEN`, palette.ember)
       } else {
         play('stamp', { gain: 0.5 })
-        say(`${fmtSignedUsd(r.closed.pnlNet)} · STEADY SCOPE KEPT THE COMBO`, '#8cc6d9')
+        say(`${fmtSignedUsd(r.closed.pnlNet)} · STEADY SCOPE KEPT THE COMBO`, palette.data)
       }
     }
     if (r.grant?.item) {
@@ -128,12 +129,12 @@ export function FocusSession() {
     if (!it) return
     const active = LFA_BASE_BY_ID[it.baseId].active
     if (active.id !== 'lock-on' && active.id !== 'lucky-strike') {
-      say(`${active.name.toUpperCase()} WORKS IN REFLEX RUNS`, '#b57a00')
+      say(`${active.name.toUpperCase()} WORKS IN REFLEX RUNS`, palette.accentDim)
       return
     }
     if (useGame.getState().triggerFocusActive(it.id, clock.now())) {
       play('whoosh', { gain: 0.55 })
-      say(active.name.toUpperCase(), '#8cc6d9')
+      say(active.name.toUpperCase(), palette.data)
     }
   }
 

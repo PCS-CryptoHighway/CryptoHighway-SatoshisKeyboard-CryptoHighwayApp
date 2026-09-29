@@ -128,7 +128,7 @@ export function CraftPanel() {
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="flex cursor-pointer items-center gap-1.5 text-amber-dim">
-                <input type="checkbox" checked={privacy[key]} onChange={(e) => useGame.getState().setCraftPrivacy({ [key]: e.target.checked })} className="accent-[#ffb000]" />
+                <input type="checkbox" checked={privacy[key]} onChange={(e) => useGame.getState().setCraftPrivacy({ [key]: e.target.checked })} className="accent-amber" />
                 {label}
               </label>
             ))}

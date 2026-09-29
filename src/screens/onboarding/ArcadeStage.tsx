@@ -62,7 +62,7 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
       whileTap={disabled ? undefined : { y: 4 }}
       onPointerDown={() => onPick(side)}
       disabled={disabled && !chosen}
-      className={`flex flex-col items-center rounded-lg border-2 px-3 py-3 font-bold shadow-[0_6px_0_#2a1f0c] transition-opacity ${
+      className={`flex flex-col items-center rounded-lg border-2 px-3 py-3 font-bold shadow-[0_6px_0_var(--color-key-shadow)] transition-opacity ${
         up ? 'border-data text-data' : 'border-ember text-ember'
       } ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >

@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Tier } from '../../sim/keyboard'
 import { TIER_LOOK } from './tierPalette'
+import { palette } from '../../theme/palette'
 
 const ROWS = [
   [0, 1, 2, 3, 4, 5, 6],
@@ -34,7 +35,7 @@ export function KeyboardIcon({ tier, size = 32, className = '' }: { tier: Tier; 
         </g>
       )}
       {tier === 'primal' && <path d="M6 23 L11 18 L14 20 L19 13 L22 16 L27 9" fill="none" stroke={look.glow} strokeWidth="1.1" className="animate-heartbeat" />}
-      {tier === 'pal' && <rect x="1" y="2" width="38" height="22" rx="4" fill="none" stroke="#ffb000" strokeWidth="0.8" opacity="0.9" className="animate-ember-flicker" />}
+      {tier === 'pal' && <rect x="1" y="2" width="38" height="22" rx="4" fill="none" stroke={palette.accent} strokeWidth="0.8" opacity="0.9" className="animate-ember-flicker" />}
     </svg>
   )
 }

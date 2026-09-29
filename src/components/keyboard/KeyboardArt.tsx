@@ -3,6 +3,7 @@ import { emit } from '../../fx/particles'
 import type { Tier } from '../../sim/keyboard'
 import '../../styles/keyboard.css'
 import { LEGEND_LOOK, TIER_LOOK } from './tierPalette'
+import { palette } from '../../theme/palette'
 
 export type { Tier }
 
@@ -212,14 +213,14 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
         </linearGradient>
         {legend && (
           <linearGradient id={`sweep-${uid}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#fff1c9" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#fff1c9" stopOpacity="0.38" />
-            <stop offset="1" stopColor="#fff1c9" stopOpacity="0" />
+            <stop offset="0" stopColor={palette.keyboard.sweep} stopOpacity="0" />
+            <stop offset="0.5" stopColor={palette.keyboard.sweep} stopOpacity="0.38" />
+            <stop offset="1" stopColor={palette.keyboard.sweep} stopOpacity="0" />
           </linearGradient>
         )}
         {tier === 'ancient' && (
           <pattern id={`wear-${uid}`} width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-            <line x1="0" y1="0" x2="0" y2="18" stroke="#ffffff" strokeWidth="0.6" opacity="0.05" />
+            <line x1="0" y1="0" x2="0" y2="18" stroke={palette.white} strokeWidth="0.6" opacity="0.05" />
           </pattern>
         )}
       </defs>
@@ -231,9 +232,9 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
         <rect x={PAD} y={PAD} width={COLS * U} height={ROWS.length * U} rx="12" style={{ fill: 'var(--kb-glow)' }} />
       </g>
       <g className="emberlayer" filter={`url(#glow-${uid})`}>
-        <rect x={PAD + 40} y={PAD + 30} width={COLS * U - 80} height={ROWS.length * U - 60} rx="12" fill="#ff5a1f" />
+        <rect x={PAD + 40} y={PAD + 30} width={COLS * U - 80} height={ROWS.length * U - 60} rx="12" fill={palette.keyboard.ember} />
       </g>
-      {tier === 'pal' && !legend && <rect className="seams" x={PAD - 2} y={PAD - 2} width={COLS * U + 4} height={ROWS.length * U + 4} rx="10" fill="#ff6a1f" />}
+      {tier === 'pal' && !legend && <rect className="seams" x={PAD - 2} y={PAD - 2} width={COLS * U + 4} height={ROWS.length * U + 4} rx="10" fill={palette.keyboard.seam} />}
 
       {PLACED.map((k) => (
         <g key={k.code} className="key" data-code={k.code} style={{ '--d': `${delays.get(k.code) ?? 0}ms` } as CSSProperties}>
@@ -275,7 +276,7 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
               <path key={d} d={d} />
             ))}
           </g>
-          <g stroke="#ffd27a" strokeWidth="2">
+          <g stroke={palette.keyboard.crackCore} strokeWidth="2">
             {CRACKS.map((d) => (
               <path key={d} d={d} />
             ))}
@@ -287,7 +288,7 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
         <rect className="legend-sweep" x={-180} y="2" width="160" height={HEIGHT - 4} fill={`url(#sweep-${uid})`} style={{ '--sweep-to': `${WIDTH + 360}px` } as CSSProperties} />
       )}
 
-      <rect className="flashlayer" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill="#ffd27a" />
+      <rect className="flashlayer" x="2" y="2" width={WIDTH - 4} height={HEIGHT - 4} rx="22" fill={palette.keyboard.flash} />
     </svg>
   )
 }

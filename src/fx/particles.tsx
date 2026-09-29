@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { palette } from '../theme/palette'
 
 // One full-screen canvas for every celebration: embers, sparks, keycap confetti, steam.
 
@@ -122,16 +123,16 @@ export function ParticleLayer() {
 
         if (p.kind === 'ember') {
           g.globalAlpha = k * (0.6 + Math.random() * 0.4)
-          g.fillStyle = k > 0.5 ? '#ffb000' : '#ff5a1f'
-          g.shadowColor = '#ff8a00'
+          g.fillStyle = k > 0.5 ? palette.particle.emberHot : palette.particle.emberCool
+          g.shadowColor = palette.particle.emberGlow
           g.shadowBlur = 8
           g.beginPath()
           g.arc(p.x, p.y, p.size, 0, Math.PI * 2)
           g.fill()
         } else if (p.kind === 'spark') {
           g.globalAlpha = k
-          g.strokeStyle = '#ffd27a'
-          g.shadowColor = '#ffb000'
+          g.strokeStyle = palette.particle.spark
+          g.shadowColor = palette.particle.sparkGlow
           g.shadowBlur = 6
           g.lineWidth = p.size
           g.beginPath()
@@ -144,15 +145,15 @@ export function ParticleLayer() {
           g.translate(p.x, p.y)
           g.rotate(p.rot)
           g.shadowBlur = 0
-          g.fillStyle = '#1a140c'
-          g.strokeStyle = '#ffb000'
+          g.fillStyle = palette.panel2
+          g.strokeStyle = palette.accent
           g.lineWidth = 1.5
           const s = p.size
           g.beginPath()
           g.roundRect(-s / 2, -s / 2, s, s, 3)
           g.fill()
           g.stroke()
-          g.fillStyle = '#ffb000'
+          g.fillStyle = palette.accent
           g.font = `700 ${Math.round(s * 0.55)}px "JetBrains Mono", monospace`
           g.textAlign = 'center'
           g.textBaseline = 'middle'
@@ -160,7 +161,7 @@ export function ParticleLayer() {
           g.restore()
         } else {
           g.globalAlpha = k * 0.18
-          g.fillStyle = '#d9d2c5'
+          g.fillStyle = palette.particle.steam
           g.shadowBlur = 0
           g.beginPath()
           g.arc(p.x, p.y, p.size * (1.6 - k * 0.6), 0, Math.PI * 2)

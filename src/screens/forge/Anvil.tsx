@@ -13,6 +13,7 @@ import { fmtLeverage, keyboardName, leverageOf, tierName } from '../../sim/keybo
 import type { ForgePreview } from '../../store/forgeRules'
 import { useGame } from '../../store/store'
 import { useForgeSelection } from './forgeSelection'
+import { alpha, palette } from '../../theme/palette'
 
 const HIT_TIMES = [0, 230, 460]
 const RESOLVE_MS = 720
@@ -115,7 +116,7 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 transition-opacity duration-700"
-        style={{ background: `radial-gradient(ellipse at 50% 100%, rgba(255,90,31,${(0.16 + heat * 0.34).toFixed(2)}), transparent 70%)` }}
+        style={{ background: `radial-gradient(ellipse at 50% 100%, ${alpha(palette.fire, Number((0.16 + heat * 0.34).toFixed(2)))}, transparent 70%)` }}
       />
       <div className="relative flex w-full items-start justify-between gap-3">
         <div className="min-w-0">
@@ -175,7 +176,7 @@ export function Anvil({ pre, solUsd }: { pre: ForgePreview; solUsd: number }) {
         whileTap={{ y: 4 }}
         disabled={striking || pre.problem != null}
         onPointerDown={strike}
-        className="relative mt-4 flex items-center gap-3 rounded-lg border-2 border-amber bg-amber/10 px-8 py-3 font-forge text-xl font-bold tracking-[0.2em] text-amber shadow-[0_7px_0_#2a1f0c] disabled:opacity-40"
+        className="relative mt-4 flex items-center gap-3 rounded-lg border-2 border-amber bg-amber/10 px-8 py-3 font-forge text-xl font-bold tracking-[0.2em] text-amber shadow-[0_7px_0_var(--color-key-shadow)] disabled:opacity-40"
       >
         <HammerIcon />
         {step?.type === 'transform' ? t('anvil.transform') : t('anvil.strike')}

@@ -186,7 +186,7 @@ export function OrderPanel() {
             whileTap={{ y: 4 }}
             disabled={busy || trialInCraft}
             onPointerDown={(e) => open(side, e.currentTarget)}
-            className={`flex flex-col items-center rounded-lg border-2 py-2.5 font-bold shadow-[0_6px_0_#2a1f0c] disabled:opacity-40 ${
+            className={`flex flex-col items-center rounded-lg border-2 py-2.5 font-bold shadow-[0_6px_0_var(--color-key-shadow)] disabled:opacity-40 ${
               side === 'long' ? 'border-data text-data' : 'border-ember text-ember'
             } ${form.side === side ? 'bg-amber/10' : 'bg-panel-2'}`}
           >

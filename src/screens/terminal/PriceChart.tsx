@@ -7,6 +7,7 @@ import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
 import { subscribePrice } from '../../sim/prices'
 import { useTranslation } from '../../i18n'
 import { useGame } from '../../store/store'
+import { palette } from '../../theme/palette'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
 
@@ -27,24 +28,24 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       autoSize: true,
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#b57a00',
+        textColor: palette.chart.text,
         fontFamily: "'JetBrains Mono', ui-monospace, monospace",
         fontSize: 11,
         attributionLogo: true,
       },
-      grid: { vertLines: { color: 'rgba(255,176,0,0.05)' }, horzLines: { color: 'rgba(255,176,0,0.05)' } },
-      rightPriceScale: { borderColor: 'rgba(255,176,0,0.14)' },
-      timeScale: { borderColor: 'rgba(255,176,0,0.14)', timeVisible: true, secondsVisible: false },
-      crosshair: { vertLine: { color: 'rgba(255,176,0,0.35)' }, horzLine: { color: 'rgba(255,176,0,0.35)' } },
+      grid: { vertLines: { color: palette.chart.grid }, horzLines: { color: palette.chart.grid } },
+      rightPriceScale: { borderColor: palette.chart.border },
+      timeScale: { borderColor: palette.chart.border, timeVisible: true, secondsVisible: false },
+      crosshair: { vertLine: { color: palette.chart.crosshair }, horzLine: { color: palette.chart.crosshair } },
     })
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: '#8cc6d9',
-      downColor: '#ff5a1f',
-      borderUpColor: '#8cc6d9',
-      borderDownColor: '#ff5a1f',
-      wickUpColor: '#4f7f8f',
-      wickDownColor: '#b8461a',
-      priceLineColor: '#ffb000',
+      upColor: palette.chart.up,
+      downColor: palette.chart.down,
+      borderUpColor: palette.chart.up,
+      borderDownColor: palette.chart.down,
+      wickUpColor: palette.chart.wickUp,
+      wickDownColor: palette.chart.wickDown,
+      priceLineColor: palette.chart.priceLine,
     })
     chartRef.current = chart
     seriesRef.current = series
@@ -114,11 +115,11 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       // The title passed in is the line's id; its label is `terminal:chart.line.<id>`.
       linesRef.current.push(series.createPriceLine({ price, color, lineWidth: 1, lineStyle, axisLabelVisible: true, title: t(`chart.line.${title}`) }))
     }
-    add(position.entryPrice, '#ffb000', 'ENTRY', LineStyle.Solid)
-    add(markPosition(position, position.entryPrice, clock.now()).liqPrice, '#ff5a1f', 'LIQ', LineStyle.Dashed)
-    add(position.tp, '#8cc6d9', 'TP', LineStyle.Dashed)
-    add(position.sl, '#ff5a1f', 'SL', LineStyle.Dotted)
-    add(trailStopPrice(position), '#b57a00', 'TRAIL', LineStyle.Dotted)
+    add(position.entryPrice, palette.chart.priceLine, 'ENTRY', LineStyle.Solid)
+    add(markPosition(position, position.entryPrice, clock.now()).liqPrice, palette.chart.down, 'LIQ', LineStyle.Dashed)
+    add(position.tp, palette.chart.up, 'TP', LineStyle.Dashed)
+    add(position.sl, palette.chart.down, 'SL', LineStyle.Dotted)
+    add(trailStopPrice(position), palette.chart.trail, 'TRAIL', LineStyle.Dotted)
   }, [lineKey])
 
   return <div ref={hostRef} className="h-full min-h-[260px] w-full" />
