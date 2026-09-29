@@ -2,6 +2,44 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-29 · Web birleşimi — dal `sk-web-birlesim` ← `origin/main`, worktree `CryptoHighwayApp-birlesim`
+
+Sıra (her biri `--no-ff`): C `sk-w2-i18n` + D1 `sk-w2-ns1` (ff, 19d69f2) → D2 `sk-w2-ns2` 4cffc83 → D3 `sk-w2-ns3` 79edfb4
+→ D4 `sk-w2-ns4` bb10ac4 → E `sk-w2-info` 974bc71 → A `sk-w1-tema` 8684b39 → B `sk-w1-adres` 8ed1535
+→ F `sk-w3-fiyat` 0867654 (K10b dahil) → I `sk-w9-btcfall` bef6a05 → J `sk-deploy` a66d610.
+
+**Çakışma kararları (eksiltme yok; iki tarafın satırı kaldı):**
+- `DURUM.md` her adımda iki bölüm yan yana · `tr-pending.json` 3 yollu birleşim (ns başına küme; bir tarafın çevirip
+  çıkardığı anahtar geri gelmez).
+- **F ↔ D2/D1:** F'nin davranışı kazandı (ortak `StatusBadge`, üretilmiş Perps defteri başlamaz, uydurma token kartı yok,
+  grafik OFFLINE satırı), metinler D2 anahtarlarıyla: `StatusBadge` + `MarketList` → `terminal:feed.*`; F anahtar tablosu
+  uygulandı (`chart.offline.lastPrice/noPrice`, `flow.offline`, `token.offline` eklendi, TR pending; `flow.title` LIVE'sız;
+  `flow.badge`, `flow.waiting`, `token.badge`, `landing:status.inGame` etiketledikleri IN-GAME rozetiyle birlikte kalktı).
+- **F ↔ E:** `content/info/*.ts` silme kazandı (E metni kataloğa taşıdı); F'nin K10 iki cümlesi (`token.card`,
+  `perps.flow` connects.here) `web-overrides.json`a eklendi, katalog **aynı Server SHA 13a91769** ile yeniden üretildi
+  (yalnız o iki alan değişti; pending listesi betiğin alfabetik sırasında).
+- **B ↔ F:** `vercel.json` silinmiş kalır (B: başlık + CSP Server S-web'in); F'nin `connect-src api.cryptohighway.app`
+  satırı artık Server S-web'e aittir → açık. `vite.config.ts` B'nin `/game/` tabanı + F'nin `/sk-api` proxy'si birlikte.
+- **A:** `theme-lint` KNOWN_LEAKS satır numaraları i18n içe aktarmalarıyla kaydı (+2..+4), değerler aynı.
+- **I:** C'den önce doğdu; EN kataloğu glob'a girdi → `tr/btcfall.json` boş, 39 anahtar pending (TR uydurulmadı);
+  `render.ts` iki canvas rengi bilinen sızıntı listesinde. Ekran hâlâ kendi küçük `t()`'sini okuyor (EN) → açık.
+
+**Kanıt (HEAD cb27690 + bu satır):** `vitest` **33 süit · 266/266** · `tsc` 0 · `vite build` OK · deploy self-test 14/14 ·
+`dist/version.json` = HEAD SHA · lint **1242 → 254 uyarı, 0 hata** (J'nin `NewVersionToast` +5) · yinelenen anahtar 0 ·
+EN/TR ns paritesi ✓ · parite `27 ns, 3330 EN, 1981 TR pending (%59,5)` · ad taraması (origin/main..HEAD eklenen satırlar) 0.
+Kareler `karne/web/birlesim/` 40 = 10 ekran × EN/TR × 393/masaüstü (Vite 5190, kendi portu). **Yerel 3000 kapalıydı** →
+bütün fiyat kareleri OFFLINE (502 proxy); 502 dışı konsol hatası 0; yatay taşma 0.
+
+**KARAR 21–24 ölçümü (birleşik ağaç; birleşim yeni ihlal eklemedi, hepsi `origin/main`den/D dallarından geliyor):**
+- 21 sahte kalabalık: `store` bayrağı yok (K9 dilimi açılmadı) → terminal "3,000 players", sıralama ve sohbet hâlâ üretilmiş.
+  F'nin kısmı (Perps defteri, SIM fiyat, token kartı) kapandı.
+- 22 marka adları: katalogda Phantom/MetaMask/Jupiter…/Kora **~170 geçiş** (en çok `info` 95+37, `account` 14) → K11.
+- 23 TR kapısı: dil seçici UI yok → TR listelenmiyor, yalnız `?lang=tr` (karar (c) ile uyumlu); kapı kodu K5'te.
+- 24 PROTOTYPE: landing şeridi + üst çubuk rozeti + ⓘ'de duruyor (25 geçiş) → D1/K5.
+
+**Açık:** K5 · K9 · K11 dilimleri · btcfall i18next'e + TR · btcfall canvas renkleri → `src/theme` · CSP satırı → Server
+S-web · `landing:status.live` artık kullanılmıyor (TR'si var, bırakıldı) · `main`e ff orkestranın.
+
 ## 2026-09-28 · W2-info (dilim E) — dal `sk-w2-info`, worktree `CryptoHighwayApp-info`, Vite 5188
 
 Kaynak: `WEB-MIMARI-NOTU.md` §5.3 + §8 satır E; karar §9 D1 (Server evi tek kaynak).
