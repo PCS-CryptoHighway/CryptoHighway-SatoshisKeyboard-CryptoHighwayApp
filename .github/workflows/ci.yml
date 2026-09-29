@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: dist/version.json names this commit
+        run: |
+          sha="$(git rev-parse HEAD)"
+          grep -q "\"sha\":\"$sha\"" dist/version.json || { cat dist/version.json; exit 1; }
+          grep -q "name=\"sk-build\" content=\"$sha\"" dist/index.html
+      - name: deploy gate self-test
+        run: bash scripts/deploy-selftest.sh

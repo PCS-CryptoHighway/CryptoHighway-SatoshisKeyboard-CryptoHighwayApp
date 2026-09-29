@@ -9,6 +9,7 @@ import { useGame } from '../../store/store'
 import { RealTxSheet } from '../agent/RealTxSheet'
 import { CutoffCinematic } from '../fx/CutoffCinematic'
 import { ManipShowOverlay } from '../fx/ManipShowOverlay'
+import { NewVersionToast } from '../fx/NewVersionToast'
 import { StreakToaster } from '../fx/StreakToaster'
 import { ThroneCinematic } from '../fx/ThroneCinematic'
 import { Toasts } from '../fx/Toasts'
@@ -132,6 +133,7 @@ export function RootLayout() {
         <ParticleLayer />
         <Toasts />
         <StreakToaster />
+        <NewVersionToast />
         <CutoffCinematic />
         <TrialUnlockCinematic />
         <TrialEndCinematic />
