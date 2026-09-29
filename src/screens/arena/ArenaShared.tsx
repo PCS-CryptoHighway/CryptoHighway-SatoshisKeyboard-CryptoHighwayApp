@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Info } from '../../components/info/Info'
 import { KeyboardIcon } from '../../components/keyboard/KeyboardIcon'
+import { useTranslation } from '../../i18n'
 import { fmtDuration, fmtInt, fmtPct } from '../../core/format'
 import { arenaBoard, leagueOf } from '../../sim/arena'
 import { nextCutoffAt } from '../../sim/competition'
@@ -13,6 +14,7 @@ import { useGame, utcDayKey } from '../../store/store'
 export type TradeAction = 'long' | 'short' | 'close'
 
 function BoardCard({ now }: { now: number }) {
+  const { t } = useTranslation('arena')
   const seed = useGame((s) => s.worldSeed)
   const wallet = useGame((s) => s.wallet)
   const duels = useGame((s) => s.arena.duels)
@@ -37,12 +39,12 @@ function BoardCard({ now }: { now: number }) {
   return (
     <div className="flex items-start gap-1.5">
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
-        <p className="text-[10px] tracking-[0.22em] text-amber-dim">TODAY’S ARENA BOARD</p>
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">not ranked yet</span>} <span className="text-amber-dim">of {fmtInt(board.total)}</span> ·{' '}
-          <span className="text-amber">{fmtInt(points)} pts</span>
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total) })}</span> ·{' '}
+          <span className="text-amber">{t('board.points', { points: fmtInt(points) })}</span>
         </p>
-        <p className="tabular-nums text-amber-dim">cutoff in {fmtDuration(nextCutoffAt(windowStart) - now)}</p>
+        <p className="tabular-nums text-amber-dim">{t('board.cutoffIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
       </Link>
       <Info id="arena.board" />
     </div>
@@ -50,6 +52,7 @@ function BoardCard({ now }: { now: number }) {
 }
 
 export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'royale' }) {
+  const { t } = useTranslation('arena')
   const elo = useGame((s) => s.arena.elo)
   const duelLive = useGame((s) => s.arena.duel != null)
   const royaleLive = useGame((s) => s.arena.royale != null && !s.arena.royale.finished)
@@ -59,15 +62,15 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-            PVP ARENA · PLAY <Info id="arena.page" />
+            {t('header.kicker')} <Info id="arena.page" />
           </p>
-          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">PvP Arena</h1>
-          <p className="mt-1 max-w-[64ch] text-sm text-amber/85">Same market, same balance, your own keyboard’s leverage. Win the duel on percent PnL, or outlast 19 others in the battle royale.</p>
+          <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
+          <p className="mt-1 max-w-[64ch] text-sm text-amber/85">{t('header.lead')}</p>
         </div>
         <div className="flex flex-wrap items-start gap-2">
           <div className="flex items-start gap-1.5">
             <div className="rounded-md border border-line bg-panel px-3 py-2 text-xs">
-              <p className="text-[10px] tracking-[0.22em] text-amber-dim">ELO LEAGUE</p>
+              <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('header.eloLeague')}</p>
               <p className="tabular-nums">
                 <b className="text-lg text-amber">{fmtInt(elo)}</b> <span className="text-amber-dim">{league.name}</span>
               </p>
@@ -77,15 +80,15 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
           <BoardCard now={now} />
         </div>
       </div>
-      <nav className="mt-3 flex gap-1" aria-label="Arena">
-        {(['duel', 'royale'] as const).map((t) => (
+      <nav className="mt-3 flex gap-1" aria-label={t('header.navAria')}>
+        {(['duel', 'royale'] as const).map((tab) => (
           <Link
-            key={t}
-            to={t === 'duel' ? '/arena/duel' : '/arena/royale'}
-            className={`flex items-center gap-2 rounded-sm border px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] ${active === t ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
+            key={tab}
+            to={tab === 'duel' ? '/arena/duel' : '/arena/royale'}
+            className={`flex items-center gap-2 rounded-sm border px-3 py-1.5 text-[11px] font-bold tracking-[0.18em] ${active === tab ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
           >
-            {t === 'duel' ? 'DUEL' : 'BATTLE ROYALE'}
-            {(t === 'duel' ? duelLive : royaleLive) && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" aria-label="running" />}
+            {tab === 'duel' ? t('tab.duel') : t('tab.royale')}
+            {(tab === 'duel' ? duelLive : royaleLive) && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" aria-label={t('header.running')} />}
           </Link>
         ))}
       </nav>
@@ -95,19 +98,20 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
 
 // Big trade keys shared by duels and royales.
 export function TradeKeys({ position, onAct, disabled = false }: { position: Position | null; onAct: (a: TradeAction) => void; disabled?: boolean }) {
+  const { t } = useTranslation('arena')
   return (
     <div data-no-info-press className="grid grid-cols-3 gap-2">
       <button type="button" disabled={disabled} onPointerDown={() => onAct('long')} className={`pressable rounded-md border-2 border-data py-3 font-bold tracking-[0.15em] text-data disabled:opacity-40 ${position?.side === 'long' ? 'bg-data/20' : 'bg-panel-2'}`}>
-        ↑ LONG
-        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↑ or L</span>
+        {t('keys.long')}
+        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('keys.longHint')}</span>
       </button>
       <button type="button" disabled={disabled || !position} onPointerDown={() => onAct('close')} className="pressable rounded-md border-2 border-amber py-3 font-bold tracking-[0.15em] text-amber disabled:opacity-40">
-        CLOSE
-        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">Space or X</span>
+        {t('keys.close')}
+        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('keys.closeHint')}</span>
       </button>
       <button type="button" disabled={disabled} onPointerDown={() => onAct('short')} className={`pressable rounded-md border-2 border-ember py-3 font-bold tracking-[0.15em] text-ember disabled:opacity-40 ${position?.side === 'short' ? 'bg-ember/20' : 'bg-panel-2'}`}>
-        ↓ SHORT
-        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↓ or S</span>
+        {t('keys.short')}
+        <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('keys.shortHint')}</span>
       </button>
     </div>
   )
@@ -135,6 +139,7 @@ export function useTradeKeys(active: boolean, onAct: (a: TradeAction) => void) {
 
 // A PnL bar growing from the middle: right in profit, left in loss.
 export function PnlBar({ label, pct, scale, you, leading, tier }: { label: string; pct: number; scale: number; you: boolean; leading: boolean; tier?: Tier }) {
+  const { t } = useTranslation('arena')
   const width = Math.min(50, (Math.abs(pct) / Math.max(0.0001, scale)) * 50)
   return (
     <div className="text-xs">
@@ -142,7 +147,7 @@ export function PnlBar({ label, pct, scale, you, leading, tier }: { label: strin
         <span className={`flex min-w-0 items-center gap-1.5 ${you ? 'font-bold text-amber' : 'text-amber-dim'}`}>
           {tier && <KeyboardIcon tier={tier} size={22} />}
           <span className="truncate">{label}</span>
-          {leading && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.1em] text-ink">LEADING</span>}
+          {leading && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.1em] text-ink">{t('pnl.leading')}</span>}
         </span>
         <b className={`shrink-0 tabular-nums ${pct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(pct)}</b>
       </div>

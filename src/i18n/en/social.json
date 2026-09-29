@@ -1,0 +1,13 @@
+{
+  "chat.title": "FUN CHAT · GLOBAL",
+  "chat.online": "{{players}} online",
+  "chat.keeper": "KEEPER No. {{no}}",
+  "chat.addReaction": "Add a reaction",
+  "chat.react": "React {{reaction}}",
+  "chat.placeholder": "Say gm",
+  "chat.connect": "Connect a wallet to chat",
+  "chat.message": "Chat message",
+  "chat.send": "Send",
+  "chat.slowMode": "slow mode 2 s",
+  "chat.toast.slow": "Slow mode: one message every 2 seconds"
+}

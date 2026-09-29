@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from '../../i18n'
 import { fmtAmount } from '../../core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
@@ -19,6 +20,7 @@ const DONE_MS = 7_000
 
 // Boss title card for a tier transformation: three hammer blows, the new material, the name.
 export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; onDone: () => void }) {
+  const { t } = useTranslation('fx')
   const [phase, setPhase] = useState<'hits' | 'revealed' | 'title'>('hits')
   const kbRef = useRef<KeyboardApi>(null)
   const artRef = useRef<HTMLDivElement>(null)
@@ -59,7 +61,7 @@ export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; o
       }, TITLE_MS),
     )
     timers.push(window.setTimeout(() => doneRef.current(), DONE_MS))
-    return () => timers.forEach((t) => window.clearTimeout(t))
+    return () => timers.forEach((id) => window.clearTimeout(id))
   }, [cine])
 
   if (typeof document === 'undefined') return null
@@ -74,12 +76,12 @@ export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; o
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[75] flex flex-col items-center justify-center gap-6 bg-ink bg-[radial-gradient(ellipse_at_50%_60%,rgba(255,90,31,0.14),transparent_65%)] px-4 font-mono text-amber"
           role="dialog"
-          aria-label={`Transformation into ${tierName(cine.to)}`}
+          aria-label={t('transform.aria', { tier: tierName(cine.to) })}
         >
           <button type="button" onPointerDown={() => doneRef.current()} className="absolute right-4 top-4 text-xs tracking-[0.2em] text-amber-dim hover:text-amber">
-            SKIP
+            {t('transform.skip')}
           </button>
-          <p className="text-[10px] tracking-[0.4em] text-amber-dim">{phase === 'hits' ? 'THE KEYBOARD REMEMBERS' : 'POWER RETURNS'}</p>
+          <p className="text-[10px] tracking-[0.4em] text-amber-dim">{phase === 'hits' ? t('transform.remembers') : t('transform.powerReturns')}</p>
           <motion.div
             ref={artRef}
             animate={phase === 'hits' ? { x: [0, -6, 6, -3, 0] } : { x: 0, scale: [1, 1.05, 1] }}
@@ -104,12 +106,14 @@ export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; o
                   {tierName(cine.to)}
                 </motion.h2>
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-3 text-sm">
-                  {cine.kind === 'keyboard' ? keyboardName(cine.to, 0) : `Quantum Reforge Master ${tierName(cine.to)} +0`} · leverage stays at{' '}
-                  {fmtLeverage(leverageOf(cine.to, 0))}, the counter resets
+                  {t('transform.subtitle', {
+                    name: cine.kind === 'keyboard' ? keyboardName(cine.to, 0) : t('transform.masterName', { tier: tierName(cine.to) }),
+                    leverage: fmtLeverage(leverageOf(cine.to, 0)),
+                  })}
                 </motion.p>
                 {cine.minted && (
                   <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-2 text-xs text-data">
-                    Minted as a Metaplex Core NFT · {shortAddress(cine.minted.mint)} · {fmtAmount(cine.minted.h2oPaid, 1)} H2O
+                    {t('transform.minted', { mint: shortAddress(cine.minted.mint), h2o: fmtAmount(cine.minted.h2oPaid, 1) })}
                   </motion.p>
                 )}
               </>

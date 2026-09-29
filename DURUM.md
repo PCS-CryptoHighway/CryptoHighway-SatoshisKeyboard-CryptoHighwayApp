@@ -2,6 +2,39 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-ns4 (dilim D4) — dal `sk-w2-ns4` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns4`, Vite 5187
+
+Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D4 + §5. Commit'ler: `42be0c7` Msg altyapısı · `ae7ef4a` süpürme · `1303d1b` Fun/Ranked.
+
+**Ne yapıldı.** 10 namespace, **806 EN anahtar**: arcade 52 · events 27 · manipulation 93 · launch 104 · lfk 122 ·
+mergeFall 33 · arena 125 · agent 177 · social 11 · **fx 62** (yeni ad: `components/fx` sinematikleri için §5.1'de ev yoktu;
+yeni dosya, kimseyle çakışmaz). `errors` açılmadı: D4 dosyalarında genel hata metni yok (boş katalog açılmaz).
+- `src/i18n/msg.ts` (yeni): `Msg = string | {key, params}`, `msg()`, `renderMsg(t, m)`, `Trans` yeniden dışa. Toast `title/body` Msg;
+  `Toasts.tsx` render'da çevirir (eski string çağrıları aynen çalışır).
+- Ajan: `sim/agent.ts` tüm satırları `AgentText` (iç içe Msg) üretir; `parseCommand().reply` ve `readingText()` string kalır
+  (testler), yanlarında `text`/`readingMsg`. `agentRuntime` `AgentMessage.msg` + `agentMessageText(t,m)` · `agentSuggestLabel`.
+- **TR:** yalnız iOS 1.3 `Localizable.strings`te birebir EN ikizi olan **10** anahtar; **796 pending** (`tr-pending.json`, EN'e düşer, sayılır).
+- **Canlı dil süpürmesi (EN):** SIMULATED MARKET → IN-GAME MARKET · ORDER BOOK · IN-GAME · DEMO EVENTS → IN-GAME EVENTS ·
+  "demo event, simulated result" → "in-game event, in-game result" · "(demo)" → "(in-game)" · demo wallet → in-game wallet ·
+  Play/Craft → **Fun/Ranked** 19 değer (W0 kodda yapmış, düzyazı kalmıştı; ajan sözlüğü `ranked`/`fun` sözcüğünü de tanır).
+
+**Kanıt:** `tsc` temiz · **23 süit 190/190** (agent 3 + m10 19 aynen) · `vite build` OK · ad taraması 0 ·
+lint `no-literal-string` **1.350 → 895** (D4 dosyaları ≈555 → ≈100; kalanlar rol/motion/rota/sembol/ticker + aşağıdaki el-değmez satırlar) ·
+EN metin eşitliği: 8 ekranın `innerText`i taban (c3a2b39, 5199) ↔ D4 (5187) karşılaştırıldı → fark yalnız rastgele tohum/fiyat + süpürme ·
+kareler `karne/web/ns4/<ekran>-{en,tr}.png` (393×852, 16 kare; TR = EN'e düşüş, pending).
+
+**El değmez bırakılanlar (birleşme temiz kalsın):** F (`sk-w3-fiyat`) satırları ±1: Arcade LIVE/SIM rozeti + " · simulated",
+MergeFall LIVE/SIM + "BTC 1-min range", RealTxSheet SOL/JUP/H2O/KEYS satırı, agentRuntime `candlesFor`/`analyze` bloğu
+(Binance/SIM notu). B (`sk-w1-adres`) satırları: agentRuntime 30 · 209 (demoWatchAlert toast), TrialEnd 48.
+A (`sk-w1-tema`) hex satırlarındaki metinler: FocusSession/ReflexGame `say` pankartları, Manipulation grafik çizgi adları (ENTRY/LIQ).
+→ F/B/A birleşince küçük bir süpürme (≈15 satır) gerekir.
+
+**Başka dilimlere düşen (sahiplik dışı):** `screens/terminal/AiPanel.tsx:135` `{m.text}` → `agentMessageText(t, m)`,
+`:140` → `agentSuggestLabel(t, suggest)`, `:23` greeting (D2) · `BoardPanel.tsx:95` agentSay şablonu (D2) ·
+`sim/events.ts` "A demo match with a simulated result" / "Demo inflation print" (sahipsiz sim metni) · `sim/chat.ts` gövdeleri ·
+`tests/m10` "Play batteries" bekliyor → `agent:count.playBattery*` "Play" kaldı (test değişmez).
+⚠ `tr-pending.json` D1–D4'ün ortak dosyası: birleşmede JSON birleşimi (mekanik).
+
 ## 2026-09-28 · W2-ns D3 (boards/account/transparency/legend/community/growth) — dal `sk-w2-ns3` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns3`, Vite 5186
 
 Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D3 + §5. Kod commit `04569a5`.

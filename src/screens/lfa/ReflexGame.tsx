@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
+import { useTranslation } from '../../i18n'
 import { useEffect, useRef, useState } from 'react'
 import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Info } from '../../components/info/Info'
@@ -67,6 +68,7 @@ const DIGITS = ['Digit1', 'Digit2', 'Digit3']
 
 // The reflex half of LFA: laser targets burn on the keycaps; hit them before they fade.
 export function ReflexGame({ onFocus }: { onFocus: () => void }) {
+  const { t } = useTranslation('lfk')
   const tier = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId)?.tier ?? 'standard')
   const loadoutIds = useGame((s) => s.lfa.loadout)
   const items = useGame((s) => s.lfa.items)
@@ -147,7 +149,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     const drop = rollDrop({ seed: g.worldSeed, runId: r.id, index: r.rolls++, combo: r.combo, bonusPct: r.effects.dropPct + (r.lucky ? 100 : 0), force })
     r.lucky = false
     if (drop.kind === 'none') {
-      say(`COMBO ${r.combo} · NO DROP (${Math.round(drop.chance * 100)}%)`)
+      say(t('reflex.banner.noDrop', { combo: r.combo, pct: Math.round(drop.chance * 100) }))
       return
     }
     const grant = g.grantLfaDrop(drop, 'reflex', clock.now())
@@ -157,20 +159,20 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     if (c && box) emit('keycap', box.left + c.x, box.top + c.y, 40, 1.3)
     if (grant.item) {
       play('rarity', { gain: 0.7, rate: grant.item.rarity === 'relic' ? 1.35 : grant.item.rarity === 'epic' ? 1.2 : 1 })
-      say(`DROP · ${itemName(grant.item)} · ${RARITY_LABEL[grant.item.rarity]}`, RARITY_COLOR[grant.item.rarity])
+      say(t('banner.drop', { item: itemName(grant.item), rarity: RARITY_LABEL[grant.item.rarity] }), RARITY_COLOR[grant.item.rarity])
     } else {
       r.pouchGold += grant.gold
       play('chime', { gain: 0.5 })
-      say(`DROP · ${fmtInt(grant.gold)} GOLD`)
+      say(t('banner.dropGold', { gold: fmtInt(grant.gold) }))
     }
   }
 
-  const hit = (r: Run, code: string, t: number): boolean => {
+  const hit = (r: Run, code: string, at: number): boolean => {
     const i = r.targets.findIndex((x) => x.code === code)
     if (i < 0) return false
     const tg = r.targets[i]!
     r.targets.splice(i, 1)
-    const reaction = t - tg.bornAt
+    const reaction = at - tg.bornAt
     r.combo += r.overcharge > 0 ? 2 : 1
     if (r.overcharge > 0) r.overcharge -= 1
     r.maxCombo = Math.max(r.maxCombo, r.combo)
@@ -179,7 +181,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     const points = hitPoints(r.combo, reaction, tg.life, r.effects.pointsPct)
     r.score += points
     r.windowMax = comboWindowMs(r.combo, r.effects.windowMs)
-    r.windowEnd = t + r.windowMax / (1 - r.effects.drainPct / 100)
+    r.windowEnd = at + r.windowMax / (1 - r.effects.drainPct / 100)
     const el = kbRef.current?.keyElement(code)
     el?.classList.remove('target')
     el?.classList.add('hit')
@@ -195,7 +197,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       r.dropTier = tier
       kbRef.current?.pulse()
       if (r.rolls < REFLEX.maxRolls) rollForDrop(r, code)
-      else say(`COMBO ${r.combo}`)
+      else say(t('reflex.banner.combo', { combo: r.combo }))
     }
     return true
   }
@@ -230,7 +232,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     el?.classList.add('faded')
     later(() => el?.classList.remove('faded'), 260)
     play('hiss', { gain: 0.1, rate: 1.7 })
-    pop(tg.code, 'faded', 'bad')
+    pop(tg.code, t('reflex.pop.faded'), 'bad')
   }
 
   const finish = () => {
@@ -286,11 +288,11 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
   const press = (code: string) => {
     const r = runRef.current
     if (!r) return
-    const t = performance.now()
-    if (hit(r, code, t)) return
+    const at = performance.now()
+    if (hit(r, code, at)) return
     r.wrong += 1
-    breakCombo(r, t)
-    pop(code, 'wrong key', 'bad')
+    breakCombo(r, at)
+    pop(code, t('reflex.pop.wrongKey'), 'bad')
     play('clang', { gain: 0.2, rate: 1.9 })
     const wrap = wrapRef.current
     if (wrap) {
@@ -433,18 +435,18 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     <section className="rounded-lg border border-line bg-panel p-3">
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <div>
-          <p className="text-[10px] tracking-[0.2em] text-amber-dim">TIME</p>
+          <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('reflex.time')}</p>
           <p className={`text-2xl font-bold tabular-nums ${phase === 'live' && hud.left < 5_000 ? 'text-ember' : 'text-amber'}`}>{(Math.max(0, hud.left) / 1000).toFixed(1)}</p>
         </div>
         <div>
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-            SCORE <Info id="lfa.reflex" />
+            {t('reflex.score')} <Info id="lfa.reflex" />
           </p>
           <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(hud.score)}</p>
         </div>
         <div>
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-            COMBO <Info id="lfa.combo" />
+            {t('reflex.combo')} <Info id="lfa.combo" />
           </p>
           <p className={`text-2xl font-bold tabular-nums ${hud.combo >= 10 ? 'glow text-amber' : 'text-amber'}`}>
             ×{hud.combo} <span className="text-xs text-amber-dim">{comboMultiplier(hud.combo).toFixed(1)}x</span>
@@ -452,13 +454,13 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         </div>
         <div>
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-            NEXT DROP ROLL <Info id="lfa.drops" />
+            {t('reflex.nextRoll')} <Info id="lfa.drops" />
           </p>
           <p className="text-sm font-bold tabular-nums text-amber">
-            {rollsLeft > 0 ? `combo ${nextTier} · ${Math.round(dropChance(nextTier, effects.dropPct) * 100)}%` : 'all 4 rolls done'}
+            {rollsLeft > 0 ? t('reflex.nextRollValue', { tier: nextTier, pct: Math.round(dropChance(nextTier, effects.dropPct) * 100) }) : t('reflex.rollsDone')}
           </p>
           <p className="text-[10px] tabular-nums text-amber-dim">
-            {hud.hits} hits · {hud.misses} missed
+            {t('reflex.hitsMissed', { hits: hud.hits, misses: hud.misses })}
           </p>
         </div>
       </div>
@@ -512,34 +514,34 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
             )}
             {phase === 'idle' && (
               <>
-                <p className="font-forge text-2xl font-bold text-amber sm:text-3xl">Hit the laser before it fades</p>
-                <p className="max-w-[46ch] text-xs text-amber/85">Press the lit key or tap it. Hits in a row stretch the combo window; a drop rolls the first time a run’s combo reaches 10, 20, 30 and 40. Keys 1, 2 and 3 fire your item powers.</p>
+                <p className="font-forge text-2xl font-bold text-amber sm:text-3xl">{t('reflex.idle.title')}</p>
+                <p className="max-w-[46ch] text-xs text-amber/85">{t('reflex.idle.body')}</p>
                 <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
-                  START · 45 SECONDS
+                  {t('reflex.start')}
                 </button>
                 <p className="flex items-center gap-1.5 text-[10px] text-amber-dim">
-                  or press Space <Info id="lfa.reflex" />
+                  {t('reflex.orSpace')} <Info id="lfa.reflex" />
                 </p>
               </>
             )}
             {phase === 'done' && result && (
               <>
-                <p className="text-[10px] tracking-[0.3em] text-amber-dim">RUN OVER</p>
+                <p className="text-[10px] tracking-[0.3em] text-amber-dim">{t('reflex.runOver')}</p>
                 <motion.p initial={{ scale: 2, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 16 }} className={`glow font-forge text-7xl font-bold ${result.grade === 'S' ? 'text-amber' : result.grade === 'C' ? 'text-amber-dim' : 'text-amber'}`}>
                   {result.grade}
                 </motion.p>
                 <p className="flex items-center gap-1.5 text-sm tabular-nums">
-                  {fmtInt(result.score)} points · best combo {result.maxCombo} · {result.hits} hits, {result.misses} missed <Info id="lfa.grade" />
+                  {t('reflex.resultLine', { score: fmtInt(result.score), combo: result.maxCombo, hits: result.hits, misses: result.misses })} <Info id="lfa.grade" />
                 </p>
                 <p className="text-sm tabular-nums text-amber">
-                  +{result.gold} gold{result.drops > 0 ? ` · ${result.drops} drop${result.drops === 1 ? '' : 's'}` : ''}
+                  {t('result.gold', { gold: result.gold })}{result.drops > 0 ? ` · ${t(result.drops === 1 ? 'result.drop' : 'result.drops', { n: result.drops })}` : ''}
                 </p>
                 <div className="mt-1 flex flex-wrap justify-center gap-2">
                   <button type="button" onPointerDown={start} className="pressable rounded-md bg-amber px-4 py-2 font-bold tracking-[0.12em] text-ink">
-                    RUN AGAIN
+                    {t('reflex.again')}
                   </button>
                   <button type="button" onPointerDown={onFocus} className="pressable rounded-md border border-amber px-4 py-2 font-bold tracking-[0.12em] text-amber">
-                    FOCUS SESSION →
+                    {t('reflex.toFocus')}
                   </button>
                 </div>
               </>
@@ -549,7 +551,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-        ITEM POWERS · ONCE PER RUN <Info id="lfa.powers" />
+        {t('reflex.powers')} <Info id="lfa.powers" />
       </p>
       <div className="mt-1 grid grid-cols-3 gap-2 text-[11px]">
         {loadout.map((it, slot) => {
@@ -565,9 +567,9 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
             >
               <span className="flex items-center gap-1.5">
                 <kbd className="rounded-sm border border-amber-dim px-1 font-mono text-[10px] text-amber">{slot + 1}</kbd>
-                <b className="truncate text-amber">{active ? active.name : 'Empty slot'}</b>
+                <b className="truncate text-amber">{active ? active.name : t('items.emptySlot')}</b>
               </span>
-              <span className="mt-0.5 block truncate text-[10px] text-amber-dim">{it ? itemName(it) : 'Items drop from combos'}</span>
+              <span className="mt-0.5 block truncate text-[10px] text-amber-dim">{it ? itemName(it) : t('reflex.itemsDrop')}</span>
             </button>
           )
         })}

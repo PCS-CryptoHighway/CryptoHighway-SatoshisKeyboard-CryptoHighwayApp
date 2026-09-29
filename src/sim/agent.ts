@@ -1,6 +1,9 @@
+import type { TFunction } from 'i18next'
 import { DEMO } from '../config/demo-params'
 import { MARKETS, type MarketId } from '../config/markets'
 import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../core/format'
+import { t } from '../i18n'
+import { msg, renderMsg, type Msg } from '../i18n/msg'
 import type { Candle } from './candles'
 import { fmtLeverage, tierName, type Tier } from './keyboard'
 import type { Side } from './perps'
@@ -8,6 +11,27 @@ import type { Side } from './perps'
 // The keyboard's AI. In the product a small open model runs in the player's browser; in this prototype a
 // scripted parser stands in for it. It turns commands into filled order forms, answers questions, reads the
 // market and runs the game. It never opens or closes a position: the player always presses the key.
+
+// What the AI says is made here as messages (`agent:` keys) and turned into words where it is shown, so a
+// language switch reaches lines already in the feed. A line may carry other messages in its params, and a
+// list of lines is joined with a newline. `agentText(t, x)` renders the whole tree.
+export type AgentText = Msg | readonly AgentText[]
+
+const isText = (v: unknown): v is AgentText =>
+  Array.isArray(v) || (typeof v === 'object' && v != null && typeof (v as { key?: unknown }).key === 'string')
+
+export function agentText(tr: TFunction, x: AgentText): string {
+  if (typeof x === 'string') return x
+  if (Array.isArray(x)) return (x as readonly AgentText[]).map((line) => agentText(tr, line)).join('\n')
+  const m = x as Exclude<Msg, string>
+  if (!m.params) return renderMsg(tr, m)
+  const params = Object.fromEntries(Object.entries(m.params).map(([k, v]) => [k, isText(v) ? agentText(tr, v) : v]))
+  return renderMsg(tr, { key: m.key, params })
+}
+
+const say = (key: string, params?: Record<string, unknown>): Msg => msg(`agent:${key}`, params)
+const sideWord = (side: Side): Msg => say(`side.${side}`)
+const opWord = (op: 'above' | 'below'): Msg => say(`op.${op}`)
 
 export type AgentScope = { watches: number; conditions: number; deep: boolean; crossMarket: boolean }
 
@@ -68,7 +92,11 @@ export type AgentAction =
   | { type: 'analyze'; marketId: MarketId }
   | { type: 'realtx'; tx: RealTxRequest }
 
-export type AgentReply = { reply: string; action: AgentAction | null; suggest?: { to: AgentRoute; label: string } }
+// `reply` and `suggest.label` are the words in the current language (what the tests read); `text` and
+// `suggest.labelMsg` are the same as messages, for a feed that re-renders on a language switch.
+export type AgentReply = { reply: string; text: AgentText; action: AgentAction | null; suggest?: { to: AgentRoute; label: string; labelMsg: Msg } }
+
+type Said = { reply: AgentText; action: AgentAction | null; suggest?: { to: AgentRoute; label: Msg } }
 
 export type AgentContext = {
   leverage: number | null
@@ -88,53 +116,53 @@ export type AgentContext = {
   guide?: { done: number; total: number; next: { title: string; body: string; route: AgentRoute | null } | null }
 }
 
-const ROUTES: ReadonlyArray<{ to: AgentRoute; label: string; words: RegExp }> = [
-  { to: '/arena/royale', label: 'the battle royale lobby', words: /\broyale\b/ },
-  { to: '/arena/duel', label: 'the PvP Arena', words: /\bduels?\b|\barena\b|\bpvp\b/ },
-  { to: '/merge-fall', label: 'Merge Fall', words: /\bmerge ?fall\b/ },
-  { to: '/lfk', label: 'Laser Focus Again', words: /\blfk\b|\blfa\b|\blaser focus\b/ },
-  { to: '/launch', label: 'the token launchpad', words: /\blaunch(pad)?\b/ },
-  { to: '/manipulation', label: 'manipulation mode', words: /\bmanipulation\b/ },
-  { to: '/events', label: 'event markets', words: /\bevent markets?\b|\bevents\b/ },
-  { to: '/arcade', label: 'the Arcade', words: /\barcade\b/ },
-  { to: '/forge', label: 'the forge', words: /\bforge\b|\banvil\b/ },
-  { to: '/packs', label: 'packs', words: /\bpacks?\b|\bcrates?\b/ },
-  { to: '/inventory', label: 'your inventory', words: /\binventory\b|\bitems\b/ },
-  { to: '/leaderboards', label: 'the leaderboards', words: /\bleaderboards?\b|\bboards?\b|\branks?\b/ },
-  { to: '/legend', label: 'Satoshi’s Keyboard', words: /\blegend\b|\bkeeper\b|\bthrone\b/ },
-  { to: '/council', label: 'the council', words: /\bcouncil\b/ },
-  { to: '/vote', label: 'the vote', words: /\bvote\b|\bvoting\b/ },
-  { to: '/hall', label: 'the Hall of Champions', words: /\bhall\b|\bchampions\b/ },
-  { to: '/streak', label: 'streak and quests', words: /\bstreak\b/ },
-  { to: '/invite', label: 'invites and gifts', words: /\binvites?\b|\bgifts?\b/ },
-  { to: '/wallet', label: 'your wallet', words: /\bwallet\b/ },
-  { to: '/profile', label: 'your profile', words: /\bprofile\b/ },
-  { to: '/transparency', label: 'the transparency panel', words: /\btransparency\b|\btreasury\b/ },
-  { to: '/terminal', label: 'the terminal', words: /\bterminal\b/ },
+const ROUTES: ReadonlyArray<{ to: AgentRoute; label: Msg; words: RegExp }> = [
+  { to: '/arena/royale', label: say('route.royale'), words: /\broyale\b/ },
+  { to: '/arena/duel', label: say('route.duel'), words: /\bduels?\b|\barena\b|\bpvp\b/ },
+  { to: '/merge-fall', label: say('route.mergeFall'), words: /\bmerge ?fall\b/ },
+  { to: '/lfk', label: say('route.lfk'), words: /\blfk\b|\blfa\b|\blaser focus\b/ },
+  { to: '/launch', label: say('route.launch'), words: /\blaunch(pad)?\b/ },
+  { to: '/manipulation', label: say('route.manipulation'), words: /\bmanipulation\b/ },
+  { to: '/events', label: say('route.events'), words: /\bevent markets?\b|\bevents\b/ },
+  { to: '/arcade', label: say('route.arcade'), words: /\barcade\b/ },
+  { to: '/forge', label: say('route.forge'), words: /\bforge\b|\banvil\b/ },
+  { to: '/packs', label: say('route.packs'), words: /\bpacks?\b|\bcrates?\b/ },
+  { to: '/inventory', label: say('route.inventory'), words: /\binventory\b|\bitems\b/ },
+  { to: '/leaderboards', label: say('route.leaderboards'), words: /\bleaderboards?\b|\bboards?\b|\branks?\b/ },
+  { to: '/legend', label: say('route.legend'), words: /\blegend\b|\bkeeper\b|\bthrone\b/ },
+  { to: '/council', label: say('route.council'), words: /\bcouncil\b/ },
+  { to: '/vote', label: say('route.vote'), words: /\bvote\b|\bvoting\b/ },
+  { to: '/hall', label: say('route.hall'), words: /\bhall\b|\bchampions\b/ },
+  { to: '/streak', label: say('route.streak'), words: /\bstreak\b/ },
+  { to: '/invite', label: say('route.invite'), words: /\binvites?\b|\bgifts?\b/ },
+  { to: '/wallet', label: say('route.wallet'), words: /\bwallet\b/ },
+  { to: '/profile', label: say('route.profile'), words: /\bprofile\b/ },
+  { to: '/transparency', label: say('route.transparency'), words: /\btransparency\b|\btreasury\b/ },
+  { to: '/terminal', label: say('route.terminal'), words: /\bterminal\b/ },
 ]
 
-const GLOSSARY: ReadonlyArray<{ words: RegExp; answer: (ctx: AgentContext) => string }> = [
-  { words: /\bh2o\b|\bwater\b/, answer: () => 'H2O is the water that cools me, like a data center cools its chips. A Craft battery takes 1 H2O per 1x; Play modules pay it out.' },
-  { words: /\bkeys?\b/, answer: () => 'KEYS are my own keys. They come only from Craft’s cryptomarket leaderboards. 1 KEYS is 100,000,000 key.' },
-  { words: /\bgold\b/, answer: () => 'gold is fuel. A Play battery costs 1 gold per 1x of leverage; a Craft battery adds 1 H2O per 1x.' },
-  { words: /\bleverage\b/, answer: (c) => `Leverage is equipment, not a slider: every + on a keyboard adds 0.1x, from 1x on Standard to 250x on Primal Ancient Legendary.${c.leverage != null ? ` I open at ${c.leverage.toFixed(1)}x right now.` : ''}` },
-  { words: /\bbatter(y|ies)\b/, answer: () => 'One battery opens one position, win or lose. Play: 1 gold per 1x. Craft: 1 gold and 1 H2O per 1x.' },
-  { words: /\bliquidat/, answer: () => 'Liquidation is the price where the margin is gone. The order form shows it before you open; a notification comes when three quarters of the way is covered.' },
-  { words: /\bforge\b|\bscrolls?\b|\bmaster\b/, answer: () => 'The forge restores my power: every + adds 0.1x across 2,490 levels. Items never burn; a failed strike keeps the item.' },
-  { words: /\bpacks?\b/, answer: () => 'Packs show their odds before you open them, and you can sell back at 85% the moment one opens.' },
-  { words: /\bcutoff\b/, answer: () => `Every day at ${String(DEMO.cutoffUtcHour).padStart(2, '0')}:00 UTC the boards freeze and rewards land in winners’ wallets within seconds.` },
-  { words: /\bcraft\b/, answer: () => 'Craft is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don’t count there: the forge cost is the defense.' },
-  { words: /\bplay\b/, answer: () => 'Play is open and loud. Its modules pay H2O, gold and cosmetics, never KEYS.' },
-  { words: /\broyale\b/, answer: () => 'Twenty players, one market. The lowest PnL is out every minute; the last one standing wins.' },
-  { words: /\bduels?\b|\belo\b/, answer: () => 'A duel is 1, 3 or 5 minutes on the same market and balance, each side with its own keyboard’s leverage. ELO starts at 1,200.' },
-  { words: /\barcade\b/, answer: () => `Up or down for the next round, ${DEMO.arcade.entryGold} gold to enter. Winners split the pool; when the smaller side wins, it’s a jackpot.` },
-  { words: /\blfa\b|\blaser\b/, answer: () => 'Laser Focus Again: lit targets on my keycaps for your reflexes, then a focus session on one coin.' },
-  { words: /\bmerge ?fall\b/, answer: () => 'Falling keycaps merge into the next tier. Fall speed follows BTC’s live one-minute volatility.' },
-  { words: /\bmanipulation\b|\blaunch\b/, answer: () => 'Manipulation mode is a simulated market where your orders really move the price, with virtual token launches, pumps and rugs.' },
-  { words: /\bkeeper\b|\bthrone\b|\bsatoshi’?s keyboard\b/, answer: () => 'There is one Satoshi’s Keyboard. It changes hands for a Primal Ancient Legendary and 21,000,000 key, on a day its keeper’s shield is down.' },
-  { words: /\bperps\b|\bflow\b/, answer: () => 'The Perps flow shows big positions opening and liquidations on Jupiter Perps, beside the chart. Everyone sees the same flow.' },
-  { words: /\bchat\b/, answer: () => 'Play chat is open, with emoji reactions. Craft has no chat.' },
-  { words: /\bnotifications?\b/, answer: () => 'Three notifications: liquidation getting close, rewards landing, dropping out of the top 100.' },
+const GLOSSARY: ReadonlyArray<{ words: RegExp; answer: (ctx: AgentContext) => AgentText }> = [
+  { words: /\bh2o\b|\bwater\b/, answer: () => say('glossary.h2o') },
+  { words: /\bkeys?\b/, answer: () => say('glossary.keys') },
+  { words: /\bgold\b/, answer: () => say('glossary.gold') },
+  { words: /\bleverage\b/, answer: (c) => say('glossary.leverage', { now: c.leverage != null ? say('glossary.leverageNow', { lev: c.leverage.toFixed(1) }) : '' }) },
+  { words: /\bbatter(y|ies)\b/, answer: () => say('glossary.battery') },
+  { words: /\bliquidat/, answer: () => say('glossary.liquidation') },
+  { words: /\bforge\b|\bscrolls?\b|\bmaster\b/, answer: () => say('glossary.forge') },
+  { words: /\bpacks?\b/, answer: () => say('glossary.packs') },
+  { words: /\bcutoff\b/, answer: () => say('glossary.cutoff', { hour: String(DEMO.cutoffUtcHour).padStart(2, '0') }) },
+  { words: /\bcraft\b|\branked\b/, answer: () => say('glossary.craft') },
+  { words: /\bplay\b|\bfun\b/, answer: () => say('glossary.play') },
+  { words: /\broyale\b/, answer: () => say('glossary.royale') },
+  { words: /\bduels?\b|\belo\b/, answer: () => say('glossary.duel') },
+  { words: /\barcade\b/, answer: () => say('glossary.arcade', { gold: DEMO.arcade.entryGold }) },
+  { words: /\blfa\b|\blaser\b/, answer: () => say('glossary.lfa') },
+  { words: /\bmerge ?fall\b/, answer: () => say('glossary.mergeFall') },
+  { words: /\bmanipulation\b|\blaunch\b/, answer: () => say('glossary.manipulation') },
+  { words: /\bkeeper\b|\bthrone\b|\bsatoshi’?s keyboard\b/, answer: () => say('glossary.keeper') },
+  { words: /\bperps\b|\bflow\b/, answer: () => say('glossary.perps') },
+  { words: /\bchat\b/, answer: () => say('glossary.chat') },
+  { words: /\bnotifications?\b/, answer: () => say('glossary.notifications') },
 ]
 
 const toNumber = (word: string) => Number(word.replace(/[$,%x]/gi, ''))
@@ -150,53 +178,76 @@ function marketsIn(words: readonly string[]): MarketId[] {
   return MARKETS.filter((m) => words.includes(m.id.toLowerCase()) || words.includes(m.name.toLowerCase())).map((m) => m.id)
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+const plural = (n: number, one: string, many: string): Msg => say(`count.${n === 1 ? one : many}`, { n })
 
-function watchCapacity(scope: AgentScope): string {
-  return scope.watches >= MARKETS.length ? 'every market' : plural(scope.watches, 'market', 'markets')
+function watchCapacity(scope: AgentScope): Msg {
+  return scope.watches >= MARKETS.length ? say('count.everyMarket') : plural(scope.watches, 'market', 'markets')
 }
 
-function helpText(ctx: AgentContext): string {
+function helpText(ctx: AgentContext): AgentText {
   const scope = scopeOf(ctx.tier)
   const tier = tierName(ctx.tier ?? 'standard')
   return [
-    'I fill orders, answer questions, read markets and run the game. I never pull the trigger.',
-    'Orders · long sol 250 · short btc · tp 210 · sl 180 · trail 1% · close',
-    'Game · gold · quests · my position · trial · craft · open forge',
-    `Market · brief sol · watch eth · my ${tier} scope watches ${watchCapacity(scope)}`,
-    scope.conditions > 0 ? `Conditions · alert sol above 100 then long · ${plural(scope.conditions, 'condition', 'conditions')} at a time` : 'Conditions · open at Paragon',
-    'Real money · buy 10 H2O on Jupiter · your wallet signs',
-  ].join('\n')
+    say('help.intro'),
+    say('help.orders'),
+    say('help.game'),
+    say('help.market', { tier, capacity: watchCapacity(scope) }),
+    scope.conditions > 0 ? say('help.conditions', { held: plural(scope.conditions, 'condition', 'conditions') }) : say('help.conditionsLocked'),
+    say('help.realMoney'),
+  ]
 }
 
-function balanceText(ctx: AgentContext): string {
+function balanceText(ctx: AgentContext): AgentText {
   const b = ctx.balances
-  if (!b) return 'Connect a wallet and I’ll count for you.'
+  if (!b) return say('balance.noWallet')
   const lev = ctx.leverage ?? 1
   const batteries = Math.floor((b.gold + 1e-9) / lev)
-  return `${fmtUsd(b.usd)} virtual · ${fmtAmount(b.gold, 1)} gold · ${fmtAmount(b.h2o, 1)} H2O · ${fmtKeys(b.key)}.\nThat gold loads ${plural(batteries, 'Play battery', 'Play batteries')} at ${fmtLeverage(lev)}.`
+  return say('balance.line', {
+    usd: fmtUsd(b.usd),
+    gold: fmtAmount(b.gold, 1),
+    h2o: fmtAmount(b.h2o, 1),
+    keys: fmtKeys(b.key),
+    batteries: plural(batteries, 'playBattery', 'playBatteries'),
+    lev: fmtLeverage(lev),
+  })
 }
 
-function positionText(ctx: AgentContext): string {
+function positionText(ctx: AgentContext): AgentText {
   const positions = ctx.positions ?? []
-  if (positions.length === 0) return 'No open position. I’m cool and waiting.'
-  return positions
-    .map((p) => {
-      const away = (Math.abs(p.price - p.liqPrice) / p.price) * 100
-      return `${p.side.toUpperCase()} ${p.marketId} ${fmtLeverage(p.leverage)} · ${fmtSignedUsd(p.pnlNet)} (${fmtPct(p.pnlPct)}) · liquidation $${fmtPrice(p.liqPrice)}, ${away.toFixed(2)}% away${away < 1.5 ? '. Tight: say "close" and I arm the key.' : ''}`
+  if (positions.length === 0) return say('position.none')
+  return positions.map((p) => {
+    const away = (Math.abs(p.price - p.liqPrice) / p.price) * 100
+    return say('position.line', {
+      side: p.side.toUpperCase(),
+      market: p.marketId,
+      lev: fmtLeverage(p.leverage),
+      pnl: fmtSignedUsd(p.pnlNet),
+      pct: fmtPct(p.pnlPct),
+      liq: fmtPrice(p.liqPrice),
+      away: away.toFixed(2),
+      tight: away < 1.5 ? say('position.tight') : '',
     })
-    .join('\n')
+  })
 }
 
-function questsText(ctx: AgentContext): string {
+function questsText(ctx: AgentContext): AgentText {
   const quests = ctx.quests ?? []
-  if (quests.length === 0) return 'Connect a wallet and your quests appear.'
-  return ['Quests, gold for each:', ...quests.map((q) => `· ${q.title}: ${q.claimed ? 'claimed' : q.value >= q.goal ? 'done, claim it' : `${Math.min(q.value, q.goal)}/${q.goal}`} · ${q.gold} gold`)].join('\n')
+  if (quests.length === 0) return say('quests.noWallet')
+  return [
+    say('quests.header'),
+    ...quests.map((q) =>
+      say('quests.line', {
+        title: q.title,
+        state: q.claimed ? say('quests.claimed') : q.value >= q.goal ? say('quests.claimable') : `${Math.min(q.value, q.goal)}/${q.goal}`,
+        gold: q.gold,
+      }),
+    ),
+  ]
 }
 
-function trialText(ctx: AgentContext): string {
-  if (!ctx.trial) return 'No trial running. The first 30 minutes lend Paragon, then Ancient at minute 10 and Legendary at minute 20.'
-  return `Trial ${tierName(ctx.trial.tier)} for ${fmtClock(ctx.trial.leftMs)} more. Play modules only; when time is up it turns to embers and flows back to the forge.`
+function trialText(ctx: AgentContext): AgentText {
+  if (!ctx.trial) return say('trial.none')
+  return say('trial.running', { tier: tierName(ctx.trial.tier), left: fmtClock(ctx.trial.leftMs) })
 }
 
 // Real swaps go through Jupiter and the player's own wallet, never through a game order.
@@ -228,8 +279,8 @@ export function parseRealTx(text: string): RealTxRequest | null {
   return null
 }
 
-export function describeTx(tx: RealTxRequest): string {
-  return tx.amountIn === 'to' ? `a swap for ${fmtAmount(tx.amount, 4)} ${tx.to}, paid in ${tx.from}` : `a swap of ${fmtAmount(tx.amount, 4)} ${tx.from} into ${tx.to}`
+export function describeTx(tx: RealTxRequest): Msg {
+  return say(tx.amountIn === 'to' ? 'tx.buy' : 'tx.swap', { amount: fmtAmount(tx.amount, 4), from: tx.from, to: tx.to })
 }
 
 export const REAL_TX = {
@@ -253,26 +304,39 @@ export function quoteRealTx(tx: RealTxRequest, usdPrice: Record<RealToken, numbe
   return { payAmount, payToken: tx.from, getAmount, getToken: tx.to, minReceived: getAmount * (1 - REAL_TX.slippageBps / 10_000), priceImpactPct, route, networkFeeSol: REAL_TX.networkFeeSol, usdValue }
 }
 
-function conditionReply(text: string, words: readonly string[], ctx: AgentContext): AgentReply {
+function conditionReply(text: string, words: readonly string[], ctx: AgentContext): Said {
   const scope = scopeOf(ctx.tier)
   const tier = tierName(ctx.tier ?? 'standard')
-  if (scope.conditions === 0) return { reply: `Conditions open at Paragon. My ${tier} scope answers, fills orders and watches ${watchCapacity(scope)}.`, action: null }
+  if (scope.conditions === 0) return { reply: say('cond.locked', { tier, capacity: watchCapacity(scope) }), action: null }
   const market = marketsIn(words)[0] ?? ctx.marketId
   const price = words.map(parsePrice).find((n) => n > 0)
-  if (!market || price == null) return { reply: 'Give me a market and a price, like "alert sol above 100".', action: null }
+  if (!market || price == null) return { reply: say('cond.needMarket'), action: null }
   if ((ctx.conditions?.length ?? 0) >= scope.conditions) {
-    return { reply: `My ${tier} scope holds ${plural(scope.conditions, 'condition', 'conditions')} at a time. Say "clear alerts" first; higher tiers hold more.`, action: null }
+    return { reply: say('cond.full', { tier, held: plural(scope.conditions, 'condition', 'conditions') }), action: null }
   }
   const current = ctx.prices?.[market]
   const op: 'above' | 'below' = /\b(above|over|breaks)\b|>/.test(text) ? 'above' : /\b(below|under|loses)\b|</.test(text) ? 'below' : current != null && price < current ? 'below' : 'above'
   const then: Side | null = /\bthen\s+(long|buy)\b|\bprefill\s+(a\s+)?long\b/.test(text) ? 'long' : /\bthen\s+(short|sell)\b|\bprefill\s+(a\s+)?short\b/.test(text) ? 'short' : null
   const already = current != null && (op === 'above' ? current >= price : current <= price)
-  const now = current != null ? ` (now $${fmtPrice(current)})` : ''
-  const after = then ? `When it hits, I fill a ${then.toUpperCase()} and wait for your key.` : 'When it hits, I tell you.'
-  return { reply: `Waiting for ${market} ${op} $${fmtPrice(price)}${now}. ${after}${already ? ' It’s already there, so expect a ping.' : ''}`, action: { type: 'condition', condition: { market, op, price, then } } }
+  const now = current != null ? say('cond.now', { price: fmtPrice(current) }) : ''
+  const after = then ? say('cond.afterFill', { side: then.toUpperCase() }) : say('cond.afterTell')
+  return {
+    reply: say('cond.waiting', { market, op: opWord(op), price: fmtPrice(price), now, after, already: already ? say('cond.already') : '' }),
+    action: { type: 'condition', condition: { market, op, price, then } },
+  }
 }
 
 export function parseCommand(input: string, ctx: AgentContext): AgentReply {
+  const out = understand(input, ctx)
+  return {
+    reply: agentText(t, out.reply),
+    text: out.reply,
+    action: out.action,
+    ...(out.suggest ? { suggest: { to: out.suggest.to, label: renderMsg(t, out.suggest.label), labelMsg: out.suggest.label } } : {}),
+  }
+}
+
+function understand(input: string, ctx: AgentContext): Said {
   const text = input
     .toLowerCase()
     .replace(/[?!.,;:]+(?=\s|$)/g, '')
@@ -281,44 +345,44 @@ export function parseCommand(input: string, ctx: AgentContext): AgentReply {
   const words = text.split(' ').filter(Boolean)
   const scope = scopeOf(ctx.tier)
   const tier = tierName(ctx.tier ?? 'standard')
-  if (words.length === 0) return { reply: 'Say something like "long sol 250" or "help".', action: null }
+  if (words.length === 0) return { reply: say('reply.empty'), action: null }
 
   if (text === 'help' || text === '?' || /\bwhat can you do\b|\bcommands\b/.test(text)) return { reply: helpText(ctx), action: null }
 
   if (/\bfor me\b|\bauto ?trade\b|\bautopilot\b|\bby yourself\b|\bon your own\b/.test(text)) {
-    return { reply: 'I never pull the trigger. I fill the order and the key is yours: that keeps the leaderboards a human race.', action: null }
+    return { reply: say('reply.neverTrade'), action: null }
   }
 
   const tradeVerb = /\b(buy|sell|swap)\b/.test(text)
   if (tradeVerb && /\bjupiter\b|\bon-?chain\b|\bmy wallet\b|\breal\b/.test(text)) {
     const tx = parseRealTx(text)
-    if (!tx) return { reply: 'Tell me the amount and the tokens, like "buy 10 H2O on Jupiter" or "swap 0.5 SOL to KEYS on Jupiter".', action: null }
-    return { reply: `I prepared ${describeTx(tx)} with Jupiter’s Trading MCP. It’s unsigned. Check the red screen, then sign in your wallet or cancel. I hold no keys.`, action: { type: 'realtx', tx } }
+    if (!tx) return { reply: say('realTx.how'), action: null }
+    return { reply: say('realTx.prepared', { tx: describeTx(tx) }), action: { type: 'realtx', tx } }
   }
   if (tradeVerb && /\b(h2o|keys|usdc)\b/.test(text)) {
-    return { reply: 'Game or real? In the game, gold loads batteries and opens packs. For a real swap from your own wallet say "buy 10 H2O on Jupiter".', action: null }
+    return { reply: say('realTx.gameOrReal'), action: null }
   }
 
   if (/\bguide\b|\bwhat next\b|\bwhat should i do\b|\bfirst steps?\b|\bnext step\b/.test(text)) {
     const guide = ctx.guide
-    if (!guide || guide.total === 0) return { reply: 'Your first steps begin with the First Strike on the landing page.', action: null }
-    if (!guide.next) return { reply: `All ${guide.total} first steps are done. Your quests and your first week keep going.`, action: null, suggest: { to: '/streak', label: 'Open quests' } }
+    if (!guide || guide.total === 0) return { reply: say('guide.none'), action: null }
+    if (!guide.next) return { reply: say('guide.allDone', { total: guide.total }), action: null, suggest: { to: '/streak', label: say('suggest.openQuests') } }
     const where = guide.next.route
-    const line = `${guide.done} of ${guide.total} done. Next: ${guide.next.title}. ${guide.next.body}`
-    if (!where) return { reply: line, action: null, suggest: { to: '/streak', label: 'Open the guide' } }
-    return { reply: `${line} Opening it.`, action: { type: 'navigate', to: where } }
+    const line = say('guide.line', { done: guide.done, total: guide.total, title: guide.next.title, body: guide.next.body })
+    if (!where) return { reply: line, action: null, suggest: { to: '/streak', label: say('suggest.openGuide') } }
+    return { reply: say('guide.opening', { line }), action: { type: 'navigate', to: where } }
   }
 
   if (words[0] === 'close') {
-    return { reply: 'The CLOSE key on your position is armed. Press it to take the result. I never pull the trigger.', action: { type: 'close' } }
+    return { reply: say('reply.closeArmed'), action: { type: 'close' } }
   }
 
   if (words[0] === 'tp' || words[0] === 'sl' || words[0] === 'trail') {
     const value = toNumber(words[1] ?? '')
-    if (!(value > 0)) return { reply: `Give me a number, like "${words[0]} ${words[0] === 'trail' ? '1%' : '210'}".`, action: null }
-    const label = words[0] === 'trail' ? `Trailing stop ${value}%` : `${words[0].toUpperCase()} ${value}`
+    if (!(value > 0)) return { reply: say('reply.needNumber', { example: `${words[0]} ${words[0] === 'trail' ? '1%' : '210'}` }), action: null }
+    const label = words[0] === 'trail' ? say('reply.trailingStop', { value }) : `${words[0].toUpperCase()} ${value}`
     const action: AgentAction = words[0] === 'trail' ? { type: 'triggers', trailPct: value } : words[0] === 'tp' ? { type: 'triggers', tp: value } : { type: 'triggers', sl: value }
-    return { reply: `${label} is on the order form.`, action }
+    return { reply: say('reply.onForm', { label }), action }
   }
 
   // The old words still work: the modes are Fun and Ranked now, but a player's
@@ -327,48 +391,54 @@ export function parseCommand(input: string, ctx: AgentContext): AgentReply {
   const mode = text.match(/^(?:(?:switch|go|change|move|back)\s+(?:to\s+|into\s+)?)?(ranked|craft|fun|play)(?:\s+mode)?$/)
   if (mode) {
     const to: 'fun' | 'ranked' = mode[1] === 'ranked' || mode[1] === 'craft' ? 'ranked' : 'fun'
-    const ad = to === 'ranked' ? 'Ranked' : 'Fun'
-    if (ctx.mode === to) return { reply: `We’re already in ${ad}.`, action: null }
-    const note = to === 'ranked' ? (ctx.trialKeyboard ? ' Trial keyboards stay in Fun: equip your own keyboard to compete for KEYS.' : ' Quiet now. KEYS are earned here.') : ' Lights on.'
-    return { reply: `Switching to ${ad}.${note}`, action: { type: 'mode', to } }
+    const ad = say(`mode.${to}`)
+    if (ctx.mode === to) return { reply: say('mode.already', { mode: ad }), action: null }
+    const note = say(to === 'ranked' ? (ctx.trialKeyboard ? 'mode.noteTrial' : 'mode.noteRanked') : 'mode.noteFun')
+    return { reply: say('mode.switching', { mode: ad, note }), action: { type: 'mode', to } }
   }
 
   if (/\b(clear|cancel|remove|delete|stop)\b.*\b(alerts?|conditions?)\b/.test(text)) {
     const count = ctx.conditions?.length ?? 0
-    return count > 0 ? { reply: `Cleared ${plural(count, 'condition', 'conditions')}.`, action: { type: 'clear-conditions' } } : { reply: 'No conditions to clear.', action: null }
+    return count > 0 ? { reply: say('cond.cleared', { held: plural(count, 'condition', 'conditions') }), action: { type: 'clear-conditions' } } : { reply: say('cond.noneToClear'), action: null }
   }
   if (/\b(alert|when|if|notify|tell me|ping me|wake me)\b/.test(text) && (/\b(above|over|below|under|hits|reaches|crosses|breaks|loses)\b/.test(text) || /[<>]/.test(text))) {
     return conditionReply(text, words, ctx)
   }
   if (/\b(alerts|conditions)\b/.test(text)) {
     const list = ctx.conditions ?? []
-    if (scope.conditions === 0) return { reply: `Conditions open at Paragon. My ${tier} scope answers, fills orders and watches ${watchCapacity(scope)}.`, action: null }
-    return { reply: list.length === 0 ? `No conditions. I can hold ${scope.conditions}: "alert sol above 100".` : list.map((c) => `· ${c.market} ${c.op} $${fmtPrice(c.price)}${c.then ? ` then ${c.then}` : ''}`).join('\n'), action: null }
+    if (scope.conditions === 0) return { reply: say('cond.locked', { tier, capacity: watchCapacity(scope) }), action: null }
+    return {
+      reply:
+        list.length === 0
+          ? say('cond.listEmpty', { max: scope.conditions })
+          : list.map((c) => say('cond.listLine', { market: c.market, op: opWord(c.op), price: fmtPrice(c.price), then: c.then ? say('cond.listThen', { side: sideWord(c.then) }) : '' })),
+      action: null,
+    }
   }
 
   if (/\bunwatch\b|\bstop watching\b/.test(text)) {
     const named = marketsIn(words)
     const targets = named.length > 0 ? named : [...(ctx.watches ?? [])]
-    return targets.length > 0 ? { reply: `Stopped watching ${targets.join(', ')}.`, action: { type: 'unwatch', markets: targets } } : { reply: 'I’m not watching anything.', action: null }
+    return targets.length > 0 ? { reply: say('watch.stopped', { markets: targets.join(', ') }), action: { type: 'unwatch', markets: targets } } : { reply: say('watch.none'), action: null }
   }
   if (/\bwatch(ing|list)?\b/.test(text)) {
     const current = [...(ctx.watches ?? [])]
     const named = /\ball\b|\beverything\b/.test(text) ? MARKETS.map((m) => m.id) : marketsIn(words)
     if (named.length === 0) {
-      return { reply: current.length > 0 ? `Watching ${current.join(', ')}.` : `Say "watch sol". My ${tier} scope watches ${watchCapacity(scope)}.`, action: null }
+      return { reply: current.length > 0 ? say('watch.current', { markets: current.join(', ') }) : say('watch.hint', { tier, capacity: watchCapacity(scope) }), action: null }
     }
     const next = [...new Set([...current, ...named])]
     if (next.length > scope.watches) {
-      return { reply: `My ${tier} scope watches ${watchCapacity(scope)} at a time${current.length > 0 ? ` and I’m on ${current.join(', ')}` : ''}. Higher tiers watch more; unwatch one first.`, action: null }
+      return { reply: say('watch.full', { tier, capacity: watchCapacity(scope), on: current.length > 0 ? say('watch.on', { markets: current.join(', ') }) : '' }), action: null }
     }
-    return { reply: `Watching ${next.join(', ')}. I’ll speak up when one moves fast.`, action: { type: 'watch', markets: named } }
+    return { reply: say('watch.started', { markets: next.join(', ') }), action: { type: 'watch', markets: named } }
   }
 
   const isQuestion = /\b(what|whats|what’s|explain|why|how does|how do)\b/.test(text)
 
   if (!isQuestion && /\b(brief|analy[sz]e|analysis|reading|outlook|trend|how is|how’s|hows|looking)\b/.test(text)) {
     const market = marketsIn(words)[0] ?? ctx.marketId ?? 'BTC'
-    return { reply: `Reading ${market}…`, action: { type: 'analyze', marketId: market } }
+    return { reply: say('reading.start', { market }), action: { type: 'analyze', marketId: market } }
   }
 
   const market = marketsIn(words)[0]
@@ -379,39 +449,39 @@ export function parseCommand(input: string, ctx: AgentContext): AgentReply {
     const margin = amountWord ? toNumber(amountWord) : undefined
     const leverageNote =
       leverageWord && ctx.leverage != null && toNumber(leverageWord) !== ctx.leverage
-        ? ` Leverage comes from your keyboard: ${ctx.keyboardName ?? 'it'} opens at ${ctx.leverage.toFixed(1)}x, not ${leverageWord}.`
+        ? say('order.leverageNote', { name: ctx.keyboardName ?? say('order.it'), lev: ctx.leverage.toFixed(1), asked: leverageWord })
         : ''
     const summary = [side?.toUpperCase(), market, margin ? `$${margin}` : null].filter(Boolean).join(' ')
     return {
-      reply: `Order ready: ${summary}.${leverageNote} Press ${side === 'short' ? '↓ SHORT' : '↑ LONG'} to open it. I never pull the trigger.`,
+      reply: say('order.ready', { summary, note: leverageNote, key: side === 'short' ? '↓ SHORT' : '↑ LONG' }),
       action: { type: 'prefill', marketId: market, side, margin },
     }
   }
 
   if (/\b(my )?positions?\b|\bpnl\b|\bhow am i doing\b/.test(text)) return { reply: positionText(ctx), action: null }
-  if (/\bquests?\b|\btasks?\b|\bmissions?\b/.test(text)) return { reply: questsText(ctx), action: null, suggest: { to: '/streak', label: 'Open quests' } }
+  if (/\bquests?\b|\btasks?\b|\bmissions?\b/.test(text)) return { reply: questsText(ctx), action: null, suggest: { to: '/streak', label: say('suggest.openQuests') } }
   if (!isQuestion && /\btrial\b/.test(text)) return { reply: trialText(ctx), action: null }
   if (!isQuestion && (/\bbalances?\b|\bhow much\b|\bmy (gold|h2o|keys|money)\b/.test(text) || /^(gold|h2o|keys|usd|money)$/.test(text))) {
-    return { reply: balanceText(ctx), action: null, suggest: { to: '/wallet', label: 'Open wallet' } }
+    return { reply: balanceText(ctx), action: null, suggest: { to: '/wallet', label: say('suggest.openWallet') } }
   }
 
   const route = ROUTES.find((r) => r.words.test(text))
   if (route && !isQuestion && (/\b(open|go|take me|show|visit|jump|join|start|enter)\b/.test(text) || words.length <= 2)) {
-    const press = route.to === '/arena/royale' ? ' JOIN is yours to press.' : route.to === '/arena/duel' ? ' FIND AN OPPONENT is yours to press.' : ''
-    return { reply: `Opening ${route.label}.${press}`, action: { type: 'navigate', to: route.to } }
+    const press = route.to === '/arena/royale' ? say('route.pressJoin') : route.to === '/arena/duel' ? say('route.pressFind') : ''
+    return { reply: say('route.opening', { label: route.label, press }), action: { type: 'navigate', to: route.to } }
   }
 
   const topic = GLOSSARY.find((g) => g.words.test(text))
   if (topic) return { reply: topic.answer(ctx), action: null }
 
-  if (/\b(gm|gn|hello|hi|hey|yo)\b/.test(text)) return { reply: 'gm. The market never sleeps. Neither do I, not since 2009.', action: null }
+  if (/\b(gm|gn|hello|hi|hey|yo)\b/.test(text)) return { reply: say('talk.gm'), action: null }
   if (/\bwho are you\b|\bwhat are you\b|\byour name\b/.test(text)) {
-    return { reply: 'I’m the AI inside this keyboard. Satoshi typed on me in 2009, then I went dark. The forge brings my power back, tier by tier.', action: null }
+    return { reply: say('talk.who'), action: null }
   }
-  if (/\bsatoshi\b|\b2009\b/.test(text)) return { reply: 'Satoshi typed the first block on these keys. I remember the rhythm, not the face.', action: null }
-  if (/\bthanks?\b|\bthank you\b|\bty\b/.test(text)) return { reply: 'Anytime. Keys click.', action: null }
+  if (/\bsatoshi\b|\b2009\b/.test(text)) return { reply: say('talk.satoshi'), action: null }
+  if (/\bthanks?\b|\bthank you\b|\bty\b/.test(text)) return { reply: say('talk.thanks'), action: null }
 
-  return { reply: 'I turn commands into orders, read markets and run the game. Try "brief sol", "long sol 250", "quests" or "help".', action: null }
+  return { reply: say('talk.fallback'), action: null }
 }
 
 export type MarketReading = {
@@ -459,23 +529,32 @@ export function readMarket(candles: readonly Candle[], price: number): MarketRea
   return { price, change15m, change1h, high1h, low1h, ema20, ema50, volPct, atr, trend }
 }
 
+// The reading as words in the current language (what the tests read); `readingMsg` is the same as a message.
 export function readingText(market: MarketId, r: MarketReading, ctx: Pick<AgentContext, 'tier' | 'leverage'>, other?: { market: MarketId; change1h: number } | null): string {
+  return agentText(t, readingMsg(market, r, ctx, other))
+}
+
+export function readingMsg(market: MarketId, r: MarketReading, ctx: Pick<AgentContext, 'tier' | 'leverage'>, other?: { market: MarketId; change1h: number } | null): AgentText {
   const scope = scopeOf(ctx.tier)
-  const lean = r.trend === 'up' ? 'Leaning up.' : r.trend === 'down' ? 'Leaning down.' : 'Going sideways.'
-  const lines = [`${market} $${fmtPrice(r.price)} · 1h ${fmtPct(r.change1h)} · 15m ${fmtPct(r.change15m)} · range $${fmtPrice(r.low1h)}–$${fmtPrice(r.high1h)}. ${lean}`]
+  const lean = say(`reading.lean.${r.trend}`)
+  const lines: AgentText[] = [
+    say('reading.head', { market, price: fmtPrice(r.price), h1: fmtPct(r.change1h), m15: fmtPct(r.change15m), low: fmtPrice(r.low1h), high: fmtPrice(r.high1h), lean }),
+  ]
   if (scope.deep) {
     if (r.ema20 != null && r.ema50 != null) {
       const up = r.ema20 >= r.ema50
-      lines.push(`EMA 20 ${up ? 'above' : 'below'} EMA 50: momentum ${up ? 'up' : 'down'}. One-minute volatility ${r.volPct.toFixed(3)}%, average range $${fmtPrice(r.atr)}.`)
+      lines.push(say(up ? 'reading.emaUp' : 'reading.emaDown', { vol: r.volPct.toFixed(3), atr: fmtPrice(r.atr) }))
     }
-    lines.push(`Support near $${fmtPrice(r.low1h)}, resistance near $${fmtPrice(r.high1h)}.`)
-    if (ctx.leverage) lines.push(`At my ${fmtLeverage(ctx.leverage)}, liquidation sits about ${Math.max(0, 100 / ctx.leverage - 0.2).toFixed(1)}% from entry; a 1% move is ${ctx.leverage.toFixed(1)}% of the margin.`)
+    lines.push(say('reading.levels', { low: fmtPrice(r.low1h), high: fmtPrice(r.high1h) }))
+    if (ctx.leverage) lines.push(say('reading.leverage', { lev: fmtLeverage(ctx.leverage), liq: Math.max(0, 100 / ctx.leverage - 0.2).toFixed(1), move: ctx.leverage.toFixed(1) }))
   } else {
-    lines.push('Deeper readings (momentum, volatility, levels) open at Ancient.')
+    lines.push(say('reading.locked'))
   }
-  if (scope.crossMarket && other) lines.push(`${other.market} did ${fmtPct(other.change1h)} in the same hour, so ${market} is moving ${Math.abs(r.change1h) >= Math.abs(other.change1h) ? 'harder' : 'softer'}.`)
-  lines.push('A reading, not a promise. The key is yours.')
-  return lines.join('\n')
+  if (scope.crossMarket && other) {
+    lines.push(say(Math.abs(r.change1h) >= Math.abs(other.change1h) ? 'reading.crossHarder' : 'reading.crossSofter', { other: other.market, pct: fmtPct(other.change1h), market }))
+  }
+  lines.push(say('reading.footer'))
+  return lines
 }
 
 // A watched market speaks up after a fast five-minute move (demo thresholds).
@@ -496,15 +575,21 @@ export function conditionMet(c: Pick<AgentCondition, 'op' | 'price'>, price: num
 
 // Lines the AI says on its own when something happens. It speaks; it never acts.
 export const AGENT_SAYS = {
-  liquidationClose: (market: MarketId, side: Side, price: number, liq: number) =>
-    `Your ${market} ${side} is close to liquidation: $${fmtPrice(price)} against $${fmtPrice(liq)}. Say "close" and I arm the key.`,
-  rankDropped: (label: string, before: number, after: number) => `We slipped out of the top 100 on ${label}: #${before} to #${after}. One good trade climbs back.`,
-  bigLiquidation: (market: MarketId, leverage: number, side: Side, size: string) => `A ${leverage}x ${side} on ${market} just got liquidated: ${size}. Leverage is equipment. So is patience.`,
-  watchMove: (market: MarketId, pct: number) => `${market} moved ${fmtPct(pct)} in five minutes. Say "brief ${market.toLowerCase()}" for a reading.`,
-  conditionHit: (c: Pick<AgentCondition, 'market' | 'op' | 'price' | 'then'>, price: number) =>
-    `${c.market} is ${c.op} $${fmtPrice(c.price)}, now $${fmtPrice(price)}.${c.then ? ` I filled a ${c.then.toUpperCase()} on ${c.market}. Press the key if you still want it.` : ''}`,
-  copied: (handle: string, market: MarketId, side: Side, leverage: number | null) =>
-    `Copied ${handle}’s side: ${side.toUpperCase()} ${market}. ${leverage != null ? `My ${fmtLeverage(leverage)} sets the leverage; ` : ''}the margin and the key are yours.`,
-  realTxCancelled: () => 'Cancelled. Nothing was signed.',
-  realTxDemo: () => 'Signed in the demo wallet. Nothing was sent: this prototype has no chain. In the product your wallet sends it to Solana.',
+  liquidationClose: (market: MarketId, side: Side, price: number, liq: number): AgentText =>
+    say('says.liquidationClose', { market, side: sideWord(side), price: fmtPrice(price), liq: fmtPrice(liq) }),
+  rankDropped: (label: string, before: number, after: number): AgentText => say('says.rankDropped', { label, before, after }),
+  bigLiquidation: (market: MarketId, leverage: number, side: Side, size: string): AgentText => say('says.bigLiquidation', { leverage, side: sideWord(side), market, size }),
+  watchMove: (market: MarketId, pct: number): AgentText => say('says.watchMove', { market, pct: fmtPct(pct), brief: market.toLowerCase() }),
+  conditionHit: (c: Pick<AgentCondition, 'market' | 'op' | 'price' | 'then'>, price: number): AgentText =>
+    say('says.conditionHit', {
+      market: c.market,
+      op: opWord(c.op),
+      price: fmtPrice(c.price),
+      now: fmtPrice(price),
+      filled: c.then ? say('says.conditionFilled', { side: c.then.toUpperCase(), market: c.market }) : '',
+    }),
+  copied: (handle: string, market: MarketId, side: Side, leverage: number | null): AgentText =>
+    say('says.copied', { handle, side: side.toUpperCase(), market, lev: leverage != null ? say('says.copiedLeverage', { lev: fmtLeverage(leverage) }) : '' }),
+  realTxCancelled: (): AgentText => say('says.realTxCancelled'),
+  realTxDemo: (): AgentText => say('says.realTxDemo'),
 }

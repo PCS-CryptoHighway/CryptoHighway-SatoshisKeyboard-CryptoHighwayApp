@@ -1,5 +1,6 @@
 import { useRouterState } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
+import { msg } from '../../i18n/msg'
 import { play } from '../../fx/audio'
 import { useGame } from '../../store/store'
 import { pushToast } from './toastStore'
@@ -18,8 +19,8 @@ export function StreakToaster() {
     play('fire', { gain: 0.45 })
     pushToast({
       tone: 'good',
-      title: `Day ${ping.days} streak · +${ping.gold} gold`,
-      body: ping.milestone ? `Day ${ping.milestone} milestone: a streak cosmetic and a badge are in your inventory.` : 'Open one position tomorrow to keep it.',
+      title: msg('fx:streak.title', { days: ping.days, gold: ping.gold }),
+      body: ping.milestone ? msg('fx:streak.milestone', { day: ping.milestone }) : msg('fx:streak.keep'),
     })
   }, [ping, pathname])
 

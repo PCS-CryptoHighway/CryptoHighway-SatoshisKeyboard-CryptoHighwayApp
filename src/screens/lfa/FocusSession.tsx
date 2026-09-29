@@ -1,4 +1,6 @@
 import { motion } from 'motion/react'
+import { useTranslation } from '../../i18n'
+import { msg } from '../../i18n/msg'
 import { useEffect, useRef, useState } from 'react'
 import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Ring } from '../../components/fx/Ring'
@@ -21,15 +23,16 @@ import { itemName } from './LfaItems'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const START_ERROR = {
-  'no-wallet': 'Connect a wallet to start a session',
-  'no-keyboard': 'Equip a keyboard first',
-  'no-funds': `A session needs a ${fmtUsd(FOCUS.stake)} stake`,
-  'no-gold': 'Not enough gold for the battery',
-  busy: 'A session is already running',
+  'no-wallet': 'lfk:focus.error.noWallet',
+  'no-keyboard': 'lfk:focus.error.noKeyboard',
+  'no-funds': 'lfk:focus.error.noFunds',
+  'no-gold': 'lfk:focus.error.noGold',
+  busy: 'lfk:focus.error.busy',
 } as const
 
 // The focus half of LFA: a timed, intense session locked onto one coin.
 export function FocusSession() {
+  const { t } = useTranslation('lfk')
   const focus = useGame((s) => s.lfa.focus)
   const wallet = useGame((s) => s.wallet)
   const kb = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId) ?? null)
@@ -98,7 +101,7 @@ export function FocusSession() {
       if (r.outcome.win) {
         play('zap', { gain: 0.5, rate: 1 + Math.min(r.outcome.comboAfter, 10) / 20 })
         emitAt(target, 'spark', 16 + r.outcome.comboAfter * 4, 1)
-        say(`+${fmtInt(r.outcome.points)} · FOCUS COMBO ×${r.outcome.comboAfter}`)
+        say(t('focus.banner.combo', { points: fmtInt(r.outcome.points), combo: r.outcome.comboAfter }))
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
@@ -111,10 +114,10 @@ export function FocusSession() {
     if (r.grant?.item) {
       play('rarity', { gain: 0.7, rate: r.grant.item.rarity === 'relic' ? 1.35 : 1.1 })
       emitAt(target, 'keycap', 40, 1.3)
-      say(`DROP · ${itemName(r.grant.item)} · ${RARITY_LABEL[r.grant.item.rarity]}`, RARITY_COLOR[r.grant.item.rarity])
+      say(t('banner.drop', { item: itemName(r.grant.item), rarity: RARITY_LABEL[r.grant.item.rarity] }), RARITY_COLOR[r.grant.item.rarity])
     } else if (r.grant && r.grant.gold > 0) {
       play('chime', { gain: 0.5 })
-      say(`DROP · ${fmtInt(r.grant.gold)} GOLD`)
+      say(t('banner.dropGold', { gold: fmtInt(r.grant.gold) }))
     }
     if (r.opened) play('thock', { gain: 0.7 })
   }
@@ -146,13 +149,13 @@ export function FocusSession() {
     const r = useGame.getState().startFocus({ coin, durationMs, now: clock.now() })
     if (r !== 'ok') {
       play('hiss', { gain: 0.4 })
-      pushToast({ tone: 'risk', title: START_ERROR[r] })
+      pushToast({ tone: 'risk', title: msg(START_ERROR[r], { stake: fmtUsd(FOCUS.stake) }) })
       return
     }
     setResult(null)
     lastBeat.current = -1
     play('wake', { gain: 0.6 })
-    say(`LOCKED ON ${coin}`)
+    say(t('focus.banner.lockedOn', { coin }))
   }
 
   // Arrow up or L: long. Arrow down or S: short. Space or X: close. 1, 2, 3: item powers.
@@ -190,7 +193,7 @@ export function FocusSession() {
     return (
       <section className="rounded-lg border border-line bg-panel p-3 text-xs">
         <p className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-          FOCUS SESSION · ONE COIN, ONE CLOCK <Info id="lfa.focus" />
+          {t('focus.title')} <Info id="lfa.focus" />
         </p>
         {result && (
           <div className="mb-3 flex flex-wrap items-center gap-4 rounded-md border border-amber-dim p-3">
@@ -198,20 +201,20 @@ export function FocusSession() {
               {result.grade}
             </motion.p>
             <div className="space-y-0.5 tabular-nums">
-              <p className="text-[10px] tracking-[0.25em] text-amber-dim">SESSION OVER · {result.coin}</p>
+              <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.over', { coin: result.coin })}</p>
               <p className={`text-lg font-bold ${(result.pnl ?? 0) >= 0 ? 'text-data' : 'text-ember'}`}>
                 {fmtSignedUsd(result.pnl ?? 0)} ({fmtPct(result.pnlPct ?? 0)})
               </p>
               <p className="flex items-center gap-1.5">
-                {fmtInt(result.score)} points · {result.trades} trades, {result.hits} won · best focus combo {result.maxCombo} <Info id="lfa.grade" />
+                {t('focus.resultLine', { score: fmtInt(result.score), trades: result.trades, hits: result.hits, combo: result.maxCombo })} <Info id="lfa.grade" />
               </p>
               <p className="text-amber">
-                +{result.gold} gold{result.drops > 0 ? ` · ${result.drops} drop${result.drops === 1 ? '' : 's'}` : ''}
+                {t('result.gold', { gold: result.gold })}{result.drops > 0 ? ` · ${t(result.drops === 1 ? 'result.drop' : 'result.drops', { n: result.drops })}` : ''}
               </p>
             </div>
           </div>
         )}
-        <p className="text-[10px] tracking-[0.2em] text-amber-dim">COIN</p>
+        <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.coin')}</p>
         <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {MARKETS.map((m) => (
             <button key={m.id} type="button" onPointerDown={() => setCoin(m.id)} className={`rounded-md border px-2 py-2 text-left ${coin === m.id ? 'border-amber bg-amber/10' : 'border-line hover:border-amber-dim'}`}>
@@ -220,32 +223,32 @@ export function FocusSession() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-[10px] tracking-[0.2em] text-amber-dim">LENGTH</p>
+        <p className="mt-3 text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.length')}</p>
         <div className="mt-1 grid grid-cols-3 gap-1.5">
           {FOCUS.durationsMs.map((d) => (
             <button key={d} type="button" onPointerDown={() => setDurationMs(d)} className={`rounded-md border px-2 py-1.5 font-bold tabular-nums ${durationMs === d ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
-              {d / 60_000} min
+              {t('focus.minutes', { min: d / 60_000 })}
             </button>
           ))}
         </div>
         <dl className="mt-3 space-y-1 tabular-nums">
           <div className="flex justify-between gap-2">
-            <dt className="text-amber-dim">Stake from your balance</dt>
-            <dd>{fmtUsd(FOCUS.stake)}, back at the end with the result</dd>
+            <dt className="text-amber-dim">{t('focus.stakeLabel')}</dt>
+            <dd>{t('focus.stakeValue', { stake: fmtUsd(FOCUS.stake) })}</dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="text-amber-dim">Keyboard</dt>
-            <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage)}` : 'none equipped'}</dd>
+            <dt className="text-amber-dim">{t('focus.keyboard')}</dt>
+            <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage)}` : t('focus.noneEquipped')}</dd>
           </div>
           <div className="flex justify-between gap-2">
-            <dt className="text-amber-dim">Battery</dt>
-            <dd>{batteryCost('fun', leverage).gold} gold · no H2O</dd>
+            <dt className="text-amber-dim">{t('focus.battery')}</dt>
+            <dd>{t('focus.batteryValue', { gold: batteryCost('fun', leverage).gold })}</dd>
           </div>
         </dl>
         <button type="button" disabled={!wallet} onPointerDown={start} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-          {wallet ? `LOCK ON ${coin} · ${durationMs / 60_000} MIN` : 'Connect a wallet to start'}
+          {wallet ? t('focus.lockOnButton', { coin, min: durationMs / 60_000 }) : t('focus.connectToStart')}
         </button>
-        <p className="mt-2 text-[11px] text-amber-dim">During the session: ↑ or L long, ↓ or S short, Space or X close, 1 2 3 item powers.</p>
+        <p className="mt-2 text-[11px] text-amber-dim">{t('focus.keysHelp')}</p>
       </section>
     )
   }
@@ -265,28 +268,28 @@ export function FocusSession() {
             <span className="absolute inset-0 flex items-center justify-center text-[13px] font-bold tabular-nums">{fmtClock(remaining)}</span>
           </div>
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-amber-dim">LOCKED ON · {market.name.toUpperCase()}</p>
+            <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.lockedOnMarket', { market: market.name.toUpperCase() })}</p>
             <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-4 tabular-nums">
           <div>
-            <p className="text-[10px] tracking-[0.2em] text-amber-dim">SESSION</p>
+            <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.session')}</p>
             <p className={`text-lg font-bold ${sessionPnl >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(sessionPnl)}</p>
             <p className="text-amber-dim">{fmtUsd(equity)}</p>
           </div>
           <div>
             <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
-              FOCUS COMBO <Info id="lfa.focus" />
+              {t('focus.combo')} <Info id="lfa.focus" />
             </p>
             <p className={`text-lg font-bold ${focus.combo >= 3 ? 'glow text-amber' : 'text-amber'}`}>×{focus.combo}</p>
-            <p className="text-amber-dim">{comboMultiplier(focus.combo + 1).toFixed(1)}x next</p>
+            <p className="text-amber-dim">{t('focus.nextMult', { mult: comboMultiplier(focus.combo + 1).toFixed(1) })}</p>
           </div>
           <div>
-            <p className="text-[10px] tracking-[0.2em] text-amber-dim">POINTS</p>
+            <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.points')}</p>
             <p className="text-lg font-bold text-amber">{fmtInt(focus.points)}</p>
             <p className="flex items-center gap-1 text-amber-dim">
-              drop {Math.round(nextChance * 100)}% from ×2 <Info id="lfa.drops" />
+              {t('focus.dropChance', { pct: Math.round(nextChance * 100) })} <Info id="lfa.drops" />
             </p>
           </div>
         </div>
@@ -303,30 +306,30 @@ export function FocusSession() {
 
       <div ref={actionRef} data-no-info-press className="mt-3 grid grid-cols-3 gap-2">
         <button type="button" onPointerDown={() => act('long')} className={`pressable rounded-md border-2 border-data py-3 font-bold tracking-[0.15em] text-data ${focus.position?.side === 'long' ? 'bg-data/20' : 'bg-panel-2'}`}>
-          ↑ LONG
-          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↑ or L</span>
+          {t('focus.long')}
+          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('focus.longKeys')}</span>
         </button>
         <button type="button" disabled={!focus.position} onPointerDown={() => act('close')} className="pressable rounded-md border-2 border-amber py-3 font-bold tracking-[0.15em] text-amber disabled:opacity-40">
-          CLOSE
-          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">Space or X</span>
+          {t('focus.close')}
+          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('focus.closeKeys')}</span>
         </button>
         <button type="button" onPointerDown={() => act('short')} className={`pressable rounded-md border-2 border-ember py-3 font-bold tracking-[0.15em] text-ember ${focus.position?.side === 'short' ? 'bg-ember/20' : 'bg-panel-2'}`}>
-          ↓ SHORT
-          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">↓ or S</span>
+          {t('focus.short')}
+          <span className="block text-[10px] font-normal tracking-normal text-amber-dim">{t('focus.shortKeys')}</span>
         </button>
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {focus.position && mark
-            ? `${focus.position.side.toUpperCase()} ${fmtUsd(focus.position.size)} at $${fmtPrice(focus.position.entryPrice)} · ${fmtSignedUsd(mark.pnlNet)} · liq $${fmtPrice(mark.liqPrice)}`
-            : `Flat · ${fmtLeverage(focus.leverage)} on the whole ${fmtUsd(focus.balance)} balance`}
+            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size), entry: fmtPrice(focus.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet), liq: fmtPrice(mark.liqPrice) })
+            : t('focus.flat', { leverage: fmtLeverage(focus.leverage), balance: fmtUsd(focus.balance) })}
         </span>
         <span className="flex items-center gap-2">
-          {lockOn && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">LOCK-ON</span>}
-          {focus.lucky && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">LUCKY STRIKE</span>}
+          {lockOn && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lockOn')}</span>}
+          {focus.lucky && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lucky')}</span>}
           <button type="button" onPointerDown={end} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-faint underline-offset-2 hover:text-amber">
-            End session
+            {t('focus.end')}
           </button>
         </span>
       </div>
@@ -334,7 +337,7 @@ export function FocusSession() {
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
           <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-            ITEM POWERS · ONCE PER SESSION <Info id="lfa.powers" />
+            {t('focus.powers')} <Info id="lfa.powers" />
           </p>
           <div className="grid grid-cols-3 gap-1.5 text-[11px]">
             {loadoutIds.map((id, slot) => {
@@ -345,9 +348,9 @@ export function FocusSession() {
               return (
                 <button key={slot} type="button" disabled={!usable || spent} onPointerDown={() => activate(slot)} className={`rounded-md border px-1.5 py-1 text-left ${usable && !spent ? 'border-amber-dim' : 'border-line opacity-45'}`}>
                   <span className="block truncate font-bold text-amber">
-                    {slot + 1} · {active ? active.name : 'Empty'}
+                    {slot + 1} · {active ? active.name : t('slot.empty')}
                   </span>
-                  <span className="block truncate text-[10px] text-amber-dim">{it ? (usable ? itemName(it) : 'reflex only') : '—'}</span>
+                  <span className="block truncate text-[10px] text-amber-dim">{it ? (usable ? itemName(it) : t('focus.reflexOnly')) : '—'}</span>
                 </button>
               )
             })}
@@ -355,12 +358,12 @@ export function FocusSession() {
         </div>
         <ul className="max-h-[120px] space-y-0.5 overflow-y-auto tabular-nums">
           {focus.log.length === 0 ? (
-            <li className="text-amber-faint">Profitable closes build the focus combo; a loss breaks it.</li>
+            <li className="text-amber-faint">{t('focus.logEmpty')}</li>
           ) : (
             focus.log.map((l) => (
               <li key={l.at} className="flex justify-between gap-2">
                 <span className="text-amber-dim">
-                  {l.side.toUpperCase()} {l.win ? `· combo ×${l.combo}` : l.combo > 0 ? '· combo kept' : '· combo broken'}
+                  {t(`focus.side.${l.side}`)} {l.win ? t('focus.log.combo', { combo: l.combo }) : l.combo > 0 ? t('focus.log.kept') : t('focus.log.broken')}
                 </span>
                 <span className={l.pnl >= 0 ? 'text-data' : 'text-ember'}>
                   {fmtSignedUsd(l.pnl)}

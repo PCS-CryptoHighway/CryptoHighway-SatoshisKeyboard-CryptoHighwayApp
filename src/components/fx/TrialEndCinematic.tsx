@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
+import { useTranslation } from '../../i18n'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -20,6 +21,7 @@ const NEXT_MS = 4_300
 
 // Minute 30: the trial keyboards turn to embers and flow back to the forge.
 export function TrialEndCinematic() {
+  const { t } = useTranslation('fx')
   const show = useGame((s) => s.trialEndShow)
   const standardPlus = useGame((s) => s.keyboards.find((k) => k.id === STANDARD_ID)?.plus ?? 0)
   const streakDays = useGame((s) => s.streak.days)
@@ -32,7 +34,7 @@ export function TrialEndCinematic() {
   const [typed, setTyped] = useState(0)
   const iconRefs = useRef<Array<HTMLDivElement | null>>([])
 
-  const aiLine = standardPlus >= 1 ? `Want them back? Forge them. Your Standard is +${standardPlus} already.` : 'Want them back? Forge them. Your Standard is waiting at +0.'
+  const aiLine = standardPlus >= 1 ? t('trialEnd.aiPlus', { plus: standardPlus }) : t('trialEnd.aiZero')
 
   useEffect(() => {
     if (!show) return
@@ -85,11 +87,11 @@ export function TrialEndCinematic() {
       animate={{ opacity: 1 }}
       className="fixed inset-0 z-[72] overflow-y-auto bg-linear-to-b from-black/40 via-black/92 to-black px-4 pb-8 pt-24 font-mono text-amber"
       role="dialog"
-      aria-label="The trial ends"
+      aria-label={t('trialEnd.title')}
     >
       <div className="mx-auto w-full max-w-[600px] text-center">
-        <p className="text-[10px] tracking-[0.4em] text-ember">{show.replay ? 'FIVE MINUTES UP' : 'MINUTE 30'}</p>
-        <h2 className="mt-1 font-forge text-4xl font-bold tracking-[0.1em] sm:text-5xl">The trial ends</h2>
+        <p className="text-[10px] tracking-[0.4em] text-ember">{show.replay ? t('trialEnd.fiveMinutesUp') : t('trialEnd.minute30')}</p>
+        <h2 className="mt-1 font-forge text-4xl font-bold tracking-[0.1em] sm:text-5xl">{t('trialEnd.title')}</h2>
 
         <div className="mt-6 flex items-end justify-center gap-6">
           {show.tiers.map((tier, i) => (
@@ -119,7 +121,7 @@ export function TrialEndCinematic() {
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-5 grid gap-3 text-left sm:grid-cols-2">
             <section className="rounded-md border border-line bg-panel p-3 sm:col-span-2">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                QUESTS <Info id="quests.page" />
+                {t('trialEnd.quests')} <Info id="quests.page" />
               </p>
               <ul className="mt-2 space-y-2">
                 {quests.map((q) => {
@@ -129,7 +131,7 @@ export function TrialEndCinematic() {
                       <div className="flex justify-between gap-2">
                         <span className="truncate">{q.title}</span>
                         <span className="shrink-0 tabular-nums text-amber-dim">
-                          {value}/{q.goal} · {q.gold} gold
+                          {t('trialEnd.questProgress', { value, goal: q.goal, gold: q.gold })}
                         </span>
                       </div>
                       <div className="mt-1 h-1 overflow-hidden rounded-full bg-panel-2">
@@ -142,16 +144,16 @@ export function TrialEndCinematic() {
             </section>
             <section className="rounded-md border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                DAILY STREAK <Info id="streak.page" />
+                {t('trialEnd.streak')} <Info id="streak.page" />
               </p>
               <p className="mt-2 flex items-center gap-2 text-lg font-bold">
-                <Flame className="h-6 w-5" /> Day {Math.max(1, streakDays)}
+                <Flame className="h-6 w-5" /> {t('trialEnd.day', { n: Math.max(1, streakDays) })}
               </p>
-              <p className="text-[11px] text-amber-dim">Open one position a day. Winning isn’t required.</p>
+              <p className="text-[11px] text-amber-dim">{t('trialEnd.streakHint')}</p>
             </section>
             <section className="rounded-md border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                NOTIFICATIONS <Info id="notify.page" />
+                {t('trialEnd.notifications')} <Info id="notify.page" />
               </p>
               <button
                 type="button"
@@ -160,12 +162,12 @@ export function TrialEndCinematic() {
                 onPointerDown={() => useGame.getState().setNotifyOptIn(!notify)}
                 className={`mt-2 flex w-full items-center justify-between rounded-md border px-2.5 py-2 text-xs ${notify ? 'border-data text-data' : 'border-line text-amber'}`}
               >
-                <span>{notify ? 'On · three moments only' : 'Turn on notifications'}</span>
+                <span>{notify ? t('trialEnd.notifyOn') : t('trialEnd.notifyOff')}</span>
                 <span className={`h-4 w-7 rounded-full p-0.5 ${notify ? 'bg-data' : 'bg-panel-2'}`}>
                   <span className={`block h-3 w-3 rounded-full bg-ink transition-transform ${notify ? 'translate-x-3' : ''}`} />
                 </span>
               </button>
-              <p className="mt-1 text-[10px] text-amber-faint">Liquidation close, rewards landed, out of the top 100.</p>
+              <p className="mt-1 text-[10px] text-amber-faint">{t('trialEnd.notifyHint')}</p>
             </section>
             <div className="flex flex-wrap justify-center gap-2 sm:col-span-2">
               <button
@@ -176,16 +178,16 @@ export function TrialEndCinematic() {
                 }}
                 className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink"
               >
-                Go to the forge
+                {t('trialEnd.goToForge')}
               </button>
               <button type="button" onPointerDown={done} className="rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim">
-                Keep playing
+                {t('trialEnd.keepPlaying')}
               </button>
             </div>
           </motion.div>
         )}
         <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-amber-faint">
-          Your own keyboards stay exactly as they are. <Info id="trial.end" />
+          {t('trialEnd.ownStay')} <Info id="trial.end" />
         </p>
       </div>
 
