@@ -1,0 +1,305 @@
+{
+  "note": "Pinned by tests/btcfall; the server port (photon/mergefall v2) reproduces spawnTier/dumpTiers and verifyLedger from these.",
+  "points": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "spawn": [
+    {
+      "seed": "vektor-1",
+      "dump": [
+        3,
+        1,
+        1,
+        1,
+        4,
+        1,
+        2,
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "drops": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": "vektor-2",
+      "dump": [
+        4,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3
+      ],
+      "drops": [
+        3,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        3,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": "vektor-3",
+      "dump": [
+        4,
+        1,
+        2,
+        1,
+        1,
+        2,
+        4,
+        4,
+        1,
+        3,
+        1,
+        2
+      ],
+      "drops": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "name": "clean: drop, merge of a tier the dump holds twice, drop",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "drop",
+          "i": 0,
+          "x": 0.1,
+          "t": 900
+        },
+        {
+          "type": "merge",
+          "tier": 2,
+          "t": 1400
+        },
+        {
+          "type": "drop",
+          "i": 1,
+          "x": -0.4,
+          "t": 1600
+        }
+      ],
+      "ok": true,
+      "score": 2,
+      "reason": null,
+      "firstDropTier": 1
+    },
+    {
+      "name": "extra merge: tier not on the board twice",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "merge",
+          "tier": 9,
+          "t": 200
+        }
+      ],
+      "ok": false,
+      "score": 0,
+      "reason": "merge-count",
+      "firstDropTier": 1
+    },
+    {
+      "name": "gap: second drop before 0.585 s",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "drop",
+          "i": 0,
+          "x": 0,
+          "t": 100
+        },
+        {
+          "type": "drop",
+          "i": 1,
+          "x": 0,
+          "t": 400
+        }
+      ],
+      "ok": false,
+      "score": 0,
+      "reason": "drop-gap",
+      "firstDropTier": 1
+    },
+    {
+      "name": "power without stock",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "power",
+          "id": "TOKEN_BURN",
+          "targets": [
+            1
+          ],
+          "t": 300
+        }
+      ],
+      "ok": false,
+      "score": 0,
+      "reason": "power-stock",
+      "firstDropTier": 1
+    },
+    {
+      "name": "power with stock: burn scores the next tier",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "power",
+          "id": "TOKEN_BURN",
+          "targets": [
+            1
+          ],
+          "t": 300
+        }
+      ],
+      "opts": {
+        "stock": {
+          "TOKEN_BURN": 1
+        }
+      },
+      "ok": true,
+      "score": 2,
+      "reason": null,
+      "firstDropTier": 1
+    },
+    {
+      "name": "dust sweep must name every coin of the lowest tier",
+      "seed": "vektor-1",
+      "events": [
+        {
+          "type": "power",
+          "id": "DUST_SWEEP",
+          "targets": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "t": 300
+        }
+      ],
+      "opts": {
+        "stock": {
+          "DUST_SWEEP": 1
+        }
+      },
+      "ok": true,
+      "score": 10,
+      "reason": null,
+      "firstDropTier": 1
+    },
+    {
+      "name": "chain: two drops of one tier merge",
+      "seed": "vektor-chain",
+      "events": [
+        {
+          "type": "drop",
+          "i": 0,
+          "x": 0,
+          "t": 700
+        },
+        {
+          "type": "drop",
+          "i": 1,
+          "x": 0.2,
+          "t": 1400
+        },
+        {
+          "type": "merge",
+          "tier": 2,
+          "t": 1500
+        }
+      ],
+      "ok": true,
+      "score": 2,
+      "reason": null,
+      "firstDropTier": 1
+    }
+  ]
+}
