@@ -1,0 +1,957 @@
+{
+  "agent.panel": {
+    "group": "agent",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social; Free version (AI agent in the browser)"
+  },
+  "agent.scope": {
+    "group": "agent",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (scope grows with the tier, not quality)"
+  },
+  "agent.reading": {
+    "group": "agent",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (market advice)"
+  },
+  "agent.watch": {
+    "group": "agent",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (watching more markets at higher tiers)"
+  },
+  "agent.conditions": {
+    "group": "agent",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (setting a condition and waiting)"
+  },
+  "agent.realtx": {
+    "group": "agent",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · AI agent and social (real transactions with official Jupiter tools)"
+  },
+  "arcade.page": {
+    "group": "arcade",
+    "chain": "both",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.round": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.running": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.pool": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.feed": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module; Jupiter Prediction Arcade (live trade feed)"
+  },
+  "arcade.history": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module; Presentation prototype (streaks and jackpot)"
+  },
+  "arcade.stocks": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.thin": {
+    "group": "arcade",
+    "chain": "both",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.streak": {
+    "group": "arcade",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Arcade module"
+  },
+  "arcade.board": {
+    "group": "arcade",
+    "chain": "both",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "arena.page": {
+    "group": "arena",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.duel": {
+    "group": "arena",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.elo": {
+    "group": "arena",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.royale": {
+    "group": "arena",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.elimination": {
+    "group": "arena",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.rewards": {
+    "group": "arena",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "arena.board": {
+    "group": "arena",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (PvP Arena)"
+  },
+  "bar.usd": {
+    "group": "bar",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "bar.gold": {
+    "group": "bar",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Three currencies"
+  },
+  "bar.h2o": {
+    "group": "bar",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Three currencies"
+  },
+  "bar.trial": {
+    "group": "bar",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (trial keyboards)"
+  },
+  "bar.streak": {
+    "group": "bar",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "bar.wallet": {
+    "group": "bar",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · AI agent and social; Architecture"
+  },
+  "bar.standard": {
+    "group": "bar",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Keyboard and forge"
+  },
+  "boards.periods": {
+    "group": "boards",
+    "chain": "both",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "boards.unrewarded": {
+    "group": "boards",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (profile and PnL card)"
+  },
+  "boards.play": {
+    "group": "boards",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules"
+  },
+  "boards.records": {
+    "group": "boards",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (who decides the winners)"
+  },
+  "council.page": {
+    "group": "council",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "council.seats": {
+    "group": "council",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "council.power": {
+    "group": "council",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "craft.mode": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules"
+  },
+  "craft.battery": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Battery"
+  },
+  "craft.fee": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (network fee)"
+  },
+  "craft.trial": {
+    "group": "craft",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Keyboard and forge; First release"
+  },
+  "craft.lanes": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Leaderboards and rewards; KEYS distribution"
+  },
+  "craft.team": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "craft.ghost": {
+    "group": "craft",
+    "chain": "off-chain",
+    "decisionRef": "Presentation prototype · Craft has no noise, only tension"
+  },
+  "craft.privacy": {
+    "group": "craft",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules; Leaderboards"
+  },
+  "craft.cutoff": {
+    "group": "craft",
+    "chain": "both",
+    "decisionRef": "Design doc · Free version (rewards straight to wallets)"
+  },
+  "events.page": {
+    "group": "events",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Event markets"
+  },
+  "events.contract": {
+    "group": "events",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Event markets"
+  },
+  "forge.recipe": {
+    "group": "forge",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge"
+  },
+  "forge.boost": {
+    "group": "forge",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge"
+  },
+  "forge.copy": {
+    "group": "forge",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge"
+  },
+  "forge.chance": {
+    "group": "forge",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Forge"
+  },
+  "forge.keys": {
+    "group": "forge",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Forge; Open items (forge KEYS start and ratio)"
+  },
+  "forge.master": {
+    "group": "forge",
+    "chain": "both",
+    "decisionRef": "Design doc · Forge"
+  },
+  "forge.dice": {
+    "group": "forge",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Forge"
+  },
+  "forge.transform": {
+    "group": "forge",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge; Visual direction"
+  },
+  "forge.nft": {
+    "group": "forge",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Free version (items start in-game)"
+  },
+  "forge.hot": {
+    "group": "forge",
+    "chain": "off-chain",
+    "decisionRef": "Presentation prototype · fun on every screen"
+  },
+  "gift.page": {
+    "group": "gift",
+    "chain": "both",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "gift.code": {
+    "group": "gift",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.page": {
+    "group": "hall",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.season": {
+    "group": "hall",
+    "chain": "both",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.record": {
+    "group": "hall",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.dispute": {
+    "group": "hall",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "hall.design": {
+    "group": "hall",
+    "chain": "both",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "inventory.serial": {
+    "group": "inventory",
+    "chain": "both",
+    "decisionRef": "Design doc · Collector value on normal keyboards"
+  },
+  "inventory.history": {
+    "group": "inventory",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Collector value on normal keyboards"
+  },
+  "inventory.weight": {
+    "group": "inventory",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "inventory.nft": {
+    "group": "inventory",
+    "chain": "both",
+    "decisionRef": "Design doc · Free version (items start in-game)"
+  },
+  "inventory.slots": {
+    "group": "inventory",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Forge"
+  },
+  "inventory.cosmetics": {
+    "group": "inventory",
+    "chain": "both",
+    "decisionRef": "Design doc · NFTs, items and cosmetics"
+  },
+  "invite.page": {
+    "group": "invite",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "landing.prototype": {
+    "group": "landing",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Presentation prototype"
+  },
+  "landing.keyboard": {
+    "group": "landing",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge, Satoshi's Keyboard"
+  },
+  "landing.price": {
+    "group": "landing",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Free version, live price"
+  },
+  "landing.ai": {
+    "group": "landing",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social; Free version (AI agent in the browser)"
+  },
+  "launch.page": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode; Jupiter license"
+  },
+  "launch.feed": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.status": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.bags": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.curve": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.graduation": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.fees": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.sniper": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.vesting": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "launch.rug": {
+    "group": "launch",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "legend.page": {
+    "group": "legend",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.handoff": {
+    "group": "legend",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.shield": {
+    "group": "legend",
+    "chain": "both",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.keeper": {
+    "group": "legend",
+    "chain": "both",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.record": {
+    "group": "legend",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.vault": {
+    "group": "legend",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Satoshi’s Keyboard and Satoshi’s Keys"
+  },
+  "legend.weight": {
+    "group": "legend",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "lfa.page": {
+    "group": "lfa",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (LFA)"
+  },
+  "lfa.reflex": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (LFA)"
+  },
+  "lfa.combo": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (LFA)"
+  },
+  "lfa.drops": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · NFTs, items and cosmetics (LFA items)"
+  },
+  "lfa.grade": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Three currencies (gold from LFA combo quality)"
+  },
+  "lfa.focus": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (LFA)"
+  },
+  "lfa.items": {
+    "group": "lfa",
+    "chain": "both",
+    "decisionRef": "Design doc · NFTs, items and cosmetics (LFA items)"
+  },
+  "lfa.powers": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · NFTs, items and cosmetics (LFA items)"
+  },
+  "lfa.reforge": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · NFTs, items and cosmetics (LFA items)"
+  },
+  "lfa.plus": {
+    "group": "lfa",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · NFTs, items and cosmetics (LFA items)"
+  },
+  "lfa.board": {
+    "group": "lfa",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (LFA)"
+  },
+  "manip.page": {
+    "group": "manip",
+    "chain": "both",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.copies": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.market": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.book": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.position": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.whale": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Manipulation mode"
+  },
+  "manip.records": {
+    "group": "manip",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (price data)"
+  },
+  "manip.board": {
+    "group": "manip",
+    "chain": "both",
+    "decisionRef": "Design doc · Manipulation mode; Leaderboards and rewards"
+  },
+  "mf.page": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.merge": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.next": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.speed": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.score": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.drops": {
+    "group": "mf",
+    "chain": "both",
+    "decisionRef": "Design doc · NFTs, items and cosmetics"
+  },
+  "mf.pal": {
+    "group": "mf",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "mf.board": {
+    "group": "mf",
+    "chain": "both",
+    "decisionRef": "Design doc · Modes and modules (Merge Fall)"
+  },
+  "notify.page": {
+    "group": "notify",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "packs.odds": {
+    "group": "packs",
+    "chain": "both",
+    "decisionRef": "Design doc · Packs"
+  },
+  "packs.buyback": {
+    "group": "packs",
+    "chain": "both",
+    "decisionRef": "Design doc · Packs"
+  },
+  "packs.currency": {
+    "group": "packs",
+    "chain": "both",
+    "decisionRef": "Design doc · Packs"
+  },
+  "packs.gift": {
+    "group": "packs",
+    "chain": "both",
+    "decisionRef": "Design doc · First release (first 30 minutes); prototype plan (free pack)"
+  },
+  "perps.flow": {
+    "group": "perps",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Artifact, screen (real Jupiter Perps flow)"
+  },
+  "profile.page": {
+    "group": "profile",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (profile and PnL card)"
+  },
+  "profile.stats": {
+    "group": "profile",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (profile and PnL card)"
+  },
+  "profile.chart": {
+    "group": "profile",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (profile and PnL card)"
+  },
+  "profile.card": {
+    "group": "profile",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (profile and PnL card)"
+  },
+  "quests.page": {
+    "group": "quests",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release"
+  },
+  "social.chat": {
+    "group": "social",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social; Modes and modules (Play is open, Craft is quiet)"
+  },
+  "social.board": {
+    "group": "social",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social (positions on the live board, follow and copy)"
+  },
+  "streak.page": {
+    "group": "streak",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "streak.gold": {
+    "group": "streak",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Seasons, invites and the purchase moment"
+  },
+  "streak.milestones": {
+    "group": "streak",
+    "chain": "both",
+    "decisionRef": "Design doc · NFTs, items and cosmetics"
+  },
+  "strike.offer": {
+    "group": "strike",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (first 60 seconds)"
+  },
+  "strike.trial": {
+    "group": "strike",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (trial keyboards)"
+  },
+  "strike.pnl": {
+    "group": "strike",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture; Presentation prototype"
+  },
+  "strike.costs": {
+    "group": "strike",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (positions and costs)"
+  },
+  "strike.result": {
+    "group": "strike",
+    "chain": "off-chain",
+    "decisionRef": "Presentation prototype · demo player field"
+  },
+  "strike.leaderboard": {
+    "group": "strike",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "terminal.chart": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Free version, live price"
+  },
+  "terminal.markets": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (market list)"
+  },
+  "terminal.feed": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Free version (live price: Binance + Jupiter)"
+  },
+  "terminal.leverage": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge"
+  },
+  "terminal.equip": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Keyboard and forge (the keyboard is a character)"
+  },
+  "terminal.side": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (positions and costs: long and short, liquidation)"
+  },
+  "terminal.battery": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Battery"
+  },
+  "terminal.margin": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (positions and costs)"
+  },
+  "terminal.costs": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (positions and costs)"
+  },
+  "terminal.liquidation": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Battery; Architecture"
+  },
+  "terminal.orders": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (order types)"
+  },
+  "terminal.position": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Keyboard and forge; Architecture"
+  },
+  "terminal.close": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (positions and costs; trade record); AI agent (the player pulls the trigger)"
+  },
+  "terminal.history": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (trade record)"
+  },
+  "terminal.leaderboard": {
+    "group": "terminal",
+    "chain": "both",
+    "decisionRef": "Design doc · Leaderboards and rewards"
+  },
+  "terminal.heat": {
+    "group": "terminal",
+    "chain": "off-chain",
+    "decisionRef": "Presentation prototype · fun on every screen"
+  },
+  "token.card": {
+    "group": "token",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (token report card)"
+  },
+  "transparency.page": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback (transparency panel)"
+  },
+  "transparency.buyback": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback"
+  },
+  "transparency.reserve": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback"
+  },
+  "transparency.stock": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Packs and the KEYS market"
+  },
+  "transparency.treasuries": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback"
+  },
+  "transparency.referral": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Jupiter in the game"
+  },
+  "transparency.locked": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Community (council and voting)"
+  },
+  "transparency.history": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback (transparency panel)"
+  },
+  "transparency.emission": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Emission and buyback load"
+  },
+  "transparency.addresses": {
+    "group": "transparency",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · KEYS distribution and buyback (transparency panel)"
+  },
+  "trial.path": {
+    "group": "trial",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (trial keyboards)"
+  },
+  "trial.unlock": {
+    "group": "trial",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (trial keyboards)"
+  },
+  "trial.end": {
+    "group": "trial",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release (trial keyboards)"
+  },
+  "vote.page": {
+    "group": "vote",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "vote.weight": {
+    "group": "vote",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "vote.lock": {
+    "group": "vote",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "vote.company": {
+    "group": "vote",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "vote.markets": {
+    "group": "vote",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "vote.results": {
+    "group": "vote",
+    "chain": "both",
+    "decisionRef": "Design doc · Design council and voting"
+  },
+  "wallet.connect": {
+    "group": "wallet",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (wallet and login)"
+  },
+  "wallet.passkey": {
+    "group": "wallet",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (wallet and login)"
+  },
+  "wallet.session": {
+    "group": "wallet",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · Architecture (trade record)"
+  },
+  "wallet.handle": {
+    "group": "wallet",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · AI agent and social"
+  },
+  "wallet.starter": {
+    "group": "wallet",
+    "chain": "both",
+    "decisionRef": "Design doc · First release (starter pack has H2O); Open questions (starter pack)"
+  },
+  "wallet.page": {
+    "group": "wallet",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Free version (what lives on chain)"
+  },
+  "wallet.value": {
+    "group": "wallet",
+    "chain": "both",
+    "decisionRef": "Design doc · Free version (live price)"
+  },
+  "wallet.keys": {
+    "group": "wallet",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Three currencies; KEYS distribution and buyback"
+  },
+  "wallet.sol": {
+    "group": "wallet",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Free version (fees)"
+  },
+  "wallet.rent": {
+    "group": "wallet",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Free version (first reward pays the rent)"
+  },
+  "wallet.nfts": {
+    "group": "wallet",
+    "chain": "on-chain",
+    "decisionRef": "Design doc · Items and NFTs"
+  },
+  "wallet.activity": {
+    "group": "wallet",
+    "chain": "both",
+    "decisionRef": "Design doc · Architecture (who decides the winners)"
+  },
+  "week.page": {
+    "group": "week",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · First release"
+  }
+}

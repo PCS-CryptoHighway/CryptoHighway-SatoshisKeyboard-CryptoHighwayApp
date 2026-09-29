@@ -1,0 +1,16 @@
+{
+  "note": "Labels of the info sheet itself. English is the web text; Turkish comes from the server SK UI catalog group named in `server` (read through the server manifest src/content/sk/index.json). A label without a server twin has no approved Turkish yet and falls back to English (counted as pending).",
+  "labels": {
+    "open": { "en": "What is this?", "server": "bilgi:ac" },
+    "how": { "en": "How it works", "server": "bilgi:nasil" },
+    "connects": { "en": "Where it connects" },
+    "product": { "en": "Pro world (satoshiskeyboard.app)" },
+    "here": { "en": "Here, in CryptoHighway (virtual)" },
+    "tradeoffs": { "en": "Trade-offs", "server": "bilgi:dengeler" },
+    "live": { "en": "Live values", "server": "bilgi:canli" },
+    "decision": { "en": "Decision ref · {{ref}}" },
+    "chain.on-chain": { "en": "ON-CHAIN · SOLANA" },
+    "chain.off-chain": { "en": "OFF-CHAIN" },
+    "chain.both": { "en": "ON-CHAIN AND OFF-CHAIN" }
+  }
+}

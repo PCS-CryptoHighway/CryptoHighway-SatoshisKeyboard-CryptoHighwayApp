@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import type { InfoId } from '../../content/info'
+import { useTranslation } from '../../i18n'
 import { useGame } from '../../store/store'
 import { useInfoSheet, type LiveValues } from './infoStore'
 
@@ -9,11 +10,12 @@ type InfoProps = { id: InfoId; live?: LiveValues; className?: string }
 export function Info({ id, live, className = '' }: InfoProps) {
   const infoMode = useGame((s) => s.infoMode)
   const open = useInfoSheet((s) => s.open)
+  const { t } = useTranslation()
 
   return (
     <button
       type="button"
-      aria-label="What is this?"
+      aria-label={t('info:sheet.open')}
       data-info-id={id}
       onPointerDown={(e) => {
         e.stopPropagation()

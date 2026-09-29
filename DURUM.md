@@ -2,6 +2,57 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-28 · W2-info (dilim E) — dal `sk-w2-info`, worktree `CryptoHighwayApp-info`, Vite 5188
+
+Kaynak: `WEB-MIMARI-NOTU.md` §5.3 + §8 satır E; karar §9 D1 (Server evi tek kaynak).
+
+**1 · Taşıma betiği (`00f1e51`).** `scripts/info-tr-al.ts` (`npm run info:al` / `info:check`):
+Server'ı **salt okur**, `git show <ref>:<yol>` ile (checkout yok, fetch yok). `SK_SERVER_DIR` (vars. `../Server`),
+`SK_SERVER_REF` (vars. `origin/sk`). Yazdıkları: `i18n/{en,tr}/info.json` · `tr-pending.json › info` ·
+`content/info/structure.json` (id → grup, zincir, kararRef) · `content/info/source.json` (commit, sayılar, nedenler).
+Server manifesti `src/content/sk/index.json` (S-A2) ref'te varsa sheet etiketlerinin TR'si onun `bilgi` grubundan gelir;
+bugün `sk`de yok → o 4 etiket pending. Çıkış: 0 tamam · 1 bayat/tutarsız · 2 ölçülemedi.
+**İdempotent:** ikinci koşu 0 dosya · `--check` 0 bayat. **Yeniden çekme denendi (yalnız `--check`, yazmadan):**
+`sk-m2-icerik` @ `d5dc5136` → EN/TR değişir (forge/packs/wallet), betik sorunsuz; `sk-i18n` @ `fb438c67` → manifest
+bulundu, TR 1200 → 1204. Server yoksa → exit 2.
+**Bugün (`origin/sk` @ `13a91769`):** 191 sayfa · 34 grup · EN 1535 · TR 1200 · **pending 335**:
+ürün satırı 191 (Server çevirmiyor, `urunKarari` = karar satırı) · `terminal` grubu 107 (TR `pending`) ·
+web farkı 26 · sheet etiketi 11 (7 Server ikizi yok + 4 manifest bekliyor).
+
+**Fark sayımı (web ⓘ ↔ Server EN, ilk ölçüm):** 191/191 sayfa eşleşti (web-yalnız 0, Server-yalnız 0).
+Farklı: 167 sayfa. Alan: title 15 · what 42 · how 83 · prototip 144 · tradeoffs 9 · ürün 0 · zincir 0 · kararRef 0.
+Yalnız kelime (demo→in-game, Play/Craft→Fun/Ranked) vs esaslı: title 10/5 · what 16/26 · how 55/28 · prototip 80/64 · tradeoffs 3/6.
+§9 D1 gereği **Server kazandı**. İstisna: **W3-fiyat cümleleri korundu** (`content/info/web-overrides.json`,
+13 sayfa, 26 anahtar: landing.prototype/price, arcade.page/round/thin/streak, terminal.chart/markets/feed,
+agent.panel/reading/watch/realtx) — EN'de F metni, TR pending.
+⚠ Esaslı 64 prototip farkının geri kalanında Server metni **iOS oyununun** bugününü anlatıyor (ör. `wallet.connect`
+"Firebase ile Apple/Google girişi", `arcade.page` "bugün yalnız 1 dk BTC turu"); web bugün hâlâ demo akışında.
+Bu satırlar web W3-kimlik (G) / W4–W5 geldikçe doğru olur; o zamana dek web ⓘ'si hedefi anlatır.
+
+**2 · Sheet bağlama (`dcc300a`).** 21 düzyazı modülü (`content/info/*.ts`) silindi; `INFO` = `structure.json`,
+`InfoId` ondan tiplenir. `infoEntry(id)` metni `info` ad alanından canlı dilde kurar. `InfoSheetHost`: etiketler
+katalogdan; "Pro world (satoshiskeyboard.app)" / "Here, in CryptoHighway (virtual)"; Pro satırı ve zincir rozeti
+`isEmbedded()` iken gizli. `core/embed.ts` **B'deki dosyanın bayt-bayt kopyası** (birleşmede add/add temiz).
+`info.test.ts` +8 test (191 sayfa, zorunlu anahtarlar, satır boşluğu yok, pending'de TR yok, sayılar = source.json,
+terminal EN'e düşer, F cümleleri EN'de kazanır, TR açılır). Mutasyon: pending anahtara TR → kırmızı; satır boşluğu → kırmızı.
+**Kanıt:** `tsc` temiz · **23 süit · 197/197** · `vite build` OK · lint 1350 → **1341 uyarı** · parite satırı
+`2 namespaces, 1550 EN keys, 335 TR pending`.
+
+**3 · Tarayıcı kanıtı (Vite 5188, headless Chrome):** `karne/web/info/` — `landing-keyboard-{tr,en}-{desktop,393}.png`,
+`landing-price-tr-desktop.png`. TR'de başlık/metin Türkçe; ürün satırı, sheet etiketleri ve F cümleleri İngilizce (sayılan pending).
+
+**Birleşme notları:** F (`sk-w3-fiyat`) sonra birleşince `content/info/{terminal,landing,arcade,agent}.ts` için
+modify/delete çakışması çıkar → **silme kazanır** (`git rm`); F metni zaten `web-overrides.json`da. `live/*` dokunulmadı.
+`tr-pending.json` D1–D4 ile JSON birleşimi (anahtarlar ayrı). F birleşmeden önce bu dalda F cümleleri
+"game server" der ama canlı akış hâlâ Binance'tan (geçici; E → … → F sırası).
+⚠ Server `tools/sk-icerik/cikar.mjs` yedek aday listesinde `../CryptoHighwayApp` var; `SatoshisKeyboardApp`
+bulunamazsa artık düzyazı olmayan web'e düşer → Server oturumuna bilgi.
+
+**Orkestra KARAR (09-28):** (1) F birleşiminde silme kazanır · (2) `cikar.mjs` yedek adayı Server işi, ayrı verilir · (3) 64 iOS-anlatan satır kabul, override büyümez.
+
+**Açık:** S-A2 `sk`ye birleşince `npm run info:al` (4 etiket TR alır) · M2 içerik birleşince `npm run info:al` ·
+7 web-yalnız etiketin TR'si ve 26 F cümlesinin TR'si için kaynak yok (Server'a önerilir).
+
 ## 2026-09-28 · W2-ns4 (dilim D4) — dal `sk-w2-ns4` ← `sk-w2-i18n` @ c3a2b39, worktree `CryptoHighwayApp-ns4`, Vite 5187
 
 Kaynak: `WEB-MIMARI-NOTU.md` §8 satır D4 + §5. Commit'ler: `42be0c7` Msg altyapısı · `ae7ef4a` süpürme · `1303d1b` Fun/Ranked.
