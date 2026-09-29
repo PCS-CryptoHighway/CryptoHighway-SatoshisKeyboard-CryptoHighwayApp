@@ -151,7 +151,7 @@ export function RealTxSheet() {
                 <p className="mt-3 text-amber-dim">{t('realTx.loading')}</p>
               )}
               <p className="mt-1.5 text-[10px] tabular-nums text-amber-faint">
-                SOL {sol ? `$${fmtPrice(sol.price)} ${sol.status === 'live' ? 'LIVE' : 'SIM'}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price)}` : '…'} · H2O {h2o ? `$${fmtPrice(h2o.price)}` : '…'} SIM · KEYS {keys ? `$${fmtPrice(keys.price)}` : '…'} SIM
+                SOL {sol ? `$${fmtPrice(sol.price)} ${sol.status === 'live' ? 'LIVE' : 'OFFLINE'}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price)}` : 'OFFLINE'} · H2O {h2o ? `$${fmtPrice(h2o.price)}` : 'OFFLINE'} · KEYS {keys ? `$${fmtPrice(keys.price)}` : 'OFFLINE'}
               </p>
 
               <p className="mt-3 rounded-sm border border-ember/70 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{t('realTx.warning')}</p>

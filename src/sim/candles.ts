@@ -1,35 +1,74 @@
-import { createRng } from '../core/rng'
+import { coinOf, fetchChart, type ChartPoint } from '../api/priceFeed'
+import { subscribeFeedStatus, subscribePrice, type FeedStatus } from './prices'
 
-// One-minute candles: history from Binance's public klines, then built live from trade ticks.
+// One-minute candles: history from the game server's price record, then built live from price ticks.
+// The server keeps prices, not candles: minutes with second-level prices get their real high and low;
+// older minutes hold one price, so their candle opens at the previous minute's close.
 
 export type Candle = { time: number; open: number; high: number; low: number; close: number }
 
-const KLINES = 'https://data-api.binance.vision/api/v3/klines'
-
-export async function fetchCandles(symbol: string, limit = 300, signal?: AbortSignal): Promise<Candle[] | null> {
-  try {
-    const res = await fetch(`${KLINES}?symbol=${symbol}&interval=1m&limit=${limit}`, { signal })
-    if (!res.ok) return null
-    const rows = (await res.json()) as Array<[number, string, string, string, string]>
-    return rows.map(([t, o, h, l, c]) => ({ time: Math.floor(t / 1000), open: +o, high: +h, low: +l, close: +c }))
-  } catch {
-    return null
+// Folds [ms, price] points into one-minute candles. Pure; exported for tests.
+export function candlesFromPoints(minutePoints: readonly ChartPoint[], secondPoints: readonly ChartPoint[]): Candle[] {
+  const firstSecond = secondPoints.length > 0 ? Math.floor(secondPoints[0][0] / 60_000) * 60 : Infinity
+  const points = [...minutePoints.filter(([ts]) => Math.floor(ts / 60_000) * 60 < firstSecond), ...secondPoints].sort((a, b) => a[0] - b[0])
+  const out: Candle[] = []
+  let last: Candle | undefined
+  for (const [ts, price] of points) {
+    const next = applyTick(last, price, ts)
+    if (!next) continue
+    if (next.isNew) {
+      // A minute opens where the previous one closed: the price did not jump in between.
+      const open = last ? last.close : price
+      next.candle = { ...next.candle, open, high: Math.max(open, price), low: Math.min(open, price) }
+      out.push(next.candle)
+    } else {
+      out[out.length - 1] = next.candle
+    }
+    last = next.candle
   }
+  return out
 }
 
-// Closed rounds straight from Binance klines: a round went up when its candle closed above its open.
-export async function fetchRoundResults(symbol: string, interval: '1m' | '5m' | '15m', limit: number, now: number, signal?: AbortSignal): Promise<Array<{ closeAt: number; result: 'up' | 'down' | 'flat' }> | null> {
-  try {
-    const res = await fetch(`${KLINES}?symbol=${symbol}&interval=${interval}&limit=${limit + 1}`, { signal })
-    if (!res.ok) return null
-    const rows = (await res.json()) as Array<[number, string, string, string, string, string, number]>
-    return rows
-      .filter((r) => r[6] < now)
-      .slice(-limit)
-      .map((r) => ({ closeAt: r[6] + 1, result: +r[4] > +r[1] ? 'up' : +r[4] < +r[1] ? 'down' : 'flat' }))
-  } catch {
-    return null
+export async function fetchCandles(symbol: string, limit = 300, signal?: AbortSignal): Promise<Candle[] | null> {
+  const coin = coinOf(symbol)
+  if (!coin) return null
+  const [minutes, seconds] = await Promise.all([fetchChart(coin, '1m', signal), fetchChart(coin, '1s', signal)])
+  if (!minutes && !seconds) return null
+  const candles = candlesFromPoints(minutes ?? [], seconds ?? [])
+  return candles.length > 0 ? candles.slice(-limit) : null
+}
+
+// Closed rounds from the same record: a round went up when its last minute closed above its first minute's open.
+// A round is counted only when every minute of it is on record.
+export function roundResultsFromCandles(
+  candles: readonly Candle[],
+  interval: '1m' | '5m' | '15m',
+  limit: number,
+  now: number,
+): Array<{ closeAt: number; result: 'up' | 'down' | 'flat' }> {
+  const size = interval === '1m' ? 60 : interval === '5m' ? 300 : 900
+  const buckets = new Map<number, Candle[]>()
+  for (const c of candles) {
+    const start = Math.floor(c.time / size) * size
+    const list = buckets.get(start)
+    if (list) list.push(c)
+    else buckets.set(start, [c])
   }
+  const out: Array<{ closeAt: number; result: 'up' | 'down' | 'flat' }> = []
+  for (const [start, list] of [...buckets].sort((a, b) => a[0] - b[0])) {
+    const closeAt = (start + size) * 1000
+    if (closeAt > now || list.length !== size / 60) continue
+    const open = list[0].open
+    const close = list[list.length - 1].close
+    out.push({ closeAt, result: close > open ? 'up' : close < open ? 'down' : 'flat' })
+  }
+  return out.slice(-limit)
+}
+
+export async function fetchRoundResults(symbol: string, interval: '1m' | '5m' | '15m', limit: number, now: number, signal?: AbortSignal): Promise<Array<{ closeAt: number; result: 'up' | 'down' | 'flat' }> | null> {
+  const candles = await fetchCandles(symbol, 1_000, signal)
+  if (!candles) return null
+  return roundResultsFromCandles(candles, interval, limit, now)
 }
 
 // Folds a trade tick into the current candle, or starts the next one.
@@ -40,18 +79,72 @@ export function applyTick(last: Candle | undefined, price: number, tsMs: number)
   return { candle: { ...last, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price }, isNew: false }
 }
 
-// History for SIM mode, walking backwards from the current price.
-export function simCandles(lastPrice: number, count: number, endMs: number, seed: string): Candle[] {
-  const rng = createRng(`${seed}:candles`)
-  const end = Math.floor(endMs / 60_000) * 60
-  const out: Candle[] = []
-  let close = lastPrice
-  for (let i = 0; i < count; i++) {
-    const open = close * (1 + rng.normal() * 0.0012)
-    const high = Math.max(open, close) * (1 + Math.abs(rng.normal()) * 0.0006)
-    const low = Math.min(open, close) * (1 - Math.abs(rng.normal()) * 0.0006)
-    out.push({ time: end - i * 60, open, high, low, close })
-    close = open
+export type CandleSink = {
+  set: (candles: readonly Candle[]) => void
+  update: (candle: Candle) => void
+  loaded: (first: boolean) => void
+}
+
+// History from the server, then candles built from live ticks. When the feed comes back LIVE after OFFLINE,
+// the history is read once more: the minutes missed while offline are on the server's record.
+// One read at a time: a new read aborts the previous one, and a late answer from an old read is dropped.
+export function followCandles(symbol: string, sink: CandleSink, limit = 300): () => void {
+  let last: Candle | undefined
+  let buffered: Array<{ price: number; ts: number }> = []
+  let loading = false
+  let loadedOnce = false
+  let version = 0
+  let controller: AbortController | null = null
+  let status: FeedStatus | null = null
+
+  const apply = (price: number, ts: number) => {
+    const next = applyTick(last, price, ts)
+    if (!next) return
+    last = next.candle
+    sink.update(next.candle)
   }
-  return out.reverse()
+
+  const load = () => {
+    controller?.abort()
+    const ctrl = new AbortController()
+    const v = ++version
+    controller = ctrl
+    loading = true
+    void fetchCandles(symbol, limit, ctrl.signal)
+      .catch(() => null)
+      .then((candles) => {
+        if (ctrl.signal.aborted || v !== version) return
+        controller = null
+        if (candles && candles.length > 0) {
+          sink.set(candles)
+          last = candles[candles.length - 1]
+        }
+        loading = false
+        const pending = buffered
+        buffered = []
+        for (const b of pending) apply(b.price, b.ts)
+        sink.loaded(!loadedOnce)
+        loadedOnce = true
+      })
+  }
+
+  // The first read starts before the subscriptions, so a price already known waits for the history too.
+  load()
+  // Status first: on offline → live the read starts before that tick arrives, so the tick waits for the history.
+  const stopStatus = subscribeFeedStatus(symbol, (next) => {
+    const back = status === 'offline' && next === 'live'
+    status = next
+    if (back) load()
+  })
+  const stopPrice = subscribePrice(symbol, (tick) => {
+    if (loading) buffered.push({ price: tick.price, ts: tick.ts })
+    else apply(tick.price, tick.ts)
+  })
+
+  return () => {
+    version++
+    controller?.abort()
+    stopPrice()
+    stopStatus()
+  }
 }

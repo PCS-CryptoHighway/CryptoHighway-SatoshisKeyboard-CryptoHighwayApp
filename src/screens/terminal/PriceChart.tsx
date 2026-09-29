@@ -1,11 +1,12 @@
 import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
 import { clock } from '../../core/clock'
-import { applyTick, fetchCandles, simCandles, type Candle } from '../../sim/candles'
+import { fmtAgo, fmtPrice } from '../../core/format'
+import { followCandles, type Candle } from '../../sim/candles'
 import { markPosition, trailStopPrice, type Position } from '../../sim/perps'
-import { subscribePrice } from '../../sim/prices'
 import { useTranslation } from '../../i18n'
+import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
 
@@ -15,7 +16,6 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   const hostRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
-  const lastRef = useRef<Candle | undefined>(undefined)
   const linesRef = useRef<IPriceLine[]>([])
   const stored = useGame((s) => s.positions.find((p) => p.marketId === marketId))
   // A focus session passes its own position; the terminal's lives in the store.
@@ -60,44 +60,15 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   useEffect(() => {
     const series = seriesRef.current
     if (!series) return
-    const market = MARKET_BY_ID[marketId]
-    const controller = new AbortController()
-    const buffered: Array<{ price: number; ts: number }> = []
-    let ready = false
-    lastRef.current = undefined
     series.setData([])
-
-    const apply = (price: number, ts: number) => {
-      const next = applyTick(lastRef.current, price, ts)
-      if (!next) return
-      lastRef.current = next.candle
-      series.update(toBar(next.candle))
-    }
-
-    const unsubscribe = subscribePrice(market.symbol, (tick) => {
-      if (ready) apply(tick.price, tick.ts)
-      else buffered.push({ price: tick.price, ts: tick.ts })
+    // History from the server, read again when the feed comes back LIVE; without it the chart starts from the live ticks alone.
+    return followCandles(MARKET_BY_ID[marketId].symbol, {
+      set: (candles) => series.setData(candles.map(toBar)),
+      update: (candle) => series.update(toBar(candle)),
+      loaded: (first) => {
+        if (first) chartRef.current?.timeScale().scrollToRealTime()
+      },
     })
-
-    void (async () => {
-      let candles = await fetchCandles(market.symbol, 300, controller.signal)
-      if (controller.signal.aborted) return
-      if ((!candles || candles.length === 0) && buffered.length > 0) {
-        candles = simCandles(buffered[buffered.length - 1].price, 300, Date.now(), `${useGame.getState().worldSeed}:${market.id}`)
-      }
-      if (candles && candles.length > 0) {
-        series.setData(candles.map(toBar))
-        lastRef.current = candles[candles.length - 1]
-      }
-      ready = true
-      for (const b of buffered) apply(b.price, b.ts)
-      chartRef.current?.timeScale().scrollToRealTime()
-    })()
-
-    return () => {
-      controller.abort()
-      unsubscribe()
-    }
   }, [marketId])
 
   const { t, i18n } = useTranslation('terminal')
@@ -122,5 +93,35 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     add(trailStopPrice(position), palette.chart.trail, 'TRAIL', LineStyle.Dotted)
   }, [lineKey])
 
-  return <div ref={hostRef} className="h-full min-h-[260px] w-full" />
+  return (
+    <div className="relative h-full min-h-[260px] w-full">
+      <div ref={hostRef} className="absolute inset-0" />
+      <OfflineLine symbol={MARKET_BY_ID[marketId].symbol} />
+    </div>
+  )
+}
+
+// OFFLINE over the chart: the last real price and how old it is. Nothing is drawn in its place.
+function OfflineLine({ symbol }: { symbol: string }) {
+  const { t } = useTranslation('terminal')
+  useWatchSymbols([symbol])
+  const status = useFeedStatus(symbol)
+  const quote = useQuote(symbol)
+  const offline = status === 'offline'
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!offline) return
+    setNow(Date.now())
+    const id = window.setInterval(() => setNow(Date.now()), 1_000)
+    return () => window.clearInterval(id)
+  }, [offline])
+  if (!offline) return null
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
+      <p className="rounded-sm border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
+        <span className="tracking-[0.2em] text-ember">{t('feed.offline')}</span>{' '}
+        {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price), age: fmtAgo(now - quote.ts) }) : t('chart.offline.noPrice')}
+      </p>
+    </div>
+  )
 }

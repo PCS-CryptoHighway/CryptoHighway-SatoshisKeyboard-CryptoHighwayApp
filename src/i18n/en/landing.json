@@ -5,6 +5,5 @@
   "prompt.tap": "Tap the keyboard",
   "prompt.press": "Press any key to wake it",
   "ai.wake": "I've been asleep since 2009. The market is live. Want to feel it?",
-  "status.live": "LIVE",
-  "status.inGame": "IN-GAME"
+  "status.live": "LIVE"
 }

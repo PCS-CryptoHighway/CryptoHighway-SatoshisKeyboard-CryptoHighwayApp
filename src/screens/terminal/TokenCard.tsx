@@ -1,53 +1,50 @@
 import { Info } from '../../components/info/Info'
+import { StatusBadge } from '../../components/layout/StatusBadge'
 import { MARKET_BY_ID, type MarketId } from '../../config/markets'
-import { createRng } from '../../core/rng'
 import { useTranslation } from '../../i18n'
-import { useGame } from '../../store/store'
 import { useTerminal } from './terminalStore'
 
 type Card = { mintOff: boolean; freezeOff: boolean; top10: number; organicBuyers: number; organicScore: number; verified: boolean }
 
-function demoCard(seed: string, id: MarketId): Card {
-  const rng = createRng(`${seed}:token-card:${id}`)
-  return {
-    mintOff: rng.chance(0.6),
-    freezeOff: rng.chance(0.8),
-    top10: Math.round(rng.range(8, 46)),
-    organicBuyers: Math.round(rng.range(900, 42_000)),
-    organicScore: Math.round(rng.range(62, 99)),
-    verified: rng.chance(0.9),
-  }
+// The game server does not carry token facts yet: no card, and nothing is made up in its place.
+function tokenFacts(_id: MarketId): Card | null {
+  return null
 }
 
 // Token report card next to the market. Information only: it doesn't filter markets.
 export function TokenCard() {
   const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
-  const seed = useGame((s) => s.worldSeed)
-  const card = demoCard(seed, marketId)
-  const rows: Array<[string, string, boolean]> = [
-    [t('token.mint'), card.mintOff ? t('token.off') : t('token.on'), card.mintOff],
-    [t('token.freeze'), card.freezeOff ? t('token.off') : t('token.on'), card.freezeOff],
-    [t('token.top10'), `${card.top10}%`, card.top10 < 30],
-    [t('token.organicBuyers'), card.organicBuyers.toLocaleString('en-US'), true],
-    [t('token.organicScore'), t('token.score', { score: card.organicScore }), card.organicScore >= 70],
-    [t('token.verified'), card.verified ? t('token.yes') : t('token.no'), card.verified],
-  ]
+  const card = tokenFacts(marketId)
+  const labels = [t('token.mint'), t('token.freeze'), t('token.top10'), t('token.organicBuyers'), t('token.organicScore'), t('token.verified')]
+  const rows: Array<[string, string, boolean | null]> = card
+    ? [
+        [labels[0], card.mintOff ? t('token.off') : t('token.on'), card.mintOff],
+        [labels[1], card.freezeOff ? t('token.off') : t('token.on'), card.freezeOff],
+        [labels[2], `${card.top10}%`, card.top10 < 30],
+        [labels[3], card.organicBuyers.toLocaleString('en-US'), true],
+        [labels[4], t('token.score', { score: card.organicScore }), card.organicScore >= 70],
+        [labels[5], card.verified ? t('token.yes') : t('token.no'), card.verified],
+      ]
+    : labels.map((label) => [label, '—', null])
   return (
     <section className="rounded-md border border-line bg-panel p-3 text-[11px]">
-      <h2 className="mb-1.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+      <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('token.title', { market: MARKET_BY_ID[marketId].id })}</span>
-        <Info id="token.card" />
+        <span className="flex items-center gap-1.5">
+          {!card && <StatusBadge status="offline" />}
+          <Info id="token.card" />
+        </span>
       </h2>
       <dl className="space-y-1">
         {rows.map(([label, value, good]) => (
           <div key={label} className="flex justify-between gap-2">
             <dt className="text-amber-dim">{label}</dt>
-            <dd className={`tabular-nums ${good ? 'text-data' : 'text-ember'}`}>{value}</dd>
+            <dd className={`tabular-nums ${good == null ? 'text-amber-dim' : good ? 'text-data' : 'text-ember'}`}>{value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-1.5 text-[9px] tracking-[0.2em] text-amber-faint">{t('token.badge')}</p>
+      {!card && <p className="mt-1.5 text-[11px] text-amber-dim">{t('token.offline')}</p>}
     </section>
   )
 }

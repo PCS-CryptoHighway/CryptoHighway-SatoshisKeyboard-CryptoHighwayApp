@@ -18,7 +18,7 @@ const THIN: ArcadeMarketId[] = ['KEYS', 'H2O', 'SPCX']
 // 2 days 4:05:09 past a day, h:mm:ss under it.
 const span = (ms: number) => (ms >= DAY ? `${fmtDays(Math.floor(ms / DAY))} ${fmtDuration(ms % DAY)}` : fmtDuration(ms))
 const onOff = (on: boolean) => (on ? 'on' : 'off')
-const feedLabel = (status: string) => (status === 'live' ? 'LIVE' : status === 'sim' ? 'SIM' : 'connecting')
+const feedLabel = (status: string) => (status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : 'connecting')
 
 const equipped = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)
 

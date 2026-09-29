@@ -1,17 +1,18 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Info } from '../../components/info/Info'
+import { StatusBadge } from '../../components/layout/StatusBadge'
 import { fmtAgo, fmtCompact, fmtPrice } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import { shortAddress } from '../../sim/handles'
 import { PERPS_FLOW, flowTotals } from '../../sim/perps-flow'
-import { usePerpsFeed, usePerpsFlow } from '../../store/perpsFlow'
+import { usePerpsFeed } from '../../store/perpsFlow'
 import { useGame } from '../../store/store'
 
-// Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Play, quiet in Craft.
+// Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Fun, quiet in Ranked.
+// The game server does not carry this flow, so the panel is OFFLINE: the generated book is not started.
 export function PerpsFlowPanel() {
   const { t } = useTranslation('terminal')
-  usePerpsFlow()
   const events = usePerpsFeed((s) => s.events)
   const flashId = usePerpsFeed((s) => s.flashId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
@@ -23,15 +24,17 @@ export function PerpsFlowPanel() {
       <h2 className="mb-1 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('flow.title')}</span>
         <span className="flex items-center gap-1.5">
-          <span className="rounded-sm border border-amber-faint px-1 text-[9px] tracking-[0.12em]">{t('flow.badge')}</span>
+          <StatusBadge status="offline" />
           <Info id="perps.flow" />
         </span>
       </h2>
-      <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
-        {t('flow.liquidated')} <span className="text-data">{t('flow.longs', { value: fmtCompact(totals.longsUsd) })}</span> · <span className="text-ember">{t('flow.shorts', { value: fmtCompact(totals.shortsUsd) })}</span>
-      </p>
+      {events.length > 0 && (
+        <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
+          {t('flow.liquidated')} <span className="text-data">{t('flow.longs', { value: fmtCompact(totals.longsUsd) })}</span> · <span className="text-ember">{t('flow.shorts', { value: fmtCompact(totals.shortsUsd) })}</span>
+        </p>
+      )}
       {events.length === 0 ? (
-        <p className="text-[11px] text-amber-dim">{t('flow.waiting')}</p>
+        <p className="text-[11px] text-amber-dim">{t('flow.offline')}</p>
       ) : (
         <ul className="max-h-64 space-y-px overflow-y-auto text-[11px] tabular-nums">
           <AnimatePresence initial={false}>

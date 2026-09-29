@@ -467,7 +467,7 @@ export function MergeFall() {
 
             <div className="mx-auto mt-2 flex max-w-[520px] flex-wrap items-center justify-between gap-2 rounded-md border border-line px-2 py-1.5 text-[11px] tabular-nums">
               <span className="flex items-center gap-1.5">
-                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? 'LIVE' : fall.status ? 'SIM' : '…'}</span>
+                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? 'LIVE' : fall.status === 'offline' ? 'OFFLINE' : '…'}</span>
                 BTC 1-min range <b className="text-amber">{fall.volPct.toFixed(3)}%</b>
                 {fall.spike && <span className="rounded-sm bg-ember px-1 text-[9px] font-bold text-ink">SPIKE</span>}
               </span>

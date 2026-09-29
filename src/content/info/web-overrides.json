@@ -1,6 +1,6 @@
 {
-  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys have no approved Turkish yet: they fall back to English and are counted as pending.",
-  "source": "sk-w3-fiyat cc952f9",
+  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys have no approved Turkish yet: they fall back to English and are counted as pending.",
+  "source": "sk-w3-fiyat cc952f9 + a717dbe",
   "pages": {
     "landing.prototype": {
       "how": [
@@ -61,6 +61,12 @@
     },
     "agent.realtx": {
       "connects.here": "No chain and no real tokens. KEYS and H2O have no price source yet (OFFLINE), SOL is live from the game server, and nothing is sent after the demo signature."
+    },
+    "token.card": {
+      "connects.here": "OFFLINE: the game server does not carry token facts yet, so every value is a dash rather than a made-up number. When they arrive, green means top 10 holders under 30% and organic score 70 or more. The Arcade doesn’t show the card yet."
+    },
+    "perps.flow": {
+      "connects.here": "OFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
+import { SymbolStatusBadge } from '../components/layout/StatusBadge'
 import { ChatPanel } from '../components/social/ChatPanel'
 import { MARKET_BY_ID } from '../config/markets'
 import { fmtPrice } from '../core/format'
@@ -33,13 +34,7 @@ function ChartHeader() {
         <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price)}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
-        {live?.status === 'live' && (
-          <span className="flex items-center gap-1.5 rounded-sm border border-data-dim px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-data">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            LIVE
-          </span>
-        )}
-        {live?.status === 'sim' && <span className="rounded-sm border border-amber-faint px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">SIM</span>}
+        <SymbolStatusBadge symbol={market.symbol} />
         <Info id="terminal.chart" />
       </div>
     </div>
