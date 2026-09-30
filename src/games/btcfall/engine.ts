@@ -491,9 +491,3 @@ export class BtcFallEngine {
 function round3(n: number) {
   return Math.round(n * 1000) / 1000
 }
-
-export const tierColorCss = (tier: number, alpha = 1, gain = 1) => {
-  const [r, g, b] = tierSpec(tier).color
-  const ch = (v: number) => Math.round(Math.min(1, v * gain) * 255)
-  return `rgba(${ch(r)}, ${ch(g)}, ${ch(b)}, ${alpha})`
-}

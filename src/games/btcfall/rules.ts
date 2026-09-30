@@ -20,20 +20,19 @@ export type TierSpec = {
   scale: number
   // MergeVisual child scale: the 2-unit sprite (2048 px @ 1024 ppu) drawn at 2 x visual x scale.
   visual: number
-  // ItemDataSO.tierColor as Unity floats (particles and the selection ring).
-  color: readonly [number, number, number]
+  // ItemDataSO.tierColor lives with the other canvas colours in src/theme/btcfall.ts.
 }
 
 export const TIERS: readonly TierSpec[] = [
-  { tier: 1, logo: 'pepe', scale: 0.6, visual: 0.7, color: [0, 1, 0.33333334] },
-  { tier: 2, logo: 'doge', scale: 0.8, visual: 0.8, color: [1, 0.88235295, 0] },
-  { tier: 3, logo: 'usdt', scale: 0.95, visual: 0.7, color: [0.14901961, 0.6313726, 0.48235294] },
-  { tier: 4, logo: 'xrp', scale: 1.15, visual: 0.7, color: [0.56078434, 0.45882353, 1] },
-  { tier: 5, logo: 'neo', scale: 1.45, visual: 0.7, color: [0, 1, 0.78431374] },
-  { tier: 6, logo: 'sol', scale: 1.8, visual: 0.68, color: [0.8784314, 0.24313726, 0.2627451] },
-  { tier: 7, logo: 'eth', scale: 2.2, visual: 0.66, color: [0, 0.63529414, 1] },
-  { tier: 8, logo: 'btc', scale: 2.6, visual: 0.66, color: [0.9333334, 0.3529412, 0.003921569] },
-  { tier: 9, logo: 'pix', scale: 3.1, visual: 0.66, color: [0.8509804, 0, 1] },
+  { tier: 1, logo: 'pepe', scale: 0.6, visual: 0.7 },
+  { tier: 2, logo: 'doge', scale: 0.8, visual: 0.8 },
+  { tier: 3, logo: 'usdt', scale: 0.95, visual: 0.7 },
+  { tier: 4, logo: 'xrp', scale: 1.15, visual: 0.7 },
+  { tier: 5, logo: 'neo', scale: 1.45, visual: 0.7 },
+  { tier: 6, logo: 'sol', scale: 1.8, visual: 0.68 },
+  { tier: 7, logo: 'eth', scale: 2.2, visual: 0.66 },
+  { tier: 8, logo: 'btc', scale: 2.6, visual: 0.66 },
+  { tier: 9, logo: 'pix', scale: 3.1, visual: 0.66 },
 ]
 
 export function tierSpec(tier: number): TierSpec {

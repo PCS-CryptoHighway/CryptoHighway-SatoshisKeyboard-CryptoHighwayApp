@@ -1,0 +1,49 @@
+OK kicker                     "BTC FALL"                                       → BTC FALL
+     from ios2 Localizable.strings:sk.cip.btc.fall · ios2 Localizable.strings:sk.cekmece.btc.fall · server cekmece:btc.fall · server cip:btc.fall
+-- title                      "BTC Fall"                                       no approved source
+-- lead                       "Drop coins into the box. Two of a kind that tou no approved source
+-- hud.score                  "SCORE"                                          2 candidates: PUAN | SKOR
+     from web lfk:reflex.score · web mergeFall:hud.score · ios2 Localizable.strings:SCORE · ios2 Localizable.strings:lfa.omegatsu.stat.score · ios2 RecordHall.strings:recordhall.row.score · ios2 SKMergeFall.strings:mf.hud.score · +1
+OK hud.next                   "NEXT"                                           → SIRADAKİ
+     from ios2 SKMergeFall.strings:mf.hud.next
+-- hud.best                   "BEST HERE"                                      no approved source
+-- hud.merges                 "MERGES"                                         no approved source
+-- hud.drops                  "DROPS"                                          3 candidates: DÜŞÜŞLER | DROPLAR | DROP'LAR
+     from web info:lfa.drops.title (capitals) · ios2 Localizable.strings:Drops (capitals) · ios2 Localizable.strings:lfa.tut.moves.drops.t (capitals) · ios13:Drops (capitals)
+-- hud.tier                   "TIER {{n}}"                                     no approved source
+OK ladder.title               "THE LADDER"                                     → MERDİVEN
+     from web mergeFall:ladder.title · ios2 Kunye.strings:kunye.block.ladder · ios2 Localizable.strings:onboarding.forge.eyebrow · ios2 Localizable.strings:tier.tut.ladder.header · ios2 SKMergeFall.strings:mf.ladder.title · ios13:THE LADDER
+-- ladder.points              "points for the coin that is born"               no approved source
+-- ladder.top                 "top - never merges"                             no approved source
+-- powers.title               "POWERS"                                         no approved source
+-- powers.stockNote           "Stock lives on your account. This page is not c no approved source
+-- powers.TOKEN_BURN          "Token burn"                                     no approved source
+-- powers.TOKEN_BURN.what     "removes one coin"                               no approved source
+-- powers.PUMP_IT             "Pump it"                                        no approved source
+-- powers.PUMP_IT.what        "one coin goes up a tier"                        no approved source
+-- powers.P2P_SWAP            "P2P swap"                                       no approved source
+-- powers.P2P_SWAP.what       "two coins trade places"                         no approved source
+-- powers.DUST_SWEEP          "Dust sweep"                                     no approved source
+-- powers.DUST_SWEEP.what     "clears every coin of the lowest tier"           no approved source
+-- powers.stock               "stock {{n}}"                                    no approved source
+-- start.hint                 "Drag to aim, let go to drop. On a keyboard: arr no approved source
+OK start.button               "START"                                          → BAŞLA
+     from ios2 SKMergeFall.strings:mf.start
+-- over.title                 "RUN OVER"                                       no approved source
+-- over.sensor                "The box stayed full past the line."             no approved source
+-- over.out                   "A coin spilled over the edge."                  no approved source
+-- over.score                 "SCORE"                                          2 candidates: PUAN | SKOR
+     from web lfk:reflex.score · web mergeFall:hud.score · ios2 Localizable.strings:SCORE · ios2 Localizable.strings:lfa.omegatsu.stat.score · ios2 RecordHall.strings:recordhall.row.score · ios2 SKMergeFall.strings:mf.hud.score · +1
+-- over.ledgerOk              "Ledger holds: {{merges}} merges, {{drops}} drop no approved source
+-- over.ledgerBad             "Ledger does not hold ({{reason}}). Kept for ins no approved source
+OK over.again                 "PLAY AGAIN"                                     → YENİDEN OYNA
+     from ios2 SKMergeFall.strings:mf.again
+OK status.offline             "OFFLINE"                                        → ÇEVRİMDIŞI
+     from web terminal:feed.offline · ios2 Localizable.strings:sk.iz.offline · ios2 Localizable.strings:sk.rozet.cevrimdisi · ios2 SKUyanis.strings:uyanis.rozet.cevrimdisi · server iz:offline
+-- status.offlineNote         "Not connected to your account. Runs are kept on no approved source
+-- runs.title                 "RUNS ON THIS DEVICE"                            no approved source
+-- runs.empty                 "No runs yet."                                   no approved source
+-- runs.ago                   "{{ago}} ago"                                    no approved source
+-- perf.fps                   "{{fps}} fps"                                    no approved source
+-- perf.frame                 "frame p95 {{ms}} ms"                            no approved source
+tr-onay btcfall: 39 EN keys, 6 approved, 33 pending

@@ -3,7 +3,8 @@
 // shows +/-5.774 around y = 1). One draw per animation frame, interpolated between fixed steps.
 
 import { ART_URL, LOGO_URL } from './assets'
-import { tierColorCss, type BtcFallEngine, type Coin } from './engine'
+import { BTCFALL_COLORS as C, dangerCss, rgbaCss, tierCss } from '../../theme/btcfall'
+import type { BtcFallEngine, Coin } from './engine'
 import { liveRadius } from './physics'
 import { WORLD, easeInBack, easeOutBack, tierSpec, type Layout, type Tier } from './rules'
 
@@ -17,15 +18,12 @@ export class BtcFallRenderer {
   private images = new Map<string, HTMLImageElement>()
   private particles: Particle[] = []
   private floats: FloatText[] = []
-  private ink = 'rgb(10, 8, 6)'
   private dangerBlinkT = 0
 
   constructor(private canvas: HTMLCanvasElement) {
     for (const [key, url] of Object.entries(LOGO_URL)) this.load(key, url)
     this.load('box', ART_URL.box)
     this.load('boxTopLine', ART_URL.boxTopLine)
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim()
-    if (bg) this.ink = bg
   }
 
   private load(key: string, url: string) {
@@ -39,7 +37,7 @@ export class BtcFallRenderer {
   burst(tier: Tier, x: number, y: number) {
     const scale = tierSpec(tier).scale
     const count = Math.min(40, Math.max(10, Math.round(10 * scale)))
-    const color = tierColorCss(tier, 1, 1.2)
+    const color = tierCss(tier, 1, 1.2)
     for (let i = 0; i < count; i++) {
       const a = (i / count) * Math.PI * 2 + Math.random() * 0.4
       const speed = 2.5 + Math.random() * 2.5
@@ -85,7 +83,7 @@ export class BtcFallRenderer {
     const alpha = engine.alpha
 
     ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.fillStyle = this.ink
+    ctx.fillStyle = C.board
     ctx.fillRect(0, 0, W, H)
 
     // Box art at the Unity sprite transform (10.24 x 15.36 scaled 0.65*sx x 0.7 at y -0.3).
@@ -105,7 +103,7 @@ export class BtcFallRenderer {
         const blink = Math.abs(((this.dangerBlinkT * 15) % 2) - 1)
         a = 0.2 + (0.8 - 0.2) * blink
       }
-      ctx.fillStyle = `rgba(255, ${Math.round(255 * (1 - progress))}, ${Math.round(255 * (1 - progress))}, ${a.toFixed(3)})`
+      ctx.fillStyle = dangerCss(progress, a)
       const sy = T.y(L.sensorY)
       ctx.fillRect(T.x(-L.sensorHalfW), sy - L.sensorHalfH * T.ppu, 2 * L.sensorHalfW * T.ppu, 2 * L.sensorHalfH * T.ppu)
     }
@@ -118,8 +116,8 @@ export class BtcFallRenderer {
       const y0 = T.y(held.y - liveRadius(held))
       const y1 = T.y(endY)
       const grad = ctx.createLinearGradient(0, y0, 0, y1)
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.55)')
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0.2)')
+      grad.addColorStop(0, rgbaCss(C.light, 0.55))
+      grad.addColorStop(1, rgbaCss(C.light, 0.2))
       ctx.strokeStyle = grad
       ctx.lineWidth = Math.max(1, 0.06 * T.ppu)
       ctx.beginPath()
@@ -176,7 +174,7 @@ export class BtcFallRenderer {
     if (selected) {
       ctx.beginPath()
       ctx.arc(0, 0, liveRadius(c) * T.ppu * 1.6, 0, Math.PI * 2)
-      ctx.strokeStyle = 'rgba(0, 255, 0, 0.9)'
+      ctx.strokeStyle = rgbaCss(C.select, C.selectAlpha)
       ctx.lineWidth = Math.max(2, 0.05 * T.ppu)
       ctx.stroke()
     }
@@ -185,7 +183,7 @@ export class BtcFallRenderer {
     else {
       ctx.beginPath()
       ctx.arc(0, 0, liveRadius(c) * T.ppu, 0, Math.PI * 2)
-      ctx.fillStyle = tierColorCss(c.tier, 0.8)
+      ctx.fillStyle = tierCss(c.tier, 0.8)
       ctx.fill()
     }
     ctx.restore()
@@ -221,7 +219,7 @@ export class BtcFallRenderer {
       const pop = k < 0.3 ? easeOutBack(k / 0.3) : 1
       ctx.globalAlpha = 1 - Math.max(0, (k - 0.5) / 0.5)
       ctx.font = `700 ${Math.round(0.42 * T.ppu * pop)}px ${font}`
-      ctx.fillStyle = 'rgb(255, 255, 255)'
+      ctx.fillStyle = rgbaCss(C.light)
       ctx.fillText(f.text, T.x(f.x), T.y(f.y + k * 1.2))
     }
     ctx.globalAlpha = 1
