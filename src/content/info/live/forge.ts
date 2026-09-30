@@ -134,10 +134,9 @@ export const FORGE_LIVE: LiveMap = {
   },
   'council.seats': ({ game, now }) => {
     const { seats } = council(palOwners(game.worldSeed, dayIndex(now)))
-    return [
-      ['Your Daily Streak', fmtDays(game.streak.days)],
-      ['Seat 21 holds', fmtDays(seats[COUNCIL_SEATS - 1]?.streak ?? 0)],
-    ]
+    const last = seats[COUNCIL_SEATS - 1]
+    // KARAR 21: no seat, no line; never "0 days" for a seat nobody holds.
+    return [['Your Daily Streak', fmtDays(game.streak.days)], ...(last ? [['Seat 21 holds', fmtDays(last.streak)] as [string, string]] : [])]
   },
   'vote.page': ({ now }) => [['Closes in', span(voteWeek(now).endsAt - now)]],
   'vote.weight': voteWeight,

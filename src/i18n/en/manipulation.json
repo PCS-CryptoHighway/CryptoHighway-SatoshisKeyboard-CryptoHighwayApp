@@ -91,5 +91,6 @@
   "show.ruggerSoldFor": "You sold your launch bag: {{proceeds}}. It shows as RUG on the token’s trade list.",
   "show.creatorSold": "The creator sold the launch bag.",
   "show.creatorSoldFell": "The creator sold the launch bag. The price fell {{pct}}%.",
-  "show.creatorSoldFellHolder": "The creator sold the launch bag. The price fell {{pct}}%, and your bag with it."
+  "show.creatorSoldFellHolder": "The creator sold the launch bag. The price fell {{pct}}%, and your bag with it.",
+  "records.noPushes": "No named pushes yet: they are real players’ orders, published by the game server."
 }

@@ -44,5 +44,9 @@
   "confirm.burns": "{{name}} burns into Satoshi’s Keyboard. It will not come back as a Primal Ancient Legendary.",
   "confirm.pay": "You pay 21,000,000 key (0.21 KEYS). It goes to the company’s for-sale stock.",
   "confirm.risk": "Whoever pays on a day your shield is down takes it, and you lose both.",
-  "confirm.button": "Burn my Primal Ancient Legendary and claim"
+  "confirm.button": "Burn my Primal Ancient Legendary and claim",
+  "noKeeper": "No keeper yet",
+  "noKeeperBody": "The first to pay 21,000,000 key with a Primal Ancient Legendary takes it.",
+  "record.empty": "No keeper on record yet.",
+  "confirm.first": "Nobody holds it yet: you would be Keeper No. 1."
 }

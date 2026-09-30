@@ -13,6 +13,7 @@ import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { useTranslation } from '../i18n'
 import { giftCode, inviteCode, inviteStage } from '../sim/growth'
+import { SIM_CROWD } from '../sim/crowd'
 import { makeHandle } from '../sim/handles'
 import { networkFeeInH2O } from '../sim/nft'
 import { useQuote, useWatchSymbols } from '../store/prices'
@@ -62,7 +63,8 @@ export function Invite() {
   const giftH2O = Math.max(0, Math.round((Number.parseFloat(amount) || 0) * 100) / 100)
   const canGift = wallet != null && giftH2O > 0 && h2o + 1e-9 >= giftH2O + fee
   const latest = gifts[0] ?? null
-  const friendFor = useMemo(() => (n: number) => makeHandle(createRng(`${seed}:friend:${n}`)), [seed])
+  // KARAR 21: a friend is a real player who joins through your link (game server). No made-up friend stands in.
+  const friendFor = useMemo(() => (SIM_CROWD ? (n: number) => makeHandle(createRng(`${seed}:friend:${n}`)) : null), [seed])
 
   const copy = async (text: string, what: string) => {
     try {
@@ -100,18 +102,22 @@ export function Invite() {
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              disabled={!wallet}
-              onPointerDown={(e) => {
-                useGame.getState().sendInvite(friendFor(invites.length + 1), clock.now())
-                play('whoosh', { gain: 0.4 })
-                emitAt(e.currentTarget, 'spark', 16, 0.8)
-              }}
-              className="pressable mt-3 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40"
-            >
-              {t('invite.tryDemo')}
-            </button>
+            {friendFor ? (
+              <button
+                type="button"
+                disabled={!wallet}
+                onPointerDown={(e) => {
+                  useGame.getState().sendInvite(friendFor(invites.length + 1), clock.now())
+                  play('whoosh', { gain: 0.4 })
+                  emitAt(e.currentTarget, 'spark', 16, 0.8)
+                }}
+                className="pressable mt-3 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40"
+              >
+                {t('invite.tryDemo')}
+              </button>
+            ) : (
+              <p className="mt-3 text-amber-dim">{t('invite.realOnly')}</p>
+            )}
             {invites.length > 0 && (
               <ul className="mt-3 space-y-2">
                 {invites.map((inv) => {
@@ -208,16 +214,18 @@ export function Invite() {
                       </div>
                       {g.status === 'waiting' && (
                         <div className="mt-2 flex flex-wrap gap-2">
-                          <button
-                            type="button"
-                            onPointerDown={() => {
-                              useGame.getState().claimGift(g.id, friendFor(100 + gifts.length - i), clock.now())
-                              play('chime', { gain: 0.5 })
-                            }}
-                            className="rounded-sm border border-data px-2 py-1 text-data"
-                          >
-                            {t('gift.friendClaims')}
-                          </button>
+                          {friendFor && (
+                            <button
+                              type="button"
+                              onPointerDown={() => {
+                                useGame.getState().claimGift(g.id, friendFor(100 + gifts.length - i), clock.now())
+                                play('chime', { gain: 0.5 })
+                              }}
+                              className="rounded-sm border border-data px-2 py-1 text-data"
+                            >
+                              {t('gift.friendClaims')}
+                            </button>
+                          )}
                           <button type="button" onPointerDown={() => useGame.getState().clawBackGift(g.id, clock.now())} className="rounded-sm border border-line px-2 py-1 text-amber-dim hover:text-amber">
                             {t('gift.takeBack')}
                           </button>

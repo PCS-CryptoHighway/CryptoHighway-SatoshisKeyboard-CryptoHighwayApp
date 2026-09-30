@@ -41,5 +41,7 @@
   "emission.year": "Year",
   "emission.supplyLasts": "21 million KEYS last",
   "emission.supplySpan": "~{{years}} years ({{days}} days)",
-  "emission.noFloor": "We never say “the $1 floor is guaranteed”. On a day revenue falls short, the difference stays in circulation and the day stays on this page."
+  "emission.noFloor": "We never say “the $1 floor is guaranteed”. On a day revenue falls short, the difference stays in circulation and the day stays on this page.",
+  "eyebrowLive": "TRANSPARENCY",
+  "serverOnly": "These figures come from the game server’s ledger; this web build doesn’t read it yet, so no number is shown."
 }

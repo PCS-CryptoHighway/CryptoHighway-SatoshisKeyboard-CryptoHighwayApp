@@ -1,4 +1,5 @@
 import type { Rng } from '../core/rng'
+import { SIM_CROWD } from './crowd'
 
 const ADJECTIVES = [
   'amber', 'cold', 'quiet', 'hot', 'dark', 'lucky', 'silent', 'rapid', 'iron', 'neon', 'deep', 'static', 'velvet',
@@ -35,5 +36,6 @@ export function shortAddress(address: string): string {
   return `${address.slice(0, 4)}…${address.slice(-4)}`
 }
 
-export const CHAT_AFTER_WIN = ['gm, nice strike', 'clean entry', 'LFG', 'that combo tho', 'welcome to the tape']
-export const CHAT_AFTER_LOSS = ['gm', 'unlucky, run it back', 'the market humbles everyone', 'revenge arc loading']
+// Crowd lines after a First Strike. KARAR 21: empty outside the test runner, so no build carries a made-up voice.
+export const CHAT_AFTER_WIN: readonly string[] = SIM_CROWD ? ['gm, nice strike', 'clean entry', 'LFG', 'that combo tho', 'welcome to the tape'] : []
+export const CHAT_AFTER_LOSS: readonly string[] = SIM_CROWD ? ['gm', 'unlucky, run it back', 'the market humbles everyone', 'revenge arc loading'] : []

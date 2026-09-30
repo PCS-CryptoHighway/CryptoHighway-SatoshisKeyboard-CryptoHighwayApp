@@ -368,7 +368,9 @@
     "history.running",
     "history.waiting",
     "board.title",
-    "board.footer"
+    "board.footer",
+    "desk.liveEntriesEmpty",
+    "board.empty"
   ],
   "arena": [
     "board.title",
@@ -494,7 +496,10 @@
     "royale.leaveForNext",
     "royale.standings",
     "royale.danger",
-    "royale.winner"
+    "royale.winner",
+    "duel.error.noOpponent",
+    "royale.error.noPlayers",
+    "royale.seatsFromServer"
   ],
   "boards": [
     "title",
@@ -542,7 +547,9 @@
     "hall.recordStays",
     "hall.designs",
     "hall.designCredit",
-    "hall.voteOnIt"
+    "hall.voteOnIt",
+    "empty",
+    "hall.empty"
   ],
   "btcfall": [
     "kicker",
@@ -661,7 +668,9 @@
     "vote.lockNote",
     "vote.noWeight",
     "vote.youHave",
-    "vote.confirm"
+    "vote.confirm",
+    "council.empty",
+    "vote.noResults"
   ],
   "events": [
     "category.crypto",
@@ -898,7 +907,8 @@
     "gift.clawedBack",
     "gift.waiting",
     "toast.copied",
-    "toast.byHand"
+    "toast.byHand",
+    "invite.realOnly"
   ],
   "info": [
     "agent.conditions.connects.product",
@@ -911,7 +921,9 @@
     "agent.scope.connects.product",
     "agent.watch.connects.here",
     "agent.watch.connects.product",
+    "arcade.board.connects.here",
     "arcade.board.connects.product",
+    "arcade.feed.connects.here",
     "arcade.feed.connects.product",
     "arcade.history.connects.product",
     "arcade.page.connects.here",
@@ -925,12 +937,15 @@
     "arcade.streak.connects.product",
     "arcade.thin.connects.here",
     "arcade.thin.connects.product",
+    "arena.board.connects.here",
     "arena.board.connects.product",
     "arena.duel.connects.product",
     "arena.elimination.connects.product",
     "arena.elo.connects.product",
+    "arena.page.connects.here",
     "arena.page.connects.product",
     "arena.rewards.connects.product",
+    "arena.royale.connects.here",
     "arena.royale.connects.product",
     "bar.gold.connects.product",
     "bar.h2o.connects.product",
@@ -945,14 +960,19 @@
     "boards.unrewarded.connects.product",
     "council.page.connects.product",
     "council.power.connects.product",
+    "council.seats.connects.here",
     "council.seats.connects.product",
     "craft.battery.connects.product",
     "craft.cutoff.connects.product",
     "craft.fee.connects.product",
+    "craft.ghost.connects.here",
     "craft.ghost.connects.product",
+    "craft.lanes.connects.here",
     "craft.lanes.connects.product",
     "craft.mode.connects.product",
+    "craft.privacy.connects.here",
     "craft.privacy.connects.product",
+    "craft.team.connects.here",
     "craft.team.connects.product",
     "craft.trial.connects.product",
     "events.contract.connects.product",
@@ -973,6 +993,7 @@
     "hall.dispute.connects.product",
     "hall.page.connects.product",
     "hall.record.connects.product",
+    "hall.season.connects.here",
     "hall.season.connects.product",
     "inventory.cosmetics.connects.product",
     "inventory.history.connects.product",
@@ -995,10 +1016,13 @@
     "landing.prototype.how.2",
     "launch.bags.connects.product",
     "launch.curve.connects.product",
+    "launch.feed.connects.here",
     "launch.feed.connects.product",
     "launch.fees.connects.product",
     "launch.graduation.connects.product",
+    "launch.page.connects.here",
     "launch.page.connects.product",
+    "launch.rug.connects.here",
     "launch.rug.connects.product",
     "launch.sniper.connects.product",
     "launch.status.connects.product",
@@ -1010,6 +1034,7 @@
     "legend.shield.connects.product",
     "legend.vault.connects.product",
     "legend.weight.connects.product",
+    "lfa.board.connects.here",
     "lfa.board.connects.product",
     "lfa.combo.connects.product",
     "lfa.drops.connects.product",
@@ -1021,14 +1046,17 @@
     "lfa.powers.connects.product",
     "lfa.reflex.connects.product",
     "lfa.reforge.connects.product",
+    "manip.board.connects.here",
     "manip.board.connects.product",
     "manip.book.connects.product",
     "manip.copies.connects.product",
     "manip.market.connects.product",
     "manip.page.connects.product",
     "manip.position.connects.product",
+    "manip.records.connects.here",
     "manip.records.connects.product",
     "manip.whale.connects.product",
+    "mf.board.connects.here",
     "mf.board.connects.product",
     "mf.drops.connects.product",
     "mf.merge.connects.product",
@@ -1060,7 +1088,9 @@
     "sheet.open",
     "sheet.product",
     "sheet.tradeoffs",
+    "social.board.connects.here",
     "social.board.connects.product",
+    "social.chat.connects.here",
     "social.chat.connects.product",
     "streak.gold.connects.product",
     "streak.milestones.connects.product",
@@ -1211,6 +1241,7 @@
     "transparency.emission.connects.product",
     "transparency.history.connects.product",
     "transparency.locked.connects.product",
+    "transparency.page.connects.here",
     "transparency.page.connects.product",
     "transparency.referral.connects.product",
     "transparency.reserve.connects.product",
@@ -1401,7 +1432,8 @@
     "page.title",
     "page.intro",
     "page.marketLink",
-    "page.feed"
+    "page.feed",
+    "feed.empty"
   ],
   "legend": [
     "eyebrow",
@@ -1449,7 +1481,11 @@
     "confirm.burns",
     "confirm.pay",
     "confirm.risk",
-    "confirm.button"
+    "confirm.button",
+    "noKeeper",
+    "noKeeperBody",
+    "record.empty",
+    "confirm.first"
   ],
   "lfk": [
     "board.title",
@@ -1664,7 +1700,8 @@
     "show.ruggerSoldFor",
     "show.creatorSold",
     "show.creatorSoldFell",
-    "show.creatorSoldFellHolder"
+    "show.creatorSoldFellHolder",
+    "records.noPushes"
   ],
   "mergeFall": [
     "keycap.aria",
@@ -1740,7 +1777,8 @@
     "chat.message",
     "chat.send",
     "chat.slowMode",
-    "chat.toast.slow"
+    "chat.toast.slow",
+    "chat.empty"
   ],
   "strike": [
     "live.costs",
@@ -1956,7 +1994,9 @@
     "chart.offline.lastPrice",
     "chart.offline.noPrice",
     "flow.offline",
-    "token.offline"
+    "token.offline",
+    "board.empty",
+    "ranked.teamFromServer"
   ],
   "transparency": [
     "eyebrow",
@@ -2000,7 +2040,9 @@
     "emission.year",
     "emission.supplyLasts",
     "emission.supplySpan",
-    "emission.noFloor"
+    "emission.noFloor",
+    "eyebrowLive",
+    "serverOnly"
   ],
   "wallet": [
     "offer.connect",

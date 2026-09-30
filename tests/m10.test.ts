@@ -144,7 +144,7 @@ describe('Jupiter Perps flow', () => {
     const liquidation = fresh.find((e) => e.kind === 'liquidation')
     expect(liquidation).toMatchObject({ position: { id: 'p1' }, price: 99, lossUsd: 5_000 })
     expect(state.book.some((p) => p.id === 'p1')).toBe(false)
-    const whale = whaleLiquidation('s', 'SOL', 150, now)
+    const whale = whaleLiquidation('s', 'SOL', 150, now)!
     expect(whale.kind).toBe('liquidation')
     expect(whale.position.leverage).toBe(250)
     expect(whale.position.liq).toBe(150)

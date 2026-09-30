@@ -1,6 +1,6 @@
 {
-  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys have no approved Turkish yet: they fall back to English and are counted as pending.",
-  "source": "sk-w3-fiyat cc952f9 + a717dbe",
+  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys have no approved Turkish yet: they fall back to English and are counted as pending. Plus the crowd sentences written by K9 (sk-w4-k9, KARAR 21): with no generated crowd, these say what this web build shows until it reads other players from the game server.",
+  "source": "sk-w3-fiyat cc952f9 + a717dbe + sk-w4-k9 (KARAR 21)",
   "pages": {
     "landing.prototype": {
       "how": [
@@ -19,7 +19,7 @@
       "connects.here": "Your browser talks only to the game server. No API key."
     },
     "arcade.page": {
-      "connects.here": "Demo crowd stakes and a demo leaderboard (400 H2O and 250 gold a day, no NFTs); live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE."
+      "connects.here": "Only your own stakes in this web build: other players’ stakes and the day’s board come from the game server, which this build doesn’t read yet, so a pool nobody else joined shows 0 and the board stays empty. Live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE."
     },
     "arcade.round": {
       "connects.here": "Game server prices where the server carries the market; any market without a server price shows OFFLINE and its rounds wait."
@@ -67,6 +67,72 @@
     },
     "perps.flow": {
       "connects.here": "OFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions."
+    },
+    "arcade.board": {
+      "connects.here": "The board ranks real players from the game server; this web build doesn’t read it yet, so it stays empty and nobody is ranked. Pools: 400 H2O and 250 gold a day to the top 100."
+    },
+    "arcade.feed": {
+      "connects.here": "Real players’ entries from the game server; this web build doesn’t read them yet, so the list stays empty."
+    },
+    "arena.page": {
+      "connects.here": "Opponents are real players matched by the game server; this web build isn’t connected to the match queue yet, so no duel or royale starts and no gold is taken. Prices from the game server."
+    },
+    "arena.royale": {
+      "connects.here": "Seats fill with real players from the game server; without them no royale starts and no gold is taken."
+    },
+    "arena.board": {
+      "connects.here": "Pools: 400 H2O and 250 gold a day. The board ranks real players from the game server; until this web build reads it, it stays empty and no board rank is paid at the cutoff. Board cosmetics aren’t included here."
+    },
+    "lfa.board": {
+      "connects.here": "Pools: 400 H2O and 250 gold a day. The board ranks real players from the game server; until this web build reads it, it stays empty and no board rank is paid at the cutoff. Board cosmetics aren’t included here."
+    },
+    "mf.board": {
+      "connects.here": "Pools: 400 H2O and 250 gold a day. The board ranks real players from the game server; until this web build reads it, it stays empty and no board rank is paid at the cutoff. Board cosmetics aren’t included here."
+    },
+    "manip.board": {
+      "connects.here": "Pools: 400 H2O and 250 gold a day to the top 100, as pool ÷ (H100 × rank); no cosmetics or prestige NFTs yet. The board ranks real players from the game server; until this web build reads it, it stays empty."
+    },
+    "craft.lanes": {
+      "connects.here": "The lanes rank real players from the game server; until this web build reads them, nobody is ranked and your own average and account % show without a rank. Closed trades count."
+    },
+    "craft.team": {
+      "connects.here": "Teams are real players on the game server; until this web build reads them, no team score shows. A member’s performance is their Ranked account % for the day. Fewer than five active members count the rest as zero, and if none of the five is positive, the team’s KEYS aren’t paid."
+    },
+    "craft.privacy": {
+      "connects.here": "Both switches start off and are saved in this browser. No other player sees this web build yet, so nothing reads them."
+    },
+    "craft.ghost": {
+      "connects.here": "The player just above you on the game server’s board; shown only once this web build reads it."
+    },
+    "launch.page": {
+      "connects.here": "Other players’ launches come from the game server; this web build doesn’t read them yet, so only your own launches show. Snipers, whales, graduations and rugs on your own token are in-game."
+    },
+    "launch.feed": {
+      "connects.here": "Your own launches. Other players’ launches appear once this web build reads them from the game server."
+    },
+    "launch.rug": {
+      "connects.here": "A rug shows as RUG on the token’s trade list. Only a token’s creator can rug it; on your own launch, that is you."
+    },
+    "manip.records": {
+      "connects.here": "Your own orders. The previous day’s biggest pushes, with names, are real players’ orders published by the game server; this web build doesn’t read them yet. Token trades name only you and the creator."
+    },
+    "terminal.leaderboard": {
+      "connects.here": "The board ranks real players from the game server; this web build doesn’t read it yet, so it stays empty and shows no player count. The top 100 share 1,000 H2O and 500 gold a day on the 1/rank curve (in-game); no NFTs are paid."
+    },
+    "social.chat": {
+      "connects.here": "Real players’ messages come from the game server; this web build doesn’t read the room yet, so only your own messages show, in this browser. No player count is shown without the server’s."
+    },
+    "social.board": {
+      "connects.here": "Another player’s live position comes from the game server; this web build shows none yet."
+    },
+    "council.seats": {
+      "connects.here": "Seats go to real Primal Ancient Legendary owners on the game server, by the longest unbroken Daily Streak; this web build doesn’t read them yet. Your seat uses your own Daily Streak."
+    },
+    "hall.season": {
+      "connects.here": "Season 1 is in progress. Seasons last 60 days; champions are written once real players finish one. The season reward is an in-game 5,000 KEYS."
+    },
+    "transparency.page": {
+      "connects.here": "The ledger’s figures and addresses come from the game server; this web build doesn’t read them yet, so no number is shown. The emission rule is the game’s design and stands on its own."
     }
   }
 }

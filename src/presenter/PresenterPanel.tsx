@@ -234,7 +234,8 @@ export function PresenterPanel() {
 
   const rivalClaims = () => {
     const now = clock.now()
-    useGame.getState().loseThrone(rivalHandle(useGame.getState().worldSeed, now), 1 + Math.floor(Math.random() * 400), now)
+    const rival = rivalHandle(useGame.getState().worldSeed, now)
+    if (rival) useGame.getState().loseThrone(rival, 1 + Math.floor(Math.random() * 400), now)
   }
 
   return (

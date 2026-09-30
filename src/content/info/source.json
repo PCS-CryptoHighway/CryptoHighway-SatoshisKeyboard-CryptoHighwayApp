@@ -101,18 +101,84 @@
     ],
     "perps.flow": [
       "connects.here"
+    ],
+    "arcade.board": [
+      "connects.here"
+    ],
+    "arcade.feed": [
+      "connects.here"
+    ],
+    "arena.page": [
+      "connects.here"
+    ],
+    "arena.royale": [
+      "connects.here"
+    ],
+    "arena.board": [
+      "connects.here"
+    ],
+    "lfa.board": [
+      "connects.here"
+    ],
+    "mf.board": [
+      "connects.here"
+    ],
+    "manip.board": [
+      "connects.here"
+    ],
+    "craft.lanes": [
+      "connects.here"
+    ],
+    "craft.team": [
+      "connects.here"
+    ],
+    "craft.privacy": [
+      "connects.here"
+    ],
+    "craft.ghost": [
+      "connects.here"
+    ],
+    "launch.page": [
+      "connects.here"
+    ],
+    "launch.feed": [
+      "connects.here"
+    ],
+    "launch.rug": [
+      "connects.here"
+    ],
+    "manip.records": [
+      "connects.here"
+    ],
+    "terminal.leaderboard": [
+      "connects.here"
+    ],
+    "social.chat": [
+      "connects.here"
+    ],
+    "social.board": [
+      "connects.here"
+    ],
+    "council.seats": [
+      "connects.here"
+    ],
+    "hall.season": [
+      "connects.here"
+    ],
+    "transparency.page": [
+      "connects.here"
     ]
   },
   "keys": {
     "en": 1535,
-    "tr": 1198,
-    "pending": 337
+    "tr": 1177,
+    "pending": 358
   },
   "pendingByReason": {
     "product line is a decision, not translated (server urunKarari)": 191,
     "sheet label with no server twin": 7,
     "sheet label: server manifest not on this ref yet (S-A2)": 4,
-    "tr pending (group terminal)": 107,
-    "web override (price path, W3-fiyat)": 28
+    "tr pending (group terminal)": 106,
+    "web override (W3-fiyat price path · K9 crowd)": 50
   }
 }

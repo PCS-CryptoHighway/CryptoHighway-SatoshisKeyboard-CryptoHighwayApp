@@ -2,6 +2,7 @@ import { createRng } from '../core/rng'
 import { makeHandle } from './handles'
 import type { Tier } from './keyboard'
 import { botPlays } from './board-pace'
+import { SIM_CROWD } from './crowd'
 
 // Today's simulated profit in manipulation mode, as a percent of the account at the start of the day.
 // Higher tiers swing harder and win a little more often: their leverage moves the book.
@@ -40,7 +41,9 @@ export function manipBoard(args: {
   you: { handle: string; tier: Tier; plus: number; pnlPct: number; orders: number } | null
   top?: number
   bots?: number
-}): { rows: ManipBoardRow[]; you: ManipBoardRow | null; total: number } {
+}): { rows: ManipBoardRow[]; you: ManipBoardRow | null; total: number | null } {
+  // KARAR 21: no board without real players.
+  if (!SIM_CROWD) return { rows: [], you: null, total: null }
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = manipBots(args.seed, args.dayKey, args.bots ?? 1_100).map((b) => {
     const orders = botPlays(b.handle, b.pace, dayFrac)

@@ -62,5 +62,6 @@
   "arcade.wentJackpot.down": "Bitcoin went down and the smaller side won.",
   "arcade.lockClose": "lock ${{lock}} → close ${{close}}",
   "arcade.openTerminal": "Open the terminal",
-  "arcade.nextRound": "Next round in 0:12"
+  "arcade.nextRound": "Next round in 0:12",
+  "result.noField": "No ranking this minute: other strikers come from the game server."
 }

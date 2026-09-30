@@ -7,6 +7,7 @@ import { fmtAmount, fmtInt } from '../core/format'
 import { createRng } from '../core/rng'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS, utcMidnight } from '../sim/competition'
+import { SIM_CROWD } from '../sim/crowd'
 import { shortAddress } from '../sim/handles'
 import { demoMintAddress } from '../sim/nft'
 import { LANE_POOL_KEYS } from '../sim/rewards'
@@ -57,6 +58,9 @@ function curveAt(cum: readonly number[], frac: number): number {
   const b = cum[Math.min(cum.length - 1, i + 1)]!
   return a + (b - a) * (pos - i)
 }
+
+// The ledger's six figures, named even while their numbers wait for the game server (KARAR 21).
+const FIGURES = ['reserve', 'stock', 'keysTreasury', 'h2oTreasury', 'referral', 'locked'] as const
 
 const fmtDay = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
@@ -160,6 +164,50 @@ function HistoryChart({ days, selected, onSelect }: { days: readonly Day[]; sele
   )
 }
 
+// The emission rule is the game's design, not a ledger figure: it stands with or without the server.
+function Emission() {
+  const { t } = useTranslation('transparency')
+  return (
+    <section className="mt-4 rounded-lg border border-line bg-panel p-3">
+      <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
+        {t('emission.title')} <Info id="transparency.emission" />
+      </p>
+      <p className="mt-1 text-xs text-amber/85">{t('emission.lead')}</p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-left text-xs tabular-nums">
+          <thead className="text-[10px] tracking-[0.15em] text-amber-dim">
+            <tr className="border-b border-line">
+              <th className="py-1.5 font-normal">{t('emission.period')}</th>
+              <th className="py-1.5 text-right font-normal">{t('emission.distributed')}</th>
+              <th className="py-1.5 text-right font-normal">{t('emission.buyback')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['day', DAILY],
+              ['month', DAILY * 30],
+              ['year', DAILY * 365],
+            ].map(([period, v]) => (
+              <tr key={period} className="border-b border-line/60">
+                <td className="py-1.5 text-amber-dim">{t(`emission.${period}`)}</td>
+                <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))}</td>
+                <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))} USDC</td>
+              </tr>
+            ))}
+            <tr>
+              <td className="py-1.5 text-amber-dim">{t('emission.supplyLasts')}</td>
+              <td className="py-1.5 text-right text-amber" colSpan={2}>
+                {t('emission.supplySpan', { years: Math.round(SUPPLY / DAILY / 365), days: fmtInt(SUPPLY / DAILY) })}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-[11px] text-amber-dim">{t('emission.noFloor')}</p>
+    </section>
+  )
+}
+
 export function Transparency() {
   const { t } = useTranslation('transparency')
   const seed = useGame((s) => s.worldSeed)
@@ -167,7 +215,10 @@ export function Transparency() {
   const todayStart = utcMidnight(now)
   const frac = (now - todayStart) / DAY_MS
 
+  // KARAR 21: every figure below is the game's own ledger (players' revenue, the reserve, the stock, the queue), read
+  // from the game server. This screen makes none of them up: until the server carries them, no number and no address.
   const model = useMemo(() => {
+    if (!SIM_CROWD) return null
     const r = createRng(`${seed}:transparency-open:${utcDayKey(todayStart)}`)
     const history = Array.from({ length: 30 }, (_, i) => dayModel(seed, todayStart - (30 - i) * DAY_MS))
     return {
@@ -186,7 +237,7 @@ export function Transparency() {
   }, [seed, todayStart])
 
   const addresses = useMemo(
-    () => ({
+    () => model && ({
       reserve: demoMintAddress(`${seed}:address:reserve`),
       market: demoMintAddress(`${seed}:address:keys-market`),
       keysTreasury: demoMintAddress(`${seed}:address:keys-treasury`),
@@ -194,11 +245,41 @@ export function Transparency() {
       referral: demoMintAddress(`${seed}:address:referral`),
       vote: demoMintAddress(`${seed}:address:vote-lock`),
     }),
-    [seed],
+    [seed, model],
   )
 
-  const lastWeak = model.history.map((d) => d.short > 0).lastIndexOf(true)
   const [picked, setPicked] = useState<number | null>(null)
+  if (!model || !addresses) {
+    return (
+      <div className="min-h-dvh">
+        <AppBar />
+        <main className="mx-auto max-w-[1100px] px-3 py-4">
+          <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
+                {t('eyebrowLive')} <Info id="transparency.page" />
+              </p>
+              <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('title')}</h1>
+              <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('lead')}</p>
+            </div>
+          </header>
+          <section className="rounded-lg border border-line bg-panel px-3 py-1">
+            <ul>
+              {FIGURES.map((f) => (
+                <li key={f} className="flex items-center justify-between gap-3 border-b border-line/60 py-2.5 last:border-b-0">
+                  <span className="text-[11px] tracking-[0.12em] text-amber-dim">{t(`figure.${f}`)}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="py-2 text-[11px] text-amber-dim">{t('serverOnly')}</p>
+          </section>
+          <Emission />
+        </main>
+      </div>
+    )
+  }
+
+  const lastWeak = model.history.map((d) => d.short > 0).lastIndexOf(true)
   const selected = picked ?? (lastWeak >= 0 ? lastWeak : model.history.length - 1)
   const day = model.history[selected]!
 
@@ -299,43 +380,7 @@ export function Transparency() {
           </div>
         </section>
 
-        <section className="mt-4 rounded-lg border border-line bg-panel p-3">
-          <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-            {t('emission.title')} <Info id="transparency.emission" />
-          </p>
-          <p className="mt-1 text-xs text-amber/85">{t('emission.lead')}</p>
-          <div className="mt-2 overflow-x-auto">
-            <table className="w-full min-w-[420px] text-left text-xs tabular-nums">
-              <thead className="text-[10px] tracking-[0.15em] text-amber-dim">
-                <tr className="border-b border-line">
-                  <th className="py-1.5 font-normal">{t('emission.period')}</th>
-                  <th className="py-1.5 text-right font-normal">{t('emission.distributed')}</th>
-                  <th className="py-1.5 text-right font-normal">{t('emission.buyback')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ['day', DAILY],
-                  ['month', DAILY * 30],
-                  ['year', DAILY * 365],
-                ].map(([period, v]) => (
-                  <tr key={period} className="border-b border-line/60">
-                    <td className="py-1.5 text-amber-dim">{t(`emission.${period}`)}</td>
-                    <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))}</td>
-                    <td className="py-1.5 text-right text-amber">{fmtInt(Number(v))} USDC</td>
-                  </tr>
-                ))}
-                <tr>
-                  <td className="py-1.5 text-amber-dim">{t('emission.supplyLasts')}</td>
-                  <td className="py-1.5 text-right text-amber" colSpan={2}>
-                    {t('emission.supplySpan', { years: Math.round(SUPPLY / DAILY / 365), days: fmtInt(SUPPLY / DAILY) })}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-2 text-[11px] text-amber-dim">{t('emission.noFloor')}</p>
-        </section>
+        <Emission />
       </main>
     </div>
   )

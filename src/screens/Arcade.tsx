@@ -18,6 +18,7 @@ import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
 import { arcadeBoard, crowdPools, nextRound, payoutMultiple, runningRound, streakOf, withStake, type ArcadeSide, type RoundResult } from '../sim/arcade'
 import { fetchRoundResults } from '../sim/candles'
+import { SIM_CROWD } from '../sim/crowd'
 import { makeHandle } from '../sim/handles'
 import { laneReward } from '../sim/rewards'
 import { nextUsMarketChange, usMarketOpen } from '../sim/usMarket'
@@ -152,6 +153,8 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
 }
 
 function feedLines(seed: string, poolId: string, now: number) {
+  // KARAR 21: other players' entries come from the game server; this screen makes none up.
+  if (!SIM_CROWD) return []
   const slot = Math.floor(now / 1_400)
   return Array.from({ length: 5 }, (_, i) => {
     const rng = createRng(`${seed}:feed:${poolId}:${slot - i}`)
@@ -335,6 +338,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
             {t('desk.liveEntries')} <Info id="arcade.feed" />
           </p>
           <ul className="space-y-0.5 tabular-nums" aria-label={t('desk.liveEntriesAria')}>
+            {feed.length === 0 && <li className="text-amber-dim">{t('desk.liveEntriesEmpty')}</li>}
             <AnimatePresence initial={false}>
               {feed.map((f) => (
                 <motion.li key={f.key} initial={{ x: -8 }} animate={{ x: 0 }} className="truncate">
@@ -547,7 +551,7 @@ export function Arcade() {
                   <span>{fmtSignedUsd(board.you.profit)}</span>
                 </p>
               )}
-              <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total) })}</p>
+              {board.total == null ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total) })}</p>}
             </section>
           </aside>
         </div>

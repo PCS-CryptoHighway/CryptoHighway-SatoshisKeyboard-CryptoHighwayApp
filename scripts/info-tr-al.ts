@@ -201,7 +201,7 @@ for (const [id, { group, page }] of pages) {
     const value = overridden ? ov[field] : serverText[field]
     if (value === undefined) continue
     const reason = overridden
-      ? 'web override (price path, W3-fiyat)'
+      ? 'web override (W3-fiyat price path · K9 crowd)'
       : field === 'connects.product'
         ? 'product line is a decision, not translated (server urunKarari)'
         : groupReason

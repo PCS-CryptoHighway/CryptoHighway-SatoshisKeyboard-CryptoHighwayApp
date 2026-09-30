@@ -100,6 +100,8 @@ export function Hall() {
           </Link>
         </section>
 
+        {/* KARAR 21: champions are real players' results; before a season ends there is none. */}
+        {hall.seasons.length === 0 && <p className="mb-8 rounded-lg border border-line bg-panel p-4 text-xs text-amber-dim">{t('hall.empty')}</p>}
         {hall.seasons.map((season) => {
           const disputeEnds = season.to + DEMO.seasons.disputeDays * DAY_MS
           return (

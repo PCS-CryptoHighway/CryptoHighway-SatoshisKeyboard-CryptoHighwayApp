@@ -4,6 +4,7 @@ import { makeHandle } from './handles'
 import { seedHash, unitHash } from './hash'
 import type { Tier } from './keyboard'
 import { botPlays } from './board-pace'
+import { SIM_CROWD } from './crowd'
 
 // Laser Focus Again, a Play module in two parts. Reflex: laser targets light up on the keycaps and must be
 // pressed before they fade; hits in a row keep the combo window open and stretch it. Focus: a timed session
@@ -287,7 +288,9 @@ export function lfaBoard(args: {
   you: { handle: string; tier: Tier; plus: number; score: number; runs: number } | null
   top?: number
   bots?: number
-}): { rows: LfaBoardRow[]; you: LfaBoardRow | null; total: number } {
+}): { rows: LfaBoardRow[]; you: LfaBoardRow | null; total: number | null } {
+  // KARAR 21: no board without real players.
+  if (!SIM_CROWD) return { rows: [], you: null, total: null }
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = lfaBots(args.seed, args.dayKey, args.bots ?? 1_200).map((b) => {
     const runs = botPlays(b.handle, b.pace, dayFrac)

@@ -184,6 +184,8 @@ export function Vote() {
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
             {t('vote.results')} <Info id="vote.results" />
           </p>
+          {/* KARAR 21: last week's result is real players' votes on the game server; none before it. */}
+          {past.length === 0 && <p className="mt-2 text-amber-dim">{t('vote.noResults')}</p>}
           <ul className="mt-2 divide-y divide-line/60">
             {past.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">

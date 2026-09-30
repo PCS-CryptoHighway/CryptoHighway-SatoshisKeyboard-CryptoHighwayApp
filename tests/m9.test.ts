@@ -52,14 +52,14 @@ describe('duel and ELO', () => {
   })
 
   it('finds the same opponent for the same duel, near your rating', () => {
-    const a = duelOpponent('s', 'd1', 1_250)
+    const a = duelOpponent('s', 'd1', 1_250)!
     expect(a).toEqual(duelOpponent('s', 'd1', 1_250))
     expect(a.elo).toBeGreaterThanOrEqual(1_250 - 120)
     expect(a.elo).toBeLessThanOrEqual(1_250 + 140)
   })
 
   it('swings a bot’s PnL with its leverage and the side it rides', () => {
-    const bot = { ...duelOpponent('s', 'd2', 1_200), leverage: 10, bias: 1 as const, skill: 0.5 }
+    const bot = { ...duelOpponent('s', 'd2', 1_200)!, leverage: 10, bias: 1 as const, skill: 0.5 }
     const up = botPnlPct(bot, 60_000, 0.01)
     const down = botPnlPct({ ...bot, bias: -1 }, 60_000, 0.01)
     expect(up).toBeGreaterThan(down)

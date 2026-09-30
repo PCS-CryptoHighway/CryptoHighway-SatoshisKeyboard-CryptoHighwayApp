@@ -3,6 +3,7 @@ import { createRng } from '../core/rng'
 import { DAY_MS, utcMidnight } from './competition'
 import { makeHandle } from './handles'
 import { demoMintAddress } from './nft'
+import { SIM_CROWD } from './crowd'
 
 export const COUNCIL_SEATS = 21
 
@@ -44,6 +45,8 @@ export function dayIndex(ms: number): number {
 }
 
 export function palOwners(seed: string, day: number): PalOwner[] {
+  // KARAR 21: owners and their streaks are real players' records on the game server; none here.
+  if (!SIM_CROWD) return []
   return ownerSeeds(seed).map((o) => {
     let last = o.breaks[0]!
     for (const b of o.breaks) {
@@ -117,6 +120,11 @@ const DESIGNS = [
 
 // Seasons run 60 days in this demo. Season 3 is live; Season 2's KEYS reward is inside its 7-day dispute window.
 export function hallOfChampions(seed: string, now: number, seasonDays: number): { seasons: Season[]; live: { season: number; from: number; to: number } } {
+  // KARAR 21: no past season and no champion before real players finish one. Season 1 is the one in progress.
+  if (!SIM_CROWD) {
+    const from = utcMidnight(now)
+    return { seasons: [], live: { season: 1, from, to: from + seasonDays * DAY_MS } }
+  }
   const rng = createRng(`${seed}:hall`)
   const taken = new Set<string>()
   const liveFrom = utcMidnight(now) - 3 * DAY_MS
@@ -188,7 +196,8 @@ const keys = (n: number) => Math.round(n * KEY_PER_KEYS)
 export function proposals(seed: string, now: number, champions: { tradeAvg: string; account: string; designs: [string, string] }): Proposal[] {
   const { opensAt, endsAt } = voteWeek(now)
   const rng = createRng(`${seed}:votes:${opensAt}`)
-  const w = (lo: number, hi: number) => keys(Math.round(rng.range(lo, hi)))
+  // KARAR 21: votes already cast are real players' weights from the game server; without it, none.
+  const w = (lo: number, hi: number) => (SIM_CROWD ? keys(Math.round(rng.range(lo, hi))) : 0)
   return [
     {
       id: `theme-${opensAt}`,
@@ -214,8 +223,13 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
       endsAt,
       options: [
         { id: 'merkle-frost', label: 'Merkle Frost keycaps', detail: 'Council option. Branches of frost that meet at the space bar.', botKey: w(8_000, 30_000), by: null },
-        { id: 'champion-a', label: champions.designs[0], detail: `Champion’s design. Concept, color, name and story by ${champions.tradeAvg}, drawn in amber phosphor.`, botKey: w(12_000, 38_000), by: champions.tradeAvg },
-        { id: 'champion-b', label: champions.designs[1], detail: `Champion’s design. Concept, color, name and story by ${champions.account}, drawn in amber phosphor.`, botKey: w(10_000, 34_000), by: champions.account },
+        // KARAR 21: a champion's design is on the ballot only once a real champion exists.
+        ...(SIM_CROWD
+          ? [
+              { id: 'champion-a', label: champions.designs[0], detail: `Champion’s design. Concept, color, name and story by ${champions.tradeAvg}, drawn in amber phosphor.`, botKey: w(12_000, 38_000), by: champions.tradeAvg },
+              { id: 'champion-b', label: champions.designs[1], detail: `Champion’s design. Concept, color, name and story by ${champions.account}, drawn in amber phosphor.`, botKey: w(10_000, 34_000), by: champions.account },
+            ]
+          : []),
       ],
     },
     {
@@ -254,6 +268,7 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
 
 // The same proposals one week earlier, already decided.
 export function pastResults(seed: string, now: number, champions: { tradeAvg: string; account: string; designs: [string, string] }) {
+  if (!SIM_CROWD) return []
   const last = proposals(seed, voteWeek(now).opensAt - DAY_MS, champions)
   return last.map((p) => {
     const winner = [...p.options].sort((a, b) => b.botKey - a.botKey)[0]!

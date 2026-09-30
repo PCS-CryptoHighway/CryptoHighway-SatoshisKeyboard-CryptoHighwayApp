@@ -123,5 +123,8 @@
   "royale.leaveForNext": "LEAVE FOR THE NEXT ROYALE",
   "royale.standings": "STANDINGS · {{market}}",
   "royale.danger": "DANGER",
-  "royale.winner": "WINNER"
+  "royale.winner": "WINNER",
+  "duel.error.noOpponent": "No opponent yet: duels match real players on the game server. No gold was taken.",
+  "royale.error.noPlayers": "No one else in this royale yet: seats fill with real players on the game server. No gold was taken.",
+  "royale.seatsFromServer": "Seats fill with real players from the game server"
 }

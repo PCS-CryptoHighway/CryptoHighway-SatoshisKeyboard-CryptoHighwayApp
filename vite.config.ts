@@ -38,6 +38,8 @@ export default defineConfig({
       configurePreviewServer: (server) => void server.middlewares.use(modeAddresses()),
     },
   ],
+  // KARAR 21: the in-browser crowd generators never answer outside the test runner (src/sim/crowd.ts).
+  define: { __SK_SIM_CROWD__: 'false' },
   worker: { format: 'es' },
   build: { target: 'es2022', sourcemap: false },
   server: {

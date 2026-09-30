@@ -101,6 +101,7 @@ export function forceWhaleLiquidation(market: MarketId = 'SOL'): boolean {
   const q = getQuote(MARKET_BY_ID[market].symbol)
   if (!q) return false
   const event = whaleLiquidation(useGame.getState().worldSeed, market, q.price, clock.now())
+  if (!event) return false
   if (flow) flow = { ...flow, events: [event, ...flow.events].slice(0, PERPS_FLOW.keep) }
   usePerpsFeed.setState((s) => ({ events: [event, ...s.events].slice(0, PERPS_FLOW.keep) }))
   announce([event])

@@ -54,5 +54,7 @@
   "hall.recordStays": "The record stays. It is never deleted.",
   "hall.designs": "THE CHAMPIONS’ COSMETICS · IN THIS WEEK’S VOTE",
   "hall.designCredit": "Concept, color, name and story by {{handle}}; drawn in amber phosphor by the game’s designers. No share of sales.",
-  "hall.voteOnIt": "Vote on it"
+  "hall.voteOnIt": "Vote on it",
+  "empty": "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet.",
+  "hall.empty": "No champion yet. Season 1 is in progress; its two lane winners are written here once real players finish it."
 }

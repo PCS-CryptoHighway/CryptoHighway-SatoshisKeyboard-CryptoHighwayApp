@@ -572,6 +572,7 @@ export function Launch() {
             <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('page.feed')} <Info id="launch.feed" />
             </p>
+            {feed.length === 0 && <p className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">{t('feed.empty')}</p>}
             <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
               {feed.map(({ def, state }) => (
                 <FeedCard key={def.id} def={def} state={state} now={now} selected={def.id === selected?.def.id} />

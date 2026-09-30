@@ -66,9 +66,10 @@ export function Legend() {
   const chain = legend.chain
   const oldest = chain[chain.length - 1]
   const keepers: KeeperRecord[] = [...chain, ...(oldest ? world.map((r, i) => (i === 0 ? { ...r, until: oldest.since } : r)) : world)]
-  const current = keepers[0]!
-  const yours = current.you
-  const shielded = yours ? legend.playerProtectedUntil != null && legend.playerProtectedUntil > now : legend.botProtected
+  // KARAR 21: no keeper before a real one; then the first to pay takes it from nobody.
+  const current = keepers[0] ?? null
+  const yours = current?.you ?? false
+  const shielded = yours ? legend.playerProtectedUntil != null && legend.playerProtectedUntil > now : current != null && legend.botProtected
   const pal = keyboards.find((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend) ?? null
   const enoughKeys = keyBalance >= LEGEND_PRICE_KEY
   const canClaim = !yours && !shielded && pal != null && enoughKeys && wallet != null
@@ -76,7 +77,7 @@ export function Legend() {
 
   const claim = () => {
     if (!pal) return
-    const result = useGame.getState().claimThrone({ keyboardId: pal.id, fromHandle: current.handle, fromNo: current.no, now: clock.now() })
+    const result = useGame.getState().claimThrone({ keyboardId: pal.id, fromHandle: current?.handle ?? '', fromNo: current?.no ?? 0, now: clock.now() })
     setConfirmOpen(false)
     if (result !== 'ok') play('hiss', { gain: 0.5 })
   }
@@ -117,16 +118,27 @@ export function Legend() {
 
           <div>
             <p className="text-[10px] tracking-[0.3em] text-amber-dim">{yours ? t('youHold') : t('theKeeper')}</p>
-            <p className="font-forge text-5xl font-bold text-amber">{t('keeperNo', { no: current.no })}</p>
-            <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
-              <span className="rounded-sm border border-amber px-1.5 py-0.5 font-bold text-amber">
-                {t('keeperBadge', { handle: current.handle, no: current.no })}
-              </span>
-              <span className="text-amber-dim">{t('held', { days: fmtDays(daysHeld(current, now)) })}</span>
-              <Info id="legend.keeper" />
-            </p>
+            {current ? (
+              <>
+                <p className="font-forge text-5xl font-bold text-amber">{t('keeperNo', { no: current.no })}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
+                  <span className="rounded-sm border border-amber px-1.5 py-0.5 font-bold text-amber">
+                    {t('keeperBadge', { handle: current.handle, no: current.no })}
+                  </span>
+                  <span className="text-amber-dim">{t('held', { days: fmtDays(daysHeld(current, now)) })}</span>
+                  <Info id="legend.keeper" />
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-forge text-5xl font-bold text-amber">{t('noKeeper')}</p>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-amber/90">
+                  {t('noKeeperBody')} <Info id="legend.keeper" />
+                </p>
+              </>
+            )}
 
-            <div className={`mt-4 rounded-md border-2 p-3 ${shielded ? 'border-data' : 'border-ember'}`}>
+            {current && <div className={`mt-4 rounded-md border-2 p-3 ${shielded ? 'border-data' : 'border-ember'}`}>
               <p className={`flex items-center gap-1.5 text-lg font-bold tracking-[0.12em] ${shielded ? 'text-data' : 'animate-pulse text-ember'}`}>
                 {shielded ? t('shield.protected') : t('shield.vulnerable')} <Info id="legend.shield" />
               </p>
@@ -138,10 +150,11 @@ export function Legend() {
                     : t('shield.down')}
               </p>
               <p className="mt-2 text-xs tabular-nums text-amber-dim">
-                {t('nextCutoff')} <b className="text-amber">{fmtDuration(cutoffIn)}</b> <Info id="craft.cutoff" className="align-middle" /> {t('watching', { n: fmtInt(watching.length), names: watching.slice(0, 3).join(', ') })}
+                {t('nextCutoff')} <b className="text-amber">{fmtDuration(cutoffIn)}</b> <Info id="craft.cutoff" className="align-middle" />{' '}
+                {watching.length > 0 && t('watching', { n: fmtInt(watching.length), names: watching.slice(0, 3).join(', ') })}
                 {watching.length > 3 ? '…' : ''}
               </p>
-            </div>
+            </div>}
 
             {!yours && (
               <div className="mt-4 rounded-md border border-line bg-panel p-3 text-xs">
@@ -158,7 +171,7 @@ export function Legend() {
                     )}
                   </Requirement>
                   <Requirement ok={enoughKeys}>{t('claim.price', { have: fmtKeys(keyBalance, 2) })}</Requirement>
-                  <Requirement ok={!shielded}>{t('claim.noShield')}</Requirement>
+                  {current && <Requirement ok={!shielded}>{t('claim.noShield')}</Requirement>}
                 </ul>
                 <button
                   type="button"
@@ -206,6 +219,7 @@ export function Legend() {
             {t('record.title')} <Info id="legend.record" />
           </p>
           <ol className="mt-2 divide-y divide-line/60 rounded-md border border-line bg-panel text-xs">
+            {keepers.length === 0 && <li className="px-3 py-2 text-amber-dim">{t('record.empty')}</li>}
             {keepers.map((k) => (
               <li key={`${k.no}-${k.handle}`} className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-3 px-3 py-2 ${k.you ? 'bg-amber/10' : ''}`}>
                 <span className="font-forge text-base font-bold text-amber">{t('record.no', { no: k.no })}</span>
@@ -234,7 +248,7 @@ export function Legend() {
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/80" />
           <Dialog.Content className="fixed inset-x-0 bottom-0 z-[61] rounded-t-lg border-t-2 border-ember bg-ink p-5 font-mono text-amber sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[480px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border-2">
             <Dialog.Title className="font-forge text-2xl font-bold">{t('confirm.title')}</Dialog.Title>
-            <Dialog.Description className="mt-1 text-xs text-amber-dim">{t('confirm.from', { no: current.no, handle: current.handle })}</Dialog.Description>
+            <Dialog.Description className="mt-1 text-xs text-amber-dim">{current ? t('confirm.from', { no: current.no, handle: current.handle }) : t('confirm.first')}</Dialog.Description>
             <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-amber/90">
               <li>{t('confirm.burns', { name: pal ? t('confirm.palName', { name: displayName(pal), serial: pal.serial }) : t('confirm.yourPal') })}</li>
               <li>{t('confirm.pay')}</li>

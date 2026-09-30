@@ -211,5 +211,7 @@
   "history.reason.take-profit": "take-profit",
   "history.reason.trailing-stop": "trailing stop",
   "history.reason.strike-timer": "First Strike",
-  "history.reason.trial-ended": "trial ended"
+  "history.reason.trial-ended": "trial ended",
+  "board.empty": "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet.",
+  "ranked.teamFromServer": "Team scores come from the game server."
 }

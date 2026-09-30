@@ -3,6 +3,7 @@ import { createRng } from '../core/rng'
 import type { Candle } from './candles'
 import { makeHandle } from './handles'
 import { seedHash, unitHash, valueNoise } from './hash'
+import { SIM_CROWD } from './crowd'
 
 // Manipulation mode's one shared simulated market. Virtual copies of in-game items trade here with
 // virtual dollars; no real token or NFT changes hands. Prices never reset: every moment continues the last.
@@ -255,13 +256,16 @@ export function recentAlarms(seed: string, now: number, windowMs: number, player
 
 // The crowd's pushes between two moments, for the records that open after a cutoff.
 export function pushesBetween(seed: string, from: number, to: number): Impact[] {
+  // KARAR 21: the records name real players, published by the game server; no generated pusher.
+  if (!SIM_CROWD) return []
   const out: Impact[] = []
   for (const inst of MANIP_INSTRUMENTS) for (const e of botImpacts(seed, inst, from, to)) if (e.at > from && e.at <= to) out.push(e)
   return out
 }
 
 // Who was behind a crowd push; published with the records after the cutoff.
-export function pushHandle(seed: string, e: Pick<Impact, 'instrumentId' | 'at'>): string {
+export function pushHandle(seed: string, e: Pick<Impact, 'instrumentId' | 'at'>): string | null {
+  if (!SIM_CROWD) return null
   return makeHandle(createRng(`${seed}:push:${e.instrumentId}:${e.at}`))
 }
 
