@@ -3,6 +3,8 @@
 // (region ignored, unknown languages are never guessed). The web resolves the same way
 // and sends the same value back as `Accept-Language` (read by `src/api/client.ts`).
 // Order: `?lang=` beats the stored choice, which beats the browser language.
+// Only `?lang=` can open a language that is not listed yet (KARAR 23 c); a stored or browser
+// language that is not listed falls back to English.
 
 export const LANGS = ['en', 'tr'] as const
 export type Lang = (typeof LANGS)[number]
@@ -38,9 +40,15 @@ function readBrowser(): string | null {
   }
 }
 
-export function detectLang(): Lang {
-  const chosen = readQuery() ?? readStored() ?? readBrowser()
-  return chosen ? normalizeLang(chosen) : FALLBACK_LANG
+export function detectLang(listed: readonly Lang[] = LANGS): Lang {
+  const query = readQuery()
+  if (query) return normalizeLang(query)
+  for (const chosen of [readStored(), readBrowser()]) {
+    if (!chosen) continue
+    const lang = normalizeLang(chosen)
+    return listed.includes(lang) ? lang : FALLBACK_LANG
+  }
+  return FALLBACK_LANG
 }
 
 export function storeLang(lang: Lang): void {

@@ -1,4 +1,5 @@
 import { DEMO } from '../../../config/demo-params'
+import { WALLET_ROLE, brand } from '../../../i18n/brands'
 import { KEY_PER_KEYS, fmtAgo, fmtAmount, fmtClock, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../../core/format'
 import { DAY_MS } from '../../../sim/competition'
 import { nextMilestone, streakGold } from '../../../sim/growth'
@@ -14,15 +15,17 @@ import type { LiveCtx, LiveMap, LiveRows } from './types'
 
 type Game = LiveCtx['game']
 
-const WALLET_LABEL: Record<WalletKind, string> = {
+const SIGN_IN_LABEL: Partial<Record<WalletKind, string>> = {
   passkey: 'Passkey',
   'social-google': 'Google sign-in',
   'social-x': 'X sign-in',
   'social-apple': 'Apple sign-in',
-  phantom: 'Phantom',
-  jupiter: 'Jupiter Wallet',
-  metamask: 'MetaMask',
-  'jupiter-mobile': 'Jupiter Mobile',
+}
+
+// Wallet apps by role, never by brand (KARAR 22).
+const walletLabel = (kind: WalletKind): string => {
+  const role = WALLET_ROLE[kind]
+  return role ? brand(role, true) : (SIGN_IN_LABEL[kind] ?? kind)
 }
 
 const lev = (tier: Tier, plus: number) => `${fmtNum(leverageOf(tier, plus), 1)}x`
@@ -101,14 +104,14 @@ export const ACCOUNT_LIVE: LiveMap = {
 
   'wallet.connect': (c) => {
     const w = c.game.wallet
-    if (w) return [['Connected with', WALLET_LABEL[w.kind]], ['Handle', w.handle]]
+    if (w) return [['Connected with', walletLabel(w.kind)], ['Handle', w.handle]]
     const { usd, gold, h2o } = DEMO.starterPack
     return [
       ['gold waiting', `${fmtAmount(c.game.balances.gold)} gold`],
       ['Starter pack', `${fmtUsd(usd)} · ${fmtInt(gold)} gold · ${fmtInt(h2o)} H2O`],
     ]
   },
-  'wallet.passkey': (c) => (c.game.wallet ? [['Signed in with', WALLET_LABEL[c.game.wallet.kind]]] : []),
+  'wallet.passkey': (c) => (c.game.wallet ? [['Signed in with', walletLabel(c.game.wallet.kind)]] : []),
   'wallet.session': (c) => {
     const w = c.game.wallet
     if (!w) return [['Session', 'none until you connect']]

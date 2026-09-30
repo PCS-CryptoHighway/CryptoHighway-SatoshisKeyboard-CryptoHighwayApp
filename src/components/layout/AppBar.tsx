@@ -16,6 +16,7 @@ import { FirstSteps, useFirstSteps } from '../guide/FirstSteps'
 import { WalletSheet } from '../wallet/WalletSheet'
 import { useChat } from '../../store/chatRuntime'
 import { ChatPanel } from '../social/ChatPanel'
+import { LanguageItems } from './LanguageItems'
 import { NoticeBell } from './NoticeBell'
 import { palette } from '../../theme/palette'
 
@@ -123,7 +124,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           <span className="hidden text-xs font-bold tracking-[0.2em] lg:inline">SATOSHI&apos;S KEYBOARD</span>
         </Link>
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">
-          {t('appbar:prototype')} <Info id="landing.prototype" />
+          {t('appbar:badge.virtual')} <Info id="landing.prototype" />
         </span>
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t('appbar:nav.aria')}>
           {NAV.map((n) => (
@@ -142,6 +143,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                     </Link>
                   </DropdownMenu.Item>
                 ))}
+                <LanguageItems />
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>

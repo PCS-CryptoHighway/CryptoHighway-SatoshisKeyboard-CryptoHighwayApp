@@ -4,29 +4,32 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { clock } from '../../core/clock'
 import { play } from '../../fx/audio'
 import { t, useTranslation } from '../../i18n'
+import { WALLET_ROLE, brand } from '../../i18n/brands'
 import { useGame, type WalletKind } from '../../store/store'
 import { Info } from '../info/Info'
 import { palette } from '../../theme/palette'
 
 type Step = 'choose' | 'confirm' | 'approving' | 'qr'
 
-const LABEL: Record<WalletKind, string> = {
+const SIGN_IN: Partial<Record<WalletKind, string>> = {
   passkey: 'Passkey',
   'social-google': 'Google',
   'social-x': 'X',
   'social-apple': 'Apple',
-  phantom: 'Phantom',
-  jupiter: 'Jupiter Wallet',
-  metamask: 'MetaMask',
-  'jupiter-mobile': 'Jupiter Mobile',
+}
+
+// Wallet apps are named by role, never by brand (KARAR 22).
+function label(kind: WalletKind, title = true): string {
+  const role = WALLET_ROLE[kind]
+  return role ? brand(role, title) : (SIGN_IN[kind] ?? kind)
 }
 
 function script(kind: WalletKind): string[] {
   const session = t('wallet:script.session')
   const connected = t('wallet:script.connected')
   if (kind === 'passkey') return [t('wallet:script.passkey'), session, connected]
-  if (kind.startsWith('social')) return [t('wallet:script.social', { provider: LABEL[kind] }), session, connected]
-  return [t('wallet:script.approve', { provider: LABEL[kind] }), session, connected]
+  if (kind.startsWith('social')) return [t('wallet:script.social', { provider: label(kind) }), session, connected]
+  return [t('wallet:script.approve', { provider: label(kind, false) }), session, connected]
 }
 
 function Option({ onPick, title, note, children }: { onPick: () => void; title: string; note: string; children?: ReactNode }) {
@@ -147,16 +150,15 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                 </Option>
                 <div className="grid grid-cols-3 gap-2">
                   {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
-                    <Option key={k} title={LABEL[k]} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
+                    <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
                   ))}
                 </div>
               </section>
               <section className="space-y-2">
                 <h3 className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('wallet:sheet.haveWallet')}</h3>
-                {(['phantom', 'jupiter', 'metamask'] as const).map((k) => (
-                  <Option key={k} title={LABEL[k]} note={t('wallet:sheet.browser.note')} onPick={() => approve(k)} />
-                ))}
-                <Option title="Jupiter Mobile" note={t('wallet:sheet.qr.note')} onPick={() => setStep('qr')} />
+                {/* One option per role: the three extension kinds share one name, so one button. */}
+                <Option title={label('phantom')} note={t('wallet:sheet.browser.note')} onPick={() => approve('phantom')} />
+                <Option title={label('jupiter-mobile')} note={t('wallet:sheet.qr.note')} onPick={() => setStep('qr')} />
               </section>
             </div>
           )}
@@ -171,13 +173,13 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                 </>
               ) : (
                 <>
-                  <p>{t('wallet:confirm.social.body', { provider: LABEL[kind] })}</p>
+                  <p>{t('wallet:confirm.social.body', { provider: label(kind) })}</p>
                   <p className="text-amber-dim">{t('wallet:confirm.social.note')}</p>
                 </>
               )}
               <div className="flex gap-2 pt-2">
                 <button type="button" onPointerDown={() => approve(kind)} className="pressable flex-1 rounded-md bg-amber px-3 py-2 font-bold text-ink">
-                  {kind === 'passkey' ? t('wallet:confirm.yesPasskey') : t('wallet:confirm.yesUse', { provider: LABEL[kind] })}
+                  {kind === 'passkey' ? t('wallet:confirm.yesPasskey') : t('wallet:confirm.yesUse', { provider: label(kind) })}
                 </button>
                 <button type="button" onPointerDown={() => setStep('choose')} className="rounded-md border border-line px-3 py-2 text-amber-dim hover:text-amber">
                   {t('wallet:confirm.back')}
