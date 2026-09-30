@@ -1,0 +1,176 @@
+// Turkish approval for one web namespace. A key gets Turkish only when an approved source
+// already ships the same English line, the sources agree on one Turkish line, and that line
+// passes the three machine checks (numbers, structure, negation; scripts/lib/tr-denetim.ts).
+// Everything else stays in tr-pending.json and falls back to English: nothing is invented.
+//
+// Approved sources, all read-only (git show, no checkout, no fetch):
+//   web     this repo's own src/i18n/tr/*.json (other namespaces, keys not pending)
+//   ios2    the 2.0 iOS app, CryptoHighway/Localization/{en,tr}.lproj/*.strings   (SK_IOS_DIR ../IOS, SK_IOS_REF origin/sk)
+//   ios13   the shipped 1.3 iOS app, Localizable.strings    (SK_IOS13_DIR ~/Desktop/ch-repos/CryptoHighwayIOS, HEAD)
+//   server  the Server SK UI catalog, src/content/sk/i18n    (SK_SERVER_DIR ../Server, SK_SERVER_I18N_REF origin/sk-i18n)
+// Match: the same English text, or an all-capitals English line that is the capitals of an
+// approved line (its Turkish then takes Turkish capitals, İ). Context rejects are listed below
+// with their reason, so a reader sees every refusal.
+//
+// Usage:  node scripts/tr-onay.ts <namespace>           report only
+//         node scripts/tr-onay.ts <namespace> --write   write tr/<ns>.json and the ns entry of tr-pending.json
+//         node scripts/tr-onay.ts <namespace> --check   write nothing, exit 1 if the files differ from the result
+// Exit:   0 ok · 1 stale (--check) · 2 not measured (a source is unreadable)
+
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { audit } from './lib/tr-denetim.ts'
+
+type Catalog = Record<string, string>
+type Pair = { en: string; tr: string; source: string }
+
+const ROOT = resolve(import.meta.dirname, '..')
+const I18N = join(ROOT, 'src/i18n')
+const NS = process.argv[2]
+const WRITE = process.argv.includes('--write')
+const CHECK = process.argv.includes('--check')
+
+const IOS_DIR = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
+const IOS_REF = process.env.SK_IOS_REF ?? 'origin/sk'
+const IOS13_DIR = resolve(process.env.SK_IOS13_DIR ?? join(homedir(), 'Desktop/ch-repos/CryptoHighwayIOS'))
+const SERVER_DIR = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
+const SERVER_REF = process.env.SK_SERVER_I18N_REF ?? 'origin/sk-i18n'
+
+// Candidates a reader turned down because the source line plays a different role here.
+const CONTEXT_REJECT: Record<string, Record<string, string>> = {}
+
+function notMeasured(message: string): never {
+  console.error(`tr-onay: NOT MEASURED - ${message}`)
+  process.exit(2)
+}
+
+function show(dir: string, ref: string, path: string): string {
+  try {
+    return execFileSync('git', ['-C', dir, 'show', `${ref}:${path}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] })
+  } catch {
+    notMeasured(`${dir} ${ref}:${path} is unreadable`)
+  }
+}
+
+function lsTree(dir: string, ref: string, path: string): string[] {
+  try {
+    return execFileSync('git', ['-C', dir, 'ls-tree', '--name-only', ref, path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+      .split('\n')
+      .filter(Boolean)
+  } catch {
+    notMeasured(`${dir} ${ref}:${path} is unreadable`)
+  }
+}
+
+function strings(text: string): Catalog {
+  const out: Catalog = {}
+  for (const m of text.matchAll(/^"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)) out[m[1]!] = m[2]!.replace(/\\"/g, '"').replace(/\\n/g, '\n')
+  return out
+}
+
+function flat(value: unknown, prefix = '', out: Catalog = {}): Catalog {
+  if (typeof value === 'string') out[prefix] = value
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) flat(v, prefix ? `${prefix}.${k}` : k, out)
+  return out
+}
+
+function pairsOf(en: Catalog, tr: Catalog, source: string): Pair[] {
+  return Object.entries(en).flatMap(([key, text]) => (tr[key] === undefined ? [] : [{ en: text, tr: tr[key]!, source: `${source}:${key}` }]))
+}
+
+const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T
+
+function sources(pending: Record<string, string[]>): Pair[] {
+  const out: Pair[] = []
+  for (const file of lsTree(ROOT, 'HEAD', 'src/i18n/tr/')) {
+    const ns = file.split('/').pop()!.replace(/\.json$/, '')
+    if (ns === NS) continue
+    const en = readJson<Catalog>(join(I18N, 'en', `${ns}.json`))
+    const tr = { ...readJson<Catalog>(join(I18N, 'tr', `${ns}.json`)) }
+    for (const key of pending[ns] ?? []) delete tr[key]
+    out.push(...pairsOf(en, tr, `web ${ns}`))
+  }
+  for (const path of lsTree(IOS_DIR, IOS_REF, 'CryptoHighway/Localization/en.lproj/')) {
+    if (!path.endsWith('.strings')) continue
+    const name = path.split('/').pop()!
+    out.push(...pairsOf(strings(show(IOS_DIR, IOS_REF, path)), strings(show(IOS_DIR, IOS_REF, path.replace('en.lproj', 'tr.lproj'))), `ios2 ${name}`))
+  }
+  const ios13 = 'CryptoHighway/Localization/%s.lproj/Localizable.strings'
+  out.push(...pairsOf(strings(show(IOS13_DIR, 'HEAD', ios13.replace('%s', 'en'))), strings(show(IOS13_DIR, 'HEAD', ios13.replace('%s', 'tr'))), 'ios13'))
+  for (const path of lsTree(SERVER_DIR, SERVER_REF, 'src/content/sk/i18n/en/')) {
+    const group = path.split('/').pop()!.replace(/\.json$/, '')
+    if (group === 'pending') continue
+    const en = flat(JSON.parse(show(SERVER_DIR, SERVER_REF, path)))
+    const tr = flat(JSON.parse(show(SERVER_DIR, SERVER_REF, path.replace('/en/', '/tr/'))))
+    out.push(...pairsOf(en, tr, `server ${group}`))
+  }
+  return out
+}
+
+type Row = { key: string; en: string; tr?: string; why: string; from: string[] }
+
+function decide(en: Catalog, pairs: Pair[]): Row[] {
+  const exact = new Map<string, Pair[]>()
+  const caps = new Map<string, Pair[]>()
+  for (const p of pairs) {
+    exact.set(p.en, [...(exact.get(p.en) ?? []), p])
+    const upper = p.en.toLocaleUpperCase('en')
+    const capital: Pair = { en: upper, tr: p.tr.toLocaleUpperCase('tr'), source: `${p.source} (capitals)` }
+    caps.set(upper, [...(caps.get(upper) ?? []), capital])
+  }
+  return Object.entries(en).map(([key, text]) => {
+    const isCaps = /\p{L}/u.test(text) && text === text.toLocaleUpperCase('en')
+    const found = exact.get(text) ?? (isCaps ? caps.get(text) : undefined) ?? []
+    const from = found.map((p) => p.source)
+    const candidates = [...new Set(found.map((p) => p.tr))]
+    if (candidates.length === 0) return { key, en: text, why: 'no approved source', from }
+    if (candidates.length > 1) return { key, en: text, why: `${candidates.length} candidates: ${candidates.join(' | ')}`, from }
+    const tr = candidates[0]!
+    const rejected = CONTEXT_REJECT[NS!]?.[key]
+    if (rejected) return { key, en: text, why: `context: ${rejected}`, from }
+    const verdict = audit(text, tr)
+    if (!verdict.ok) return { key, en: text, why: `audit: ${verdict.reason}`, from }
+    return { key, en: text, tr, why: 'approved', from }
+  })
+}
+
+if (!NS) notMeasured('usage: node scripts/tr-onay.ts <namespace> [--write|--check]')
+const enFile = join(I18N, 'en', `${NS}.json`)
+if (!existsSync(enFile)) notMeasured(`${enFile} not found`)
+
+const pendingPath = join(I18N, 'tr-pending.json')
+const pending = readJson<Record<string, string[]>>(pendingPath)
+const en = readJson<Catalog>(enFile)
+const rows = decide(en, sources(pending))
+
+for (const r of rows) {
+  const tag = r.tr ? 'OK ' : '-- '
+  console.log(`${tag}${r.key.padEnd(26)} ${JSON.stringify(r.en).slice(0, 48).padEnd(48)} ${r.tr ? `→ ${r.tr}` : r.why}`)
+  if (r.from.length) console.log(`     from ${[...new Set(r.from)].slice(0, 6).join(' · ')}${r.from.length > 6 ? ` · +${r.from.length - 6}` : ''}`)
+}
+const approved = rows.filter((r) => r.tr)
+console.log(`tr-onay ${NS}: ${rows.length} EN keys, ${approved.length} approved, ${rows.length - approved.length} pending`)
+
+const trOut: Catalog = Object.fromEntries(approved.map((r) => [r.key, r.tr!]))
+const pendingOut = { ...pending }
+const still = rows.filter((r) => !r.tr).map((r) => r.key)
+if (still.length) pendingOut[NS] = still
+else delete pendingOut[NS]
+
+const trText = `${JSON.stringify(trOut, null, 2)}\n`
+const pendingText = `${JSON.stringify(pendingOut, null, 2)}\n`
+const trPath = join(I18N, 'tr', `${NS}.json`)
+
+if (CHECK) {
+  const stale = [trPath, pendingPath].filter((p, i) => (existsSync(p) ? readFileSync(p, 'utf8') : '') !== [trText, pendingText][i])
+  if (stale.length) {
+    console.error(`tr-onay: stale ${stale.join(', ')}`)
+    process.exit(1)
+  }
+} else if (WRITE) {
+  writeFileSync(trPath, trText)
+  writeFileSync(pendingPath, pendingText)
+  console.log(`wrote ${trPath} and ${pendingPath}`)
+}

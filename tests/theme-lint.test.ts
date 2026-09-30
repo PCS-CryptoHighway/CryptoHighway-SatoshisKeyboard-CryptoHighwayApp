@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BTCFALL_COLORS_BY_THEME } from '../src/theme/btcfall'
 import { PALETTES, type Palette } from '../src/theme/palette'
 import { TIER_COLORS_BY_THEME } from '../src/theme/tiers'
 
@@ -39,10 +40,6 @@ const KNOWN_LEAKS = [
   'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
   'src/screens/Legend.tsx:101 rgba(255,194,51,0.28)',
   'src/screens/Profile.tsx:229 rgba(255,176,0,0.45)',
-  // BTC Fall canvas (branch sk-w9-btcfall, joined at the web merge): the board ink and the selection ring,
-  // set as 2D canvas style strings, not CSS classes. Open item: move them into src/theme (listed in DURUM).
-  'src/games/btcfall/render.ts:20 rgb(10, 8, 6)',
-  'src/games/btcfall/render.ts:179 rgba(0, 255, 0, 0.9)',
 ]
 
 function cssBlock(css: string, opener: string): Record<string, string> {
@@ -98,5 +95,13 @@ describe('theme lint', () => {
 
   it('gives every tier a material in both themes', () => {
     expect(Object.keys(TIER_COLORS_BY_THEME.ch).sort()).toEqual(Object.keys(TIER_COLORS_BY_THEME.amber).sort())
+  })
+
+  it('gives BTC Fall its canvas colours in both themes, the board from the palette', () => {
+    for (const theme of ['ch', 'amber'] as const) {
+      const c = BTCFALL_COLORS_BY_THEME[theme]
+      expect(c.board, theme).toBe(PALETTES[theme].ink)
+      expect(c.tiers.length, theme).toBe(9)
+    }
   })
 })

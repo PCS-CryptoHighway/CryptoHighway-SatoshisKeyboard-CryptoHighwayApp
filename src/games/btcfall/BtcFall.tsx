@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppBar } from '../../components/layout/AppBar'
 import { fmtAgo, fmtDuration, fmtInt } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
+import { useTranslation } from '../../i18n'
 import { LOGO_URL } from './assets'
 import { playSfx, unlockBtcFallAudio } from './audio'
 import { BtcFallEngine, type EngineEvent } from './engine'
-import { t } from './i18n'
 import { verifyLedger, type LedgerVerdict } from './ledger'
 import { BtcFallRenderer } from './render'
 import { POWERS, TIERS, WORLD, easeOutExpo, layoutFor, tierPoints, tierSpec, type Tier } from './rules'
@@ -28,10 +28,12 @@ function newSeed(): string {
 }
 
 function Logo({ tier, className = '' }: { tier: Tier; className?: string }) {
+  const { t } = useTranslation('btcfall')
   return <img src={LOGO_URL[tierSpec(tier).logo]} alt={t('hud.tier', { n: tier })} className={className} draggable={false} />
 }
 
 export function BtcFall() {
+  const { t } = useTranslation('btcfall')
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<BtcFallEngine | null>(null)
