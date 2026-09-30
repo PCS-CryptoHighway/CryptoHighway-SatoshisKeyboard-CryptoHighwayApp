@@ -2,13 +2,14 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { CountUp } from '../../components/fx/CountUp'
 import { Info } from '../../components/info/Info'
-import { DEMO } from '../../config/demo-params'
 import { fmtInt, fmtPct } from '../../core/format'
 import { createRng } from '../../core/rng'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
+import { SIM_CROWD } from '../../sim/crowd'
 import { CHAT_AFTER_LOSS, CHAT_AFTER_WIN, makeHandle } from '../../sim/handles'
 import { tierName } from '../../sim/keyboard'
+import { useCrowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 
@@ -18,6 +19,7 @@ export function LeaderboardSlide() {
   const wallet = useGame((s) => s.wallet)
   const worldSeed = useGame((s) => s.worldSeed)
   const field = outcome?.field ?? null
+  const online = useCrowdCount()
   const show = beat === 'leaderboard' && field != null
   const [rank, setRank] = useState(0)
   const [chat, setChat] = useState<{ handle: string; line: string } | null>(null)
@@ -30,6 +32,8 @@ export function LeaderboardSlide() {
     setChat(null)
     play('whoosh', { gain: 0.6 })
     const up = window.setTimeout(() => setRank(field.rankAfter), 500)
+    // KARAR 21: no crowd voice in a build; another player's words come from the game server.
+    if (!SIM_CROWD) return () => window.clearTimeout(up)
     const rng = createRng(`${worldSeed}:chat:${outcome.trade.id}`)
     const talk = window.setTimeout(() => {
       setChat({ handle: makeHandle(rng), line: rng.pick(outcome.won ? CHAT_AFTER_WIN : CHAT_AFTER_LOSS) })
@@ -55,10 +59,12 @@ export function LeaderboardSlide() {
             <span className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:board.title')}</span>
             <Info id="strike.leaderboard" />
           </div>
-          <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            {t('strike:board.live', { players: fmtInt(DEMO.field.playersLive) })} <Info id="strike.result" />
-          </div>
+          {online != null && (
+            <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
+              {t('strike:board.live', { players: fmtInt(online) })} <Info id="strike.result" />
+            </div>
+          )}
           <ol className="space-y-1">
             {field.top.map((row, i) => (
               <li key={row.handle} className="flex items-center justify-between gap-2 tabular-nums">

@@ -37,7 +37,7 @@ const KNOWN_LEAKS = [
   'src/components/agent/RealTxSheet.tsx:130 rgba(255,90,31,0.25)',
   'src/components/fx/TransformCinematic.tsx:77 rgba(255,90,31,0.14)',
   'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
-  'src/screens/Legend.tsx:101 rgba(255,194,51,0.28)',
+  'src/screens/Legend.tsx:102 rgba(255,194,51,0.28)',
   'src/screens/Profile.tsx:229 rgba(255,176,0,0.45)',
   // BTC Fall canvas (branch sk-w9-btcfall, joined at the web merge): the board ink and the selection ring,
   // set as 2D canvas style strings, not CSS classes. Open item: move them into src/theme (listed in DURUM).

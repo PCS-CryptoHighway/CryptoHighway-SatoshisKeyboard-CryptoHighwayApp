@@ -2,6 +2,7 @@ import type { MarketId } from '../config/markets'
 import { createRng } from '../core/rng'
 import { seedHash, unitHash } from './hash'
 import { leverageOf, type Tier } from './keyboard'
+import { SIM_CROWD } from './crowd'
 
 // Everyone's live position on the Play board, and following or copying them. A copy only sets your order
 // form: the market and the side. Your keyboard sets the leverage and you press the key.
@@ -27,6 +28,8 @@ export type BotPosition = {
 
 // A player's position right now, if they hold one. Holding periods of 12 minutes, shifted per player.
 export function botPosition(seed: string, handle: string, tier: Tier, plus: number, now: number): BotPosition | null {
+  // KARAR 21: another player's position is the game server's to show.
+  if (!SIM_CROWD) return null
   const shift = unitHash(seedHash(`${seed}:pos:${handle}`), 0) * SOCIAL.segmentMs
   const segment = Math.floor((now + shift) / SOCIAL.segmentMs)
   const rng = createRng(`${seed}:pos:${handle}:${segment}`)

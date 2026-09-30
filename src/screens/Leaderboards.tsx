@@ -71,7 +71,7 @@ function craftPlayer() {
   }
 }
 
-function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; you: Row | null; ranked: number; ghost: Row | null } {
+function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
   const reward = (rank: number) => {
     if (lane === 'volume' || lane === 'winRate' || pool === 0) return ''
     const r = laneReward(rank, pool)
@@ -93,7 +93,7 @@ export function Leaderboards() {
   const { t } = useTranslation('boards')
   const [lane, setLane] = useState<Lane>('account')
   const [period, setPeriod] = useState<Period>('daily')
-  const [board, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number; ghost: Row | null } | null>(null)
+  const [board, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } | null>(null)
   const [team, setTeam] = useState<TeamBoard | null>(null)
   const windowStart = useGame((s) => s.competition.windowStart)
   const lastCutoff = useGame((s) => s.cutoffs[0] ?? null)
@@ -278,6 +278,7 @@ export function Leaderboards() {
               <p className="text-amber-dim">{t('loadingTeams')}</p>
             ) : (
               <>
+                {team.ranked == null && <p className="text-amber-dim">{t('empty')}</p>}
                 <ol className="space-y-1">
                   {team.rows.map((tm) => (
                     <li key={tm.teamId} className={`flex items-center gap-3 rounded-sm px-2 py-1.5 tabular-nums ${tm.you ? 'border border-amber bg-amber/10' : ''}`}>
@@ -292,7 +293,7 @@ export function Leaderboards() {
                 {team.you && (
                   <div className="mt-3 rounded-md border border-line p-2">
                     <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                      {t('team.yours', { name: team.you.name, rank: team.you.rank, total: fmtInt(team.ranked) })} <Info id="craft.team" />
+                      {t('team.yours', { name: team.you.name, rank: team.you.rank, total: fmtInt(team.ranked ?? 0) })} <Info id="craft.team" />
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {team.topFive.map((m) => (
@@ -316,7 +317,7 @@ export function Leaderboards() {
             ) : (
               <>
                 <p className="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                  <span>{t('rankedCount', { n: fmtInt(board.ranked) })}</span>
+                  {board.ranked != null && <span>{t('rankedCount', { n: fmtInt(board.ranked) })}</span>}
                   {lastCutoff && (lane === 'tradeAvg' || lane === 'account') && (
                     <>
                       <span>{t('recordsOpen')}</span>
@@ -356,7 +357,8 @@ export function Leaderboards() {
                     </div>
                   </div>
                 )}
-                {!board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
+                {/* KARAR 21: with no real board, the join hint would promise a place that can't appear. */}
+                {board.ranked == null ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
               </>
             )}
           </section>

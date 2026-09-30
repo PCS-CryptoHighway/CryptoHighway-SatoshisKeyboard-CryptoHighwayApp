@@ -1,6 +1,7 @@
 import type { MarketId } from '../config/markets'
 import { createRng, type Rng } from '../core/rng'
 import { demoAddress } from './handles'
+import { SIM_CROWD } from './crowd'
 
 // Demo stand-in for the live Jupiter Perps flow beside the chart: large positions opening, and positions
 // liquidated the moment the live price crosses them. In the product the flow is read from the Jupiter
@@ -81,6 +82,8 @@ function drawPosition(rng: Rng, id: string, market: MarketId, entry: number, ope
 
 // Positions already open when the flow starts, entered around the current price, so early moves liquidate some.
 export function seedBook(seed: string, prices: FlowPrices, now: number): FlowPosition[] {
+  // KARAR 21: big positions are real players' (Server /sk/terminal/flow); none are made up here.
+  if (!SIM_CROWD) return []
   const rng = createRng(`${seed}:perps-book:${Math.floor(now / 600_000)}`)
   const book: FlowPosition[] = []
   for (let i = 0; i < PERPS_FLOW.seedPositions; i++) {
@@ -95,6 +98,7 @@ export function seedBook(seed: string, prices: FlowPrices, now: number): FlowPos
 
 // The position opened in a time slot, if any: the same for every player in the world.
 export function slotOpen(seed: string, slot: number, prices: FlowPrices, momentum: FlowMomentum = {}): FlowPosition | null {
+  if (!SIM_CROWD) return null
   const rng = createRng(`${seed}:perps-open:${slot}`)
   if (rng.next() >= PERPS_FLOW.openChance) return null
   const market = pickWeighted(rng, FLOW_MARKETS, PERPS_FLOW.marketWeights)
@@ -131,7 +135,8 @@ export function stepFlow(seed: string, state: FlowState, prices: FlowPrices, mom
 }
 
 // Presenter: a whale's 250x long wiped out at the current price.
-export function whaleLiquidation(seed: string, market: MarketId, price: number, now: number): FlowEvent {
+export function whaleLiquidation(seed: string, market: MarketId, price: number, now: number): FlowEvent | null {
+  if (!SIM_CROWD) return null
   const rng = createRng(`${seed}:perps-whale:${now}`)
   const leverage = 250
   const entry = price / (1 - (1 / leverage - PERPS_FLOW.maintenancePct / 100))

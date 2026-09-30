@@ -74,6 +74,8 @@ export function Council() {
                 )
               })}
             </svg>
+            {/* KARAR 21: seats belong to real owners on the game server; none are shown before them. */}
+            {seats.length === 0 && <p className="mt-2 text-xs text-amber-dim">{t('council.empty')}</p>}
             {seat && (
               <motion.div key={seat.handle} initial={{ y: 4 }} animate={{ y: 0 }} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-xs">
                 <span>
@@ -104,7 +106,7 @@ export function Council() {
                 </p>
               ) : (
                 <p className="mt-1 text-amber/90">
-                  {me.reason} {t('council.yourStreak')} <b className="text-amber">{fmtDays(streak)}</b>. {t('council.lastSeat', { days: fmtDays(lastSeat?.streak ?? 0) })}
+                  {me.reason} {t('council.yourStreak')} <b className="text-amber">{fmtDays(streak)}</b>. {lastSeat && t('council.lastSeat', { days: fmtDays(lastSeat.streak) })}
                 </p>
               )}
             </div>
@@ -114,7 +116,7 @@ export function Council() {
                 {t('council.changes')} <Info id="council.seats" />
               </p>
               {changes.length === 0 ? (
-                <p className="mt-1 text-amber-dim">{t('council.noChanges')}</p>
+                <p className="mt-1 text-amber-dim">{seats.length === 0 ? t('council.empty') : t('council.noChanges')}</p>
               ) : (
                 <ul className="mt-1 space-y-1">
                   {changes.slice(0, 6).map((c) => (
@@ -131,6 +133,7 @@ export function Council() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('council.nextInLine')} <Info id="council.seats" />
               </p>
+              {waitlist.length === 0 && <p className="mt-1 text-amber-dim">{t('council.empty')}</p>}
               <ol className="mt-1 space-y-0.5 tabular-nums">
                 {waitlist.map((w, i) => (
                   <li key={w.handle} className="flex justify-between">

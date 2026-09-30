@@ -25,7 +25,7 @@ import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
-const JOIN_ERROR = { 'no-wallet': 'royale.error.noWallet', 'no-keyboard': 'error.noKeyboard', 'no-gold': 'error.noGold', busy: 'royale.error.busy' } as const
+const JOIN_ERROR = { 'no-wallet': 'royale.error.noWallet', 'no-keyboard': 'error.noKeyboard', 'no-gold': 'error.noGold', busy: 'royale.error.busy', 'no-players': 'royale.error.noPlayers' } as const
 const PRIZES = [
   { labelKey: 'royale.prize.first', place: 1 },
   { labelKey: 'royale.prize.second', place: 2 },
@@ -223,7 +223,7 @@ export function ArenaRoyale() {
               <p className="mt-2 text-sm text-amber/85">{royale ? t('royale.yourStartsIn') : t('royale.nextStartsIn')}</p>
               <p className={`glow text-6xl font-bold tabular-nums ${soon ? 'animate-heartbeat text-ember' : 'text-amber'}`}>{fmtDuration(startsAt - now)}</p>
               <p className="mt-1 text-xs tabular-nums text-amber-dim">
-                {now < lobbyOpensAt ? t('royale.lobbyOpensIn', { time: fmtDuration(lobbyOpensAt - now) }) : t('royale.inLobby', { n: seats.length, max: ARENA.royalePlayers })}
+                {now < lobbyOpensAt ? t('royale.lobbyOpensIn', { time: fmtDuration(lobbyOpensAt - now) }) : bots.length === 0 ? t('royale.seatsFromServer') : t('royale.inLobby', { n: seats.length, max: ARENA.royalePlayers })}
                 {t('royale.lobbyRules')}
               </p>
               <div className="mx-auto mt-3 grid max-w-[560px] grid-cols-4 gap-1.5 sm:grid-cols-5">

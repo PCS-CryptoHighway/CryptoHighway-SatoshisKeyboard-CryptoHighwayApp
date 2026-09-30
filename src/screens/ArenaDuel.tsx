@@ -30,6 +30,7 @@ const START_ERROR = {
   'no-gold': 'error.noGold',
   'no-price': 'duel.error.noPrice',
   busy: 'duel.error.busy',
+  'no-opponent': 'duel.error.noOpponent',
 } as const
 
 const OUTCOME = { 1: { labelKey: 'duel.outcome.victory', color: 'text-data' }, 0.5: { labelKey: 'duel.outcome.draw', color: 'text-amber' }, 0: { labelKey: 'duel.outcome.defeat', color: 'text-ember' } } as const

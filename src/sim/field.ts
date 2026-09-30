@@ -1,5 +1,6 @@
 import { DEMO } from '../config/demo-params'
 import { createRng, type Rng } from '../core/rng'
+import { SIM_CROWD } from './crowd'
 import { makeHandle } from './handles'
 import { leverageOf, type Tier } from './keyboard'
 
@@ -39,7 +40,9 @@ export function strikeField(args: {
   marketMovePct: number
   playerPnlPct: number
   playersLive: number
-}): StrikeField {
+}): StrikeField | null {
+  // KARAR 21: who else struck this minute is the game server's to say; without it, no field and no percentile.
+  if (!SIM_CROWD) return null
   const rng = createRng(`${args.seed}:strike:${args.minuteKey}`)
   const strikers = Math.round(args.playersLive * 0.6)
   const { tier, plus } = DEMO.firstStrike.trial
@@ -110,7 +113,9 @@ export function playBoard(args: {
   playersLive: number
   you: { handle: string; tier: Tier; plus: number; pnlPct: number } | null
   top?: number
-}): { rows: BoardRow[]; you: BoardRow | null; total: number } {
+}): { rows: BoardRow[]; you: BoardRow | null; total: number | null } {
+  // KARAR 21: no board without real players; not even the player's own rank among nobody.
+  if (!SIM_CROWD) return { rows: [], you: null, total: null }
   const bots = botsFor(args.seed, args.dayKey, args.playersLive)
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = bots.map((b) => ({ b, pnl: botPnlPct(b, dayFrac, args.now) }))

@@ -5,6 +5,7 @@ import { makeHandle } from './handles'
 import { seedHash, valueNoise } from './hash'
 import { leverageOf, type Tier } from './keyboard'
 import { botPlays } from './board-pace'
+import { SIM_CROWD } from './crowd'
 
 // PvP Arena, a Play module in two formats. Duel: one on one for 1, 3 or 5 minutes; both play the same market with
 // the same virtual balance and their own keyboard's leverage, the higher percent PnL wins, and an ELO league ranks
@@ -68,7 +69,9 @@ function botTier(u: number, high: boolean): Tier {
 }
 
 // A duel opponent near your rating.
-export function duelOpponent(seed: string, duelId: string, elo: number): ArenaBot {
+export function duelOpponent(seed: string, duelId: string, elo: number): ArenaBot | null {
+  // KARAR 21: an opponent is a real player the game server matches; no bot stands in (Server sk-arena queue.ts).
+  if (!SIM_CROWD) return null
   const rng = createRng(`${seed}:duel-opponent:${duelId}`)
   const tier = botTier(rng.next(), false)
   const plus = rng.int(0, 10)
@@ -109,6 +112,7 @@ export function royaleMarket(startsAt: number): MarketId {
 
 // The other 19: they join the lobby one by one before the start.
 export function royaleBots(seed: string, startsAt: number, count: number = ARENA.royalePlayers - 1): Array<ArenaBot & { joinsAt: number }> {
+  if (!SIM_CROWD) return []
   const rng = createRng(`${seed}:royale:${startsAt}`)
   const taken = new Set<string>()
   return Array.from({ length: count }, (_, i) => {
@@ -198,7 +202,9 @@ export function arenaBoard(args: {
   you: { handle: string; tier: Tier; plus: number; points: number; matches: number } | null
   top?: number
   bots?: number
-}): { rows: ArenaBoardRow[]; you: ArenaBoardRow | null; total: number } {
+}): { rows: ArenaBoardRow[]; you: ArenaBoardRow | null; total: number | null } {
+  // KARAR 21: no board without real players.
+  if (!SIM_CROWD) return { rows: [], you: null, total: null }
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = boardBots(args.seed, args.dayKey, args.bots ?? 1_000).map((b) => {
     const matches = botPlays(b.handle, b.pace, dayFrac)
@@ -212,6 +218,7 @@ export function arenaBoard(args: {
 
 // The ELO league around a rating: a short ladder of duelists just above and below.
 export function leagueLadder(seed: string, elo: number, size = 7): Array<{ handle: string; elo: number; you: boolean }> {
+  if (!SIM_CROWD) return [{ handle: 'you', elo, you: true }]
   const rng = createRng(`${seed}:ladder:${Math.floor(elo / 50)}`)
   const taken = new Set<string>()
   const others = Array.from({ length: size - 1 }, (_, i) => ({ handle: makeHandle(rng, taken), elo: Math.round(elo + (i - (size - 1) / 2 + 0.5) * rng.range(18, 42)), you: false }))

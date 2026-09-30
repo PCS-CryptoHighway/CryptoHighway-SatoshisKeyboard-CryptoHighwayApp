@@ -8,7 +8,7 @@ import { clock } from '../core/clock'
 import { fmtOrdinal, fmtSignedUsd } from '../core/format'
 import { pushToast } from '../components/fx/toastStore'
 import { play } from '../fx/audio'
-import { crowdPools, jackpotPools, makeRound, settle, withStake } from '../sim/arcade'
+import { crowdPools, jackpotPools, makeRound, settleRound, withStake } from '../sim/arcade'
 import { DEMO } from '../config/demo-params'
 import { inviteStage } from '../sim/growth'
 import { trialPhase } from '../sim/trial'
@@ -151,7 +151,7 @@ export function useGameEngine() {
           game.patchArcade(entry.roundId, { lockPrice: q.price, finalPools: withStake(forced ? jackpotPools(crowd, entry.side) : crowd, entry.side, entry.stake), forced: forced || undefined })
         } else if (entry.lockPrice != null && entry.finalPools && now >= entry.closeAt) {
           const close = entry.forced ? entry.lockPrice * (entry.side === 'up' ? 1.0004 : 0.9996) : q.price
-          game.settleArcade(entry.roundId, close, settle(entry.finalPools, entry.side, entry.stake, entry.lockPrice, close))
+          game.settleArcade(entry.roundId, close, settleRound(entry.finalPools, entry.side, entry.stake, entry.lockPrice, close))
         }
       }
 

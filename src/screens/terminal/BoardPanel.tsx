@@ -16,6 +16,7 @@ import type { SimResults } from '../../sim/protocol'
 import { SOCIAL, botPosition, entryFromOffset, positionPnlPct } from '../../sim/social'
 import { agentSay } from '../../store/agentRuntime'
 import { getQuote, useWatchSymbols } from '../../store/prices'
+import { useCrowdCount } from '../../store/crowd'
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 
@@ -56,6 +57,9 @@ export function BoardPanel() {
   const following = useGame((s) => s.social.following)
   const [board, setBoard] = useState<Board | null>(null)
   const [openHandle, setOpenHandle] = useState<string | null>(null)
+  // KARAR 21: the count is the board's own total or the server's online count; with neither, no number at all.
+  const online = useCrowdCount()
+  const players = board ? board.total : online
   const now = useClockNow(1_000)
   const lastKeys = useRef(new Map<string, string>())
   useWatchSymbols(SYMBOLS)
@@ -162,16 +166,20 @@ export function BoardPanel() {
         <Info id="terminal.leaderboard" />
       </h2>
       <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
-        <span className="flex items-center gap-2 text-data">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-          {t('board.players', { n: fmtInt(board?.total ?? DEMO.field.playersLive) })}
-        </span>
+        {players != null && (
+          <span className="flex items-center gap-2 text-data">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
+            {t('board.players', { n: fmtInt(players) })}
+          </span>
+        )}
         <span className="flex items-center gap-1.5 text-[10px] text-amber-faint">
           {t('board.hint')} <Info id="social.board" />
         </span>
       </div>
       {!board ? (
         <p className="text-xs text-amber-dim">{t('board.loading')}</p>
+      ) : board.total == null ? (
+        <p className="text-xs text-amber-dim">{t('board.empty')}</p>
       ) : (
         <ol className="space-y-px">
           {board.rows.map((row) => {
@@ -235,7 +243,8 @@ export function BoardPanel() {
           </ul>
         </div>
       )}
-      <div className="mt-2 border-t border-line pt-2 text-[11px]">
+      {/* KARAR 21: with no real board there is no place to wait for; the empty line above says why. */}
+      {!(board && board.total == null) && <div className="mt-2 border-t border-line pt-2 text-[11px]">
         {board?.you ? (
           <div className="flex items-center gap-2 tabular-nums">
             <span className="w-14 font-bold text-amber">#{fmtInt(board.you.rank)}</span>
@@ -245,7 +254,7 @@ export function BoardPanel() {
         ) : (
           <p className="text-amber-dim">{wallet ? t('board.placing') : t('board.connect')}</p>
         )}
-      </div>
+      </div>}
     </section>
   )
 }

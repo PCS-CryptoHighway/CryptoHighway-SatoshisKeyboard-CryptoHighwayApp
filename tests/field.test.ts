@@ -9,8 +9,8 @@ describe('demo player field', () => {
   })
 
   it('ranks a better result higher', () => {
-    const low = strikeField({ ...args, playerPnlPct: -1 })
-    const high = strikeField({ ...args, playerPnlPct: 1 })
+    const low = strikeField({ ...args, playerPnlPct: -1 })!
+    const high = strikeField({ ...args, playerPnlPct: 1 })!
     expect(high.percentile).toBeGreaterThan(low.percentile)
     expect(high.rankAfter).toBeLessThan(low.rankAfter)
     expect(high.rankAfter).toBeLessThanOrEqual(high.rankAtZero)

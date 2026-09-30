@@ -636,10 +636,10 @@ type GameState = {
   setForceMergePrimal: (count: number) => void
   setMergeVolSpike: (until: number) => void
 
-  startDuel: (args: { market: MarketId; durationMs: number; price: number; now: number }) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'no-price' | 'busy'
+  startDuel: (args: { market: MarketId; durationMs: number; price: number; now: number }) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'no-price' | 'busy' | 'no-opponent'
   duelTrade: (args: { action: 'long' | 'short' | 'close'; price: number; now: number; reason?: CloseReason }) => ClosedTrade | null
   finishDuel: (price: number, now: number, forfeit?: boolean) => DuelRecord | null
-  joinRoyale: (now: number) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'busy'
+  joinRoyale: (now: number) => 'ok' | 'no-wallet' | 'no-keyboard' | 'no-gold' | 'busy' | 'no-players'
   leaveRoyale: (now: number) => void
   royaleTrade: (args: { action: 'long' | 'short' | 'close'; price: number; now: number; reason?: CloseReason }) => ClosedTrade | null
   royaleTick: (price: number, now: number) => RoyaleTickResult
@@ -1261,7 +1261,8 @@ export const useGame = create<GameState>()(
         if (current?.you || s.legend.botProtected) return 'protected'
         if (s.balances.key < LEGEND_PRICE_KEY) return 'no-keys'
         const no = fromNo + 1
-        const record: KeeperRecord = { no, handle: s.wallet?.handle ?? 'you', since: now, until: null, how: `Claimed from Keeper No. ${fromNo} on a vulnerable day`, palSerial: kb.serial, you: true }
+        const how = fromNo > 0 ? `Claimed from Keeper No. ${fromNo} on a vulnerable day` : 'First to pay 21,000,000 key with a Primal Ancient Legendary'
+        const record: KeeperRecord = { no, handle: s.wallet?.handle ?? 'you', since: now, until: null, how, palSerial: kb.serial, you: true }
         set({
           keyboards: s.keyboards.map((k) => (k.id === keyboardId ? { ...k, legend: true, keysSpent: k.keysSpent + LEGEND_PRICE_KEY } : k)),
           balances: { ...s.balances, key: s.balances.key - LEGEND_PRICE_KEY },
@@ -1867,6 +1868,9 @@ export const useGame = create<GameState>()(
         const gold = batteryCost('fun', leverage).gold
         if (s.balances.gold + 1e-9 < gold) return 'no-gold'
         const id = `duel-${now}`
+        // KARAR 21: only a real player is an opponent; with none matched, nothing starts and no gold is taken.
+        const opponent = duelOpponent(s.worldSeed, id, s.arena.elo)
+        if (!opponent) return 'no-opponent'
         const duel: DuelSession = {
           id,
           market,
@@ -1879,7 +1883,7 @@ export const useGame = create<GameState>()(
           leverage,
           position: null,
           trades: 0,
-          opponent: duelOpponent(s.worldSeed, id, s.arena.elo),
+          opponent,
           elo: s.arena.elo,
         }
         set({ balances: { ...s.balances, gold: cents(s.balances.gold - gold) }, arena: { ...s.arena, duel } })
@@ -1952,6 +1956,8 @@ export const useGame = create<GameState>()(
         const gold = batteryCost('fun', leverage).gold
         if (s.balances.gold + 1e-9 < gold) return 'no-gold'
         const { startsAt, market } = royaleSchedule(now)
+        // KARAR 21: a royale needs other real players; alone, no seat is sold.
+        if (royaleBots(s.worldSeed, startsAt).length === 0) return 'no-players'
         const royale: RoyaleSession = {
           id: `royale-${startsAt}-${Math.round(now)}`,
           slot: startsAt,
@@ -2009,6 +2015,12 @@ export const useGame = create<GameState>()(
         if (!r || !(price > 0) || now < r.startsAt) return result
         if (r.startPrice == null) r = { ...r, startPrice: price }
         const bots = royaleBots(get().worldSeed, r.slot)
+        // A seat kept from before (KARAR 21): with nobody else in it, the royale doesn't run and the battery comes back.
+        if (bots.length === 0) {
+          const s = get()
+          set({ balances: { ...s.balances, gold: cents(s.balances.gold + (r.yourPlace == null && !r.recorded ? r.gold : 0)) }, arena: { ...s.arena, royale: null } })
+          return result
+        }
         for (let guard = 0; !r.finished && now >= r.nextOutAt && guard < ARENA.royalePlayers; guard++) {
           const at: number = r.nextOutAt
           const ret = price / (r.startPrice ?? price) - 1

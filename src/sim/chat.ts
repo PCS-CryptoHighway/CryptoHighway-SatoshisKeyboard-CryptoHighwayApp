@@ -3,6 +3,7 @@ import { fmtCompact, fmtPct, fmtSignedUsd } from '../core/format'
 import { createRng, type Rng } from '../core/rng'
 import { makeHandle } from './handles'
 import type { Tier } from './keyboard'
+import { SIM_CROWD } from './crowd'
 
 // Play chat in the prototype: demo players talk about the live market, the modules and each other, and react
 // with emoji. A message in a time slot is the same for everyone in the world. Craft has no chat.
@@ -126,6 +127,8 @@ function reactionsFor(rng: Rng, heat: number): Partial<Record<Reaction, number>>
 
 // A demo player's message in a time slot, if anyone talks then.
 export function slotMessage(world: ChatWorld, slot: number): ChatMessage | null {
+  // KARAR 21: only real players talk; the room's messages come from the game server.
+  if (!SIM_CROWD) return null
   const rng = createRng(`${world.seed}:chat:${slot}`)
   if (!rng.chance(CHAT.talkChance)) return null
   const at = slot * CHAT.slotMs
@@ -140,6 +143,7 @@ export function slotMessage(world: ChatWorld, slot: number): ChatMessage | null 
 
 // Demo players answering something that just happened.
 export function reactTo(world: ChatWorld, event: ChatEvent, you: string | null, at: number, salt: string): ChatMessage[] {
+  if (!SIM_CROWD) return []
   const rng = createRng(`${world.seed}:chat-react:${salt}`)
   let n = 0
   const say = (text: string, heat: number): ChatMessage => ({
@@ -175,6 +179,7 @@ export function reactTo(world: ChatWorld, event: ChatEvent, you: string | null, 
 
 // The crowd keeps reacting to recent messages, newest first. Messages are ordered oldest to newest.
 export function crowdReact(seed: string, messages: readonly ChatMessage[], slot: number): ChatMessage[] {
+  if (!SIM_CROWD) return [...messages]
   const rng = createRng(`${seed}:chat-crowd:${slot}`)
   if (messages.length === 0 || !rng.chance(CHAT.reactChance)) return [...messages]
   const index = messages.length - 1 - Math.floor(rng.next() ** 2 * Math.min(messages.length, 12))

@@ -3,6 +3,7 @@ import { CURVE, buyCurve, curvePrice, feeBpsAt, marketCap, newCurve, sellCurve, 
 import type { Candle } from './candles'
 import { makeHandle } from './handles'
 import { seedHash, unitHash } from './hash'
+import { SIM_CROWD } from './crowd'
 
 // The launchpad: the crowd launches a virtual token every few minutes, snipers pile in, some tokens
 // graduate, most fade, some are rugged. The same seed always tells the same story; the player's own
@@ -103,6 +104,8 @@ export function botLaunch(seed: string, slot: number): TokenDef {
 
 // Launches in the window, newest first.
 export function recentLaunches(seed: string, now: number, windowMs: number): TokenDef[] {
+  // KARAR 21: other players' launches come from the game server; none here.
+  if (!SIM_CROWD) return []
   const out: TokenDef[] = []
   for (let slot = Math.floor((now - windowMs) / LAUNCH_EVERY_MS) - 1; slot <= Math.floor(now / LAUNCH_EVERY_MS); slot++) {
     const def = botLaunch(seed, slot)

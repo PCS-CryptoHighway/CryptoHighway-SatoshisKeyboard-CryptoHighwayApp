@@ -1,4 +1,5 @@
 import { DEMO } from '../config/demo-params'
+import { SIM_CROWD } from '../sim/crowd'
 import { advanceToken, botLaunch, initialToken, recentLaunches, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef, type TokenState } from '../sim/launchpad'
 
 // Token states are replayed from their launch and cached. The same seed, trades and pushes always give the same state,
@@ -19,6 +20,8 @@ export function tokenStateAt(seed: string, def: TokenDef, now: number, trades: r
 
 export function findTokenDef(seed: string, id: string, launches: readonly TokenDef[]): TokenDef | null {
   if (id.startsWith('bot-')) {
+    // KARAR 21: another player's launch comes from the game server; a stored pick of a made-up one opens nothing.
+    if (!SIM_CROWD) return null
     const slot = Number(id.slice(4))
     return Number.isInteger(slot) ? botLaunch(seed, slot) : null
   }

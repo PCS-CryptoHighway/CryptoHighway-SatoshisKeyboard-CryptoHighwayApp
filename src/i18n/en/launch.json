@@ -102,5 +102,6 @@
   "page.title": "Launch a token",
   "page.intro": "Jupiter Studio’s bonding-curve rules, with virtual dollars. Buys push the price up the curve, a full curve graduates to a pool, and the creator earns half the fees. Pumps, snipers and rugs, without minting anything real.",
   "page.marketLink": "The in-game market →",
-  "page.feed": "LIVE LAUNCHES · LAST 90 MINUTES"
+  "page.feed": "LIVE LAUNCHES · LAST 90 MINUTES",
+  "feed.empty": "No other launches yet. They come from the game server; your own launches show here."
 }

@@ -243,7 +243,7 @@ function BoardChip({ now }: { now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span> ·{' '}
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} ·{' '}
           <span className={pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pnlPct)}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
@@ -542,6 +542,7 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
           <p className="text-amber">{t('records.previous')}</p>
           <p className="text-[11px] text-amber-dim">{t('records.biggest')}</p>
           <ul className="mt-1.5 space-y-0.5 tabular-nums">
+            {pushes.length === 0 && <li className="text-amber-dim">{t('records.noPushes')}</li>}
             {pushes.map((e) => (
               <li key={`${e.instrumentId}:${e.at}`} className="flex justify-between gap-2">
                 <span className="min-w-0 truncate">

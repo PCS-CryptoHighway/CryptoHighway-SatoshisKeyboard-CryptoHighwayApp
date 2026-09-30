@@ -2,6 +2,7 @@ import type { ArcadeMarketId } from '../config/arcade-markets'
 import { createRng } from '../core/rng'
 import { makeHandle } from './handles'
 import { botPlays } from './board-pace'
+import { SIM_CROWD } from './crowd'
 
 // Up or down rounds in Jupiter Prediction Arcade format. Everyone in a round shares one pool:
 // the losers' stakes go to the winners in proportion to what they put in. Entry closes at the lock.
@@ -16,6 +17,8 @@ export function makeRound(market: ArcadeMarketId, lockAt: number, roundMs: numbe
 
 // Other players' stakes: they grow until the lock and wobble while entry is open, then freeze.
 export function crowdPools(seed: string, round: Round, now: number, scale = 1): Pools {
+  // KARAR 21: the pools hold only real players' stakes (Server sk-arcade: "kimse yoksa 0/0").
+  if (!SIM_CROWD) return { up: 0, down: 0 }
   const rng = createRng(`${seed}:arcade:${round.id}`)
   const finalTotal = rng.range(6_000, 42_000) * scale
   const finalUpShare = Math.min(0.92, Math.max(0.08, 0.5 + rng.normal() * 0.17))
@@ -55,6 +58,17 @@ export function settle(finalPools: Pools, side: ArcadeSide, stake: number, lockP
   const winPool = winningSide === 'up' ? finalPools.up : finalPools.down
   const payout = stake * (total / winPool)
   return { outcome: 'win', winningSide, payout, profit: payout - stake, jackpot: winPool < total / 2 }
+}
+
+// The game server's settlement (Server sk-arcade arcade-tur.rules.ts `uzlas`, D1): settle() as is, plus, when nobody
+// is on the winning side, no bet was made, so every stake comes back; the winning side is still written.
+export function settleRound(finalPools: Pools, side: ArcadeSide, stake: number, lockPrice: number, closePrice: number): Settlement {
+  const s = settle(finalPools, side, stake, lockPrice, closePrice)
+  if (s.winningSide) {
+    const winPool = s.winningSide === 'up' ? finalPools.up : finalPools.down
+    if (winPool === 0) return { outcome: 'refund', winningSide: s.winningSide, payout: stake, profit: 0, jackpot: false }
+  }
+  return s
 }
 
 // Rounds line up on the clock: 1-minute rounds on the minute, 5- and 15-minute rounds on their marks.
@@ -112,7 +126,9 @@ export function arcadeBoard(args: {
   you: { handle: string; profit: number; rounds: number } | null
   top?: number
   bots?: number
-}): { rows: ArcadeBoardRow[]; you: ArcadeBoardRow | null; total: number } {
+}): { rows: ArcadeBoardRow[]; you: ArcadeBoardRow | null; total: number | null } {
+  // KARAR 21: no board without real players.
+  if (!SIM_CROWD) return { rows: [], you: null, total: null }
   const dayFrac = Math.min(1, Math.max(0, (args.now - args.dayStart) / 86_400_000))
   const scored = arcadeBots(args.seed, args.dayKey, args.bots ?? 1_400).map((b) => {
     const rounds = botPlays(b.handle, b.pace, dayFrac)

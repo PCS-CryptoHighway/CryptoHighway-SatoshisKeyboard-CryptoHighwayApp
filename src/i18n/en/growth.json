@@ -54,5 +54,6 @@
   "gift.clawedBack": "Taken back before anyone claimed it",
   "gift.waiting": "Waiting to be claimed · returns in {{left}}",
   "toast.copied": "{{what}} copied",
-  "toast.byHand": "Copy it by hand: {{text}}"
+  "toast.byHand": "Copy it by hand: {{text}}",
+  "invite.realOnly": "An invite counts when a real friend joins through your link on the game server."
 }

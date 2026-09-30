@@ -1,6 +1,7 @@
 import { createRng } from '../core/rng'
 import { DAY_MS } from './competition'
 import { sampleKeyboard } from './field'
+import { SIM_CROWD } from './crowd'
 import { makeHandle } from './handles'
 import type { Tier } from './keyboard'
 import { LANE_POOL_KEYS, laneReward, teamSplit } from './rewards'
@@ -22,17 +23,18 @@ type Bot = { handle: string; tier: Tier; plus: number; teamId: number | null; tr
 type Stat = { handle: string; tier: Tier; plus: number; tradeAvg: number; account: number; volume: number; winRate: number; trades: number; teamId: number | null; you: boolean }
 
 export type LaneRow = { rank: number; handle: string; tier: Tier; plus: number; value: number; trades: number; you: boolean }
-export type LaneBoard = { rows: LaneRow[]; you: LaneRow | null; ghost: LaneRow | null; ranked: number; yourReward: number }
+export type LaneBoard = { rows: LaneRow[]; you: LaneRow | null; ghost: LaneRow | null; ranked: number | null; yourReward: number }
 export type TeamRow = { rank: number; teamId: number; name: string; score: number; members: number; you: boolean }
 export type TeamBoard = {
   rows: TeamRow[]
   you: TeamRow | null
-  ranked: number
+  ranked: number | null
   topFive: Array<{ handle: string; value: number; share: number; you: boolean }>
   yourShare: number
   yourReward: number
 }
-export type CraftBoards = { now: number; tradeAvg: LaneBoard; account: LaneBoard; team: TeamBoard; volume: LaneBoard; winRate: LaneBoard }
+// `own`: the player's own lane values, real with or without anyone else on the board (KARAR 21 (d)).
+export type CraftBoards = { now: number; tradeAvg: LaneBoard; account: LaneBoard; team: TeamBoard; volume: LaneBoard; winRate: LaneBoard; own?: { tradeAvg: number; account: number } | null }
 
 const TEAM_A = ['Night', 'Cold', 'Amber', 'Iron', 'Silent', 'Genesis', 'Hash', 'Block', 'Static', 'Lunar', 'Solar', 'Deep', 'Velvet', 'Rusty', 'Neon']
 const TEAM_B = ['Shift', 'Storage', 'Wolves', 'Anvils', 'Keys', 'Miners', 'Signal', 'Tape', 'Owls', 'Forge', 'Nonces', 'Ledger', 'Sparks', 'Guild', 'Circuit']
@@ -172,14 +174,20 @@ function teamBoard(stats: Stat[], names: string[], playerTeam: number | null, to
   }
 }
 
+// KARAR 21: the empty lane and team boards, before any server result. Nobody ranked, nothing paid.
+export const EMPTY_LANE: LaneBoard = { rows: [], you: null, ghost: null, ranked: null, yourReward: 0 }
+export const EMPTY_TEAM: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yourShare: 0, yourReward: 0 }
+
 export function craftBoards(args: { seed: string; windowStart: number; now: number; player: CraftPlayer | null; top?: number }): CraftBoards {
+  const ps = args.player ? playerStat(args.player, args.windowStart, args.now) : null
+  const own = ps ? { tradeAvg: ps.tradeAvg, account: ps.account } : null
+  if (!SIM_CROWD) return { now: args.now, tradeAvg: EMPTY_LANE, account: EMPTY_LANE, team: EMPTY_TEAM, volume: EMPTY_LANE, winRate: EMPTY_LANE, own }
   const top = args.top ?? 10
   const stats: Stat[] = []
   for (const b of population(args.seed, args.windowStart)) {
     const s = botStat(b, args.now)
     if (s) stats.push(s)
   }
-  const ps = args.player ? playerStat(args.player, args.windowStart, args.now) : null
   if (ps) stats.push(ps)
   return {
     now: args.now,
@@ -188,6 +196,7 @@ export function craftBoards(args: { seed: string; windowStart: number; now: numb
     team: teamBoard(stats, teamNames(args.seed), args.player?.teamId ?? null, top),
     volume: laneBoard(stats, 'volume', top, 0),
     winRate: laneBoard(stats, 'winRate', top, 0),
+    own,
   }
 }
 
@@ -201,6 +210,7 @@ export function periodBoard(args: {
   player: { handle: string; tier: Tier; plus: number; value: number; trades: number } | null
   top?: number
 }): LaneBoard {
+  if (!SIM_CROWD) return EMPTY_LANE
   const rng = createRng(`${args.seed}:period:${args.periodKey}:${args.lane}`)
   const taken = new Set<string>()
   const days = Math.max(1, args.days)

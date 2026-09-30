@@ -105,8 +105,8 @@ export function CraftPanel() {
         <p className="text-xs text-amber-dim">{t('ranked.connect')}</p>
       ) : (
         <>
-          <LaneRow label={t('ranked.lane.tradeAvg')} info="craft.lanes" rank={boards?.tradeAvg.you?.rank ?? null} value={boards?.tradeAvg.you?.value ?? null} reward={boards?.tradeAvg.yourReward ?? 0} ghost={boards?.tradeAvg.ghost ?? null} />
-          <LaneRow label={t('ranked.lane.account')} info="craft.lanes" rank={boards?.account.you?.rank ?? null} value={boards?.account.you?.value ?? null} reward={boards?.account.yourReward ?? 0} ghost={boards?.account.ghost ?? null} />
+          <LaneRow label={t('ranked.lane.tradeAvg')} info="craft.lanes" rank={boards?.tradeAvg.you?.rank ?? null} value={boards?.tradeAvg.you?.value ?? boards?.own?.tradeAvg ?? null} reward={boards?.tradeAvg.yourReward ?? 0} ghost={boards?.tradeAvg.ghost ?? null} />
+          <LaneRow label={t('ranked.lane.account')} info="craft.lanes" rank={boards?.account.you?.rank ?? null} value={boards?.account.you?.value ?? boards?.own?.account ?? null} reward={boards?.account.yourReward ?? 0} ghost={boards?.account.ghost ?? null} />
           <div className="rounded-md border border-line bg-black/40 p-2.5 text-xs">
             <div className="flex items-center justify-between text-[10px] tracking-[0.2em] text-amber-dim">
               <span>{t('ranked.team', { name: team?.you?.name ?? t('ranked.yourTeam') })}</span>
@@ -115,7 +115,7 @@ export function CraftPanel() {
             <div className="mt-1 flex items-end justify-between gap-2">
               <span className="font-forge text-2xl font-bold tabular-nums">{team?.you ? `#${team.you.rank}` : '—'}</span>
               <span className="text-right text-[11px] tabular-nums text-amber-dim">
-                {team?.you ? t('ranked.teamScore', { score: fmtPct(team.you.score), members: team.you.members }) : t('ranked.teamNoTrades')}
+                {team?.you ? t('ranked.teamScore', { score: fmtPct(team.you.score), members: team.you.members }) : team && team.ranked == null ? t('ranked.teamFromServer') : t('ranked.teamNoTrades')}
                 {team?.you && <span className="block text-amber">{team.yourShare > 0 ? t('ranked.yourShare', { share: (team.yourShare * 100).toFixed(0), keys: fmtKeys(Math.round(team.yourReward * KEY_PER_KEYS), 2) }) : t('ranked.notBestFive')}</span>}
               </span>
             </div>

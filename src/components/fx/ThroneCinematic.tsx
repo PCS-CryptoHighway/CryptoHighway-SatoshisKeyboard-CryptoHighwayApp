@@ -120,7 +120,8 @@ export function ThroneCinematic() {
       <div className="w-full max-w-[600px] text-center">
         <p className="text-[10px] tracking-[0.4em] text-amber-dim">{t('throne.open')}</p>
 
-        {step >= 1 && step < 5 && (
+        {/* KARAR 21: the first claim takes it from nobody, so there is no keeper to break. */}
+        {step >= 1 && step < 5 && show.from !== '' && (
           <motion.div
             key={`boss-${step}`}
             initial={step === 1 ? { opacity: 0, y: -12 } : { x: 0 }}

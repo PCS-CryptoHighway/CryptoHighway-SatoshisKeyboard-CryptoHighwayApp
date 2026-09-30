@@ -50,5 +50,7 @@
   "history.running": "running",
   "history.waiting": "waiting for lock",
   "board.title": "ARCADE BOARD · TODAY",
-  "board.footer": "{{n}} players today · pays H2O and gold at the cutoff"
+  "board.footer": "{{n}} players today · pays H2O and gold at the cutoff",
+  "desk.liveEntriesEmpty": "No other entries yet. They come from the game server.",
+  "board.empty": "Nobody ranked yet. The board comes from the game server."
 }

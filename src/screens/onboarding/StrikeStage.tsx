@@ -16,6 +16,7 @@ import { useTranslation } from '../../i18n'
 import { callSim } from '../../sim/bridge'
 import { fmtLeverage, leverageOf } from '../../sim/keyboard'
 import { closePosition, markPosition, openPosition, type Side } from '../../sim/perps'
+import { crowdCount } from '../../store/crowd'
 import { getQuote, useQuote } from '../../store/prices'
 import { TRIAL_PARAGON_ID, useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
@@ -344,7 +345,7 @@ function ResultCard() {
               <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile }} components={{ b: <b className="text-amber" /> }} />
             </span>
           ) : (
-            <span className="text-amber-dim">{t('strike:result.ranking')}</span>
+            <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField') : t('strike:result.ranking')}</span>
           )
         ) : (
           <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>

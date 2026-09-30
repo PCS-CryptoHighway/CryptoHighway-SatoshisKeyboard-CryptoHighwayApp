@@ -52,5 +52,6 @@
   "arcade.wentJackpot.down": "Bitcoin aşağı gitti ve küçük taraf kazandı.",
   "arcade.lockClose": "kilit ${{lock}} → kapanış ${{close}}",
   "arcade.openTerminal": "Terminali aç",
-  "arcade.nextRound": "Sonraki tur 0:12 içinde"
+  "arcade.nextRound": "Sonraki tur 0:12 içinde",
+  "result.noField": "Bu dakika sıralama yok: diğer vuruşlar oyun sunucusundan gelir."
 }

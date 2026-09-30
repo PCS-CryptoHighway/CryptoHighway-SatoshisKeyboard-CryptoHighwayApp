@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../../i18n'
 import { msg } from '../../i18n/msg'
-import { DEMO } from '../../config/demo-params'
 import { fmtAgo, fmtInt } from '../../core/format'
 import { useClockNow } from '../../core/useTicker'
 import { CHAT, type Reaction } from '../../sim/chat'
 import { tierName } from '../../sim/keyboard'
 import { markChatRead, reactToMessage, sendChat, useChat, useChatRoom } from '../../store/chatRuntime'
+import { useCrowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { pushToast } from '../fx/toastStore'
 import { Info } from '../info/Info'
@@ -18,6 +18,8 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
   useChatRoom()
   const messages = useChat((s) => s.messages)
   const wallet = useGame((s) => s.wallet)
+  // KARAR 21: how many are here is the game server's number; without it, none is shown.
+  const online = useCrowdCount()
   const now = useClockNow(5_000)
   const [text, setText] = useState('')
   const [picker, setPicker] = useState<string | null>(null)
@@ -47,8 +49,13 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('chat.title')}</span>
         <span className="flex items-center gap-1.5 tracking-normal">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-          {t('chat.online', { players: fmtInt(DEMO.field.playersLive) })} <Info id="social.chat" />
+          {online != null && (
+            <>
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
+              {t('chat.online', { players: fmtInt(online) })}
+            </>
+          )}{' '}
+          <Info id="social.chat" />
         </span>
       </h2>
       <div
@@ -59,6 +66,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
         }}
         className={`${tall ? 'h-80' : 'h-64'} space-y-0.5 overflow-y-auto pr-1`}
       >
+        {messages.length === 0 && <p className="px-1.5 py-1 text-[11px] text-amber-dim">{t('chat.empty')}</p>}
         {messages.map((m) => {
           const reactions = Object.entries(m.reactions) as Array<[Reaction, number]>
           return (
