@@ -60,7 +60,14 @@ function curveAt(cum: readonly number[], frac: number): number {
 }
 
 // The ledger's six figures, named even while their numbers wait for the game server (KARAR 21).
-const FIGURES = ['reserve', 'stock', 'keysTreasury', 'h2oTreasury', 'referral', 'locked'] as const
+const FIGURES = [
+  ['reserve', 'transparency.reserve'],
+  ['stock', 'transparency.stock'],
+  ['keysTreasury', 'transparency.treasuries'],
+  ['h2oTreasury', 'transparency.treasuries'],
+  ['referral', 'transparency.referral'],
+  ['locked', 'transparency.locked'],
+] as const
 
 const fmtDay = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
@@ -265,9 +272,11 @@ export function Transparency() {
           </header>
           <section className="rounded-lg border border-line bg-panel px-3 py-1">
             <ul>
-              {FIGURES.map((f) => (
+              {FIGURES.map(([f, info]) => (
                 <li key={f} className="flex items-center justify-between gap-3 border-b border-line/60 py-2.5 last:border-b-0">
-                  <span className="text-[11px] tracking-[0.12em] text-amber-dim">{t(`figure.${f}`)}</span>
+                  <span className="flex items-center gap-1.5 text-[11px] tracking-[0.12em] text-amber-dim">
+                    {t(`figure.${f}`)} <Info id={info} />
+                  </span>
                 </li>
               ))}
             </ul>

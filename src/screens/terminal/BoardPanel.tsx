@@ -243,7 +243,8 @@ export function BoardPanel() {
           </ul>
         </div>
       )}
-      <div className="mt-2 border-t border-line pt-2 text-[11px]">
+      {/* KARAR 21: with no real board there is no place to wait for; the empty line above says why. */}
+      {!(board && board.total == null) && <div className="mt-2 border-t border-line pt-2 text-[11px]">
         {board?.you ? (
           <div className="flex items-center gap-2 tabular-nums">
             <span className="w-14 font-bold text-amber">#{fmtInt(board.you.rank)}</span>
@@ -253,7 +254,7 @@ export function BoardPanel() {
         ) : (
           <p className="text-amber-dim">{wallet ? t('board.placing') : t('board.connect')}</p>
         )}
-      </div>
+      </div>}
     </section>
   )
 }

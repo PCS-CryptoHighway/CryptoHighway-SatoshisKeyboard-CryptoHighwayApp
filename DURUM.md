@@ -2,6 +2,53 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-30 · K9 — sahte kalabalık kapısı (KARAR 21), dal `sk-w4-k9` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k9`, Vite 5193
+
+**KARAR 21'in hükmü uygulandı: silme yok, kaynak tarafında bayrak.** `store/crowd.ts` tek kalabalık kaynağı
+(`'server' | 'none'`, varsayılan `'none'`): oyuncu sayısı yalnız sunucudan, yoksa sayı yok. `sim/crowd.ts`
+`SIM_CROWD` = derleme sabiti `__SK_SIM_CROWD__`: build ve dev sunucusunda `false` (vite.config), yalnız vitest
+"rules" projesinde `true` → üreticiler silinmedi, kural olarak testte yaşıyor; üründe erişilemez.
+**Kapanan üreticiler (çıkış satırında `if (!SIM_CROWD) return <boş>`):** field (strikeField, playBoard) · craft-field
+(craftBoards, periodBoard) · arcade/arena/manip/lfa/merge-fall board'ları · arcade `crowdPools` · arena duelOpponent,
+royaleBots, leagueLadder · chat slotMessage/reactTo/crowdReact + `CHAT_AFTER_*` · legend worldKeepers/contenders/
+rivalHandle · community palOwners/hallOfChampions/pastResults + oy ağırlıkları (botKey 0) + şampiyon tasarım seçenekleri
+· social botPosition · launchpad recentLaunches + `findTokenDef` bot kimliği · manip pushesBetween/pushHandle ·
+perps-flow seedBook/slotOpen/whaleLiquidation · ekran-içi: Arcade canlı giriş akışı, Invite demo arkadaş, Transparency defter modeli.
+**Ekran (dar istisna, gerekçe: KARAR 21 (b)/(e) sayı satırı görünmez — ekran doğrudan `DEMO.field.playersLive` okuyordu):**
+sohbet/terminal board/First Strike slaydındaki "3,000" `useCrowdCount()` oldu (null → satır yok); boş listede tek dürüst
+satır (EN yeni 22 anahtar, TR pending — `strike` hariç, KARAR 23 yarım çeviri uyarısı); Legend `keepers[0]!` çökmesi →
+"No keeper yet" + ilk sahiplenme "kimseden" (store `claimThrone` fromNo 0); CraftPanel kendi değerini `own` ile gösterir
+(KARAR 21 (d)); düello/royale gold alınmadan `no-opponent` / `no-players` (Server sk-arena queue.ts "BOT YOK" emsali);
+Arcade uzlaşması sunucunun D1'i (`settleRound`: kazanan tarafta kimse yoksa stake iade). ⓘ: kalabalığı anlatan 23
+`connects.here` satırı `web-overrides.json` + aynı Server SHA 13a91769 ile yeniden üretildi (`--check` 0).
+
+**Nöbet (3 katman) ve mutasyon kanıtı:**
+- `tests/crowd-gate.test.ts` (vitest "product" projesi, build ile aynı define): her üretici boş, `crowdCount()` null
+  (sayı yazılsa bile), store düello/royale başlatmaz ve gold değişmez, 20 tohum × 5 gün üretici süpürmesinde `@ad_ad` 0.
+- `tests/crowd-source.test.ts` (TypeScript AST): her `makeHandle`/`demoAddress` çağrısı kapı arkasında (özel yardımcıda
+  bütün çağıranları üzerinden); izinli 2: oyuncunun kendi adı/adresi · launchpad token akışı (ekranda "anon").
+  `DEMO.field.playersLive` ekran/bileşende yalnız üretici girdisi. Nöbet kendiliğinden LeaderboardSlide kalabalık sesini buldu → kapandı.
+- `scripts/crowd-guard.mjs` (`npm run build` sonunda, CI de koşar): dist'te 28 üretici işareti → **0**.
+- Mutasyon: M1 chat kapısı silindi → product 4 kırmızı + build guard FAIL ("who else is long", AppBar chunk) ·
+  M2 define `'true'` → build guard 27 isabet + kaynak testi kırmızı · M3 sohbete `DEMO.field.playersLive` geri → kırmızı ·
+  M4 store `no-opponent` kontrolü silindi → kırmızı. Hepsi geri alındı, yeşil.
+
+**Kanıt (HEAD bu satır):** `vitest` **35 süit · 285/285** (rules 266 + product 19) · `tsc` 0 · `vite build` OK +
+crowd-guard 0 · lint **254 uyarı, 0 hata** (taban aynı) · deploy self-test 14/14 · ad taraması 0.
+Kareler `karne/web/k9/` 29: terminal · sohbet · sıralama × EN/TR × 393/masaüstü (12) + arcade, legend, council, hall,
+vote, transparency, arena düello/royale (+ tık: "No opponent yet… No gold was taken."), launch, manipulation, invite
+(masaüstü EN) + M0 yan yana 2 (`yanyana-*`). Yerel 3000 açıktı → fiyatlar LIVE. Her karede görünen tek `@` ad
+oyuncunun kendi adı; oyuncu-sayısı ifadesi 0 ("20 PLAYERS" royale biçimi, "3 Ranked lanes" kural); konsol hatası 0; taşma 0.
+M0 notu: M0 taslağı prototip DOM'undan yakalandığı için kendisi sahte kalabalık taşıyor ("3,001 players", `@frosty_shrimp`);
+iskelet aynı, fark yalnız KARAR 21'in kaldırdığı satırlar.
+
+**Açık:** (1) Manipülasyon piyasa motoru (botImpacts/tape/book/whale alarmları, `crowdReaction`) ve oyuncunun kendi
+token'ındaki kalabalık alım/holder sayısı — WEB-MIMARI-NOTU §2.2 bunları "kalır (kural)" sayıyor; sunucu M3/M4 piyasası
+gelince karar gerekir (KARAR 16 yolu). (2) `sim/events.ts` demoMarkets K4'ün (KARAR 21 metni). (3) Eski localStorage'da
+kalmış bot adları (takip listesi, düello geçmişi) silinmedi (eksiltme), yeni oyuncuda yok. (4) `'server'` modu H ile
+dolacak: `onlineCount` WS, `/leaderboards`, `/chat`, `/sk/terminal/board` (bugün 401, web'de oturum yok). (5) Hall sezon
+takvimi oyuncunun geliş gününe bağlı (kalabalık değil, sunucu takvimi gelince). (6) `main`e ff orkestranın.
+
 ## 2026-09-29 · Web birleşimi — dal `sk-web-birlesim` ← `origin/main`, worktree `CryptoHighwayApp-birlesim`
 
 Sıra (her biri `--no-ff`): C `sk-w2-i18n` + D1 `sk-w2-ns1` (ff, 19d69f2) → D2 `sk-w2-ns2` 4cffc83 → D3 `sk-w2-ns3` 79edfb4
