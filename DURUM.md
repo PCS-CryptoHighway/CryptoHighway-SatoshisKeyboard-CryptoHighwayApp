@@ -24,7 +24,7 @@ Arcade uzlaşması sunucunun D1'i (`settleRound`: kazanan tarafta kimse yoksa st
 
 **Nöbet (3 katman) ve mutasyon kanıtı:**
 - `tests/crowd-gate.test.ts` (vitest "product" projesi, build ile aynı define): her üretici boş, `crowdCount()` null
-  (sayı yazılsa bile), store düello/royale başlatmaz ve gold değişmez, 20 tohum × 5 gün üretici süpürmesinde `@ad_ad` 0.
+  (sayı yazılsa bile), store düello/royale başlatmaz ve gold değişmez, 4 tohum × 5 gün üretici süpürmesinde `@ad_ad` 0.
 - `tests/crowd-source.test.ts` (TypeScript AST): her `makeHandle`/`demoAddress` çağrısı kapı arkasında (özel yardımcıda
   bütün çağıranları üzerinden); izinli 2: oyuncunun kendi adı/adresi · launchpad token akışı (ekranda "anon").
   `DEMO.field.playersLive` ekran/bileşende yalnız üretici girdisi. Nöbet kendiliğinden LeaderboardSlide kalabalık sesini buldu → kapandı.
