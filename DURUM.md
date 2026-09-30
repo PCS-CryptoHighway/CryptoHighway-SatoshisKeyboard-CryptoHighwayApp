@@ -2,6 +2,55 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-30 · K5 + K11 (KARAR 22 · 23 · 24) — dal `sk-w4-k5k11` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k5k11`, Vite 5195
+
+**K11 · marka adları (KARAR 22) — tek tablo.** `src/i18n/surface-map.json` (marka → rol kuralları, EN + TR, sıralı) +
+`src/i18n/{en,tr}/brands.json` (rol adları: tarayıcı eklentisi cüzdanı · mobil cüzdan · cüzdan bağlantısı · ağ ücreti
+ödeyicisi · token kilidi · bağlanma eğrisiyle çıkış · kaldıraçlı akış · hediye gönderimi …). `src/i18n/surface.ts` tabloyu
+**yüklemede bir kez** bütün kataloglara uygular (i18next başlamadan; kopya üstünde) → diskteki JSON'lar aynen kalır,
+`info.json` Server aynası olarak bozulmaz (`info:check` 0). Değişen: EN **85**, TR **26** dize. Cümle başı büyük harf, büyük
+harfli eşleşme büyük harfli rol adı (ör. `JUPITER PERPS · FLOW` → `LEVERAGED FLOW`). Kodda: `WalletSheet` sağlayıcı listesi
+ve ⓘ canlı satırları rol adıyla (`src/i18n/brands.ts` `WALLET_ROLE`); üç eklenti türü aynı adı taşıdığı için listede **tek
+düğme** (tür kimlikleri kayıtlı oyunlar için aynı kaldı) · `Invite` QR yükü `GIFT H2O DEMO`.
+**KARAR 22 (c) hariç listesi** (tabloda, gerekçeli, tam ifade; kural dokunamaz, ifade kaybolursa test kırmızı): EN 28 · TR 11
+anahtar — veri kaynağı (Jupiter fiyatı/Predict/Tokens API/"Jupiter verified"), gerçek dünya sayısının kaynağı (Perps
+tavanı 250x, %1, %20, oy olayı, JUP stake), **lisans cümleleri** (`arcade.page.tradeoffs.2`, `launch.page.tradeoffs.1` —
+hukuki, dokunulmadı). Web'de ayrı bir "yasal feragat" metni **yok** (grep: disclaimer/affiliat/trademark 0) → dokunulacak
+feragat bulunmadı. Binance/Pyth/TradingView/Google·X·Apple desende değil (KARAR 22 c + §0.3).
+**Server bulgusu (dokunulmadı):** markaların çoğu Server ⓘ kaynağından geliyor — `origin/sk @ 13a91769`
+`info/*.icerik.json` + `info-tr` (EN 60+ · TR 30+ geçiş; web tablo ile ekranda kapatıyor). Ayrıca ⓘ alt satırı **kararRef**
+tasarım belgesi başlıklarını gösteriyor: "Presentation prototype", "real Jupiter Perps flow", "Jupiter in the game",
+"official Jupiter tools", "Jupiter license" … (8 ifade, `keep.decisionRef`, kaynak atfı sayıldı). Kalıcı çözüm Server'da:
+metinde rol adı + kararRef başlıkları; o gün web tablosunun satırları kendiliğinden işsiz kalır (nöbet bayat ifadeyi yakalar).
+
+**K5 · TR kapısı (KARAR 23).** Kapı tek yerde: `src/i18n/index.ts` `pendingCount` / `listedLangs` / `LISTED_LANGS`, sayım
+**parite testiyle aynı liste** (`PENDING` = `tr-pending.json`; parite testi artık buradan okur). Pending > 0 → TR listelenmez;
+ara eşik yok. `lang.ts` `detectLang(listed)`: listelenmemiş dil yalnız `?lang=` ile açılır, saklı seçim ya da tarayıcı dili
+açamaz (EN'e düşer). Seçici: `components/layout/LanguageItems.tsx` (More menüsü; tek dil listeliyken **hiçbir şey çizmez** —
+bugün böyle). `<html lang>` canlı dili izler (X6; TR büyük harf İ kareyle doğrulandı). Parite satırı:
+`28 ns, 3353 EN, 1979 TR pending, 44 TR bilerek aynı` (KARAR 23 b sayımı yeni).
+**K5 · PROTOTYPE (KARAR 24).** Şerit **"● Live prices · Virtual $ · no real money · no blockchain"** / TR "● Canlı fiyat ·
+VIRTUAL $ · gerçek para yok · zincir yok" (ifade içi bölünmez boşluk; 393'te ifade ortadan kırılmıyor). "LIVE DATA" değil
+"Live prices": K9 bitene dek kalabalık üretilmiş, (b) "o build'de doğruysa" → yalnız fiyat canlı. Rozet `appbar:badge.virtual`
+= **VIRTUAL $** (TR bilerek aynı). ⓘ override iki cümlesi ("this prototype" → "the web game" / "On the web"), `info:al`
+aynı Server SHA ile yeniden koşuldu (yalnız o 2 satır). Server kaynaklı 4 "prototype" satırı tabloyla ("in-game assumption",
+"the game cuts off", "don't open on the web yet"; TR karşılıkları).
+
+**Nöbet:** `tests/urun-yuzeyi.test.ts` (11: katalog EN+TR, ⓘ çizilmiş hâli + karar satırı, kaynak koddaki dizeler, bayat
+istisna, rol sözlüğü bütünlüğü, oyuncuya söylenen "on-chain" swap örnekleri gerçekten `realtx` yoluna düşüyor; PROTOTYPE:
+katalog, ⓘ, kaynak kod — presenter hariç, şerit/rozet) · `tests/dil-kapisi.test.ts` (5). **Mutasyon 8/8 kırmızı**
+(tablo satırı sil · hariç ifadeyi bayatlat · WalletSheet'e "Jupiter Mobile" · rozet PROTOTYPE · TR kuralı geri · kapı eşiği ·
+saklı dil kapıyı aşar · html lang), hepsi geri alındı.
+**Kanıt (HEAD):** `vitest` **35 süit · 282/282** · `tsc` 0 · `vite build` OK · lint **254 uyarı, 0 hata** (taban aynı) ·
+`info:check` 0 · ad taraması 0. Kareler `karne/web/k5k11/` 22: landing · ⓘ şerit · üst çubuk · ⓘ rozet (masaüstü) · cüzdan
+sheet · QR — EN/TR × 393/masaüstü (headless Chrome CDP, 393 DPR 2 dokunmatik; yerel 3000 açık → fiyat LIVE). Yatay taşma 0.
+Rozet 393'te çizilmiyor (`sm:flex`, eskisi de öyleydi).
+**Ölçülmedi / kapsam dışı bırakıldı:** X4 canlı dil düzenli ifadesi (demo|simulated|SIM|Craft — K6 süpürmesi; bu dilimde nöbet
+yok) · X11 `fmtDays` → i18n (`core/format` sim ve worker'a giriyor; i18n'i oraya sokmak ayrı karar). ⓘ'de "realistic demo data"
+cümlesi K6'nın.
+**Çakışma:** K9 çalışma ağacı `screens/Invite.tsx`'e dokunuyor (15/65/103–114/211–220); bu dal yalnız satır 185 → 3 yollu
+birleşme temiz beklenir. AppBar'da iki satır (rozet anahtarı + `<LanguageItems />`).
+
 ## 2026-09-29 · Web birleşimi — dal `sk-web-birlesim` ← `origin/main`, worktree `CryptoHighwayApp-birlesim`
 
 Sıra (her biri `--no-ff`): C `sk-w2-i18n` + D1 `sk-w2-ns1` (ff, 19d69f2) → D2 `sk-w2-ns2` 4cffc83 → D3 `sk-w2-ns3` 79edfb4

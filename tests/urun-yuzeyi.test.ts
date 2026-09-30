@@ -165,7 +165,7 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
 
   it('the landing strip and the top-bar badge say what the build is', () => {
     for (const lang of LANGS) {
-      expect(resources[lang].landing!.strip).toMatch(/VIRTUAL \$|Virtual \$/)
+      expect(resources[lang].landing!.strip).toMatch(/VIRTUAL\s\$|Virtual\s\$/u)
       expect(resources[lang].appbar!['badge.virtual']).toBe('VIRTUAL $')
       expect(resources[lang].appbar).not.toHaveProperty('prototype')
     }
