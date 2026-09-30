@@ -1,13 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { NAMESPACES, i18n, resources, setLang, t } from '../src/i18n'
+import { NAMESPACES, PENDING, i18n, pendingCount, resources, setLang, t } from '../src/i18n'
 import { acceptLanguageHeader, normalizeLang } from '../src/i18n/lang'
-import pendingFile from '../src/i18n/tr-pending.json'
 
 // Keys still waiting for an approved Turkish text: `{ "<ns>": ["key", ...] }`.
-// They fall back to English and are counted here, never hidden.
-const PENDING = pendingFile as Record<string, string[]>
+// They fall back to English and are counted here, never hidden. Same list the TR gate reads.
 
 // Group names owned by the server SK catalog (`Server/src/content/sk/i18n/{en,tr}/<group>.json`,
 // seeded from the iOS `sk.*` keys). A web namespace may use one only as a verbatim copy.
@@ -71,8 +69,11 @@ describe('i18n catalogs: EN and TR parity', () => {
 
   afterAll(() => {
     const total = NAMESPACES.reduce((n, ns) => n + Object.keys(resources.en[ns] ?? {}).length, 0)
-    const pending = Object.values(PENDING).reduce((n, keys) => n + keys.length, 0)
-    console.info(`i18n parity: ${NAMESPACES.length} namespaces, ${total} EN keys, ${pending} TR pending (fall back to EN)`)
+    const pending = pendingCount('tr')
+    // KARAR 23 (b): strings kept in English on purpose (asset codes, VIRTUAL $, Fun/Ranked…) are
+    // TR keys with the EN text; they are not pending, and they are counted apart.
+    const same = NAMESPACES.reduce((n, ns) => n + Object.entries(resources.tr[ns] ?? {}).filter(([k, v]) => v === resources.en[ns]?.[k]).length, 0)
+    console.info(`i18n parity: ${NAMESPACES.length} namespaces, ${total} EN keys, ${pending} TR pending (fall back to EN), ${same} TR same as EN on purpose`)
   })
 })
 

@@ -268,7 +268,6 @@
     "nav.arena",
     "nav.more",
     "nav.aria",
-    "prototype",
     "cutoff",
     "trial.aria",
     "guide.aria",
@@ -1327,7 +1326,6 @@
     "cosmetic.convert"
   ],
   "landing": [
-    "strip",
     "prompt.press"
   ],
   "launch": [

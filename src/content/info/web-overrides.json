@@ -4,7 +4,7 @@
   "pages": {
     "landing.prototype": {
       "how": [
-        "No blockchain and no real money in this prototype.",
+        "No blockchain and no real money in the web game.",
         "Prices come from the game server, which reads them from Binance. Everything else is realistic demo data.",
         "Your progress is stored only in this browser. Reset clears it."
       ],
@@ -13,7 +13,7 @@
     "landing.price": {
       "how": [
         "Source: the game server, which follows Binance’s BTC trades.",
-        "In this prototype: the browser asks the game server for prices every second.",
+        "On the web: the browser asks the game server for prices every second.",
         "No fresh price for 5 s switches the badge to OFFLINE; the last real price stays and nothing is simulated. The badge returns to LIVE with the next server price."
       ],
       "connects.here": "Your browser talks only to the game server. No API key."

@@ -10,6 +10,8 @@
 import i18next from 'i18next'
 import { initReactI18next, useTranslation } from 'react-i18next'
 import { FALLBACK_LANG, LANGS, type Lang, detectLang, normalizeLang, setCurrentLang, storeLang } from './lang'
+import { applySurface } from './surface'
+import pendingFile from './tr-pending.json'
 
 type Catalog = Record<string, string>
 
@@ -18,13 +20,32 @@ const files = import.meta.glob<Catalog>('./*/*.json', { eager: true, import: 'de
 export const resources: Record<Lang, Record<string, Catalog>> = { en: {}, tr: {} }
 for (const [path, catalog] of Object.entries(files)) {
   const m = /^\.\/(en|tr)\/([^/]+)\.json$/.exec(path)
-  if (m) resources[m[1] as Lang][m[2]!] = catalog
+  if (m) resources[m[1] as Lang][m[2]!] = { ...catalog }
 }
+
+// Brand names and "prototype" leave the product surface here, for every catalog (KARAR 22, 24).
+export const SURFACE_CHANGED = applySurface(resources)
 
 export const NAMESPACES = Object.keys(resources.en).sort()
 export const DEFAULT_NS = 'common'
 
-const initial = detectLang()
+// TR language gate (KARAR 23): a language is listed only when none of its keys is pending.
+// Pending keys fall back to English; the parity test counts them from this same list.
+// An unlisted language still opens with `?lang=` (tests and frames), never on its own.
+export const PENDING: Readonly<Record<string, readonly string[]>> = pendingFile
+
+export function pendingCount(lang: Lang, pending: Readonly<Record<string, readonly string[]>> = PENDING): number {
+  if (lang === FALLBACK_LANG) return 0
+  return NAMESPACES.reduce((n, ns) => n + (pending[ns]?.length ?? 0), 0)
+}
+
+export function listedLangs(pending: Readonly<Record<string, readonly string[]>> = PENDING): Lang[] {
+  return LANGS.filter((lang) => pendingCount(lang, pending) === 0)
+}
+
+export const LISTED_LANGS: readonly Lang[] = listedLangs()
+
+const initial = detectLang(LISTED_LANGS)
 setCurrentLang(initial)
 
 void i18next.use(initReactI18next).init({
@@ -41,7 +62,14 @@ void i18next.use(initReactI18next).init({
   initAsync: false,
 })
 
-i18next.on('languageChanged', (lng) => setCurrentLang(normalizeLang(lng)))
+function followLang(lang: Lang): void {
+  setCurrentLang(lang)
+  // Screen readers and CSS `uppercase` read the page language (TR dotted I).
+  if (typeof document !== 'undefined') document.documentElement.lang = lang
+}
+
+followLang(initial)
+i18next.on('languageChanged', (lng) => followLang(normalizeLang(lng)))
 
 export function setLang(lang: Lang): void {
   storeLang(lang)

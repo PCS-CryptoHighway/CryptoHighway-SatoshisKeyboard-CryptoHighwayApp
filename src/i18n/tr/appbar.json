@@ -22,5 +22,6 @@
   "day": "Gün {{days}}",
   "connect": "Bağla",
   "guide.go": "GİT",
-  "guide.step.lfa.title": "Laser Focus Again"
+  "guide.step.lfa.title": "Laser Focus Again",
+  "badge.virtual": "VIRTUAL $"
 }

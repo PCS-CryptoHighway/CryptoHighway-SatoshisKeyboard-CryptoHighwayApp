@@ -1,0 +1,553 @@
+{
+  "about": [
+    "Product-surface wording table, applied to every catalog once at load (src/i18n/surface.ts).",
+    "KARAR 22 (DERSLER.md): no third-party brand name on screen; each role has one name, from the brands namespace (i18n/{en,tr}/brands.json).",
+    "KARAR 24: the word PROTOTYPE does not stay in the product; the build is named for what it is.",
+    "rules: [pattern, replacement] per language, applied in order, case-insensitive. {role} = brands:<role> in the same language.",
+    "A replacement at a sentence start is capitalised; a match written in capitals gets a capitalised replacement.",
+    "keep: KARAR 22 (c) exceptions, each an exact phrase with its reason. Rules never touch a kept phrase; the guard test fails if a kept phrase disappears.",
+    "outside: names KARAR 22 (c) places outside the brand set; they are not matched at all.",
+    "Source catalogs stay as written: info.json is a verbatim mirror of the Server (scripts/info-tr-al.ts)."
+  ],
+  "brandPattern": "\\b(Phantom|MetaMask|Jupiter|Reown|Kora|WalletConnect)\\b",
+  "prototypePattern": "prototyp|prototip",
+  "outside": {
+    "Binance, Pyth, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
+    "BTC, ETH, SOL, JUP and the asset name Jupiter": "asset codes and names as live price reference (KARAR 22 c)",
+    "TradingView": "chart attribution required by the licence (KARAR 22 c, X10)",
+    "Google, X, Apple": "sign-in methods named by plan 0.3 (Passkey -> Sign in with Apple, Social -> Google)"
+  },
+  "rules": {
+    "en": [
+      [
+        "^(?:Phantom|MetaMask|Jupiter Wallet)$",
+        "{browserWallet}"
+      ],
+      [
+        "^Jupiter Mobile$",
+        "{mobileWallet}"
+      ],
+      [
+        "^in Phantom$",
+        "in your wallet"
+      ],
+      [
+        "Phantom, Jupiter Wallet or any Solana wallet",
+        "any Solana wallet"
+      ],
+      [
+        "Phantom, Jupiter Wallet,? (?:and )?MetaMask",
+        "{browserWallets}"
+      ],
+      [
+        "Jupiter Wallet Kit",
+        "the {walletConnector}"
+      ],
+      [
+        "Reown['’]s WalletConnect infrastructure",
+        "{walletProvider.gen} infrastructure"
+      ],
+      [
+        "Reown['’]s",
+        "{walletProvider.gen}"
+      ],
+      [
+        "\\bin Jupiter Mobile\\b",
+        "{mobileWallet.loc}"
+      ],
+      [
+        "Jupiter Mobile",
+        "a {mobileWallet}"
+      ],
+      [
+        "\\bin Phantom\\b",
+        "{browserWallet.loc}"
+      ],
+      [
+        "Kora fee payer",
+        "{feePayer}"
+      ],
+      [
+        "\\bKora\\b",
+        "the {feePayer}"
+      ],
+      [
+        "\\bis in Jupiter Lock\\b",
+        "is an on-chain {tokenLock}"
+      ],
+      [
+        "Jupiter Lock",
+        "the {tokenLock}"
+      ],
+      [
+        "Jupiter Studio['’]s bonding-curve rules",
+        "{bondingLaunch} rules"
+      ],
+      [
+        "Jupiter Perps(?: ·)? flow",
+        "{leveragedFlow}"
+      ],
+      [
+        "Jupiter Perps['’] on-chain custody",
+        "the {perpsVenue}’s custody"
+      ],
+      [
+        "the Jupiter Perps position accounts",
+        "the {perpsVenue}’s position accounts"
+      ],
+      [
+        "Jupiter Perps['’]",
+        "the {perpsVenue}’s"
+      ],
+      [
+        "\\bon Jupiter Perps\\b",
+        "{perpsVenue.loc}"
+      ],
+      [
+        "Jupiter Perps",
+        "an {perpsVenue}"
+      ],
+      [
+        "Jupiter['’]s (?:hosted )?Trading MCP(?: \\(mcp\\.jup\\.ag\\))?",
+        "a {swapService}"
+      ],
+      [
+        "prepared through mcp\\.jup\\.ag",
+        "prepared through a {swapService}"
+      ],
+      [
+        "\\ba Jupiter swap\\b",
+        "a swap"
+      ],
+      [
+        "Jupiter swaps",
+        "{onChainSwap}s"
+      ],
+      [
+        "Jupiter Swap['’]s",
+        "the {swapRouter}’s"
+      ],
+      [
+        "the Jupiter Plugin",
+        "the {swapPlugin}"
+      ],
+      [
+        "Jupiter Plugin",
+        "{swapPlugin}"
+      ],
+      [
+        " · Jupiter Send$",
+        ""
+      ],
+      [
+        "with Jupiter Send",
+        "{giftSend.with}"
+      ],
+      [
+        "Jupiter Send",
+        "{giftSend}"
+      ],
+      [
+        "on Jupiter['’]s Prediction Arcade",
+        "in a {predictionArcade}"
+      ],
+      [
+        "Jupiter Prediction Arcade",
+        "{predictionArcade}"
+      ],
+      [
+        ", as in Jupiter Gacha",
+        ""
+      ],
+      [
+        ", as on Jupiter",
+        ""
+      ],
+      [
+        "Say it with Jupiter in the sentence",
+        "Say “on-chain” in the sentence"
+      ],
+      [
+        "\\bthrough Jupiter\\b",
+        "on-chain"
+      ],
+      [
+        "\\bon Jupiter\\b",
+        "on-chain"
+      ],
+      [
+        "\\bas Jupiter\\b",
+        "as an {perpsVenue}"
+      ],
+      [
+        "\\(prototype assumption\\)",
+        "(in-game assumption)"
+      ],
+      [
+        "\\ba prototype assumption\\b",
+        "an in-game assumption"
+      ],
+      [
+        "this prototype cuts off",
+        "the game cuts off"
+      ],
+      [
+        "don['’]t open in this prototype",
+        "don’t open on the web yet"
+      ],
+      [
+        "this prototype has no chain",
+        "the web game has no chain"
+      ]
+    ],
+    "tr": [
+      [
+        "\\bon Jupiter\\b",
+        "on-chain"
+      ],
+      [
+        "Cümlede Jupiter geçsin",
+        "Cümlede “on-chain” geçsin"
+      ],
+      [
+        "Jupiter üzerinden",
+        "zincir üstünde"
+      ],
+      [
+        "Jupiter['’]ın barındırdığı Trading MCP ile \\(mcp\\.jup\\.ag\\)",
+        "{swapService.with}"
+      ],
+      [
+        "Jupiter Prediction Arcade",
+        "{predictionArcade}"
+      ],
+      [
+        ", Jupiter['’]daki gibi",
+        ""
+      ],
+      [
+        "Phantom['’]da",
+        "{browserWallet.loc}"
+      ],
+      [
+        "Kora üzerinden",
+        "{feePayer} üzerinden"
+      ],
+      [
+        "\\bKora\\b",
+        "{feePayer}"
+      ],
+      [
+        "Jupiter swap['’]ları",
+        "{onChainSwap}'lar"
+      ],
+      [
+        "Jupiter Send ile",
+        "{giftSend.with}"
+      ],
+      [
+        "Jupiter Mobile['’]da",
+        "{mobileWallet.loc}"
+      ],
+      [
+        "Jupiter Studio['’]nun bonding-curve kurallarıyla",
+        "{bondingLaunch} kurallarıyla"
+      ],
+      [
+        "Jupiter Perps akışı",
+        "{leveragedFlow}"
+      ],
+      [
+        "Jupiter Perps['’]te",
+        "{perpsVenue.loc}"
+      ],
+      [
+        "Jupiter Perps biçiminde",
+        "{perpsVenue} biçiminde"
+      ],
+      [
+        "Jupiter Plugin üzerinden",
+        "{swapPlugin} üzerinden"
+      ],
+      [
+        "Kilit Jupiter Lock['’]tadır",
+        "Kilit zincir üstü bir {tokenLock}dir"
+      ],
+      [
+        "Reown['’]ın WalletConnect altyapısına",
+        "{walletProvider.gen} altyapısına"
+      ],
+      [
+        "Reown['’]ın",
+        "{walletProvider.gen}"
+      ],
+      [
+        "\\(prototip varsayımı\\)",
+        "(oyun içi varsayım)"
+      ],
+      [
+        "bu prototip 00:00",
+        "oyun 00:00"
+      ],
+      [
+        "bu prototipte açılmaz",
+        "web'de henüz açılmaz"
+      ]
+    ]
+  },
+  "keep": {
+    "en": {
+      "info:arcade.round.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter for SpaceX (SPCX)"
+        ]
+      },
+      "info:arcade.stocks.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter’s SPCX"
+        ]
+      },
+      "info:arcade.thin.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter prices"
+        ]
+      },
+      "info:craft.fee.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "prices from Jupiter"
+        ]
+      },
+      "info:landing.price.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter for KEYS"
+        ]
+      },
+      "info:terminal.chart.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter for KEYS"
+        ]
+      },
+      "info:terminal.markets.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter for the rest"
+        ]
+      },
+      "info:terminal.feed.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter’s free plan",
+          "fall back to Jupiter"
+        ]
+      },
+      "info:terminal.feed.tradeoffs.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter prices"
+        ]
+      },
+      "info:wallet.value.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "prices from Jupiter"
+        ]
+      },
+      "info:events.page.what": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Predict’s"
+        ]
+      },
+      "info:events.page.how.2": {
+        "why": "dataSource",
+        "allow": [
+          "from Jupiter"
+        ]
+      },
+      "info:events.page.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Predict"
+        ]
+      },
+      "info:events.contract.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Predict"
+        ]
+      },
+      "info:token.card.how.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter verification"
+        ]
+      },
+      "info:token.card.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Tokens API"
+        ]
+      },
+      "terminal:token.verified": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter verified"
+        ]
+      },
+      "info:vote.markets.how.0": {
+        "why": "dataSource",
+        "allow": [
+          "verified on Jupiter"
+        ]
+      },
+      "info:vote.markets.how.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter’s 0–100 score"
+        ]
+      },
+      "info:vote.markets.connects.product": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Tokens API"
+        ]
+      },
+      "forge:ladder.real.pal": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter Perps’ cap"
+        ]
+      },
+      "info:terminal.leverage.how.6": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter Perps’ cap"
+        ]
+      },
+      "info:arcade.pool.how.4": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter takes 1%"
+        ]
+      },
+      "info:transparency.referral.how.1": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter keeps 20%"
+        ]
+      },
+      "info:vote.company.how.0": {
+        "why": "sourceTrail",
+        "allow": [
+          "On Jupiter"
+        ]
+      },
+      "info:vote.weight.how.1": {
+        "why": "sourceTrail",
+        "allow": [
+          "JUP staked on Jupiter"
+        ]
+      },
+      "info:arcade.page.tradeoffs.2": {
+        "why": "legal",
+        "allow": [
+          "Jupiter’s license"
+        ]
+      },
+      "info:launch.page.tradeoffs.1": {
+        "why": "legal",
+        "allow": [
+          "Jupiter is asked for written approval"
+        ]
+      }
+    },
+    "tr": {
+      "info:events.page.what": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter Predict'in"
+        ]
+      },
+      "info:events.page.how.2": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter'dan"
+        ]
+      },
+      "info:token.card.how.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter doğrulaması"
+        ]
+      },
+      "info:vote.markets.how.0": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter'da doğrulanmış"
+        ]
+      },
+      "info:vote.markets.how.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter'ın bot ve kopya"
+        ]
+      },
+      "info:arcade.pool.how.4": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter %1 alır"
+        ]
+      },
+      "info:transparency.referral.how.1": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter bunun %20'sini"
+        ]
+      },
+      "info:vote.company.how.0": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter'da takım"
+        ]
+      },
+      "info:vote.weight.how.1": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter'da stake edilen JUP"
+        ]
+      },
+      "info:arcade.page.tradeoffs.2": {
+        "why": "legal",
+        "allow": [
+          "Jupiter'ın lisansı"
+        ]
+      },
+      "info:launch.page.tradeoffs.1": {
+        "why": "legal",
+        "allow": [
+          "Jupiter'dan sanal token lansmanı için yazılı onay"
+        ]
+      }
+    },
+    "decisionRef": {
+      "why": "sourceTrail",
+      "note": "the decision line cites design-document sections by their titles; a citation names its source, it claims no partnership (KARAR 22 c). The titles live in the Server (kararRef).",
+      "allow": [
+        "Presentation prototype",
+        "prototype plan",
+        "Binance + Jupiter",
+        "official Jupiter tools",
+        "Jupiter Prediction Arcade (live trade feed)",
+        "Jupiter license",
+        "real Jupiter Perps flow",
+        "Jupiter in the game"
+      ]
+    }
+  }
+}
