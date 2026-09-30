@@ -2,6 +2,39 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-09-30 · BTC Fall i18next + TR onayı + canvas renkleri — dal `sk-w4-btcfall` ← `origin/main` @ 88ce4fe, worktree `CryptoHighwayApp-btcfall2`
+
+Birleşim açığının iki btcfall maddesi kapandı. Oyun kuralı ve fizik değişmedi (`rules.ts`ten yalnız renk alanı taşındı).
+- **i18next:** `BtcFall.tsx` `useTranslation('btcfall')` (`src/i18n` hub'ı); ekranın kendi `t()`'si (`games/btcfall/i18n.ts`) silindi.
+  EN tek kaynak `src/i18n/en/btcfall.json` (39 anahtar, metin değişmedi).
+- **TR onayı — araç `scripts/tr-onay.ts <ns> [--write|--check]`** (salt okur, `git show`): aday yalnız onaylı kaynaktan —
+  web'in onaylı `tr/*.json`u (pending hariç) · iOS 2.0 `IOS` `origin/sk` `*.strings` · iOS 1.3 `ch-repos/CryptoHighwayIOS` ·
+  Server `origin/sk-i18n` SK kataloğu; birebir EN (ya da onaylı satırın büyük harfi → TR büyük harf), **tek aday**, sonra
+  `scripts/lib/tr-denetim.ts` **sayı · yapı (yer tutucu, cümle, bitiş işareti, harf rolü) · olumsuzluk** denetimi; bağlam reddi
+  araçta gerekçesiyle listelenir. Kaynak okunamazsa exit 2 (ölçülemedi). Sonuç **6 onay · 33 pending**:
+  BTC FALL (çip/çekmece adı) · SIRADAKİ · MERDİVEN · BAŞLA · YENİDEN OYNA (iOS `SKMergeFall` aynı rol) · ÇEVRİMDIŞI (rozet).
+  Pending: SCORE (PUAN | SKOR, 2 aday) · DROPS (3 aday) · kalan 31'in onaylı kaynağı yok (iOS `SKBtcFall.strings` yalnız
+  güç adlarını büyük harfle taşıyor, web cümlesi farklı). Rapor `karne/web/btcfall2/tr-onay.txt`.
+- **Renkler:** `src/theme/btcfall.ts` — tahta = `palette.ink` (tema), ışık/seçim halkası/tehlike kırmızısı/9 kademe malzemesi
+  Unity değerleri (iki temada aynı, kimlik). `render.ts` yalnız oradan boyar; çıktı dizeleri öncekiyle aynı değer.
+  `theme-lint` KNOWN_LEAKS'ten iki btcfall satırı düştü (5 satır kaldı, hepsi A'nın) + iki temada btcfall rengi testi.
+- **Nöbet `tests/btcfall/nobet.test.ts`** (TypeScript AST): btcfall'da JSX metni, metin niteliği (alt/title/aria-label),
+  JSX içi dize, özel katalog içe aktarımı, sabit canvas metni → kırmızı; hex / rgb()/hsl() / adlı renk / `--color-` okuma /
+  renk tablosu → kırmızı. `tests/btcfall/i18n.test.ts` i18next üstünden + her TR satırı denetimden geçer.
+  **Mutasyon 7/7 kırmızı** (halka rgba · `'white'` · JSX "START" · `alt="coin"` · `en/btcfall.json` içe aktarımı ·
+  TR "BAĞLI DEĞİL" (olumsuzluk eklendi) · `fillText('SCORE')`), hepsi geri alındı.
+
+**Kanıt (HEAD 0ea2b61):** `vitest` **34 süit · 277/277** (266 + 11) · `tsc` 0 · `vite build` OK · lint 254 uyarı · 0 hata (değişmedi) ·
+parite `27 ns, 3330 EN, 1975 TR pending (%59,3)` (1981 → 1975) · `tr-onay --check` taze · ad taraması 0.
+Kareler `karne/web/btcfall2/` **16** = CH + amber × EN + TR × 393 + masaüstü × boşta + oyun içi (Vite 5193, başsız Chrome CDP,
+gerçek fare girdisiyle 10 düşüş); konsol hatası 0, yatay taşma 0. **Deneme birleşimi** (`merge-tree` + geçici worktree):
+`sk-w4-k9` temiz, 36 süit 296/296 · `sk-w4-k5k11` temiz, 36 süit 293/293; `src/i18n` ortak dosyalarında çakışma yok.
+
+**Açık:** 33 pending TR → onaylı kaynak doğunca `node scripts/tr-onay.ts btcfall --write` (iOS BTC Fall ekran dilimleri I5-a…e
+metni ekleyince) · SCORE/DROPS çok adaylı (PUAN/SKOR) → TR sözlük kararı · `over.ledgerBad` `{{reason}}` defter kodu
+(`drop-gap` gibi, kimlik) ve `core/format` `fmtAgo`/`fmtDuration` birimleri (s/m/h) İngilizce — ortak dosya, sahibi yok ·
+`<html lang>` K5'in (`sk-w4-k5k11`) · `main`e ff orkestranın.
+
 ## 2026-09-29 · Web birleşimi — dal `sk-web-birlesim` ← `origin/main`, worktree `CryptoHighwayApp-birlesim`
 
 Sıra (her biri `--no-ff`): C `sk-w2-i18n` + D1 `sk-w2-ns1` (ff, 19d69f2) → D2 `sk-w2-ns2` 4cffc83 → D3 `sk-w2-ns3` 79edfb4
