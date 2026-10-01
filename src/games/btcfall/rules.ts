@@ -3,7 +3,7 @@
 // ProjectSettings); none is tuned. The server's consistency check (M4 note 4.4) reads the
 // same tables, so this file is pure: no DOM, no time, no randomness beyond the seed.
 
-import { seedHash, unitHash } from '../../sim/hash'
+import { seedHash, unitHash } from '@ch/sk-core/rules/hash'
 
 // Tier ladder: two of a tier that touch become one of the next. T9 never merges.
 // Unity: Tier.cs TIER_1..TIER_9; prefabs Tier_N_MergeItem; sprites CryptoLogos/*.

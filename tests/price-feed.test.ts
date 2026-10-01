@@ -2,7 +2,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { coinOf, pricesFromFrame } from '../src/api/priceFeed'
-import { candlesFromPoints, followCandles, roundResultsFromCandles, type Candle } from '../src/sim/candles'
+import { candlesFromPoints, followCandles, roundResultsFromCandles } from '../src/sim/candles'
+import type { Candle } from '@ch/sk-core/rules/candles'
 import { STALE_MS, subscribeFeedStatus, subscribePrice, type FeedStatus, type PriceTick } from '../src/sim/prices'
 
 const MIN = 60_000
@@ -23,7 +24,7 @@ describe('price feed: server only', () => {
   it('no browser code calls an exchange directly', () => {
     const files = (dir: string): string[] =>
       readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? files(join(dir, n)) : /\.tsx?$/.test(n) ? [join(dir, n)] : []))
-    for (const file of files('src')) expect(readFileSync(file, 'utf8'), file).not.toMatch(/binance\.(com|vision)|wss:\/\/stream\./)
+    for (const file of ['src', 'packages/sk-core/src'].flatMap(files)) expect(readFileSync(file, 'utf8'), file).not.toMatch(/binance\.(com|vision)|wss:\/\/stream\./)
   })
 })
 

@@ -5,7 +5,7 @@ import map from '../src/i18n/surface-map.json'
 import { INFO, infoEntry, type InfoId } from '../src/content/info'
 import { NAMESPACES, SURFACE_CHANGED, resources, setLang } from '../src/i18n'
 import { BRAND_PATTERN, KEEP, PROTOTYPE_PATTERN, surfaceText } from '../src/i18n/surface'
-import { parseCommand } from '../src/sim/agent'
+import { parseCommand } from '@ch/sk-core/rules/agent'
 
 // Product-surface guard (KARAR 22 brand names, KARAR 24 "prototype"). What the player can read
 // is checked after the wording table ran: every catalog string in EN and TR, every info sheet
@@ -42,13 +42,14 @@ function sourceFiles(dir: string): string[] {
   })
 }
 const withoutComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-const SOURCES = sourceFiles('src').map((file) => ({ file, text: withoutComments(readFileSync(file, 'utf8')) }))
+// @ch/sk-core ships inside the same product (the web bundles its source), so its source is read too.
+const SOURCES = ['src', 'packages/sk-core/src'].flatMap(sourceFiles).map((file) => ({ file, text: withoutComments(readFileSync(file, 'utf8')) }))
 
 // KARAR 22 (c): outside the brand set. Asset name "Jupiter" for JUP and the price source label.
 const SOURCE_KEEP: Record<string, { why: string; allow: string[] }> = {
-  'src/config/arcade-markets.ts': { why: 'asset name + dataSource', allow: ["name: 'Jupiter'", "source: 'Jupiter · SPCX'", "source: 'Jupiter'"] },
-  'src/config/markets.ts': { why: 'asset name', allow: ["name: 'Jupiter'"] },
-  'src/sim/community.ts': { why: 'dataSource', allow: ['Jupiter verified'] },
+  'packages/sk-core/src/config/arcade-markets.ts': { why: 'asset name + dataSource', allow: ["name: 'Jupiter'", "source: 'Jupiter · SPCX'", "source: 'Jupiter'"] },
+  'packages/sk-core/src/config/markets.ts': { why: 'asset name', allow: ["name: 'Jupiter'"] },
+  'packages/sk-core/src/rules/community.ts': { why: 'dataSource', allow: ['Jupiter verified'] },
 }
 // KARAR 24: the presenter panel is a separate tool, not the product. `landing.prototype` is an
 // info id owned by the Server (never drawn); surface.ts is the table machinery itself.

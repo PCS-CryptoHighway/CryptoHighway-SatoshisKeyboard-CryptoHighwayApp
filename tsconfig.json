@@ -12,7 +12,8 @@
     "resolveJsonModule": true,
     "useDefineForClassFields": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "@ch/sk-core/*": ["./packages/sk-core/src/*"] }
   },
   "include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
 }

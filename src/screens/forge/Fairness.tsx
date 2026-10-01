@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
-import { verifyRoll } from '../../sim/dice'
+import { verifyRoll } from '@ch/sk-core/rules/dice'
 import { useGame } from '../../store/store'
 
 // Shows the committed seed hash, lets the player set their own seed, and recomputes revealed rolls.

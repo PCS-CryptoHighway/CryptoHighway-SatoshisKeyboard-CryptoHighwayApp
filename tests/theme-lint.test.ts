@@ -5,17 +5,20 @@ import { BTCFALL_COLORS_BY_THEME } from '../src/theme/btcfall'
 import { PALETTES, type Palette } from '../src/theme/palette'
 import { TIER_COLORS_BY_THEME } from '../src/theme/tiers'
 
-// Raw colours live only in src/theme. Everything else reads a token, so a theme is one file.
+// Raw colours live only in the theme homes: every theme's values in @ch/sk-core (theme/), this page's CSS tokens in
+// src/theme. Everything else reads a token, so a theme is one file.
+const THEME_HOMES = [join('src', 'theme'), join('packages', 'sk-core', 'src', 'theme')]
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
-    if (statSync(path).isDirectory()) return path === join('src', 'theme') ? [] : sourceFiles(path)
+    if (statSync(path).isDirectory()) return THEME_HOMES.includes(path) ? [] : sourceFiles(path)
     return /\.(ts|tsx|css)$/.test(name) ? [path] : []
   })
 }
 
-const SOURCES = sourceFiles('src').map((file) => ({ file, lines: readFileSync(file, 'utf8').split('\n') }))
+// @ch/sk-core ships inside the same product (the web bundles its source), so its source is read too.
+const SOURCES = ['src', 'packages/sk-core/src'].flatMap(sourceFiles).map((file) => ({ file, lines: readFileSync(file, 'utf8').split('\n') }))
 
 function hits(pattern: RegExp): string[] {
   return SOURCES.flatMap(({ file, lines }) =>

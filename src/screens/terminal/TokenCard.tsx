@@ -1,6 +1,6 @@
 import { Info } from '../../components/info/Info'
 import { StatusBadge } from '../../components/layout/StatusBadge'
-import { MARKET_BY_ID, type MarketId } from '../../config/markets'
+import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { useTranslation } from '../../i18n'
 import { useTerminal } from './terminalStore'
 

@@ -1,6 +1,6 @@
 import { Info } from '../../components/info/Info'
-import { MARKETS, type Market } from '../../config/markets'
-import { fmtPrice } from '../../core/format'
+import { MARKETS, type Market } from '@ch/sk-core/config/markets'
+import { fmtPrice } from '@ch/sk-core/core/format'
 import { useFeedStatus, usePrices, useQuote, useWatchSymbols } from '../../store/prices'
 import { useTerminal } from './terminalStore'
 import { useTranslation } from '../../i18n'

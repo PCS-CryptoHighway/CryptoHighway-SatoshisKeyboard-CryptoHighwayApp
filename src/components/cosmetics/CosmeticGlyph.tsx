@@ -1,4 +1,4 @@
-import type { CosmeticKind, Rarity } from '../../sim/cosmetics'
+import type { CosmeticKind, Rarity } from '@ch/sk-core/rules/cosmetics'
 import { palette } from '../../theme/palette'
 
 export const RARITY_COLOR: Record<Rarity, string> = palette.rarity

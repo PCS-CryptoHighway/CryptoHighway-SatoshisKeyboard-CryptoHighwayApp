@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createWorkerCore } from '../src/sim/worker-core'
+import { createWorkerCore } from '../src/rules/worker-core'
 
 describe('simulation worker protocol', () => {
   it('answers init with ready', () => {

@@ -1,6 +1,6 @@
 import { create } from 'zustand'
-import type { MarketId } from '../../config/markets'
-import type { Side } from '../../sim/perps'
+import type { MarketId } from '@ch/sk-core/config/markets'
+import type { Side } from '@ch/sk-core/rules/perps'
 import type { TerminalMode } from '../../store/store'
 
 export type OrderForm = { side: Side; margin: string; tp: string; sl: string; trailPct: string }

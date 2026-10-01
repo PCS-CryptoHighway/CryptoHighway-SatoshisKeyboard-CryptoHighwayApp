@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { KEYS_STEPS, TIERS, TOTAL_LEVELS, batteryCost, keyboardName, leverageOf } from '../src/sim/keyboard'
+import { KEYS_STEPS, TIERS, TOTAL_LEVELS, batteryCost, keyboardName, leverageOf } from '../src/rules/keyboard'
 
 describe('keyboard ladder', () => {
   it('has 2,490 levels from 1x to 250x', () => {

@@ -12,7 +12,7 @@ vi.stubGlobal('localStorage', {
 })
 
 const { useGame } = await import('../src/store/store')
-const { ARENA, royaleCosmetic, royaleGold, royaleSchedule } = await import('../src/sim/arena')
+const { ARENA, royaleCosmetic, royaleGold, royaleSchedule } = await import('@ch/sk-core/rules/arena')
 
 const T0 = Date.parse('2026-09-15T12:03:20Z')
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ForgeItemKind } from '../../sim/forge'
+import type { ForgeItemKind } from '@ch/sk-core/rules/forge'
 
 type ForgeSelection = {
   kind: ForgeItemKind

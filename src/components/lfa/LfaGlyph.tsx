@@ -1,5 +1,5 @@
-import type { Rarity } from '../../sim/cosmetics'
-import type { LfaBaseId } from '../../sim/lfa'
+import type { Rarity } from '@ch/sk-core/rules/cosmetics'
+import type { LfaBaseId } from '@ch/sk-core/rules/lfa'
 import { RARITY_COLOR } from '../cosmetics/CosmeticGlyph'
 
 // One mark per LFA item kind, tinted by rarity.

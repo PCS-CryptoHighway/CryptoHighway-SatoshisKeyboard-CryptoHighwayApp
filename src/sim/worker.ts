@@ -1,5 +1,5 @@
-import type { ToWorker } from './protocol'
-import { createWorkerCore } from './worker-core'
+import type { ToWorker } from '@ch/sk-core/rules/protocol'
+import { createWorkerCore } from '@ch/sk-core/rules/worker-core'
 
 // Bots, order books and leaderboards run here so the main thread stays free for input.
 const core = createWorkerCore()

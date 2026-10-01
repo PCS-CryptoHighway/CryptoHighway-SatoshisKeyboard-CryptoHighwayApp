@@ -1,11 +1,10 @@
 import { coinOf, fetchChart, type ChartPoint } from '../api/priceFeed'
 import { subscribeFeedStatus, subscribePrice, type FeedStatus } from './prices'
+import { applyTick, type Candle } from '@ch/sk-core/rules/candles'
 
 // One-minute candles: history from the game server's price record, then built live from price ticks.
 // The server keeps prices, not candles: minutes with second-level prices get their real high and low;
 // older minutes hold one price, so their candle opens at the previous minute's close.
-
-export type Candle = { time: number; open: number; high: number; low: number; close: number }
 
 // Folds [ms, price] points into one-minute candles. Pure; exported for tests.
 export function candlesFromPoints(minutePoints: readonly ChartPoint[], secondPoints: readonly ChartPoint[]): Candle[] {
@@ -69,14 +68,6 @@ export async function fetchRoundResults(symbol: string, interval: '1m' | '5m' | 
   const candles = await fetchCandles(symbol, 1_000, signal)
   if (!candles) return null
   return roundResultsFromCandles(candles, interval, limit, now)
-}
-
-// Folds a trade tick into the current candle, or starts the next one.
-export function applyTick(last: Candle | undefined, price: number, tsMs: number): { candle: Candle; isNew: boolean } | null {
-  const time = Math.floor(tsMs / 60_000) * 60
-  if (!last || time > last.time) return { candle: { time, open: price, high: price, low: price, close: price }, isNew: true }
-  if (time < last.time) return null
-  return { candle: { ...last, high: Math.max(last.high, price), low: Math.min(last.low, price), close: price }, isNew: false }
 }
 
 export type CandleSink = {

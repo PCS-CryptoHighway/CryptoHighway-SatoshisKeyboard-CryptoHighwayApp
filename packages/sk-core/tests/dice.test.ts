@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { commitSeed, rollBps, verifyRoll } from '../src/sim/dice'
+import { commitSeed, rollBps, verifyRoll } from '../src/rules/dice'
 
 describe('verifiable dice', () => {
   it('gives the same roll for the same seeds and nonce', () => {

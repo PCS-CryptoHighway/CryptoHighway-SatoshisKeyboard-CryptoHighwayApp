@@ -1,9 +1,9 @@
-import { DEMO } from '../config/demo-params'
-import { FORGE_PARAMS } from '../config/forge'
-import { fmtAmount, fmtKeys } from '../core/format'
-import { capProblem, chanceBps, nextStep, stepCost, type ForgeItemKind, type ForgeStep, type StepCost } from '../sim/forge'
-import { mintCostH2O } from '../sim/nft'
-import type { Position } from '../sim/perps'
+import { DEMO } from '@ch/sk-core/config/demo-params'
+import { FORGE_PARAMS } from '@ch/sk-core/config/forge'
+import { fmtAmount, fmtKeys } from '@ch/sk-core/core/format'
+import { capProblem, chanceBps, nextStep, stepCost, type ForgeItemKind, type ForgeStep, type StepCost } from '@ch/sk-core/rules/forge'
+import { mintCostH2O } from '@ch/sk-core/rules/nft'
+import type { Position } from '@ch/sk-core/rules/perps'
 import type { Balances, Keyboard, Master, Scrolls } from './store'
 
 export type ForgeArgs = { kind: ForgeItemKind; id: string; boost: boolean; material: 'copy' | string; solUsd: number }

@@ -1,7 +1,7 @@
 import { Info } from '../../components/info/Info'
-import { fmtAmount, fmtKeys } from '../../core/format'
+import { fmtAmount, fmtKeys } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../i18n'
-import { tierName } from '../../sim/keyboard'
+import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useGame } from '../../store/store'
 
 export function ForgeLog() {

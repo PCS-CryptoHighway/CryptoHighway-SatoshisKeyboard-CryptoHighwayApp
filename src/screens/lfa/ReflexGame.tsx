@@ -5,11 +5,11 @@ import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Info } from '../../components/info/Info'
 import { KeyboardArt, type KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { clock } from '../../core/clock'
-import { fmtInt } from '../../core/format'
+import { fmtInt } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
-import { RARITY_LABEL } from '../../sim/cosmetics'
-import { seedHash } from '../../sim/hash'
+import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { seedHash } from '@ch/sk-core/rules/hash'
 import {
   LFA_BASE_BY_ID,
   REFLEX,
@@ -24,7 +24,7 @@ import {
   targetCode,
   targetLifeMs,
   type LfaEffects,
-} from '../../sim/lfa'
+} from '@ch/sk-core/rules/lfa'
 import { lfaLoadout, useGame, type LfaItem, type LfaRun } from '../../store/store'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'

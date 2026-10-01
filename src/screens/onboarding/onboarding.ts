@@ -1,8 +1,8 @@
 import { create } from 'zustand'
-import type { BeatId } from '../../config/onboarding-beats'
-import type { Round } from '../../sim/arcade'
-import type { StrikeField } from '../../sim/field'
-import type { ClosedTrade, Position } from '../../sim/perps'
+import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
+import type { Round } from '@ch/sk-core/rules/arcade'
+import type { StrikeField } from '@ch/sk-core/rules/field'
+import type { ClosedTrade, Position } from '@ch/sk-core/rules/perps'
 
 // The first minute's moment-to-moment state. Not persisted: a reload starts the minute again.
 

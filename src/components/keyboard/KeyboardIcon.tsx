@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { Tier } from '../../sim/keyboard'
+import type { Tier } from '@ch/sk-core/rules/keyboard'
 import { TIER_LOOK } from './tierPalette'
 import { palette } from '../../theme/palette'
 

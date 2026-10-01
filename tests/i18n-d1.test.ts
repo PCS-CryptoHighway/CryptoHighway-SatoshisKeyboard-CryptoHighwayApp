@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resources, setLang, t } from '../src/i18n'
-import { visiblePath } from '../src/sim/trial'
+import { visiblePath } from '@ch/sk-core/rules/trial'
 
 // W2-D1: landing, strike, wallet, appbar. Guards that are not about key parity alone.
 const D1 = ['landing', 'strike', 'wallet', 'appbar'] as const

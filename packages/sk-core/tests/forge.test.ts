@@ -12,9 +12,9 @@ import {
   nextStep,
   stepCost,
   type ForgeParams,
-} from '../src/sim/forge'
-import { demoMintAddress, mintCostH2O } from '../src/sim/nft'
-import { BUYBACK_RATE, PACKS, buybackAmount, pickCosmetic, pickOdds } from '../src/sim/packs'
+} from '../src/rules/forge'
+import { demoMintAddress, mintCostH2O } from '../src/rules/nft'
+import { BUYBACK_RATE, PACKS, buybackAmount, pickCosmetic, pickOdds } from '../src/rules/packs'
 
 const f = DEMO.forge
 const params: ForgeParams = {

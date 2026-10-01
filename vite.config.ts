@@ -2,6 +2,7 @@ import { defineConfig, type Connect } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { versionFile } from './scripts/version-plugin'
+import { SK_CORE_ALIAS } from './scripts/sk-core-alias'
 
 // The game answers at /fun and /ranked (and every screen under them); its files live under /game/.
 // In production the server does this (Server src/features/sk-web); here the dev and preview servers do the same.
@@ -28,6 +29,9 @@ const SK_API_TARGET = process.env.SK_API_TARGET ?? 'http://localhost:3000'
 
 export default defineConfig({
   base: GAME_BASE,
+  // @ch/sk-core is read from its source (packages/sk-core/src), so the web bundle is built from the same files the
+  // package's own build ships.
+  resolve: { alias: SK_CORE_ALIAS },
   plugins: [
     react(),
     tailwindcss(),

@@ -1,5 +1,5 @@
-import { profitableDayRun, type QuestSnapshot } from '../sim/growth'
-import type { PathCheck } from '../sim/trial'
+import { profitableDayRun, type QuestSnapshot } from '@ch/sk-core/rules/growth'
+import type { PathCheck } from '@ch/sk-core/rules/trial'
 import type { useGame } from './store'
 
 type State = ReturnType<typeof useGame.getState>

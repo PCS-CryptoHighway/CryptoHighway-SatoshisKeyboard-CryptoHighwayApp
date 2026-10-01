@@ -5,14 +5,14 @@ import { CosmeticGlyph, RARITY_COLOR } from '../components/cosmetics/CosmeticGly
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { DEMO } from '../config/demo-params'
+import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount } from '../core/format'
+import { fmtAmount } from '@ch/sk-core/core/format'
 import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL, type Rarity } from '../sim/cosmetics'
-import { BUYBACK_RATE, PACKS, buybackAmount, type PackCurrency, type PackDef } from '../sim/packs'
+import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL, type Rarity } from '@ch/sk-core/rules/cosmetics'
+import { BUYBACK_RATE, PACKS, buybackAmount, type PackCurrency, type PackDef } from '@ch/sk-core/rules/packs'
 import { useGame, type PackOpening } from '../store/store'
 
 const CURRENCY_LABEL_KEY: Record<PackCurrency, string> = { gold: 'packs:currency.gold', h2o: 'packs:currency.h2o', keys: 'packs:currency.keys' }

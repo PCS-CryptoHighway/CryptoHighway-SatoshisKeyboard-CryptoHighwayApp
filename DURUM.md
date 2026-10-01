@@ -2,6 +2,38 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-01 · W-A1 — `@ch/sk-core` doğdu (`packages/sk-core`), dal `sk-w5-core` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-core`, Vite 5194 (koşulmadı: arayüz değişmedi)
+
+**Ne taşındı (kopya yok, `git mv`):** `src/sim` 37 saf modül → `rules/` (**45 dosya %100 aynı içerik**; istisna `agent.ts` %99:
+`t` artık paylaşılan `i18next` örneğinden, peer `^25.4.2`) · `rules/candles.ts` = `Candle` + `applyTick` (web `sim/candles.ts`
+akış kısmını tutar) · `src/core/{rng,sha256,format}` → `core/` · `src/config/*` 7 → `config/` (+ `embed.ts`: RN kabuğunun UA ve
+köprü adı; web `core/embed.ts` onu okur) · `content/msg.ts` (Msg) · `theme/{palette,tiers}.ts` (iki temanın ham renkleri, diff 0;
+web "hangi tema" seçimini tutar ve yeniden ihraç eder) · `ports/` (Storage·Clock·Audio·Haptics·Toast·Scheduler·Analytics, her
+şekil bugünkü koddan; Haptics iOS SK'nın 5 stilinden) · `src/platform.d.ts` (paketin istediği tek iki global).
+**Web paketi kaynaktan okur:** `tsconfig` `paths` + Vite/Vitest alias (`scripts/sk-core-alias.ts`); npm workspaces; kök
+`vitest` projelerine `packages/sk-core` eklendi → `npm test`/CI 180 vektörün hepsini koşmaya devam eder.
+**Web `src`’de değişen 94 dosyanın 89’u yalnız import satırı** (denetlendi: import dışı satır 0); bilinçli düzenlenen 5: `sim/candles.ts`,
+`core/embed.ts`, `theme/{theme,palette,tiers}.ts`; ayrıca beş kaynak nöbetinin tarama kökü (aşağıda) ve kurulum dosyaları.
+
+**Kanıt (2026-10-01, load avg 300–550):** paket **152/152** (18 dosya) · web + paket **312/312** (taban 312; 43 dosya) ·
+`tsc` web 0 · paket `tsc` **5.8.3** 0 · `core:build` tsup ESM+CJS + tsc 5.8 `.d.ts` 0 · web `build` 0 + crowd-guard 0 isabet ·
+lint **254 = taban 254** (paket 0) · ad taraması 0 · web dist JS 1.940.013 → 1.940.229 bayt (+216) · yalc ile kazıma tüketicide
+CJS+ESM çalışır, `sha256("abc")` doğru, TS 5.8.3 + `@react-native/typescript-config@0.81.0` birebir ayarlarıyla tip denetimi 0.
+
+⚠ **180'in 28'i web'de kaldı (gerekçe: paralel dilimlerin dosyası):** `cutoff` 9 + `m6`–`m9` birer (4) `store/cutoff.ts`
+`buildCutoffRecord`'a bağlı (H'nin dosyası; gövde taşımak import dışı değişiklik olurdu) · `m9-store` 5 + `trial` 4 zustand
+store · `info` 5 ⓘ içeriği (K6 değiştiriyor) · `core` 1 saat (H `core/clock.ts`'e sunucu ofseti ekliyor → saat web'de kaldı,
+pakette `ClockPort`). m6–m9 dosya ikiye bölündü: kural vektörleri pakette, tek kesim vektörü web'de (metin bayt-bayt aynı).
+⚠ **Nöbet kapsamı korundu:** `crowd-source` (KARAR 21), `urun-yuzeyi` (KARAR 22), `theme-lint`, `info` (TR karakter),
+`price-feed` (borsa adresi) artık `packages/sk-core/src`'yi de okur; anahtarlar yeni yollara (`@ch/sk-core/rules/…`,
+`packages/sk-core/src/…`) taşındı. `crowd-source` "behind the gate" testi ağır yükte 5 sn sınırını bir kez aştı; aynı yükte
+taban kopyası 3,1 sn, dal 1,4 sn → yük kaynaklı, iki tam koşu yeşil.
+⚠ **Paket dist'inde KARAR 21:** kütüphane dışa açık üreteçleri taşır → `crowd-guard dist` 25 iz (çalışmada kapalı, boş döner).
+Web bundle'ı tree-shaking ile düşürür (0). Metro tree-shaking yapmaz → RN bundle'ında ölü kod olarak kalır: **A-6 ölçer ve karar verir.**
+⏸ **Açık (sırası):** `rules/cutoff` taşıması (H birleşince; +13 vektör → 165) · `api/` (H'nin Zod tipleri birleşince) · ⓘ ve
+UI katalogları (K6 + Server evi §3.2) · web `src/i18n/msg.ts` → paketten yeniden ihraç (1 satır, i18n sahibi; bugün iki eş tanım) ·
+`zustand` peer'i store taşınınca.
+
 ## 2026-09-30 · K9 — sahte kalabalık kapısı (KARAR 21), dal `sk-w4-k9` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k9`, Vite 5193
 
 **KARAR 21'in hükmü uygulandı: silme yok, kaynak tarafında bayrak.** `store/crowd.ts` tek kalabalık kaynağı

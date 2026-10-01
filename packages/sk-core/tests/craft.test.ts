@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { closesMonth, closesWeek, nextCutoffAt, weekKey } from '../src/sim/competition'
-import { PLAYER_TEAM_ID, craftBoards, periodBoard } from '../src/sim/craft-field'
-import { LANE_POOL_KEYS, laneReward, rentInKeys, teamSplit } from '../src/sim/rewards'
+import { closesMonth, closesWeek, nextCutoffAt, weekKey } from '../src/rules/competition'
+import { PLAYER_TEAM_ID, craftBoards, periodBoard } from '../src/rules/craft-field'
+import { LANE_POOL_KEYS, laneReward, rentInKeys, teamSplit } from '../src/rules/rewards'
 
 describe('lane rewards', () => {
   it('pays 625 KEYS across the top 100 on the 1/rank curve', () => {
