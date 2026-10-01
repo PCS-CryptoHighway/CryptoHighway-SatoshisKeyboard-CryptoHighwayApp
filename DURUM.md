@@ -2,6 +2,73 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-01 · K9b — üretilmiş piyasa, launch kalabalığı ve uydurma event kapısı (KARAR 29 W1–W5), dal `sk-w5-k9b` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k9b`, Vite 5195
+
+**K9 kalıbı, KARAR 29'un saydığı üç üreticiye:** `__SK_SIM_CROWD__` false iken her biri boş biçimini döner; silme yok,
+kural testleri "rules" projesinde yaşıyor (293 yeşil).
+- **W1 manip** (`sim/manip-market.ts`): `MANIP_INSTRUMENTS` boş (sKEYS… kopyaları listelenmez, etiket tablosu
+  `MANIP_BY_ID` eski kayıtlar için kalır) · `basePrice` NaN (fiyat yok) · `botImpacts` [] · `crowdReaction` null ·
+  `bookAt` boş · `walkBook` gerçek defteri yürür, ötesinde derinlik uydurmaz (karşı taraf yoksa dolum 0 → `too-big`) ·
+  `tapeAt` yalnız oyuncunun `you`/`liquidation` satırları · `recentAlarms` [].
+- **W2 launch** (`sim/launchpad.ts`): `flowsAt` yalnız sunucu (presenter) itmelerini döner — sniper/kalabalık/balina/
+  zamanlı rug yok · panik satışı `panicSale` kapı arkasında · `playerLaunch` kader/hype zarı yok · holders = gerçek
+  hesap (kendi lansmanında en çok sen; `youTokens` alanı). Eğri, ücret, `RUG_DROP`, RUG etiketi aynen.
+- **W3 events** (`sim/events.ts`): `demoMarkets` []; kripto satırları kalır. Parimutuel → H (aşağıda sözleşme).
+- **Ekran (dar istisna, K9 Legend emsali — enstrüman yokken çizilecek fiyat/defter/şerit yok):** `Manipulation.tsx`
+  boşken iOS'un `.bos` hâli: "EMPTY · NO TOKEN ON THE MARKET YET" + "LAUNCH A TOKEN" + oyuncunun kendi pozisyon/kayıt
+  kartları. Kopyada kalmış eski pozisyon NaN yerine **tam iade** (teminat + gold, `no-market`, board'a sayılmaz;
+  store `closeManip` + engine tik). `growth.ts` ⓘ canlı satırları: "No token on the market yet".
+- **W4 metin:** EN `tape.title` TAPE · `list.title` INSTRUMENTS · `trades.title` TRADES · NO NAMES (üçü iOS 2.0 satırı,
+  TR onaylı kaynaktan) · manip `page.intro` balinasız · launch toast'ları sniper'sız · events intro yalnız kripto ·
+  `list.loading` "No line open…" (OFFLINE'da sonsuz "Listing…" yerine) · yeni `market.empty/emptyBody/launch`.
+  TR: yalnız benim anahtarlarım onaylı iOS satırıyla (5); kalanlar pending (uydurma yok). ⓘ: 9 `connects.here`
+  override (manip.page/copies/market/book/position/whale, launch.status/sniper, events.page) + launch.page güncel;
+  `info.json` aynı Server ref 13a91769 ile yeniden üretildi → yalnız o anahtarlar değişti (`--check` 0 stale).
+  **Server'dan gelen ⓘ (what/how) dokunulmadı:** düzeltilmiş hâli Server 86ee3f2b+'da, K6 aynalaması taşıyor.
+
+**Nöbet:** `scripts/crowd-guard.mjs` +10 işaret (`:manip:`, `manip-events`, `:reaction:`, `:book:`, `:tape:`, `:flow:`,
+`:holders:`, `crowd-panic`, `Harbor City FC`, demo sonuç cümlesi). Zorla açık build: 10'u da düşer (38 işaretin 34'ü);
+gerçek build **0**. `tests/crowd-market.test.ts` (product): 14 test.
+**Mutasyon (16 + 1):** M1 botImpacts · M2 crowdReaction · M3 bookAt · M5 tape · M9 basePrice · M10 flowsAt · M11 holders
+zarı · M12 panik · M15 demoMarkets → test **kırmızı + build guard FAIL**; M4 walkBook derinliği · M6 tape süzgeci · M8
+enstrüman listesi · M13 kader zarı · M14 gerçek holders · M16 store iadesi → test **kırmızı**. M7 (recentAlarms kapısı)
+tek başına **yeşil kaldı**: liste boşken süzecek şey yok (eşdeğer mutant); M7+M8 birlikte → kırmızı. Hepsi geri alındı.
+
+**Kanıt (HEAD bu satır):** `vitest` 38 süit · 326/326 (rules 293 + product 33) · `tsc` 0 · `vite build` OK + crowd-guard
+0 (38 işaret) · lint 255 uyarı, 0 hata (taban 254; +1 = yeni `to="/launch"` rota literali, aynı sınıf) · ad taraması 0.
+⚠ Kararsız test (benim değil): K9'un `crowd-source` AST testi yük altında 5 sn sınırını aştı (5,69 sn; 4 koşuda 1);
+K6 dalında süre artırılmış, birleşince kapanır.
+Kareler `karne/web/k9b/` 21: manipulation · events · launch × EN/TR × 393/masaüstü (12) + launch-trades × 4 (20 sn sonra
+işlem listesinde yalnız kendi DEV alımı, HOLDERS 1) + launch boş, events OFFLINE, eski pozisyon iadesi (toast + CLOSED
+$0.00; bakiye 10.000 $/300 gold → aynı) + M0 manip + `yanyana-manipulation-393`. Yerel 3000 açıktı → fiyatlar LIVE.
+Her karede tek `@` ad oyuncunun kendisi; taşma 0; konsol hatası 0. M0 taslağı prototip yakalaması (VIRTUAL COPIES,
+"of 1,100"); iskelet aynı, fark yalnız KARAR 29'un kaldırdığı kart.
+
+**H için sözleşme (W3 parimutuel + manip, KARAR 29 d):**
+1. Events: web `useYesCents` (`Events.tsx:27-38`, `lineYesCents` normCdf) → Server `/sk/events*` **oranı** (fiyat değil);
+   kural `sk-etkinlik/etkinlik.rules.ts` (arcade `settle()`; kazanan tarafta stake yoksa/fiyat tam çizgide → iade, D1).
+   Pencere de Server'ınki: 00:00 UTC listele · 12:00 kilit · ertesi 00:00 çöz (web bugün "bir sonraki saatin ertesi").
+   Geçişte yerelde kalmış çözülmemiş demo event'ler (`simulatedYes`, eski kayıt) iade ile kapatılmalı (`engine.ts:239-242`
+   bugün onları tohum sonucuyla çözüyor). K9b'nin `events.page.connects.here` override'ı o gün kalkar.
+   ⚠ Birleştirme sırası: K6'nın aynaladığı Server `events.page.how.1` "There is no price… one pool" der; web ekranı H'ye
+   dek fiyat gösterir → H events, K6'yla birlikte ya da önce; değilse geçici override.
+2. Manip: enstrüman = `GET /sk/manip/instruments` (gerçek lansmanlar); pozisyon eğriden alımla açılır, yalnız long
+   (`manip.service.ts:468` `egriIslemi`, `SHORT_NOT_AVAILABLE`); defter/şerit/balina = gerçek. Web `MANIP_INSTRUMENTS`
+   (kopyalar) boş kalır; ekran sunucu görünümünü iOS `SKManipulationEkrani` gibi okur. Yerelde bu kuralın ikinci bir
+   kopyasını yazmadım (KARAR 29 d "iki tarafta farklı şema kırılır") — "enstrüman = kendi lansmanların" bu yüzden
+   H'yle gelir; ara hâl dürüst boş.
+3. Launch: `holders` sunucunun gerçek sayısı; `TokenState.youTokens` yalnız yerel ara hâl.
+
+**Birleştirme notları:** W-A1 `src/sim/*` → `packages/sk-core/src/rules/*` taşıyor (%100 ad değişikliği): gövde
+değişikliklerim yeniden adlandırmayla taşınır; yeni `tests/crowd-market.test.ts` `../src/sim/…` yollarını `@ch/sk-core`'a
+çevirmeli. K6 `info.json`'ı Server 86ee3f2b'den aynaladı: çakışmada `node scripts/info-tr-al.ts` yeniden koşulur
+(override'lar `web-overrides.json`'da, belirleyici). Server'a ve ana klasöre yazılmadı.
+
+**Açık:** (1) Eski kayıtlarda çözülmemiş demo event'ler (yukarıda H 1). (2) `positions.empty` "A market order from the
+ticket…" boş görünümde bilet yokken de görünüyor (kural cümlesi, kalabalık değil). (3) `chart.simBadge` "SIM" ve engine
+toast'larındaki "simulated" KARAR 24 dili → K6 süpürmesi. (4) W6 (`WEB-MIMARI-NOTU.md:100`) bu dilimin dışında, kök klasörde.
+(5) `main`e ff orkestranın.
+
 ## 2026-09-30 · K9 — sahte kalabalık kapısı (KARAR 21), dal `sk-w4-k9` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k9`, Vite 5193
 
 **KARAR 21'in hükmü uygulandı: silme yok, kaynak tarafında bayrak.** `store/crowd.ts` tek kalabalık kaynağı
