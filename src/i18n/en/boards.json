@@ -57,5 +57,10 @@
   "hall.designCredit": "Concept, color, name and story by {{handle}}; drawn in amber phosphor by the game’s designers. No share of sales.",
   "hall.voteOnIt": "Vote on it",
   "empty": "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet.",
-  "hall.empty": "No champion yet. Season 1 is in progress; its two lane winners are written here once real players finish it."
+  "hall.empty": "No champion yet. Season 1 is in progress; its two lane winners are written here once real players finish it.",
+  "hall.score": "score {{value}}",
+  "hall.season1": "Season 1 has not started.",
+  "hall.noChampion": "No champion was written for this season.",
+  "hall.noteNoLanes": "The ranked lanes were not running this season, so no champion was written.",
+  "hall.notePartial": "The ranked lanes ran for part of this season, so no champion was written."
 }

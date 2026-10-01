@@ -183,6 +183,54 @@ tören "No Ranked reward: no shield" satırını çizemiyor (kalkan kesintisi `s
 `AppBar.tsx` tek satır (W5-ekonomi'nin dosyası) · `sk-api-kaydet.mjs` RECORDS sonu · katalog JSON'ları komşu anahtarların yanına eklendi ·
 `theme-lint` Profile satırı. (8) `main`e ff orkestranın.
 
+## 2026-10-02 · W6-topluluk — topluluk ekranları sunucudan, dal `sk-w6-topluluk` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-topluluk`, Vite 5199 (Opus 5.5 · High)
+
+**Ne bağlandı.** `src/api/topluluk.ts` (Server `origin/sk` **24b2d3c7** dönüş tiplerinden, dosya/fonksiyon atfıyla): `/sk/legend`
+(+`claim`, `shield`) · `/sk/council` (+`me`) · `/sk/vote` (+`POST`, `results`) · `/sk/hall` · `/sk/invite` (+`accept`) · `/sk/gift`
+(+`claim`) · `/sk/gifts` · `/sk/transparency` (+`day/:day`). Hepsi oyuncu ister: oturum yoksa **istek çıkmaz**. `src/store/sunucu/topluluk.ts`:
+yüzey başına tek yoklama (`holdPoll`), H'nin kalabalık anahtarının (`VITE_SK_CROWD=server`, kapalı doğar) arkasında; yazma sonrası ilgili
+yüzey yeniden sorulur; oturum değişince her satır silinir. `store/store.ts`'e dokunulmadı. Ortak dürüst satır `components/community/ServerLine.tsx`
+(bekleniyor · giriş gerekli · sunucuda kapalı · OFFLINE · reddetti + kod · okunamadı).
+- **Legend:** bekçi/kayıt/kalkan/sonraki kesim sunucudan; koşul listesi `claim.requirements`; KEYS ya da klavye oyunda yoksa düğme **çizilmez**
+  (D3), yalnız neden. `worldKeepers`/`contenders` (izleyenler satırı) kalktı. **Council:** 21 koltuk sunucudan (boş koltuk kesik çizgi), koltuğum
+  `/council/me`, son 7 gün devir, sıra. **Vote:** öneriler yalnız sunucudan (D8, Reader'ın listesi); `proposals(seed)`/`pastResults` kalktı;
+  ağırlık `myWeight.forgeKeyUnits` + kilit; KEYS oyunda değilse kilit alanı yok; sonuçlar gerçek ağırlık + **tavsiye** dili; eyebrow "ADVISORY".
+  **Hall:** canlı sezon + kapanmış sezonların şampiyonları; şampiyonsuz kapanışın nedeni. DQ/itiraz/tasarım kartı sunucuda yok → çizilmez.
+  **Invite:** kod ve bağlantı sunucunun (`cryptohighway://invite/<kod>`), misafire kod yok; davet kabulü; aşamalar. **Hediye:** alınan/gönderilen
+  listesi, kodla alma, kurallar sunucudan; H2O hediyesi sunucuda kapalı → kapalı satır (çekmecede). Eski yerel `ch1.online/i/…` bağlantısı ve
+  `giftCode(seed)` H2O kodu kalktı. **Şeffaflık:** ürün yolu oyunun kendi defteri (bugün canlı + 30 kapanmış gün, gün izi `/day/:day`, imza
+  durumu "web doğrulamıyor" diye yazılı); geri alım rakamları Faz 3 → adı var, sayı yok; SIM_CROWD arkasındaki üretilmiş defter dokunulmadı.
+- Sunucu cümleleri (koltuk nedeni, şampiyonsuz sezon, bekçi "how") ekranın kendi anahtarına eşlenir; eşleme sözleşme testinde.
+- i18n: **+129 yeni EN anahtar, hepsi TR pending** (EN'e düşer, sayılır); −2 demo anahtarı (aşağıda). K6 nöbetindeki 2 `simOnly` satırı (`invite.tryDemo`, `gift.friendClaims`)
+  çizim yerleriyle birlikte kalktı (anahtarlar da). `theme-lint` bilinen sızıntısı Legend 102 → 120 (aynı rgba, satır kaydı).
+  `crowd-source` AST yürüyüşü yükte 5 s'yi aştı (tek başına ~2 s, tabanda da ~2 s; tam koşuda 7,3/10,7 s) → süre 60 s.
+
+**Kanıt (HEAD):** `vitest` **49 süit · 427/427** (taban e1fee16: 376, sunucu yolu yokken 26 atlanan; liste karşılaştırması: silinen test **0**,
++51 yeni) · `tsc` 0 · `vite build` + crowd-guard **40 işaret · 0 isabet** (yeni: `:votes:` tohum önerisi, `ch1.online/i/` yerel bağlantı) ·
+lint **250 uyarı, 0 hata** (taban 255) · ad taraması 0. **api-contract kaydı:** `scripts/sk-api-kaydet.mjs` ad süzgeci aldı; 10 GET kaydı
+`tests/fixtures/sk-api/sk-{legend,council,council-me,vote,vote-results,hall,invite,gifts,transparency,transparency-day}.json` — 3000
+(Server checkout 24b2d3c7) jetonsuz **401 INVALID_CREDENTIAL**; dört bayrak 3000'de kapalı (`SK_LEGEND/INVITES/GIFTS/TRANSPARENCY_ENABLED=false`).
+`tests/api-contract-topluluk.test.ts` 40: kayıtlar → `signed-out`; oturumsuz 16 çağrı → 0 istek; 31 ayrıştırıcının okuduğu her alan
+24b2d3c7 kaynağında + "her ayrıştırıcı denetlendi"; yollar/yöntemler/şemalar/ret kodları; eşlenen sunucu cümleleri. `tests/crowd-topluluk.test.ts`
+(product) 11: anahtar açık + oturum yok → 9 yüzey + 6 yazma 0 istek; anahtar kapalı → hiçbir şey; oturum değişimi satır bırakmaz;
+**tohum önerisi / DEMO kodu çizilmez** (ekranlar üreticiyi import etmez, yerel store'dan topluluk satırı okumaz, `ch1.online`/`GIFT H2O · IN-GAME`
+yok, Şeffaflık ürün yolunda üretici yok, guard işaretleri). **Mutasyon 10/10 kırmızı + kontrol yeşil:** M1 Vote `proposals(seed)` · M2 auth'suz
+legend okuma · M3 sunucuda olmayan alan · M4 yerel bağlantı · M5 ürün yolunda demo adres · M6 eşlenen cümle kaydı · M7 anahtar yok sayıldı ·
+M8 Legend yerel store · M9 oturum değişince satır kalır · M10 sözleşmesiz ayrıştırıcı; **build mutasyonu 2/2** (`:votes:`, `ch1.online/i/`
+dist'te → crowd-guard exit 1). Hepsi geri alındı.
+**Kareler** `karne/web/w6-topluluk/` **30**: legend · council · vote · hall · invite · transparency × EN/TR × 393 (DPR 2, dokunmatik)/masaüstü
+1280 (24) + M0 yan yana 6 (`yanyana-*-393.png`, M0 `m0/sk/shots/*.png` ↔ web 393). Headless Chrome CDP, Vite 5199 varsayılan env (anahtar
+kapalı = bugün oyuncunun gördüğü): her ekran dürüst "giriş gerekli" satırı; konsol hatası 0, yatay taşma 0, yasak sözcük 0. Yan yana Vote:
+M0'da tohumdan öneri + ağırlık ("Genesis Winter 37.8%"), web'de yok.
+
+**Açık:** (1) **200 gövdeleri ölçülemedi**: oturum (W3/G) yok; ayrıştırıcılar yalnız sunucu kaynağına karşı doğrulandı. (2) **Hediye gönderimi**
+api + store'da (`sendGiftOnServer`), ekranda düğme yok: eşya envanterde seçilir (W5-ekonomi) ve arkadaş listesi (`/friends`) bağlanmadı → D3
+gereği çalışmayan düğme çizilmedi. (3) TR: 129 yeni anahtar pending (KARAR 23 kapısı). (4) Kalkan (`/legend/shield`) yalnız api'de: sunucu her
+zaman 409 `SHIELD_FROM_CRAFT_ONLY` (kural ucu), ekran kuralı metinle gösterir. (5) Gün imzası (Ed25519) web'de doğrulanmıyor: DTO dolar
+taşıyor, imzalanan kanon mikro-P1X → istemci kanonu kuramaz; ekran bunu yazar. (6) Hall puan birimi sunucuda tanımsız (kulvar kaynağı
+kurulu değil) → "score N". (7) Kullanılmayan katalog anahtarları silinmedi (hall DQ/tasarım, vote eski metinler, legend `watching`). (8) `main`e ff
+orkestranın.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

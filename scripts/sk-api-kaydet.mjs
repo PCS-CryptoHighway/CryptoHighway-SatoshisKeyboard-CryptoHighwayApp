@@ -4,7 +4,8 @@
 // real 401. Each file says where and when it was recorded, and which Server commit the checkout was on (the running
 // process's own commit is not readable from outside: that line says so).
 //
-// Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; names = only those records)
+// Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; with names, only those
+//        records are taken again and every other fixture stays as it was recorded)
 //        SK_API_ONLY=name1,name2 records only those files (the others stay as they were recorded).
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
@@ -12,7 +13,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const BASE = process.argv[2] ?? 'http://localhost:3000'
+const [BASE_ARG, ...ONLY] = process.argv.slice(2)
+const BASE = BASE_ARG ?? 'http://localhost:3000'
 const OUT = join(import.meta.dirname, '..', 'tests', 'fixtures', 'sk-api')
 
 // [file, path]. Klines and the source trail are cut to a few items: the shape is the contract, not the length.
@@ -52,10 +54,20 @@ export const RECORDS = [
   ['sk-cutoff-window', '/sk/cutoff/2026-09-30'],
   ['sk-boards-me', '/sk/boards/me'],
   ['quests-home', '/quests/home'],
+  // W6 · the community surfaces (src/api/topluluk.ts): all need a player, so without a token they are the real 401.
+  ['sk-legend', '/sk/legend'],
+  ['sk-council', '/sk/council'],
+  ['sk-council-me', '/sk/council/me'],
+  ['sk-vote', '/sk/vote'],
+  ['sk-vote-results', '/sk/vote/results'],
+  ['sk-hall', '/sk/hall'],
+  ['sk-invite', '/sk/invite'],
+  ['sk-gifts', '/sk/gifts'],
+  ['sk-transparency', '/sk/transparency'],
+  ['sk-transparency-day', '/sk/transparency/day/2026-10-01'],
 ]
-// Only some records, the others stay as they were recorded: names after the base URL, or SK_API_ONLY=name1,name2
+// Only some records, the others stay as they were recorded: names after the base URL (ONLY), or SK_API_ONLY=name1,name2
 // (a slice adds its own without re-recording the others).
-const ONLY = process.argv.slice(3)
 const ONLY_ENV = process.env.SK_API_ONLY ? process.env.SK_API_ONLY.split(',') : []
 const picked = (name) => (ONLY.length === 0 && ONLY_ENV.length === 0) || ONLY.includes(name) || ONLY_ENV.includes(name)
 

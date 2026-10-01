@@ -41,7 +41,7 @@ const KNOWN_LEAKS = [
   'src/components/agent/RealTxSheet.tsx:130 rgba(255,90,31,0.25)',
   'src/components/fx/TransformCinematic.tsx:77 rgba(255,90,31,0.14)',
   'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
-  'src/screens/Legend.tsx:102 rgba(255,194,51,0.28)',
+  'src/screens/Legend.tsx:120 rgba(255,194,51,0.28)',
   'src/screens/Profile.tsx:234 rgba(255,176,0,0.45)',
 ]
 

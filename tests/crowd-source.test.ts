@@ -174,7 +174,9 @@ describe('KARAR 21 source guard: no ungated path to a generated player', () => {
     expect(calls.length).toBeGreaterThan(20)
     const bad = calls.map((c) => gated(c.node, c.sf)).filter((g) => !g.ok).map((g) => g.why)
     expect(bad).toEqual([])
-  })
+    // ~2 s alone (here and at e1fee16, measured 2026-10-02); in the full parallel run on a loaded machine it took
+    // 7.3 s and 10.7 s, past the 5 s default: the time limit is generous, as in tests/urun-yuzeyi.test.ts.
+  }, 60_000)
 
   it('shows the fake 3,000 nowhere: DEMO.field.playersLive only feeds a generator', () => {
     const shown: string[] = []

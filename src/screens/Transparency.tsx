@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useMemo, useState, type ReactNode } from 'react'
+import type { LedgerDay } from '../api/topluluk'
+import { ServerLine } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtAmount, fmtInt } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS, utcMidnight } from '@ch/sk-core/rules/competition'
@@ -11,6 +13,7 @@ import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { shortAddress } from '@ch/sk-core/rules/handles'
 import { demoMintAddress } from '@ch/sk-core/rules/nft'
 import { LANE_POOL_KEYS } from '@ch/sk-core/rules/rewards'
+import { useServerLedger, useServerLedgerDay } from '../store/sunucu/topluluk'
 import { useGame, utcDayKey } from '../store/store'
 import { i18n, useTranslation } from '../i18n'
 
@@ -215,6 +218,212 @@ function Emission() {
   )
 }
 
+// ── the game's own ledger (GET /sk/transparency) ─────────────────────────────────────────────────────────────────
+// Every figure is a sum of the game server's ledger rows for one UTC day (EconomyMutation, keys `sk-…`): today live
+// and unsigned, the last 30 days signed. The buyback, its reserve and its addresses are Phase 3 (M3 §5.7): the ledger
+// does not carry them, so they are named with no number.
+
+const fmtLedgerDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
+
+function LedgerFigures({ d }: { d: LedgerDay }) {
+  const { t } = useTranslation('transparency')
+  const rows: Array<[string, string]> = [
+    [t('ledger.net'), fmtSignedUsd(d.netUsd)],
+    [t('ledger.minted'), fmtUsd(d.mintedUsd)],
+    [t('ledger.burned'), fmtUsd(d.burnedUsd)],
+    [t('ledger.arcade'), t('ledger.stakedPaid', { staked: fmtUsd(d.arcade.stakedUsd), paid: fmtUsd(d.arcade.paidUsd + d.arcade.refundedUsd) })],
+    [t('ledger.arcadePaidPct'), d.arcade.paidPct == null ? '—' : `${fmtAmount(d.arcade.paidPct, 2)}%`],
+    [t('ledger.positions'), t('ledger.marginPaid', { margin: fmtUsd(d.positions.marginUsd), paid: fmtUsd(d.positions.paidUsd) })],
+    [t('ledger.events'), t('ledger.stakedPaid', { staked: fmtUsd(d.events.stakedUsd), paid: fmtUsd(d.events.paidUsd) })],
+    [t('ledger.launch'), fmtUsd(d.launch.feesUsd)],
+    [t('ledger.keysMinted'), d.keysMinted == null ? t('ledger.notMeasured') : fmtAmount(d.keysMinted, 8)],
+    [t('ledger.h2oPaid'), fmtAmount(d.h2oPaid, 2)],
+    [t('ledger.goldPaid'), fmtInt(d.goldPaid)],
+  ]
+  return (
+    <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-xs tabular-nums">
+      {rows.map(([label, value]) => (
+        <div key={label} className="contents">
+          <dt className="text-amber-dim">{label}</dt>
+          <dd className="text-right text-amber">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+function Signature({ d }: { d: LedgerDay }) {
+  const { t } = useTranslation('transparency')
+  if (d.partial) return <p className="text-[11px] text-amber-dim">{t('ledger.partial')}</p>
+  if (!d.signature) return <p className="text-[11px] text-ember">{t('ledger.unsigned')}</p>
+  return <p className="text-[11px] text-amber-dim">{t('ledger.signed', { key: d.signatureKeyId ?? '—' })}</p>
+}
+
+function Trace({ d }: { d: LedgerDay }) {
+  const { t } = useTranslation('transparency')
+  if (d.trace.length === 0) return <p className="mt-2 text-xs text-amber-dim">{t('ledger.quietDay')}</p>
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <table className="w-full min-w-[420px] text-left text-xs tabular-nums">
+        <thead className="text-[10px] tracking-[0.15em] text-amber-dim">
+          <tr className="border-b border-line">
+            <th className="py-1.5 font-normal">{t('ledger.kind')}</th>
+            <th className="py-1.5 text-right font-normal">{t('ledger.rows')}</th>
+            <th className="py-1.5 text-right font-normal">{t('ledger.usd')}</th>
+            <th className="py-1.5 text-right font-normal">{t('ledger.gold')}</th>
+            <th className="py-1.5 text-right font-normal">{t('ledger.h2o')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.trace.map((r) => (
+            <tr key={r.kind} className="border-b border-line/60">
+              <td className="py-1.5 font-mono text-[10px] text-amber-dim">{r.kind}</td>
+              <td className="py-1.5 text-right text-amber">{fmtInt(r.rows)}</td>
+              <td className="py-1.5 text-right text-amber">{fmtSignedUsd(r.usd)}</td>
+              <td className="py-1.5 text-right text-amber">{fmtInt(r.gold)}</td>
+              <td className="py-1.5 text-right text-amber">{fmtAmount(r.h2o, 2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function LedgerHistory({ days, picked, onPick }: { days: readonly LedgerDay[]; picked: string | null; onPick: (day: string) => void }) {
+  const { t } = useTranslation('transparency')
+  const W = 600
+  const H = 150
+  const P = 16
+  const base = H - 22
+  // Oldest on the left. The bar is the day's ledger rows: how much the game's economy moved, never a made-up revenue.
+  const series = [...days].reverse()
+  const max = Math.max(1, ...series.map((d) => d.rows))
+  const bw = (W - P * 2) / Math.max(1, series.length)
+  const y = (v: number) => base - (v / max) * (base - 14)
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('ledger.chartLabel', { n: series.length })}>
+      {series.map((d, i) => {
+        const on = picked === d.day
+        return (
+          <g key={d.day} onPointerDown={() => onPick(d.day)} className="cursor-pointer">
+            <rect x={P + i * bw} y={6} width={bw} height={base - 6} className={on ? 'fill-amber/10' : 'fill-transparent'} />
+            <rect x={P + i * bw + 2} y={y(d.rows)} width={Math.max(1, bw - 4)} height={base - y(d.rows)} rx={1} className={d.signature ? (on ? 'fill-data' : 'fill-data/45') : on ? 'fill-ember' : 'fill-ember/60'} />
+          </g>
+        )
+      })}
+      <line x1={P} x2={W - P} y1={base} y2={base} className="stroke-line" />
+      {series.length > 0 && (
+        <>
+          <text x={P} y={H - 6} className="fill-amber-dim text-[10px]">
+            {fmtLedgerDay(series[0]!.day)}
+          </text>
+          <text x={W - P} y={H - 6} textAnchor="end" className="fill-amber-dim text-[10px]">
+            {fmtLedgerDay(series[series.length - 1]!.day)}
+          </text>
+        </>
+      )}
+    </svg>
+  )
+}
+
+function ServerLedger() {
+  const { t } = useTranslation('transparency')
+  const answer = useServerLedger()
+  const ledger = answer?.ok ? answer.data : null
+  const [picked, setPicked] = useState<string | null>(null)
+  const day = picked ?? ledger?.days[0]?.day ?? null
+  // The picked day as the server reads it on its own (GET /sk/transparency/day/:day); the list's copy until it answers.
+  const dayAnswer = useServerLedgerDay(day)
+  const shown = dayAnswer?.ok ? dayAnswer.data : (ledger?.days.find((d) => d.day === day) ?? null)
+
+  return (
+    <div className="min-h-dvh">
+      <AppBar />
+      <main className="mx-auto max-w-[1100px] px-3 py-4">
+        <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
+              {t('eyebrowLive')} <Info id="transparency.page" />
+            </p>
+            <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('titleLedger')}</h1>
+            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('leadLedger')}</p>
+          </div>
+        </header>
+
+        <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+          <section className="rounded-lg border border-line bg-panel p-3">
+            <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
+              {t('ledger.today')} <Info id="transparency.history" />
+            </p>
+            {!ledger ? (
+              <ServerLine answer={answer} className="mt-2" />
+            ) : (
+              <>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-forge text-4xl font-bold tabular-nums text-amber">{fmtInt(ledger.today.rows)}</span>
+                  <span className="text-sm text-amber-dim">{t('ledger.rowsToday')}</span>
+                </div>
+                <div className="mt-3">
+                  <LedgerFigures d={ledger.today} />
+                </div>
+                <div className="mt-2">
+                  <Signature d={ledger.today} />
+                </div>
+              </>
+            )}
+          </section>
+
+          <section className="rounded-lg border border-line bg-panel px-3 py-1">
+            <ul>
+              {FIGURES.map(([f, info]) => (
+                <li key={f} className="flex items-center justify-between gap-3 border-b border-line/60 py-2.5 last:border-b-0">
+                  <span className="flex items-center gap-1.5 text-[11px] tracking-[0.12em] text-amber-dim">
+                    {t(`figure.${f}`)} <Info id={info} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="py-2 text-[11px] text-amber-dim">{t('phase3')}</p>
+          </section>
+        </div>
+
+        <section className="mt-4 rounded-lg border border-line bg-panel p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
+              {ledger ? t('ledger.history', { n: ledger.days.length }) : t('ledger.historyAll')} <Info id="transparency.history" />
+            </p>
+            {ledger && ledger.days.length > 0 && <p className="text-[10px] text-amber-faint">{t('history.tap')}</p>}
+          </div>
+          {!ledger && <ServerLine answer={answer} className="mt-2" />}
+          {ledger?.days.length === 0 && <p className="mt-2 text-xs text-amber-dim">{t('ledger.noDays')}</p>}
+          {ledger && ledger.days.length > 0 && <LedgerHistory days={ledger.days} picked={day} onPick={setPicked} />}
+          {shown && (
+            <div className="mt-2">
+              <p className="text-xs">
+                <b className="text-amber">{fmtLedgerDay(shown.day)}</b>
+                <span className="text-amber-dim">{t('ledger.dayRows', { n: fmtInt(shown.rows) })}</span>
+              </p>
+              <div className="mt-2 grid gap-4 md:grid-cols-2">
+                <div>
+                  <LedgerFigures d={shown} />
+                  <div className="mt-2">
+                    <Signature d={shown} />
+                  </div>
+                </div>
+                <Trace d={shown} />
+              </div>
+            </div>
+          )}
+          {ledger && dayAnswer && !dayAnswer.ok && <ServerLine answer={dayAnswer} className="mt-2" />}
+        </section>
+
+        <Emission />
+      </main>
+    </div>
+  )
+}
+
 export function Transparency() {
   const { t } = useTranslation('transparency')
   const seed = useGame((s) => s.worldSeed)
@@ -257,35 +466,7 @@ export function Transparency() {
 
   const [picked, setPicked] = useState<number | null>(null)
   if (!model || !addresses) {
-    return (
-      <div className="min-h-dvh">
-        <AppBar />
-        <main className="mx-auto max-w-[1100px] px-3 py-4">
-          <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-                {t('eyebrowLive')} <Info id="transparency.page" />
-              </p>
-              <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('title')}</h1>
-              <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('lead')}</p>
-            </div>
-          </header>
-          <section className="rounded-lg border border-line bg-panel px-3 py-1">
-            <ul>
-              {FIGURES.map(([f, info]) => (
-                <li key={f} className="flex items-center justify-between gap-3 border-b border-line/60 py-2.5 last:border-b-0">
-                  <span className="flex items-center gap-1.5 text-[11px] tracking-[0.12em] text-amber-dim">
-                    {t(`figure.${f}`)} <Info id={info} />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="py-2 text-[11px] text-amber-dim">{t('serverOnly')}</p>
-          </section>
-          <Emission />
-        </main>
-      </div>
-    )
+    return <ServerLedger />
   }
 
   const lastWeak = model.history.map((d) => d.short > 0).lastIndexOf(true)

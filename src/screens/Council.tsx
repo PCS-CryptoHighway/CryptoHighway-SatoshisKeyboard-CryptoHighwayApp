@@ -1,34 +1,41 @@
 import { motion } from 'motion/react'
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useState } from 'react'
+import type { TFunction } from 'i18next'
+import { ServerLine } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
-import { fmtDays, fmtInt } from '@ch/sk-core/core/format'
-import { useClockNow } from '../core/useTicker'
-import { COUNCIL_SEATS, council, dayIndex, palOwners, playerSeat, seatChanges } from '@ch/sk-core/rules/community'
-import { DAY_MS } from '@ch/sk-core/rules/competition'
-import { useGame } from '../store/store'
+import { fmtDays } from '@ch/sk-core/core/format'
+import { COUNCIL_SEATS } from '@ch/sk-core/rules/community'
+import { useServerCouncil, useServerCouncilMe } from '../store/sunucu/topluluk'
 import { i18n, useTranslation } from '../i18n'
 
-const fmtDay = (day: number) => new Date(day * DAY_MS).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
+const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
-// Topics under the council's scope, at design stage (demo). Text: `consult.<id>.{scope,title,stage}`.
+// Topics under the council's scope, at design stage (examples). Text: `consult.<id>.{scope,title,stage}`.
 const CONSULTATIONS = ['mergeFall', 'aiCost', 'themes'] as const
+
+// The server's words for why a player has no seat (features/sk-topluluk/community.rules.ts playerSeat), in the
+// screen's language. Anything else the server writes is shown as it came.
+const SEAT_REASONS: Record<string, string> = {
+  'A seat needs a Primal Ancient Legendary keyboard.': 'council.needPal',
+  'A seat needs an unbroken Daily Streak.': 'council.needStreak',
+}
+const seatReason = (t: TFunction, reason: string) => (SEAT_REASONS[reason] ? t(SEAT_REASONS[reason]) : reason)
 
 export function Council() {
   const { t } = useTranslation('community')
-  const seed = useGame((s) => s.worldSeed)
-  const streak = useGame((s) => s.streak.days)
-  const hasPal = useGame((s) => s.keyboards.some((k) => k.tier === 'pal' && k.trialEndsAt == null))
-  const now = useClockNow(5_000)
-  const today = dayIndex(now)
-  const owners = useMemo(() => palOwners(seed, today), [seed, today])
-  const { seats, waitlist } = useMemo(() => council(owners), [owners])
-  const changes = useMemo(() => seatChanges(seed, today, 14), [seed, today])
-  const me = playerSeat(owners, hasPal, streak)
+  // KARAR 21 · D8: the 21 seats, the line and the seat changes are the game server's (real Primal Ancient Legendary
+  // owners by Daily Streak). An empty seat stays empty; nobody stands in.
+  const answer = useServerCouncil()
+  const meAnswer = useServerCouncilMe()
+  const council = answer?.ok ? answer.data : null
+  const me = meAnswer?.ok ? meAnswer.data : null
+  const seats = council?.seats ?? []
   const [picked, setPicked] = useState(0)
   const seat = seats[picked] ?? seats[0]
-  const maxStreak = Math.max(1, ...seats.map((s) => s.streak))
+  const maxStreak = Math.max(1, ...seats.map((s) => (s.empty ? 0 : s.streak)))
   const lastSeat = seats[COUNCIL_SEATS - 1]
+  const unnamed = t('legend:unnamed')
 
   const C = 210
   const R = 168
@@ -60,10 +67,21 @@ export function Council() {
                 const a = -Math.PI / 2 + (i / COUNCIL_SEATS) * Math.PI * 2
                 const x = C + Math.cos(a) * R
                 const y = C + Math.sin(a) * R
-                const glow = 0.3 + 0.7 * (Math.log(1 + s.streak) / Math.log(1 + maxStreak))
                 const on = i === picked
+                if (s.empty) {
+                  return (
+                    <g key={s.seat} onPointerDown={() => setPicked(i)} className="cursor-pointer">
+                      <line x1={C + Math.cos(a) * 114} y1={C + Math.sin(a) * 114} x2={x} y2={y} className="stroke-line" strokeWidth={1} />
+                      <circle cx={x} cy={y} r={on ? 15 : 12} className="fill-ink stroke-amber-dim" strokeWidth={1.5} strokeDasharray="3 3" />
+                      <text x={x} y={y + 4} textAnchor="middle" className="fill-amber-dim text-[10px]">
+                        {s.seat}
+                      </text>
+                    </g>
+                  )
+                }
+                const glow = 0.3 + 0.7 * (Math.log(1 + s.streak) / Math.log(1 + maxStreak))
                 return (
-                  <g key={s.handle} onPointerDown={() => setPicked(i)} className="cursor-pointer">
+                  <g key={s.seat} onPointerDown={() => setPicked(i)} className="cursor-pointer">
                     <line x1={C + Math.cos(a) * 114} y1={C + Math.sin(a) * 114} x2={x} y2={y} className="stroke-line" strokeWidth={1} />
                     <circle cx={x} cy={y} r={on ? 19 : 16} className="fill-amber" opacity={glow * 0.35} />
                     <circle cx={x} cy={y} r={on ? 15 : 12} className={on ? 'fill-amber stroke-amber' : 'fill-ink stroke-amber'} strokeWidth={on ? 2 : 1.5} opacity={on ? 1 : glow} />
@@ -74,17 +92,20 @@ export function Council() {
                 )
               })}
             </svg>
-            {/* KARAR 21: seats belong to real owners on the game server; none are shown before them. */}
-            {seats.length === 0 && <p className="mt-2 text-xs text-amber-dim">{t('council.empty')}</p>}
-            {seat && (
-              <motion.div key={seat.handle} initial={{ y: 4 }} animate={{ y: 0 }} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-xs">
+            {!council && <ServerLine answer={answer} className="mt-2" />}
+            {council && !council.available && <p className="mt-2 text-xs text-amber-dim">{t('council.noKeyboards')}</p>}
+            {council?.available && council.filled === 0 && <p className="mt-2 text-xs text-amber-dim">{t('council.empty')}</p>}
+            {council && council.filled > 0 && seat && (
+              <motion.div key={seat.seat} initial={{ y: 4 }} animate={{ y: 0 }} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-xs">
                 <span>
                   <span className="text-amber-dim">{t('council.seat', { n: seat.seat })}</span>
-                  <b className="text-amber">{seat.handle}</b>
+                  <b className={seat.empty ? 'text-amber-dim' : 'text-amber'}>{seat.empty ? t('council.emptySeat') : (seat.handle ?? unnamed)}</b>
                 </span>
-                <span className="flex items-center gap-1 tabular-nums">
-                  <Flame /> {t('council.since', { days: fmtDays(seat.streak), date: fmtDay(seat.lastBreakDay) })}
-                </span>
+                {!seat.empty && (
+                  <span className="flex items-center gap-1 tabular-nums">
+                    <Flame /> {t('council.unbroken', { days: fmtDays(seat.streak) })}
+                  </span>
+                )}
               </motion.div>
             )}
           </section>
@@ -94,7 +115,11 @@ export function Council() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('council.yourSeat')} <Info id="council.seats" />
               </p>
-              {me.eligible ? (
+              {!me ? (
+                <ServerLine answer={meAnswer} className="mt-1" />
+              ) : !me.available ? (
+                <p className="mt-1 text-amber/90">{t('council.noKeyboards')}</p>
+              ) : me.eligible ? (
                 <p className="mt-1 text-sm">
                   {me.seated ? (
                     <b className="text-data">{t('council.youHold', { n: me.rank })}</b>
@@ -106,23 +131,33 @@ export function Council() {
                 </p>
               ) : (
                 <p className="mt-1 text-amber/90">
-                  {me.reason} {t('council.yourStreak')} <b className="text-amber">{fmtDays(streak)}</b>. {lastSeat && t('council.lastSeat', { days: fmtDays(lastSeat.streak) })}
+                  {seatReason(t, me.reason)} {lastSeat && !lastSeat.empty && t('council.lastSeat', { days: fmtDays(lastSeat.streak) })}
                 </p>
               )}
             </div>
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-                {t('council.changes')} <Info id="council.seats" />
+                {t('council.changesWeek')} <Info id="council.seats" />
               </p>
-              {changes.length === 0 ? (
-                <p className="mt-1 text-amber-dim">{seats.length === 0 ? t('council.empty') : t('council.noChanges')}</p>
+              {!council ? (
+                <ServerLine answer={answer} className="mt-1" />
+              ) : council.changes.length === 0 ? (
+                <p className="mt-1 text-amber-dim">{council.filled === 0 ? t('council.empty') : t('council.noChangesWeek')}</p>
               ) : (
                 <ul className="mt-1 space-y-1">
-                  {changes.slice(0, 6).map((c) => (
-                    <li key={`${c.day}-${c.lost}`} className="tabular-nums">
+                  {council.changes.slice(0, 6).map((c) => (
+                    <li key={`${c.day}-${c.seat}`} className="tabular-nums">
                       <span className="text-amber-dim">{fmtDay(c.day)} · </span>
-                      <span className="text-ember">{c.lost}</span> {t('council.broke', { n: fmtInt(c.brokenStreak) })} <span className="text-amber-dim">{t('council.seatTo')}</span> <span className="text-data">{c.to}</span> ({fmtDays(c.toStreak)})
+                      <span className="text-ember">{c.lost ?? unnamed}</span> {t('council.lostSeat', { n: c.seat })}{' '}
+                      {c.to != null || c.toStreak != null ? (
+                        <>
+                          <span className="text-amber-dim">{t('council.seatTo')}</span> <span className="text-data">{c.to ?? unnamed}</span>
+                          {c.toStreak != null && ` (${fmtDays(c.toStreak)})`}
+                        </>
+                      ) : (
+                        <span className="text-amber-dim">{t('council.seatEmptied')}</span>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -133,13 +168,14 @@ export function Council() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('council.nextInLine')} <Info id="council.seats" />
               </p>
-              {waitlist.length === 0 && <p className="mt-1 text-amber-dim">{t('council.empty')}</p>}
+              {!council && <ServerLine answer={answer} className="mt-1" />}
+              {council?.waitlist.length === 0 && <p className="mt-1 text-amber-dim">{t('council.noWaitlist')}</p>}
               <ol className="mt-1 space-y-0.5 tabular-nums">
-                {waitlist.map((w, i) => (
-                  <li key={w.handle} className="flex justify-between">
+                {council?.waitlist.map((w, i) => (
+                  <li key={i} className={`flex justify-between ${w.you ? 'text-amber' : ''}`}>
                     <span>
                       <span className="text-amber-dim">{COUNCIL_SEATS + i + 1}. </span>
-                      {w.handle}
+                      {w.handle ?? unnamed}
                     </span>
                     <span className="text-amber-dim">{fmtDays(w.streak)}</span>
                   </li>
