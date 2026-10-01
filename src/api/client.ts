@@ -1,4 +1,107 @@
-// Server client. W2 (i18n) only fixes the language header here; the request layer
-// itself arrives with W4. Every call sends the interface language the same way iOS
-// does, so the server's `resolveLocale` picks the same catalog.
+// The one request path to the game server: same origin (dev: the Vite proxy), the interface language on every call
+// (the server's `resolveLocale` picks the same catalog as iOS), and the player's Firebase ID token on calls that need
+// a player. Every answer becomes one honest state; nothing is filled in when the server does not answer.
+import { acceptLanguageHeader } from '../i18n/lang'
+import { API_BASE, REQUEST_TIMEOUT_MS } from './config'
+import { sessionToken } from './session'
+
 export { ACCEPT_LANGUAGE, acceptLanguageHeader } from '../i18n/lang'
+
+//   'signed-out' — the call needs a player and there is no session, or the server refused the token (401)
+//   'closed'     — the server has no such surface right now (404: its SK_* flag is off, or the lane has no source)
+//   'refused'    — the server understood and said no (another 4xx, with its code)
+//   'offline'    — no answer, a timeout, or the server said it cannot answer (5xx)
+//   'malformed'  — an answer whose shape is not the contract
+export type ApiFailure = 'signed-out' | 'closed' | 'refused' | 'offline' | 'malformed'
+export type ApiResult<T> = { ok: true; data: T } | { ok: false; reason: ApiFailure; status?: number; code?: string }
+
+// Reads a response body into its contract type, or null when the shape is not the contract.
+export type Parse<T> = (body: unknown) => T | null
+
+export type RequestOptions = {
+  // Needs a signed-in player: without a session the call is not made at all.
+  auth?: boolean
+  signal?: AbortSignal
+  method?: 'GET' | 'POST'
+  body?: unknown
+  headers?: Record<string, string>
+}
+
+// `{ data: … }` bodies (most CH endpoints); the SK endpoints answer bare.
+export function inData<T>(parse: Parse<T>): Parse<T> {
+  return (body) => (body && typeof body === 'object' && 'data' in body ? parse((body as { data: unknown }).data) : null)
+}
+
+async function send(path: string, opts: RequestOptions, token: string | null): Promise<Response | null> {
+  const timeout = new AbortController()
+  const timer = setTimeout(() => timeout.abort(), REQUEST_TIMEOUT_MS)
+  const onAbort = () => timeout.abort()
+  opts.signal?.addEventListener('abort', onAbort)
+  const headers: Record<string, string> = { Accept: 'application/json', ...acceptLanguageHeader(), ...opts.headers }
+  if (token) headers.Authorization = `Bearer ${token}`
+  if (opts.body !== undefined) headers['Content-Type'] = 'application/json'
+  try {
+    return await fetch(`${API_BASE}${path}`, {
+      method: opts.method ?? 'GET',
+      headers,
+      signal: timeout.signal,
+      ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),
+    })
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+    opts.signal?.removeEventListener('abort', onAbort)
+  }
+}
+
+async function readJson(res: Response): Promise<unknown> {
+  try {
+    return await res.json()
+  } catch {
+    return undefined
+  }
+}
+
+// The server's error bodies: `{ status:'error', message, code }` (HttpError) or `{ error, code }` (klines).
+function codeOf(body: unknown): string | undefined {
+  const code = body && typeof body === 'object' ? (body as { code?: unknown }).code : undefined
+  return typeof code === 'string' ? code : undefined
+}
+
+async function settle<T>(res: Response, parse: Parse<T>): Promise<ApiResult<T>> {
+  const body = await readJson(res)
+  if (res.ok) {
+    const data = body === undefined ? null : parse(body)
+    return data == null ? { ok: false, reason: 'malformed', status: res.status } : { ok: true, data }
+  }
+  const failure = { status: res.status, ...(codeOf(body) ? { code: codeOf(body) } : {}) }
+  if (res.status === 401) return { ok: false, reason: 'signed-out', ...failure }
+  if (res.status === 404) return { ok: false, reason: 'closed', ...failure }
+  if (res.status >= 500) return { ok: false, reason: 'offline', ...failure }
+  return { ok: false, reason: 'refused', ...failure }
+}
+
+export async function apiRequest<T>(path: string, parse: Parse<T>, opts: RequestOptions = {}): Promise<ApiResult<T>> {
+  let token: string | null = null
+  if (opts.auth) {
+    token = await sessionToken(false)
+    if (!token) return { ok: false, reason: 'signed-out' }
+  }
+  let res = await send(path, opts, token)
+  if (res?.status === 401 && token) {
+    // The token ran out between reading it and the call: one fresh token, one more try, then signed out.
+    const fresh = await sessionToken(true)
+    if (fresh && fresh !== token) res = await send(path, opts, fresh)
+  }
+  if (!res) return { ok: false, reason: 'offline' }
+  return settle(res, parse)
+}
+
+export function apiGet<T>(path: string, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
+  return apiRequest(path, parse, { ...opts, method: 'GET' })
+}
+
+export function apiPost<T>(path: string, body: unknown, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
+  return apiRequest(path, parse, { ...opts, method: 'POST', body })
+}

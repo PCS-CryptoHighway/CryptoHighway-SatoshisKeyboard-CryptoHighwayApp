@@ -5,9 +5,8 @@ import { fmtAgo, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { CHAT, type Reaction } from '@ch/sk-core/rules/chat'
 import { tierName } from '@ch/sk-core/rules/keyboard'
-import { markChatRead, reactToMessage, sendChat, useChat, useChatRoom } from '../../store/chatRuntime'
+import { isServerMessage, markChatRead, reactToMessage, sendChat, useCanChat, useChat, useChatRoom } from '../../store/chatRuntime'
 import { useCrowdCount } from '../../store/crowd'
-import { useGame } from '../../store/store'
 import { pushToast } from '../fx/toastStore'
 import { Info } from '../info/Info'
 import { KeyboardIcon } from '../keyboard/KeyboardIcon'
@@ -17,7 +16,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
   const { t } = useTranslation('social')
   useChatRoom()
   const messages = useChat((s) => s.messages)
-  const wallet = useGame((s) => s.wallet)
+  const canChat = useCanChat()
   // KARAR 21: how many are here is the game server's number; without it, none is shown.
   const online = useCrowdCount()
   const now = useClockNow(5_000)
@@ -72,15 +71,18 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
           return (
             <div key={m.id} className={`group rounded-sm px-1.5 py-1 text-[11px] ${m.mentionsYou ? 'bg-amber/10' : m.kind === 'you' ? 'bg-panel-2' : ''}`}>
               <div className="flex items-center gap-1.5">
-                <span title={tierName(m.tier)} className="shrink-0">
-                  <KeyboardIcon tier={m.tier} size={16} />
-                </span>
+                {m.tier && (
+                  <span title={tierName(m.tier)} className="shrink-0">
+                    <KeyboardIcon tier={m.tier} size={16} />
+                  </span>
+                )}
                 <span className={`min-w-0 truncate font-bold ${m.kind === 'you' ? 'text-amber' : 'text-data'}`}>{m.handle}</span>
                 {m.keeperNo != null && <span className="shrink-0 rounded-sm bg-amber px-1 text-[8px] font-bold tracking-[0.1em] text-ink">{t('chat.keeper', { no: m.keeperNo })}</span>}
                 <span className="ml-auto shrink-0 text-[9px] text-amber-faint">{fmtAgo(now - m.at)}</span>
               </div>
               <p className="break-words text-amber/90">{m.text}</p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-1">
+              {/* The server's room has no reactions yet (S6): no button that would only change this screen. */}
+              {!isServerMessage(m) && <div className="mt-0.5 flex flex-wrap items-center gap-1">
                 {reactions.map(([r, n]) => (
                   <button
                     key={r}
@@ -115,7 +117,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
                       {r}
                     </button>
                   ))}
-              </div>
+              </div>}
             </div>
           )
         })}
@@ -131,12 +133,12 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
           value={text}
           maxLength={CHAT.maxLength}
           onChange={(e) => setText(e.target.value)}
-          disabled={!wallet}
-          placeholder={wallet ? t('chat.placeholder') : t('chat.connect')}
+          disabled={!canChat}
+          placeholder={canChat ? t('chat.placeholder') : t('chat.connect')}
           aria-label={t('chat.message')}
           className="min-w-0 flex-1 rounded-sm border border-line bg-ink px-2 py-1.5 text-xs text-amber placeholder:text-amber-faint focus:border-amber-dim focus:outline-none disabled:opacity-50"
         />
-        <button type="submit" disabled={!wallet} className="rounded-sm border border-amber-dim px-2 text-xs text-amber disabled:opacity-40">
+        <button type="submit" disabled={!canChat} className="rounded-sm border border-amber-dim px-2 text-xs text-amber disabled:opacity-40">
           {t('chat.send')}
         </button>
       </form>

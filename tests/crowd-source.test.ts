@@ -196,8 +196,12 @@ describe('KARAR 21 source guard: no ungated path to a generated player', () => {
   it('builds and serves with the generators off', () => {
     const vite = readFileSync(join(ROOT, 'vite.config.ts'), 'utf8')
     expect(vite).toMatch(/define:\s*\{\s*__SK_SIM_CROWD__:\s*'false'\s*\}/)
+    // The server source opens only with the build switch, born closed (H: api/config.ts); it never generates anyone.
     const crowd = readFileSync(join(SRC, 'store/crowd.ts'), 'utf8')
-    expect(crowd).toMatch(/export const CROWD_SOURCE: CrowdSource = 'none'/)
+    expect(crowd).toMatch(/export const CROWD_SOURCE: CrowdSource = CROWD_SERVER \? 'server' : 'none'/)
+    const config = readFileSync(join(SRC, 'api/config.ts'), 'utf8')
+    expect(config).toMatch(/export const CROWD_SERVER: boolean = import\.meta\.env\?\.VITE_SK_CROWD === 'server'/)
+    expect(vite).not.toMatch(/VITE_SK_CROWD/)
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { scripts: Record<string, string> }
     expect(pkg.scripts.build).toMatch(/vite build && node scripts\/crowd-guard\.mjs/)
   })

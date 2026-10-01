@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T02:15:09.609Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "07838f36",
+    "processCommit": "not measurable from outside",
+    "path": "/market/chart?symbol=BTC&interval=1m"
+  },
+  "status": 200,
+  "body": {
+    "data": [
+      [
+        1790820690402,
+        83561
+      ],
+      [
+        1790820750294,
+        83566
+      ],
+      [
+        1790820810244,
+        83572
+      ],
+      [
+        1790820870218,
+        83607
+      ],
+      [
+        1790820900484,
+        83601
+      ]
+    ]
+  }
+}

@@ -39,4 +39,16 @@ export function createClock(realNow: () => number = () => Date.now()): GameClock
   }
 }
 
-export const clock = createClock()
+// The game server's clock minus this browser's, measured from GET /sk/time (api/sync.ts); 0 until measured. Once it
+// is, a wrong device clock no longer moves the cutoff, the rounds or the windows away from the server's.
+let serverOffsetMs = 0
+
+export function serverOffset(): number {
+  return serverOffsetMs
+}
+
+export function setServerOffset(ms: number): void {
+  if (Number.isFinite(ms)) serverOffsetMs = Math.round(ms)
+}
+
+export const clock = createClock(() => Date.now() + serverOffsetMs)

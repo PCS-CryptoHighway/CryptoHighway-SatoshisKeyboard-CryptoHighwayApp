@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T02:15:09.609Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "07838f36",
+    "processCommit": "not measurable from outside",
+    "path": "/market/klines?symbol=BTC&interval=1m&limit=5"
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "symbol": "BTC",
+      "interval": "1m",
+      "source": "binance",
+      "candles": [
+        {
+          "openTime": 1790820660000,
+          "open": 83629.54,
+          "high": 83648.01,
+          "low": 83622,
+          "close": 83648.01,
+          "volume": 4.21367,
+          "closeTime": 1790820719999
+        },
+        {
+          "openTime": 1790820720000,
+          "open": 83648.01,
+          "high": 83668.01,
+          "low": 83640,
+          "close": 83640.01,
+          "volume": 3.33301,
+          "closeTime": 1790820779999
+        },
+        {
+          "openTime": 1790820780000,
+          "open": 83640.01,
+          "high": 83643.8,
+          "low": 83628,
+          "close": 83628,
+          "volume": 3.32168,
+          "closeTime": 1790820839999
+        },
+        {
+          "openTime": 1790820840000,
+          "open": 83628.01,
+          "high": 83628.01,
+          "low": 83600,
+          "close": 83600.01,
+          "volume": 2.78553,
+          "closeTime": 1790820899999
+        },
+        {
+          "openTime": 1790820900000,
+          "open": 83600.01,
+          "high": 83600.01,
+          "low": 83594.73,
+          "close": 83594.74,
+          "volume": 0.44576,
+          "closeTime": 1790820959999
+        }
+      ]
+    }
+  }
+}

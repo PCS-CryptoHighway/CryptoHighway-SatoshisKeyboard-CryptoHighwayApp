@@ -17,13 +17,16 @@ import { DAY_MS, monthKey, nextCutoffAt, utcMidnight, weekKey } from '@ch/sk-cor
 import type { LaneBoard, TeamBoard } from '@ch/sk-core/rules/craft-field'
 import { laneReward } from '@ch/sk-core/rules/rewards'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
+import type { ServerLane } from '../api/sk'
+import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { useGame, utcDayKey } from '../store/store'
 import { useTranslation } from '../i18n'
 
 type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
 type Period = 'daily' | 'weekly' | 'monthly' | 'all'
 
-type Row = { rank: number; handle: string; tier: Tier; plus: number; value: number; you: boolean; reward: string }
+// A server row has no keyboard: no tier is drawn for it (store/crowd.ts laneBoardView).
+type Row = { rank: number; handle: string; tier?: Tier; plus?: number; value: number; you: boolean; reward: string }
 
 type Group = 'ranked' | 'fun' | 'unrewarded'
 
@@ -81,6 +84,43 @@ function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; yo
   return { rows: board.rows.map(map), you: board.you ? map(board.you) : null, ranked: board.ranked, ghost: board.ghost ? map(board.ghost) : null }
 }
 
+// KARAR 21: with the game server as crowd source a lane's rows are the server's (GET /sk/boards, today's window).
+// A lane or period the server has no board for (volume, win rate, all-time, teams) keeps its empty line.
+function serverLaneOf(lane: Lane, period: Period): ServerLane | null {
+  if (lane === 'tradeAvg' || lane === 'account') {
+    if (period === 'daily') return lane
+    if (period === 'weekly') return lane === 'tradeAvg' ? 'weeklyTradeAvg' : 'weeklyAccount'
+    if (period === 'monthly') return lane === 'tradeAvg' ? 'monthlyTradeAvg' : 'monthlyAccount'
+    return null
+  }
+  return lane === 'volume' || lane === 'winRate' || lane === 'team' ? null : lane
+}
+
+// The same pools the generated boards were paid from: the reward is the lane's rule, read off the server's rank.
+const FUN_H2O_POOL: Partial<Record<Lane, number>> = {
+  play: DEMO.rewards.playH2OPool,
+  arcade: DEMO.rewards.arcadeH2OPool,
+  manip: DEMO.rewards.manipH2OPool,
+  lfa: DEMO.rewards.lfaH2OPool,
+  mergeFall: DEMO.rewards.mergeH2OPool,
+  arena: DEMO.rewards.arenaH2OPool,
+}
+
+function rewardText(lane: Lane, period: Period, rank: number): string {
+  const h2o = FUN_H2O_POOL[lane]
+  if (h2o != null) return rank <= 100 ? `${fmtAmount(laneReward(rank, h2o), 1)} H2O` : ''
+  if (lane !== 'tradeAvg' && lane !== 'account') return ''
+  const r = laneReward(rank, period === 'weekly' ? DEMO.rewards.weeklyPool : period === 'monthly' ? DEMO.rewards.monthlyPool : 625)
+  return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), 2) : ''
+}
+
+function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
+  const row = (r: CrowdBoard['rows'][number]): Row => ({ rank: r.rank, handle: r.handle, value: r.value, you: r.you, reward: rewardText(lane, period, r.rank) })
+  return { rows: view.rows.map(row), you: view.you && row(view.you), ranked: view.total, ghost: null }
+}
+
+const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yourShare: 0, yourReward: 0 }
+
 function formatValue(lane: Lane, v: number, t: TFunction) {
   if (lane === 'volume') return fmtUsd(v)
   if (lane === 'arcade') return fmtSignedUsd(v)
@@ -93,14 +133,22 @@ export function Leaderboards() {
   const { t } = useTranslation('boards')
   const [lane, setLane] = useState<Lane>('account')
   const [period, setPeriod] = useState<Period>('daily')
-  const [board, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } | null>(null)
+  const [simBoard, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } | null>(null)
   const [team, setTeam] = useState<TeamBoard | null>(null)
   const windowStart = useGame((s) => s.competition.windowStart)
   const lastCutoff = useGame((s) => s.cutoffs[0] ?? null)
   const now = useClockNow(1_000)
   const periodic = lane === 'tradeAvg' || lane === 'account'
+  const serverLane = CROWD_SOURCE === 'server' ? serverLaneOf(lane, period) : null
+  // undefined = the server has not answered yet.
+  const server = useServerLaneBoard(serverLane)
+  const board = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(laneBoardView(server), lane, period)) : simBoard
 
   useEffect(() => {
+    if (CROWD_SOURCE === 'server') {
+      setTeam(NO_TEAMS)
+      return
+    }
     let cancelled = false
     const refresh = async () => {
       const s = useGame.getState()
@@ -331,7 +379,7 @@ export function Leaderboards() {
                       <span className={`absolute inset-y-0 left-0 w-full origin-left transition-transform duration-700 ${r.value >= 0 ? 'bg-data/10' : 'bg-ember/10'}`} style={{ transform: `scaleX(${Math.min(1, Math.abs(r.value) / max)})` }} />
                       <span className="relative flex items-center gap-3">
                         <span className="w-8 text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span>
-                        <KeyboardIcon tier={r.tier} size={22} />
+                        {r.tier && <KeyboardIcon tier={r.tier} size={22} />}
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
                         <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value, t)}</span>
                         <span className="hidden w-24 text-right text-amber sm:inline">{r.reward}</span>

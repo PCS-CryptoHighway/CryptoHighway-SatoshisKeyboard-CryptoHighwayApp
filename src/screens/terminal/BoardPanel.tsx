@@ -16,12 +16,25 @@ import type { SimResults } from '@ch/sk-core/rules/protocol'
 import { SOCIAL, botPosition, entryFromOffset, positionPnlPct } from '@ch/sk-core/rules/social'
 import { agentSay } from '../../store/agentRuntime'
 import { getQuote, useWatchSymbols } from '../../store/prices'
-import { useCrowdCount } from '../../store/crowd'
+import { useSession } from '../../api/session'
+import { CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type CrowdBoard, type CrowdRow } from '../../store/crowd'
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 
-type Board = SimResults['playBoard']
+// A row the generators made carries a keyboard; a row from the game server does not (store/crowd.ts funBoardView).
+type Row = { rank: number; handle: string; pnlPct: number; you: boolean; tier?: Tier; plus?: number; id?: string }
+type Board = { rows: Row[]; you: Row | null; total: number | null }
 type Player = { handle: string; tier: Tier; plus: number }
+
+function asPlayer(row: Row): Player | null {
+  return row.tier ? { handle: row.handle, tier: row.tier, plus: row.plus ?? 0 } : null
+}
+
+function fromServer(view: CrowdBoard): Board {
+  const row = (r: CrowdRow): Row => ({ id: r.id, rank: r.rank, handle: r.handle, pnlPct: r.value, you: r.you })
+  return { rows: view.rows.map(row), you: view.you && row(view.you), total: view.total }
+}
+
 type Held = { key: string; market: MarketId; side: 'long' | 'short'; leverage: number; openedAt: number; entry: number; pnlPct: number }
 
 const SYMBOLS = MARKETS.map((m) => m.symbol)
@@ -55,7 +68,11 @@ export function BoardPanel() {
   const wallet = useGame((s) => s.wallet)
   const seed = useGame((s) => s.worldSeed)
   const following = useGame((s) => s.social.following)
-  const [board, setBoard] = useState<Board | null>(null)
+  const [simBoard, setBoard] = useState<SimResults['playBoard'] | null>(null)
+  // KARAR 21: with the game server as crowd source the rows are the server's; undefined = not answered yet.
+  const server = useServerFunBoard()
+  const uid = useSession((s) => s.uid)
+  const board: Board | null = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(funBoardView(server, uid))) : simBoard
   const [openHandle, setOpenHandle] = useState<string | null>(null)
   // KARAR 21: the count is the board's own total or the server's online count; with neither, no number at all.
   const online = useCrowdCount()
@@ -65,6 +82,7 @@ export function BoardPanel() {
   useWatchSymbols(SYMBOLS)
 
   useEffect(() => {
+    if (CROWD_SOURCE === 'server') return
     let cancelled = false
     const refresh = () => {
       const s = useGame.getState()
@@ -183,14 +201,16 @@ export function BoardPanel() {
       ) : (
         <ol className="space-y-px">
           {board.rows.map((row) => {
-            const held = heldBy(seed, row, now)
+            const player = asPlayer(row)
+            const held = player ? heldBy(seed, player, now) : null
             const followed = following.some((f) => f.handle === row.handle)
             const expanded = openHandle === row.handle
             return (
-              <motion.li key={row.handle} layout transition={{ type: 'spring', stiffness: 500, damping: 40 }}>
+              <motion.li key={row.id ?? row.handle} layout transition={{ type: 'spring', stiffness: 500, damping: 40 }}>
                 <button
                   type="button"
                   aria-expanded={expanded}
+                  disabled={!player}
                   onPointerDown={() => setOpenHandle(expanded ? null : row.handle)}
                   className="relative flex w-full items-center gap-2 overflow-hidden rounded-sm px-1.5 py-1 text-left text-[11px] tabular-nums hover:bg-amber/5"
                 >
@@ -203,12 +223,13 @@ export function BoardPanel() {
                     {row.handle}
                     {followed && <span className="text-amber"> ★</span>}
                   </span>
-                  <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
+                  {/* A server row says nothing about open positions: no "flat" claim for it. */}
+                  {player && <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
                     {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('board.flat')}
-                  </span>
+                  </span>}
                   <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct)}</span>
                 </button>
-                {expanded && detail(row, held)}
+                {expanded && player && detail(player, held)}
               </motion.li>
             )
           })}
