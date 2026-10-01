@@ -344,7 +344,7 @@ export function BtcFall() {
                   <button type="button" disabled={asking} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">
                     {t('start.button')}
                   </button>
-                  <p className="max-w-[36ch] text-[10px] text-amber-dim">{asking ? t('m4:connecting') : signedIn ? t('m4:preview') : t('status.offlineNote')}</p>
+                  <p className="max-w-[36ch] text-[10px] text-amber-dim">{asking ? t('server.connecting') : signedIn ? t('server.preview') : t('status.offlineNote')}</p>
                 </div>
               )}
               {phase === 'over' && over && (
@@ -358,15 +358,15 @@ export function BtcFall() {
                   </p>
                   <p className={`max-w-[36ch] text-[11px] ${served?.kind === 'unsent' || (served?.kind === 'done' && !served.res.valid) ? 'text-ember' : 'text-amber-faint'}`}>
                     {served?.kind === 'sending'
-                      ? t('m4:btc.sending')
+                      ? t('server.sending')
                       : served?.kind === 'done'
                         ? served.res.valid
-                          ? t('m4:btc.counted', { score: fmtInt(served.res.serverScore ?? 0) })
-                          : t('m4:btc.void', { reason: served.res.voidReason ?? '—' })
+                          ? t('server.counted', { score: fmtInt(served.res.serverScore ?? 0) })
+                          : t('server.void', { reason: served.res.voidReason ?? '—' })
                         : served?.kind === 'unsent'
-                          ? t('m4:btc.notSent', { why: t(whyKey(served.fail)) })
+                          ? t('server.notSent', { why: t(whyKey(served.fail)) })
                           : served?.kind === 'local' && served.note
-                            ? t('m4:btc.notSent', { why: t(whyKey(served.note)) })
+                            ? t('server.notSent', { why: t(whyKey(served.note)) })
                             : t('status.offlineNote')}
                   </p>
                   <button type="button" disabled={asking || served?.kind === 'sending'} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">

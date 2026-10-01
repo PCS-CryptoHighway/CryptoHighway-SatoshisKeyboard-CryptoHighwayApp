@@ -583,7 +583,13 @@
     "runs.empty",
     "runs.ago",
     "perf.fps",
-    "perf.frame"
+    "perf.frame",
+    "server.sending",
+    "server.counted",
+    "server.void",
+    "server.notSent",
+    "server.connecting",
+    "server.preview"
   ],
   "community": [
     "council.eyebrow",
@@ -2097,10 +2103,6 @@
     "royale.server.out",
     "royale.server.cancelled",
     "royale.server.youPlace",
-    "btc.sending",
-    "btc.counted",
-    "btc.void",
-    "btc.notSent",
     "focus.position",
     "focus.flat",
     "focus.trades",

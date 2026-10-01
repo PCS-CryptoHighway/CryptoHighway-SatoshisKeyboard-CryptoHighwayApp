@@ -179,8 +179,17 @@ export function ServerDuelPage() {
   const [lastDuelId, setLastDuelId] = useState<string | null>(null)
   const [fail, setFail] = useState<M4Fail | null>(null)
   const [busy, setBusy] = useState(false)
+  // A finished duel is kept as its last view and no longer asked for.
+  const [ended, setEnded] = useState<DuelView | null>(null)
   const duelId = me?.duelId ?? lastDuelId
-  const duel = useDuel(duelId)
+  const watched = useDuel(duelId)
+  useEffect(() => {
+    if (watched && watched.status !== 'LIVE') {
+      setEnded(watched)
+      setLastDuelId(null)
+    }
+  }, [watched])
+  const duel = watched && watched.status === 'LIVE' ? watched : ended
   // Queued, matched and ended reach you on the 'sk' topic; the screen reads the arena again.
   useSkTopic(true, (f) => {
     if (f.tur === 'sk:arena') void refreshArenaMe()
@@ -196,7 +205,10 @@ export function ServerDuelPage() {
     const r = await joinQueue(durationS)
     setBusy(false)
     setFail(r.ok ? null : r)
-    if (r.ok) setLastDuelId(null)
+    if (r.ok) {
+      setLastDuelId(null)
+      setEnded(null)
+    }
   }
   const leave = async () => {
     setBusy(true)
@@ -352,8 +364,17 @@ export function ServerRoyalePage() {
   const [shownId, setShownId] = useState<string | null>(null)
   const [fail, setFail] = useState<M4Fail | null>(null)
   const [busy, setBusy] = useState(false)
+  // A finished or cancelled royale is kept as its last view and no longer asked for.
+  const [ended, setEnded] = useState<RoyaleView | null>(null)
   const royaleId = status?.current ?? shownId
-  const royale = useRoyale(royaleId)
+  const watched = useRoyale(royaleId)
+  useEffect(() => {
+    if (watched && (watched.status === 'DONE' || watched.status === 'CANCELLED')) {
+      setEnded(watched)
+      setShownId(null)
+    }
+  }, [watched])
+  const royale = watched && watched.status !== 'DONE' && watched.status !== 'CANCELLED' ? watched : ended
   useEffect(() => {
     if (status?.current) setShownId(status.current)
   }, [status?.current])
@@ -366,7 +387,10 @@ export function ServerRoyalePage() {
     const r = await joinRoyale()
     setBusy(false)
     setFail(r.ok ? null : r)
-    if (r.ok) setShownId(r.data.id)
+    if (r.ok) {
+      setShownId(r.data.id)
+      setEnded(null)
+    }
   }
   const leave = async () => {
     setBusy(true)

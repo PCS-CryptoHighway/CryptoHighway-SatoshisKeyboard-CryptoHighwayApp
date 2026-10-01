@@ -114,7 +114,6 @@ function usePoll<T>(on: boolean, key: string, everyMs: number, run: (signal: Abo
   useEffect(() => {
     if (!on) return
     return holdPoll(key, everyMs, run, (r) => apply(r.ok ? r.data : null), true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on, key, everyMs])
 }
 
@@ -208,7 +207,6 @@ export function useSkTopic(on: boolean, listener: (frame: { tur: string; matchId
       stopTopic()
       stopFrames()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [on])
 }
 
@@ -234,7 +232,6 @@ export function useMatchRoom(matchId: string | null, onChange: () => void) {
       stopFrames()
       stopTopic()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchId])
 }
 
