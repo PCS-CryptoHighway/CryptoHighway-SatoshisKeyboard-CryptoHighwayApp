@@ -27,7 +27,7 @@
   "agent.realtx": {
     "group": "agent",
     "chain": "on-chain",
-    "decisionRef": "Design doc · AI agent and social (real transactions with official Jupiter tools)"
+    "decisionRef": "Design doc · AI agent and social (real transactions with official swap tools)"
   },
   "arcade.page": {
     "group": "arcade",
@@ -52,12 +52,12 @@
   "arcade.feed": {
     "group": "arcade",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Arcade module; Jupiter Prediction Arcade (live trade feed)"
+    "decisionRef": "Design doc · Arcade module; prediction arcade (live trade feed)"
   },
   "arcade.history": {
     "group": "arcade",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Arcade module; Presentation prototype (streaks and jackpot)"
+    "decisionRef": "Design doc · Arcade module; First presentation (streaks and jackpot)"
   },
   "arcade.stocks": {
     "group": "arcade",
@@ -169,6 +169,61 @@
     "chain": "off-chain",
     "decisionRef": "Design doc · Architecture (who decides the winners)"
   },
+  "btcfall.page": {
+    "group": "btcfall",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · M4 BTC Fall v2 (server-owned page, no earlier page; M4 note §2.4 · §4.4 · §9 D2)"
+  },
+  "btcfall.tiers": {
+    "group": "btcfall",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · M4 BTC Fall v2 (server-owned page, no earlier page; M4 note §2.4 · §4.4 · §9 D2)"
+  },
+  "btcfall.powers": {
+    "group": "btcfall",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · M4 BTC Fall v2 (server-owned page, no earlier page; M4 note §2.4 · §4.4 · §9 D2)"
+  },
+  "btcfall.gameover": {
+    "group": "btcfall",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · M4 BTC Fall v2 (server-owned page, no earlier page; M4 note §2.4 · §4.4 · §9 D2)"
+  },
+  "btcfall.score": {
+    "group": "btcfall",
+    "chain": "off-chain",
+    "decisionRef": "Design doc · M4 BTC Fall v2 (server-owned page, no earlier page; M4 note §2.4 · §4.4 · §9 D2)"
+  },
+  "ch.pro.leverage": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "deployment.service.ts resolveKeyboardMultiplier (level + 1 · KEYBOARD_REQUIRED · Reforge trial) · M1E-MIMARI-NOTU §9 D3"
+  },
+  "ch.pro.barbell": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "memoryCore.strategy.ts BARBELL_RISK_PERCENT 0.10 · deployment.service.ts BARBELL_OFF / BARBELL_RISK_EXCEEDED (transaction içinde) · memoryCore.service.ts MISSION_FOLLOW açık pozisyonları kapatır · M1E-MIMARI-NOTU §9 D3"
+  },
+  "ch.activity.truemind": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "tme.service.ts (TME_MOVEMENT_METRICS · MIND_LEAGUES · değişmezler §0.3) · tme.route.ts (yazma ucu yok) · lfa.socket.ts / market.deployment.service.ts / activeMission.service.ts tickTme · M1E-MIMARI-NOTU §9 D3 · D8"
+  },
+  "ch.activity.market": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "coin-kapsami.ts PRO_COINLER · binance.service.ts (btc/eth/sol/paxg @trade) · grid-feed.service.ts getQuotedPrice (FALLBACK/OFFLINE → deployment açmaz, activeMission kapatmaz: 503 PRICE_FEED_UNAVAILABLE) · disclaimer.config.ts · M1E-MIMARI-NOTU §2.2 · §9 D3"
+  },
+  "ch.activity.lfa": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "lfa.config.ts (ACTIONS · BASE_DROP_RATES; DECAY_WINDOW_MS sunucuda çağrılmıyor → metinde yok) · lfa.service.ts ACTIONS · lfa.waterfall.ts calculateDrop · lfa.drop.ts (Basic = GOLD / scroll; doktrin relikleri havuzda değil) · lfa.socket.ts · M1E-MIMARI-NOTU §9 D3"
+  },
+  "ch.terminal.caravan": {
+    "group": "ch",
+    "chain": "off-chain",
+    "decisionRef": "caravan-official.katalog.ts (GOLD_PRICES · DOKTRIN_FIYATLARI · RESMI_AZAMI_ADET) · caravan-official.service.ts (tek transaction, clientKey tekrar, origin EARNED, iz PURCHASED_GOLD, unavailable) · commit 87cd6836 · plan §0.4 h.50 · M1E-MIMARI-NOTU §2.3 · §9 D3"
+  },
   "council.page": {
     "group": "council",
     "chain": "both",
@@ -217,7 +272,7 @@
   "craft.ghost": {
     "group": "craft",
     "chain": "off-chain",
-    "decisionRef": "Presentation prototype · Craft has no noise, only tension"
+    "decisionRef": "First presentation · Craft has no noise, only tension"
   },
   "craft.privacy": {
     "group": "craft",
@@ -287,7 +342,12 @@
   "forge.hot": {
     "group": "forge",
     "chain": "off-chain",
-    "decisionRef": "Presentation prototype · fun on every screen"
+    "decisionRef": "First presentation · fun on every screen"
+  },
+  "forge.trial": {
+    "group": "forge",
+    "chain": "off-chain",
+    "decisionRef": "M2 note §9 D6 · T18 (Quantum Reforge)"
   },
   "gift.page": {
     "group": "gift",
@@ -362,7 +422,7 @@
   "landing.prototype": {
     "group": "landing",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Presentation prototype"
+    "decisionRef": "Design doc · First presentation"
   },
   "landing.keyboard": {
     "group": "landing",
@@ -382,7 +442,7 @@
   "launch.page": {
     "group": "launch",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Manipulation mode; Jupiter license"
+    "decisionRef": "Design doc · Manipulation mode; API license"
   },
   "launch.feed": {
     "group": "launch",
@@ -622,12 +682,12 @@
   "packs.gift": {
     "group": "packs",
     "chain": "both",
-    "decisionRef": "Design doc · First release (first 30 minutes); prototype plan (free pack)"
+    "decisionRef": "Design doc · First release (first 30 minutes); early plan (free pack)"
   },
   "perps.flow": {
     "group": "perps",
     "chain": "on-chain",
-    "decisionRef": "Design doc · Artifact, screen (real Jupiter Perps flow)"
+    "decisionRef": "Design doc · Artifact, screen (real leveraged flow)"
   },
   "profile.page": {
     "group": "profile",
@@ -692,7 +752,7 @@
   "strike.pnl": {
     "group": "strike",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Architecture; Presentation prototype"
+    "decisionRef": "Design doc · Architecture; First presentation"
   },
   "strike.costs": {
     "group": "strike",
@@ -702,7 +762,7 @@
   "strike.result": {
     "group": "strike",
     "chain": "off-chain",
-    "decisionRef": "Presentation prototype · demo player field"
+    "decisionRef": "First presentation · demo player field"
   },
   "strike.leaderboard": {
     "group": "strike",
@@ -722,7 +782,7 @@
   "terminal.feed": {
     "group": "terminal",
     "chain": "off-chain",
-    "decisionRef": "Design doc · Free version (live price: Binance + Jupiter)"
+    "decisionRef": "Design doc · Free version (live price: Binance + on-chain prices)"
   },
   "terminal.leverage": {
     "group": "terminal",
@@ -787,7 +847,7 @@
   "terminal.heat": {
     "group": "terminal",
     "chain": "off-chain",
-    "decisionRef": "Presentation prototype · fun on every screen"
+    "decisionRef": "First presentation · fun on every screen"
   },
   "token.card": {
     "group": "token",
@@ -796,7 +856,7 @@
   },
   "transparency.page": {
     "group": "transparency",
-    "chain": "on-chain",
+    "chain": "off-chain",
     "decisionRef": "Design doc · KEYS distribution and buyback (transparency panel)"
   },
   "transparency.buyback": {
@@ -822,7 +882,7 @@
   "transparency.referral": {
     "group": "transparency",
     "chain": "on-chain",
-    "decisionRef": "Design doc · Jupiter in the game"
+    "decisionRef": "Design doc · Swap plugin in the game"
   },
   "transparency.locked": {
     "group": "transparency",
@@ -831,7 +891,7 @@
   },
   "transparency.history": {
     "group": "transparency",
-    "chain": "on-chain",
+    "chain": "off-chain",
     "decisionRef": "Design doc · KEYS distribution and buyback (transparency panel)"
   },
   "transparency.emission": {

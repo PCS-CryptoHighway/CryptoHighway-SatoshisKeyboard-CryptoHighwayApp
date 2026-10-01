@@ -15,7 +15,8 @@ export type InfoEntry = {
   what: string
   how: string[]
   // product: the Pro world (satoshiskeyboard.app); here: this game, CryptoHighway (virtual).
-  connects: { product: string; here: string }
+  // A hand-written server page (no prototype twin) has no product line: the server never writes one.
+  connects: { product?: string; here: string }
   tradeoffs?: string[]
   decisionRef: string
 }

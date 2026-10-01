@@ -188,7 +188,7 @@ export function Invite() {
 
             {latest && latest.status === 'waiting' && (
               <div className="mt-3 flex gap-3 rounded-md border border-data-dim p-2.5">
-                <Qr text={`GIFT H2O DEMO ${latest.code}`} size={112} />
+                <Qr text={`GIFT H2O · IN-GAME · ${latest.code}`} size={112} />
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.codeTitle')}</p>
                   <p className="break-all font-bold text-data">{latest.code}</p>

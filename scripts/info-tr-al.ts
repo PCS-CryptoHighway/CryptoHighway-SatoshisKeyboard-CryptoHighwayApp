@@ -90,22 +90,50 @@ const commitDate = git(['show', '-s', '--format=%cI', commit]).trim()
 
 // ---- server catalog --------------------------------------------------------------------------
 
-type InfoIndex = { sayfa: number; grup: number; dil: string; tr?: { durum: string; onayli: string[]; bekleyen: string[] } }
+type InfoIndex = {
+  sayfa: number
+  grup: number
+  dil: string
+  elYazisi?: { grup: string[]; sayfa: number }
+  tr?: { durum: string; onayli: string[]; bekleyen: string[] }
+}
 const index = show<InfoIndex>(`${INFO_DIR}/index.json`)
 if (index.dil !== 'en') notMeasured(`${INFO_DIR}/index.json says dil=${index.dil}, expected en`)
+
+// The server index counts what its extractor writes (`sayfa`, `grup`) and names hand-written groups
+// apart (`elYazisi`). A group written by hand without that marker is counted nowhere; it is named
+// here with the commit that showed it. Narrow and self-closing: once the server names it in
+// `elYazisi`, the check below fails until the entry is removed.
+const OUTSIDE_INDEX: Record<string, string> = {
+  btcfall: 'Server f4a69b82 (BTC Fall info pages) — hand-written without kaynak "el"; index tr.bekleyen names it',
+}
 
 const problems: string[] = []
 const groupFiles = list(INFO_DIR).filter((f) => f.endsWith('.icerik.json'))
 const pages = new Map<string, { group: string; page: ServerPage }>()
+const pagesPerGroup = new Map<string, number>()
 for (const file of groupFiles) {
   const g = show<{ grup: string; dil: string; sayfalar: Record<string, ServerPage> }>(`${INFO_DIR}/${file}`)
   for (const [id, page] of Object.entries(g.sayfalar)) {
     if (pages.has(id)) problems.push(`page ${id} appears in two groups`)
     pages.set(id, { group: g.grup, page })
   }
+  pagesPerGroup.set(g.grup, Object.keys(g.sayfalar).length)
 }
-if (pages.size !== index.sayfa) problems.push(`index says ${index.sayfa} pages, group files hold ${pages.size}`)
-if (groupFiles.length !== index.grup) problems.push(`index says ${index.grup} groups, found ${groupFiles.length} files`)
+const handGroups = new Set(index.elYazisi?.grup ?? [])
+const ledger = new Set([...(index.tr?.onayli ?? []), ...(index.tr?.bekleyen ?? [])])
+const outside = [...pagesPerGroup.keys()].filter((g) => g in OUTSIDE_INDEX)
+for (const g of outside) {
+  if (handGroups.has(g)) problems.push(`group ${g} is now in the index (elYazisi): remove it from OUTSIDE_INDEX`)
+  if (!ledger.has(g)) problems.push(`group ${g} is outside the index count and not named in its tr ledger`)
+}
+for (const g of handGroups) if (!pagesPerGroup.has(g)) problems.push(`index names hand-written group ${g}, no file holds it`)
+const sum = (groups: string[]) => groups.reduce((n, g) => n + pagesPerGroup.get(g)!, 0)
+const handFound = [...pagesPerGroup.keys()].filter((g) => handGroups.has(g))
+const counted = [...pagesPerGroup.keys()].filter((g) => !handGroups.has(g) && !(g in OUTSIDE_INDEX))
+if (sum(counted) !== index.sayfa) problems.push(`index says ${index.sayfa} pages, extractor group files hold ${sum(counted)}`)
+if (counted.length !== index.grup) problems.push(`index says ${index.grup} groups, found ${counted.length} extractor files`)
+if (index.elYazisi && sum(handFound) !== index.elYazisi.sayfa) problems.push(`index says ${index.elYazisi.sayfa} hand-written pages, files hold ${sum(handFound)}`)
 
 const trFiles = has(INFO_TR_DIR) ? list(INFO_TR_DIR).filter((f) => f.endsWith('.json')) : []
 const trGroups = new Map<string, { durum: string; sayfalar: Record<string, ServerPageTr> }>()
@@ -247,6 +275,8 @@ const source = {
   manifest: manifestPresent ? { path: MANIFEST, present: true, uiPath } : { path: MANIFEST, present: false },
   pages: pages.size,
   groups: groupFiles.length,
+  handWrittenGroups: handFound.sort(),
+  outsideIndex: Object.fromEntries(outside.sort().map((g) => [g, OUTSIDE_INDEX[g]])),
   trApprovedGroups: [...approved].sort(),
   trWaitingGroups: [...waiting].sort(),
   overridden: Object.fromEntries(Object.entries(overrides).map(([id, t]) => [id, Object.keys(t)])),

@@ -62,7 +62,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   'landing.prototype': (c) => [
     ['BTC feed', (c.quote('BTCUSDT')?.status ?? 'connecting').toUpperCase()],
     ['Saved trades', fmtInt(c.game.history.length)],
-    ['Wallet', c.game.wallet ? 'demo wallet' : 'not connected'],
+    ['Wallet', c.game.wallet ? 'in this browser' : 'not connected'],
   ],
   'landing.keyboard': (c) => {
     const k = c.game.keyboards.find((x) => x.id === c.game.equippedId)
@@ -145,7 +145,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   },
   'bar.h2o': (c) => [
     ['Balance', `${fmtAmount(c.game.balances.h2o, 2)} H2O`],
-    [`Value at $${fmtNum(DEMO.nft.h2oUsd, 2)} (demo)`, fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd)],
+    [`Value at $${fmtNum(DEMO.nft.h2oUsd, 2)} (fixed in-game price)`, fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd)],
     ['Won at cutoffs', `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), 2)} H2O`],
   ],
   'bar.trial': (c) => {
@@ -201,7 +201,7 @@ export const ACCOUNT_LIVE: LiveMap = {
       ['KEYS', fmtKeys(key, 2)],
       ['H2O', `${fmtAmount(h2o, 2)} H2O`],
       ['NFTs', fmtInt(nftCount(c.game))],
-      ['At demo prices', fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd)],
+      ['At fixed in-game prices', fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd)],
     ]
   },
   'wallet.value': (c) => {
