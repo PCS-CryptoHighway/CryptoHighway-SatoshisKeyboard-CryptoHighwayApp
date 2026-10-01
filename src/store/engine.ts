@@ -57,7 +57,7 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
   return signed
 }
 
-const MANIP_TITLE: Record<ManipCloseReason, string> = { manual: 'Position closed', liquidation: 'Liquidated', 'trial-ended': 'Trial ended, position closed' }
+const MANIP_TITLE: Record<ManipCloseReason, string> = { manual: 'Position closed', liquidation: 'Liquidated', 'trial-ended': 'Trial ended, position closed', 'no-market': 'No market, position returned' }
 
 export function closeManipWithFeedback(positionId: string, now: number, reason: ManipCloseReason) {
   const closed = useGame.getState().closeManip(positionId, now, reason)
@@ -66,8 +66,13 @@ export function closeManipWithFeedback(positionId: string, now: number, reason: 
   else play(closed.pnl >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
   pushToast({
     tone: reason === 'liquidation' || closed.pnl < 0 ? 'risk' : 'good',
-    title: `${MANIP_TITLE[reason]} · ${MANIP_BY_ID[closed.instrumentId].short} ${closed.side.toUpperCase()}`,
-    body: reason === 'liquidation' ? 'Margin lost. The forced close hit the simulated book.' : `${fmtSignedUsd(closed.pnl)} in the simulated market`,
+    title: `${MANIP_TITLE[closed.reason]} · ${MANIP_BY_ID[closed.instrumentId].short} ${closed.side.toUpperCase()}`,
+    body:
+      closed.reason === 'no-market'
+        ? 'This copy has no market any more. Your margin and gold are back; nothing gained or lost.'
+        : reason === 'liquidation'
+          ? 'Margin lost. The forced close hit the simulated book.'
+          : `${fmtSignedUsd(closed.pnl)} in the simulated market`,
   })
   return closed
 }
@@ -189,7 +194,9 @@ export function useGameEngine() {
       // Manipulation mode: liquidations against the simulated price; trial keyboards take their positions with them.
       for (const pos of game.manip.positions) {
         const price = priceNow(game.worldSeed, MANIP_BY_ID[pos.instrumentId], now, useGame.getState().manip.impacts)
-        if (crossedLiquidation(pos, price)) closeManipWithFeedback(pos.id, now, 'liquidation')
+        // KARAR 29: no market, no price: the position comes back whole (store closeManip).
+        if (!Number.isFinite(price)) closeManipWithFeedback(pos.id, now, 'no-market')
+        else if (crossedLiquidation(pos, price)) closeManipWithFeedback(pos.id, now, 'liquidation')
         else if (!game.keyboards.some((k) => k.id === pos.keyboardId)) closeManipWithFeedback(pos.id, now, 'trial-ended')
       }
     }, 250)

@@ -21,6 +21,8 @@ const gold = (n: number) => `${fmtAmount(n, 1)} gold`
 const KIND: Record<ImpactKind, string> = { 'whale-buy': 'Whale buy', 'whale-sell': 'Whale sell', pump: 'Pump', dump: 'Dump', you: 'You', liquidation: 'Liquidation' }
 const STATUS: Record<TokenStatus, string> = { new: 'New', pumping: 'Pumping', dumping: 'Dumping', bonding: 'On the curve', graduated: 'Graduated', rugged: 'Rugged' }
 const NO_TOKEN: LiveRows = [['Token', 'No launch to show yet']]
+// KARAR 29: no instrument is listed until real players' tokens come from the game server; no price is drawn for one.
+const NO_MARKET: LiveRows = [['Instruments', 'No token on the market yet']]
 
 // The streak as the Streak screen reads it: a missed day since the last kept one means day 0.
 function streakNow({ game, now }: LiveCtx) {
@@ -165,6 +167,7 @@ export const GROWTH_LIVE: LiveMap = {
   ],
   'manip.copies': (ctx) => {
     const { inst, mid } = manipNow(ctx)
+    if (!Number.isFinite(mid)) return NO_MARKET
     return [
       ['Selected', inst.short],
       ['Unit', inst.unit],
@@ -174,6 +177,7 @@ export const GROWTH_LIVE: LiveMap = {
   },
   'manip.market': (ctx) => {
     const { inst, mid } = manipNow(ctx)
+    if (!Number.isFinite(mid)) return NO_MARKET
     const base = basePrice(ctx.game.worldSeed, inst, ctx.now)
     return [
       ['Instrument', inst.short],
@@ -184,6 +188,7 @@ export const GROWTH_LIVE: LiveMap = {
   },
   'manip.book': (ctx) => {
     const { inst, mid } = manipNow(ctx)
+    if (!Number.isFinite(mid)) return NO_MARKET
     const book = bookAt(ctx.game.worldSeed, inst, mid, ctx.now)
     const bid = book.bids[0]
     const ask = book.asks[0]
@@ -199,11 +204,12 @@ export const GROWTH_LIVE: LiveMap = {
     const leverage = kb ? leverageOf(kb.tier, kb.plus) : 0
     const oldest = game.manip.positions[0]
     const inst = oldest ? MANIP_BY_ID[oldest.instrumentId] : null
+    const mark = oldest && inst ? priceNow(game.worldSeed, inst, now, game.manip.impacts) : Number.NaN
     return [
       ['Leverage', kb ? `${fmtNum(leverage, 1)}x` : 'No keyboard equipped'],
       ['Cost to open', kb ? `${gold(leverage)} · no H2O` : '—'],
       ['Open positions', fmtInt(game.manip.positions.length)],
-      ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${fmtSignedUsd(positionPnl(oldest, priceNow(game.worldSeed, inst, now, game.manip.impacts)))}` : 'None'],
+      ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark)) : 'no market, coming back whole'}` : 'None'],
     ]
   },
   'manip.whale': ({ game, now }) => {

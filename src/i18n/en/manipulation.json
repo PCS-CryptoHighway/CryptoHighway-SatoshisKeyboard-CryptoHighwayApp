@@ -22,7 +22,7 @@
   "whale.pump": "Buyers pile in over {{seconds}} seconds.",
   "whale.dump": "Sellers dump over {{seconds}} seconds.",
   "alarms.quiet": "Quiet book: no whale, pump or dump in the last 30 seconds.",
-  "list.title": "VIRTUAL COPIES",
+  "list.title": "INSTRUMENTS",
   "board.title": "TODAY’S MANIPULATION BOARD",
   "board.notRanked": "not ranked yet",
   "board.of": "of {{total}}",
@@ -57,7 +57,7 @@
   "book.walks": "Your {{side}} walks {{n}} levels past what’s shown.",
   "book.eatsOne": "Your {{side}} eats {{n}} level, outlined.",
   "book.eatsMany": "Your {{side}} eats {{n}} levels, outlined.",
-  "tape.title": "TAPE · NO NAMES UNTIL THE CUTOFF",
+  "tape.title": "TAPE",
   "position.prices": "entry ${{entry}} · mark ${{mark}} · liq <liq>${{liq}}</liq>",
   "position.closingNow": "closing now ≈ {{amount}}",
   "positions.title": "YOUR POSITIONS · IN-GAME MARKET",
@@ -75,7 +75,7 @@
   "page.kicker": "MANIPULATION MODE · FUN",
   "page.badge": "IN-GAME MARKET",
   "page.title": "Move the market",
-  "page.intro": "One shared in-game market of virtual copies. Your orders really move the price, and so do the whales. Nothing real changes hands.",
+  "page.intro": "One shared in-game market for the virtual tokens players launch. Only real players’ orders move a price, yours included. Nothing real changes hands.",
   "page.launchLink": "Launch a token →",
   "chart.simBadge": "SIM",
   "chart.h1": "1h",
@@ -92,5 +92,8 @@
   "show.creatorSold": "The creator sold the launch bag.",
   "show.creatorSoldFell": "The creator sold the launch bag. The price fell {{pct}}%.",
   "show.creatorSoldFellHolder": "The creator sold the launch bag. The price fell {{pct}}%, and your bag with it.",
-  "records.noPushes": "No named pushes yet: they are real players’ orders, published by the game server."
+  "records.noPushes": "No named pushes yet: they are real players’ orders, published by the game server.",
+  "market.empty": "EMPTY · NO TOKEN ON THE MARKET YET",
+  "market.emptyBody": "Instruments are the virtual tokens players launch, traded on real orders. None is listed here yet, and no price is drawn in its place. Your own launches trade on the launch screen.",
+  "market.launch": "LAUNCH A TOKEN"
 }

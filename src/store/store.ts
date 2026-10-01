@@ -247,7 +247,8 @@ export type GiftEntry = {
 
 export type StreakPing = { days: number; gold: number; milestone: number | null; at: number }
 
-export type ManipCloseReason = 'manual' | 'liquidation' | 'trial-ended'
+// no-market: the copy it was on has no market any more (KARAR 29), so it came back whole.
+export type ManipCloseReason = 'manual' | 'liquidation' | 'trial-ended' | 'no-market'
 
 // Every order in the simulated market, kept for the records that open after the cutoff.
 export type ManipOrderRecord = {
@@ -1451,6 +1452,16 @@ export const useGame = create<GameState>()(
         if (!pos) return null
         const inst = MANIP_BY_ID[pos.instrumentId]
         const mid = priceNow(s.worldSeed, inst, now, s.manip.impacts)
+        // KARAR 29: a copy with no market left has no price to close at. Nothing is gained or lost: the margin and the
+        // gold come back, no order is recorded and the board counts nothing.
+        if (!Number.isFinite(mid)) {
+          const returned: ManipClosed = { id: pos.id, instrumentId: pos.instrumentId, side: pos.side, margin: pos.margin, leverage: pos.leverage, entry: pos.entry, exit: pos.entry, pnl: 0, payout: pos.margin, reason: 'no-market', openedAt: pos.openedAt, closedAt: now }
+          set({
+            balances: { ...s.balances, usd: cents(s.balances.usd + pos.margin), gold: cents(s.balances.gold + pos.gold) },
+            manip: { ...s.manip, positions: s.manip.positions.filter((p) => p.id !== pos.id), closed: [returned, ...s.manip.closed].slice(0, 60) },
+          })
+          return returned
+        }
         const side = pos.side === 'long' ? 'sell' : 'buy'
         const fill = walkBook(bookAt(s.worldSeed, inst, mid, now), inst, mid, side, pos.qty, 'qty')
         const liquidated = reason === 'liquidation'

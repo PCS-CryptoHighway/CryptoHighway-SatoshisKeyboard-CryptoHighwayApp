@@ -159,6 +159,33 @@
     "manip.records": [
       "connects.here"
     ],
+    "manip.page": [
+      "connects.here"
+    ],
+    "manip.copies": [
+      "connects.here"
+    ],
+    "manip.market": [
+      "connects.here"
+    ],
+    "manip.book": [
+      "connects.here"
+    ],
+    "manip.position": [
+      "connects.here"
+    ],
+    "manip.whale": [
+      "connects.here"
+    ],
+    "launch.status": [
+      "connects.here"
+    ],
+    "launch.sniper": [
+      "connects.here"
+    ],
+    "events.page": [
+      "connects.here"
+    ],
     "terminal.leaderboard": [
       "connects.here"
     ],
@@ -180,13 +207,13 @@
   },
   "keys": {
     "en": 1632,
-    "tr": 1338,
-    "pending": 294
+    "tr": 1329,
+    "pending": 303
   },
   "pendingByReason": {
     "product line is a decision, not translated (server urunKarari)": 197,
     "sheet label with no server twin": 7,
     "tr pending (group btcfall)": 40,
-    "web override (W3-fiyat price path · K9 crowd)": 50
+    "web override (W3-fiyat price path · K9 crowd)": 59
   }
 }

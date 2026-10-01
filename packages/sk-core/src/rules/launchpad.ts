@@ -46,6 +46,8 @@ export type TokenState = {
   devTokens: number
   botTokens: number
   holders: number
+  // The player's own tokens bought on this launch (the launch bag is devTokens).
+  youTokens: number
   graduatedAt: number | null
   ruggedAt: number | null
   peakCap: number
@@ -118,11 +120,14 @@ export function recentLaunches(seed: string, now: number, windowMs: number): Tok
 export function playerLaunch(args: { seed: string; id: string; ticker: string; name: string; creator: string; launchedAt: number; antiSniper: boolean; vestPct: number; devBuy: number }): TokenDef {
   const { seed, ...rest } = args
   const s = seedHash(`${seed}:player-launch:${args.id}`)
+  const glyph = Math.floor(unitHash(s, 3) * 3)
+  // KARAR 29: how much a crowd would care is a generated actor; without one nobody buys but real players.
+  if (!SIM_CROWD) return { ...rest, you: true, fate: 'fade', hype: 0, rugAt: null, glyph }
   const moonChance = 0.35 + Math.min(0.2, args.devBuy / 25_000) + (args.antiSniper ? 0.05 : 0) + (args.vestPct > 0 ? 0.05 : 0)
-  return { ...rest, you: true, fate: unitHash(s, 1) < moonChance ? 'moon' : 'fade', hype: 0.5 + unitHash(s, 2) * 0.5, rugAt: null, glyph: Math.floor(unitHash(s, 3) * 3) }
+  return { ...rest, you: true, fate: unitHash(s, 1) < moonChance ? 'moon' : 'fade', hype: 0.5 + unitHash(s, 2) * 0.5, rugAt: null, glyph }
 }
 
-const tokenHashes = new Map<string, { flow: number; holders: number; handles: string[] }>()
+const tokenHashes = new Map<string, { handles: string[] }>()
 
 function hashesOf(seed: string, def: TokenDef) {
   const key = `${seed}:${def.id}`
@@ -130,11 +135,34 @@ function hashesOf(seed: string, def: TokenDef) {
   if (!v) {
     const rng = createRng(`${seed}:token-handles:${def.id}`)
     const taken = new Set<string>()
-    v = { flow: seedHash(`${seed}:flow:${def.id}`), holders: seedHash(`${seed}:holders:${def.id}`), handles: Array.from({ length: 36 }, () => makeHandle(rng, taken)) }
+    v = { handles: Array.from({ length: 36 }, () => makeHandle(rng, taken)) }
     tokenHashes.set(key, v)
     trim(tokenHashes, 600)
   }
   return v
+}
+
+// The crowd's dice for one token: when it buys and sells, and whether a buyer is a new holder. Only the generated
+// crowd reads them (KARAR 29), so they live apart from the trade handles.
+const crowdHashes = new Map<string, { flow: number; holders: number }>()
+
+function crowdOf(seed: string, def: TokenDef) {
+  const key = `${seed}:${def.id}`
+  let v = crowdHashes.get(key)
+  if (!v) {
+    v = { flow: seedHash(`${seed}:flow:${def.id}`), holders: seedHash(`${seed}:holders:${def.id}`) }
+    crowdHashes.set(key, v)
+    trim(crowdHashes, 600)
+  }
+  return v
+}
+
+// KARAR 29: with no generated crowd, holders are the real accounts with tokens in their bag. On the player's own
+// launch the creator is the player: one account, whether it holds the launch bag, bought tokens or both.
+function realHolders(def: TokenDef, state: TokenState): number {
+  const creator = state.devTokens > 0
+  const player = state.youTokens > 1e-9
+  return def.you ? (creator || player ? 1 : 0) : (creator ? 1 : 0) + (player ? 1 : 0)
 }
 
 function touchCandle(candles: Candle[], at: number, price: number) {
@@ -170,6 +198,7 @@ export function initialToken(def: TokenDef): TokenState {
     devTokens: r.out,
     botTokens: 0,
     holders: def.devBuy > 0 ? 1 : 0,
+    youTokens: 0,
     graduatedAt: null,
     ruggedAt: null,
     peakCap: marketCap(r.curve),
@@ -192,9 +221,12 @@ function flowsAt(seed: string, def: TokenDef, state: TokenState, step: number, f
       out.push({ side: 'buy', quote: state.curve.graduated ? 15_000 : toGraduate + 800, fraction: 0, kind: 'whale' })
     }
   }
+  // KARAR 29: snipers, the crowd's buys and sells, its whales and a creator's scheduled rug are generated actors.
+  // Outside the test runner only real players trade (and the presenter's pushes above, a dev tool).
+  if (!SIM_CROWD) return out
   const age = t - def.launchedAt
   if (age <= 0 || age > ACTIVE_MS) return out
-  const flow = hashesOf(seed, def).flow
+  const flow = crowdOf(seed, def).flow
   const u = (i: number) => unitHash(flow, step * 16 + i)
   const activity = Math.exp(-age / (45 * 60_000))
   if (age <= SNIPE_MS) {
@@ -224,6 +256,8 @@ export function applyPlayerTrade(def: TokenDef, state: TokenState, trade: Player
     const r = buyCurve(state.curve, trade.quote, feeBps)
     state.curve = r.curve
     if (r.graduatedNow && state.graduatedAt == null) state.graduatedAt = trade.at
+    state.youTokens += r.out
+    if (!SIM_CROWD) state.holders = realHolders(def, state)
     record(state, { at: trade.at, side: 'buy', handle, quote: trade.quote, tokens: r.out, price: curvePrice(state.curve), kind: 'you' })
     return { quote: trade.quote, tokens: r.out, fee: r.fee }
   }
@@ -233,22 +267,28 @@ export function applyPlayerTrade(def: TokenDef, state: TokenState, trade: Player
   const r = sellCurve(state.curve, amount, feeBps)
   state.curve = r.curve
   if (trade.dev) state.devTokens -= amount
+  else state.youTokens = Math.max(0, state.youTokens - amount)
+  if (!SIM_CROWD) state.holders = realHolders(def, state)
   const after = curvePrice(state.curve)
   const crashed = trade.dev && after < before * RUG_DROP
   record(state, { at: trade.at, side: 'sell', handle, quote: r.out, tokens: amount, price: after, kind: crashed ? 'rug' : trade.dev ? 'dev' : 'you' })
   if (crashed) {
     if (state.ruggedAt == null) state.ruggedAt = trade.at
-    // The holders panic and sell into it.
-    const panic = state.botTokens * PANIC_SHARE
-    if (panic > 0) {
-      const p = sellCurve(state.curve, panic, feeBps)
-      state.curve = p.curve
-      state.botTokens -= panic
-      state.holders = Math.max(1, state.holders - 3)
-      record(state, { at: trade.at, side: 'sell', handle: 'crowd', quote: p.out, tokens: panic, price: curvePrice(state.curve), kind: 'crowd' })
-    }
+    // KARAR 29: the panic is a generated crowd; a real holder sells only when they choose.
+    if (SIM_CROWD) panicSale(state, trade.at, feeBps)
   }
   return { quote: r.out, tokens: amount, fee: r.fee }
+}
+
+// The crowd's holders panic and sell part of their bags into a rug.
+function panicSale(state: TokenState, at: number, feeBps: number) {
+  const panic = state.botTokens * PANIC_SHARE
+  if (panic <= 0) return
+  const p = sellCurve(state.curve, panic, feeBps)
+  state.curve = p.curve
+  state.botTokens -= panic
+  state.holders = Math.max(1, state.holders - 3)
+  record(state, { at, side: 'sell', handle: 'crowd-panic', quote: p.out, tokens: panic, price: curvePrice(state.curve), kind: 'crowd' })
 }
 
 // Runs the crowd forward to a moment, replaying the player's trades and the presenter's pushes where they happened.
@@ -262,7 +302,7 @@ export function advanceToken(seed: string, def: TokenDef, state: TokenState, to:
   for (const p of mine) last = Math.max(last, stepOf(p.at))
   for (const f of pushes) last = Math.max(last, stepOf(f.at))
   const end = Math.min(target, last)
-  const { handles, holders } = hashesOf(seed, def)
+  const { handles } = hashesOf(seed, def)
   let next = 0
   for (let step = state.step + 1; step <= end; step++) {
     const t = step * STEP_MS
@@ -273,7 +313,8 @@ export function advanceToken(seed: string, def: TokenDef, state: TokenState, to:
         const r = buyCurve(state.curve, f.quote, feeBps)
         state.curve = r.curve
         state.botTokens += r.out
-        if (unitHash(holders, step) < 0.7) state.holders += 1
+        // Only the generated crowd's buyers are counted by a die (KARAR 29: holders are real accounts otherwise).
+        if (SIM_CROWD && unitHash(crowdOf(seed, def).holders, step) < 0.7) state.holders += 1
         if (r.graduatedNow && state.graduatedAt == null) state.graduatedAt = t
         if (f.kind === 'whale') state.lastWhaleAt = t
         record(state, { at: t, side: 'buy', handle, quote: f.quote, tokens: r.out, price: curvePrice(state.curve), kind: f.kind })
