@@ -1,0 +1,574 @@
+import { execFileSync } from 'node:child_process'
+import { generateKeyPairSync, createHash, sign, type KeyObject } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { markPosition } from '@ch/sk-core/rules/perps'
+import { parsePosition, parsePositions, parseQuote, parseSigningKey, parseTrade, parseTradePage, parseClosedDetail, terminalCode, TERMINAL_CODES, type ServerTrade, type SigningKey } from '../src/api/terminal'
+import { canonicalOf, signedRecord, verifyServerTrade } from '../src/core/imza'
+import { positionFromServer } from '../src/store/sunucu/terminal'
+
+// W4-yazma · the web terminal against the game server's own code, at the commit the contract was taken from.
+// No server answer here is written by hand:
+//   1. the server's pure terminal rules (adapter, rules, perps, trade-log; no prisma, no express — `sk_saf_kural_guard`)
+//      are taken out of git at CONTRACT_SHA and run as they are; its DTO builders (`pozisyonDto`, `ch13Dto`,
+//      `kapanisDto`) run as their own source text. The record is signed the way `terminal.imza.ts` signs it (Node
+//      `crypto.sign(null, …)`, Ed25519) and the browser path checks it with WebCrypto.
+//   2. the server's source text: every field a parser reads, every field the web sends, every code it explains.
+
+export const CONTRACT_SHA = '24b2d3c7'
+const SERVER = join(import.meta.dirname, '..', '..', 'Server')
+const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
+
+function serverFile(path: string): string {
+  return execFileSync('git', ['-C', SERVER, 'show', `${CONTRACT_SHA}:${path}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+}
+
+// The text of one function (or type) in a server file, from its declaration to the next top-level declaration.
+function block(text: string, start: RegExp): string {
+  const at = text.search(start)
+  expect(at, String(start)).toBeGreaterThanOrEqual(0)
+  const rest = text.slice(at + 1)
+  const end = rest.search(/\n(export |async function |function |const [a-zA-Z]+ = \(|\/\/ ── )/)
+  return text.slice(at, end < 0 ? undefined : at + 1 + end)
+}
+
+function expectFields(text: string, fields: readonly string[], where: string) {
+  for (const f of fields) {
+    if (/^\w+$/.test(f)) expect(text, `${where} · ${f}`).toMatch(new RegExp(`\\b${f}\\b`))
+    else expect(text, `${where} · ${f}`).toContain(f)
+  }
+}
+
+// ── 1. the server's own pure code ───────────────────────────────────────────────────────────────────────────────
+
+const PURE = [
+  'src/features/sk-terminal/terminal.adapter.ts',
+  'src/features/sk-terminal/terminal.rules.ts',
+  'src/features/sk-terminal/p1x.ts',
+  'src/features/sk-piyasa/perps.rules.ts',
+  'src/features/sk-piyasa/trade-log.rules.ts',
+  'src/features/sk-cekirdek/sk.config.ts',
+  'src/features/sk-cekirdek/para.rules.ts',
+  'src/features/sk-cekirdek/sha256.rules.ts',
+  'src/features/sk-klavye/keyboard.rules.ts',
+  'src/features/market/coin-kapsami.ts',
+]
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type ServerCode = {
+  adapter: any
+  rules: any
+  p1x: any
+  perps: any
+  tradeLog: any
+  config: any
+  dto: { pozisyonDto: (r: any, now: number) => any; kapanisDto: (r: any) => any; modAdi: (m: string | null) => string }
+}
+
+// The server's DTO section (`// ── DTO'lar` … `// ── GET /markets`) as its own module: the same text, with the
+// pure imports it uses. A changed DTO builder changes this module.
+function dtoModule(service: string): string {
+  const from = service.indexOf("// ── DTO'lar")
+  const to = service.indexOf('// ── GET /markets')
+  expect(from).toBeGreaterThan(0)
+  expect(to).toBeGreaterThan(from)
+  return [
+    "import { markPosition } from '../sk-piyasa/perps.rules'",
+    "import { istemciDolari, sayi } from './p1x'",
+    "import { dbdenYon, satirdanKapanis, satirdanPozisyon, type KapanmisSatir } from './terminal.adapter'",
+    "import { imzaliKayit, karne, type TerminalModu } from './terminal.rules'",
+    'type Satir = any',
+    service.slice(from, to),
+    'export { modAdi }',
+  ].join('\n')
+}
+
+async function loadServerCode(): Promise<ServerCode> {
+  const dir = join(import.meta.dirname, '..', 'node_modules', '.cache', 'terminal-sunucu', CONTRACT_SHA)
+  for (const path of PURE) {
+    mkdirSync(join(dir, path, '..'), { recursive: true })
+    writeFileSync(join(dir, path), serverFile(path))
+  }
+  writeFileSync(join(dir, 'src/features/sk-terminal/dto.shim.ts'), dtoModule(serverFile('src/features/sk-terminal/terminal.service.ts')))
+  const at = (p: string) => import(/* @vite-ignore */ join(dir, p))
+  return {
+    adapter: await at('src/features/sk-terminal/terminal.adapter.ts'),
+    rules: await at('src/features/sk-terminal/terminal.rules.ts'),
+    p1x: await at('src/features/sk-terminal/p1x.ts'),
+    perps: await at('src/features/sk-piyasa/perps.rules.ts'),
+    tradeLog: await at('src/features/sk-piyasa/trade-log.rules.ts'),
+    config: await at('src/features/sk-cekirdek/sk.config.ts'),
+    dto: await at('src/features/sk-terminal/dto.shim.ts'),
+  }
+}
+
+// A server key pair, made here the way the server's key is shaped (Ed25519; raw 32-byte public key, base64; keyId =
+// sha256(raw) first 16 hex — terminal.imza.ts anahtarKur). Not the server's key: that one never leaves `secrets/`.
+const SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex')
+function serverKeyPair(): { priv: KeyObject; key: SigningKey } {
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519')
+  const der = publicKey.export({ type: 'spki', format: 'der' })
+  expect(der.subarray(0, 12).equals(SPKI_PREFIX)).toBe(true)
+  const raw = Buffer.from(der.subarray(12))
+  return { priv: privateKey, key: { keyId: createHash('sha256').update(raw).digest('hex').slice(0, 16), publicKey: raw.toString('base64'), alg: 'ed25519' } }
+}
+
+const NOW = Date.UTC(2026, 9, 1, 12, 0, 0)
+
+// An SK_1 row as the server writes it on open (terminal.service.ts pozisyonAc → pozisyondanSatir).
+function openRow(sc: ServerCode, a: { id: string; marketId: string; side: 'long' | 'short'; margin: number; price: number; mode: 'play' | 'craft'; tp?: number | null; sl?: number | null; trailPct?: number | null }) {
+  const market = sc.config.MARKET_BY_ID[a.marketId]
+  const pos = sc.perps.openPosition({
+    id: a.id, market, side: a.side, margin: a.margin, leverage: sc.rules.FUN_KALDIRACI, markPrice: a.price, now: NOW,
+    keyboardId: sc.rules.VARSAYILAN_KLAVYE, mode: a.mode, tp: a.tp ?? null, sl: a.sl ?? null, trailPct: a.trailPct ?? null,
+  })
+  const row = { id: a.id, status: 'OPEN', ...sc.adapter.pozisyondanSatir(pos, market, `open-${a.id}`) }
+  if (a.mode === 'craft') row.skMode = 'RANKED'
+  return row
+}
+
+// The same row after the server closed it (terminal.service.ts kapanisTransaction) and signed it (kaydiImzala).
+function closeRow(sc: ServerCode, row: any, price: number, closedAt: number, reason: string, priv: KeyObject | null, key: SigningKey | null) {
+  const pos = sc.adapter.satirdanPozisyon(row)
+  const t = sc.perps.closePosition(pos, price, closedAt, reason)
+  const closed = {
+    ...row,
+    status: 'CLOSED',
+    closedAt: new Date(closedAt),
+    closePrice: price.toFixed(6),
+    closeReason: sc.adapter.sebeptenDb(reason),
+    costBorrowP1x: sc.p1x.pozisyonP1x(t.costs.borrow),
+    costCloseP1x: sc.p1x.pozisyonP1x(t.costs.close),
+    costSlipExitP1x: sc.p1x.pozisyonP1x(pos.qty * Math.abs(price - t.exitPrice)),
+    payoutP1x: String(sc.p1x.usdToP1x(t.payout)),
+    signature: null as string | null,
+    signatureKeyId: null as string | null,
+    signatureVersion: null as string | null,
+  }
+  if (priv && key) {
+    const record = sc.rules.imzaliKayit(sc.adapter.satirdanKapanis(closed).d)
+    closed.signature = sign(null, Buffer.from(sc.tradeLog.canonicalTrade(record), 'utf8'), priv).toString('base64')
+    closed.signatureKeyId = key.keyId
+    closed.signatureVersion = 'v2-ed25519'
+  }
+  return closed
+}
+
+// Exactly what travels: JSON out of the server, JSON into the browser.
+const wire = <T>(x: T): unknown => JSON.parse(JSON.stringify(x))
+
+const subtle = globalThis.crypto.subtle
+
+describe.skipIf(!serverAvailable)(`the server's own terminal code at ${CONTRACT_SHA}, checked by the browser path`, () => {
+  let sc: ServerCode
+  let pair: { priv: KeyObject; key: SigningKey }
+  beforeAll(async () => {
+    sc = await loadServerCode()
+    pair = serverKeyPair()
+  })
+
+  it('the canonical text is the same source on both sides (trade-log V2)', () => {
+    const tail = (s: string) => s.slice(s.indexOf('const SIGNED_FIELDS_V1'))
+    const server = tail(serverFile('src/features/sk-piyasa/trade-log.rules.ts'))
+    const web = tail(readFileSync(join(import.meta.dirname, '..', 'packages', 'sk-core', 'src', 'rules', 'trade-log.ts'), 'utf8'))
+    expect(server.length).toBeGreaterThan(200)
+    expect(web).toBe(server)
+  })
+
+  it('a Fun close the server signed is valid in the browser, and its canonical text is the server’s', async () => {
+    const row = openRow(sc, { id: '11111111-1111-4111-8111-111111111111', marketId: 'BTC', side: 'long', margin: 250, price: 64_000.5, mode: 'play', tp: 66_000, sl: 62_000 })
+    const closed = closeRow(sc, row, 64_812.25, NOW + 3 * 3_600_000 + 1234, 'manual', pair.priv, pair.key)
+    const dto = sc.dto.kapanisDto(closed)
+    const trade = parseTrade(wire(dto))
+    expect(trade).not.toBeNull()
+    const record = sc.rules.imzaliKayit(sc.adapter.satirdanKapanis(closed).d)
+    expect(canonicalOf(trade!)).toBe(sc.tradeLog.canonicalTrade(record))
+    expect(canonicalOf(trade!)).toContain('|mode=play|waived=false|')
+    expect(await verifyServerTrade(trade!, pair.key, subtle)).toBe('valid')
+  })
+
+  it('a Ranked short liquidated is valid too (mode craft, payout 0)', async () => {
+    const row = openRow(sc, { id: '22222222-2222-4222-8222-222222222222', marketId: 'SOL', side: 'short', margin: 80, price: 151.3, mode: 'craft' })
+    const pos = sc.adapter.satirdanPozisyon(row)
+    const liq = sc.perps.markPosition(pos, pos.entryPrice, NOW).liqPrice
+    const closed = closeRow(sc, row, liq * 1.001, NOW + 600_000, 'liquidation', pair.priv, pair.key)
+    const trade = parseTrade(wire(sc.dto.kapanisDto(closed)))!
+    expect(trade.mode).toBe('ranked')
+    expect(trade.reason).toBe('liquidation')
+    expect(canonicalOf(trade)).toContain('|mode=craft|')
+    expect(await verifyServerTrade(trade, pair.key, subtle)).toBe('valid')
+  })
+
+  it('every signed field, changed, breaks the signature: the record is checked, not the claim', async () => {
+    const row = openRow(sc, { id: '33333333-3333-4333-8333-333333333333', marketId: 'ETH', side: 'short', margin: 120, price: 2_480.4, mode: 'play', trailPct: 1.5 })
+    const trade = parseTrade(wire(sc.dto.kapanisDto(closeRow(sc, row, 2_455.1, NOW + 7_200_000, 'trailing-stop', pair.priv, pair.key))))!
+    expect(await verifyServerTrade(trade, pair.key, subtle)).toBe('valid')
+    const tampered: Array<[string, ServerTrade]> = [
+      ['id', { ...trade, id: '33333333-3333-4333-8333-333333333334' }],
+      ['marketId', { ...trade, marketId: 'BTC' }],
+      ['side', { ...trade, side: 'long' }],
+      ['leverage', { ...trade, leverage: trade.leverage + 1 }],
+      ['marginUsd', { ...trade, marginUsd: trade.marginUsd + 0.01 }],
+      ['sizeUsd', { ...trade, sizeUsd: trade.sizeUsd + 0.01 }],
+      ['entryPrice', { ...trade, entryPrice: trade.entryPrice + 0.01 }],
+      ['exitPrice', { ...trade, exitPrice: trade.exitPrice - 0.01 }],
+      ['openedAt', { ...trade, openedAt: new Date(Date.parse(trade.openedAt) + 1).toISOString() }],
+      ['closedAt', { ...trade, closedAt: new Date(Date.parse(trade.closedAt) - 1).toISOString() }],
+      ['reason', { ...trade, reason: 'manual' }],
+      ['payoutUsd', { ...trade, payoutUsd: trade.payoutUsd + 0.01 }],
+      ['pnlNetUsd', { ...trade, pnlNetUsd: trade.pnlNetUsd + 0.01 }],
+      ['mode', { ...trade, mode: 'ranked' }],
+      ['pnlPct', { ...trade, pnlPct: trade.pnlPct + 0.001 }],
+      ['costs.total', { ...trade, costs: { ...trade.costs, total: trade.costs.total - 0.01 } }],
+    ]
+    for (const [field, t] of tampered) expect(await verifyServerTrade(t, pair.key, subtle), field).toBe('invalid')
+    const sig = Buffer.from(trade.signature!, 'base64')
+    sig[10] = (sig[10]! + 1) % 256
+    expect(await verifyServerTrade({ ...trade, signature: sig.toString('base64') }, pair.key, subtle)).toBe('invalid')
+  })
+
+  it('another key, a key not named by its id, an unknown version, no WebCrypto: never "valid"', async () => {
+    const row = openRow(sc, { id: '44444444-4444-4444-8444-444444444444', marketId: 'JUP', side: 'long', margin: 50, price: 0.4123, mode: 'play' })
+    const trade = parseTrade(wire(sc.dto.kapanisDto(closeRow(sc, row, 0.4211, NOW + 60_000, 'take-profit', pair.priv, pair.key))))!
+    const other = serverKeyPair()
+    expect(await verifyServerTrade(trade, other.key, subtle)).toBe('unknown-key')
+    // A key that claims the record's id but is another key: its own id does not match it.
+    expect(await verifyServerTrade(trade, { ...other.key, keyId: pair.key.keyId }, subtle)).toBe('unknown-key')
+    expect(await verifyServerTrade(trade, null, subtle)).toBe('unknown-key')
+    expect(await verifyServerTrade({ ...trade, signatureVersion: 'v3-ed25519' }, pair.key, subtle)).toBe('unsupported')
+    expect(await verifyServerTrade(trade, pair.key, null)).toBe('unsupported')
+    // Signed by the other key while claiming this one: invalid, not valid.
+    const forged = sign(null, Buffer.from(canonicalOf(trade), 'utf8'), other.priv).toString('base64')
+    expect(await verifyServerTrade({ ...trade, signature: forged }, pair.key, subtle)).toBe('invalid')
+  })
+
+  it('a close without a server key (K4) is unsigned: three nulls, never "valid"', async () => {
+    const row = openRow(sc, { id: '55555555-5555-4555-8555-555555555555', marketId: 'BTC', side: 'short', margin: 10, price: 64_000, mode: 'play' })
+    const dto = sc.dto.kapanisDto(closeRow(sc, row, 63_900, NOW + 1_000, 'manual', null, null))
+    expect([dto.signature, dto.signatureKeyId, dto.signatureVersion]).toEqual([null, null, null])
+    const trade = parseTrade(wire(dto))!
+    expect(await verifyServerTrade(trade, pair.key, subtle)).toBe('unsigned')
+    // Half a signature is not the contract.
+    expect(parseTrade({ ...(wire(dto) as object), signature: 'x' })).toBeNull()
+  })
+
+  it('the open position card marks with the server’s numbers (§4.6: display only, same rules)', () => {
+    const row = openRow(sc, { id: '66666666-6666-4666-8666-666666666666', marketId: 'ETH', side: 'long', margin: 333.33, price: 2_501.07, mode: 'play', tp: 2_700, sl: 2_300, trailPct: 2 })
+    const dto = sc.dto.pozisyonDto(row, NOW)
+    const p = parsePosition(wire(dto))
+    expect(p?.rulesVersion).toBe('SK_1')
+    const web = positionFromServer(p!)!
+    const server = sc.adapter.satirdanPozisyon(row)
+    for (const [price, at] of [[2_550.5, NOW + 3_600_000], [2_420.25, NOW + 9 * 3_600_000], [2_501.07, NOW]] as const) {
+      const w = markPosition(web, price, at)
+      const s = sc.perps.markPosition(server, price, at)
+      // The DTO rounds dollar amounts to cents (p1x.ts istemciDolari): the card may differ by cents, never more.
+      // The liquidation price is compared in dollars (Δprice × qty): at 1× it sits near zero, where a cent of
+      // collateral is a large share of the price but still a cent.
+      expect(Math.abs(w.pnlNet - s.pnlNet), `pnl ${price}`).toBeLessThan(0.02)
+      expect(Math.abs(w.liqPrice - s.liqPrice) * server.qty, `liq ${price}`).toBeLessThan(0.02)
+      expect(w.exitPrice).toBeCloseTo(s.exitPrice, 6)
+    }
+    expect(Math.abs(markPosition(web, web.entryPrice, NOW).liqPrice - p!.liqPrice!) * server.qty).toBeLessThan(0.02)
+  })
+
+  it('a 1.3 row (CH_13) comes in the same list with nulls and no SK rules; the list reads both', () => {
+    const ch13 = { id: 'c1', symbol: 'PAXG', side: 'REINFORCE', rulesVersion: 'CH_13', powerMultiplier: 3, energyP1x: '150000', baseEnergy: '50000', deploymentIndex: '2650.5', openedAt: new Date(NOW), takeProfit: null, stopLoss: '2600', status: 'OPEN', skMode: null }
+    const sk1 = sc.dto.pozisyonDto(openRow(sc, { id: '77777777-7777-4777-8777-777777777777', marketId: 'SOL', side: 'long', margin: 25, price: 150, mode: 'play' }), NOW)
+    const list = parsePositions(wire({ open: [sc.dto.pozisyonDto(ch13, NOW), sk1] }))
+    expect(list?.map((p) => [p.rulesVersion, p.mode, p.marketId])).toEqual([['CH_13', 'classic', 'PAXG'], ['SK_1', 'fun', 'SOL']])
+    expect(positionFromServer(list![0]!)).toBeNull()
+    expect(list![0]!.sl).toBe(2600)
+  })
+
+  it('the quote is the rules’ quote at the server’s tick, with the leverage and battery it will take', () => {
+    const market = sc.config.MARKET_BY_ID.BTC
+    const q = sc.perps.quote(market, 'long', 250, sc.rules.FUN_KALDIRACI, 64_000)
+    const body = { ...q, leverage: sc.rules.FUN_KALDIRACI, battery: sc.rules.funBataryasi(sc.rules.FUN_KALDIRACI), markPrice: 64_000, priceAt: new Date(NOW).toISOString() }
+    const parsed = parseQuote(wire(body))
+    expect(parsed?.openFee).toBe(q.openFee)
+    expect(parsed?.battery).toEqual({ gold: 1, h2o: 0, networkFeeH2o: 0 })
+    expect(parseQuote({ ...body, battery: undefined })).toBeNull()
+  })
+
+  it('the socket’s close report carries the same signed card', async () => {
+    const row = openRow(sc, { id: '88888888-8888-4888-8888-888888888888', marketId: 'BTC', side: 'long', margin: 40, price: 64_000, mode: 'play', sl: 63_000 })
+    const sk = sc.dto.kapanisDto(closeRow(sc, row, 62_990, NOW + 5_000, 'stop-loss', pair.priv, pair.key))
+    const payload = { positionId: row.id, closeReason: 'STOP_LOSS', pnl: '-1', baseEnergy: '4000', symbol: 'BTC', side: 'REINFORCE', rulesVersion: 'SK_1', reason: sk.reason, costs: sk.costs, pnlNetUsd: sk.pnlNetUsd, payoutUsd: sk.payoutUsd, signature: sk.signature, signatureKeyId: sk.signatureKeyId, signatureVersion: sk.signatureVersion, trade: sk }
+    const t = parseClosedDetail(wire(payload))
+    expect(t?.reason).toBe('stop-loss')
+    expect(await verifyServerTrade(t!, pair.key, subtle)).toBe('valid')
+    // A 1.3 close (no SK card) is not an SK record.
+    expect(parseClosedDetail({ ...payload, rulesVersion: undefined, trade: undefined })).toBeNull()
+  })
+})
+
+// ── 2. the server's source text ─────────────────────────────────────────────────────────────────────────────────
+
+describe.skipIf(!serverAvailable)(`the server's source at ${CONTRACT_SHA} still takes and gives what the web sends and reads`, () => {
+  const dir = 'src/features/sk-terminal'
+
+  it('routes: /sk (after the authenticator) → /terminal → the seven endpoints the web calls, with their methods', () => {
+    expect(serverFile('src/app.ts')).toContain("app.use('/sk', skKimlikliRouter);")
+    expect(serverFile('src/features/sk/sk.kimlikli.route.ts')).toContain("router.use('/terminal', skModulKapisi(SK_TERMINAL_BAYRAGI), terminalRouter);")
+    const route = serverFile(`${dir}/terminal.route.ts`)
+    for (const line of [
+      "router.get('/signing-key', imzaAnahtariHandler);",
+      "router.post('/quote', validator(kotasyonSchema), kotasyonHandler);",
+      "router.post('/positions', validator(acilisSchema), acilisHandler);",
+      "router.get('/positions', pozisyonlarHandler);",
+      "router.patch('/positions/:id/triggers', validator(tetikSchema), tetikHandler);",
+      "router.post('/positions/:id/close', validator(kapanisSchema), kapanisHandler);",
+      "router.get('/trades', validator(islemlerSchema), islemlerHandler);",
+    ])
+      expect(route, line).toContain(line)
+  })
+
+  it('request bodies: every field the web sends is in the server schema, with the server’s words', () => {
+    const schema = serverFile(`${dir}/terminal.schema.ts`)
+    expectFields(block(schema, /export const kotasyonSchema/), ['marketId', 'side', 'margin', 'mode'], 'quote')
+    expectFields(block(schema, /export const acilisSchema/), ['marketId', 'side', 'margin', 'mode', 'tp', 'sl', 'trailPct', 'clientKey'], 'open')
+    expectFields(block(schema, /export const tetikSchema/), ['tp', 'sl', 'trailPct', 'nullable()'], 'triggers')
+    expectFields(block(schema, /export const kapanisSchema/), ['clientKey'], 'close')
+    expectFields(block(schema, /export const islemlerSchema/), ['cursor', 'limit', 'max(50)'], 'trades')
+    expect(schema).toContain('const anahtar = z.string().trim().min(8).max(100);')
+    const rules = serverFile(`${dir}/terminal.rules.ts`)
+    expect(rules).toContain("export const TERMINAL_PAZARLARI: readonly MarketId[] = ['BTC', 'ETH', 'SOL', 'JUP']")
+    expect(rules).toContain("export const TERMINAL_TARAFLARI = ['long', 'short'] as const")
+    expect(rules).toContain("export const TERMINAL_MODLARI = ['fun', 'ranked'] as const")
+  })
+
+  it('answers: every field a parser reads is in the return statement that produces it', () => {
+    const service = serverFile(`${dir}/terminal.service.ts`)
+    const position = ['id', 'marketId', 'side', 'mode', 'rulesVersion', 'leverage', 'marginUsd', 'collateralUsd', 'sizeUsd', 'qty', 'entryPrice', 'markAtOpen', 'openedAt', 'tp', 'sl', 'trailPct', 'trailAnchor', 'feeSnapshot', 'costsSoFar', 'open', 'impact', 'slipEntry', 'liqPrice', 'status']
+    expectFields(block(service, /export function pozisyonDto\(/), position, 'pozisyonDto')
+    expectFields(block(service, /function ch13Dto\(/), position.filter((f) => !['open', 'impact', 'slipEntry'].includes(f)), 'ch13Dto')
+    expectFields(
+      block(service, /export function kapanisDto\(/),
+      ['id', 'marketId', 'side', 'mode', 'leverage', 'marginUsd', 'sizeUsd', 'entryPrice', 'exitPrice', 'openedAt', 'closedAt', 'reason', 'payoutUsd', 'pnlNetUsd', 'pnlPct', 'gross', 'costs', 'breakEvenMovePct', 'movePct', 'atr15m', 'signature', 'signatureKeyId', 'signatureVersion'],
+      'kapanisDto',
+    )
+    expect(block(service, /export async function pozisyonlar\(/)).toContain('return { open: satirlar.map((r) => pozisyonDto(r, now.getTime())) };')
+    expectFields(block(service, /export async function islemler\(/), ['items: sayfa.map(kapanisDto)', 'next:', 'monthCostsUsd:'], 'islemler')
+    expect(block(service, /export async function kotasyon\(/)).toContain('return { ...q, leverage: FUN_KALDIRACI, battery, markPrice: f.price, priceAt: new Date(f.at).toISOString() };')
+    expectFields(block(serverFile('src/features/sk-piyasa/perps.rules.ts'), /export type Quote = /), ['size', 'qty', 'entryPrice', 'openFee', 'impactFee', 'slippageUsd', 'closeFee', 'borrowPerHour', 'collateral', 'liqPrice', 'openCosts'], 'Quote')
+    expectFields(block(serverFile(`${dir}/terminal.rules.ts`), /export type Batarya = /), ['gold', 'h2o', 'networkFeeH2o'], 'Batarya')
+    expectFields(block(serverFile(`${dir}/terminal.imza.ts`), /export function acikAnahtarGovdesi\(/), ['keyId', "publicKey: k.acikHam.toString('base64')", "alg: 'ed25519'"], 'signing-key')
+  })
+
+  it('the signed record: the numbers the card carries are the record’s, the mode words, the signing call', () => {
+    const service = serverFile(`${dir}/terminal.service.ts`)
+    const card = block(service, /export function kapanisDto\(/)
+    for (const line of ['marginUsd: t.margin,', 'sizeUsd: t.size,', 'payoutUsd: t.payout,', 'pnlNetUsd: t.pnlNet,', 'pnlPct: t.pnlPct,', 'costs: t.costs,', 'openedAt: new Date(t.openedAt).toISOString(),', 'closedAt: new Date(t.closedAt).toISOString(),', 'mode: modAdi(r.skMode),'])
+      expect(card, line).toContain(line)
+    expect(service).toContain("const modAdi = (m: string | null): TerminalModu | 'classic' => (m === 'RANKED' ? 'ranked' : m === 'FUN' ? 'fun' : 'classic');")
+    expect(serverFile(`${dir}/terminal.adapter.ts`)).toContain("export const skdenMod = (m: SkMod | null): Mode => (m === 'RANKED' ? 'craft' : 'play')")
+    expect(block(serverFile(`${dir}/terminal.rules.ts`), /export function imzaliKayit\(/)).toContain('waived: false,')
+    const imza = serverFile(`${dir}/terminal.imza.ts`)
+    expect(imza).toContain("export const IMZA_SURUMU = 'v2-ed25519';")
+    expect(imza).toContain("const imza = sign(null, Buffer.from(canonicalTrade(t), 'utf8'), k.ozel);")
+    expect(imza).toContain("createHash('sha256').update(acikHam).digest('hex').slice(0, 16)")
+  })
+
+  it('refusals: every code the web explains is one the server sends, and the field detail reaches the web', () => {
+    const sources = [serverFile(`${dir}/terminal.service.ts`), serverFile(`${dir}/terminal.imza.ts`)].join('\n')
+    for (const code of TERMINAL_CODES) expect(sources, code).toContain(`'${code}'`)
+    expect(serverFile(`${dir}/terminal.controller.ts`)).toContain("const ACIK_AYRINTILI = new Set(['TRIGGER_INVALID', 'MARGIN_TOO_SMALL', 'POSITION_OPEN', 'POSITION_STATE_CHANGED', 'NO_BATTERY', 'PRICE_OFFLINE']);")
+    expect(sources).toContain("{ field }, 'TRIGGER_INVALID')")
+    expect(terminalCode('PRICE_OFFLINE')).toBe('PRICE_OFFLINE')
+    expect(terminalCode('SOMETHING_ELSE')).toBeNull()
+  })
+
+  it('the socket: SK closes carry the signed card at once, and every change says positionsDirty', () => {
+    const ws = serverFile('src/sockets/wssOnline.ts')
+    for (const needle of ["type: 'positionClosedDetail'", "rulesVersion: 'SK_1'", 'trade: sk,', "type: 'positionsDirty'", "ws.subscriptions = new Set(['pcs', 'activeMissions', 'presence']);"])
+      expect(ws, needle).toContain(needle)
+  })
+})
+
+// ── 3. without a session nothing leaves; with one, the server's answer is the only result ─────────────────────────
+
+describe('the server terminal store', () => {
+  const originalFetch = globalThis.fetch
+  let sockets = 0
+  class FakeSocket {
+    static last: FakeSocket | null = null
+    readyState = 1
+    onopen: (() => void) | null = null
+    onmessage: ((e: { data: string }) => void) | null = null
+    onerror: (() => void) | null = null
+    onclose: ((e: { code: number }) => void) | null = null
+    constructor() {
+      sockets += 1
+      FakeSocket.last = this
+    }
+    send() {}
+    close() {}
+  }
+
+  async function freshStore(source: 'server' | 'local') {
+    vi.stubEnv('VITE_SK_TERMINAL', source)
+    vi.resetModules()
+    return {
+      store: await import('../src/store/sunucu/terminal'),
+      session: await import('../src/api/session'),
+    }
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
+    globalThis.fetch = originalFetch
+    sockets = 0
+  })
+  afterAll(() => vi.resetModules())
+
+  it('is born closed: the build without the switch is the browser engine and asks the server nothing', async () => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+    const { TERMINAL_SOURCE, startServerTerminal } = await import('../src/store/sunucu/terminal')
+    expect(TERMINAL_SOURCE).toBe('local')
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.stubGlobal('WebSocket', FakeSocket)
+    const stop = startServerTerminal()
+    await new Promise((r) => setTimeout(r, 20))
+    stop()
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(sockets).toBe(0)
+  })
+
+  it('switched on but signed out: not one request, not one socket, every action says signed-out', async () => {
+    const { store } = await freshStore('server')
+    expect(store.TERMINAL_SOURCE).toBe('server')
+    const fetchSpy = vi.fn()
+    vi.stubGlobal('fetch', fetchSpy)
+    vi.stubGlobal('WebSocket', FakeSocket)
+    const stop = store.startServerTerminal()
+    const results = await Promise.all([
+      store.openServerPosition({ marketId: 'BTC', side: 'long', margin: 100, mode: 'fun', tp: null, sl: null, trailPct: null }),
+      store.closeServerPosition('p1'),
+      store.updateServerTriggers('p1', { tp: null }),
+    ])
+    await store.refreshPositions()
+    await store.refreshTrades()
+    const verdict = await store.verifyServerRecord({ signature: 'AAAA', signatureKeyId: 'k', signatureVersion: 'v2-ed25519' } as ServerTrade)
+    stop()
+    for (const r of results) expect(r).toEqual({ ok: false, reason: 'signed-out' })
+    expect(verdict).toBe('unknown-key')
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(sockets).toBe(0)
+    const s = store.useServerTerminal.getState()
+    expect(s.positions?.data).toBeNull()
+    expect(s.positions?.failure?.reason).toBe('signed-out')
+  })
+
+  it('signed in: open, move a trigger, close — each result is the server’s answer; a retried close keeps its key', async () => {
+    const { store, session } = await freshStore('server')
+    vi.stubGlobal('WebSocket', undefined)
+    const calls: Array<{ url: string; method: string; body: unknown; auth?: string }> = []
+    const answers: Array<{ status: number; body: unknown } | 'network'> = []
+    globalThis.fetch = (async (url: string, init: RequestInit) => {
+      calls.push({ url, method: init.method ?? 'GET', body: init.body ? JSON.parse(String(init.body)) : undefined, auth: (init.headers as Record<string, string>).Authorization })
+      const a = answers.shift()
+      if (!a || a === 'network') throw new TypeError('network')
+      return new Response(JSON.stringify(a.body), { status: a.status, headers: { 'Content-Type': 'application/json' } })
+    }) as typeof fetch
+    session.setSession({ uid: 'u1', token: async () => 'tok' })
+
+    const position = {
+      id: 'p1', marketId: 'BTC', side: 'long', mode: 'fun', rulesVersion: 'SK_1', leverage: 1, marginUsd: 100, collateralUsd: 99.9, sizeUsd: 100, qty: 0.0015, entryPrice: 64_006.4,
+      markAtOpen: 64_000, openedAt: new Date(NOW).toISOString(), tp: null, sl: null, trailPct: null, trailAnchor: null,
+      feeSnapshot: { openFeeBps: 10, closeFeeBps: 10, borrowPctPerHour: 0.0012, slippageBps: 1, impactUsdPerBps: 2_500_000 }, costsSoFar: { open: 0.1, impact: 0, slipEntry: 0.01 }, liqPrice: 640.5, status: 'OPEN',
+    }
+    answers.push({ status: 201, body: position })
+    const opened = await store.openServerPosition({ marketId: 'BTC', side: 'long', margin: 100, mode: 'fun', tp: null, sl: null, trailPct: null })
+    expect(opened.ok).toBe(true)
+    expect(calls[0]).toMatchObject({ url: '/sk-api/sk/terminal/positions', method: 'POST' })
+    expect(Object.keys(calls[0]!.body as object).sort()).toEqual(['clientKey', 'margin', 'marketId', 'mode', 'side', 'sl', 'tp', 'trailPct'])
+    expect(store.useServerTerminal.getState().positions?.data?.map((p) => p.id)).toEqual(['p1'])
+
+    answers.push({ status: 422, body: { status: 'error', message: 'Trigger tp is not valid', code: 'TRIGGER_INVALID', details: { field: 'tp' } } })
+    const moved = await store.updateServerTriggers('p1', { tp: 60_000 })
+    expect(moved).toMatchObject({ ok: false, reason: 'refused', status: 422, code: 'TRIGGER_INVALID', details: { field: 'tp' } })
+    expect(calls[1]).toMatchObject({ url: '/sk-api/sk/terminal/positions/p1/triggers', method: 'PATCH', body: { tp: 60_000 } })
+
+    // No live price on the server: the position stays open, nothing is recorded.
+    answers.push({ status: 409, body: { status: 'error', message: 'Live BTC price is not available', code: 'PRICE_OFFLINE', details: { marketId: 'BTC' } } })
+    const offline = await store.closeServerPosition('p1')
+    expect(offline).toMatchObject({ ok: false, code: 'PRICE_OFFLINE' })
+    expect(store.useServerTerminal.getState().positions?.data?.map((p) => p.id)).toEqual(['p1'])
+
+    // A network loss mid-close, then the retry: the same key both times, so the server closes once.
+    answers.push('network')
+    const lost = await store.closeServerPosition('p1')
+    expect(lost).toEqual({ ok: false, reason: 'offline' })
+    const trade = {
+      id: 'p1', marketId: 'BTC', side: 'long', mode: 'fun', leverage: 1, marginUsd: 100, sizeUsd: 100, entryPrice: 64_006.4, exitPrice: 64_500, openedAt: new Date(NOW).toISOString(), closedAt: new Date(NOW + 60_000).toISOString(),
+      reason: 'manual', payoutUsd: 100.65, pnlNetUsd: 0.65, pnlPct: 0.65, gross: 0.86, costs: { open: 0.1, impact: 0, slippage: 0.02, borrow: 0, close: 0.09, total: 0.21 }, breakEvenMovePct: 0.21, movePct: 0.78, atr15m: null,
+      signature: null, signatureKeyId: null, signatureVersion: null,
+    }
+    answers.push({ status: 200, body: trade })
+    const closed = await store.closeServerPosition('p1')
+    expect(closed.ok).toBe(true)
+    const closeCalls = calls.filter((c) => c.url.endsWith('/close'))
+    expect(closeCalls).toHaveLength(3)
+    // The refused close's key is dropped; the lost one is kept for its retry.
+    expect((closeCalls[1]!.body as { clientKey: string }).clientKey).toBe((closeCalls[2]!.body as { clientKey: string }).clientKey)
+    expect((closeCalls[0]!.body as { clientKey: string }).clientKey).not.toBe((closeCalls[1]!.body as { clientKey: string }).clientKey)
+    const s = store.useServerTerminal.getState()
+    expect(s.positions?.data).toEqual([])
+    expect(s.trades).toBeUndefined()
+    // Every call carried the player's token.
+    expect(new Set(calls.map((c) => c.auth))).toEqual(new Set(['Bearer tok']))
+    session.setSession(null)
+    expect(store.useServerTerminal.getState().positions).toBeUndefined()
+  })
+
+  it('a close the server made on its own arrives on the socket once, as the server’s card', async () => {
+    const { store, session } = await freshStore('server')
+    globalThis.fetch = (async () => new Response(JSON.stringify({ open: [] }), { status: 200 })) as unknown as typeof fetch
+    vi.stubGlobal('WebSocket', FakeSocket)
+    session.setSession({ uid: 'u2', token: async () => 'tok' })
+    const heard: string[] = []
+    const stopHeard = store.onServerClose((t) => heard.push(`${t.id}:${t.reason}`))
+    const stop = store.startServerTerminal()
+    for (let i = 0; i < 20 && !FakeSocket.last; i++) await new Promise((r) => setTimeout(r, 5))
+    expect(sockets).toBe(1)
+    const card = {
+      id: 'p9', marketId: 'ETH', side: 'short', mode: 'fun', leverage: 1, marginUsd: 50, sizeUsd: 50, entryPrice: 2_500, exitPrice: 2_520, openedAt: new Date(NOW).toISOString(), closedAt: new Date(NOW + 1_000).toISOString(),
+      reason: 'stop-loss', payoutUsd: 49.5, pnlNetUsd: -0.5, pnlPct: -1, gross: -0.4, costs: { open: 0.05, impact: 0, slippage: 0, borrow: 0, close: 0.05, total: 0.1 }, breakEvenMovePct: 0.2, movePct: 0.8, atr15m: null,
+      signature: null, signatureKeyId: null, signatureVersion: null,
+    }
+    FakeSocket.last!.onmessage!({ data: JSON.stringify({ type: 'positionClosedDetail', payload: { rulesVersion: 'SK_1', trade: card } }) })
+    // A 1.3 close carries no SK card: nothing to add.
+    FakeSocket.last!.onmessage!({ data: JSON.stringify({ type: 'positionClosedDetail', payload: { closeReason: 'MANUAL' } }) })
+    expect(heard).toEqual(['p9:stop-loss'])
+    stop()
+    stopHeard()
+    session.setSession(null)
+    FakeSocket.last = null
+  })
+})
+
+// ── 4. parsers refuse what is not the contract ──────────────────────────────────────────────────────────────────
+
+describe('terminal parsers', () => {
+  it('a signing key is ed25519 or nothing', () => {
+    expect(parseSigningKey({ keyId: 'a', publicKey: 'b', alg: 'ed25519' })).toEqual({ keyId: 'a', publicKey: 'b', alg: 'ed25519' })
+    expect(parseSigningKey({ keyId: 'a', publicKey: 'b', alg: 'rsa' })).toBeNull()
+  })
+
+  it('a trade page with one broken card is malformed as a whole, not shown in part', () => {
+    expect(parseTradePage({ items: [], next: null, monthCostsUsd: 0 })).toEqual({ items: [], next: null, monthCostsUsd: 0 })
+    expect(parseTradePage({ items: [{ id: 'x' }], next: null, monthCostsUsd: 0 })).toBeNull()
+    expect(parseTradePage({ items: [], monthCostsUsd: 0 })).toBeNull()
+  })
+
+  it('the signed record rebuilt for checking says play/craft and waived=false, as the server signs', () => {
+    const t = { id: 'i', marketId: 'BTC', side: 'long', mode: 'ranked', leverage: 1, marginUsd: 1, sizeUsd: 1, entryPrice: 1, exitPrice: 1, openedAt: new Date(0).toISOString(), closedAt: new Date(1).toISOString(), reason: 'manual', payoutUsd: 1, pnlNetUsd: 0, pnlPct: 0, gross: 0, costs: { open: 0, impact: 0, slippage: 0, borrow: 0, close: 0, total: 0 }, breakEvenMovePct: 0, movePct: 0, atr15m: null, signature: null, signatureKeyId: null, signatureVersion: null } as ServerTrade
+    expect(String(signedRecord(t).mode)).toBe('craft')
+    expect(canonicalOf(t)).toBe('id=i|marketId=BTC|side=long|leverage=1.00000000|margin=1.00000000|size=1.00000000|entryPrice=1.00000000|exitPrice=1.00000000|openedAt=0.00000000|closedAt=1.00000000|reason=manual|payout=1.00000000|pnlNet=0.00000000|mode=craft|waived=false|pnlPct=0.00000000|costs=0.00000000')
+  })
+})

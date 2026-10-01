@@ -13,7 +13,8 @@ export { ACCEPT_LANGUAGE, acceptLanguageHeader } from '../i18n/lang'
 //   'offline'    — no answer, a timeout, or the server said it cannot answer (5xx)
 //   'malformed'  — an answer whose shape is not the contract
 export type ApiFailure = 'signed-out' | 'closed' | 'refused' | 'offline' | 'malformed'
-export type ApiResult<T> = { ok: true; data: T } | { ok: false; reason: ApiFailure; status?: number; code?: string }
+// `details`: the server's own detail object on a refusal it explains (e.g. TRIGGER_INVALID `{ field }`), as it sent it.
+export type ApiResult<T> = { ok: true; data: T } | { ok: false; reason: ApiFailure; status?: number; code?: string; details?: Record<string, unknown> }
 
 // Reads a response body into its contract type, or null when the shape is not the contract.
 export type Parse<T> = (body: unknown) => T | null
@@ -22,7 +23,7 @@ export type RequestOptions = {
   // Needs a signed-in player: without a session the call is not made at all.
   auth?: boolean
   signal?: AbortSignal
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PATCH'
   body?: unknown
   headers?: Record<string, string>
 }
@@ -69,13 +70,18 @@ function codeOf(body: unknown): string | undefined {
   return typeof code === 'string' ? code : undefined
 }
 
+function detailsOf(body: unknown): Record<string, unknown> | undefined {
+  const d = body && typeof body === 'object' ? (body as { details?: unknown }).details : undefined
+  return d && typeof d === 'object' && !Array.isArray(d) ? (d as Record<string, unknown>) : undefined
+}
+
 async function settle<T>(res: Response, parse: Parse<T>): Promise<ApiResult<T>> {
   const body = await readJson(res)
   if (res.ok) {
     const data = body === undefined ? null : parse(body)
     return data == null ? { ok: false, reason: 'malformed', status: res.status } : { ok: true, data }
   }
-  const failure = { status: res.status, ...(codeOf(body) ? { code: codeOf(body) } : {}) }
+  const failure = { status: res.status, ...(codeOf(body) ? { code: codeOf(body) } : {}), ...(detailsOf(body) ? { details: detailsOf(body) } : {}) }
   if (res.status === 401) return { ok: false, reason: 'signed-out', ...failure }
   if (res.status === 404) return { ok: false, reason: 'closed', ...failure }
   if (res.status >= 500) return { ok: false, reason: 'offline', ...failure }
@@ -104,4 +110,8 @@ export function apiGet<T>(path: string, parse: Parse<T>, opts: Omit<RequestOptio
 
 export function apiPost<T>(path: string, body: unknown, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
   return apiRequest(path, parse, { ...opts, method: 'POST', body })
+}
+
+export function apiPatch<T>(path: string, body: unknown, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
+  return apiRequest(path, parse, { ...opts, method: 'PATCH', body })
 }
