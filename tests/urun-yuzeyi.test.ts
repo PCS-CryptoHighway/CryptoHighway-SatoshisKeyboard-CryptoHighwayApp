@@ -254,7 +254,10 @@ const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {
 // Text the player can read in a source file: string literals, template text and JSX text. A single token with
 // a dot, colon, slash, underscore or dash is an identifier (an i18n key, a market symbol, a storage key), not text.
 const identifierLike = (s: string) => !/\s/.test(s) && /[.:/_-]/.test(s)
+const TEXTS = new Map<string, string[]>()
 function sourceTexts(file: string, raw: string): string[] {
+  const cached = TEXTS.get(file)
+  if (cached) return cached
   const sf = ts.createSourceFile(file, raw, ts.ScriptTarget.ES2022, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const out: string[] = []
   const visit = (n: ts.Node) => {
@@ -265,8 +268,11 @@ function sourceTexts(file: string, raw: string): string[] {
     ts.forEachChild(n, visit)
   }
   visit(sf)
+  TEXTS.set(file, out)
   return out
 }
+// Parsing every source file takes seconds on a loaded machine; the parse is shared, the time limit generous.
+const AST_TIMEOUT = 60_000
 
 function liveLeaks(text: string, allow: readonly string[] = []): string[] {
   return strip(text, allow).match(LIVE) ?? []
@@ -307,7 +313,7 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
       for (const text of sourceTexts(file, raw)) for (const m of liveLeaks(text, LIVE_SOURCE_KEEP[file]?.allow)) found.push(`${file} → ${m}: ${text.trim().slice(0, 80)}`)
     }
     expect(found).toEqual([])
-  })
+  }, AST_TIMEOUT)
 
   it('every kept word is still there, with its reason; a word drawn only behind SIM_CROWD sits behind the gate', () => {
     for (const lang of LANGS) {
@@ -319,9 +325,11 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
         if (keep.why === 'generated') expect(keep.owner, id).toBeTruthy()
         if (keep.why === 'simOnly') {
           expect(SOURCES.find((x) => x.file === keep.file)?.text, id).toMatch(keep.gate!)
-          // The key is drawn nowhere else (in its namespace).
-          const users = SOURCES.filter((x) => x.text.includes(`t('${key}'`) && x.text.includes(`useTranslation('${ns}'`)).map((x) => x.file)
+          // The key is drawn once, inside the gate, and nowhere else (in its namespace).
+          const call = new RegExp(`t\\('${key.replace(/\./g, '\\.')}'[,)]`, 'g')
+          const users = SOURCES.filter((x) => new RegExp(call.source).test(x.text) && x.text.includes(`useTranslation('${ns}'`)).map((x) => x.file)
           expect(users, id).toEqual([keep.file])
+          expect(SOURCES.find((x) => x.file === keep.file)!.text.match(call)?.length, `${id}: drawn once`).toBe(1)
         }
       }
     }
@@ -333,7 +341,7 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
     // The presenter's scene list is the presenter's alone.
     const importers = SOURCES.filter((x) => /from '(?:\.\.?\/)+config\/scenes'/.test(x.text)).map((x) => x.file)
     expect(importers.every((f) => /^src\/presenter\//.test(f)), importers.join(', ')).toBe(true)
-  })
+  }, AST_TIMEOUT)
 
   it('the strip, the wallet and the landing sheet say what the build is (KARAR 24 language)', () => {
     expect(resources.en.landing!.strip).toMatch(/Live\sprices/u)
