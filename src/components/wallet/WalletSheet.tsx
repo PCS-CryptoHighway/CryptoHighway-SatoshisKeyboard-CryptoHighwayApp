@@ -107,7 +107,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
   useEffect(() => {
     if (step !== 'qr') return
     let cancelled = false
-    void qrToString(`satoshis-keyboard-demo:${worldSeed.slice(0, 12)}`, {
+    void qrToString(`satoshis-keyboard-in-game:${worldSeed.slice(0, 12)}`, {
       type: 'svg',
       margin: 1,
       color: { dark: palette.accent, light: palette.clear },

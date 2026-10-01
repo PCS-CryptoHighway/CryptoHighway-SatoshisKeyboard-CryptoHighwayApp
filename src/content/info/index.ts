@@ -1,4 +1,5 @@
 import { i18n } from '../../i18n'
+import { surfaceDecision } from '../../i18n/surface'
 import structure from './structure.json'
 import type { InfoEntry, InfoShape } from './types'
 
@@ -28,8 +29,11 @@ export function infoEntry(id: InfoId): InfoEntry {
     chain: shape.chain,
     what: text('what'),
     how: lines(`${id}.how`),
-    connects: { product: text('connects.product'), here: text('connects.here') },
+    connects: {
+      ...(i18n.exists(`${id}.connects.product`, { ns: INFO_NS }) ? { product: text('connects.product') } : {}),
+      here: text('connects.here'),
+    },
     ...(tradeoffs.length > 0 ? { tradeoffs } : {}),
-    decisionRef: shape.decisionRef,
+    decisionRef: surfaceDecision(shape.decisionRef),
   }
 }

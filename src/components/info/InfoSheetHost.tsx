@@ -79,7 +79,7 @@ export function InfoSheetHost() {
               </Section>
 
               <Section title={t('sheet.connects')}>
-                {!embedded && (
+                {!embedded && entry.connects.product !== undefined && (
                   <p className="mb-1.5">
                     <span className="text-amber-dim">{t('sheet.product')}: </span>
                     {entry.connects.product}

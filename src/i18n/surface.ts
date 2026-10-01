@@ -10,19 +10,29 @@ type Lang = 'en' | 'tr'
 type Catalog = Record<string, string>
 export type Keep = { why: 'dataSource' | 'sourceTrail' | 'legal'; allow: string[] }
 
-type Rule = { re: RegExp; to: string }
+// Rules are case-sensitive, as in the Server dictionary (`sozluk.json`): the Turkish word "kora" (kor = ember) is
+// not the brand. A label written in capitals ("JUPITER PERPS · FLOW") still matches: the `shout` pass accepts a
+// case-insensitive match only when the matched text itself is all capitals.
+type Rule = { re: RegExp; shout: RegExp; to: string }
 
 export const BRAND_PATTERN = new RegExp(map.brandPattern)
+// The same names written in capitals (a label in caps is a leak too).
+export const BRAND_PATTERN_SHOUT = new RegExp(map.brandPattern.replace(/\(([^)]*)\)/, (_, names: string) => `(${names.toUpperCase()})`))
 export const PROTOTYPE_PATTERN = new RegExp(map.prototypePattern, 'i')
 export const KEEP = map.keep as Record<Lang, Record<string, Keep>>
 
-const RULES: Record<Lang, Rule[]> = {
-  en: map.rules.en.map(([p, to]) => ({ re: new RegExp(p!, 'giu'), to: to! })),
-  tr: map.rules.tr.map(([p, to]) => ({ re: new RegExp(p!, 'giu'), to: to! })),
+const rule = ([p, to]: string[]): Rule => ({ re: new RegExp(p!, 'gu'), shout: new RegExp(p!, 'giu'), to: to! })
+const RULES: Record<Lang, Rule[]> = { en: map.rules.en.map(rule), tr: map.rules.tr.map(rule) }
+
+// Decision lines cite a design document by its section title (English, never translated). The Server's own
+// title dictionary (kararRef) runs first; a title it has not renamed yet is renamed here.
+const DECISION_RULES = map.decisionRules.map(([p, to]) => ({ re: new RegExp(p!, 'gu'), to: to! }))
+export function surfaceDecision(ref: string): string {
+  return DECISION_RULES.reduce((text, { re, to }) => text.replace(re, to), ref)
 }
 
-// Cheap first look: a string with none of these words cannot match any rule.
-const PREFILTER = new RegExp(`${map.brandPattern}|${map.prototypePattern}|mcp\\.jup`, 'i')
+// Cheap first look: a string with none of these words cannot match any rule ("simulat": the K6 product-line rules).
+const PREFILTER = new RegExp(`${map.brandPattern}|${map.prototypePattern}|mcp\\.jup|simulat`, 'i')
 
 const SENTENCE_END = /[.!?]["”’)]?\s+$/u
 
@@ -34,9 +44,11 @@ function expand(template: string, roles: Catalog, lang: Lang): string {
   })
 }
 
+const isShout = (match: string, lang: Lang) => /\p{L}{2}/u.test(match) && match === match.toLocaleUpperCase(lang)
+
 function shaped(match: string, before: string, text: string, lang: Lang): string {
   if (text === '') return text
-  if (/\p{L}{2}/u.test(match) && match === match.toLocaleUpperCase(lang)) return text.toLocaleUpperCase(lang)
+  if (isShout(match, lang)) return text.toLocaleUpperCase(lang)
   if (before === '' || SENTENCE_END.test(before)) return text.charAt(0).toLocaleUpperCase(lang) + text.slice(1)
   return text
 }
@@ -48,15 +60,18 @@ export function surfaceText(value: string, lang: Lang, roles: Catalog, keep: str
   keep.forEach((phrase, i) => {
     text = text.split(phrase).join(`\u0000${i}\u0000`)
   })
-  for (const { re, to } of RULES[lang]) {
-    re.lastIndex = 0
-    if (!re.test(text)) continue
-    re.lastIndex = 0
-    text = text.replace(re, (m: string, ...rest: unknown[]) => {
-      const offset = rest[rest.length - 2] as number
-      const whole = rest[rest.length - 1] as string
-      return shaped(m, whole.slice(0, offset), expand(to, roles, lang), lang)
-    })
+  for (const { re, shout, to } of RULES[lang]) {
+    for (const pass of [re, shout]) {
+      pass.lastIndex = 0
+      if (!pass.test(text)) continue
+      pass.lastIndex = 0
+      text = text.replace(pass, (m: string, ...rest: unknown[]) => {
+        if (pass === shout && !isShout(m, lang)) return m
+        const offset = rest[rest.length - 2] as number
+        const whole = rest[rest.length - 1] as string
+        return shaped(m, whole.slice(0, offset), expand(to, roles, lang), lang)
+      })
+    }
   }
   return text.replace(/\u0000(\d+)\u0000/g, (_, i: string) => keep[Number(i)]!)
 }

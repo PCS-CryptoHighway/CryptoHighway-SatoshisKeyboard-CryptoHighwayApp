@@ -3,8 +3,10 @@
     "Product-surface wording table, applied to every catalog once at load (src/i18n/surface.ts).",
     "KARAR 22 (DERSLER.md): no third-party brand name on screen; each role has one name, from the brands namespace (i18n/{en,tr}/brands.json).",
     "KARAR 24: the word PROTOTYPE does not stay in the product; the build is named for what it is.",
-    "rules: [pattern, replacement] per language, applied in order, case-insensitive. {role} = brands:<role> in the same language.",
+    "rules: [pattern, replacement] per language, applied in order, case-sensitive like the Server dictionary (Turkish \"kora döner\" is not a brand); a match written in capitals still applies. {role} = brands:<role> in the same language.",
+    "Brand rules mirror the Server dictionary (Server src/content/sk/marka/sozluk.json › kurallar, sk-marka 86ee3f2b) in its order; the web adds only the rules marked after them (K6: product lines the Server still words as \"simulated\").",
     "A replacement at a sentence start is capitalised; a match written in capitals gets a capitalised replacement.",
+    "decisionRules: decision-line titles (English) the Server title dictionary (kararRef) has not renamed yet; each waits for the Server to take it over, then goes idle.",
     "keep: KARAR 22 (c) exceptions, each an exact phrase with its reason. Rules never touch a kept phrase; the guard test fails if a kept phrase disappears.",
     "outside: names KARAR 22 (c) places outside the brand set; they are not matched at all.",
     "Source catalogs stay as written: info.json is a verbatim mirror of the Server (scripts/info-tr-al.ts)."
@@ -58,6 +60,10 @@
       [
         "Jupiter Mobile",
         "a {mobileWallet}"
+      ],
+      [
+        "\\bin Phantom too\\b",
+        "in your wallet app too"
       ],
       [
         "\\bin Phantom\\b",
@@ -180,24 +186,12 @@
         "as an {perpsVenue}"
       ],
       [
-        "\\(prototype assumption\\)",
-        "(in-game assumption)"
+        "the simulated order book",
+        "the in-game order book"
       ],
       [
-        "\\ba prototype assumption\\b",
-        "an in-game assumption"
-      ],
-      [
-        "this prototype cuts off",
-        "the game cuts off"
-      ],
-      [
-        "don['’]t open in this prototype",
-        "don’t open on the web yet"
-      ],
-      [
-        "this prototype has no chain",
-        "the web game has no chain"
+        "simulated with virtual dollars",
+        "run with virtual dollars"
       ]
     ],
     "tr": [
@@ -226,6 +220,14 @@
         ""
       ],
       [
+        "Jupiter['’]daki",
+        "{perpsVenue}daki"
+      ],
+      [
+        "Phantom['’]da da\\b",
+        "cüzdan uygulamanda da"
+      ],
+      [
         "Phantom['’]da",
         "{browserWallet.loc}"
       ],
@@ -246,6 +248,10 @@
         "{giftSend.with}"
       ],
       [
+        "Jupiter Send",
+        "{giftSend}"
+      ],
+      [
         "Jupiter Mobile['’]da",
         "{mobileWallet.loc}"
       ],
@@ -256,6 +262,10 @@
       [
         "Jupiter Perps akışı",
         "{leveragedFlow}"
+      ],
+      [
+        "Jupiter Perps['’]in",
+        "{perpsVenue}nın"
       ],
       [
         "Jupiter Perps['’]te",
@@ -280,21 +290,15 @@
       [
         "Reown['’]ın",
         "{walletProvider.gen}"
-      ],
-      [
-        "\\(prototip varsayımı\\)",
-        "(oyun içi varsayım)"
-      ],
-      [
-        "bu prototip 00:00",
-        "oyun 00:00"
-      ],
-      [
-        "bu prototipte açılmaz",
-        "web'de henüz açılmaz"
       ]
     ]
   },
+  "decisionRules": [
+    [
+      "\\bdemo player field\\b",
+      "player field"
+    ]
+  ],
   "keep": {
     "en": {
       "info:arcade.round.connects.product": {
@@ -364,12 +368,6 @@
           "Jupiter Predict’s"
         ]
       },
-      "info:events.page.how.2": {
-        "why": "dataSource",
-        "allow": [
-          "from Jupiter"
-        ]
-      },
       "info:events.page.connects.product": {
         "why": "dataSource",
         "allow": [
@@ -394,12 +392,6 @@
           "Jupiter Tokens API"
         ]
       },
-      "terminal:token.verified": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter verified"
-        ]
-      },
       "info:vote.markets.how.0": {
         "why": "dataSource",
         "allow": [
@@ -416,12 +408,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter Tokens API"
-        ]
-      },
-      "forge:ladder.real.pal": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter Perps’ cap"
         ]
       },
       "info:terminal.leverage.how.6": {
@@ -465,6 +451,18 @@
         "allow": [
           "Jupiter is asked for written approval"
         ]
+      },
+      "terminal:token.verified": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter verified"
+        ]
+      },
+      "forge:ladder.real.pal": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter Perps’ cap"
+        ]
       }
     },
     "tr": {
@@ -472,12 +470,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter Predict'in"
-        ]
-      },
-      "info:events.page.how.2": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter'dan"
         ]
       },
       "info:token.card.how.1": {
@@ -533,21 +525,19 @@
         "allow": [
           "Jupiter'dan sanal token lansmanı için yazılı onay"
         ]
+      },
+      "info:terminal.feed.tradeoffs.1": {
+        "why": "dataSource",
+        "allow": [
+          "Jupiter fiyatları"
+        ]
+      },
+      "info:terminal.leverage.how.6": {
+        "why": "sourceTrail",
+        "allow": [
+          "Jupiter Perps'in tavanı"
+        ]
       }
-    },
-    "decisionRef": {
-      "why": "sourceTrail",
-      "note": "the decision line cites design-document sections by their titles; a citation names its source, it claims no partnership (KARAR 22 c). The titles live in the Server (kararRef).",
-      "allow": [
-        "Presentation prototype",
-        "prototype plan",
-        "Binance + Jupiter",
-        "official Jupiter tools",
-        "Jupiter Prediction Arcade (live trade feed)",
-        "Jupiter license",
-        "real Jupiter Perps flow",
-        "Jupiter in the game"
-      ]
     }
   }
 }

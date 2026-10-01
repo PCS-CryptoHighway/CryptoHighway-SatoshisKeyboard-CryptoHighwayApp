@@ -30,7 +30,9 @@ describe('info sheets', () => {
         expect(entry.what.trim(), id).not.toBe('')
         expect(entry.how.length, id).toBeGreaterThan(0)
         for (const line of entry.how) expect(line.trim(), id).not.toBe('')
-        expect(entry.connects.product.trim(), id).not.toBe('')
+        // A hand-written server page has no product line (the server writes none); every other page has one.
+        if (source.handWrittenGroups.includes(INFO[id].group)) expect(entry.connects.product, id).toBeUndefined()
+        else expect(entry.connects.product?.trim(), id).not.toBe('')
         expect(entry.connects.here.trim(), id).not.toBe('')
         expect(entry.decisionRef.trim(), id).not.toBe('')
       }
@@ -66,16 +68,23 @@ describe('info sheets: server catalog parity', () => {
   const ids = Object.keys(INFO)
   const pageKeys = (catalog: Record<string, string>) => Object.keys(catalog).filter((k) => !k.startsWith('sheet.'))
 
-  it('has all 191 server pages, each in one group', () => {
+  it('has all 203 server pages, each in one group (192 extracted · 6 hand-written · 5 outside the index count)', () => {
     expect(ids.length).toBe(source.pages)
-    expect(source.pages).toBe(191)
+    expect(source.pages).toBe(203)
     expect(new Set(ids.map((id) => INFO[id as InfoId].group)).size).toBe(source.groups)
+    expect(source.handWrittenGroups).toEqual(['ch'])
+    expect(Object.keys(source.outsideIndex)).toEqual(['btcfall'])
   })
 
   it('every EN key belongs to a page (or the sheet labels), and every page has its required keys', () => {
     const idSet = new Set(ids)
     for (const key of pageKeys(en)) expect(idSet.has(key.replace(/\.(title|what|how\.\d+|connects\.(product|here)|tradeoffs\.\d+)$/, '')), key).toBe(true)
-    for (const id of ids) for (const field of ['title', 'what', 'how.0', 'connects.product', 'connects.here']) expect(en, `${id}.${field}`).toHaveProperty([`${id}.${field}`])
+    for (const id of ids) {
+      const handWritten = source.handWrittenGroups.includes(INFO[id as InfoId].group)
+      for (const field of ['title', 'what', 'how.0', 'connects.here']) expect(en, `${id}.${field}`).toHaveProperty([`${id}.${field}`])
+      if (handWritten) expect(en, id).not.toHaveProperty([`${id}.connects.product`])
+      else expect(en, id).toHaveProperty([`${id}.connects.product`])
+    }
   })
 
   it('numbered lines have no gaps', () => {

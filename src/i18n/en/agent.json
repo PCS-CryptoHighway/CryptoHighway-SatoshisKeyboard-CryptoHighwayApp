@@ -151,7 +151,7 @@
   "says.copied": "Copied {{handle}}’s side: {{side}} {{market}}. {{lev}}the margin and the key are yours.",
   "says.copiedLeverage": "My {{lev}} sets the leverage; ",
   "says.realTxCancelled": "Cancelled. Nothing was signed.",
-  "says.realTxDemo": "Signed in the in-game wallet. Nothing was sent: this prototype has no chain. In the product your wallet sends it to Solana.",
+  "says.realTxDemo": "Signed in the in-game wallet. Nothing was sent: the web game has no chain. In the product your wallet sends it to Solana.",
   "runtime.cantRead": "I can’t read {{market}} yet. Give the feed a few seconds.",
   "toast.condition.above": "SK·AI · {{market}} above ${{price}}",
   "toast.condition.below": "SK·AI · {{market}} below ${{price}}",
@@ -172,7 +172,7 @@
   "realTx.holding": "KEEP HOLDING…",
   "realTx.cancel": "Cancel · nothing is signed",
   "realTx.wallet.received": "> in-game wallet received the transaction",
-  "realTx.wallet.simulating": "> simulating on Solana: this prototype has no chain",
+  "realTx.wallet.simulating": "> not sent to Solana: the web game has no chain",
   "realTx.wallet.signed": "> signature created · nothing sent",
   "realTx.nothingSent": "Nothing was sent. In the product your wallet signs this transaction and Solana confirms it in seconds.",
   "realTx.close": "CLOSE"

@@ -5,7 +5,7 @@
     "landing.prototype": {
       "how": [
         "No blockchain and no real money in the web game.",
-        "Prices come from the game server, which reads them from Binance. Everything else is realistic demo data.",
+        "Prices come from the game server, which reads them from Binance. Your balances are virtual $. Where a mode still draws its own prices or results in the web build, its screen says so.",
         "Your progress is stored only in this browser. Reset clears it."
       ],
       "connects.here": "Nothing leaves your browser except price requests to the game server."
@@ -14,7 +14,7 @@
       "how": [
         "Source: the game server, which follows Binance’s BTC trades.",
         "On the web: the browser asks the game server for prices every second.",
-        "No fresh price for 5 s switches the badge to OFFLINE; the last real price stays and nothing is simulated. The badge returns to LIVE with the next server price."
+        "No fresh price for 5 s switches the badge to OFFLINE; the last real price stays and no price is made up. The badge returns to LIVE with the next server price."
       ],
       "connects.here": "Your browser talks only to the game server. No API key."
     },
@@ -45,7 +45,7 @@
       "title": "LIVE and OFFLINE prices",
       "how": [
         "LIVE: the game server’s price, read every second (pushed over its socket once you are signed in).",
-        "OFFLINE: the server gave no fresh price for 5 seconds, or does not carry this market. The last real price stays on screen and nothing is simulated.",
+        "OFFLINE: the server gave no fresh price for 5 seconds, or does not carry this market. The last real price stays on screen and no price is made up.",
         "While OFFLINE shows, positions, triggers and Arcade rounds wait for the next real price."
       ],
       "connects.here": "The browser calls only the game server (GET /market/prices every second); the server reads the exchanges. SpaceX, KEYS and H2O have no source on the server yet, so they show OFFLINE."
@@ -60,7 +60,7 @@
       "connects.here": "Live game server prices, checked every second."
     },
     "agent.realtx": {
-      "connects.here": "No chain and no real tokens. KEYS and H2O have no price source yet (OFFLINE), SOL is live from the game server, and nothing is sent after the demo signature."
+      "connects.here": "No chain and no real tokens. KEYS and H2O have no price source yet (OFFLINE), SOL is live from the game server, and nothing is sent after the in-game signature."
     },
     "token.card": {
       "connects.here": "OFFLINE: the game server does not carry token facts yet, so every value is a dash rather than a made-up number. When they arrive, green means top 10 holders under 30% and organic score 70 or more. The Arcade doesn’t show the card yet."
