@@ -4,7 +4,7 @@
 // real 401. Each file says where and when it was recorded, and which Server commit the checkout was on (the running
 // process's own commit is not readable from outside: that line says so).
 //
-// Usage: node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
+// Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; names = only those records)
 //        SK_API_ONLY=name1,name2 records only those files (the others stay as they were recorded).
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
@@ -37,7 +37,18 @@ export const RECORDS = [
   ['sk-terminal-signing-key', '/sk/terminal/signing-key'],
   ['sk-terminal-positions', '/sk/terminal/positions'],
   ['sk-terminal-trades', '/sk/terminal/trades?limit=5'],
+  // W5 economy (api/ekonomi.ts): every one needs a player, so without a token each records its real 401.
+  ['sk-wallet', '/sk/wallet'],
+  ['sk-forge-items', '/sk/forge/items'],
+  ['sk-forge-log', '/sk/forge/log?limit=20'],
+  ['sk-forge-seeds', '/sk/forge/seeds'],
+  ['sk-packs', '/sk/packs'],
+  ['sk-packs-openings', '/sk/packs/openings'],
 ]
+// Only some records, the others stay as they were recorded: names after the base URL, or SK_API_ONLY=name1,name2.
+const ONLY = process.argv.slice(3)
+const ONLY_ENV = process.env.SK_API_ONLY ? process.env.SK_API_ONLY.split(',') : []
+const picked = (name) => (ONLY.length === 0 && ONLY_ENV.length === 0) || ONLY.includes(name) || ONLY_ENV.includes(name)
 
 function serverCommit() {
   try {
@@ -63,9 +74,7 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
-  const only = process.env.SK_API_ONLY ? new Set(process.env.SK_API_ONLY.split(',')) : null
-  for (const [name, path] of RECORDS) {
-    if (only && !only.has(name)) continue
+  for (const [name, path] of RECORDS.filter(([name]) => picked(name))) {
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body

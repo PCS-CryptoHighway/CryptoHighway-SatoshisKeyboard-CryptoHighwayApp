@@ -67,6 +67,72 @@ kutuları bugün yerel ayar), `/board` canlı pozisyon → S2-b' `sk`ye inince s
 bağlanır. (5) Yerel motor sunucu yolunda seriyi (`markStreak`) işaretlemez; sunucu S2-b' ile `recordActivity` yazar. (6) Takım kulvarı adı/üye/pay
 sunucu kaynağı yok (H açığı 7). (7) `main`e ff orkestranın; bayrağın (`VITE_SK_TERMINAL=server`) açılışı W3 girişiyle birlikte.
 
+## 2026-10-02 · W5-ekonomi — cüzdan / paket / Quantum Reforge / envanter + üst çubuk bakiyeleri sunucudan, BTC Fall menü satırı · dal `sk-w6-ekonomi` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-ekonomi`, Vite 5197 (Opus 5.5 · High)
+
+**Kaynak tek: oyun sunucusu.** `src/api/ekonomi.ts` — `/sk/wallet` · `/sk/forge/{items,preview/:id,strike,log,seeds,client-seed}` ·
+`/sk/packs{,/open,/openings,/:id/sell-back}` ayrıştırıcıları sunucunun kendi DTO'larından (Server `origin/sk` **24b2d3c7**: `cuzdan.service`
+CuzdanGovdesi · `klavye.service` SkKeyboardDTO · `forge.service` ForgeItems/Onizleme/Defter/Vurus · `zar.service` atisDTO/AcilmisTohum ·
+`paket.rules`/`paket.service`). Birimler sunucunun: $ **cent**, H2O **centi**, KEYS **keyUnits** (1e8). `keyUnits` S2-e' (`sk-cuzdan-paket`
+ff264cff, add-only) ile gelir → alan yoksa `null` ve KEYS satırı **çizilmez**; asla `0` yazılmaz.
+`src/store/sunucu/ekonomi.ts` — dört ekran + AppBar'ın tek kaynağı (`store/store.ts`'e dokunulmadı, okunmaz): dürüst hâller `signed-out ·
+closed (404/bayrak) · offline · malformed · refused(+kod)`; `holdPoll` (oturum yoksa istek yok); WS `sk:wallet` dürtüsü (bakiye taşımaz) →
+REST yeniden okunur; oturum değişince her şey unutulur. Vuruş ve paket açılışı istemci kimliğiyle (`crypto.randomUUID`, sunucu deseni
+`[A-Za-z0-9_-]{8,64}`): cevap gelmezse **aynı kimlikle bir kez** yeniden gider → tek vuruş, tek ücret; 4xx yeniden gönderilmez.
+`src/screens/forge/ServerLine.tsx` — veri yokken tek dürüst satır (düğme yok, D3).
+
+**Ekranlar.** Wallet: oyun bakiyeleri ($, gold), H2O (2 hane), KEYS (yalnız `keyUnits` gelince), hesap durumu (Apple/Google bağlı · misafir),
+**etkinlik = sunucunun son 30 `SK_*` kaydı** (36 tür adlı, bilinmeyen "Game activity"). Packs: katalog/oranlar/fiyat **gold | H2O**, açılış
+sunucu cevabından sonra (sandık animasyonu aynen), geri satış **sunucu saatine göre** (`buybackUntil`, son açılış, 60 sn sayacı), açılış defteri
+(roll · nonce). Forge: eşya listesi, önizleme (bedel, şans, **sunucunun engel satırı EN/TR**), vuruş (çekiç 720 ms sunucu cevabını bekler),
+kayıt, Fairness (taahhüt hash'i, oyuncu tohumu **8–64 hex** → `POST client-seed`, açılan tohumlar; **Recompute istemcide `verifyRoll`**, sunucunun
+"doğru"suna güvenilmez — M2 D5), sıcak örs = kayıttaki ardışık başarılar. Inventory: klavye/Master/scroll sunucudan, seri kartı, kademe/kaldıraç
+sunucunun `leverage`ı. AppBar: $/gold/H2O **sunucudan**; oturum yok/kapalı → hiç çizilmez; cevap yok → `BALANCES OFFLINE`; MORE'a **BTC FALL**
+(`/btcfall`).
+**Çizilmeyen (M2 D8 / D3):** demo adres, uydurma imza, "confirmed in X s", NFT listesi, Core NFT basımı/dönüşümü (scroll ve kozmetik), mint
+satırı, SOL satırı, rent bölümü, "IN PHANTOM", sabit fiyatlı $ değer satırı, oturum anahtarı saati, KEYS fiyatlı paket, hediye paketi (sunucuda
+yok), aynı-eşya malzemesi (M2 sözleşmesinde yok → yalnız Copy Scroll), Equip düğmesi (uç yok), klavye geçmişi/en iyi sıra/oy ağırlığı (DTO'da
+yok), kozmetik rafı (web'in okuduğu sunucu listesi yok → dürüst satır + Packs bağlantısı). Eski anahtarlar katalogda **duruyor** (silinmedi).
+
+**Nöbetler (yeni 3 dosya, 34 test):** `tests/ekonomi-contract.test.ts` (6 kayıtlı gerçek 401 · oturumsuz 11 çağrı → 0 istek · oturumla 401 →
+signed-out · sunucu kaynağı 24b2d3c7'de 11 rota + her DTO alanı + istek doğrulayıcıları (`STRIKE_ID`, `ISTEMCI_TOHUMU` hex, `paketAcSchema`,
+`{opening, balances}`) + **sunucunun `rollBps`/`verifyRoll` gövdesi web'inkiyle birebir** + S2-e' ff264cff'te `keyUnits`) ·
+`tests/ekonomi-sunucu.test.ts` (oturumsuz istek 0 · 401/404/ağ yok → doğru hâl · tek yeniden gönderim aynı kimlik · oturum değişimi temizler ·
+tohum kuralı · sıcak örs · geri satış penceresi · gerçek HMAC ile Recompute, 1 bps ve yanlış tohum → geçersiz) ·
+**`tests/demo-zincir.test.ts` "demo zincir kanıtı 0"** (TypeScript AST, 13 dosya, 150+ gösterilen metin: zincir kanıtı üreten modül
+ithali 0 · gösterilen EN metinde mint/NFT/confirmed in/token account/SOL/rent/Phantom/explorer/signature 0 · NFT/SOL/rent ⓘ'leri 0 ·
+`.address/.mint/.nft/.signature/.confirmMs` 0 · `useGame` ekonomi okuması 0, `getState()` 0 (AppBar yalnız wallet sheet adı, trial saati,
+seri, kesim saati, terminal modu) · ekranlar `store/sunucu/ekonomi`den okur · paket KEYS'siz).
+**Mutasyon 14/14 kırmızı + kontrol yeşil** (yedekle-boz-koş-geri yükle, `karne/web/w6-ekonomi/mutasyon.py`): M1 AppBar uydurma adres · M2 "confirmed in"
+· M3 AppBar bakiyesi yerel store'dan · M4 KEYS fiyatlı paket · M5 CORE NFT rozeti · M6 `forge.nft` ⓘ · M7 yerel sıcak örs · M8 eksik keyUnits
+→ 0 · M9 yeniden gönderimde yeni strikeId (çift ücret) · M10 cüzdan oturumsuz sorulur · M11 `h2o` ≠ `h2oCenti` · M12 Recompute sunucuya güvenir ·
+M13 eski açılışa geri satış · M14 yeni oturum eski cüzdanı görür · K0 yalnız yorum → yeşil.
+
+**Kanıt (HEAD):** `vitest` **50 süit · 410/410** (taban 376 + 34; silinen test 0; ilk tam koşuda yük 695'te `crowd-source` "behind the gate"
+5 sn zaman aşımı — süre 60 sn'ye açılınca 4/4 yeşil, yük 211'de tam koşu yeşil: yük kaynaklı, W-A1 kaydıyla aynı) · `tsc` 0 · `vite build` OK +
+crowd-guard **0** · lint **249 uyarı, 0 hata** (taban 254) · ad taraması 0. **api-contract kaydı** `scripts/sk-api-kaydet.mjs` (yalnız GET; yeni
+`[name …]` süzgeci yalnız istenen kayıtları yazar, öteki 14 fikstüre dokunulmadı): 3000 = `Server/` 24b2d3c7, 6 ekonomi ucu **401 INVALID_CREDENTIAL**.
+3000 bayrakları: `SK_WALLET/FORGE/PACKS_ENABLED=false` → oturum gelse de bugün `closed`.
+**Kareler `karne/web/w6-ekonomi/` 20 + `olcum.json`:** wallet · packs · forge · inventory × EN/TR × 393 (DPR 2, dokunmatik)/masaüstü (16) +
+M0 yan yana 393 (4: M0 `m0/sk/shots/*` ↔ EN 393). Headless Chrome, Vite 5197 → 3000. Her karede: konsol hatası 0, yatay taşma 0, zincir sözcüğü 0,
+hâl `signed-out`, bakiye çizilmedi, ekonomi isteği **0** (yalnız açık `/sk/time`, `/sk/bootstrap`, `/sk/kaynak-izi`). TR karelerde yeni anahtarlar
+EN'e düşer (pending, sayılır). Yan yana: M0'daki adres/SOL/KEYS $ değeri/rent/Phantom/NFT bizde yok.
+
+**Ölçülemedi:** oturumlu (200) gövdeler ve dolu ekranlar — web'de oturum yok (G: Firebase web config, Reader) ve 3000'de üç bayrak kapalı;
+vuruş/açılış/geri satış canlı akışı, `sk:wallet` dürtüsü, gerçek Recompute (gerçek açılmış tohum) bugün **ölçülemedi**.
+
+**Açık / orkestraya ve Server'a:** (1) **S2-k** (`sk-forge-keys`, henüz commit'siz) gelince: aynı-eşya malzemesi (`copy:false`), KEYS bedeli,
+hediye paketi, CH envanter DTO'sunda SK_* kademe/seri/kozmetik adı → web'in kozmetik rafı ve malzeme seçimi o zaman bağlanır (yalnız `api/ekonomi.ts`
++ ekran satırı). (2) **S2-e'** birleşince `keyUnits` kendiliğinden görünür (kod hazır, test S2-e' commit'ini okuyor). (3) AppBar **trial çipi**
+hâlâ yerel `keyboards`tan (trial yerel uyanışla başlıyor); sunucu trial'ı (`wallet.equipped.trialEndsAt`) W5-ilerleme `/sk/trial` bağlayınca
+tek satır. (4) AppBar cüzdan çipi G'nin yerel WalletSheet adını gösterir (uydurma adres kaldırıldı); oturumda `session.handle` G'nin işi.
+(5) Server ⓘ: `bar.h2o` "Design, not in the game yet… the chip shows a dash" artık yanlış (çip sunucu H2O'sunu gösteriyor) · `packs.buyback.how.0`
+"Only at the moment of opening" ↔ sunucu 60 sn · `wallet.keys` sayfası H2O'yu anlatıyor (id/başlık uyuşmuyor; Wallet H2O satırı bu yüzden
+`wallet.keys`, KEYS satırı `craft.lanes` açar). (6) Kullanılmayan eski anahtarlar (account `phantom.* nfts.* rent.* token.solNote …`, inventory
+`nft.core badge.coreNft scroll.convert …`, packs `currency.keys card.openGift crate.forced`, forge `recipe.mint picker.badge.nft …`) bilerek
+silinmedi. (7) **Birleşim:** paylaşılan dosyalar `scripts/sk-api-kaydet.mjs` (RECORDS sonuna 6 satır + `ONLY` süzgeci), `src/i18n/tr-pending.json`
+ve `en/{account,packs,forge,inventory,appbar}.json` (anahtarlar ilgili çapanın yanına eklendi, satır silme yok) — öteki W6 dilimleriyle
+"iki taraf da kalır". (8) `main`e ff orkestranın.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

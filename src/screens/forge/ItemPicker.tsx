@@ -5,8 +5,8 @@ import { MasterArt } from '../../components/keyboard/MasterArt'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { globalLevel } from '@ch/sk-core/rules/forge'
-import { fmtLeverage, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
-import { useGame } from '../../store/store'
+import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
+import type { ForgeItems, SkKeyboard } from '../../api/ekonomi'
 import { useForgeSelection } from './forgeSelection'
 
 function Row({ active, disabled = false, onPick, icon, title, sub, badge }: { active: boolean; disabled?: boolean; onPick: () => void; icon: ReactNode; title: string; sub: string; badge: string }) {
@@ -33,10 +33,17 @@ function Row({ active, disabled = false, onPick, icon, title, sub, badge }: { ac
   )
 }
 
-export function ItemPicker() {
+// Why the server will not take this keyboard into the Quantum Reforge, or null when it can be picked.
+export function keyboardNote(k: SkKeyboard, t: (key: string, o?: Record<string, unknown>) => string): string | null {
+  if (k.lost) return t('picker.keyboard.lost', { n: k.lostToKeeperNo ?? '?' })
+  if (k.trialEndsAt != null && k.status === 'EMBER') return t('picker.keyboard.trialEnded')
+  if (k.trialEndsAt != null) return t('picker.keyboard.trial')
+  return null
+}
+
+// The player's Masters and keyboards, as the game server lists them.
+export function ItemPicker({ items }: { items: ForgeItems }) {
   const { t } = useTranslation('forge')
-  const keyboards = useGame((s) => s.keyboards)
-  const masters = useGame((s) => s.masters)
   const kind = useForgeSelection((s) => s.kind)
   const id = useForgeSelection((s) => s.id)
   const select = useForgeSelection((s) => s.select)
@@ -48,8 +55,8 @@ export function ItemPicker() {
           <span>{t('picker.master.title')}</span>
           <Info id="forge.master" />
         </h2>
-        {masters.length === 0 && <p className="text-xs text-amber-dim">{t('picker.master.noWallet')}</p>}
-        {masters.map((m) => (
+        {items.masters.length === 0 && <p className="text-xs text-amber-dim">{t('picker.master.none')}</p>}
+        {items.masters.map((m) => (
           <Row
             key={m.id}
             active={kind === 'master' && id === m.id}
@@ -61,26 +68,29 @@ export function ItemPicker() {
             }
             title={t('picker.master.name')}
             sub={t('picker.master.sub', { tier: tierName(m.tier), plus: m.plus, level: globalLevel(m) })}
-            badge={m.nft ? t('picker.badge.nft') : t('picker.badge.inGame')}
+            badge={t('picker.badge.inGame')}
           />
         ))}
       </div>
       <div>
         <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('picker.keyboards.title')}</h2>
         <div className="flex flex-col gap-1.5">
-          {keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('picker.keyboards.empty')}</p>}
-          {keyboards.map((k) => (
-            <Row
-              key={k.id}
-              active={kind === 'keyboard' && id === k.id}
-              disabled={k.trialEndsAt != null}
-              onPick={() => select('keyboard', k.id)}
-              icon={<KeyboardIcon tier={k.tier} size={36} />}
-              title={t('picker.keyboard.name', { tier: tierName(k.tier), plus: k.plus })}
-              sub={k.trialEndsAt != null ? t('picker.keyboard.trial') : t('picker.keyboard.sub', { leverage: fmtLeverage(leverageOf(k.tier, k.plus)), level: globalLevel(k) })}
-              badge={k.trialEndsAt != null ? t('picker.badge.trial') : k.nft ? t('picker.badge.nft') : t('picker.badge.inGame')}
-            />
-          ))}
+          {items.keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('picker.keyboards.empty')}</p>}
+          {items.keyboards.map((k) => {
+            const note = keyboardNote(k, t)
+            return (
+              <Row
+                key={k.id}
+                active={kind === 'keyboard' && id === k.id}
+                disabled={note != null}
+                onPick={() => select('keyboard', k.id)}
+                icon={<KeyboardIcon tier={k.tier} size={36} />}
+                title={t('picker.keyboard.name', { tier: tierName(k.tier), plus: k.plus })}
+                sub={note ?? t('picker.keyboard.sub', { leverage: fmtLeverage(k.leverage), level: globalLevel(k) })}
+                badge={k.trialEndsAt != null ? t('picker.badge.trial') : t('picker.badge.inGame')}
+              />
+            )
+          })}
         </div>
       </div>
     </section>

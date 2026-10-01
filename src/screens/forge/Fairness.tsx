@@ -1,40 +1,35 @@
 import { useState } from 'react'
+import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { play } from '../../fx/audio'
-import { useTranslation } from '../../i18n'
-import { verifyRoll } from '@ch/sk-core/rules/dice'
-import { useGame } from '../../store/store'
+import { t as tGlobal, useTranslation } from '../../i18n'
+import type { ForgeItems, ForgeLogEntry } from '../../api/ekonomi'
+import { changeClientSeed, checkRevealedRolls, rollsOf, useForgeSeeds, usePackOpenings, validClientSeed, type RollCheck } from '../../store/sunucu/ekonomi'
 
-// Shows the committed seed hash, lets the player set their own seed, and recomputes revealed rolls.
-export function Fairness() {
+// The committed seed hash, the player's own seed (changing it reveals the open seed) and the recompute check.
+export function Fairness({ items, log }: { items: ForgeItems; log: ForgeLogEntry[] | null }) {
   const { t } = useTranslation('forge')
-  const dice = useGame((s) => s.dice)
-  const forgeLog = useGame((s) => s.forgeLog)
-  const packOpenings = useGame((s) => s.packOpenings)
+  const seeds = useForgeSeeds()
+  const openings = usePackOpenings()
   const [seedDraft, setSeedDraft] = useState<string | null>(null)
-  const [report, setReport] = useState<{ checked: number; valid: number; forced: number } | null>(null)
+  const [report, setReport] = useState<RollCheck | null>(null)
+  const revealed = seeds?.data?.revealed ?? []
 
   const verify = () => {
-    const seeds = new Map(dice.revealed.map((r) => [r.hash, r.serverSeed]))
-    let checked = 0
-    let valid = 0
-    let forced = 0
-    const rolls = [
-      ...forgeLog.map((e) => ({ hash: e.hash, clientSeed: e.clientSeed, nonce: e.nonce, bps: e.rollBps, forced: false })),
-      ...packOpenings.map((o) => ({ hash: o.hash, clientSeed: o.clientSeed, nonce: o.nonce, bps: o.rollBps, forced: o.forced })),
-    ]
-    for (const r of rolls) {
-      const serverSeed = seeds.get(r.hash)
-      if (!serverSeed) continue
-      if (r.forced) {
-        forced++
-        continue
-      }
-      checked++
-      if (verifyRoll({ serverSeed, hash: r.hash, clientSeed: r.clientSeed, nonce: r.nonce, bps: r.bps })) valid++
+    const r = checkRevealedRolls(rollsOf(log, openings?.data ?? null), revealed)
+    setReport(r)
+    play(r.checked === r.valid ? 'tick' : 'hiss', { gain: 0.5 })
+  }
+
+  const commitSeed = async (draft: string) => {
+    if (draft.trim().toLowerCase() === items.clientSeed) return
+    if (!validClientSeed(draft)) {
+      pushToast({ tone: 'risk', title: t('fairness.seedRule') })
+      return
     }
-    setReport({ checked, valid, forced })
-    play(checked === valid ? 'tick' : 'hiss', { gain: 0.5 })
+    const r = await changeClientSeed(draft)
+    if (!r.ok) pushToast({ tone: 'risk', title: r.reason === 'offline' ? tGlobal('account:server.offline') : tGlobal('account:server.refused', { code: r.code ?? r.reason }) })
+    else setReport(null)
   }
 
   return (
@@ -46,16 +41,16 @@ export function Fairness() {
       <dl className="space-y-1.5">
         <div>
           <dt className="text-amber-dim">{t('fairness.hash')}</dt>
-          <dd className="break-all text-data">{dice.hash}</dd>
+          <dd className="break-all text-data">{items.seed.hash}</dd>
         </div>
         <div className="flex items-center justify-between gap-2">
           <dt className="text-amber-dim">{t('fairness.seed')}</dt>
           <dd className="flex items-center gap-1">
             <input
-              value={seedDraft ?? dice.clientSeed}
-              onChange={(e) => setSeedDraft(e.target.value.replace(/[^a-zA-Z0-9-]/g, '').slice(0, 32))}
+              value={seedDraft ?? items.clientSeed}
+              onChange={(e) => setSeedDraft(e.target.value.replace(/[^0-9a-fA-F]/g, '').slice(0, 64))}
               onBlur={() => {
-                if (seedDraft != null) useGame.getState().setClientSeed(seedDraft)
+                if (seedDraft != null) void commitSeed(seedDraft)
                 setSeedDraft(null)
               }}
               aria-label={t('fairness.seed')}
@@ -65,16 +60,16 @@ export function Fairness() {
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('fairness.nonce')}</dt>
-          <dd className="tabular-nums">{dice.nonce}</dd>
+          <dd className="tabular-nums">{items.seed.nonceCount}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('fairness.revealed')}</dt>
-          <dd className="tabular-nums">{t('fairness.rotates', { n: dice.revealed.length })}</dd>
+          <dd className="tabular-nums">{seeds?.data ? t('fairness.rotatesServer', { n: revealed.length, every: items.seed.rotateAt }) : '—'}</dd>
         </div>
       </dl>
-      {dice.revealed[0] && (
+      {revealed[0] && (
         <p className="mt-2 break-all text-amber-dim">
-          {t('fairness.lastRevealed')} <span className="text-amber">{dice.revealed[0].serverSeed}</span>
+          {t('fairness.lastRevealed')} <span className="text-amber">{revealed[0].serverSeed}</span>
         </p>
       )}
       <div className="mt-2 flex items-center gap-2">
@@ -84,7 +79,6 @@ export function Fairness() {
         {report && (
           <span className={report.checked === report.valid ? 'text-data' : 'text-ember'}>
             {report.checked === 0 ? t('fairness.noRolls') : t('fairness.match', { valid: report.valid, checked: report.checked })}
-            {report.forced > 0 ? ` ${t('fairness.override', { n: report.forced })}` : ''}
           </span>
         )}
       </div>

@@ -7,9 +7,10 @@ import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
-import { shortAddress } from '@ch/sk-core/rules/handles'
 import { tierName } from '@ch/sk-core/rules/keyboard'
+import { centiToH2o, centsToUsd } from '../../api/ekonomi'
 import { useGame } from '../../store/store'
+import { useServerBalances } from '../../store/sunucu/ekonomi'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { FirstSteps, useFirstSteps } from '../guide/FirstSteps'
@@ -36,6 +37,7 @@ const MORE = [
   { to: '/events', labelKey: 'appbar:nav.events' },
   { to: '/launch', labelKey: 'appbar:nav.launch' },
   { to: '/merge-fall', labelKey: 'appbar:nav.mergeFall' },
+  { to: '/btcfall', labelKey: 'appbar:nav.btcfall' },
   { to: '/arena/duel', labelKey: 'appbar:nav.arena' },
   { to: '/council', labelKey: 'appbar:nav.council' },
   { to: '/vote', labelKey: 'appbar:nav.vote' },
@@ -90,7 +92,9 @@ function ChatButton() {
 
 export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const wallet = useGame((s) => s.wallet)
-  const balances = useGame((s) => s.balances)
+  // W5: balances are the game server's (GET /sk/wallet). Signed out or closed: none drawn; no answer: OFFLINE.
+  const { balances, failure } = useServerBalances()
+  const balancesOffline = balances == null && (failure?.reason === 'offline' || failure?.reason === 'malformed')
   const keyboards = useGame((s) => s.keyboards)
   const streak = useGame((s) => s.streak)
   const windowStart = useGame((s) => s.competition.windowStart)
@@ -185,18 +189,27 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
             </Popover.Root>
             <Info id={trial ? 'bar.trial' : 'trial.path'} />
           </Stat>
-          <Stat>
-            <CountUp value={balances.usd} format={fmtUsd} className="text-amber" />
-            <Info id="bar.usd" />
-          </Stat>
-          <Stat attr={{ 'data-gold-counter': '' }}>
-            <CountUp value={balances.gold} format={(n) => t('appbar:gold', { amount: fmtAmount(n, 1) })} />
-            <Info id="bar.gold" />
-          </Stat>
-          <Stat>
-            <CountUp value={balances.h2o} format={(n) => t('appbar:h2o', { amount: fmtAmount(n, 1) })} className="text-data" />
-            <Info id="bar.h2o" />
-          </Stat>
+          {balances && (
+            <>
+              <Stat>
+                <CountUp value={centsToUsd(balances.usdCents)} format={fmtUsd} className="text-amber" />
+                <Info id="bar.usd" />
+              </Stat>
+              <Stat attr={{ 'data-gold-counter': '' }}>
+                <CountUp value={balances.gold} format={(n) => t('appbar:gold', { amount: fmtAmount(n, 1) })} />
+                <Info id="bar.gold" />
+              </Stat>
+              <Stat>
+                <CountUp value={centiToH2o(balances.h2oCenti)} format={(n) => t('appbar:h2o', { amount: fmtAmount(n, 2) })} className="text-data" />
+                <Info id="bar.h2o" />
+              </Stat>
+            </>
+          )}
+          {balancesOffline && (
+            <Stat>
+              <span className="text-ember">{t('appbar:balances.offline')}</span>
+            </Stat>
+          )}
           {streak.days > 0 && (
             <Stat>
               <Link to="/streak" className="flex items-center gap-1.5 hover:text-amber">
@@ -209,7 +222,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           {wallet ? (
             <Stat>
               <Link to="/wallet" className="rounded-sm border border-line bg-panel px-2 py-0.5 text-amber hover:border-amber-dim">
-                {wallet.handle} <span className="hidden text-amber-dim xl:inline">{shortAddress(wallet.address)}</span>
+                {wallet.handle}
               </Link>
               <Info id="bar.wallet" />
               <ChatButton />
