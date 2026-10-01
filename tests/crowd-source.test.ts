@@ -3,13 +3,15 @@ import { join, relative } from 'node:path'
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 
-// KARAR 21 source guard ("product" project). Reads src/ as text and proves there is no ungated path to a generated
+// KARAR 21 source guard ("product" project). Reads src/ and @ch/sk-core as text and proves there is no ungated path to a generated
 // player: every call that makes a handle or a fake address sits behind `if (!SIM_CROWD) return …` (or a
 // `SIM_CROWD ? … : …` branch), directly or through every caller of the private helper it lives in. The build guard
 // (scripts/crowd-guard.mjs) proves the same on dist/: the gated bodies are not in the bundle.
 
 const ROOT = join(__dirname, '..')
 const SRC = join(ROOT, 'src')
+// The rules moved to @ch/sk-core (packages/sk-core/src); they ship in the same product, so they are read too.
+const CORE = join(ROOT, 'packages', 'sk-core', 'src')
 
 // Makers of another player's identity.
 const MAKERS = new Set(['makeHandle', 'demoAddress'])
@@ -20,7 +22,7 @@ const ALLOWED: Record<string, string> = {
   'store/store.ts:connectWallet': 'own handle and address',
   // Crowd trades on a token are written as "anon" (Launch.tsx), their handles never shown; the launchpad flow is a
   // rule engine (WEB-MIMARI-NOTU §2.2 "kalır"). Its crowd buys and holders stay an open item (DURUM K9).
-  'sim/launchpad.ts:hashesOf': 'token flow handles, never displayed',
+  '@ch/sk-core/rules/launchpad.ts:hashesOf': 'token flow handles, never displayed',
 }
 
 function files(dir: string): string[] {
@@ -33,8 +35,8 @@ function files(dir: string): string[] {
   return out
 }
 
-const sources = files(SRC).map((f) => ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.ES2022, true, f.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS))
-const rel = (sf: ts.SourceFile) => relative(SRC, sf.fileName)
+const sources = [...files(SRC), ...files(CORE)].map((f) => ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.ES2022, true, f.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS))
+const rel = (sf: ts.SourceFile) => (sf.fileName.startsWith(CORE) ? `@ch/sk-core/${relative(CORE, sf.fileName)}` : relative(SRC, sf.fileName))
 
 // `if (!SIM_CROWD) return …` / `if (!SIM_CROWD) { …; return … }`
 function isGate(st: ts.Statement): boolean {
@@ -107,7 +109,7 @@ function gated(node: ts.Node, sf: ts.SourceFile, seen = new Set<string>()): { ok
 function makerCalls(): Array<{ node: ts.CallExpression; sf: ts.SourceFile }> {
   const out: Array<{ node: ts.CallExpression; sf: ts.SourceFile }> = []
   for (const sf of sources) {
-    if (rel(sf) === 'sim/handles.ts') continue
+    if (rel(sf) === '@ch/sk-core/rules/handles.ts') continue
     const visit = (n: ts.Node) => {
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && MAKERS.has(n.expression.text)) out.push({ node: n, sf })
       ts.forEachChild(n, visit)
@@ -119,35 +121,35 @@ function makerCalls(): Array<{ node: ts.CallExpression; sf: ts.SourceFile }> {
 
 // Crowd generators that must open with the gate (KARAR 21 (a): the generators' own output lines).
 const GENERATORS: Array<[string, string]> = [
-  ['sim/field.ts', 'strikeField'],
-  ['sim/field.ts', 'playBoard'],
-  ['sim/craft-field.ts', 'craftBoards'],
-  ['sim/craft-field.ts', 'periodBoard'],
-  ['sim/arcade.ts', 'crowdPools'],
-  ['sim/arcade.ts', 'arcadeBoard'],
-  ['sim/arena.ts', 'duelOpponent'],
-  ['sim/arena.ts', 'royaleBots'],
-  ['sim/arena.ts', 'leagueLadder'],
-  ['sim/arena.ts', 'arenaBoard'],
-  ['sim/manip-board.ts', 'manipBoard'],
-  ['sim/lfa.ts', 'lfaBoard'],
-  ['sim/merge-fall.ts', 'mergeFallBoard'],
-  ['sim/chat.ts', 'slotMessage'],
-  ['sim/chat.ts', 'reactTo'],
-  ['sim/chat.ts', 'crowdReact'],
-  ['sim/legend.ts', 'worldKeepers'],
-  ['sim/legend.ts', 'contenders'],
-  ['sim/legend.ts', 'rivalHandle'],
-  ['sim/community.ts', 'palOwners'],
-  ['sim/community.ts', 'hallOfChampions'],
-  ['sim/community.ts', 'pastResults'],
-  ['sim/social.ts', 'botPosition'],
-  ['sim/launchpad.ts', 'recentLaunches'],
-  ['sim/manip-market.ts', 'pushesBetween'],
-  ['sim/manip-market.ts', 'pushHandle'],
-  ['sim/perps-flow.ts', 'seedBook'],
-  ['sim/perps-flow.ts', 'slotOpen'],
-  ['sim/perps-flow.ts', 'whaleLiquidation'],
+  ['@ch/sk-core/rules/field.ts', 'strikeField'],
+  ['@ch/sk-core/rules/field.ts', 'playBoard'],
+  ['@ch/sk-core/rules/craft-field.ts', 'craftBoards'],
+  ['@ch/sk-core/rules/craft-field.ts', 'periodBoard'],
+  ['@ch/sk-core/rules/arcade.ts', 'crowdPools'],
+  ['@ch/sk-core/rules/arcade.ts', 'arcadeBoard'],
+  ['@ch/sk-core/rules/arena.ts', 'duelOpponent'],
+  ['@ch/sk-core/rules/arena.ts', 'royaleBots'],
+  ['@ch/sk-core/rules/arena.ts', 'leagueLadder'],
+  ['@ch/sk-core/rules/arena.ts', 'arenaBoard'],
+  ['@ch/sk-core/rules/manip-board.ts', 'manipBoard'],
+  ['@ch/sk-core/rules/lfa.ts', 'lfaBoard'],
+  ['@ch/sk-core/rules/merge-fall.ts', 'mergeFallBoard'],
+  ['@ch/sk-core/rules/chat.ts', 'slotMessage'],
+  ['@ch/sk-core/rules/chat.ts', 'reactTo'],
+  ['@ch/sk-core/rules/chat.ts', 'crowdReact'],
+  ['@ch/sk-core/rules/legend.ts', 'worldKeepers'],
+  ['@ch/sk-core/rules/legend.ts', 'contenders'],
+  ['@ch/sk-core/rules/legend.ts', 'rivalHandle'],
+  ['@ch/sk-core/rules/community.ts', 'palOwners'],
+  ['@ch/sk-core/rules/community.ts', 'hallOfChampions'],
+  ['@ch/sk-core/rules/community.ts', 'pastResults'],
+  ['@ch/sk-core/rules/social.ts', 'botPosition'],
+  ['@ch/sk-core/rules/launchpad.ts', 'recentLaunches'],
+  ['@ch/sk-core/rules/manip-market.ts', 'pushesBetween'],
+  ['@ch/sk-core/rules/manip-market.ts', 'pushHandle'],
+  ['@ch/sk-core/rules/perps-flow.ts', 'seedBook'],
+  ['@ch/sk-core/rules/perps-flow.ts', 'slotOpen'],
+  ['@ch/sk-core/rules/perps-flow.ts', 'whaleLiquidation'],
   ['screens/Arcade.tsx', 'feedLines'],
 ]
 

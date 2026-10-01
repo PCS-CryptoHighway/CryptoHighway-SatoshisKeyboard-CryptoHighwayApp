@@ -1,30 +1,30 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import type { ArcadeMarketId } from '../config/arcade-markets'
-import { DEMO } from '../config/demo-params'
-import { KEY_PER_KEYS } from '../core/format'
-import { createRng } from '../core/rng'
-import { sha256Hex } from '../core/sha256'
-import type { ArcadeSide, Pools, Settlement } from '../sim/arcade'
-import { randomSeedHex, rollBps, type SeedCommit } from '../sim/dice'
-import { eventPayout, type EventMarket } from '../sim/events'
-import type { ForgeItemKind, Forgeable, StepCost } from '../sim/forge'
-import { demoAddress, makeHandle } from '../sim/handles'
-import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '../sim/keyboard'
-import { demoMintAddress } from '../sim/nft'
-import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '../sim/packs'
-import { closePosition, markPosition, openPosition, type ClosedTrade, type CloseReason, type Position } from '../sim/perps'
-import { sessionSecret, signTrade, type SignedTrade } from '../sim/trade-log'
-import { nextCutoffAt, utcMidnight } from '../sim/competition'
-import { PLAYER_TEAM_ID } from '../sim/craft-field'
-import { STREAK_MILESTONES, streakGold } from '../sim/growth'
-import { LEGEND_PRICE_KEY, type KeeperRecord } from '../sim/legend'
-import { TRIAL_UNLOCKS, trialIdOf } from '../sim/trial'
-import { RESERVED_TICKERS, STEP_MS, applyPlayerTrade, initialToken, playerLaunch, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef } from '../sim/launchpad'
-import { LOOKBACK_MS, MANIP_BY_ID, bookAt, crowdReaction, liquidationPrice, positionPnl, priceNow, walkBook, type Fill, type Impact, type ManipInstrumentId, type ManipPosition } from '../sim/manip-market'
+import type { ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
+import { DEMO } from '@ch/sk-core/config/demo-params'
+import { KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { createRng } from '@ch/sk-core/core/rng'
+import { sha256Hex } from '@ch/sk-core/core/sha256'
+import type { ArcadeSide, Pools, Settlement } from '@ch/sk-core/rules/arcade'
+import { randomSeedHex, rollBps, type SeedCommit } from '@ch/sk-core/rules/dice'
+import { eventPayout, type EventMarket } from '@ch/sk-core/rules/events'
+import type { ForgeItemKind, Forgeable, StepCost } from '@ch/sk-core/rules/forge'
+import { demoAddress, makeHandle } from '@ch/sk-core/rules/handles'
+import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '@ch/sk-core/rules/keyboard'
+import { demoMintAddress } from '@ch/sk-core/rules/nft'
+import { BUYBACK_RATE, PACK_BY_ID, buybackAmount, pickCosmetic, pickOdds, type PackCurrency, type PackDef } from '@ch/sk-core/rules/packs'
+import { closePosition, markPosition, openPosition, type ClosedTrade, type CloseReason, type Position } from '@ch/sk-core/rules/perps'
+import { sessionSecret, signTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
+import { nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
+import { PLAYER_TEAM_ID } from '@ch/sk-core/rules/craft-field'
+import { STREAK_MILESTONES, streakGold } from '@ch/sk-core/rules/growth'
+import { LEGEND_PRICE_KEY, type KeeperRecord } from '@ch/sk-core/rules/legend'
+import { TRIAL_UNLOCKS, trialIdOf } from '@ch/sk-core/rules/trial'
+import { RESERVED_TICKERS, STEP_MS, applyPlayerTrade, initialToken, playerLaunch, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef } from '@ch/sk-core/rules/launchpad'
+import { LOOKBACK_MS, MANIP_BY_ID, bookAt, crowdReaction, liquidationPrice, positionPnl, priceNow, walkBook, type Fill, type Impact, type ManipInstrumentId, type ManipPosition } from '@ch/sk-core/rules/manip-market'
 import { previewForge } from './forgeRules'
 import { findTokenDef, tokenStateAt } from './tokens'
-import { MARKET_BY_ID, type MarketId } from '../config/markets'
+import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import {
   FOCUS,
   LFA_BASE_BY_ID,
@@ -46,8 +46,8 @@ import {
   type LfaDrop,
   type LfaGrade,
   type LfaItemStats,
-} from '../sim/lfa'
-import { mfDropRoll, mfGold } from '../sim/merge-fall'
+} from '@ch/sk-core/rules/lfa'
+import { mfDropRoll, mfGold } from '@ch/sk-core/rules/merge-fall'
 import {
   ARENA,
   botPnlPct,
@@ -66,10 +66,10 @@ import {
   type ArenaBot,
   type ArenaOutcome,
   type Contender,
-} from '../sim/arena'
-import type { AgentCondition } from '../sim/agent'
-import { toggleFollow as toggleFollowList } from '../sim/social'
-import { seedHash, unitHash } from '../sim/hash'
+} from '@ch/sk-core/rules/arena'
+import type { AgentCondition } from '@ch/sk-core/rules/agent'
+import { toggleFollow as toggleFollowList } from '@ch/sk-core/rules/social'
+import { seedHash, unitHash } from '@ch/sk-core/rules/hash'
 import { baseFromPath } from '../core/appPath'
 
 const STORAGE_KEY = 'sk:state:v2'

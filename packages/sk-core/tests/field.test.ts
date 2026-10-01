@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { playBoard, strikeField } from '../src/sim/field'
+import { playBoard, strikeField } from '../src/rules/field'
 
 const args = { seed: 'world', minuteKey: 42, marketMovePct: 0.05, playersLive: 3_000 }
 

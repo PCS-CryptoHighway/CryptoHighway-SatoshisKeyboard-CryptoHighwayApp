@@ -9,14 +9,14 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { TIER_LOOK } from '../components/keyboard/tierPalette'
 import { AppBar } from '../components/layout/AppBar'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtDuration, fmtInt } from '../core/format'
+import { fmtAgo, fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { nextCutoffAt } from '../sim/competition'
-import { COSMETIC_BY_ID, RARITY_LABEL } from '../sim/cosmetics'
-import { seedHash } from '../sim/hash'
-import { tierName } from '../sim/keyboard'
+import { nextCutoffAt } from '@ch/sk-core/rules/competition'
+import { COSMETIC_BY_ID, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { seedHash } from '@ch/sk-core/rules/hash'
+import { tierName } from '@ch/sk-core/rules/keyboard'
 import {
   MF,
   MF_TIERS,
@@ -33,7 +33,7 @@ import {
   tierPoints,
   type MfEvent,
   type MfTile,
-} from '../sim/merge-fall'
+} from '@ch/sk-core/rules/merge-fall'
 import { getQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
 import { palette } from '../theme/palette'

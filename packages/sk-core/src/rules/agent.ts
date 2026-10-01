@@ -2,11 +2,14 @@ import type { TFunction } from 'i18next'
 import { DEMO } from '../config/demo-params'
 import { MARKETS, type MarketId } from '../config/markets'
 import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../core/format'
-import { t } from '../i18n'
-import { msg, renderMsg, type Msg } from '../i18n/msg'
+import i18next from 'i18next'
+import { msg, renderMsg, type Msg } from '../content/msg'
 import type { Candle } from './candles'
 import { fmtLeverage, tierName, type Tier } from './keyboard'
 import type { Side } from './perps'
+
+// The shared i18next instance (a peer dependency): the client initialises it with the `agent` catalog.
+const t: TFunction = i18next.t.bind(i18next)
 
 // The keyboard's AI. In the product a small open model runs in the player's browser; in this prototype a
 // scripted parser stands in for it. It turns commands into filled order forms, answers questions, reads the

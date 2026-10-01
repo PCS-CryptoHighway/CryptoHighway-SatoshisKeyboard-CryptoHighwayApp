@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { crowdPools, makeRound, payoutMultiple, settle, withStake } from '../src/sim/arcade'
+import { crowdPools, makeRound, payoutMultiple, settle, withStake } from '../src/rules/arcade'
 
 describe('arcade rounds', () => {
   it('pays winners from the shared pool in proportion to their stake', () => {

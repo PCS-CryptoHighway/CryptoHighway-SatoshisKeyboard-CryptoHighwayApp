@@ -1,4 +1,4 @@
-import { calibrateKeysFirst, type ForgeParams } from '../sim/forge'
+import { calibrateKeysFirst, type ForgeParams } from '../rules/forge'
 import { DEMO } from './demo-params'
 
 const f = DEMO.forge

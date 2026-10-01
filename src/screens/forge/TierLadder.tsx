@@ -2,7 +2,7 @@ import { Info } from '../../components/info/Info'
 import { KeyboardArt } from '../../components/keyboard/KeyboardArt'
 import { TIER_LOOK } from '../../components/keyboard/tierPalette'
 import { useTranslation } from '../../i18n'
-import { TIERS, fmtLeverage, type Tier } from '../../sim/keyboard'
+import { TIERS, fmtLeverage, type Tier } from '@ch/sk-core/rules/keyboard'
 import { useGame } from '../../store/store'
 
 // Where each band sits against real exchanges (i18n keys in the `forge` namespace).

@@ -1,0 +1,59 @@
+{
+  "name": "@ch/sk-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Satoshi's Keyboard shared core: game rules, config, content helpers, theme values and platform ports. One source for web and React Native.",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    "./rules/*": {
+      "types": "./dist/rules/*.d.ts",
+      "import": "./dist/rules/*.js",
+      "require": "./dist/rules/*.cjs"
+    },
+    "./core/*": {
+      "types": "./dist/core/*.d.ts",
+      "import": "./dist/core/*.js",
+      "require": "./dist/core/*.cjs"
+    },
+    "./config/*": {
+      "types": "./dist/config/*.d.ts",
+      "import": "./dist/config/*.js",
+      "require": "./dist/config/*.cjs"
+    },
+    "./content/*": {
+      "types": "./dist/content/*.d.ts",
+      "import": "./dist/content/*.js",
+      "require": "./dist/content/*.cjs"
+    },
+    "./theme/*": {
+      "types": "./dist/theme/*.d.ts",
+      "import": "./dist/theme/*.js",
+      "require": "./dist/theme/*.cjs"
+    },
+    "./ports": {
+      "types": "./dist/ports/index.d.ts",
+      "import": "./dist/ports/index.js",
+      "require": "./dist/ports/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "i18next": "^25.4.2"
+  },
+  "devDependencies": {
+    "i18next": "25.10.10",
+    "tsup": "8.5.1",
+    "typescript": "~5.8.3",
+    "vitest": "5.0.1"
+  }
+}

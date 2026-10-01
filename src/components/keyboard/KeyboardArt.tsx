@@ -1,6 +1,6 @@
 import { memo, useEffect, useId, useImperativeHandle, useMemo, useRef, type CSSProperties, type Ref } from 'react'
 import { emit } from '../../fx/particles'
-import type { Tier } from '../../sim/keyboard'
+import type { Tier } from '@ch/sk-core/rules/keyboard'
 import '../../styles/keyboard.css'
 import { LEGEND_LOOK, TIER_LOOK } from './tierPalette'
 import { palette } from '../../theme/palette'

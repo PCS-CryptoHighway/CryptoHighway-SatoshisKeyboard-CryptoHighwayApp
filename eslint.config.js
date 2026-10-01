@@ -7,7 +7,7 @@ import i18next from 'eslint-plugin-i18next'
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', 'src/presenter/**'] },
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'packages/sk-core/src/**/*.ts'],
     languageOptions: { parser: tseslint.parser },
     plugins: { i18next },
     rules: {

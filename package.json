@@ -3,17 +3,23 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/crowd-guard.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "eslint src",
+    "lint": "eslint src packages/sk-core/src",
     "ad-tarama": "scripts/ad-tarama.sh",
     "info:al": "node scripts/info-tr-al.ts",
-    "info:check": "node scripts/info-tr-al.ts --check"
+    "info:check": "node scripts/info-tr-al.ts --check",
+    "core:build": "npm run build -w @ch/sk-core",
+    "core:typecheck": "npm run typecheck -w @ch/sk-core"
   },
   "dependencies": {
+    "@ch/sk-core": "0.1.0",
     "@fontsource/cinzel": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@tanstack/react-query": "5.102.8",

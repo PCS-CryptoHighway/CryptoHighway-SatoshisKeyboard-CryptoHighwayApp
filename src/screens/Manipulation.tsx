@@ -8,15 +8,15 @@ import { Sparkline } from '../components/fx/Sparkline'
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
-import { DEMO } from '../config/demo-params'
+import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
-import { nextCutoffAt } from '../sim/competition'
-import { batteryCost, displayName, fmtLeverage, leverageOf } from '../sim/keyboard'
-import { manipBoard } from '../sim/manip-board'
+import { nextCutoffAt } from '@ch/sk-core/rules/competition'
+import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
+import { manipBoard } from '@ch/sk-core/rules/manip-board'
 import {
   MANIP_BY_ID,
   MANIP_INSTRUMENTS,
@@ -38,7 +38,7 @@ import {
   type ManipInstrument,
   type ManipInstrumentId,
   type ManipPosition,
-} from '../sim/manip-market'
+} from '@ch/sk-core/rules/manip-market'
 import { closeManipWithFeedback } from '../store/engine'
 import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
 import { palette } from '../theme/palette'

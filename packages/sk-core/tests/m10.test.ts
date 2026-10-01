@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_SCOPE, conditionMet, ema, parseCommand, quoteRealTx, readMarket, readingText, scopeOf, watchMove, type AgentCondition } from '../src/sim/agent'
-import type { Candle } from '../src/sim/candles'
-import { CHAT, cleanChatInput, crowdReact, reactTo, slotMessage, toggleReaction, type ChatMessage } from '../src/sim/chat'
-import { TIERS, leverageOf } from '../src/sim/keyboard'
-import { PERPS_FLOW, crossed, flowTotals, liqPrice, slotOpen, stepFlow, whaleLiquidation, type FlowEvent, type FlowPosition } from '../src/sim/perps-flow'
-import { botPosition, entryFromOffset, positionPnlPct, toggleFollow } from '../src/sim/social'
+import { AGENT_SCOPE, conditionMet, ema, parseCommand, quoteRealTx, readMarket, readingText, scopeOf, watchMove, type AgentCondition } from '../src/rules/agent'
+import type { Candle } from '../src/rules/candles'
+import { CHAT, cleanChatInput, crowdReact, reactTo, slotMessage, toggleReaction, type ChatMessage } from '../src/rules/chat'
+import { TIERS, leverageOf } from '../src/rules/keyboard'
+import { PERPS_FLOW, crossed, flowTotals, liqPrice, slotOpen, stepFlow, whaleLiquidation, type FlowEvent, type FlowPosition } from '../src/rules/perps-flow'
+import { botPosition, entryFromOffset, positionPnlPct, toggleFollow } from '../src/rules/social'
 
 const base = { leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
 const PRICES = { BTC: 100_000, ETH: 2_500, SOL: 100, JUP: 0.5 }

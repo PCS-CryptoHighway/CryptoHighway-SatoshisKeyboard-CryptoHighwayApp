@@ -6,8 +6,8 @@ vi.mock('../src/store/prices', () => ({ getQuote: () => undefined }))
 vi.mock('../src/sim/bridge', () => ({ callSim: async () => null }))
 
 const { buildCutoffRecord, presenterTopRanks } = await import('../src/store/cutoff')
-const { KEY_PER_KEYS } = await import('../src/core/format')
-const { laneReward, rentInKeys } = await import('../src/sim/rewards')
+const { KEY_PER_KEYS } = await import('@ch/sk-core/core/format')
+const { laneReward, rentInKeys } = await import('@ch/sk-core/rules/rewards')
 
 function lane(rank: number | null, reward: number) {
   return { rows: [], you: rank ? { rank, handle: '@me', tier: 'paragon' as const, plus: 3, value: 4.2, trades: 3, you: true } : null, ghost: null, ranked: 1_501, yourReward: reward }

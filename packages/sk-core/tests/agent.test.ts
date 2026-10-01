@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseCommand } from '../src/sim/agent'
+import { parseCommand } from '../src/rules/agent'
 
 const ctx = { leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
 

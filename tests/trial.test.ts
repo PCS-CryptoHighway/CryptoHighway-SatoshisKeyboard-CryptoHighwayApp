@@ -12,8 +12,8 @@ vi.stubGlobal('localStorage', {
 })
 
 const { useGame } = await import('../src/store/store')
-const { DEMO } = await import('../src/config/demo-params')
-const { trialIdOf, visiblePath } = await import('../src/sim/trial')
+const { DEMO } = await import('@ch/sk-core/config/demo-params')
+const { trialIdOf, visiblePath } = await import('@ch/sk-core/rules/trial')
 
 const T0 = Date.parse('2026-09-15T12:03:20Z')
 const DAY = 24 * 60 * 60_000

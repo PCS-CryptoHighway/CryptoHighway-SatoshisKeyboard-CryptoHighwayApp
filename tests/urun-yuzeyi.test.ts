@@ -6,7 +6,7 @@ import map from '../src/i18n/surface-map.json'
 import { INFO, infoEntry, type InfoId } from '../src/content/info'
 import { NAMESPACES, SURFACE_CHANGED, resources, setLang } from '../src/i18n'
 import { BRAND_PATTERN, BRAND_PATTERN_SHOUT, KEEP, PROTOTYPE_PATTERN, surfaceDecision, surfaceText } from '../src/i18n/surface'
-import { parseCommand } from '../src/sim/agent'
+import { parseCommand } from '@ch/sk-core/rules/agent'
 
 // Product-surface guard (KARAR 22 brand names, KARAR 24 "prototype" and the live-language words of K6). What the
 // player can read is checked after the wording table ran: every catalog string in EN and TR, every info sheet
@@ -43,18 +43,19 @@ function sourceFiles(dir: string): string[] {
   })
 }
 const withoutComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-const SOURCES = sourceFiles('src').map((file) => ({ file, raw: readFileSync(file, 'utf8'), text: withoutComments(readFileSync(file, 'utf8')) }))
+// @ch/sk-core ships inside the same product (the web bundles its source), so its source is read too.
+const SOURCES = ['src', 'packages/sk-core/src'].flatMap(sourceFiles).map((file) => ({ file, raw: readFileSync(file, 'utf8'), text: withoutComments(readFileSync(file, 'utf8')) }))
 
 // KARAR 22 (c): outside the brand set. Asset name "Jupiter" for JUP and the price source label.
 const SOURCE_KEEP: Record<string, { why: string; allow: string[] }> = {
-  'src/config/arcade-markets.ts': { why: 'asset name + dataSource', allow: ["name: 'Jupiter'", "source: 'Jupiter · SPCX'", "source: 'Jupiter'"] },
-  'src/config/markets.ts': { why: 'asset name', allow: ["name: 'Jupiter'"] },
-  'src/sim/community.ts': { why: 'dataSource', allow: ['Jupiter verified'] },
+  'packages/sk-core/src/config/arcade-markets.ts': { why: 'asset name + dataSource', allow: ["name: 'Jupiter'", "source: 'Jupiter · SPCX'", "source: 'Jupiter'"] },
+  'packages/sk-core/src/config/markets.ts': { why: 'asset name', allow: ["name: 'Jupiter'"] },
+  'packages/sk-core/src/rules/community.ts': { why: 'dataSource', allow: ['Jupiter verified'] },
 }
 // KARAR 24: the presenter panel is a separate tool, not the product (its scene list, config/scenes.ts, is
 // imported by the presenter alone; checked below). `landing.prototype` is an info id owned by the Server
 // (never drawn); surface.ts is the table machinery itself.
-const PRESENTER = /^src\/presenter\/|^src\/config\/scenes\.ts$|^src\/i18n\/surface\.ts$/
+const PRESENTER = /^src\/presenter\/|^packages\/sk-core\/src\/config\/scenes\.ts$|^src\/i18n\/surface\.ts$/
 const PROTO_IDS = ['landing.prototype']
 
 describe('KARAR 22 · no third-party brand name on the product surface', () => {
@@ -234,7 +235,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   },
 }
 const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {
-  'src/sim/manip-market.ts': {
+  'packages/sk-core/src/rules/manip-market.ts': {
     why: 'generated',
     owner: MANIP,
     allow: ['Sim KEYS', '1 sim KEYS = 100,000,000 sim key', 'Sim H2O', '1 sim H2O', 'Sim gold', '100 sim gold', 'Sim Paragon keyboard', 'floor of one sim Paragon keyboard NFT', 'Sim Primal Ancient Legendary keyboard', 'floor of one sim Primal Ancient Legendary keyboard NFT', 'Sim relic cosmetic', 'floor of one sim relic cosmetic NFT'],
@@ -242,13 +243,13 @@ const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {
   'src/content/info/live/growth.ts': { why: 'generated', owner: MANIP, allow: ['Sim price'] },
   // src/store is the H session's file (core store); its toast says the same as the screen until the market is real.
   'src/store/engine.ts': { why: 'generated', owner: `${MANIP} · file of the H session (src/store)`, allow: ['Margin lost. The forced close hit the simulated book.', ' in the simulated market'] },
-  'src/sim/events.ts': {
+  'packages/sk-core/src/rules/events.ts': {
     why: 'generated',
     owner: 'generated sports and economics events (demoMarkets): K4 / DURUM K9 açık (2) — KARAR 21 path; header and note already say IN-GAME',
     allow: ['Demo inflation print above 3.0%?', 'A demo economic release with a simulated result.', 'Demo rate decision: rates held?', 'A demo central bank meeting with a simulated result.', 'A demo match with a simulated result.'],
   },
   // The chat crowd lines run only behind SIM_CROWD; tests/crowd-gate.test.ts proves the chat generators are empty in the product run.
-  'src/sim/chat.ts': { why: 'simOnly', allow: ['sKEYS pumping on the sim market'] },
+  'packages/sk-core/src/rules/chat.ts': { why: 'simOnly', allow: ['sKEYS pumping on the sim market'] },
 }
 
 // Text the player can read in a source file: string literals, template text and JSX text. A single token with
@@ -339,7 +340,7 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
       if (keep.why === 'generated') expect(keep.owner, file).toBeTruthy()
     }
     // The presenter's scene list is the presenter's alone.
-    const importers = SOURCES.filter((x) => /from '(?:\.\.?\/)+config\/scenes'/.test(x.text)).map((x) => x.file)
+    const importers = SOURCES.filter((x) => /from '(?:(?:\.\.?\/)+|@ch\/sk-core\/)config\/scenes'/.test(x.text)).map((x) => x.file)
     expect(importers.every((f) => /^src\/presenter\//.test(f)), importers.join(', ')).toBe(true)
   }, AST_TIMEOUT)
 

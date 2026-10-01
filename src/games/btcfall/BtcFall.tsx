@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppBar } from '../../components/layout/AppBar'
-import { fmtAgo, fmtDuration, fmtInt } from '../../core/format'
+import { fmtAgo, fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import { LOGO_URL } from './assets'

@@ -18,7 +18,8 @@ function sourceFiles(dir: string): string[] {
   })
 }
 
-const SOURCES = sourceFiles('src').map((file) => ({ file, text: readFileSync(file, 'utf8') }))
+// @ch/sk-core ships inside the same product (the web bundles its source), so its source is read too.
+const SOURCES = ['src', 'packages/sk-core/src'].flatMap(sourceFiles).map((file) => ({ file, text: readFileSync(file, 'utf8') }))
 
 describe('info sheets', () => {
   it('every entry has every section filled, in both languages', () => {

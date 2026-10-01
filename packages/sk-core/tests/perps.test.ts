@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Market } from '../src/config/markets'
-import { MAINTENANCE_RATE, checkTriggers, closePosition, markPosition, nextTrailAnchor, openPosition, quote } from '../src/sim/perps'
+import { MAINTENANCE_RATE, checkTriggers, closePosition, markPosition, nextTrailAnchor, openPosition, quote } from '../src/rules/perps'
 
 const BTC: Market = {
   id: 'BTC',

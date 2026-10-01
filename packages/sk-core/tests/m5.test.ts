@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { ARCADE_MARKETS, ARCADE_POOLS, poolScale } from '../src/config/arcade-markets'
-import { arcadeBoard, jackpotPools, nextRound, runningRound, settle, streakOf } from '../src/sim/arcade'
-import { cryptoMarket, demoMarkets, eventPayout, lineYesCents, normCdf } from '../src/sim/events'
-import { nextUsMarketChange, usMarketOpen } from '../src/sim/usMarket'
+import { arcadeBoard, jackpotPools, nextRound, runningRound, settle, streakOf } from '../src/rules/arcade'
+import { cryptoMarket, demoMarkets, eventPayout, lineYesCents, normCdf } from '../src/rules/events'
+import { nextUsMarketChange, usMarketOpen } from '../src/rules/usMarket'
 
 const at = (iso: string) => Date.parse(iso)
 

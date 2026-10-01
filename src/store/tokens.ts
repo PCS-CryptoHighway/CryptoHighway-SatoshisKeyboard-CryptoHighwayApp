@@ -1,6 +1,6 @@
-import { DEMO } from '../config/demo-params'
-import { SIM_CROWD } from '../sim/crowd'
-import { advanceToken, botLaunch, initialToken, recentLaunches, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef, type TokenState } from '../sim/launchpad'
+import { DEMO } from '@ch/sk-core/config/demo-params'
+import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
+import { advanceToken, botLaunch, initialToken, recentLaunches, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef, type TokenState } from '@ch/sk-core/rules/launchpad'
 
 // Token states are replayed from their launch and cached. The same seed, trades and pushes always give the same state,
 // so a reload or a clock jump rebuilds exactly what was on screen.

@@ -1,4 +1,4 @@
-import type { Tier } from '../../sim/keyboard'
+import type { Tier } from '@ch/sk-core/rules/keyboard'
 import { TIER_COLORS } from '../../theme/tiers'
 
 // One silhouette for every tier. Only material and light change: the returning power shows as light.

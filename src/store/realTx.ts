@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { RealTxRequest } from '../sim/agent'
+import type { RealTxRequest } from '@ch/sk-core/rules/agent'
 
 // The one real transaction the AI prepared and the player is looking at, if any. Game orders never come here.
 type RealTxState = { tx: RealTxRequest | null; openedAt: number; open: (tx: RealTxRequest) => void; close: () => void }

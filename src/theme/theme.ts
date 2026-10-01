@@ -2,9 +2,9 @@
 // stays whole for the presenter. The choice is read once, before the first render, so the
 // CSS tokens (tokens.css) and the canvas/SVG palette (palette.ts) can never disagree.
 
-export type ThemeId = 'ch' | 'amber'
+import type { ThemeId } from '@ch/sk-core/theme/palette'
 
-export const THEME_IDS: readonly ThemeId[] = ['ch', 'amber']
+export { THEME_IDS, type ThemeId } from '@ch/sk-core/theme/palette'
 export const THEME_STORAGE_KEY = 'sk:theme'
 
 function stored(): string | null {

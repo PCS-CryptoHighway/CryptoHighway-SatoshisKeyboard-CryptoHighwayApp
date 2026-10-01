@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Market } from '../src/config/markets'
-import { applyTick } from '../src/sim/candles'
-import { closePosition, openPosition } from '../src/sim/perps'
-import { sessionSecret, signTrade, verifyTrade } from '../src/sim/trade-log'
+import { applyTick } from '../src/rules/candles'
+import { closePosition, openPosition } from '../src/rules/perps'
+import { sessionSecret, signTrade, verifyTrade } from '../src/rules/trade-log'
 
 const SOL: Market = {
   id: 'SOL',

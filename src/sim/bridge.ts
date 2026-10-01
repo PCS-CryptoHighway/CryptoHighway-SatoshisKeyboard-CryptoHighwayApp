@@ -1,5 +1,5 @@
-import type { FromWorker, SimRequest, SimResults, ToWorker } from './protocol'
-import { runSim } from './run'
+import type { FromWorker, SimRequest, SimResults, ToWorker } from '@ch/sk-core/rules/protocol'
+import { runSim } from '@ch/sk-core/rules/run'
 
 let worker: Worker | null = null
 let ready = false

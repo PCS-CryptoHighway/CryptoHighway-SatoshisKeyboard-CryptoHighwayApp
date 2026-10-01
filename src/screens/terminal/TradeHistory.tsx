@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { clock } from '../../core/clock'
-import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../../core/format'
+import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
-import { fmtLeverage } from '../../sim/keyboard'
-import { sessionSecret, verifyTrade, type SignedTrade } from '../../sim/trade-log'
+import { fmtLeverage } from '@ch/sk-core/rules/keyboard'
+import { sessionSecret, verifyTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
 import { useGame } from '../../store/store'
 
 // Every close reason has its label at `terminal:history.reason.<reason>`.
