@@ -89,5 +89,11 @@
   "btc.sending": "The game server is checking your ledger…",
   "btc.counted": "Counted by the game server: {{score}} points.",
   "btc.void": "The game server did not count this run ({{reason}}): nothing is paid.",
-  "btc.notSent": "Not sent to the game server: {{why}}. The run stays on this device."
+  "btc.notSent": "Not sent to the game server: {{why}}. The run stays on this device.",
+  "focus.position": "{{side}} {{size}} at {{entry}} · liquidation {{liq}}",
+  "focus.flat": "No position. Session cash {{cash}}.",
+  "focus.trades": "Trades: {{trades}} · won {{wins}} · best focus combo {{combo}}",
+  "focus.stakeValue": "$1,000 from your game account, back at the end with the result",
+  "focus.batteryValue": "{{gold}} gold from your game account",
+  "focus.batteryUnknown": "taken from your game account at the start"
 }

@@ -2100,6 +2100,12 @@
     "btc.sending",
     "btc.counted",
     "btc.void",
-    "btc.notSent"
+    "btc.notSent",
+    "focus.position",
+    "focus.flat",
+    "focus.trades",
+    "focus.stakeValue",
+    "focus.batteryValue",
+    "focus.batteryUnknown"
   ]
 }

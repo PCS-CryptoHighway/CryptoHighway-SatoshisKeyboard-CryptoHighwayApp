@@ -35,6 +35,8 @@ import {
   type MfTile,
 } from '@ch/sk-core/rules/merge-fall'
 import { getQuote, useWatchSymbols } from '../store/prices'
+import type { M4Board, MfGame, MfMove, MfResult, MfSample } from '../api/m4'
+import { finishMergeFall as finishServerGame, startMergeFall, useM4Crowd, useM4Own, useMfBoard, useMfGames, whyKey, type M4Fail } from '../store/sunucu/m4'
 import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
 import { palette } from '../theme/palette'
 
@@ -60,6 +62,10 @@ type Game = {
   soft: boolean
   startedAt: number
   pausedUntil: number
+  // The game server's game (its id), or null for a game that counts in this browser only.
+  serverId: string | null
+  // The move ledger the server rebuilds the board from: the column each keycap was let go in, in order.
+  moves: MfMove[]
 }
 
 type View = { cells: (MfTile | null)[]; piece: Piece | null; next: number; score: number; highest: number; merges: number; drops: number }
@@ -102,9 +108,16 @@ function Keycap({ tier, ghost = false }: { tier: number; ghost?: boolean }) {
 }
 
 // BTC's range over the last minute, sampled every second, sets the fall speed.
-function useBtcFall() {
+function useBtcFall(warm: MfSample[] | null) {
   useWatchSymbols(BTC)
   const samples = useRef<Array<{ t: number; price: number }>>([])
+  // A server game warms the speed with the server's own samples of the minute before it (the server's time limit
+  // reads the same samples), so the first minute does not fall slower here than the server allows.
+  useEffect(() => {
+    if (!warm || warm.length === 0) return
+    const have = new Set(samples.current.map((x) => x.t))
+    samples.current = [...warm.filter((x) => !have.has(x.t)), ...samples.current].sort((a, b) => a.t - b.t)
+  }, [warm])
   const [state, setState] = useState({ volPct: 0, fallMs: fallMsPerRow(0), status: null as string | null, spike: false })
   useEffect(() => {
     const tick = () => {
@@ -122,7 +135,36 @@ function useBtcFall() {
   return state
 }
 
+// Today's real board from the game server (finished games only, no bots); nobody yet = the empty line.
+function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | undefined }) {
+  const { t } = useTranslation('mergeFall')
+  const windowStart = useGame((s) => s.competition.windowStart)
+  return (
+    <div className="flex items-start gap-1.5">
+      <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
+        <p className="mt-0.5 tabular-nums">
+          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} · {t('board.best')}{' '}
+          <span className="text-amber">{board?.you ? fmtInt(board.you.value) : '—'}</span>
+        </p>
+        <p className="tabular-nums text-amber-dim">
+          {t('board.leaderCutoff', { leader: board?.rows[0] ? fmtInt(board.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+        </p>
+        <p className="text-[10px] text-amber-faint">{board && board.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
+      </Link>
+      <Info id="mf.board" />
+    </div>
+  )
+}
+
 function BoardCard({ now }: { now: number }) {
+  const crowd = useM4Crowd()
+  const server = useMfBoard()
+  if (crowd) return <ServerBoardCard now={now} board={server} />
+  return <LocalBoardCard now={now} />
+}
+
+function LocalBoardCard({ now }: { now: number }) {
   const { t } = useTranslation('mergeFall')
   const seed = useGame((s) => s.worldSeed)
   const wallet = useGame((s) => s.wallet)
@@ -184,6 +226,31 @@ function TierLadder({ highest }: { highest: number }) {
   )
 }
 
+function ServerGames({ games, now }: { games: readonly MfGame[] | null | undefined; now: number }) {
+  const { t } = useTranslation('mergeFall')
+  const done = (games ?? []).filter((g) => g.status !== 'OPEN')
+  return (
+    <section className="rounded-lg border border-line bg-panel p-3 text-xs">
+      <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('m4:mf.gamesServer')}</p>
+      {done.length === 0 ? (
+        <p className="text-amber-dim">{t('games.empty')}</p>
+      ) : (
+        <ul className="space-y-1 tabular-nums">
+          {done.slice(0, 6).map((g) => (
+            <li key={g.id} className="flex items-center gap-2">
+              {g.tierMax != null ? <KeyboardIcon tier={MF_TIERS[g.tierMax]!} size={22} /> : <span className="w-[22px]" />}
+              <span className="min-w-0 flex-1 truncate text-amber-dim">{g.status === 'VOID' ? t('m4:runs.void') : g.tierMax != null ? tierName(MF_TIERS[g.tierMax]!) : '—'}</span>
+              <span className="text-amber">{g.score != null ? fmtInt(g.score) : '—'}</span>
+              <span className="w-16 text-right text-amber-dim">{g.gold != null ? t('games.gold', { gold: g.gold }) : ''}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(g.startedAt))}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
 function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: number }) {
   const { t } = useTranslation('mergeFall')
   return (
@@ -213,8 +280,11 @@ function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: num
 export function MergeFall() {
   const { t } = useTranslation('mergeFall')
   const games = useGame((s) => s.mergeFall.games)
+  const own = useM4Own()
+  const serverGames = useMfGames()
   const now = useClockNow(1_000)
-  const fall = useBtcFall()
+  const [warm, setWarm] = useState<MfSample[] | null>(null)
+  const fall = useBtcFall(warm)
   const fallRef = useRef(fall.fallMs)
   fallRef.current = fall.fallMs
   const wellRef = useRef<HTMLDivElement>(null)
@@ -225,6 +295,18 @@ export function MergeFall() {
   const [banner, setBanner] = useState<{ id: number; text: string; color: string } | null>(null)
   const [palAt, setPalAt] = useState<number | null>(null)
   const [result, setResult] = useState<MergeFallGame | null>(null)
+  // A server game's end: the server rebuilds the board from the moves and alone decides the result.
+  const [served, setServed] = useState<
+    { kind: 'sending' } | { kind: 'server'; res: MfResult } | { kind: 'unsent'; fail: M4Fail; id: string; moves: MfMove[] } | { kind: 'local'; note: M4Fail | null } | null
+  >(null)
+  const [asking, setAsking] = useState(false)
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   const sync = () => {
     const s = g.current
@@ -260,7 +342,8 @@ export function MergeFall() {
         play('tick', { gain: 0.4, rate: 1 + e.chain * 0.15 })
         say(t('banner.chain', { chain: e.chain, points: fmtInt(e.points) }))
       }
-      if (e.toTier >= 2) {
+      // A server game's drops are the server's roll at the end (its seed, its record of your first drop).
+      if (e.toTier >= 2 && !s.serverId) {
         const owned = useGame.getState().mergeFallDrop({ gameId: s.id, index: s.dropIndex++, tier: e.toTier, now: clock.now() })
         if (owned) {
           const def = COSMETIC_BY_ID[owned.defId]
@@ -286,10 +369,18 @@ export function MergeFall() {
   const spawn = () => {
     const s = g.current
     if (!s) return
+    // The presenter's forced PAL piece is for local games: a server game's keycaps are spawnTier(seed, i), no more.
     const game = useGame.getState()
-    const tier = game.takeForcedPrimal() ? PAL_TIER - 1 : s.next
+    const tier = !s.serverId && game.takeForcedPrimal() ? PAL_TIER - 1 : s.next
     s.piece = { tier, col: s.piece?.col ?? 2, row: -1 }
-    s.next = useGame.getState().forceMergePrimal > 0 ? PAL_TIER - 1 : spawnTier(s.seed, s.spawnIndex++)
+    s.next = !s.serverId && useGame.getState().forceMergePrimal > 0 ? PAL_TIER - 1 : spawnTier(s.seed, s.spawnIndex++)
+  }
+
+  const send = async (id: string, moves: MfMove[]) => {
+    setServed({ kind: 'sending' })
+    const r = await finishServerGame(id, moves)
+    if (!mounted.current) return
+    setServed(r.ok ? { kind: 'server', res: r.data } : { kind: 'unsent', fail: r, id, moves })
   }
 
   const gameOver = () => {
@@ -298,7 +389,13 @@ export function MergeFall() {
     s.piece = null
     sync()
     setPhase('over')
-    setResult(useGame.getState().finishMergeFall({ id: s.id, at: clock.now(), score: s.score, highestTier: s.highest, merges: s.merges, maxChain: s.maxChain, pals: s.pals, drops: s.drops, durationMs: Math.round(performance.now() - s.startedAt) }))
+    if (s.serverId) {
+      // What the screen counted is shown until the server's answer replaces it.
+      setResult({ id: s.id, at: clock.now(), score: s.score, highestTier: s.highest, merges: s.merges, maxChain: s.maxChain, pals: s.pals, drops: 0, durationMs: Math.round(performance.now() - s.startedAt), gold: 0 })
+      void send(s.serverId, [...s.moves])
+    } else {
+      setResult(useGame.getState().finishMergeFall({ id: s.id, at: clock.now(), score: s.score, highestTier: s.highest, merges: s.merges, maxChain: s.maxChain, pals: s.pals, drops: s.drops, durationMs: Math.round(performance.now() - s.startedAt) }))
+    }
     play('hiss', { gain: 0.6 })
     const well = wellRef.current
     if (well) {
@@ -312,6 +409,8 @@ export function MergeFall() {
     const s = g.current
     if (!s?.piece) return
     const p = s.piece
+    // The ledger takes every keycap let go, the one that overflows the box included (the server's `keycaps`).
+    s.moves.push({ i: s.moves.length, col: p.col })
     const r = dropKeycap(s.cells, p.col, { id: ++s.idCounter, tier: p.tier })
     if (!r.placed) {
       gameOver()
@@ -345,12 +444,27 @@ export function MergeFall() {
     lock()
   }
 
-  const start = () => {
-    const id = `merge-${Date.now()}`
-    const seed = seedHash(`${useGame.getState().worldSeed}:${id}`)
-    g.current = { id, seed, cells: emptyCells(), piece: null, next: spawnTier(seed, 0), spawnIndex: 1, idCounter: 0, score: 0, merges: 0, maxChain: 0, highest: 0, pals: 0, drops: 0, dropIndex: 0, soft: false, startedAt: performance.now(), pausedUntil: 0 }
+  // A game on the game server's seed when it starts one (a signed-in player), else one for this browser.
+  const start = async () => {
+    if (asking) return
+    let server: { id: string; seed: number } | null = null
+    let note: M4Fail | null = null
+    if (own) {
+      setAsking(true)
+      const r = await startMergeFall()
+      setAsking(false)
+      if (!mounted.current) return
+      if (r.ok) {
+        server = { id: r.data.id, seed: r.data.seed }
+        setWarm(r.data.volSamples)
+      } else note = r
+    }
+    const id = server?.id ?? `merge-${Date.now()}`
+    const seed = server?.seed ?? seedHash(`${useGame.getState().worldSeed}:${id}`)
+    g.current = { id, seed, cells: emptyCells(), piece: null, next: spawnTier(seed, 0), spawnIndex: 1, idCounter: 0, score: 0, merges: 0, maxChain: 0, highest: 0, pals: 0, drops: 0, dropIndex: 0, soft: false, startedAt: performance.now(), pausedUntil: 0, serverId: server?.id ?? null, moves: [] }
     spawn()
     setResult(null)
+    setServed(server ? null : { kind: 'local', note })
     setPhase('live')
     sync()
     play('wake', { gain: 0.5 })
@@ -409,12 +523,12 @@ export function MergeFall() {
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.tagName === 'BUTTON')) return
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault()
-        start()
+        void start()
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase])
+  }, [phase, own, asking])
 
   const tiles = view.cells.flatMap((tile, i) => (tile ? [{ tile, col: i % MF.cols, row: Math.floor(i / MF.cols) }] : []))
   const ghostRow = view.piece ? landingRow(view.cells, view.piece.col) : -1
@@ -543,28 +657,67 @@ export function MergeFall() {
                     <>
                       <p className="font-forge text-2xl font-bold text-amber">{t('idle.title')}</p>
                       <p className="max-w-[34ch] text-xs text-amber/85">{t('idle.body')}</p>
-                      <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
+                      <button type="button" disabled={asking} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">
                         {t('idle.start')}
                       </button>
                       <p className="flex items-center gap-1.5 text-[10px] text-amber-dim">
                         {t('idle.orSpace')} <Info id="mf.merge" />
                       </p>
+                      <p className="max-w-[34ch] text-[10px] text-amber-faint">{asking ? t('m4:connecting') : own ? t('m4:preview') : t('m4:source.local')}</p>
                     </>
                   ) : (
                     result && (
                       <>
                         <p className="text-[10px] tracking-[0.3em] text-ember">{t('over.title')}</p>
-                        <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="glow text-4xl font-bold tabular-nums text-amber">
-                          {fmtInt(result.score)}
-                        </motion.p>
-                        <p className="flex items-center gap-1.5 text-sm text-amber">
-                          <KeyboardIcon tier={MF_TIERS[result.highestTier]!} size={28} /> {tierName(MF_TIERS[result.highestTier]!)}
-                        </p>
-                        <p className="text-xs tabular-nums text-amber-dim">
-                          {t('over.line', { merges: result.merges, chain: result.maxChain, gold: result.gold })}
-                          {result.drops > 0 ? ` · ${t(result.drops === 1 ? 'over.cosmetic' : 'over.cosmetics', { n: result.drops })}` : ''}
-                        </p>
-                        <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
+                        {served?.kind === 'server' ? (
+                          <>
+                            <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`glow text-4xl font-bold tabular-nums ${served.res.status === 'DONE' ? 'text-amber' : 'text-amber-dim'}`}>
+                              {served.res.score != null ? fmtInt(served.res.score) : '—'}
+                            </motion.p>
+                            {served.res.tierMax != null && (
+                              <p className="flex items-center gap-1.5 text-sm text-amber">
+                                <KeyboardIcon tier={MF_TIERS[served.res.tierMax]!} size={28} /> {tierName(MF_TIERS[served.res.tierMax]!)}
+                              </p>
+                            )}
+                            {served.res.status === 'DONE' && (
+                              <p className="text-xs tabular-nums text-amber-dim">{t('over.line', { merges: served.res.merges ?? 0, chain: served.res.chainMax ?? 0, gold: served.res.gold })}</p>
+                            )}
+                            <p className={`max-w-[34ch] text-[11px] ${served.res.status === 'DONE' ? 'text-amber-dim' : 'text-ember'}`}>
+                              {served.res.status === 'DONE' ? t('m4:mf.counted') : t('m4:mf.void', { reason: served.res.voidReason ?? '—' })}
+                            </p>
+                            {served.res.dropsGrant === 'PENDING_M2' && <p className="max-w-[34ch] text-[10px] text-amber-dim">{t('m4:mf.dropsPending', { n: served.res.drops.length })}</p>}
+                          </>
+                        ) : (
+                          <>
+                            <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`glow text-4xl font-bold tabular-nums ${served?.kind === 'local' || served == null ? 'text-amber' : 'text-amber-dim'}`}>
+                              {fmtInt(result.score)}
+                            </motion.p>
+                            <p className="flex items-center gap-1.5 text-sm text-amber">
+                              <KeyboardIcon tier={MF_TIERS[result.highestTier]!} size={28} /> {tierName(MF_TIERS[result.highestTier]!)}
+                            </p>
+                            {served?.kind === 'local' && (
+                              <p className="text-xs tabular-nums text-amber-dim">
+                                {t('over.line', { merges: result.merges, chain: result.maxChain, gold: result.gold })}
+                                {result.drops > 0 ? ` · ${t(result.drops === 1 ? 'over.cosmetic' : 'over.cosmetics', { n: result.drops })}` : ''}
+                              </p>
+                            )}
+                            <p className={`max-w-[34ch] text-[11px] ${served?.kind === 'unsent' ? 'text-ember' : 'text-amber-dim'}`}>
+                              {served?.kind === 'sending'
+                                ? t('m4:mf.sending')
+                                : served?.kind === 'unsent'
+                                  ? t('m4:mf.notSent', { why: t(whyKey(served.fail)) })
+                                  : served?.kind === 'local' && served.note
+                                    ? t('m4:mf.notStarted', { why: t(whyKey(served.note)) })
+                                    : t('m4:source.local')}
+                            </p>
+                            {served?.kind === 'unsent' && (
+                              <button type="button" onPointerDown={() => void send(served.id, served.moves)} className="pressable rounded-md border border-amber px-4 py-1.5 font-bold tracking-[0.12em] text-amber">
+                                {t('m4:retry')}
+                              </button>
+                            )}
+                          </>
+                        )}
+                        <button type="button" disabled={asking || served?.kind === 'sending'} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">
                           {t('over.again')}
                         </button>
                       </>
@@ -577,7 +730,7 @@ export function MergeFall() {
 
           <aside className="space-y-3">
             <TierLadder highest={view.highest} />
-            <RecentGames games={games} now={now} />
+            {own ? <ServerGames games={serverGames} now={now} /> : <RecentGames games={games} now={now} />}
           </aside>
         </div>
       </main>
