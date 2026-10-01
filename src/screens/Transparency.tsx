@@ -346,7 +346,7 @@ function ServerLedger() {
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
               {t('eyebrowLive')} <Info id="transparency.page" />
             </p>
-            <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('title')}</h1>
+            <h1 className="font-forge text-3xl font-bold text-balance text-amber sm:text-4xl">{t('titleLedger')}</h1>
             <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('leadLedger')}</p>
           </div>
         </header>
@@ -391,7 +391,7 @@ function ServerLedger() {
         <section className="mt-4 rounded-lg border border-line bg-panel p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-              {t('ledger.history', { n: ledger?.days.length ?? 0 })} <Info id="transparency.history" />
+              {ledger ? t('ledger.history', { n: ledger.days.length }) : t('ledger.historyAll')} <Info id="transparency.history" />
             </p>
             {ledger && ledger.days.length > 0 && <p className="text-[10px] text-amber-faint">{t('history.tap')}</p>}
           </div>
@@ -415,7 +415,7 @@ function ServerLedger() {
               </div>
             </div>
           )}
-          {dayAnswer && !dayAnswer.ok && <ServerLine answer={dayAnswer} className="mt-2" />}
+          {ledger && dayAnswer && !dayAnswer.ok && <ServerLine answer={dayAnswer} className="mt-2" />}
         </section>
 
         <Emission />

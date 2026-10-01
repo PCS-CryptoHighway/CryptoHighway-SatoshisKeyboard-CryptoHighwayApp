@@ -74,5 +74,7 @@
   "ledger.chartLabel": "Ledger rows per day over the last {{n}} closed days",
   "ledger.history": "LAST {{n}} CLOSED DAYS",
   "ledger.noDays": "No closed day on the ledger yet.",
-  "ledger.dayRows": " · {{n}} ledger rows"
+  "ledger.dayRows": " · {{n}} ledger rows",
+  "titleLedger": "The ledger, in the open",
+  "ledger.historyAll": "CLOSED DAYS"
 }

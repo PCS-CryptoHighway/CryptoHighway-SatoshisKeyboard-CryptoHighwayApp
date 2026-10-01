@@ -705,7 +705,8 @@
     "vote.advisory",
     "vote.keysUnit",
     "vote.lockClosed",
-    "vote.lockNoteServer"
+    "vote.lockNoteServer",
+    "vote.leadServer"
   ],
   "events": [
     "category.crypto",
@@ -2101,7 +2102,9 @@
     "ledger.chartLabel",
     "ledger.history",
     "ledger.noDays",
-    "ledger.dayRows"
+    "ledger.dayRows",
+    "titleLedger",
+    "ledger.historyAll"
   ],
   "wallet": [
     "offer.connect",

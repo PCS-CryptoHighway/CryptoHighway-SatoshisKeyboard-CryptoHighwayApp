@@ -99,7 +99,7 @@ export function Vote() {
               {t('vote.eyebrowAdvisory')} <Info id="vote.page" />
             </p>
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('vote.title')}</h1>
-            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('vote.lead')}</p>
+            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('vote.leadServer')}</p>
           </div>
           <p className="flex items-center gap-1.5 text-sm tabular-nums text-amber-dim">
             {t('vote.closesIn')} <b className="text-amber">{fmtSpan(endsAt - now)}</b> <Info id="vote.page" />

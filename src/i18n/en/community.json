@@ -114,5 +114,6 @@
   "vote.advisory": "The community votes; applying the result is the company’s call, and it says so publicly.",
   "vote.keysUnit": "KEYS",
   "vote.lockClosed": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards’ forge KEYS.",
-  "vote.lockNoteServer": "Locked KEYS leave your balance until the vote ends (Monday 00:00 UTC), then come back. No early exit."
+  "vote.lockNoteServer": "Locked KEYS leave your balance until the vote ends (Monday 00:00 UTC), then come back. No early exit.",
+  "vote.leadServer": "Only topics that don’t touch the economy. The game’s makers write each week’s proposals; your KEYS weigh the answer, and the result is advice."
 }
