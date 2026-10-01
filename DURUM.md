@@ -30,6 +30,14 @@ pakette `ClockPort`). m6–m9 dosya ikiye bölündü: kural vektörleri pakette,
 taban kopyası 3,1 sn, dal 1,4 sn → yük kaynaklı, iki tam koşu yeşil.
 ⚠ **Paket dist'inde KARAR 21:** kütüphane dışa açık üreteçleri taşır → `crowd-guard dist` 25 iz (çalışmada kapalı, boş döner).
 Web bundle'ı tree-shaking ile düşürür (0). Metro tree-shaking yapmaz → RN bundle'ında ölü kod olarak kalır: **A-6 ölçer ve karar verir.**
+🔀 **Birleşim tarifi (orkestra; `git merge-tree` ile ölçüldü):** `sk-w5-k6` @ 40887fd → tek çakışma `tests/urun-yuzeyi.test.ts` (2 parça) +
+yol güncellemesi: K6’nın import satırı + `parseCommand` `@ch/sk-core/rules/agent`’ten · `SOURCES` = `['src', 'packages/sk-core/src'].flatMap(sourceFiles)` K6’nın
+`raw` alanıyla · anahtarlar `src/sim/X.ts` → `packages/sk-core/src/rules/X.ts` (manip-market, events, chat) · `PRESENTER` içinde
+`^src\/config\/scenes` → `^packages\/sk-core\/src\/config\/scenes` · `config/scenes` import deseni `@ch/sk-core/` önekini de kabul eder.
+Bu çözümle birleşik ağaç (kazıma kopya) **318/319**, tek kırmızı `version.test` (kopyada `.git` yok; tabanda da aynı). K6’nın
+`src/sim/community.ts` değişikliği pakete kendiliğinden aktı. `sk-w5-h` / `sk-w5-k9b` henüz commit’siz: H’nin yeni
+`src/api/{sync,telemetry}.ts` `../core/clock` okur (saat web’de kaldı → sorun yok); H/K9b `src/sim/<kural>.ts` düzenlerse git yeniden
+adlandırmayı izler (dosyalar %100 aynı), **yeni** `../sim/<kural>` importları ve nöbet anahtarları `@ch/sk-core/rules/…`a çevrilir.
 ⏸ **Açık (sırası):** `rules/cutoff` taşıması (H birleşince; +13 vektör → 165) · `api/` (H'nin Zod tipleri birleşince) · ⓘ ve
 UI katalogları (K6 + Server evi §3.2) · web `src/i18n/msg.ts` → paketten yeniden ihraç (1 satır, i18n sahibi; bugün iki eş tanım) ·
 `zustand` peer'i store taşınınca.
