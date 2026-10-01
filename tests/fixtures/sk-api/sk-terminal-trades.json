@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T21:34:49.878Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "24b2d3c7",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/terminal/trades?limit=5"
+  },
+  "status": 401,
+  "body": {
+    "status": "error",
+    "message": "Unauthorized",
+    "code": "INVALID_CREDENTIAL"
+  }
+}

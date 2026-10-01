@@ -5,6 +5,7 @@
 // process's own commit is not readable from outside: that line says so).
 //
 // Usage: node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
+//        SK_API_ONLY=name1,name2 records only those files (the others stay as they were recorded).
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
 import { execFileSync } from 'node:child_process'
@@ -30,6 +31,12 @@ export const RECORDS = [
   ['chat-history', '/chat/history?channel=world&limit=5'],
   ['user-notifications', '/users/me/notifications?limit=5'],
   ['fun-web', '/fun'],
+  // W4-yazma: the terminal's read endpoints (its writes are never recorded; their contract is the server's source,
+  // tests/terminal-sunucu.test.ts).
+  ['sk-terminal-markets', '/sk/terminal/markets'],
+  ['sk-terminal-signing-key', '/sk/terminal/signing-key'],
+  ['sk-terminal-positions', '/sk/terminal/positions'],
+  ['sk-terminal-trades', '/sk/terminal/trades?limit=5'],
 ]
 
 function serverCommit() {
@@ -56,7 +63,9 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
+  const only = process.env.SK_API_ONLY ? new Set(process.env.SK_API_ONLY.split(',')) : null
   for (const [name, path] of RECORDS) {
+    if (only && !only.has(name)) continue
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body

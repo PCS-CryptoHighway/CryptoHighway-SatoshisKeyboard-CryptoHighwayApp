@@ -528,7 +528,13 @@ describe('the server terminal store', () => {
 
   it('a close the server made on its own arrives on the socket once, as the server’s card', async () => {
     const { store, session } = await freshStore('server')
-    globalThis.fetch = (async () => new Response(JSON.stringify({ open: [] }), { status: 200 })) as unknown as typeof fetch
+    const card8 = {
+      id: 'p8', marketId: 'BTC', side: 'long', mode: 'fun', leverage: 1, marginUsd: 20, sizeUsd: 20, entryPrice: 64_000, exitPrice: 64_100, openedAt: new Date(NOW).toISOString(), closedAt: new Date(NOW + 2_000).toISOString(),
+      reason: 'manual', payoutUsd: 20.01, pnlNetUsd: 0.01, pnlPct: 0.05, gross: 0.05, costs: { open: 0.02, impact: 0, slippage: 0, borrow: 0, close: 0.02, total: 0.04 }, breakEvenMovePct: 0.2, movePct: 0.16, atr15m: null,
+      signature: null, signatureKeyId: null, signatureVersion: null,
+    }
+    globalThis.fetch = (async (url: string) =>
+      new Response(JSON.stringify(String(url).endsWith('/close') ? card8 : { open: [] }), { status: 200 })) as unknown as typeof fetch
     vi.stubGlobal('WebSocket', FakeSocket)
     session.setSession({ uid: 'u2', token: async () => 'tok' })
     const heard: string[] = []
@@ -541,6 +547,9 @@ describe('the server terminal store', () => {
       reason: 'stop-loss', payoutUsd: 49.5, pnlNetUsd: -0.5, pnlPct: -1, gross: -0.4, costs: { open: 0.05, impact: 0, slippage: 0, borrow: 0, close: 0.05, total: 0.1 }, breakEvenMovePct: 0.2, movePct: 0.8, atr15m: null,
       signature: null, signatureKeyId: null, signatureVersion: null,
     }
+    // This screen closed p8 and told the player itself; the socket's report of the same close is not told again.
+    expect((await store.closeServerPosition('p8')).ok).toBe(true)
+    FakeSocket.last!.onmessage!({ data: JSON.stringify({ type: 'positionClosedDetail', payload: { rulesVersion: 'SK_1', trade: card8 } }) })
     FakeSocket.last!.onmessage!({ data: JSON.stringify({ type: 'positionClosedDetail', payload: { rulesVersion: 'SK_1', trade: card } }) })
     // A 1.3 close carries no SK card: nothing to add.
     FakeSocket.last!.onmessage!({ data: JSON.stringify({ type: 'positionClosedDetail', payload: { closeReason: 'MANUAL' } }) })
@@ -570,5 +579,78 @@ describe('terminal parsers', () => {
     const t = { id: 'i', marketId: 'BTC', side: 'long', mode: 'ranked', leverage: 1, marginUsd: 1, sizeUsd: 1, entryPrice: 1, exitPrice: 1, openedAt: new Date(0).toISOString(), closedAt: new Date(1).toISOString(), reason: 'manual', payoutUsd: 1, pnlNetUsd: 0, pnlPct: 0, gross: 0, costs: { open: 0, impact: 0, slippage: 0, borrow: 0, close: 0, total: 0 }, breakEvenMovePct: 0, movePct: 0, atr15m: null, signature: null, signatureKeyId: null, signatureVersion: null } as ServerTrade
     expect(String(signedRecord(t).mode)).toBe('craft')
     expect(canonicalOf(t)).toBe('id=i|marketId=BTC|side=long|leverage=1.00000000|margin=1.00000000|size=1.00000000|entryPrice=1.00000000|exitPrice=1.00000000|openedAt=0.00000000|closedAt=1.00000000|reason=manual|payout=1.00000000|pnlNet=0.00000000|mode=craft|waived=false|pnlPct=0.00000000|costs=0.00000000')
+  })
+})
+
+// ── 5. what the player sees: nothing the browser makes is called signed, no lane is computed here ───────────────
+
+describe('terminal screens: the product surface', () => {
+  const src = (p: string) => readFileSync(join(import.meta.dirname, '..', p), 'utf8')
+  const section = (text: string, from: string, to: string) => text.slice(text.indexOf(from), text.indexOf(to, text.indexOf(from)))
+
+  it('the browser engine’s records are this browser’s, never "signed": no HMAC check, no signed title, no Verify', () => {
+    const history = src('src/screens/terminal/TradeHistory.tsx')
+    for (const word of ['verifyTrade', 'sessionSecret', 'sessionKeyId', 'signTrade']) expect(history, word).not.toMatch(new RegExp(`\\b${word}\\b`))
+    const local = section(history, 'function LocalTradeHistory()', 'const VERDICT_KEY')
+    expect(local).toContain("t('history.title.local')")
+    expect(local).toContain("t('history.empty.local')")
+    expect(local).toContain("t('history.local')")
+    for (const key of ["'history.title'", "'history.verify'", "'history.valid'", "'history.col.signature'", "'history.empty'"]) expect(local, key).not.toContain(key)
+    const live = src('src/content/info/live/terminal.ts')
+    expect(live).not.toContain("'Signed records'")
+    expect(live).not.toContain("'Session key'")
+  })
+
+  it('only the server’s Ed25519 check can say valid', () => {
+    const history = src('src/screens/terminal/TradeHistory.tsx')
+    expect(history).toContain('verifyServerRecord(trade)')
+    expect(src('src/store/sunucu/terminal.ts')).toContain('await verifyServerTrade(t, key)')
+  })
+
+  it('Ranked lanes are read from the server: no lane is computed in the browser', () => {
+    const craft = src('src/screens/terminal/CraftPanel.tsx')
+    expect(craft).not.toMatch(/\bcallSim\b/)
+    expect(craft).not.toMatch(/\bcraftBoards\b/)
+    for (const lane of ["'tradeAvg'", "'account'", "'team'"]) expect(craft).toContain(`useServerLaneBoard(asked ? ${lane} : null)`)
+  })
+
+  it('the server switch is born closed and the panels choose by it', () => {
+    expect(src('src/store/sunucu/terminal.ts')).toContain("import.meta.env?.VITE_SK_TERMINAL === 'server' ? 'server' : 'local'")
+    expect(src('vite.config.ts')).not.toContain('VITE_SK_TERMINAL')
+    for (const [file, name] of [['OrderPanel', 'OrderPanel'], ['PositionPanel', 'PositionPanel'], ['TradeHistory', 'TradeHistory']] as const)
+      expect(src(`src/screens/terminal/${file}.tsx`)).toContain(`return TERMINAL_SOURCE === 'server' ? <Server${name} /> : <Local${name} />`)
+  })
+})
+
+// ── 6. the local server's real answers (scripts/sk-api-kaydet.mjs, GET only, no token) ─────────────────────────────
+
+describe('recorded: the terminal’s read endpoints refuse a request without a player', () => {
+  const FIXTURES = join(import.meta.dirname, 'fixtures', 'sk-api')
+  const NAMES = ['sk-terminal-markets', 'sk-terminal-signing-key', 'sk-terminal-positions', 'sk-terminal-trades']
+  type Recorded = { meta: { path: string; serverCheckout: string }; status: number; body: unknown }
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('each was recorded from a server (path, checkout) and answered 401 INVALID_CREDENTIAL', () => {
+    for (const name of NAMES) {
+      const r = JSON.parse(readFileSync(join(FIXTURES, `${name}.json`), 'utf8')) as Recorded
+      expect(r.meta.path, name).toMatch(/^\/sk\/terminal\//)
+      expect(r.meta.serverCheckout, name).toMatch(/^[0-9a-f]{8}$/)
+      expect(r.status, name).toBe(401)
+      expect(r.body, name).toMatchObject({ status: 'error', code: 'INVALID_CREDENTIAL' })
+    }
+  })
+
+  it('replayed through the real client they are signed-out, never data', async () => {
+    const { apiGet } = await import('../src/api/client')
+    const { setSession } = await import('../src/api/session')
+    setSession({ uid: 'u', token: async () => 'refused' })
+    const parsers = [parseSigningKey, parsePositions, parseTradePage, parseSigningKey]
+    for (const [i, name] of NAMES.entries()) {
+      const r = JSON.parse(readFileSync(join(FIXTURES, `${name}.json`), 'utf8')) as Recorded
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(r.body), { status: r.status })))
+      expect(await apiGet(r.meta.path, parsers[i]!, { auth: true }), name).toMatchObject({ ok: false, reason: 'signed-out', status: 401, code: 'INVALID_CREDENTIAL' })
+    }
+    setSession(null)
   })
 })
