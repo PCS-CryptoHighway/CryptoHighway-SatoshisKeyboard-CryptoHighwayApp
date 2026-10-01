@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { SymbolStatusBadge } from '../components/layout/StatusBadge'
@@ -7,6 +8,7 @@ import { fmtPrice } from '@ch/sk-core/core/format'
 import { useTranslation } from '../i18n'
 import { useQuote } from '../store/prices'
 import { useGame } from '../store/store'
+import { startServerTerminal } from '../store/sunucu/terminal'
 import { AiPanel } from './terminal/AiPanel'
 import { BoardPanel } from './terminal/BoardPanel'
 import { CraftPanel } from './terminal/CraftPanel'
@@ -45,6 +47,8 @@ export function Terminal() {
   const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
+  // The terminal on the game server (VITE_SK_TERMINAL=server): held while this screen is up; nothing without a session.
+  useEffect(() => startServerTerminal(), [])
   return (
     <div className={`min-h-dvh transition-colors duration-700 ${craft ? 'bg-black' : ''}`}>
       <AppBar />
