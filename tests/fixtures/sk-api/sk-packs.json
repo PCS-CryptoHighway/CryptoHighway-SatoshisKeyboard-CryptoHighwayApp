@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T21:22:44.771Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "24b2d3c7",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/packs"
+  },
+  "status": 401,
+  "body": {
+    "status": "error",
+    "message": "Unauthorized",
+    "code": "INVALID_CREDENTIAL"
+  }
+}

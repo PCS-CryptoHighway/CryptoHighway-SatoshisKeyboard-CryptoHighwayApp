@@ -2,18 +2,23 @@ import { Info } from '../../components/info/Info'
 import { fmtAmount, fmtKeys } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../i18n'
 import { tierName } from '@ch/sk-core/rules/keyboard'
-import { useGame } from '../../store/store'
+import type { ForgeLogEntry } from '../../api/ekonomi'
+import type { Answer } from '../../store/sunucu/ekonomi'
+import { ServerLine } from './ServerLine'
 
-export function ForgeLog() {
+// The server's Quantum Reforge record (GET /sk/forge/log), newest first.
+export function ForgeLog({ log }: { log: Answer<ForgeLogEntry[]> | undefined }) {
   const { t } = useTranslation('forge')
-  const log = useGame((s) => s.forgeLog)
+  const rows = log?.data ?? null
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-[11px]">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('log.title')}</span>
         <Info id="forge.dice" />
       </h2>
-      {log.length === 0 ? (
+      {!rows ? (
+        <ServerLine failure={log === undefined ? undefined : log.failure} className="border-0 bg-transparent p-0 text-[11px]" />
+      ) : rows.length === 0 ? (
         <p className="text-amber-dim">{t('log.empty')}</p>
       ) : (
         <div className="overflow-x-auto">
@@ -28,24 +33,20 @@ export function ForgeLog() {
               </tr>
             </thead>
             <tbody>
-              {log.slice(0, 8).map((e) => (
-                <tr key={`${e.at}-${e.nonce}`} className="border-t border-line">
-                  <td className="py-1.5">{e.kind === 'master' ? t('log.kind.master') : t('log.kind.keyboard')}</td>
+              {rows.slice(0, 8).map((e) => (
+                <tr key={e.id} className="border-t border-line">
+                  <td className="py-1.5">{e.kind === 'MASTER' ? t('log.kind.master') : t('log.kind.keyboard')}</td>
                   <td className="py-1.5">
-                    {e.step === 'level'
-                      ? t('log.step.level', { tier: tierName(e.from.tier), from: e.from.plus, to: e.to.plus })
-                      : t('log.step.transform', { from: tierName(e.from.tier), to: tierName(e.to.tier) })}
+                    {e.fromTier === e.toTier
+                      ? t('log.step.level', { tier: tierName(e.fromTier), from: e.fromPlus, to: e.toPlus })
+                      : t('log.step.transform', { from: tierName(e.fromTier), to: tierName(e.toTier) })}
                     {e.boost && <span className="text-data"> {t('log.boost')}</span>}
                   </td>
+                  <td className="py-1.5 text-right">{t('log.odds', { chance: (e.chanceBps / 100).toFixed(0), roll: e.roll.bps })}</td>
                   <td className="py-1.5 text-right">
-                    {t('log.odds', { chance: (e.chanceBps / 100).toFixed(0), roll: e.rollBps })}
+                    {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold), keys: fmtKeys(e.cost.keys, 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold) })}
                   </td>
-                  <td className="py-1.5 text-right">
-                    {e.cost.key > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold), keys: fmtKeys(e.cost.key, 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold) })}
-                  </td>
-                  <td className={`py-1.5 text-right font-bold ${e.outcome === 'success' ? 'text-data' : 'text-amber-dim'}`}>
-                    {e.outcome === 'success' ? t('log.result.success') : t('log.result.fail')}
-                  </td>
+                  <td className={`py-1.5 text-right font-bold ${e.success ? 'text-data' : 'text-amber-dim'}`}>{e.success ? t('log.result.success') : t('log.result.fail')}</td>
                 </tr>
               ))}
             </tbody>

@@ -4,7 +4,7 @@
 // real 401. Each file says where and when it was recorded, and which Server commit the checkout was on (the running
 // process's own commit is not readable from outside: that line says so).
 //
-// Usage: node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
+// Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; names = only those records)
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
 import { execFileSync } from 'node:child_process'
@@ -30,7 +30,15 @@ export const RECORDS = [
   ['chat-history', '/chat/history?channel=world&limit=5'],
   ['user-notifications', '/users/me/notifications?limit=5'],
   ['fun-web', '/fun'],
+  // W5 economy (api/ekonomi.ts): every one needs a player, so without a token each records its real 401.
+  ['sk-wallet', '/sk/wallet'],
+  ['sk-forge-items', '/sk/forge/items'],
+  ['sk-forge-log', '/sk/forge/log?limit=20'],
+  ['sk-forge-seeds', '/sk/forge/seeds'],
+  ['sk-packs', '/sk/packs'],
+  ['sk-packs-openings', '/sk/packs/openings'],
 ]
+const ONLY = process.argv.slice(3)
 
 function serverCommit() {
   try {
@@ -56,7 +64,7 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
-  for (const [name, path] of RECORDS) {
+  for (const [name, path] of RECORDS.filter(([name]) => ONLY.length === 0 || ONLY.includes(name))) {
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body

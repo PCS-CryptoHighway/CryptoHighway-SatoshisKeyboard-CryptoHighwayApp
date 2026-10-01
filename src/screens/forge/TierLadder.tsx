@@ -3,7 +3,7 @@ import { KeyboardArt } from '../../components/keyboard/KeyboardArt'
 import { TIER_LOOK } from '../../components/keyboard/tierPalette'
 import { useTranslation } from '../../i18n'
 import { TIERS, fmtLeverage, type Tier } from '@ch/sk-core/rules/keyboard'
-import { useGame } from '../../store/store'
+import type { ForgeItems } from '../../api/ekonomi'
 
 // Where each band sits against real exchanges (i18n keys in the `forge` namespace).
 const REAL_WORLD: Partial<Record<Tier, string>> = {
@@ -13,10 +13,12 @@ const REAL_WORLD: Partial<Record<Tier, string>> = {
   pal: 'ladder.real.pal',
 }
 
-// All seven tiers side by side: one silhouette, the material and light change.
-export function TierLadder() {
+// All seven tiers side by side: one silhouette, the material and light change. "Your keyboard" is the server's
+// equipped keyboard (not a trial), and nothing is marked while the server has not listed your items.
+export function TierLadder({ items }: { items: ForgeItems | null }) {
   const { t } = useTranslation('forge')
-  const keyboard = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId && k.trialEndsAt == null) ?? s.keyboards.find((k) => k.trialEndsAt == null))
+  const owned = items?.keyboards.filter((k) => k.trialEndsAt == null && !k.lost) ?? []
+  const keyboard = owned.find((k) => k.equipped) ?? owned[0]
   return (
     <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">

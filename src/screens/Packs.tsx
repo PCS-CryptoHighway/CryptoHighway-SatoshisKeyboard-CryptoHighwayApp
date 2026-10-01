@@ -5,31 +5,43 @@ import { CosmeticGlyph, RARITY_COLOR } from '../components/cosmetics/CosmeticGly
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { DEMO } from '@ch/sk-core/config/demo-params'
-import { clock } from '../core/clock'
+import { useClockNow } from '../core/useTicker'
 import { fmtAmount } from '@ch/sk-core/core/format'
 import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL, type Rarity } from '@ch/sk-core/rules/cosmetics'
-import { BUYBACK_RATE, PACKS, buybackAmount, type PackCurrency, type PackDef } from '@ch/sk-core/rules/packs'
-import { useGame, type PackOpening } from '../store/store'
+import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { PACK_CURRENCIES, packAmount, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
+import type { ApiResult } from '../api/client'
+import { openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
+import { ServerLine } from './forge/ServerLine'
 
-const CURRENCY_LABEL_KEY: Record<PackCurrency, string> = { gold: 'packs:currency.gold', h2o: 'packs:currency.h2o', keys: 'packs:currency.keys' }
+// W5: packs are the game server's (GET /sk/packs, POST /sk/packs/open, …/sell-back, GET /sk/packs/openings). The roll
+// is made and kept by the server; the crate only opens once the server has answered. Gold or H2O only: KEYS packs
+// are not in the game (M2 D8), and there is no gift pack on the server yet, so neither is drawn.
+
+const CURRENCY_LABEL_KEY: Record<PackCurrency, string> = { gold: 'packs:currency.gold', h2o: 'packs:currency.h2o' }
 
 function priceText(amount: number, currency: PackCurrency) {
-  return `${fmtAmount(amount, 2)} ${t(CURRENCY_LABEL_KEY[currency])}`
+  return `${fmtAmount(packAmount(amount, currency), 2)} ${t(CURRENCY_LABEL_KEY[currency])}`
 }
 
-function rarityOf(o: PackOpening): Rarity {
-  const pack = PACKS.find((p) => p.id === o.packId)!
-  return pack.odds.find((r) => r.id === o.oddsId)?.rarity ?? 'common'
+// One honest toast for a refused open or sell-back.
+function refusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
+  if (r.code === 'INSUFFICIENT_GOLD') return t('packs:toast.needGold')
+  if (r.code === 'INSUFFICIENT_H2O') return t('packs:toast.needH2o')
+  if (r.code === 'BUYBACK_CLOSED') return t('packs:toast.sellBackClosed')
+  if (r.code === 'ACCOUNT_REQUIRED') return t('account:server.accountRequired')
+  if (r.reason === 'offline') return t('packs:toast.offline')
+  if (r.reason === 'signed-out') return t('account:server.signedOut')
+  if (r.reason === 'closed') return t('account:server.closed')
+  if (r.reason === 'malformed') return t('account:server.malformed')
+  return t('account:server.refused', { code: r.code ?? r.reason })
 }
 
-function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, currency: PackCurrency, gift: boolean) => void }) {
+function PackCard({ pack, busy, onOpen }: { pack: PackCatalogEntry; busy: boolean; onOpen: (pack: PackCatalogEntry, currency: PackCurrency) => void }) {
   const { t } = useTranslation('packs')
   const [currency, setCurrency] = useState<PackCurrency>('gold')
-  const giftAvailable = useGame((s) => pack.id === 'cosmetic' && !s.giftPackOpened && s.wallet != null)
   return (
     <section className="flex flex-col rounded-lg border-2 border-line bg-panel-2 p-4">
       <div className="flex items-start justify-between gap-3">
@@ -40,8 +52,8 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
         <Info id="packs.currency" />
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-1.5">
-        {(['gold', 'h2o', 'keys'] as const).map((c) => (
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
+        {PACK_CURRENCIES.map((c) => (
           <button
             key={c}
             type="button"
@@ -53,7 +65,7 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
         ))}
       </div>
       <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
-        <span>{t('card.fees', { fee: priceText(pack.chainFee[currency], currency), buyback: priceText(buybackAmount(pack, currency), currency) })}</span>
+        <span>{t('card.feesServer', { fee: priceText(pack.chainFee[currency], currency), buyback: priceText(pack.buyback[currency], currency) })}</span>
         <Info id="packs.buyback" />
       </p>
 
@@ -78,43 +90,35 @@ function PackCard({ pack, onOpen }: { pack: PackDef; onOpen: (pack: PackDef, cur
         <motion.button
           type="button"
           whileTap={{ y: 3 }}
-          onPointerDown={() => onOpen(pack, currency, false)}
-          className="flex-1 rounded-md border-2 border-amber bg-amber/10 px-4 py-2.5 font-forge text-sm font-bold tracking-[0.18em] text-amber shadow-[0_5px_0_var(--color-key-shadow)]"
+          disabled={busy}
+          onPointerDown={() => onOpen(pack, currency)}
+          className="flex-1 rounded-md border-2 border-amber bg-amber/10 px-4 py-2.5 font-forge text-sm font-bold tracking-[0.18em] text-amber shadow-[0_5px_0_var(--color-key-shadow)] disabled:opacity-50"
         >
-          {t('card.open', { price: priceText(pack.price[currency], currency) })}
+          {busy ? t('card.opening') : t('card.open', { price: priceText(pack.price[currency], currency) })}
         </motion.button>
-        {giftAvailable && (
-          <span className="flex items-center gap-2">
-            <motion.button
-              type="button"
-              whileTap={{ y: 3 }}
-              onPointerDown={() => onOpen(pack, 'gold', true)}
-              className="rounded-md border-2 border-data px-4 py-2.5 text-sm font-bold text-data shadow-[0_5px_0_var(--color-key-shadow-data)]"
-            >
-              {t('card.openGift')}
-            </motion.button>
-            <Info id="packs.gift" />
-          </span>
-        )}
       </div>
     </section>
   )
 }
 
-function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void }) {
+function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCatalogEntry | undefined; onClose: () => void }) {
   const { t } = useTranslation('packs')
   const [phase, setPhase] = useState<'shake' | 'reveal'>('shake')
+  const [selling, setSelling] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
-  const current = useGame((s) => s.packOpenings.find((o) => o.id === opening.id) ?? opening)
-  const rarity = rarityOf(opening)
+  const openings = usePackOpenings()
+  const now = useClockNow(500)
+  // The server's latest word on this opening (sold back, window closed by a newer opening).
+  const current = openings?.data?.find((o) => o.id === opening.id) ?? opening
+  const latestId = openings?.data?.[0]?.id ?? opening.id
+  const rarity = opening.rarity
   const color = RARITY_COLOR[rarity]
-  const pack = PACKS.find((p) => p.id === opening.packId)!
-  const refund = opening.gift ? Math.round(DEMO.packs.giftPackValueGold * BUYBACK_RATE * 100) / 100 : buybackAmount(pack, opening.currency)
-  const refundCurrency: PackCurrency = opening.gift ? 'gold' : opening.currency
   const revealAt = rarity === 'relic' ? 2_300 : rarity === 'epic' ? 1_500 : 1_100
+  const canSell = sellBackOpen(current, latestId, now)
+  const secondsLeft = Math.max(0, Math.ceil((Date.parse(current.buybackUntil) - now) / 1000))
 
   useEffect(() => {
-    const timers = [0, 240, 520, 820].map((t) => window.setTimeout(() => play('crate', { gain: 0.7, rate: 0.9 + Math.random() * 0.2 }), t))
+    const timers = [0, 240, 520, 820].map((at) => window.setTimeout(() => play('crate', { gain: 0.7, rate: 0.9 + Math.random() * 0.2 }), at))
     if (rarity === 'relic') timers.push(window.setTimeout(() => play('heartbeat', { gain: 0.8 }), 1_300))
     timers.push(
       window.setTimeout(() => {
@@ -135,33 +139,38 @@ function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void
         }
       }, revealAt),
     )
-    return () => timers.forEach((t) => window.clearTimeout(t))
+    return () => timers.forEach((id) => window.clearTimeout(id))
   }, [opening.id, rarity, revealAt])
 
-  const sell = () => {
-    if (useGame.getState().sellBack(opening.id)) {
+  const sell = async () => {
+    if (selling) return
+    setSelling(true)
+    const r = await sellBackPack(opening.id)
+    setSelling(false)
+    if (r.ok) {
       play('tick', { gain: 0.6, rate: 1.3 })
-      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: priceText(refund, refundCurrency) }), body: t('toast.soldBack.body') })
+      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: priceText(r.data.refund, r.data.currency) }), body: t('toast.soldBack.body') })
       onClose()
     } else {
-      pushToast({ tone: 'risk', title: t('toast.sellBackClosed') })
+      pushToast({ tone: 'risk', title: refusal(r) })
     }
   }
 
-  const cosmetic = current.reward.type === 'cosmetic' ? COSMETIC_BY_ID[current.reward.cosmeticId] : null
+  const reward = opening.reward
+  const cosmetic = reward.type === 'cosmetic' ? reward : null
+  const blurb = cosmetic ? COSMETIC_BY_ID[cosmetic.cosmeticId]?.blurb : undefined
   const scrollParts =
-    current.reward.type === 'scrolls'
+    reward.type === 'scrolls'
       ? [
-          current.reward.copy ? t(current.reward.copy > 1 ? 'crate.copyScroll.other' : 'crate.copyScroll.one', { n: current.reward.copy }) : '',
-          current.reward.boost ? t(current.reward.boost > 1 ? 'crate.boostScroll.other' : 'crate.boostScroll.one', { n: current.reward.boost }) : '',
+          reward.copy ? t(reward.copy > 1 ? 'crate.copyScroll.other' : 'crate.copyScroll.one', { n: reward.copy }) : '',
+          reward.boost ? t(reward.boost > 1 ? 'crate.boostScroll.other' : 'crate.boostScroll.one', { n: reward.boost }) : '',
         ].filter(Boolean)
       : []
   const scrollLabel = scrollParts.length === 2 ? t('crate.scrollJoin', { first: scrollParts[0], second: scrollParts[1] }) : (scrollParts[0] ?? '')
-  const owned = useGame((s) => (current.reward.type === 'cosmetic' ? s.cosmetics.find((c) => c.id === (current.reward as { ownedId: string }).ownedId) : undefined))
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[72] flex flex-col items-center justify-center gap-5 bg-black/90 px-4 font-mono text-amber">
-      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: pack.name.toUpperCase() }) : pack.name.toUpperCase()}</p>
+      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{(pack?.name ?? opening.packId).toUpperCase()}</p>
       {phase === 'shake' ? (
         <motion.div
           animate={{ rotate: [0, -4, 4, -6, 6, -3, 3, 0], y: [0, -2, 0, -4, 0] }}
@@ -188,29 +197,36 @@ function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void
           <div className="mt-3 flex justify-center">
             {cosmetic ? <CosmeticGlyph kind={cosmetic.kind} rarity={cosmetic.rarity} size={96} /> : <span className="font-forge text-5xl font-bold">✦</span>}
           </div>
-          <div className="mt-3 font-forge text-xl font-bold">
-            {cosmetic ? cosmetic.name : scrollLabel}
-          </div>
-          {cosmetic && <div className="mt-1 text-xs text-amber-dim">{KIND_LABEL[cosmetic.kind]} · {cosmetic.blurb}</div>}
-          {owned && (
+          <div className="mt-3 font-forge text-xl font-bold">{cosmetic ? cosmetic.name : scrollLabel}</div>
+          {cosmetic && (
+            <div className="mt-1 text-xs text-amber-dim">
+              {KIND_LABEL[cosmetic.kind]}
+              {blurb ? ` · ${blurb}` : ''}
+            </div>
+          )}
+          {cosmetic && (
             <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-amber-dim">
-              {t('crate.serial', { season: owned.season, serial: owned.serial.toLocaleString('en-US') })} <Info id="inventory.serial" />
+              {t('crate.serial', { season: cosmetic.season, serial: cosmetic.serial.toLocaleString('en-US') })} <Info id="inventory.serial" />
             </div>
           )}
           <div className="mt-4 flex flex-col gap-2">
             <button type="button" onPointerDown={onClose} className="pressable rounded-md bg-amber px-4 py-2 font-bold text-ink">
               {t('crate.keep')}
             </button>
-            {!current.soldBack && (
+            {canSell && (
               <span className="flex items-center justify-center gap-2">
-                <button type="button" onPointerDown={sell} className="flex-1 rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim">
-                  {t('crate.sellBack', { price: priceText(refund, refundCurrency) })}
+                <button
+                  type="button"
+                  disabled={selling}
+                  onPointerDown={() => void sell()}
+                  className="flex-1 rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim disabled:opacity-50"
+                >
+                  {t('crate.sellBackUntil', { price: priceText(opening.buybackAmount, opening.currency), s: secondsLeft })}
                 </button>
                 <Info id="packs.buyback" />
               </span>
             )}
           </div>
-          {opening.forced && <p className="mt-2 text-[10px] text-amber-faint">{t('crate.forced')}</p>}
         </motion.div>
       )}
     </motion.div>,
@@ -220,20 +236,27 @@ function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void
 
 export function Packs() {
   const { t } = useTranslation('packs')
-  const wallet = useGame((s) => s.wallet)
-  const openings = useGame((s) => s.packOpenings)
+  const catalog = usePackCatalog()
+  const openings = usePackOpenings()
   const [active, setActive] = useState<PackOpening | null>(null)
+  const [busy, setBusy] = useState(false)
+  const packs = catalog?.data ?? null
 
-  const open = (pack: PackDef, currency: PackCurrency, gift: boolean) => {
+  const open = async (pack: PackCatalogEntry, currency: PackCurrency) => {
+    if (busy) return
     unlockAudio()
-    const res = useGame.getState().openPack({ packId: pack.id, currency, gift, now: clock.now() })
-    if (res.status === 'blocked') {
-      pushToast({ tone: 'risk', title: res.reason })
+    setBusy(true)
+    const r = await openPack(pack.id, currency)
+    setBusy(false)
+    if (!r.ok) {
+      pushToast({ tone: 'risk', title: refusal(r) })
       play('tick', { gain: 0.4 })
       return
     }
-    setActive(res.opening)
+    setActive(r.data.opening)
   }
+
+  const list = openings?.data ?? []
 
   return (
     <div className="min-h-dvh">
@@ -242,44 +265,45 @@ export function Packs() {
         <header className="mb-4">
           <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('header.kicker')}</p>
           <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
-          <p className="mt-1 max-w-[62ch] text-xs text-amber-dim">{t('header.blurb')}</p>
+          <p className="mt-1 max-w-[62ch] text-xs text-amber-dim">{t('header.blurbServer')}</p>
         </header>
-        {!wallet && <p className="mb-4 rounded-lg border border-line bg-panel p-3 text-sm text-amber-dim">{t('noWallet')}</p>}
-        <div className="grid gap-4 md:grid-cols-2">
-          {PACKS.map((pack) => (
-            <PackCard key={pack.id} pack={pack} onOpen={open} />
-          ))}
-        </div>
+        {!packs ? (
+          <ServerLine failure={catalog === undefined ? undefined : catalog.failure} />
+        ) : (
+          <>
+            <div className="grid gap-4 md:grid-cols-2">
+              {packs.map((pack) => (
+                <PackCard key={pack.id} pack={pack} busy={busy} onOpen={(p, c) => void open(p, c)} />
+              ))}
+            </div>
 
-        <section className="mt-4 rounded-lg border border-line bg-panel p-3 text-xs">
-          <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-            <span>{t('recent.title')}</span>
-            <Info id="packs.odds" />
-          </h2>
-          {openings.length === 0 ? (
-            <p className="text-amber-dim">{t('recent.empty')}</p>
-          ) : (
-            <ul className="space-y-1">
-              {openings.slice(0, 6).map((o) => {
-                const rarity = rarityOf(o)
-                const label = o.reward.type === 'cosmetic' ? COSMETIC_BY_ID[o.reward.cosmeticId]?.name : t('recent.scrolls', { copy: o.reward.copy, boost: o.reward.boost })
-                return (
-                  <li key={o.id} className="flex items-center justify-between gap-2 tabular-nums">
-                    <span className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full" style={{ background: RARITY_COLOR[rarity] }} />
-                      {label}
-                    </span>
-                    <span className="text-amber-dim">
-                      {t(o.soldBack ? 'recent.meta.soldBack' : 'recent.meta', { roll: o.rollBps, nonce: o.nonce })}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </section>
+            <section className="mt-4 rounded-lg border border-line bg-panel p-3 text-xs">
+              <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+                <span>{t('recent.title')}</span>
+                <Info id="packs.gift" />
+              </h2>
+              {openings?.failure ? (
+                <ServerLine failure={openings.failure} className="border-0 bg-transparent p-0 text-xs" />
+              ) : list.length === 0 ? (
+                <p className="text-amber-dim">{openings === undefined ? t('account:server.asking') : t('recent.empty')}</p>
+              ) : (
+                <ul className="space-y-1">
+                  {list.slice(0, 6).map((o) => (
+                    <li key={o.id} className="flex items-center justify-between gap-2 tabular-nums">
+                      <span className="flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full" style={{ background: RARITY_COLOR[o.rarity] }} />
+                        {o.reward.type === 'cosmetic' ? o.reward.name : t('recent.scrolls', { copy: o.reward.copy, boost: o.reward.boost })}
+                      </span>
+                      <span className="text-amber-dim">{t(o.soldBackAt ? 'recent.meta.soldBack' : 'recent.meta', { roll: o.roll.bps, nonce: o.roll.nonce })}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </>
+        )}
       </main>
-      <AnimatePresence>{active && <Crate key={active.id} opening={active} onClose={() => setActive(null)} />}</AnimatePresence>
+      <AnimatePresence>{active && <Crate key={active.id} opening={active} pack={packs?.find((p) => p.id === active.packId)} onClose={() => setActive(null)} />}</AnimatePresence>
     </div>
   )
 }

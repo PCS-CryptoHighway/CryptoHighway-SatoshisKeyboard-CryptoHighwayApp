@@ -5,8 +5,9 @@ import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { globalLevel } from '@ch/sk-core/rules/forge'
 import { fmtLeverage, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
-import type { ForgePreview } from '../../store/forgeRules'
-import { useGame } from '../../store/store'
+import { centsToUsd, type ForgeItems, type ForgePreview, type SkKeyboard, type SkWallet } from '../../api/ekonomi'
+import type { Answer } from '../../store/sunucu/ekonomi'
+import { ServerLine } from './ServerLine'
 import { useForgeSelection } from './forgeSelection'
 
 function Line({ label, value, have, ok = true, info }: { label: string; value: ReactNode; have?: string; ok?: boolean; info?: ReactNode }) {
@@ -24,30 +25,32 @@ function Line({ label, value, have, ok = true, info }: { label: string; value: R
   )
 }
 
-export function Recipe({ pre }: { pre: ForgePreview }) {
-  const { t } = useTranslation('forge')
-  const balances = useGame((s) => s.balances)
-  const scrolls = useGame((s) => s.scrolls)
-  const master = useGame((s) => s.masters[0] ?? null)
-  const keyboards = useGame((s) => s.keyboards)
-  const kind = useForgeSelection((s) => s.kind)
-  const boost = useForgeSelection((s) => s.boost)
-  const material = useForgeSelection((s) => s.material)
-  const setBoost = useForgeSelection((s) => s.setBoost)
-  const setMaterial = useForgeSelection((s) => s.setMaterial)
+// The server's blocker line in the interface language (engel.rules gives both).
+export function blockerLine(p: ForgePreview, lang: string): string | null {
+  if (!p.blockerText) return p.blocker
+  return lang.startsWith('tr') ? p.blockerText.tr : p.blockerText.en
+}
 
-  const { item, step, cost } = pre
-  if (!item || !step || step.type === 'max') {
-    return (
-      <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">
-        {pre.problem ?? t('recipe.pick')}
-      </section>
-    )
+// What the next strike costs and how likely it is, as the server previews it (GET /sk/forge/preview).
+export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboard | null; kind: 'master' | 'keyboard'; preview: Answer<ForgePreview> | undefined; items: ForgeItems; wallet: SkWallet | null }) {
+  const { t, i18n } = useTranslation('forge')
+  const boost = useForgeSelection((s) => s.boost)
+  const setBoost = useForgeSelection((s) => s.setBoost)
+  const master = items.masters[0] ?? null
+
+  if (!item) return <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{t('recipe.pick')}</section>
+  if (!preview?.data) return <ServerLine failure={preview === undefined ? undefined : preview.failure} className="text-xs" />
+
+  const pre = preview.data
+  const step = pre.step
+  const problem = blockerLine(pre, i18n.language)
+  if (step.type === 'max' || !step.from || !step.to) {
+    return <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{problem ?? t('anvil.next.max')}</section>
   }
 
-  const copies = keyboards.filter((k) => kind === 'keyboard' && k.id !== item.id && k.tier === item.tier && k.plus === item.plus && k.trialEndsAt == null)
-  const copyCount = scrolls.copy + scrolls.copyNft
-  const boostCount = scrolls.boost + scrolls.boostNft
+  const balances = wallet?.balances ?? null
+  const usd = centsToUsd(pre.cost.usd)
+  const chance = pre.chanceBps
 
   return (
     <section className="flex flex-col rounded-lg border border-line bg-panel p-3 text-xs">
@@ -66,67 +69,48 @@ export function Recipe({ pre }: { pre: ForgePreview }) {
           : t('recipe.transform', { from: tierName(step.from.tier), to: tierName(step.to.tier) })}
       </p>
 
-      <Line label={t('recipe.gold')} value={fmtAmount(cost.gold)} have={fmtAmount(balances.gold, 1)} ok={balances.gold + 1e-9 >= cost.gold} />
-      <Line label={t('recipe.usd')} value={fmtUsd(cost.usd)} have={fmtUsd(balances.usd)} ok={balances.usd + 1e-9 >= cost.usd} />
+      <Line label={t('recipe.gold')} value={fmtAmount(pre.cost.gold)} have={balances ? fmtAmount(balances.gold, 1) : undefined} ok={!balances || balances.gold >= pre.cost.gold} />
+      <Line label={t('recipe.usd')} value={fmtUsd(usd)} have={balances ? fmtUsd(centsToUsd(balances.usdCents)) : undefined} ok={!balances || balances.usdCents >= pre.cost.usd} />
       <Line
         label={t('recipe.keys')}
-        value={cost.key > 0 ? fmtKeys(cost.key, 4) : t('recipe.keysNone')}
-        have={cost.key > 0 ? fmtKeys(balances.key, 4) : undefined}
-        ok={balances.key >= cost.key}
+        value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, 4) : t('recipe.keysZero')}
+        have={pre.cost.keys > 0 && balances?.keyUnits != null ? fmtKeys(balances.keyUnits, 4) : undefined}
+        ok={pre.cost.keys === 0 || (balances?.keyUnits != null && balances.keyUnits >= pre.cost.keys)}
         info={<Info id="forge.keys" />}
       />
-      {pre.minting && (
-        <Line label={t('recipe.mint')} value={t('recipe.mintValue', { amount: fmtAmount(pre.mintH2O, 1) })} have={fmtAmount(balances.h2o, 1)} ok={balances.h2o + 1e-9 >= pre.mintH2O} info={<Info id="forge.nft" />} />
-      )}
 
       <div className="mt-2 rounded-md border border-line p-2">
         <div className="mb-1 flex items-center justify-between text-amber-dim">
-          {t('recipe.material')} <Info id="forge.copy" />
+          {t('recipe.materialServer')} <Info id="forge.copy" />
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onPointerDown={() => setMaterial('copy')}
-            className={`rounded-sm border px-2 py-1 ${material === 'copy' ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim'}`}
-          >
-            {t('scroll.copy', { n: copyCount })}
-          </button>
-          {copies.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onPointerDown={() => setMaterial(c.id)}
-              className={`rounded-sm border px-2 py-1 ${material === c.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim'}`}
-            >
-              {t('recipe.copyItem', { tier: tierName(c.tier), plus: c.plus, serial: c.serial })}
-            </button>
-          ))}
-        </div>
+        <span className="inline-block rounded-sm border border-amber bg-amber/10 px-2 py-1 text-amber">{t('scroll.copy', { n: items.scrolls.copy })}</span>
       </div>
 
       <div className="mt-2 flex items-center justify-between rounded-md border border-line p-2">
         <span className="flex items-center gap-1.5 text-amber-dim">
-          {t('scroll.boost', { n: boostCount })} <Info id="forge.boost" />
+          {t('scroll.boost', { n: items.scrolls.boost })} <Info id="forge.boost" />
         </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={boost}
-          onPointerDown={() => {
-            setBoost(!boost)
-            play('click', { gain: 0.4 })
-          }}
-          className={`relative h-5 w-10 rounded-full border transition-colors ${boost ? 'border-amber bg-amber/30' : 'border-line bg-ink'}`}
-        >
-          <span className={`absolute top-0.5 h-3.5 w-3.5 rounded-full bg-amber transition-transform ${boost ? 'translate-x-5' : 'translate-x-0.5'}`} />
-        </button>
+        {items.scrolls.boost > 0 && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={boost}
+            onPointerDown={() => {
+              setBoost(!boost)
+              play('click', { gain: 0.4 })
+            }}
+            className={`relative h-5 w-10 rounded-full border transition-colors ${boost ? 'border-amber bg-amber/30' : 'border-line bg-ink'}`}
+          >
+            <span className={`absolute top-0.5 h-3.5 w-3.5 rounded-full bg-amber transition-transform ${boost ? 'translate-x-5' : 'translate-x-0.5'}`} />
+          </button>
+        )}
       </div>
 
       <div className="mt-3 flex items-end justify-between">
         <span className="flex items-center gap-1.5 text-amber-dim">
           {t('recipe.chance')} <Info id="forge.chance" />
         </span>
-        <span className={`font-forge text-2xl font-bold ${pre.chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{(pre.chance / 100).toFixed(pre.chance % 100 ? 1 : 0)}%</span>
+        <span className={`font-forge text-2xl font-bold ${chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{(chance / 100).toFixed(chance % 100 ? 1 : 0)}%</span>
       </div>
       <p className="mt-1 text-[10px] text-amber-faint">{t('recipe.failNote')}</p>
 
@@ -135,7 +119,7 @@ export function Recipe({ pre }: { pre: ForgePreview }) {
           {t('recipe.masterCap', { tier: tierName(master.tier), plus: master.plus, level: globalLevel(master) })} <Info id="forge.master" />
         </p>
       )}
-      {pre.problem && <p className="mt-2 rounded-sm border border-ember/60 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{pre.problem}</p>}
+      {problem && <p className="mt-2 rounded-sm border border-ember/60 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{problem}</p>}
     </section>
   )
 }
