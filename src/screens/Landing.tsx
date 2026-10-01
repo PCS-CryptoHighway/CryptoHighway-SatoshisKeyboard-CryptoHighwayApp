@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Info } from '../components/info/Info'
+import { TraceCode } from '../components/kaynak-izi/TraceCode'
 import { KeyboardArt, type KeyboardApi } from '../components/keyboard/KeyboardArt'
 import { AppBar } from '../components/layout/AppBar'
 import { SymbolStatusBadge } from '../components/layout/StatusBadge'
@@ -241,7 +242,11 @@ export function Landing() {
               showPrice ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
             }`}
           >
-            <span className="text-[11px] tracking-[0.2em] text-amber-dim">BTC / USDT</span>
+            {/* KAYNAK IZI: the price's source trace (Binance public market data, read by the game server). */}
+            <span className="flex flex-col items-start gap-1">
+              <span className="text-[11px] tracking-[0.2em] text-amber-dim">BTC / USDT</span>
+              <TraceCode code="FKEZ4MKK" className="-ml-0.5 justify-start" />
+            </span>
             <span className={`text-lg font-bold tabular-nums transition-colors sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>
               {quote ? `$${fmtPrice(quote.price)}` : '—'}
             </span>

@@ -31,18 +31,16 @@ describe('info sheets', () => {
         expect(entry.what.trim(), id).not.toBe('')
         expect(entry.how.length, id).toBeGreaterThan(0)
         for (const line of entry.how) expect(line.trim(), id).not.toBe('')
-        // A hand-written server page has no product line (the server writes none); every other page has one.
-        if (source.handWrittenGroups.includes(INFO[id].group)) expect(entry.connects.product, id).toBeUndefined()
-        else expect(entry.connects.product?.trim(), id).not.toBe('')
-        expect(entry.connects.here.trim(), id).not.toBe('')
-        expect(entry.decisionRef.trim(), id).not.toBe('')
+        expect(entry.inGame.trim(), id).not.toBe('')
+        // Builder notes are not part of the sheet (plan §0.3, iOS SKBilgiKatalog): no product line, no decision line.
+        expect(Object.keys(entry).sort(), id).toEqual(['how', 'inGame', 'title', ...(entry.tradeoffs ? ['tradeoffs'] : []), 'what'])
       }
     }
     setLang('en')
   })
 
-  it('every entry says whether it lives on-chain, off-chain or both', () => {
-    for (const [id, entry] of Object.entries(INFO)) expect(['on-chain', 'off-chain', 'both'], id).toContain(entry.chain)
+  it('no entry carries a builder note: no on-chain badge, no decision reference (plan §0.3, W-izi)', () => {
+    for (const [id, entry] of Object.entries(INFO)) expect(Object.keys(entry), id).toEqual(['group'])
   })
 
   it('live values belong to real sheets', () => {
@@ -79,12 +77,11 @@ describe('info sheets: server catalog parity', () => {
 
   it('every EN key belongs to a page (or the sheet labels), and every page has its required keys', () => {
     const idSet = new Set(ids)
-    for (const key of pageKeys(en)) expect(idSet.has(key.replace(/\.(title|what|how\.\d+|connects\.(product|here)|tradeoffs\.\d+)$/, '')), key).toBe(true)
+    for (const key of pageKeys(en)) expect(idSet.has(key.replace(/\.(title|what|how\.\d+|connects\.here|tradeoffs\.\d+)$/, '')), key).toBe(true)
     for (const id of ids) {
-      const handWritten = source.handWrittenGroups.includes(INFO[id as InfoId].group)
       for (const field of ['title', 'what', 'how.0', 'connects.here']) expect(en, `${id}.${field}`).toHaveProperty([`${id}.${field}`])
-      if (handWritten) expect(en, id).not.toHaveProperty([`${id}.connects.product`])
-      else expect(en, id).toHaveProperty([`${id}.connects.product`])
+      // The server's product line is a builder note: not mirrored, for extracted and hand-written pages alike.
+      expect(en, id).not.toHaveProperty([`${id}.connects.product`])
     }
   })
 

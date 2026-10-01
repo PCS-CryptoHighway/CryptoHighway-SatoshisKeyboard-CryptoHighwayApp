@@ -1,0 +1,18 @@
+       0
+ 0:59  up 1 day, 23:52, 7 users, load averages: 236.82 434.29 431.32
+{"mutation": "M1 decision line drawn in the sheet", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× the drawn sheet, every page in EN and TR, holds no product line, no decision line and no chain badge 591ms"], "extra": null}
+{"mutation": "M2 script mirrors the chain badge again", "verdict": "RED", "tests": "Tests  2 failed | 25 passed (27)", "first_failures": ["× no entry carries a builder note: no on-chain badge, no decision reference (plan §0.3, W-izi) 3ms", "× the catalog carries no builder note, and no product code reads one 184ms"], "extra": 0}
+{"mutation": "M3 script mirrors the product line again", "verdict": "RED", "tests": "Tests  2 failed | 25 passed (27)", "first_failures": ["× every EN key belongs to a page (or the sheet labels), and every page has its required keys 3ms", "× the catalog carries no builder note, and no product code reads one 109ms"], "extra": 0}
+{"mutation": "M4 reader reads a product line", "verdict": "RED", "tests": "Tests  2 failed | 25 passed (27)", "first_failures": ["× every entry has every section filled, in both languages 98ms", "× the catalog carries no builder note, and no product code reads one 16ms"], "extra": null}
+{"mutation": "M5 a drawn line equals a server builder note", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× the drawn sheet, every page in EN and TR, holds no product line, no decision line and no chain badge 348ms"], "extra": 0}
+{"mutation": "M6 SOURCE TRACE section dropped", "verdict": "RED", "tests": "Tests  2 failed | 25 passed (27)", "first_failures": ["× the sheet draws the iOS sections in the iOS order, labels from the server catalog 15ms", "× a sheet with codes draws them all; a sheet without draws no section 2ms"], "extra": null}
+{"mutation": "M7 flow codes spill over each other again", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× a code in a flow keeps its 44 px touch area to its own row; beside a value it spills without moving the line 4ms"], "extra": null}
+{"mutation": "M8 promise written while OFFLINE", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× no register: CONNECTING, then OFFLINE with an honest line and no promise; an unknown code is said so 3ms"], "extra": null}
+{"mutation": "M9 a screen code not in the register", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× every code drawn on a screen is in the register 79ms"], "extra": null}
+{"mutation": "M10 a BTC Fall info button removed", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× all five sheets open from the BTC Fall screen; Turkish waits and falls back to English, counted 4ms"], "extra": null}
+{"mutation": "M11 trace table edited by hand", "verdict": "RED", "tests": "Tests  2 failed | 25 passed (27)", "first_failures": ["× the table is the server register’s, every page real, every code in the register 3ms", "× a sheet with codes draws them all; a sheet without draws no section 1ms"], "extra": "info:check exit 1"}
+{"mutation": "M12 a mismatch hides the real-world number", "verdict": "RED", "tests": "Tests  1 failed | 26 passed (27)", "first_failures": ["× step 2: status, both numbers of a mismatch, source, document, measurement, trace code 6ms"], "extra": null}
+{"mutation": "C  control: comment only", "verdict": "green", "tests": "Tests  27 passed (27)", "first_failures": [], "extra": null}
+clean: yes
+
+[exited with code 0]

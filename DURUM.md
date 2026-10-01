@@ -295,6 +295,69 @@ yeni işlem `POSITION_OPEN` der, seans sonunda sunucu kapatır — `GET /sk/lfk/
 `RECORDS` sonuna 7 satır + `SK_API_ONLY` filtresi. (5) BTC Fall yerel koşu listesi hâlâ cihazda (`storage.ts`); sunucu koşuları için
 liste ucu yok. (6) `main`e ff orkestranın.
 
+## 2026-10-02 · W-izi — KAYNAK İZİ + ⓘ temizliği + BTC Fall ⓘ (denetim #41) — dal `sk-w6-iz` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-iz`, Vite 5201 (Opus 5.5 · Medium)
+
+**(1) ⓘ temizliği (iOS `SKBilgiSayfasi`/`SKBilgiKatalog` ile aynı).** Sheet artık iOS bölümlerini iOS sırasıyla çizer: WHAT IT IS ·
+HOW IT WORKS · IN THIS GAME · TRADE-OFFS · LIVE VALUES · SOURCE TRACE · DONE. **Karar satırı ("Decision ref"), ürün satırı (Pro world /
+`urun`, `urunKarari`) ve zincir rozeti (ON-CHAIN · SOLANA) çizilmez — ve aynalanmaz da:** `info-tr-al.ts` üç inşaatçı notunu
+(`urun`, `kararRef`, `zincir`) okumaz; `structure.json` = `{ group }`, `InfoEntry` = `{ title, what, how, inGame, tradeoffs? }`
+("okunmayan alan ekrana düşemez", iOS kuralı). Yan etki: hiç çizilmeyen **197 ürün satırı TR pending'den çıktı** (info pending
+296 → **99** = 35 `btcfall` TR bekliyor + 64 web override). Bölüm etiketleri Server `bilgi:*`'dan TR'li (NEDİR · BU OYUNDA · TAMAM);
+bayat 7 etiket (connects/product/here/decision/chain.*) silindi. İşsiz kalan web tablosu da gitti (K6 emsali "işsiz kural silinir"):
+`surfaceDecision` + `decisionRules`, K6'nın iki ürün-satırı kuralı ("simulated order book", "simulated with virtual dollars"),
+13 ürün satırı KARAR 22 istisnası (`keep` …`.connects.product`). Bu, DURUM K6 açık (3)'ün `strike.result.kararRef` "demo player field"
+maddesini de kapatır (karar satırı artık hiç yok).
+
+**(2) KAYNAK İZİ (DERSLER KARAR 13) — `src/components/kaynak-izi/`.** `TraceCode` (değer rozeti: 8 karakter, etiket rolü, 44 px dokunma),
+iki kademeli balon (`TraceLayer`, iOS `SKIzBalonu` durum makinesi: 1 → kısa cümle + "TAP AGAIN: SOURCE TRACE" · 2 → DURUM rozeti,
+UYUŞMUYOR'da iki sayı, KAYNAK, BELGE (yalnız https, yeni sekme), ERİŞİM, ÖLÇÜLDÜ, CANLI (`/sk/kaynak-izi/:kod/canli` o an), GERÇEKTE,
+HOW IT WORKS sayfa bağları, İZ KODU · 3. dokunuş/dışarı kapatır; tek balon), ⓘ **SOURCE TRACE** bölümü. Kayıt H'nin `sync.ts`'inin
+doldurduğu `useServer.trail`'dan; yoksa dokunuş bir kez daha ister, olmazsa **OFFLINE · SOURCE TRACE WHEN CONNECTED** (söz yalnız
+tutulabilirken). Sayfa → kod tablosu `src/content/info/trace.json`, **Server kaydından üretilir** (`info-tr-al.ts`, iOS
+`izler.py` ile aynı kural): **73 sayfa / 124 bağ = iOS `SKKaynakIziSayfalari` birebir** (Server 24b2d3c7'de iki yoldan ölçüldü) +
+kaydın 158 kodu. Etiketler Server `iz` grubunun **birebir kopyası** (`src/i18n/{en,tr}/iz.json`, parite testi korur; TR hazır).
+Parser Server'ın tam oyuncu kaydını okur (`gercek_karsilik`, null tarihler; eskisi tarihsiz belgeyi düşürüyordu). Ekranda değer
+rozeti: landing BTC fiyatı yanında `FKEZ4MKK` (iOS'un Pro fiyat kartındaki aynı kod). Balon sahnesi: sayfa = `root`, ⓘ sheet
+kendi `info` sahnesi (sheet kapanmaz, Escape önce balonu kapatır, masaüstünde balon sheet sınırında kalır).
+⚠ **Karede yakalanan kusur:** SOURCE TRACE akışında ikinci satır kodunun dokunma alanı birinci satırın üstüne biniyordu (FKEZ4MKK'ya
+dokunuş FK7FSBQG'yi açtı). Düzeltme: akışta her kod kendi 44 px satırı (`inFlow`), balon görünen yazıyı gösterir, isabet düğmenin
+kendi kutusuyla. Nöbette (M7).
+
+**(3) BTC Fall ⓘ.** Server evindeki 5 sayfa ekrandan açılır: başlık `btcfall.page` · SCORE `btcfall.score` · NEXT + THE LADDER
+`btcfall.tiers` (iOS'la aynı yerler) · POWERS `btcfall.powers` · RUN OVER `btcfall.gameover`. TR `btcfall` Server'da bekliyor → EN'e
+düşer, sayılır (35). **Web override (5 × `connects.here`):** web BTC Fall OFFLINE (koşu cihazda kalır, gönderilmez, ödeme yok) ama
+Server metni "sunucu sayar/öder" diyordu; IN THIS GAME satırı web'in yaptığını söyler (K9/K9b emsali). Web sunucuya koşu
+gönderdiği gün override'lar silinir.
+
+**Nöbet** `tests/kaynak-izi.test.ts` **15**: çizilen sheet 203 sayfa × EN/TR — Server kataloğundaki 400 ürün/karar notundan hiçbiri,
+"Decision ref/Design doc/ON-CHAIN · SOLANA/Pro world" yok (Server dosyalarından okunur; yoksa kırmızı = ölçülemedi) · katalogda not
+anahtarı ve okuyan ürün kodu 0 · iOS bölüm sırası + TR etiketler · tablo = kayıt (sayı, sayfa, kod) · kodlu sayfa hepsini çizer,
+kodsuz çizmez · ters bağlar · akış dokunma alanı · ekrandaki her kod kayıtta · balon 1→2→kapalı, canlı unutulur · 1. kademe sözü ·
+2. kademe alanları + UYUŞMUYOR iki sayı · TR · CONNECTING/OFFLINE/KAYITTA YOK · tam kayıt parser'ı · BTC Fall 5 düğme.
+`info.test.ts` + `urun-yuzeyi.test.ts`: `it` silinmedi; karar/ürün satırı denetleyen 6 iddia "çizilen alanlar"a ve "not yok"a
+yöneltildi (konu kalktı), K6 kural sayısı iddiası `k6.en = []`.
+**Mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/w6-iz/mutasyon.txt`): M1 karar satırı çizildi · M2 betik zinciri yeniden
+aynaladı · M3 betik ürün satırını aynaladı · M4 okuyucu ürün satırı okudu · M5 çizilen satır = Server notu · M6 SOURCE TRACE düştü ·
+M7 akış dokunma alanı çakışması · M8 OFFLINE'da söz · M9 kayıtta olmayan ekran kodu · M10 BTC Fall düğmesi silindi · M11 tablo elle
+düzenlendi (+ `info:check` exit 1) · M12 UYUŞMUYOR gerçek sayıyı sakladı · kontrol: yalnız yorum.
+
+**Kanıt (HEAD):** `tsc` 0 · `vitest` **48 dosya · 391/391** (taban e1fee16 aynı ölçümle **376** → +15 yeni, silinen 0) · `vite build`
+OK + crowd-guard 0 isabet · lint **0 hata**, 256 uyarı (taban 255; +1 `code="FKEZ4MKK"` literal'i, nesir değil) · `info:check` 0 bayat
+(Server `origin/sk` **d0a4f1dc**; 24b2d3c7 → d0a4f1dc içerik farkı 0) · ad taraması 0. **Canlı karşılaştırma:** yerel 3000 açıktı →
+`/sk/kaynak-izi` 158 kod = tablonun kaydı birebir, `/canli` (BA57ZPK3) 200. Kareler `karne/web/w6-iz/` **37**: ⓘ terminal.feed +
+BTC Fall sayfası EN/TR × 393/masaüstü · sheet içi FKEZ4MKK 1./2. dokunuş EN/TR × 393/masaüstü · landing değer rozeti 1./2. (EN/TR 393 +
+EN masaüstü) · UYUŞMUYOR UCFVRK48 · OFFLINE 1/2 (istek bilerek kesildi) · BTC Fall ekranı EN/TR × 393/masaüstü · **iOS yan yana 7**
+(değer rozeti 1/2 EN, 2 TR, sheet içi 2, ⓘ terminal.feed, OFFLINE 2, BTC Fall ekranı). Her karede konsol hatası 0 (OFFLINE ikilisinde
+yalnız kesilen istek), yatay taşma 0, inşaatçı notu 0, balon görünür alanda (`kareler.json`).
+
+**Açık / orkestraya:** (1) `crowd-source` "behind the gate" testi yük > ~650'de 5 sn'yi aşıyor — **taban e1fee16 da aynı yükte 2/2
+kırmızı** (yük kaynaklı, W-A1 notu); son tam koşu (yük 257) yeşil. (2) **iOS BTC Fall ⓘ sheet karesi yok → ölçülemedi**; yan yana yalnız
+BTC Fall ekranı (`IOS-btcfall/karne/m4`). M0 yan yana alınmadı (M0 taslağı kararRef basıyordu; referans iOS). (3) Ekranda değer
+rozeti yalnız landing fiyatı; öteki web değerleri (ücret, arcade havuzu…) kayıttaki değerle aynı olduğu ölçülmeden rozet almaz
+(uydurma kaynak yok) — her biri ayrı dilim. (4) Server'a: `btcfall` hâlâ dizin dışı (`elYazisi`'nde değil) + TR bekliyor. (5)
+**Birleşim:** paralel w6 dilimleri `info.json`/`tr-pending.json`/`surface-map.json`'a dokunursa çakışma = birleştiren `npm run info:al`
+koşar (betik tek kaynak), sonra `info:check` 0. (6) `main`e ff orkestranın.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

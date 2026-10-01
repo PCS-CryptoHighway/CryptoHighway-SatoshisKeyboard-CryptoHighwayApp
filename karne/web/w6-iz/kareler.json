@@ -1,0 +1,316 @@
+[
+  {
+    "name": "bilgi-terminal-feed-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-1-sayfa-ici-FKEZ4MKK-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 89
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-2-sayfa-ici-FKEZ4MKK-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 401
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "btcfall-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-btcfall-page-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-terminal-feed-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-1-sayfa-ici-FKEZ4MKK-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 89
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-2-sayfa-ici-FKEZ4MKK-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 381
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "btcfall-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-btcfall-page-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-terminal-feed-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-1-sayfa-ici-FKEZ4MKK-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 109
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-2-sayfa-ici-FKEZ4MKK-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 420
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "btcfall-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-btcfall-page-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-terminal-feed-tr-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-1-sayfa-ici-FKEZ4MKK-tr-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 89
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-2-sayfa-ici-FKEZ4MKK-tr-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 401
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "btcfall-tr-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-btcfall-page-tr-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "bilgi-terminal-costs-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": null,
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-2-UCFVRK48-uyusmuyor-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 337
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-offline-1-FKEZ4MKK-en-393",
+    "errors": 2,
+    "errorSample": [
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 42
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "iz-offline-2-FKEZ4MKK-en-393",
+    "errors": 3,
+    "errorSample": [
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    ],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 182
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-1-FKEZ4MKK-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 89
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-2-FKEZ4MKK-en-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 401
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-1-FKEZ4MKK-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 109
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-2-FKEZ4MKK-tr-393",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 369,
+      "h": 420
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-1-FKEZ4MKK-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 89
+    },
+    "builderNotes": 0
+  },
+  {
+    "name": "landing-iz-2-FKEZ4MKK-en-desktop",
+    "errors": 0,
+    "errorSample": [],
+    "overflowX": false,
+    "bubble": {
+      "inView": true,
+      "w": 380,
+      "h": 381
+    },
+    "builderNotes": 0
+  }
+]
