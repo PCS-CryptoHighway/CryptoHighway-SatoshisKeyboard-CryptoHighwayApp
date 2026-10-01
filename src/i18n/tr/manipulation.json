@@ -1,3 +1,7 @@
 {
-  "ticket.size": "Boyut"
+  "list.title": "ENSTRÜMANLAR",
+  "ticket.size": "Boyut",
+  "tape.title": "ŞERİT",
+  "market.empty": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
+  "market.launch": "BİR TOKEN ÇIKAR"
 }

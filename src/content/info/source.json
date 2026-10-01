@@ -150,6 +150,33 @@
     "manip.records": [
       "connects.here"
     ],
+    "manip.page": [
+      "connects.here"
+    ],
+    "manip.copies": [
+      "connects.here"
+    ],
+    "manip.market": [
+      "connects.here"
+    ],
+    "manip.book": [
+      "connects.here"
+    ],
+    "manip.position": [
+      "connects.here"
+    ],
+    "manip.whale": [
+      "connects.here"
+    ],
+    "launch.status": [
+      "connects.here"
+    ],
+    "launch.sniper": [
+      "connects.here"
+    ],
+    "events.page": [
+      "connects.here"
+    ],
     "terminal.leaderboard": [
       "connects.here"
     ],
@@ -171,14 +198,14 @@
   },
   "keys": {
     "en": 1535,
-    "tr": 1177,
-    "pending": 358
+    "tr": 1168,
+    "pending": 367
   },
   "pendingByReason": {
     "product line is a decision, not translated (server urunKarari)": 191,
     "sheet label with no server twin": 7,
     "sheet label: server manifest not on this ref yet (S-A2)": 4,
     "tr pending (group terminal)": 106,
-    "web override (W3-fiyat price path · K9 crowd)": 50
+    "web override (W3-fiyat price path · K9 crowd)": 59
   }
 }

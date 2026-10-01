@@ -1,5 +1,6 @@
 import { createRng } from '../core/rng'
 import { DAY_MS, utcMidnight } from './competition'
+import { SIM_CROWD } from './crowd'
 
 // YES or NO contracts on real-world events, the way Jupiter Predict runs them: the price is the chance,
 // a correct contract pays $1, and the market closes with the event's result, not with trading.
@@ -79,6 +80,9 @@ const MACRO = [
 
 // Sports and economics events for a UTC day. Their results are simulated in the prototype.
 export function demoMarkets(seed: string, now: number): EventMarket[] {
+  // KARAR 29 (e), Server M3 §9 D3: made-up teams and releases with a result drawn at listing are not events. None is
+  // listed until a real result source is connected; crypto lines (live price, live close) stay.
+  if (!SIM_CROWD) return []
   const day = utcMidnight(now)
   const rng = createRng(`${seed}:events:${day}`)
   const pick = <T,>(items: readonly T[]) => items[rng.int(0, items.length - 1)]!

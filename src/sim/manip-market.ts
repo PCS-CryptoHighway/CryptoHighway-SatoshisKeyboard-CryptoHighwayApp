@@ -28,7 +28,10 @@ export type ManipInstrument = {
   halfLifeMs: number
 }
 
-export const MANIP_INSTRUMENTS: readonly ManipInstrument[] = [
+// The house-priced copies of the game's items. KARAR 29 (Server M3 §9 D4): an instrument is a token real players
+// launched, traded on real orders. Outside the test runner none of these copies is listed and their seeded valuation
+// never answers; the table stays only for the labels on the player's own past orders and positions.
+const COPIES: readonly ManipInstrument[] = [
   { id: 'KEYS', name: 'Sim KEYS', short: 'sKEYS', unit: '1 sim KEYS = 100,000,000 sim key', anchor: 1.04, vol: 0.16, depth: 2_000, tick: 0.001, halfLifeMs: 4 * 60_000 },
   { id: 'H2O', name: 'Sim H2O', short: 'sH2O', unit: '1 sim H2O', anchor: 0.1, vol: 0.2, depth: 1_400, tick: 0.0012, halfLifeMs: 5 * 60_000 },
   { id: 'GOLD', name: 'Sim gold', short: 'sGOLD', unit: '100 sim gold', anchor: 1, vol: 0.18, depth: 900, tick: 0.0015, halfLifeMs: 6 * 60_000 },
@@ -37,7 +40,9 @@ export const MANIP_INSTRUMENTS: readonly ManipInstrument[] = [
   { id: 'RELIC', name: 'Sim relic cosmetic', short: 'sRELIC', unit: 'floor of one sim relic cosmetic NFT', anchor: 45, vol: 0.38, depth: 260, tick: 0.005, halfLifeMs: 15 * 60_000 },
 ]
 
-export const MANIP_BY_ID = Object.fromEntries(MANIP_INSTRUMENTS.map((m) => [m.id, m])) as Record<ManipInstrumentId, ManipInstrument>
+export const MANIP_INSTRUMENTS: readonly ManipInstrument[] = SIM_CROWD ? COPIES : []
+
+export const MANIP_BY_ID = Object.fromEntries(COPIES.map((m) => [m.id, m])) as Record<ManipInstrumentId, ManipInstrument>
 
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
@@ -58,6 +63,8 @@ function h(key: string): number {
 
 // The crowd's slow valuation, before anyone pushes.
 export function basePrice(seed: string, inst: ManipInstrument, t: number): number {
+  // KARAR 29: a valuation drawn from the seed is a made-up crowd. With no instrument listed there is no price: NaN.
+  if (!SIM_CROWD) return Number.NaN
   const s = h(`${seed}:manip:${inst.id}`)
   const swing = 0.62 * valueNoise(s, t / (6 * HOUR)) + 0.3 * valueNoise(s ^ 0x5bd1e995, t / (45 * MINUTE)) + 0.08 * valueNoise(s ^ 0x1b873593, t / (4 * MINUTE))
   return inst.anchor * Math.exp(inst.vol * swing)
@@ -70,6 +77,8 @@ export type Impact = { instrumentId: ManipInstrumentId; at: number; kind: Impact
 
 // The crowd's whales, pumps and dumps: at most one per instrument per five-minute bucket.
 export function botImpacts(seed: string, inst: ManipInstrument, from: number, to: number): Impact[] {
+  // KARAR 29: whales, pumps and dumps come only from real players' orders on the game server; none is generated here.
+  if (!SIM_CROWD) return []
   const s = h(`${seed}:manip-events:${inst.id}`)
   const out: Impact[] = []
   for (let b = Math.floor((from - LOOKBACK_MS) / BUCKET); b <= Math.floor(to / BUCKET); b++) {
@@ -150,6 +159,8 @@ export type Book = { bids: BookLevel[]; asks: BookLevel[] }
 
 // Resting orders around the price, in dollars per level; sizes breathe every second.
 export function bookAt(seed: string, inst: ManipInstrument, mid: number, t: number, levels = 12): Book {
+  // KARAR 29: the book holds real players' limit orders; no depth is invented, so without them both sides are empty.
+  if (!SIM_CROWD) return { bids: [], asks: [] }
   const s = h(`${seed}:book:${inst.id}`)
   const second = Math.floor(t / 1000)
   const side = (dir: 1 | -1) =>
@@ -188,7 +199,8 @@ export function walkBook(book: Book, inst: ManipInstrument, mid: number, side: '
   }
   let price = last
   let size = levels[levels.length - 1]?.size ?? inst.depth
-  while (remaining > 1e-12 && price < mid * 50 && price > mid * 0.02) {
+  // The thinning past the shown levels is invented depth (KARAR 29): with no counterparty an order fills nothing.
+  while (SIM_CROWD && remaining > 1e-12 && price < mid * 50 && price > mid * 0.02) {
     price *= 1 + dir * inst.tick * 1.6
     size = Math.max(size * 0.92, inst.depth * 0.25)
     take(price, size)
@@ -198,6 +210,8 @@ export function walkBook(book: Book, inst: ManipInstrument, mid: number, side: '
 
 // The crowd answers a big push: momentum bots chase it, or sellers fade it. The same order always gets the same answer.
 export function crowdReaction(seed: string, inst: ManipInstrument, orderId: string, at: number, logImpact: number): Impact | null {
+  // KARAR 29: nobody chases or fades a push unless a real player does.
+  if (!SIM_CROWD) return null
   const push = Math.abs(logImpact)
   if (push < 0.004) return null
   const s = seedHash(`${seed}:reaction:${orderId}`)
@@ -221,22 +235,26 @@ export type Print = { at: number; side: 'buy' | 'sell'; price: number; size: num
 
 // The live tape: prices and sizes, no names (names open with the records after the cutoff).
 export function tapeAt(seed: string, inst: ManipInstrument, now: number, impacts: readonly Impact[], count = 14): Print[] {
-  const s = h(`${seed}:tape:${inst.id}`)
   const out: Print[] = []
-  const nowSec = Math.floor(now / 1000)
-  for (let sec = nowSec; out.length < count && sec > nowSec - 90; sec--) {
-    const n = unitHash(s, sec * 3) < 0.45 ? 2 : 1
-    for (let i = 0; i < n; i++) {
-      const at = sec * 1000 + Math.floor(unitHash(s, sec * 7 + i) * 1000)
-      if (at > now) continue
-      const p = priceWith(seed, inst, at, impacts)
-      const up = p >= priceWith(seed, inst, at - 2_000, impacts)
-      const side: 'buy' | 'sell' = up !== unitHash(s, sec * 11 + i) < 0.3 ? 'buy' : 'sell'
-      out.push({ at, side, price: p * (1 + (side === 'buy' ? 0.5 : -0.5) * inst.tick), size: inst.depth * (0.02 + unitHash(s, sec * 13 + i) ** 2 * 0.45), kind: 'crowd' })
+  // KARAR 29: the crowd's prints are generated; outside the test runner the tape is only the player's own orders.
+  if (SIM_CROWD) {
+    const s = h(`${seed}:tape:${inst.id}`)
+    const nowSec = Math.floor(now / 1000)
+    for (let sec = nowSec; out.length < count && sec > nowSec - 90; sec--) {
+      const n = unitHash(s, sec * 3) < 0.45 ? 2 : 1
+      for (let i = 0; i < n; i++) {
+        const at = sec * 1000 + Math.floor(unitHash(s, sec * 7 + i) * 1000)
+        if (at > now) continue
+        const p = priceWith(seed, inst, at, impacts)
+        const up = p >= priceWith(seed, inst, at - 2_000, impacts)
+        const side: 'buy' | 'sell' = up !== unitHash(s, sec * 11 + i) < 0.3 ? 'buy' : 'sell'
+        out.push({ at, side, price: p * (1 + (side === 'buy' ? 0.5 : -0.5) * inst.tick), size: inst.depth * (0.02 + unitHash(s, sec * 13 + i) ** 2 * 0.45), kind: 'crowd' })
+      }
     }
   }
   for (const e of impacts) {
     if (e.instrumentId !== inst.id || e.at > now || e.at <= now - 90_000) continue
+    if (!SIM_CROWD && e.kind !== 'you' && e.kind !== 'liquidation') continue
     out.push({ at: e.at, side: e.logImpact >= 0 ? 'buy' : 'sell', price: priceWith(seed, inst, Math.min(now, e.at + Math.max(1, e.rampMs)), impacts), size: e.size, kind: e.kind })
   }
   return out.sort((a, b) => b.at - a.at).slice(0, count)
@@ -244,6 +262,8 @@ export function tapeAt(seed: string, inst: ManipInstrument, now: number, impacts
 
 // Whales, pumps and dumps on every instrument in the window, newest first.
 export function recentAlarms(seed: string, now: number, windowMs: number, player: readonly Impact[]): Impact[] {
+  // KARAR 29: an alarm is another player's big trade (never your own); those come from the game server. None here.
+  if (!SIM_CROWD) return []
   const out: Impact[] = []
   for (const inst of MANIP_INSTRUMENTS) {
     for (const e of allImpacts(seed, inst, now - windowMs, now, player)) {

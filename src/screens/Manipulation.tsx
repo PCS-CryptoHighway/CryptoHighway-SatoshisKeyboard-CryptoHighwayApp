@@ -426,6 +426,8 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
   const { t } = useTranslation('manipulation')
   const inst = MANIP_BY_ID[pos.instrumentId]
   const mark = priceWith(seed, inst, now, allImpacts(seed, inst, now, now, player))
+  // KARAR 29: a copy with no market has no mark; the engine hands the position back whole on its next tick.
+  if (!Number.isFinite(mark)) return null
   const pnl = positionPnl(pos, mark)
   const exit = walkBook(bookAt(seed, inst, mark, now), inst, mark, pos.side === 'long' ? 'sell' : 'buy', pos.qty, 'qty')
   const closing = Math.max(-pos.margin, positionPnl(pos, exit.avgPrice))
@@ -564,7 +566,73 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
   )
 }
 
+function PageHeader({ now }: { now: number }) {
+  const { t } = useTranslation('manipulation')
+  return (
+    <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
+          {t('page.kicker')}
+          <span className="rounded-sm border border-dashed border-data px-1.5 py-0.5 tracking-[0.2em] text-data">{t('page.badge')}</span>
+          <Info id="manip.page" />
+        </p>
+        <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
+        <p className="mt-1 max-w-[66ch] text-sm text-amber/85">
+          {t('page.intro')}{' '}
+          <Link to="/launch" className="text-amber underline decoration-amber-dim underline-offset-2">
+            {t('page.launchLink')}
+          </Link>
+        </p>
+      </div>
+      <BoardChip now={now} />
+    </header>
+  )
+}
+
+// KARAR 29 (Server M3 §9 D4): instruments are tokens real players launched, read from the game server. Until one is
+// listed there is no price, book or tape to draw: the card says so, and the player's own records stay.
+function EmptyMarket() {
+  const { t } = useTranslation('manipulation')
+  return (
+    <section className="rounded-lg border border-line bg-panel p-4 text-xs lg:self-start">
+      <p className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        {t('list.title')} <Info id="manip.copies" />
+      </p>
+      <p className="font-bold tracking-[0.15em] text-amber">{t('market.empty')}</p>
+      <p className="mt-1.5 max-w-[60ch] text-amber-dim">{t('market.emptyBody')}</p>
+      <Link to="/launch" className="pressable mt-3 inline-block rounded-md border border-amber px-3 py-1.5 font-bold tracking-[0.15em] text-amber">
+        {t('market.launch')}
+      </Link>
+    </section>
+  )
+}
+
+function EmptyManipulation() {
+  const seed = useGame((s) => s.worldSeed)
+  const player = useGame((s) => s.manip.impacts)
+  const now = useClockNow(500)
+  return (
+    <div className="min-h-dvh">
+      <AppBar />
+      <main className="mx-auto max-w-[1320px] px-3 py-4">
+        <PageHeader now={now} />
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <EmptyMarket />
+          <div className="min-w-0 space-y-3">
+            <PositionsCard seed={seed} now={now} player={player} />
+            <RecordsCard seed={seed} now={now} />
+          </div>
+        </div>
+      </main>
+    </div>
+  )
+}
+
 export function Manipulation() {
+  return MANIP_INSTRUMENTS.length > 0 ? <MarketManipulation /> : <EmptyManipulation />
+}
+
+function MarketManipulation() {
   const { t } = useTranslation('manipulation')
   const seed = useGame((s) => s.worldSeed)
   const player = useGame((s) => s.manip.impacts)
@@ -620,23 +688,7 @@ export function Manipulation() {
     <div className="min-h-dvh">
       <AppBar />
       <main className="mx-auto max-w-[1320px] px-3 py-4">
-        <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
-          <div className="min-w-0">
-            <p className="flex flex-wrap items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
-              {t('page.kicker')}
-              <span className="rounded-sm border border-dashed border-data px-1.5 py-0.5 tracking-[0.2em] text-data">{t('page.badge')}</span>
-              <Info id="manip.page" />
-            </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
-            <p className="mt-1 max-w-[66ch] text-sm text-amber/85">
-              {t('page.intro')}{' '}
-              <Link to="/launch" className="text-amber underline decoration-amber-dim underline-offset-2">
-                {t('page.launchLink')}
-              </Link>
-            </p>
-          </div>
-          <BoardChip now={now} />
-        </header>
+        <PageHeader now={now} />
 
         <AlarmStrip alarms={alarms} now={now} />
 

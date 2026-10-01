@@ -13,6 +13,8 @@ import { join } from 'node:path'
 // Each marker lives only inside one generator's body (file in brackets). Keep this list in step with src/sim/*.
 // Measured 2026-09-30 with the generators forced on: 24 of these land in the bundle. legend:rival and perps-* don't
 // even then (the presenter is dev-only; the perps flow has had no caller since F): kept so a future wire-up fails here.
+// K9b (2026-10-01, forced on): the 10 KARAR 29 markers below all land. Three gates have no string in their body
+// (recentAlarms, walkBook's invented depth, the empty MANIP_INSTRUMENTS list): tests/crowd-market.test.ts guards them.
 export const MARKERS = [
   ['who else is long', 'sim/chat.ts slotMessage (ambient lines)'],
   ['revenge arc loading', 'sim/handles.ts CHAT_AFTER_LOSS'],
@@ -42,6 +44,17 @@ export const MARKERS = [
   [':feed:', 'screens/Arcade.tsx feedLines'],
   ['transparency-open', 'screens/Transparency.tsx ledger model'],
   ['buyback-fill', 'screens/Transparency.tsx fillCurve'],
+  // KARAR 29 (K9b): the generated market of manipulation mode, the launchpad crowd and the made-up event list.
+  [':manip:', 'sim/manip-market.ts basePrice (seeded crowd valuation)'],
+  ['manip-events', 'sim/manip-market.ts botImpacts (whales, pumps, dumps)'],
+  [':reaction:', 'sim/manip-market.ts crowdReaction'],
+  [':book:', 'sim/manip-market.ts bookAt (invented depth)'],
+  [':tape:', 'sim/manip-market.ts tapeAt (crowd prints)'],
+  [':flow:', 'sim/launchpad.ts flowsAt (snipers, crowd buys and sells, whales, scheduled rug)'],
+  [':holders:', 'sim/launchpad.ts holders die'],
+  ['crowd-panic', 'sim/launchpad.ts panicSale (PANIC_SHARE)'],
+  ['Harbor City FC', 'sim/events.ts demoMarkets (made-up teams)'],
+  ['A demo match with a simulated result', 'sim/events.ts demoMarkets (drawn result)'],
 ]
 
 function jsFiles(dir) {
