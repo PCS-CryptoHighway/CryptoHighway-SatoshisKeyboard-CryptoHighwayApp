@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T21:38:22.349Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "24b2d3c7",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/cutoff/2026-09-30"
+  },
+  "status": 401,
+  "body": {
+    "status": "error",
+    "message": "Unauthorized",
+    "code": "INVALID_CREDENTIAL"
+  }
+}

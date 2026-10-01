@@ -177,7 +177,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                   </>
                 ) : (
                   <>
-                    <span className="tracking-[0.15em]">{t('appbar:guide')}</span> {guide.next ? `${guide.done.length}/${guide.steps.length}` : '✓'}
+                    <span className="tracking-[0.15em]">{t('appbar:guide')}</span> {guide.chip}
                   </>
                 )}
               </Popover.Trigger>

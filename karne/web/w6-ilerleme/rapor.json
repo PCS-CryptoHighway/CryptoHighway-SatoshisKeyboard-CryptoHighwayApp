@@ -1,0 +1,190 @@
+[
+  {
+    "shot": "streak-en-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "streak-en-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "streak-tr-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "streak-tr-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "profile-en-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "profile-en-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "profile-tr-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "profile-tr-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "leaderboards-en-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server, which this web build doesn’t read yet.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "leaderboards-en-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server, which this web build doesn’t read yet.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "leaderboards-tr-393",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server, which this web build doesn’t read yet.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "leaderboards-tr-desktop",
+    "errors": [],
+    "overflow": 0,
+    "asked": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ],
+    "progressAsked": [],
+    "serverLines": [
+      "game server, which this web build doesn’t read yet.",
+      "game server keeps this for a signed-in player."
+    ]
+  },
+  {
+    "shot": "guide-popover-en-393",
+    "chip": true
+  }
+]

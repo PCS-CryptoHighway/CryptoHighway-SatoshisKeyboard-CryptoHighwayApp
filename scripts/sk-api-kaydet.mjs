@@ -44,8 +44,17 @@ export const RECORDS = [
   ['sk-forge-seeds', '/sk/forge/seeds'],
   ['sk-packs', '/sk/packs'],
   ['sk-packs-openings', '/sk/packs/openings'],
+  // W5-ilerleme: the player's progress (all need a player → 401 without a token)
+  ['sk-streak', '/sk/streak'],
+  ['sk-path', '/sk/path'],
+  ['sk-cutoff-next', '/sk/cutoff/next'],
+  ['sk-cutoff-history', '/sk/cutoff/history?limit=5'],
+  ['sk-cutoff-window', '/sk/cutoff/2026-09-30'],
+  ['sk-boards-me', '/sk/boards/me'],
+  ['quests-home', '/quests/home'],
 ]
-// Only some records, the others stay as they were recorded: names after the base URL, or SK_API_ONLY=name1,name2.
+// Only some records, the others stay as they were recorded: names after the base URL, or SK_API_ONLY=name1,name2
+// (a slice adds its own without re-recording the others).
 const ONLY = process.argv.slice(3)
 const ONLY_ENV = process.env.SK_API_ONLY ? process.env.SK_API_ONLY.split(',') : []
 const picked = (name) => (ONLY.length === 0 && ONLY_ENV.length === 0) || ONLY.includes(name) || ONLY_ENV.includes(name)

@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { callSim } from '../sim/bridge'
-import { nextCutoffAt } from '@ch/sk-core/rules/competition'
-import { runCutoff } from './cutoff'
+import { rollLocalWindow } from './sunucu/ilerleme'
 import { ARCADE_MARKET_BY_ID, poolScale } from '@ch/sk-core/config/arcade-markets'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
@@ -319,18 +318,10 @@ export function useGameEngine() {
     return () => window.clearInterval(id)
   }, [])
 
-  // Daily cutoff at 00:00 UTC on the game clock.
+  // 00:00 UTC on the game clock: the local window moves to the new day. The cutoff itself (boards frozen, rewards
+  // paid, the record signed) is the game server's; its ceremony draws only the server's record (store/sunucu/ilerleme.ts).
   useEffect(() => {
-    const id = window.setInterval(() => {
-      const { competition } = useGame.getState()
-      if (competition.windowStart > clock.now()) {
-        // The presenter can send the clock back to real time; a window never starts in the future.
-        useGame.setState({ competition: { ...competition, windowStart: clock.now() } })
-      } else {
-        const due = nextCutoffAt(competition.windowStart)
-        if (clock.now() >= due) void runCutoff(due, true)
-      }
-    }, 1_000)
+    const id = window.setInterval(() => void rollLocalWindow(clock.now()), 1_000)
     return () => window.clearInterval(id)
   }, [])
 

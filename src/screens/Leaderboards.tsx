@@ -1,25 +1,19 @@
 import type { TFunction } from 'i18next'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { ServerLine } from '../components/guide/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { clock } from '../core/clock'
 import { KEY_PER_KEYS, fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
-import { arcadeBoard, type ArcadeBoardRow } from '@ch/sk-core/rules/arcade'
-import { manipBoard, type ManipBoardRow } from '@ch/sk-core/rules/manip-board'
-import { lfaBoard, type LfaBoardRow } from '@ch/sk-core/rules/lfa'
-import { mergeFallBoard, type MfBoardRow } from '@ch/sk-core/rules/merge-fall'
-import { arenaBoard, type ArenaBoardRow } from '@ch/sk-core/rules/arena'
-import { callSim } from '../sim/bridge'
-import { DAY_MS, monthKey, nextCutoffAt, utcMidnight, weekKey } from '@ch/sk-core/rules/competition'
-import type { LaneBoard, TeamBoard } from '@ch/sk-core/rules/craft-field'
+import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
 import { laneReward } from '@ch/sk-core/rules/rewards'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
+import type { MyLane } from '../api/ilerleme'
 import type { ServerLane } from '../api/sk'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
-import { useGame, utcDayKey } from '../store/store'
+import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
 
 type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
@@ -59,31 +53,6 @@ const JOIN_HINT: Record<Lane, string> = {
   winRate: 'join.ranked',
 }
 
-function craftPlayer() {
-  const s = useGame.getState()
-  if (!s.wallet) return null
-  const kb = s.keyboards.find((k) => k.id === s.equippedId && k.trialEndsAt == null) ?? s.keyboards.find((k) => k.trialEndsAt == null)
-  const start = s.competition.windowStart
-  return {
-    handle: s.wallet.handle,
-    tier: kb?.tier ?? ('standard' as Tier),
-    plus: kb?.plus ?? 0,
-    startBalance: s.competition.startBalance,
-    teamId: s.competition.teamId,
-    trades: s.history.filter((t) => t.mode === 'ranked' && !t.waived && t.closedAt >= start).map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
-  }
-}
-
-function fromLane(board: LaneBoard, lane: Lane, pool: number): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
-  const reward = (rank: number) => {
-    if (lane === 'volume' || lane === 'winRate' || pool === 0) return ''
-    const r = laneReward(rank, pool)
-    return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), 2) : ''
-  }
-  const map = (r: LaneBoard['rows'][number]): Row => ({ ...r, reward: reward(r.rank) })
-  return { rows: board.rows.map(map), you: board.you ? map(board.you) : null, ranked: board.ranked, ghost: board.ghost ? map(board.ghost) : null }
-}
-
 // KARAR 21: with the game server as crowd source a lane's rows are the server's (GET /sk/boards, today's window).
 // A lane or period the server has no board for (volume, win rate, all-time, teams) keeps its empty line.
 function serverLaneOf(lane: Lane, period: Period): ServerLane | null {
@@ -119,6 +88,21 @@ function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]
   return { rows: view.rows.map(row), you: view.you && row(view.you), ranked: view.total, ghost: null }
 }
 
+type View = { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null }
+
+// What today's cutoff would pay the player's place, as the server computed it (`preview`, KEYS in key units).
+function previewText(p: MyLane['preview']): string {
+  if (p.key > 0) return fmtKeys(p.key, 2)
+  return p.h2o > 0 ? `${fmtAmount(p.h2o, 1)} H2O` : ''
+}
+
+// The player's own row: the crowd board's `me` when the server sent rows, else the player's place on that lane from
+// GET /sk/boards/me (no other player is drawn for it, and no count unless the crowd board gave one).
+function withMine(view: View, mine: MyLane | null, lane: Lane, t: TFunction): View {
+  if (view.you || !mine || mine.rank == null) return view
+  return { ...view, you: { rank: mine.rank, handle: t('you'), value: mine.score ?? 0, you: true, reward: previewText(mine.preview) } }
+}
+
 const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yourShare: 0, yourReward: 0 }
 
 function formatValue(lane: Lane, v: number, t: TFunction) {
@@ -133,130 +117,19 @@ export function Leaderboards() {
   const { t } = useTranslation('boards')
   const [lane, setLane] = useState<Lane>('account')
   const [period, setPeriod] = useState<Period>('daily')
-  const [simBoard, setBoard] = useState<{ rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } | null>(null)
-  const [team, setTeam] = useState<TeamBoard | null>(null)
-  const windowStart = useGame((s) => s.competition.windowStart)
-  const lastCutoff = useGame((s) => s.cutoffs[0] ?? null)
   const now = useClockNow(1_000)
   const periodic = lane === 'tradeAvg' || lane === 'account'
-  const serverLane = CROWD_SOURCE === 'server' ? serverLaneOf(lane, period) : null
-  // undefined = the server has not answered yet.
-  const server = useServerLaneBoard(serverLane)
-  const board = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(laneBoardView(server), lane, period)) : simBoard
-
-  useEffect(() => {
-    if (CROWD_SOURCE === 'server') {
-      setTeam(NO_TEAMS)
-      return
-    }
-    let cancelled = false
-    const refresh = async () => {
-      const s = useGame.getState()
-      const at = clock.now()
-      const player = craftPlayer()
-      if (lane === 'arcade') {
-        const start = s.competition.windowStart
-        const rounds = s.arcade.filter((e) => e.settlement && e.closeAt > start)
-        const profit = rounds.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0)
-        const b = arcadeBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && rounds.length > 0 ? { handle: s.wallet.handle, profit, rounds: rounds.length } : null, top: 20 })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arcadeH2OPool), 1)} H2O` : '')
-        const map = (r: ArcadeBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: 'standard', plus: 0, value: r.profit, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if (lane === 'arena') {
-        const start = s.competition.windowStart
-        const matches = [...s.arena.duels, ...s.arena.royales].filter((m) => m.at > start)
-        const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = arenaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && matches.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, points: matches.reduce((n, m) => n + m.points, 0), matches: matches.length } : null, top: 20 })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.arenaH2OPool), 1)} H2O` : '')
-        const map = (r: ArenaBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.points, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if (lane === 'mergeFall') {
-        const start = s.competition.windowStart
-        const games = s.mergeFall.games.filter((g) => g.at > start)
-        const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = mergeFallBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && games.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...games.map((g) => g.score)), games: games.length } : null, top: 20 })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.mergeH2OPool), 1)} H2O` : '')
-        const map = (r: MfBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.score, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if (lane === 'lfa') {
-        const start = s.competition.windowStart
-        const runs = s.lfa.runs.filter((r) => r.at > start)
-        const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = lfaBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && runs.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, score: Math.max(...runs.map((r) => r.score)), runs: runs.length } : null, top: 20 })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.lfaH2OPool), 1)} H2O` : '')
-        const map = (r: LfaBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.score, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if (lane === 'manip') {
-        const start = s.competition.windowStart
-        const realized = s.manip.realized.filter((r) => r.at > start)
-        const pnlPct = (realized.reduce((n, r) => n + r.pnl, 0) / Math.max(1, s.competition.startBalance)) * 100
-        const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = manipBoard({ seed: s.worldSeed, dayKey: utcDayKey(start), dayStart: start, now: at, you: s.wallet && realized.length > 0 ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct, orders: realized.length } : null, top: 20 })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.manipH2OPool), 1)} H2O` : '')
-        const map = (r: ManipBoardRow): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.pnlPct, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if (lane === 'play') {
-        const start = s.competition.windowStart
-        const playTrades = s.history.filter((h) => (h.mode ?? 'fun') === 'fun' && !h.waived && h.closedAt >= start)
-        const pnlPct = (playTrades.reduce((n, h) => n + h.pnlNet, 0) / Math.max(1, s.competition.startBalance)) * 100
-        const kb = s.keyboards.find((k) => k.id === s.equippedId)
-        const b = await callSim('playBoard', {
-          seed: s.worldSeed,
-          dayKey: utcDayKey(start),
-          dayStart: start,
-          now: at,
-          playersLive: DEMO.field.playersLive,
-          you: s.wallet ? { handle: s.wallet.handle, tier: kb?.tier ?? 'standard', plus: kb?.plus ?? 0, pnlPct } : null,
-          top: 20,
-        })
-        const reward = (rank: number) => (rank <= 100 ? `${fmtAmount(laneReward(rank, DEMO.rewards.playH2OPool), 1)} H2O` : '')
-        const map = (r: (typeof b.rows)[number]): Row => ({ rank: r.rank, handle: r.handle, tier: r.tier, plus: r.plus, value: r.pnlPct, you: r.you, reward: reward(r.rank) })
-        if (!cancelled) setBoard({ rows: b.rows.map(map), you: b.you ? map(b.you) : null, ranked: b.total, ghost: null })
-        return
-      }
-      if ((lane === 'tradeAvg' || lane === 'account') && period !== 'daily') {
-        const since = period === 'weekly' ? Date.parse(`${weekKey(at)}T00:00:00Z`) : period === 'monthly' ? Date.parse(`${monthKey(at)}-01T00:00:00Z`) : 0
-        const days = period === 'all' ? Math.max(1, s.cutoffs.length + 1) : Math.max(1, Math.ceil((utcMidnight(at) + DAY_MS - since) / DAY_MS))
-        const past = s.cutoffs.filter((c) => c.windowStart >= since)
-        const today = player?.trades ?? []
-        const trades = past.reduce((n, c) => n + c.craftTrades, 0) + today.length
-        const account = past.reduce((n, c) => n + (c.account ?? 0), 0) + (today.reduce((n, x) => n + x.pnlNet, 0) / Math.max(1, s.competition.startBalance)) * 100
-        const avg = trades > 0 ? (past.reduce((n, c) => n + (c.tradeAvg ?? 0) * c.craftTrades, 0) + today.reduce((n, x) => n + x.pnlPct, 0)) / trades : 0
-        const pool = period === 'weekly' ? DEMO.rewards.weeklyPool : period === 'monthly' ? DEMO.rewards.monthlyPool : 0
-        const b = await callSim('periodBoard', {
-          seed: s.worldSeed,
-          periodKey: period === 'all' ? 'all-time' : period === 'weekly' ? weekKey(at) : monthKey(at),
-          days,
-          lane,
-          pool,
-          player: player && trades > 0 ? { handle: player.handle, tier: player.tier, plus: player.plus, value: lane === 'account' ? account : avg, trades } : null,
-          top: 20,
-        })
-        if (!cancelled) setBoard(fromLane(b, lane, pool))
-        return
-      }
-      const b = await callSim('craftBoards', { seed: s.worldSeed, windowStart: s.competition.windowStart, now: at, player, top: 20 })
-      if (cancelled) return
-      setTeam(b.team)
-      if (lane !== 'team') setBoard(fromLane(b[lane], lane, lane === 'volume' || lane === 'winRate' ? 0 : 625))
-    }
-    void refresh()
-    const id = window.setInterval(() => void refresh(), 2_000)
-    return () => {
-      cancelled = true
-      window.clearInterval(id)
-    }
-  }, [lane, period, periodic, windowStart])
+  const serverLane = serverLaneOf(lane, period)
+  // The rows are the crowd's (KARAR 21: only the server's, only with the server as crowd source); undefined = not answered.
+  const server = useServerLaneBoard(CROWD_SOURCE === 'server' ? serverLane : null)
+  // The player's own place, the next cutoff and the last record are the server's too (GET /sk/boards/me,
+  // /sk/cutoff/next, /sk/cutoff/history), never the browser's local boards or window.
+  const mine = useMyBoards()
+  const next = useNextCutoff()
+  const lastCutoff = useCutoffHistory()?.data?.records[0] ?? null
+  const myLane = serverLane ? (mine?.data?.lanes.find((l) => l.lane === serverLane) ?? null) : null
+  const board = CROWD_SOURCE === 'server' && server === undefined ? null : withMine(fromServer(laneBoardView(server ?? null), lane, period), myLane, lane, t)
+  const team = NO_TEAMS
 
   const max = board ? Math.max(0.0001, ...board.rows.map((r) => Math.abs(r.value))) : 1
   const groups: readonly Group[] = ['ranked', 'fun', 'unrewarded']
@@ -271,7 +144,7 @@ export function Leaderboards() {
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('title')}</h1>
           </div>
           <p className="flex items-center gap-2 text-sm tabular-nums">
-            {t('cutoffIn')} <b className="text-amber">{fmtDuration(nextCutoffAt(windowStart) - now)}</b> <Info id="craft.cutoff" />
+            {t('cutoffIn')} <b className="text-amber">{fmtDuration(cutoffMoment(now, next?.data) - now)}</b> <Info id="craft.cutoff" />
           </p>
         </header>
 
@@ -288,7 +161,6 @@ export function Leaderboards() {
                     type="button"
                     onPointerDown={() => {
                       setLane(l.id)
-                      setBoard(null)
                       if (l.id !== 'tradeAvg' && l.id !== 'account') setPeriod('daily')
                     }}
                     className={`rounded-sm border px-2.5 py-1 text-[11px] ${lane === l.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
@@ -309,7 +181,6 @@ export function Leaderboards() {
                 type="button"
                 onPointerDown={() => {
                   setPeriod(p)
-                  setBoard(null)
                 }}
                 className={`rounded-sm border px-2 py-0.5 text-[10px] tracking-[0.15em] ${period === p ? 'border-amber text-amber' : 'border-line text-amber-dim'}`}
               >
@@ -406,7 +277,9 @@ export function Leaderboards() {
                   </div>
                 )}
                 {/* KARAR 21: with no real board, the join hint would promise a place that can't appear. */}
-                {board.ranked == null ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
+                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
+                {/* The player's own place is the server's: without its answer, the one honest line instead of a row. */}
+                {serverLane && !mine?.data && <ServerLine answer={mine} className="mt-2 text-amber-faint" />}
               </>
             )}
           </section>
