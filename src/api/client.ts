@@ -23,7 +23,7 @@ export type RequestOptions = {
   // Needs a signed-in player: without a session the call is not made at all.
   auth?: boolean
   signal?: AbortSignal
-  method?: 'GET' | 'POST' | 'PATCH'
+  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
   body?: unknown
   headers?: Record<string, string>
 }

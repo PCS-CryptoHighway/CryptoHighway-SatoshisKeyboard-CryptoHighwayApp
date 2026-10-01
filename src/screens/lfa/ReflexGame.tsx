@@ -11,61 +11,50 @@ import { emit } from '../../fx/particles'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { seedHash } from '@ch/sk-core/rules/hash'
 import {
+  LFA_AFFIXES,
   LFA_BASE_BY_ID,
   REFLEX,
   TARGET_CODES,
   comboMultiplier,
-  comboWindowMs,
   dropChance,
-  hitPoints,
   loadoutEffects,
-  maxTargetsAt,
-  rollDrop,
-  targetCode,
-  targetLifeMs,
-  type LfaEffects,
+  type LfaAffixId,
+  type LfaBaseId,
+  type LfaDrop,
 } from '@ch/sk-core/rules/lfa'
-import { lfaLoadout, useGame, type LfaItem, type LfaRun } from '../../store/store'
+import type { LaserLedger, LaserResult, LaserStart, LfkItem } from '../../api/m4'
+import { finishLaser, startLaser, useLfkMe, useM4Own, whyKey, type M4Answer, type M4Fail } from '../../store/sunucu/m4'
+import { lfaLoadout, useGame, type LfaRun } from '../../store/store'
+import { LaserRun, type LaserLoadoutItem, type LaserSummary } from './laserRun'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
-
-type Target = { code: string; bornAt: number; life: number }
-
-type Run = {
-  id: string
-  seed: number
-  startedAt: number
-  targets: Target[]
-  nextSpawnAt: number
-  spawnIndex: number
-  combo: number
-  maxCombo: number
-  windowMax: number
-  windowEnd: number
-  score: number
-  hits: number
-  misses: number
-  wrong: number
-  reactionSum: number
-  rolls: number
-  drops: number
-  pouchGold: number
-  dropTier: number
-  slowUntil: number
-  overcharge: number
-  lucky: boolean
-  shield: boolean
-  used: string[]
-  effects: LfaEffects
-  loadout: LfaItem[]
-}
 
 type Hud = { left: number; score: number; combo: number; windowPct: number; hits: number; misses: number }
 type Pop = { id: number; x: number; y: number; text: string; tone: 'hit' | 'drop' | 'bad' }
 type Beam = { id: number; x: number; y: number }
 
+// One item slot as the power keys show it, from a local item or one on the game account.
+type Slot = { id: string; activeId: string; activeName: string; label: string }
+
+// Where the run's numbers come from. A server run is replayed by the game server, which alone decides the result;
+// a local run counts in this browser only (no session, or the server did not start one: `note` says why).
+type Live = { run: LaserRun; t0: number; slots: (Slot | null)[]; server: LaserStart | null; note: M4Fail | null; localId: string }
+type Outcome =
+  | { kind: 'local'; run: LfaRun; note: M4Fail | null }
+  | { kind: 'sending'; preview: LaserSummary }
+  | { kind: 'server'; res: LaserResult }
+  | { kind: 'void'; preview: LaserSummary; code: string }
+  | { kind: 'unsent'; preview: LaserSummary; fail: M4Fail; runId: string; ledger: LaserLedger }
+
 const IDLE_HUD: Hud = { left: REFLEX.runMs, score: 0, combo: 0, windowPct: 0, hits: 0, misses: 0 }
 const DIGITS = ['Digit1', 'Digit2', 'Digit3']
+
+function serverStats(it: LfkItem): LaserLoadoutItem | null {
+  if (!(it.baseId in LFA_BASE_BY_ID) || !(it.affix in LFA_AFFIXES)) return null
+  return { id: it.id, baseId: it.baseId as LfaBaseId, rarity: it.rarity, plus: it.plus, roll: it.roll, affix: it.affix as LfaAffixId, affixRoll: it.affixRoll }
+}
+
+const serverSlot = (it: LfkItem): Slot => ({ id: it.id, activeId: it.active.id, activeName: it.active.name, label: `${it.name}${it.plus > 0 ? ` +${it.plus}` : ''}` })
 
 // The reflex half of LFA: laser targets burn on the keycaps; hit them before they fade.
 export function ReflexGame({ onFocus }: { onFocus: () => void }) {
@@ -73,22 +62,36 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
   const tier = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId)?.tier ?? 'standard')
   const loadoutIds = useGame((s) => s.lfa.loadout)
   const items = useGame((s) => s.lfa.items)
+  const own = useM4Own()
+  const lfk = useLfkMe()
   const kbRef = useRef<KeyboardApi>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
-  const runRef = useRef<Run | null>(null)
+  const liveRef = useRef<Live | null>(null)
   const timers = useRef(new Set<number>())
   const seq = useRef(0)
+  const mounted = useRef(true)
   const [phase, setPhase] = useState<'idle' | 'countdown' | 'live' | 'done'>('idle')
   const [count, setCount] = useState(3)
+  const [waiting, setWaiting] = useState(false)
   const [hud, setHud] = useState<Hud>(IDLE_HUD)
   const [rolls, setRolls] = useState(0)
   const [pops, setPops] = useState<Pop[]>([])
   const [beams, setBeams] = useState<Beam[]>([])
   const [banner, setBanner] = useState<{ id: number; text: string; color: string } | null>(null)
   const [used, setUsed] = useState<string[]>([])
-  const [result, setResult] = useState<LfaRun | null>(null)
+  const [runSlots, setRunSlots] = useState<(Slot | null)[] | null>(null)
+  const [runNote, setRunNote] = useState<{ server: LaserStart | null; note: M4Fail | null } | null>(null)
+  const [outcome, setOutcome] = useState<Outcome | null>(null)
 
-  const loadout = loadoutIds.map((id) => items.find((i) => i.id === id) ?? null)
+  // With a game account the slots are the account's items; without one, this browser's.
+  const localSlots: (Slot | null)[] = loadoutIds.map((id) => {
+    const it = items.find((i) => i.id === id)
+    if (!it) return null
+    const active = LFA_BASE_BY_ID[it.baseId].active
+    return { id: it.id, activeId: active.id, activeName: active.name, label: itemName(it) }
+  })
+  const accountSlots: (Slot | null)[] | null = own && lfk ? [0, 1, 2].map((k) => (lfk.loadout[k] ? serverSlot(lfk.loadout[k]!) : null)) : null
+  const slots = runSlots ?? accountSlots ?? localSlots
 
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -125,138 +128,83 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     for (const code of TARGET_CODES) kbRef.current?.keyElement(code)?.classList.remove('target', 'hit', 'faded')
   }
 
-  const breakCombo = (r: Run, t: number) => {
-    if (r.combo === 0) return
-    if (r.shield) {
-      r.shield = false
-      r.windowEnd = t + r.windowMax
-      say('COOL HEAD · COMBO SAVED', palette.data)
-      play('stamp', { gain: 0.5 })
-      return
-    }
-    const lost = r.combo
-    r.combo = 0
-    r.windowMax = comboWindowMs(0, r.effects.windowMs)
-    kbRef.current?.setHeat(0)
-    if (lost >= 5) {
-      say(`COMBO ${lost} BROKEN`, palette.ember)
-      play('hiss', { gain: 0.35 })
-    }
-  }
-
-  const rollForDrop = (r: Run, code: string) => {
-    const g = useGame.getState()
-    const force = g.forceLfaRelic ? 'relic' : g.lfa.firstDropDone ? null : 'item'
-    const drop = rollDrop({ seed: g.worldSeed, runId: r.id, index: r.rolls++, combo: r.combo, bonusPct: r.effects.dropPct + (r.lucky ? 100 : 0), force })
-    r.lucky = false
-    if (drop.kind === 'none') {
-      say(t('reflex.banner.noDrop', { combo: r.combo, pct: Math.round(drop.chance * 100) }))
-      return
-    }
-    const grant = g.grantLfaDrop(drop, 'reflex', clock.now())
-    r.drops += 1
+  const burst = (code: string, kind: 'keycap' | 'spark', count: number, scale: number) => {
     const c = keyCenter(code)
     const box = wrapRef.current?.getBoundingClientRect()
-    if (c && box) emit('keycap', box.left + c.x, box.top + c.y, 40, 1.3)
+    if (c && box) emit(kind, box.left + c.x, box.top + c.y, count, scale)
+  }
+
+  // A drop roll as the run made it. Locally the item or gold is granted now; on a server run it is the preview of
+  // what the server's replay will grant (the same seed, the same roll).
+  const onDrop = (drop: LfaDrop, code: string | null, server: boolean): number => {
+    if (drop.kind === 'none') {
+      say(t('reflex.banner.noDrop', { combo: liveRef.current?.run.combo ?? 0, pct: Math.round(drop.chance * 100) }))
+      return 0
+    }
+    if (code) burst(code, 'keycap', 40, 1.3)
+    if (server) {
+      if (drop.kind === 'item') {
+        play('rarity', { gain: 0.7, rate: drop.rarity === 'relic' ? 1.35 : drop.rarity === 'epic' ? 1.2 : 1 })
+        say(t('banner.drop', { item: LFA_BASE_BY_ID[drop.baseId].name, rarity: RARITY_LABEL[drop.rarity] }), RARITY_COLOR[drop.rarity])
+      } else {
+        play('chime', { gain: 0.5 })
+        say(t('banner.dropGold', { gold: fmtInt(drop.gold) }))
+      }
+      return 1
+    }
+    const grant = useGame.getState().grantLfaDrop(drop, 'reflex', clock.now())
     if (grant.item) {
       play('rarity', { gain: 0.7, rate: grant.item.rarity === 'relic' ? 1.35 : grant.item.rarity === 'epic' ? 1.2 : 1 })
       say(t('banner.drop', { item: itemName(grant.item), rarity: RARITY_LABEL[grant.item.rarity] }), RARITY_COLOR[grant.item.rarity])
     } else {
-      r.pouchGold += grant.gold
       play('chime', { gain: 0.5 })
       say(t('banner.dropGold', { gold: fmtInt(grant.gold) }))
     }
+    return 1
   }
 
-  const hit = (r: Run, code: string, at: number): boolean => {
-    const i = r.targets.findIndex((x) => x.code === code)
-    if (i < 0) return false
-    const tg = r.targets[i]!
-    r.targets.splice(i, 1)
-    const reaction = at - tg.bornAt
-    r.combo += r.overcharge > 0 ? 2 : 1
-    if (r.overcharge > 0) r.overcharge -= 1
-    r.maxCombo = Math.max(r.maxCombo, r.combo)
-    r.hits += 1
-    r.reactionSum += Math.min(1, reaction / tg.life)
-    const points = hitPoints(r.combo, reaction, tg.life, r.effects.pointsPct)
-    r.score += points
-    r.windowMax = comboWindowMs(r.combo, r.effects.windowMs)
-    r.windowEnd = at + r.windowMax / (1 - r.effects.drainPct / 100)
-    const el = kbRef.current?.keyElement(code)
-    el?.classList.remove('target')
-    el?.classList.add('hit')
-    later(() => el?.classList.remove('hit'), 140)
-    kbRef.current?.setHeat(Math.min(1, r.combo / 25))
-    play('zap', { gain: 0.45, rate: 1 + Math.min(r.combo, REFLEX.comboCap) / 80 })
-    const c = keyCenter(code)
-    const box = wrapRef.current?.getBoundingClientRect()
-    if (c && box) emit('spark', box.left + c.x, box.top + c.y, 8 + Math.min(30, r.combo), 0.7 + Math.min(r.combo, 40) / 60)
-    pop(code, `+${fmtInt(points)}`, 'hit')
-    const tier = Math.floor(r.combo / REFLEX.dropEvery)
-    if (tier > r.dropTier) {
-      r.dropTier = tier
-      kbRef.current?.pulse()
-      if (r.rolls < REFLEX.maxRolls) rollForDrop(r, code)
-      else say(t('reflex.banner.combo', { combo: r.combo }))
+  const send = async (runId: string, ledger: LaserLedger, preview: LaserSummary) => {
+    setOutcome({ kind: 'sending', preview })
+    const r: M4Answer<LaserResult> = await finishLaser(runId, ledger)
+    if (!mounted.current) return
+    if (r.ok) {
+      setOutcome({ kind: 'server', res: r.data })
+      if (r.data.grade === 'S' || r.data.grade === 'A') play('chime', { gain: 0.8 })
+    } else if (r.code === 'LASER_REPLAY_MISMATCH') {
+      setOutcome({ kind: 'void', preview, code: r.code })
+      play('hiss', { gain: 0.5 })
+    } else {
+      setOutcome({ kind: 'unsent', preview, fail: r, runId, ledger })
     }
-    return true
-  }
-
-  const spawn = (r: Run, t: number) => {
-    const code = targetCode(r.seed, r.spawnIndex++, r.targets.map((x) => x.code))
-    const life = targetLifeMs(t - r.startedAt, r.effects.lifePct) * (t < r.slowUntil ? 2 : 1)
-    r.targets.push({ code, bornAt: t, life })
-    r.nextSpawnAt = t + REFLEX.gapMs
-    const el = kbRef.current?.keyElement(code) as SVGElement | null
-    if (el) {
-      el.classList.remove('target', 'hit', 'faded')
-      void el.getBoundingClientRect()
-      el.style.setProperty('--life', `${Math.round(life)}ms`)
-      el.classList.add('target')
-    }
-    play('target', { gain: 0.2, rate: 0.9 + Math.random() * 0.2 })
-    const c = keyCenter(code)
-    if (c) {
-      const id = ++seq.current
-      setBeams((b) => [...b.slice(-3), { id, x: c.x, y: c.y }])
-      later(() => setBeams((b) => b.filter((x) => x.id !== id)), 260)
-    }
-  }
-
-  const fade = (r: Run, tg: Target) => {
-    r.targets = r.targets.filter((x) => x !== tg)
-    r.misses += 1
-    r.windowEnd -= REFLEX.missPenaltyMs
-    const el = kbRef.current?.keyElement(tg.code)
-    el?.classList.remove('target')
-    el?.classList.add('faded')
-    later(() => el?.classList.remove('faded'), 260)
-    play('hiss', { gain: 0.1, rate: 1.7 })
-    pop(tg.code, t('reflex.pop.faded'), 'bad')
   }
 
   const finish = () => {
-    const r = runRef.current
-    if (!r) return
-    runRef.current = null
+    const live = liveRef.current
+    if (!live) return
+    liveRef.current = null
     clearKeys()
     kbRef.current?.setHeat(0)
-    const run = useGame.getState().finishReflexRun({
-      id: r.id,
-      score: r.score,
-      maxCombo: r.maxCombo,
-      hits: r.hits,
-      misses: r.misses,
-      wrong: r.wrong,
-      avgReactionRatio: r.hits > 0 ? r.reactionSum / r.hits : 1,
-      drops: r.drops,
-      pouchGold: r.pouchGold,
-      now: clock.now(),
-    })
-    setResult(run)
+    const { ledger, summary } = live.run.finish()
     setPhase('done')
     setHud((h) => ({ ...h, left: 0, windowPct: 0 }))
+    if (live.server) {
+      play('thock', { gain: 0.6 })
+      void send(live.server.runId, ledger, summary)
+      return
+    }
+    const run = useGame.getState().finishReflexRun({
+      id: live.localId,
+      score: summary.points,
+      maxCombo: summary.maxCombo,
+      hits: summary.hits,
+      misses: summary.misses,
+      wrong: summary.wrong,
+      avgReactionRatio: summary.avgReactionRatio,
+      drops: summary.drops.filter((d) => d.kind !== 'none').length,
+      pouchGold: summary.pouchGold,
+      now: clock.now(),
+    })
+    setOutcome({ kind: 'local', run, note: live.note })
     if (run.grade === 'S' || run.grade === 'A') {
       play('chime', { gain: 0.8 })
       const box = kbRef.current?.element()?.getBoundingClientRect()
@@ -267,32 +215,24 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
   }
 
   const activate = (slot: number) => {
-    const r = runRef.current
-    const it = r?.loadout[slot]
-    if (!r || !it || r.used.includes(it.id)) return
-    const active = LFA_BASE_BY_ID[it.baseId].active
-    if (active.id === 'lock-on') {
+    const live = liveRef.current
+    const it = live?.slots[slot]
+    if (!live || !it) return
+    const r = live.run.power(it.id, performance.now() - live.t0)
+    if (r === 'focus-only') {
       say('LOCK-ON WORKS IN FOCUS SESSIONS', palette.accentDim)
       return
     }
-    const t = performance.now()
-    r.used.push(it.id)
-    setUsed([...r.used])
-    if (active.id === 'slow-glow') r.slowUntil = t + active.durationMs
-    else if (active.id === 'overcharge') r.overcharge = 8
-    else if (active.id === 'lucky-strike') r.lucky = true
-    else r.shield = true
+    if (r !== 'fired') return
+    setUsed([...live.run.used])
     play('whoosh', { gain: 0.55 })
-    say(active.name.toUpperCase(), palette.data)
+    say(it.activeName.toUpperCase(), palette.data)
   }
 
   const press = (code: string) => {
-    const r = runRef.current
-    if (!r) return
-    const at = performance.now()
-    if (hit(r, code, at)) return
-    r.wrong += 1
-    breakCombo(r, at)
+    const live = liveRef.current
+    if (!live) return
+    if (live.run.press(code, performance.now() - live.t0) !== 'wrong') return
     pop(code, t('reflex.pop.wrongKey'), 'bad')
     play('clang', { gain: 0.2, rate: 1.9 })
     const wrap = wrapRef.current
@@ -303,14 +243,119 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     }
   }
 
+  // The run itself: on the game server's seed when it started one, else this browser's.
+  const begin = async (ask: Promise<M4Answer<LaserStart>> | null) => {
+    let server: LaserStart | null = null
+    let note: M4Fail | null = null
+    if (ask) {
+      setWaiting(true)
+      const r = await ask
+      setWaiting(false)
+      if (r.ok) server = r.data
+      else note = r
+    }
+    if (!mounted.current) return
+    const g = useGame.getState()
+    const localId = `reflex-${Date.now()}`
+    let loadout: LaserLoadoutItem[]
+    let runSlotsNow: (Slot | null)[]
+    if (server) {
+      loadout = server.loadout.map(serverStats).filter((x): x is LaserLoadoutItem => x != null)
+      runSlotsNow = [0, 1, 2].map((k) => (server!.loadout[k] ? serverSlot(server!.loadout[k]!) : null))
+    } else {
+      const gear = lfaLoadout(g.lfa)
+      loadout = g.lfa.loadout.map((sid) => gear.find((x) => x.id === sid)).filter((x): x is (typeof gear)[number] => x != null)
+      runSlotsNow = g.lfa.loadout.map((sid) => {
+        const it = gear.find((x) => x.id === sid)
+        if (!it) return null
+        const active = LFA_BASE_BY_ID[it.baseId].active
+        return { id: it.id, activeId: active.id, activeName: active.name, label: itemName(it) }
+      })
+    }
+    let lastHit: string | null = null
+    let tierSeen = 0
+    const run = new LaserRun(
+      server
+        ? { seed: server.seed, runId: server.runId, targetSeed: server.targetSeed, loadout, forceFirstItem: (lfk?.items.length ?? 1) === 0 }
+        : { seed: g.worldSeed, runId: localId, targetSeed: seedHash(`${g.worldSeed}:${localId}`), loadout, forceFirstItem: !g.lfa.firstDropDone, forceRelic: g.forceLfaRelic },
+      {
+        spawn: (tg) => {
+          const el = kbRef.current?.keyElement(tg.code) as SVGElement | null
+          if (el) {
+            el.classList.remove('target', 'hit', 'faded')
+            void el.getBoundingClientRect()
+            el.style.setProperty('--life', `${Math.round(tg.life)}ms`)
+            el.classList.add('target')
+          }
+          play('target', { gain: 0.2, rate: 0.9 + Math.random() * 0.2 })
+          const c = keyCenter(tg.code)
+          if (c) {
+            const id = ++seq.current
+            setBeams((b) => [...b.slice(-3), { id, x: c.x, y: c.y }])
+            later(() => setBeams((b) => b.filter((x) => x.id !== id)), 260)
+          }
+        },
+        fade: (tg) => {
+          const el = kbRef.current?.keyElement(tg.code)
+          el?.classList.remove('target')
+          el?.classList.add('faded')
+          later(() => el?.classList.remove('faded'), 260)
+          play('hiss', { gain: 0.1, rate: 1.7 })
+          pop(tg.code, t('reflex.pop.faded'), 'bad')
+        },
+        comboBreak: (lost, saved) => {
+          if (saved) {
+            say('COOL HEAD · COMBO SAVED', palette.data)
+            play('stamp', { gain: 0.5 })
+            return
+          }
+          kbRef.current?.setHeat(0)
+          if (lost >= 5) {
+            say(`COMBO ${lost} BROKEN`, palette.ember)
+            play('hiss', { gain: 0.35 })
+          }
+        },
+        hit: (tg, points) => {
+          lastHit = tg.code
+          const combo = liveRef.current?.run.combo ?? 0
+          const el = kbRef.current?.keyElement(tg.code)
+          el?.classList.remove('target')
+          el?.classList.add('hit')
+          later(() => el?.classList.remove('hit'), 140)
+          kbRef.current?.setHeat(Math.min(1, combo / 25))
+          play('zap', { gain: 0.45, rate: 1 + Math.min(combo, REFLEX.comboCap) / 80 })
+          burst(tg.code, 'spark', 8 + Math.min(30, combo), 0.7 + Math.min(combo, 40) / 60)
+          pop(tg.code, `+${fmtInt(points)}`, 'hit')
+          // A new tier of 10: the keyboard pulses; the roll (if any is left) follows in drop().
+          const tierNow = Math.floor(combo / REFLEX.dropEvery)
+          if (tierNow > tierSeen) {
+            tierSeen = tierNow
+            kbRef.current?.pulse()
+            if ((liveRef.current?.run.rolls ?? 0) >= REFLEX.maxRolls) say(t('reflex.banner.combo', { combo }))
+          }
+        },
+        drop: (drop) => void onDrop(drop, lastHit, server != null),
+      },
+    )
+    liveRef.current = { run, t0: performance.now(), slots: runSlotsNow, server, note, localId }
+    setRunSlots(runSlotsNow)
+    setRunNote({ server, note })
+    play('wake', { gain: 0.5 })
+    setPhase('live')
+  }
+
   const start = () => {
     if (phase === 'countdown' || phase === 'live') return
-    setResult(null)
+    setOutcome(null)
     setUsed([])
     setRolls(0)
     setHud(IDLE_HUD)
+    setRunSlots(null)
+    setRunNote(null)
     setPhase('countdown')
     setCount(3)
+    // The game server's seed is asked for while the countdown runs.
+    const ask = own ? startLaser() : null
     play('tick', { gain: 0.5 })
     later(() => {
       setCount(2)
@@ -320,65 +365,27 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       setCount(1)
       play('tick', { gain: 0.5, rate: 1.2 })
     }, 1_200)
-    later(() => {
-      const g = useGame.getState()
-      const gear = lfaLoadout(g.lfa)
-      const effects = loadoutEffects(gear)
-      const id = `reflex-${Date.now()}`
-      const t = performance.now()
-      runRef.current = {
-        id,
-        seed: seedHash(`${g.worldSeed}:${id}`),
-        startedAt: t,
-        targets: [],
-        nextSpawnAt: t + 250,
-        spawnIndex: 0,
-        combo: 0,
-        maxCombo: 0,
-        windowMax: comboWindowMs(0, effects.windowMs),
-        windowEnd: t,
-        score: 0,
-        hits: 0,
-        misses: 0,
-        wrong: 0,
-        reactionSum: 0,
-        rolls: 0,
-        drops: 0,
-        pouchGold: 0,
-        dropTier: 0,
-        slowUntil: 0,
-        overcharge: 0,
-        lucky: false,
-        shield: false,
-        used: [],
-        effects,
-        loadout: g.lfa.loadout.map((sid) => gear.find((x) => x.id === sid)).filter((x): x is LfaItem => x != null),
-      }
-      play('wake', { gain: 0.5 })
-      setPhase('live')
-    }, 1_800)
+    later(() => void begin(ask), 1_800)
   }
 
-  // The run loop: fades, the combo window, new targets and the HUD, once a frame.
+  // The run loop: the run advances to this frame's moment; the HUD follows.
   useEffect(() => {
     if (phase !== 'live') return
     let raf = 0
     let lastHud = 0
-    const loop = (t: number) => {
-      const r = runRef.current
-      if (!r) return
-      const elapsed = t - r.startedAt
-      if (elapsed >= REFLEX.runMs) {
+    const loop = (now: number) => {
+      const live = liveRef.current
+      if (!live) return
+      const elapsed = now - live.t0
+      if (!live.run.advance(elapsed)) {
         finish()
         return
       }
-      for (const tg of [...r.targets]) if (t - tg.bornAt >= tg.life) fade(r, tg)
-      if (r.combo > 0 && t >= r.windowEnd) breakCombo(r, t)
-      if (r.targets.length < maxTargetsAt(elapsed) && t >= r.nextSpawnAt) spawn(r, t)
-      if (t - lastHud > 50) {
-        lastHud = t
+      if (now - lastHud > 50) {
+        lastHud = now
+        const r = live.run
         setRolls(r.rolls)
-        setHud({ left: REFLEX.runMs - elapsed, score: r.score, combo: r.combo, windowPct: r.combo > 0 ? Math.max(0, Math.min(1, (r.windowEnd - t) / r.windowMax)) : 0, hits: r.hits, misses: r.misses + r.wrong })
+        setHud({ left: REFLEX.runMs - elapsed, score: r.score, combo: r.combo, windowPct: r.combo > 0 ? Math.max(0, Math.min(1, (r.windowEnd - elapsed) / r.windowMax)) : 0, hits: r.hits, misses: r.misses + r.wrong })
       }
       raf = requestAnimationFrame(loop)
     }
@@ -415,12 +422,14 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase])
+  }, [phase, own])
 
   useEffect(() => {
     const pending = timers.current
+    mounted.current = true
     return () => {
-      runRef.current = null
+      mounted.current = false
+      liveRef.current = null
       for (const id of pending) window.clearTimeout(id)
       pending.clear()
       clearKeys()
@@ -430,7 +439,16 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
   // A run rolls the first time its combo reaches 10, 20, 30 and 40, so the next roll follows the rolls already made.
   const nextTier = (Math.min(REFLEX.maxRolls - 1, rolls) + 1) * REFLEX.dropEvery
   const rollsLeft = REFLEX.maxRolls - rolls
-  const effects = loadoutEffects(loadout.filter((x): x is LfaItem => x != null))
+  const effects = liveRef.current?.run.effects ?? loadoutEffects((own && lfk ? lfk.loadout.map(serverStats) : lfaLoadout(useGame.getState().lfa)).filter((x): x is LaserLoadoutItem => x != null))
+
+  const done = phase === 'done' && outcome
+  const shown = done
+    ? outcome.kind === 'local'
+      ? { grade: outcome.run.grade, score: outcome.run.score, combo: outcome.run.maxCombo, hits: outcome.run.hits, misses: outcome.run.misses, gold: outcome.run.gold, drops: outcome.run.drops }
+      : outcome.kind === 'server'
+        ? { grade: outcome.res.grade, score: outcome.res.points, combo: outcome.res.maxCombo, hits: outcome.res.hits, misses: outcome.res.misses + outcome.res.wrong, gold: outcome.res.gold, drops: outcome.res.drops.filter((d) => d.kind !== 'none').length }
+        : { grade: outcome.kind === 'void' ? '—' : outcome.preview.grade, score: outcome.preview.points, combo: outcome.preview.maxCombo, hits: outcome.preview.hits, misses: outcome.preview.misses + outcome.preview.wrong, gold: null, drops: 0 }
+    : null
 
   return (
     <section className="rounded-lg border border-line bg-panel p-3">
@@ -472,7 +490,8 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       <div
         ref={wrapRef}
         data-no-info-press
-        className="relative mt-3"
+        // On a phone the keyboard is shorter than the start and result cards: the box grows while one is shown.
+        className={`relative mt-3 ${phase !== 'live' ? 'min-h-[360px] sm:min-h-0' : ''}`}
         onPointerDown={(e) => {
           if (phase !== 'live') return
           const code = kbRef.current?.codeFromTarget(e.target)
@@ -509,9 +528,12 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         {phase !== 'live' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-xl bg-ink/90 p-4 text-center">
             {phase === 'countdown' && (
-              <motion.p key={count} initial={{ scale: 1.8, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="glow font-forge text-6xl font-bold text-amber">
-                {count}
-              </motion.p>
+              <>
+                <motion.p key={count} initial={{ scale: 1.8, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="glow font-forge text-6xl font-bold text-amber">
+                  {count}
+                </motion.p>
+                {waiting && <p className="text-[11px] text-amber-dim">{t('m4:connecting')}</p>}
+              </>
             )}
             {phase === 'idle' && (
               <>
@@ -525,22 +547,31 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
                 </p>
               </>
             )}
-            {phase === 'done' && result && (
+            {done && shown && (
               <>
                 <p className="text-[10px] tracking-[0.3em] text-amber-dim">{t('reflex.runOver')}</p>
-                <motion.p initial={{ scale: 2, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 16 }} className={`glow font-forge text-7xl font-bold ${result.grade === 'S' ? 'text-amber' : result.grade === 'C' ? 'text-amber-dim' : 'text-amber'}`}>
-                  {result.grade}
+                <motion.p initial={{ scale: 2, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 16 }} className={`glow font-forge text-7xl font-bold ${outcome.kind === 'sending' || outcome.kind === 'void' || shown.grade === 'C' ? 'text-amber-dim' : 'text-amber'}`}>
+                  {shown.grade}
                 </motion.p>
                 <p className="flex items-center gap-1.5 text-sm tabular-nums">
-                  {t('reflex.resultLine', { score: fmtInt(result.score), combo: result.maxCombo, hits: result.hits, misses: result.misses })} <Info id="lfa.grade" />
+                  {t('reflex.resultLine', { score: fmtInt(shown.score), combo: shown.combo, hits: shown.hits, misses: shown.misses })} <Info id="lfa.grade" />
                 </p>
-                <p className="text-sm tabular-nums text-amber">
-                  {t('result.gold', { gold: result.gold })}{result.drops > 0 ? ` · ${t(result.drops === 1 ? 'result.drop' : 'result.drops', { n: result.drops })}` : ''}
-                </p>
+                {shown.gold != null && (
+                  <p className="text-sm tabular-nums text-amber">
+                    {t('result.gold', { gold: shown.gold })}{shown.drops > 0 ? ` · ${t(shown.drops === 1 ? 'result.drop' : 'result.drops', { n: shown.drops })}` : ''}
+                  </p>
+                )}
                 <div className="mt-1 flex flex-wrap justify-center gap-2">
-                  <button type="button" onPointerDown={start} className="pressable rounded-md bg-amber px-4 py-2 font-bold tracking-[0.12em] text-ink">
-                    {t('reflex.again')}
-                  </button>
+                  {outcome.kind === 'unsent' && (
+                    <button type="button" onPointerDown={() => void send(outcome.runId, outcome.ledger, outcome.preview)} className="pressable rounded-md border border-amber px-4 py-2 font-bold tracking-[0.12em] text-amber">
+                      {t('m4:retry')}
+                    </button>
+                  )}
+                  {outcome.kind !== 'sending' && (
+                    <button type="button" onPointerDown={start} className="pressable rounded-md bg-amber px-4 py-2 font-bold tracking-[0.12em] text-ink">
+                      {t('reflex.again')}
+                    </button>
+                  )}
                   <button type="button" onPointerDown={onFocus} className="pressable rounded-md border border-amber px-4 py-2 font-bold tracking-[0.12em] text-amber">
                     {t('reflex.toFocus')}
                   </button>
@@ -551,12 +582,29 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         )}
       </div>
 
+      {phase === 'idle' && <p className="mt-2 text-[10px] text-amber-faint">{own ? t('m4:preview') : t('m4:source.local')}</p>}
+      {done && (
+        <p className={`mt-2 text-[11px] ${outcome.kind === 'void' || outcome.kind === 'unsent' ? 'text-ember' : 'text-amber-dim'}`}>
+          {outcome.kind === 'local'
+            ? outcome.note
+              ? t('m4:laser.notStarted', { why: t(whyKey(outcome.note)) })
+              : t('m4:source.local')
+            : outcome.kind === 'sending'
+              ? t('m4:laser.sending')
+              : outcome.kind === 'server'
+                ? t('m4:laser.counted')
+                : outcome.kind === 'void'
+                  ? t('m4:laser.void', { reason: outcome.code })
+                  : t('m4:laser.notSent', { why: t(whyKey(outcome.fail)) })}
+        </p>
+      )}
+      {phase === 'live' && runNote?.server?.resumed && <p className="mt-2 text-[10px] text-amber-dim">{t('m4:laser.resumed')}</p>}
       <p className="mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
         {t('reflex.powers')} <Info id="lfa.powers" />
       </p>
       <div className="mt-1 grid grid-cols-3 gap-2 text-[11px]">
-        {loadout.map((it, slot) => {
-          const active = it ? LFA_BASE_BY_ID[it.baseId].active : null
+        {[0, 1, 2].map((slot) => {
+          const it = slots[slot] ?? null
           const spent = it != null && used.includes(it.id)
           return (
             <button
@@ -568,9 +616,9 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
             >
               <span className="flex items-center gap-1.5">
                 <kbd className="rounded-sm border border-amber-dim px-1 font-mono text-[10px] text-amber">{slot + 1}</kbd>
-                <b className="truncate text-amber">{active ? active.name : t('items.emptySlot')}</b>
+                <b className="truncate text-amber">{it ? it.activeName : t('items.emptySlot')}</b>
               </span>
-              <span className="mt-0.5 block truncate text-[10px] text-amber-dim">{it ? itemName(it) : t('reflex.itemsDrop')}</span>
+              <span className="mt-0.5 block truncate text-[10px] text-amber-dim">{it ? it.label : t('reflex.itemsDrop')}</span>
             </button>
           )
         })}

@@ -37,5 +37,11 @@
   "runs.empty": "No runs yet.",
   "runs.ago": "{{ago}} ago",
   "perf.fps": "{{fps}} fps",
-  "perf.frame": "frame p95 {{ms}} ms"
+  "perf.frame": "frame p95 {{ms}} ms",
+  "server.sending": "The game server is checking your ledger…",
+  "server.counted": "Counted by the game server: {{score}} points.",
+  "server.void": "The game server did not count this run ({{reason}}): nothing is paid.",
+  "server.notSent": "Not sent to the game server: {{why}}. The run stays on this device.",
+  "server.connecting": "Asking the game server…",
+  "server.preview": "Numbers during play are a preview; the result is the game server's."
 }

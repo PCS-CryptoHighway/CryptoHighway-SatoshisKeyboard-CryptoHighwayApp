@@ -5,7 +5,11 @@ import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import { LOGO_URL } from './assets'
 import { playSfx, unlockBtcFallAudio } from './audio'
+import type { BtcFallFinish, BtcFallStart } from '../../api/m4'
+import { useSession } from '../../api/session'
+import { whyKey, type M4Answer, type M4Fail } from '../../store/sunucu/m4'
 import { BtcFallEngine, type EngineEvent } from './engine'
+import { startServerRun, submitRun } from './gonderim'
 import { verifyLedger, type LedgerVerdict } from './ledger'
 import { BtcFallRenderer } from './render'
 import { POWERS, TIERS, WORLD, easeOutExpo, layoutFor, tierPoints, tierSpec, type Tier } from './rules'
@@ -52,6 +56,11 @@ export function BtcFall() {
   const [perf, setPerf] = useState<Perf>({ fps: 0, p95Ms: 0 })
   const now = useClockNow(1000)
   const best = useMemo(() => bestScore(runs), [runs])
+  // W8: a signed-in player's run is the game server's (its seed, its power stock, its count of the ledger).
+  const signedIn = useSession((s) => s.uid != null)
+  const serverRunRef = useRef<BtcFallStart | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [served, setServed] = useState<{ kind: 'sending' } | { kind: 'done'; res: BtcFallFinish } | { kind: 'unsent'; fail: M4Fail } | { kind: 'local'; note: M4Fail | null } | null>(null)
   const countRef = useRef({ from: 0, to: 0, t0: 0 })
 
   // Canvas size in CSS pixels: the phone aspect, as tall as fits below the box's top edge.
@@ -91,12 +100,19 @@ export function BtcFall() {
     canvas.height = Math.round(size.h * dpr)
   }, [size])
 
-  const start = useCallback(() => {
+  const start = useCallback(async () => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || asking) return
     void unlockBtcFallAudio()
+    setAsking(true)
+    const server: M4Answer<BtcFallStart> | null = await startServerRun()
+    setAsking(false)
+    serverRunRef.current = server?.ok ? server.data : null
+    setServed(server?.ok ? null : { kind: 'local', note: server && !server.ok ? server : null })
     setSize(fit())
-    const engine = new BtcFallEngine(newSeed(), layoutFor(PHONE_ASPECT), Date.now())
+    const engine = server?.ok
+      ? new BtcFallEngine(server.data.seed, layoutFor(PHONE_ASPECT), Date.now(), server.data.stock)
+      : new BtcFallEngine(newSeed(), layoutFor(PHONE_ASPECT), Date.now())
     engineRef.current = engine
     rendererRef.current ??= new BtcFallRenderer(canvas)
     engine.start()
@@ -109,7 +125,7 @@ export function BtcFall() {
     setDrops(0)
     setOver(null)
     setNextTier(engine.snapshot().nextTier)
-  }, [fit])
+  }, [fit, asking])
 
   const worldPoint = useCallback((e: { clientX: number; clientY: number }) => {
     const canvas = canvasRef.current
@@ -193,6 +209,12 @@ export function BtcFall() {
         }
         case 'over': {
           const verdict = verifyLedger(engine.ledger, { wallMs: Date.now() - engine.ledger.startedAt })
+          const run = serverRunRef.current
+          if (run && run.seed === engine.seed) {
+            serverRunRef.current = null
+            setServed({ kind: 'sending' })
+            void submitRun(run.id, engine.ledger, engine.layout).then((r) => setServed(r.ok ? { kind: 'done', res: r.data } : { kind: 'unsent', fail: r }))
+          }
           setPhase('over')
           setOver({ reason: ev.reason, score: engine.score, verdict })
           setRuns(
@@ -319,10 +341,10 @@ export function BtcFall() {
                 <div className="absolute inset-0 z-[5] flex flex-col items-center justify-center gap-2 bg-ink/90 p-4 text-center">
                   <p className="font-forge text-2xl font-bold text-amber">{t('title')}</p>
                   <p className="max-w-[34ch] text-xs text-amber/85">{t('start.hint')}</p>
-                  <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
+                  <button type="button" disabled={asking} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">
                     {t('start.button')}
                   </button>
-                  <p className="max-w-[36ch] text-[10px] text-amber-dim">{t('status.offlineNote')}</p>
+                  <p className="max-w-[36ch] text-[10px] text-amber-dim">{asking ? t('server.connecting') : signedIn ? t('server.preview') : t('status.offlineNote')}</p>
                 </div>
               )}
               {phase === 'over' && over && (
@@ -334,8 +356,20 @@ export function BtcFall() {
                   <p className="max-w-[36ch] text-[11px] text-amber-dim">
                     {over.verdict.ok ? t('over.ledgerOk', { merges: over.verdict.merges, drops: over.verdict.drops }) : t('over.ledgerBad', { reason: over.verdict.reason })}
                   </p>
-                  <p className="max-w-[36ch] text-[10px] text-amber-faint">{t('status.offlineNote')}</p>
-                  <button type="button" onPointerDown={start} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink">
+                  <p className={`max-w-[36ch] text-[11px] ${served?.kind === 'unsent' || (served?.kind === 'done' && !served.res.valid) ? 'text-ember' : 'text-amber-faint'}`}>
+                    {served?.kind === 'sending'
+                      ? t('server.sending')
+                      : served?.kind === 'done'
+                        ? served.res.valid
+                          ? t('server.counted', { score: fmtInt(served.res.serverScore ?? 0) })
+                          : t('server.void', { reason: served.res.voidReason ?? '—' })
+                        : served?.kind === 'unsent'
+                          ? t('server.notSent', { why: t(whyKey(served.fail)) })
+                          : served?.kind === 'local' && served.note
+                            ? t('server.notSent', { why: t(whyKey(served.note)) })
+                            : t('status.offlineNote')}
+                  </p>
+                  <button type="button" disabled={asking || served?.kind === 'sending'} onPointerDown={() => void start()} className="pressable mt-1 rounded-md bg-amber px-5 py-2 font-bold tracking-[0.15em] text-ink disabled:opacity-50">
                     {t('over.again')}
                   </button>
                 </div>

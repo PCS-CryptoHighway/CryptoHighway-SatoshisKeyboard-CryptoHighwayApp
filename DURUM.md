@@ -231,6 +231,70 @@ taşıyor, imzalanan kanon mikro-P1X → istemci kanonu kuramaz; ekran bunu yaza
 kurulu değil) → "score N". (7) Kullanılmayan katalog anahtarları silinmedi (hall DQ/tasarım, vote eski metinler, legend `watching`). (8) `main`e ff
 orkestranın.
 
+## 2026-10-02 · W8 — M4 oyunları sunucuya (LFK · LSA · Merge Fall · Arena · BTC Fall v2), dal `sk-w6-m4` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-m4`, Vite 5200 (Opus 5.5 · High)
+
+**Sözleşme = Server `origin/sk` 24b2d3c7** (yerel 3000 aynı checkout). Sahte gövde yok (D3): yanıt yoksa `null`, satır uydurulmaz.
+- `src/api/m4.ts`: `/sk/lfk/*` (`{data}`) · `/sk/merge-fall/*` · `/sk/arena/*` · maç pozisyonu = terminalin kendi uçları + `matchId`
+  (çıplak) · `/photon/mergefall/v2/*` (`{data}`). Ayrıştırıcılar sunucunun dönüş satırlarından, dosya/fonksiyon atfıyla.
+  `client.ts`'e tek sözcük: `method` + `PATCH | DELETE` (kuyruktan çıkış `DELETE /sk/arena/queue`).
+- `src/store/sunucu/m4.ts`: yoklamalar (`holdPoll`), `sk` konusu + `sk:match:<id>` odaları **H'nin tek oyun soketinde**
+  (`subscribe {topics:['sk'], skRooms}`; soket yeniden kabul edilince odalar yeniden yollanır), eylemler, `whyKey` (red → dürüst
+  satır). **Kapılar:** kendi koşun/skorun = oturum; başka oyuncu (kurul, rakip, koltuk) = oturum **ve** `CROWD_SOURCE='server'`
+  (KARAR 21). Oturum yokken hiçbir M4 isteği/soketi çıkmaz. `store/store.ts`'e dokunulmadı.
+- **LASER** `screens/lfa/laserRun.ts`: sunucunun `replayLaser` adımları **sürekli zamanda** (hedef tam çizelge anında doğar, tam
+  `bornAt+life`'ta söner, combo tam `windowEnd`'de kırılır; basış kendi anında, o ana kadarki iç olaylardan sonra). Eski kare-zamanlı
+  doğum her hedefte birkaç ms kayıp `LASER_REPLAY_MISMATCH`e giderdi. `ReflexGame` yerel ve sunucu koşusunu **aynı motorla** oynar;
+  oturumla geri sayım sırasında `POST /laser/start` (sunucu tohumu, `targetSeed`, hesabın donanımı), bitişte defter → sunucu sonucu
+  (not/puan/gold/drop sunucunun; 422 = VOID satırı; ağ hatası = "tekrar gönder"). 393'te başlangıç/sonuç kartı klavyeden
+  taşıyordu (prototipten beri) → kart açıkken kutu `min-h-[360px]` (yalnız telefon).
+- **LFK sayfası** (`screens/lfa/ServerLfk.tsx`, oturum + `/sk/lfk/me` varken): kurul, son koşular (VOID dahil), eşyalar (tak/çıkar;
+  `+`/reforge kapalı, `FORGE_NOT_OPEN` + sunucunun `requires` metni yazılı), **LSA odak seansı** (1.000 $ bankrol + batarya sunucudan,
+  işlemler terminal uçlarından seans `matchId`'siyle, güçler, erken bitiş, 2 s'de bir seans okuması — vade gelince sunucu bitirir).
+- **Merge Fall**: oturumla sunucu tohumu + sunucunun oyun öncesi 60 s BTC örnekleri hızı ısıtır; hamle defteri `{i, col}` (taşan
+  kapak dahil); bitişte sunucunun yeniden kurduğu skor/gold/VOID nedeni/`PENDING_M2` drop'lar. Sunucu oyununda sunucu sunumcu PAL
+  zorlaması ve yerel kozmetik bahşişi yok. Kurul + oyun listesi sunucudan.
+- **Arena** (`screens/arena/ServerArena.tsx`; `ArenaDuel`/`ArenaRoyale` sarmalayıcı, yerel kod aynen): **dürüst kuyruk** — gerçek
+  bekleme, gerçek ELO penceresi, aynı süreyi bekleyen gerçek sayı; tek başınaysan "bot yok, gerçek oyuncu gelince başlar". Canlı
+  düello/royale sunucudan (fiyat yoksa equity/PnL `null` → "…", sıfır yazılmaz), işlem terminal uçları + `matchId` (tüm maç nakdi
+  teminat, `mode: fun`, iOS `ac()` ile aynı), pes et (iki basış), koltuk al/bırak, geçmiş, kurul, ELO/lig başlıkta. Biten maç son
+  görünümüyle durur (saniyede bir sorulmaz).
+- **BTC Fall v2** `games/btcfall/gonderim.ts` (oyun döngüsüne dokunulmadı): oturumla `v2/start` (tohum + güç stoğu) → bitişte defter
+  sunucu biçiminde (`['d',i,tier,x0…1,t]` · `['m',tier−1,t]` · `['p',…]`, zaman taban ms) → sunucunun skoru/VOID nedeni.
+  **Bulunan kırık:** web tohum ekleri `:drop`/`:dump`, sunucu `:btc-fall:drop`/`:btc-fall:opening` → **her web defteri `SPAWN#0`
+  VOID olurdu**. `rules.ts` sunucuya hizalandı (dar, gerekçeli; `files_owned` dışı tek kural dosyası); `vektorler.json` yeni eklerle,
+  açılış testi birleşmesiz tohuma (`engine-1-14`) alındı; BTC Fall metinleri nöbet gereği `btcfall` kataloğunda.
+
+**Kanıt (HEAD):** `vitest` **52 dosya · 415/415** (sk-core **18 dosya · 152/152** vektör dahil) · silinen test **0** (+35 `it`) · `tsc` 0 ·
+lint **0 hata** (271 uyarı; yeni 17 = sınıf adı/i18n anahtarı kalıbı yanlış-pozitifi) · `vite build` OK + **crowd-guard 0** · ad 0.
+- **Sunucuyla birebir (sunucunun kendi dosyaları, `tests/fixtures/server/`, import satırı dışında harfi harfine — testle sınanır):**
+  LASER 4 oyuncu tipi × 25 = **100 koşu** `replayLaser`'da puan/vuruş/sönme/yanlış/combo/not/gold/drop **aynı** · Merge Fall **40 oyun**
+  `mfReplay`'de skor/kademe/PAL/tahta aynı · BTC Fall motorla oynanmış **24 koşu** (12 güçlü) `btcFallDenetle`'de geçerli, skor aynı;
+  sunucunun `btcfall-vektor-01` vektörü web'de aynı.
+- **Kayıt** `tests/fixtures/sk-api/m4-*.json` 7 GET (`SK_API_ONLY=m4-`; token yok → hepsi gerçek **401 INVALID_CREDENTIAL**) +
+  `tests/api-contract-m4.test.ts`: sunucu kaynağında alan alan (LFK, Merge Fall, kurul, arena, terminal maç pozisyonu, BTC Fall v2,
+  WS `sk:update`/`sk:match:` deseni), zarf denetimi, ayrıştırıcılar · `tests/crowd-m4.test.ts` (product): oturumsuz 14 eylem + maç
+  işlemi → `signed-out`, **0 istek, 0 soket**; kalabalık kapalıyken oturum kendi oyununu oynar ama başka oyuncu görmez.
+- **Mutasyon 10/10 kırmızı:** LASER kare-zamanlı doğum · basışta iç olay işlenmedi · basış anı kıskaçsız · BTC Fall birleşme kademesi
+  doğanla · ham x · eski açılış eki · boş süpürme hep çıplak · kalabalık kapısı düştü · oturumsuz "kendi oyunu" · build'de kalabalık
+  açık → crowd-guard 37 işaret · (ilk koşuda boş süpürme mutasyonu **yeşil kaldı** → test eklendi, sonra kırmızı). Hepsi geri alındı.
+- **Kareler** `karne/web/w6-m4/` **28**: lfk · merge-fall · arena-duel · arena-royale · btcfall × EN/TR × 393(DPR 2, dokunmatik)/masaüstü
+  (20) + LASER sonucu (EN masaüstü, TR 393) + Merge Fall sonucu (EN masaüstü) + M0 yan yana 4 (lfa, merge-fall, arena-duel,
+  arena-royale; BTC Fall M0'da yok). Her karede konsol hatası 0, yatay taşma 0, yasak sözcük 0; oturumsuz sonuç satırı "this run
+  counts in this browser only" görünür. Gerçek tarayıcı ağ kaydı: beş ekranda (oyun başlatılınca da) **M4 isteği 0**, yalnız açık uçlar.
+- `olcum.json` aynı klasörde.
+
+**Ölçülemedi:** (1) **iki hesapla canlı düello/royale, oturumlu LASER/LSA/Merge Fall/BTC Fall gönderimi** — web'de oturum yok
+(G'ye bağlı); ayrıca yerel 3000'de `SK_LFK/MERGE_FALL/ARENA/BTC_FALL_ENABLED=false` (oturum gelse bugün `closed` → yerel oyun +
+"bu oyun sunucuda henüz açık değil" satırı). Sunucu ekranlarının karesi bu yüzden yok. (2) 200 gövdeleri canlı görülmedi; ayrıştırıcılar
+sunucu kaynağıyla sınandı. (3) TR: yeni 93 `m4` + 6 `btcfall` anahtarı `pending` (EN'e düşer; KARAR 23 kapısı zaten kapalı).
+
+**Açık:** (1) Odak seansı sayfa yenilenirse açık pozisyonun kimliği istemcide yok (terminal listesi maç pozisyonlarını göstermez);
+yeni işlem `POSITION_OPEN` der, seans sonunda sunucu kapatır — `GET /sk/lfk/focus/:id` pozisyonu dönerse (Server) çözülür.
+(2) LASER 422'nin `details.reason`ı (DEAD_TARGET…) `client.ts` gövdesinden okunmuyor → ekranda kod yazılı, neden değil.
+(3) `client.ts` `method` satırı W4-yazma (terminal) dilimiyle aynı satır olabilir: birleşimde aynı değer. (4) `scripts/sk-api-kaydet.mjs`
+`RECORDS` sonuna 7 satır + `SK_API_ONLY` filtresi. (5) BTC Fall yerel koşu listesi hâlâ cihazda (`storage.ts`); sunucu koşuları için
+liste ucu yok. (6) `main`e ff orkestranın.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

@@ -8,9 +8,11 @@ import { useClockNow } from '../core/useTicker'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { lfaBoard } from '@ch/sk-core/rules/lfa'
 import { useGame, utcDayKey, type LfaRun } from '../store/store'
+import { useLfkMe, useM4Crowd, useM4Own } from '../store/sunucu/m4'
 import { FocusSession } from './lfa/FocusSession'
 import { LfaItems } from './lfa/LfaItems'
 import { ReflexGame } from './lfa/ReflexGame'
+import { ServerFocusSession, ServerLfaItems, ServerLfkBoard, ServerRuns } from './lfa/ServerLfk'
 
 function BoardCard({ now }: { now: number }) {
   const { t } = useTranslation('lfk')
@@ -84,8 +86,14 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
 export function Lfa() {
   const { t } = useTranslation('lfk')
   const runs = useGame((s) => s.lfa.runs)
-  const focusLive = useGame((s) => s.lfa.focus != null)
+  const localFocusLive = useGame((s) => s.lfa.focus != null)
   const now = useClockNow(1_000)
+  // A signed-in player's LFK page is the game server's; without a session (or with LFK closed there) this browser's.
+  const own = useM4Own()
+  const crowd = useM4Crowd()
+  const me = useLfkMe()
+  const server = own && me ? me : null
+  const focusLive = server ? server.openFocus?.status === 'OPEN' : localFocusLive
   const [tab, setTab] = useState<'reflex' | 'focus'>(() => (useGame.getState().lfa.focus ? 'focus' : 'reflex'))
 
   return (
@@ -100,7 +108,7 @@ export function Lfa() {
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('page.title')}</h1>
             <p className="mt-1 max-w-[66ch] text-sm text-amber/85">{t('page.intro')}</p>
           </div>
-          <BoardCard now={now} />
+          {server && crowd ? <ServerLfkBoard me={server} now={now} /> : <BoardCard now={now} />}
         </header>
 
         <div className="mb-3 flex gap-1" role="tablist">
@@ -120,10 +128,10 @@ export function Lfa() {
         </div>
 
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_330px]">
-          <div className="min-w-0">{tab === 'reflex' ? <ReflexGame onFocus={() => setTab('focus')} /> : <FocusSession />}</div>
+          <div className="min-w-0">{tab === 'reflex' ? <ReflexGame onFocus={() => setTab('focus')} /> : server ? <ServerFocusSession me={server} /> : <FocusSession />}</div>
           <aside className="space-y-3">
-            <LfaItems />
-            <RecentRuns runs={runs} now={now} />
+            {server ? <ServerLfaItems me={server} /> : <LfaItems />}
+            {server ? <ServerRuns me={server} now={now} /> : <RecentRuns runs={runs} now={now} />}
           </aside>
         </div>
       </main>

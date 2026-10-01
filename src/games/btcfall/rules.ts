@@ -204,16 +204,18 @@ function weighted(weights: readonly (readonly [Tier, number])[], u: number): Tie
 }
 
 // The seed is the server's (M4 note 4.4). Unity used UnityEngine.Random; the seeded sequence
-// is what makes the move ledger checkable. Both sides compute the same function:
-//   u = unitHash(seedHash(`${seed}:drop`), i)        -> weighted 5/3/2 over T1..T3
-//   u = unitHash(seedHash(`${seed}:dump`), j)        -> weighted 4/3/2/1 over T1..T4, j < 12
-// (seedHash = FNV-1a 32, unitHash = murmur3 finalizer; both in src/sim/hash.ts.)
+// is what makes the move ledger checkable. Both sides compute the same function, the server's
+// (Server sk-arena/btc-fall.rules.ts dropTier / openingTier, W8 2026-10-02; the web's first
+// salts `:drop` / `:dump` were never the server's, so every web ledger would have been VOID SPAWN):
+//   u = unitHash(seedHash(`${seed}:btc-fall:drop`), i)     -> weighted 5/3/2 over T1..T3
+//   u = unitHash(seedHash(`${seed}:btc-fall:opening`), j)  -> weighted 4/3/2/1 over T1..T4, j < 12
+// (seedHash = FNV-1a 32, unitHash = murmur3 finalizer; both in @ch/sk-core rules/hash.)
 export function spawnTier(seed: string, index: number): Tier {
-  return weighted(DROP_WEIGHTS, unitHash(seedHash(`${seed}:drop`), index))
+  return weighted(DROP_WEIGHTS, unitHash(seedHash(`${seed}:btc-fall:drop`), index))
 }
 
 export function dumpTier(seed: string, index: number): Tier {
-  return weighted(DUMP_WEIGHTS, unitHash(seedHash(`${seed}:dump`), index))
+  return weighted(DUMP_WEIGHTS, unitHash(seedHash(`${seed}:btc-fall:opening`), index))
 }
 
 // Where an opening coin lands and how it is turned (SpawnManager.SpawnSingleItem: random x, y in

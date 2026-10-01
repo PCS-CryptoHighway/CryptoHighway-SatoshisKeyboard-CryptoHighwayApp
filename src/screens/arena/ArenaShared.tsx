@@ -9,9 +9,33 @@ import { arenaBoard, leagueOf } from '@ch/sk-core/rules/arena'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import type { Position } from '@ch/sk-core/rules/perps'
+import type { ArenaMe, M4Board } from '../../api/m4'
 import { useGame, utcDayKey } from '../../store/store'
 
 export type TradeAction = 'long' | 'short' | 'close'
+
+// The arena as the game server keeps it (a signed-in player with the server crowd): ELO, live matches, the board.
+export type ServerArenaView = { me: ArenaMe | null | undefined; board: M4Board | null | undefined }
+
+// Today's arena board from the game server: real finished matches only, no bots; nobody yet = the empty line.
+function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | undefined }) {
+  const { t } = useTranslation('arena')
+  const windowStart = useGame((s) => s.competition.windowStart)
+  return (
+    <div className="flex items-start gap-1.5">
+      <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
+        <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
+        <p className="mt-0.5 tabular-nums">
+          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total) })}</span>} ·{' '}
+          <span className="text-amber">{t('board.points', { points: fmtInt(board?.you?.value ?? 0) })}</span>
+        </p>
+        <p className="tabular-nums text-amber-dim">{t('board.cutoffIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
+        <p className="text-[10px] text-amber-faint">{board && board.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
+      </Link>
+      <Info id="arena.board" />
+    </div>
+  )
+}
 
 function BoardCard({ now }: { now: number }) {
   const { t } = useTranslation('arena')
@@ -51,12 +75,15 @@ function BoardCard({ now }: { now: number }) {
   )
 }
 
-export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'royale' }) {
+export function ArenaHeader({ now, active, server }: { now: number; active: 'duel' | 'royale'; server?: ServerArenaView }) {
   const { t } = useTranslation('arena')
-  const elo = useGame((s) => s.arena.elo)
-  const duelLive = useGame((s) => s.arena.duel != null)
-  const royaleLive = useGame((s) => s.arena.royale != null && !s.arena.royale.finished)
-  const league = leagueOf(elo)
+  const localElo = useGame((s) => s.arena.elo)
+  const localDuelLive = useGame((s) => s.arena.duel != null)
+  const localRoyaleLive = useGame((s) => s.arena.royale != null && !s.arena.royale.finished)
+  const elo = server ? (server.me?.rating.elo ?? null) : localElo
+  const duelLive = server ? server.me?.duelId != null : localDuelLive
+  const royaleLive = server ? server.me?.royaleId != null : localRoyaleLive
+  const leagueName = server ? (server.me?.rating.league.name ?? null) : leagueOf(localElo).name
   return (
     <header className="mb-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -72,12 +99,12 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
             <div className="rounded-md border border-line bg-panel px-3 py-2 text-xs">
               <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('header.eloLeague')}</p>
               <p className="tabular-nums">
-                <b className="text-lg text-amber">{fmtInt(elo)}</b> <span className="text-amber-dim">{league.name}</span>
+                <b className="text-lg text-amber">{elo != null ? fmtInt(elo) : '—'}</b> <span className="text-amber-dim">{leagueName ?? ''}</span>
               </p>
             </div>
             <Info id="arena.elo" />
           </div>
-          <BoardCard now={now} />
+          {server ? <ServerBoardCard now={now} board={server.board} /> : <BoardCard now={now} />}
         </div>
       </div>
       <nav className="mt-3 flex gap-1" aria-label={t('header.navAria')}>
@@ -97,7 +124,7 @@ export function ArenaHeader({ now, active }: { now: number; active: 'duel' | 'ro
 }
 
 // Big trade keys shared by duels and royales.
-export function TradeKeys({ position, onAct, disabled = false }: { position: Position | null; onAct: (a: TradeAction) => void; disabled?: boolean }) {
+export function TradeKeys({ position, onAct, disabled = false }: { position: Pick<Position, 'side'> | null; onAct: (a: TradeAction) => void; disabled?: boolean }) {
   const { t } = useTranslation('arena')
   return (
     <div data-no-info-press className="grid grid-cols-3 gap-2">

@@ -6,7 +6,7 @@
 //
 // Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; with names, only those
 //        records are taken again and every other fixture stays as it was recorded)
-//        SK_API_ONLY=name1,name2 records only those files (the others stay as they were recorded).
+//        SK_API_ONLY=name1,name2 (or one prefix: SK_API_ONLY=m4-) records only those files (the others stay as they were recorded).
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
 import { execFileSync } from 'node:child_process'
@@ -65,11 +65,22 @@ export const RECORDS = [
   ['sk-gifts', '/sk/gifts'],
   ['sk-transparency', '/sk/transparency'],
   ['sk-transparency-day', '/sk/transparency/day/2026-10-01'],
+  // W8 · the M4 games (all need a player: their real 401 without a token)
+  ['m4-lfk-me', '/sk/lfk/me'],
+  ['m4-merge-fall-games', '/sk/merge-fall/games'],
+  ['m4-merge-fall-board', '/sk/merge-fall/board'],
+  ['m4-arena-me', '/sk/arena/me'],
+  ['m4-arena-queue', '/sk/arena/queue'],
+  ['m4-arena-royale', '/sk/arena/royale'],
+  ['m4-arena-board', '/sk/arena/board'],
 ]
-// Only some records, the others stay as they were recorded: names after the base URL (ONLY), or SK_API_ONLY=name1,name2
-// (a slice adds its own without re-recording the others).
-const ONLY_ENV = process.env.SK_API_ONLY ? process.env.SK_API_ONLY.split(',') : []
-const picked = (name) => (ONLY.length === 0 && ONLY_ENV.length === 0) || ONLY.includes(name) || ONLY_ENV.includes(name)
+// Only some records, the others stay as they were recorded: names after the base URL (ONLY), or SK_API_ONLY as a list
+// name1,name2 or as one prefix (SK_API_ONLY=m4- takes every m4-* file) — a slice records its own, not everyone's.
+const ONLY_ENV = process.env.SK_API_ONLY ?? ''
+const picked = (name) =>
+  (ONLY.length === 0 && ONLY_ENV === '') ||
+  ONLY.includes(name) ||
+  (ONLY_ENV !== '' && (ONLY_ENV.split(',').includes(name) || name.startsWith(ONLY_ENV)))
 
 function serverCommit() {
   try {
