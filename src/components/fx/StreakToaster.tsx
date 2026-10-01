@@ -1,28 +1,26 @@
-import { useRouterState } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { msg } from '../../i18n/msg'
 import { play } from '../../fx/audio'
-import { useGame } from '../../store/store'
+import { useIlerleme } from '../../store/sunucu/ilerleme'
 import { pushToast } from './toastStore'
 
-// The first position of each day keeps the streak and pays its gold.
+// The streak's one celebration: the game server took today's claim (POST /sk/streak/claim) and paid its gold, and with
+// it any milestone that claim landed. Keeping the day is silent (D3); nothing here is counted in the browser.
 export function StreakToaster() {
-  const ping = useGame((s) => s.streakPing)
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const claimed = useIlerleme((s) => s.claimed)
   const seen = useRef<number | null>(null)
 
   useEffect(() => {
-    if (!ping || seen.current === ping.at) return
-    seen.current = ping.at
-    // The first minute lights its own Day 1 flame.
-    if (pathname === '/') return
+    if (!claimed || seen.current === claimed.at) return
+    seen.current = claimed.at
+    const milestone = claimed.milestones[claimed.milestones.length - 1]
     play('fire', { gain: 0.45 })
     pushToast({
       tone: 'good',
-      title: msg('fx:streak.title', { days: ping.days, gold: ping.gold }),
-      body: ping.milestone ? msg('fx:streak.milestone', { day: ping.milestone }) : msg('fx:streak.keep'),
+      title: msg('fx:streak.title', { days: claimed.currentStreak, gold: claimed.gold }),
+      body: milestone ? msg('fx:streak.milestone', { day: milestone.day }) : msg('fx:streak.keep'),
     })
-  }, [ping, pathname])
+  }, [claimed])
 
   return null
 }

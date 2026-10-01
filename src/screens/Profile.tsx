@@ -9,6 +9,8 @@ import { emitAt } from '../fx/particles'
 import { shortAddress } from '@ch/sk-core/rules/handles'
 import { displayName, fmtLeverage, type Mode } from '@ch/sk-core/rules/keyboard'
 import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
+import { ServerLine } from '../components/guide/ServerLine'
+import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
 import { useGame } from '../store/store'
 import { useTranslation } from '../i18n'
 
@@ -78,8 +80,10 @@ export function Profile() {
   const history = useGame((s) => s.history)
   const keyboards = useGame((s) => s.keyboards)
   const equippedId = useGame((s) => s.equippedId)
-  const streak = useGame((s) => s.streak)
-  const cutoffs = useGame((s) => s.cutoffs)
+  // The streak and the cutoff rewards are the game server's (GET /sk/streak, GET /sk/cutoff/history), never this browser's.
+  const streak = useServerStreak()?.data ?? null
+  const cutoffHistory = useCutoffHistory()
+  const cutoffs = cutoffHistory?.data?.records ?? []
   const [filter, setFilter] = useState<Filter>('all')
   const [verdict, setVerdict] = useState<{ ok: number; total: number; ms: number } | null>(null)
   const [tamper, setTamper] = useState<{ from: number; to: number; ok: boolean } | null>(null)
@@ -98,7 +102,8 @@ export function Profile() {
     return secret != null && verifyTrade(trade, secret)
   }
 
-  const keysEarned = cutoffs.reduce((n, c) => n + c.totalKey, 0)
+  // The newest page of records (up to 20 cutoffs): sums and the best finish over those, as the server paid them.
+  const keysEarned = cutoffs.reduce((n, c) => n + c.totalKeyUnits, 0)
   const h2oEarned = cutoffs.reduce((n, c) => n + c.h2o, 0)
   const bestLine = cutoffs
     .flatMap((c) => c.lines)
@@ -151,9 +156,9 @@ export function Profile() {
             <p className="flex flex-wrap items-center gap-x-3 text-xs text-amber-dim">
               {keyboard && <span>{displayName(keyboard)}</span>}
               {wallet && <span className="font-mono">{shortAddress(wallet.address)}</span>}
-              {streak.days > 0 && (
+              {streak && streak.currentStreak > 0 && (
                 <span className="flex items-center gap-1">
-                  <Flame /> {t('profile.streakDay', { n: streak.days })} <Info id="bar.streak" />
+                  <Flame /> {t('profile.streakDay', { n: streak.currentStreak })} <Info id="bar.streak" />
                 </span>
               )}
               {!wallet && <span>{t('profile.connectHint')}</span>}
@@ -280,6 +285,9 @@ export function Profile() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
                 {t('cutoffs.title')} <Info id="craft.cutoff" />
               </p>
+              {!cutoffHistory?.data ? (
+                <ServerLine answer={cutoffHistory} className="mt-2 text-amber-dim" />
+              ) : (
               <dl className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
@@ -291,13 +299,16 @@ export function Profile() {
                 </div>
                 <div className="col-span-2">
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.best')}</dt>
-                  <dd className="text-amber">{bestLine?.rank != null ? `#${fmtInt(bestLine.rank)} · ${bestLine.label}` : t('cutoffs.none')}</dd>
+                  <dd className="text-amber">
+                    {bestLine?.rank != null ? `#${fmtInt(bestLine.rank)} · ${t(`fx:cutoff.lane.${bestLine.lane}`, { defaultValue: bestLine.label })}` : t('cutoffs.none')}
+                  </dd>
                 </div>
               </dl>
+              )}
               {cutoffs.length > 0 && (
                 <ul className="mt-2 space-y-1 border-t border-line pt-2">
                   {cutoffs.slice(0, 6).map((c) => (
-                    <li key={c.id} className="flex justify-between gap-2 tabular-nums">
+                    <li key={c.windowStart} className="flex justify-between gap-2 tabular-nums">
                       <span className="text-amber-dim">{new Date(c.cutoffAt).toISOString().slice(0, 10)}</span>
                       <span className="min-w-0 truncate text-right">{c.summary}</span>
                     </li>
