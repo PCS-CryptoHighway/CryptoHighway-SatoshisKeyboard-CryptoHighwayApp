@@ -30,7 +30,18 @@ export const RECORDS = [
   ['chat-history', '/chat/history?channel=world&limit=5'],
   ['user-notifications', '/users/me/notifications?limit=5'],
   ['fun-web', '/fun'],
+  // W8 · the M4 games (all need a player: their real 401 without a token)
+  ['m4-lfk-me', '/sk/lfk/me'],
+  ['m4-merge-fall-games', '/sk/merge-fall/games'],
+  ['m4-merge-fall-board', '/sk/merge-fall/board'],
+  ['m4-arena-me', '/sk/arena/me'],
+  ['m4-arena-queue', '/sk/arena/queue'],
+  ['m4-arena-royale', '/sk/arena/royale'],
+  ['m4-arena-board', '/sk/arena/board'],
 ]
+
+// SK_API_ONLY=<prefix> records only the files whose name starts with it (a slice records its own, not everyone's).
+const ONLY = process.env.SK_API_ONLY ?? ''
 
 function serverCommit() {
   try {
@@ -56,7 +67,7 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
-  for (const [name, path] of RECORDS) {
+  for (const [name, path] of RECORDS.filter(([n]) => n.startsWith(ONLY))) {
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body

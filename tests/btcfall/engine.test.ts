@@ -6,6 +6,9 @@ import { PHYSICS, TIMING, dumpPlacement, dumpTiers, layoutFor, spawnTier, tierMa
 
 const L = layoutFor(393 / 852)
 const STEPS_PER_S = Math.round(1 / PHYSICS.fixedStep)
+// A seed whose 12 opening coins are all still apart 12 steps in (no two equal tiers spawn touching), so the box
+// holds exactly the seeded opening. Changed from 'engine-1' when the seeds became the server's (W8: `:btc-fall:opening`).
+const OPENING_SEED = 'engine-1-14'
 
 function engineFor(seed: string, stock?: ConstructorParameters<typeof BtcFallEngine>[3]) {
   const e = new BtcFallEngine(seed, L, 1_700_000_000_000, stock)
@@ -35,15 +38,15 @@ function play(e: BtcFallEngine, seconds: number, xs: number[], sink?: EngineEven
 
 describe('btcfall engine', () => {
   it('opens with 12 seeded coins in the box and the first seeded coin in the dropper', () => {
-    const e = engineFor('engine-1')
+    const e = engineFor(OPENING_SEED)
     steps(e, 12)
     const dropped = e.bodies.filter((b) => !b.held)
-    expect(dropped.map((b) => b.tier)).toEqual(dumpTiers('engine-1'))
-    expect(e.heldCoin?.tier).toBe(spawnTier('engine-1', 0))
-    expect(e.snapshot().nextTier).toBe(spawnTier('engine-1', 1))
+    expect(dropped.map((b) => b.tier)).toEqual(dumpTiers(OPENING_SEED))
+    expect(e.heldCoin?.tier).toBe(spawnTier(OPENING_SEED, 0))
+    expect(e.snapshot().nextTier).toBe(spawnTier(OPENING_SEED, 1))
     // Coins land inside the padded Area bounds, then physics spreads them within the walls.
     for (let j = 0; j < 12; j++) {
-      const p = dumpPlacement('engine-1', j, L)
+      const p = dumpPlacement(OPENING_SEED, j, L)
       expect(p.x).toBeGreaterThanOrEqual(L.areaMinX)
       expect(p.x).toBeLessThanOrEqual(L.areaMaxX)
       expect(p.y).toBeGreaterThanOrEqual(L.areaMinY)

@@ -21,6 +21,8 @@ import { markPosition } from '@ch/sk-core/rules/perps'
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { PriceChart } from './terminal/PriceChart'
+import { useM4Crowd } from '../store/sunucu/m4'
+import { ServerRoyalePage } from './arena/ServerArena'
 import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
@@ -44,7 +46,14 @@ function verdict(t: TFunction, place: number): { title: string; tone: string } {
   return { title: t('royale.verdict.out', { place: fmtOrdinal(place) }), tone: 'text-ember' }
 }
 
+// A signed-in player with the server crowd plays real players on the game server (W8); otherwise this browser's
+// arena, which never seats a bot (KARAR 21) and says so.
 export function ArenaRoyale() {
+  const crowd = useM4Crowd()
+  return crowd ? <ServerRoyalePage /> : <LocalArenaRoyale />
+}
+
+function LocalArenaRoyale() {
   const { t } = useTranslation('arena')
   const royale = useGame((s) => s.arena.royale)
   const records = useGame((s) => s.arena.royales)

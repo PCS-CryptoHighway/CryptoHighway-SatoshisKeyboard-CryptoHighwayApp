@@ -19,6 +19,8 @@ import { markPosition } from '@ch/sk-core/rules/perps'
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame, type DuelRecord } from '../store/store'
 import { PriceChart } from './terminal/PriceChart'
+import { useM4Crowd } from '../store/sunucu/m4'
+import { ServerDuelPage } from './arena/ServerArena'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
@@ -35,7 +37,14 @@ const START_ERROR = {
 
 const OUTCOME = { 1: { labelKey: 'duel.outcome.victory', color: 'text-data' }, 0.5: { labelKey: 'duel.outcome.draw', color: 'text-amber' }, 0: { labelKey: 'duel.outcome.defeat', color: 'text-ember' } } as const
 
+// A signed-in player with the server crowd plays real players on the game server (W8); otherwise this browser's
+// arena, which never seats a bot (KARAR 21) and says so.
 export function ArenaDuel() {
+  const crowd = useM4Crowd()
+  return crowd ? <ServerDuelPage /> : <LocalArenaDuel />
+}
+
+function LocalArenaDuel() {
   const { t } = useTranslation('arena')
   const duel = useGame((s) => s.arena.duel)
   const duels = useGame((s) => s.arena.duels)

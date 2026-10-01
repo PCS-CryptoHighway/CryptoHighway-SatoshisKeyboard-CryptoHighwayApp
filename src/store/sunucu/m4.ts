@@ -80,7 +80,7 @@ export function useM4Crowd(): boolean {
 export type M4Fail = { reason: ApiFailure; code?: string }
 export type M4Answer<T> = { ok: true; data: T } | ({ ok: false } & M4Fail)
 
-function answer<T>(r: ApiResult<T>): M4Answer<T> {
+export function answer<T>(r: ApiResult<T>): M4Answer<T> {
   if (r.ok) return r
   return { ok: false, reason: r.reason, ...(r.code ? { code: r.code } : {}) }
 }
