@@ -1,9 +1,11 @@
 import { coinOf, fetchChart, type ChartPoint } from '../api/priceFeed'
+import { fetchKlines, type Kline } from '../api/sk'
 import { subscribeFeedStatus, subscribePrice, type FeedStatus } from './prices'
 
-// One-minute candles: history from the game server's price record, then built live from price ticks.
-// The server keeps prices, not candles: minutes with second-level prices get their real high and low;
-// older minutes hold one price, so their candle opens at the previous minute's close.
+// One-minute candles: history from the game server, then built live from price ticks.
+// First choice: GET /market/klines, real one-minute candles the server reads from the exchange for the coins it lists.
+// Otherwise the server's price record: minutes with second-level prices get their real high and low; older minutes
+// hold one price, so their candle opens at the previous minute's close.
 
 export type Candle = { time: number; open: number; high: number; low: number; close: number }
 
@@ -29,9 +31,16 @@ export function candlesFromPoints(minutePoints: readonly ChartPoint[], secondPoi
   return out
 }
 
+// A kline in chart form: the minute it opened, in seconds.
+export function candleFromKline(k: Kline): Candle {
+  return { time: Math.floor(k.openTime / 1000), open: k.open, high: k.high, low: k.low, close: k.close }
+}
+
 export async function fetchCandles(symbol: string, limit = 300, signal?: AbortSignal): Promise<Candle[] | null> {
   const coin = coinOf(symbol)
   if (!coin) return null
+  const klines = await fetchKlines(coin, '1m', limit, signal)
+  if (klines.ok && klines.data.candles.length > 0) return klines.data.candles.map(candleFromKline).slice(-limit)
   const [minutes, seconds] = await Promise.all([fetchChart(coin, '1m', signal), fetchChart(coin, '1s', signal)])
   if (!minutes && !seconds) return null
   const candles = candlesFromPoints(minutes ?? [], seconds ?? [])

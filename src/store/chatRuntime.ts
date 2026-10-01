@@ -1,17 +1,34 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
+import { getSession, subscribeSession, useSession } from '../api/session'
+import { fetchChatHistory, parseChatMessage, parseChatSendResult, type ServerChatMessage } from '../api/sk'
+import { onFrame, sendFrame, useSocket, wantChatChannel } from '../api/ws'
+import { pushToast } from '../components/fx/toastStore'
 import { MARKET_BY_ID, MARKETS, type MarketId } from '../config/markets'
 import { clock } from '../core/clock'
 import { play } from '../fx/audio'
 import { CHAT, cleanChatInput, crowdReact, reactTo, slotMessage, toggleReaction, type ChatEvent, type ChatMessage, type ChatWorld, type Reaction } from '../sim/chat'
 import { utcMidnight } from '../sim/competition'
 import { worldKeepers } from '../sim/legend'
+import { msg } from '../i18n/msg'
+import { CROWD_SOURCE } from './crowd'
 import { getQuote, useWatchSymbols } from './prices'
 import { useGame } from './store'
 
 // Play chat at runtime: the room's recent messages, demo players talking on the shared clock, your messages and reactions.
+// With the game server as crowd source (store/crowd.ts) the room is the server's world channel instead: history from
+// GET /chat/history, live `chat:message` frames, and `chat:send` on the game socket (api/ws.ts).
 
-type ChatState = { messages: ChatMessage[]; lastSlot: number; lastSentAt: number; mentions: number }
+// A message from the server's world room. The server says who spoke and what they said; it knows nothing about their
+// keyboard and has no reactions yet (Server S6), so neither is drawn for it.
+export type ServerRoomMessage = Omit<ChatMessage, 'tier' | 'keeperNo'> & { tier?: undefined; keeperNo?: undefined; server: true }
+export type RoomMessage = ChatMessage | ServerRoomMessage
+
+export function isServerMessage(m: RoomMessage): m is ServerRoomMessage {
+  return 'server' in m
+}
+
+type ChatState = { messages: RoomMessage[]; lastSlot: number; lastSentAt: number; mentions: number }
 
 export const useChat = create<ChatState>()(() => ({ messages: [], lastSlot: 0, lastSentAt: 0, mentions: 0 }))
 
@@ -39,7 +56,7 @@ function world(now: number): ChatWorld {
   return { seed: useGame.getState().worldSeed, markets: CHAT_MARKETS, keeper: botKeeper(now) }
 }
 
-function append(list: readonly ChatMessage[]) {
+function append(list: readonly RoomMessage[]) {
   if (list.length === 0) return
   useChat.setState((s) => ({
     messages: [...s.messages, ...list].slice(-CHAT.keep),
@@ -70,7 +87,7 @@ function tick() {
     if (m) fresh.push(m)
   }
   if (slot > state.lastSlot) {
-    const merged = [...state.messages, ...fresh].sort((a, b) => a.at - b.at).slice(-CHAT.keep)
+    const merged = [...state.messages.filter((m) => !isServerMessage(m)), ...fresh].sort((a, b) => a.at - b.at).slice(-CHAT.keep)
     useChat.setState({ messages: crowdReact(w.seed, merged, slot), lastSlot: slot })
   }
   const real = Date.now()
@@ -89,28 +106,123 @@ function tick() {
   }
 }
 
+// The server's world room while a chat is on screen. Without a session there is no room to read: it stays empty.
+const pending: string[] = []
+
+function fromServer(m: ServerChatMessage): ServerRoomMessage {
+  const at = Date.parse(m.createdAt)
+  const you = m.senderId === getSession()?.uid
+  return { id: m.id, at: Number.isFinite(at) ? at : clock.now(), kind: you ? 'you' : 'player', handle: m.senderUsername ?? '', text: m.body, reactions: {}, mine: [], server: true }
+}
+
+function runServerRoom(): () => void {
+  let version = 0
+  const load = async () => {
+    const v = ++version
+    if (!getSession()) {
+      pending.length = 0
+      useChat.setState({ messages: [] })
+      return
+    }
+    const r = await fetchChatHistory(CHAT.keep)
+    if (v !== version) return
+    // Newest first from the server; the room reads oldest first. Messages still on their way stay at the end.
+    const waiting = useChat.getState().messages.filter((m) => pending.includes(m.id))
+    useChat.setState({ messages: r.ok ? [...r.data.messages.map(fromServer).reverse(), ...waiting].slice(-CHAT.keep) : waiting })
+  }
+  const stopChannel = wantChatChannel('world')
+  const stopMessages = onFrame('chat:message', (payload) => {
+    const m = parseChatMessage(payload)
+    const channel = (payload as { channel?: unknown } | null)?.channel
+    if (m && channel === 'world' && !useChat.getState().messages.some((x) => x.id === m.id)) append([fromServer(m)])
+  })
+  const stopResults = onFrame('chat:sendResult', (payload) => {
+    const result = parseChatSendResult(payload)
+    const id = pending.shift()
+    if (!result || !id) return
+    if (result.ok) {
+      useChat.setState((s) => ({ messages: s.messages.map((m) => (m.id === id ? { ...m, id: result.messageId } : m)) }))
+      return
+    }
+    // Refused by the server (rate, filter, mute): the message never reached the room, so it leaves the screen.
+    useChat.setState((s) => ({ messages: s.messages.filter((m) => m.id !== id) }))
+    if (result.kod === 'CHAT_RATE_LIMIT') pushToast({ tone: 'info', title: msg('social:chat.toast.slow') })
+  })
+  // Each time the socket comes (back) up, the history fills what was missed while it was down.
+  const stopSocket = useSocket.subscribe((s, prev) => {
+    if (s.status === 'live' && prev.status !== 'live') void load()
+  })
+  const stopSession = subscribeSession(() => void load())
+  void load()
+  return () => {
+    version += 1
+    stopChannel()
+    stopMessages()
+    stopResults()
+    stopSocket()
+    stopSession()
+  }
+}
+
+let stopRoom: (() => void) | null = null
+
 // Keeps the room talking while a chat is on screen.
 export function useChatRoom() {
   useWatchSymbols(CHAT_SYMBOLS)
   useEffect(() => {
     runners += 1
     if (runners === 1) {
-      tick()
-      timer = window.setInterval(tick, 500)
+      if (CROWD_SOURCE === 'server') {
+        stopRoom = runServerRoom()
+      } else {
+        tick()
+        timer = window.setInterval(tick, 500)
+      }
     }
     return () => {
       runners -= 1
-      if (runners === 0 && timer != null) {
-        window.clearInterval(timer)
+      if (runners === 0) {
+        stopRoom?.()
+        stopRoom = null
+        if (timer != null) window.clearInterval(timer)
         timer = null
       }
     }
   }, [])
 }
 
-export type SendResult = 'ok' | 'empty' | 'slow' | 'no-wallet'
+// Whether the room takes a message from this player: a wallet in the local room; a session and a live socket in the
+// server's (the send goes over the socket).
+export function useCanChat(): boolean {
+  const wallet = useGame((s) => s.wallet != null)
+  const signedIn = useSession((s) => s.uid != null)
+  const live = useSocket((s) => s.status === 'live')
+  return CROWD_SOURCE === 'server' ? signedIn && live : wallet
+}
+
+export type SendResult = 'ok' | 'empty' | 'slow' | 'no-wallet' | 'offline'
+
+function sendToServer(clean: string): SendResult {
+  const session = getSession()
+  if (!session) return 'no-wallet'
+  const real = Date.now()
+  if (real - useChat.getState().lastSentAt < CHAT.slowModeMs) return 'slow'
+  if (!sendFrame('chat:send', { channel: 'world', body: clean })) return 'offline'
+  // The server sends a message to everyone in the room but its sender: the room shows it here, and keeps it once the
+  // server confirms (chat:sendResult).
+  const id = `pending-${real}`
+  pending.push(id)
+  const mine: ServerRoomMessage = { id, at: clock.now(), kind: 'you', handle: session.handle ?? '', text: clean, reactions: {}, mine: [], server: true }
+  useChat.setState((c) => ({ messages: [...c.messages, mine].slice(-CHAT.keep), lastSentAt: real }))
+  play('click', { gain: 0.25 })
+  return 'ok'
+}
 
 export function sendChat(text: string): SendResult {
+  if (CROWD_SOURCE === 'server') {
+    const clean = cleanChatInput(text)
+    return clean ? sendToServer(clean) : 'empty'
+  }
   const s = useGame.getState()
   if (!s.wallet) return 'no-wallet'
   const clean = cleanChatInput(text)
@@ -127,7 +239,7 @@ export function sendChat(text: string): SendResult {
 }
 
 export function reactToMessage(id: string, r: Reaction) {
-  useChat.setState((s) => ({ messages: s.messages.map((m) => (m.id === id ? toggleReaction(m, r) : m)) }))
+  useChat.setState((s) => ({ messages: s.messages.map((m) => (m.id === id && !isServerMessage(m) ? toggleReaction(m, r) : m)) }))
   play('tick', { gain: 0.2, rate: 1.6 })
 }
 
@@ -135,8 +247,9 @@ export function markChatRead() {
   if (useChat.getState().mentions > 0) useChat.setState({ mentions: 0 })
 }
 
-// Presenter: the room lights up at once.
+// Presenter: the room lights up at once. Never in the server's room.
 export function chatBurst() {
+  if (CROWD_SOURCE === 'server') return
   const now = clock.now()
   const w = { ...world(now), seed: `${useGame.getState().worldSeed}:burst:${now}` }
   const list: ChatMessage[] = []

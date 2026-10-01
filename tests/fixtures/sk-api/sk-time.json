@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T02:15:09.609Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "07838f36",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/time"
+  },
+  "status": 200,
+  "body": {
+    "iso": "2026-10-01T02:15:09.721Z",
+    "epochMs": 1790820909721
+  }
+}

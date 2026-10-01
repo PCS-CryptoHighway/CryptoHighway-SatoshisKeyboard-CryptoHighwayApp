@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T02:15:09.609Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "07838f36",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/kaynak-izi"
+  },
+  "status": 200,
+  "body": {
+    "surum": 2,
+    "kayitlar": [
+      {
+        "kod": "AT5HM347",
+        "kategori": "atr_oynaklik",
+        "durum": "UYUSMUYOR",
+        "balon": {
+          "kisa": {
+            "en": "ATR(14): average true range of the last 14 candles, the common volatility yardstick; the game takes a plain average.",
+            "tr": "ATR(14): son 14 mumun ortalama gerçek aralığı, yaygın oynaklık ölçüsü; oyun düz ortalama alıyor."
+          },
+          "kaynak": {
+            "en": "StockCharts ChartSchool · ATR",
+            "tr": "StockCharts ChartSchool · ATR"
+          },
+          "oyunda": {
+            "en": "In game: plain 14-candle average · 469.02",
+            "tr": "Oyunda: 14 mumun düz ortalaması · 469,02"
+          },
+          "gercekte": {
+            "en": "Standard smoothed ATR · 368.09",
+            "tr": "Standart yumuşatılmış ATR · 368,09"
+          }
+        },
+        "belge": {
+          "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr",
+          "erisim_tarihi": "2026-09-25"
+        },
+        "olcum": {
+          "saat_utc": "2026-09-25 02:33:40",
+          "sonuc": {
+            "en": "SMA14 469.0179; Wilder (seeded with 80 candles) 368.0883",
+            "tr": "SMA14 469.0179; Wilder (80 mumla tohumlandı) 368.0883"
+          }
+        },
+        "gercek_karsilik": null,
+        "canli": false
+      },
+      {
+        "kod": "ATGXFPPC",
+        "kategori": "atr_oynaklik",
+        "durum": "DOGRULANDI",
+        "balon": {
+          "kisa": {
+            "en": "Typical BTC 15-minute candle range: 0.231% of price, median of 30 days of real Binance candles (25 Aug–24 Sep 2026).",
+            "tr": "BTC'nin tipik 15 dakikalık mum aralığı: fiyatın %0,231'i; gerçek Binance mumlarının 30 günlük medyanı (25 Ağu–24 Eyl 2026)."
+          },
+          "kaynak": {
+            "en": "Binance market data (candles, recomputed)",
+            "tr": "Binance piyasa verisi (mumlar, yeniden hesap)"
+          },
+          "oyunda": null,
+          "gercekte": null
+        },
+        "belge": {
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "erisim_tarihi": "2026-09-25"
+        },
+        "olcum": {
+          "saat_utc": "2026-09-25 02:38",
+          "sonuc": {
+            "en": "median 0.2316",
+            "tr": "medyan 0.2316"
+          }
+        },
+        "gercek_karsilik": null,
+        "canli": false
+      },
+      {
+        "kod": "ATHA6SH8",
+        "kategori": "atr_oynaklik",
+        "durum": "DOGRULANDI",
+        "balon": {
+          "kisa": {
+            "en": "Typical BTC move over 5 candles: 0.2066% on 15-minute candles, 0.0733% on 1-minute; computed from real Binance candles.",
+            "tr": "BTC'nin 5 mumluk tipik hareketi: 15 dakikalık mumda %0,2066, 1 dakikalıkta %0,0733; gerçek Binance mumlarından hesaplandı."
+          },
+          "kaynak": {
+            "en": "Binance market data (candles, recomputed)",
+            "tr": "Binance piyasa verisi (mumlar, yeniden hesap)"
+          },
+          "oyunda": null,
+          "gercekte": null
+        },
+        "belge": {
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "erisim_tarihi": "2026-09-25"
+        },
+        "olcum": {
+          "saat_utc": "2026-09-25 02:40",
+          "sonuc": {
+            "en": "15m 0.2066; 1m at 20:09 0.0733; highest high 84924.01",
+            "tr": "15m 0.2066; 1m, 20:09'da 0.0733; en yüksek tepe 84924.01"
+          }
+        },
+        "gercek_karsilik": null,
+        "canli": false
+      },
+      {
+        "kod": "ATMA1ZT3",
+        "kategori": "atr_oynaklik",
+        "durum": "DOGRULANAMADI",
+        "balon": {
+          "kisa": {
+            "en": "BTC 1-minute candle range: 0.055% of price (median); the measuring window is not stated, so it could not be matched.",
+            "tr": "BTC 1 dakikalık mum aralığı: fiyatın %0,055'i (medyan); ölçüm penceresi yazılmadığı için eşleştirilemedi."
+          },
+          "kaynak": {
+            "en": "Not verified · Binance market data",
+            "tr": "Doğrulanamadı · Binance piyasa verisi"
+          },
+          "oyunda": null,
+          "gercekte": null
+        },
+        "belge": {
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "erisim_tarihi": "2026-09-25"
+        },
+        "olcum": {
+          "saat_utc": "2026-09-25 02:40",
+          "sonuc": {
+            "en": "30 days 0.0411; last 1000 at 17:09 0.0544; last 1000 at 20:09 0.0575",
+            "tr": "30 gün 0.0411; 17:09'da son 1000 0.0544; 20:09'da son 1000 0.0575"
+          }
+        },
+        "gercek_karsilik": null,
+        "canli": false
+      },
+      {
+        "kod": "ATQH5X13",
+        "kategori": "atr_oynaklik",
+        "durum": "DOGRULANAMADI",
+        "balon": {
+          "kisa": {
+            "en": "The game's own rules: Merge Fall speed, provably fair dice (HMAC-SHA256, first 52 bits), KEYS to 8 decimals, stop checks.",
+            "tr": "Oyunun kendi kuralları: Merge Fall hızı, doğrulanabilir zar (HMAC-SHA256, ilk 52 bit), KEYS 8 ondalık, stop denetimleri."
+          },
+          "kaynak": {
+            "en": "Game setting · no decision record",
+            "tr": "Oyun ayarı · karar kaydı yok"
+          },
+          "oyunda": null,
+          "gercekte": null
+        },
+        "belge": null,
+        "olcum": null,
+        "gercek_karsilik": null,
+        "canli": false
+      },
+      {
+        "kod": "ATTNMX1G",
+        "kategori": "atr_oynaklik",
+        "durum": "DOGRULANDI",
+        "balon": {
+          "kisa": {
+            "en": "ETH 15-minute ATR(14), median of the last 24 hours: about 8.68, from real Binance candles.",
+            "tr": "ETH 15 dakikalık ATR(14), son 24 saatin medyanı: yaklaşık 8,68; gerçek Binance mumlarından."
+          },
+          "kaynak": {
+            "en": "Binance market data (candles, recomputed)",
+            "tr": "Binance piyasa verisi (mumlar, yeniden hesap)"
+          },
+          "oyunda": null,
+          "gercekte": null
+        },
+        "belge": {
+          "url": "https://data-api.binance.vision/api/v3/klines",
+          "erisim_tarihi": "2026-09-25"
+        },
+        "olcum": {
+          "saat_utc": "2026-09-25 02:33:40",
+          "sonuc": {
+            "en": "median 8.6757",
+            "tr": "medyan 8.6757"
+          }
+        },
+        "gercek_karsilik": null,
+        "canli": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-01T02:15:09.609Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "07838f36",
+    "processCommit": "not measurable from outside",
+    "path": "/sk/bootstrap"
+  },
+  "status": 200,
+  "body": {
+    "time": {
+      "iso": "2026-10-01T02:15:09.729Z",
+      "epochMs": 1790820909729
+    },
+    "globalFlags": {
+      "SK_TERMINAL_ENABLED": false,
+      "SK_KAYNAK_IZI_ENABLED": true,
+      "SK_CUTOFF_ENABLED": false,
+      "SK_BOOTSTRAP_ENABLED": true,
+      "SK_ONBOARDING_ENABLED": false,
+      "SK_WALLET_ENABLED": false,
+      "SK_ARCADE_ENABLED": false,
+      "SK_LEGEND_ENABLED": false,
+      "SK_EVENTS_ENABLED": false,
+      "SK_LAUNCH_ENABLED": false,
+      "SK_MANIP_ENABLED": false,
+      "SK_INVITES_ENABLED": false,
+      "SK_GIFTS_ENABLED": false,
+      "SK_FLOW_ENABLED": false,
+      "SK_TRANSPARENCY_ENABLED": false,
+      "SK_COIN_KASA_ENABLED": false,
+      "SK_FORGE_ENABLED": false,
+      "SK_PACKS_ENABLED": false,
+      "SK_TRIAL_ENABLED": false,
+      "SK_STREAK_ENABLED": false,
+      "SK_IAP_H2O_ENABLED": false,
+      "SK_ADS_ENABLED": false,
+      "SK_GUIDE_ENABLED": false,
+      "SK_LFK_ENABLED": false,
+      "SK_MERGE_FALL_ENABLED": false,
+      "SK_ARENA_ENABLED": false,
+      "SK_BTC_FALL_ENABLED": false,
+      "SK_WEB_ENABLED": false
+    },
+    "ios": {
+      "minVersion": "1.0.0",
+      "currentVersion": "1.0.0"
+    }
+  }
+}

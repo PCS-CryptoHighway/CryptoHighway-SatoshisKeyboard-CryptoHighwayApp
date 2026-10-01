@@ -1,0 +1,13 @@
+// Where the game server is, and the build switches that open what talks to it. Every switch is born closed.
+
+// Dev: Vite proxies /sk-api to the local server (vite.config.ts). A deployed build sets VITE_SK_API_BASE.
+export const API_BASE: string = (import.meta.env?.VITE_SK_API_BASE as string | undefined) ?? '/sk-api'
+
+export const REQUEST_TIMEOUT_MS = 4_000
+
+// KARAR 21 (store/crowd.ts): the crowd comes from the game server once this is 'server'. Closed until the web can
+// sign in (W3 identity); even open, nothing is shown before a session exists, because the server answers 401.
+export const CROWD_SERVER: boolean = import.meta.env?.VITE_SK_CROWD === 'server'
+
+// W8: one performance record per visit to the server's existing log endpoint (api/telemetry.ts). Closed by default.
+export const TELEMETRY: boolean = import.meta.env?.VITE_SK_TELEMETRY === 'on'
