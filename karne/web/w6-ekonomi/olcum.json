@@ -1,0 +1,242 @@
+[
+  {
+    "file": "wallet-en-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "wallet-en-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "wallet-tr-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "wallet-tr-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-en-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "packs-en-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "packs-tr-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-tr-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "forge-en-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "forge-en-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "forge-tr-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "forge-tr-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "inventory-en-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "inventory-en-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/kaynak-izi",
+      "200 /sk/bootstrap"
+    ]
+  },
+  {
+    "file": "inventory-tr-393.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "inventory-tr-desktop.png",
+    "consoleErrors": [],
+    "overflow": false,
+    "chainWord": null,
+    "serverStates": [
+      "signed-out"
+    ],
+    "balancesDrawn": false,
+    "api": [
+      "200 /sk/time",
+      "200 /sk/bootstrap",
+      "200 /sk/kaynak-izi"
+    ]
+  }
+]
