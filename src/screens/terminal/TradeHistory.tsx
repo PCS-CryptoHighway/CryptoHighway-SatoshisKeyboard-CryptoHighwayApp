@@ -1,44 +1,41 @@
-import { useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { clock } from '../../core/clock'
 import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { fmtLeverage } from '@ch/sk-core/rules/keyboard'
-import { sessionSecret, verifyTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
+import type { SignedTrade } from '@ch/sk-core/rules/trade-log'
+import { useSession } from '../../api/session'
+import type { ServerTrade } from '../../api/terminal'
+import type { Verdict } from '../../core/imza'
 import { useGame } from '../../store/store'
+import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../store/sunucu/terminal'
+import { serverRefusal } from './OrderPanel'
 
 // Every close reason has its label at `terminal:history.reason.<reason>`.
 const reasonKey = (reason: SignedTrade['reason']) => `history.reason.${reason}`
 
-export function TradeHistory() {
+// The browser's own engine keeps its trades in this browser. They carry an HMAC made with a secret the browser
+// derives itself, which proves nothing to anyone: they are shown as this browser's records, never as signed.
+function LocalTradeHistory() {
   const { t } = useTranslation('terminal')
   const history = useGame((s) => s.history)
-  const [checks, setChecks] = useState<Record<string, boolean>>({})
 
   const now = new Date(clock.now())
   const monthStart = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)
   const monthCosts = history.filter((t) => t.closedAt >= monthStart).reduce((n, t) => n + t.costs.total, 0)
 
-  const verify = (t: SignedTrade) => {
-    const s = useGame.getState()
-    const secrets = [sessionSecret(s.worldSeed, s.wallet?.address ?? 'guest'), sessionSecret(s.worldSeed, 'guest')]
-    const ok = secrets.some((secret) => verifyTrade(t, secret))
-    setChecks((c) => ({ ...c, [t.id]: ok }))
-    play(ok ? 'tick' : 'hiss', { gain: 0.4 })
-  }
-
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>{t('history.title')}</span>
+        <span>{t('history.title.local')}</span>
         <Info id="terminal.history" />
       </h2>
       <p className="mb-2 text-[11px]">
         {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(monthCosts)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
       </p>
       {history.length === 0 ? (
-        <p className="text-xs text-amber-dim">{t('history.empty')}</p>
+        <p className="text-xs text-amber-dim">{t('history.empty.local')}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-[11px] tabular-nums">
@@ -48,7 +45,7 @@ export function TradeHistory() {
                 <th className="py-1 font-normal">{t('history.col.entryExit')}</th>
                 <th className="py-1 text-right font-normal">{t('history.col.pnl')}</th>
                 <th className="py-1 text-right font-normal">{t('history.col.costs')}</th>
-                <th className="py-1 font-normal">{t('history.col.signature')}</th>
+                <th className="py-1 font-normal">{t('history.col.record')}</th>
               </tr>
             </thead>
             <tbody>
@@ -67,11 +64,109 @@ export function TradeHistory() {
                     <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
                   </td>
                   <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total)}</td>
+                  <td className="py-1.5 text-[10px] text-amber-dim">{t('history.local')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )
+}
+
+const VERDICT_KEY: Record<Verdict | 'checking', string> = {
+  valid: 'history.valid',
+  invalid: 'history.invalid',
+  unsigned: 'history.unsigned',
+  'unknown-key': 'history.unknownKey',
+  unsupported: 'history.unsupported',
+  checking: 'history.checking',
+}
+
+function SignatureCell({ trade }: { trade: ServerTrade }) {
+  const { t } = useTranslation('terminal')
+  const verdict = useServerTerminal((s) => s.verdicts[trade.id])
+  // Closed while the server had no signing key (K4): nothing to check, and it is not called signed.
+  if (trade.signature == null) return <span className="text-[10px] text-amber-dim">{t('history.unsigned')}</span>
+  const check = async () => {
+    const v = await verifyServerRecord(trade)
+    play(v === 'valid' ? 'tick' : 'hiss', { gain: 0.4 })
+  }
+  return (
+    <>
+      <span className="text-amber-dim" title={t('history.signedBy', { key: trade.signatureKeyId })}>
+        {trade.signature.slice(0, 10)}…
+      </span>{' '}
+      <button
+        type="button"
+        disabled={verdict === 'checking'}
+        onPointerDown={() => void check()}
+        className={`rounded-sm border px-1.5 text-[10px] hover:border-amber-dim ${verdict === 'valid' ? 'border-data-dim text-data' : verdict === 'invalid' ? 'border-ember/60 text-ember' : 'border-line text-amber'}`}
+      >
+        {verdict === undefined ? t('history.verify') : t(VERDICT_KEY[verdict], { key: trade.signatureKeyId })}
+      </button>
+    </>
+  )
+}
+
+const entryExit = (t: ServerTrade) => `$${fmtPrice(t.entryPrice)} → $${fmtPrice(t.exitPrice)}`
+
+// The record the game server keeps and signs (Ed25519): each "Verify" checks the signature here, in this browser,
+// against the server's public key (core/imza.ts).
+function ServerTradeHistory() {
+  const { t } = useTranslation('terminal')
+  const uid = useSession((s) => s.uid)
+  const trades = useServerTerminal((s) => s.trades)
+  const page = trades?.data
+
+  return (
+    <section className="rounded-md border border-line bg-panel p-3">
+      <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+        <span>{t('history.title')}</span>
+        <Info id="terminal.history" />
+      </h2>
+      {page && (
+        <p className="mb-2 text-[11px]">
+          {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(page.monthCostsUsd)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
+        </p>
+      )}
+      {!uid ? (
+        <p className="text-xs text-amber-dim">{t('server.notAsked')}</p>
+      ) : trades === undefined ? (
+        <p className="text-xs text-amber-dim">{t('server.asking')}</p>
+      ) : !page ? (
+        <p className="text-xs text-amber-dim">{serverRefusal(trades.failure!, { market: '' })}</p>
+      ) : page.items.length === 0 ? (
+        <p className="text-xs text-amber-dim">{t('history.empty')}</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[11px] tabular-nums">
+            <thead className="text-[10px] tracking-[0.15em] text-amber-dim">
+              <tr>
+                <th className="py-1 font-normal">{t('history.col.trade')}</th>
+                <th className="py-1 font-normal">{t('history.col.entryExit')}</th>
+                <th className="py-1 text-right font-normal">{t('history.col.pnl')}</th>
+                <th className="py-1 text-right font-normal">{t('history.col.costs')}</th>
+                <th className="py-1 font-normal">{t('history.col.signature')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.items.slice(0, 12).map((trade) => (
+                <tr key={trade.id} className="border-t border-line">
                   <td className="py-1.5">
-                    <span className="text-amber-dim">{trade.signature.slice(0, 10)}…</span>{' '}
-                    <button type="button" onPointerDown={() => verify(trade)} className="rounded-sm border border-line px-1.5 text-[10px] text-amber hover:border-amber-dim">
-                      {checks[trade.id] === undefined ? t('history.verify') : checks[trade.id] ? t('history.valid') : t('history.invalid')}
-                    </button>
+                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage)}{' '}
+                    <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
+                    <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
+                  </td>
+                  <td className="py-1.5">{entryExit(trade)}</td>
+                  <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
+                    {fmtSignedUsd(trade.pnlNetUsd)}
+                    <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
+                  </td>
+                  <td className="py-1.5 text-right">{fmtUsd(trade.costs.total)}</td>
+                  <td className="py-1.5">
+                    <SignatureCell trade={trade} />
                   </td>
                 </tr>
               ))}
@@ -81,4 +176,8 @@ export function TradeHistory() {
       )}
     </section>
   )
+}
+
+export function TradeHistory() {
+  return TERMINAL_SOURCE === 'server' ? <ServerTradeHistory /> : <LocalTradeHistory />
 }

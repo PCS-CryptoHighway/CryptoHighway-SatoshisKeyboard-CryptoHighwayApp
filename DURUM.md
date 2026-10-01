@@ -2,6 +2,71 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · W4-yazma — web terminali sunucuda (aç/kapat/TP/SL/trailing) + Ed25519 doğrulama, dal `sk-w6-terminal` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-terminal`, Vite 5196 (Opus 5.5 · High; eksiltme denetimi #36, H açığı 8)
+
+**Sunucu yolu bayrakla kapalı doğar (H'nin `VITE_SK_CROWD` kalıbı).** `store/sunucu/terminal.ts` `TERMINAL_SOURCE` = `VITE_SK_TERMINAL=server`
+(vite.config'te yok → build ve dev'de `'local'`). Açıkken ekranlar yalnız buradan okur; **oturum yoksa istek çıkmaz** (sunucu yalnız 401
+verirdi). Gerekçe: web'de giriş (G/W3) yok; bayrak varsayılan açık doğsaydı üretimdeki web terminali oynanamaz olurdu (eksiltme). Sözleşme
+tabanı Server `origin/sk` **24b2d3c7** (`src/features/sk-terminal/`).
+- `src/api/terminal.ts`: kotasyon (`POST /quote`) · aç (`POST /positions`, `clientKey`) · açık liste (`GET /positions`, SK_1 + CH_13 tek liste) ·
+  tetik (`PATCH /positions/:id/triggers`, değişmeyen alan gönderilmez, boşaltılan `null`) · kapat (`POST …/close`) · işlemler (`GET /trades`) ·
+  imza anahtarı (`GET /signing-key`) · WS `positionClosedDetail` kartı. Ayrıştırıcılar sunucunun dönüş satırlarından; yarım imza (K4 dışı) = malformed.
+- `src/core/imza.ts`: kapanış kartından kanon V2 (`trade-log` canonicalTrade **aynı kaynak**; mod sözcüğü sunucu kuralının `play/craft`,
+  `waived=false`) → **WebCrypto Ed25519** (`importKey raw` + `verify`), keyId = sha256(ham anahtar)[0:16] ayrıca denetlenir. Sonuç beş:
+  `valid · invalid · unsigned (K4) · unknown-key · unsupported` — yalnız sunucunun imzası "valid" olabilir.
+- `store/sunucu/terminal.ts`: `holdPoll` (pozisyon 5 s, kayıt 30 s) + WS `positionsDirty`/`positionClosedDetail` (bu ekranın kapattığı ikinci kez
+  duyurulmaz); **bir kapanış niyeti = bir anahtar** (ağ kopunca aynı anahtarla tekrar → sunucu bir kez kapatır); oturum değişince her şey sıfır;
+  `useServerQuote` (400 ms debounce, 5 s'de bir); `positionFromServer` (kart yalnız görüntü için işaretler, §4.6 — sunucunun donmuş ücret anlığıyla).
+- `api/client.ts` (H'nin dosyası, dar ve ekleme): `PATCH` + reddin `details`i (TRIGGER_INVALID `{field}`) korunur.
+- Ekranlar: `OrderPanel`/`PositionPanel`/`TradeHistory` `TERMINAL_SOURCE`'a göre `Server*`/`Local*` seçer; yerel yol **aynen** (yalnız imza dili).
+  Sunucu yolu: her ret tek dürüst satır (PRICE_OFFLINE kapanışta "pozisyon açık kalır" · RANKED_NOT_OPEN/ACCOUNT_REQUIRED'da tuş **çizilmez** ·
+  OFFLINE'da tuş sönük ama basılır §4.5 · TRIGGER_INVALID alanını söyler); 1.3 satırı (CH_13) aynı listede, kapat/tetik yok ("1.3 kurallarıyla kapanır").
+  Oturumsuz: panel bunu söyler, hiçbir şey sorulmaz, düğme yok (D3). Marjin %10/25/50/MAX tuşları sunucu yolunda **çizilmedi**: sunucu bakiyesini
+  bu dilim okumuyor (yerel bakiyeyle doldurmak uydurma olurdu) → W5-ekonomi `store/sunucu/ekonomi.ts` gelince bağlanır.
+- **Yerel HMAC "imzalı" gösterilmez:** yerel kayıt başlığı `TRADE RECORD · THIS BROWSER`, sütun `RECORD`, hücre "this browser · not signed",
+  Verify yok (tarayıcının kendi türettiği sırla HMAC kimseye bir şey kanıtlamaz). ⓘ `terminal.history` canlı satırları: "Signed records"/"Session
+  key" → "Records in this browser"/"Server signature: none" (sunucu yolunda sunucu kaydı + imza anahtarı). Server ⓘ metni (Ed25519) dokunulmadı.
+- **Ranked kulvarları `/sk/boards`tan** (`tradeAvg · account · team`, H'nin `useServerLaneBoard`'u): `callSim('craftBoards')` kalktı; sıra + skor
+  `me`'den, "önündeki" = gerçek bir üst sıra satırı; ödül satırı sunucu vermediği için çizilmez; takım adı/üye/pay sunucuda yok (H açığı 7) →
+  "your team" + `me` skoru. Kesim saati sunucunun `cutoffAt`'i (yoksa kuralın UTC saati). Gizlilik kutuları ve sıralama bağı aynen (yerel ayar).
+- i18n: `terminal` +31 EN anahtar; TR onaylı metin yok → `tr-pending.json` (TR zaten listelenmiyor, 1958 → 1989 pending).
+
+**Kanıt:** `tests/terminal-sunucu.test.ts` **29** (yeni): (1) sunucunun saf terminal kodu 24b2d3c7'den git'ten alınıp **olduğu gibi koşulur**
+(adapter, rules, perps, trade-log; DTO kurucuları `pozisyonDto`/`ch13Dto`/`kapanisDto` kendi kaynak metniyle) → sunucu gibi imzalanır (Node
+`crypto.sign(null, …)`) → tarayıcı yolu WebCrypto ile **valid**; kanon metin sunucununkiyle bayt bayt aynı; 16 imzalı alanın her biri
+değişince **invalid**; başka anahtar/kimliği tutmayan anahtar `unknown-key`; K4 `unsigned`; Ranked likidasyon (craft) valid; kart işareti sunucunun
+`markPosition`ıyla sent farkı içinde. (2) Kaynak sözleşmesi alan alan: 7 rota + `/sk` → `/terminal` bağı, istek şemaları, dönüş satırları,
+kanon eşlemesi (`modAdi`, `skdenMod`, `waived: false`, imza çağrısı), 12 ret kodu + `ACIK_AYRINTILI`, WS kartı. (3) Oturumsuz: 0 istek, 0 soket;
+oturumlu: aç/tetik/kapat sonucu yalnız sunucu cevabı, kopan kapanış aynı anahtarla. (4) Ürün yüzeyi nöbeti. (5) **api-contract kaydı (yalnız GET)**:
+`scripts/sk-api-kaydet.mjs` +4 uç (`SK_API_ONLY` ile yalnız onlar; H'nin kayıtları yerinde) — yerel 3000 (checkout 24b2d3c7) tokensız
+`markets · signing-key · positions · trades` **401 INVALID_CREDENTIAL** → istemcide `signed-out`.
+**Mutasyon 12/12 kırmızı** (`node scripts/terminal-mutasyon.mjs`, her biri geri alınır): M1 **imza denetimi atlandı** · M2 mod sözcüğü fun/ranked ·
+M3 keyId denetimi yok · M4 waived · M5/M6 oturum kapısı (liste, açılış) · M7 yarım imza · M8 tekrar kapanışa yeni anahtar · M9 bayrak açık doğar ·
+M10 soket kapanışı iki kez · M11 yerel kayıt "SIGNED" başlıklı · M12 Ranked kulvarı sunucudan okunmuyor. İlk koşuda M10 yeşil kaldı → test eklendi → kırmızı.
+**Kareler `karne/web/w6-terminal/`** (Vite 5196, `VITE_SK_TERMINAL=server VITE_SK_CROWD=server`, oturum yok; yerel 3000 açık → fiyat LIVE):
+Fun + Ranked terminal × EN/TR × 393/masaüstü = 8; taşma 0, konsol hatası 0, `/sk/terminal|/sk/boards` isteği **0**. TR'de yeni satırlar EN (pending).
+Varsayılan build (yerel motor) Fun × EN/TR × 393/masaüstü = 4 (`TRADE RECORD · THIS BROWSER`). M0 yan yana 2 (`yanyana-terminal-393` sunucu yolu,
+`yanyana-terminal-local-393`; M0 tarafı `karne/web/k9/m0-terminal-393.png`). Ham ölçüm `rapor-server.json`, `rapor-local.json`.
+**Kapılar (HEAD bu satır, yük 150–460):** `tsc` 0 · `vitest` **48 süit · 405/405** (taban e1fee16: 47 süit · 371 + 5 atlanan; atlananlar `api-live`,
+3000 kapalıydı — bu koşuda 3000 açık, beşi de koştu; +29 yeni; **silinen test 0**) · `vite build` OK + crowd-guard **0 isabet** · lint **0 hata ·
+255 uyarı** = taban e1fee16 (değişen her dosyada uyarı sayısı tabanla aynı) · ad taraması 0.
+
+**Ölçülemedi (yazılı):** (1) **oturumlu canlı akış** — web'de giriş yok (G/W3, Reader'ın Firebase web config'i): gerçek hesapla aç → tetik → kapat →
+imzalı kayıt → Verify ✓ ve "web'de açılan işlem iOS SK-m1c'de görünür" bugün **ölçülemedi**; yerine sunucunun kendi kodu + gerçek Ed25519 + kayıtlı
+401'ler. (2) Yerel 3000'in imza anahtarı var mı (`SIGNING_KEY_MISSING`) — uç 401 verdi, **ölçülemedi**. (3) Tarayıcı Ed25519: HeadlessChrome 153
+WebCrypto `importKey('raw')` + `verify` Node'un imzasında **true**, metne bir karakter eklenince **false** (ölçüldü); Safari/Firefox ölçülmedi — desteklemeyen
+tarayıcı `unsupported` der (sahte ✓ yok). (4) ack p95 / girdi→kare p95 (WEB-MIMARI §7) —
+oturum yok, **ölçülemedi**.
+
+**Açık / başka dilimlere:** (1) **Aynı türden "yerel HMAC = imzalı" iki yer daha, sahibi uçuşta:** `screens/Profile.tsx:91-99, :257` (imzalı kart,
+Verify + kurcalama gösterisi `sessionSecret`/`verifyTrade` ile) → W5-ilerleme (#38) · `content/info/live/account.ts:122-123, :299` ("Signed trades",
+"Session key") → aynı dilim. Dokunulmadı. (2) S2-b' (`sk-terminal-klavye` 9d65cc71, birleşmedi) eklemeleri: kotasyon/pozisyon `keyboard` özeti,
+`trial-ended`/`strike-timer` (ayrıştırıcı ikisini zaten kabul ediyor), First Strike `source`/`costsGifted` ("gifted" etiketi), `/privacy` (gizlilik
+kutuları bugün yerel ayar), `/board` canlı pozisyon → S2-b' `sk`ye inince sözleşme testi `CONTRACT_SHA` ilerletilir, kart alanları eklenir.
+(3) Marjin payı tuşları + bakiye → W5-ekonomi. (4) `KeyboardDock` (yerel klavye/batarya) sunucu yolunda yerel kalır; kuşanma ucu (S2-b') gelince
+bağlanır. (5) Yerel motor sunucu yolunda seriyi (`markStreak`) işaretlemez; sunucu S2-b' ile `recordActivity` yazar. (6) Takım kulvarı adı/üye/pay
+sunucu kaynağı yok (H açığı 7). (7) `main`e ff orkestranın; bayrağın (`VITE_SK_TERMINAL=server`) açılışı W3 girişiyle birlikte.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

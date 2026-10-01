@@ -12,8 +12,12 @@ import { t as tGlobal, useTranslation } from '../../i18n'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { openPosition, quote as quoteCosts, type Side } from '@ch/sk-core/rules/perps'
+import type { ApiFailure } from '../../api/client'
+import { useSession } from '../../api/session'
+import type { TerminalMarketId } from '../../api/terminal'
 import { getQuote, useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
+import { TERMINAL_SOURCE, openServerPosition, useServerQuote } from '../../store/sunucu/terminal'
 import { useTerminal } from './terminalStore'
 
 export function optionalNumber(s: string): number | null {
@@ -56,7 +60,8 @@ function Field({ label, value, onChange, placeholder, suffix }: { label: string;
   )
 }
 
-export function OrderPanel() {
+// The browser's own engine (prototype): the keyboard, its batteries and the in-browser position.
+function LocalOrderPanel() {
   const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
@@ -271,4 +276,206 @@ export function OrderPanel() {
       )}
     </section>
   )
+}
+
+// ── the terminal on the game server ─────────────────────────────────────────────────────────────────────────────
+
+export type ServerRefusal = { reason: ApiFailure; status?: number; code?: string; details?: Record<string, unknown> }
+
+// One honest line for a request the server did not carry out, in the player's language. Never a made-up result.
+export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Side; close?: boolean }): string {
+  if (r.reason === 'signed-out') return tGlobal('terminal:server.signedOut')
+  if (r.reason === 'malformed') return tGlobal('terminal:server.malformed')
+  if (r.code === 'POSITION_NOT_FOUND') return tGlobal('terminal:server.code.POSITION_NOT_FOUND')
+  if (r.code === 'SIGNING_KEY_MISSING') return tGlobal('terminal:server.code.SIGNING_KEY_MISSING')
+  if (r.reason === 'closed') return tGlobal('terminal:server.closed')
+  if (r.reason === 'offline') return tGlobal('terminal:server.offline')
+  switch (r.code) {
+    case 'PRICE_OFFLINE':
+      return tGlobal(ctx.close ? 'terminal:server.code.PRICE_OFFLINE.close' : 'terminal:server.code.PRICE_OFFLINE', { market: ctx.market })
+    case 'POSITION_OPEN':
+      return tGlobal('terminal:order.busyLine')
+    case 'NO_FUNDS':
+      return tGlobal('terminal:order.noUsd')
+    case 'NO_BATTERY':
+      return tGlobal('terminal:server.code.NO_BATTERY', { gold: typeof r.details?.gold === 'number' ? fmtAmount(r.details.gold, 0) : '—' })
+    case 'TRIGGER_INVALID': {
+      const field = r.details?.field
+      if (field === 'trailPct') return tGlobal('terminal:server.code.trailPct')
+      if ((field === 'tp' || field === 'sl') && ctx.side) return tGlobal(`terminal:order.problem.${field}.${ctx.side}`)
+      return tGlobal('terminal:server.refused', { code: r.code })
+    }
+    case 'MARGIN_TOO_SMALL':
+    case 'RANKED_NOT_OPEN':
+    case 'ACCOUNT_REQUIRED':
+    case 'POSITION_STATE_CHANGED':
+      return tGlobal(`terminal:server.code.${r.code}`)
+    default:
+      return tGlobal('terminal:server.refused', { code: r.code ?? String(r.status ?? '') })
+  }
+}
+
+// The trailing distance the server takes: (0, 100) % (terminal.rules.ts tetikSorunu).
+export const trailProblem = (trailPct: number | null): string | null => (trailPct != null && !(trailPct > 0 && trailPct < 100) ? tGlobal('terminal:server.code.trailPct') : null)
+
+const SIDES: readonly Side[] = ['long', 'short']
+
+// While the server says one of these, an open cannot happen: the keys are not drawn (no key that does nothing).
+const BLOCKING = new Set(['RANKED_NOT_OPEN', 'ACCOUNT_REQUIRED'])
+
+function ServerOrderPanel() {
+  const { t } = useTranslation('terminal')
+  const marketId = useTerminal((s) => s.marketId)
+  const form = useTerminal((s) => s.form)
+  const filledAt = useTerminal((s) => s.filledAt)
+  const filledBy = useTerminal((s) => s.filledBy)
+  const mode = useGame((s) => s.terminalMode)
+  const uid = useSession((s) => s.uid)
+  const market = MARKET_BY_ID[marketId]
+  const margin = Number(form.margin)
+  const quote = useServerQuote(uid && margin > 0 ? { marketId: marketId as TerminalMarketId, side: form.side, margin, mode } : null)
+  const [pending, setPending] = useState(false)
+  const patch = useTerminal.getState().patchForm
+  const craft = mode === 'ranked'
+  const q = quote?.data ?? null
+  const failure = quote?.failure
+  const blocked = failure != null && (failure.reason === 'closed' || failure.reason === 'signed-out' || BLOCKING.has(failure.code ?? ''))
+  // The keys are pressable but dim while the server has no live price or does not answer (§4.5).
+  const dim = failure != null && !blocked
+
+  const open = async (side: Side, target?: HTMLElement | null) => {
+    patch({ side })
+    if (pending) return
+    if (!(margin > 0)) {
+      pushToast({ tone: 'risk', title: t('order.enterMargin') })
+      return
+    }
+    const tp = optionalNumber(form.tp)
+    const sl = optionalNumber(form.sl)
+    const trailPct = optionalNumber(form.trailPct)
+    const live = getQuote(market.symbol)
+    const problem = (live ? triggerProblem(side, live.price, tp, sl) : null) ?? trailProblem(trailPct)
+    if (problem) {
+      pushToast({ tone: 'risk', title: problem })
+      return
+    }
+    setPending(true)
+    const r = await openServerPosition({ marketId: marketId as TerminalMarketId, side, margin, mode, tp, sl, trailPct })
+    setPending(false)
+    if (!r.ok) {
+      play('tick', { gain: 0.4 })
+      pushToast({ tone: 'risk', title: serverRefusal(r, { market: market.id, side }) })
+      return
+    }
+    play('click', { gain: craft ? 0.5 : 1 })
+    play('thock', { gain: 0.8 })
+    const rect = target?.getBoundingClientRect()
+    if (rect && !craft) emit('spark', rect.left + rect.width / 2, rect.top + rect.height / 2, 24, 1)
+    const p = r.data
+    pushToast({
+      tone: 'good',
+      title: t('order.opened', { side: p.side.toUpperCase(), market: p.marketId, leverage: fmtLeverage(p.leverage), mode: t(`mode.${mode}`) }),
+      body: p.entryPrice != null ? t('order.openedBody', { price: fmtPrice(p.entryPrice), size: fmtUsd(p.sizeUsd) }) : undefined,
+    })
+  }
+
+  const header = (
+    <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+      <span>{t('order.title', { mode: t(`mode.${mode}`), market: market.id })}</span>
+      <span className="flex items-center gap-1 text-amber">
+        {q ? fmtLeverage(q.leverage) : '—'} <Info id="terminal.leverage" />
+      </span>
+    </h2>
+  )
+
+  if (!uid) {
+    return (
+      <section className="rounded-md border border-line bg-panel p-3">
+        {header}
+        <p className="flex items-start gap-1.5 text-xs text-amber-dim">
+          <span>{t('server.signedOut')}</span> <Info id="terminal.side" />
+        </p>
+      </section>
+    )
+  }
+
+  const priceAge = q ? Math.max(0, Math.round((clock.now() - Date.parse(q.priceAt)) / 1000)) : null
+  const batteryText = q ? (q.battery.h2o > 0 ? t('order.cost.ranked', { gold: fmtAmount(q.battery.gold, 1), h2o: fmtAmount(q.battery.h2o, 1) }) : t('order.cost.fun', { gold: fmtAmount(q.battery.gold, 1) })) : ''
+
+  return (
+    <section className="rounded-md border border-line bg-panel p-3">
+      {header}
+      {filledBy && Date.now() - filledAt < 6_000 && (
+        <p className="mb-2 flex items-center justify-between gap-2 rounded-sm border border-data-dim bg-data/10 px-2 py-1 text-[11px] text-data">
+          {filledBy === 'SK·AI' ? t('order.filledByAi') : t('order.filledByPlayer', { handle: filledBy })}
+          <Info id={filledBy === 'SK·AI' ? 'agent.panel' : 'social.board'} />
+        </p>
+      )}
+      {failure && <p className={`mb-2 rounded-sm border px-2 py-1.5 text-[11px] ${blocked ? 'border-ember/60 bg-ember/10 text-ember' : 'border-line text-amber-dim'}`}>{serverRefusal(failure, { market: market.id, side: form.side })}</p>}
+      {!blocked && (
+        <>
+          <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-amber-dim">
+            {t('order.side')} <Info id="terminal.side" />
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {SIDES.map((side) => (
+              <motion.button
+                key={side}
+                type="button"
+                whileTap={{ y: 4 }}
+                aria-busy={pending}
+                onPointerDown={(e) => void open(side, e.currentTarget)}
+                className={`flex flex-col items-center rounded-lg border-2 py-2.5 font-bold shadow-[0_6px_0_var(--color-key-shadow)] ${dim || pending ? 'opacity-40' : ''} ${
+                  side === 'long' ? 'border-data text-data' : 'border-ember text-ember'
+                } ${form.side === side ? 'bg-amber/10' : 'bg-panel-2'}`}
+              >
+                <span className="text-lg tracking-[0.2em]">{side === 'long' ? t('side.long') : t('side.short')}</span>
+              </motion.button>
+            ))}
+          </div>
+        </>
+      )}
+
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="col-span-2">
+          {/* The share-of-balance keys need the server's balance, which this terminal does not read yet: not drawn. */}
+          <div className="flex items-end gap-1">
+            <div className="min-w-0 flex-1">
+              <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
+            </div>
+            <Info id="terminal.margin" className="mb-1.5" />
+          </div>
+        </div>
+        <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
+        <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
+        <div className="col-span-2 sm:col-span-4">
+          <Field label={t('order.trailingStop')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('order.distancePlaceholder')} suffix="%" />
+        </div>
+      </div>
+      <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
+        {t('order.optional')} <Info id="terminal.orders" />
+      </p>
+
+      {quote === undefined && margin > 0 && <p className="mt-3 text-[11px] text-amber-dim">{t('server.asking')}</p>}
+      {q && (
+        <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
+          <Row label={t('order.row.size')} value={fmtUsd(q.size)} info={<Info id="terminal.margin" />} />
+          <Row label={t('order.row.entry')} value={`$${fmtPrice(q.entryPrice)}`} />
+          <Row label={t('order.row.openFee')} value={fmtUsd(q.openFee)} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.impact')} value={fmtUsd(q.impactFee)} />
+          <Row label={t('order.row.slippage')} value={fmtUsd(q.slippageUsd)} />
+          <Row label={t('order.row.closeFee')} value={fmtUsd(q.closeFee)} />
+          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(q.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
+          <Row label={t('order.row.battery')} value={batteryText} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          <p className="pt-1 text-[10px] text-amber-dim">{t('order.jupiterCompare', { cost: fmtUsd(q.openCosts + q.closeFee) })}</p>
+          <p className="text-[10px] text-amber-faint">{t('server.priceAt', { price: fmtPrice(q.markPrice), age: priceAge })}</p>
+        </dl>
+      )}
+    </section>
+  )
+}
+
+export function OrderPanel() {
+  return TERMINAL_SOURCE === 'server' ? <ServerOrderPanel /> : <LocalOrderPanel />
 }

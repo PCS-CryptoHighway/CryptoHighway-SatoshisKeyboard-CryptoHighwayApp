@@ -8,6 +8,7 @@ import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/r
 import { NETWORK_FEE_SOL, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rules/perps'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
+import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
 
 // Live values for the terminal, Craft, leaderboards, Arcade and event market sheets.
@@ -162,12 +163,26 @@ export const TERMINAL_LIVE: LiveMap = {
     return x ? [['Net PnL %', fmtPct(x.m.pnlPct)], ['Heat', fmtNum(Math.max(-1, Math.min(1, x.m.pnlPct / 5)), 2)]] : []
   },
   'terminal.history': (ctx) => {
+    // The game server's record, Ed25519-signed (store/sunucu/terminal.ts); without it only this browser's records,
+    // which nobody signs: the browser's own HMAC is not called a signature (W4-yazma).
+    if (TERMINAL_SOURCE === 'server') {
+      const page = useServerTerminal.getState().trades?.data
+      const last = page?.items[0]
+      return page
+        ? [
+            ['Records shown', fmtInt(page.items.length)],
+            ['Costs this month', fmtUsd(page.monthCostsUsd)],
+            ['Last close', last ? `${fmtAgo(ctx.now - Date.parse(last.closedAt))} ago` : 'none yet'],
+            ['Signing key', last?.signatureKeyId ?? '—'],
+          ]
+        : []
+    }
     const last = ctx.game.history[0]
     return [
-      ['Signed records', fmtInt(ctx.game.history.length)],
+      ['Records in this browser', fmtInt(ctx.game.history.length)],
       ['Costs this month', fmtUsd(monthCosts(ctx))],
       ['Last close', last ? `${fmtAgo(ctx.now - last.closedAt)} ago` : 'none yet'],
-      ['Session key', last?.sessionKeyId ?? '—'],
+      ['Server signature', 'none · kept in this browser'],
     ]
   },
   'terminal.leaderboard': (ctx) => {
