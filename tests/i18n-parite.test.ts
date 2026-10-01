@@ -11,6 +11,8 @@ import { acceptLanguageHeader, normalizeLang } from '../src/i18n/lang'
 // seeded from the iOS `sk.*` keys). A web namespace may use one only as a verbatim copy.
 const SERVER_GROUPS = ['bar', 'bilgi', 'birim', 'bolum', 'cekmece', 'cip', 'iz', 'kabuk', 'pending', 'pil', 'rail', 'sekme']
 const SERVER_I18N = join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk/i18n')
+// CI'da kardeş Server deposu yok → ⚪ ölçülemedi (atlanır); Server kökü VARSA grup dosyası eksikliği kırmızıdır.
+const SERVER_ROOT_PRESENT = existsSync(join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk'))
 
 const placeholders = (s: string) => [...s.matchAll(/\{\{\s*([^}\s]+)\s*\}\}/g)].map((m) => m[1]).sort()
 
@@ -57,7 +59,7 @@ describe('i18n catalogs: EN and TR parity', () => {
     }
   })
 
-  it('server group names are used only as verbatim copies of the server catalog', () => {
+  it.skipIf(!SERVER_ROOT_PRESENT)('server group names are used only as verbatim copies of the server catalog', () => {
     for (const ns of NAMESPACES.filter((n) => SERVER_GROUPS.includes(n))) {
       for (const lang of ['en', 'tr'] as const) {
         const file = join(SERVER_I18N, lang, `${ns}.json`)

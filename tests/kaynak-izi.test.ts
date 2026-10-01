@@ -22,6 +22,8 @@ import { useServer } from '../src/store/server'
 
 const LANGS = ['en', 'tr'] as const
 const SERVER_INFO = join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk/info')
+// CI'da kardeş Server deposu yok → ⚪ ölçülemedi (atlanır); Server kökü VARSA katalog eksikliği kırmızıdır.
+const SERVER_ROOT_PRESENT = existsSync(join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk'))
 
 const unescape = (html: string) =>
   html
@@ -60,7 +62,7 @@ const withoutComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, '').
 const SOURCES = sourceFiles('src').map((file) => ({ file, text: withoutComments(readFileSync(file, 'utf8')) }))
 
 describe('info sheet: no builder note reaches the player (plan §0.3, W-izi)', () => {
-  it('the drawn sheet, every page in EN and TR, holds no product line, no decision line and no chain badge', () => {
+  it.skipIf(!SERVER_ROOT_PRESENT)('the drawn sheet, every page in EN and TR, holds no product line, no decision line and no chain badge', () => {
     expect(existsSync(SERVER_INFO), `server catalog not found at ${SERVER_INFO}: not measured`).toBe(true)
     const notes = serverNotes()
     expect([...notes.values()].flat().length).toBeGreaterThan(300)
