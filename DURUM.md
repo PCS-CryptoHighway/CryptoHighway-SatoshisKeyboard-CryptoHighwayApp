@@ -2,6 +2,61 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
+
+**(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;
+Server'a yazılmadı). **203 sayfa** = 192 çıkarılan + 6 el yazısı `ch.*` (`index.elYazisi`) + 5 `btcfall` (Server dizini saymıyor:
+`kaynak: "el"` işareti yok, yalnız `tr.bekleyen` adlıyor). Betik bu anlama uydu; `btcfall` `OUTSIDE_INDEX`te adlı, dar, **kendiliğinden
+kapanan** istisna (Server `elYazisi`na alınca betik kırmızı → satır silinir). `source.json` `handWrittenGroups` + `outsideIndex` yazar.
+Manifest artık var → sheet etiketlerinin TR'si Server'dan (pending 7 kaldı). El yazısı sayfada **ürün satırı yok** (Server kuralı) →
+`connects.product` isteğe bağlı, sayfa satırı gizler (eskisi anahtarın kendisini basardı). Tablo (`surface-map.json`): kurallar = Server
+sözlüğü **sırasıyla** (EN 41 · TR 24; +5: EN "in Phantom too" · TR `Jupiter'daki` · `Phantom'da da` · `Jupiter Send` · `Jupiter Perps'in`)
++ web'in 2 K6 kuralı sonda. **Büyük/küçük harf duyarlı** (`gu`): TR `trial.*` "kora döner" artık bozulmuyor; büyük harfli etiket
+("IN PHANTOM", "JUPITER PERPS · FLOW", "GIFT H2O · JUPITER SEND") ayrı geçişte yalnız eşleşme tamamen büyük harfse yakalanır; nöbet büyük
+harfli adı da arar. `keep` Server `koru` ile eşit (TR +2: `Jupiter fiyatları`, `Jupiter Perps'in tavanı`; bayat `events.page.how.2` −1).
+`keep.decisionRef` (8 bayat başlık) **kalktı**; karar satırı artık istisnasız. Prototip kuralları (5 EN + 3 TR) işsiz kaldı → silindi
+(agent.json'daki iki "this prototype" doğrudan düzeltildi).
+
+**(2) K6 · canlı dil.** demo/simulated/fake/mock/prototype (+ "sim", TR demo/simül/sahte/prototip), oyuncunun okuduğu her yerde.
+KARAR 24 diliyle yeniden yazılan (EN; TR anahtarları pending, EN'e düşer): cüzdan `WALLET · VIRTUAL $` · "at fixed in-game prices" ·
+"This wallet exists only in this browser" · kart "Nobody can alter this card" · ajan "> not sent to Solana: the web game has no chain" ·
+konsey `ON THE TABLE · EXAMPLES` · kilit notu "(On the web, nothing is on chain.)" · davet `YOUR LINK · NOT LIVE YET`, `INVITE CODE · IN-GAME`,
+"(a web-only rule for now)" · QR yükleri `GIFT H2O · IN-GAME · <kod>`, `satoshis-keyboard-in-game:` · ⓘ override'ları: landing "Your
+balances are virtual $. Where a mode still draws its own prices or results in the web build, its screen says so." (eski "realistic demo
+data" K9'dan sonra yanlıştı), "no price is made up", "in-game signature" · canlı değer satırları (`live/account.ts`) · oy pazarı
+ayrıntısındaki **uydurma organic score sayıları** → "Bar: … The web does not read these yet." · Server ürün satırları tabloyla "the
+in-game order book", "run with virtual dollars" · karar satırı `decisionRules` "demo player field" → "player field".
+**Bilerek kalan (nöbette TAM ifade + neden, kaybolursa kırmızı):** `threat` "fake accounts"/"sahte hesap" ×5 · `negation` "no fake
+discounts"/"sahte indirim" · `generated` — web'in hâlâ ürettiği içeriğin dürüst etiketi; kelimeyi silmek üretildiğini saklardı (KARAR 24 b):
+Manipülasyon motoru (`SIM` rozeti, `sim/manip-market.ts` 12 ad/birim, `live/growth.ts` "Sim price", `store/engine.ts` 2 tost — H'nin
+dosyası, dokunulmadı) · üretilmiş maç/makro olayları (`sim/events.ts` 5 dize, K4) · `simOnly` — yalnız SIM_CROWD arkasında çizilen 4 katalog
+anahtarı (şeffaflık DEMO DATA/demo accounts, davet demo friend/claims; kapı regex'le ve "tek çizim" ile denetlenir) + `sim/chat.ts` 1 satır.
+
+**Nöbet** `tests/urun-yuzeyi.test.ts` 11 → **18**: KARAR 22 (büyük harfli ad dahil) · kora/case · Server kural aynası (sayı + sıra + 5 kural) ·
+KARAR 24 karar satırı istisnasız · K6 katalog / ⓘ (karar satırı dahil) / kaynak dizeleri (TypeScript AST: literal, şablon, JSX metni;
+tek parça tanımlayıcı atlanır) / bayat istisna + SIM_CROWD kapısı / KARAR 24 dili. `tests/info.test.ts` 203 sayfa + el yazısı kuralı.
+**Mutasyon 14/14 kırmızı + 1 kontrol yeşil:** M1 kurallar `giu` · M2 büyük harf geçişi yok · M3 `WALLET · DEMO` · M4 "realistic demo data" ·
+M5 kaynakta 'demo wallet' · M6 karar kuralı silindi · M7 TR veri kaynağı istisnası silindi · M8 K6 ürün satırı kuralı silindi · M9 olay
+metni değişti, istisna kapanmadı (bayat) · M10 + M14 simOnly anahtar kapı dışında (M14 önce **yeşil kaldı** → "tek çizim" kuralı eklendi,
+sonra kırmızı) · M11 uydurma skor geri · M12 el yazısı sayfaya ürün satırı zorunlu · M13 betikte `btcfall` istisnası silindi (exit 1) ·
+kontrol: yalnız yorum değişikliği yeşil. Hepsi geri alındı.
+
+**Kanıt (HEAD):** `vitest` **38 süit · 319/319** (taban 312) · `tsc` 0 · `vite build` OK + crowd-guard 0 · lint **254 uyarı, 0 hata**
+(taban aynı) · `info:check` (aynı env) 0 bayat · deploy self-test 14/14 · ad taraması 0. Kareler `karne/web/k6/` **24**: landing · ⓘ
+landing · cüzdan · ⓘ cüzdan — EN/TR × 393/masaüstü (16) + ⓘ TR "kora döner" 393/masaüstü + davet EN 393/masaüstü + konsey, oy (masaüstü
+EN) + M0 yan yana 2 (cüzdan, davet). Headless Chrome CDP, 393 DPR 2 dokunmatik; yerel 3000 açık → fiyat LIVE. Her karede konsol hatası 0,
+yatay taşma 0, yasak sözcük 0 (oy'daki 6 "Jupiter verified" KARAR 22 c). M0 notu: M0'da SK cüzdan/davet yalnız **stilsiz parça**
+(`m0/sk/*.html`, prototip DOM'u) — yan yana kare metin kanıtıdır ("WALLET · DEMO", "IN PHANTOM", "Kora pays…"), görsel eş değil.
+
+**Açık / Server'a ve orkestraya:** (1) **Manipülasyon ekranı kendi ⓘ'siyle çelişiyor:** Server ⓘ (M3) "sKEYS… not in the game · real
+players only · no house market maker" diyor; web ekranı hâlâ `sim/manip-market.ts` sentetik motorunu (çapa + bot) çiziyor. `SIM` etiketi
+tek dürüst işaret; kapanışı KARAR 21 yolu (sunucu piyasası ya da boş hâl) — DURUM K9 açık (1). (2) `sim/events.ts` üretilmiş olaylar (K4).
+(3) Server'a: `btcfall` ⓘ grubu dizinde sayılmıyor (`kaynak: "el"` yok) · `strike.result.kararRef` "demo player field" + `launch.graduation`/
+`manip.page` `urun` "simulated" → Server sözlüğüne alınırsa web'in 3 kuralı işsiz kalır. (4) TR sheet etiketlerinden 7'si pending; EN etiket
+TR büyük harfle "WHERE İT CONNECTS" çiziliyor (KARAR 23 kapısı kapalı, TR listelenmiyor). (5) **Birleşim:** paralel K9b manip/launch/events
+etiketlerini değiştiriyorsa bu dalın `generated` istisnaları bayatlar → nöbet kırmızı verir (tasarım gereği); birleştiren o satırları siler.
+(6) `main`e ff orkestranın.
+
 ## 2026-09-30 · K9 — sahte kalabalık kapısı (KARAR 21), dal `sk-w4-k9` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k9`, Vite 5193
 
 **KARAR 21'in hükmü uygulandı: silme yok, kaynak tarafında bayrak.** `store/crowd.ts` tek kalabalık kaynağı
