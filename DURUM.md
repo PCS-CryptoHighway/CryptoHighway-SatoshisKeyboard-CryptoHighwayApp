@@ -2,6 +2,53 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-01 · H — web çekirdek (W4 + W5 board/bildirim okuma + W6 sohbet/akış + W8 telemetri), dal `sk-w5-h` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-h`, Vite 5191
+
+**K9'un `'server'` kaynağı bağlandı, bayrakla kapalı doğar.** `store/crowd.ts` `CROWD_SOURCE` = `VITE_SK_CROWD=server`
+(`api/config.ts`; vite.config'te yok → build ve dev'de `'none'`). Açıkken bile oturum yoksa **istek çıkmaz**: sunucu yalnız
+401 verirdi, satır ancak uydurulabilirdi. Sahte gövde yok (D3).
+- `src/api/`: `client.ts` (dürüst durumlar `signed-out · closed(404) · refused(4xx+kod) · offline(5xx/ağ) · malformed`;
+  `Accept-Language`; Bearer + 401'de bir kez taze token) · `session.ts` (G'nin takacağı tek giriş: `setSession({uid, handle?, token})`)
+  · `ws.ts` (**tek oyun soketi**: sunucu hesap başına tek soket tutuyor, ikincisi `sessionReplaced` alır → fiyat, presence, sohbet
+  aynı sokette; sunucunun ilk karesi gelmeden "kabul" sayılmaz, 1008 iki kez → `signed-out`, döngü yok) · `sk.ts` (tipler ve
+  ayrıştırıcılar sunucunun dönüş satırlarından, dosya/fonksiyon atfıyla) · `poll.ts` · `sync.ts` (açılışta `/sk/time` saat ofseti
+  → `core/clock.ts`, `/sk/bootstrap` bayrakları, `/sk/kaynak-izi`; oturumla presence + bildirim okuma) · `telemetry.ts` (W8:
+  ziyaret başına bir `POST /logs/error` `sk-perf`, `VITE_SK_TELEMETRY=on` ile açılır, kapalı doğar). `priceFeed.ts` kendi soketini bıraktı.
+- `store/`: `crowd.ts` (çevrimiçi sayı = WS `onlineCount`; Fun board `/sk/terminal/board`; kulvar board'ları `/sk/boards`) ·
+  `chatRuntime.ts` (sunucu odası: `/chat/history` + `chat:message` + `chat:send`, onay `chat:sendResult`) · `events.ts`
+  (**parimutuel**, DERSLER Karar (e) `DERSLER.md:157`: `/sk/events*`, oran + gerçek havuz, `POST …/position`) · `server.ts`.
+- Ekranlar yalnız veri satırı, metin değişmedi: `BoardPanel` · `Leaderboards` · `ChatPanel`. Sunucu satırı klavye taşımaz →
+  ikon çizilmez; sunucu mesajında tepki düğmesi çizilmez (S6 yok); sunucu satırında "flat" iddiası yok, satır açılmaz (takip/kopya
+  sunucuda yok). Kline: `sim/candles.ts` geçmişi önce `/market/klines` (gerçek OHLC), yoksa eski `/market/chart`.
+
+**Ölçülen (3000 = `Server/` checkout 07838f36; sürecin kendi commit'i dışarıdan ölçülemedi):** herkese açık 200 → `/sk/time`,
+`/sk/bootstrap`, `/sk/kaynak-izi`, `/market/{prices,chart,klines}`; 401 → `/sk/terminal/board`, `/sk/boards`, `/sk/flow`,
+`/sk/events`, `/chat/history`, `/users/:id/notifications`, **`/sk/cutoff/next` (sezon/kesim bilgisi de 401 → G'ye kaldı)**.
+`/stats/user-count` açık ama toplam kayıt sayısı, çevrimiçi değil → kullanılmadı. Notun riski kapandı: `market:price_update`
+konu istemeden her açık sokete gidiyor. Bayraklar 3000'de `SK_TERMINAL/CUTOFF/FLOW/EVENTS_ENABLED=false` → giriş gelse de bu
+yüzeyler bugün `closed` (dakikada bir yeniden sorulur).
+
+**Kanıt (HEAD bu satır):** `vitest` **41 süit · 355/355** (yeni: `api-contract` 32 = 14 gerçek kayıt `tests/fixtures/sk-api/`
+[`scripts/sk-api-kaydet.mjs`, yalnız GET] + sunucu kaynağı 07838f36 alan alan + her ayrıştırıcının okuduğu alan sunucuda;
+`api-live` 6 = canlı 3000: saat ofseti < 2 s, bayrak, 158 kaynak izi, 30 gerçek kline, reddedilen token → 401 → signed-out,
+reddedilen soket 1008×2 → signed-out, telemetri kaydı **sunucunun kendi Zod şemasından** geçer; `crowd-server` 5 = product
+projesi, bayrak açık + oturum yok → 0 istek, 0 soket, 0 satır) · `tsc` 0 · `vite build` + crowd-guard **0** (bayrak açık
+build'de de 0) · lint 254 uyarı 0 hata (taban) · ad 0. **Mutasyon 6/6 kırmızı:** ayrıştırıcı yanlış alan · iki oturum kapısı
+silindi · soket açılışta kabul · kaynak varsayılan açık · telemetriye fazla anahtar · oturumsuz sohbet gönderimi.
+**Canlı test bir hata buldu:** ilk `ws.ts` soketi açılışta "live" sayıyordu; sunucu token'ı açılıştan sonra reddettiği için
+10 ms'lik yeniden bağlanma döngüsü → düzeltildi (yukarıdaki kabul kuralı). Kareler `karne/web/h/` 10: terminal · sıralama ×
+EN/TR × 393/masaüstü + M0 yan yana 2; Vite 5191 `VITE_SK_CROWD=server`, oturum yok → board/sohbet/sıralama dürüst boş, sayı yok,
+sohbet girişi kapalı; ağ: yalnız açık uçlar (401 isteği 0); konsol hatası 0; taşma 0; grafik gerçek kline.
+
+**Açık:** (1) G: oturum takılınca dolu (200) gövdeler ilk kez görülecek — bugün **ölçülemedi**. (2) Events ekran bağı K9b'nin
+dosyalarıyla (metin + `sim/events.ts`); veri `store/events.ts`'te hazır. (3) `board.empty`/`boards.empty` "this web build doesn't
+read yet" diyor → bayrak açılınca metin dilimi değiştirir. (4) Sunucu sohbet reddi (filtre/susturma) için metin anahtarı yok →
+mesaj ekrandan çıkar; yalnız hız sınırı toast'u var. (5) `NoticeBell` sunucu bildirimlerini çizmiyor (tür eşlemesi kararı);
+veri `store/server.ts`'te. (6) `PerpsFlowPanel` "Jupiter Perps" diyor, `/sk/flow` oyunun kendi büyük pozisyonları → anlam farkı,
+karar KARAR 16 yolu; veri `api/sk.ts`'te. (7) Team kulvarı sunucuda kişi satırı → web takım görünümü sunucu kaynağında boş.
+(8) Terminal yazma uçları (aç/kapat/TP/SL, `command.ts`, imza doğrulama) bu dilimde yok. (9) Worktree başında paylaşılan
+`.git/config`'e `user.name/email` aynı değerle (`sk-proto`) yeniden yazıldı. (10) `main`e ff orkestranın.
+
 ## 2026-09-30 · K9 — sahte kalabalık kapısı (KARAR 21), dal `sk-w4-k9` ← `origin/main` 88ce4fe, worktree `CryptoHighwayApp-k9`, Vite 5193
 
 **KARAR 21'in hükmü uygulandı: silme yok, kaynak tarafında bayrak.** `store/crowd.ts` tek kalabalık kaynağı
