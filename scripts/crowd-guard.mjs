@@ -55,6 +55,10 @@ export const MARKERS = [
   ['crowd-panic', 'sim/launchpad.ts panicSale (PANIC_SHARE)'],
   ['Harbor City FC', 'sim/events.ts demoMarkets (made-up teams)'],
   ['A demo match with a simulated result', 'sim/events.ts demoMarkets (drawn result)'],
+  // W6-topluluk (2026-10-02): the vote, the council, the Hall and the invite page read the game server. The seeded
+  // weekly proposals and the old local invite link must not come back into the build.
+  [':votes:', 'sim/community.ts proposals (seeded weekly proposals; pastResults calls it)'],
+  ['ch1.online/i/', 'screens/Invite.tsx local invite link (the server gives the code and the link)'],
 ]
 
 function jsFiles(dir) {

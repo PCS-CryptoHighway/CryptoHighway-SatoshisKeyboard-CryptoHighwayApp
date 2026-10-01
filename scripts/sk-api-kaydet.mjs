@@ -4,14 +4,16 @@
 // real 401. Each file says where and when it was recorded, and which Server commit the checkout was on (the running
 // process's own commit is not readable from outside: that line says so).
 //
-// Usage: node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
+// Usage: node scripts/sk-api-kaydet.mjs [baseUrl] [name ...]   (default http://localhost:3000; with names, only those
+//        records are taken again and every other fixture stays as it was recorded)
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const BASE = process.argv[2] ?? 'http://localhost:3000'
+const [BASE_ARG, ...ONLY] = process.argv.slice(2)
+const BASE = BASE_ARG ?? 'http://localhost:3000'
 const OUT = join(import.meta.dirname, '..', 'tests', 'fixtures', 'sk-api')
 
 // [file, path]. Klines and the source trail are cut to a few items: the shape is the contract, not the length.
@@ -30,6 +32,17 @@ export const RECORDS = [
   ['chat-history', '/chat/history?channel=world&limit=5'],
   ['user-notifications', '/users/me/notifications?limit=5'],
   ['fun-web', '/fun'],
+  // W6 · the community surfaces (src/api/topluluk.ts): all need a player, so without a token they are the real 401.
+  ['sk-legend', '/sk/legend'],
+  ['sk-council', '/sk/council'],
+  ['sk-council-me', '/sk/council/me'],
+  ['sk-vote', '/sk/vote'],
+  ['sk-vote-results', '/sk/vote/results'],
+  ['sk-hall', '/sk/hall'],
+  ['sk-invite', '/sk/invite'],
+  ['sk-gifts', '/sk/gifts'],
+  ['sk-transparency', '/sk/transparency'],
+  ['sk-transparency-day', '/sk/transparency/day/2026-10-01'],
 ]
 
 function serverCommit() {
@@ -57,6 +70,7 @@ async function main() {
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
   for (const [name, path] of RECORDS) {
+    if (ONLY.length > 0 && !ONLY.includes(name)) continue
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body

@@ -48,5 +48,19 @@
   "noKeeper": "No keeper yet",
   "noKeeperBody": "The first to pay 21,000,000 key with a Primal Ancient Legendary takes it.",
   "record.empty": "No keeper on record yet.",
-  "confirm.first": "Nobody holds it yet: you would be Keeper No. 1."
+  "confirm.first": "Nobody holds it yet: you would be Keeper No. 1.",
+  "unnamed": "Unnamed player",
+  "claimed": "You are Keeper No. {{no}}.",
+  "record.howFirst": "First to pay 21,000,000 key with a Primal Ancient Legendary",
+  "record.howFrom": "Claimed from Keeper No. {{no}} on a day without a shield",
+  "claim.palReady": "You own a Primal Ancient Legendary keyboard.",
+  "claim.wallet": "An account linked with Apple or Google.",
+  "claim.noKeys": "KEYS are not in the game yet, so the throne cannot change hands.",
+  "claim.noKeyboards": "Primal Ancient Legendary keyboards are not in the game yet, so the throne cannot change hands.",
+  "claim.block.ALREADY_KEEPER": "You already hold it.",
+  "claim.block.WALLET_REQUIRED": "Link your account with Apple or Google first.",
+  "claim.block.KEEPER_PROTECTED": "The keeper is shielded until the next cutoff.",
+  "claim.block.NOT_PAL_OWNER": "A Primal Ancient Legendary keyboard is needed.",
+  "claim.block.NO_KEYS": "Not enough KEYS: the handoff costs 21,000,000 key (0.21 KEYS).",
+  "claim.block.ACCOUNT_REQUIRED": "Create your game account first."
 }

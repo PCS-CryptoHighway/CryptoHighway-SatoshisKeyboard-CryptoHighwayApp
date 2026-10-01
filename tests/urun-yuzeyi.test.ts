@@ -225,8 +225,8 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'manipulation:chart.simBadge': { why: 'generated', allow: ['SIM'], owner: MANIP },
     'transparency:eyebrow': { why: 'simOnly', allow: ['DEMO DATA'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('eyebrow', \{ day: DEMO_DAY \}\)/ },
     'transparency:addresses': { why: 'simOnly', allow: ['demo accounts'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('addresses'\)/ },
-    'growth:invite.tryDemo': { why: 'simOnly', allow: ['demo friend'], file: 'src/screens/Invite.tsx', gate: /\(SIM_CROWD \? [\s\S]*\{friendFor \? \([^]*?t\('invite\.tryDemo'\)[^]*?\) : \(/ },
-    'growth:gift.friendClaims': { why: 'simOnly', allow: ['demo'], file: 'src/screens/Invite.tsx', gate: /\(SIM_CROWD \? [\s\S]*\{friendFor && \([^]*?t\('gift\.friendClaims'\)/ },
+    // W6-topluluk (2026-10-02): the invite screen reads the game server; its demo friend and demo claim left with
+    // their keys (growth:invite.tryDemo, growth:gift.friendClaims), so their two simOnly entries left too.
   },
   tr: {
     'info:craft.trial.how.1': { why: 'threat', allow: ['sahte hesap'] },

@@ -1,17 +1,18 @@
 import { Link } from '@tanstack/react-router'
 import { motion, useReducedMotion } from 'motion/react'
 import { Dialog } from 'radix-ui'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
+import type { TFunction } from 'i18next'
+import { CLAIM_BLOCKS, type ClaimBlock, type Legend as LegendData } from '../api/topluluk'
+import { pushToast } from '../components/fx/toastStore'
+import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardArt } from '../components/keyboard/KeyboardArt'
 import { AppBar } from '../components/layout/AppBar'
-import { clock } from '../core/clock'
-import { fmtDays, fmtDuration, fmtInt, fmtKeys } from '@ch/sk-core/core/format'
+import { fmtDays, fmtDuration, fmtKeys } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
-import { nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
-import { displayName } from '@ch/sk-core/rules/keyboard'
-import { LEGEND_PRICE_KEY, contenders, daysHeld, worldKeepers, type KeeperRecord } from '@ch/sk-core/rules/legend'
+import { claimThroneOnServer, useServerLegend } from '../store/sunucu/topluluk'
 import { useGame } from '../store/store'
 import { i18n, useTranslation } from '../i18n'
 
@@ -45,41 +46,58 @@ function Requirement({ ok, children }: { ok: boolean; children: React.ReactNode 
   )
 }
 
+// The server's words for how a keeper took it (efsane.service.ts tahtiAl), in the screen's language. Anything else
+// the server writes is shown as it came.
+const HOW_FIRST = 'First to pay 21,000,000 key with a Primal Ancient Legendary'
+const HOW_FROM = /^Claimed from Keeper No\. (\d+) on a day without a shield$/
+function howText(t: TFunction, how: string): string {
+  if (how === HOW_FIRST) return t('record.howFirst')
+  const from = HOW_FROM.exec(how)
+  return from ? t('record.howFrom', { no: from[1] }) : how
+}
+
+// Why the throne cannot change hands for this player now, in the screen's words (efsane.rules.ts claimCheck order).
+// Without KEYS or keyboards in the game at all, the handoff is closed for everyone, and the line says so.
+function blockText(t: TFunction, legend: LegendData): string | null {
+  if (!legend.sources.keys) return t('claim.noKeys')
+  if (!legend.sources.keyboards) return t('claim.noKeyboards')
+  return legend.claim.block ? t(`claim.block.${legend.claim.block}`) : null
+}
+
+const CLAIM_REFUSALS: readonly string[] = [...CLAIM_BLOCKS, 'ACCOUNT_REQUIRED'] satisfies readonly (ClaimBlock | 'ACCOUNT_REQUIRED')[]
+
 export function Legend() {
   const { t } = useTranslation('legend')
-  const seed = useGame((s) => s.worldSeed)
-  const legend = useGame((s) => s.legend)
-  const keyboards = useGame((s) => s.keyboards)
-  const keyBalance = useGame((s) => s.balances.key)
-  const wallet = useGame((s) => s.wallet)
-  const anchorMs = useGame((s) => s.wallet?.connectedAt ?? s.trialStartedAt)
-  const windowStart = useGame((s) => s.competition.windowStart)
+  const answer = useServerLegend()
+  const legend = answer?.ok ? answer.data : null
   const now = useClockNow(1_000)
   const reduce = useReducedMotion()
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
 
-  const anchor = utcMidnight(anchorMs ?? now)
-  const today = utcMidnight(now)
-  const world = useMemo(() => worldKeepers(seed, anchor), [seed, anchor])
-  const watching = useMemo(() => contenders(seed, today), [seed, today])
-
-  const chain = legend.chain
-  const oldest = chain[chain.length - 1]
-  const keepers: KeeperRecord[] = [...chain, ...(oldest ? world.map((r, i) => (i === 0 ? { ...r, until: oldest.since } : r)) : world)]
-  // KARAR 21: no keeper before a real one; then the first to pay takes it from nobody.
-  const current = keepers[0] ?? null
+  // KARAR 21: the keeper and every record row are the game server's; before its answer there is no keeper to show.
+  const current = legend?.keeper ?? null
   const yours = current?.you ?? false
-  const shielded = yours ? legend.playerProtectedUntil != null && legend.playerProtectedUntil > now : current != null && legend.botProtected
-  const pal = keyboards.find((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend) ?? null
-  const enoughKeys = keyBalance >= LEGEND_PRICE_KEY
-  const canClaim = !yours && !shielded && pal != null && enoughKeys && wallet != null
-  const cutoffIn = Math.max(0, nextCutoffAt(windowStart) - now)
+  const shielded = current?.protected ?? false
+  const cutoffIn = legend ? Math.max(0, Date.parse(legend.nextCutoffAt) - now) : null
+  const req = legend?.claim.requirements
+  // The handoff exists only with KEYS and keyboards in the game: without them no button is drawn (D3), only the reason.
+  const handoffOpen = legend != null && legend.sources.keys && legend.sources.keyboards
+  const blocked = legend ? blockText(t, legend) : null
+  const unnamed = t('unnamed')
 
-  const claim = () => {
-    if (!pal) return
-    const result = useGame.getState().claimThrone({ keyboardId: pal.id, fromHandle: current?.handle ?? '', fromNo: current?.no ?? 0, now: clock.now() })
+  const claim = async () => {
+    setBusy(true)
+    const result = await claimThroneOnServer()
+    setBusy(false)
     setConfirmOpen(false)
-    if (result !== 'ok') play('hiss', { gain: 0.5 })
+    if (result.ok) {
+      play('stamp', { gain: 0.7 })
+      pushToast({ tone: 'good', title: { key: 'legend:claimed', params: { no: result.data.no } } })
+    } else {
+      play('hiss', { gain: 0.5 })
+      pushToast({ tone: 'risk', title: refusalMsg(result, CLAIM_REFUSALS, 'legend:claim.block') })
+    }
   }
 
   return (
@@ -118,14 +136,16 @@ export function Legend() {
 
           <div>
             <p className="text-[10px] tracking-[0.3em] text-amber-dim">{yours ? t('youHold') : t('theKeeper')}</p>
-            {current ? (
+            {!legend ? (
+              <ServerLine answer={answer} className="mt-1 text-sm" />
+            ) : current ? (
               <>
                 <p className="font-forge text-5xl font-bold text-amber">{t('keeperNo', { no: current.no })}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm">
                   <span className="rounded-sm border border-amber px-1.5 py-0.5 font-bold text-amber">
-                    {t('keeperBadge', { handle: current.handle, no: current.no })}
+                    {t('keeperBadge', { handle: current.handle ?? unnamed, no: current.no })}
                   </span>
-                  <span className="text-amber-dim">{t('held', { days: fmtDays(daysHeld(current, now)) })}</span>
+                  <span className="text-amber-dim">{t('held', { days: fmtDays(current.daysHeld) })}</span>
                   <Info id="legend.keeper" />
                 </p>
               </>
@@ -149,41 +169,47 @@ export function Legend() {
                     ? t('shield.downYours')
                     : t('shield.down')}
               </p>
-              <p className="mt-2 text-xs tabular-nums text-amber-dim">
-                {t('nextCutoff')} <b className="text-amber">{fmtDuration(cutoffIn)}</b> <Info id="craft.cutoff" className="align-middle" />{' '}
-                {watching.length > 0 && t('watching', { n: fmtInt(watching.length), names: watching.slice(0, 3).join(', ') })}
-                {watching.length > 3 ? '…' : ''}
-              </p>
+              {cutoffIn != null && (
+                <p className="mt-2 text-xs tabular-nums text-amber-dim">
+                  {t('nextCutoff')} <b className="text-amber">{fmtDuration(cutoffIn)}</b> <Info id="craft.cutoff" className="align-middle" />
+                </p>
+              )}
             </div>}
 
-            {!yours && (
+            {legend && req && !yours && (
               <div className="mt-4 rounded-md border border-line bg-panel p-3 text-xs">
                 <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                   {t('claim.title')} <Info id="legend.handoff" />
                 </p>
                 <ul className="mt-2 space-y-1.5">
-                  <Requirement ok={pal != null}>
-                    {pal ? t('claim.palYours', { name: displayName(pal), serial: pal.serial }) : t('claim.pal')}{' '}
-                    {!pal && (
+                  <Requirement ok={req.pal}>
+                    {req.pal ? t('claim.palReady') : t('claim.pal')}{' '}
+                    {!req.pal && legend.sources.keyboards && (
                       <Link to="/forge" className="text-amber underline decoration-amber-dim underline-offset-2">
                         {t('claim.forgeLink')}
                       </Link>
                     )}
                   </Requirement>
-                  <Requirement ok={enoughKeys}>{t('claim.price', { have: fmtKeys(keyBalance, 2) })}</Requirement>
-                  {current && <Requirement ok={!shielded}>{t('claim.noShield')}</Requirement>}
+                  <Requirement ok={req.keys}>
+                    {t('claim.price', { have: legend.claim.haveKeyUnits == null ? '—' : fmtKeys(legend.claim.haveKeyUnits, 2) })}
+                  </Requirement>
+                  <Requirement ok={req.wallet}>{t('claim.wallet')}</Requirement>
+                  {current && <Requirement ok={req.shieldDown}>{t('claim.noShield')}</Requirement>}
                 </ul>
-                <button
-                  type="button"
-                  disabled={!canClaim}
-                  onPointerDown={() => {
-                    play('heartbeat', { gain: 0.6 })
-                    setConfirmOpen(true)
-                  }}
-                  className="pressable mt-3 w-full rounded-md bg-ember px-4 py-2.5 font-bold tracking-[0.1em] text-ink disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  {t('claim.button')}
-                </button>
+                {blocked && <p className="mt-2 text-amber/90">{blocked}</p>}
+                {handoffOpen && (
+                  <button
+                    type="button"
+                    disabled={!legend.claim.canClaim || busy}
+                    onPointerDown={() => {
+                      play('heartbeat', { gain: 0.6 })
+                      setConfirmOpen(true)
+                    }}
+                    className="pressable mt-3 w-full rounded-md bg-ember px-4 py-2.5 font-bold tracking-[0.1em] text-ink disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    {t('claim.button')}
+                  </button>
+                )}
               </div>
             )}
             {yours && (
@@ -219,23 +245,28 @@ export function Legend() {
             {t('record.title')} <Info id="legend.record" />
           </p>
           <ol className="mt-2 divide-y divide-line/60 rounded-md border border-line bg-panel text-xs">
-            {keepers.length === 0 && <li className="px-3 py-2 text-amber-dim">{t('record.empty')}</li>}
-            {keepers.map((k) => (
-              <li key={`${k.no}-${k.handle}`} className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-3 px-3 py-2 ${k.you ? 'bg-amber/10' : ''}`}>
+            {!legend && (
+              <li className="px-3 py-2">
+                <ServerLine answer={answer} />
+              </li>
+            )}
+            {legend?.record.length === 0 && <li className="px-3 py-2 text-amber-dim">{t('record.empty')}</li>}
+            {legend?.record.map((k) => (
+              <li key={k.no} className={`grid grid-cols-[4.5rem_1fr_auto] items-center gap-x-3 px-3 py-2 ${k.you ? 'bg-amber/10' : ''}`}>
                 <span className="font-forge text-base font-bold text-amber">{t('record.no', { no: k.no })}</span>
                 <span className="min-w-0">
                   <span className="block truncate font-bold text-amber">
-                    {k.handle}
+                    {k.handle ?? unnamed}
                     {k.until == null ? t('record.holdsNow') : ''}
                   </span>
                   <span className="block truncate text-[10px] text-amber-dim">
-                    {t('record.burned', { how: k.how, serial: k.palSerial })}
+                    {k.palSerial == null ? howText(t, k.how) : t('record.burned', { how: howText(t, k.how), serial: k.palSerial })}
                   </span>
                 </span>
                 <span className="text-right tabular-nums text-amber-dim">
-                  {fmtDate(k.since)}
+                  {fmtDate(Date.parse(k.since))}
                   <br />
-                  {fmtDays(daysHeld(k, now))}
+                  {fmtDays(k.daysHeld)}
                 </span>
               </li>
             ))}
@@ -248,14 +279,14 @@ export function Legend() {
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/80" />
           <Dialog.Content className="fixed inset-x-0 bottom-0 z-[61] rounded-t-lg border-t-2 border-ember bg-ink p-5 font-mono text-amber sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[480px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border-2">
             <Dialog.Title className="font-forge text-2xl font-bold">{t('confirm.title')}</Dialog.Title>
-            <Dialog.Description className="mt-1 text-xs text-amber-dim">{current ? t('confirm.from', { no: current.no, handle: current.handle }) : t('confirm.first')}</Dialog.Description>
+            <Dialog.Description className="mt-1 text-xs text-amber-dim">{current ? t('confirm.from', { no: current.no, handle: current.handle ?? unnamed }) : t('confirm.first')}</Dialog.Description>
             <ul className="mt-3 list-disc space-y-1.5 pl-4 text-xs text-amber/90">
-              <li>{t('confirm.burns', { name: pal ? t('confirm.palName', { name: displayName(pal), serial: pal.serial }) : t('confirm.yourPal') })}</li>
+              <li>{t('confirm.burns', { name: t('confirm.yourPal') })}</li>
               <li>{t('confirm.pay')}</li>
               <li>{t('confirm.risk')}</li>
             </ul>
             <div className="mt-4 flex gap-2">
-              <button type="button" onPointerDown={claim} className="pressable flex-1 rounded-md bg-ember px-3 py-2.5 font-bold text-ink">
+              <button type="button" disabled={busy} onPointerDown={() => void claim()} className="pressable flex-1 rounded-md bg-ember px-3 py-2.5 font-bold text-ink disabled:opacity-40">
                 {t('confirm.button')}
               </button>
               <Dialog.Close className="rounded-md border border-line px-3 py-2 text-sm text-amber">{t('common:notNow')}</Dialog.Close>

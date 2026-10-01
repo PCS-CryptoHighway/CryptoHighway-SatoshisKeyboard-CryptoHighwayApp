@@ -1,23 +1,16 @@
-import type { TFunction } from 'i18next'
 import { toString as qrToString } from 'qrcode'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { INVITE_STAGES, type GiftRow } from '../api/topluluk'
 import { pushToast } from '../components/fx/toastStore'
+import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { DEMO } from '@ch/sk-core/config/demo-params'
-import { clock } from '../core/clock'
-import { createRng } from '@ch/sk-core/core/rng'
-import { fmtAmount, fmtDuration } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { useTranslation } from '../i18n'
-import { giftCode, inviteCode, inviteStage } from '@ch/sk-core/rules/growth'
-import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
-import { makeHandle } from '@ch/sk-core/rules/handles'
-import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
-import { useQuote, useWatchSymbols } from '../store/prices'
-import { useGame, type GiftEntry } from '../store/store'
+import { acceptInviteOnServer, claimGiftOnServer, useServerGifts, useServerInvite } from '../store/sunucu/topluluk'
 import { palette } from '../theme/palette'
 
 function Qr({ text, size = 132 }: { text: string; size?: number }) {
@@ -35,36 +28,57 @@ function Qr({ text, size = 132 }: { text: string; size?: number }) {
   return <div aria-label={t('invite.qr')} role="img" className="shrink-0 overflow-hidden rounded-sm border border-line" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />
 }
 
-const STAGES = ['sent', 'joined', 'playing'] as const
-const SOL_WATCH = ['SOLUSDT'] as const
+// The server's refusals the screen words itself (davet.service.ts davetKabul, hediye.service.ts hediyeAl).
+const INVITE_REFUSALS = ['INVITE_CODE_INVALID', 'INVITE_NOT_FOUND', 'INVITE_SELF', 'ALREADY_INVITED', 'ACCOUNT_REQUIRED'] as const
+const GIFT_REFUSALS = ['GIFT_CODE_INVALID', 'GIFT_NOT_FOUND', 'GIFT_CLAIMED', 'GIFT_RETURNED', 'NOT_FRIEND', 'ACCOUNT_REQUIRED'] as const
+const STAGE_KEY = { SENT: 'sent', JOINED: 'joined', PLAYING: 'playing' } as const
 
-function giftStatus(g: GiftEntry, now: number, t: TFunction): { label: string; tone: string } {
-  if (g.status === 'claimed') return { label: t('gift.claimedBy', { friend: g.friend ?? t('gift.yourFriend') }), tone: 'text-data' }
-  if (g.status === 'returned') return { label: t('gift.returned'), tone: 'text-amber-dim' }
-  if (g.status === 'clawed-back') return { label: t('gift.clawedBack'), tone: 'text-amber-dim' }
-  return { label: t('gift.waiting', { left: fmtDuration(g.expiresAt - now) }), tone: 'text-amber' }
+function CodeForm({ id, label, button, onSubmit }: { id: string; label: string; button: string; onSubmit: (code: string) => Promise<boolean> }) {
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  return (
+    <form
+      className="mt-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!code.trim() || busy) return
+        setBusy(true)
+        void onSubmit(code).then((ok) => {
+          setBusy(false)
+          if (ok) setCode('')
+        })
+      }}
+    >
+      <label htmlFor={id} className="block text-[10px] tracking-[0.2em] text-amber-dim">
+        {label}
+      </label>
+      <div className="mt-1 flex items-center gap-2">
+        <input
+          id={id}
+          value={code}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(e) => setCode(e.target.value.replace(/\s/g, ''))}
+          className="min-w-0 flex-1 rounded-sm border border-line bg-ink px-2 py-1.5 text-amber outline-none focus:border-amber"
+        />
+        <button type="submit" disabled={!code.trim() || busy} className="pressable rounded-md border border-amber-dim px-3 py-1.5 text-amber disabled:opacity-40">
+          {button}
+        </button>
+      </div>
+    </form>
+  )
 }
 
 export function Invite() {
   const { t } = useTranslation('growth')
-  const wallet = useGame((s) => s.wallet)
-  const seed = useGame((s) => s.worldSeed)
-  const invites = useGame((s) => s.invites)
-  const gifts = useGame((s) => s.gifts)
-  const h2o = useGame((s) => s.balances.h2o)
+  // KARAR 21: the code, the link, the people who joined through it and every gift are the game server's. No local
+  // link, no generated code, no stand-in friend: without the server's answer each card says why it is empty.
+  const inviteAnswer = useServerInvite()
+  const giftsAnswer = useServerGifts()
+  const invite = inviteAnswer?.ok ? inviteAnswer.data : null
+  const gifts = giftsAnswer?.ok ? giftsAnswer.data : null
   const now = useClockNow(1_000)
-  const [amount, setAmount] = useState('10')
-
-  const code = wallet ? inviteCode(wallet.address) : '--------'
-  const link = `ch1.online/i/${code}`
-  useWatchSymbols(SOL_WATCH)
-  const solUsd = useQuote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback
-  const fee = networkFeeInH2O(solUsd, DEMO.nft.h2oUsd, DEMO.nft.marginPct)
-  const giftH2O = Math.max(0, Math.round((Number.parseFloat(amount) || 0) * 100) / 100)
-  const canGift = wallet != null && giftH2O > 0 && h2o + 1e-9 >= giftH2O + fee
-  const latest = gifts[0] ?? null
-  // KARAR 21: a friend is a real player who joins through your link (game server). No made-up friend stands in.
-  const friendFor = useMemo(() => (SIM_CROWD ? (n: number) => makeHandle(createRng(`${seed}:friend:${n}`)) : null), [seed])
+  const unnamed = t('legend:unnamed')
 
   const copy = async (text: string, what: string) => {
     try {
@@ -74,6 +88,35 @@ export function Invite() {
       pushToast({ tone: 'info', title: t('toast.byHand', { text }) })
     }
   }
+
+  const accept = async (code: string) => {
+    const r = await acceptInviteOnServer(code)
+    if (r.ok) {
+      play('chime', { gain: 0.6 })
+      pushToast({ tone: 'good', title: { key: 'growth:invite.accepted', params: { name: r.data.inviter.username ?? unnamed } } })
+      return true
+    }
+    play('hiss', { gain: 0.5 })
+    pushToast({ tone: 'risk', title: refusalMsg(r, INVITE_REFUSALS, 'growth:invite.refused') })
+    return false
+  }
+
+  const claim = async (code: string, el?: HTMLElement) => {
+    const r = await claimGiftOnServer(code)
+    if (r.ok) {
+      play('chime', { gain: 0.6 })
+      if (el) emitAt(el, 'keycap', 18, 0.9)
+      pushToast({ tone: 'good', title: { key: 'growth:gift.claimedItem', params: { qty: fmtInt(r.data.qty), item: r.data.itemCode } } })
+      return true
+    }
+    play('hiss', { gain: 0.5 })
+    pushToast({ tone: 'risk', title: refusalMsg(r, GIFT_REFUSALS, 'growth:gift.refused') })
+    return false
+  }
+
+  const giftLine = (g: GiftRow) => t('gift.item', { qty: fmtInt(g.qty), item: g.itemCode, level: g.level })
+  const giftState = (g: GiftRow) =>
+    g.status === 'CLAIMED' ? t('gift.statusClaimed') : g.status === 'RETURNED' ? t('gift.statusReturned') : t('gift.waitingServer', { left: fmtDuration(Date.parse(g.expiresAt) - now) })
 
   return (
     <div className="min-h-dvh">
@@ -89,52 +132,51 @@ export function Invite() {
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('invite.section')} <Info id="invite.page" />
             </p>
-            <div className="mt-3 flex gap-3">
-              <Qr text={`https://${link}`} />
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('invite.yourLink')}</p>
-                <p className="truncate text-sm font-bold text-amber">{link}</p>
-                <button type="button" disabled={!wallet} onPointerDown={() => void copy(`https://${link}`, t('invite.linkWhat'))} className="mt-2 rounded-sm border border-amber-dim px-2 py-1 text-amber hover:border-amber disabled:opacity-40">
-                  {t('invite.copyLink')}
-                </button>
-                <p className="mt-2 text-amber/90">
-                  {t('invite.rule', { gold: DEMO.invite.inviterGold })}
-                </p>
+            {!invite && <ServerLine answer={inviteAnswer} className="mt-3" />}
+            {invite?.linkRequired && <p className="mt-3 text-amber/90">{t('invite.linkRequired')}</p>}
+            {invite?.code && invite.link && (
+              <div className="mt-3 flex gap-3">
+                <Qr text={invite.link} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('invite.yourCode')}</p>
+                  <p className="truncate text-lg font-bold tracking-[0.12em] text-amber">{invite.code}</p>
+                  <p className="mt-1 text-[10px] tracking-[0.2em] text-amber-dim">{t('invite.appLink')}</p>
+                  <p className="truncate text-amber/90">{invite.link}</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button type="button" onPointerDown={() => void copy(invite.code!, t('invite.codeWhat'))} className="rounded-sm border border-amber-dim px-2 py-1 text-amber hover:border-amber">
+                      {t('invite.copyCode')}
+                    </button>
+                    <button type="button" onPointerDown={() => void copy(invite.link!, t('invite.linkWhat'))} className="rounded-sm border border-line px-2 py-1 text-amber-dim hover:text-amber">
+                      {t('invite.copyLink')}
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
-            {friendFor ? (
-              <button
-                type="button"
-                disabled={!wallet}
-                onPointerDown={(e) => {
-                  useGame.getState().sendInvite(friendFor(invites.length + 1), clock.now())
-                  play('whoosh', { gain: 0.4 })
-                  emitAt(e.currentTarget, 'spark', 16, 0.8)
-                }}
-                className="pressable mt-3 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40"
-              >
-                {t('invite.tryDemo')}
-              </button>
-            ) : (
-              <p className="mt-3 text-amber-dim">{t('invite.realOnly')}</p>
             )}
-            {invites.length > 0 && (
+            {invite && <p className="mt-3 text-amber/90">{t('invite.rule', { gold: invite.reward.inviterGold })}</p>}
+
+            {invite && (
+              <p className="mt-2 tabular-nums text-amber-dim">
+                {t('invite.totals', { sent: fmtInt(invite.totals.SENT), joined: fmtInt(invite.totals.JOINED), playing: fmtInt(invite.totals.PLAYING), gold: fmtInt(invite.totals.goldEarned) })}
+              </p>
+            )}
+            {invite?.invites.length === 0 && <p className="mt-3 text-amber-dim">{t('invite.realOnly')}</p>}
+            {invite && invite.invites.length > 0 && (
               <ul className="mt-3 space-y-2">
-                {invites.map((inv) => {
-                  const stage = inviteStage(inv.createdAt, now)
-                  const at = STAGES.indexOf(stage)
+                {invite.invites.map((inv) => {
+                  const at = INVITE_STAGES.indexOf(inv.stage)
                   return (
                     <li key={inv.id} className="rounded-md border border-line p-2">
                       <div className="flex items-center justify-between gap-2">
-                        <b className="text-amber">{inv.handle}</b>
-                        <span className={`flex items-center gap-1.5 ${inv.rewarded ? 'text-data' : 'text-amber-dim'}`}>
-                          {inv.rewarded ? t('invite.rewarded', { you: DEMO.invite.inviterGold, them: DEMO.invite.inviteeGold }) : t('invite.rewardWaits')} <Info id="invite.page" />
+                        <b className="text-amber">{inv.username ?? unnamed}</b>
+                        <span className={`flex items-center gap-1.5 ${inv.rewardedAt ? 'text-data' : 'text-amber-dim'}`}>
+                          {inv.rewardedAt ? t('invite.rewarded', { you: invite.reward.inviterGold, them: invite.reward.inviteeGold }) : t('invite.rewardWaits')} <Info id="invite.page" />
                         </span>
                       </div>
                       <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] tracking-[0.15em]">
-                        {STAGES.map((s, i) => (
+                        {INVITE_STAGES.map((s, i) => (
                           <span key={s} className={`rounded-sm border px-1.5 py-0.5 text-center ${i <= at ? 'border-amber text-amber' : 'border-line text-amber-faint'}`}>
-                            {t(`invite.stage.${s}`)}
+                            {t(`invite.stage.${STAGE_KEY[s]}`)}
                           </span>
                         ))}
                       </div>
@@ -143,102 +185,77 @@ export function Invite() {
                 })}
               </ul>
             )}
+
+            {invite?.invitedBy ? (
+              <p className="mt-3 rounded-md border border-line p-2 text-amber/90">
+                {t('invite.invitedBy', { name: invite.invitedBy.username ?? unnamed, stage: t(`invite.stage.${STAGE_KEY[invite.invitedBy.stage]}`) })}{' '}
+                {invite.invitedBy.rewardedAt ? t('invite.invitedRewarded', { gold: invite.invitedBy.goldEarned }) : t('invite.rewardWaits')}
+              </p>
+            ) : (
+              invite && <CodeForm id="invite-code" label={t('invite.haveCode')} button={t('invite.acceptCode')} onSubmit={accept} />
+            )}
           </section>
 
           <section className="rounded-lg border border-line bg-panel p-4 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-              {t('gift.section')} <Info id="gift.page" />
+              {t('gift.sectionItems')} <Info id="gift.page" />
             </p>
-            <p className="mt-2 text-amber/90">{t('gift.lead')}</p>
-            <label htmlFor="gift-amount" className="mt-3 block text-[10px] tracking-[0.2em] text-amber-dim">
-              {t('gift.amount')}
-            </label>
-            <div className="mt-1 flex items-center gap-2">
-              <input
-                id="gift-amount"
-                inputMode="decimal"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value.replace(/[^0-9.]/g, ''))}
-                className="w-28 rounded-sm border border-line bg-ink px-2 py-1.5 tabular-nums text-amber outline-none focus:border-amber"
-              />
-              <span className="text-amber-dim">H2O</span>
-              {[5, 10, 25].map((n) => (
-                <button key={n} type="button" onPointerDown={() => setAmount(String(n))} className="rounded-sm border border-line px-2 py-0.5 text-[10px] text-amber-dim hover:text-amber">
-                  {n}
-                </button>
-              ))}
-            </div>
-            <p className="mt-2 flex flex-wrap items-center gap-1.5 tabular-nums text-amber-dim">
-              {t('gift.fee', { fee: fmtAmount(fee, 2), have: fmtAmount(h2o, 2) })} <Info id="craft.fee" />
-            </p>
-            <button
-              type="button"
-              disabled={!canGift}
-              onPointerDown={(e) => {
-                const t = clock.now()
-                if (useGame.getState().sendGift({ h2o: giftH2O, feeH2O: fee, code: giftCode(`${seed}:${t}`), now: t })) {
-                  play('chime', { gain: 0.6 })
-                  emitAt(e.currentTarget, 'keycap', 18, 0.9)
-                }
-              }}
-              className="pressable mt-3 rounded-md bg-data px-3 py-2 font-bold text-ink disabled:opacity-40"
-            >
-              {t('gift.create')}
-            </button>
+            {!gifts && <ServerLine answer={giftsAnswer} className="mt-2" />}
+            {gifts && (
+              <>
+                <p className="mt-2 text-amber/90">{t('gift.rules', { days: Math.round(gifts.rules.returnAfterMs / 86_400_000) })}</p>
+                <CodeForm id="gift-code" label={t('gift.haveCode')} button={t('gift.claim')} onSubmit={(code) => claim(code)} />
 
-            {latest && latest.status === 'waiting' && (
-              <div className="mt-3 flex gap-3 rounded-md border border-data-dim p-2.5">
-                <Qr text={`GIFT H2O · IN-GAME · ${latest.code}`} size={112} />
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.codeTitle')}</p>
-                  <p className="break-all font-bold text-data">{latest.code}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-ember">
-                    {t('gift.codeWarning')} <Info id="gift.code" />
-                  </p>
-                  <button type="button" onPointerDown={() => void copy(latest.code, t('gift.codeWhat'))} className="mt-2 rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim">
-                    {t('gift.copyCode')}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {gifts.length > 0 && (
-              <ul className="mt-3 space-y-2">
-                {gifts.map((g, i) => {
-                  const status = giftStatus(g, now, t)
-                  return (
+                <p className="mt-4 text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.received')}</p>
+                {gifts.received.length === 0 && <p className="mt-1 text-amber-dim">{t('gift.noneReceived')}</p>}
+                <ul className="mt-1 space-y-2">
+                  {gifts.received.map((g) => (
                     <li key={g.id} className="rounded-md border border-line p-2">
                       <div className="flex items-center justify-between gap-2 tabular-nums">
-                        <b className="text-amber">{fmtAmount(g.h2o, 2)} H2O</b>
-                        <span className={status.tone}>{status.label}</span>
+                        <b className="text-amber">{giftLine(g)}</b>
+                        <span className={g.status === 'WAITING' ? 'text-amber' : 'text-amber-dim'}>{giftState(g)}</span>
                       </div>
-                      {g.status === 'waiting' && (
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {friendFor && (
-                            <button
-                              type="button"
-                              onPointerDown={() => {
-                                useGame.getState().claimGift(g.id, friendFor(100 + gifts.length - i), clock.now())
-                                play('chime', { gain: 0.5 })
-                              }}
-                              className="rounded-sm border border-data px-2 py-1 text-data"
-                            >
-                              {t('gift.friendClaims')}
-                            </button>
-                          )}
-                          <button type="button" onPointerDown={() => useGame.getState().clawBackGift(g.id, clock.now())} className="rounded-sm border border-line px-2 py-1 text-amber-dim hover:text-amber">
-                            {t('gift.takeBack')}
+                      <p className="mt-0.5 text-amber-dim">{t('gift.from', { name: g.from.username ?? unnamed })}</p>
+                      {g.status === 'WAITING' && (
+                        <button type="button" onPointerDown={(e) => void claim(g.code, e.currentTarget)} className="mt-2 rounded-sm border border-data px-2 py-1 text-data">
+                          {t('gift.claim')}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-4 text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.sent')}</p>
+                {gifts.sent.length === 0 && <p className="mt-1 text-amber-dim">{t('gift.noneSent')}</p>}
+                <ul className="mt-1 space-y-2">
+                  {gifts.sent.map((g) => (
+                    <li key={g.id} className="rounded-md border border-line p-2">
+                      <div className="flex items-center justify-between gap-2 tabular-nums">
+                        <b className="text-amber">{giftLine(g)}</b>
+                        <span className={g.status === 'CLAIMED' ? 'text-data' : 'text-amber-dim'}>{giftState(g)}</span>
+                      </div>
+                      <p className="mt-0.5 text-amber-dim">{t('gift.to', { name: g.to.username ?? unnamed })}</p>
+                      {g.status === 'WAITING' && (
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <span className="break-all font-bold text-data">{g.code}</span>
+                          <button type="button" onPointerDown={() => void copy(g.code, t('gift.codeWhat'))} className="rounded-sm border border-line px-2 py-1 text-amber hover:border-amber-dim">
+                            {t('gift.copyCode')}
                           </button>
                         </div>
                       )}
                     </li>
-                  )
-                })}
-              </ul>
+                  ))}
+                </ul>
+
+                {/* H2O stays in the drawer until the server opens it (SK_GIFTS_ENABLED daily cap, M3 §5.9). */}
+                {!gifts.rules.h2oGiftable && (
+                  <div className="mt-4 rounded-md border border-line p-2.5">
+                    <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('gift.h2oTitle')}</p>
+                    <p className="mt-1 text-amber-dim">{t('gift.h2oClosed')}</p>
+                  </div>
+                )}
+              </>
             )}
-            <p className="mt-3 text-[10px] text-amber-faint">
-              {t('gift.footer', { hours: Math.round(DEMO.gift.expiryMs / 3_600_000) })}
-            </p>
           </section>
         </div>
       </main>
