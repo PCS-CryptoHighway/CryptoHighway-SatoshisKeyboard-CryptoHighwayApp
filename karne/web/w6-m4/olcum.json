@@ -1,0 +1,163 @@
+[
+  {
+    "file": "lfk-en-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "lfk-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "lfk-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "lfk-tr-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "merge-fall-en-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "merge-fall-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "merge-fall-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "merge-fall-tr-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "arena-duel-en-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-duel-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-duel-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-duel-tr-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-royale-en-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-royale-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-royale-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "arena-royale-tr-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": false
+  },
+  {
+    "file": "btcfall-en-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "btcfall-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "btcfall-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "btcfall-tr-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "lfk-laser-result-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "lfk-laser-result-tr-393.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  },
+  {
+    "file": "merge-fall-result-en-desktop.png",
+    "errors": [],
+    "overflow": false,
+    "forbidden": null,
+    "localLine": true
+  }
+]

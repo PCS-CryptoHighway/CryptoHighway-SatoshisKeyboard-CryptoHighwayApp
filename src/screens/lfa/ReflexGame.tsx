@@ -490,7 +490,8 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       <div
         ref={wrapRef}
         data-no-info-press
-        className="relative mt-3"
+        // On a phone the keyboard is shorter than the start and result cards: the box grows while one is shown.
+        className={`relative mt-3 ${phase !== 'live' ? 'min-h-[360px] sm:min-h-0' : ''}`}
         onPointerDown={(e) => {
           if (phase !== 'live') return
           const code = kbRef.current?.codeFromTarget(e.target)
@@ -544,7 +545,6 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
                 <p className="flex items-center gap-1.5 text-[10px] text-amber-dim">
                   {t('reflex.orSpace')} <Info id="lfa.reflex" />
                 </p>
-                <p className="max-w-[52ch] text-[10px] text-amber-faint">{own ? t('m4:preview') : t('m4:source.local')}</p>
               </>
             )}
             {done && shown && (
@@ -561,19 +561,6 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
                     {t('result.gold', { gold: shown.gold })}{shown.drops > 0 ? ` · ${t(shown.drops === 1 ? 'result.drop' : 'result.drops', { n: shown.drops })}` : ''}
                   </p>
                 )}
-                <p className={`max-w-[52ch] text-[11px] ${outcome.kind === 'void' || outcome.kind === 'unsent' ? 'text-ember' : 'text-amber-dim'}`}>
-                  {outcome.kind === 'local'
-                    ? outcome.note
-                      ? t('m4:laser.notStarted', { why: t(whyKey(outcome.note)) })
-                      : t('m4:source.local')
-                    : outcome.kind === 'sending'
-                      ? t('m4:laser.sending')
-                      : outcome.kind === 'server'
-                        ? t('m4:laser.counted')
-                        : outcome.kind === 'void'
-                          ? t('m4:laser.void', { reason: outcome.code })
-                          : t('m4:laser.notSent', { why: t(whyKey(outcome.fail)) })}
-                </p>
                 <div className="mt-1 flex flex-wrap justify-center gap-2">
                   {outcome.kind === 'unsent' && (
                     <button type="button" onPointerDown={() => void send(outcome.runId, outcome.ledger, outcome.preview)} className="pressable rounded-md border border-amber px-4 py-2 font-bold tracking-[0.12em] text-amber">
@@ -595,6 +582,22 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         )}
       </div>
 
+      {phase === 'idle' && <p className="mt-2 text-[10px] text-amber-faint">{own ? t('m4:preview') : t('m4:source.local')}</p>}
+      {done && (
+        <p className={`mt-2 text-[11px] ${outcome.kind === 'void' || outcome.kind === 'unsent' ? 'text-ember' : 'text-amber-dim'}`}>
+          {outcome.kind === 'local'
+            ? outcome.note
+              ? t('m4:laser.notStarted', { why: t(whyKey(outcome.note)) })
+              : t('m4:source.local')
+            : outcome.kind === 'sending'
+              ? t('m4:laser.sending')
+              : outcome.kind === 'server'
+                ? t('m4:laser.counted')
+                : outcome.kind === 'void'
+                  ? t('m4:laser.void', { reason: outcome.code })
+                  : t('m4:laser.notSent', { why: t(whyKey(outcome.fail)) })}
+        </p>
+      )}
       {phase === 'live' && runNote?.server?.resumed && <p className="mt-2 text-[10px] text-amber-dim">{t('m4:laser.resumed')}</p>}
       <p className="mt-3 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
         {t('reflex.powers')} <Info id="lfa.powers" />
