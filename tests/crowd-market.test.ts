@@ -189,6 +189,15 @@ describe('KARAR 29: the launchpad has no generated crowd', () => {
     expect(b.holders).toBe(0)
   })
 
+  it('counts no holder for a presenter push: a dev tool is not an account', () => {
+    for (const seed of SEEDS) {
+      const def = launch(`${seed}-presenter`, 0)
+      const st = tokenStateAt(`${seed}-presenter`, def, T0 + 10 * 60_000, [], '@me', [{ tokenId: def.id, at: T0 + 5 * 60_000, kind: 'whale' }])
+      expect(st.trades.map((t) => t.kind)).toEqual(['whale'])
+      expect(st.holders).toBe(0)
+    }
+  })
+
   it('sends no panic into a rug, even when bags a crowd would have held are there', () => {
     for (const seed of SEEDS) {
       const def = launch(seed, 20_000)
