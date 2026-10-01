@@ -152,6 +152,27 @@ describe('without a session the client does not ask, and nothing is counted', ()
   })
 })
 
+describe('recorded answers of the local server (scripts/sk-api-kaydet.mjs, no token)', () => {
+  const FIXTURES = join(import.meta.dirname, 'fixtures', 'sk-api')
+  const PROGRESS = ['sk-streak', 'sk-path', 'sk-cutoff-next', 'sk-cutoff-history', 'sk-cutoff-window', 'sk-boards-me', 'quests-home']
+
+  it('the server refused every progress endpoint without a player, recorded at the contract commit', () => {
+    for (const name of PROGRESS) {
+      const r = JSON.parse(readFileSync(join(FIXTURES, `${name}.json`), 'utf8')) as { meta: { serverCheckout: string }; status: number; body: unknown }
+      expect(r.status, name).toBe(401)
+      expect(r.body, name).toMatchObject({ status: 'error', code: 'INVALID_CREDENTIAL' })
+      expect(r.meta.serverCheckout, name).toBe(ILERLEME_CONTRACT_SHA)
+    }
+  })
+
+  it('a refused token through the real client is signed out, never progress', async () => {
+    const r = JSON.parse(readFileSync(join(FIXTURES, 'sk-streak.json'), 'utf8')) as { status: number; body: unknown }
+    setSession({ uid: 'u', token: async (force) => (force ? 'fresh' : 'stale') })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(r.body), { status: r.status, headers: { 'Content-Type': 'application/json' } })))
+    expect(await api.fetchStreak()).toEqual({ ok: false, reason: 'signed-out', status: 401, code: 'INVALID_CREDENTIAL' })
+  })
+})
+
 // ── 2 ────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 function sourceFiles(dir: string): string[] {

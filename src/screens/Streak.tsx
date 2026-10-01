@@ -45,6 +45,8 @@ export function Streak() {
   const reached = new Set(streak?.milestones.filter((m) => m.reachedAt != null).map((m) => m.day))
   const next = streak?.next ?? null
   const counts = serverCounts(quests, streak, history?.data ?? null)
+  // No counter from the server at all (no session, no answer): one honest line instead of a mark on every day.
+  const counted = Object.keys(counts).length > 0
   const flameScale = 1 + Math.min(1.6, Math.log10(1 + days) * 0.9)
 
   const refused = (code: string | undefined) => t(`claim.code.${code ?? 'other'}`, { defaultValue: t('claim.code.other') })
@@ -121,7 +123,8 @@ export function Streak() {
             </p>
             <div className="mt-2 grid grid-cols-7 gap-1">
               {Array.from({ length: 7 }, (_, i) => {
-                const d = Math.max(1, days) + i - (kept ? 0 : 1)
+                // From the last kept day (today once kept); a streak starts at day 1.
+                const d = Math.max(1, days - (kept ? 0 : 1)) + i
                 const done = streak != null && kept && d <= days
                 return (
                   <div key={d} className={`rounded-sm border px-1 py-2 text-center tabular-nums ${done ? 'border-amber bg-amber/10' : 'border-line'}`}>
@@ -242,11 +245,12 @@ export function Streak() {
                         {done ? '✓ ' : ''}
                         {d.title}
                       </span>
-                      {done == null && <span className="text-[10px] text-amber-faint">{t('week.notCounted')}</span>}
+                      {done == null && counted && <span className="text-[10px] text-amber-faint">{t('week.notCounted')}</span>}
                     </li>
                   )
                 })}
               </ol>
+              {!counted && <ServerLine answer={questsAnswer} className="mt-2 text-amber-dim" />}
             </div>
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">

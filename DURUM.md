@@ -2,6 +2,56 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · W5-ilerleme — seri/görev/rehber/profil/kesim/sıralama sunucudan (denetim #38), dal `sk-w6-ilerleme` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-ilerleme`, Vite 5198 (Opus 5.5 · High)
+
+**Ne değişti.** `src/api/ilerleme.ts` (Server `origin/sk` **24b2d3c7**'ye göre tip + ayrıştırıcı; hepsi oturum ister, oturumsuz istek çıkmaz):
+`GET /sk/streak` · `POST /sk/streak/claim {claimDay}` · `GET /sk/path` · `POST /sk/trial/replay {tier}` · `GET /sk/cutoff/next|history|:windowStart` ·
+`GET /sk/boards/me` · `GET /quests/home` + `POST /quests/claim {code}` (SK satırları `sk.` öneki). `src/store/sunucu/ilerleme.ts`: poll'lar
+(`holdPoll`, oturum değişince sıfır), yazmalar yalnız sunucu yanıtıyla, **kesim töreni bekçisi** (WS `sk` konusu `sk:update/tur:sk:cutoff` +
+dakikada bir `/sk/cutoff/next` → `lastCutoffAt` yeniyse `/sk/cutoff/:windowStart` okunur; 24 saatten eski kayıt tören değil; görülen pencere
+`localStorage ch:sk:ui:cutoff-seen:v1`). Ekranlar: **Streak** (seri, gün gold'u CLAIM düğmesiyle, 28 gün, taşlar `reachedAt`, görevler sunucu
+başlık/ilerleme/gold, ilk hafta sunucu sayaçlarından — sayacı olmayan "not counted on the game server yet", bildirim anahtarı **dürüst kapalı**
+"Off · the web can't send notifications yet") · **Profile** (seri günü + kesim ödülleri `/sk/cutoff/history`'den) · **Leaderboards** (yerel
+`callSim` board'ları kalktı; satırlar KARAR 21 kalabalık kaynağı, **kendi satırın `/sk/boards/me`'den** önizleme ödülüyle; geri sayım sunucu
+`nextCutoffAt`, yoksa oyun saatinde 00:00 UTC kuralı) · **FirstSteps** (`/sk/path`: en çok 3 açık adım + GUIDE n/N + sunucu saatinde trial;
+TRY 5 MIN = `POST /sk/trial/replay`; adım metni web kataloğunda o dilde varsa o, yoksa sunucunun dilindeki) · **StreakToaster** (yalnız sunucu
+CLAIM'i; günlük işaret sessiz, D3) · **CutoffCinematic** (yalnız sunucu kaydı, kendi satırlarıyla; metin: "the game server froze today's boards" /
+"signed your record · key …" ya da "not signed: no signing key" / "credited to your game account" ya da "nothing to credit"; eski "treasury
+program sends the transfers", "tx …", "records are now open" çizilmez). `store/engine.ts`: **yerel `runCutoff` çağrısı kalktı** →
+`rollLocalWindow` 00:00'da yalnız yerel pencereyi taşır (kayıt yok, ödeme yok, tören yok). `AppBar.tsx` tek satır: rehber çipi `guide.chip`
+(oturumsuz "✓" yalanı yerine boş). Katalog EN +49 anahtar (growth 23 · appbar 8 · fx 20 · boards 1; hepsi `tr-pending`), `store.ts` ve
+`store/cutoff.ts`'e **dokunulmadı**.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · `vitest` **48 süit · 399/399** (taban 376 + 23 yeni; silinen test 0: `git diff origin/main -- tests` =
+1 yeni dosya + `theme-lint` bilinen sızıntının satır no'su 229→234) · `vite build` OK + **crowd-guard 0** · lint **0 hata, 255 uyarı = taban**
+(origin/main e1fee16'da ölçüldü: 255; DURUM'daki 254 eskiydi) · ad taraması 0. **Nöbet** `tests/ilerleme-sunucu.test.ts` 23: oturumsuz 10 uç
+istek atmaz · **"yerel kesim töreni çizilmez"** (src'de `runCutoff(` yalnız presenter + tanımı; tören bileşeni `useGame`/`cutoffShow` okumaz;
+00:00 penceresi kayıt/ödeme/tören üretmez; presenter'ın yerel kesimi `cutoffShow` doldursa da tören boş; sunucu kaydı gelince **kendi
+satırlarıyla** çizilir ve görüldü sayılır; imzasız/ödemesiz kayıt öyle söylenir; eski kayıt ve 404 tören değil) · gold yalnız sunucu ödeyince
+(görev/seri CLAIM'i yerel bakiyeye dokunmaz, ret kutlanmaz, `claimDay` sunucunun günü) · ilk hafta bilinmeyen sayaç · ayrıştırıcı sözleşmesi ·
+**kayıtlı gerçek yanıtlar** (7 yeni fixture, 3000 = Server 24b2d3c7, hepsi 401 `INVALID_CREDENTIAL`; `scripts/sk-api-kaydet.mjs`'e
+`SK_API_ONLY` süzgeci) · sunucu kaynağı 24b2d3c7 alan alan (rotalar + mount'lar + 13 kulvarın katalog satırı). **Mutasyon 10/10 kırmızı +
+kontrol yeşil:** M1 engine yerel kesimi geri çağırır · M2 tören `cutoffShow` okur · M3 eski kayıt çizilir · M4 görev CLAIM'i yerel gold ekler ·
+M5 ayrıştırıcı eksik `signatureKeyId`'yi kabul eder · M6 pencere kayması `cutoffShow` yazar · M7 reddedilen CLAIM kutlanır · M8 toaster yerel
+`streakPing` dinler · M9 kapatılan tören hatırlanmaz · M10 rehber yerel `replayTrial`'a düşer · K yalnız yorum → yeşil. Hepsi geri alındı.
+**Kareler** `karne/web/w6-ilerleme/` 16 + `rapor.json`: streak · profile · leaderboards × EN/TR × 393 (DPR 2, dokunmatik)/masaüstü (12) + rehber
+açılır penceresi 393 + M0 yan yana 3. Headless Chrome; **oturum yok** → her kart tek dürüst satır ("The game server keeps this for a signed-in
+player. Nothing is counted in this browser."), sayı yok; konsol hatası 0, yatay taşma 0, ilerleme ucuna istek 0. TR kareler EN düşer (49 anahtar
+pending, KARAR 23). M0 notu: M0 taslağı prototipin yerel dünyasını gösteriyor (Day 1, 15/15 adım, yerel gold) — iskelet aynı, fark verinin kaynağı.
+
+**Ölçülemedi:** oturumlu (200) gövdeler ve dolu ekranlar — web'de giriş yok (W3); tören, CLAIM ve TRY 5 MIN canlı denenemedi. 3000 oturumun ilk
+yarısında kapalıydı (M5 göçü), sonra açıldı: 7 uç canlı 401 verdi (kayıtlı).
+**Açık / orkestraya:** (1) **PnL kartı:** `core/imza.ts` (W4-yazma, `sk-w6-terminal`) henüz yok → kart hâlâ yerel sırla imzalı ve "Nobody can
+alter this card" diyor; aynı imza bu dilimde yazılmadı (talimat). W4-yazma inince kart sunucu Ed25519 kayıtlarına bağlanır. (2) **`store.ts`
+`markStreak`** ilk pozisyonda hâlâ **yerel seri gold'u + taş kozmetiği** ekliyor (store.ts'e dokunma yasağı) → ekranda görünmüyor ama yerel
+bakiyeye giriyor; store sahibi kaldırmalı. (3) Yerel kesimi yalnız presenter düğmesi çağırıyor (DEV aracı; çizilmiyor) — W-A1b `store/cutoff.ts`'i
+pakete taşırken presenter düğmesi de kalkmalı ya da sunucu `/sk/sunum`'a bağlanmalı. (4) `content/info/live/growth.ts` (W-izi), `agentRuntime.ts`
+görev özeti ve `TrialEndCinematic` bildirim/görev okuması hâlâ yerel store'dan. (5) Sunucu `kesimDto` keeper'ın **savunmasız** hâlini taşımıyor →
+tören "No Ranked reward: no shield" satırını çizemiyor (kalkan kesintisi `shieldKeyUnits` ile çiziliyor). (6) Ceremony "records open" yerine
+"aren't open to browse yet" (Server ⓘ: tasarım, oyunda değil); Leaderboards'daki `recordsOpen` etiketi ⓘ ile kaldı. (7) **Birleşim:**
+`AppBar.tsx` tek satır (W5-ekonomi'nin dosyası) · `sk-api-kaydet.mjs` RECORDS sonu · katalog JSON'ları komşu anahtarların yanına eklendi ·
+`theme-lint` Profile satırı. (8) `main`e ff orkestranın.
+
 ## 2026-10-01 · K6 + marka aynası (KARAR 22 · 24) — dal `sk-w5-k6` ← `origin/main` 344ec8a, worktree `CryptoHighwayApp-k6`, Vite 5193 (Opus 5.5 · Medium)
 
 **(1) Marka aynası.** ⓘ `npm run info:al` Server `sk-marka` **86ee3f2b**'ye karşı (`SK_SERVER_DIR=../Server-marka SK_SERVER_REF=86ee3f2b…`;

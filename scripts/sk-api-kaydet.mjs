@@ -4,7 +4,7 @@
 // real 401. Each file says where and when it was recorded, and which Server commit the checkout was on (the running
 // process's own commit is not readable from outside: that line says so).
 //
-// Usage: node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
+// Usage: [SK_API_ONLY=a,b] node scripts/sk-api-kaydet.mjs [baseUrl]   (default http://localhost:3000)
 // Exit:  0 recorded · 2 not measured (server unreachable)
 
 import { execFileSync } from 'node:child_process'
@@ -30,7 +30,18 @@ export const RECORDS = [
   ['chat-history', '/chat/history?channel=world&limit=5'],
   ['user-notifications', '/users/me/notifications?limit=5'],
   ['fun-web', '/fun'],
+  // W5-ilerleme: the player's progress (all need a player → 401 without a token)
+  ['sk-streak', '/sk/streak'],
+  ['sk-path', '/sk/path'],
+  ['sk-cutoff-next', '/sk/cutoff/next'],
+  ['sk-cutoff-history', '/sk/cutoff/history?limit=5'],
+  ['sk-cutoff-window', '/sk/cutoff/2026-09-30'],
+  ['sk-boards-me', '/sk/boards/me'],
+  ['quests-home', '/quests/home'],
 ]
+
+// SK_API_ONLY=name,name records only those files (a slice adds its own without re-recording the others).
+const ONLY = process.env.SK_API_ONLY ? new Set(process.env.SK_API_ONLY.split(',')) : null
 
 function serverCommit() {
   try {
@@ -57,6 +68,7 @@ async function main() {
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
   for (const [name, path] of RECORDS) {
+    if (ONLY && !ONLY.has(name)) continue
     const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body
