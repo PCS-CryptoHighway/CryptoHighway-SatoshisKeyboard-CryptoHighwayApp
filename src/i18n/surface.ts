@@ -24,15 +24,8 @@ export const KEEP = map.keep as Record<Lang, Record<string, Keep>>
 const rule = ([p, to]: string[]): Rule => ({ re: new RegExp(p!, 'gu'), shout: new RegExp(p!, 'giu'), to: to! })
 const RULES: Record<Lang, Rule[]> = { en: map.rules.en.map(rule), tr: map.rules.tr.map(rule) }
 
-// Decision lines cite a design document by its section title (English, never translated). The Server's own
-// title dictionary (kararRef) runs first; a title it has not renamed yet is renamed here.
-const DECISION_RULES = map.decisionRules.map(([p, to]) => ({ re: new RegExp(p!, 'gu'), to: to! }))
-export function surfaceDecision(ref: string): string {
-  return DECISION_RULES.reduce((text, { re, to }) => text.replace(re, to), ref)
-}
-
-// Cheap first look: a string with none of these words cannot match any rule ("simulat": the K6 product-line rules).
-const PREFILTER = new RegExp(`${map.brandPattern}|${map.prototypePattern}|mcp\\.jup|simulat`, 'i')
+// Cheap first look: a string with none of these words cannot match any rule.
+const PREFILTER = new RegExp(`${map.brandPattern}|${map.prototypePattern}|mcp\\.jup`, 'i')
 
 const SENTENCE_END = /[.!?]["”’)]?\s+$/u
 

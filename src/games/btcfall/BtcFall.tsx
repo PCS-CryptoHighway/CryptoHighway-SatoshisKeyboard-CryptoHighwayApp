@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Info } from '../../components/info/Info'
 import { AppBar } from '../../components/layout/AppBar'
 import { fmtAgo, fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
@@ -274,7 +275,10 @@ export function BtcFall() {
                 {t('status.offline')}
               </span>
             </p>
-            <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('title')}</h1>
+            <h1 className="flex items-center gap-2 font-forge text-3xl font-bold text-amber sm:text-4xl">
+              {t('title')}
+              <Info id="btcfall.page" />
+            </h1>
           </div>
         </header>
 
@@ -296,14 +300,20 @@ export function BtcFall() {
               />
               <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] grid grid-cols-3 gap-2 bg-gradient-to-b from-ink/80 to-transparent px-2.5 pt-2 pb-4 text-xs">
                 <div>
-                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('hud.score')}</p>
+                  <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+                    {t('hud.score')}
+                    <Info id="btcfall.score" className="pointer-events-auto" />
+                  </p>
                   <p className="text-xl font-bold tabular-nums leading-tight text-amber">{fmtInt(shown)}</p>
                   <p className="text-[10px] tabular-nums text-amber-dim">
                     {t('hud.merges')} {fmtInt(merges)} · {t('hud.drops')} {fmtInt(drops)}
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('hud.next')}</p>
+                  <p className="flex items-center justify-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
+                    {t('hud.next')}
+                    <Info id="btcfall.tiers" className="pointer-events-auto" />
+                  </p>
                   <div className="mt-0.5 flex items-center justify-center gap-1.5">
                     <div className="h-7 w-7 shrink-0">{nextTier && phase === 'live' && <Logo tier={nextTier} className="h-7 w-7" />}</div>
                     <span className="text-[10px] tabular-nums text-amber-dim">{nextTier && phase === 'live' ? t('hud.tier', { n: nextTier }) : '—'}</span>
@@ -327,7 +337,10 @@ export function BtcFall() {
               )}
               {phase === 'over' && over && (
                 <div className="absolute inset-0 z-[5] flex flex-col items-center justify-center gap-2 bg-ink/90 p-4 text-center">
-                  <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('over.title')}</p>
+                  <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
+                    {t('over.title')}
+                    <Info id="btcfall.gameover" />
+                  </p>
                   <p className="text-xs text-amber/85">{over.reason === 'sensor' ? t('over.sensor') : t('over.out')}</p>
                   <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('over.score')}</p>
                   <p className="font-forge text-4xl font-bold text-amber">{fmtInt(over.score)}</p>
@@ -343,7 +356,10 @@ export function BtcFall() {
             </div>
             <p className="mx-auto mt-3 max-w-[520px] text-sm text-amber/85">{t('lead')}</p>
             <div className="mx-auto mt-3 max-w-[520px] rounded-md border border-line px-2 py-1.5 text-[11px]">
-              <p className="mb-1 text-[10px] tracking-[0.22em] text-amber-dim">{t('powers.title')}</p>
+              <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                {t('powers.title')}
+                <Info id="btcfall.powers" />
+              </p>
               <ul className="grid grid-cols-2 gap-x-3 gap-y-1 tabular-nums sm:grid-cols-4">
                 {POWERS.map((p) => (
                   <li key={p.id} className="min-w-0">
@@ -364,7 +380,10 @@ export function BtcFall() {
 
           <aside className="space-y-3">
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
-              <p className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('ladder.title')}</p>
+              <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+                {t('ladder.title')}
+                <Info id="btcfall.tiers" />
+              </p>
               <ul className="space-y-1 tabular-nums">
                 {TIERS.map((spec) => (
                   <li key={spec.tier} className={`flex items-center gap-2 rounded-sm px-1 py-0.5 ${spec.tier <= highest ? 'text-amber' : 'text-amber-dim'}`}>

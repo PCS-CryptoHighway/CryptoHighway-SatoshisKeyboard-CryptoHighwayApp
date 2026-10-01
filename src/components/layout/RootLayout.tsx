@@ -17,6 +17,8 @@ import { TrialEndCinematic } from '../fx/TrialEndCinematic'
 import { TrialUnlockCinematic } from '../fx/TrialUnlockCinematic'
 import { InfoSheetHost } from '../info/InfoSheetHost'
 import { useInfoSheet } from '../info/infoStore'
+import { ROOT_SCENE } from '../kaynak-izi/TraceCode'
+import { TraceLayer } from '../kaynak-izi/TraceLayer'
 
 // The presenter panel is a builder's tool until the admin role arrives (W3): dev builds only.
 // In a production build this branch is dead code, so the panel's chunk is never emitted or fetched.
@@ -141,6 +143,8 @@ export function RootLayout() {
         <ManipShowOverlay />
         <RealTxSheet />
         <InfoSheetHost />
+        {/* The page's source-trace bubbles (KAYNAK IZI); the info sheet draws its own. */}
+        <TraceLayer scene={ROOT_SCENE} />
         {PresenterPanel && (
           <Suspense fallback={null}>
             <PresenterPanel />

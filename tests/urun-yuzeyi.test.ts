@@ -5,12 +5,13 @@ import ts from 'typescript'
 import map from '../src/i18n/surface-map.json'
 import { INFO, infoEntry, type InfoId } from '../src/content/info'
 import { NAMESPACES, SURFACE_CHANGED, resources, setLang } from '../src/i18n'
-import { BRAND_PATTERN, BRAND_PATTERN_SHOUT, KEEP, PROTOTYPE_PATTERN, surfaceDecision, surfaceText } from '../src/i18n/surface'
+import { BRAND_PATTERN, BRAND_PATTERN_SHOUT, KEEP, PROTOTYPE_PATTERN, surfaceText } from '../src/i18n/surface'
 import { parseCommand } from '@ch/sk-core/rules/agent'
 
 // Product-surface guard (KARAR 22 brand names, KARAR 24 "prototype" and the live-language words of K6). What the
 // player can read is checked after the wording table ran: every catalog string in EN and TR, every info sheet
-// field including its decision line, and every string written in the source code.
+// field as drawn, and every string written in the source code. (The decision line is no longer mirrored or drawn
+// since W-izi: a builder note; tests/kaynak-izi.test.ts holds the drawn sheet to that.)
 
 const LANGS = ['en', 'tr'] as const
 const BRAND = new RegExp(BRAND_PATTERN.source, 'g')
@@ -64,17 +65,15 @@ describe('KARAR 22 · no third-party brand name on the product surface', () => {
     expect(leaks(BRAND_SHOUT)).toEqual([])
   })
 
-  it('info sheets as drawn, every field and the decision line, EN and TR', () => {
+  it('info sheets as drawn, every field, EN and TR (no decision line: a builder note, never drawn)', () => {
     const found: string[] = []
     for (const lang of LANGS) {
       setLang(lang)
       for (const id of Object.keys(INFO) as InfoId[]) {
         const e = infoEntry(id)
-        const fields = [e.title, e.what, ...e.how, e.connects.product ?? '', e.connects.here, ...(e.tradeoffs ?? [])]
+        const fields = [e.title, e.what, ...e.how, e.inGame, ...(e.tradeoffs ?? [])]
         // A TR sheet shows English where the key is pending, so both languages' kept phrases apply.
         for (const f of fields) if (BRAND_PATTERN.test(strip(f, INFO_KEEP)) || BRAND_PATTERN_SHOUT.test(strip(f, INFO_KEEP))) found.push(`${lang} ${id} → ${f}`)
-        // The decision line has no exception: the Server renamed its cited titles (sk-marka, kararRef).
-        if (BRAND_PATTERN.test(e.decisionRef)) found.push(`${lang} ${id} decision → ${e.decisionRef}`)
       }
     }
     setLang('en')
@@ -139,8 +138,10 @@ describe('KARAR 22 · no third-party brand name on the product surface', () => {
   })
 
   it('the web table holds every Server brand rule, in the Server order', () => {
-    // Server src/content/sk/marka/sozluk.json › kurallar at sk-marka 86ee3f2b: EN 41, TR 24; the web adds its K6 rules after them.
-    const k6 = { en: ['the simulated order book', 'simulated with virtual dollars'], tr: [] as string[] }
+    // Server src/content/sk/marka/sozluk.json › kurallar at sk-marka 86ee3f2b: EN 41, TR 24; the web adds its own rules after them.
+    // None since W-izi: K6's two product-line rules ('the simulated order book', 'simulated with virtual dollars') went
+    // idle when the product line stopped being mirrored (a builder note), and an idle rule does not linger.
+    const k6 = { en: [] as string[], tr: [] as string[] }
     for (const lang of LANGS) {
       const own = map.rules[lang].filter(([p]) => k6[lang].includes(p!))
       expect(own.map(([p]) => p)).toEqual(k6[lang])
@@ -169,14 +170,13 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
     expect(leaks(PROTO, false)).toEqual([])
   })
 
-  it('info sheets as drawn, the decision line included', () => {
+  it('info sheets as drawn (no decision line: a builder note, never drawn)', () => {
     const found: string[] = []
     for (const lang of LANGS) {
       setLang(lang)
       for (const id of Object.keys(INFO) as InfoId[]) {
         const e = infoEntry(id)
-        for (const f of [e.title, e.what, ...e.how, e.connects.product ?? '', e.connects.here, ...(e.tradeoffs ?? [])]) if (PROTOTYPE_PATTERN.test(f)) found.push(`${lang} ${id} → ${f}`)
-        if (PROTOTYPE_PATTERN.test(e.decisionRef)) found.push(`${lang} ${id} decision → ${e.decisionRef}`)
+        for (const f of [e.title, e.what, ...e.how, e.inGame, ...(e.tradeoffs ?? [])]) if (PROTOTYPE_PATTERN.test(f)) found.push(`${lang} ${id} → ${f}`)
       }
     }
     setLang('en')
@@ -292,15 +292,14 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
     expect(found).toEqual([])
   })
 
-  it('info sheets as drawn, every field and the decision line, EN and TR', () => {
+  it('info sheets as drawn, every field, EN and TR (no decision line: a builder note, never drawn)', () => {
     const allow = LANGS.flatMap((l) => Object.entries(LIVE_KEEP[l]).flatMap(([id, k]) => (id.startsWith('info:') ? k.allow : [])))
     const found: string[] = []
     for (const lang of LANGS) {
       setLang(lang)
       for (const id of Object.keys(INFO) as InfoId[]) {
         const e = infoEntry(id)
-        for (const f of [e.title, e.what, ...e.how, e.connects.product ?? '', e.connects.here, ...(e.tradeoffs ?? [])]) for (const m of liveLeaks(f, allow)) found.push(`${lang} ${id} → ${m}: ${f}`)
-        for (const m of liveLeaks(e.decisionRef)) found.push(`${lang} ${id} decision → ${m}: ${e.decisionRef}`)
+        for (const f of [e.title, e.what, ...e.how, e.inGame, ...(e.tradeoffs ?? [])]) for (const m of liveLeaks(f, allow)) found.push(`${lang} ${id} → ${m}: ${f}`)
       }
     }
     setLang('en')
@@ -348,9 +347,9 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
     expect(resources.en.landing!.strip).toMatch(/Live\sprices/u)
     expect(resources.en.account!['wallet.eyebrow']).toBe('WALLET · VIRTUAL $')
     expect(resources.en.info!['landing.prototype.how.1']).toContain('virtual $')
-    // A decision line whose cited title the Server has not renamed yet is renamed by the web table.
-    expect(surfaceDecision('First presentation · demo player field')).toBe('First presentation · player field')
-    expect(infoEntry('strike.result').decisionRef).not.toMatch(LIVE)
+    // The decision line ("… demo player field" on strike.result) is a builder note: not mirrored, so not drawn (W-izi).
+    expect(infoEntry('strike.result')).not.toHaveProperty('decisionRef')
+    expect(Object.values(infoEntry('strike.result')).flat().join(' ')).not.toMatch(LIVE)
   })
 })
 

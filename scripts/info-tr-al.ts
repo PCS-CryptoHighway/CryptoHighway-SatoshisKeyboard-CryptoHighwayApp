@@ -5,7 +5,10 @@
 //   src/i18n/en/info.json          every sheet's text, flat keys `<id>.<field>`, + `sheet.*` labels
 //   src/i18n/tr/info.json          approved Turkish only (server `info-tr/`, status `onayli`)
 //   src/i18n/tr-pending.json       the `info` entry: English keys with no approved Turkish (counted, never hidden)
-//   src/content/info/structure.json  id -> { group, chain, decisionRef } (types the ids, drives the sheet)
+//   src/content/info/structure.json  id -> { group } (types the ids)
+//   src/content/info/trace.json    info sheet -> source-trace codes (KAYNAK IZI, DERSLER KARAR 13): the server register's
+//                                  `kullanim` lines on info pages, the same table iOS generates (tools/kaynak-izi/izler.py)
+//   src/i18n/{en,tr}/iz.json       the server UI group `iz` (the source-trace labels), a verbatim copy
 //   src/content/info/source.json   where it came from: server commit, manifest, counts, pending by reason
 //
 // Idempotent: the output depends only on the server commit and the two web input files
@@ -17,6 +20,10 @@
 // Env:    SK_SERVER_DIR (default ../Server) · SK_SERVER_REF (default origin/sk)
 // Exit:   0 ok · 1 stale (--check) or inconsistent server data · 2 not measured (server unreadable)
 //
+// Builder notes are not mirrored (plan §0.3: no builder note on a player screen; iOS SKBilgiKatalog does not read
+// them either): the product line (`urun`, `urunKarari`), the decision reference (`kararRef`) and the chain badge
+// (`zincir`) are notes about the build itself. A field that is never read cannot reach a screen by mistake.
+//
 // The server's UI-string manifest (src/content/sk/index.json, S-A2) is used when the ref has it:
 // the sheet labels take their Turkish from the group it names. Without it those labels stay pending.
 
@@ -24,20 +31,16 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-type Chain = 'on-chain' | 'off-chain' | 'both'
+// Only the fields the player reads (the builder notes above are left out of the type on purpose).
 type ServerPage = {
   baslik: string
-  zincir: Chain
   nedir: string
   nasil: string[]
   prototip: string
-  urun: string
-  urunKarari?: boolean
-  kararRef: string
   dengeler?: string[]
 }
 type ServerPageTr = { baslik?: string; nedir?: string; nasil?: string[]; prototip?: string; dengeler?: string[] }
-type Field = 'title' | 'what' | 'how' | 'connects.product' | 'connects.here' | 'tradeoffs'
+type Field = 'title' | 'what' | 'how' | 'connects.here' | 'tradeoffs'
 type WebText = Partial<Record<Field, string | string[]>>
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -48,6 +51,12 @@ const CHECK = process.argv.includes('--check')
 const INFO_DIR = 'src/content/sk/info'
 const INFO_TR_DIR = 'src/content/sk/info-tr'
 const MANIFEST = 'src/content/sk/index.json'
+const REGISTER = 'src/content/sk/kaynak-izi/kayit.json'
+// The register names info lines by the iOS mirror's path; the mirror is byte-identical to the server file
+// (iOS tools/sk-bilgi/ayna.py), so the same line is read in the server's own file.
+const REGISTER_INFO_PREFIX = 'IOS/CryptoHighway/SK/Bilgi/icerik/'
+// Server UI groups the web ships as verbatim copies (tests/i18n-parite.test.ts checks them against the server).
+const UI_COPIES = ['iz']
 
 function notMeasured(message: string): never {
   console.error(`info-tr-al: NOT MEASURED - ${message}`)
@@ -190,10 +199,10 @@ function put(key: string, enValue: string, trValue: string | undefined, reasonIf
   else addPending(reasonIfMissing, key)
 }
 
-const structure: Record<string, { group: string; chain: Chain; decisionRef: string }> = {}
+const structure: Record<string, { group: string }> = {}
 
 for (const [id, { group, page }] of pages) {
-  structure[id] = { group, chain: page.zincir, decisionRef: page.kararRef }
+  structure[id] = { group }
   const trGroup = trGroups.get(group)
   const groupApproved = trGroup?.durum === 'onayli' && approved.has(group) && !waiting.has(group)
   if (trGroup && (trGroup.durum === 'onayli') !== approved.has(group)) problems.push(`group ${group}: file status ${trGroup.durum} disagrees with index`)
@@ -211,7 +220,6 @@ for (const [id, { group, page }] of pages) {
     title: page.baslik,
     what: page.nedir,
     how: page.nasil,
-    'connects.product': page.urun,
     'connects.here': page.prototip,
     tradeoffs: page.dengeler,
   }
@@ -219,20 +227,15 @@ for (const [id, { group, page }] of pages) {
     title: trPage?.baslik,
     what: trPage?.nedir,
     how: trPage?.nasil,
-    'connects.product': undefined, // the server never translates the product line: it is a decision (urunKarari), not copy
     'connects.here': trPage?.prototip,
     tradeoffs: trPage?.dengeler,
   }
 
-  for (const field of ['title', 'what', 'how', 'connects.product', 'connects.here', 'tradeoffs'] as const) {
+  for (const field of ['title', 'what', 'how', 'connects.here', 'tradeoffs'] as const) {
     const overridden = field in ov
     const value = overridden ? ov[field] : serverText[field]
     if (value === undefined) continue
-    const reason = overridden
-      ? 'web override (W3-fiyat price path · K9 crowd)'
-      : field === 'connects.product'
-        ? 'product line is a decision, not translated (server urunKarari)'
-        : groupReason
+    const reason = overridden ? 'web override (W3-fiyat price path · K9 crowd · BTC Fall OFFLINE)' : groupReason
     const trValue = overridden ? undefined : trText[field]
     if (Array.isArray(value)) {
       const trList = Array.isArray(trValue) && trValue.length === value.length ? trValue : undefined
@@ -248,6 +251,60 @@ for (const [name, label] of Object.entries(labels)) {
   const trValue = label.server ? uiString('tr', label.server) : undefined
   const reason = !label.server ? 'sheet label with no server twin' : manifestPresent ? `server ${label.server} missing` : 'sheet label: server manifest not on this ref yet (S-A2)'
   put(`sheet.${name}`, label.en, trValue, reason)
+}
+
+// ---- source trace (KAYNAK IZI): info sheet -> codes ------------------------------------------
+// Same rule as iOS tools/kaynak-izi/izler.py: a register usage on an info page that the player sees (its place
+// does not start with "görünmez"), resolved to the page whose key opens above that line. Codes keep the order
+// of their first line on the page, then the code itself, so every run writes the same bytes.
+
+type RegisterUse = { dosya?: string; satir?: unknown; oyuncu_gordugu_yer?: string }
+type Register = { surum: number; kayitlar: Array<{ kod: string; kullanim?: RegisterUse[] }> }
+const register = has(REGISTER) ? show<Register>(REGISTER) : null
+if (!register) problems.push(`no source-trace register at ${REGISTER}`)
+const PAGE_OPEN = /^ {2}"([^"]+)": \{\s*$/
+const infoLines = new Map<string, string[]>()
+const firstLine = new Map<string, Map<string, number>>()
+for (const record of register?.kayitlar ?? []) {
+  for (const use of record.kullanim ?? []) {
+    const file = use.dosya ?? ''
+    const place = (use.oyuncu_gordugu_yer ?? '').trim().toLocaleLowerCase('tr')
+    if (!file.startsWith(REGISTER_INFO_PREFIX) || place.startsWith('görünmez')) continue
+    const name = file.slice(REGISTER_INFO_PREFIX.length)
+    if (!infoLines.has(name)) infoLines.set(name, has(`${INFO_DIR}/${name}`) ? git(['show', `${commit}:${INFO_DIR}/${name}`]).split('\n') : [])
+    const lines = infoLines.get(name)!
+    const line = typeof use.satir === 'number' ? use.satir : 0
+    let page: string | undefined
+    for (let i = Math.min(line, lines.length) - 1; i >= 0 && line >= 1; i--) {
+      const m = PAGE_OPEN.exec(lines[i]!)
+      if (m) {
+        page = m[1]
+        break
+      }
+    }
+    if (!page) problems.push(`trace ${record.kod}: ${file}:${String(use.satir)} is on no info page`)
+    else if (!pages.has(page)) problems.push(`trace ${record.kod}: page ${page} is not in the catalog`)
+    else {
+      const codes = firstLine.get(page) ?? new Map<string, number>()
+      const before = codes.get(record.kod)
+      if (before === undefined || line < before) codes.set(record.kod, line)
+      firstLine.set(page, codes)
+    }
+  }
+}
+const trace: Record<string, string[]> = {}
+for (const page of [...firstLine.keys()].sort()) {
+  trace[page] = [...firstLine.get(page)!.entries()].sort(([a, x], [b, y]) => x - y || (a < b ? -1 : a > b ? 1 : 0)).map(([code]) => code)
+}
+const traceLinks = Object.values(trace).reduce((n, codes) => n + codes.length, 0)
+
+const uiCopies: Record<string, Record<string, string>> = {}
+for (const group of UI_COPIES) {
+  for (const lang of ['en', 'tr']) {
+    const path = uiPath?.replace('<dil>', lang).replace('<grup>', group)
+    if (!path || !has(path)) problems.push(`server UI group ${group} (${lang}) not found`)
+    else uiCopies[`src/i18n/${lang}/${group}.json`] = show<Record<string, string>>(path)
+  }
 }
 
 // Placeholders must match (i18next {{x}}); a server text that happens to contain {{ would break interpolation.
@@ -282,6 +339,15 @@ const source = {
   overridden: Object.fromEntries(Object.entries(overrides).map(([id, t]) => [id, Object.keys(t)])),
   keys: { en: Object.keys(en).length, tr: Object.keys(tr).length, pending: pendingKeys.length },
   pendingByReason: Object.fromEntries(Object.entries(pending).map(([r, k]) => [r, k.length]).sort(([a], [b]) => String(a).localeCompare(String(b)))),
+  trace: { register: REGISTER, version: register?.surum ?? null, pages: Object.keys(trace).length, links: traceLinks },
+  uiCopies: UI_COPIES,
+}
+
+const traceFile = {
+  note: 'Generated by scripts/info-tr-al.ts from the server source-trace register (DERSLER KARAR 13). Do not edit; re-run the script. Info sheet -> the codes its SOURCE TRACE section shows; the records themselves come live from GET /sk/kaynak-izi.',
+  pages: trace,
+  // Every code in the register: a code drawn on a screen must be one of them (tests/kaynak-izi.test.ts).
+  codes: (register?.kayitlar ?? []).map((k) => k.kod).sort(),
 }
 
 const outputs: Array<[string, unknown]> = [
@@ -290,6 +356,8 @@ const outputs: Array<[string, unknown]> = [
   [pendingFilePath, pendingOut],
   ['src/content/info/structure.json', structure],
   ['src/content/info/source.json', source],
+  ['src/content/info/trace.json', traceFile],
+  ...Object.entries(uiCopies),
 ]
 
 let stale = 0
@@ -306,6 +374,7 @@ for (const [rel, data] of outputs) {
 console.info(
   `info-tr-al: server ${SERVER_REF} @ ${commit.slice(0, 8)} · manifest ${manifestPresent ? 'present' : 'absent'} · ` +
     `${pages.size} pages · EN ${source.keys.en} · TR ${source.keys.tr} · pending ${source.keys.pending} · ` +
+    `trace ${source.trace.pages} pages / ${traceLinks} codes · ` +
     `${CHECK ? `${stale} stale` : `${stale} file(s) written`}`,
 )
 for (const [reason, n] of Object.entries(source.pendingByReason)) console.info(`  pending ${n}: ${reason}`)

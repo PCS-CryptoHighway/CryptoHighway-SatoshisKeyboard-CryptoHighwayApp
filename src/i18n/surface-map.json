@@ -4,9 +4,9 @@
     "KARAR 22 (DERSLER.md): no third-party brand name on screen; each role has one name, from the brands namespace (i18n/{en,tr}/brands.json).",
     "KARAR 24: the word PROTOTYPE does not stay in the product; the build is named for what it is.",
     "rules: [pattern, replacement] per language, applied in order, case-sensitive like the Server dictionary (Turkish \"kora döner\" is not a brand); a match written in capitals still applies. {role} = brands:<role> in the same language.",
-    "Brand rules mirror the Server dictionary (Server src/content/sk/marka/sozluk.json › kurallar, sk-marka 86ee3f2b) in its order; the web adds only the rules marked after them (K6: product lines the Server still words as \"simulated\").",
+    "Brand rules mirror the Server dictionary (Server src/content/sk/marka/sozluk.json › kurallar, sk-marka 86ee3f2b) in its order; the web adds none since W-izi (the two K6 product-line rules went idle when product lines stopped being mirrored).",
     "A replacement at a sentence start is capitalised; a match written in capitals gets a capitalised replacement.",
-    "decisionRules: decision-line titles (English) the Server title dictionary (kararRef) has not renamed yet; each waits for the Server to take it over, then goes idle.",
+    "Decision lines (Server kararRef) are not mirrored at all since W-izi (sk-w6-iz): a builder note never reaches the player (plan §0.3), so they need no wording rule.",
     "keep: KARAR 22 (c) exceptions, each an exact phrase with its reason. Rules never touch a kept phrase; the guard test fails if a kept phrase disappears.",
     "outside: names KARAR 22 (c) places outside the brand set; they are not matched at all.",
     "Source catalogs stay as written: info.json is a verbatim mirror of the Server (scripts/info-tr-al.ts)."
@@ -184,14 +184,6 @@
       [
         "\\bas Jupiter\\b",
         "as an {perpsVenue}"
-      ],
-      [
-        "the simulated order book",
-        "the in-game order book"
-      ],
-      [
-        "simulated with virtual dollars",
-        "run with virtual dollars"
       ]
     ],
     "tr": [
@@ -293,73 +285,12 @@
       ]
     ]
   },
-  "decisionRules": [
-    [
-      "\\bdemo player field\\b",
-      "player field"
-    ]
-  ],
   "keep": {
     "en": {
-      "info:arcade.round.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter for SpaceX (SPCX)"
-        ]
-      },
-      "info:arcade.stocks.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter’s SPCX"
-        ]
-      },
-      "info:arcade.thin.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter prices"
-        ]
-      },
-      "info:craft.fee.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "prices from Jupiter"
-        ]
-      },
-      "info:landing.price.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter for KEYS"
-        ]
-      },
-      "info:terminal.chart.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter for KEYS"
-        ]
-      },
-      "info:terminal.markets.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter for the rest"
-        ]
-      },
-      "info:terminal.feed.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter’s free plan",
-          "fall back to Jupiter"
-        ]
-      },
       "info:terminal.feed.tradeoffs.1": {
         "why": "dataSource",
         "allow": [
           "Jupiter prices"
-        ]
-      },
-      "info:wallet.value.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "prices from Jupiter"
         ]
       },
       "info:events.page.what": {
@@ -368,28 +299,10 @@
           "Jupiter Predict’s"
         ]
       },
-      "info:events.page.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Predict"
-        ]
-      },
-      "info:events.contract.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Predict"
-        ]
-      },
       "info:token.card.how.1": {
         "why": "dataSource",
         "allow": [
           "Jupiter verification"
-        ]
-      },
-      "info:token.card.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Tokens API"
         ]
       },
       "info:vote.markets.how.0": {
@@ -402,12 +315,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter’s 0–100 score"
-        ]
-      },
-      "info:vote.markets.connects.product": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Tokens API"
         ]
       },
       "info:terminal.leverage.how.6": {

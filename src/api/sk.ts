@@ -73,14 +73,18 @@ export function fetchKlines(coin: string, interval: KlineInterval, limit: number
 }
 
 // GET /sk/kaynak-izi → { surum, kayitlar[] } · features/sk/sk.controller.ts kaynakIziHandler (the source trail, DERSLER KARAR 13)
+// Server features/sk/kaynak-izi.service.ts OyuncuKaydi (24b2d3c7): `belge.erisim_tarihi` and every
+// `gercek_karsilik` field but `metin` may be null.
 export type Bilingual = { en: string; tr: string }
 export type SourceTrailRecord = {
   kod: string
   kategori: string
   durum: string
   balon: { kisa: Bilingual; kaynak: Bilingual | null; oyunda: Bilingual | null; gercekte: Bilingual | null }
-  belge: { url: string; erisim_tarihi: string } | null
+  belge: { url: string; erisim_tarihi: string | null } | null
   olcum: { saat_utc: string; sonuc: Bilingual } | null
+  // The real-world counterpart of a game rule (only some records carry one).
+  gercek_karsilik: { url: string | null; erisim_tarihi: string | null; metin: Bilingual } | null
   canli: boolean
 }
 export type SourceTrail = { surum: number; kayitlar: SourceTrailRecord[] }
@@ -105,10 +109,17 @@ const parseTrailRecord = (v: unknown): SourceTrailRecord | null => {
   if (typeof r?.canli !== 'boolean') return null
   const b = obj(r.belge)
   const o = obj(r.olcum)
-  const belge = b && str(b.url) != null && str(b.erisim_tarihi) != null ? { url: b.url as string, erisim_tarihi: b.erisim_tarihi as string } : null
+  const g = obj(r.gercek_karsilik)
+  const belgeUrl = str(b?.url)
+  const belgeTarih = strOrNull(b?.erisim_tarihi)
+  const belge = belgeUrl != null && belgeTarih !== undefined ? { url: belgeUrl, erisim_tarihi: belgeTarih } : null
   const sonuc = o ? bilingual(o.sonuc) : null
   const olcum = o && str(o.saat_utc) != null && sonuc ? { saat_utc: o.saat_utc as string, sonuc } : null
-  return { kod, kategori, durum, balon: { kisa, kaynak, oyunda, gercekte }, belge, olcum, canli: r.canli }
+  const metin = g ? bilingual(g.metin) : null
+  const gUrl = strOrNull(g?.url)
+  const gTarih = strOrNull(g?.erisim_tarihi)
+  const gercek_karsilik = metin && gUrl !== undefined && gTarih !== undefined ? { url: gUrl, erisim_tarihi: gTarih, metin } : null
+  return { kod, kategori, durum, balon: { kisa, kaynak, oyunda, gercekte }, belge, olcum, gercek_karsilik, canli: r.canli }
 }
 export const parseSourceTrail: Parse<SourceTrail> = (body) => {
   const b = obj(body)
@@ -120,6 +131,19 @@ export const parseSourceTrail: Parse<SourceTrail> = (body) => {
 export const fetchServerTime = (signal?: AbortSignal) => apiGet('/sk/time', parseServerTime, { signal })
 export const fetchBootstrap = (signal?: AbortSignal) => apiGet('/sk/bootstrap', parseBootstrap, { signal })
 export const fetchSourceTrail = (signal?: AbortSignal) => apiGet('/sk/kaynak-izi', parseSourceTrail, { signal })
+
+// GET /sk/kaynak-izi/:kod/canli → { kod, saat_utc, sonuc, kayitla_ayni } · kaynak-izi.service.ts CanliSonuc
+// Measured at the moment of asking (only records with `canli: true`); 503 when the outside source did not answer.
+export type SourceTrailLive = { kod: string; saat_utc: string; sonuc: Bilingual; kayitla_ayni: boolean }
+export const parseSourceTrailLive: Parse<SourceTrailLive> = (body) => {
+  const b = obj(body)
+  const kod = str(b?.kod)
+  const saat = str(b?.saat_utc)
+  const sonuc = bilingual(b?.sonuc)
+  return kod && saat != null && sonuc && typeof b?.kayitla_ayni === 'boolean' ? { kod, saat_utc: saat, sonuc, kayitla_ayni: b.kayitla_ayni } : null
+}
+export const fetchSourceTrailLive = (code: string, signal?: AbortSignal) =>
+  apiGet(`/sk/kaynak-izi/${encodeURIComponent(code)}/canli`, parseSourceTrailLive, { signal })
 
 // ── signed-in: 401 without a session, so these are not even asked before W3 identity ──────────────────────────
 
