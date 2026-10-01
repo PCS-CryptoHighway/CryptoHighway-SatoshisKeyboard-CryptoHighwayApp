@@ -645,7 +645,7 @@ describe('recorded: the terminal’s read endpoints refuse a request without a p
     const { apiGet } = await import('../src/api/client')
     const { setSession } = await import('../src/api/session')
     setSession({ uid: 'u', token: async () => 'refused' })
-    const parsers = [parseSigningKey, parsePositions, parseTradePage, parseSigningKey]
+    const parsers: Array<(body: unknown) => unknown> = [parseSigningKey, parsePositions, parseTradePage, parseSigningKey]
     for (const [i, name] of NAMES.entries()) {
       const r = JSON.parse(readFileSync(join(FIXTURES, `${name}.json`), 'utf8')) as Recorded
       vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(r.body), { status: r.status })))
