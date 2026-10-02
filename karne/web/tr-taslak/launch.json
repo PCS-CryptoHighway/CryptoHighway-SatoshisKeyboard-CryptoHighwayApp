@@ -1,0 +1,318 @@
+{
+  "kind.sniper": {
+    "en": "SNIPER",
+    "tr": "SNIPER"
+  },
+  "kind.whale": {
+    "en": "WHALE",
+    "tr": "BALİNA"
+  },
+  "error.noWallet": {
+    "en": "Connect a wallet to launch",
+    "tr": "Lansman için bir cüzdan bağla"
+  },
+  "error.badName": {
+    "en": "Name: 2 to 24 letters, digits or spaces",
+    "tr": "Ad: 2 ile 24 arası harf, rakam ya da boşluk"
+  },
+  "error.badTicker": {
+    "en": "Ticker: 2 to 6 letters or digits",
+    "tr": "Ticker: 2 ile 6 arası harf ya da rakam"
+  },
+  "error.taken": {
+    "en": "That ticker is taken",
+    "tr": "Bu ticker alınmış"
+  },
+  "error.noGold": {
+    "en": "Launching costs {{gold}} gold",
+    "tr": "Lansman {{gold}} gold tutar"
+  },
+  "error.noFunds": {
+    "en": "Not enough virtual dollars for the dev buy",
+    "tr": "Dev alımı için yeterli sanal dolar yok"
+  },
+  "toast.live": {
+    "en": "${{ticker}} is live",
+    "tr": "${{ticker}} artık canlı"
+  },
+  "toast.liveDevBuy": {
+    "en": "Your dev buy of {{amount}} went in first. From here only real players’ trades move it.",
+    "tr": "{{amount}} tutarındaki dev alımın ilk girdi. Bundan sonra onu yalnız gerçek oyuncuların işlemleri oynatır."
+  },
+  "toast.liveNoDevBuy": {
+    "en": "No buys yet. Only real players’ trades move it.",
+    "tr": "Henüz alım yok. Onu yalnız gerçek oyuncuların işlemleri oynatır."
+  },
+  "toast.noTokens": {
+    "en": "Nothing to sell",
+    "tr": "Satacak bir şey yok"
+  },
+  "toast.notTrading": {
+    "en": "This token isn’t trading",
+    "tr": "Bu token işlem görmüyor"
+  },
+  "toast.sold": {
+    "en": "Sold ${{ticker}}",
+    "tr": "${{ticker}} satıldı"
+  },
+  "toast.soldBody": {
+    "en": "{{amount}} back · {{pnl}}",
+    "tr": "{{amount}} geri · {{pnl}}"
+  },
+  "toast.claimed": {
+    "en": "Claimed {{amount}} in creator fees",
+    "tr": "{{amount}} yaratıcı ücreti alındı"
+  },
+  "toast.claimedBody": {
+    "en": "It counts on today’s manipulation board.",
+    "tr": "Bugünün manipülasyon tablosunda sayılır."
+  },
+  "toast.graduated": {
+    "en": "${{ticker}} graduated",
+    "tr": "${{ticker}} mezun oldu"
+  },
+  "toast.graduatedBody": {
+    "en": "Filled its curve and moved to the pool at ${{cap}}.",
+    "tr": "Eğrisini doldurdu ve ${{cap}} piyasa değeriyle havuza geçti."
+  },
+  "form.ticker": {
+    "en": "Ticker",
+    "tr": "Ticker"
+  },
+  "form.devBuy": {
+    "en": "Dev buy",
+    "tr": "Dev alımı"
+  },
+  "form.devBuyNone": {
+    "en": "none",
+    "tr": "yok"
+  },
+  "form.vesting": {
+    "en": "Vesting for you",
+    "tr": "Sana vesting"
+  },
+  "form.cost": {
+    "en": "Costs {{gold}} gold (in-game). Opens at ${{cap}} market cap.",
+    "tr": "{{gold}} gold tutar (oyun içi). ${{cap}} piyasa değeriyle açılır."
+  },
+  "form.costDevBuy": {
+    "en": "Costs {{gold}} gold (in-game) + {{amount}} dev buy. Opens at ${{cap}} market cap.",
+    "tr": "{{gold}} gold (oyun içi) + {{amount}} dev alımı tutar. ${{cap}} piyasa değeriyle açılır."
+  },
+  "form.launch": {
+    "en": "Launch ${{ticker}}",
+    "tr": "${{ticker}} çıkar"
+  },
+  "form.connect": {
+    "en": "Connect a wallet to launch",
+    "tr": "Lansman için bir cüzdan bağla"
+  },
+  "bags.empty": {
+    "en": "Your launches and bags show up here.",
+    "tr": "Lansmanların ve çantaların burada görünür."
+  },
+  "bags.yourLaunch": {
+    "en": "your launch",
+    "tr": "lansmanın"
+  },
+  "bags.bag": {
+    "en": "bag",
+    "tr": "çanta"
+  },
+  "bags.sold": {
+    "en": "sold",
+    "tr": "satıldı"
+  },
+  "feed.byYou": {
+    "en": "by you · {{ago}} ago",
+    "tr": "senden · {{ago}} önce"
+  },
+  "feed.by": {
+    "en": "by {{creator}} · {{ago}} ago",
+    "tr": "çıkaran {{creator}} · {{ago}} önce"
+  },
+  "feed.mcap": {
+    "en": "mcap",
+    "tr": "piyasa değeri"
+  },
+  "feed.holders": {
+    "en": "{{n}} holders",
+    "tr": "{{n}} sahip"
+  },
+  "feed.change5m": {
+    "en": "{{pct}} 5m",
+    "tr": "{{pct}} 5dk"
+  },
+  "feed.ofCurve": {
+    "en": "{{pct}}% OF THE CURVE",
+    "tr": "EĞRİ %{{pct}} DOLU"
+  },
+  "feed.vested": {
+    "en": "VESTED {{pct}}%",
+    "tr": "VESTING %{{pct}}"
+  },
+  "detail.byYou": {
+    "en": "by you · {{ago}} ago · virtual token, nothing minted",
+    "tr": "senden · {{ago}} önce · sanal token, hiçbir şey basılmadı"
+  },
+  "detail.by": {
+    "en": "by {{creator}} · {{ago}} ago · virtual token, nothing minted",
+    "tr": "çıkaran {{creator}} · {{ago}} önce · sanal token, hiçbir şey basılmadı"
+  },
+  "detail.marketCap": {
+    "en": "MARKET CAP",
+    "tr": "PİYASA DEĞERİ"
+  },
+  "detail.graduated": {
+    "en": "Graduated · trading on the pool",
+    "tr": "Mezun · havuzda işlem görüyor"
+  },
+  "detail.raised": {
+    "en": "{{raised}} raised of {{goal}}",
+    "tr": "{{raised}} toplandı / {{goal}}"
+  },
+  "detail.toGo": {
+    "en": "{{amount}} to go",
+    "tr": "{{amount}} kaldı"
+  },
+  "detail.feeNow": {
+    "en": "fee now",
+    "tr": "şimdiki ücret"
+  },
+  "detail.antiSniper": {
+    "en": "anti-sniper",
+    "tr": "anti-sniper"
+  },
+  "detail.halfToCreator": {
+    "en": "half to the creator",
+    "tr": "yarısı yaratıcıya"
+  },
+  "detail.vested": {
+    "en": "{{pct}}% vested",
+    "tr": "%{{pct}} vesting'de"
+  },
+  "buy.title": {
+    "en": "BUY ${{ticker}}",
+    "tr": "${{ticker}} AL"
+  },
+  "buy.balance": {
+    "en": "balance {{amount}}",
+    "tr": "bakiye {{amount}}"
+  },
+  "buy.preview": {
+    "en": "≈ {{tokens}} tokens · moves the price {{pct}}",
+    "tr": "≈ {{tokens}} token · fiyatı {{pct}} oynatır"
+  },
+  "buy.graduates": {
+    "en": "· this buy graduates it",
+    "tr": "· bu alım onu mezun eder"
+  },
+  "buy.button": {
+    "en": "Buy · {{amount}}",
+    "tr": "Al · {{amount}}"
+  },
+  "buy.connect": {
+    "en": "Connect a wallet to trade",
+    "tr": "İşlem için bir cüzdan bağla"
+  },
+  "bag.holding": {
+    "en": "{{tokens}} tokens · cost {{cost}}",
+    "tr": "{{tokens}} token · maliyet {{cost}}"
+  },
+  "bag.ifSold": {
+    "en": "if sold now",
+    "tr": "şimdi satılsa"
+  },
+  "bag.sell": {
+    "en": "Sell {{pct}}%",
+    "tr": "%{{pct}} sat"
+  },
+  "own.creatorFees": {
+    "en": "creator fees",
+    "tr": "yaratıcı ücreti"
+  },
+  "own.claim": {
+    "en": "Claim",
+    "tr": "Al"
+  },
+  "own.launchBag": {
+    "en": "launch bag",
+    "tr": "lansman çantası"
+  },
+  "own.launchBagValue": {
+    "en": "{{tokens}} tokens · {{value}} ({{pnl}})",
+    "tr": "{{tokens}} token · {{value}} ({{pnl}})"
+  },
+  "own.confirmSell": {
+    "en": "Confirm: sell it all for ≈ {{amount}}",
+    "tr": "Onayla: hepsini ≈ {{amount}} karşılığında sat"
+  },
+  "own.rugSell": {
+    "en": "Rug: sell the launch bag · price {{pct}}",
+    "tr": "Rug: lansman çantasını sat · fiyat {{pct}}"
+  },
+  "own.sell": {
+    "en": "Sell the launch bag · price {{pct}}",
+    "tr": "Lansman çantasını sat · fiyat {{pct}}"
+  },
+  "own.rugWarning": {
+    "en": "Everyone who bought loses, and the sale shows as RUG on the trade list.",
+    "tr": "Alan herkes kaybeder ve satış işlem listesinde RUG olarak görünür."
+  },
+  "own.saleShown": {
+    "en": "The sale shows on the trade list as yours.",
+    "tr": "Satış işlem listesinde senin olarak görünür."
+  },
+  "own.rugRule": {
+    "en": "A bag that knocks a fifth off the price in one sale is a rug.",
+    "tr": "Tek satışta fiyattan beşte bir götüren çanta rug'dır."
+  },
+  "own.bagSold": {
+    "en": "Launch bag sold.",
+    "tr": "Lansman çantası satıldı."
+  },
+  "own.noDevBuy": {
+    "en": "No dev buy at launch.",
+    "tr": "Lansmanda dev alımı yok."
+  },
+  "own.vesting": {
+    "en": "{{pct}}% of the supply is locked for you: nothing unlocks for {{cliff}} days, then it unlocks over {{days}} days.",
+    "tr": "Arzın %{{pct}} kadarı senin için kilitli: {{cliff}} gün hiçbir şey açılmaz, sonra {{days}} gün boyunca açılır."
+  },
+  "trades.anon": {
+    "en": "anon",
+    "tr": "anonim"
+  },
+  "trades.buy": {
+    "en": "buy {{amount}}",
+    "tr": "alım {{amount}}"
+  },
+  "trades.sell": {
+    "en": "sell {{amount}}",
+    "tr": "satış {{amount}}"
+  },
+  "page.kicker": {
+    "en": "MANIPULATION MODE · VIRTUAL TOKEN LAUNCH",
+    "tr": "MANİPÜLASYON MODU · SANAL TOKEN LANSMANI"
+  },
+  "page.title": {
+    "en": "Launch a token",
+    "tr": "Bir token çıkar"
+  },
+  "page.intro": {
+    "en": "Jupiter Studio’s bonding-curve rules, with virtual dollars. Buys push the price up the curve, a full curve graduates to a pool, and the creator earns half the fees. Pumps, snipers and rugs, without minting anything real.",
+    "tr": "Bağlanma eğrisiyle çıkış kuralları, sanal dolarla. Alımlar fiyatı eğride yukarı iter, dolan eğri havuza mezun olur ve yaratıcı ücretlerin yarısını kazanır. Pump'lar, sniper'lar ve rug'lar; gerçek hiçbir şey basmadan."
+  },
+  "page.marketLink": {
+    "en": "The in-game market →",
+    "tr": "Oyun içi piyasa →"
+  },
+  "page.feed": {
+    "en": "LIVE LAUNCHES · LAST 90 MINUTES",
+    "tr": "CANLI LANSMANLAR · SON 90 DAKİKA"
+  },
+  "feed.empty": {
+    "en": "No other launches yet. They come from the game server; your own launches show here.",
+    "tr": "Henüz başka lansman yok. Lansmanlar oyun sunucusundan gelir; kendi lansmanların burada görünür."
+  }
+}
