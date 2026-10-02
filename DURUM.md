@@ -2,6 +2,34 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · Web-5 — odak pozisyonu sunucudan · LSA başlatma klavyesi · LFK kurul kademesi · coin başına OFFLINE, dal `w-web5` ← `origin/w-web4` 7a68743, worktree `CryptoHighwayApp-web5`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-lfk-uclar` a035e22f + `sk-coin` 59612be0 (ikisi `sk`de değil → opsiyonel okunur)
+
+**(3) W8 kapanışı — odak pozisyonu.** `parseFocusSession` `position` okur (terminal PositionDTO; `parseMatchPosition`): alan yok (eski sunucu) →
+`undefined`, ekran kendi açtığı pozisyonla eskisi gibi; `null` → açık yok; bozuk → malformed. `leverage` + `keyboardId` (S5-a′) da okunur (yoksa null).
+`ServerFocusSession` her 2 sn okumada ve `/me.openFocus`ta sunucunun pozisyonunu alır → **sayfa yenilenince açık pozisyon geri gelir**, kapatma mevcut
+`POST /sk/terminal/positions/:id/close` (`postMatchClose`) ile; W8'in `POSITION_OPEN` sorunu sunucu dalı inince kapanır.
+**(1) LSA başlatma kartı:** `/me.focusKeyboard` (klavye adı · kaldıraç · batarya gold) → "Keyboard: <ad> · 2.3×" ve batarya satırı artık sunucunun sayısı
+("taken at the start" yalnız sunucu söylemezse). **(2) Kurul:** `M4BoardRow` + `tier/plus` (çift halinde; kademe TIERS'ten; yarım çift malformed); LFK
+kurul kartında sen ve lider için "· Paragon +3" (null → çizilmez). Arena/MF kurulları aynı ayrıştırıcıdan geçer (ekranları bu dilimde değişmedi).
+**(4) Coin OFFLINE:** `sim/prices.ts` `COIN_STALE_MS` BTC/ETH/SOL 5 sn · JUP 39 sn · PAXG 33 sn (sunucunun ölçtüğü `COIN_TAZE_MS`, test sk-coin
+kaynağıyla karşılaştırır). **Bulgu + onarım:** sunucunun WS `market:price_update` çerçevesi yalnız son flush'ta işlem gören coinleri taşır
+(`binance.service` 500 ms, "yeni trade geldiyse"); web "çerçevede yoksa kaynak yok" deyip coini **anında** OFFLINE yapıyordu (oturumlu her sessiz
+PAXG/JUP saniyesi). Çerçeve artık `partial`: eksik coin sessizdir, coin eşiği karar verir; tam anlık görüntüde (poll) eksik coin yine anında OFFLINE.
+Not: `/market/prices` JUP taşımıyor (yalnız BTC/ETH/SOL/PAXG, CoinGecko eşlemesi) → JUP'un oturumsuz OFFLINE'ı eşik değil kaynak yokluğu.
+**`quantityE8`:** web'de coin elde tutma okuyan ekran YOK (ölçüldü: `/users/:id/items` yalnız kozmetik rafı için, SK_COSMETIC süzgeciyle) → okunacak
+yer yok, kod yazılmadı; GOLD çipi `/sk/wallet`ten.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **63 süit · 616/616** (taban 7a68743:
+62 · 604; +12 yeni `tests/web5-sunucu.test.ts`; silinen test 0) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web5/mutasyon.py`; P3 ilk turda
+yeşildi → "çerçeve kısmi işaretli" bekçisi eklendi → kırmızı) · kareler `karne/web/web5/` 8 (terminal + LFK × EN/TR × 393/masaüstü): konsol 0 · taşma 0 ·
+oturumsuz oyuncu isteği 0 · ad taraması 0 · `tr-pending` 2407 → 2410 (+3 m4).
+
+**Ölçülemedi:** oturumlu akışlar (W3 yok): yenileme sonrası odak pozisyonu, başlatma kartı dolu, kurul kademesi dolu, WS yolunda sessiz coin; `sk-lfk-uclar`
+ve `sk-coin` `sk`ye inmediği için 3000'de bu alanlar yok.
+
+**Açık:** (1) Arena/MF kurul ekranlarında kademe çizimi (ayrıştırıcı hazır). (2) Royale `seats[].keyboard` / `you.keyboard` (sk-lfk-uclar) web'de okunmuyor.
+(3) Coin elde tutma ekranı web'de yok (Kasa/coin envanteri) — eksiltme denetimine. (4) `main`e ff orkestranın.
+
 ## 2026-10-02 · Web-4 — kuşanma sunucudan + LFA `+`/reforge sunucunun zarıyla + KEYS'li paket ölçümü, dal `w-web4` ← `origin/w-web3` 117635d, worktree `CryptoHighwayApp-web4`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` **f7b4404f**
 
 **(1) Kuşanma (S2-b′ `/sk/keyboard/*`).** `api/terminal.ts` `fetchKeyboardSlots` / `postEquip` (gövde `{ equipped, keyboards[+openPositionId], openPositionId }`,

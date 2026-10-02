@@ -189,6 +189,14 @@ describe('3 · OFFLINE per coin, measured by the server', () => {
     stop()
   })
 
+  it('the socket path marks its frames partial; the poll path sends the whole snapshot', () => {
+    const src = webFile('src/api/priceFeed.ts')
+    const frames = src.slice(src.indexOf("stopFrames = onFrame('market:price_update'"), src.indexOf('function stop()'))
+    expect(frames).toContain('broadcast(prices, true)')
+    const poll = src.slice(src.indexOf('async function pollOnce('), src.indexOf('function start()'))
+    expect(poll).toMatch(/broadcast\(prices\)\s*\n/)
+  })
+
   it('the thresholds are the server’s numbers (unknown coin: 5 s)', async () => {
     const { COIN_STALE_MS, STALE_MS, staleMsOf } = await import('../src/sim/prices')
     expect(COIN_STALE_MS).toEqual({ BTC: 5_000, ETH: 5_000, SOL: 5_000, JUP: 39_000, PAXG: 33_000 })

@@ -1,0 +1,158 @@
+[
+  {
+    "file": "terminal-fun-en-393.png",
+    "path": "/fun/terminal?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-tr-393.png",
+    "path": "/fun/terminal?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-en-desktop.png",
+    "path": "/fun/terminal?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-tr-desktop.png",
+    "path": "/fun/terminal?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "lfk-en-393.png",
+    "path": "/fun/lfk?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-tr-393.png",
+    "path": "/fun/lfk?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-en-desktop.png",
+    "path": "/fun/lfk?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-tr-desktop.png",
+    "path": "/fun/lfk?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  }
+]
