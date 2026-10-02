@@ -152,6 +152,8 @@ describe('3 · the desk’s parsers and actions', () => {
   it('holdings: only rows that carry the coin amount; an older server’s list has none (never a made-up zero)', () => {
     expect(parseCoinHoldings({ data: [{ id: 'r', coinSymbol: 'SOL', quantity: 0, quantityE8: '50000000', availableQuantityE8: '30000000' }] })).toEqual([{ coinSymbol: 'SOL', quantityE8: 50_000_000n, availableE8: 30_000_000n }])
     expect(parseCoinHoldings({ data: [{ id: 'r', itemCode: 'GOLD', quantity: 0 }] })).toEqual([])
+    // A coin row from a server that does not count coins (no quantityE8): not a holding, not a zero.
+    expect(parseCoinHoldings({ data: [{ id: 'r', coinSymbol: 'SOL', quantity: 0 }] })).toEqual([])
     expect(parseCoinHoldings({ data: [{ id: 'r', coinSymbol: 'SOL', quantityE8: 5 }] })).toBeNull()
     expect(decodeURIComponent(holdingsPath('u1'))).toBe('/users/u1/items?query=item.coinSymbol!=null&limit=100')
   })
@@ -218,9 +220,9 @@ describe('5 · the arena/MF boards’ tier and the royale seat keyboard', () => 
   })
 
   it('the arena and Merge Fall board cards draw the server’s tier; the royale list draws the seat keyboard', () => {
-    expect(webFile('src/screens/arena/ArenaShared.tsx')).toMatch(/board\?\.you\?\.tier && /)
-    expect(webFile('src/screens/MergeFall.tsx')).toMatch(/board\?\.you\?\.tier && /)
-    expect(webFile('src/screens/MergeFall.tsx')).toMatch(/board\?\.rows\[0\]\?\.tier && /)
+    expect(webFile('src/screens/arena/ArenaShared.tsx')).toContain('{board?.you?.tier && <span')
+    expect(webFile('src/screens/MergeFall.tsx')).toContain('{board?.you?.tier && <span')
+    expect(webFile('src/screens/MergeFall.tsx')).toContain('{board?.rows[0]?.tier && <span')
     expect(webFile('src/screens/arena/ServerArena.tsx')).toContain('{s.keyboard && <span')
   })
 })

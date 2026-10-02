@@ -1,0 +1,294 @@
+[
+  {
+    "file": "coins-en-393.png",
+    "path": "/fun/coins?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "coins-tr-393.png",
+    "path": "/fun/coins?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "coins-en-desktop.png",
+    "path": "/fun/coins?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "coins-tr-desktop.png",
+    "path": "/fun/coins?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "arena-en-393.png",
+    "path": "/fun/arena/duel?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "arena-tr-393.png",
+    "path": "/fun/arena/duel?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "arena-en-desktop.png",
+    "path": "/fun/arena/duel?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "arena-tr-desktop.png",
+    "path": "/fun/arena/duel?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "merge-fall-en-393.png",
+    "path": "/fun/merge-fall?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "merge-fall-tr-393.png",
+    "path": "/fun/merge-fall?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "merge-fall-en-desktop.png",
+    "path": "/fun/merge-fall?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "merge-fall-tr-desktop.png",
+    "path": "/fun/merge-fall?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-en-393.png",
+    "path": "/fun/lfk?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-tr-393.png",
+    "path": "/fun/lfk?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-en-desktop.png",
+    "path": "/fun/lfk?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  },
+  {
+    "file": "lfk-tr-desktop.png",
+    "path": "/fun/lfk?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices"
+    ]
+  }
+]

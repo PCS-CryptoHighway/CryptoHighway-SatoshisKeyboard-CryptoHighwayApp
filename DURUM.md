@@ -2,6 +2,38 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · Web-6 — COINS + CANLI FİYAT MASASI web'de (eksiltme açığı kapandı) · Arena/MF kurul kademesi · royale koltuk klavyesi, dal `w-web6` ← `origin/w-web5` 3cb0bcb, worktree `CryptoHighwayApp-web6`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-coin` 59612be0 + `sk-lfk-uclar` a035e22f (son ikisi opsiyonel)
+
+**(2) Eksiltme: COINS / Kasa.** iOS Item Terminal › COINS (`IOS/CryptoHighway/SK/Coin/*`, salt okundu) web'de yoktu. Yeni `/coins` (MORE › COINS):
+`src/api/coins.ts` (`/marketplace/pairs` coin ağları sunucu sırasıyla · `/snapshot/:id` defter · `/coins/vault/trade` · `/history` · eldeki adet
+`/users/:uid/items?query=item.coinSymbol!=null` → `quantityE8`/`availableQuantityE8`), `src/store/sunucu/coins.ts` (oturumsuz istek yok · 404 → "masa kapalı"
+· cevap yok OFFLINE · takas tek istek, cevap kaybolursa **aynı clientKey** ile bir kez daha), `src/screens/Coins.tsx`: coin kartı (canlı fiyat + akışın
+kendi OFFLINE'ı, coin başına eşik · defter: en iyi alış/satış + açık emir sayısı ya da "No offers yet" · eldeki adet yalnız sunucu sayıyorsa) · MASA:
+BUY/SELL · adet (adım + tam kat + $5 asgari) · canlı fiyat · DEĞER / ÜCRET %0,1 / ÖDERSİN-ALIRSIN · REVIEW → ONAY → tek POST → makbuz + defter. Tahmin
+sunucunun `kasaTutari`sının **tam sayı (BigInt) ikizi**; sunucunun kendi vektörüyle birebir (0,5 SOL @ $119,63 → BUY 5982/5988/6 · SELL 5981/5975/6).
+Canlı fiyat yoksa tahmin ve tuş yok (yedek fiyat yok). clientKey adet/yön değişince yenilenir (aynı anahtar başka sayılarla 409 CLIENT_KEY_REUSED).
+`quantityE8` sk-coin `sk`de olmadığı için 3000'de coin satırı gelmez → adet **çizilmez** (sıfır yazılmaz). Coin adları terminalin `@ch/sk-core` markets
+tablosundan (KARAR 22 marka bekçisi kendi listemi yakaladı → tek kaynağa döndü; PAXG adsız, sembolle). EN metinler iOS `SKCoin.strings` EN'iyle aynı
+anlam; `coins` namespace TR yok → 56 anahtar pending.
+**(1)** `M4BoardRow.tier/plus` Arena ve Merge Fall kurul kartlarında (sen + MF lideri); royale `seats[].keyboard` / `you.keyboard` (`{tier|null, plus|null,
+leverage, batteryGold}`, yarım çift malformed, alan yoksa null) koltuk listesinde "· Paragon +3 · 2.3×" / "· default slot · 1.0×".
+**(3) Server iş satırı (kod yazılmadı):** `GET /market/prices` (`market.service.ts getPrices`) yalnız `SYMBOL_TO_COINGECKO` = BTC/ETH/SOL/PAXG okur →
+**JUP hiç taşınmaz**; oturumsuz web'de (poll yolu) JUP kalıcı OFFLINE, Kasa'da JUP tahmini ve tuşu açılmaz. Öneri: `getPrices` Binance `proxy:price:*`
+anahtarından (JUP dahil, `binance.service` zaten yazıyor) okusun ya da JUP eşlemesi eklensin.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** (37 JS) · `vitest` **64 süit · 631/631**
+(taban 3cb0bcb: 63 · 616; +15 yeni `tests/web6-sunucu.test.ts`; silinen test 0) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web6/mutasyon.py`;
+H1 "alansız coin satırı sıfır okunur" ve B1 "MF kademe çizilmez" ilk turda yeşildi → bekçi sıkılaştı → kırmızı) · kareler `karne/web/web6/` 16 (coins ·
+arena · merge-fall · lfk × EN/TR × 393/masaüstü): konsol 0 · taşma 0 · **oturumsuz oyuncu isteği 0** (`/marketplace` dahil) · ad taraması 0 · `tr-pending`
+2410 → 2469 (+56 coins, +1 appbar, +2 m4).
+
+**Ölçülemedi:** oturumlu her şey (W3 yok): dolu COINS listesi, defter, masa takası + makbuz, Kasa defteri, eldeki adet, dolu kurul kademesi, koltuk
+klavyesi; `SK_COIN_KASA_ENABLED` 3000'de ölçülmedi.
+
+**Açık:** (1) JUP fiyatı Server'da (yukarıda). (2) Coin LIMIT emri (pazar defterine emir, bant 400 COIN_PRICE_OUT_OF_BAND) web'de yok — iOS COINS'te de
+yalnız Kasa var; CH pazar yeri ekranı web'de ayrı iş. (3) `offlineCoins` (`/pnl/stats`) web'de okunmuyor (web'de PnL/net değer ekranı yok). (4) `main`e
+ff orkestranın.
+
 ## 2026-10-02 · Web-5 — odak pozisyonu sunucudan · LSA başlatma klavyesi · LFK kurul kademesi · coin başına OFFLINE, dal `w-web5` ← `origin/w-web4` 7a68743, worktree `CryptoHighwayApp-web5`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-lfk-uclar` a035e22f + `sk-coin` 59612be0 (ikisi `sk`de değil → opsiyonel okunur)
 
 **(3) W8 kapanışı — odak pozisyonu.** `parseFocusSession` `position` okur (terminal PositionDTO; `parseMatchPosition`): alan yok (eski sunucu) →
