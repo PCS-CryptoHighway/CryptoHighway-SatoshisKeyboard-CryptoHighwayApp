@@ -1,7 +1,23 @@
 {
+  "kind.whaleBuy": "BALİNA ALIMI",
+  "kind.whaleSell": "BALİNA SATIŞI",
+  "kind.you": "SEN",
+  "kind.liquidation": "LİKİDASYON",
+  "side.long": "LONG",
+  "side.short": "SHORT",
+  "orderKind.open": "açık",
+  "whale.alarm": "BALİNA ALARMI",
   "list.title": "ENSTRÜMANLAR",
+  "board.title": "BUGÜNÜN MANİPÜLASYON TABLOSU",
+  "board.notRanked": "henüz sırada değilsin",
+  "toast.noFunds": "Yeterli sanal dolar yok",
+  "ticket.margin": "TEMİNAT",
   "ticket.size": "Boyut",
+  "ticket.liquidation": "Likidasyon",
   "tape.title": "ŞERİT",
+  "order.you": "sen",
+  "show.graduated": "MEZUN",
+  "show.rugged": "RUG",
   "market.empty": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
   "market.launch": "BİR TOKEN ÇIKAR"
 }
