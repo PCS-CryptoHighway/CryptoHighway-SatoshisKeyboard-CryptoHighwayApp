@@ -1,0 +1,234 @@
+{
+  "eyebrow": {
+    "en": "THE LEGEND · ONE KEYBOARD",
+    "tr": "LEGEND · TEK KLAVYE"
+  },
+  "lead": {
+    "en": "There is exactly one. A Primal Ancient Legendary and 21,000,000 key take it, and it stays only with a keeper who keeps winning.",
+    "tr": "Tam olarak bir tane var. Bir Primal Ancient Legendary ve 21.000.000 key onu alır; yalnız kazanmayı sürdüren bir koruyucuda kalır."
+  },
+  "oneOfOne": {
+    "en": "NO. 1 OF 1",
+    "tr": "NO. 1 / 1"
+  },
+  "youHold": {
+    "en": "YOU HOLD IT",
+    "tr": "SENİN ELİNDE"
+  },
+  "theKeeper": {
+    "en": "THE KEEPER",
+    "tr": "KORUYUCU"
+  },
+  "keeperNo": {
+    "en": "Keeper No. {{no}}",
+    "tr": "Koruyucu No. {{no}}"
+  },
+  "keeperBadge": {
+    "en": "{{handle}} · KEEPER No. {{no}}",
+    "tr": "{{handle}} · KORUYUCU No. {{no}}"
+  },
+  "held": {
+    "en": "held {{days}}",
+    "tr": "elinde: {{days}}"
+  },
+  "shield.protected": {
+    "en": "PROTECTED TODAY",
+    "tr": "BUGÜN KORUMADA"
+  },
+  "shield.vulnerable": {
+    "en": "VULNERABLE TODAY",
+    "tr": "BUGÜN SAVUNMASIZ"
+  },
+  "shield.up": {
+    "en": "A 1 KEYS shield came out of a Ranked reward at the last cutoff. Nobody can take it until the next cutoff.",
+    "tr": "Son kesimde bir Ranked ödülünden 1 KEYS'lik kalkan çıktı. Sonraki kesime dek kimse onu alamaz."
+  },
+  "shield.downYours": {
+    "en": "No shield: any Primal Ancient Legendary owner who pays today takes it from you. Earn a reward in any Ranked KEYS lane at the cutoff to raise the shield.",
+    "tr": "Kalkan yok: bugün ödeyen her Primal Ancient Legendary sahibi onu senden alır. Kalkanı kaldırmak için kesimde herhangi bir Ranked KEYS kulvarında ödül kazan."
+  },
+  "shield.down": {
+    "en": "No Ranked reward at the last cutoff, so no shield. Any Primal Ancient Legendary owner who pays today takes it.",
+    "tr": "Son kesimde Ranked ödülü yok, bu yüzden kalkan yok. Bugün ödeyen her Primal Ancient Legendary sahibi onu alır."
+  },
+  "nextCutoff": {
+    "en": "next cutoff in",
+    "tr": "sonraki kesime"
+  },
+  "watching": {
+    "en": "· {{n}} Primal Ancient Legendary owners watching: {{names}}",
+    "tr": "· izleyen {{n}} Primal Ancient Legendary sahibi: {{names}}"
+  },
+  "claim.title": {
+    "en": "TO CLAIM IT",
+    "tr": "ALMAK İÇİN"
+  },
+  "claim.pal": {
+    "en": "A Primal Ancient Legendary keyboard.",
+    "tr": "Bir Primal Ancient Legendary klavye."
+  },
+  "claim.palYours": {
+    "en": "A Primal Ancient Legendary keyboard · {{name}} No. {{serial}}.",
+    "tr": "Bir Primal Ancient Legendary klavye · {{name}} No. {{serial}}."
+  },
+  "claim.forgeLink": {
+    "en": "The forge ends at 250x",
+    "tr": "Reforge 250x'te biter"
+  },
+  "claim.price": {
+    "en": "21,000,000 key (0.21 KEYS) · you have {{have}}",
+    "tr": "21.000.000 key (0,21 KEYS) · elinde {{have}}"
+  },
+  "claim.noShield": {
+    "en": "The keeper has no shield today",
+    "tr": "Koruyucunun bugün kalkanı yok"
+  },
+  "claim.button": {
+    "en": "CLAIM THE THRONE",
+    "tr": "TAHTI AL"
+  },
+  "yours.before": {
+    "en": "The keyboard is yours at 250x. Keep it by winning:",
+    "tr": "Klavye 250x ile senin. Kazanarak elinde tut:"
+  },
+  "yours.link": {
+    "en": "trade in Ranked",
+    "tr": "Ranked'de işlem yap"
+  },
+  "yours.after": {
+    "en": "and finish in a paid rank before the cutoff.",
+    "tr": "ve kesimden önce ödüllü bir sırada bitir."
+  },
+  "rule.handoff.body": {
+    "en": "A Primal Ancient Legendary plus 21,000,000 key. It burns into the keyboard; the old keeper loses everything.",
+    "tr": "Bir Primal Ancient Legendary ve 21.000.000 key. O, klavyeye yakılır; eski koruyucu her şeyini kaybeder."
+  },
+  "rule.shield.body": {
+    "en": "1 KEYS a day, only from a Ranked reward. No reward, no shield.",
+    "tr": "Günde 1 KEYS, yalnız bir Ranked ödülünden. Ödül yoksa kalkan yok."
+  },
+  "rule.keeper.body": {
+    "en": "A unique look, the Keeper title everywhere, a permanent record, vote weight. 250x, nothing more.",
+    "tr": "Benzersiz bir görünüm, her yerde Koruyucu unvanı, kalıcı bir kayıt, oy ağırlığı. 250x, fazlası değil."
+  },
+  "rule.vault.body": {
+    "en": "Updatable in the free version; audited and locked once there is revenue.",
+    "tr": "Ücretsiz sürümde güncellenebilir; gelir olduğunda denetlenir ve kilitlenir."
+  },
+  "record.title": {
+    "en": "EVERY KEEPER · A PERMANENT RECORD",
+    "tr": "HER KORUYUCU · KALICI BİR KAYIT"
+  },
+  "record.no": {
+    "en": "No. {{no}}",
+    "tr": "No. {{no}}"
+  },
+  "record.holdsNow": {
+    "en": " · holds it now",
+    "tr": " · şu an elinde"
+  },
+  "record.burned": {
+    "en": "{{how}} · burned Primal Ancient Legendary No. {{serial}}",
+    "tr": "{{how}} · Primal Ancient Legendary No. {{serial}} yakıldı"
+  },
+  "confirm.title": {
+    "en": "Claim Satoshi’s Keyboard?",
+    "tr": "Satoshi’s Keyboard'ı alıyor musun?"
+  },
+  "confirm.from": {
+    "en": "From Keeper No. {{no}}, {{handle}}.",
+    "tr": "Koruyucu No. {{no}}, {{handle}} elinden."
+  },
+  "confirm.palName": {
+    "en": "{{name}} No. {{serial}}",
+    "tr": "{{name}} No. {{serial}}"
+  },
+  "confirm.yourPal": {
+    "en": "Your Primal Ancient Legendary",
+    "tr": "Senin Primal Ancient Legendary'n"
+  },
+  "confirm.burns": {
+    "en": "{{name}} burns into Satoshi’s Keyboard. It will not come back as a Primal Ancient Legendary.",
+    "tr": "{{name}}, Satoshi’s Keyboard'a yakılır. Bir daha Primal Ancient Legendary olarak geri gelmez."
+  },
+  "confirm.pay": {
+    "en": "You pay 21,000,000 key (0.21 KEYS). It goes to the company’s for-sale stock.",
+    "tr": "21.000.000 key (0,21 KEYS) ödersin. Şirketin satıştaki stoğuna gider."
+  },
+  "confirm.risk": {
+    "en": "Whoever pays on a day your shield is down takes it, and you lose both.",
+    "tr": "Kalkanının indiği bir günde ödeyen onu alır ve ikisini de kaybedersin."
+  },
+  "confirm.button": {
+    "en": "Burn my Primal Ancient Legendary and claim",
+    "tr": "Primal Ancient Legendary'mi yak ve al"
+  },
+  "noKeeper": {
+    "en": "No keeper yet",
+    "tr": "Henüz koruyucu yok"
+  },
+  "noKeeperBody": {
+    "en": "The first to pay 21,000,000 key with a Primal Ancient Legendary takes it.",
+    "tr": "Bir Primal Ancient Legendary ile 21.000.000 key'i ilk ödeyen onu alır."
+  },
+  "record.empty": {
+    "en": "No keeper on record yet.",
+    "tr": "Kayıtta henüz koruyucu yok."
+  },
+  "confirm.first": {
+    "en": "Nobody holds it yet: you would be Keeper No. 1.",
+    "tr": "Henüz kimsede değil: Koruyucu No. 1 sen olursun."
+  },
+  "unnamed": {
+    "en": "Unnamed player",
+    "tr": "Adsız oyuncu"
+  },
+  "claimed": {
+    "en": "You are Keeper No. {{no}}.",
+    "tr": "Koruyucu No. {{no}} sensin."
+  },
+  "record.howFirst": {
+    "en": "First to pay 21,000,000 key with a Primal Ancient Legendary",
+    "tr": "Bir Primal Ancient Legendary ile 21.000.000 key'i ilk ödeyen"
+  },
+  "record.howFrom": {
+    "en": "Claimed from Keeper No. {{no}} on a day without a shield",
+    "tr": "Kalkansız bir günde Koruyucu No. {{no}} elinden alındı"
+  },
+  "claim.palReady": {
+    "en": "You own a Primal Ancient Legendary keyboard.",
+    "tr": "Bir Primal Ancient Legendary klavyen var."
+  },
+  "claim.wallet": {
+    "en": "An account linked with Apple or Google.",
+    "tr": "Apple ya da Google ile bağlı bir hesap."
+  },
+  "claim.noKeys": {
+    "en": "KEYS are not in the game yet, so the throne cannot change hands.",
+    "tr": "KEYS henüz oyunda değil, bu yüzden taht el değiştiremez."
+  },
+  "claim.noKeyboards": {
+    "en": "Primal Ancient Legendary keyboards are not in the game yet, so the throne cannot change hands.",
+    "tr": "Primal Ancient Legendary klavyeler henüz oyunda değil, bu yüzden taht el değiştiremez."
+  },
+  "claim.block.ALREADY_KEEPER": {
+    "en": "You already hold it.",
+    "tr": "Zaten senin elinde."
+  },
+  "claim.block.KEEPER_PROTECTED": {
+    "en": "The keeper is shielded until the next cutoff.",
+    "tr": "Koruyucu sonraki kesime dek kalkanlı."
+  },
+  "claim.block.NOT_PAL_OWNER": {
+    "en": "A Primal Ancient Legendary keyboard is needed.",
+    "tr": "Bir Primal Ancient Legendary klavye gerekir."
+  },
+  "claim.block.NO_KEYS": {
+    "en": "Not enough KEYS: the handoff costs 21,000,000 key (0.21 KEYS).",
+    "tr": "KEYS yetmiyor: devir 21.000.000 key (0,21 KEYS) tutar."
+  },
+  "claim.block.ACCOUNT_REQUIRED": {
+    "en": "Create your game account first.",
+    "tr": "Önce oyun hesabını oluştur."
+  }
+}
