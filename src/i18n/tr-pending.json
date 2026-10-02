@@ -1756,18 +1756,6 @@
     "chat.toast.slow",
     "chat.empty"
   ],
-  "strike": [
-    "live.costs",
-    "result.beat",
-    "result.ranking",
-    "result.flat",
-    "result.lost",
-    "result.costs",
-    "board.title",
-    "arcade.result.title",
-    "arcade.pick",
-    "arcade.toast.nextRound"
-  ],
   "terminal": [
     "mode.fun.tagline",
     "mode.ranked.tagline",
