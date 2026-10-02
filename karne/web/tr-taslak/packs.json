@@ -1,0 +1,130 @@
+{
+  "currency.keys": {
+    "en": "KEYS",
+    "tr": "KEYS"
+  },
+  "card.fees": {
+    "en": "+ chain fee {{fee}} · sell-back at opening {{buyback}}",
+    "tr": "+ zincir ücreti {{fee}} · açılışta geri satış {{buyback}}"
+  },
+  "card.feesServer": {
+    "en": "+ fee {{fee}} · sell back for {{buyback}} within 60 s of opening",
+    "tr": "+ ücret {{fee}} · açılıştan sonraki 60 sn içinde {{buyback}} karşılığı geri sat"
+  },
+  "card.open": {
+    "en": "OPEN · {{price}}",
+    "tr": "AÇ · {{price}}"
+  },
+  "card.openGift": {
+    "en": "OPEN GIFT PACK",
+    "tr": "HEDİYE PAKETİNİ AÇ"
+  },
+  "crate.header.gift": {
+    "en": "{{pack}} · GIFT",
+    "tr": "{{pack}} · HEDİYE"
+  },
+  "crate.copyScroll.one": {
+    "en": "{{n}} Copy Scroll",
+    "tr": "{{n}} Copy Scroll"
+  },
+  "crate.copyScroll.other": {
+    "en": "{{n}} Copy Scrolls",
+    "tr": "{{n}} Copy Scroll"
+  },
+  "crate.boostScroll.one": {
+    "en": "{{n}} Boost Scroll",
+    "tr": "{{n}} Boost Scroll"
+  },
+  "crate.boostScroll.other": {
+    "en": "{{n}} Boost Scrolls",
+    "tr": "{{n}} Boost Scroll"
+  },
+  "crate.scrollJoin": {
+    "en": "{{first}} + {{second}}",
+    "tr": "{{first}} + {{second}}"
+  },
+  "crate.serial": {
+    "en": "Season {{season}} · No. {{serial}}",
+    "tr": "Sezon {{season}} · No. {{serial}}"
+  },
+  "crate.keep": {
+    "en": "Keep it",
+    "tr": "Sakla"
+  },
+  "crate.sellBack": {
+    "en": "Sell back for {{price}}",
+    "tr": "{{price}} karşılığı geri sat"
+  },
+  "crate.sellBackUntil": {
+    "en": "Sell back for {{price}} · {{s}} s",
+    "tr": "{{price}} karşılığı geri sat · {{s}} sn"
+  },
+  "crate.forced": {
+    "en": "Presenter override: this result was forced.",
+    "tr": "Sunum müdahalesi: bu sonuç zorla belirlendi."
+  },
+  "toast.soldBack.title": {
+    "en": "Sold back for {{price}}",
+    "tr": "{{price}} karşılığı geri satıldı"
+  },
+  "toast.soldBack.body": {
+    "en": "85% of the pack price, at the moment of opening.",
+    "tr": "Paket fiyatının %85'i, açılış anında."
+  },
+  "toast.sellBackClosed": {
+    "en": "This item can no longer be sold back",
+    "tr": "Bu eşya artık geri satılamaz"
+  },
+  "toast.needGold": {
+    "en": "Not enough gold for this pack",
+    "tr": "Bu paket için gold yetmiyor"
+  },
+  "toast.needH2o": {
+    "en": "Not enough H2O for this pack",
+    "tr": "Bu paket için H2O yetmiyor"
+  },
+  "toast.offline": {
+    "en": "OFFLINE · the game server didn’t answer. If the pack opened, it is in your openings.",
+    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi. Paket açıldıysa açılışlarında görünür."
+  },
+  "header.blurb": {
+    "en": "Public odds, verifiable rolls, and 85% back at the moment of opening if you don’t want what you got.",
+    "tr": "Açık oranlar, doğrulanabilir zar ve çıkanı istemezsen açılış anında %85 geri."
+  },
+  "header.blurbServer": {
+    "en": "Public odds, a roll the game server commits to before you open, and 85% back within 60 seconds if you don’t want what you got.",
+    "tr": "Açık oranlar, oyun sunucusunun sen açmadan önce taahhüt ettiği bir zar ve çıkanı istemezsen 60 saniye içinde %85 geri."
+  },
+  "noWallet": {
+    "en": "Connect a wallet to open packs.",
+    "tr": "Paket açmak için bir cüzdan bağla."
+  },
+  "recent.scrolls": {
+    "en": "{{copy}} Copy · {{boost}} Boost",
+    "tr": "{{copy}} Copy · {{boost}} Boost"
+  },
+  "recent.meta": {
+    "en": "roll {{roll}} · nonce {{nonce}}",
+    "tr": "zar {{roll}} · nonce {{nonce}}"
+  },
+  "recent.meta.soldBack": {
+    "en": "roll {{roll}} · nonce {{nonce}} · sold back",
+    "tr": "zar {{roll}} · nonce {{nonce}} · geri satıldı"
+  },
+  "toast.giftUsed": {
+    "en": "The gift pack is already open.",
+    "tr": "Hediye paketi zaten açıldı."
+  },
+  "toast.giftCosmeticOnly": {
+    "en": "The gift pack is a Cosmetic Pack.",
+    "tr": "Hediye paketi bir kozmetik paketidir."
+  },
+  "toast.needKeys": {
+    "en": "Not enough KEYS for this pack.",
+    "tr": "Bu paket için KEYS yetmiyor."
+  },
+  "card.giftValue": {
+    "en": "Free, once per connected account · worth {{value}} · sells back for {{buyback}}",
+    "tr": "Ücretsiz, bağlı hesap başına bir kez · değeri {{value}} · {{buyback}} karşılığı geri satılır"
+  }
+}
