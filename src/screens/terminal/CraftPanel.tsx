@@ -10,6 +10,43 @@ import { useSession } from '../../api/session'
 import type { LaneBoard } from '../../api/sk'
 import { CROWD_SOURCE, useServerLaneBoard } from '../../store/crowd'
 import { useGame } from '../../store/store'
+import { TERMINAL_SOURCE, refreshPrivacy, setServerPrivacy, useServerTerminal } from '../../store/sunucu/terminal'
+import { serverRefusal } from './OrderPanel'
+import { pushToast } from '../../components/fx/toastStore'
+
+type PrivacyKey = 'hideLive' | 'blockCopy'
+
+// The board privacy as the game server keeps it (GET/PUT /sk/terminal/privacy, S2-b'): a box shows the server's
+// state and changes only when the server has written the new one. No answer yet → the boxes are not drawn.
+function ServerPrivacy({ labels }: { labels: readonly (readonly [PrivacyKey, string])[] }) {
+  const { t } = useTranslation('terminal')
+  const uid = useSession((s) => s.uid)
+  const privacy = useServerTerminal((s) => s.privacy)
+  useEffect(() => {
+    if (!uid) return
+    const c = new AbortController()
+    void refreshPrivacy(c.signal)
+    return () => c.abort()
+  }, [uid])
+  if (!uid) return null
+  if (!privacy) return <span className="text-amber-faint">{t('server.asking')}</span>
+  if (!privacy.data) return <span className="text-amber-faint">{serverRefusal(privacy.failure, { market: '' })}</span>
+  const state = privacy.data
+  const change = async (key: PrivacyKey, on: boolean) => {
+    const r = await setServerPrivacy({ [key]: on })
+    if (!r.ok) pushToast({ tone: 'risk', title: serverRefusal(r, { market: '' }) })
+  }
+  return (
+    <>
+      {labels.map(([key, label]) => (
+        <label key={key} className="flex cursor-pointer items-center gap-1.5 text-amber-dim">
+          <input type="checkbox" data-server-privacy={key} checked={state[key]} onChange={(e) => void change(key, e.target.checked)} className="accent-amber" />
+          {label}
+        </label>
+      ))}
+    </>
+  )
+}
 
 const THIN_GAP = 0.5
 
@@ -108,7 +145,20 @@ export function CraftPanel() {
           </div>
         </>
       )}
-      {wallet && (
+      {TERMINAL_SOURCE === 'server' ? (
+        <div className="flex flex-wrap items-center gap-3 text-[11px]">
+          <ServerPrivacy
+            labels={[
+              ['hideLive', t('ranked.hideLive')],
+              ['blockCopy', t('ranked.blockCopy')],
+            ]}
+          />
+          <Info id="craft.privacy" />
+          <Link to="/leaderboards" className="ml-auto text-amber underline-offset-2 hover:underline">
+            {t('ranked.leaderboards')}
+          </Link>
+        </div>
+      ) : wallet && (
         <div className="flex flex-wrap items-center gap-3 text-[11px]">
           {(
             [

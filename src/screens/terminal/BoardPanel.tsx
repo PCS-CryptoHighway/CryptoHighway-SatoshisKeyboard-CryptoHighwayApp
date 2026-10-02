@@ -17,12 +17,16 @@ import { SOCIAL, botPosition, entryFromOffset, positionPnlPct } from '@ch/sk-cor
 import { agentSay } from '../../store/agentRuntime'
 import { getQuote, useWatchSymbols } from '../../store/prices'
 import { useSession } from '../../api/session'
+import type { FunBoard, FunBoardRow } from '../../api/sk'
+import { copyFromBoard } from '../../store/sunucu/terminal'
+import { serverRefusal } from './OrderPanel'
 import { CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type CrowdBoard, type CrowdRow } from '../../store/crowd'
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 
-// A row the generators made carries a keyboard; a row from the game server does not (store/crowd.ts funBoardView).
-type Row = { rank: number; handle: string; pnlPct: number; you: boolean; tier?: Tier; plus?: number; id?: string }
+// A row the generators made carries a keyboard; a row from the game server carries what the server says the player
+// holds now (`live`, S2-b'): live · flat · hidden, the open position, whether it may be copied.
+type Row = { rank: number; handle: string; pnlPct: number; you: boolean; tier?: Tier; plus?: number; id?: string; live?: FunBoardRow }
 type Board = { rows: Row[]; you: Row | null; total: number | null }
 type Player = { handle: string; tier: Tier; plus: number }
 
@@ -30,9 +34,18 @@ function asPlayer(row: Row): Player | null {
   return row.tier ? { handle: row.handle, tier: row.tier, plus: row.plus ?? 0 } : null
 }
 
-function fromServer(view: CrowdBoard): Board {
-  const row = (r: CrowdRow): Row => ({ id: r.id, rank: r.rank, handle: r.handle, pnlPct: r.value, you: r.you })
+function fromServer(view: CrowdBoard, board: FunBoard | null): Board {
+  const byId = new Map([...(board?.rows ?? []), ...(board?.me ? [board.me] : [])].map((r) => [r.id, r]))
+  const row = (r: CrowdRow): Row => ({ id: r.id, rank: r.rank, handle: r.handle, pnlPct: r.value, you: r.you, live: byId.get(r.id) })
   return { rows: view.rows.map(row), you: view.you && row(view.you), total: view.total }
+}
+
+// What a server row says about the player's open position, in a few characters (no claim when the server says none).
+function liveMark(live: FunBoardRow | undefined, t: (k: string) => string): { text: string; tone: string } | null {
+  if (!live?.state) return null
+  if (live.state === 'hidden') return { text: t('board.hidden'), tone: 'text-amber-faint' }
+  if (live.state === 'flat' || !live.side || !live.marketId) return { text: t('board.flat'), tone: 'text-amber-faint' }
+  return { text: `${live.side === 'long' ? '↑' : '↓'} ${live.marketId}`, tone: live.side === 'long' ? 'text-data' : 'text-ember' }
 }
 
 type Held = { key: string; market: MarketId; side: 'long' | 'short'; leverage: number; openedAt: number; entry: number; pnlPct: number }
@@ -72,7 +85,7 @@ export function BoardPanel() {
   // KARAR 21: with the game server as crowd source the rows are the server's; undefined = not answered yet.
   const server = useServerFunBoard()
   const uid = useSession((s) => s.uid)
-  const board: Board | null = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(funBoardView(server, uid))) : simBoard
+  const board: Board | null = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(funBoardView(server, uid), server)) : simBoard
   const [openHandle, setOpenHandle] = useState<string | null>(null)
   // KARAR 21: the count is the board's own total or the server's online count; with neither, no number at all.
   const online = useCrowdCount()
@@ -128,6 +141,61 @@ export function BoardPanel() {
     agentSay(AGENT_SAYS.copied(handle, held.market, held.side, kb ? leverageOf(kb.tier, kb.plus) : null))
     play('thock', { gain: 0.6 })
     pushToast({ tone: 'info', title: t('board.toast.copied', { handle, side: held.side.toUpperCase(), market: held.market }), body: t('board.toast.copiedBody') })
+  }
+
+  // COPY on a server row: the server answers the market and the side (409 if hidden, blocked or flat); the copier's
+  // own keyboard sets the leverage. Nothing opens until the player presses a key.
+  const copyServer = async (row: Row) => {
+    if (!row.id) return
+    const r = await copyFromBoard(row.id)
+    if (!r.ok) {
+      pushToast({ tone: 'risk', title: serverRefusal(r, { market: row.live?.marketId ?? '' }) })
+      play('tick', { gain: 0.4 })
+      return
+    }
+    const c = r.data
+    useTerminal.getState().fillForm({ marketId: c.marketId, side: c.side }, c.from.handle)
+    agentSay(AGENT_SAYS.copied(c.from.handle, c.marketId, c.side, c.keyboard.leverage))
+    play('thock', { gain: 0.6 })
+    pushToast({ tone: 'info', title: t('board.toast.copied', { handle: c.from.handle, side: c.side.toUpperCase(), market: c.marketId }), body: t('board.toast.copiedBody') })
+  }
+
+  const serverDetail = (row: Row) => {
+    const live = row.live!
+    const p = live.position
+    return (
+      <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
+        {live.keyboard && <p className="text-amber-dim">{t('board.equipped', { keyboard: live.keyboard.name, leverage: fmtLeverage(live.keyboard.leverage) })}</p>}
+        {live.state === 'hidden' ? (
+          <p className="text-amber-dim">{t('board.hiddenLine')}</p>
+        ) : p ? (
+          <p className={p.side === 'long' ? 'text-data' : 'text-ember'}>
+            {t('board.heldServer', {
+              side: p.side.toUpperCase(),
+              market: p.marketId,
+              price: fmtPrice(p.entryPrice),
+              leverage: fmtLeverage(p.leverage),
+              keyboard: p.keyboard.name,
+              ago: fmtAgo(p.ageMs),
+              pnl: p.pnlPct == null ? t('board.pnlOffline') : fmtPct(p.pnlPct),
+            })}
+          </p>
+        ) : (
+          <p className="text-amber-dim">{t('board.noPosition')}</p>
+        )}
+        {!row.you && live.state === 'live' && (
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {live.copyable && p ? (
+              <button type="button" onPointerDown={() => void copyServer(row)} className="rounded-sm border border-data-dim px-2 py-0.5 font-bold tracking-[0.12em] text-data">
+                {t('board.copyHeld', { side: p.side.toUpperCase(), market: p.marketId })}
+              </button>
+            ) : (
+              <span className="text-amber-faint">{t('board.copyBlocked')}</span>
+            )}
+          </div>
+        )}
+      </div>
+    )
   }
 
   const follow = (player: Player) => {
@@ -205,12 +273,14 @@ export function BoardPanel() {
             const held = player ? heldBy(seed, player, now) : null
             const followed = following.some((f) => f.handle === row.handle)
             const expanded = openHandle === row.handle
+            const mark = liveMark(row.live, t)
+            const opens = player != null || mark != null
             return (
               <motion.li key={row.id ?? row.handle} layout transition={{ type: 'spring', stiffness: 500, damping: 40 }}>
                 <button
                   type="button"
                   aria-expanded={expanded}
-                  disabled={!player}
+                  disabled={!opens}
                   onPointerDown={() => setOpenHandle(expanded ? null : row.handle)}
                   className="relative flex w-full items-center gap-2 overflow-hidden rounded-sm px-1.5 py-1 text-left text-[11px] tabular-nums hover:bg-amber/5"
                 >
@@ -223,13 +293,15 @@ export function BoardPanel() {
                     {row.handle}
                     {followed && <span className="text-amber"> ★</span>}
                   </span>
-                  {/* A server row says nothing about open positions: no "flat" claim for it. */}
+                  {/* A server row says what the server says (live · flat · hidden); an older server says nothing. */}
+                  {mark && <span className={`relative shrink-0 text-[10px] ${mark.tone}`}>{mark.text}</span>}
                   {player && <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
                     {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('board.flat')}
                   </span>}
                   <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct)}</span>
                 </button>
                 {expanded && player && detail(player, held)}
+                {expanded && !player && row.live?.state && serverDetail(row)}
               </motion.li>
             )
           })}

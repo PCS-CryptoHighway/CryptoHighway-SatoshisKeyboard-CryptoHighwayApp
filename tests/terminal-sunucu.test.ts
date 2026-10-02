@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { markPosition } from '@ch/sk-core/rules/perps'
-import { parsePosition, parsePositions, parseQuote, parseSigningKey, parseTrade, parseTradePage, parseClosedDetail, terminalCode, TERMINAL_CODES, type ServerTrade, type SigningKey } from '../src/api/terminal'
+import { parseBoardCopy, parsePosition, parsePositions, parsePrivacy, parseQuote, parseSigningKey, parseTrade, parseTradePage, parseClosedDetail, terminalCode, TERMINAL_CODES, type ServerTrade, type SigningKey } from '../src/api/terminal'
+import { parseFunBoard } from '../src/api/sk'
 import { canonicalOf, signedRecord, verifyServerTrade } from '../src/core/imza'
 import { positionFromServer } from '../src/store/sunucu/terminal'
 
@@ -16,7 +17,7 @@ import { positionFromServer } from '../src/store/sunucu/terminal'
 //      `crypto.sign(null, …)`, Ed25519) and the browser path checks it with WebCrypto.
 //   2. the server's source text: every field a parser reads, every field the web sends, every code it explains.
 
-export const CONTRACT_SHA = '24b2d3c7'
+export const CONTRACT_SHA = '3eab805d'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
 
@@ -63,22 +64,40 @@ type ServerCode = {
   perps: any
   tradeLog: any
   config: any
-  dto: { pozisyonDto: (r: any, now: number) => any; kapanisDto: (r: any) => any; modAdi: (m: string | null) => string }
+  dto: { pozisyonDto: (r: any, now: number) => any; kapanisDto: (r: any) => any; strikeKapanisDto: (s: any) => any; strikeKaydiSatirdan: (s: any) => { t: any; d: any }; modAdi: (m: string | null) => string }
 }
 
 // The server's DTO section (`// ── DTO'lar` … `// ── GET /markets`) as its own module: the same text, with the
-// pure imports it uses. A changed DTO builder changes this module.
+// pure imports it uses. A changed DTO builder changes this module. Since S2-b' the section names the keyboard a row
+// was opened on (`satirKlavyesi` → `terminalKlavyesi` → `kusanilmisGorunum`, with `ENUM_TIER`): those few lines are
+// taken from their own files too (the files themselves reach the database, so only the pure lines are lifted).
 function dtoModule(service: string): string {
   const from = service.indexOf("// ── DTO'lar")
   const to = service.indexOf('// ── GET /markets')
   expect(from).toBeGreaterThan(0)
   expect(to).toBeGreaterThan(from)
+  const klavye = serverFile('src/features/sk-klavye/klavye.service.ts')
+  const kusanma = serverFile('src/features/sk-klavye/kusanma.service.ts')
   return [
     "import { markPosition } from '../sk-piyasa/perps.rules'",
     "import { istemciDolari, sayi } from './p1x'",
     "import { dbdenYon, satirdanKapanis, satirdanPozisyon, type KapanmisSatir } from './terminal.adapter'",
-    "import { imzaliKayit, karne, type TerminalModu } from './terminal.rules'",
+    "import { imzaliKayit, karne, klavyeOzeti, strikeKaydi, VARSAYILAN_KLAVYE, type KlavyeOzeti, type TerminalKlavyesi, type TerminalModu } from './terminal.rules'",
+    "import type { Tier } from '../sk-klavye/keyboard.rules'",
     'type Satir = any',
+    'type KlavyeliSatir = any',
+    'type SkKeyboard = any',
+    'type SkStrike = any',
+    'type SkTier = string',
+    'type Position = any',
+    'type CloseReason = any',
+    'type CostBreakdown = any',
+    'type KusanilmisKlavye = TerminalKlavyesi',
+    block(klavye, /export const TIER_ENUM: /),
+    block(klavye, /export const ENUM_TIER = /),
+    block(kusanma, /export const kusanilmisGorunum = /),
+    block(service, /const terminalKlavyesi = /),
+    block(service, /function satirKlavyesi\(/),
     service.slice(from, to),
     'export { modAdi }',
   ].join('\n')
@@ -285,11 +304,15 @@ describe.skipIf(!serverAvailable)(`the server's own terminal code at ${CONTRACT_
   it('the quote is the rules’ quote at the server’s tick, with the leverage and battery it will take', () => {
     const market = sc.config.MARKET_BY_ID.BTC
     const q = sc.perps.quote(market, 'long', 250, sc.rules.FUN_KALDIRACI, 64_000)
-    const body = { ...q, leverage: sc.rules.FUN_KALDIRACI, battery: sc.rules.funBataryasi(sc.rules.FUN_KALDIRACI), markPrice: 64_000, priceAt: new Date(NOW).toISOString() }
+    const body = { ...q, leverage: sc.rules.FUN_KALDIRACI, battery: sc.rules.funBataryasi(sc.rules.FUN_KALDIRACI), markPrice: 64_000, priceAt: new Date(NOW).toISOString(), keyboard: sc.rules.klavyeOzeti(null) }
     const parsed = parseQuote(wire(body))
     expect(parsed?.openFee).toBe(q.openFee)
     expect(parsed?.battery).toEqual({ gold: 1, h2o: 0, networkFeeH2o: 0 })
+    expect(parsed?.keyboard).toMatchObject({ id: null, tier: 'standard', plus: 0 })
     expect(parseQuote({ ...body, battery: undefined })).toBeNull()
+    // The quote's keyboard is never null on this server; a broken one is malformed. An older server (no field) → null.
+    expect(parseQuote({ ...body, keyboard: null })).toBeNull()
+    expect(parseQuote({ ...body, keyboard: undefined })?.keyboard).toBeNull()
   })
 
   it('the socket’s close report carries the same signed card', async () => {
@@ -301,6 +324,91 @@ describe.skipIf(!serverAvailable)(`the server's own terminal code at ${CONTRACT_
     expect(await verifyServerTrade(t!, pair.key, subtle)).toBe('valid')
     // A 1.3 close (no SK card) is not an SK record.
     expect(parseClosedDetail({ ...payload, rulesVersion: undefined, trade: undefined })).toBeNull()
+  })
+
+  // S2-b' · the First Strike record: the same canonical record and signature as the terminal's; its costs are real
+  // (no fee forgiveness, KARAR 3 + 10) and only marked as the wake-up's gift.
+  it('a First Strike the server signed is valid in the browser, marked first-strike and gifted, with its real costs', async () => {
+    const market = sc.config.MARKET_BY_ID.ETH
+    const position = sc.perps.openPosition({ id: 'fs-1', market, side: 'long', margin: 100, leverage: 5, markPrice: 2_480.4, now: NOW, keyboardId: '', mode: 'play', tp: null, sl: null, trailPct: null })
+    const closedAt = NOW + 90_000
+    const t = sc.perps.closePosition(position, 2_511.9, closedAt, 'strike-timer')
+    const k = sc.rules.karne(t, position.markAtOpen, 2_511.9)
+    const row: any = {
+      id: '99999999-9999-4999-8999-999999999999',
+      position: wire(position),
+      result: { exitPrice: t.exitPrice, gross: k.gross, costs: t.costs, pnlNet: t.pnlNet, pnlPct: t.pnlPct, movePct: k.movePct, breakEvenMovePct: k.breakEvenMovePct },
+      closedAt: new Date(closedAt),
+      closeReason: 'strike-timer',
+      signature: null, signatureKeyId: null, signatureVersion: null,
+    }
+    // strike.service.ts: `kaydiImzalaVarsa(strikeKaydiSatirdan(yazilan).t)` — the record the row itself yields.
+    const record = sc.dto.strikeKaydiSatirdan(row).t
+    row.signature = sign(null, Buffer.from(sc.tradeLog.canonicalTrade(record), 'utf8'), pair.priv).toString('base64')
+    row.signatureKeyId = pair.key.keyId
+    row.signatureVersion = 'v2-ed25519'
+    const trade = parseTrade(wire(sc.dto.strikeKapanisDto(row)))!
+    expect(trade).not.toBeNull()
+    expect([trade.source, trade.costsGifted, trade.reason, trade.mode]).toEqual(['first-strike', true, 'strike-timer', 'fun'])
+    expect(trade.costs.total).toBeGreaterThan(0)
+    expect(canonicalOf(trade)).toBe(sc.tradeLog.canonicalTrade(record))
+    expect(canonicalOf(trade)).toContain('|mode=play|waived=false|')
+    expect(await verifyServerTrade(trade, pair.key, subtle)).toBe('valid')
+    // A terminal close says where it comes from too, and that the wallet paid.
+    const term = parseTrade(wire(sc.dto.kapanisDto(closeRow(sc, openRow(sc, { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', marketId: 'BTC', side: 'short', margin: 50, price: 64_000, mode: 'play' }), 63_500, NOW + 1_000, 'manual', pair.priv, pair.key))))!
+    expect([term.source, term.costsGifted]).toEqual(['terminal', false])
+    // Anything else in those two fields is not the contract.
+    expect(parseTrade({ ...(wire(sc.dto.strikeKapanisDto(row)) as object), source: 'gift' })).toBeNull()
+    expect(parseTrade({ ...(wire(sc.dto.strikeKapanisDto(row)) as object), costsGifted: 'yes' })).toBeNull()
+  })
+
+  // S2-b' · the live board: each row's live part is the server's pure rule (`tahtaCanli`), the copy answer and the
+  // privacy body are what `kopyala` / `gizlilikOku` return.
+  it('the live board: live, flat and hidden rows read as the server writes them; hidden carries nothing live', () => {
+    const row = openRow(sc, { id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc', marketId: 'SOL', side: 'short', margin: 60, price: 151.2, mode: 'play' })
+    const pos = sc.adapter.satirdanPozisyon(row)
+    const kb = { tier: 'ancient', plus: 4, legend: false }
+    const live = sc.rules.tahtaCanli({ hideLive: false, blockCopy: false }, pos, kb, 149.9, NOW + 120_000)
+    const blocked = sc.rules.tahtaCanli({ hideLive: false, blockCopy: true }, pos, kb, null, NOW + 120_000)
+    const flat = sc.rules.tahtaCanli({ hideLive: false, blockCopy: false }, null, null, null, NOW)
+    const hidden = sc.rules.tahtaCanli({ hideLive: true, blockCopy: false }, pos, kb, 149.9, NOW)
+    const equipped = sc.rules.klavyeOzeti({ id: 'kb-1', tier: 'ancient', plus: 4, serial: 1, legend: false, trialEndsAt: null })
+    // terminal.service.ts tahta › satir: { ...x, marketId, side, state, position, copyable, keyboard }
+    const line = (rank: number, c: any, keyboard: any) => ({ id: `u${rank}`, handle: `p${rank}`, pnlPct: 3.5 - rank, rank, marketId: c.marketId, side: c.side, state: c.state, position: c.position, copyable: c.copyable, keyboard })
+    const board = parseFunBoard(wire({ players: 4, rows: [line(1, live, equipped), line(2, blocked, null), line(3, flat, null), line(4, hidden, equipped)], me: line(3, flat, null) }))!
+    expect(board).not.toBeNull()
+    const [a, b, c, d] = board.rows
+    expect([a.state, a.marketId, a.side, a.copyable]).toEqual(['live', 'SOL', 'short', true])
+    expect(a.position).toMatchObject({ marketId: 'SOL', side: 'short', leverage: pos.leverage, keyboard: { tier: 'ancient', plus: 4 }, ageMs: 120_000 })
+    expect(a.position!.pnlPct).toBeCloseTo(sc.perps.markPosition(pos, 149.9, NOW + 120_000).pnlPct, 10)
+    expect([b.state, b.copyable, b.position!.pnlPct]).toEqual(['live', false, null])
+    expect([c.state, c.marketId, c.side, c.position]).toEqual(['flat', null, null, null])
+    expect([d.state, d.marketId, d.side, d.position, d.copyable]).toEqual(['hidden', null, null, null, false])
+    expect(a.keyboard).toMatchObject({ id: 'kb-1', tier: 'ancient', plus: 4 })
+    // The copy rule: hidden or blocked → COPY_BLOCKED, flat → NOTHING_TO_COPY, live → copy.
+    expect([live, blocked, flat, hidden].map((x) => sc.rules.kopyaSorunu(x))).toEqual([null, 'COPY_BLOCKED', 'NOTHING_TO_COPY', 'COPY_BLOCKED'])
+    // A hidden row that leaks a market, or a live row without its position, is not the contract.
+    expect(parseFunBoard(wire({ players: 1, rows: [{ ...line(1, hidden, null), marketId: 'SOL' }], me: null }))).toBeNull()
+    expect(parseFunBoard(wire({ players: 1, rows: [{ ...line(1, live, null), position: null }], me: null }))).toBeNull()
+    // An older server's row (no live part) reads with no live claim at all.
+    expect(parseFunBoard({ players: 1, rows: [{ id: 'u1', handle: 'p1', pnlPct: 1, marketId: 'BTC', rank: 1 }], me: null })!.rows[0]).toMatchObject({ state: null, marketId: null, position: null })
+    // kopyala → { marketId, side, from, keyboard } · gizlilikOku → { hideLive, blockCopy }
+    expect(parseBoardCopy(wire({ marketId: live.marketId, side: live.side, from: { id: 'u1', handle: 'p1' }, keyboard: sc.rules.klavyeOzeti(null) }))).toMatchObject({ marketId: 'SOL', side: 'short', from: { handle: 'p1' }, keyboard: { id: null } })
+    expect(parsePrivacy(wire(sc.rules.GIZLILIK_YOK))).toEqual({ hideLive: false, blockCopy: false })
+    expect(parsePrivacy({ hideLive: true })).toBeNull()
+  })
+
+  it('a position names the keyboard it was opened on: the default slot, or the player’s own keyboard', () => {
+    const row = openRow(sc, { id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', marketId: 'BTC', side: 'long', margin: 100, price: 64_000, mode: 'play' })
+    const slot = parsePosition(wire(sc.dto.pozisyonDto(row, NOW)))!
+    expect(slot.keyboard).toMatchObject({ id: null, tier: 'standard', plus: 0, leverage: sc.rules.FUN_KALDIRACI, serial: null, legend: false, trialEndsAt: null })
+    const own = { ...row, keyboardRef: 'kb-7', skKeyboard: { id: 'kb-7', tier: 'PARAGON', plus: 30, serial: 7, legend: false, trialEndsAt: null } }
+    const p = parsePosition(wire(sc.dto.pozisyonDto(own, NOW)))!
+    expect(p.keyboard).toMatchObject({ id: 'kb-7', tier: 'paragon', plus: 30, serial: 7, legend: false })
+    expect(p.keyboard!.leverage).toBe(sc.rules.klavyeKaldiraci({ tier: 'paragon', plus: 30, legend: false }))
+    expect(p.keyboard!.name.length).toBeGreaterThan(0)
+    // A 1.3 row carries none; a keyboard that is not the contract makes the row malformed.
+    expect(parsePosition({ ...(wire(sc.dto.pozisyonDto(own, NOW)) as object), keyboard: { id: 'kb-7' } })).toBeNull()
   })
 })
 
@@ -321,6 +429,10 @@ describe.skipIf(!serverAvailable)(`the server's source at ${CONTRACT_SHA} still 
       "router.patch('/positions/:id/triggers', validator(tetikSchema), tetikHandler);",
       "router.post('/positions/:id/close', validator(kapanisSchema), kapanisHandler);",
       "router.get('/trades', validator(islemlerSchema), islemlerHandler);",
+      "router.get('/board', tahtaHandler);",
+      "router.post('/board/:userId/copy', validator(kopyaSchema), kopyaHandler);",
+      "router.get('/privacy', gizlilikOkuHandler);",
+      "router.put('/privacy', validator(gizlilikSchema), gizlilikYazHandler);",
     ])
       expect(route, line).toContain(line)
   })
@@ -333,6 +445,11 @@ describe.skipIf(!serverAvailable)(`the server's source at ${CONTRACT_SHA} still 
     expectFields(block(schema, /export const kapanisSchema/), ['clientKey'], 'close')
     expectFields(block(schema, /export const islemlerSchema/), ['cursor', 'limit', 'max(50)'], 'trades')
     expect(schema).toContain('const anahtar = z.string().trim().min(8).max(100);')
+    expectFields(block(schema, /export const gizlilikSchema/), ['hideLive', 'blockCopy'], 'privacy')
+    const service = serverFile(`${dir}/terminal.service.ts`)
+    expectFields(block(service, /export async function tahta\(/), ['marketId: c.marketId', 'side: c.side', 'state: c.state', 'position: c.position', 'copyable: c.copyable', 'keyboard: klavye.get(x.id) ?? null', 'players: sirali.length', 'rows: ust.map(satir)', 'me: ben ? satir(ben) : null'], 'tahta')
+    expect(block(service, /export async function kopyala\(/)).toContain('return { marketId: c.marketId!, side: c.side!, from: { id: hedef.id, handle: hedef.username }, keyboard: klavyeOzeti(kb) };')
+    expect(block(service, /export async function gizlilikYaz\(/)).toContain('return { hideLive: g.hideLive, blockCopy: g.blockCopy };')
     const rules = serverFile(`${dir}/terminal.rules.ts`)
     expect(rules).toContain("export const TERMINAL_PAZARLARI: readonly MarketId[] = ['BTC', 'ETH', 'SOL', 'JUP']")
     expect(rules).toContain("export const TERMINAL_TARAFLARI = ['long', 'short'] as const")
@@ -346,12 +463,17 @@ describe.skipIf(!serverAvailable)(`the server's source at ${CONTRACT_SHA} still 
     expectFields(block(service, /function ch13Dto\(/), position.filter((f) => !['open', 'impact', 'slipEntry'].includes(f)), 'ch13Dto')
     expectFields(
       block(service, /export function kapanisDto\(/),
-      ['id', 'marketId', 'side', 'mode', 'leverage', 'marginUsd', 'sizeUsd', 'entryPrice', 'exitPrice', 'openedAt', 'closedAt', 'reason', 'payoutUsd', 'pnlNetUsd', 'pnlPct', 'gross', 'costs', 'breakEvenMovePct', 'movePct', 'atr15m', 'signature', 'signatureKeyId', 'signatureVersion'],
+      ['id', 'marketId', 'side', 'mode', 'leverage', 'marginUsd', 'sizeUsd', 'entryPrice', 'exitPrice', 'openedAt', 'closedAt', 'reason', 'payoutUsd', 'pnlNetUsd', 'pnlPct', 'gross', 'costs', 'breakEvenMovePct', 'movePct', 'atr15m', 'signature', 'signatureKeyId', 'signatureVersion', "source: 'terminal' as const", 'costsGifted: false'],
       'kapanisDto',
     )
+    expectFields(block(service, /export function strikeKapanisDto\(/), ["source: 'first-strike' as const", 'costsGifted: true', "mode: 'fun' as const", 'costs: t.costs,'], 'strikeKapanisDto')
+    expect(block(service, /export function pozisyonDto\(/)).toContain('keyboard: satirKlavyesi(r),')
+    expect(block(service, /function ch13Dto\(/)).toContain('keyboard: null,')
     expect(block(service, /export async function pozisyonlar\(/)).toContain('return { open: satirlar.map((r) => pozisyonDto(r, now.getTime())) };')
-    expectFields(block(service, /export async function islemler\(/), ['items: sayfa.map(kapanisDto)', 'next:', 'monthCostsUsd:'], 'islemler')
-    expect(block(service, /export async function kotasyon\(/)).toContain('return { ...q, leverage: FUN_KALDIRACI, battery, markPrice: f.price, priceAt: new Date(f.at).toISOString() };')
+    // One list: terminal closes and settled First Strikes, newest first (S2-b').
+    expectFields(block(service, /export async function islemler\(/), ['dto: () => kapanisDto(t)', 'dto: () => strikeKapanisDto(s)', 'items: sayfa.map((x) => x.dto())', 'next:', 'monthCostsUsd:'], 'islemler')
+    expect(block(service, /export async function kotasyon\(/)).toContain('return { ...q, leverage, battery, markPrice: f.price, priceAt: new Date(f.at).toISOString(), keyboard: klavyeOzeti(kb) };')
+    expectFields(block(serverFile(`${dir}/terminal.rules.ts`), /export type KlavyeOzeti = /), ['id', 'name', 'tier', 'plus', 'leverage', 'serial', 'legend', 'trialEndsAt'], 'KlavyeOzeti')
     expectFields(block(serverFile('src/features/sk-piyasa/perps.rules.ts'), /export type Quote = /), ['size', 'qty', 'entryPrice', 'openFee', 'impactFee', 'slippageUsd', 'closeFee', 'borrowPerHour', 'collateral', 'liqPrice', 'openCosts'], 'Quote')
     expectFields(block(serverFile(`${dir}/terminal.rules.ts`), /export type Batarya = /), ['gold', 'h2o', 'networkFeeH2o'], 'Batarya')
     expectFields(block(serverFile(`${dir}/terminal.imza.ts`), /export function acikAnahtarGovdesi\(/), ['keyId', "publicKey: k.acikHam.toString('base64')", "alg: 'ed25519'"], 'signing-key')
@@ -372,7 +494,7 @@ describe.skipIf(!serverAvailable)(`the server's source at ${CONTRACT_SHA} still 
   })
 
   it('refusals: every code the web explains is one the server sends, and the field detail reaches the web', () => {
-    const sources = [serverFile(`${dir}/terminal.service.ts`), serverFile(`${dir}/terminal.imza.ts`)].join('\n')
+    const sources = [serverFile(`${dir}/terminal.service.ts`), serverFile(`${dir}/terminal.imza.ts`), serverFile(`${dir}/terminal.rules.ts`)].join('\n')
     for (const code of TERMINAL_CODES) expect(sources, code).toContain(`'${code}'`)
     expect(serverFile(`${dir}/terminal.controller.ts`)).toContain("const ACIK_AYRINTILI = new Set(['TRIGGER_INVALID', 'MARGIN_TOO_SMALL', 'POSITION_OPEN', 'POSITION_STATE_CHANGED', 'NO_BATTERY', 'PRICE_OFFLINE']);")
     expect(sources).toContain("{ field }, 'TRIGGER_INVALID')")

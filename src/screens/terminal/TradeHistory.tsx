@@ -157,6 +157,7 @@ function ServerTradeHistory() {
                   <td className="py-1.5">
                     <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage)}{' '}
                     <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
+                    {trade.source === 'first-strike' && <span className="ml-1 rounded-sm border border-amber-dim px-1 text-[9px] tracking-wider text-amber">{t('history.source.first-strike')}</span>}
                     <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
                   </td>
                   <td className="py-1.5">{entryExit(trade)}</td>
@@ -164,7 +165,11 @@ function ServerTradeHistory() {
                     {fmtSignedUsd(trade.pnlNetUsd)}
                     <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
                   </td>
-                  <td className="py-1.5 text-right">{fmtUsd(trade.costs.total)}</td>
+                  {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
+                  <td className="py-1.5 text-right">
+                    {fmtUsd(trade.costs.total)}
+                    {trade.costsGifted && <div className="text-[10px] text-amber-dim">{t('history.giftedBy')}</div>}
+                  </td>
                   <td className="py-1.5">
                     <SignatureCell trade={trade} />
                   </td>

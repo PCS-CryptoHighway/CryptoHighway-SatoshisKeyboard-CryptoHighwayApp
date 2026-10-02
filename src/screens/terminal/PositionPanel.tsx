@@ -246,7 +246,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
             {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage)} · {t(`mode.${pos.mode}`)}
           </div>
-          <div className="text-[10px] text-amber-dim">{t('position.keyboard')}</div>
+          <div className="text-[10px] text-amber-dim">{dto.keyboard ? t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
           <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>

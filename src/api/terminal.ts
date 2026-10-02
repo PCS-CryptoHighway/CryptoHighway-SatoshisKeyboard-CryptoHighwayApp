@@ -1,9 +1,10 @@
+import { TIERS, type Tier } from '@ch/sk-core/rules/keyboard'
 import type { CostBreakdown, Side } from '@ch/sk-core/rules/perps'
-import { apiGet, apiPatch, apiPost, type ApiResult, type Parse } from './client'
+import { apiGet, apiPatch, apiPost, apiPut, type ApiResult, type Parse } from './client'
 
 // The SK terminal on the game server: the server quotes, opens, closes and signs; the web only asks and shows.
-// Typed after the server's own return statements (Server `origin/sk` 24b2d3c7, `src/features/sk-terminal/`; file and
-// function beside each type; contract M1D-MIMARI-NOTU.md §4.2–§4.3). Every call needs a signed-in player: without a
+// Typed after the server's own return statements (Server `origin/sk` 3eab805d, `src/features/sk-terminal/`; file and
+// function beside each type; contract M1D-MIMARI-NOTU.md §4.2–§4.3, S2-b' contract block in Server-terminal-klavye DURUM). Every call needs a signed-in player: without a
 // session no request leaves (client.ts answers 'signed-out'). A parser keeps only what the contract promises and
 // answers null for anything else, so a changed server shows up as 'malformed', never as a made-up value.
 // Routes: `/sk/terminal/*` behind the authenticator and SK_TERMINAL_ENABLED (404 while the flag is off).
@@ -19,6 +20,7 @@ const isoTime = (v: unknown): string | null => {
   const s = str(v)
   return s != null && Number.isFinite(Date.parse(s)) ? s : null
 }
+const bool = (v: unknown): boolean | null => (typeof v === 'boolean' ? v : null)
 
 export const TERMINAL_MARKETS = ['BTC', 'ETH', 'SOL', 'JUP'] as const
 export type TerminalMarketId = (typeof TERMINAL_MARKETS)[number]
@@ -42,7 +44,10 @@ const closeReason = (v: unknown): TerminalCloseReason | null => CLOSE_REASONS.fi
 // 409 PRICE_OFFLINE (no live tick ≤ 5 s; a close leaves the position open) · 409 POSITION_OPEN (one per keyboard) ·
 // 402 NO_FUNDS · 409 NO_BATTERY {gold} · 422 TRIGGER_INVALID {field} · 422 MARGIN_TOO_SMALL · 409 RANKED_NOT_OPEN ·
 // 409 ACCOUNT_REQUIRED · 409 POSITION_STATE_CHANGED (closed elsewhere first) · 404 POSITION_NOT_FOUND ·
-// 503 SIGNING_KEY_MISSING · 503 FEED_UNAVAILABLE.
+// 503 SIGNING_KEY_MISSING · 503 FEED_UNAVAILABLE. S2-b' adds: 409 TRIAL_IN_RANKED (a trial keyboard stays in Fun) ·
+// 409 KEYBOARD_CHANGED (the equipped keyboard changed under the open: quote again) · 409 COPY_BLOCKED (hidden, or the
+// player blocks copying) · 409 NOTHING_TO_COPY (flat) · 404 PLAYER_NOT_FOUND · 409 MATCH_MARKET (a match position on
+// another coin).
 export const TERMINAL_CODES = [
   'PRICE_OFFLINE',
   'POSITION_OPEN',
@@ -56,9 +61,51 @@ export const TERMINAL_CODES = [
   'POSITION_NOT_FOUND',
   'SIGNING_KEY_MISSING',
   'FEED_UNAVAILABLE',
+  'TRIAL_IN_RANKED',
+  'KEYBOARD_CHANGED',
+  'COPY_BLOCKED',
+  'NOTHING_TO_COPY',
+  'PLAYER_NOT_FOUND',
+  'MATCH_MARKET',
 ] as const
 export type TerminalCode = (typeof TERMINAL_CODES)[number]
 export const terminalCode = (code: string | undefined): TerminalCode | null => TERMINAL_CODES.find((c) => c === code) ?? null
+
+// ── the keyboard a quote or a position uses · terminal.rules.ts KlavyeOzeti (S2-b') ───────────────────────────────
+// `id` null = the default slot (Standard +0, 1.0×), not a keyboard of the player's. `leverage` is the server's for
+// that keyboard; the battery is max(1, floor(leverage)) gold. A field this server does not send yet (an older
+// server) is absent: null, and nothing is drawn for it — never a stand-in keyboard.
+const TIER_IDS: readonly Tier[] = TIERS.map((t) => t.id)
+export type KeyboardSummary = {
+  id: string | null
+  name: string
+  tier: Tier
+  plus: number
+  leverage: number
+  serial: number | null
+  legend: boolean
+  trialEndsAt: string | null
+}
+export const parseKeyboardSummary = (v: unknown): KeyboardSummary | null => {
+  const k = obj(v)
+  const id = strOrNull(k?.id)
+  const name = str(k?.name)
+  const tier = TIER_IDS.find((t) => t === k?.tier) ?? null
+  const plus = num(k?.plus)
+  const leverage = num(k?.leverage)
+  const serial = numOrNull(k?.serial)
+  const legend = bool(k?.legend)
+  const trialEndsAt = k?.trialEndsAt === null ? null : isoTime(k?.trialEndsAt)
+  if (id === undefined || name == null || !tier || plus == null || leverage == null || serial === undefined || legend == null) return null
+  if (k?.trialEndsAt !== null && trialEndsAt == null) return null
+  return { id, name, tier, plus, leverage, serial, legend, trialEndsAt }
+}
+// Absent (older server) → null; present → the contract or undefined (= malformed).
+const keyboardField = (v: unknown, allowNull: boolean): KeyboardSummary | null | undefined => {
+  if (v === undefined) return null
+  if (v === null) return allowNull ? null : undefined
+  return parseKeyboardSummary(v) ?? undefined
+}
 
 // ── GET /sk/terminal/signing-key → { keyId, publicKey, alg } · terminal.imza.ts acikAnahtarGovdesi ─────────────────
 // publicKey: the raw 32-byte Ed25519 key, base64. keyId = sha256(raw key) first 16 hex. 503 SIGNING_KEY_MISSING.
@@ -90,6 +137,8 @@ export type ServerQuote = {
   battery: Battery
   markPrice: number
   priceAt: string
+  // The keyboard this open would use (S2-b'): its leverage is `leverage`. null = an older server that does not say.
+  keyboard: KeyboardSummary | null
 }
 const QUOTE_NUMBERS = ['size', 'qty', 'entryPrice', 'openFee', 'impactFee', 'slippageUsd', 'closeFee', 'borrowPerHour', 'collateral', 'liqPrice', 'openCosts', 'leverage', 'markPrice'] as const
 export const parseQuote: Parse<ServerQuote> = (body) => {
@@ -98,10 +147,11 @@ export const parseQuote: Parse<ServerQuote> = (body) => {
   const bat = obj(b?.battery)
   const battery = [bat?.gold, bat?.h2o, bat?.networkFeeH2o].map(num)
   const priceAt = isoTime(b?.priceAt)
-  if (n.some((x) => x == null) || battery.some((x) => x == null) || !priceAt) return null
+  const keyboard = keyboardField(b?.keyboard, false)
+  if (n.some((x) => x == null) || battery.some((x) => x == null) || !priceAt || keyboard === undefined) return null
   const [size, qty, entryPrice, openFee, impactFee, slippageUsd, closeFee, borrowPerHour, collateral, liqPrice, openCosts, leverage, markPrice] = n as number[]
   const [gold, h2o, networkFeeH2o] = battery as number[]
-  return { size, qty, entryPrice, openFee, impactFee, slippageUsd, closeFee, borrowPerHour, collateral, liqPrice, openCosts, leverage, markPrice, priceAt, battery: { gold, h2o, networkFeeH2o } }
+  return { size, qty, entryPrice, openFee, impactFee, slippageUsd, closeFee, borrowPerHour, collateral, liqPrice, openCosts, leverage, markPrice, priceAt, battery: { gold, h2o, networkFeeH2o }, keyboard }
 }
 export type QuoteRequest = { marketId: TerminalMarketId; side: Side; margin: number; mode: TerminalMode }
 export const postQuote = (q: QuoteRequest, signal?: AbortSignal) => apiPost('/sk/terminal/quote', q, parseQuote, { auth: true, signal })
@@ -131,6 +181,8 @@ export type ServerPosition = {
   costsSoFar: { open: number; impact: number; slipEntry: number } | null
   liqPrice: number | null
   status: string
+  // The keyboard the position was OPENED on (it stays there when another is equipped). CH_13 rows: null.
+  keyboard: KeyboardSummary | null
 }
 const parseFeeSnapshot = (v: unknown): FeeSnapshot | null | undefined => {
   if (v === null) return null
@@ -163,12 +215,13 @@ export const parsePosition = (v: unknown): ServerPosition | null => {
   const nullable = [p?.collateralUsd, p?.qty, p?.entryPrice, p?.markAtOpen, p?.tp, p?.sl, p?.trailPct, p?.trailAnchor, p?.liqPrice].map(numOrNull)
   const feeSnapshot = parseFeeSnapshot(p?.feeSnapshot)
   const costsSoFar = parseCostsSoFar(p?.costsSoFar)
+  const keyboard = keyboardField(p?.keyboard, true)
   if (!id || !marketId || !s || !mode || !rulesVersion || leverage == null || marginUsd == null || sizeUsd == null || !openedAt || !status) return null
-  if (nullable.some((x) => x === undefined) || feeSnapshot === undefined || costsSoFar === undefined) return null
+  if (nullable.some((x) => x === undefined) || feeSnapshot === undefined || costsSoFar === undefined || keyboard === undefined) return null
   const [collateralUsd, qty, entryPrice, markAtOpen, tp, sl, trailPct, trailAnchor, liqPrice] = nullable as Array<number | null>
   // An SK_1 row always carries its frozen rules; without them it cannot be drawn honestly.
   if (rulesVersion === 'SK_1' && (collateralUsd == null || qty == null || entryPrice == null || markAtOpen == null || !feeSnapshot || !costsSoFar || liqPrice == null)) return null
-  return { id, marketId, side: s, mode, rulesVersion, leverage, marginUsd, collateralUsd, sizeUsd, qty, entryPrice, markAtOpen, openedAt, tp, sl, trailPct, trailAnchor, feeSnapshot, costsSoFar, liqPrice, status }
+  return { id, marketId, side: s, mode, rulesVersion, leverage, marginUsd, collateralUsd, sizeUsd, qty, entryPrice, markAtOpen, openedAt, tp, sl, trailPct, trailAnchor, feeSnapshot, costsSoFar, liqPrice, status, keyboard }
 }
 
 // GET /sk/terminal/positions → { open: PositionDTO[] } · terminal.service.ts pozisyonlar (one list: SK_1 + CH_13)
@@ -222,7 +275,14 @@ export type ServerTrade = {
   signature: string | null
   signatureKeyId: string | null
   signatureVersion: string | null
+  // S2-b': where the record comes from, and whether its costs were a gift. A First Strike row is signed like any
+  // other (canonical V2, waived=false, the REAL costs: no fee forgiveness, KARAR 3 + 10); `costsGifted` only says the
+  // wake-up paid them, not the wallet. null = an older server that does not say.
+  source: TradeSource | null
+  costsGifted: boolean | null
 }
+export const TRADE_SOURCES = ['terminal', 'first-strike'] as const
+export type TradeSource = (typeof TRADE_SOURCES)[number]
 const TRADE_NUMBERS = ['leverage', 'marginUsd', 'sizeUsd', 'entryPrice', 'exitPrice', 'payoutUsd', 'pnlNetUsd', 'pnlPct', 'gross', 'breakEvenMovePct', 'movePct'] as const
 const COST_KEYS = ['open', 'impact', 'slippage', 'borrow', 'close', 'total'] as const
 export const parseTrade = (v: unknown): ServerTrade | null => {
@@ -239,6 +299,9 @@ export const parseTrade = (v: unknown): ServerTrade | null => {
   const costs = COST_KEYS.map((k) => num(c?.[k]))
   const atr15m = numOrNull(t?.atr15m)
   const sig = [t?.signature, t?.signatureKeyId, t?.signatureVersion].map(strOrNull)
+  const source = t?.source === undefined ? null : (TRADE_SOURCES.find((x) => x === t.source) ?? undefined)
+  const costsGifted = t?.costsGifted === undefined ? null : (bool(t.costsGifted) ?? undefined)
+  if (source === undefined || costsGifted === undefined) return null
   if (!id || !marketId || !s || !mode || !openedAt || !closedAt || !reason || n.some((x) => x == null) || costs.some((x) => x == null)) return null
   if (atr15m === undefined || sig.some((x) => x === undefined)) return null
   const [signature, signatureKeyId, signatureVersion] = sig as Array<string | null>
@@ -249,7 +312,7 @@ export const parseTrade = (v: unknown): ServerTrade | null => {
   return {
     id, marketId, side: s, mode, leverage, marginUsd, sizeUsd, entryPrice, exitPrice, openedAt, closedAt, reason,
     payoutUsd, pnlNetUsd, pnlPct, gross, costs: { open, impact, slippage, borrow, close, total }, breakEvenMovePct, movePct,
-    atr15m, signature, signatureKeyId, signatureVersion,
+    atr15m, signature, signatureKeyId, signatureVersion, source, costsGifted,
   }
 }
 
@@ -282,3 +345,33 @@ export const parseClosedDetail = (payload: unknown): ServerTrade | null => {
   const p = obj(payload)
   return p?.rulesVersion === 'SK_1' ? parseTrade(p.trade) : null
 }
+
+// ── S2-b' · the live board's copy and the player's privacy · terminal.service.ts kopyala / gizlilikOku / gizlilikYaz ──
+
+// POST /sk/terminal/board/:userId/copy → { marketId, side, from: {id, handle}, keyboard } (the copier's own keyboard).
+// Only the market and the side are copied; the margin and the key stay the player's. Nothing is opened.
+// 409 COPY_BLOCKED · 409 NOTHING_TO_COPY · 404 PLAYER_NOT_FOUND.
+export type BoardCopy = { marketId: TerminalMarketId; side: Side; from: { id: string; handle: string }; keyboard: KeyboardSummary }
+export const parseBoardCopy: Parse<BoardCopy> = (body) => {
+  const b = obj(body)
+  const marketId = market(b?.marketId)
+  const s = side(b?.side)
+  const f = obj(b?.from)
+  const id = str(f?.id)
+  const handle = str(f?.handle)
+  const keyboard = parseKeyboardSummary(b?.keyboard)
+  return marketId && s && id && handle != null && keyboard ? { marketId, side: s, from: { id, handle }, keyboard } : null
+}
+export const postBoardCopy = (userId: string) => apiPost(`/sk/terminal/board/${encodeURIComponent(userId)}/copy`, {}, parseBoardCopy, { auth: true })
+
+// GET /sk/terminal/privacy → { hideLive, blockCopy } (no row = both false) · PUT the same, at least one field.
+// hideLive: the board row carries nothing live (not even flat or open) · blockCopy: visible, but copy is refused.
+export type TerminalPrivacy = { hideLive: boolean; blockCopy: boolean }
+export const parsePrivacy: Parse<TerminalPrivacy> = (body) => {
+  const b = obj(body)
+  const hideLive = bool(b?.hideLive)
+  const blockCopy = bool(b?.blockCopy)
+  return hideLive != null && blockCopy != null ? { hideLive, blockCopy } : null
+}
+export const fetchPrivacy = (signal?: AbortSignal) => apiGet('/sk/terminal/privacy', parsePrivacy, { auth: true, signal })
+export const putPrivacy = (patch: Partial<TerminalPrivacy>) => apiPut('/sk/terminal/privacy', patch, parsePrivacy, { auth: true })

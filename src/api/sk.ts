@@ -148,18 +148,83 @@ export const fetchSourceTrailLive = (code: string, signal?: AbortSignal) =>
 // ── signed-in: 401 without a session, so these are not even asked before W3 identity ──────────────────────────
 
 // GET /sk/terminal/board → { players, rows[≤20], me } · features/sk-terminal/terminal.service.ts tahta (Fun, today 00:00 UTC)
-// Behind SK_TERMINAL_ENABLED (404 while off).
-export type FunBoardRow = { id: string; handle: string; pnlPct: number; marketId: string; rank: number }
-export type FunBoard = { players: number; rows: FunBoardRow[]; me: FunBoardRow | null }
+// Behind SK_TERMINAL_ENABLED (404 while off). The ranking is the day's closed Fun trades (PnL ÷ margin). Since S2-b'
+// (Server 3eab805d) each row also says what the player holds NOW: `marketId` is the live position's market or null
+// (flat or hidden; it no longer means "the last symbol closed"), `state` live · flat · hidden, `position` (entry,
+// leverage, the keyboard it was opened on, age, PnL% — null when the price is offline), `copyable`, and `keyboard`
+// (the player's equipped keyboard). A hidden row carries nothing live, not even flat or open.
+// A row from an older server (no `state`) is read as before: no live claim at all (`state` null).
+export type FunBoardState = 'live' | 'flat' | 'hidden'
+export type FunBoardPosition = {
+  marketId: string
+  side: 'long' | 'short'
+  entryPrice: number
+  leverage: number
+  keyboard: { tier: string; plus: number; name: string }
+  openedAt: string
+  ageMs: number
+  pnlPct: number | null
+}
+export type FunBoardKeyboard = { id: string | null; name: string; tier: string; plus: number; leverage: number }
+export type FunBoardRow = {
+  id: string
+  handle: string
+  pnlPct: number
+  marketId: string | null
+  rank: number
+  state: FunBoardState | null
+  side: 'long' | 'short' | null
+  position: FunBoardPosition | null
+  copyable: boolean
+  keyboard: FunBoardKeyboard | null
+}
+const boardSide = (v: unknown): 'long' | 'short' | null => (v === 'long' || v === 'short' ? v : null)
+const parseBoardPosition = (v: unknown): FunBoardPosition | null => {
+  const p = obj(v)
+  const marketId = str(p?.marketId)
+  const s = boardSide(p?.side)
+  const entryPrice = num(p?.entryPrice)
+  const leverage = num(p?.leverage)
+  const k = obj(p?.keyboard)
+  const tier = str(k?.tier)
+  const plus = num(k?.plus)
+  const name = str(k?.name)
+  const openedAt = str(p?.openedAt)
+  const ageMs = num(p?.ageMs)
+  const pnlPct = p?.pnlPct === null ? null : num(p?.pnlPct)
+  if (!marketId || !s || entryPrice == null || leverage == null || !tier || plus == null || name == null || !openedAt || ageMs == null) return null
+  if (p?.pnlPct !== null && pnlPct == null) return null
+  return { marketId, side: s, entryPrice, leverage, keyboard: { tier, plus, name }, openedAt, ageMs, pnlPct }
+}
+const parseBoardKeyboard = (v: unknown): FunBoardKeyboard | null => {
+  const k = obj(v)
+  const id = strOrNull(k?.id)
+  const name = str(k?.name)
+  const tier = str(k?.tier)
+  const plus = num(k?.plus)
+  const leverage = num(k?.leverage)
+  return id !== undefined && name != null && tier && plus != null && leverage != null ? { id, name, tier, plus, leverage } : null
+}
 const parseFunRow = (v: unknown): FunBoardRow | null => {
   const r = obj(v)
   const id = str(r?.id)
   const handle = str(r?.handle)
   const pnlPct = num(r?.pnlPct)
-  const marketId = str(r?.marketId)
+  const marketId = strOrNull(r?.marketId)
   const rank = num(r?.rank)
-  return id != null && handle != null && pnlPct != null && marketId != null && rank != null ? { id, handle, pnlPct, marketId, rank } : null
+  if (id == null || handle == null || pnlPct == null || marketId === undefined || rank == null) return null
+  if (r?.state === undefined) return { id, handle, pnlPct, marketId: null, rank, state: null, side: null, position: null, copyable: false, keyboard: null }
+  const state = r.state === 'live' || r.state === 'flat' || r.state === 'hidden' ? r.state : null
+  const side = r.side === null ? null : boardSide(r.side)
+  const position = r.position === null ? null : parseBoardPosition(r.position)
+  const copyable = typeof r.copyable === 'boolean' ? r.copyable : null
+  const keyboard = r.keyboard === null ? null : parseBoardKeyboard(r.keyboard)
+  if (!state || (r.side !== null && !side) || (r.position !== null && !position) || copyable == null || (r.keyboard !== null && !keyboard)) return null
+  // The three states are exclusive: only 'live' carries a market, a side and a position.
+  if (state === 'live' ? !position || !side || marketId == null : position != null || side != null || marketId != null || copyable) return null
+  return { id, handle, pnlPct, marketId, rank, state, side, position, copyable, keyboard }
 }
+export type FunBoard = { players: number; rows: FunBoardRow[]; me: FunBoardRow | null }
 export const parseFunBoard: Parse<FunBoard> = (body) => {
   const b = obj(body)
   const players = num(b?.players)

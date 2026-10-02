@@ -119,8 +119,12 @@ export const CONTRACT_SHA = '07838f36'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
 
-function serverFile(path: string): string {
-  return execFileSync('git', ['-C', SERVER, 'show', `${CONTRACT_SHA}:${path}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+// The Fun board's live part (S2-b': state, position, copyable, keyboard) came with Server-3; its parsers are held to
+// that commit, the rest of this file to CONTRACT_SHA.
+export const FUN_BOARD_SHA = '3eab805d'
+
+function serverFile(path: string, sha: string = CONTRACT_SHA): string {
+  return execFileSync('git', ['-C', SERVER, 'show', `${sha}:${path}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
 }
 
 // The text of one function (or type) in a server file, from its declaration to the next top-level declaration.
@@ -242,13 +246,16 @@ function readsOf(parser: string): string[] {
 }
 
 describe.skipIf(!serverAvailable)(`what each parser reads is what the server at ${CONTRACT_SHA} writes`, () => {
-  const terminal = () => block(serverFile('src/features/sk-terminal/terminal.service.ts'), /export async function tahta\(/)
+  const terminal = () => block(serverFile('src/features/sk-terminal/terminal.service.ts', FUN_BOARD_SHA), /export async function tahta\(/)
+  const terminalRules = () => serverFile('src/features/sk-terminal/terminal.rules.ts', FUN_BOARD_SHA)
   const kesim = () => serverFile('src/features/sk-kesim/kesim.service.ts')
   const akis = () => serverFile('src/features/sk-akis/akis.service.ts') + serverFile('src/features/sk-akis/akis.rules.ts')
   const etkinlik = () => serverFile('src/features/sk-etkinlik/etkinlik.service.ts') + serverFile('src/features/sk-etkinlik/etkinlik.rules.ts')
   const cases: Array<[string, () => string]> = [
     ['parseFunRow', terminal],
     ['parseFunBoard', terminal],
+    ['parseBoardPosition', () => block(terminalRules(), /export type TahtaPozisyonu = /)],
+    ['parseBoardKeyboard', () => block(terminalRules(), /export type KlavyeOzeti = /)],
     ['parseLaneRow', () => block(kesim(), /export type BoardSatiri = /)],
     ['parseLaneBoard', () => block(kesim(), /export type BoardDto = /)],
     ['parseChatMessage', () => block(serverFile('src/features/chat/chat.service.ts'), /export async function listMessages\(/)],

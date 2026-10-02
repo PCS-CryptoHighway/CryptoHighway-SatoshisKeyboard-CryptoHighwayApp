@@ -7,19 +7,24 @@ import { holdPoll } from '../../api/poll'
 import { getSession, subscribeSession } from '../../api/session'
 import {
   fetchPositions,
+  fetchPrivacy,
   fetchSigningKey,
   fetchTrades,
   parseClosedDetail,
   patchTriggers,
   postClose,
   postOpen,
+  postBoardCopy,
   postQuote,
+  putPrivacy,
+  type BoardCopy,
   type OpenRequest,
   type QuoteRequest,
   type ServerPosition,
   type ServerQuote,
   type ServerTrade,
   type SigningKey,
+  type TerminalPrivacy,
   type TradePage,
   type TriggerPatch,
 } from '../../api/terminal'
@@ -46,6 +51,8 @@ type ServerTerminalState = {
   positions?: Said<ServerPosition[]>
   trades?: Said<TradePage>
   signingKey?: Said<SigningKey>
+  // The player's board privacy on the server (S2-b' `SkTerminalPrivacy`): read when the Ranked panel is up.
+  privacy?: Said<TerminalPrivacy>
   // Verify taps, by trade id: 'checking' while WebCrypto works.
   verdicts: Record<string, Verdict | 'checking'>
 }
@@ -62,7 +69,7 @@ const closingHere = new Set<string>()
 subscribeSession(() => {
   closeKeys.clear()
   closingHere.clear()
-  useServerTerminal.setState({ positions: undefined, trades: undefined, signingKey: undefined, verdicts: {} }, true)
+  useServerTerminal.setState({ positions: undefined, trades: undefined, signingKey: undefined, privacy: undefined, verdicts: {} }, true)
 })
 
 export const POSITIONS_MS = 5_000
@@ -254,4 +261,30 @@ export function positionFromServer(p: ServerPosition): Position | null {
     trailPct: p.trailPct,
     trailAnchor: p.trailAnchor ?? p.entryPrice,
   }
+}
+
+// ── S2-b' · board privacy and copy ─────────────────────────────────────────────────────────────────────────────
+
+// Read once when asked for (the Ranked panel), again after each change; nothing without a session.
+export async function refreshPrivacy(signal?: AbortSignal): Promise<void> {
+  if (!getSession()) return
+  const uid = getSession()?.uid
+  const r = await fetchPrivacy(signal)
+  if (signal?.aborted || getSession()?.uid !== uid) return
+  useServerTerminal.setState({ privacy: said(r) })
+}
+
+// A switch is the server's answer: the box shows the new state only once the server has written it.
+export async function setServerPrivacy(patch: Partial<TerminalPrivacy>): Promise<ApiResult<TerminalPrivacy>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  const r = await putPrivacy(patch)
+  if (r.ok) useServerTerminal.setState({ privacy: { data: r.data } })
+  return r
+}
+
+// COPY on a live row: the server says which market and side (and the copier's own keyboard); the form is filled with
+// that, nothing is opened.
+export async function copyFromBoard(userId: string): Promise<ApiResult<BoardCopy>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  return postBoardCopy(userId)
 }

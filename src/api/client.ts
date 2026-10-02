@@ -23,7 +23,7 @@ export type RequestOptions = {
   // Needs a signed-in player: without a session the call is not made at all.
   auth?: boolean
   signal?: AbortSignal
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
   body?: unknown
   headers?: Record<string, string>
 }
@@ -114,4 +114,8 @@ export function apiPost<T>(path: string, body: unknown, parse: Parse<T>, opts: O
 
 export function apiPatch<T>(path: string, body: unknown, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
   return apiRequest(path, parse, { ...opts, method: 'PATCH', body })
+}
+
+export function apiPut<T>(path: string, body: unknown, parse: Parse<T>, opts: Omit<RequestOptions, 'method' | 'body'> = {}): Promise<ApiResult<T>> {
+  return apiRequest(path, parse, { ...opts, method: 'PUT', body })
 }

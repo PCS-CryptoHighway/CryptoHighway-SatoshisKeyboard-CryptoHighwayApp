@@ -17,6 +17,8 @@ import { useSession } from '../../api/session'
 import type { TerminalMarketId } from '../../api/terminal'
 import { getQuote, useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
+import { centsToUsd } from '../../api/ekonomi'
+import { useServerBalances } from '../../store/sunucu/ekonomi'
 import { TERMINAL_SOURCE, openServerPosition, useServerQuote } from '../../store/sunucu/terminal'
 import { useTerminal } from './terminalStore'
 
@@ -286,7 +288,9 @@ export type ServerRefusal = { reason: ApiFailure; status?: number; code?: string
 export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Side; close?: boolean }): string {
   if (r.reason === 'signed-out') return tGlobal('terminal:server.signedOut')
   if (r.reason === 'malformed') return tGlobal('terminal:server.malformed')
+  // 404s with the server's own code are about that thing, not a closed terminal.
   if (r.code === 'POSITION_NOT_FOUND') return tGlobal('terminal:server.code.POSITION_NOT_FOUND')
+  if (r.code === 'PLAYER_NOT_FOUND') return tGlobal('terminal:server.code.PLAYER_NOT_FOUND')
   if (r.code === 'SIGNING_KEY_MISSING') return tGlobal('terminal:server.code.SIGNING_KEY_MISSING')
   if (r.reason === 'closed') return tGlobal('terminal:server.closed')
   if (r.reason === 'offline') return tGlobal('terminal:server.offline')
@@ -309,7 +313,13 @@ export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Si
     case 'RANKED_NOT_OPEN':
     case 'ACCOUNT_REQUIRED':
     case 'POSITION_STATE_CHANGED':
+    case 'TRIAL_IN_RANKED':
+    case 'KEYBOARD_CHANGED':
+    case 'COPY_BLOCKED':
+    case 'NOTHING_TO_COPY':
       return tGlobal(`terminal:server.code.${r.code}`)
+    case 'MATCH_MARKET':
+      return tGlobal('terminal:server.code.MATCH_MARKET', { market: typeof r.details?.marketId === 'string' ? r.details.marketId : '—' })
     default:
       return tGlobal('terminal:server.refused', { code: r.code ?? String(r.status ?? '') })
   }
@@ -321,7 +331,15 @@ export const trailProblem = (trailPct: number | null): string | null => (trailPc
 const SIDES: readonly Side[] = ['long', 'short']
 
 // While the server says one of these, an open cannot happen: the keys are not drawn (no key that does nothing).
-const BLOCKING = new Set(['RANKED_NOT_OPEN', 'ACCOUNT_REQUIRED'])
+const BLOCKING = new Set(['RANKED_NOT_OPEN', 'ACCOUNT_REQUIRED', 'TRIAL_IN_RANKED'])
+
+// The share-of-balance keys (10 · 25 · 50 % · MAX) fill the margin from the server's virtual-dollar balance
+// (GET /sk/wallet, cents), floored to the cent. No balance from the server → no keys (a key that fills in a guess
+// is worse than none).
+export const MARGIN_SHARES = [0.1, 0.25, 0.5, 1] as const
+export function marginShare(usdCents: number, share: number): string {
+  return String(Math.floor(usdCents * share) / 100)
+}
 
 function ServerOrderPanel() {
   const { t } = useTranslation('terminal')
@@ -336,6 +354,7 @@ function ServerOrderPanel() {
   const quote = useServerQuote(uid && margin > 0 ? { marketId: marketId as TerminalMarketId, side: form.side, margin, mode } : null)
   const [pending, setPending] = useState(false)
   const patch = useTerminal.getState().patchForm
+  const { balances } = useServerBalances()
   const craft = mode === 'ranked'
   const q = quote?.data ?? null
   const failure = quote?.failure
@@ -383,6 +402,7 @@ function ServerOrderPanel() {
     <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
       <span>{t('order.title', { mode: t(`mode.${mode}`), market: market.id })}</span>
       <span className="flex items-center gap-1 text-amber">
+        {q?.keyboard && <span className="max-w-[16ch] truncate text-amber-dim normal-case tracking-normal">{q.keyboard.name} ·</span>}
         {q ? fmtLeverage(q.leverage) : '—'} <Info id="terminal.leverage" />
       </span>
     </h2>
@@ -438,13 +458,23 @@ function ServerOrderPanel() {
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="col-span-2">
-          {/* The share-of-balance keys need the server's balance, which this terminal does not read yet: not drawn. */}
-          <div className="flex items-end gap-1">
-            <div className="min-w-0 flex-1">
-              <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
-            </div>
-            <Info id="terminal.margin" className="mb-1.5" />
+          <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
+          <div className="mt-1 flex gap-1">
+            {balances &&
+              MARGIN_SHARES.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  data-share={f}
+                  onPointerDown={() => patch({ margin: marginShare(balances.usdCents, f) })}
+                  className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
+                >
+                  {f === 1 ? t('order.max') : `${f * 100}%`}
+                </button>
+              ))}
+            <Info id="terminal.margin" className="self-center" />
           </div>
+          {balances && <p className="mt-0.5 text-[10px] text-amber-faint">{t('order.balanceServer', { usd: fmtUsd(centsToUsd(balances.usdCents)) })}</p>}
         </div>
         <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
         <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
