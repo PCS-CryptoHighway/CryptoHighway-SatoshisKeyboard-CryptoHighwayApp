@@ -678,7 +678,20 @@ export const parseRoyaleStatus: Parse<RoyaleStatus> = (body) => {
 }
 
 // royale.ts royaleGorunum
-export type RoyaleSeat = { userId: string; handle: string; you: boolean; equityUsd: number | null; pnlPct: number | null; out: boolean; place: number | null; gold: number | null; points: number | null; hasPosition: boolean }
+// sk-lfk-uclar (not in `sk` yet, read when sent): the seat's keyboard snapshot — tier/plus (null = the default slot),
+// the leverage and battery the seat took. An older server sends none: null.
+export type SeatKeyboard = { tier: Tier | null; plus: number | null; leverage: number; batteryGold: number }
+const seatKeyboard = (v: unknown): SeatKeyboard | null | undefined => {
+  if (v === undefined || v === null) return null
+  const k = obj(v)
+  const tier = k?.tier == null ? null : (TIER_IDS.find((x) => x === k.tier) ?? undefined)
+  const plus = k?.plus == null ? null : (num(k.plus) ?? undefined)
+  const leverage = num(k?.leverage)
+  const batteryGold = num(k?.batteryGold)
+  if (tier === undefined || plus === undefined || (tier == null) !== (plus == null) || leverage == null || batteryGold == null) return undefined
+  return { tier, plus, leverage, batteryGold }
+}
+export type RoyaleSeat = { userId: string; handle: string; you: boolean; equityUsd: number | null; pnlPct: number | null; out: boolean; place: number | null; gold: number | null; points: number | null; hasPosition: boolean; keyboard: SeatKeyboard | null }
 export type RoyaleView = {
   id: string
   status: string
@@ -694,15 +707,16 @@ export type RoyaleView = {
   seatsMax: number
   standing: number
   seats: RoyaleSeat[]
-  you: { place: number | null; out: boolean; gold: number | null; points: number | null; cashUsd: number; position: MatchPosition | null } | null
+  you: { place: number | null; out: boolean; gold: number | null; points: number | null; cashUsd: number; position: MatchPosition | null; keyboard: SeatKeyboard | null } | null
 }
 const seat = (v: unknown): RoyaleSeat | null => {
   const k = obj(v)
   if (!k) return null
   const nullable = { equityUsd: orNull(k.equityUsd, num), pnlPct: orNull(k.pnlPct, num), place: orNull(k.place, num), gold: orNull(k.gold, num), points: orNull(k.points, num) }
   const s = { userId: str(k.userId), handle: str(k.handle), you: bool(k.you), out: bool(k.out), hasPosition: bool(k.hasPosition) }
-  if (!Object.values(s).every((x) => x != null) || Object.values(nullable).some((x) => x === undefined)) return null
-  return { ...(s as Pick<RoyaleSeat, 'userId' | 'handle' | 'you' | 'out' | 'hasPosition'>), ...(nullable as Pick<RoyaleSeat, 'equityUsd' | 'pnlPct' | 'place' | 'gold' | 'points'>) }
+  const keyboard = seatKeyboard(k.keyboard)
+  if (!Object.values(s).every((x) => x != null) || Object.values(nullable).some((x) => x === undefined) || keyboard === undefined) return null
+  return { ...(s as Pick<RoyaleSeat, 'userId' | 'handle' | 'you' | 'out' | 'hasPosition'>), ...(nullable as Pick<RoyaleSeat, 'equityUsd' | 'pnlPct' | 'place' | 'gold' | 'points'>), keyboard }
 }
 const royaleYou = (v: unknown): RoyaleView['you'] | null => {
   const y = obj(v)
@@ -710,8 +724,9 @@ const royaleYou = (v: unknown): RoyaleView['you'] | null => {
   const nullable = { place: orNull(y.place, num), gold: orNull(y.gold, num), points: orNull(y.points, num), position: orNull(y.position, parseMatchPosition) }
   const out = bool(y.out)
   const cashUsd = num(y.cashUsd)
-  if (out == null || cashUsd == null || Object.values(nullable).some((x) => x === undefined)) return null
-  return { out, cashUsd, ...(nullable as Pick<NonNullable<RoyaleView['you']>, 'place' | 'gold' | 'points' | 'position'>) }
+  const keyboard = seatKeyboard(y.keyboard)
+  if (out == null || cashUsd == null || Object.values(nullable).some((x) => x === undefined) || keyboard === undefined) return null
+  return { out, cashUsd, keyboard, ...(nullable as Pick<NonNullable<RoyaleView['you']>, 'place' | 'gold' | 'points' | 'position'>) }
 }
 export const parseRoyaleView: Parse<RoyaleView> = (body) => {
   const r = obj(body)

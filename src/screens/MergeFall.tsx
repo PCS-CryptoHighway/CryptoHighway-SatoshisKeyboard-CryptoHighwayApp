@@ -145,10 +145,12 @@ function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | 
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
           {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} · {t('board.best')}{' '}
+          {board?.you?.tier && <span className="mr-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(board.you.tier), plus: board.you.plus ?? 0 })} ·</span>}
           <span className="text-amber">{board?.you ? fmtInt(board.you.value) : '—'}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
           {t('board.leaderCutoff', { leader: board?.rows[0] ? fmtInt(board.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {board?.rows[0]?.tier && <span className="ml-1 text-[10px]">{t('m4:board.leaderKeyboard', { handle: board.rows[0].handle, tier: tierName(board.rows[0].tier), plus: board.rows[0].plus ?? 0 })}</span>}
         </p>
         <p className="text-[10px] text-amber-faint">{board && board.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
       </Link>

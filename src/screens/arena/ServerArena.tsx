@@ -9,7 +9,8 @@ import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
 import { useTranslation } from '../../i18n'
-import type { DuelView, MatchPosition, RoyaleView } from '../../api/m4'
+import type { DuelView, MatchPosition, RoyaleView, SeatKeyboard } from '../../api/m4'
+import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import { usePrices, useWatchSymbols } from '../../store/prices'
 import {
   forfeitDuel,
@@ -168,6 +169,11 @@ function DuelResult({ duel }: { duel: DuelView }) {
       <p className="text-[10px] text-amber-dim">{t('m4:source.server')}</p>
     </div>
   )
+}
+
+// A seat's keyboard as the server froze it for this royale: tier +plus · leverage (the default slot has no tier).
+function seatKeyboardText(k: SeatKeyboard, t: (key: string, o?: Record<string, unknown>) => string): string {
+  return k.tier ? t('m4:royale.server.seatKeyboard', { tier: tierName(k.tier), plus: k.plus ?? 0, leverage: fmtLeverage(k.leverage) }) : t('m4:royale.server.seatDefault', { leverage: fmtLeverage(k.leverage) })
 }
 
 export function ServerDuelPage() {
@@ -335,6 +341,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
           <li key={s.userId} className={`flex items-center justify-between gap-2 rounded-sm px-1.5 py-0.5 ${s.you ? 'border border-amber bg-amber/10 font-bold text-amber' : s.out ? 'text-amber-faint' : 'text-amber-dim'}`}>
             <span className="min-w-0 truncate">
               {s.out ? `#${s.place ?? '—'}` : `${i + 1}.`} {s.you ? t('royale.you') : s.handle || t('royale.aPlayer')}
+              {s.keyboard && <span className="ml-1 text-[10px] font-normal text-amber-faint">{seatKeyboardText(s.keyboard, t)}</span>}
             </span>
             <span className={s.out ? '' : (s.pnlPct ?? 0) >= 0 ? 'text-data' : 'text-ember'}>{s.out ? t('m4:royale.server.out', { place: s.place ?? '—' }) : s.pnlPct != null ? fmtPct(s.pnlPct) : '…'}</span>
           </li>

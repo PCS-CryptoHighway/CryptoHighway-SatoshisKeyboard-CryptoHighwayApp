@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Info } from '../../components/info/Info'
 import { KeyboardIcon } from '../../components/keyboard/KeyboardIcon'
+import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useTranslation } from '../../i18n'
 import { fmtDuration, fmtInt, fmtPct } from '@ch/sk-core/core/format'
 import { arenaBoard, leagueOf } from '@ch/sk-core/rules/arena'
@@ -27,6 +28,7 @@ function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | 
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
           {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total) })}</span>} ·{' '}
+          {board?.you?.tier && <span className="mr-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(board.you.tier), plus: board.you.plus ?? 0 })} ·</span>}
           <span className="text-amber">{t('board.points', { points: fmtInt(board?.you?.value ?? 0) })}</span>
         </p>
         <p className="tabular-nums text-amber-dim">{t('board.cutoffIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>

@@ -45,6 +45,8 @@
   "board.server": "real runs only, from the game server",
   "board.keyboard": "· {{tier}} +{{plus}}",
   "board.leaderKeyboard": "· {{handle}}: {{tier}} +{{plus}}",
+  "royale.server.seatKeyboard": "· {{tier}} +{{plus}} · {{leverage}}",
+  "royale.server.seatDefault": "· default slot · {{leverage}}",
   "board.nobody": "nobody has finished one today",
   "runs.server": "YOUR RUNS · GAME SERVER",
   "runs.void": "void",

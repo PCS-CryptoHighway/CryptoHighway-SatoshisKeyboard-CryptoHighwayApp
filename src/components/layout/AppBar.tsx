@@ -38,6 +38,7 @@ const MORE = [
   { to: '/launch', labelKey: 'appbar:nav.launch' },
   { to: '/merge-fall', labelKey: 'appbar:nav.mergeFall' },
   { to: '/btcfall', labelKey: 'appbar:nav.btcfall' },
+  { to: '/coins', labelKey: 'appbar:nav.coins' },
   { to: '/arena/duel', labelKey: 'appbar:nav.arena' },
   { to: '/council', labelKey: 'appbar:nav.council' },
   { to: '/vote', labelKey: 'appbar:nav.vote' },
