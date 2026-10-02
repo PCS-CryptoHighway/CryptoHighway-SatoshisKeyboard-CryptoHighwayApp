@@ -2,6 +2,43 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · Web-4 — kuşanma sunucudan + LFA `+`/reforge sunucunun zarıyla + KEYS'li paket ölçümü, dal `w-web4` ← `origin/w-web3` 117635d, worktree `CryptoHighwayApp-web4`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` **f7b4404f**
+
+**(1) Kuşanma (S2-b′ `/sk/keyboard/*`).** `api/terminal.ts` `fetchKeyboardSlots` / `postEquip` (gövde `{ equipped, keyboards[+openPositionId], openPositionId }`,
+SkKeyboardDTO `api/ekonomi` ayrıştırıcısıyla; Master listede olursa, kuşanılı liste dışında kalırsa → malformed). `store/sunucu/terminal.ts` `slots` +
+`holdKeyboardSlots` (30 s + `positionsDirty`) + `equipKeyboard` (ekran yalnız sunucu cevabını gösterir; TRIAL_ENDED/LEGEND_LOST/KEYBOARD_NOT_FOUND → yeniden
+okur). `KeyboardDock` sunucu yolunda (`TERMINAL_SOURCE=server`) **yerel durumu okumaz**: kuşanılı klavyenin adı/kaldıracı (sunucunun), deneme sayacı, "open
+position on this keyboard", klavye düğmeleri (açık pozisyonlu olan " · open"); bayrak kapalı (404) → "the terminal opens on the default slot, Standard +0 ·
+1.0×"; yerel yol aynen. Ret: MASTER_NOT_EQUIPPABLE · KEYBOARD_NOT_FOUND (404'ü kodla okur) · TRIAL_ENDED · LEGEND_LOST · EQUIP_BUSY (EN; TR pending).
+**(2) LFA `+` / reforge (S5-a′).** `api/m4.ts`: `postLfkForge(itemId, action, attemptId)` → DemirciSonucu (`+` tek atış + eşik · reforge iki atış eşiksiz, aksi
+malformed), `fetchLfkForgeLog`; LfkEsya + `serial/season/reforges` (eski sunucu: null); `/me.forge` → `forgeOpen` + `forgeSeed` (açık ama tohumsuz = malformed).
+`store/sunucu/m4.ts` `forgeLfk`: **bir basış = bir attemptId**, cevap gelmezse aynı kimlikle bir kez daha; başarıda `/sk/lfk/me` + `/sk/wallet` yeniden okunur
+(gold sunucuda harcandı); ret `details` korunur (NO_GOLD `costGold`). `ServerLfaItems`: forge açıkken `+N · gold · %` ve "Reforge · gold" tuşları
+(`detail.plus`/`detail.reforge` prototip anahtarları), sonuç toast'ları sunucunun atışıyla (roll/eşik), eşya satırı "Rare · Season 1 · No. 1004";
+**ForgeRecord**: eşyanın son 5 `+`/reforge kaydı + tohumu açılmış atışlar tarayıcıda `verifyRoll` ile yeniden hesap ("x/y valid"). Forge kapalı sunucu →
+eski kilitli satır aynen. Tuştaki bedel/şans `@ch/sk-core` lfa'dan; **sunucunun `lfa.rules` fonksiyonlarıyla karakter karakter aynı** (test).
+**(3) KEYS'le paket açma — ÖLÇÜM, kod yok.** Sunucu f7b4404f **izin veriyor**: `PAKET_PARALARI = ['gold','h2o','keys']`, ek bayrak yok (yalnız
+`SK_PACKS_ENABLED` + Apple/Google bağlı); ücret geçitte `deltaKeyUnits` ile düşer, yetmezse 409 INSUFFICIENT_KEYS; geri alım %85 KEYS (GAMEPLAY,
+`KEYS_FORBIDDEN_SOURCES` invaryantı yerinde). `paket.rules.ts` başlığı: "M2'de çizilmiyordu (h.42: KEYS basımı M3; §9 D8). **M3 S3-A KEYS defterini kurdu → prototipin
+üçüncü sütunu AYNEN döner**". **D8'in dayanağı** (`M2-MIMARI-NOTU.md:21`): "h.42 KARAR: KEYS basımı yalnız sıralamadan (M3) … KEYS bakiyesi/fiyat satırları ve
+KEYS'li forge adımları **M2'de** çizilmez" — koşul (M3 KEYS defteri) sunucuda gerçekleşmiş. Web bugün: forge'da KEYS bedeli/bakiyesi **çiziliyor** (Recipe),
+pakette KEYS sütunu **çizilmiyor** (`demo-zincir` bekçisi). iOS da 2 sütun (`SKPaketKarti.swift:7` "KEYS yok, §9 D8"). **Karar gerek: EVET** — D8'in
+gerekçesi kalktı ve aynı rol (KEYS harcama) iki ekranda farklı davranıyor; açılırsa web + iOS birlikte (bekçi + ⓘ `packs.currency`). Karar dersten (KARAR 16).
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259 uyarı** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **62 süit · 604/604** (taban
+117635d: 61 · 591; +13 yeni `tests/web4-sunucu.test.ts`; silinen test 0; yük 243) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web4/mutasyon.py`:
+ret yuvayı ezer · biten deneme yeniden okunmaz · Master listede · kuşanılı listede değil · dock yerel store'u okur · yeniden gönderimde yeni attemptId ·
+gold harcandıktan sonra cüzdan okunmaz · reforge eşikli okunur · açık forge tohumsuz · forge kapalıyken `+` çizilir · bedel tablosu sunucudan kayar · bozuk seri
+okunur) · ad taraması 0. **Kareler `karne/web/web4/` 8** (terminal + LFK × EN/TR × 393/masaüstü; Vite 5202 sunucu yolları açık, headless Chrome 153 CDP):
+konsol hatası 0 · taşma 0 · **oturumsuz oyuncu isteği 0** (`/sk/keyboard`, `/sk/lfk/me|items` dahil); dock "Not asked: there is no signed-in account."
+`tr-pending` 2192 → 2209.
+
+**Ölçülemedi:** oturumlu akışların hepsi (W3 yok): kuşanma, dolu dock, `+`/reforge vuruşu, kayıt + Recompute, bayrak açık davranışı; 3000'in commit'i ve
+`SK_TERMINAL_KLAVYE_ENABLED`/`SK_LFK_*` bayrak değerleri ölçülmedi (istek atılmadı).
+
+**Açık:** (1) KEYS'le paket — karar (yukarıda). (2) LSA başlatma kartı `/me.focusKeyboard` (sıradaki seansın klavyesi/kaldıracı/bataryası) web'de çizilmiyor →
+küçük M4 dilimi. (3) Kurul satırı `tier/plus` (S5-a′ `/me.board`) web LFK tahtasında çizilmiyor. (4) `main`e ff orkestranın.
+
 ## 2026-10-02 · Web-3 — web Server-3'e uydu (Server `sk` **3eab805d**: S2-b' terminal↔klavye · S2-k forge/paket/envanter · KARAR 36), dal `w-web3` ← `origin/main` 2c67782, worktree `CryptoHighwayApp-web3`, Vite 5202 (Opus 5.5 · High; orkestra dilimi)
 
 **(1) S2-b' takibi — sözleşme 3eab805d.** `tests/terminal-sunucu.test.ts` `CONTRACT_SHA` 24b2d3c7 → **3eab805d**; DTO kabuğu sunucunun yeni satırlarını da
