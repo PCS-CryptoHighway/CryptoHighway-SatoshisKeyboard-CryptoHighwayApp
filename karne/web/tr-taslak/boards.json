@@ -1,0 +1,190 @@
+{
+  "title": {
+    "en": "Who’s on top, live",
+    "tr": "Zirvede kim var, canlı"
+  },
+  "group.ranked": {
+    "en": "RANKED · KEYS",
+    "tr": "RANKED · KEYS"
+  },
+  "group.unrewarded": {
+    "en": "NO REWARD",
+    "tr": "ÖDÜLSÜZ"
+  },
+  "lane.tradeAvg": {
+    "en": "Trade PnL average",
+    "tr": "İşlem PnL ortalaması"
+  },
+  "lane.account": {
+    "en": "Account %",
+    "tr": "Hesap %"
+  },
+  "lane.team": {
+    "en": "Team",
+    "tr": "Takım"
+  },
+  "lane.manip": {
+    "en": "Manipulation",
+    "tr": "Manipülasyon"
+  },
+  "lane.winRate": {
+    "en": "Win rate",
+    "tr": "Kazanma oranı"
+  },
+  "points": {
+    "en": "{{n}} pts",
+    "tr": "{{n}} puan"
+  },
+  "loadingTeams": {
+    "en": "Loading teams…",
+    "tr": "Takımlar yükleniyor…"
+  },
+  "team.active": {
+    "en": "{{n}} active",
+    "tr": "{{n}} aktif"
+  },
+  "team.yours": {
+    "en": "YOUR TEAM · {{name}} · #{{rank}} of {{total}}",
+    "tr": "TAKIMIN · {{name}} · #{{rank}} / {{total}}"
+  },
+  "team.share": {
+    "en": "{{value}} · share {{share}}%",
+    "tr": "{{value}} · pay %{{share}}"
+  },
+  "rankedCount": {
+    "en": "{{n}} RANKED",
+    "tr": "{{n}} SIRADA"
+  },
+  "recordsOpen": {
+    "en": "· WINNER RECORDS OPEN AFTER EACH CUTOFF",
+    "tr": "· KAZANAN KAYITLARI HER KESİMDEN SONRA AÇILIR"
+  },
+  "join.play": {
+    "en": "Trade in Fun to appear here.",
+    "tr": "Burada görünmek için Fun'da işlem yap."
+  },
+  "join.arcade": {
+    "en": "Play an Arcade round to appear here.",
+    "tr": "Burada görünmek için bir Arcade turu oyna."
+  },
+  "join.manip": {
+    "en": "Close a position or sell a token in manipulation mode to appear here.",
+    "tr": "Burada görünmek için manipülasyon modunda bir pozisyon kapat ya da bir token sat."
+  },
+  "join.lfa": {
+    "en": "Finish an LFK run or focus session to appear here.",
+    "tr": "Burada görünmek için bir LFK koşusu ya da odak seansı bitir."
+  },
+  "join.mergeFall": {
+    "en": "Finish a Merge Fall game to appear here.",
+    "tr": "Burada görünmek için bir Merge Fall oyunu bitir."
+  },
+  "join.arena": {
+    "en": "Finish a duel or a battle royale to appear here.",
+    "tr": "Burada görünmek için bir düello ya da battle royale bitir."
+  },
+  "join.ranked": {
+    "en": "Close a Ranked trade to appear here.",
+    "tr": "Burada görünmek için bir Ranked işlem kapat."
+  },
+  "hall.title": {
+    "en": "Names that stay",
+    "tr": "Kalan adlar"
+  },
+  "hall.lead": {
+    "en": "Each season’s winner of the two individual lanes, written for good. No power, no access: only the name.",
+    "tr": "Her sezon iki bireysel kulvarın kazananı, kalıcı olarak yazılır. Güç yok, erişim yok: yalnız ad."
+  },
+  "hall.season": {
+    "en": "SEASON {{season}}",
+    "tr": "SEZON {{season}}"
+  },
+  "hall.seasonDay": {
+    "en": "· day {{day}} of {{length}} · ends in {{left}}",
+    "tr": "· {{day}}. gün / {{length}} · bitişe {{left}}"
+  },
+  "hall.seeLeaders": {
+    "en": "See who leads",
+    "tr": "Kim önde, gör"
+  },
+  "hall.seasonRange": {
+    "en": "SEASON {{season}} · {{from}} – {{to}}",
+    "tr": "SEZON {{season}} · {{from}} – {{to}}"
+  },
+  "hall.plaqueSeason": {
+    "en": "SEASON {{season}} · {{lane}}",
+    "tr": "SEZON {{season}} · {{lane}}"
+  },
+  "hall.lane.tradeAvg": {
+    "en": "TRADE PnL AVERAGE",
+    "tr": "İŞLEM PnL ORTALAMASI"
+  },
+  "hall.valueTradeAvg": {
+    "en": "{{value}} average per trade",
+    "tr": "işlem başına ortalama {{value}}"
+  },
+  "hall.valueAccount": {
+    "en": "{{value}} account",
+    "tr": "hesap {{value}}"
+  },
+  "hall.replaced": {
+    "en": " · champion after {{handle}} was disqualified",
+    "tr": " · {{handle}} diskalifiye edilince şampiyon"
+  },
+  "hall.dispute": {
+    "en": "{{keys}} KEYS waiting · dispute window {{left}} left",
+    "tr": "{{keys}} KEYS bekliyor · itiraz penceresinde {{left}} kaldı"
+  },
+  "hall.dqNote": {
+    "en": "DISQUALIFICATION NOTE",
+    "tr": "DİSKALİFİYE NOTU"
+  },
+  "hall.dqTrail": {
+    "en": "Proposed by the company {{proposed}} · approved on chain by the council {{approved}}, {{votes}} · tx {{tx}}",
+    "tr": "Şirket önerdi {{proposed}} · konsey zincirde onayladı {{approved}}, {{votes}} · tx {{tx}}"
+  },
+  "hall.recordStays": {
+    "en": "The record stays. It is never deleted.",
+    "tr": "Kayıt kalır. Asla silinmez."
+  },
+  "hall.designs": {
+    "en": "THE CHAMPIONS’ COSMETICS · IN THIS WEEK’S VOTE",
+    "tr": "ŞAMPİYONLARIN KOZMETİKLERİ · BU HAFTANIN OYLAMASINDA"
+  },
+  "hall.designCredit": {
+    "en": "Concept, color, name and story by {{handle}}; drawn in amber phosphor by the game’s designers. No share of sales.",
+    "tr": "Konsept, renk, ad ve hikâye: {{handle}}; oyunun tasarımcıları amber fosforla çizdi. Satışlardan pay yok."
+  },
+  "hall.voteOnIt": {
+    "en": "Vote on it",
+    "tr": "Oy ver"
+  },
+  "empty": {
+    "en": "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet.",
+    "tr": "Bu tahtada henüz gerçek oyuncu yok. Tahta oyun sunucusundan dolar; bu web sürümü onu henüz okumuyor."
+  },
+  "hall.empty": {
+    "en": "No champion yet. Season 1 is in progress; its two lane winners are written here once real players finish it.",
+    "tr": "Henüz şampiyon yok. Sezon 1 sürüyor; iki kulvar kazananı, gerçek oyuncular sezonu bitirince buraya yazılır."
+  },
+  "hall.score": {
+    "en": "score {{value}}",
+    "tr": "puan {{value}}"
+  },
+  "hall.season1": {
+    "en": "Season 1 has not started.",
+    "tr": "Sezon 1 başlamadı."
+  },
+  "hall.noChampion": {
+    "en": "No champion was written for this season.",
+    "tr": "Bu sezon için şampiyon yazılmadı."
+  },
+  "hall.noteNoLanes": {
+    "en": "The ranked lanes were not running this season, so no champion was written.",
+    "tr": "Sıralama kulvarları bu sezon koşmadı, bu yüzden şampiyon yazılmadı."
+  },
+  "hall.notePartial": {
+    "en": "The ranked lanes ran for part of this season, so no champion was written.",
+    "tr": "Sıralama kulvarları bu sezonun yalnız bir kısmında koştu, bu yüzden şampiyon yazılmadı."
+  }
+}
