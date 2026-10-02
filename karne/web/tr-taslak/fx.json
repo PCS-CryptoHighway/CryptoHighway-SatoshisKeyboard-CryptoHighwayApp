@@ -1,0 +1,298 @@
+{
+  "cutoff.script.frozen": {
+    "en": "> boards frozen",
+    "tr": "> tablolar donduruldu"
+  },
+  "cutoff.script.signed": {
+    "en": "> the server signs the winner list",
+    "tr": "> sunucu kazanan listesini imzalar"
+  },
+  "cutoff.script.transfers": {
+    "en": "> the treasury program sends the transfers",
+    "tr": "> hazine programı aktarımları gönderir"
+  },
+  "cutoff.script.frozenServer": {
+    "en": "> the game server froze today’s boards",
+    "tr": "> oyun sunucusu bugünün tablolarını dondurdu"
+  },
+  "cutoff.script.signedBy": {
+    "en": "> the game server signed your record · key {{key}}",
+    "tr": "> oyun sunucusu kaydını imzaladı · anahtar {{key}}"
+  },
+  "cutoff.script.unsigned": {
+    "en": "> your record is not signed: the game server has no signing key",
+    "tr": "> kaydın imzalı değil: oyun sunucusunun imza anahtarı yok"
+  },
+  "cutoff.script.credited": {
+    "en": "> rewards credited to your game account",
+    "tr": "> ödüller oyun hesabına işlendi"
+  },
+  "cutoff.script.nothing": {
+    "en": "> nothing to credit this time",
+    "tr": "> bu sefer işlenecek bir şey yok"
+  },
+  "cutoff.aria": {
+    "en": "Daily cutoff",
+    "tr": "Günlük kesim"
+  },
+  "cutoff.kickerDaily": {
+    "en": "DAILY CUTOFF · 00:00 UTC",
+    "tr": "GÜNLÜK KESİM · 00:00 UTC"
+  },
+  "cutoff.kickerPresenter": {
+    "en": "CUTOFF · RUN BY THE PRESENTER",
+    "tr": "KESİM · SUNUMCU BAŞLATTI"
+  },
+  "cutoff.yourShare": {
+    "en": " · your share {{pct}}%",
+    "tr": " · payın %{{pct}}"
+  },
+  "cutoff.rewardH2oGold": {
+    "en": "+{{h2o}} H2O · +{{gold}} gold",
+    "tr": "+{{h2o}} H2O · +{{gold}} gold"
+  },
+  "cutoff.noReward": {
+    "en": "no reward",
+    "tr": "ödül yok"
+  },
+  "cutoff.rent": {
+    "en": "Token account rent · −{{amount}} from your first KEYS reward",
+    "tr": "Token hesabı kirası · ilk KEYS ödülünden −{{amount}}"
+  },
+  "cutoff.shielded": {
+    "en": "Satoshi’s Keyboard shield · −{{amount}} · safe until the next cutoff",
+    "tr": "Satoshi’s Keyboard kalkanı · −{{amount}} · sonraki kesime dek güvende"
+  },
+  "cutoff.vulnerable": {
+    "en": "No Ranked reward: Satoshi’s Keyboard has no shield until the next cutoff",
+    "tr": "Ranked ödülü yok: Satoshi’s Keyboard sonraki kesime dek kalkansız"
+  },
+  "cutoff.landed": {
+    "en": "Landed in your wallet in {{secs}} s · tx {{tx}}",
+    "tr": "{{secs}} sn içinde cüzdanına indi · işlem {{tx}}"
+  },
+  "cutoff.goldCredited": {
+    "en": " · gold credited in the game",
+    "tr": " · gold oyunda işlendi"
+  },
+  "cutoff.credited": {
+    "en": "Credited at {{at}} UTC · ledger {{ref}}",
+    "tr": "{{at}} UTC'de işlendi · defter {{ref}}"
+  },
+  "cutoff.recordsOpen": {
+    "en": "Winners’ signed trade records are now open to everyone.",
+    "tr": "Kazananların imzalı işlem kayıtları artık herkese açık."
+  },
+  "cutoff.recordsLater": {
+    "en": "Other winners’ records aren’t open to browse yet.",
+    "tr": "Diğer kazananların kayıtları henüz göz atmaya açık değil."
+  },
+  "cutoff.lane.tradeAvg": {
+    "en": "Ranked · trade PnL average",
+    "tr": "Ranked · işlem PnL ortalaması"
+  },
+  "cutoff.lane.account": {
+    "en": "Ranked · account %",
+    "tr": "Ranked · hesap %"
+  },
+  "cutoff.lane.team": {
+    "en": "Ranked · team",
+    "tr": "Ranked · takım"
+  },
+  "cutoff.lane.play": {
+    "en": "Fun · cryptomarket",
+    "tr": "Fun · kripto piyasası"
+  },
+  "cutoff.lane.arcade": {
+    "en": "Fun · Arcade",
+    "tr": "Fun · Arcade"
+  },
+  "cutoff.lane.manip": {
+    "en": "Fun · manipulation mode",
+    "tr": "Fun · manipülasyon modu"
+  },
+  "cutoff.lane.lfa": {
+    "en": "Fun · LFK",
+    "tr": "Fun · LFK"
+  },
+  "cutoff.lane.mergeFall": {
+    "en": "Fun · Merge Fall",
+    "tr": "Fun · Merge Fall"
+  },
+  "cutoff.lane.arena": {
+    "en": "Fun · PvP Arena",
+    "tr": "Fun · PvP Arena"
+  },
+  "cutoff.lane.weeklyTradeAvg": {
+    "en": "Weekly · trade PnL average",
+    "tr": "Haftalık · işlem PnL ortalaması"
+  },
+  "cutoff.lane.weeklyAccount": {
+    "en": "Weekly · account %",
+    "tr": "Haftalık · hesap %"
+  },
+  "cutoff.lane.monthlyTradeAvg": {
+    "en": "Monthly · trade PnL average",
+    "tr": "Aylık · işlem PnL ortalaması"
+  },
+  "cutoff.lane.monthlyAccount": {
+    "en": "Monthly · account %",
+    "tr": "Aylık · hesap %"
+  },
+  "throne.lostAria": {
+    "en": "Satoshi's Keyboard was claimed",
+    "tr": "Satoshi's Keyboard alındı"
+  },
+  "throne.shieldWasDown": {
+    "en": "YOUR SHIELD WAS DOWN",
+    "tr": "KALKANIN KAPALIYDI"
+  },
+  "throne.claimedIt": {
+    "en": "{{name}} claimed it",
+    "tr": "{{name}} onu aldı"
+  },
+  "throne.lostBody": {
+    "en": "Keeper No. {{no}}. They paid 21,000,000 key with a Primal Ancient Legendary on a day your shield was down.",
+    "tr": "Koruyucu No. {{no}}. Kalkanının kapalı olduğu bir günde bir Primal Ancient Legendary ile 21.000.000 key ödedi."
+  },
+  "throne.lostKeyboard": {
+    "en": "You lost the keyboard and the Primal Ancient Legendary inside it.",
+    "tr": "Klavyeyi ve içindeki Primal Ancient Legendary'yi kaybettin."
+  },
+  "throne.backToForge": {
+    "en": "Back to the forge",
+    "tr": "Forge'a dön"
+  },
+  "throne.claimAria": {
+    "en": "Claiming Satoshi's Keyboard",
+    "tr": "Satoshi's Keyboard alınıyor"
+  },
+  "throne.open": {
+    "en": "THE THRONE IS OPEN",
+    "tr": "TAHT BOŞ"
+  },
+  "throne.keeperNo": {
+    "en": "KEEPER No. {{no}}",
+    "tr": "KORUYUCU No. {{no}}"
+  },
+  "throne.noShield": {
+    "en": "NO SHIELD TODAY · NO RANKED REWARD AT THE LAST CUTOFF",
+    "tr": "BUGÜN KALKAN YOK · SON KESİMDE RANKED ÖDÜLÜ YOK"
+  },
+  "throne.burned": {
+    "en": "Primal Ancient Legendary burned · −21,000,000 key (0.21 KEYS) to the for-sale stock",
+    "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa −21.000.000 key (0,21 KEYS)"
+  },
+  "throne.shieldDownUntil": {
+    "en": "Your shield is down until you earn a Ranked reward at a cutoff.",
+    "tr": "Bir kesimde Ranked ödülü kazanana dek kalkanın kapalı."
+  },
+  "throne.hold": {
+    "en": "Hold the throne",
+    "tr": "Tahtı koru"
+  },
+  "transform.aria": {
+    "en": "Transformation into {{tier}}",
+    "tr": "{{tier}} kademesine dönüşüm"
+  },
+  "transform.remembers": {
+    "en": "THE KEYBOARD REMEMBERS",
+    "tr": "KLAVYE HATIRLIYOR"
+  },
+  "transform.powerReturns": {
+    "en": "POWER RETURNS",
+    "tr": "GÜÇ GERİ DÖNÜYOR"
+  },
+  "transform.masterName": {
+    "en": "Quantum Reforge Master {{tier}} +0",
+    "tr": "Quantum Reforge Master {{tier}} +0"
+  },
+  "transform.subtitle": {
+    "en": "{{name}} · leverage stays at {{leverage}}, the counter resets",
+    "tr": "{{name}} · kaldıraç {{leverage}} kalır, sayaç sıfırlanır"
+  },
+  "transform.minted": {
+    "en": "Minted as a Metaplex Core NFT · {{mint}} · {{h2o}} H2O",
+    "tr": "Zincirde basıldı · {{mint}} · {{h2o}} H2O"
+  },
+  "trialEnd.aiPlus": {
+    "en": "Want them back? Forge them. Your Standard is +{{plus}} already.",
+    "tr": "Geri mi istiyorsun? Reforge et. Standard'ın şimdiden +{{plus}}."
+  },
+  "trialEnd.aiZero": {
+    "en": "Want them back? Forge them. Your Standard is waiting at +0.",
+    "tr": "Geri mi istiyorsun? Reforge et. Standard'ın +0'da bekliyor."
+  },
+  "trialEnd.fiveMinutesUp": {
+    "en": "FIVE MINUTES UP",
+    "tr": "BEŞ DAKİKA DOLDU"
+  },
+  "trialEnd.minute30": {
+    "en": "MINUTE 30",
+    "tr": "30. DAKİKA"
+  },
+  "trialEnd.questProgress": {
+    "en": "{{value}}/{{goal}} · {{gold}} gold",
+    "tr": "{{value}}/{{goal}} · {{gold}} gold"
+  },
+  "trialEnd.day": {
+    "en": "Day {{n}}",
+    "tr": "Gün {{n}}"
+  },
+  "trialEnd.streakHint": {
+    "en": "Open one position a day. Winning isn’t required.",
+    "tr": "Her gün bir pozisyon aç. Kazanmak gerekmez."
+  },
+  "trialEnd.notifyOn": {
+    "en": "On · three moments only",
+    "tr": "Açık · yalnız üç an"
+  },
+  "trialEnd.notifyOff": {
+    "en": "Turn on notifications",
+    "tr": "Bildirimleri aç"
+  },
+  "trialEnd.notifyHint": {
+    "en": "Liquidation close, rewards landed, out of the top 100.",
+    "tr": "Likidasyon yaklaştı, ödüller indi, ilk 100'den düştün."
+  },
+  "trialEnd.goToForge": {
+    "en": "Go to the forge",
+    "tr": "Forge'a git"
+  },
+  "trialEnd.keepPlaying": {
+    "en": "Keep playing",
+    "tr": "Oynamaya devam et"
+  },
+  "trialUnlock.aria": {
+    "en": "Trial {{tier}} unlocked",
+    "tr": "Deneme {{tier}} açıldı"
+  },
+  "trialUnlock.replay": {
+    "en": "TRIAL REPLAY · FIVE MINUTES",
+    "tr": "DENEME TEKRARI · BEŞ DAKİKA"
+  },
+  "trialUnlock.minute": {
+    "en": "MINUTE {{minute}} · TRIAL KEYBOARD UNLOCKED",
+    "tr": "{{minute}}. DAKİKA · DENEME KLAVYESİ AÇILDI"
+  },
+  "trialUnlock.timeLeft": {
+    "en": "Fun modules only · {{time}} left",
+    "tr": "Yalnız Fun modülleri · {{time}} kaldı"
+  },
+  "trialUnlock.equip": {
+    "en": "Equip it",
+    "tr": "Kuşan"
+  },
+  "streak.title": {
+    "en": "Day {{days}} streak · +{{gold}} gold",
+    "tr": "{{days}} günlük seri · +{{gold}} gold"
+  },
+  "streak.milestone": {
+    "en": "Day {{day}} milestone: a streak cosmetic and a badge are in your inventory.",
+    "tr": "{{day}}. gün kilometre taşı: bir seri kozmetiği ve bir rozet envanterinde."
+  },
+  "streak.keep": {
+    "en": "Open one position tomorrow to keep it.",
+    "tr": "Seriyi korumak için yarın bir pozisyon aç."
+  }
+}
