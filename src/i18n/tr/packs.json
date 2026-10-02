@@ -1,3 +1,10 @@
 {
-  "header.kicker": "PAKETLER"
+  "currency.gold": "gold",
+  "currency.h2o": "H2O",
+  "card.odds": "ORANLAR",
+  "card.opening": "AÇILIYOR…",
+  "header.kicker": "PAKETLER",
+  "header.title": "Bir sandık aç",
+  "recent.title": "SON AÇILIŞLAR",
+  "recent.empty": "Açılışların zarı ve nonce'uyla burada görünür."
 }
