@@ -1,4 +1,9 @@
 {
+  "streak.eyebrow": "GÜNLÜK SERİ",
   "gold.title": "GÜNLÜK GOLD",
-  "notify.title": "BİLDİRİMLER"
+  "claim.code.ACCOUNT_REQUIRED": "Önce hesabını Apple ya da Google ile bağla.",
+  "quests.title": "GÖREVLER",
+  "notify.title": "BİLDİRİMLER",
+  "gift.amount": "MİKTAR",
+  "gift.h2oTitle": "H2O HEDİYE ET"
 }

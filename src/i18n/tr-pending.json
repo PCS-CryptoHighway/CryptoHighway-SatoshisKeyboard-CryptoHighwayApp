@@ -820,7 +820,6 @@
     "streak.keep"
   ],
   "growth": [
-    "streak.eyebrow",
     "streak.day",
     "streak.kept",
     "streak.keepIt",
@@ -839,7 +838,6 @@
     "claim.code.NOT_PLAYED_TODAY",
     "claim.code.CLAIM_DAY_CLOSED",
     "claim.code.ALREADY_CLAIMED",
-    "claim.code.ACCOUNT_REQUIRED",
     "claim.code.NOT_CLAIMED",
     "claim.code.other",
     "calendar.title",
@@ -847,7 +845,6 @@
     "milestones.reward",
     "milestones.got",
     "milestones.toGo",
-    "quests.title",
     "quests.claimed",
     "quests.claim",
     "quests.paid",
@@ -879,7 +876,6 @@
     "invite.stage.playing",
     "gift.section",
     "gift.lead",
-    "gift.amount",
     "gift.fee",
     "gift.create",
     "gift.codeTitle",
@@ -933,7 +929,6 @@
     "gift.refused.GIFT_RETURNED",
     "gift.refused.NOT_FRIEND",
     "gift.refused.ACCOUNT_REQUIRED",
-    "gift.h2oTitle",
     "gift.h2oClosed"
   ],
   "info": [
