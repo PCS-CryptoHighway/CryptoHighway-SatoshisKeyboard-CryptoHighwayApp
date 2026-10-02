@@ -1,8 +1,19 @@
 {
   "nftKind.keyboard": "Keyboard",
+  "nftKind.master": "Master",
+  "nftKind.cosmetic": "Kozmetik",
   "scroll.copy": "Copy Scroll",
+  "scroll.boost": "Boost Scroll",
+  "wallet.title": "Cüzdanın",
+  "server.accountRequired": "Önce hesabını Apple ya da Google ile bağla.",
+  "game.usd": "SANAL DOLAR",
   "game.gold": "GOLD",
+  "activity.kind.SK_STARTER_PACK": "Başlangıç paketi",
+  "activity.kind.SK_CREATOR_FEES": "Yaratıcı ücreti",
   "profile.modeLabel": "Mod",
+  "profile.filter.all": "TÜMÜ",
   "profile.filter.fun": "FUN",
-  "profile.filter.ranked": "RANKED"
+  "profile.filter.ranked": "RANKED",
+  "profile.tile.volume": "HACİM",
+  "card.trades": "İŞLEMLER"
 }
