@@ -14,5 +14,9 @@
   "history.winStreak": {
     "en": "{{n}} wins in a row",
     "tr": "üst üste {{n}} kazanç"
+  },
+  "board.empty": {
+    "en": "Nobody ranked yet. The board comes from the game server.",
+    "tr": "Tahta oyun sunucusundan gelir."
   }
 }

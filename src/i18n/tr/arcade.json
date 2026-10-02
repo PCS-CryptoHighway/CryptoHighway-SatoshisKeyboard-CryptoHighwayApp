@@ -47,6 +47,5 @@
   "history.waiting": "kilit bekleniyor",
   "board.title": "ARCADE TAHTASI · BUGÜN",
   "board.footer": "bugün {{n}} oyuncu · kesimde H2O ve gold öder",
-  "desk.liveEntriesEmpty": "Henüz başka giriş yok. Girişler oyun sunucusundan gelir.",
-  "board.empty": "Henüz sıralanan yok. Tablo oyun sunucusundan gelir."
+  "desk.liveEntriesEmpty": "Henüz başka giriş yok. Girişler oyun sunucusundan gelir."
 }

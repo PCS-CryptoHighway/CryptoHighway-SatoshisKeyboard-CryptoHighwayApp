@@ -266,7 +266,8 @@
     "desk.nextLocksIn",
     "toast.refund",
     "header.usOpenPresenter",
-    "history.winStreak"
+    "history.winStreak",
+    "board.empty"
   ],
   "arena": [
     "board.title",
