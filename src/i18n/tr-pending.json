@@ -1577,8 +1577,6 @@
     "duel.server.vs",
     "duel.server.cash",
     "duel.server.noPrice",
-    "duel.server.themPosition",
-    "duel.server.themFlat",
     "duel.server.result",
     "duel.server.void",
     "duel.server.forfeitFailed",
