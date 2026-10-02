@@ -21,6 +21,17 @@ leverage, batteryGold}`, yarım çift malformed, alan yoksa null) koltuk listesi
 **JUP hiç taşınmaz**; oturumsuz web'de (poll yolu) JUP kalıcı OFFLINE, Kasa'da JUP tahmini ve tuşu açılmaz. Öneri: `getPrices` Binance `proxy:price:*`
 anahtarından (JUP dahil, `binance.service` zaten yazıyor) okusun ya da JUP eşlemesi eklensin.
 
+**10-03 ek (orkestra, web TR diliminin iki kod engeli — `CryptoHighwayApp-tr/DURUM.md` "Açık" 2–3):**
+(a) `scripts/info-tr-al.ts`: `web-overrides.json` sayfasına `tr` alanı (`durum: "onayli" | "taslak"` + alanlar). **Yalnız `onayli`** TR `tr/info.json`a yazılır ve
+pending'den düşer (KARAR 23: yazan onaylamaz); `taslak` pending kalır, kendi sebebiyle ("web override TR draft (awaiting review)"); İngilizce override'ı olmayan alan,
+satır sayısı farkı ya da bilinmeyen durum → betik hiçbir şey yazmaz (çıkış 1). Override TR'si yokken çıktı bayt bayt aynı (`--check` temiz).
+(b) Ekrandaki gün sayısı: `@ch/sk-core` `fmtDays` İngilizce kalır (dilsiz kurucular); ekranlar (Council · Legend · Streak) `src/i18n/days.ts` `fmtDaysT` →
+`common:days_one/_other` ("{{n}} day(s)"). TR değeri kodda YOK — onay hattından gelir (`common` +2 pending; taslak "{{n}} gün" TR diliminin işi).
+Kanıt: yeni `tests/web6-tr.test.ts` **7/7** (betik geçici kökte gerçekten koşturulur: onaylı → TR yazılır, taslak → pending + sebep, uyumsuz → çıkış 1,
+repo `--check` temiz; EN "1 day / 5 days / 1,234 days", TR onaylıysa katalogdan, değilse EN'e düşer) · mutasyon `karne/web/web6/mutasyon-tr.py` **6/6 kırmızı +
+kontrol yeşil** · `tests/theme-lint.test.ts` bilinen sızıntı satırı 120 → 121 (Legend'e bir import satırı; aynı sızıntı) · tam süit **65 süit · 638/638** ·
+`tr-pending.json` betiğin kendi sırasına normalize edildi (içerik aynı) · `tr-pending` 2469 → 2471.
+
 **Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** (37 JS) · `vitest` **64 süit · 631/631**
 (taban 3cb0bcb: 63 · 616; +15 yeni `tests/web6-sunucu.test.ts`; silinen test 0) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web6/mutasyon.py`;
 H1 "alansız coin satırı sıfır okunur" ve B1 "MF kademe çizilmez" ilk turda yeşildi → bekçi sıkılaştı → kırmızı) · kareler `karne/web/web6/` 16 (coins ·

@@ -729,6 +729,10 @@
     "record.paid",
     "record.received"
   ],
+  "common": [
+    "days_one",
+    "days_other"
+  ],
   "community": [
     "council.eyebrow",
     "council.title",

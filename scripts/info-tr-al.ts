@@ -41,7 +41,12 @@ type ServerPage = {
 }
 type ServerPageTr = { baslik?: string; nedir?: string; nasil?: string[]; prototip?: string; dengeler?: string[] }
 type Field = 'title' | 'what' | 'how' | 'connects.here' | 'tradeoffs'
-type WebText = Partial<Record<Field, string | string[]>>
+// A web override page: the English that wins over the server for the web build, and optionally its Turkish. The
+// Turkish counts only when an independent review marked it approved (`durum: "onayli"`, KARAR 23: the writer does not
+// approve); a draft (`taslak`) stays pending with its own reason. Same fields, same line counts, same placeholders.
+type WebTr = Partial<Record<Field, string | string[]>> & { durum: 'onayli' | 'taslak' }
+type WebText = Partial<Record<Field, string | string[]>> & { tr?: WebTr }
+const FIELDS: readonly Field[] = ['title', 'what', 'how', 'connects.here', 'tradeoffs']
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER_DIR = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
@@ -185,6 +190,17 @@ const readJson = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel),
 const overrides = readJson<{ pages: Record<string, WebText> }>('src/content/info/web-overrides.json').pages
 const labels = readJson<{ labels: Record<string, { en: string; server?: string }> }>('src/content/info/sheet-labels.json').labels
 for (const id of Object.keys(overrides)) if (!pages.has(id)) problems.push(`web override for ${id}, which the server does not have`)
+for (const [id, ov] of Object.entries(overrides)) {
+  if (!ov.tr) continue
+  if (ov.tr.durum !== 'onayli' && ov.tr.durum !== 'taslak') problems.push(`web override ${id}: tr durum must be onayli or taslak`)
+  for (const field of FIELDS) {
+    const trv = ov.tr[field]
+    if (trv === undefined) continue
+    const env = ov[field]
+    if (env === undefined) problems.push(`web override ${id}: tr.${field} has no English override`)
+    else if (Array.isArray(env) !== Array.isArray(trv) || (Array.isArray(env) && Array.isArray(trv) && env.length !== trv.length)) problems.push(`web override ${id}: tr.${field} does not match the English lines`)
+  }
+}
 
 // ---- build -----------------------------------------------------------------------------------
 
@@ -235,8 +251,9 @@ for (const [id, { group, page }] of pages) {
     const overridden = field in ov
     const value = overridden ? ov[field] : serverText[field]
     if (value === undefined) continue
-    const reason = overridden ? 'web override (W3-fiyat price path · K9 crowd · BTC Fall OFFLINE)' : groupReason
-    const trValue = overridden ? undefined : trText[field]
+    const ovTr = ov.tr?.durum === 'onayli' ? ov.tr[field] : undefined
+    const reason = overridden ? (ov.tr?.[field] !== undefined && ov.tr.durum === 'taslak' ? 'web override TR draft (awaiting review)' : 'web override (W3-fiyat price path · K9 crowd · BTC Fall OFFLINE)') : groupReason
+    const trValue = overridden ? ovTr : trText[field]
     if (Array.isArray(value)) {
       const trList = Array.isArray(trValue) && trValue.length === value.length ? trValue : undefined
       if (!overridden && trPage && trValue !== undefined && !trList) problems.push(`${id}.${field}: TR has ${Array.isArray(trValue) ? trValue.length : 'no'} lines, EN ${value.length}`)
@@ -336,7 +353,7 @@ const source = {
   outsideIndex: Object.fromEntries(outside.sort().map((g) => [g, OUTSIDE_INDEX[g]])),
   trApprovedGroups: [...approved].sort(),
   trWaitingGroups: [...waiting].sort(),
-  overridden: Object.fromEntries(Object.entries(overrides).map(([id, t]) => [id, Object.keys(t)])),
+  overridden: Object.fromEntries(Object.entries(overrides).map(([id, t]) => [id, Object.keys(t).filter((k) => k !== 'tr')])),
   keys: { en: Object.keys(en).length, tr: Object.keys(tr).length, pending: pendingKeys.length },
   pendingByReason: Object.fromEntries(Object.entries(pending).map(([r, k]) => [r, k.length]).sort(([a], [b]) => String(a).localeCompare(String(b)))),
   trace: { register: REGISTER, version: register?.surum ?? null, pages: Object.keys(trace).length, links: traceLinks },

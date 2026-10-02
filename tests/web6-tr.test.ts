@@ -1,0 +1,106 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { i18n } from '../src/i18n'
+import { fmtDaysT } from '../src/i18n/days'
+
+// Web-6 TR code work (the web TR slice's two blockers, CryptoHighwayApp-tr/DURUM.md "Açık" 2–3):
+//   (a) scripts/info-tr-al.ts reads Turkish for the web's own info overrides (web-overrides.json `tr`), but only when an
+//       independent review marked it approved (`durum: "onayli"`, KARAR 23); a draft stays pending, with its own reason;
+//   (b) a day count on a screen is "N days" in English and comes from the catalog in Turkish (no Turkish in the code).
+
+const ROOT = resolve(import.meta.dirname, '..')
+const SERVER = resolve(ROOT, '..', 'Server')
+const SHA = 'f7b4404f'
+const hasServer = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+
+// The script run as it is, in a scratch copy of the repo's inputs (it writes next to itself; the repo is not touched).
+// Outside node_modules: Node strips TypeScript types only outside it.
+const TMP = mkdtempSync(join(tmpdir(), 'web6-tr-'))
+function runIn(overrides: unknown): { status: number | null; stderr: string; tr: Record<string, string>; pending: string[]; source: { pendingByReason: Record<string, number> } } {
+  rmSync(TMP, { recursive: true, force: true })
+  for (const d of ['scripts', 'src/content/info', 'src/i18n/en', 'src/i18n/tr']) mkdirSync(join(TMP, d), { recursive: true })
+  cpSync(join(ROOT, 'scripts/info-tr-al.ts'), join(TMP, 'scripts/info-tr-al.ts'))
+  cpSync(join(ROOT, 'src/content/info/sheet-labels.json'), join(TMP, 'src/content/info/sheet-labels.json'))
+  cpSync(join(ROOT, 'src/i18n/tr-pending.json'), join(TMP, 'src/i18n/tr-pending.json'))
+  writeFileSync(join(TMP, 'src/content/info/web-overrides.json'), JSON.stringify(overrides, null, 2))
+  const r = spawnSync(process.execPath, ['scripts/info-tr-al.ts'], { cwd: TMP, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8' })
+  const read = (p: string) => (existsSync(join(TMP, p)) ? JSON.parse(readFileSync(join(TMP, p), 'utf8')) : null)
+  return { status: r.status, stderr: r.stderr, tr: read('src/i18n/tr/info.json') ?? {}, pending: read('src/i18n/tr-pending.json')?.info ?? [], source: read('src/content/info/source.json') ?? { pendingByReason: {} } }
+}
+afterAll(() => rmSync(TMP, { recursive: true, force: true }))
+
+const real = JSON.parse(readFileSync(join(ROOT, 'src/content/info/web-overrides.json'), 'utf8')) as { pages: Record<string, Record<string, unknown>> }
+const page = 'landing.prototype'
+const withTr = (tr: Record<string, unknown>) => ({ ...real, pages: { ...real.pages, [page]: { ...real.pages[page], tr } } })
+const trLines = { how: ['Web oyununda blokzincir ve gerçek para yok.', 'Fiyatlar oyun sunucusundan gelir.', 'İlerlemen yalnız bu tarayıcıda durur.'], 'connects.here': 'Tarayıcından yalnız oyun sunucusuna fiyat istekleri çıkar.' }
+
+// Each case runs the whole script once against the server's git (~2 s each).
+describe.skipIf(!hasServer)(`(a) info-tr-al reads approved Turkish for the web's own overrides (Server ${SHA})`, { timeout: 60_000 }, () => {
+  it('approved (onayli): the override keys get their Turkish and leave the pending list', () => {
+    const r = runIn(withTr({ durum: 'onayli', ...trLines }))
+    expect(r.status, r.stderr).toBe(0)
+    expect(r.tr[`${page}.how.0`]).toBe(trLines.how[0])
+    expect(r.tr[`${page}.connects.here`]).toBe(trLines['connects.here'])
+    expect(r.pending).not.toContain(`${page}.how.0`)
+    expect(r.pending).not.toContain(`${page}.connects.here`)
+  })
+
+  it('a draft (taslak) is not approved: the keys stay pending under their own reason, no Turkish is written', () => {
+    const r = runIn(withTr({ durum: 'taslak', ...trLines }))
+    expect(r.status, r.stderr).toBe(0)
+    expect(r.tr[`${page}.how.0`]).toBeUndefined()
+    expect(r.pending).toEqual(expect.arrayContaining([`${page}.how.0`, `${page}.connects.here`]))
+    expect(r.source.pendingByReason['web override TR draft (awaiting review)']).toBe(4)
+  })
+
+  it('a Turkish that does not match the English override (line count, a field with no override, a state) writes nothing', () => {
+    expect(runIn(withTr({ durum: 'onayli', how: ['tek satır'] })).status).toBe(1)
+    expect(runIn(withTr({ durum: 'onayli', title: 'Başlık' })).status).toBe(1)
+    expect(runIn(withTr({ durum: 'tamam', ...trLines })).status).toBe(1)
+  })
+
+  it('without any override Turkish the output is the repo’s own, byte for byte (--check is clean)', () => {
+    const r = spawnSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_REF: SHA }, encoding: 'utf8' })
+    expect(r.status, r.stderr).toBe(0)
+  })
+})
+
+describe('(b) a day count in the interface language, from the catalog', () => {
+  afterAll(() => void i18n.changeLanguage('en'))
+  it('English: one day, N days, grouped', async () => {
+    await i18n.changeLanguage('en')
+    expect([fmtDaysT(1), fmtDaysT(5), fmtDaysT(1234)]).toEqual(['1 day', '5 days', '1,234 days'])
+  })
+
+  it('Turkish: the catalog’s words once approved; while pending it falls back to English (never made up)', async () => {
+    await i18n.changeLanguage('tr')
+    const approved = (i18n.getResource('tr', 'common', 'days_other') as string | undefined) != null
+    if (!approved) expect(fmtDaysT(5)).toBe('5 days')
+    i18n.addResource('tr', 'common', 'days_one', '{{n}} gün')
+    i18n.addResource('tr', 'common', 'days_other', '{{n}} gün')
+    expect([fmtDaysT(1), fmtDaysT(5)]).toEqual(['1 gün', '5 gün'])
+    if (!approved) {
+      i18n.removeResourceBundle?.('tr', 'common')
+      i18n.addResourceBundle('tr', 'common', JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr/common.json'), 'utf8')), true, true)
+    }
+  })
+
+  it('the screens that show a day count use the catalog helper, not the English-only formatter', () => {
+    for (const f of ['src/screens/Council.tsx', 'src/screens/Legend.tsx', 'src/screens/Streak.tsx']) {
+      const src = readFileSync(join(ROOT, f), 'utf8')
+      expect(src, f).not.toMatch(/\bfmtDays\(/)
+      expect(src, f).toMatch(/fmtDaysT\(/)
+    }
+    expect(readFileSync(join(ROOT, 'src/i18n/en/common.json'), 'utf8')).toContain('"days_other": "{{n}} days"')
+  })
+})

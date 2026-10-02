@@ -9,7 +9,8 @@ import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardArt } from '../components/keyboard/KeyboardArt'
 import { AppBar } from '../components/layout/AppBar'
-import { fmtDays, fmtDuration, fmtKeys } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtKeys } from '@ch/sk-core/core/format'
+import { fmtDaysT } from '../i18n/days'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { claimThroneOnServer, useServerLegend } from '../store/sunucu/topluluk'
@@ -145,7 +146,7 @@ export function Legend() {
                   <span className="rounded-sm border border-amber px-1.5 py-0.5 font-bold text-amber">
                     {t('keeperBadge', { handle: current.handle ?? unnamed, no: current.no })}
                   </span>
-                  <span className="text-amber-dim">{t('held', { days: fmtDays(current.daysHeld) })}</span>
+                  <span className="text-amber-dim">{t('held', { days: fmtDaysT(current.daysHeld) })}</span>
                   <Info id="legend.keeper" />
                 </p>
               </>
@@ -266,7 +267,7 @@ export function Legend() {
                 <span className="text-right tabular-nums text-amber-dim">
                   {fmtDate(Date.parse(k.since))}
                   <br />
-                  {fmtDays(k.daysHeld)}
+                  {fmtDaysT(k.daysHeld)}
                 </span>
               </li>
             ))}
