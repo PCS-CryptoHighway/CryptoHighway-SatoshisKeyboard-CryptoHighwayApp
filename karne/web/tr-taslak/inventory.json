@@ -3,204 +3,24 @@
     "en": "Core NFT {{address}}",
     "tr": "Zincirde basılı eşya {{address}}"
   },
-  "card.turnAria": {
-    "en": "Turn the card",
-    "tr": "Kartı çevir"
-  },
-  "card.tapToTurn": {
-    "en": "TAP TO TURN",
-    "tr": "ÇEVİRMEK İÇİN DOKUN"
-  },
-  "tabs.scrolls": {
-    "en": "SCROLLS",
-    "tr": "SCROLL'LAR"
-  },
-  "tabs.label": {
-    "en": "{{label}} · {{count}}",
-    "tr": "{{label}} · {{count}}"
-  },
-  "detail.empty": {
-    "en": "Pick an item from the shelf.",
-    "tr": "Raftan bir eşya seç."
-  },
-  "keyboard.subtitle": {
-    "en": "{{leverage}} · level {{level}} · {{describe}}",
-    "tr": "{{leverage}} · seviye {{level}} · {{describe}}"
-  },
-  "serial.title": {
-    "en": "Season {{season}} · No. {{serial}}",
-    "tr": "Sezon {{season}} · No. {{serial}}"
-  },
-  "keyboard.positions": {
-    "en": "{{count}} positions",
-    "tr": "{{count}} pozisyon"
-  },
-  "keyboard.bestRank": {
-    "en": "Best rank",
-    "tr": "En iyi sıra"
-  },
-  "keyboard.bestRankValue": {
-    "en": "#{{rank}}",
-    "tr": "#{{rank}}"
-  },
-  "keyboard.noneYet": {
-    "en": "none yet",
-    "tr": "henüz yok"
-  },
-  "keyboard.seasonsWon": {
-    "en": "Seasons won",
-    "tr": "Kazanılan sezonlar"
-  },
-  "keyboard.governanceWeight": {
-    "en": "Governance weight",
-    "tr": "Yönetişim ağırlığı"
-  },
-  "master.title": {
-    "en": "Quantum Reforge Master {{tier}} +{{plus}}",
-    "tr": "Quantum Reforge Master {{tier}} +{{plus}}"
-  },
-  "master.caps": {
-    "en": "Caps every item at level {{level}}",
-    "tr": "Her eşyayı {{level}}. seviyede sınırlar"
-  },
-  "master.keysSpent": {
-    "en": "Quantum Reforge KEYS spent",
-    "tr": "Quantum Reforge'da harcanan KEYS"
-  },
-  "cosmetic.subtitle": {
-    "en": "{{rarity}} · {{kind}}",
-    "tr": "{{rarity}} · {{kind}}"
-  },
-  "cosmetic.source": {
-    "en": "Source",
-    "tr": "Kaynak"
-  },
-  "cosmetic.source.pack": {
-    "en": "Pack",
-    "tr": "Paket"
-  },
-  "header.title": {
-    "en": "The shelf",
-    "tr": "Raf"
-  },
-  "header.note": {
-    "en": "Standard and unconverted items stay in the game: they don’t show in your wallet and can’t be sold.",
-    "tr": "Standard ve dönüştürülmemiş eşyalar oyunda kalır: cüzdanında görünmez ve satılamaz."
-  },
-  "header.noteServer": {
-    "en": "Your keyboards, Masters and scrolls are kept by the game server with your account.",
-    "tr": "Klavyelerin, Master'ların ve scroll'ların hesabınla birlikte oyun sunucusunda tutulur."
-  },
-  "noWallet": {
-    "en": "Connect a wallet to see your items.",
-    "tr": "Eşyalarını görmek için bir cüzdan bağla."
-  },
-  "shelf.itemTitle": {
-    "en": "{{tier}} +{{plus}}",
-    "tr": "{{tier}} +{{plus}}"
-  },
-  "shelf.equippedSuffix": {
-    "en": " · equipped",
-    "tr": " · kuşanılı"
-  },
-  "shelf.level": {
-    "en": "level {{level}}",
-    "tr": "seviye {{level}}"
-  },
-  "shelf.cosmeticSub": {
-    "en": "{{rarity}} · No. {{serial}}",
-    "tr": "{{rarity}} · No. {{serial}}"
-  },
-  "scroll.copy.blurb": {
-    "en": "Stands in for an identical item in the Quantum Reforge.",
-    "tr": "Quantum Reforge'da özdeş bir eşyanın yerine geçer."
-  },
-  "scroll.boost.blurb": {
-    "en": "Makes a Quantum Reforge strike certain.",
-    "tr": "Bir Quantum Reforge vuruşunu kesinleştirir."
-  },
   "scroll.counts": {
     "en": "{{plain}} in-game · {{nft}} Core NFT",
     "tr": "{{plain}} oyun içi · {{nft}} zincirde basılı"
-  },
-  "scroll.countServer": {
-    "en": "{{n}} in-game",
-    "tr": "{{n}} oyun içi"
   },
   "scroll.convert": {
     "en": "Convert one to Core NFT · {{cost}} H2O",
     "tr": "Birini zincirde basılı eşyaya dönüştür · {{cost}} H2O"
   },
-  "toast.convertNeeds": {
-    "en": "Converting needs {{cost}} H2O",
-    "tr": "Dönüştürmek {{cost}} H2O ister"
-  },
   "toast.scrollMinted": {
     "en": "{{name}} minted as a Core NFT",
     "tr": "{{name}} zincirde basıldı"
-  },
-  "toast.mintPaid": {
-    "en": "{{cost}} H2O paid for the mint",
-    "tr": "Basım için {{cost}} H2O ödendi"
   },
   "toast.cosmeticMinted": {
     "en": "Minted as a Metaplex Core NFT",
     "tr": "Metaplex Core NFT olarak basıldı"
   },
-  "cosmetics.empty": {
-    "en": "No cosmetics yet. Open a pack, keep a Daily Streak, or win them in Merge Fall and PvP Arena.",
-    "tr": "Henüz kozmetik yok. Bir paket aç, Günlük Seri'ni sürdür ya da Merge Fall ve PvP Arena'da kazan."
-  },
-  "cosmetics.notRead": {
-    "en": "This web build doesn’t read your cosmetics from the game server yet. Every pack opening, cosmetics included, is listed on the Packs screen.",
-    "tr": "Bu web sürümü kozmetiklerini henüz oyun sunucusundan okumuyor. Kozmetikler dahil her paket açılışı Paketler ekranında listelenir."
-  },
-  "cosmetics.toPacks": {
-    "en": "Open Packs",
-    "tr": "Paketleri aç"
-  },
-  "action.equip": {
-    "en": "Equip",
-    "tr": "Kuşan"
-  },
-  "action.forgeIt": {
-    "en": "Reforge it",
-    "tr": "Reforge et"
-  },
-  "keyboard.trialNote": {
-    "en": "Trial keyboards can’t be reforged or traded.",
-    "tr": "Deneme klavyeleri reforge edilemez ve takas edilemez."
-  },
   "cosmetic.convert": {
     "en": "Convert to Core NFT · {{cost}} H2O",
     "tr": "Zincirde basılı eşyaya dönüştür · {{cost}} H2O"
-  },
-  "keyboard.state": {
-    "en": "State",
-    "tr": "Durum"
-  },
-  "keyboard.equipped": {
-    "en": "Equipped",
-    "tr": "Kuşanılı"
-  },
-  "keyboard.onShelf": {
-    "en": "On the shelf",
-    "tr": "Rafta"
-  },
-  "keyboard.trialEnds": {
-    "en": "Trial ends",
-    "tr": "Deneme bitişi"
-  },
-  "cosmetics.unknownKind": {
-    "en": "Not in this build’s catalogue",
-    "tr": "Bu sürümün kataloğunda yok"
-  },
-  "cosmetics.serial": {
-    "en": "No. {{serial}}",
-    "tr": "No. {{serial}}"
-  },
-  "cosmetics.more": {
-    "en": "Showing the first 100.",
-    "tr": "İlk 100 gösteriliyor."
   }
 }
