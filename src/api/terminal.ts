@@ -1,6 +1,7 @@
 import { TIERS, type Tier } from '@ch/sk-core/rules/keyboard'
 import type { CostBreakdown, Side } from '@ch/sk-core/rules/perps'
 import { apiGet, apiPatch, apiPost, apiPut, type ApiResult, type Parse } from './client'
+import { parseKeyboard, type SkKeyboard } from './ekonomi'
 
 // The SK terminal on the game server: the server quotes, opens, closes and signs; the web only asks and shows.
 // Typed after the server's own return statements (Server `origin/sk` 3eab805d, `src/features/sk-terminal/`; file and
@@ -375,3 +376,34 @@ export const parsePrivacy: Parse<TerminalPrivacy> = (body) => {
 }
 export const fetchPrivacy = (signal?: AbortSignal) => apiGet('/sk/terminal/privacy', parsePrivacy, { auth: true, signal })
 export const putPrivacy = (patch: Partial<TerminalPrivacy>) => apiPut('/sk/terminal/privacy', patch, parsePrivacy, { auth: true })
+
+// ── S2-b' · equipping a keyboard · sk-klavye/kusanma.service.ts (behind SK_TERMINAL_KLAVYE_ENABLED: 404 while off,
+// and then the terminal opens on the default slot, Standard +0, 1.0×) ──────────────────────────────────────────
+// GET /sk/keyboard/equipped → { equipped: SkKeyboardDTO|null, keyboards: [SkKeyboardDTO & {openPositionId}],
+// openPositionId }. `equipped` null = the default slot. `keyboards` = permanent + running trial + a Keeper's legend
+// (an ended trial, a lost legend and Masters are not there). `openPositionId`: the open Fun position on that keyboard
+// (one per keyboard; open positions stay on the keyboard that opened them when another is equipped).
+// POST /sk/keyboard/equip { keyboardId } → the same body, new state · 400 MASTER_NOT_EQUIPPABLE · 404
+// KEYBOARD_NOT_FOUND · 409 TRIAL_ENDED · LEGEND_LOST · EQUIP_BUSY. The same keyboard again → 200, the same answer.
+export const KEYBOARD_CODES = ['MASTER_NOT_EQUIPPABLE', 'KEYBOARD_NOT_FOUND', 'TRIAL_ENDED', 'LEGEND_LOST', 'EQUIP_BUSY'] as const
+export type SlotKeyboard = SkKeyboard & { openPositionId: string | null }
+export type KeyboardSlots = { equipped: SkKeyboard | null; keyboards: SlotKeyboard[]; openPositionId: string | null }
+export const parseKeyboardSlots: Parse<KeyboardSlots> = (body) => {
+  const b = obj(body)
+  if (!b || !Array.isArray(b.keyboards)) return null
+  const equipped = b.equipped === null ? null : parseKeyboard(b.equipped)
+  const openPositionId = strOrNull(b.openPositionId)
+  if ((b.equipped !== null && !equipped) || openPositionId === undefined) return null
+  const keyboards: SlotKeyboard[] = []
+  for (const x of b.keyboards) {
+    const k = parseKeyboard(x)
+    const open = strOrNull(obj(x)?.openPositionId)
+    if (!k || open === undefined || k.kind !== 'KEYBOARD') return null
+    keyboards.push({ ...k, openPositionId: open })
+  }
+  // The equipped keyboard is one of the list (the server builds both from the same rows).
+  if (equipped && !keyboards.some((k) => k.id === equipped.id && k.equipped)) return null
+  return { equipped, keyboards, openPositionId }
+}
+export const fetchKeyboardSlots = (signal?: AbortSignal) => apiGet('/sk/keyboard/equipped', parseKeyboardSlots, { auth: true, signal })
+export const postEquip = (keyboardId: string) => apiPost('/sk/keyboard/equip', { keyboardId }, parseKeyboardSlots, { auth: true })

@@ -21,6 +21,9 @@ import {
   postLaserFinish,
   postLaserStart,
   postLfkEquip,
+  postLfkForge,
+  fetchLfkForgeLog,
+  type LfkForgeResult,
   postMatchClose,
   postMatchOpen,
   postMfFinish,
@@ -47,7 +50,8 @@ import {
   type RoyaleView,
 } from '../../api/m4'
 import { holdPoll } from '../../api/poll'
-import { subscribeSession, useSession } from '../../api/session'
+import { getSession, subscribeSession, useSession } from '../../api/session'
+import { refresh as refreshEconomy } from './ekonomi'
 import { onFrame, sendFrame, useSocket, wantTopic } from '../../api/ws'
 import { CROWD_SOURCE, type Said } from '../crowd'
 
@@ -86,6 +90,8 @@ export function answer<T>(r: ApiResult<T>): M4Answer<T> {
 }
 
 type M4State = {
+  // S5-a′: each LFK item's forge record, by item id (undefined = not asked / stale).
+  forgeLog?: Record<string, { data: LfkForgeResult[] } | { data: null; failure: M4Fail } | undefined>
   lfk?: Said<LfkMe>
   mfBoard?: Said<M4Board>
   mfGames?: Said<MfGame[]>
@@ -101,7 +107,7 @@ type M4State = {
 export const useM4 = create<M4State>()(() => ({ focusPosition: null }))
 
 // Another player's session saw other rows: nothing carries over.
-subscribeSession(() => useM4.setState({ lfk: undefined, mfBoard: undefined, mfGames: undefined, arenaMe: undefined, arenaBoard: undefined, royaleStatus: undefined, duel: undefined, royale: undefined, focusPosition: null }))
+subscribeSession(() => useM4.setState({ lfk: undefined, mfBoard: undefined, mfGames: undefined, arenaMe: undefined, arenaBoard: undefined, royaleStatus: undefined, duel: undefined, royale: undefined, focusPosition: null, forgeLog: undefined }))
 
 export const LFK_MS = 15_000
 export const MF_MS = 15_000
@@ -276,6 +282,29 @@ export async function equipLfk(itemId: string, equipped: boolean): Promise<M4Ans
   return r
 }
 
+// S5-a′ · + and reforge on the server's dice. One press = one attemptId: when the first send gets no answer it is
+// sent once more with the same id (the server answers the first result again: one cost, one roll). The server's
+// refusal keeps its details (NO_GOLD { costGold }, MAX_PLUS { maxPlus }).
+export async function forgeLfk(itemId: string, action: 'plus' | 'reforge', attemptId: string = clientKey()): Promise<ApiResult<LfkForgeResult>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  let r = await postLfkForge(itemId, action, attemptId)
+  if (!r.ok && r.reason === 'offline') r = await postLfkForge(itemId, action, attemptId)
+  if (r.ok) {
+    useM4.setState((s) => ({ forgeLog: { ...s.forgeLog, [itemId]: undefined } }))
+    void refreshLfk()
+    void refreshEconomy('wallet')
+  }
+  return r
+}
+
+// The item's forge record (≤ 20, newest first), asked when its detail is open.
+export async function loadLfkForgeLog(itemId: string, signal?: AbortSignal): Promise<void> {
+  if (!getSession()) return
+  const r = await fetchLfkForgeLog(itemId, signal)
+  if (signal?.aborted) return
+  useM4.setState((s) => ({ forgeLog: { ...s.forgeLog, [itemId]: r.ok ? { data: r.data } : { data: null, failure: { reason: r.reason, ...(r.code ? { code: r.code } : {}) } } } }))
+}
+
 // ── match positions (focus, duel, royale): the terminal's endpoints with the match id ──────────────────────
 
 // Opening closes the open position first (the prototype's one key = one action).
@@ -384,6 +413,7 @@ const KNOWN_CODES = new Set([
   'ATTEMPT_ID_REUSED',
   'INVALID_ATTEMPT_ID',
   'NO_GOLD',
+  'ITEM_NOT_FOUND',
 ])
 
 // The i18n key (namespace m4) that says why the server did not do it: its own code when the client knows the words,

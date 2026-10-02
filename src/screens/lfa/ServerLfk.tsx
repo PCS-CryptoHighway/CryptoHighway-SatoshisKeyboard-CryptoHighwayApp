@@ -9,14 +9,16 @@ import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets
 import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
-import { FOCUS, LFA_BASE_BY_ID, type LfaBaseId } from '@ch/sk-core/rules/lfa'
+import { FOCUS, LFA_BASE_BY_ID, LFA_MAX_PLUS, plusChanceBps, plusCostGold, reforgeCostGold, type LfaBaseId } from '@ch/sk-core/rules/lfa'
+import { pushToast } from '../../components/fx/toastStore'
+import { checkRevealedRolls } from '../../store/sunucu/ekonomi'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
 import { useTranslation } from '../../i18n'
 import type { FocusSessionDto, LfkItem, LfkMe } from '../../api/m4'
 import { usePrices, useWatchSymbols } from '../../store/prices'
-import { endFocus, equipLfk, focusPower, matchTrade, readFocus, refreshLfk, setFocusPosition, startFocus, useM4, whyKey, type M4Fail } from '../../store/sunucu/m4'
+import { endFocus, equipLfk, focusPower, forgeLfk, loadLfkForgeLog, matchTrade, readFocus, refreshLfk, setFocusPosition, startFocus, useM4, whyKey, type M4Fail } from '../../store/sunucu/m4'
 import { useGame } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
 
@@ -81,8 +83,41 @@ export function ServerRuns({ me, now }: { me: LfkMe; now: number }) {
   )
 }
 
-// The account's items and loadout. + and reforge wait for the forge's verifiable dice: the server answers
-// FORGE_NOT_OPEN, so the buttons stay shut with the reason written beside them.
+// The account's items and loadout. + and reforge roll the forge's verifiable dice on the server (S5-a′): the press
+// sends one attemptId, the server charges the gold, rolls and answers; the screen shows that answer. The cost and
+// chance on the keys are the shared rules' (@ch/sk-core lfa, the server's same functions — tests/web4-sunucu.test.ts);
+// the server keeps the last word (402 NO_GOLD, 409 MAX_PLUS). An older server (forge closed) keeps them shut.
+
+// The item's forge record: the server's rolls, and every roll whose seed is out recomputed in this browser.
+function ForgeRecord({ itemId }: { itemId: string }) {
+  const { t } = useTranslation('m4')
+  const log = useM4((s) => s.forgeLog?.[itemId])
+  useEffect(() => {
+    if (log !== undefined) return
+    const c = new AbortController()
+    void loadLfkForgeLog(itemId, c.signal)
+    return () => c.abort()
+  }, [itemId, log])
+  if (log === undefined) return null
+  if (!log.data) return <p className="mt-1 text-[10px] text-amber-faint">{t(whyKey(log.failure))}</p>
+  if (log.data.length === 0) return <p className="mt-1 text-[10px] text-amber-faint">{t('items.log.empty')}</p>
+  const check = checkRevealedRolls(log.data.flatMap((r) => r.rolls), [])
+  return (
+    <div className="mt-2 border-t border-line pt-1.5 text-[10px] tabular-nums" data-forge-log={log.data.length}>
+      <p className="mb-0.5 tracking-[0.2em] text-amber-dim">{t('items.log.title')}</p>
+      <ul className="space-y-0.5">
+        {log.data.slice(0, 5).map((r) => (
+          <li key={r.attemptId} className={r.action === 'plus' && !r.success ? 'text-amber-dim' : 'text-amber'}>
+            {r.action === 'reforge'
+              ? t('items.log.reforge', { affix: statText(r.item.secondary), gold: fmtInt(r.costGold) })
+              : t(r.success ? 'items.log.plusOk' : 'items.log.plusFail', { plus: r.item.plus, roll: fmtInt(r.rolls[0]!.bps), chance: fmtInt(r.chanceBps ?? 0), gold: fmtInt(r.costGold) })}
+          </li>
+        ))}
+      </ul>
+      {check.checked > 0 && <p className="mt-0.5 text-amber-faint">{t('items.log.checked', { valid: check.valid, checked: check.checked })}</p>}
+    </div>
+  )
+}
 export function ServerLfaItems({ me }: { me: LfkMe }) {
   const { t } = useTranslation('lfk')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -95,6 +130,35 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
     const r = await equipLfk(it.id, on)
     setFail(r.ok ? null : r)
     play(r.ok ? 'click' : 'hiss', { gain: 0.5 })
+  }
+
+  const [forging, setForging] = useState<'plus' | 'reforge' | null>(null)
+  const forge = async (it: LfkItem, action: 'plus' | 'reforge', target: Element | null) => {
+    if (forging) return
+    setForging(action)
+    const r = await forgeLfk(it.id, action)
+    setForging(null)
+    if (!r.ok) {
+      play('tick', { gain: 0.4 })
+      const cost = typeof r.details?.costGold === 'number' ? r.details.costGold : action === 'plus' ? plusCostGold(it.plus) : reforgeCostGold(it.rarity)
+      if (r.code === 'NO_GOLD') pushToast({ tone: 'risk', title: t(action === 'plus' ? 'toast.plusNoGold' : 'toast.reforgeNoGold', { gold: fmtInt(cost) }) })
+      else pushToast({ tone: 'risk', title: t(whyKey(r)) })
+      return
+    }
+    const d = r.data
+    play('hammer', { gain: 0.6 })
+    if (d.action === 'reforge') {
+      emitAt(target, 'ember', 24, 1)
+      pushToast({ tone: 'good', title: t('toast.reforged'), body: t('toast.reforgedBody', { affix: statText(d.item.secondary) }) })
+    } else if (d.success) {
+      play('stamp', { gain: 0.6 })
+      emitAt(target, 'spark', 36, 1.2)
+      pushToast({ tone: 'good', title: label(d.item), body: t('toast.plusOkBody', { roll: fmtInt(d.rolls[0]!.bps), chance: fmtInt(d.chanceBps ?? 0) }) })
+    } else {
+      play('hiss', { gain: 0.4 })
+      emitAt(target, 'steam', 14, 0.8)
+      pushToast({ tone: 'info', title: t('toast.plusFail'), body: t('toast.plusFailBody', { roll: fmtInt(d.rolls[0]!.bps), chance: fmtInt(d.chanceBps ?? 0), plus: d.item.plus }) })
+    }
   }
 
   return (
@@ -162,7 +226,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-amber">{label(selected)}</p>
               <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
-                {RARITY_LABEL[selected.rarity]}
+                {selected.serial != null && selected.season != null ? t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial) }) : RARITY_LABEL[selected.rarity]}
               </p>
             </div>
           </div>
@@ -193,13 +257,37 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
             <button type="button" onPointerDown={() => void equip(selected, !selected.equipped)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber">
               {selected.equipped ? t('items.unequip') : t('m4:items.equip')}
             </button>
-            <button type="button" disabled className="rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber opacity-40">
-              +{selected.plus + 1}
-            </button>
+            {me.forgeOpen ? (
+              <button
+                type="button"
+                data-lfk-forge="plus"
+                disabled={selected.plus >= LFA_MAX_PLUS || forging != null}
+                onPointerDown={(e) => void forge(selected, 'plus', e.currentTarget)}
+                className="pressable rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber disabled:opacity-40"
+              >
+                {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus)), pct: plusChanceBps(selected.plus) / 100 })}
+              </button>
+            ) : (
+              <button type="button" disabled className="rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber opacity-40">
+                +{selected.plus + 1}
+              </button>
+            )}
+            {me.forgeOpen && (
+              <button
+                type="button"
+                data-lfk-forge="reforge"
+                disabled={forging != null}
+                onPointerDown={(e) => void forge(selected, 'reforge', e.currentTarget)}
+                className="pressable col-span-2 rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40"
+              >
+                {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity)) })}
+              </button>
+            )}
           </div>
           <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-dim">
-            {t('m4:items.forgeLocked', { why: me.forgeRequires ?? t('m4:code.FORGE_NOT_OPEN') })} <Info id="lfa.plus" /> <Info id="lfa.reforge" />
+            {me.forgeOpen ? t('detail.dice') : t('m4:items.forgeLocked', { why: me.forgeRequires ?? t('m4:code.FORGE_NOT_OPEN') })} <Info id="lfa.plus" /> <Info id="lfa.reforge" />
           </p>
+          {me.forgeOpen && <ForgeRecord itemId={selected.id} />}
         </div>
       )}
     </section>

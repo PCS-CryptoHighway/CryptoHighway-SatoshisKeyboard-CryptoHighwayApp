@@ -1687,7 +1687,14 @@
     "code.MAX_PLUS",
     "code.ATTEMPT_ID_REUSED",
     "code.INVALID_ATTEMPT_ID",
-    "code.NO_GOLD"
+    "code.NO_GOLD",
+    "code.ITEM_NOT_FOUND",
+    "items.log.title",
+    "items.log.plusOk",
+    "items.log.plusFail",
+    "items.log.reforge",
+    "items.log.checked",
+    "items.log.empty"
   ],
   "manipulation": [
     "kind.whaleBuy",
@@ -2134,7 +2141,17 @@
     "board.equipped",
     "board.heldServer",
     "board.pnlOffline",
-    "board.copyBlocked"
+    "board.copyBlocked",
+    "dock.server.defaultSlot",
+    "dock.server.defaultName",
+    "dock.server.defaultLeverage",
+    "dock.server.positionHere",
+    "dock.server.openSuffix",
+    "server.code.KEYBOARD_NOT_FOUND",
+    "server.code.MASTER_NOT_EQUIPPABLE",
+    "server.code.TRIAL_ENDED",
+    "server.code.LEGEND_LOST",
+    "server.code.EQUIP_BUSY"
   ],
   "transparency": [
     "eyebrow",

@@ -1,4 +1,5 @@
 import { apiRequest, inData, type Parse } from './client'
+import { parseRoll, type DiceRoll } from './ekonomi'
 
 // The M4 games on the game server (Server `origin/sk` 24b2d3c7): LFK (LASER runs, LSA focus sessions, LFK items),
 // SK Merge Fall, the arena (duel queue, duels, royales) and BTC Fall v2. Types follow the server's own return
@@ -107,6 +108,11 @@ export type LfkItem = {
   secondary: { label: string; unit: string; value: number }
   active: { id: string; name: string; durationMs: number }
   equipped: boolean
+  // S5-a′ (Server-3): "No. 1001…" (null on an item born before it), the season it dropped in, reforges made.
+  // An older server sends none of the three: null.
+  serial: number | null
+  season: number | null
+  reforges: number | null
 }
 const stat = (v: unknown) => {
   const s = obj(v)
@@ -136,7 +142,12 @@ export const parseLfkItem = (v: unknown): LfkItem | null => {
     active,
     equipped: bool(e.equipped),
   }
-  return Object.values(item).every((x) => x != null) ? (item as LfkItem) : null
+  if (!Object.values(item).every((x) => x != null)) return null
+  const serial = e.serial === undefined ? null : orNull(e.serial, num)
+  const season = e.season === undefined ? null : num(e.season)
+  const reforges = e.reforges === undefined ? null : num(e.reforges)
+  if (serial === undefined || (e.season !== undefined && season == null) || (e.reforges !== undefined && reforges == null)) return null
+  return { ...(item as Omit<LfkItem, 'serial' | 'season' | 'reforges'>), serial, season, reforges }
 }
 
 // laserBasla → LaserBaslangic. `targetSeed` = seedHash(`${seed}:${runId}`); the client draws targetCode(targetSeed, i, lit).
@@ -315,6 +326,10 @@ export type LfkMe = {
   openFocus: FocusSessionDto | null
   board: M4Board & { windowStart: string }
   forgeRequires: string | null
+  // S5-a′: the forge is open (+ and reforge roll the M2 dice); `seed` is the next roll's commitment, shown before
+  // the roll. An older server: open false, as it answered FORGE_NOT_OPEN.
+  forgeOpen: boolean
+  forgeSeed: { hash: string; nonceCount: number; rotateAt: number } | null
 }
 export const parseLfkMe: Parse<LfkMe> = inData((data) => {
   const d = obj(data)
@@ -329,7 +344,11 @@ export const parseLfkMe: Parse<LfkMe> = inData((data) => {
   const runs = list(d.runs, lfkRun)
   const forge = obj(d.forge)
   if (!board || windowStart == null || openFocus === undefined || !items || !loadout || slots == null || !runs || !forge) return null
-  return { items, loadout, slots, runs, openFocus, board: { ...board, windowStart }, forgeRequires: str(forge.requires) }
+  const sd = obj(forge.seed)
+  const forgeSeed = sd && str(sd.hash) && num(sd.nonceCount) != null && num(sd.rotateAt) != null ? { hash: sd.hash as string, nonceCount: sd.nonceCount as number, rotateAt: sd.rotateAt as number } : null
+  const forgeOpen = forge.open === true
+  if (forgeOpen && !forgeSeed) return null
+  return { items, loadout, slots, runs, openFocus, board: { ...board, windowStart }, forgeRequires: str(forge.requires), forgeOpen, forgeSeed }
 })
 
 export const fetchLfkMe = (signal?: AbortSignal) => get('/sk/lfk/me', parseLfkMe, signal)
@@ -347,8 +366,42 @@ export const parseEquip: Parse<{ item: LfkItem; loadout: LfkItem[] }> = inData((
   return item && loadout ? { item, loadout } : null
 })
 export const postLfkEquip = (itemId: string, equipped: boolean) => post(`/sk/lfk/items/${id(itemId)}/equip`, { equipped }, parseEquip)
-// Answers 409 FORGE_NOT_OPEN until the verifiable dice (M2) open; nothing else is ever parsed from it.
-export const postLfkForge = (itemId: string, action: 'plus' | 'reforge') => post(`/sk/lfk/items/${id(itemId)}/${action}`, {}, () => null)
+// S5-a′ (Server-3): + and reforge roll the M2 dice on the server (lfk.service.ts esyaDemirci → DemirciSonucu).
+// POST /sk/lfk/items/:id/plus|reforge { attemptId } → 201 { data } · 200 the same attemptId's first answer ·
+// 402 NO_GOLD { costGold, action } · 409 MAX_PLUS { plus, maxPlus } · 409 ATTEMPT_ID_REUSED · 400 INVALID_ATTEMPT_ID ·
+// 404 ITEM_NOT_FOUND. + never burns the item; reforge always lands (two rolls pick the secondary power).
+export type LfkForgeResult = {
+  attemptId: string
+  action: 'plus' | 'reforge'
+  success: boolean
+  costGold: number
+  chanceBps: number | null
+  rolls: DiceRoll[]
+  seed: { hash: string; rotated: boolean }
+  item: LfkItem
+  createdAt: string
+}
+export const parseLfkForgeResult = (v: unknown): LfkForgeResult | null => {
+  const d = obj(v)
+  const attemptId = str(d?.attemptId)
+  const action = d?.action === 'plus' || d?.action === 'reforge' ? d.action : null
+  const success = bool(d?.success)
+  const costGold = num(d?.costGold)
+  const chanceBps = d ? orNull(d.chanceBps, num) : undefined
+  const rolls = list(d?.rolls, parseRoll)
+  const sd = obj(d?.seed)
+  const item = parseLfkItem(d?.item)
+  const createdAt = str(d?.createdAt)
+  if (!attemptId || !action || success == null || costGold == null || chanceBps === undefined || !rolls || !sd || !str(sd.hash) || bool(sd.rotated) == null || !item || !createdAt) return null
+  // + is one roll with its threshold; reforge two rolls and no threshold.
+  if (action === 'plus' ? rolls.length !== 1 || chanceBps == null : rolls.length !== 2 || chanceBps != null) return null
+  return { attemptId, action, success, costGold, chanceBps, rolls, seed: { hash: sd.hash as string, rotated: sd.rotated as boolean }, item, createdAt }
+}
+export const ATTEMPT_ID = /^[A-Za-z0-9_-]{8,64}$/
+export const postLfkForge = (itemId: string, action: 'plus' | 'reforge', attemptId: string) =>
+  post(`/sk/lfk/items/${id(itemId)}/${action}`, { attemptId }, inData(parseLfkForgeResult))
+// GET /sk/lfk/items/:id/forge-log → { data: DemirciSonucu[] } newest first, ≤ 20; a roll whose seed is out carries it.
+export const fetchLfkForgeLog = (itemId: string, signal?: AbortSignal) => get(`/sk/lfk/items/${id(itemId)}/forge-log`, inData((d) => list(d, parseLfkForgeResult)), signal)
 
 // ── SK Merge Fall (/sk/merge-fall/*, bare) · sk-merge-fall/merge-fall.service.ts ─────────────────
 

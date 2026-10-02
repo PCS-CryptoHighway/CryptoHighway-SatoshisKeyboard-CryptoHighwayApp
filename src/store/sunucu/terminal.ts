@@ -6,6 +6,7 @@ import type { ApiFailure, ApiResult } from '../../api/client'
 import { holdPoll } from '../../api/poll'
 import { getSession, subscribeSession } from '../../api/session'
 import {
+  fetchKeyboardSlots,
   fetchPositions,
   fetchPrivacy,
   fetchSigningKey,
@@ -15,9 +16,11 @@ import {
   postClose,
   postOpen,
   postBoardCopy,
+  postEquip,
   postQuote,
   putPrivacy,
   type BoardCopy,
+  type KeyboardSlots,
   type OpenRequest,
   type QuoteRequest,
   type ServerPosition,
@@ -53,6 +56,8 @@ type ServerTerminalState = {
   signingKey?: Said<SigningKey>
   // The player's board privacy on the server (S2-b' `SkTerminalPrivacy`): read when the Ranked panel is up.
   privacy?: Said<TerminalPrivacy>
+  // The equipped keyboard and the equippable ones (S2-b' /sk/keyboard/*); 'closed' while the flag is off.
+  slots?: Said<KeyboardSlots>
   // Verify taps, by trade id: 'checking' while WebCrypto works.
   verdicts: Record<string, Verdict | 'checking'>
 }
@@ -69,7 +74,7 @@ const closingHere = new Set<string>()
 subscribeSession(() => {
   closeKeys.clear()
   closingHere.clear()
-  useServerTerminal.setState({ positions: undefined, trades: undefined, signingKey: undefined, privacy: undefined, verdicts: {} }, true)
+  useServerTerminal.setState({ positions: undefined, trades: undefined, signingKey: undefined, privacy: undefined, slots: undefined, verdicts: {} }, true)
 })
 
 export const POSITIONS_MS = 5_000
@@ -287,4 +292,38 @@ export async function setServerPrivacy(patch: Partial<TerminalPrivacy>): Promise
 export async function copyFromBoard(userId: string): Promise<ApiResult<BoardCopy>> {
   if (!getSession()) return { ok: false, reason: 'signed-out' }
   return postBoardCopy(userId)
+}
+
+// ── S2-b' · the keyboard slot ─────────────────────────────────────────────────────────────────────────────────
+export const SLOTS_MS = 30_000
+
+// While the dock is up: the server's slots, again every 30 s and whenever positions change (one open position per
+// keyboard). Nothing without a session.
+export function holdKeyboardSlots(): () => void {
+  const stopPoll = holdPoll('sk/keyboard/equipped', SLOTS_MS, fetchKeyboardSlots, (r) => useServerTerminal.setState({ slots: said(r) }), true)
+  const stopDirty = onFrame('positionsDirty', () => {
+    if (getSession()) void refreshKeyboardSlots()
+  })
+  return () => {
+    stopPoll()
+    stopDirty()
+  }
+}
+
+export async function refreshKeyboardSlots(signal?: AbortSignal): Promise<void> {
+  if (!getSession()) return
+  const uid = getSession()?.uid
+  const r = await fetchKeyboardSlots(signal)
+  if (signal?.aborted || getSession()?.uid !== uid) return
+  useServerTerminal.setState({ slots: said(r) })
+}
+
+// Equipping is the server's: the dock shows the new keyboard only once the server answered with it. Open positions
+// stay on the keyboard that opened them.
+export async function equipKeyboard(keyboardId: string): Promise<ApiResult<KeyboardSlots>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  const r = await postEquip(keyboardId)
+  if (r.ok) useServerTerminal.setState({ slots: { data: r.data } })
+  else if (r.code === 'TRIAL_ENDED' || r.code === 'LEGEND_LOST' || r.code === 'KEYBOARD_NOT_FOUND') void refreshKeyboardSlots()
+  return r
 }

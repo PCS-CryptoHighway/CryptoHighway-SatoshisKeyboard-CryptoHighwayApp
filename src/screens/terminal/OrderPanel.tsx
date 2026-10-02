@@ -291,6 +291,7 @@ export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Si
   // 404s with the server's own code are about that thing, not a closed terminal.
   if (r.code === 'POSITION_NOT_FOUND') return tGlobal('terminal:server.code.POSITION_NOT_FOUND')
   if (r.code === 'PLAYER_NOT_FOUND') return tGlobal('terminal:server.code.PLAYER_NOT_FOUND')
+  if (r.code === 'KEYBOARD_NOT_FOUND') return tGlobal('terminal:server.code.KEYBOARD_NOT_FOUND')
   if (r.code === 'SIGNING_KEY_MISSING') return tGlobal('terminal:server.code.SIGNING_KEY_MISSING')
   if (r.reason === 'closed') return tGlobal('terminal:server.closed')
   if (r.reason === 'offline') return tGlobal('terminal:server.offline')
@@ -317,6 +318,10 @@ export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Si
     case 'KEYBOARD_CHANGED':
     case 'COPY_BLOCKED':
     case 'NOTHING_TO_COPY':
+    case 'MASTER_NOT_EQUIPPABLE':
+    case 'TRIAL_ENDED':
+    case 'LEGEND_LOST':
+    case 'EQUIP_BUSY':
       return tGlobal(`terminal:server.code.${r.code}`)
     case 'MATCH_MARKET':
       return tGlobal('terminal:server.code.MATCH_MARKET', { market: typeof r.details?.marketId === 'string' ? r.details.marketId : '—' })
