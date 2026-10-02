@@ -1,0 +1,306 @@
+{
+  "kind.pump": {
+    "en": "PUMP",
+    "tr": "PUMP"
+  },
+  "kind.dump": {
+    "en": "DUMP",
+    "tr": "DUMP"
+  },
+  "sideLower.long": {
+    "en": "long",
+    "tr": "long"
+  },
+  "sideLower.short": {
+    "en": "short",
+    "tr": "short"
+  },
+  "sideLower.buy": {
+    "en": "buy",
+    "tr": "alım"
+  },
+  "sideLower.sell": {
+    "en": "sell",
+    "tr": "satış"
+  },
+  "orderKind.close": {
+    "en": "close",
+    "tr": "kapanış"
+  },
+  "orderKind.liquidation": {
+    "en": "liquidation",
+    "tr": "likidasyon"
+  },
+  "time.secondsAgo": {
+    "en": "{{n}}s ago",
+    "tr": "{{n}} sn önce"
+  },
+  "time.seconds": {
+    "en": "{{n}}s",
+    "tr": "{{n}} sn"
+  },
+  "whale.bought": {
+    "en": "A whale bought about {{amount}} at once.",
+    "tr": "Bir balina tek seferde yaklaşık {{amount}} aldı."
+  },
+  "whale.sold": {
+    "en": "A whale sold about {{amount}} at once.",
+    "tr": "Bir balina tek seferde yaklaşık {{amount}} sattı."
+  },
+  "whale.pump": {
+    "en": "Buyers pile in over {{seconds}} seconds.",
+    "tr": "Alıcılar {{seconds}} saniye boyunca yığılıyor."
+  },
+  "whale.dump": {
+    "en": "Sellers dump over {{seconds}} seconds.",
+    "tr": "Satıcılar {{seconds}} saniye boyunca boşaltıyor."
+  },
+  "alarms.quiet": {
+    "en": "Quiet book: no whale, pump or dump in the last 30 seconds.",
+    "tr": "Sakin emir defteri: son 30 saniyede balina, pump ya da dump yok."
+  },
+  "board.of": {
+    "en": "of {{total}}",
+    "tr": "/ {{total}}"
+  },
+  "board.leaderCutoff": {
+    "en": "leader {{pct}} · cutoff in {{time}}",
+    "tr": "lider {{pct}} · kesime {{time}}"
+  },
+  "toast.openedLong": {
+    "en": "LONG {{inst}} · {{leverage}}",
+    "tr": "LONG {{inst}} · {{leverage}}"
+  },
+  "toast.openedShort": {
+    "en": "SHORT {{inst}} · {{leverage}}",
+    "tr": "SHORT {{inst}} · {{leverage}}"
+  },
+  "toast.filled": {
+    "en": "Filled {{amount}} at ${{price}}. You moved the price {{pct}}.",
+    "tr": "{{amount}}, ${{price}} fiyatından doldu. Fiyatı {{pct}} oynattın."
+  },
+  "toast.noGold": {
+    "en": "This position costs {{gold}} gold",
+    "tr": "Bu pozisyon {{gold}} gold tutar"
+  },
+  "toast.tooBig": {
+    "en": "The book can’t take an order this big",
+    "tr": "Emir defteri bu kadar büyük bir emri kaldıramaz"
+  },
+  "toast.noKeyboard": {
+    "en": "Equip a keyboard first",
+    "tr": "Önce bir klavye kuşan"
+  },
+  "ticket.title": {
+    "en": "MARKET ORDER · {{inst}}",
+    "tr": "PİYASA EMRİ · {{inst}}"
+  },
+  "ticket.long": {
+    "en": "↑ LONG",
+    "tr": "↑ LONG"
+  },
+  "ticket.short": {
+    "en": "↓ SHORT",
+    "tr": "↓ SHORT"
+  },
+  "ticket.keyboard": {
+    "en": "Keyboard",
+    "tr": "Klavye"
+  },
+  "ticket.noKeyboard": {
+    "en": "none equipped",
+    "tr": "kuşanılı klavye yok"
+  },
+  "ticket.avgFill": {
+    "en": "Average fill",
+    "tr": "Ortalama dolum"
+  },
+  "ticket.impact": {
+    "en": "Your impact",
+    "tr": "Fiyat etkin"
+  },
+  "ticket.levels": {
+    "en": "{{pct}} · {{n}} levels",
+    "tr": "{{pct}} · {{n}} kademe"
+  },
+  "ticket.cost": {
+    "en": "Cost",
+    "tr": "Maliyet"
+  },
+  "ticket.costValue": {
+    "en": "{{gold}} gold · no H2O",
+    "tr": "{{gold}} gold · H2O yok"
+  },
+  "ticket.connect": {
+    "en": "Connect a wallet to trade",
+    "tr": "İşlem için bir cüzdan bağla"
+  },
+  "ticket.tooBig": {
+    "en": "The book can’t take this size",
+    "tr": "Emir defteri bu büyüklüğü kaldıramaz"
+  },
+  "ticket.openLong": {
+    "en": "Open LONG · {{amount}}",
+    "tr": "LONG aç · {{amount}}"
+  },
+  "ticket.openShort": {
+    "en": "Open SHORT · {{amount}}",
+    "tr": "SHORT aç · {{amount}}"
+  },
+  "ticket.changeKeyboard": {
+    "en": "Change keyboard",
+    "tr": "Klavyeyi değiştir"
+  },
+  "book.title": {
+    "en": "ORDER BOOK · IN-GAME",
+    "tr": "EMİR DEFTERİ · OYUN İÇİ"
+  },
+  "book.spread": {
+    "en": "spread {{pct}}%",
+    "tr": "makas %{{pct}}"
+  },
+  "book.walks": {
+    "en": "Your {{side}} walks {{n}} levels past what’s shown.",
+    "tr": "{{side}} emrin gösterilenin {{n}} kademe ötesine yürür."
+  },
+  "book.eatsOne": {
+    "en": "Your {{side}} eats {{n}} level, outlined.",
+    "tr": "{{side}} emrin {{n}} kademeyi yer, çerçeveli."
+  },
+  "book.eatsMany": {
+    "en": "Your {{side}} eats {{n}} levels, outlined.",
+    "tr": "{{side}} emrin {{n}} kademe yer, çerçeveli."
+  },
+  "position.prices": {
+    "en": "entry ${{entry}} · mark ${{mark}} · liq <liq>${{liq}}</liq>",
+    "tr": "giriş ${{entry}} · mark ${{mark}} · lik <liq>${{liq}}</liq>"
+  },
+  "position.closingNow": {
+    "en": "closing now ≈ {{amount}}",
+    "tr": "şimdi kapansa ≈ {{amount}}"
+  },
+  "positions.title": {
+    "en": "YOUR POSITIONS · IN-GAME MARKET",
+    "tr": "POZİSYONLARIN · OYUN İÇİ PİYASA"
+  },
+  "positions.empty": {
+    "en": "No open position. A market order from the ticket moves the price the moment it fills.",
+    "tr": "Açık pozisyon yok. Biletten verilen piyasa emri, dolduğu an fiyatı oynatır."
+  },
+  "positions.liquidated": {
+    "en": "LIQUIDATED",
+    "tr": "LİKİDE EDİLDİ"
+  },
+  "positions.trialEnded": {
+    "en": "TRIAL ENDED",
+    "tr": "DENEME BİTTİ"
+  },
+  "positions.closed": {
+    "en": "CLOSED",
+    "tr": "KAPANDI"
+  },
+  "records.title": {
+    "en": "ORDER AND MATCH RECORDS",
+    "tr": "EMİR VE EŞLEŞME KAYITLARI"
+  },
+  "records.today": {
+    "en": "Today · sealed until the cutoff",
+    "tr": "Bugün · kesime kadar mühürlü"
+  },
+  "records.opensIn": {
+    "en": "Opens to everyone in {{time}}. Until then only you see your own orders.",
+    "tr": "{{time}} sonra herkese açılır. O zamana dek kendi emirlerini yalnız sen görürsün."
+  },
+  "records.noOrders": {
+    "en": "No orders from you today.",
+    "tr": "Bugün senden emir yok."
+  },
+  "records.previous": {
+    "en": "Previous day · open",
+    "tr": "Önceki gün · açık"
+  },
+  "records.biggest": {
+    "en": "The biggest pushes, with names.",
+    "tr": "En büyük itişler, adlarıyla."
+  },
+  "page.kicker": {
+    "en": "MANIPULATION MODE · FUN",
+    "tr": "MANİPÜLASYON MODU · FUN"
+  },
+  "page.badge": {
+    "en": "IN-GAME MARKET",
+    "tr": "OYUN İÇİ PİYASA"
+  },
+  "page.title": {
+    "en": "Move the market",
+    "tr": "Piyasayı oynat"
+  },
+  "page.intro": {
+    "en": "One shared in-game market for the virtual tokens players launch. Only real players’ orders move a price, yours included. Nothing real changes hands.",
+    "tr": "Oyuncuların çıkardığı sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez."
+  },
+  "page.launchLink": {
+    "en": "Launch a token →",
+    "tr": "Bir token çıkar →"
+  },
+  "chart.simBadge": {
+    "en": "SIM",
+    "tr": "SIM"
+  },
+  "chart.h1": {
+    "en": "1h",
+    "tr": "1s"
+  },
+  "chart.m5": {
+    "en": "5m",
+    "tr": "5dk"
+  },
+  "show.movedToPool": {
+    "en": "${{ticker}} moved to the pool",
+    "tr": "${{ticker}} havuza geçti"
+  },
+  "show.marketCap": {
+    "en": "market cap ${{cap}} · virtual token",
+    "tr": "piyasa değeri ${{cap}} · sanal token"
+  },
+  "show.creatorGraduated": {
+    "en": "Your launch filled its curve. Half of every trade’s fee keeps coming to you.",
+    "tr": "Lansmanın eğrisini doldurdu. Her işlem ücretinin yarısı sana gelmeye devam eder."
+  },
+  "show.holderGraduated": {
+    "en": "A token in your bag filled its curve and moved to the pool.",
+    "tr": "Çantandaki bir token eğrisini doldurdu ve havuza geçti."
+  },
+  "show.watcherGraduated": {
+    "en": "It filled its curve and moved to the pool.",
+    "tr": "Eğrisini doldurdu ve havuza geçti."
+  },
+  "show.ruggerSold": {
+    "en": "You sold your launch bag. It shows as RUG on the token’s trade list.",
+    "tr": "Lansman çantanı sattın. Tokenın işlem listesinde RUG olarak görünür."
+  },
+  "show.ruggerSoldFor": {
+    "en": "You sold your launch bag: {{proceeds}}. It shows as RUG on the token’s trade list.",
+    "tr": "Lansman çantanı sattın: {{proceeds}}. Tokenın işlem listesinde RUG olarak görünür."
+  },
+  "show.creatorSold": {
+    "en": "The creator sold the launch bag.",
+    "tr": "Yaratıcı lansman çantasını sattı."
+  },
+  "show.creatorSoldFell": {
+    "en": "The creator sold the launch bag. The price fell {{pct}}%.",
+    "tr": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü."
+  },
+  "show.creatorSoldFellHolder": {
+    "en": "The creator sold the launch bag. The price fell {{pct}}%, and your bag with it.",
+    "tr": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü, çantan da onunla."
+  },
+  "records.noPushes": {
+    "en": "No named pushes yet: they are real players’ orders, published by the game server.",
+    "tr": "Henüz adlı itiş yok: bunlar oyun sunucusunun yayımladığı gerçek oyuncu emirleridir."
+  },
+  "market.emptyBody": {
+    "en": "Instruments are the virtual tokens players launch, traded on real orders. None is listed here yet, and no price is drawn in its place. Your own launches trade on the launch screen.",
+    "tr": "Enstrümanlar oyuncuların çıkardığı sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür."
+  }
+}
