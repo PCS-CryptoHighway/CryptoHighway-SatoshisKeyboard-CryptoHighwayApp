@@ -635,28 +635,7 @@
     "vote.leadServer"
   ],
   "events": [
-    "category.crypto",
-    "category.economics",
-    "category.sports",
-    "category.crypto.note",
-    "category.demo.note",
-    "side.no",
-    "toast.closed",
-    "header.nextUpdate",
-    "header.demoEvents",
-    "header.title",
-    "header.intro",
-    "header.backToArcade",
-    "list.loading",
-    "list.connect",
-    "market.closesIn",
-    "market.now",
-    "ticket.pays",
-    "ticket.buy",
-    "positions.empty",
-    "positions.closedMarket",
-    "positions.now",
-    "resolved.empty"
+    "list.loading"
   ],
   "forge": [
     "header.eyebrow",
