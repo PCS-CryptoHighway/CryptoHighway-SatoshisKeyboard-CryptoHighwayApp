@@ -1,1 +1,7 @@
-{}
+{
+  "side.yes": "EVET",
+  "toast.noFunds": "Yeterli sanal dolar yok",
+  "header.kicker": "OLAY PİYASALARI",
+  "positions.title": "POZİSYONLARIN",
+  "resolved.title": "ÇÖZÜLENLER"
+}

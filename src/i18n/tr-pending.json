@@ -640,11 +640,8 @@
     "category.sports",
     "category.crypto.note",
     "category.demo.note",
-    "side.yes",
     "side.no",
     "toast.closed",
-    "toast.noFunds",
-    "header.kicker",
     "header.nextUpdate",
     "header.demoEvents",
     "header.title",
@@ -656,11 +653,9 @@
     "market.now",
     "ticket.pays",
     "ticket.buy",
-    "positions.title",
     "positions.empty",
     "positions.closedMarket",
     "positions.now",
-    "resolved.title",
     "resolved.empty"
   ],
   "forge": [
