@@ -2,6 +2,26 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-03 · WEB TR bağımsız denetimi (KARAR 23; taslakları yazan onaylamaz — bu oturum hiçbirini yazmadı), dal `w-tr2` ← `origin/w-tr` ad808be, worktree `CryptoHighwayApp-tr2` (Fable 5.1 · High; orkestra dilimi) — yalnız TR dosyaları + tr-pending + taslak klasörü + 1 test fikstürü, ürün kodu yok
+
+**Ne yapıldı:** 26 web namespace'inin 1717 taslak satırı tek tek EN ile okundu (anlam · sayı/birim · yer tutucu/tag · rol kelimesi Server `sk` f7b4404f + iOS `sk` 8b18c89e + web onaylı TR'de grep · marka 0 · simulated/demo 0 · KARAR 52 biçim · sığma = karakter bütçesi). Sınıflar: **A** onaylı →
+`src/i18n/tr/<ns>.json`, pending'den düştü · **B** düzelttiğim → taslakta kaldı, **pending** (yazan onaylamaz) · **C** emin değilim → pending + gerekçe · **D** README'nin 13 rol çatışması → dokunulmadı, pending; anahtarlar listelendi.
+Defter, gerekçeler ve bulgular: `karne/web/tr-taslak/DENETIM-2026-10-02.md`. Namespace başına commit (28 commit, 57e8af0…355559e).
+
+| | taslak | A onaylı | B düzeltildi | C emin değil | D çatışma | pending kalan |
+|---|---|---|---|---|---|---|
+| web 26 ns | 1717 | **1578** | 33 | 6 | 100 | **139** |
+| ⓘ info | 64 override | 0 (dokunulmadı) | — | — | — | 297 (233 sunucu + 64 override; kod Web-6) |
+| **toplam pending** | | | | | | **2014 → 436** |
+
+**Kanıt:** `tsc` 0 · `vitest run` **62 süit · 604/604** (parite + dil kapısı + D1 + ürün yüzeyi/KARAR 22 + btcfall i18n dahil; silinen test 0) · her commit öncesi i18n süitleri (12 dosya · 97) + `ad-tarama` 0 isabet ·
+`info-tr-al --check` (SK_SERVER_REF=f7b4404f) temiz: 252 sayfa · EN 1716 · TR 1419 · pending 297 · stale 0. Test fikstürü: `tests/i18n-d1.test.ts` sabit `landing:prompt.press` yerine pending listesinden ilk anahtarı okur (btcfall fikstürüyle aynı yol).
+İki kapı testi satır düzeltti: `tests/btcfall/i18n.test.ts` `tr-denetim` "negation added" (`-medir` eki, yanlış alarm) → `server.preview` yeniden yazıldı (B); `tests/urun-yuzeyi.test.ts` KARAR 22 izin listesi yalnız "Jupiter verified" → `terminal:token.verified` TR "Jupiter verified" (B).
+
+**Ölçülemedi:** taslakların ekranda sığması (taslak ekrana çıkmıyor; karakter bütçesi uygulandı, riskli 4 etiket DENETIM F'de) · `agent` komut örnekleri ("on Jupiter" → "on-chain") ayrıştırıcıda doğrulanamadı → C.
+
+**Açık:** (1) **D 100 satır** → karar oturumu 13 çatışmayı kapatınca taşınır (`DENETIM` D tablosu anahtar anahtar). (2) **B 33 + C 6** → sonraki bağımsız denetçi. (3) ⓘ 64 override → `web-overrides.json` `tr` + betik (Web-6 kod). (4) KARAR 22 **EN tarafı**: 7 namespace'in EN kataloğunda marka adı duruyor (DENETIM F listesi) — kod/içerik dilimi. (5) EN "DEMO DATA"/"SIM"/"Play battery" + U+2212 — EN düzeltmeleri (F). (6) `fmtDays` TR'de İngilizce (önceki dilimden). (7) TR kapısı kapalı kalır (436 > 0). (8) `w-tr2` → `main` ff orkestranın.
+
 ## 2026-10-02 · WEB TR denetimi + çeviri (KARAR 23; yazan onaylamaz), dal `w-tr` ← `origin/w-web4` 7a68743, worktree `CryptoHighwayApp-tr` (Opus 5.5 · Medium; orkestra dilimi) — yalnız TR dosyaları + tr-pending, kod yok
 
 **(1) Onay (393):** `tr-onay.ts` mantığı, Server `origin/sk` f7b4404f + iOS `origin/sk` 8b18c89e + web onaylı namespace'ler; aynı EN metnin onaylı TR'si,
