@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resources, setLang, t } from '../src/i18n'
+import { PENDING, resources, setLang, t } from '../src/i18n'
 import { visiblePath } from '@ch/sk-core/rules/trial'
 
 // W2-D1: landing, strike, wallet, appbar. Guards that are not about key parity alone.
@@ -33,7 +33,9 @@ describe('i18n W2-D1', () => {
   it('an approved TR line replaces EN, a pending one falls back to EN', () => {
     setLang('tr')
     expect(t('landing:intro.line1')).toBe("> 2009. Satoshi Bitcoin'i bu klavyede yazdı.")
-    expect(t('landing:prompt.press')).toBe('Press any key to wake it')
+    // Any key still pending falls back to English (the list shrinks as Turkish is approved).
+    const [ns, keys] = Object.entries(PENDING).find(([, k]) => k.length > 0) ?? []
+    if (ns && keys) expect(t(`${ns}:${keys[0]}`)).toBe(resources.en[ns]![keys[0]!])
     setLang('en')
     expect(t('landing:intro.line1')).toBe('> 2009. Satoshi wrote Bitcoin on this keyboard.')
   })
