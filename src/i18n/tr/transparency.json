@@ -1,3 +1,12 @@
 {
-  "emission.day": "Gün"
+  "figure.reserve": "GERİ ALIM REZERVİ",
+  "figure.stock": "SATIŞTAKİ KEYS",
+  "emission.title": "EMİSYON VE GERİ ALIM YÜKÜ",
+  "emission.day": "Gün",
+  "eyebrowLive": "ŞEFFAFLIK",
+  "ledger.net": "Net",
+  "ledger.arcade": "Arcade",
+  "ledger.positions": "Pozisyonlar",
+  "ledger.gold": "GOLD",
+  "ledger.h2o": "H2O"
 }
