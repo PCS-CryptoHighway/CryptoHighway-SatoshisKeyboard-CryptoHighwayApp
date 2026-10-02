@@ -1,1 +1,10 @@
-{}
+{
+  "cutoff.title": "Kesim",
+  "transform.skip": "ATLA",
+  "trialEnd.title": "Deneme biter",
+  "trialEnd.quests": "GÖREVLER",
+  "trialEnd.streak": "GÜNLÜK SERİ",
+  "trialEnd.notifications": "BİLDİRİMLER",
+  "trialEnd.ownStay": "Kendi klavyelerin olduğu gibi kalır.",
+  "trialUnlock.later": "Sonra"
+}
