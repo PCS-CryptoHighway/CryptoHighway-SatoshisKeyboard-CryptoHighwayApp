@@ -1,4 +1,14 @@
 {
+  "board.notRanked": "henüz sırada değilsin",
   "ladder.title": "MERDİVEN",
-  "hud.score": "PUAN"
+  "ladder.foot": "kademeyi yapmanın puanı · kozmetik düşüş şansı",
+  "games.title": "OYUNLARIN",
+  "games.empty": "Henüz oyun yok.",
+  "page.title": "Merge Fall",
+  "hud.score": "PUAN",
+  "hud.highest": "EN YÜKSEK",
+  "hud.next": "SIRADAKİ",
+  "idle.start": "BAŞLA",
+  "over.title": "KUTU TAŞTI",
+  "over.again": "YENİDEN OYNA"
 }
