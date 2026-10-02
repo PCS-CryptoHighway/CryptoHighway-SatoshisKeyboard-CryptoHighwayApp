@@ -1,0 +1,542 @@
+{
+  "walletKind.passkey": {
+    "en": "Passkey",
+    "tr": "Passkey"
+  },
+  "walletKind.socialGoogle": {
+    "en": "Google sign-in",
+    "tr": "Google ile giriş"
+  },
+  "walletKind.socialX": {
+    "en": "X sign-in",
+    "tr": "X ile giriş"
+  },
+  "walletKind.socialApple": {
+    "en": "Apple sign-in",
+    "tr": "Apple ile giriş"
+  },
+  "walletKind.phantom": {
+    "en": "Phantom",
+    "tr": "Tarayıcı eklentisi cüzdanı"
+  },
+  "walletKind.jupiter": {
+    "en": "Jupiter Wallet",
+    "tr": "Tarayıcı eklentisi cüzdanı"
+  },
+  "walletKind.metamask": {
+    "en": "MetaMask",
+    "tr": "Tarayıcı eklentisi cüzdanı"
+  },
+  "walletKind.jupiterMobile": {
+    "en": "Jupiter Mobile",
+    "tr": "Mobil cüzdan"
+  },
+  "nftKind.lfk": {
+    "en": "LFK item",
+    "tr": "LFK eşyası"
+  },
+  "nftName.master": {
+    "en": "{{tier}} Master +{{plus}}",
+    "tr": "{{tier}} Master +{{plus}}"
+  },
+  "wallet.eyebrow": {
+    "en": "WALLET · VIRTUAL $",
+    "tr": "CÜZDAN · VIRTUAL $"
+  },
+  "wallet.none": {
+    "en": "No wallet connected",
+    "tr": "Bağlı cüzdan yok"
+  },
+  "wallet.sessionUntil": {
+    "en": "session key until {{time}} UTC",
+    "tr": "seans anahtarı {{time}} UTC'ye kadar"
+  },
+  "wallet.connectHint": {
+    "en": "Use Connect in the top bar. It takes three seconds.",
+    "tr": "Üst çubuktaki Bağlan'ı kullan. Üç saniye sürer."
+  },
+  "wallet.account.linked": {
+    "en": "Linked with {{provider}}",
+    "tr": "{{provider}} ile bağlı"
+  },
+  "wallet.account.guest": {
+    "en": "Guest account · not linked",
+    "tr": "Misafir hesap · bağlı değil"
+  },
+  "wallet.account.notLinked": {
+    "en": "Not linked",
+    "tr": "Bağlı değil"
+  },
+  "wallet.provider.apple": {
+    "en": "Apple",
+    "tr": "Apple"
+  },
+  "wallet.provider.google": {
+    "en": "Google",
+    "tr": "Google"
+  },
+  "server.asking": {
+    "en": "Asking the game server…",
+    "tr": "Oyun sunucusuna soruluyor…"
+  },
+  "server.signedOut": {
+    "en": "The game server keeps this. This browser isn’t signed in to it, so nothing is shown.",
+    "tr": "Bunu oyun sunucusu tutar. Bu tarayıcı sunucuda oturum açmamış, bu yüzden hiçbir şey gösterilmiyor."
+  },
+  "server.closed": {
+    "en": "The game server has this closed right now.",
+    "tr": "Oyun sunucusu bunu şu an kapalı tutuyor."
+  },
+  "server.offline": {
+    "en": "OFFLINE · the game server doesn’t answer. Nothing is shown until it does.",
+    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermiyor. Yanıt verene kadar hiçbir şey gösterilmez."
+  },
+  "server.malformed": {
+    "en": "The game server’s answer doesn’t match this build. Nothing is shown.",
+    "tr": "Oyun sunucusunun yanıtı bu sürümle uyuşmuyor. Hiçbir şey gösterilmiyor."
+  },
+  "server.refused": {
+    "en": "The game server refused: {{code}}.",
+    "tr": "Oyun sunucusu reddetti: {{code}}."
+  },
+  "wallet.valueNote": {
+    "en": "at fixed in-game prices",
+    "tr": "sabit oyun içi fiyatlarla"
+  },
+  "token.solNote": {
+    "en": "none needed: Kora pays network fees",
+    "tr": "gerekmez: ağ ücretlerini ağ ücreti ödeyicisi öder"
+  },
+  "token.keysOpen": {
+    "en": "token account open",
+    "tr": "token hesabı açık"
+  },
+  "token.keysOpensLater": {
+    "en": "token account opens with your first reward",
+    "tr": "token hesabı ilk ödülünle açılır"
+  },
+  "token.h2oNote": {
+    "en": "cools the keyboard’s AI; pays fees and mints",
+    "tr": "klavyenin AI'ını soğutur; ücretleri ve basımları öder"
+  },
+  "token.inGame": {
+    "en": "in-game balance on the game server",
+    "tr": "oyun sunucusundaki oyun içi bakiye"
+  },
+  "token.keysInGame": {
+    "en": "in-game balance · KEYS are never sold",
+    "tr": "oyun içi bakiye · KEYS asla satılmaz"
+  },
+  "token.valueAt": {
+    "en": "{{value}} at ${{price}}",
+    "tr": "{{value}} · birim fiyat ${{price}}"
+  },
+  "rent.title": {
+    "en": "KEYS TOKEN ACCOUNT",
+    "tr": "KEYS TOKEN HESABI"
+  },
+  "rent.open": {
+    "en": "Open. Its rent of {{sol}} SOL came out of your first KEYS reward; later rewards arrive in full, apart from the Keeper’s 1 KEYS shield.",
+    "tr": "Açık. {{sol}} SOL kirası ilk KEYS ödülünden düştü; sonraki ödüller, Koruyucu'nun 1 KEYS kalkanı dışında, tam gelir."
+  },
+  "rent.notOpen": {
+    "en": "Not open yet. Your first KEYS reward opens it and pays its {{sol}} SOL rent, once.",
+    "tr": "Henüz açık değil. İlk KEYS ödülün onu açar ve {{sol}} SOL kirasını bir kez öder."
+  },
+  "game.title": {
+    "en": "GAME BALANCES · NOT ON CHAIN",
+    "tr": "OYUN BAKİYELERİ · ZİNCİRDE DEĞİL"
+  },
+  "game.titleServer": {
+    "en": "GAME BALANCES",
+    "tr": "OYUN BAKİYELERİ"
+  },
+  "game.goldAmount": {
+    "en": "{{n}} gold",
+    "tr": "{{n}} gold"
+  },
+  "phantom.title": {
+    "en": "IN PHANTOM",
+    "tr": "CÜZDANINDA"
+  },
+  "phantom.body": {
+    "en": "In the product this address opens in Phantom, Jupiter Wallet or any Solana wallet with the same KEYS, H2O and NFTs, and every signature below opens in an explorer. This wallet exists only in this browser.",
+    "tr": "Üründe bu adres herhangi bir Solana cüzdanında aynı KEYS, H2O ve NFT'lerle açılır ve aşağıdaki her imza bir gezginde açılır. Bu cüzdan yalnız bu tarayıcıda var."
+  },
+  "nfts.title": {
+    "en": "NFTS · {{n}}",
+    "tr": "NFT'LER · {{n}}"
+  },
+  "nfts.empty": {
+    "en": "None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.",
+    "tr": "Henüz yok. Forge'da bir klavyeyi Paragon'a dönüştür ya da envanterindeki bir kozmetiği çevir."
+  },
+  "nfts.mint": {
+    "en": "{{kind}} · mint",
+    "tr": "{{kind}} · basım"
+  },
+  "nfts.scrollKind": {
+    "en": "Scroll · Core NFT",
+    "tr": "Scroll · zincirde basılı eşya"
+  },
+  "activity.title": {
+    "en": "ACTIVITY",
+    "tr": "HAREKETLER"
+  },
+  "activity.empty": {
+    "en": "Nothing on chain yet. Your first cutoff reward will show up here within seconds of 00:00 UTC.",
+    "tr": "Zincirde henüz hiçbir şey yok. İlk kesim ödülün 00:00 UTC'den saniyeler sonra burada görünür."
+  },
+  "activity.emptyServer": {
+    "en": "No activity yet. The starter pack, packs, Quantum Reforge strikes and rewards show up here as the game server records them.",
+    "tr": "Henüz hareket yok. Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür."
+  },
+  "activity.gold": {
+    "en": "{{n}} gold",
+    "tr": "{{n}} gold"
+  },
+  "activity.item.h2o": {
+    "en": "{{n}} H2O",
+    "tr": "{{n}} H2O"
+  },
+  "activity.item.copy": {
+    "en": "{{n}} × Copy Scroll",
+    "tr": "{{n}} × Copy Scroll"
+  },
+  "activity.item.boost": {
+    "en": "{{n}} × Boost Scroll",
+    "tr": "{{n}} × Boost Scroll"
+  },
+  "activity.item.keyboard": {
+    "en": "{{n}} × keyboard",
+    "tr": "{{n}} × klavye"
+  },
+  "activity.item.master": {
+    "en": "{{n}} × Master",
+    "tr": "{{n}} × Master"
+  },
+  "activity.item.cosmetic": {
+    "en": "{{n}} × cosmetic",
+    "tr": "{{n}} × kozmetik"
+  },
+  "activity.item.other": {
+    "en": "{{n}} × {{code}}",
+    "tr": "{{n}} × {{code}}"
+  },
+  "activity.kind.SK_STARTER_KIT": {
+    "en": "Starter kit",
+    "tr": "Başlangıç kiti"
+  },
+  "activity.kind.SK_FORGE_COST": {
+    "en": "Quantum Reforge strike",
+    "tr": "Quantum Reforge vuruşu"
+  },
+  "activity.kind.SK_PACK_OPEN": {
+    "en": "Pack opened",
+    "tr": "Paket açıldı"
+  },
+  "activity.kind.SK_PACK_BUYBACK": {
+    "en": "Pack sold back",
+    "tr": "Paket geri satıldı"
+  },
+  "activity.kind.SK_CUTOFF_REWARD": {
+    "en": "Cutoff reward",
+    "tr": "Kesim ödülü"
+  },
+  "activity.kind.SK_STREAK_REWARD": {
+    "en": "Daily Streak reward",
+    "tr": "Günlük Seri ödülü"
+  },
+  "activity.kind.SK_QUEST_REWARD": {
+    "en": "Quest reward",
+    "tr": "Görev ödülü"
+  },
+  "activity.kind.SK_TRIAL": {
+    "en": "Trial keyboard",
+    "tr": "Deneme klavyesi"
+  },
+  "activity.kind.SK_POSITION_OPEN": {
+    "en": "Position opened",
+    "tr": "Pozisyon açıldı"
+  },
+  "activity.kind.SK_POSITION_CLOSE": {
+    "en": "Position closed",
+    "tr": "Pozisyon kapandı"
+  },
+  "activity.kind.SK_ARCADE_STAKE": {
+    "en": "Arcade entry",
+    "tr": "Arcade girişi"
+  },
+  "activity.kind.SK_ARCADE_REFUND": {
+    "en": "Arcade refund",
+    "tr": "Arcade iadesi"
+  },
+  "activity.kind.SK_ARCADE_PAYOUT": {
+    "en": "Arcade payout",
+    "tr": "Arcade ödemesi"
+  },
+  "activity.kind.SK_ARENA_STAKE": {
+    "en": "PvP Arena stake",
+    "tr": "PvP Arena bahsi"
+  },
+  "activity.kind.SK_ARENA_REFUND": {
+    "en": "PvP Arena refund",
+    "tr": "PvP Arena iadesi"
+  },
+  "activity.kind.SK_ARENA_PAYOUT": {
+    "en": "PvP Arena payout",
+    "tr": "PvP Arena ödemesi"
+  },
+  "activity.kind.SK_EVENT_BUY": {
+    "en": "Event market stake",
+    "tr": "Olay piyasası bahsi"
+  },
+  "activity.kind.SK_EVENT_REFUND": {
+    "en": "Event market refund",
+    "tr": "Olay piyasası iadesi"
+  },
+  "activity.kind.SK_MANIP_OPEN": {
+    "en": "Manipulation position opened",
+    "tr": "Manipülasyon pozisyonu açıldı"
+  },
+  "activity.kind.SK_MANIP_CLOSE": {
+    "en": "Manipulation position closed",
+    "tr": "Manipülasyon pozisyonu kapandı"
+  },
+  "activity.kind.SK_TOKEN_TRADE": {
+    "en": "Token launch trade",
+    "tr": "Token lansmanı işlemi"
+  },
+  "activity.kind.SK_LAUNCH_FEE": {
+    "en": "Token launch fee",
+    "tr": "Token lansmanı ücreti"
+  },
+  "activity.kind.SK_LEGEND_CLAIM": {
+    "en": "Satoshi’s Keyboard claim",
+    "tr": "Satoshi’s Keyboard talebi"
+  },
+  "activity.kind.SK_VOTE_LOCK": {
+    "en": "Vote locked",
+    "tr": "Oy kilitlendi"
+  },
+  "activity.kind.SK_VOTE_RETURN": {
+    "en": "Vote returned",
+    "tr": "Oy iade edildi"
+  },
+  "activity.kind.SK_FOCUS_STAKE": {
+    "en": "Focus session stake",
+    "tr": "Odak seansı bahsi"
+  },
+  "activity.kind.SK_FOCUS_PAYOUT": {
+    "en": "Focus session payout",
+    "tr": "Odak seansı ödemesi"
+  },
+  "activity.kind.SK_LFK_REWARD": {
+    "en": "LFK reward",
+    "tr": "LFK ödülü"
+  },
+  "activity.kind.SK_MERGE_FALL_REWARD": {
+    "en": "Merge Fall reward",
+    "tr": "Merge Fall ödülü"
+  },
+  "activity.kind.SK_BTC_FALL_PAYOUT": {
+    "en": "BTC Fall payout",
+    "tr": "BTC Fall ödemesi"
+  },
+  "activity.kind.SK_INVITE_REWARD": {
+    "en": "Invite reward",
+    "tr": "Davet ödülü"
+  },
+  "activity.kind.SK_GIFT_SEND": {
+    "en": "Gift sent",
+    "tr": "Hediye gönderildi"
+  },
+  "activity.kind.SK_GIFT_CLAIM": {
+    "en": "Gift claimed",
+    "tr": "Hediye alındı"
+  },
+  "activity.kind.SK_GIFT_RETURN": {
+    "en": "Gift returned",
+    "tr": "Hediye geri döndü"
+  },
+  "activity.kind.other": {
+    "en": "Game activity",
+    "tr": "Oyun hareketi"
+  },
+  "activity.cutoff": {
+    "en": "Cutoff reward",
+    "tr": "Kesim ödülü"
+  },
+  "activity.cutoffRent": {
+    "en": "Cutoff reward · token account opened",
+    "tr": "Kesim ödülü · token hesabı açıldı"
+  },
+  "activity.minted": {
+    "en": "NFT minted · {{name}}",
+    "tr": "NFT basıldı · {{name}}"
+  },
+  "activity.confirmed": {
+    "en": "confirmed in {{s}} s",
+    "tr": "{{s}} sn'de onaylandı"
+  },
+  "profile.eyebrow": {
+    "en": "PROFILE · CLOSED TRADES ONLY",
+    "tr": "PROFİL · YALNIZ KAPANAN İŞLEMLER"
+  },
+  "profile.guest": {
+    "en": "guest",
+    "tr": "misafir"
+  },
+  "profile.streakDay": {
+    "en": "Day {{n}}",
+    "tr": "Gün {{n}}"
+  },
+  "profile.connectHint": {
+    "en": "Connect from the top bar to keep this profile.",
+    "tr": "Bu profili tutmak için üst çubuktan bağlan."
+  },
+  "profile.tile.closed": {
+    "en": "CLOSED TRADES",
+    "tr": "KAPANAN İŞLEMLER"
+  },
+  "profile.tile.winRate": {
+    "en": "WIN RATE",
+    "tr": "KAZANMA ORANI"
+  },
+  "profile.tile.net": {
+    "en": "NET PnL",
+    "tr": "NET PnL"
+  },
+  "profile.tile.average": {
+    "en": "AVERAGE TRADE",
+    "tr": "ORTALAMA İŞLEM"
+  },
+  "profile.tile.liquidations": {
+    "en": "LIQUIDATIONS",
+    "tr": "LİKİDASYONLAR"
+  },
+  "profile.winsOf": {
+    "en": "{{wins}} of {{n}}",
+    "tr": "{{wins}} / {{n}}"
+  },
+  "profile.afterCosts": {
+    "en": "after every cost",
+    "tr": "tüm maliyetler düşülmüş"
+  },
+  "profile.chart": {
+    "en": "PnL HISTORY",
+    "tr": "PnL GEÇMİŞİ"
+  },
+  "profile.curveEmpty": {
+    "en": "Close a trade to start your curve.",
+    "tr": "Eğrini başlatmak için bir işlem kapat."
+  },
+  "profile.curveLabel": {
+    "en": "Cumulative net PnL {{value}}",
+    "tr": "Kümülatif net PnL {{value}}"
+  },
+  "profile.closedTrades": {
+    "en": "CLOSED TRADES",
+    "tr": "KAPANAN İŞLEMLER"
+  },
+  "profile.noTrades": {
+    "en": "No closed trades yet.",
+    "tr": "Henüz kapanan işlem yok."
+  },
+  "profile.side.long": {
+    "en": "long",
+    "tr": "long"
+  },
+  "profile.side.short": {
+    "en": "short",
+    "tr": "short"
+  },
+  "profile.mode.fun": {
+    "en": "fun",
+    "tr": "fun"
+  },
+  "profile.mode.ranked": {
+    "en": "ranked",
+    "tr": "ranked"
+  },
+  "profile.liquidated": {
+    "en": " · liquidated",
+    "tr": " · likide edildi"
+  },
+  "card.title": {
+    "en": "SATOSHI’S KEYBOARD · PnL CARD",
+    "tr": "SATOSHI’S KEYBOARD · PnL KARTI"
+  },
+  "card.scope.all": {
+    "en": "Fun and Ranked · closed trades only",
+    "tr": "Fun ve Ranked · yalnız kapanan işlemler"
+  },
+  "card.scope.fun": {
+    "en": "Fun · closed trades only",
+    "tr": "Fun · yalnız kapanan işlemler"
+  },
+  "card.scope.ranked": {
+    "en": "Ranked · closed trades only",
+    "tr": "Ranked · yalnız kapanan işlemler"
+  },
+  "card.winRate": {
+    "en": "WIN RATE",
+    "tr": "KAZANMA ORANI"
+  },
+  "card.best": {
+    "en": "BEST",
+    "tr": "EN İYİ"
+  },
+  "card.signed": {
+    "en": "signed · session key {{key}}",
+    "tr": "imzalı · seans anahtarı {{key}}"
+  },
+  "card.verify": {
+    "en": "Verify signatures",
+    "tr": "İmzaları doğrula"
+  },
+  "card.tamper": {
+    "en": "Change one number",
+    "tr": "Bir sayıyı değiştir"
+  },
+  "card.verdict": {
+    "en": "{{ok}} of {{total}} signatures check out · {{ms}} ms",
+    "tr": "{{total}} imzadan {{ok}} tanesi doğrulandı · {{ms}} ms"
+  },
+  "card.tamperResult": {
+    "en": "Best trade {{from}} → {{to}}:",
+    "tr": "En iyi işlem {{from}} → {{to}}:"
+  },
+  "card.stillValid": {
+    "en": "signature still valid",
+    "tr": "imza hâlâ geçerli"
+  },
+  "card.fails": {
+    "en": "✕ signature fails. Nobody can alter this card.",
+    "tr": "✕ imza tutmuyor. Bu kartı kimse değiştiremez."
+  },
+  "cutoffs.title": {
+    "en": "CUTOFF REWARDS",
+    "tr": "KESİM ÖDÜLLERİ"
+  },
+  "cutoffs.keys": {
+    "en": "KEYS EARNED",
+    "tr": "KAZANILAN KEYS"
+  },
+  "cutoffs.h2o": {
+    "en": "H2O EARNED",
+    "tr": "KAZANILAN H2O"
+  },
+  "cutoffs.best": {
+    "en": "BEST FINISH",
+    "tr": "EN İYİ SIRA"
+  },
+  "cutoffs.none": {
+    "en": "no cutoff yet",
+    "tr": "henüz kesim yok"
+  },
+  "server.accountMissing": {
+    "en": "Create your game account first.",
+    "tr": "Önce oyun hesabını oluştur."
+  }
+}
