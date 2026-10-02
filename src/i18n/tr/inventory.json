@@ -1,4 +1,18 @@
 {
+  "nft.form": "Biçim",
+  "nft.inGameItem": "Oyun içi eşya",
+  "tabs.keyboards": "KEYBOARD'LAR",
+  "tabs.master": "MASTER",
+  "tabs.cosmetics": "KOZMETİKLER",
   "keyboard.history": "Geçmiş",
-  "header.eyebrow": "ENVANTER"
+  "cosmetic.source.gift": "Hediye paketi",
+  "cosmetic.source.streak": "Günlük Seri",
+  "cosmetic.source.mergeFall": "Merge Fall",
+  "cosmetic.source.arena": "PvP Arena",
+  "header.eyebrow": "ENVANTER",
+  "badge.trial": "DENEME",
+  "badge.coreNft": "ZİNCİRDE BASILI EŞYA",
+  "badge.inGame": "OYUN İÇİ",
+  "scroll.copy.name": "Copy Scroll",
+  "scroll.boost.name": "Boost Scroll"
 }
