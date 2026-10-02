@@ -29,8 +29,9 @@ describe('btcfall catalog (i18next)', () => {
     void i18n.changeLanguage('tr')
     expect(t('btcfall:start.button')).toBe('BAŞLA')
     expect(t('btcfall:status.offline')).toBe('ÇEVRİMDIŞI')
-    expect(PENDING).toContain('over.title')
-    expect(t('btcfall:over.title')).toBe(EN['over.title'])
+    // Any key still pending falls back to English (the list shrinks as Turkish is approved).
+    for (const key of PENDING) expect(t(`btcfall:${key}`), key).toBe(EN[key])
+    expect(t('btcfall:over.title')).toBe(TR['over.title'] ?? EN['over.title'])
   })
 
   it('every Turkish line passes the numbers, structure and negation audit', () => {
