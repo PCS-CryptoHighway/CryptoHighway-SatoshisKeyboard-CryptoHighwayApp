@@ -32,6 +32,8 @@ describe('the shared vectors, both languages', () => {
   it('kisa (fmtUsdShort): 10 rows × 2 languages — floor toward -∞, a negative steps up, TR no-break space', () => {
     expect(V.kisa).toHaveLength(10)
     for (const r of V.kisa) for (const l of LANGS) expect(fmtUsdShort(usd(r), l), `${r.p1x} ${l}`).toBe(r[l])
+    // The rule's own examples beyond the table: under $1,000 floored, not rounded ($999.99 → $999; -$999.49 → -$1K).
+    expect([fmtUsdShort(999.99, 'en'), fmtUsdShort(-999.49, 'en'), fmtUsdShort(-999.49, 'tr')]).toEqual(['$999', '-$1K', '-$1\u00a0B'])
   })
   it('isaretli (fmtSignedUsd): + at zero and above, ASCII minus, the same separators', () => {
     expect([fmtSignedUsd(0.75, 'en'), fmtSignedUsd(-0.75, 'en'), fmtSignedUsd(0, 'en')]).toEqual(['+$0.75', '-$0.75', '+$0.00'])
@@ -75,7 +77,8 @@ describe('one formatter in the code', () => {
     expect(one).toEqual([])
   })
   it('no hand-written "$" in front of a compact or whole-number amount (virtual $ goes through the formatter)', () => {
-    const hits = SOURCES.filter(({ text }) => /\$\$\{fmt(Compact|Int)\(/.test(text)).map(({ f }) => f)
+    // `$${fmtCompact(` in a template, or `$` then `{fmtCompact(` in JSX text.
+    const hits = SOURCES.filter(({ text }) => /\$\$\{fmt(Compact|Int)\(|(?:^[ \t]*|>)\$\{fmt(Compact|Int)\(/m.test(text)).map(({ f }) => f)
     expect(hits).toEqual([])
   })
   it('the formatter itself has no default language and no U+2212', () => {

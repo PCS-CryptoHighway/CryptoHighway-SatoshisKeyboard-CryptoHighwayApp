@@ -11,7 +11,7 @@ import { Flame } from '../../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -160,7 +160,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
               onPointerDown={() => setStake(s)}
               className={`rounded-sm border px-2 py-1 tabular-nums ${stake === s ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'} disabled:opacity-40`}
             >
-              ${fmtInt(s)}
+              {fmtUsdShort(s, currentLang())}
             </button>
           ))}
         </div>

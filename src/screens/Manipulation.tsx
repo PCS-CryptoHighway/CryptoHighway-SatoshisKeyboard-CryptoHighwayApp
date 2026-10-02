@@ -10,7 +10,7 @@ import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -320,7 +320,7 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
             onPointerDown={() => setMargin(m)}
             className={`rounded-sm border px-1 py-1 tabular-nums disabled:opacity-35 ${margin === m ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}
           >
-            ${fmtInt(m)}
+            {fmtUsdShort(m, currentLang())}
           </button>
         ))}
       </div>
@@ -379,7 +379,7 @@ function BookCard({ inst, mid, book, side, preview }: { inst: ManipInstrument; m
       <li key={`${ask ? 'a' : 'b'}${i}`} className="relative flex justify-between px-1 leading-[18px]">
         <span className={`absolute inset-y-px right-0 rounded-sm ${ask ? 'bg-ember/15' : 'bg-data/15'} ${hit ? 'ring-1 ring-amber/60' : ''}`} style={{ width: `${(l.size / max) * 100}%` }} />
         <span className={`relative ${hit ? 'font-bold text-amber' : ask ? 'text-ember' : 'text-data'}`}>{fmtPrice(l.price)}</span>
-        <span className="relative text-amber-dim">${fmtInt(l.size)}</span>
+        <span className="relative text-amber-dim">{fmtUsdShort(l.size, currentLang())}</span>
       </li>
     )
   }
@@ -414,7 +414,7 @@ function TapeCard({ seed, inst, now, impacts }: { seed: string; inst: ManipInstr
           <li key={`${p.at}-${i}`} className={`flex items-center justify-between gap-2 px-1 ${p.kind !== 'crowd' ? 'rounded-sm bg-amber/10' : ''}`}>
             <span className="text-amber-faint">{new Date(p.at).toISOString().slice(14, 19)}</span>
             <span className={p.side === 'buy' ? 'text-data' : 'text-ember'}>{fmtPrice(p.price)}</span>
-            <span className="text-amber-dim">${fmtInt(p.size)}</span>
+            <span className="text-amber-dim">{fmtUsdShort(p.size, currentLang())}</span>
             <span className="w-20 truncate text-right text-[9px] font-bold tracking-[0.1em] text-amber">{p.kind === 'crowd' ? '' : t(KIND_KEY[p.kind])}</span>
           </li>
         ))}

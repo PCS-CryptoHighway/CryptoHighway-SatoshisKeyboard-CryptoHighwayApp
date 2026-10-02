@@ -11,7 +11,7 @@ import { AppBar, Flame } from '../components/layout/AppBar'
 import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, poolIdOf, poolScale, type ArcadePool } from '@ch/sk-core/config/arcade-markets'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -313,7 +313,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
               onPointerDown={() => setStake(s)}
               className={`rounded-sm border px-2 py-1 tabular-nums ${stake === s ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'} disabled:opacity-40`}
             >
-              ${fmtInt(s)}
+              {fmtUsdShort(s, currentLang())}
             </button>
           ))}
         </div>

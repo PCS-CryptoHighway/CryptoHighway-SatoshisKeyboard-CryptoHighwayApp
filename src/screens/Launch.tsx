@@ -390,7 +390,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
         <div className="mt-1.5 grid grid-cols-4 gap-1">
           {DEMO.manipulation.buys.map((a) => (
             <button key={a} type="button" onPointerDown={() => setAmount(a)} className={`rounded-sm border px-1 py-1 tabular-nums ${amount === a ? 'border-data bg-data text-ink' : 'border-line text-amber'}`}>
-              ${fmtInt(a)}
+              {fmtUsdShort(a, currentLang())}
             </button>
           ))}
         </div>
