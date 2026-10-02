@@ -57,11 +57,11 @@
   },
   "cutoff.rent": {
     "en": "Token account rent · −{{amount}} from your first KEYS reward",
-    "tr": "Token hesabı kirası · ilk KEYS ödülünden −{{amount}}"
+    "tr": "Token hesabı kirası · ilk KEYS ödülünden -{{amount}}"
   },
   "cutoff.shielded": {
     "en": "Satoshi’s Keyboard shield · −{{amount}} · safe until the next cutoff",
-    "tr": "Satoshi’s Keyboard kalkanı · −{{amount}} · sonraki kesime dek güvende"
+    "tr": "Satoshi’s Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende"
   },
   "cutoff.vulnerable": {
     "en": "No Ranked reward: Satoshi’s Keyboard has no shield until the next cutoff",
@@ -69,7 +69,7 @@
   },
   "cutoff.landed": {
     "en": "Landed in your wallet in {{secs}} s · tx {{tx}}",
-    "tr": "{{secs}} sn içinde cüzdanına indi · işlem {{tx}}"
+    "tr": "{{secs}} sn içinde cüzdanına indi · tx {{tx}}"
   },
   "cutoff.goldCredited": {
     "en": " · gold credited in the game",
@@ -181,7 +181,7 @@
   },
   "throne.burned": {
     "en": "Primal Ancient Legendary burned · −21,000,000 key (0.21 KEYS) to the for-sale stock",
-    "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa −21.000.000 key (0,21 KEYS)"
+    "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,21 KEYS)"
   },
   "throne.shieldDownUntil": {
     "en": "Your shield is down until you earn a Ranked reward at a cutoff.",
