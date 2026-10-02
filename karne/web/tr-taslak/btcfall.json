@@ -1,0 +1,142 @@
+{
+  "title": {
+    "en": "BTC Fall",
+    "tr": "BTC Fall"
+  },
+  "lead": {
+    "en": "Drop coins into the box. Two of a kind that touch become the next one up. Fill past the line for two seconds, or spill one over the edge, and the run ends.",
+    "tr": "Kutuya coin bırak. Değen iki aynı coin bir üst coin olur. Çizginin üstünü iki saniye doldurursan ya da kenardan bir coin taşırırsan koşu biter."
+  },
+  "hud.score": {
+    "en": "SCORE",
+    "tr": "PUAN"
+  },
+  "hud.merges": {
+    "en": "MERGES",
+    "tr": "BİRLEŞME"
+  },
+  "hud.drops": {
+    "en": "DROPS",
+    "tr": "DÜŞÜŞ"
+  },
+  "hud.tier": {
+    "en": "TIER {{n}}",
+    "tr": "KADEME {{n}}"
+  },
+  "ladder.points": {
+    "en": "points for the coin that is born",
+    "tr": "doğan coin için puan"
+  },
+  "ladder.top": {
+    "en": "top - never merges",
+    "tr": "zirve - asla birleşmez"
+  },
+  "powers.title": {
+    "en": "POWERS",
+    "tr": "GÜÇLER"
+  },
+  "powers.stockNote": {
+    "en": "Stock lives on your account. This page is not connected to it yet, so the four powers are listed, not usable.",
+    "tr": "Stok hesabında tutulur. Bu sayfa henüz ona bağlı değil; bu yüzden dört güç listelenir ama kullanılamaz."
+  },
+  "powers.TOKEN_BURN": {
+    "en": "Token burn",
+    "tr": "Token yakma"
+  },
+  "powers.TOKEN_BURN.what": {
+    "en": "removes one coin",
+    "tr": "bir coin'i kaldırır"
+  },
+  "powers.PUMP_IT": {
+    "en": "Pump it",
+    "tr": "Pump et"
+  },
+  "powers.PUMP_IT.what": {
+    "en": "one coin goes up a tier",
+    "tr": "bir coin bir kademe yükselir"
+  },
+  "powers.P2P_SWAP": {
+    "en": "P2P swap",
+    "tr": "P2P swap"
+  },
+  "powers.P2P_SWAP.what": {
+    "en": "two coins trade places",
+    "tr": "iki coin yer değiştirir"
+  },
+  "powers.DUST_SWEEP": {
+    "en": "Dust sweep",
+    "tr": "Toz süpürme"
+  },
+  "powers.DUST_SWEEP.what": {
+    "en": "clears every coin of the lowest tier",
+    "tr": "en düşük kademedeki her coin'i temizler"
+  },
+  "powers.stock": {
+    "en": "stock {{n}}",
+    "tr": "stok {{n}}"
+  },
+  "start.hint": {
+    "en": "Drag to aim, let go to drop. On a keyboard: arrows aim, Space drops.",
+    "tr": "Sürükleyerek nişan al, bırakınca düşer. Klavyede: oklar nişan alır, Boşluk bırakır."
+  },
+  "over.score": {
+    "en": "SCORE",
+    "tr": "PUAN"
+  },
+  "over.ledgerOk": {
+    "en": "Ledger holds: {{merges}} merges, {{drops}} drops, every one accounted for.",
+    "tr": "Defter tutuyor: {{merges}} birleşme, {{drops}} düşüş, her biri hesapta."
+  },
+  "over.ledgerBad": {
+    "en": "Ledger does not hold ({{reason}}). Kept for inspection, would be void on the server.",
+    "tr": "Defter tutmuyor ({{reason}}). İnceleme için saklandı; sunucuda geçersiz sayılırdı."
+  },
+  "status.offlineNote": {
+    "en": "Not connected to your account. Runs are kept on this device and are not submitted; nothing is paid out.",
+    "tr": "Hesabına bağlı değil. Koşular bu cihazda tutulur ve gönderilmez; hiçbir şey ödenmez."
+  },
+  "runs.title": {
+    "en": "RUNS ON THIS DEVICE",
+    "tr": "BU CİHAZDAKİ KOŞULAR"
+  },
+  "runs.empty": {
+    "en": "No runs yet.",
+    "tr": "Henüz koşu yok."
+  },
+  "runs.ago": {
+    "en": "{{ago}} ago",
+    "tr": "{{ago}} önce"
+  },
+  "perf.fps": {
+    "en": "{{fps}} fps",
+    "tr": "{{fps}} fps"
+  },
+  "perf.frame": {
+    "en": "frame p95 {{ms}} ms",
+    "tr": "kare p95 {{ms}} ms"
+  },
+  "server.sending": {
+    "en": "The game server is checking your ledger…",
+    "tr": "Oyun sunucusu defterini denetliyor…"
+  },
+  "server.counted": {
+    "en": "Counted by the game server: {{score}} points.",
+    "tr": "Oyun sunucusu saydı: {{score}} puan."
+  },
+  "server.void": {
+    "en": "The game server did not count this run ({{reason}}): nothing is paid.",
+    "tr": "Oyun sunucusu bu koşuyu saymadı ({{reason}}): hiçbir şey ödenmez."
+  },
+  "server.notSent": {
+    "en": "Not sent to the game server: {{why}}. The run stays on this device.",
+    "tr": "Oyun sunucusuna gönderilmedi: {{why}}. Koşu bu cihazda kalır."
+  },
+  "server.connecting": {
+    "en": "Asking the game server…",
+    "tr": "Oyun sunucusuna soruluyor…"
+  },
+  "server.preview": {
+    "en": "Numbers during play are a preview; the result is the game server's.",
+    "tr": "Oyun sırasındaki sayılar ön izlemedir; sonuç oyun sunucusununkidir."
+  }
+}
