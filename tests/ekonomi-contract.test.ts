@@ -113,7 +113,7 @@ describe('balances: a missing field is not a zero', () => {
 // ── 2. the server's source at the contract commit ────────────────────────────────────────────────────────────────
 
 // Server-3 (S2-k forge keys + material, gift pack, CH items `sk` view; KARAR 36 wallet). Was 24b2d3c7 (W5-ekonomi).
-export const ECONOMY_SHA = '3eab805d'
+export const ECONOMY_SHA = 'f7b4404f'
 // S2-e' (sk-cuzdan-paket): keyUnits in the balances, add-only. Read when the commit is in this clone.
 export const S2E_SHA = 'ff264cff'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')

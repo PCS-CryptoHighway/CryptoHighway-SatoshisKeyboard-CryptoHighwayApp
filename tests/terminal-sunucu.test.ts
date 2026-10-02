@@ -17,7 +17,7 @@ import { positionFromServer } from '../src/store/sunucu/terminal'
 //      `crypto.sign(null, …)`, Ed25519) and the browser path checks it with WebCrypto.
 //   2. the server's source text: every field a parser reads, every field the web sends, every code it explains.
 
-export const CONTRACT_SHA = '3eab805d'
+export const CONTRACT_SHA = 'f7b4404f'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
 

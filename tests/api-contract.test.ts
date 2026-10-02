@@ -121,7 +121,7 @@ const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERV
 
 // The Fun board's live part (S2-b': state, position, copyable, keyboard) came with Server-3; its parsers are held to
 // that commit, the rest of this file to CONTRACT_SHA.
-export const FUN_BOARD_SHA = '3eab805d'
+export const FUN_BOARD_SHA = 'f7b4404f'
 
 function serverFile(path: string, sha: string = CONTRACT_SHA): string {
   return execFileSync('git', ['-C', SERVER, 'show', `${sha}:${path}`], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })

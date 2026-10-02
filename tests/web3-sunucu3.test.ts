@@ -18,7 +18,7 @@ import { copyFromBoard, refreshPrivacy, setServerPrivacy, useServerTerminal } fr
 // Bodies a store test serves are shaped by the server's types at 3eab805d (held field by field in
 // tests/ekonomi-contract.test.ts and tests/terminal-sunucu.test.ts); the catalogue below is the server's own output.
 
-const SHA = '3eab805d'
+const SHA = 'f7b4404f'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const hasCommit = (() => {
   try {

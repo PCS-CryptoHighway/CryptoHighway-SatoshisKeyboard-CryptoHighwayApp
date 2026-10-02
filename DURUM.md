@@ -47,6 +47,8 @@ marjin tuşu / hediye düğmesi / gizlilik kutusu / malzeme düğmesi **0** (otu
 tuşları dolu, First Strike satırı ekranda, özdeş-eşya vuruşu, hediye paketi açılışı, kozmetik rafı dolu, bağlama + cüzdanın yeniden okunması **ölçülemedi**;
 yerine sunucunun kendi kodu/kaynağı + store testleri. 3000'in hangi commit'te olduğu ve `SK_TERMINAL_KLAVYE_ENABLED` ölçülmedi (istek atılmadı).
 
+**10-02 ek (orkestra bilgisi):** Server `sk` 3eab805d → **f7b4404f** (yalnız TR içerik onayı: 12 dosya `content/`, kod farkı yok). Sözleşme SHA'ları f7b4404f'ye ilerledi (`terminal-sunucu` CONTRACT_SHA · `api-contract` FUN_BOARD_SHA · `ekonomi-contract` ECONOMY_SHA · `web3-sunucu3`) → 4 süit **98/98**. ⓘ TR'nin f7b4404f'den alınması (`scripts/info-tr-al.ts`, 9 grup onaylı) bu dalda yapılmadı — W-izi/ⓘ aynası işi.
+
 **Açık / başka dilimlere:** (1) **Kuşanma ucu** (`GET /sk/keyboard/equipped`, `POST /equip`, S2-b') web'de yok; `KeyboardDock` yerel — bayrak kapalı,
 sıradaki terminal dilimi. (2) **LFA + / reforge** 3eab805d'de gerçek (gold → zar); web M4 (`api/m4.ts:350`, `ServerLfk`) hâlâ "FORGE_NOT_OPEN" der → M4
 web dilimi. (3) KEYS'le paket açma sunucuda var, web'de çizilmez (M2 D8) — açılacaksa karar dersten (KARAR 16). (4) Apple/Google bağlama düğmesi W3'le
