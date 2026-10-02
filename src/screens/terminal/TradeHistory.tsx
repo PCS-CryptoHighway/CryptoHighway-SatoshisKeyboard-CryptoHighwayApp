@@ -11,6 +11,7 @@ import type { Verdict } from '../../core/imza'
 import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
+import { currentLang } from '../../i18n/lang'
 
 // Every close reason has its label at `terminal:history.reason.<reason>`.
 const reasonKey = (reason: SignedTrade['reason']) => `history.reason.${reason}`
@@ -32,7 +33,7 @@ function LocalTradeHistory() {
         <Info id="terminal.history" />
       </h2>
       <p className="mb-2 text-[11px]">
-        {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(monthCosts)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
+        {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(monthCosts, currentLang())}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
       </p>
       {history.length === 0 ? (
         <p className="text-xs text-amber-dim">{t('history.empty.local')}</p>
@@ -60,10 +61,10 @@ function LocalTradeHistory() {
                     ${fmtPrice(trade.entryPrice)} → ${fmtPrice(trade.exitPrice)}
                   </td>
                   <td className={`py-1.5 text-right ${trade.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>
-                    {fmtSignedUsd(trade.pnlNet)}
+                    {fmtSignedUsd(trade.pnlNet, currentLang())}
                     <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
                   </td>
-                  <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total)}</td>
+                  <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total, currentLang())}</td>
                   <td className="py-1.5 text-[10px] text-amber-dim">{t('history.local')}</td>
                 </tr>
               ))}
@@ -128,7 +129,7 @@ function ServerTradeHistory() {
       </h2>
       {page && (
         <p className="mb-2 text-[11px]">
-          {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(page.monthCostsUsd)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
+          {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(page.monthCostsUsd, currentLang())}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
         </p>
       )}
       {!uid ? (
@@ -162,12 +163,12 @@ function ServerTradeHistory() {
                   </td>
                   <td className="py-1.5">{entryExit(trade)}</td>
                   <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
-                    {fmtSignedUsd(trade.pnlNetUsd)}
+                    {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
                     <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
                   </td>
                   {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
                   <td className="py-1.5 text-right">
-                    {fmtUsd(trade.costs.total)}
+                    {fmtUsd(trade.costs.total, currentLang())}
                     {trade.costsGifted && <div className="text-[10px] text-amber-dim">{t('history.giftedBy')}</div>}
                   </td>
                   <td className="py-1.5">

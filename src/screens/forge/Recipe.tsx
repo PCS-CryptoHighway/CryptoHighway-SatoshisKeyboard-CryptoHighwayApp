@@ -9,6 +9,7 @@ import { centsToUsd, type ForgeItems, type ForgePreview, type SkKeyboard, type S
 import type { Answer } from '../../store/sunucu/ekonomi'
 import { ServerLine } from './ServerLine'
 import { useForgeSelection } from './forgeSelection'
+import { currentLang } from '../../i18n/lang'
 
 function Line({ label, value, have, ok = true, info }: { label: string; value: ReactNode; have?: string; ok?: boolean; info?: ReactNode }) {
   const { t } = useTranslation('forge')
@@ -78,7 +79,7 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
       </p>
 
       <Line label={t('recipe.gold')} value={fmtAmount(pre.cost.gold)} have={balances ? fmtAmount(balances.gold, 1) : undefined} ok={!balances || balances.gold >= pre.cost.gold} />
-      <Line label={t('recipe.usd')} value={fmtUsd(usd)} have={balances ? fmtUsd(centsToUsd(balances.usdCents)) : undefined} ok={!balances || balances.usdCents >= pre.cost.usd} />
+      <Line label={t('recipe.usd')} value={fmtUsd(usd, currentLang())} have={balances ? fmtUsd(centsToUsd(balances.usdCents), currentLang()) : undefined} ok={!balances || balances.usdCents >= pre.cost.usd} />
       <Line
         label={t('recipe.keys')}
         value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, 4) : t('recipe.keysZero')}

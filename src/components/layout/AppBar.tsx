@@ -20,6 +20,7 @@ import { ChatPanel } from '../social/ChatPanel'
 import { LanguageItems } from './LanguageItems'
 import { NoticeBell } from './NoticeBell'
 import { palette } from '../../theme/palette'
+import { currentLang } from '../../i18n/lang'
 
 const NAV = [
   { to: '/terminal', labelKey: 'appbar:nav.terminal' },
@@ -193,7 +194,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           {balances && (
             <>
               <Stat>
-                <CountUp value={centsToUsd(balances.usdCents)} format={fmtUsd} className="text-amber" />
+                <CountUp value={centsToUsd(balances.usdCents)} format={(n) => fmtUsd(n, currentLang())} className="text-amber" />
                 <Info id="bar.usd" />
               </Stat>
               <Stat attr={{ 'data-gold-counter': '' }}>

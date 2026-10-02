@@ -1,5 +1,5 @@
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtCompact, fmtInt, fmtPrice } from '@ch/sk-core/core/format'
+import { fmtInt, fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
 import { scopeOf } from '@ch/sk-core/rules/agent'
 import { tierName } from '@ch/sk-core/rules/keyboard'
 import { flowTotals } from '@ch/sk-core/rules/perps-flow'
@@ -54,8 +54,8 @@ export const AGENT_LIVE: LiveMap = {
     if (events.length === 0) return [['Flow', 'OFFLINE']]
     const totals = flowTotals(events, ctx.now, 10 * 60_000)
     return [
-      ['Longs liquidated, 10 min', `$${fmtCompact(totals.longsUsd)}`],
-      ['Shorts liquidated, 10 min', `$${fmtCompact(totals.shortsUsd)}`],
+      ['Longs liquidated, 10 min', fmtUsdShort(totals.longsUsd, 'en')],
+      ['Shorts liquidated, 10 min', fmtUsdShort(totals.shortsUsd, 'en')],
       ['Big opens, 10 min', fmtInt(totals.opens)],
     ]
   },

@@ -19,6 +19,7 @@ import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, closeServerPosition, onServerClose, positionFromServer, updateServerTriggers, useServerTerminal } from '../../store/sunucu/terminal'
 import { optionalNumber, serverRefusal, trailProblem, triggerProblem } from './OrderPanel'
 import { useTerminal } from './terminalStore'
+import { currentLang } from '../../i18n/lang'
 
 function PositionCard({ pos }: { pos: Position }) {
   const { t } = useTranslation('terminal')
@@ -67,7 +68,7 @@ function PositionCard({ pos }: { pos: Position }) {
           <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
-          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>
+          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
           <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
             {m ? fmtPct(m.pnlPct) : ''} <Info id="terminal.position" />
           </div>
@@ -85,7 +86,7 @@ function PositionCard({ pos }: { pos: Position }) {
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>
-          <dd>{fmtUsd(pos.size)}</dd>
+          <dd>{fmtUsd(pos.size, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
@@ -97,13 +98,13 @@ function PositionCard({ pos }: { pos: Position }) {
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.costsPaid')} <Info id="terminal.costs" />
           </dt>
-          <dd>{fmtUsd(paid)}</dd>
+          <dd>{fmtUsd(paid, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.borrowSoFar')} <Info id="terminal.costs" />
           </dt>
-          <dd>{m ? fmtUsd(m.borrow) : '—'}</dd>
+          <dd>{m ? fmtUsd(m.borrow, currentLang()) : '—'}</dd>
         </div>
         {pos.trailPct != null && (
           <div className="col-span-2 flex justify-between">
@@ -178,7 +179,7 @@ const closedTitle = (tr: ServerTrade) => `${tGlobal(`terminal:history.reason.${t
 function closedFeedback(tr: ServerTrade) {
   if (tr.reason === 'liquidation') play('clang', { gain: 0.5, rate: 0.8 })
   else play(tr.pnlNetUsd >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
-  pushToast({ tone: tr.reason === 'liquidation' || tr.pnlNetUsd < 0 ? 'risk' : 'good', title: closedTitle(tr), body: fmtSignedUsd(tr.pnlNetUsd) })
+  pushToast({ tone: tr.reason === 'liquidation' || tr.pnlNetUsd < 0 ? 'risk' : 'good', title: closedTitle(tr), body: fmtSignedUsd(tr.pnlNetUsd, currentLang()) })
 }
 
 // A field the player left as it was is not sent; an emptied field is sent as null (the server removes it).
@@ -249,7 +250,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
           <div className="text-[10px] text-amber-dim">{dto.keyboard ? t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
-          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet) : '—'}</div>
+          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
           <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
             {m ? fmtPct(m.pnlPct) : ''} <Info id="terminal.position" />
           </div>
@@ -267,7 +268,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>
-          <dd>{fmtUsd(pos.size)}</dd>
+          <dd>{fmtUsd(pos.size, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
@@ -279,13 +280,13 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.costsPaid')} <Info id="terminal.costs" />
           </dt>
-          <dd>{fmtUsd(paid)}</dd>
+          <dd>{fmtUsd(paid, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.borrowSoFar')} <Info id="terminal.costs" />
           </dt>
-          <dd>{m ? fmtUsd(m.borrow) : '—'}</dd>
+          <dd>{m ? fmtUsd(m.borrow, currentLang()) : '—'}</dd>
         </div>
         {pos.trailPct != null && (
           <div className="col-span-2 flex justify-between">
@@ -351,7 +352,7 @@ function ClassicPositionCard({ dto }: { dto: ServerPosition }) {
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>
-          <dd>{fmtUsd(dto.sizeUsd)}</dd>
+          <dd>{fmtUsd(dto.sizeUsd, currentLang())}</dd>
         </div>
       </dl>
       <p className="mt-2 text-[11px] text-amber-dim">{t('position.classic')}</p>

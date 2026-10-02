@@ -15,6 +15,7 @@ import { emitAt } from '../fx/particles'
 import { CRYPTO_LINES, cryptoMarket, demoMarkets, demoYesCents, lineYesCents, type EventCategory, type EventMarket } from '@ch/sk-core/rules/events'
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
+import { currentLang } from '../i18n/lang'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
@@ -157,11 +158,11 @@ export function Events() {
                         </button>
                       ))}
                       <span className="tabular-nums text-amber-dim">
-                        {t('ticket.pays', { shares: shares.toFixed(2), amount: fmtUsd(shares), side: t(`side.${side}`) })}
+                        {t('ticket.pays', { shares: shares.toFixed(2), amount: fmtUsd(shares, currentLang()), side: t(`side.${side}`) })}
                         <Info id="events.contract" className="ml-1 align-middle" />
                       </span>
                       <button type="button" disabled={usd + 1e-9 < amount} onPointerDown={(e) => buy(m, side, e.currentTarget)} className="pressable ml-auto rounded-md bg-amber px-3 py-1.5 font-bold text-ink disabled:opacity-40">
-                        {t('ticket.buy', { side: t(`side.${side}`), amount: fmtUsd(amount) })}
+                        {t('ticket.buy', { side: t(`side.${side}`), amount: fmtUsd(amount, currentLang()) })}
                       </button>
                     </div>
                   )}
@@ -191,7 +192,7 @@ export function Events() {
                             {t(`side.${p.side}`)} · {p.shares.toFixed(2)} @ {p.priceCents}¢
                           </span>
                           <span className={p.payout == null ? 'text-amber-dim' : p.payout > 0 ? 'text-data' : 'text-ember'}>
-                            {p.payout == null ? t('positions.now', { amount: fmtUsd(valueNow ?? 0) }) : `${fmtSignedUsd(p.payout - p.cost)}`}
+                            {p.payout == null ? t('positions.now', { amount: fmtUsd(valueNow ?? 0, currentLang()) }) : `${fmtSignedUsd(p.payout - p.cost, currentLang())}`}
                           </span>
                         </p>
                       </li>

@@ -9,6 +9,7 @@ import { agentSay } from '../../store/agentRuntime'
 import { useQuote, useWatchSymbols } from '../../store/prices'
 import { useRealTx } from '../../store/realTx'
 import { Info } from '../info/Info'
+import { currentLang } from '../../i18n/lang'
 
 const HOLD_MS = 1_200
 const SYMBOLS = ['SOLUSDT', 'JUPUSDT', 'SIM:H2OUSD', 'SIM:KEYSUSD']
@@ -140,7 +141,7 @@ export function RealTxSheet() {
 
               {quote ? (
                 <dl className="mt-3 space-y-1 rounded-sm border border-line p-2 tabular-nums">
-                  <Row label={t('realTx.row.pay')} value={`${fmtAmount(quote.payAmount, 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue)}`} />
+                  <Row label={t('realTx.row.pay')} value={`${fmtAmount(quote.payAmount, 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue, currentLang())}`} />
                   <Row label={t('realTx.row.receive')} value={`${fmtAmount(quote.getAmount, 4)} ${quote.getToken}`} strong />
                   <Row label={t('realTx.row.minimum')} value={`${fmtAmount(quote.minReceived, 4)} ${quote.getToken}`} />
                   <Row label={t('realTx.row.route')} value={quote.route.join(' → ')} />

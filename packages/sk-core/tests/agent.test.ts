@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseCommand } from '../src/rules/agent'
 
-const ctx = { leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
+const ctx = { lang: 'en' as const, leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
 
 describe('keyboard AI commands', () => {
   it('fills an order without opening it', () => {

@@ -2,11 +2,12 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from '../../i18n'
 import { useEffect } from 'react'
-import { fmtCompact, fmtSignedUsd } from '@ch/sk-core/core/format'
+import { fmtSignedUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { useGame, type ManipShow } from '../../store/store'
 import { palette } from '../../theme/palette'
+import { currentLang } from '../../i18n/lang'
 
 const CRACKS = [
   'M500 300 L430 212 L446 140 L382 62 L398 0',
@@ -25,7 +26,7 @@ function subtitle(t: TFunction, show: ManipShow): string {
     if (show.role === 'holder') return t('show.holderGraduated')
     return t('show.watcherGraduated')
   }
-  if (show.role === 'rugger') return show.proceeds != null ? t('show.ruggerSoldFor', { proceeds: fmtSignedUsd(show.proceeds) }) : t('show.ruggerSold')
+  if (show.role === 'rugger') return show.proceeds != null ? t('show.ruggerSoldFor', { proceeds: fmtSignedUsd(show.proceeds, currentLang()) }) : t('show.ruggerSold')
   const fell = Math.max(0, Math.round(-show.change * 100))
   if (fell === 0) return t('show.creatorSold')
   return show.role === 'holder' ? t('show.creatorSoldFellHolder', { pct: fell }) : t('show.creatorSoldFell', { pct: fell })
@@ -73,7 +74,7 @@ export function ManipShowOverlay() {
           <p className="glow relative font-forge text-5xl font-bold tracking-[0.2em] text-amber sm:text-7xl">{t('show.graduated')}</p>
           <p className="relative mt-2 text-xl font-bold text-data">{t('show.movedToPool', { ticker: show.ticker })}</p>
           <p className="relative mt-1 max-w-[46ch] text-sm text-amber">{subtitle(t, show)}</p>
-          <p className="relative mt-1 text-xs tabular-nums text-amber-dim">{t('show.marketCap', { cap: fmtCompact(show.marketCap) })}</p>
+          <p className="relative mt-1 text-xs tabular-nums text-amber-dim">{t('show.marketCap', { cap: fmtUsdShort(show.marketCap, currentLang()) })}</p>
         </motion.div>
       )}
       {show?.kind === 'rugged' && (

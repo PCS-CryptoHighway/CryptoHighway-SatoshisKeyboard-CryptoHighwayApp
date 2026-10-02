@@ -32,6 +32,7 @@ import {
 } from '../../store/sunucu/m4'
 import { PriceChart } from '../terminal/PriceChart'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './ArenaShared'
+import { currentLang } from '../../i18n/lang'
 
 // The arena for a signed-in player with the server crowd (W8): real players only. The queue shows the real wait,
 // the real window and the real count of players waiting; with nobody else there it says so and waits (no bot ever
@@ -74,8 +75,8 @@ function ServerPosition({ position, cashUsd }: { position: MatchPosition | null;
   return (
     <p className="mt-2 tabular-nums text-amber-dim">
       {position
-        ? t('m4:focus.position', { side: t(position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(position.sizeUsd), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
-        : t('m4:duel.server.cash', { cash: fmtUsd(cashUsd) })}
+        ? t('m4:focus.position', { side: t(position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
+        : t('m4:duel.server.cash', { cash: fmtUsd(cashUsd, currentLang()) })}
     </p>
   )
 }

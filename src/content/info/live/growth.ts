@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtAgo, fmtAmount, fmtClock, fmtCompact, fmtDays, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtClock, fmtCompact, fmtDays, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { FIRST_WEEK, QUESTS, nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
@@ -160,10 +160,10 @@ export const GROWTH_LIVE: LiveMap = {
     ]
   },
   'manip.page': ({ game }) => [
-    ['Virtual dollars', fmtUsd(game.balances.usd)],
+    ['Virtual dollars', fmtUsd(game.balances.usd, 'en')],
     ['Your gold', gold(game.balances.gold)],
     ['Open positions', fmtInt(game.manip.positions.length)],
-    ['Realized today', fmtSignedUsd(realizedToday(game).pnl)],
+    ['Realized today', fmtSignedUsd(realizedToday(game).pnl, 'en')],
   ],
   'manip.copies': (ctx) => {
     const { inst, mid } = manipNow(ctx)
@@ -196,7 +196,7 @@ export const GROWTH_LIVE: LiveMap = {
       ['Instrument', inst.short],
       ['Spread', pct(inst.tick * 100, 2)],
       ['Best bid · ask', bid && ask ? `$${fmtPrice(bid.price)} · $${fmtPrice(ask.price)}` : '—'],
-      ['First level', bid && ask ? `${fmtUsd(bid.size)} bid · ${fmtUsd(ask.size)} ask` : '—'],
+      ['First level', bid && ask ? `${fmtUsd(bid.size, 'en')} bid · ${fmtUsd(ask.size, 'en')} ask` : '—'],
     ]
   },
   'manip.position': ({ game, now }) => {
@@ -209,7 +209,7 @@ export const GROWTH_LIVE: LiveMap = {
       ['Leverage', kb ? `${fmtNum(leverage, 1)}x` : 'No keyboard equipped'],
       ['Cost to open', kb ? `${gold(leverage)} · no H2O` : '—'],
       ['Open positions', fmtInt(game.manip.positions.length)],
-      ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark)) : 'no market, coming back whole'}` : 'None'],
+      ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark), 'en') : 'no market, coming back whole'}` : 'None'],
     ]
   },
   'manip.whale': ({ game, now }) => {
@@ -227,7 +227,7 @@ export const GROWTH_LIVE: LiveMap = {
   'manip.board': ({ game, now }) => {
     const today = realizedToday(game)
     return [
-      ['Your profit today', fmtSignedUsd(today.pnl)],
+      ['Your profit today', fmtSignedUsd(today.pnl, 'en')],
       ['Board value', fmtPct((today.pnl / Math.max(1, game.competition.startBalance)) * 100)],
       ['Counted items', fmtInt(today.count)],
       ['Cutoff in', fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
@@ -272,8 +272,8 @@ export const GROWTH_LIVE: LiveMap = {
     }
     return [
       ['Bags', fmtInt(game.manip.bags.length)],
-      ['Worth if sold now', fmtUsd(value)],
-      ['Against what you paid', fmtSignedUsd(value - cost)],
+      ['Worth if sold now', fmtUsd(value, 'en')],
+      ['Against what you paid', fmtSignedUsd(value - cost, 'en')],
     ]
   },
   'launch.curve': (ctx) => {
@@ -282,7 +282,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Token', `$${t.def.ticker}`],
       ['Price', `$${fmtPrice(curvePrice(t.state.curve))}`],
-      ['Market cap', `$${fmtCompact(marketCap(t.state.curve))}`],
+      ['Market cap', fmtUsdShort(marketCap(t.state.curve), 'en')],
       ['Sold on the curve', `${fmtCompact(t.state.curve.sold)} tokens`],
     ]
   },
@@ -292,7 +292,7 @@ export const GROWTH_LIVE: LiveMap = {
     const curve = t.state.curve
     return [
       ['Token', `$${t.def.ticker}`],
-      ['Raised', curve.graduated ? 'Graduated' : `${fmtUsd(curve.raised)} of ${fmtUsd(CURVE.graduationQuote)}`],
+      ['Raised', curve.graduated ? 'Graduated' : `${fmtUsd(curve.raised, 'en')} of ${fmtUsd(CURVE.graduationQuote, 'en')}`],
       ['Curve filled', pct(graduationProgress(curve) * 100, 0)],
       ['Graduated', t.state.graduatedAt != null ? `${fmtAgo(ctx.now - t.state.graduatedAt)} ago` : 'Not yet'],
     ]
@@ -304,8 +304,8 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Token', `$${t.def.ticker}`],
       ['Fee now', pct(t.feeBps / 100, 1)],
-      ['Creator fees so far', fmtUsd(fees)],
-      ['Yours to claim', t.def.you ? fmtUsd(Math.max(0, fees - (ctx.game.manip.feesClaimed[t.def.id] ?? 0))) : 'Not your launch'],
+      ['Creator fees so far', fmtUsd(fees, 'en')],
+      ['Yours to claim', t.def.you ? fmtUsd(Math.max(0, fees - (ctx.game.manip.feesClaimed[t.def.id] ?? 0)), 'en') : 'Not your launch'],
     ]
   },
   'launch.sniper': (ctx) => {

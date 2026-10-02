@@ -24,6 +24,7 @@ import { PriceChart } from './terminal/PriceChart'
 import { useM4Crowd } from '../store/sunucu/m4'
 import { ServerRoyalePage } from './arena/ServerArena'
 import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
+import { currentLang } from '../i18n/lang'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
@@ -273,7 +274,7 @@ function LocalArenaRoyale() {
                 </div>
               )}
               <p className="mx-auto mt-3 max-w-[60ch] text-[11px] text-amber-dim">
-                {t('royale.rules', { balance: fmtUsd(ARENA.balance), leverage: equipped || royale ? fmtLeverage(leverage) : '—' })}
+                {t('royale.rules', { balance: fmtUsd(ARENA.balance, currentLang()), leverage: equipped || royale ? fmtLeverage(leverage) : '—' })}
               </p>
             </section>
             <aside className="space-y-3">
@@ -370,10 +371,10 @@ function LocalArenaRoyale() {
             </div>
             <p className="mt-2 tabular-nums text-amber-dim">
               {royale.position && mark
-                ? t('position.open', { side: t(royale.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(royale.position.size), entry: fmtPrice(royale.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet), liq: fmtPrice(mark.liqPrice) })
+                ? t('position.open', { side: t(royale.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(royale.position.size, currentLang()), entry: fmtPrice(royale.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice) })
                 : out
                   ? t('royale.outClosed')
-                  : t('royale.flat', { leverage: fmtLeverage(royale.leverage), balance: fmtUsd(royale.balance) })}
+                  : t('royale.flat', { leverage: fmtLeverage(royale.leverage), balance: fmtUsd(royale.balance, currentLang()) })}
             </p>
 
             {place != null && (

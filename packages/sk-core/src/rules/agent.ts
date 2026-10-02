@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next'
 import { DEMO } from '../config/demo-params'
 import { MARKETS, type MarketId } from '../config/markets'
-import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '../core/format'
+import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, type MoneyLang } from '../core/format'
 import i18next from 'i18next'
 import { msg, renderMsg, type Msg } from '../content/msg'
 import type { Candle } from './candles'
@@ -102,6 +102,8 @@ export type AgentReply = { reply: string; text: AgentText; action: AgentAction |
 type Said = { reply: AgentText; action: AgentAction | null; suggest?: { to: AgentRoute; label: Msg } }
 
 export type AgentContext = {
+  // The interface language: money in replies is written the way the reply is read (KARAR 52, no default).
+  lang: MoneyLang
   leverage: number | null
   keyboardName: string | null
   tier?: Tier | null
@@ -206,7 +208,7 @@ function balanceText(ctx: AgentContext): AgentText {
   const lev = ctx.leverage ?? 1
   const batteries = Math.floor((b.gold + 1e-9) / lev)
   return say('balance.line', {
-    usd: fmtUsd(b.usd),
+    usd: fmtUsd(b.usd, ctx.lang),
     gold: fmtAmount(b.gold, 1),
     h2o: fmtAmount(b.h2o, 1),
     keys: fmtKeys(b.key),
@@ -224,7 +226,7 @@ function positionText(ctx: AgentContext): AgentText {
       side: p.side.toUpperCase(),
       market: p.marketId,
       lev: fmtLeverage(p.leverage),
-      pnl: fmtSignedUsd(p.pnlNet),
+      pnl: fmtSignedUsd(p.pnlNet, ctx.lang),
       pct: fmtPct(p.pnlPct),
       liq: fmtPrice(p.liqPrice),
       away: away.toFixed(2),

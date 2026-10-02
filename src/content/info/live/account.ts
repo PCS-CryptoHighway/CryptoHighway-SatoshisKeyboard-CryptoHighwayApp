@@ -89,7 +89,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     const { margin, trial, rewardGold } = DEMO.firstStrike
     return [
       ['BTC', q ? `$${fmtPrice(q.price)}` : '—'],
-      ['Position size', fmtUsd(margin * leverageOf(trial.tier, trial.plus))],
+      ['Position size', fmtUsd(margin * leverageOf(trial.tier, trial.plus), 'en')],
       ['Strike gold', c.game.firstStrikeRewarded ? 'already paid' : `+${fmtInt(rewardGold.win)} win · +${fmtInt(rewardGold.loss)} otherwise`],
     ]
   },
@@ -108,7 +108,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     const { usd, gold, h2o } = DEMO.starterPack
     return [
       ['gold waiting', `${fmtAmount(c.game.balances.gold)} gold`],
-      ['Starter pack', `${fmtUsd(usd)} · ${fmtInt(gold)} gold · ${fmtInt(h2o)} H2O`],
+      ['Starter pack', `${fmtUsd(usd, 'en')} · ${fmtInt(gold)} gold · ${fmtInt(h2o)} H2O`],
     ]
   },
   'wallet.passkey': (c) => (c.game.wallet ? [['Signed in with', walletLabel(c.game.wallet.kind)]] : []),
@@ -126,13 +126,13 @@ export const ACCOUNT_LIVE: LiveMap = {
   'wallet.handle': (c) => (c.game.wallet ? [['Handle', c.game.wallet.handle], ['Address', shortAddress(c.game.wallet.address)]] : [['Handle', 'none until you connect']]),
   'wallet.starter': (c) => [
     ['Status', c.game.wallet ? 'received' : 'waiting for a wallet'],
-    ['Virtual dollars now', fmtUsd(c.game.balances.usd)],
+    ['Virtual dollars now', fmtUsd(c.game.balances.usd, 'en')],
   ],
 
   'bar.usd': (c) => [
-    ['Free', fmtUsd(c.game.balances.usd)],
-    ['In open positions', fmtUsd(c.game.positions.reduce((n, p) => n + p.margin, 0))],
-    ['At the day’s start', fmtUsd(c.game.competition.startBalance)],
+    ['Free', fmtUsd(c.game.balances.usd, 'en')],
+    ['In open positions', fmtUsd(c.game.positions.reduce((n, p) => n + p.margin, 0), 'en')],
+    ['At the day’s start', fmtUsd(c.game.competition.startBalance, 'en')],
   ],
   'bar.gold': (c) => {
     const rows: LiveRows = [['Balance', `${fmtAmount(c.game.balances.gold, 1)} gold`]]
@@ -145,7 +145,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   },
   'bar.h2o': (c) => [
     ['Balance', `${fmtAmount(c.game.balances.h2o, 2)} H2O`],
-    [`Value at $${fmtNum(DEMO.nft.h2oUsd, 2)} (fixed in-game price)`, fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd)],
+    [`Value at $${fmtNum(DEMO.nft.h2oUsd, 2)} (fixed in-game price)`, fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, 'en')],
     ['Won at cutoffs', `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), 2)} H2O`],
   ],
   'bar.trial': (c) => {
@@ -201,16 +201,16 @@ export const ACCOUNT_LIVE: LiveMap = {
       ['KEYS', fmtKeys(key, 2)],
       ['H2O', `${fmtAmount(h2o, 2)} H2O`],
       ['NFTs', fmtInt(nftCount(c.game))],
-      ['At fixed in-game prices', fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd)],
+      ['At fixed in-game prices', fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd, 'en')],
     ]
   },
   'wallet.value': (c) => {
     const keys = (c.game.balances.key / KEY_PER_KEYS) * DEMO.rewards.keysUsd
     const h2o = c.game.balances.h2o * DEMO.nft.h2oUsd
     return [
-      [`KEYS at $${fmtNum(DEMO.rewards.keysUsd, 2)}`, fmtUsd(keys)],
-      [`H2O at $${fmtNum(DEMO.nft.h2oUsd, 2)}`, fmtUsd(h2o)],
-      ['Total', fmtUsd(keys + h2o)],
+      [`KEYS at $${fmtNum(DEMO.rewards.keysUsd, 2)}`, fmtUsd(keys, 'en')],
+      [`H2O at $${fmtNum(DEMO.nft.h2oUsd, 2)}`, fmtUsd(h2o, 'en')],
+      ['Total', fmtUsd(keys + h2o, 'en')],
     ]
   },
   'wallet.keys': (c) => [
@@ -269,9 +269,9 @@ export const ACCOUNT_LIVE: LiveMap = {
   'profile.stats': (c) => {
     const s = tradeStats(c.game)
     return [
-      ['Net PnL', fmtSignedUsd(s.net)],
+      ['Net PnL', fmtSignedUsd(s.net, 'en')],
       ['Average trade', s.n ? fmtPct(s.avgPct) : '—'],
-      ['Volume', fmtUsd(s.volume)],
+      ['Volume', fmtUsd(s.volume, 'en')],
       ['Liquidations', fmtInt(s.liquidations)],
     ]
   },
@@ -285,9 +285,9 @@ export const ACCOUNT_LIVE: LiveMap = {
       low = Math.min(low, sum)
     }
     return [
-      ['Cumulative net', fmtSignedUsd(sum)],
-      ['Peak', fmtSignedUsd(peak)],
-      ['Lowest', fmtSignedUsd(low)],
+      ['Cumulative net', fmtSignedUsd(sum, 'en')],
+      ['Peak', fmtSignedUsd(peak, 'en')],
+      ['Lowest', fmtSignedUsd(low, 'en')],
       ['Steps', fmtInt(c.game.history.length)],
     ]
   },

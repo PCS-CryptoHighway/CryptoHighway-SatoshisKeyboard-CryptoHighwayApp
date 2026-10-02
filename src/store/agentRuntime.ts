@@ -35,6 +35,7 @@ import { pathCheck, questSnapshot } from './progress'
 import { useRealTx } from './realTx'
 import { useGame } from './store'
 import { appPath } from '../core/appPath'
+import { currentLang } from '../i18n/lang'
 
 // The keyboard's AI at runtime: its message log, what its commands do, and what it keeps an eye on.
 
@@ -96,6 +97,7 @@ export function agentContext(): AgentContext {
   const doneSteps = steps.filter((step) => step.done(check, elapsedMin))
   const nextStep = steps.find((step) => !step.done(check, elapsedMin) && step.route != null) ?? null
   return {
+    lang: currentLang(),
     leverage: kb ? leverageOf(kb.tier, kb.plus) : null,
     keyboardName: kb ? displayName(kb) : null,
     tier: kb?.tier ?? null,

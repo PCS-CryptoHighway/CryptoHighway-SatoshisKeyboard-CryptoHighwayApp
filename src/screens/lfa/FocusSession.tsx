@@ -21,6 +21,7 @@ import { lfaLoadout, useGame, type LfaRun } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
+import { currentLang } from '../../i18n/lang'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const START_ERROR = {
@@ -106,10 +107,10 @@ export function FocusSession() {
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
-        say(`${fmtSignedUsd(r.closed.pnlNet)} · COMBO BROKEN`, palette.ember)
+        say(`${fmtSignedUsd(r.closed.pnlNet, currentLang())} · COMBO BROKEN`, palette.ember)
       } else {
         play('stamp', { gain: 0.5 })
-        say(`${fmtSignedUsd(r.closed.pnlNet)} · STEADY SCOPE KEPT THE COMBO`, palette.data)
+        say(`${fmtSignedUsd(r.closed.pnlNet, currentLang())} · STEADY SCOPE KEPT THE COMBO`, palette.data)
       }
     }
     if (r.grant?.item) {
@@ -150,7 +151,7 @@ export function FocusSession() {
     const r = useGame.getState().startFocus({ coin, durationMs, now: clock.now() })
     if (r !== 'ok') {
       play('hiss', { gain: 0.4 })
-      pushToast({ tone: 'risk', title: msg(START_ERROR[r], { stake: fmtUsd(FOCUS.stake) }) })
+      pushToast({ tone: 'risk', title: msg(START_ERROR[r], { stake: fmtUsd(FOCUS.stake, currentLang()) }) })
       return
     }
     setResult(null)
@@ -204,7 +205,7 @@ export function FocusSession() {
             <div className="space-y-0.5 tabular-nums">
               <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.over', { coin: result.coin })}</p>
               <p className={`text-lg font-bold ${(result.pnl ?? 0) >= 0 ? 'text-data' : 'text-ember'}`}>
-                {fmtSignedUsd(result.pnl ?? 0)} ({fmtPct(result.pnlPct ?? 0)})
+                {fmtSignedUsd(result.pnl ?? 0, currentLang())} ({fmtPct(result.pnlPct ?? 0)})
               </p>
               <p className="flex items-center gap-1.5">
                 {t('focus.resultLine', { score: fmtInt(result.score), trades: result.trades, hits: result.hits, combo: result.maxCombo })} <Info id="lfa.grade" />
@@ -235,7 +236,7 @@ export function FocusSession() {
         <dl className="mt-3 space-y-1 tabular-nums">
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('focus.stakeLabel')}</dt>
-            <dd>{t('focus.stakeValue', { stake: fmtUsd(FOCUS.stake) })}</dd>
+            <dd>{t('focus.stakeValue', { stake: fmtUsd(FOCUS.stake, currentLang()) })}</dd>
           </div>
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('focus.keyboard')}</dt>
@@ -276,8 +277,8 @@ export function FocusSession() {
         <div className="grid grid-cols-3 gap-4 tabular-nums">
           <div>
             <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.session')}</p>
-            <p className={`text-lg font-bold ${sessionPnl >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(sessionPnl)}</p>
-            <p className="text-amber-dim">{fmtUsd(equity)}</p>
+            <p className={`text-lg font-bold ${sessionPnl >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(sessionPnl, currentLang())}</p>
+            <p className="text-amber-dim">{fmtUsd(equity, currentLang())}</p>
           </div>
           <div>
             <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
@@ -323,8 +324,8 @@ export function FocusSession() {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {focus.position && mark
-            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size), entry: fmtPrice(focus.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet), liq: fmtPrice(mark.liqPrice) })
-            : t('focus.flat', { leverage: fmtLeverage(focus.leverage), balance: fmtUsd(focus.balance) })}
+            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size, currentLang()), entry: fmtPrice(focus.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice) })
+            : t('focus.flat', { leverage: fmtLeverage(focus.leverage), balance: fmtUsd(focus.balance, currentLang()) })}
         </span>
         <span className="flex items-center gap-2">
           {lockOn && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lockOn')}</span>}
@@ -367,7 +368,7 @@ export function FocusSession() {
                   {t(`focus.side.${l.side}`)} {l.win ? t('focus.log.combo', { combo: l.combo }) : l.combo > 0 ? t('focus.log.kept') : t('focus.log.broken')}
                 </span>
                 <span className={l.pnl >= 0 ? 'text-data' : 'text-ember'}>
-                  {fmtSignedUsd(l.pnl)}
+                  {fmtSignedUsd(l.pnl, currentLang())}
                   {l.points > 0 ? ` · +${fmtInt(l.points)}` : ''}
                 </span>
               </li>

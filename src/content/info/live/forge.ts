@@ -22,7 +22,7 @@ const span = (ms: number) => {
 const mintCost: LiveFn = ({ game, quote }) => {
   const solUsd = quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback
   return [
-    ['SOL price', fmtUsd(solUsd)],
+    ['SOL price', fmtUsd(solUsd, 'en')],
     ['Mint cost now', `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 1)} H2O`],
     ['Your H2O', fmtAmount(game.balances.h2o, 1)],
   ]
@@ -66,7 +66,7 @@ export const FORGE_LIVE: LiveMap = {
     ['Copy Scrolls', fmtInt(game.scrolls.copy + game.scrolls.copyNft)],
     ['Boost Scrolls', fmtInt(game.scrolls.boost + game.scrolls.boostNft)],
     ['gold', fmtAmount(game.balances.gold)],
-    ['Virtual $', fmtUsd(game.balances.usd)],
+    ['Virtual $', fmtUsd(game.balances.usd, 'en')],
   ],
   'forge.keys': ({ game }) => [
     ['First KEYS step', fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), 4)],

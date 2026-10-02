@@ -10,6 +10,7 @@ import { useTranslation } from '../../i18n'
 import { fmtLeverage, keyboardName, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { currentLang } from '../../i18n/lang'
 
 const IDENTITY_MS = 8_000
 
@@ -90,7 +91,7 @@ function Identity() {
         <Info id="wallet.handle" />
       </div>
       <p className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-dim">
-        {t('wallet:identity.starter', { usd: fmtUsd(DEMO.starterPack.usd), gold: DEMO.starterPack.gold, h2o: DEMO.starterPack.h2o })}
+        {t('wallet:identity.starter', { usd: fmtUsd(DEMO.starterPack.usd, currentLang()), gold: DEMO.starterPack.gold, h2o: DEMO.starterPack.h2o })}
         <Info id="wallet.starter" />
       </p>
       <div className="mt-1 grid w-full gap-3 sm:grid-cols-[1fr_auto]">

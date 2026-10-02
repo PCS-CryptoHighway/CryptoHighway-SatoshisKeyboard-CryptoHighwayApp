@@ -22,6 +22,7 @@ import { usePrices, useWatchSymbols } from '../../store/prices'
 import { endFocus, equipLfk, focusPower, forgeLfk, loadLfkForgeLog, matchTrade, readFocus, refreshLfk, setFocusPosition, startFocus, useM4, whyKey, type M4Fail } from '../../store/sunucu/m4'
 import { useGame } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
+import { currentLang } from '../../i18n/lang'
 
 // The LFK page for a signed-in player: everything here is the game server's (W8). Items, loadout, runs and the
 // board are your game account's; a focus session's bankroll, battery and trades go through the server's terminal.
@@ -445,7 +446,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
               ) : (
                 <>
                   <p className={`text-lg font-bold ${res.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>
-                    {fmtUsd(res.equityEndP1x / 100)} ({fmtPct(res.pnlPct)})
+                    {fmtUsd(res.equityEndP1x / 100, currentLang())} ({fmtPct(res.pnlPct)})
                   </p>
                   <p className="flex items-center gap-1.5">
                     {fmtInt(res.points)} · {t('m4:focus.trades', { trades: res.trades, wins: res.wins, combo: res.maxCombo })} <Info id="lfa.grade" />
@@ -528,7 +529,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
         </div>
         <div className="tabular-nums">
           <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.session')}</p>
-          <p className="text-lg font-bold text-amber">{t('m4:focus.cash', { cash: fmtUsd(cash) })}</p>
+          <p className="text-lg font-bold text-amber">{t('m4:focus.cash', { cash: fmtUsd(cash, currentLang()) })}</p>
           <p className="text-[10px] text-amber-dim">{t('m4:preview')}</p>
         </div>
       </div>
@@ -555,8 +556,8 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {position
-            ? t('m4:focus.position', { side: t(`focus.side.${position.side}`), size: fmtUsd(position.sizeUsd), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
-            : t('m4:focus.flat', { cash: fmtUsd(cash) })}
+            ? t('m4:focus.position', { side: t(`focus.side.${position.side}`), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
+            : t('m4:focus.flat', { cash: fmtUsd(cash, currentLang()) })}
         </span>
         <button type="button" disabled={busy} onPointerDown={() => void end()} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-faint underline-offset-2 hover:text-amber disabled:opacity-40">
           {busy ? t('m4:focus.ending') : t('focus.end')}

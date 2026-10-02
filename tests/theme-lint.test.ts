@@ -38,11 +38,11 @@ function tintedRgb(): string[] {
 // Self-closing: the list must match exactly, so fixing one fails this test until its line is removed.
 // Line numbers re-measured after the W2 i18n merge (sk-web-birlesim) shifted these files; values unchanged.
 const KNOWN_LEAKS = [
-  'src/components/agent/RealTxSheet.tsx:130 rgba(255,90,31,0.25)',
+  'src/components/agent/RealTxSheet.tsx:131 rgba(255,90,31,0.25)',
   'src/components/fx/TransformCinematic.tsx:77 rgba(255,90,31,0.14)',
   'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
   'src/screens/Legend.tsx:121 rgba(255,194,51,0.28)',
-  'src/screens/Profile.tsx:234 rgba(255,176,0,0.45)',
+  'src/screens/Profile.tsx:235 rgba(255,176,0,0.45)',
 ]
 
 function cssBlock(css: string, opener: string): Record<string, string> {

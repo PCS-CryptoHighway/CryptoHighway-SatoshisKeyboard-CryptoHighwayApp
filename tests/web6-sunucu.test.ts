@@ -61,7 +61,8 @@ describe('1 · the desk’s numbers are the server’s rule', () => {
     const sell = deskAmount(coinToE8('0.5')!, 119.63, 'SELL')!
     expect([buy.grossP1x, buy.netP1x, buy.feeP1x]).toEqual([5982n, 5988n, 6n])
     expect([sell.grossP1x, sell.netP1x, sell.feeP1x]).toEqual([5981n, 5975n, 6n])
-    expect(p1xToUsd(buy.netP1x)).toBe('$59.88')
+    expect(p1xToUsd(buy.netP1x, 'en')).toBe('$59.88')
+    expect(p1xToUsd(buy.netP1x, 'tr')).toBe('$59,88')
   })
 
   it('every rounding is against the player and under one cent, at any amount', () => {

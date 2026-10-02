@@ -154,7 +154,7 @@ describe('KARAR 22 · no third-party brand name on the product surface', () => {
   })
 
   it('the real-swap examples the player is told to type still reach the real-swap path', () => {
-    const ctx = { leverage: 5, keyboardName: 'Test' }
+    const ctx = { lang: 'en' as const, leverage: 5, keyboardName: 'Test' }
     for (const lang of LANGS) {
       for (const text of [resources[lang].agent?.['realTx.how'], resources[lang].info?.['agent.realtx.how.0']]) {
         const examples = [...(text ?? '').matchAll(/"([^"]+)"/g)].map((m) => m[1]!)

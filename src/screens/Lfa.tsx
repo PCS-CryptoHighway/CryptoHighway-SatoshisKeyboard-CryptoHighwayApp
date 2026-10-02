@@ -13,6 +13,7 @@ import { FocusSession } from './lfa/FocusSession'
 import { LfaItems } from './lfa/LfaItems'
 import { ReflexGame } from './lfa/ReflexGame'
 import { ServerFocusSession, ServerLfaItems, ServerLfkBoard, ServerRuns } from './lfa/ServerLfk'
+import { currentLang } from '../i18n/lang'
 
 function BoardCard({ now }: { now: number }) {
   const { t } = useTranslation('lfk')
@@ -68,7 +69,7 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
             <li key={r.id} className="flex items-center gap-2">
               <b className="w-5 font-forge text-base text-amber">{r.grade}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
-                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0) })}
+                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0, currentLang()) })}
               </span>
               <span className="text-amber">{fmtInt(r.score)}</span>
               <span className="w-16 text-right text-amber-dim">

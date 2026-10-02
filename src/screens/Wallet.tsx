@@ -7,6 +7,7 @@ import { getSession, useSession } from '../api/session'
 import { useServerWallet } from '../store/sunucu/ekonomi'
 import { useTranslation } from '../i18n'
 import { ServerLine } from './forge/ServerLine'
+import { currentLang } from '../i18n/lang'
 
 // W5: the wallet is the game server's (GET /sk/wallet). No address, no signature, no confirmation time, no NFT and
 // no SOL line: none of them exists in the game (M2 D8), so none is drawn.
@@ -52,7 +53,7 @@ function ActivityRow({ a }: { a: SkActivity }) {
   const { t } = useTranslation('account')
   const known = (ACTIVITY_KINDS as readonly string[]).includes(a.kind)
   const parts = [
-    a.usdCents !== 0 ? signed(a.usdCents, fmtUsd(Math.abs(centsToUsd(a.usdCents)))) : '',
+    a.usdCents !== 0 ? signed(a.usdCents, fmtUsd(Math.abs(centsToUsd(a.usdCents)), currentLang())) : '',
     a.gold !== 0 ? t('activity.gold', { n: signed(a.gold, fmtAmount(Math.abs(a.gold), 1)) }) : '',
     ...a.items.map((i) => {
       const n = signed(i.quantity, i.itemCode === 'H2O' ? fmtAmount(Math.abs(centiToH2o(i.quantity)), 2) : fmtAmount(Math.abs(i.quantity), 0))
@@ -110,7 +111,7 @@ export function Wallet() {
                     <dt className="flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
                       {t('game.usd')} <Info id="bar.usd" />
                     </dt>
-                    <dd className="text-amber">{fmtUsd(centsToUsd(w.balances.usdCents))}</dd>
+                    <dd className="text-amber">{fmtUsd(centsToUsd(w.balances.usdCents), currentLang())}</dd>
                   </div>
                   <div>
                     <dt className="flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">

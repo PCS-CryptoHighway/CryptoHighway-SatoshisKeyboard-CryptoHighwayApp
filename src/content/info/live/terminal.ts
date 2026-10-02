@@ -68,7 +68,7 @@ const batteryRows: LiveFn = (ctx) => {
 const arcadeDay: LiveFn = (ctx) => {
   const day = ctx.game.arcade.filter((e) => e.settlement && e.closeAt > ctx.game.competition.windowStart)
   return [
-    ['Arcade profit today', fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0))],
+    ['Arcade profit today', fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), 'en')],
     ['Rounds today', fmtInt(day.length)],
     ['Cutoff in', cutoffIn(ctx)],
   ]
@@ -101,8 +101,8 @@ export const TERMINAL_LIVE: LiveMap = {
   },
   'terminal.battery': batteryRows,
   'terminal.margin': (ctx) => [
-    ['Virtual balance', fmtUsd(ctx.game.balances.usd)],
-    ['In open positions', fmtUsd(ctx.game.positions.reduce((n, p) => n + p.margin, 0))],
+    ['Virtual balance', fmtUsd(ctx.game.balances.usd, 'en')],
+    ['In open positions', fmtUsd(ctx.game.positions.reduce((n, p) => n + p.margin, 0), 'en')],
   ],
   'terminal.costs': (ctx) => {
     const x = marked(ctx)
@@ -110,12 +110,12 @@ export const TERMINAL_LIVE: LiveMap = {
       ? x.pos.waived
         ? [['This position', 'costs gifted']]
         : [
-            ['Paid at open', fmtUsd(x.pos.openFee + x.pos.impactFee + x.pos.entrySlippageUsd)],
-            ['Borrow so far', fmtUsd(x.m.borrow)],
-            ['Close fee now', fmtUsd(x.m.closeFee)],
+            ['Paid at open', fmtUsd(x.pos.openFee + x.pos.impactFee + x.pos.entrySlippageUsd, 'en')],
+            ['Borrow so far', fmtUsd(x.m.borrow, 'en')],
+            ['Close fee now', fmtUsd(x.m.closeFee, 'en')],
           ]
       : []
-    return [...rows, ['Costs this month', fmtUsd(monthCosts(ctx))]]
+    return [...rows, ['Costs this month', fmtUsd(monthCosts(ctx), 'en')]]
   },
   'terminal.liquidation': (ctx) => {
     const x = marked(ctx)
@@ -123,8 +123,8 @@ export const TERMINAL_LIVE: LiveMap = {
       ? [
           ['Mark', `$${fmtPrice(x.m.price)}`],
           ['Liquidation', `$${fmtPrice(x.m.liqPrice)}`],
-          ['Equity', fmtUsd(x.m.equity)],
-          ['Liquidates at equity', fmtUsd(x.pos.size * MAINTENANCE_RATE)],
+          ['Equity', fmtUsd(x.m.equity, 'en')],
+          ['Liquidates at equity', fmtUsd(x.pos.size * MAINTENANCE_RATE, 'en')],
         ]
       : []
   },
@@ -142,7 +142,7 @@ export const TERMINAL_LIVE: LiveMap = {
     const x = marked(ctx)
     return x
       ? [
-          ['Net PnL', `${fmtSignedUsd(x.m.pnlNet)} · ${fmtPct(x.m.pnlPct)}`],
+          ['Net PnL', `${fmtSignedUsd(x.m.pnlNet, 'en')} · ${fmtPct(x.m.pnlPct)}`],
           ['Held', fmtAgo(x.m.heldMs)],
           ['Open positions', fmtInt(ctx.game.positions.length)],
         ]
@@ -152,9 +152,9 @@ export const TERMINAL_LIVE: LiveMap = {
     const x = marked(ctx)
     return x
       ? [
-          ['Back to your balance now', fmtUsd(Math.max(0, x.m.equity))],
-          ['Net PnL', fmtSignedUsd(x.m.pnlNet)],
-          ['Close fee', fmtUsd(x.m.closeFee)],
+          ['Back to your balance now', fmtUsd(Math.max(0, x.m.equity), 'en')],
+          ['Net PnL', fmtSignedUsd(x.m.pnlNet, 'en')],
+          ['Close fee', fmtUsd(x.m.closeFee, 'en')],
         ]
       : []
   },
@@ -171,7 +171,7 @@ export const TERMINAL_LIVE: LiveMap = {
       return page
         ? [
             ['Records shown', fmtInt(page.items.length)],
-            ['Costs this month', fmtUsd(page.monthCostsUsd)],
+            ['Costs this month', fmtUsd(page.monthCostsUsd, 'en')],
             ['Last close', last ? `${fmtAgo(ctx.now - Date.parse(last.closedAt))} ago` : 'none yet'],
             ['Signing key', last?.signatureKeyId ?? '—'],
           ]
@@ -180,7 +180,7 @@ export const TERMINAL_LIVE: LiveMap = {
     const last = ctx.game.history[0]
     return [
       ['Records in this browser', fmtInt(ctx.game.history.length)],
-      ['Costs this month', fmtUsd(monthCosts(ctx))],
+      ['Costs this month', fmtUsd(monthCosts(ctx), 'en')],
       ['Last close', last ? `${fmtAgo(ctx.now - last.closedAt)} ago` : 'none yet'],
       ['Server signature', 'none · kept in this browser'],
     ]
@@ -190,7 +190,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return [
       ['Your day %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
       ['Play trades closed', fmtInt(trades.length)],
-      ['Balance at the last cutoff', fmtUsd(ctx.game.competition.startBalance)],
+      ['Balance at the last cutoff', fmtUsd(ctx.game.competition.startBalance, 'en')],
       ['Cutoff in', cutoffIn(ctx)],
     ]
   },
@@ -252,7 +252,7 @@ export const TERMINAL_LIVE: LiveMap = {
   'boards.unrewarded': (ctx) => {
     const trades = sinceCutoff(ctx, 'ranked')
     return [
-      ['Your volume', fmtUsd(trades.reduce((n, t) => n + t.size, 0))],
+      ['Your volume', fmtUsd(trades.reduce((n, t) => n + t.size, 0), 'en')],
       ['Your win rate', trades.length ? `${fmtNum((trades.filter((t) => t.pnlNet > 0).length / trades.length) * 100, 0)}%` : '—'],
       ['Trades counted', fmtInt(trades.length)],
     ]
@@ -282,7 +282,7 @@ export const TERMINAL_LIVE: LiveMap = {
     const e = ctx.game.arcade.find((x) => !x.settlement)
     if (!e) return []
     return [
-      ['Your round', `${ARCADE_MARKET_BY_ID[e.market].name} ${Math.round((e.closeAt - e.lockAt) / 60_000)} min · ${e.side.toUpperCase()} ${fmtUsd(e.stake)}`],
+      ['Your round', `${ARCADE_MARKET_BY_ID[e.market].name} ${Math.round((e.closeAt - e.lockAt) / 60_000)} min · ${e.side.toUpperCase()} ${fmtUsd(e.stake, 'en')}`],
       e.lockPrice == null ? ['Locks in', fmtDuration(e.lockAt - ctx.now)] : ['Lock price', `$${fmtPrice(e.lockPrice)}`],
       ['Closes in', fmtDuration(e.closeAt - ctx.now)],
     ]
@@ -292,7 +292,7 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!e || e.lockPrice == null) return []
     const price = ctx.quote(ARCADE_MARKET_BY_ID[e.market].symbol)?.price
     return [
-      ['Your running round', `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake)}`],
+      ['Your running round', `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake, 'en')}`],
       ['Lock price', `$${fmtPrice(e.lockPrice)}`],
       ['Price now', price != null ? `$${fmtPrice(price)}` : '—'],
       ['Ahead', price == null || price === e.lockPrice ? 'level' : price > e.lockPrice ? 'UP' : 'DOWN'],
@@ -304,8 +304,8 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!e || !pools) return []
     const side = e.side === 'up' ? pools.up : pools.down
     return [
-      ['Last locked pool', fmtUsd(pools.up + pools.down)],
-      [`Your side, ${e.side.toUpperCase()}`, fmtUsd(side)],
+      ['Last locked pool', fmtUsd(pools.up + pools.down, 'en')],
+      [`Your side, ${e.side.toUpperCase()}`, fmtUsd(side, 'en')],
       ['Multiple if it wins', side > 0 ? `×${fmtNum((pools.up + pools.down) / side, 2)}` : '—'],
     ]
   },
@@ -334,7 +334,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return [
       ['Entries kept', fmtInt(ctx.game.arcade.length)],
       ['Wins in a row', fmtInt(streak)],
-      ['Profit on those rounds', fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0))],
+      ['Profit on those rounds', fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), 'en')],
     ]
   },
   'events.page': (ctx) => {
@@ -342,8 +342,8 @@ export const TERMINAL_LIVE: LiveMap = {
     const settled = ctx.game.eventPositions.filter((p) => p.payout != null)
     return [
       ['Open positions', fmtInt(open.length)],
-      ['Virtual dollars in', fmtUsd(open.reduce((n, p) => n + p.cost, 0))],
-      ['Settled PnL', fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0))],
+      ['Virtual dollars in', fmtUsd(open.reduce((n, p) => n + p.cost, 0), 'en')],
+      ['Settled PnL', fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0), 'en')],
     ]
   },
   'events.contract': (ctx) => {
@@ -351,9 +351,9 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!p) return []
     return [
       ['Last buy', `${p.side.toUpperCase()} ${fmtNum(p.shares, 2)} @ ${p.priceCents}¢`],
-      ['Cost', fmtUsd(p.cost)],
-      ['Pays if right', fmtUsd(p.shares)],
-      ['Result', p.payout == null ? 'open' : fmtSignedUsd(p.payout - p.cost)],
+      ['Cost', fmtUsd(p.cost, 'en')],
+      ['Pays if right', fmtUsd(p.shares, 'en')],
+      ['Result', p.payout == null ? 'open' : fmtSignedUsd(p.payout - p.cost, 'en')],
     ]
   },
 }

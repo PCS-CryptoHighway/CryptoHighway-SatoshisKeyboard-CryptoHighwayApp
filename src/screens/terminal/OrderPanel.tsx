@@ -21,6 +21,7 @@ import { centsToUsd } from '../../api/ekonomi'
 import { useServerBalances } from '../../store/sunucu/ekonomi'
 import { TERMINAL_SOURCE, openServerPosition, useServerQuote } from '../../store/sunucu/terminal'
 import { useTerminal } from './terminalStore'
+import { currentLang } from '../../i18n/lang'
 
 export function optionalNumber(s: string): number | null {
   const n = Number(s)
@@ -128,7 +129,7 @@ function LocalOrderPanel() {
       setBatteryFor(null)
       const r = target?.getBoundingClientRect()
       if (r && !craft) emit('spark', r.left + r.width / 2, r.top + r.height / 2, 24, 1)
-      pushToast({ tone: 'good', title: t('order.opened', { side: side.toUpperCase(), market: market.id, leverage: fmtLeverage(lev), mode: t(`mode.${mode}`) }), body: t('order.openedBody', { price: fmtPrice(pos.entryPrice), size: fmtUsd(pos.size) }) })
+      pushToast({ tone: 'good', title: t('order.opened', { side: side.toUpperCase(), market: market.id, leverage: fmtLeverage(lev), mode: t(`mode.${mode}`) }), body: t('order.openedBody', { price: fmtPrice(pos.entryPrice), size: fmtUsd(pos.size, currentLang()) }) })
     } else if (result === 'no-battery') {
       setBatteryFor(side)
     } else if (result === 'trial-in-craft') {
@@ -261,18 +262,18 @@ function LocalOrderPanel() {
 
       {costs && (
         <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
-          <Row label={t('order.row.size')} value={fmtUsd(costs.size)} info={<Info id="terminal.margin" />} />
+          <Row label={t('order.row.size')} value={fmtUsd(costs.size, currentLang())} info={<Info id="terminal.margin" />} />
           <Row label={t('order.row.entry')} value={`$${fmtPrice(costs.entryPrice)}`} />
-          <Row label={t('order.row.openFee')} value={fmtUsd(costs.openFee)} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.impact')} value={fmtUsd(costs.impactFee)} />
-          <Row label={t('order.row.slippage')} value={fmtUsd(costs.slippageUsd)} />
-          <Row label={t('order.row.closeFee')} value={fmtUsd(costs.closeFee)} />
-          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.openFee')} value={fmtUsd(costs.openFee, currentLang())} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.impact')} value={fmtUsd(costs.impactFee, currentLang())} />
+          <Row label={t('order.row.slippage')} value={fmtUsd(costs.slippageUsd, currentLang())} />
+          <Row label={t('order.row.closeFee')} value={fmtUsd(costs.closeFee, currentLang())} />
+          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
           <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(costs.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
           <Row label={t('order.row.battery')} value={t('order.batteryLoaded', { cost: batteryText, loaded })} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
           {craft && <Row label={t('order.row.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(fee, 2) })} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">
-            {t('order.jupiterCompare', { cost: fmtUsd(costs.openCosts + costs.closeFee) })}
+            {t('order.jupiterCompare', { cost: fmtUsd(costs.openCosts + costs.closeFee, currentLang()) })}
           </p>
         </dl>
       )}
@@ -399,7 +400,7 @@ function ServerOrderPanel() {
     pushToast({
       tone: 'good',
       title: t('order.opened', { side: p.side.toUpperCase(), market: p.marketId, leverage: fmtLeverage(p.leverage), mode: t(`mode.${mode}`) }),
-      body: p.entryPrice != null ? t('order.openedBody', { price: fmtPrice(p.entryPrice), size: fmtUsd(p.sizeUsd) }) : undefined,
+      body: p.entryPrice != null ? t('order.openedBody', { price: fmtPrice(p.entryPrice), size: fmtUsd(p.sizeUsd, currentLang()) }) : undefined,
     })
   }
 
@@ -479,7 +480,7 @@ function ServerOrderPanel() {
               ))}
             <Info id="terminal.margin" className="self-center" />
           </div>
-          {balances && <p className="mt-0.5 text-[10px] text-amber-faint">{t('order.balanceServer', { usd: fmtUsd(centsToUsd(balances.usdCents)) })}</p>}
+          {balances && <p className="mt-0.5 text-[10px] text-amber-faint">{t('order.balanceServer', { usd: fmtUsd(centsToUsd(balances.usdCents), currentLang()) })}</p>}
         </div>
         <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
         <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
@@ -494,16 +495,16 @@ function ServerOrderPanel() {
       {quote === undefined && margin > 0 && <p className="mt-3 text-[11px] text-amber-dim">{t('server.asking')}</p>}
       {q && (
         <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
-          <Row label={t('order.row.size')} value={fmtUsd(q.size)} info={<Info id="terminal.margin" />} />
+          <Row label={t('order.row.size')} value={fmtUsd(q.size, currentLang())} info={<Info id="terminal.margin" />} />
           <Row label={t('order.row.entry')} value={`$${fmtPrice(q.entryPrice)}`} />
-          <Row label={t('order.row.openFee')} value={fmtUsd(q.openFee)} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.impact')} value={fmtUsd(q.impactFee)} />
-          <Row label={t('order.row.slippage')} value={fmtUsd(q.slippageUsd)} />
-          <Row label={t('order.row.closeFee')} value={fmtUsd(q.closeFee)} />
-          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.openFee')} value={fmtUsd(q.openFee, currentLang())} info={<Info id="terminal.costs" />} />
+          <Row label={t('order.row.impact')} value={fmtUsd(q.impactFee, currentLang())} />
+          <Row label={t('order.row.slippage')} value={fmtUsd(q.slippageUsd, currentLang())} />
+          <Row label={t('order.row.closeFee')} value={fmtUsd(q.closeFee, currentLang())} />
+          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
           <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(q.liqPrice)}</span>} info={<Info id="terminal.liquidation" />} />
           <Row label={t('order.row.battery')} value={batteryText} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
-          <p className="pt-1 text-[10px] text-amber-dim">{t('order.jupiterCompare', { cost: fmtUsd(q.openCosts + q.closeFee) })}</p>
+          <p className="pt-1 text-[10px] text-amber-dim">{t('order.jupiterCompare', { cost: fmtUsd(q.openCosts + q.closeFee, currentLang()) })}</p>
           <p className="text-[10px] text-amber-faint">{t('server.priceAt', { price: fmtPrice(q.markPrice), age: priceAge })}</p>
         </dl>
       )}

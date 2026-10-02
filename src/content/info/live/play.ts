@@ -56,12 +56,12 @@ export const PLAY_LIVE: LiveMap = {
   },
   'lfa.focus': (ctx) => {
     const f = ctx.game.lfa.focus
-    if (!f) return [['Session', 'none running'], ['Shared balance', fmtUsd(ctx.game.balances.usd)]]
+    if (!f) return [['Session', 'none running'], ['Shared balance', fmtUsd(ctx.game.balances.usd, 'en')]]
     const q = ctx.quote(MARKET_BY_ID[f.coin].symbol)
     const balance = f.position && q ? markPosition(f.position, q.price, ctx.now).equity : f.balance
     return [
       ['Locked on', `${f.coin} · ${fmtClock(f.endsAt - ctx.now)} left`],
-      ['Session balance', fmtUsd(balance)],
+      ['Session balance', fmtUsd(balance, 'en')],
       ['Focus combo', `×${fmtInt(f.combo)}`],
       ['Points', fmtInt(f.points)],
     ]

@@ -3,23 +3,53 @@
 export const KEY_PER_KEYS = 100_000_000
 const MINUS = '−'
 
-const usd = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})
-
-export function fmtUsd(n: number): string {
-  const s = usd.format(Math.abs(n))
-  return n < 0 ? MINUS + s : s
+// ── virtual $ (KARAR 52, SANAL-DOLAR-ISTEMCI-KURALI.md) ─────────────────────────────────────────────────────────
+// One formatter, the language REQUIRED (the app's selected language, not the device region; no default). `$` first,
+// no space; ASCII "-" (never U+2212); always two decimals; -0 → $0.00; not finite → "—". The same Intl the server
+// measured its shared vectors with (Server tests/icerik/sanal-dolar-vektorleri.json): en $10,000.00 · tr $10.000,00.
+// Market prices, gold, KEYS and amounts are not virtual $ (KARAR 52 (i), a later slice).
+export type MoneyLang = 'en' | 'tr'
+const MONEY_LOCALE: Record<MoneyLang, string> = { en: 'en-US', tr: 'tr-TR' }
+const usdFull: Record<MoneyLang, Intl.NumberFormat> = {
+  en: new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  tr: new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+}
+const NOT_A_NUMBER = '—'
+// Rounded to the cent first so a sub-cent negative is $0.00, never -$0.00.
+const toCents = (usd: number) => {
+  const c = Math.round(usd * 100) / 100
+  return c === 0 ? 0 : c
 }
 
-export function fmtSignedUsd(n: number): string {
-  const s = usd.format(Math.abs(n))
-  if (n > 0) return '+' + s
-  if (n < 0) return MINUS + s
-  return s
+// metin: "$1,234.56" · "-$0.75" · "$0.00".
+export function fmtUsd(usd: number, lang: MoneyLang): string {
+  if (!Number.isFinite(usd)) return NOT_A_NUMBER
+  return usdFull[lang].format(toCents(usd))
+}
+
+// isaretli: "+$0.75" · "-$0.75" · "+$0.00" (the plus also at zero).
+export function fmtSignedUsd(usd: number, lang: MoneyLang): string {
+  if (!Number.isFinite(usd)) return NOT_A_NUMBER
+  const c = toCents(usd)
+  return c < 0 ? usdFull[lang].format(c) : `+${usdFull[lang].format(c)}`
+}
+
+// kisa: under $1,000 first floored to whole dollars (toward -∞), no decimals ($999 · -$0.75 → -$1 · -$999.49 → -$1K);
+// above, one decimal floored toward -∞, ".0" dropped; a negative that reaches 1000.0 moves up a step (-$999,950 →
+// -$1M, never clipped to 999.9). en K M B T joined · tr "B Mn Mr Tn" after a no-break space.
+const usdShort: Record<MoneyLang, Record<0 | 1, Intl.NumberFormat>> = {
+  en: { 0: shortFormat('en', 0), 1: shortFormat('en', 1) },
+  tr: { 0: shortFormat('tr', 0), 1: shortFormat('tr', 1) },
+}
+function shortFormat(lang: MoneyLang, digits: 0 | 1): Intl.NumberFormat {
+  return new Intl.NumberFormat(MONEY_LOCALE[lang], { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: digits, roundingMode: 'floor' } as Intl.NumberFormatOptions)
+}
+export function fmtUsdShort(usd: number, lang: MoneyLang): string {
+  if (!Number.isFinite(usd)) return NOT_A_NUMBER
+  const small = Math.abs(usd) < 1000
+  let x = small ? Math.floor(usd) : usd
+  if (x === 0) x = 0
+  return usdShort[lang][small && Math.abs(x) < 1000 ? 0 : 1].format(x)
 }
 
 export function fmtNum(n: number, digits = 2): string {

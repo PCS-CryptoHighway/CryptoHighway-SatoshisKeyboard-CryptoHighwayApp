@@ -1,3 +1,4 @@
+import { fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { apiGet, apiPost, inData, type Parse } from './client'
 
 // COINS on the web: the coin markets and the LIVE PRICE DESK (DERSLER KARAR 27 (a): a player's first coin comes only
@@ -51,12 +52,9 @@ export function e8ToCoin(e8: bigint): string {
   const frac = (a % E8).toString().padStart(8, '0').replace(/0+$/, '')
   return `${neg ? '-' : ''}${a / E8}${frac ? `.${frac}` : ''}`
 }
-// "$1,234.56" from whole P1X (cents).
-export function p1xToUsd(p1x: bigint): string {
-  const neg = p1x < 0n
-  const a = neg ? -p1x : p1x
-  const dollars = (a / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
-  return `${neg ? '-' : ''}$${dollars}.${(a % 100n).toString().padStart(2, '0')}`
+// Whole P1X (cents) → virtual $ through the one formatter (KARAR 52; the language is the caller's).
+export function p1xToUsd(p1x: bigint, lang: MoneyLang): string {
+  return fmtUsd(Number(p1x) / 100, lang)
 }
 // A decimal string as an exact fraction: "64012.34" → { n: 6401234n, d: 100n }.
 function fraction(text: string): { n: bigint; d: bigint } | null {

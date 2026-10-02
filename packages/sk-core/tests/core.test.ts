@@ -43,8 +43,10 @@ describe('format', () => {
   })
 
   it('signs and minus sign', () => {
-    expect(fmtSignedUsd(38.2)).toBe('+$38.20')
-    expect(fmtSignedUsd(-21.4)).toBe('−$21.40')
+    // KARAR 52: ASCII minus, the language given (no default).
+    expect(fmtSignedUsd(38.2, 'en')).toBe('+$38.20')
+    expect(fmtSignedUsd(-21.4, 'en')).toBe('-$21.40')
+    expect(fmtSignedUsd(-21.4, 'tr')).toBe('-$21,40')
     expect(fmtPct(3.8, 1)).toBe('+3.8%')
     expect(fmtClock(29 * 60_000 + 12_000)).toBe('29:12')
   })

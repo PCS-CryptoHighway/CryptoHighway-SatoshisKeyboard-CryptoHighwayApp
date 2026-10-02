@@ -16,6 +16,7 @@ import { LANE_POOL_KEYS } from '@ch/sk-core/rules/rewards'
 import { useServerLedger, useServerLedgerDay } from '../store/sunucu/topluluk'
 import { useGame, utcDayKey } from '../store/store'
 import { i18n, useTranslation } from '../i18n'
+import { currentLang } from '../i18n/lang'
 
 const SUPPLY = 21_000_000
 const CRAFT_LANES = 3
@@ -228,14 +229,14 @@ const fmtLedgerDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateS
 function LedgerFigures({ d }: { d: LedgerDay }) {
   const { t } = useTranslation('transparency')
   const rows: Array<[string, string]> = [
-    [t('ledger.net'), fmtSignedUsd(d.netUsd)],
-    [t('ledger.minted'), fmtUsd(d.mintedUsd)],
-    [t('ledger.burned'), fmtUsd(d.burnedUsd)],
-    [t('ledger.arcade'), t('ledger.stakedPaid', { staked: fmtUsd(d.arcade.stakedUsd), paid: fmtUsd(d.arcade.paidUsd + d.arcade.refundedUsd) })],
+    [t('ledger.net'), fmtSignedUsd(d.netUsd, currentLang())],
+    [t('ledger.minted'), fmtUsd(d.mintedUsd, currentLang())],
+    [t('ledger.burned'), fmtUsd(d.burnedUsd, currentLang())],
+    [t('ledger.arcade'), t('ledger.stakedPaid', { staked: fmtUsd(d.arcade.stakedUsd, currentLang()), paid: fmtUsd(d.arcade.paidUsd + d.arcade.refundedUsd, currentLang()) })],
     [t('ledger.arcadePaidPct'), d.arcade.paidPct == null ? '—' : `${fmtAmount(d.arcade.paidPct, 2)}%`],
-    [t('ledger.positions'), t('ledger.marginPaid', { margin: fmtUsd(d.positions.marginUsd), paid: fmtUsd(d.positions.paidUsd) })],
-    [t('ledger.events'), t('ledger.stakedPaid', { staked: fmtUsd(d.events.stakedUsd), paid: fmtUsd(d.events.paidUsd) })],
-    [t('ledger.launch'), fmtUsd(d.launch.feesUsd)],
+    [t('ledger.positions'), t('ledger.marginPaid', { margin: fmtUsd(d.positions.marginUsd, currentLang()), paid: fmtUsd(d.positions.paidUsd, currentLang()) })],
+    [t('ledger.events'), t('ledger.stakedPaid', { staked: fmtUsd(d.events.stakedUsd, currentLang()), paid: fmtUsd(d.events.paidUsd, currentLang()) })],
+    [t('ledger.launch'), fmtUsd(d.launch.feesUsd, currentLang())],
     [t('ledger.keysMinted'), d.keysMinted == null ? t('ledger.notMeasured') : fmtAmount(d.keysMinted, 8)],
     [t('ledger.h2oPaid'), fmtAmount(d.h2oPaid, 2)],
     [t('ledger.goldPaid'), fmtInt(d.goldPaid)],
@@ -279,7 +280,7 @@ function Trace({ d }: { d: LedgerDay }) {
             <tr key={r.kind} className="border-b border-line/60">
               <td className="py-1.5 font-mono text-[10px] text-amber-dim">{r.kind}</td>
               <td className="py-1.5 text-right text-amber">{fmtInt(r.rows)}</td>
-              <td className="py-1.5 text-right text-amber">{fmtSignedUsd(r.usd)}</td>
+              <td className="py-1.5 text-right text-amber">{fmtSignedUsd(r.usd, currentLang())}</td>
               <td className="py-1.5 text-right text-amber">{fmtInt(r.gold)}</td>
               <td className="py-1.5 text-right text-amber">{fmtAmount(r.h2o, 2)}</td>
             </tr>

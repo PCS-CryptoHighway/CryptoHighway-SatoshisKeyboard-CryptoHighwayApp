@@ -21,6 +21,7 @@ import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { currentLang } from '../../i18n/lang'
 
 type KbRef = RefObject<KeyboardApi | null>
 const SYMBOL = MARKET_BY_ID.BTC.symbol
@@ -40,11 +41,11 @@ function PoolBar({ up, down }: { up: number; down: number }) {
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up) })}</span>
+        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up, currentLang()) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
-          {t('strike:arcade.pool.total', { amount: fmtUsd(total) })} <Info id="arcade.pool" />
+          {t('strike:arcade.pool.total', { amount: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
         </span>
-        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down) })}</span>
+        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down, currentLang()) })}</span>
       </div>
       <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-ember">
         <div className="absolute inset-y-0 left-0 w-full origin-left bg-data transition-transform duration-150" style={{ transform: `scaleX(${share})` }} />
@@ -168,7 +169,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       <p className="mt-2 min-h-[1.25rem] text-center text-sm">
         {entry ? (
           <span className="text-data">
-            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake) })}
+            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake, currentLang()) })}
           </span>
         ) : (
           <span className="text-amber-dim">{t('strike:arcade.pick')}</span>
@@ -260,7 +261,7 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
         <div className="text-right">
           <div className="text-amber-dim">{t('strike:arcade.you')}</div>
           <div>
-            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake)}
+            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake, currentLang())}
             {multiple != null && <span className="text-amber-dim"> ×{multiple.toFixed(2)}</span>}
           </div>
         </div>
@@ -321,7 +322,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: 'BTC' })}</div>
       {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('strike:arcade.jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
-        {s.outcome === 'win' ? <CountUp value={s.profit} format={fmtSignedUsd} durationMs={900} /> : fmtSignedUsd(s.profit)}
+        {s.outcome === 'win' ? <CountUp value={s.profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(s.profit, currentLang())}
       </div>
       <p className="mt-2 text-sm text-amber/90">
         {s.outcome === 'refund'

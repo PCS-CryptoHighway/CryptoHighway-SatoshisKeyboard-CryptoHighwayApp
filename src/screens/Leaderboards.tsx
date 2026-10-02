@@ -15,6 +15,7 @@ import type { ServerLane } from '../api/sk'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
+import { currentLang } from '../i18n/lang'
 
 type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
 type Period = 'daily' | 'weekly' | 'monthly' | 'all'
@@ -106,8 +107,8 @@ function withMine(view: View, mine: MyLane | null, lane: Lane, t: TFunction): Vi
 const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yourShare: 0, yourReward: 0 }
 
 function formatValue(lane: Lane, v: number, t: TFunction) {
-  if (lane === 'volume') return fmtUsd(v)
-  if (lane === 'arcade') return fmtSignedUsd(v)
+  if (lane === 'volume') return fmtUsd(v, currentLang())
+  if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
   if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v) })
   if (lane === 'winRate') return `${v.toFixed(0)}%`
   return fmtPct(v)

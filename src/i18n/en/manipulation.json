@@ -82,7 +82,7 @@
   "chart.m5": "5m",
   "show.graduated": "GRADUATED",
   "show.movedToPool": "${{ticker}} moved to the pool",
-  "show.marketCap": "market cap ${{cap}} · virtual token",
+  "show.marketCap": "market cap {{cap}} · virtual token",
   "show.rugged": "RUGGED",
   "show.creatorGraduated": "Your launch filled its curve. Half of every trade’s fee keeps coming to you.",
   "show.holderGraduated": "A token in your bag filled its curve and moved to the pool.",

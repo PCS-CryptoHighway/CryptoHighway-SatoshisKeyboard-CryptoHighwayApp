@@ -8,6 +8,7 @@ import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { useTranslation } from '../i18n'
 import { useSession } from '../api/session'
+import { currentLang } from '../i18n/lang'
 import type { ApiResult } from '../api/client'
 import { DESK_MINIMUM_P1X, checkDesk, e8ToCoin, p1xToUsd, type CoinPair, type DeskCheck, type DeskSide, type DeskTrade } from '../api/coins'
 import { centsToUsd } from '../api/ekonomi'
@@ -91,7 +92,7 @@ function Desk({ pair, side: initial, onClose }: { pair: CoinPair; side: DeskSide
     pushToast({
       tone: 'good',
       title: t(d.side === 'BUY' ? 'desk.receipt.buy' : 'desk.receipt.sell', { amount: d.quantity, coin: d.coinSymbol }),
-      body: t(d.side === 'BUY' ? 'desk.receipt.paid' : 'desk.receipt.received', { net: p1xToUsd(d.netP1x), fee: p1xToUsd(d.feeP1x) }),
+      body: t(d.side === 'BUY' ? 'desk.receipt.paid' : 'desk.receipt.received', { net: p1xToUsd(d.netP1x, currentLang()), fee: p1xToUsd(d.feeP1x, currentLang()) }),
     })
     setInput('')
     onClose()
@@ -135,24 +136,24 @@ function Desk({ pair, side: initial, onClose }: { pair: CoinPair; side: DeskSide
         />
         <span className="text-amber-dim">{coin}</span>
       </label>
-      {pair.minQuantityCoin && <p className="mt-1 text-[10px] text-amber-faint">{t('desk.hint', { step: pair.minQuantityCoin, minimum: p1xToUsd(DESK_MINIMUM_P1X) })}</p>}
+      {pair.minQuantityCoin && <p className="mt-1 text-[10px] text-amber-faint">{t('desk.hint', { step: pair.minQuantityCoin, minimum: p1xToUsd(DESK_MINIMUM_P1X, currentLang()) })}</p>}
       <dl className="mt-2 space-y-1 tabular-nums">
         <div className="flex justify-between gap-2">
           <dt className="text-amber-dim">{t('desk.value')}</dt>
-          <dd>{amount ? p1xToUsd(amount.grossP1x) : '—'}</dd>
+          <dd>{amount ? p1xToUsd(amount.grossP1x, currentLang()) : '—'}</dd>
         </div>
         <div className="flex justify-between gap-2">
           <dt className="text-amber-dim">{t('desk.fee')}</dt>
-          <dd className="text-amber-dim">{amount ? p1xToUsd(amount.feeP1x) : '—'}</dd>
+          <dd className="text-amber-dim">{amount ? p1xToUsd(amount.feeP1x, currentLang()) : '—'}</dd>
         </div>
         <div className="flex justify-between gap-2 font-bold">
           <dt className="text-amber">{t(side === 'BUY' ? 'desk.youPay' : 'desk.youReceive')}</dt>
-          <dd className="text-amber">{amount ? p1xToUsd(amount.netP1x) : '—'}</dd>
+          <dd className="text-amber">{amount ? p1xToUsd(amount.netP1x, currentLang()) : '—'}</dd>
         </div>
         {side === 'BUY' && balances && (
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('desk.balance')}</dt>
-            <dd>{p1xToUsd(BigInt(balances.usdCents))}</dd>
+            <dd>{p1xToUsd(BigInt(balances.usdCents), currentLang())}</dd>
           </div>
         )}
       </dl>
@@ -170,7 +171,7 @@ function Desk({ pair, side: initial, onClose }: { pair: CoinPair; side: DeskSide
         amount && (
           <div role="alertdialog" aria-label={t(side === 'BUY' ? 'desk.confirm.titleBuy' : 'desk.confirm.titleSell', { amount: e8ToCoin(check.kind === 'ready' ? check.amountE8 : 0n), coin })} className="mt-3 rounded-md border border-amber bg-amber/5 p-2.5">
             <p className="font-bold text-amber">{t(side === 'BUY' ? 'desk.confirm.titleBuy' : 'desk.confirm.titleSell', { amount: e8ToCoin(check.kind === 'ready' ? check.amountE8 : 0n), coin })}</p>
-            <p className="mt-1 text-amber-dim">{t(side === 'BUY' ? 'desk.confirm.bodyBuy' : 'desk.confirm.bodySell', { net: p1xToUsd(amount.netP1x), fee: p1xToUsd(amount.feeP1x) })}</p>
+            <p className="mt-1 text-amber-dim">{t(side === 'BUY' ? 'desk.confirm.bodyBuy' : 'desk.confirm.bodySell', { net: p1xToUsd(amount.netP1x, currentLang()), fee: p1xToUsd(amount.feeP1x, currentLang()) })}</p>
             <div className="mt-2 flex gap-2">
               <button type="button" disabled={busy} onPointerDown={() => void trade()} className="pressable flex-1 rounded-md bg-amber px-3 py-1.5 font-bold text-ink disabled:opacity-50" data-desk-confirm>
                 {busy ? t('desk.filling') : t(side === 'BUY' ? 'desk.confirm.buy' : 'desk.confirm.sell')}
@@ -272,7 +273,7 @@ function DeskRecord() {
               <li key={x.id} className="flex items-center justify-between gap-2" data-desk-row={x.id}>
                 <span className={x.side === 'BUY' ? 'text-data' : 'text-ember'}>{t(x.side === 'BUY' ? 'record.buy' : 'record.sell', { amount: x.quantity, coin: x.coinSymbol })}</span>
                 <span className="text-amber-dim">{t('record.at', { price: p1xPriceText(x.priceP1x) })}</span>
-                <span className="text-amber">{t(x.side === 'BUY' ? 'record.paid' : 'record.received', { net: p1xToUsd(x.netP1x), fee: p1xToUsd(x.feeP1x) })}</span>
+                <span className="text-amber">{t(x.side === 'BUY' ? 'record.paid' : 'record.received', { net: p1xToUsd(x.netP1x, currentLang()), fee: p1xToUsd(x.feeP1x, currentLang()) })}</span>
                 <span className="w-12 text-right text-amber-faint">{fmtAgo(now - Date.parse(x.createdAt))}</span>
               </li>
             ))}
