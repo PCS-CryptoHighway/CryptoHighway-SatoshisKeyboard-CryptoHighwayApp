@@ -288,6 +288,16 @@ describe("S2-b' privacy and copy are the server's answer", () => {
   })
 })
 
+describe('First Strike in the record: the real costs, marked as the gift (no fee forgiveness, KARAR 3 + 10)', () => {
+  it('the server record table always shows the cost total; "gifted" is a note beside it, never a replacement', () => {
+    const src = readFileSync(join(import.meta.dirname, '..', 'src', 'screens', 'terminal', 'TradeHistory.tsx'), 'utf8')
+    const server = src.slice(src.indexOf('function ServerTradeHistory('))
+    expect(server).toMatch(/<td className="py-1\.5 text-right">\s*\{fmtUsd\(trade\.costs\.total\)\}\s*\{trade\.costsGifted && /)
+    expect(server).not.toMatch(/costsGifted \?/)
+    expect(server).toContain("trade.source === 'first-strike'")
+  })
+})
+
 describe('the margin share keys fill from the server balance', () => {
   it('10 · 25 · 50 % · MAX of the virtual dollars, floored to the cent', () => {
     expect([...MARGIN_SHARES]).toEqual([0.1, 0.25, 0.5, 1])

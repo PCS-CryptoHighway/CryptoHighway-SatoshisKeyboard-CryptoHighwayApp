@@ -1,0 +1,474 @@
+[
+  {
+    "file": "terminal-fun-en-393.png",
+    "path": "/fun/terminal?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-tr-393.png",
+    "path": "/fun/terminal?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-en-desktop.png",
+    "path": "/fun/terminal?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-fun-tr-desktop.png",
+    "path": "/fun/terminal?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-ranked-en-393.png",
+    "path": "/fun/terminal?mode=ranked&lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-ranked-tr-393.png",
+    "path": "/fun/terminal?mode=ranked&lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-ranked-en-desktop.png",
+    "path": "/fun/terminal?mode=ranked&lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "terminal-ranked-tr-desktop.png",
+    "path": "/fun/terminal?mode=ranked&lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi",
+      "/market/prices",
+      "/market/klines?symbol=BTC&interval=1m&limit=300",
+      "/market/chart?symbol=BTC&interval=1m",
+      "/market/chart?symbol=BTC&interval=1s"
+    ]
+  },
+  {
+    "file": "forge-en-393.png",
+    "path": "/fun/forge?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "forge-tr-393.png",
+    "path": "/fun/forge?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "forge-en-desktop.png",
+    "path": "/fun/forge?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "forge-tr-desktop.png",
+    "path": "/fun/forge?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-en-393.png",
+    "path": "/fun/packs?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-tr-393.png",
+    "path": "/fun/packs?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-en-desktop.png",
+    "path": "/fun/packs?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "packs-tr-desktop.png",
+    "path": "/fun/packs?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "inventory-en-393.png",
+    "path": "/fun/inventory?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "inventory-tr-393.png",
+    "path": "/fun/inventory?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "inventory-en-desktop.png",
+    "path": "/fun/inventory?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "inventory-tr-desktop.png",
+    "path": "/fun/inventory?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "wallet-en-393.png",
+    "path": "/fun/wallet?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "wallet-tr-393.png",
+    "path": "/fun/wallet?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "wallet-en-desktop.png",
+    "path": "/fun/wallet?lang=en",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  },
+  {
+    "file": "wallet-tr-desktop.png",
+    "path": "/fun/wallet?lang=tr",
+    "consoleErrors": [],
+    "overflow": false,
+    "serverStates": [
+      "signed-out"
+    ],
+    "marginKeys": 0,
+    "giftButton": 0,
+    "privacyBoxes": 0,
+    "materials": 0,
+    "playerRequests": [],
+    "api": [
+      "/sk/time",
+      "/sk/bootstrap",
+      "/sk/kaynak-izi"
+    ]
+  }
+]

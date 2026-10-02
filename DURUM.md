@@ -2,6 +2,57 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · Web-3 — web Server-3'e uydu (Server `sk` **3eab805d**: S2-b' terminal↔klavye · S2-k forge/paket/envanter · KARAR 36), dal `w-web3` ← `origin/main` 2c67782, worktree `CryptoHighwayApp-web3`, Vite 5202 (Opus 5.5 · High; orkestra dilimi)
+
+**(1) S2-b' takibi — sözleşme 3eab805d.** `tests/terminal-sunucu.test.ts` `CONTRACT_SHA` 24b2d3c7 → **3eab805d**; DTO kabuğu sunucunun yeni satırlarını da
+kaldırır (`satirKlavyesi`/`terminalKlavyesi`/`kusanilmisGorunum`/`ENUM_TIER` saf satırlar, kendi dosyalarından). `api/terminal.ts`: kotasyon + pozisyon
+**`keyboard` (KlavyeOzeti)** (yoksa null — eski sunucu; bozuksa malformed; kademe `@ch/sk-core` TIERS'ten), işlem **`source` (terminal|first-strike) +
+`costsGifted`**, kopya `POST /board/:userId/copy`, gizlilik `GET/PUT /privacy` (`api/client.ts` +`apiPut`). **First Strike** satırı sunucunun kendi
+`strikeKapanisDto`+`strikeKaydiSatirdan`ıyla kurulup Node Ed25519 ile imzalanır → tarayıcı WebCrypto **valid**; tabloda "FIRST STRIKE" etiketi,
+maliyet sayısı **her zaman** görünür, yanında "paid by the gift" (ücret affı yok, KARAR 3+10). **Fun tahtası (`api/sk.ts`):** satır `state live·flat·hidden`
++ `position` + `copyable` + `keyboard`; **bugünkü ayrıştırıcı flat oyuncuda (`marketId: null`) bütün tahtayı malformed yapıyordu → düzeldi**; hidden
+satır canlı hiçbir şey taşımaz (taşırsa malformed), eski sunucu satırı canlı iddia taşımaz. `BoardPanel`: sunucu satırı ↑/↓ piyasa · flat · hidden,
+açılınca giriş/kaldıraç/klavye/yaş/PnL (fiyat yoksa "no live price"), COPY sunucudan (form doldurur, açmaz). `CraftPanel`: gizlilik kutuları sunucu
+yolunda sunucunun hâli (yazıldıktan sonra değişir). `PositionPanel`: "opened on <klavye>".
+**(4) Marjin %10/25/50/MAX** sunucu yolunda `/sk/wallet` `usdCents`'ten (cent'e taban); bakiye yoksa tuş yok; altında "Balance on the game server".
+**(2) KARAR 36:** ödeme kapılarının `ACCOUNT_REQUIRED` cümlesi sunucunun tek cümlesi **"Connect your account with Apple or Google first."** —
+`account:server.accountRequired` · `appbar:guide.replay.code` · `growth:claim.code` · `legend:claim.block.WALLET_REQUIRED` (rol kuralı: hepsi);
+`growth:invite.linkRequired` "guest or e-mail account has none". Cüzdan sheet'inin 409'u **başka anlam** (oyun hesabı yok) → `ServerLine accountMissing`
+"Create your game account first.". Topluluk/M4/terminal "Create your game account first" satırları sunucuda da kullanıcı-yok anlamında → dokunulmadı.
+`postWalletLink(APPLE|GOOGLE, birthDate?)` + `linkWallet` + **`accountLinked()`**: bağlamadan sonra **`GET /sk/wallet` yeniden okunur** (+items, packs);
+link cevabıyla yamanmaz. WS `starterPack` dürtüsü items + packs'i de okur. E-posta ile bağlama yolu yok (test: hiçbir cümle önermez).
+**(3) S2-k:** Recipe malzeme seçimi — Copy Scroll **ya da** sunucunun `copies` listesinden özdeş klavye (kuşanılı / açık pozisyonlu notu); önizleme
+`copy=0&material=…`, vuruş `copy:false + materialId` (yeniden gönderimde aynı id + aynı malzeme); seçilen kopya listeden düşünce Copy Scroll'a döner;
+`failNote` sunucunun. **Hediye paketi:** Cosmetic kartında sunucu `gift.available` derken "OPEN GIFT PACK" (`{packId:'cosmetic', gift:true}`, para yok),
+değer/geri alım satırı; `GIFT_PACK_USED` → katalog yeniden. KEYS ile açılmış (başka cihaz) açılış artık okunur; web KEYS'le **açtırmaz** (M2 D8 bekçisi
+yerinde). **Kozmetik rafı:** Inventory › Cosmetics = oyuncunun CH envanteri (`/users/:uid/items?query=item.itemCode==SK_COSMETIC`, S2-k `sk`
+görünümü: ad · nadirlik · tür · seri); katalogda olmayan varyant yalnız adıyla.
+**(5) Yeni kodlar + EN cümle:** terminal TRIAL_IN_RANKED (bloklar) · KEYBOARD_CHANGED · COPY_BLOCKED · NOTHING_TO_COPY · PLAYER_NOT_FOUND (404'ü
+"terminal kapalı" değil kodla okur) · MATCH_MARKET; forge NO_KEYS · MATERIAL_REQUIRED · MATERIAL_NOT_IDENTICAL · MATERIAL_IN_USE · STRIKE_ID_REUSED;
+paket GIFT_PACK_USED · GIFT_PACK_COSMETIC_ONLY · INSUFFICIENT_KEYS; M4 DUEL_LIVE · MARKET_INVALID · MAX_PLUS · ATTEMPT_ID_REUSED · INVALID_ATTEMPT_ID ·
+NO_GOLD. Anlamlar `../Server` 3eab805d kaynağından. TR onaylı metin yok → **`tr-pending` 2154 → 2192** (yazan onaylamaz, KARAR 23).
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259 uyarı** (taban 261) · `vite build` OK + crowd-guard **0** · `vitest` **61 süit · 590/591**
+(taban 2c67782: 60 süit · 567; silinen test 0; +24: terminal-sunucu 29→32, api-contract +2 [`FUN_BOARD_SHA` 3eab805d], ekonomi-contract 13→15
+[`ECONOMY_SHA` 24b2d3c7 → 3eab805d], yeni `tests/web3-sunucu3.test.ts` **17** — sunucunun saf paket kuralı 3eab805d'den koşulur). **Tek kırmızı
+`btcfall/server-parity` "without powers" = 5 sn zaman aşımı, yük 92–114** (dosya bu dalda dokunulmadı: `git diff 2c67782 -- src/games tests/btcfall
+packages` boş; tek başına **7/7**) — ORTAM. **Mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web3/mutasyon.py`): link cevabı yamanır · malzeme
+düşer · tahta pazar ister · hidden pazar taşır · source okunmaz · hediye para yollar · marjin yerel bakiyeden · KARAR 36 cümlesi eski · önizleme malzemesiz
+· raf süzgeçsiz · First Strike maliyeti gizlenir (bekçi sonradan eklendi) · kotasyon klavyesi düşer. Ad taraması 0.
+**Kareler `karne/web/web3/` 24** (`kare.mjs`: headless Chrome 153 CDP, Vite 5202 `VITE_SK_TERMINAL=server VITE_SK_CROWD=server`, 3000 açık): terminal
+Fun/Ranked · forge · packs · inventory · wallet × EN/TR × 393/masaüstü — konsol hatası 0, taşma 0, **oturumsuz oyuncu isteği 0**; hâl `signed-out`;
+marjin tuşu / hediye düğmesi / gizlilik kutusu / malzeme düğmesi **0** (oturum yok → çizilmez, doğru). Ölçüm `olcum.json`.
+
+**Ölçülemedi (yazılı):** oturumlu akışların hepsi — web'de giriş yok (W3, Firebase web config Reader'da): dolu tahta + COPY, gizlilik yazımı, marjin
+tuşları dolu, First Strike satırı ekranda, özdeş-eşya vuruşu, hediye paketi açılışı, kozmetik rafı dolu, bağlama + cüzdanın yeniden okunması **ölçülemedi**;
+yerine sunucunun kendi kodu/kaynağı + store testleri. 3000'in hangi commit'te olduğu ve `SK_TERMINAL_KLAVYE_ENABLED` ölçülmedi (istek atılmadı).
+
+**Açık / başka dilimlere:** (1) **Kuşanma ucu** (`GET /sk/keyboard/equipped`, `POST /equip`, S2-b') web'de yok; `KeyboardDock` yerel — bayrak kapalı,
+sıradaki terminal dilimi. (2) **LFA + / reforge** 3eab805d'de gerçek (gold → zar); web M4 (`api/m4.ts:350`, `ServerLfk`) hâlâ "FORGE_NOT_OPEN" der → M4
+web dilimi. (3) KEYS'le paket açma sunucuda var, web'de çizilmez (M2 D8) — açılacaksa karar dersten (KARAR 16). (4) Apple/Google bağlama düğmesi W3'le
+(`linkWallet`/`accountLinked` hazır). (5) ⓘ aynası d0a4f1dc'de; 3eab805d'nin ⓘ değişiklikleri (`packs.gift`, `packs.openings`, `invite.page`, `bar.*`,
+`wallet.keys`) W-izi'nin. (6) Sunucu satırlarında "FOLLOW" yok (takip yerel üreteç oyuncuları içindi; sunucu takip ucu yok). (7) `main`e ff orkestranın.
+
 ## 2026-10-02 · W4-yazma — web terminali sunucuda (aç/kapat/TP/SL/trailing) + Ed25519 doğrulama, dal `sk-w6-terminal` ← `origin/main` e1fee16, worktree `CryptoHighwayApp-w6-terminal`, Vite 5196 (Opus 5.5 · High; eksiltme denetimi #36, H açığı 8)
 
 **Sunucu yolu bayrakla kapalı doğar (H'nin `VITE_SK_CROWD` kalıbı).** `store/sunucu/terminal.ts` `TERMINAL_SOURCE` = `VITE_SK_TERMINAL=server`
