@@ -1,1 +1,21 @@
-{}
+{
+  "side.up": "YUKARI",
+  "side.down": "AŞAĞI",
+  "pool.running": "KOŞUYOR",
+  "desk.ifWins": "kazanırsa ×{{multiple}}",
+  "desk.poolUp": "YUKARI {{amount}}",
+  "desk.poolDown": "AŞAĞI {{amount}}",
+  "desk.pool": "havuz {{amount}}",
+  "desk.liveEntries": "CANLI GİRİŞLER",
+  "desk.liveEntriesAria": "Canlı girişler",
+  "desk.lastRounds": "SON TURLAR",
+  "toast.noGold": "Giriş için yeterli gold yok",
+  "toast.noFunds": "Yeterli sanal dolar yok",
+  "toast.alreadyIn": "Bu turda zaten varsın",
+  "jackpot.title": "JACKPOT",
+  "jackpot.body": "Küçük taraf kazandı.",
+  "history.title": "TURLARIN",
+  "history.running": "koşuyor",
+  "history.waiting": "kilit bekleniyor",
+  "board.title": "ARCADE TAHTASI · BUGÜN"
+}
