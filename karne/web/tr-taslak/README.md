@@ -1,0 +1,43 @@
+# TR taslakları — onay bekliyor (KARAR 23; yazan onaylamaz)
+
+Dal `w-tr`, dilim "WEB TR denetimi + çeviri" (2026-10-02, Opus 5.5 · Medium, orkestra dilimi).
+
+## Bu klasör ne
+`<ns>.json` = `{ anahtar: { en, tr } }`: `src/i18n/tr-pending.json`'da bekleyen her dizenin **yeni yazılmış**
+Türkçesi. Yazan onaylayamaz → bu satırlar ekrana çıkmaz; anahtar pending kalır, ekran İngilizce düşer.
+Parite testi (`tests/i18n-parite.test.ts`) pending anahtarın `src/i18n/tr/<ns>.json`'da durmasını yasaklar; taslak bu yüzden
+bundle dışında, burada durur. `SOZLUK.md` = çeviride kullanılan bağlayıcı sözlük (KARAR 2, 22–24, 28, 44, 49–52 + onaylı çiftler).
+
+**Onaylayan (bağımsız denetçi) için:** satırı `src/i18n/tr/<ns>.json`'a (EN anahtar sırasıyla) taşı, anahtarı `tr-pending.json`'dan
+sil; parite + dil kapısı testleri yeşil kalmalı. `info` taslakları (64, web override cümleleri) bu yolla taşınamaz:
+`scripts/info-tr-al.ts` override alanına TR yazmıyor (`trValue = undefined`) — `web-overrides.json`'a `tr` alanı + betikte okuma
+gerekir (kod işi, ayrı dilim).
+
+## Onaylanan (393) — taslak değil, kaynaktan
+`scripts/tr-onay.ts` mantığıyla (Server `origin/sk` f7b4404f sk kataloğu + iOS 2.0 `origin/sk` + web'in onaylı namespace'leri):
+aynı EN metnin onaylı TR'si, tek aday, `tr-denetim` sayı/yapı/olumsuzluk denetimi geçti; rol ve bağlam elle denetlendi.
+**Reddedilen 5 aday:** `mergeFall:pal.title` ("PRİMAL ANCİENT LEGENDARY" — İngilizce ada TR büyük harfi) ·
+`terminal:history.source.first-strike` ("FİRST STRİKE", Server'ın onaylısı "İLK STRIKE") · `lfk:items.equipped` ("TAKILI";
+rol kelimesi kuşanmak → KUŞANILI) · `info:btcfall.score.title`, `info:overlay.disclaimer.title` (`info` betikle üretilir).
+
+## Denetçinin karar vermesi gereken rol çatışmaları (taslakta bir yöne yazıldı)
+| # | Rol | Taslakta | Öteki onaylı yüzey |
+|---|---|---|---|
+| 1 | lane | kulvar (terminal onaylı "KEYS KULVARLARI") | ⓘ craft.lanes / hall.page "şerit" |
+| 2 | token report card | TOKEN RAPORU (KARAR 50e) | iOS onaylı "TOKEN KARNESİ" (KARAR 50 iOS'ta uygulanmamış) |
+| 3 | TP / SL / trailing | bilet KÂR AL · ZARAR DURDUR · İZLEYEN STOP; sebep take-profit · stop-loss · trailing stop; dar etiket TP/SL/TRAIL | iOS aynı ayrımı taşıyor — tek ad mı? |
+| 4 | creator | yaratıcı (web ⓘ) | iOS "KURUCU" |
+| 5 | VESTED | VESTING (iOS) | ⓘ launch.feed.how.1 "VESTED" |
+| 6 | Core NFT / Metaplex | "zincirde basılı eşya", "Zincirde basıldı" (marka düşürüldü) | inventory `toast.cosmeticMinted` "Metaplex Core NFT" bıraktı — tek yön seçilmeli |
+| 7 | presenter (demo kumandası) | sunum / sunumcu | karşılığı yok; KARAR 24 ışığında EN'in kendisi sorulmalı ("DEMO DATA") |
+| 8 | 1h | manipulation `chart.h1` "1s" (iOS) | terminal/agent "sa" |
+| 9 | keyboard | çoğunlukla klavye; ad/sekme "Keyboard" | iOS ors "KEYBOARD'LAR" |
+| 10 | margin | teminat | iOS ajan "marj" |
+| 11 | stake | miktar (web strike) | iOS arcade "bahis"; agent `stake` → bahis |
+| 12 | forge (ekran) | appbar `nav.forge` "REFORGE", cümlede forge | iOS menü QUANTUM REFORGE |
+| 13 | OFFLINE | ÇEVRİMDIŞI | onaylı ⓘ strike.pnl · terminal.liquidation · terminal.orders · wallet.rent "OFFLINE" bırakmış |
+
+## Kod tarafı bulgular (çeviriyle çözülmez)
+- `fmtDays` TR'de de İngilizce "N days" üretiyor → community council, legend `held` cümleleri karışık dil gösterir.
+- Sanal $ / fiyat biçimleyicileri en-US (KARAR 52 uygulaması ayrı dilim); taslak cümleler `{{amount}}`ı biçimlenmiş alır.
+- `legend:watching` kodda kullanılmıyor görünüyor.
