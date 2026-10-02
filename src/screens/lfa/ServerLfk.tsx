@@ -8,6 +8,7 @@ import { LfaGlyph } from '../../components/lfa/LfaGlyph'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { FOCUS, LFA_BASE_BY_ID, LFA_MAX_PLUS, plusChanceBps, plusCostGold, reforgeCostGold, type LfaBaseId } from '@ch/sk-core/rules/lfa'
 import { pushToast } from '../../components/fx/toastStore'
@@ -40,10 +41,14 @@ export function ServerLfkBoard({ me, now }: { me: LfkMe; now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {b.you ? <b className="text-amber">#{fmtInt(b.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {b.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(b.total) })}</span>} · {t('board.best')}{' '}
+          {b.you ? <b className="text-amber">#{fmtInt(b.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>}
+          {b.you?.tier && <span className="ml-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(b.you.tier), plus: b.you.plus ?? 0 })}</span>} {b.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(b.total) })}</span>} · {t('board.best')}{' '}
           <span className="text-amber">{b.you ? fmtInt(b.you.value) : '—'}</span>
         </p>
-        <p className="tabular-nums text-amber-dim">{t('board.leaderCutoff', { leader: b.rows[0] ? fmtInt(b.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
+        <p className="tabular-nums text-amber-dim">
+          {t('board.leaderCutoff', { leader: b.rows[0] ? fmtInt(b.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {b.rows[0]?.tier && <span className="ml-1 text-[10px]">{t('m4:board.leaderKeyboard', { handle: b.rows[0].handle, tier: tierName(b.rows[0].tier), plus: b.rows[0].plus ?? 0 })}</span>}
+        </p>
         <p className="text-[10px] text-amber-faint">{b.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
       </Link>
       <Info id="lfa.board" />
@@ -313,7 +318,10 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
   useWatchSymbols(ALL_SYMBOLS)
 
   useEffect(() => {
-    if (!session && me.openFocus) setSession(me.openFocus)
+    if (!session && me.openFocus) {
+      setSession(me.openFocus)
+      if (me.openFocus.position !== undefined) setFocusPosition(me.openFocus.position)
+    }
   }, [me.openFocus, session])
 
   const open = session?.status === 'OPEN'
@@ -323,6 +331,8 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
       void readFocus(session.sessionId).then((r) => {
         if (!r.ok) return
         setSession(r.data)
+        // sk-lfk-uclar: the server says which position is open (after a reload too); an older server says nothing.
+        if (r.data.position !== undefined) setFocusPosition(r.data.position)
         if (r.data.status !== 'OPEN') {
           setFocusPosition(null)
           void refreshLfk()
@@ -472,9 +482,19 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
             <dt className="text-amber-dim">{t('focus.stakeLabel')}</dt>
             <dd className="text-right">{t('m4:focus.stakeValue')}</dd>
           </div>
+          {me.focusKeyboard && (
+            <div className="flex justify-between gap-2" data-focus-keyboard={me.focusKeyboard.keyboardId ?? 'default'}>
+              <dt className="flex items-center gap-1 text-amber-dim">
+                {t('focus.keyboard')} <Info id="lfa.focus" />
+              </dt>
+              <dd className="text-right">{t('m4:focus.keyboardValue', { name: me.focusKeyboard.name, leverage: fmtLeverage(me.focusKeyboard.leverage) })}</dd>
+            </div>
+          )}
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('focus.battery')}</dt>
-            <dd className="text-right">{session ? t('m4:focus.batteryValue', { gold: session.batteryGold }) : t('m4:focus.batteryUnknown')}</dd>
+            <dd className="text-right">
+              {session ? t('m4:focus.batteryValue', { gold: session.batteryGold }) : me.focusKeyboard ? t('m4:focus.batteryValue', { gold: me.focusKeyboard.battery.gold }) : t('m4:focus.batteryUnknown')}
+            </dd>
           </div>
         </dl>
         <button type="button" disabled={busy} onPointerDown={() => void start()} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">

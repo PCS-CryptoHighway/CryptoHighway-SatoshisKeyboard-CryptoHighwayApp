@@ -1892,7 +1892,10 @@
     "items.log.plusFail",
     "items.log.reforge",
     "items.log.checked",
-    "items.log.empty"
+    "items.log.empty",
+    "focus.keyboardValue",
+    "board.keyboard",
+    "board.leaderKeyboard"
   ],
   "manipulation": [
     "kind.whaleBuy",

@@ -1,5 +1,6 @@
 import { apiRequest, inData, type Parse } from './client'
 import { parseRoll, type DiceRoll } from './ekonomi'
+import { TIERS, type Tier } from '@ch/sk-core/rules/keyboard'
 
 // The M4 games on the game server (Server `origin/sk` 24b2d3c7): LFK (LASER runs, LSA focus sessions, LFK items),
 // SK Merge Fall, the arena (duel queue, duels, royales) and BTC Fall v2. Types follow the server's own return
@@ -67,9 +68,11 @@ export const parseDrop = (v: unknown): M4Drop | null => {
   return null
 }
 
-// sk-arena/board.reader.ts: real finished runs only, no bots; nobody played = rows [], total 0. tier/plus are the
-// keyboard's (M2) and null on this base: not drawn, never guessed.
-export type M4BoardRow = { rank: number; userId: string; handle: string; you: boolean; value: number; count: number }
+// sk-arena/board.reader.ts: real finished runs only, no bots; nobody played = rows [], total 0. tier/plus: the player's
+// equipped keyboard (Server-3 `kurulaKademe`; `/sk/lfk/me` shows a keyboardless player as Standard +0); null = the
+// server does not say (no keyboard, an ended trial, or an older server) — not drawn, never guessed.
+const TIER_IDS: readonly Tier[] = TIERS.map((t) => t.id)
+export type M4BoardRow = { rank: number; userId: string; handle: string; you: boolean; value: number; count: number; tier: Tier | null; plus: number | null }
 export type M4Board = { rows: M4BoardRow[]; you: M4BoardRow | null; total: number }
 const boardRow =
   (valueKey: string, countKey: string) =>
@@ -81,7 +84,10 @@ const boardRow =
     const you = bool(r?.you)
     const value = num(r?.[valueKey])
     const count = num(r?.[countKey])
-    return rank != null && userId != null && handle != null && you != null && value != null && count != null ? { rank, userId, handle, you, value, count } : null
+    const tier = r?.tier == null ? null : (TIER_IDS.find((x) => x === r.tier) ?? undefined)
+    const plus = r?.plus == null ? null : (num(r.plus) ?? undefined)
+    if (tier === undefined || plus === undefined || (tier == null) !== (plus == null)) return null
+    return rank != null && userId != null && handle != null && you != null && value != null && count != null ? { rank, userId, handle, you, value, count, tier, plus } : null
   }
 function parseBoard(b: Obj | null, valueKey: string, countKey: string): M4Board | null {
   const row = boardRow(valueKey, countKey)
@@ -238,6 +244,13 @@ export type FocusSessionDto = {
   loadout: LfkItem[]
   powers: { itemId: string; at: number }[]
   result: FocusResultDto | null
+  // S5-a′: the leverage frozen into the session and the keyboard it came from (null = the default slot). An older
+  // server: null.
+  leverage: number | null
+  keyboardId: string | null
+  // sk-lfk-uclar: the session's open position (the terminal's PositionDTO, `matchId` = the session) or null. An older
+  // server sends no field: undefined, and the screen keeps the position it opened itself.
+  position?: MatchPosition | null
 }
 const focusResult = (v: unknown): FocusResultDto | null => {
   const r = obj(v)
@@ -282,7 +295,15 @@ export const parseFocusSession = (v: unknown): FocusSessionDto | null => {
     loadout: list(d.loadout, parseLfkItem),
     powers: list(d.powers, power),
   }
-  return result !== undefined && Object.values(s).every((x) => x != null) ? ({ ...s, result } as FocusSessionDto) : null
+  if (result === undefined || !Object.values(s).every((x) => x != null)) return null
+  const leverage = d.leverage === undefined ? null : num(d.leverage)
+  const keyboardId = d.keyboardId === undefined ? null : orNull(d.keyboardId, str)
+  if ((d.leverage !== undefined && leverage == null) || keyboardId === undefined) return null
+  const out = { ...s, result, leverage, keyboardId } as FocusSessionDto
+  if (d.position === undefined) return out
+  const position = d.position === null ? null : parseMatchPosition(d.position)
+  if (d.position !== null && !position) return null
+  return { ...out, position }
 }
 
 // ben → LfkBen
@@ -330,6 +351,23 @@ export type LfkMe = {
   // the roll. An older server: open false, as it answered FORGE_NOT_OPEN.
   forgeOpen: boolean
   forgeSeed: { hash: string; nonceCount: number; rotateAt: number } | null
+  // S5-a′ `focusKeyboard`: the next LSA session's keyboard, leverage and battery (the start card). null = older server.
+  focusKeyboard: FocusKeyboard | null
+}
+export type FocusKeyboard = { keyboardId: string | null; tier: Tier; plus: number; serial: number | null; name: string; leverage: number; battery: { gold: number; h2o: number; networkFeeH2o: number } }
+const parseFocusKeyboard = (v: unknown): FocusKeyboard | null => {
+  const k = obj(v)
+  const keyboardId = k ? orNull(k.keyboardId, str) : undefined
+  const tier = TIER_IDS.find((x) => x === k?.tier) ?? null
+  const plus = num(k?.plus)
+  const serial = k ? orNull(k.serial, num) : undefined
+  const name = str(k?.name)
+  const leverage = num(k?.leverage)
+  const b = obj(k?.battery)
+  const battery = [b?.gold, b?.h2o, b?.networkFeeH2o].map(num)
+  if (keyboardId === undefined || !tier || plus == null || serial === undefined || name == null || leverage == null || battery.some((x) => x == null)) return null
+  const [gold, h2o, networkFeeH2o] = battery as number[]
+  return { keyboardId, tier, plus, serial, name, leverage, battery: { gold, h2o, networkFeeH2o } }
 }
 export const parseLfkMe: Parse<LfkMe> = inData((data) => {
   const d = obj(data)
@@ -348,7 +386,9 @@ export const parseLfkMe: Parse<LfkMe> = inData((data) => {
   const forgeSeed = sd && str(sd.hash) && num(sd.nonceCount) != null && num(sd.rotateAt) != null ? { hash: sd.hash as string, nonceCount: sd.nonceCount as number, rotateAt: sd.rotateAt as number } : null
   const forgeOpen = forge.open === true
   if (forgeOpen && !forgeSeed) return null
-  return { items, loadout, slots, runs, openFocus, board: { ...board, windowStart }, forgeRequires: str(forge.requires), forgeOpen, forgeSeed }
+  const focusKeyboard = d.focusKeyboard === undefined ? null : parseFocusKeyboard(d.focusKeyboard)
+  if (d.focusKeyboard !== undefined && !focusKeyboard) return null
+  return { items, loadout, slots, runs, openFocus, board: { ...board, windowStart }, forgeRequires: str(forge.requires), forgeOpen, forgeSeed, focusKeyboard }
 })
 
 export const fetchLfkMe = (signal?: AbortSignal) => get('/sk/lfk/me', parseLfkMe, signal)

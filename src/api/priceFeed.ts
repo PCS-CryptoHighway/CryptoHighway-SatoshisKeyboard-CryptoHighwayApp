@@ -9,7 +9,10 @@ import { onFrame } from './ws'
 
 export type ServerPrices = Record<string, number>
 export type ChartPoint = [number, number]
-type PricesListener = (prices: ServerPrices | null) => void
+// `partial`: a socket frame carries only the coins that traded since the last flush (Server binance.service
+// flushPricesToRedis, 500 ms, "only if a new trade came"): a coin missing from it is quiet, not unknown. A poll answer is
+// the server's whole snapshot: a coin missing from it has no source on the server.
+type PricesListener = (prices: ServerPrices | null, partial: boolean) => void
 
 export { API_BASE } from './config'
 
@@ -62,8 +65,8 @@ let inFlight = false
 let stopFrames: (() => void) | null = null
 let lastPushAt = 0
 
-function broadcast(prices: ServerPrices | null) {
-  for (const l of listeners) l(prices)
+function broadcast(prices: ServerPrices | null, partial = false) {
+  for (const l of listeners) l(prices, partial)
 }
 
 async function pollOnce() {
@@ -87,7 +90,7 @@ function start() {
     const prices = pricesFromPayload(payload)
     if (!prices) return
     lastPushAt = Date.now()
-    broadcast(prices)
+    broadcast(prices, true)
   })
 }
 
