@@ -2,6 +2,58 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-02 · WEB TR denetimi + çeviri (KARAR 23; yazan onaylamaz), dal `w-tr` ← `origin/w-web4` 7a68743, worktree `CryptoHighwayApp-tr` (Opus 5.5 · Medium; orkestra dilimi) — yalnız TR dosyaları + tr-pending, kod yok
+
+**(1) Onay (393):** `tr-onay.ts` mantığı, Server `origin/sk` f7b4404f + iOS `origin/sk` 8b18c89e + web onaylı namespace'ler; aynı EN metnin onaylı TR'si,
+tek aday, `tr-denetim` geçti, rol/bağlam elle denetlendi → `src/i18n/tr/<ns>.json`, pending'den düştü. 5 aday reddedildi (gerekçe
+`karne/web/tr-taslak/README.md`). **(2) Taslak (1781):** kalan bütün web dizeleri + ⓘ 64 override cümlesi Türkçeye yazıldı →
+`karne/web/tr-taslak/<ns>.json` (`{en,tr}`); **onaylı değil, pending kalır** (parite testi pending anahtarın TR dosyasında durmasını
+yasaklar; taslak bundle dışında). Sözlük `karne/web/tr-taslak/SOZLUK.md`; denetçinin kapatacağı 13 rol çatışması README'de.
+**(3) Test fikstürü:** `tests/btcfall/i18n.test.ts` sabit `over.title` yerine pending listesini okur (over.title iOS onaylısıyla onaylandı).
+
+| ns | önce | onaylanan | sonra | taslak |
+|---|---|---|---|---|
+| account | 146 | 11 | 135 | 135 |
+| agent | 176 | 58 | 118 | 118 |
+| appbar | 61 | 11 | 50 | 50 |
+| arcade | 54 | 19 | 35 | 35 |
+| arena | 127 | 40 | 87 | 87 |
+| boards | 54 | 7 | 47 | 47 |
+| btcfall | 39 | 4 | 35 | 35 |
+| community | 116 | 4 | 112 | 112 |
+| events | 27 | 5 | 22 | 22 |
+| forge | 106 | 23 | 83 | 83 |
+| fx | 82 | 8 | 74 | 74 |
+| growth | 115 | 5 | 110 | 110 |
+| info | 297 | 0 | 297 | 64 |
+| inventory | 65 | 14 | 51 | 51 |
+| landing | 1 | 0 | 1 | 1 |
+| launch | 102 | 23 | 79 | 79 |
+| legend | 64 | 6 | 58 | 58 |
+| lfk | 119 | 42 | 77 | 77 |
+| m4 | 106 | 2 | 104 | 104 |
+| manipulation | 92 | 16 | 76 | 76 |
+| mergeFall | 31 | 10 | 21 | 21 |
+| packs | 39 | 7 | 32 | 32 |
+| social | 12 | 2 | 10 | 10 |
+| strike | 10 | 0 | 10 | 10 |
+| terminal | 261 | 67 | 194 | 194 |
+| transparency | 77 | 9 | 68 | 68 |
+| wallet | 28 | 0 | 28 | 28 |
+| **TOPLAM** | **2407** | **393** | **2014** | **1781** |
+
+Web'in kendi 26 namespace'i: 2110 → **1717** pending (1717 taslak). ⓘ: 297 (233 sunucu onayı bekliyor — `sk-tr-onay2` 2be02db3 birleşince 64'e iner; 64 override taslağı yazıldı ama
+`info-tr-al.ts` override alanına TR yazmıyor → kod dilimi). TR kapısı kapalı kalır (toplam 2014 > 0).
+
+**Kanıt:** `tsc` 0 · `vitest` **62 süit · 604/604** (parite + dil kapısı + ürün yüzeyi + btcfall i18n dahil; silinen test 0) · taslaklarda yer tutucu
+uyuşmazlığı **0**, boş 0, anahtar kümesi = pending listesi · `tr-denetim` bayrakları taslak başına commit mesajında (çoğu yanlış alarm: "No." numarası, "-mez" eki) ·
+TR taslakta marka adı 0 · `info-tr-al --check` (SK_SERVER_REF=f7b4404f) temiz · ad taraması 0. Her namespace ayrı commit (onay 23 + taslak 27).
+
+**Ölçülemedi:** taslakların ekranda sığması (kare alınmadı — taslak ekrana çıkmıyor); bağımsız TR denetimi (bu dilimin yazarı onaylayamaz).
+
+**Açık:** (1) Bağımsız TR denetimi → taslakları onaylı dosyaya taşır (README yolu). (2) ⓘ override TR için `web-overrides.json` `tr` + betik (kod). (3) `fmtDays` TR'de İngilizce.
+(4) 13 rol çatışması (README tablosu) — dersle karar (KARAR 16). (5) `main`e ff orkestranın.
+
 ## 2026-10-02 · Web-4 — kuşanma sunucudan + LFA `+`/reforge sunucunun zarıyla + KEYS'li paket ölçümü, dal `w-web4` ← `origin/w-web3` 117635d, worktree `CryptoHighwayApp-web4`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` **f7b4404f**
 
 **(1) Kuşanma (S2-b′ `/sk/keyboard/*`).** `api/terminal.ts` `fetchKeyboardSlots` / `postEquip` (gövde `{ equipped, keyboards[+openPositionId], openPositionId }`,
