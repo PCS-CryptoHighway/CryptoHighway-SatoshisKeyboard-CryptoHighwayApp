@@ -25,6 +25,21 @@ KEYS'li forge adımları **M2'de** çizilmez" — koşul (M3 KEYS defteri) sunuc
 pakette KEYS sütunu **çizilmiyor** (`demo-zincir` bekçisi). iOS da 2 sütun (`SKPaketKarti.swift:7` "KEYS yok, §9 D8"). **Karar gerek: EVET** — D8'in
 gerekçesi kalktı ve aynı rol (KEYS harcama) iki ekranda farklı davranıyor; açılırsa web + iOS birlikte (bekçi + ⓘ `packs.currency`). Karar dersten (KARAR 16).
 
+**(4) ⓘ TR f7b4404f'den** (`SK_SERVER_REF=f7b4404f node scripts/info-tr-al.ts`; `--check` sonra temiz, ikinci koşu değişiklik yok). Sunucu katalogu 203 → **252
+sayfa** (Server-3: +36 `overlay`, +12 `ch` ekran sayfası, ikisi el yazısı) · EN 1431 → 1716 (+285: overlay 198 · ch 83 · packs 4) · **TR 1332 → 1419** · 108 EN
+metni değişti ve TR'si onaylı geldi (arena 21 · lfa 17 · forge 12 · bar 12 · mf 10 · packs 9 · wallet 8 · craft 5 · arcade 4 · invite 3 · boards 2 · inventory 2).
+`tests/info.test.ts` sabit sayfa sayısı 203 → 252 + el yazısı grup `['ch','overlay']` + overlay 36 (sayılar sunucunun). **Bekleyen TR (KARAR 23(a) kapısı):**
+
+| namespace | önce (117635d) | f7b4404f (bu dal) | 2be02db3 (`sk-tr-onay2`, birleşmedi — ölçüm, yazılmadı) |
+|---|---|---|---|
+| info | 99 | **297** (+198 overlay yeni sayfa, TR'si f7b4404f'de onaysız) | 64 (yalnız web override) |
+| öteki 26 web namespace (terminal 261 · agent 176 · account 146 · arena 127 · lfk 119 · community 116 · growth 115 · m4 106 · forge 106 · launch 102 · manipulation 92 · fx 82 · transparency 77 · inventory 65 · legend 64 · appbar 61 · arcade 54 · boards 54 · packs 39 · btcfall 39 · mergeFall 31 · wallet 28 · events 27 · social 12 · strike 10 · landing 1) | 2110 | 2110 | 2110 |
+| **TOPLAM** | **2209** | **2407** | **2174** |
+
+Kapı (`src/i18n/index.ts` `listedLangs`): TR **yalnız toplam bekleyen 0 iken** listelenir — eşik tek ve sıfır; bugün 2407 (2be02db3 birleşince ⓘ tarafı 64'e
+iner, 64'ü web'in kendi override cümleleri: fiyat yolu · K9 kalabalık · BTC Fall OFFLINE). Kalan 2110 web'in kendi arayüz dizeleri: sunucu onayı bunlara
+dokunmaz, web TR denetimi ister. Ölçüm 2be02db3 için geçici yazıldı, f7b4404f'ye geri dönüldü (`tr-pending.json` bayt bayt aynı).
+
 **Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259 uyarı** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **62 süit · 604/604** (taban
 117635d: 61 · 591; +13 yeni `tests/web4-sunucu.test.ts`; silinen test 0; yük 243) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web4/mutasyon.py`:
 ret yuvayı ezer · biten deneme yeniden okunmaz · Master listede · kuşanılı listede değil · dock yerel store'u okur · yeniden gönderimde yeni attemptId ·

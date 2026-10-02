@@ -67,11 +67,13 @@ describe('info sheets: server catalog parity', () => {
   const ids = Object.keys(INFO)
   const pageKeys = (catalog: Record<string, string>) => Object.keys(catalog).filter((k) => !k.startsWith('sheet.'))
 
-  it('has all 203 server pages, each in one group (192 extracted · 6 hand-written · 5 outside the index count)', () => {
+  // Server f7b4404f: 252 pages (Server-3 added the 36 overlay sheets and 12 CH screen sheets, both hand-written).
+  it('has all 252 server pages, each in one group (hand-written ch + overlay · btcfall outside the index count)', () => {
     expect(ids.length).toBe(source.pages)
-    expect(source.pages).toBe(203)
+    expect(source.pages).toBe(252)
     expect(new Set(ids.map((id) => INFO[id as InfoId].group)).size).toBe(source.groups)
-    expect(source.handWrittenGroups).toEqual(['ch'])
+    expect(source.handWrittenGroups).toEqual(['ch', 'overlay'])
+    expect(ids.filter((id) => INFO[id as InfoId].group === 'overlay')).toHaveLength(36)
     expect(Object.keys(source.outsideIndex)).toEqual(['btcfall'])
   })
 

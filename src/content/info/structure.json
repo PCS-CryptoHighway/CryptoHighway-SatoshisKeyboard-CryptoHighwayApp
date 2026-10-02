@@ -134,6 +134,42 @@
   "ch.terminal.caravan": {
     "group": "ch"
   },
+  "ch.pro.actions": {
+    "group": "ch"
+  },
+  "ch.pro.edge": {
+    "group": "ch"
+  },
+  "ch.pro.equipment": {
+    "group": "ch"
+  },
+  "ch.item.item": {
+    "group": "ch"
+  },
+  "ch.item.price": {
+    "group": "ch"
+  },
+  "ch.item.offers": {
+    "group": "ch"
+  },
+  "ch.activity.dailyop": {
+    "group": "ch"
+  },
+  "ch.activity.dojo": {
+    "group": "ch"
+  },
+  "ch.activity.loadout": {
+    "group": "ch"
+  },
+  "ch.activity.modules": {
+    "group": "ch"
+  },
+  "ch.activity.setbonus": {
+    "group": "ch"
+  },
+  "ch.activity.streak": {
+    "group": "ch"
+  },
   "council.page": {
     "group": "council"
   },
@@ -398,6 +434,114 @@
   "notify.page": {
     "group": "notify"
   },
+  "overlay.pnl": {
+    "group": "overlay"
+  },
+  "overlay.realize": {
+    "group": "overlay"
+  },
+  "overlay.balance": {
+    "group": "overlay"
+  },
+  "overlay.drop": {
+    "group": "overlay"
+  },
+  "overlay.pack": {
+    "group": "overlay"
+  },
+  "overlay.forge": {
+    "group": "overlay"
+  },
+  "overlay.achievement": {
+    "group": "overlay"
+  },
+  "overlay.dailyreturn": {
+    "group": "overlay"
+  },
+  "overlay.welcome": {
+    "group": "overlay"
+  },
+  "overlay.identityclaim": {
+    "group": "overlay"
+  },
+  "overlay.identityreveal": {
+    "group": "overlay"
+  },
+  "overlay.doctrine": {
+    "group": "overlay"
+  },
+  "overlay.setcompletion": {
+    "group": "overlay"
+  },
+  "overlay.tier": {
+    "group": "overlay"
+  },
+  "overlay.purchase": {
+    "group": "overlay"
+  },
+  "overlay.dropmult": {
+    "group": "overlay"
+  },
+  "overlay.omegatsu": {
+    "group": "overlay"
+  },
+  "overlay.onegetsu": {
+    "group": "overlay"
+  },
+  "overlay.dojohandoff": {
+    "group": "overlay"
+  },
+  "overlay.dojoreturn": {
+    "group": "overlay"
+  },
+  "overlay.mantra": {
+    "group": "overlay"
+  },
+  "overlay.coachmark": {
+    "group": "overlay"
+  },
+  "overlay.founderpeak": {
+    "group": "overlay"
+  },
+  "overlay.ordertoast": {
+    "group": "overlay"
+  },
+  "overlay.pushdeeplink": {
+    "group": "overlay"
+  },
+  "overlay.loading": {
+    "group": "overlay"
+  },
+  "overlay.disclaimer": {
+    "group": "overlay"
+  },
+  "overlay.cutoff": {
+    "group": "overlay"
+  },
+  "overlay.trialunlock": {
+    "group": "overlay"
+  },
+  "overlay.trialend": {
+    "group": "overlay"
+  },
+  "overlay.throne": {
+    "group": "overlay"
+  },
+  "overlay.transform": {
+    "group": "overlay"
+  },
+  "overlay.crate": {
+    "group": "overlay"
+  },
+  "overlay.tokendetail": {
+    "group": "overlay"
+  },
+  "overlay.realtx": {
+    "group": "overlay"
+  },
+  "overlay.presenter": {
+    "group": "overlay"
+  },
   "packs.odds": {
     "group": "packs"
   },
@@ -408,6 +552,9 @@
     "group": "packs"
   },
   "packs.gift": {
+    "group": "packs"
+  },
+  "packs.openings": {
     "group": "packs"
   },
   "perps.flow": {
