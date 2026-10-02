@@ -1,0 +1,474 @@
+{
+  "side.long": {
+    "en": "long",
+    "tr": "long"
+  },
+  "side.short": {
+    "en": "short",
+    "tr": "short"
+  },
+  "op.above": {
+    "en": "above",
+    "tr": "üstünde"
+  },
+  "op.below": {
+    "en": "below",
+    "tr": "altında"
+  },
+  "count.market": {
+    "en": "{{n}} market",
+    "tr": "{{n}} piyasa"
+  },
+  "count.markets": {
+    "en": "{{n}} markets",
+    "tr": "{{n}} piyasa"
+  },
+  "count.condition": {
+    "en": "{{n}} condition",
+    "tr": "{{n}} koşul"
+  },
+  "count.conditions": {
+    "en": "{{n}} conditions",
+    "tr": "{{n}} koşul"
+  },
+  "count.playBattery": {
+    "en": "{{n}} Play battery",
+    "tr": "{{n}} Fun bataryası"
+  },
+  "count.playBatteries": {
+    "en": "{{n}} Play batteries",
+    "tr": "{{n}} Fun bataryası"
+  },
+  "route.forge": {
+    "en": "the forge",
+    "tr": "Forge"
+  },
+  "route.opening": {
+    "en": "Opening {{label}}.{{press}}",
+    "tr": "{{label}} açılıyor.{{press}}"
+  },
+  "route.pressJoin": {
+    "en": " JOIN is yours to press.",
+    "tr": " KATIL'a basmak sana kalmış."
+  },
+  "route.pressFind": {
+    "en": " FIND AN OPPONENT is yours to press.",
+    "tr": " RAKİP BUL'a basmak sana kalmış."
+  },
+  "glossary.h2o": {
+    "en": "H2O is the water that cools me, like a data center cools its chips. A Ranked battery takes 1 H2O per 1x; Fun modules pay it out.",
+    "tr": "H2O beni soğutan sudur, veri merkezinin çiplerini soğuttuğu gibi. Ranked bataryası 1x başına 1 H2O alır; Fun modülleri H2O öder."
+  },
+  "glossary.leverage": {
+    "en": "Leverage is equipment, not a slider: every + on a keyboard adds 0.1x, from 1x on Standard to 250x on Primal Ancient Legendary.{{now}}",
+    "tr": "Kaldıraç kaydırıcı değil ekipmandır: klavyedeki her + 0.1x ekler; Standard'da 1x, Primal Ancient Legendary'de 250x.{{now}}"
+  },
+  "glossary.leverageNow": {
+    "en": " I open at {{lev}}x right now.",
+    "tr": " Şu an {{lev}}x ile açıyorum."
+  },
+  "glossary.liquidation": {
+    "en": "Liquidation is the price where the margin is gone. The order form shows it before you open; a notification comes when three quarters of the way is covered.",
+    "tr": "Likidasyon teminatın bittiği fiyattır. Emir formu onu açmadan önce gösterir; yolun dörtte üçü kapanınca bildirim gelir."
+  },
+  "glossary.forge": {
+    "en": "The forge restores my power: every + adds 0.1x across 2,490 levels. Items never burn; a failed strike keeps the item.",
+    "tr": "Forge gücümü geri getirir: 2.490 seviye boyunca her + 0.1x ekler. Eşya asla yanmaz; başarısız vuruş eşyayı korur."
+  },
+  "glossary.packs": {
+    "en": "Packs show their odds before you open them, and you can sell back at 85% the moment one opens.",
+    "tr": "Paketler açmadan önce oranlarını gösterir ve biri açıldığı an %85'ten geri satabilirsin."
+  },
+  "glossary.cutoff": {
+    "en": "Every day at {{hour}}:00 UTC the boards freeze and rewards land in winners’ wallets within seconds.",
+    "tr": "Her gün {{hour}}:00 UTC'de liderlik tabloları donar ve ödüller saniyeler içinde kazananların cüzdanına iner."
+  },
+  "glossary.craft": {
+    "en": "Ranked is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don’t count there: the forge cost is the defense.",
+    "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: forge bedeli savunmadır."
+  },
+  "glossary.arcade": {
+    "en": "Up or down for the next round, {{gold}} gold to enter. Winners split the pool; when the smaller side wins, it’s a jackpot.",
+    "tr": "Sonraki tur için yukarı ya da aşağı, giriş {{gold}} gold. Kazananlar havuzu bölüşür; küçük taraf kazanırsa jackpot."
+  },
+  "glossary.perps": {
+    "en": "The Perps flow shows big positions opening and liquidations on Jupiter Perps, beside the chart. Everyone sees the same flow.",
+    "tr": "Perps akışı grafiğin yanında, zincir üstü kaldıraçlı borsada açılan büyük pozisyonları ve likidasyonları gösterir. Herkes aynı akışı görür."
+  },
+  "glossary.chat": {
+    "en": "Fun chat is open, with emoji reactions. Ranked has no chat.",
+    "tr": "Fun sohbeti açıktır, emoji tepkileriyle. Ranked'de sohbet yoktur."
+  },
+  "help.game": {
+    "en": "Game · gold · quests · my position · trial · ranked · open forge",
+    "tr": "Oyun · gold · quests · my position · trial · ranked · open forge"
+  },
+  "help.market": {
+    "en": "Market · brief sol · watch eth · my {{tier}} scope watches {{capacity}}",
+    "tr": "Piyasa · brief sol · watch eth · {{tier}} kapsamım {{capacity}} izler"
+  },
+  "help.conditions": {
+    "en": "Conditions · alert sol above 100 then long · {{held}} at a time",
+    "tr": "Koşullar · alert sol above 100 then long · aynı anda {{held}}"
+  },
+  "help.realMoney": {
+    "en": "Real money · buy 10 H2O on Jupiter · your wallet signs",
+    "tr": "Gerçek para · buy 10 H2O on-chain · cüzdanın imzalar"
+  },
+  "balance.noWallet": {
+    "en": "Connect a wallet and I’ll count for you.",
+    "tr": "Bir cüzdan bağla, senin için sayayım."
+  },
+  "balance.line": {
+    "en": "{{usd}} virtual · {{gold}} gold · {{h2o}} H2O · {{keys}}.\nThat gold loads {{batteries}} at {{lev}}.",
+    "tr": "{{usd}} sanal · {{gold}} gold · {{h2o}} H2O · {{keys}}.\nBu gold {{lev}} kaldıraçla {{batteries}} doldurur."
+  },
+  "position.line": {
+    "en": "{{side}} {{market}} {{lev}} · {{pnl}} ({{pct}}) · liquidation ${{liq}}, {{away}}% away{{tight}}",
+    "tr": "{{side}} {{market}} {{lev}} · {{pnl}} ({{pct}}) · likidasyon ${{liq}}, %{{away}} uzakta{{tight}}"
+  },
+  "position.tight": {
+    "en": ". Tight: say \"close\" and I arm the key.",
+    "tr": ". Dar: \"close\" de, tuşu kurayım."
+  },
+  "quests.noWallet": {
+    "en": "Connect a wallet and your quests appear.",
+    "tr": "Bir cüzdan bağla, görevlerin görünsün."
+  },
+  "quests.header": {
+    "en": "Quests, gold for each:",
+    "tr": "Görevler, her biri için gold:"
+  },
+  "quests.line": {
+    "en": "· {{title}}: {{state}} · {{gold}} gold",
+    "tr": "· {{title}}: {{state}} · {{gold}} gold"
+  },
+  "quests.claimed": {
+    "en": "claimed",
+    "tr": "alındı"
+  },
+  "quests.claimable": {
+    "en": "done, claim it",
+    "tr": "bitti, ödülü al"
+  },
+  "trial.none": {
+    "en": "No trial running. The first 30 minutes lend Paragon, then Ancient at minute 10 and Legendary at minute 20.",
+    "tr": "Çalışan deneme yok. İlk 30 dakika Paragon ödünç verir, sonra 10. dakikada Ancient, 20. dakikada Legendary."
+  },
+  "trial.running": {
+    "en": "Trial {{tier}} for {{left}} more. Fun modules only; when time is up it turns to embers and flows back to the forge.",
+    "tr": "Deneme {{tier}} · {{left}} kaldı. Yalnız Fun modülleri; süre bitince köze döner ve forge'a geri akar."
+  },
+  "tx.buy": {
+    "en": "a swap for {{amount}} {{to}}, paid in {{from}}",
+    "tr": "{{from}} ile ödenen, {{amount}} {{to}} getiren bir swap"
+  },
+  "tx.swap": {
+    "en": "a swap of {{amount}} {{from}} into {{to}}",
+    "tr": "{{amount}} {{from}} karşılığı {{to}} veren bir swap"
+  },
+  "cond.locked": {
+    "en": "Conditions open at Paragon. My {{tier}} scope answers, fills orders and watches {{capacity}}.",
+    "tr": "Koşullar Paragon'da açılır. {{tier}} kapsamım yanıtlar, emir doldurur ve {{capacity}} izler."
+  },
+  "cond.full": {
+    "en": "My {{tier}} scope holds {{held}} at a time. Say \"clear alerts\" first; higher tiers hold more.",
+    "tr": "{{tier}} kapsamım aynı anda {{held}} tutar. Önce \"clear alerts\" de; üst kademeler daha çok tutar."
+  },
+  "cond.waiting": {
+    "en": "Waiting for {{market}} {{op}} ${{price}}{{now}}. {{after}}{{already}}",
+    "tr": "Bekliyorum: {{market}} ${{price}} {{op}}{{now}}. {{after}}{{already}}"
+  },
+  "cond.now": {
+    "en": " (now ${{price}})",
+    "tr": " (şu an ${{price}})"
+  },
+  "cond.afterFill": {
+    "en": "When it hits, I fill a {{side}} and wait for your key.",
+    "tr": "Seviye gelince bir {{side}} doldurur, tuşu sana bırakırım."
+  },
+  "cond.afterTell": {
+    "en": "When it hits, I tell you.",
+    "tr": "Seviye gelince sana haber veririm."
+  },
+  "cond.already": {
+    "en": " It’s already there, so expect a ping.",
+    "tr": " Zaten orada, bir bildirim bekle."
+  },
+  "cond.cleared": {
+    "en": "Cleared {{held}}.",
+    "tr": "{{held}} temizlendi."
+  },
+  "cond.listEmpty": {
+    "en": "No conditions. I can hold {{max}}: \"alert sol above 100\".",
+    "tr": "Koşul yok. {{max}} tutabilirim: \"alert sol above 100\"."
+  },
+  "cond.listLine": {
+    "en": "· {{market}} {{op}} ${{price}}{{then}}",
+    "tr": "· {{market}} ${{price}} {{op}}{{then}}"
+  },
+  "cond.listThen": {
+    "en": " then {{side}}",
+    "tr": ", sonra {{side}}"
+  },
+  "reply.closeArmed": {
+    "en": "The CLOSE key on your position is armed. Press it to take the result. I never pull the trigger.",
+    "tr": "Pozisyonundaki CLOSE tuşu kuruldu. Sonucu almak için bas. Tetiği hiç çekmem."
+  },
+  "reply.needNumber": {
+    "en": "Give me a number, like \"{{example}}\".",
+    "tr": "Bir sayı ver, \"{{example}}\" gibi."
+  },
+  "reply.trailingStop": {
+    "en": "Trailing stop {{value}}%",
+    "tr": "Trailing stop %{{value}}"
+  },
+  "reply.onForm": {
+    "en": "{{label}} is on the order form.",
+    "tr": "{{label}} emir formunda."
+  },
+  "realTx.how": {
+    "en": "Tell me the amount and the tokens, like \"buy 10 H2O on Jupiter\" or \"swap 0.5 SOL to KEYS on Jupiter\".",
+    "tr": "Miktarı ve token'ları söyle, \"buy 10 H2O on-chain\" ya da \"swap 0.5 SOL to KEYS on-chain\" gibi."
+  },
+  "realTx.prepared": {
+    "en": "I prepared {{tx}} with Jupiter’s Trading MCP. It’s unsigned. Check the red screen, then sign in your wallet or cancel. I hold no keys.",
+    "tr": "Barındırılan bir swap servisiyle şunu hazırladım: {{tx}}. İmzasız. Kırmızı ekranı kontrol et, sonra cüzdanında imzala ya da iptal et. Hiç anahtar tutmam."
+  },
+  "realTx.gameOrReal": {
+    "en": "Game or real? In the game, gold loads batteries and opens packs. For a real swap from your own wallet say \"buy 10 H2O on Jupiter\".",
+    "tr": "Oyun mu gerçek mi? Oyunda gold bataryayı doldurur ve paket açar. Kendi cüzdanından gerçek bir swap için \"buy 10 H2O on-chain\" de."
+  },
+  "guide.none": {
+    "en": "Your first steps begin with the First Strike on the landing page.",
+    "tr": "İlk adımların açılış sayfasındaki First Strike ile başlar."
+  },
+  "guide.allDone": {
+    "en": "All {{total}} first steps are done. Your quests and your first week keep going.",
+    "tr": "{{total}} ilk adımın hepsi bitti. Görevlerin ve ilk haftan sürüyor."
+  },
+  "guide.line": {
+    "en": "{{done}} of {{total}} done. Next: {{title}}. {{body}}",
+    "tr": "{{total}} adımdan {{done}} bitti. Sıradaki: {{title}}. {{body}}"
+  },
+  "guide.opening": {
+    "en": "{{line}} Opening it.",
+    "tr": "{{line}} Açıyorum."
+  },
+  "suggest.openGuide": {
+    "en": "Open the guide",
+    "tr": "Rehberi aç"
+  },
+  "mode.already": {
+    "en": "We’re already in {{mode}}.",
+    "tr": "Zaten {{mode}} modundayız."
+  },
+  "mode.switching": {
+    "en": "Switching to {{mode}}.{{note}}",
+    "tr": "{{mode}} moduna geçiyorum.{{note}}"
+  },
+  "mode.noteTrial": {
+    "en": " Trial keyboards stay in Fun: equip your own keyboard to compete for KEYS.",
+    "tr": " Deneme klavyeleri Fun'da kalır: KEYS için yarışmak istersen kendi klavyeni kuşan."
+  },
+  "mode.noteRanked": {
+    "en": " Quiet now. KEYS are earned here.",
+    "tr": " Sessizlik. KEYS burada kazanılır."
+  },
+  "mode.noteFun": {
+    "en": " Lights on.",
+    "tr": " Işıklar açık."
+  },
+  "watch.stopped": {
+    "en": "Stopped watching {{markets}}.",
+    "tr": "{{markets}} izlemeyi bıraktım."
+  },
+  "watch.current": {
+    "en": "Watching {{markets}}.",
+    "tr": "{{markets}} izleniyor."
+  },
+  "watch.hint": {
+    "en": "Say \"watch sol\". My {{tier}} scope watches {{capacity}}.",
+    "tr": "\"watch sol\" de. {{tier}} kapsamım {{capacity}} izler."
+  },
+  "watch.full": {
+    "en": "My {{tier}} scope watches {{capacity}} at a time{{on}}. Higher tiers watch more; unwatch one first.",
+    "tr": "{{tier}} kapsamım aynı anda {{capacity}} izler{{on}}. Üst kademeler daha çok izler; önce birini bırak."
+  },
+  "watch.on": {
+    "en": " and I’m on {{markets}}",
+    "tr": " ve şu an {{markets}} üzerindeyim"
+  },
+  "watch.started": {
+    "en": "Watching {{markets}}. I’ll speak up when one moves fast.",
+    "tr": "{{markets}} izleniyor. Biri hızlı oynarsa söz alırım."
+  },
+  "order.ready": {
+    "en": "Order ready: {{summary}}.{{note}} Press {{key}} to open it. I never pull the trigger.",
+    "tr": "Emir hazır: {{summary}}.{{note}} Açmak için {{key}} tuşuna bas. Tetiği hiç çekmem."
+  },
+  "order.leverageNote": {
+    "en": " Leverage comes from your keyboard: {{name}} opens at {{lev}}x, not {{asked}}.",
+    "tr": " Kaldıraç klavyenden gelir: {{name}} {{asked}} değil, {{lev}}x açar."
+  },
+  "talk.who": {
+    "en": "I’m the AI inside this keyboard. Satoshi typed on me in 2009, then I went dark. The forge brings my power back, tier by tier.",
+    "tr": "Bu klavyenin içindeki AI'yım. Satoshi 2009'da benimle yazdı, sonra karardım. Forge gücümü kademe kademe geri getirir."
+  },
+  "reading.start": {
+    "en": "Reading {{market}}…",
+    "tr": "{{market}} okunuyor…"
+  },
+  "reading.head": {
+    "en": "{{market}} ${{price}} · 1h {{h1}} · 15m {{m15}} · range ${{low}}–${{high}}. {{lean}}",
+    "tr": "{{market}} ${{price}} · 1 sa {{h1}} · 15 dk {{m15}} · aralık ${{low}}–${{high}}. {{lean}}"
+  },
+  "reading.emaUp": {
+    "en": "EMA 20 above EMA 50: momentum up. One-minute volatility {{vol}}%, average range ${{atr}}.",
+    "tr": "EMA 20, EMA 50'nin üstünde: momentum yukarı. Bir dakikalık oynaklık %{{vol}}, ortalama aralık ${{atr}}."
+  },
+  "reading.emaDown": {
+    "en": "EMA 20 below EMA 50: momentum down. One-minute volatility {{vol}}%, average range ${{atr}}.",
+    "tr": "EMA 20, EMA 50'nin altında: momentum aşağı. Bir dakikalık oynaklık %{{vol}}, ortalama aralık ${{atr}}."
+  },
+  "reading.levels": {
+    "en": "Support near ${{low}}, resistance near ${{high}}.",
+    "tr": "Destek ${{low}} civarında, direnç ${{high}} civarında."
+  },
+  "reading.leverage": {
+    "en": "At my {{lev}}, liquidation sits about {{liq}}% from entry; a 1% move is {{move}}% of the margin.",
+    "tr": "{{lev}} kaldıraçla likidasyon girişten yaklaşık %{{liq}} uzakta; %1'lik hareket teminatta %{{move}} eder."
+  },
+  "reading.crossHarder": {
+    "en": "{{other}} did {{pct}} in the same hour, so {{market}} is moving harder.",
+    "tr": "{{other}} aynı saatte {{pct}} yaptı; yani {{market}} daha sert hareket ediyor."
+  },
+  "reading.crossSofter": {
+    "en": "{{other}} did {{pct}} in the same hour, so {{market}} is moving softer.",
+    "tr": "{{other}} aynı saatte {{pct}} yaptı; yani {{market}} daha yumuşak hareket ediyor."
+  },
+  "says.liquidationClose": {
+    "en": "Your {{market}} {{side}} is close to liquidation: ${{price}} against ${{liq}}. Say \"close\" and I arm the key.",
+    "tr": "{{market}} {{side}} pozisyonun likidasyona yakın: ${{price}}, likidasyon ${{liq}}. \"close\" de, tuşu kurayım."
+  },
+  "says.rankDropped": {
+    "en": "We slipped out of the top 100 on {{label}}: #{{before}} to #{{after}}. One good trade climbs back.",
+    "tr": "{{label}} tablosunda ilk 100'ün dışına düştük: #{{before}} → #{{after}}. İyi bir işlem geri çıkarır."
+  },
+  "says.bigLiquidation": {
+    "en": "A {{leverage}}x {{side}} on {{market}} just got liquidated: {{size}}. Leverage is equipment. So is patience.",
+    "tr": "{{market}} üzerinde {{leverage}}x bir {{side}} az önce likide edildi: {{size}}. Kaldıraç ekipmandır. Sabır da."
+  },
+  "says.watchMove": {
+    "en": "{{market}} moved {{pct}} in five minutes. Say \"brief {{brief}}\" for a reading.",
+    "tr": "{{market}} beş dakikada {{pct}} oynadı. Okuma için \"brief {{brief}}\" de."
+  },
+  "says.conditionHit": {
+    "en": "{{market}} is {{op}} ${{price}}, now ${{now}}.{{filled}}",
+    "tr": "{{market}} ${{price}} {{op}}, şu an ${{now}}.{{filled}}"
+  },
+  "says.conditionFilled": {
+    "en": " I filled a {{side}} on {{market}}. Press the key if you still want it.",
+    "tr": " {{market}} için bir {{side}} doldurdum. Hâlâ istiyorsan tuşa bas."
+  },
+  "says.copied": {
+    "en": "Copied {{handle}}’s side: {{side}} {{market}}. {{lev}}the margin and the key are yours.",
+    "tr": "{{handle}} tarafı kopyalandı: {{side}} {{market}}. {{lev}}teminat ve tuş senin."
+  },
+  "says.copiedLeverage": {
+    "en": "My {{lev}} sets the leverage; ",
+    "tr": "Kaldıracı benim {{lev}} belirler; "
+  },
+  "says.realTxCancelled": {
+    "en": "Cancelled. Nothing was signed.",
+    "tr": "İptal edildi. Hiçbir şey imzalanmadı."
+  },
+  "says.realTxDemo": {
+    "en": "Signed in the in-game wallet. Nothing was sent: the web game has no chain. In the product your wallet sends it to Solana.",
+    "tr": "Oyun içi cüzdanda imzalandı. Hiçbir şey gönderilmedi: web oyununun zinciri yok. Üründe cüzdanın bunu Solana'ya gönderir."
+  },
+  "runtime.cantRead": {
+    "en": "I can’t read {{market}} yet. Give the feed a few seconds.",
+    "tr": "{{market}} verisini henüz okuyamıyorum. Akışa birkaç saniye ver."
+  },
+  "toast.condition.above": {
+    "en": "SK·AI · {{market}} above ${{price}}",
+    "tr": "SK·AI · {{market}} ${{price}} üstünde"
+  },
+  "toast.condition.below": {
+    "en": "SK·AI · {{market}} below ${{price}}",
+    "tr": "SK·AI · {{market}} ${{price}} altında"
+  },
+  "toast.conditionFilled": {
+    "en": "{{side}} {{market}} is on the order form. The key is yours.",
+    "tr": "{{side}} {{market}} emir formunda. Tuş senin."
+  },
+  "toast.conditionNow": {
+    "en": "Now ${{price}}.",
+    "tr": "Şu an ${{price}}."
+  },
+  "realTx.banner": {
+    "en": "REAL TRANSACTION · YOUR WALLET · NOT A GAME ORDER",
+    "tr": "GERÇEK İŞLEM · SENİN CÜZDANIN · OYUN EMRİ DEĞİL"
+  },
+  "realTx.title": {
+    "en": "Swap on Jupiter",
+    "tr": "Zincir üstü swap"
+  },
+  "realTx.description": {
+    "en": "SK·AI prepared {{tx}} with Jupiter’s hosted Trading MCP (mcp.jup.ag). It is unsigned. SK·AI holds no keys and can’t send it.",
+    "tr": "SK·AI barındırılan bir swap servisiyle şunu hazırladı: {{tx}}. İmzasızdır. SK·AI anahtar tutmaz ve onu gönderemez."
+  },
+  "realTx.row.pay": {
+    "en": "You pay",
+    "tr": "Ödediğin"
+  },
+  "realTx.row.receive": {
+    "en": "You receive",
+    "tr": "Aldığın"
+  },
+  "realTx.row.minimum": {
+    "en": "Minimum after 0.5% slippage",
+    "tr": "%0,5 kayma sonrası en az"
+  },
+  "realTx.row.route": {
+    "en": "Route",
+    "tr": "Rota"
+  },
+  "realTx.loading": {
+    "en": "Loading prices…",
+    "tr": "Fiyatlar yükleniyor…"
+  },
+  "realTx.warning": {
+    "en": "This spends real tokens from your own wallet. Game orders never do. Read it twice.",
+    "tr": "Bu, kendi cüzdanından gerçek token harcar. Oyun emirleri asla harcamaz. İki kez oku."
+  },
+  "realTx.hold": {
+    "en": "HOLD TO SIGN IN YOUR WALLET",
+    "tr": "CÜZDANINDA İMZALAMAK İÇİN BASILI TUT"
+  },
+  "realTx.holding": {
+    "en": "KEEP HOLDING…",
+    "tr": "BASILI TUTMAYA DEVAM…"
+  },
+  "realTx.cancel": {
+    "en": "Cancel · nothing is signed",
+    "tr": "İptal · hiçbir şey imzalanmaz"
+  },
+  "realTx.wallet.received": {
+    "en": "> in-game wallet received the transaction",
+    "tr": "> oyun içi cüzdan işlemi aldı"
+  },
+  "realTx.wallet.simulating": {
+    "en": "> not sent to Solana: the web game has no chain",
+    "tr": "> Solana'ya gönderilmedi: web oyununun zinciri yok"
+  },
+  "realTx.wallet.signed": {
+    "en": "> signature created · nothing sent",
+    "tr": "> imza oluşturuldu · hiçbir şey gönderilmedi"
+  },
+  "realTx.nothingSent": {
+    "en": "Nothing was sent. In the product your wallet signs this transaction and Solana confirms it in seconds.",
+    "tr": "Hiçbir şey gönderilmedi. Üründe cüzdanın bu işlemi imzalar ve Solana saniyeler içinde onaylar."
+  }
+}
