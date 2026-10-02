@@ -1967,33 +1967,6 @@
     "ledger.historyAll"
   ],
   "wallet": [
-    "offer.connect",
-    "identity.starter",
-    "identity.ai",
-    "sheet.description",
-    "sheet.newToCrypto",
-    "sheet.haveWallet",
-    "sheet.passkey",
-    "sheet.passkey.note",
-    "sheet.oneTap",
-    "sheet.social.note",
-    "sheet.browser.note",
-    "sheet.qr.note",
-    "confirm.title",
-    "confirm.passkey.body",
-    "confirm.passkey.note",
-    "confirm.social.body",
-    "confirm.social.note",
-    "confirm.yesPasskey",
-    "confirm.yesUse",
-    "confirm.socialAccounts",
-    "qr.scan",
-    "qr.note",
-    "script.passkey",
-    "script.social",
-    "script.approve",
-    "script.session",
-    "script.connected",
-    "approving.note"
+    "script.session"
   ]
 }
