@@ -1,0 +1,142 @@
+{
+  "unit.minutes": {
+    "en": "{{n}} MIN",
+    "tr": "{{n}} DK"
+  },
+  "strip.streak": {
+    "en": "{{side}} x{{n}}",
+    "tr": "{{side}} x{{n}}"
+  },
+  "pool.locks": {
+    "en": "locks {{time}}",
+    "tr": "kilit {{time}}"
+  },
+  "pool.exchangeClosed": {
+    "en": "exchange closed",
+    "tr": "borsa kapalı"
+  },
+  "pool.in": {
+    "en": "IN · {{side}}",
+    "tr": "İÇİNDE · {{side}}"
+  },
+  "desk.nextLocksIn": {
+    "en": "next round locks in ",
+    "tr": "sonraki tur kilitlenir "
+  },
+  "desk.usClosed": {
+    "en": "US exchange closed · opens in {{time}}",
+    "tr": "ABD borsası kapalı · açılış {{time}}"
+  },
+  "desk.runningCloses": {
+    "en": "running round · closes in {{time}}",
+    "tr": "süren tur · kapanış {{time}}"
+  },
+  "desk.lock": {
+    "en": " · lock ${{price}}",
+    "tr": " · kilit ${{price}}"
+  },
+  "desk.ahead": {
+    "en": "{{side}} is ahead",
+    "tr": "{{side}} önde"
+  },
+  "desk.you": {
+    "en": "You: {{side}} {{stake}}",
+    "tr": "Sen: {{side}} {{stake}}"
+  },
+  "desk.winning": {
+    "en": "· winning right now",
+    "tr": "· şu an kazanıyorsun"
+  },
+  "desk.losing": {
+    "en": "· losing right now",
+    "tr": "· şu an kaybediyorsun"
+  },
+  "desk.entry": {
+    "en": "entry {{gold}} gold · no cancel after entry",
+    "tr": "giriş {{gold}} gold · girişten sonra iptal yok"
+  },
+  "desk.inNext": {
+    "en": "You’re in the next round: {{side}} {{stake}}.",
+    "tr": "Sonraki turdasın: {{side}} {{stake}}."
+  },
+  "desk.connect": {
+    "en": "Connect a wallet to play.",
+    "tr": "Oynamak için bir cüzdan bağla."
+  },
+  "desk.pick": {
+    "en": "Pick a side before the lock. ↑ and ↓ work too.",
+    "tr": "Kilitten önce bir taraf seç. ↑ ve ↓ de çalışır."
+  },
+  "toast.refund": {
+    "en": "{{market}} {{n}} MIN: level, stake back",
+    "tr": "{{market}} {{n}} DK: kilitle aynı seviye, miktar geri"
+  },
+  "toast.won": {
+    "en": "{{market}} {{n}} MIN: won {{amount}}",
+    "tr": "{{market}} {{n}} DK: {{amount}} kazandın"
+  },
+  "toast.lost": {
+    "en": "{{market}} {{n}} MIN: lost {{amount}}",
+    "tr": "{{market}} {{n}} DK: {{amount}} kaybettin"
+  },
+  "toast.wentUp": {
+    "en": "The price went up.",
+    "tr": "Fiyat yukarı gitti."
+  },
+  "toast.wentDown": {
+    "en": "The price went down.",
+    "tr": "Fiyat aşağı gitti."
+  },
+  "header.kicker": {
+    "en": "ARCADE · 22 POOLS · FUN MODULE",
+    "tr": "ARCADE · 22 HAVUZ · FUN MODÜLÜ"
+  },
+  "header.title": {
+    "en": "Up or down. The crowd pays.",
+    "tr": "Yukarı ya da aşağı. Kalabalık öder."
+  },
+  "header.usOpenPresenter": {
+    "en": "US EXCHANGE OPEN · PRESENTER",
+    "tr": "ABD BORSASI AÇIK · SUNUM"
+  },
+  "header.usOpen": {
+    "en": "US EXCHANGE OPEN · closes in {{time}}",
+    "tr": "ABD BORSASI AÇIK · kapanış {{time}}"
+  },
+  "header.usClosed": {
+    "en": "US EXCHANGE CLOSED · opens in {{time}}",
+    "tr": "ABD BORSASI KAPALI · açılış {{time}}"
+  },
+  "filter.all": {
+    "en": "ALL 22",
+    "tr": "HEPSİ 22"
+  },
+  "filter.events": {
+    "en": "EVENT MARKETS →",
+    "tr": "OLAY PİYASALARI →"
+  },
+  "history.winStreak": {
+    "en": "{{n}} wins in a row",
+    "tr": "{{n}} üst üste kazanç"
+  },
+  "history.empty": {
+    "en": "No rounds yet.",
+    "tr": "Henüz tur yok."
+  },
+  "history.jackpot": {
+    "en": "JACKPOT {{profit}}",
+    "tr": "JACKPOT {{profit}}"
+  },
+  "board.footer": {
+    "en": "{{n}} players today · pays H2O and gold at the cutoff",
+    "tr": "bugün {{n}} oyuncu · kesimde H2O ve gold öder"
+  },
+  "desk.liveEntriesEmpty": {
+    "en": "No other entries yet. They come from the game server.",
+    "tr": "Henüz başka giriş yok. Girişler oyun sunucusundan gelir."
+  },
+  "board.empty": {
+    "en": "Nobody ranked yet. The board comes from the game server.",
+    "tr": "Henüz sıralanan yok. Tablo oyun sunucusundan gelir."
+  }
+}
