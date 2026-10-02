@@ -3,7 +3,8 @@ import type { CosmeticKind, Rarity } from '@ch/sk-core/rules/cosmetics'
 import { apiGet, apiPost, type ApiResult, type Parse } from './client'
 
 // The game economy as the server keeps it: wallet balances, the Quantum Reforge, packs and the player's keyboards.
-// Types follow the server's own return statements (Server `origin/sk` 24b2d3c7; file and function beside each type).
+// Types follow the server's own return statements (Server `origin/sk` 3eab805d — Server-3 with S2-k; file and function
+// beside each type).
 // Every endpoint here needs a signed-in player; without a session nothing is asked (api/client.ts).
 // Units are the server's: virtual $ in cents (100 P1X = $1), H2O in centi-H2O, KEYS in key units (1 KEYS = 1e8).
 // A parser keeps only what the screens read and answers null for anything else: a changed server shows up as
@@ -37,8 +38,8 @@ const RARITIES: readonly Rarity[] = ['common', 'rare', 'epic', 'relic']
 const COSMETIC_KINDS: readonly CosmeticKind[] = ['keycaps', 'animation', 'badge', 'frame', 'pfp']
 
 // ── balances · features/sk-cuzdan/cuzdan.service.ts skBakiyeleri ───────────
-// `keyUnits` arrives with S2-e' (sk-cuzdan-paket ff264cff, add-only). Before that the field is absent: null, and no
-// KEYS line is drawn. Never 0 in its place: "no field" and "zero KEYS" are not the same thing.
+// `keyUnits` arrives with S2-e' (sk-cuzdan-paket ff264cff, add-only; always there at 3eab805d). From an older server
+// the field is absent: null, and no KEYS line is drawn. Never 0 in its place: "no field" and "zero KEYS" differ.
 export type SkBalances = { usdCents: number; gold: number; h2oCenti: number; keyUnits: number | null }
 export const parseBalances = (v: unknown): SkBalances | null => {
   const b = obj(v)
@@ -90,6 +91,9 @@ export const parseKeyboard = (v: unknown): SkKeyboard | null => {
 
 // ── GET /sk/wallet · features/sk-cuzdan/cuzdan.service.ts cuzdanDurumu (CuzdanGovdesi) ──
 // Behind SK_WALLET_ENABLED (404 while off); 409 ACCOUNT_REQUIRED before the guest account exists.
+// "Connected" has one meaning (DERSLER KARAR 36, Server `sk-ilerleme/hesap.ts`): Apple or Google proven by the token.
+// An e-mail account plays, but every gate that pays out (starter pack, kit, trial, forge, packs, streak gold, quests,
+// invite gold) answers 409 ACCOUNT_REQUIRED until Apple or Google is linked. There is no e-mail way to connect.
 export type SkActivityItem = { itemCode: string; quantity: number }
 export type SkActivity = { kind: string; usdCents: number; gold: number; items: SkActivityItem[]; createdAt: string }
 export type SkWallet = {
@@ -100,6 +104,9 @@ export type SkWallet = {
   equipped: SkKeyboard | null
   // The last 30 SK_* economy records, newest first.
   activity: SkActivity[]
+  // How many more times the game may ask to connect (plan §0.3: end of First Strike, end of the trial); 0 once
+  // connected. null = an older server that does not say.
+  connectPrompt: { canAsk: boolean; asksLeft: number } | null
 }
 const parseActivityItem = (v: unknown): SkActivityItem | null => {
   const i = obj(v)
@@ -127,11 +134,30 @@ export const parseWallet: Parse<SkWallet> = (body) => {
   const keyboard = obj(b?.keyboard)
   const equipped = keyboard?.equipped === null ? null : parseKeyboard(keyboard?.equipped)
   const activity = list(b?.activity, parseActivity)
+  const cp = obj(b?.connectPrompt)
+  const connectPrompt = b?.connectPrompt === undefined ? null : bool(cp?.canAsk) != null && num(cp?.asksLeft) != null ? { canAsk: cp!.canAsk as boolean, asksLeft: cp!.asksLeft as number } : undefined
+  if (connectPrompt === undefined) return null
   if (connected == null || provider === undefined || (b?.provider !== null && provider == null)) return null
   if (guest == null || linked == null || !balances || !keyboard || (keyboard.equipped !== null && !equipped) || !activity) return null
-  return { connected, provider, account: { guest, linked }, balances, equipped, activity }
+  return { connected, provider, account: { guest, linked }, balances, equipped, activity, connectPrompt }
 }
 export const fetchWallet = (signal?: AbortSignal) => apiGet('/sk/wallet', parseWallet, { auth: true, signal })
+
+// POST /sk/wallet/link { provider: APPLE|GOOGLE, birthDate? } → 201 written · 200 already connected (the same body +
+// `created`) · cuzdan.service.ts cuzdanBagla. The token must already PROVE that provider (Firebase linked it first):
+// 403 PROVIDER_PROOF_REQUIRED otherwise. A web guest without a birth date sends it here (400 BIRTH_DATE_REQUIRED,
+// under 17 → 403). Also 403 EMAIL_PROOF_REQUIRED · 409 EMAIL_TAKEN (CH's own link rules) · 403 ACCOUNT_LINK_REQUIRED.
+// No e-mail provider exists in this call (KARAR 36).
+export type WalletProvider = 'APPLE' | 'GOOGLE'
+export const WALLET_PROVIDERS: readonly WalletProvider[] = ['APPLE', 'GOOGLE']
+export type WalletLink = SkWallet & { created: boolean }
+export const parseWalletLink: Parse<WalletLink> = (body) => {
+  const w = parseWallet(body)
+  const created = bool(obj(body)?.created)
+  return w && created != null ? { ...w, created } : null
+}
+export const postWalletLink = (provider: WalletProvider, birthDate?: string) =>
+  apiPost('/sk/wallet/link', birthDate === undefined ? { provider } : { provider, birthDate }, parseWalletLink, { auth: true })
 
 // ── the dice: commit-reveal on the server · features/sk-zar/zar.service.ts atisDTO ──
 // `serverSeed` is null until the seed is revealed (rotation every 20 rolls, or a new player seed). The screen checks
@@ -201,8 +227,13 @@ const parseLevel = (v: unknown): ForgeLevel | null | undefined => {
   return tier && plus != null ? { tier, plus } : undefined
 }
 
-// GET /sk/forge/preview/:keyboardId?boost=0|1&copy=0|1 → OnizlemeDTO (a pure rule on the server, nothing written)
-// `blocker` is the server's code (engel.rules EngelKodu, first one that holds), `blockerText` its own EN/TR line.
+// GET /sk/forge/preview/:keyboardId?boost=0|1&copy=0|1&material=<keyboardId> → OnizlemeDTO (a pure rule, nothing
+// written). `blocker` is the server's code (engel.rules EngelKodu, first one that holds), `blockerText` its own EN/TR
+// line. S2-k: the material is a Copy Scroll (copy=1) or an IDENTICAL keyboard (copy=0 + material: same tier and +,
+// not a trial, not the legend, no open position); `copies` lists the player's identical keyboards for this item
+// (a Master has none), `balances` the gold / $ cents / KEYS key units the rule read, `failNote` the server's line.
+export type ForgeCopy = { id: string; tier: Tier; plus: number; serial: number; equipped: boolean; openPosition: boolean }
+export type ForgeMaterial = { type: 'copy' } | { type: 'item'; keyboardId: string | null }
 export type ForgePreview = {
   step: { type: 'level' | 'transform' | 'max'; from: ForgeLevel | null; to: ForgeLevel | null; index: number | null }
   cost: ForgeCost
@@ -210,6 +241,39 @@ export type ForgePreview = {
   blocker: string | null
   blockerText: { en: string; tr: string } | null
   masterOk: boolean
+  // null = an older server (before S2-k): Copy Scroll only, no identical copies, the web's own fail line.
+  material: ForgeMaterial | null
+  copies: ForgeCopy[] | null
+  balances: { gold: number; usd: number; keys: number } | null
+  failNote: { en: string; tr: string } | null
+}
+const parseCopy = (v: unknown): ForgeCopy | null => {
+  const c = obj(v)
+  const id = str(c?.id)
+  const tier = oneOf(c?.tier, TIER_IDS)
+  const plus = num(c?.plus)
+  const serial = num(c?.serial)
+  const equipped = bool(c?.equipped)
+  const openPosition = bool(c?.openPosition)
+  return id && tier && plus != null && serial != null && equipped != null && openPosition != null ? { id, tier, plus, serial, equipped, openPosition } : null
+}
+const parseMaterial = (v: unknown): ForgeMaterial | null => {
+  const m = obj(v)
+  if (m?.type === 'copy') return { type: 'copy' }
+  if (m?.type === 'item') {
+    const keyboardId = strOrNull(m.keyboardId)
+    return keyboardId === undefined ? null : { type: 'item', keyboardId }
+  }
+  return null
+}
+const bilingual = (v: unknown): { en: string; tr: string } | null => {
+  const o = obj(v)
+  return o && str(o.en) != null && str(o.tr) != null ? { en: o.en as string, tr: o.tr as string } : null
+}
+// An S2-k field: absent (older server) → null; present → the contract, or undefined (= malformed).
+function added<T>(v: unknown, parse: (x: unknown) => T | null): T | null | undefined {
+  if (v === undefined) return null
+  return parse(v) ?? undefined
 }
 export const parseForgePreview: Parse<ForgePreview> = (body) => {
   const b = obj(body)
@@ -224,13 +288,22 @@ export const parseForgePreview: Parse<ForgePreview> = (body) => {
   const bt = obj(b?.blockerText)
   const blockerText = b?.blockerText === null ? null : bt && str(bt.en) != null && str(bt.tr) != null ? { en: bt.en as string, tr: bt.tr as string } : undefined
   const masterOk = bool(b?.masterOk)
+  const material = added(b?.material, parseMaterial)
+  const copies = added(b?.copies, (x) => list(x, parseCopy))
+  const balances = added(b?.balances, parseCost)
+  const failNote = added(b?.failNote, bilingual)
   if (!type || from === undefined || to === undefined || index === undefined || !cost || chanceBps == null) return null
   if (blocker === undefined || blockerText === undefined || masterOk == null) return null
-  return { step: { type, from, to, index }, cost, chanceBps, blocker, blockerText, masterOk }
+  if (material === undefined || copies === undefined || balances === undefined || failNote === undefined) return null
+  return { step: { type, from, to, index }, cost, chanceBps, blocker, blockerText, masterOk, material, copies, balances, failNote }
 }
-export function fetchForgePreview(keyboardId: string, boost: boolean, signal?: AbortSignal): Promise<ApiResult<ForgePreview>> {
-  // Material is a Copy Scroll (copy=1): the server's M2 contract has no same-item material yet (S2-k).
-  return apiGet(`/sk/forge/preview/${encodeURIComponent(keyboardId)}?boost=${boost ? 1 : 0}&copy=1`, parseForgePreview, { auth: true, signal })
+// `material`: 'copy' = a Copy Scroll; otherwise the id of the identical keyboard to spend (S2-k).
+export function forgePreviewPath(keyboardId: string, boost: boolean, material: 'copy' | string): string {
+  const q = material === 'copy' ? 'copy=1' : `copy=0&material=${encodeURIComponent(material)}`
+  return `/sk/forge/preview/${encodeURIComponent(keyboardId)}?boost=${boost ? 1 : 0}&${q}`
+}
+export function fetchForgePreview(keyboardId: string, boost: boolean, material: 'copy' | string = 'copy', signal?: AbortSignal): Promise<ApiResult<ForgePreview>> {
+  return apiGet(forgePreviewPath(keyboardId, boost, material), parseForgePreview, { auth: true, signal })
 }
 
 // GET /sk/forge/log?limit → [DefterDTO] newest first (more behind the X-Next-Cursor header; the screen shows the first page)
@@ -248,6 +321,8 @@ export type ForgeLogEntry = {
   success: boolean
   createdAt: string
   roll: DiceRoll
+  // S2-k: the identical keyboard spent as material (null = a Copy Scroll, or an older server).
+  materialKeyboardId: string | null
 }
 export const parseForgeLogEntry = (v: unknown): ForgeLogEntry | null => {
   const e = obj(v)
@@ -264,15 +339,19 @@ export const parseForgeLogEntry = (v: unknown): ForgeLogEntry | null => {
   const success = bool(e?.success)
   const createdAt = str(e?.createdAt)
   const roll = parseRoll(e?.roll)
+  const materialKeyboardId = e?.materialKeyboardId === undefined ? null : strOrNull(e.materialKeyboardId)
+  if (materialKeyboardId === undefined) return null
   if (!id || !keyboardId || !kind || !fromTier || !toTier || fromPlus == null || toPlus == null || boost == null) return null
   if (!cost || chanceBps == null || success == null || !createdAt || !roll) return null
-  return { id, keyboardId, kind, fromTier, fromPlus, toTier, toPlus, boost, cost, chanceBps, success, createdAt, roll }
+  return { id, keyboardId, kind, fromTier, fromPlus, toTier, toPlus, boost, cost, chanceBps, success, createdAt, roll, materialKeyboardId }
 }
 export const parseForgeLog: Parse<ForgeLogEntry[]> = (body) => list(body, parseForgeLogEntry)
 export const fetchForgeLog = (limit = 20, signal?: AbortSignal) => apiGet(`/sk/forge/log?limit=${limit}`, parseForgeLog, { auth: true, signal })
 
-// POST /sk/forge/strike { strikeId, keyboardId, boost, copy } → 201 new · 200 the same strikeId's first answer (VurusDTO)
-// 402 NO_GOLD / NO_FUNDS · 409 a blocker code, STRIKE_ID_REUSED, ACCOUNT_REQUIRED.
+// POST /sk/forge/strike { strikeId, keyboardId, boost, copy, materialId? } → 201 new · 200 the same strikeId's first
+// answer (VurusDTO). 402 NO_GOLD / NO_FUNDS · 409 a blocker code (S2-k: NO_KEYS · MATERIAL_REQUIRED ·
+// MATERIAL_NOT_IDENTICAL · MATERIAL_IN_USE), STRIKE_ID_REUSED (same id, another body), ACCOUNT_REQUIRED.
+// On failure the item never burns; the material and the costs are spent (the server's failNote).
 export type ForgeStrike = { success: boolean; roll: DiceRoll; item: SkKeyboard; log: ForgeLogEntry; seed: { hash: string; rotated: boolean } }
 export const parseForgeStrike: Parse<ForgeStrike> = (body) => {
   const b = obj(body)
@@ -285,7 +364,7 @@ export const parseForgeStrike: Parse<ForgeStrike> = (body) => {
   const rotated = bool(s?.rotated)
   return success != null && roll && item && log && hash && rotated != null ? { success, roll, item, log, seed: { hash, rotated } } : null
 }
-export type ForgeStrikeInput = { strikeId: string; keyboardId: string; boost: boolean; copy: boolean }
+export type ForgeStrikeInput = { strikeId: string; keyboardId: string; boost: boolean; copy: boolean; materialId?: string | null }
 export const postForgeStrike = (input: ForgeStrikeInput) => apiPost('/sk/forge/strike', input, parseForgeStrike, { auth: true })
 
 // GET /sk/forge/seeds → { revealed[], active } (revealed seeds carry their secret; `active` is always there)
@@ -312,9 +391,14 @@ export const postClientSeed = (clientSeed: string) => apiPost('/sk/forge/client-
 
 // ── packs · features/sk-paket (S2-c) ───────────────────────────────────────
 // Behind SK_PACKS_ENABLED (404 while off). Opening needs a linked account (409 ACCOUNT_REQUIRED).
-// Prices are in the server's units: gold whole, H2O in centi. No KEYS column: KEYS packs are not in the game (M2 D8).
+// Prices are in the server's units: gold whole, H2O in centi. The web opens with gold or H2O; KEYS-priced opening is
+// not drawn here (M2 D8; the price objects' `keys` is left unread). An opening made in KEYS on another device still
+// reads (`OpeningCurrency`): the record is the player's, whatever paid for it.
 export type PackCurrency = 'gold' | 'h2o'
 export const PACK_CURRENCIES: readonly PackCurrency[] = ['gold', 'h2o']
+export type OpeningCurrency = PackCurrency | 'keys'
+const OPENING_CURRENCIES: readonly OpeningCurrency[] = ['gold', 'h2o', 'keys']
+export const isPackCurrency = (c: OpeningCurrency): c is PackCurrency => c !== 'keys'
 type ByCurrency = Record<PackCurrency, number>
 const parseByCurrency = (v: unknown): ByCurrency | null => {
   const c = obj(v)
@@ -325,7 +409,18 @@ const parseByCurrency = (v: unknown): ByCurrency | null => {
 
 // GET /sk/packs → [PaketDTO] · paket.rules.ts paketKatalogu
 export type PackOdds = { id: string; label: string; weightBps: number; rarity: Rarity }
-export type PackCatalogEntry = { id: 'scroll' | 'cosmetic'; name: string; blurb: string; price: ByCurrency; chainFee: ByCurrency; buyback: ByCurrency; odds: PackOdds[] }
+// S2-k `gift`: the one free Cosmetic Pack per connected wallet (prototype `openPack({gift})`): `available` while
+// unopened and connected; worth `valueGold`, sold back for `buyback` gold. null on the Scroll Pack (and from an
+// older server).
+export type PackGift = { available: boolean; valueGold: number; buyback: number }
+export type PackCatalogEntry = { id: 'scroll' | 'cosmetic'; name: string; blurb: string; price: ByCurrency; chainFee: ByCurrency; buyback: ByCurrency; odds: PackOdds[]; gift: PackGift | null }
+const parseGift = (v: unknown): PackGift | null => {
+  const g = obj(v)
+  const available = bool(g?.available)
+  const valueGold = num(g?.valueGold)
+  const buyback = num(g?.buyback)
+  return available != null && valueGold != null && buyback != null ? { available, valueGold, buyback } : null
+}
 const parseOdds = (v: unknown): PackOdds | null => {
   const o = obj(v)
   const id = str(o?.id)
@@ -343,7 +438,9 @@ const parsePack = (v: unknown): PackCatalogEntry | null => {
   const chainFee = parseByCurrency(p?.chainFee)
   const buyback = parseByCurrency(p?.buyback)
   const odds = list(p?.odds, parseOdds)
-  return id && name != null && blurb != null && price && chainFee && buyback && odds ? { id, name, blurb, price, chainFee, buyback, odds } : null
+  const gift = p?.gift === undefined || p?.gift === null ? null : (parseGift(p.gift) ?? undefined)
+  if (gift === undefined) return null
+  return id && name != null && blurb != null && price && chainFee && buyback && odds ? { id, name, blurb, price, chainFee, buyback, odds, gift } : null
 }
 export const parsePacks: Parse<PackCatalogEntry[]> = (body) => list(body, parsePack)
 export const fetchPacks = (signal?: AbortSignal) => apiGet('/sk/packs', parsePacks, { auth: true, signal })
@@ -355,7 +452,9 @@ export type PackReward =
 export type PackOpening = {
   id: string
   packId: 'scroll' | 'cosmetic'
-  currency: PackCurrency
+  // A gift opening says `gold` (prototype `currency: gift ? 'gold' : currency`); KEYS amounts are key units.
+  currency: OpeningCurrency
+  gift: boolean
   price: number
   chainFee: number
   rarity: Rarity
@@ -390,7 +489,8 @@ export const parsePackOpening = (v: unknown): PackOpening | null => {
   const o = obj(v)
   const id = str(o?.id)
   const packId = oneOf(o?.packId, ['scroll', 'cosmetic'] as const)
-  const currency = oneOf(o?.currency, PACK_CURRENCIES)
+  const currency = oneOf(o?.currency, OPENING_CURRENCIES)
+  const gift = o?.gift === undefined ? false : bool(o.gift)
   const price = num(o?.price)
   const chainFee = num(o?.chainFee)
   const rarity = oneOf(o?.rarity, RARITIES)
@@ -401,17 +501,18 @@ export const parsePackOpening = (v: unknown): PackOpening | null => {
   const buybackAmount = num(o?.buybackAmount)
   const soldBackAt = strOrNull(o?.soldBackAt)
   const createdAt = str(o?.createdAt)
-  if (!id || !packId || !currency || price == null || chainFee == null || !rarity || !reward || !roll) return null
+  if (!id || !packId || !currency || gift == null || price == null || chainFee == null || !rarity || !reward || !roll) return null
   if ((o?.cosmeticRoll !== null && !cosmeticRoll) || !buybackUntil || buybackAmount == null || soldBackAt === undefined || !createdAt) return null
-  return { id, packId, currency, price, chainFee, rarity, reward, roll, cosmeticRoll, buybackUntil, buybackAmount, soldBackAt, createdAt }
+  return { id, packId, currency, gift, price, chainFee, rarity, reward, roll, cosmeticRoll, buybackUntil, buybackAmount, soldBackAt, createdAt }
 }
 
 // GET /sk/packs/openings → [opening] newest first, 20 a page
 export const parsePackOpenings: Parse<PackOpening[]> = (body) => list(body, parsePackOpening)
 export const fetchPackOpenings = (signal?: AbortSignal) => apiGet('/sk/packs/openings', parsePackOpenings, { auth: true, signal })
 
-// POST /sk/packs/open { openingId, packId, currency } → 201 new · 200 the same openingId's answer: { opening, balances }
-// 409 INSUFFICIENT_GOLD / INSUFFICIENT_H2O / ACCOUNT_REQUIRED.
+// POST /sk/packs/open { openingId, packId, currency } | { openingId, packId: 'cosmetic', gift: true } → 201 new · 200 the
+// same openingId's answer: { opening, balances }. 409 INSUFFICIENT_GOLD / INSUFFICIENT_H2O / INSUFFICIENT_KEYS /
+// GIFT_PACK_USED (the one gift is already open) / ACCOUNT_REQUIRED · 400 GIFT_PACK_COSMETIC_ONLY.
 export type PackOpen = { opening: PackOpening; balances: SkBalances }
 export const parsePackOpen: Parse<PackOpen> = (body) => {
   const b = obj(body)
@@ -419,20 +520,53 @@ export const parsePackOpen: Parse<PackOpen> = (body) => {
   const balances = parseBalances(b?.balances)
   return opening && balances ? { opening, balances } : null
 }
-export type PackOpenInput = { openingId: string; packId: 'scroll' | 'cosmetic'; currency: PackCurrency }
+export type PackOpenInput = { openingId: string; packId: 'scroll' | 'cosmetic'; currency: PackCurrency } | { openingId: string; packId: 'cosmetic'; gift: true }
 export const postPackOpen = (input: PackOpenInput) => apiPost('/sk/packs/open', input, parsePackOpen, { auth: true })
 
 // POST /sk/packs/:openingId/sell-back → { refund, currency, balances } · 409 BUYBACK_CLOSED · 404 OPENING_NOT_FOUND
-export type PackSellBack = { refund: number; currency: PackCurrency; balances: SkBalances }
+export type PackSellBack = { refund: number; currency: OpeningCurrency; balances: SkBalances }
 export const parsePackSellBack: Parse<PackSellBack> = (body) => {
   const b = obj(body)
   const refund = num(b?.refund)
-  const currency = oneOf(b?.currency, PACK_CURRENCIES)
+  const currency = oneOf(b?.currency, OPENING_CURRENCIES)
   const balances = parseBalances(b?.balances)
   return refund != null && currency && balances ? { refund, currency, balances } : null
 }
 export const postPackSellBack = (openingId: string) =>
   apiPost(`/sk/packs/${encodeURIComponent(openingId)}/sell-back`, {}, parsePackSellBack, { auth: true })
+
+// ── the cosmetics shelf · CH GET /users/:uid/items (S2-k `sk` view on SK rows) ─────────────────────────────────
+// The player's own items list (requireSelfOrAdmin), filtered to SK_COSMETIC by the server's own query syntax
+// (`item.itemCode==SK_COSMETIC`). Since S2-k every SK row carries `sk`: for a cosmetic its catalogue id, real name,
+// rarity, kind and serial (`level` is the serial, never a tier). A row without `sk`, or whose variant is not in the
+// catalogue (cosmeticId null), is drawn by name only — no made-up rarity or kind. `{ data, cursor, limit }`.
+export type SkCosmetic = { userItemId: string; cosmeticId: string | null; name: string; rarity: Rarity | null; kind: CosmeticKind | null; serial: number; quantity: number }
+export const parseCosmeticRow = (v: unknown): SkCosmetic | null => {
+  const r = obj(v)
+  const userItemId = str(r?.id)
+  const quantity = num(r?.quantity)
+  if (!userItemId || quantity == null || r?.itemCode !== 'SK_COSMETIC') return null
+  const sk = obj(r.sk)
+  if (!sk || sk.kind !== 'COSMETIC') return null
+  const cosmeticId = strOrNull(sk.cosmeticId)
+  const name = str(sk.name)
+  const rarity = sk.rarity === null ? null : oneOf(sk.rarity, RARITIES)
+  const kind = sk.cosmeticKind === null ? null : oneOf(sk.cosmeticKind, COSMETIC_KINDS)
+  const serial = num(sk.serial)
+  if (cosmeticId === undefined || name == null || serial == null || (sk.rarity !== null && !rarity) || (sk.cosmeticKind !== null && !kind)) return null
+  return { userItemId, cosmeticId, name, rarity, kind, serial, quantity }
+}
+export type CosmeticShelf = { items: SkCosmetic[]; more: boolean }
+export const parseCosmeticShelf: Parse<CosmeticShelf> = (body) => {
+  const b = obj(body)
+  const items = list(b?.data, parseCosmeticRow)
+  const cursor = b?.cursor === undefined ? null : str(b.cursor)
+  if (!items || (b?.cursor !== undefined && cursor == null)) return null
+  return { items, more: cursor != null && items.length >= COSMETIC_PAGE }
+}
+export const COSMETIC_PAGE = 100
+export const cosmeticShelfPath = (uid: string) => `/users/${encodeURIComponent(uid)}/items?query=${encodeURIComponent('item.itemCode==SK_COSMETIC')}&limit=${COSMETIC_PAGE}`
+export const fetchCosmeticShelf = (uid: string, signal?: AbortSignal) => apiGet(cosmeticShelfPath(uid), parseCosmeticShelf, { auth: true, signal })
 
 // ── server units → screen numbers ───────────────────────────────────────────
 export const H2O_UNIT_SCALE = 100

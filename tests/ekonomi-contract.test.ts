@@ -13,7 +13,11 @@ import {
   fetchPackOpenings,
   fetchPacks,
   fetchWallet,
+  fetchCosmeticShelf,
+  cosmeticShelfPath,
+  forgePreviewPath,
   parseBalances,
+  postWalletLink,
   postClientSeed,
   postForgeStrike,
   postPackOpen,
@@ -69,6 +73,11 @@ describe('recorded economy answers (local server, no token)', () => {
       postClientSeed('abcdef12'),
       postPackOpen({ openingId: 'abcdefgh', packId: 'scroll', currency: 'gold' }),
       postPackSellBack('abcdefgh'),
+      postPackOpen({ openingId: 'abcdefgh', packId: 'cosmetic', gift: true }),
+      postForgeStrike({ strikeId: 'abcdefgh', keyboardId: 'k', boost: false, copy: false, materialId: 'k2' }),
+      fetchForgePreview('k', false, 'k2'),
+      postWalletLink('APPLE'),
+      fetchCosmeticShelf('u'),
     ]
     for (const r of await Promise.all(calls)) expect(r).toEqual({ ok: false, reason: 'signed-out' })
     expect(fetchSpy).not.toHaveBeenCalled()
@@ -96,14 +105,15 @@ describe('balances: a missing field is not a zero', () => {
     expect(parseBalances({ usdCents: 1, gold: 2 })).toBeNull()
   })
 
-  it('packs offer gold and H2O only (KEYS packs are not in the game, M2 D8)', () => {
+  it('the web opens packs with gold and H2O only (KEYS-priced opening is not drawn here, M2 D8)', () => {
     expect([...PACK_CURRENCIES]).toEqual(['gold', 'h2o'])
   })
 })
 
 // ── 2. the server's source at the contract commit ────────────────────────────────────────────────────────────────
 
-export const ECONOMY_SHA = '24b2d3c7'
+// Server-3 (S2-k forge keys + material, gift pack, CH items `sk` view; KARAR 36 wallet). Was 24b2d3c7 (W5-ekonomi).
+export const ECONOMY_SHA = '3eab805d'
 // S2-e' (sk-cuzdan-paket): keyUnits in the balances, add-only. Read when the commit is in this clone.
 export const S2E_SHA = 'ff264cff'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
@@ -155,16 +165,40 @@ describe.skipIf(!serverAvailable)(`the server's source at ${ECONOMY_SHA} still p
       "router.post('/packs/open'",
       "router.get('/packs/openings', acilisDefteriHandler)",
       "router.post('/packs/:openingId/sell-back', paketGeriSatHandler)",
+      "router.post('/wallet/link', validator(cuzdanBaglaSchema), cuzdanBaglaHandler);",
     ])
       expect(route, needle).toContain(needle)
+    // The cosmetics shelf: the player's own CH items list, after the authenticator.
+    expect(serverFile('src/features/user/user.route.ts')).toContain("router.use('/:id/items', requirePermission('user/READ', ['USER']), requireSelfOrAdmin, itemRouter);")
+    expect(serverFile('src/features/user/item/user.item.route.ts')).toContain("router.get('/', validator(listItemRequestSchema), getUserItemsHandler);")
+  })
+
+  it('KARAR 36: one meaning of connected, one sentence, and a link call with no e-mail provider', () => {
+    const hesap = serverFile('src/features/sk-ilerleme/hesap.ts')
+    expect(hesap).toContain("export const HESAP_GEREKLI_METNI = 'Connect your account with Apple or Google first';")
+    expect(hesap).toContain("return new HttpError(409, HESAP_GEREKLI_METNI, undefined, 'ACCOUNT_REQUIRED');")
+    const en = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src', 'i18n', 'en', 'account.json'), 'utf8')) as Record<string, string>
+    expect(en['server.accountRequired']).toBe('Connect your account with Apple or Google first.')
+    // The forge and the packs answer it through that one function.
+    expect(serverFile('src/features/sk-forge/forge.service.ts')).toContain('if (!(await bagliMi(uid))) throw hesapGerekli();')
+    expect(serverFile('src/features/sk-paket/paket.service.ts')).toContain('if (!(await bagliMi(uid))) throw hesapGerekli();')
+    // The wallet sheet's 409 is the other meaning: no game account yet.
+    expect(serverFile('src/features/sk-cuzdan/cuzdan.service.ts')).toContain("throw new HttpError(409, 'Create the account before the wallet sheet', undefined, 'ACCOUNT_REQUIRED');")
+    // POST /sk/wallet/link takes APPLE | GOOGLE (+ a birth date for a web guest) and answers the wallet + created.
+    const ctl = serverFile('src/features/sk-cuzdan/cuzdan.controller.ts')
+    expectFields(block(ctl, /export const cuzdanBaglaSchema = /), ['provider', 'nativeEnum(SkWalletProvider', 'birthDate'], 'cuzdanBaglaSchema')
+    expect(ctl).toContain('res.status(sonuc.created ? 201 : 200).json(sonuc);')
+    expect(serverFile('prisma/schema.prisma')).toMatch(/enum SkWalletProvider \{\s*APPLE\s*GOOGLE\s*\}/)
+    // A connection nudges the wallet (`starterPack`), which the web reads again.
+    expect(serverFile('src/features/sk-cuzdan/cuzdan.service.ts')).toContain("if (yazilan || paketIndi) skCuzdanDurt(uid, 'starterPack');")
   })
 
   it('wallet (cuzdan.service.ts CuzdanDurumu, CuzdanGovdesi, govde, skBakiyeleri) and its nudge', () => {
     const src = serverFile('src/features/sk-cuzdan/cuzdan.service.ts')
-    expectFields(block(src, /export interface CuzdanDurumu /), ['connected', 'provider', 'account', 'guest', 'linked'], 'CuzdanDurumu')
+    expectFields(block(src, /export interface CuzdanDurumu /), ['connected', 'provider', 'account', 'guest', 'linked', 'connectPrompt: { canAsk: boolean; asksLeft: number }'], 'CuzdanDurumu')
     expectFields(block(src, /export interface CuzdanGovdesi /), ['balances', 'usdCents', 'gold', 'h2oCenti', 'keyboard', 'equipped', 'activity', 'kind', 'items', 'createdAt'], 'CuzdanGovdesi')
     expectFields(block(src, /async function govde\(/), ['balances', 'keyboard: { equipped', 'activity', 'usdCents', 'gold', 'items', 'createdAt'], 'govde')
-    expectFields(block(src, /export async function skBakiyeleri\(/), ['usdCents', 'gold', 'h2oCenti'], 'skBakiyeleri')
+    expectFields(block(src, /export async function skBakiyeleri\(/), ['usdCents', 'gold', 'h2oCenti', 'keyUnits'], 'skBakiyeleri')
     expect(block(src, /function durum\(/)).toMatch(/account: \{ guest: hesap\.isGuest, linked:/)
     expect(serverFile('src/sockets/wssOnline.ts')).toContain("sendToClient(evt.payload.userId, { type: 'sk:wallet', payload: { reason: evt.payload.reason } })")
   })
@@ -182,7 +216,13 @@ describe.skipIf(!serverAvailable)(`the server's source at ${ECONOMY_SHA} still p
   it('the Quantum Reforge (forge.service.ts DTOs, onizlemeDTO, defterDTO; zar atisDTO, seeds)', () => {
     const src = serverFile('src/features/sk-forge/forge.service.ts')
     expectFields(block(src, /export interface ForgeItemsDTO /), ['keyboards', 'masters', 'scrolls', 'copy', 'boost', 'seed', 'hash', 'nonceCount', 'rotateAt', 'clientSeed'], 'ForgeItemsDTO')
-    expectFields(block(src, /export interface OnizlemeDTO /), ['step', 'type', 'from', 'to', 'index', 'cost', 'chanceBps', 'blocker', 'blockerText', 'en', 'tr', 'masterOk'], 'OnizlemeDTO')
+    expectFields(block(src, /export interface OnizlemeDTO /), ['step', 'type', 'from', 'to', 'index', 'cost', 'chanceBps', 'blocker', 'blockerText', 'en', 'tr', 'masterOk', 'balances: BedelDTO', "material: { type: 'copy' } | { type: 'item'; keyboardId: string | null }", 'copies: KopyaDTO[]', 'failNote: { en: string; tr: string }'], 'OnizlemeDTO')
+    expectFields(block(src, /export interface KopyaDTO /), ['id', 'tier', 'plus', 'serial', 'equipped', 'openPosition'], 'KopyaDTO')
+    expectFields(block(src, /function onizlemeDTO\(/), ["material: copy ? { type: 'copy' } : { type: 'item', keyboardId: materialId }", 'copies: o.copies', 'failNote: { ...KAYIP_BEYANI }', 'balances: { gold: o.balances.gold, usd: o.balances.usdCents, keys: Number(o.balances.keyUnits) }'], 'onizlemeDTO')
+    // Identical = same tier and +, active, not a trial, not the legend (the server's own query).
+    expectFields(block(src, /async function kopyalar\(/), ["kind: 'KEYBOARD'", 'tier: k.tier', 'plus: k.plus', "status: 'ACTIVE'", 'trialEndsAt: null', 'legend: false'], 'kopyalar')
+    expect(block(src, /export interface DefterDTO /)).toMatch(/\bmaterialKeyboardId: string \| null/)
+    expect(serverFile('src/features/sk-forge/engel.rules.ts')).toContain("en: 'On failure the item never burns. Materials and costs are spent.',")
     expectFields(block(src, /export type BedelDTO = /), ['gold', 'usd', 'keys'], 'BedelDTO')
     expectFields(block(src, /export interface DefterDTO /), ['id', 'keyboardId', 'kind', 'fromTier', 'fromPlus', 'toTier', 'toPlus', 'boost', 'cost', 'chanceBps', 'success', 'createdAt', 'roll'], 'DefterDTO')
     expectFields(block(src, /export interface VurusDTO /), ['success', 'roll', 'item', 'log', 'seed', 'hash', 'rotated'], 'VurusDTO')
@@ -198,7 +238,12 @@ describe.skipIf(!serverAvailable)(`the server's source at ${ECONOMY_SHA} still p
 
   it("the web's requests pass the server's validators (forge.controller.ts, paket.controller.ts, zar.service.ts)", () => {
     const forge = serverFile('src/features/sk-forge/forge.controller.ts')
-    expectFields(block(forge, /export const forgeVurusSchema = /), ['strikeId', 'keyboardId', 'boost', 'copy'], 'forgeVurusSchema')
+    expectFields(block(forge, /export const forgeVurusSchema = /), ['strikeId', 'keyboardId', 'boost', 'copy', 'materialId: z.string().min(1).max(64).nullable().optional()'], 'forgeVurusSchema')
+    // The preview's material query: copy=0 + material=<keyboardId>, as forgePreviewPath writes it.
+    expect(forge).toContain("material: z.string().min(1).max(64).optional()")
+    expect(forge).toContain("const material = typeof req.query.material === 'string' && req.query.material ? req.query.material : null;")
+    expect(forgePreviewPath('kb 1', false, 'kb2')).toBe('/sk/forge/preview/kb%201?boost=0&copy=0&material=kb2')
+    expect(forgePreviewPath('kb1', true, 'copy')).toBe('/sk/forge/preview/kb1?boost=1&copy=1')
     // preview flags: the web sends 1/0
     expect(forge).toContain("z.enum(['1', '0', 'true', 'false'])")
     const strikeId = /^[A-Za-z0-9_-]{8,64}$/
@@ -206,21 +251,48 @@ describe.skipIf(!serverAvailable)(`the server's source at ${ECONOMY_SHA} still p
     for (let i = 0; i < 20; i++) expect(crypto.randomUUID()).toMatch(strikeId)
     expect(serverFile('src/features/sk-zar/zar.service.ts')).toContain(`export const ISTEMCI_TOHUMU_DESENI = /${CLIENT_SEED_PATTERN.source}/;`)
     const paket = serverFile('src/features/sk-paket/paket.controller.ts')
-    expectFields(block(paket, /export const paketAcSchema = /), ['openingId', 'packId', 'currency'], 'paketAcSchema')
+    expectFields(block(paket, /export const paketAcSchema = /), ['openingId', 'packId', 'currency', 'gift: z.boolean(', "if (!b.gift && b.currency === undefined)"], 'paketAcSchema')
     expect(paket).toContain('const ACILIS_KIMLIGI = /^[A-Za-z0-9_-]{8,64}$/;')
     expect(paket).toContain('res.status(created ? 201 : 200).json({ opening, balances });')
   })
 
   it('packs (paket.rules.ts PaketDTO, PaketOranDTO, PaketOdulu; paket.service.ts PaketAcilisiDTO, sell-back)', () => {
     const rules = serverFile('src/features/sk-paket/paket.rules.ts')
-    expectFields(block(rules, /export interface PaketDTO /), ['id', 'name', 'blurb', 'price', 'chainFee', 'buyback', 'odds'], 'PaketDTO')
+    expectFields(block(rules, /export interface PaketDTO /), ['id', 'name', 'blurb', 'price', 'chainFee', 'buyback', 'odds', 'gift: { available: boolean; valueGold: number; buyback: number } | null'], 'PaketDTO')
+    expect(rules).toContain('gift: pack.id === HEDIYE_PAKETI ? { available: hediyeAcilabilir, ...hediyeBedeli() } : null,')
     expectFields(block(rules, /export interface PaketOranDTO /), ['id', 'label', 'weightBps', 'rarity'], 'PaketOranDTO')
     expectFields(block(rules, /export type PaketOdulu =/), ["type: 'scrolls'", 'copy', 'boost', "type: 'cosmetic'", 'cosmeticId', 'name', 'kind', 'rarity', 'serial', 'season'], 'PaketOdulu')
-    expect(rules).toMatch(/PAKET_PARALARI = \['gold', 'h2o'\]/)
+    // The server takes gold, H2O and (S2-k) KEYS; the web offers the first two.
+    expect(rules).toMatch(/PAKET_PARALARI = \['gold', 'h2o', 'keys'\]/)
+    for (const c of PACK_CURRENCIES) expect(rules).toContain(`'${c}'`)
     const svc = serverFile('src/features/sk-paket/paket.service.ts')
-    expectFields(block(svc, /export interface PaketAcilisiDTO /), ['id', 'packId', 'currency', 'price', 'chainFee', 'rarity', 'reward', 'roll', 'cosmeticRoll', 'buybackUntil', 'buybackAmount', 'soldBackAt', 'createdAt'], 'PaketAcilisiDTO')
-    expect(block(svc, /export async function paketGeriSat\(/)).toContain('return { ...sonuc, balances: await skBakiyeleri(uid) };')
+    expectFields(block(svc, /export interface PaketAcilisiDTO /), ['id', 'packId', 'currency', 'gift: boolean', 'price', 'chainFee', 'rarity', 'reward', 'roll', 'cosmeticRoll', 'buybackUntil', 'buybackAmount', 'soldBackAt', 'createdAt'], 'PaketAcilisiDTO')
+    // The catalogue tells this player whether the gift is still there (connected + not yet opened).
+    expect(svc).toContain('return paketKatalogu(w?.connectedAt != null && w.giftPackOpenedAt == null);')
+    for (const code of ['GIFT_PACK_USED', 'GIFT_PACK_COSMETIC_ONLY', 'INSUFFICIENT_KEYS']) expect(svc, code).toContain(`'${code}'`)
+    // S2-k: the balances now carry KEYS too (`bakiyeler` = skBakiyeleri + keyUnits).
+    expect(block(svc, /export async function paketGeriSat\(/)).toContain('return { ...sonuc, balances: await bakiyeler(uid) };')
+    expect(block(svc, /async function bakiyeler\(/)).toContain('return { ...b, keyUnits: Number(w?.keyUnits ?? 0n) };')
     expect(block(svc, /export async function paketGeriSat\(/)).toContain('return { refund: iade, currency: para };')
+  })
+
+  it('the cosmetics shelf (CH user items, S2-k `sk` view): the fields, the filter syntax, the page', () => {
+    const types = serverFile('src/features/user/item/user.item.types.ts')
+    expectFields(block(types, /export type SkEsyaGorunumu =/), ["kind: 'COSMETIC'", 'cosmeticId: string | null', 'name: string', 'rarity: string | null', 'cosmeticKind: string | null', 'serial: number'], 'SkEsyaGorunumu')
+    const svc = serverFile('src/features/user/item/user.item.service.ts')
+    expect(svc).toContain('await skAlanlariniGiydir(prisma, page.data);')
+    expect(svc).toContain("} else if (r.itemCode === 'SK_COSMETIC') {")
+    expectFields(block(svc, /export async function getUserItems\(/), ['itemCode: userItem.item.itemCode', 'quantity: userItem.quantity', 'id: userItem.id'], 'getUserItems')
+    // `query=item.itemCode==SK_COSMETIC` is the server's own filter grammar (field==value, dot path into the relation).
+    const filter = serverFile('src/utils/filter-parser.ts')
+    expect(filter).toContain("{ op: '==', prisma: 'equals' as const },")
+    expect(serverFile('src/core/types/schema.ts')).toContain("/^[a-zA-Z0-9_.]+(>=|<=|==|!=|=cont=|>|<).+$/")
+    expect(decodeURIComponent(cosmeticShelfPath('u 1'))).toBe('/users/u 1/items?query=item.itemCode==SK_COSMETIC&limit=100')
+    expect(serverFile('src/utils/cursor-helper.ts')).toContain('return { data, cursor: nextCursor, limit };')
+    // The server's cosmetic catalogue speaks the same rarity and kind words as the web.
+    const cat = serverFile('src/features/sk-klavye/cosmetics.rules.ts')
+    expect(cat).toContain("export type Rarity = 'common' | 'rare' | 'epic' | 'relic'")
+    expect(cat).toContain("export type CosmeticKind = 'keycaps' | 'animation' | 'badge' | 'frame' | 'pfp'")
   })
 
   it("the server's dice are the web's dice: a roll recomputed here is the roll the server made", () => {

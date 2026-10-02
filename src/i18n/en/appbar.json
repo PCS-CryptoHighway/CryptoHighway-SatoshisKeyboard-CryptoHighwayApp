@@ -48,7 +48,7 @@
   "guide.replay.code.TRIAL_BUSY": "A trial keyboard is already out.",
   "guide.replay.code.REPLAY_USED": "Today’s replay is used. Back tomorrow.",
   "guide.replay.code.TRIAL_NOT_STARTED": "The trial hasn’t started on the game server yet.",
-  "guide.replay.code.ACCOUNT_REQUIRED": "Replays go to a linked account. Link yours first.",
+  "guide.replay.code.ACCOUNT_REQUIRED": "Connect your account with Apple or Google first.",
   "guide.replay.code.UNKNOWN_TIER": "The game server has no trial for this keyboard.",
   "guide.replay.code.other": "The game server didn’t hand out the keyboard. Nothing changed.",
   "guide.tomorrow": "TOMORROW",

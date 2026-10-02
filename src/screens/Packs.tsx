@@ -11,14 +11,15 @@ import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
 import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
-import { PACK_CURRENCIES, packAmount, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
+import { PACK_CURRENCIES, isPackCurrency, packAmount, type OpeningCurrency, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
 import type { ApiResult } from '../api/client'
-import { openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
+import { openGiftPack, openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
 
 // W5: packs are the game server's (GET /sk/packs, POST /sk/packs/open, …/sell-back, GET /sk/packs/openings). The roll
-// is made and kept by the server; the crate only opens once the server has answered. Gold or H2O only: KEYS packs
-// are not in the game (M2 D8), and there is no gift pack on the server yet, so neither is drawn.
+// is made and kept by the server; the crate only opens once the server has answered. Gold or H2O: KEYS-priced opening
+// is not drawn here (M2 D8). The one free Cosmetic Pack per connected wallet (S2-k `gift`) opens from the Cosmetic
+// card while the server says it is available.
 
 const CURRENCY_LABEL_KEY: Record<PackCurrency, string> = { gold: 'packs:currency.gold', h2o: 'packs:currency.h2o' }
 
@@ -26,11 +27,19 @@ function priceText(amount: number, currency: PackCurrency) {
   return `${fmtAmount(packAmount(amount, currency), 2)} ${t(CURRENCY_LABEL_KEY[currency])}`
 }
 
+// An opening made elsewhere may have been paid in another currency; this screen only words gold and H2O amounts.
+function openingPriceText(amount: number, currency: OpeningCurrency): string | null {
+  return isPackCurrency(currency) ? priceText(amount, currency) : null
+}
+
 // One honest toast for a refused open or sell-back.
 function refusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
   if (r.code === 'INSUFFICIENT_GOLD') return t('packs:toast.needGold')
   if (r.code === 'INSUFFICIENT_H2O') return t('packs:toast.needH2o')
   if (r.code === 'BUYBACK_CLOSED') return t('packs:toast.sellBackClosed')
+  if (r.code === 'GIFT_PACK_USED') return t('packs:toast.giftUsed')
+  if (r.code === 'GIFT_PACK_COSMETIC_ONLY') return t('packs:toast.giftCosmeticOnly')
+  if (r.code === 'INSUFFICIENT_KEYS') return t('packs:toast.needKeys')
   if (r.code === 'ACCOUNT_REQUIRED') return t('account:server.accountRequired')
   if (r.reason === 'offline') return t('packs:toast.offline')
   if (r.reason === 'signed-out') return t('account:server.signedOut')
@@ -39,7 +48,7 @@ function refusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
   return t('account:server.refused', { code: r.code ?? r.reason })
 }
 
-function PackCard({ pack, busy, onOpen }: { pack: PackCatalogEntry; busy: boolean; onOpen: (pack: PackCatalogEntry, currency: PackCurrency) => void }) {
+function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy: boolean; onOpen: (pack: PackCatalogEntry, currency: PackCurrency) => void; onGift: () => void }) {
   const { t } = useTranslation('packs')
   const [currency, setCurrency] = useState<PackCurrency>('gold')
   return (
@@ -96,7 +105,25 @@ function PackCard({ pack, busy, onOpen }: { pack: PackCatalogEntry; busy: boolea
         >
           {busy ? t('card.opening') : t('card.open', { price: priceText(pack.price[currency], currency) })}
         </motion.button>
+        {pack.gift?.available && (
+          <motion.button
+            type="button"
+            whileTap={{ y: 3 }}
+            disabled={busy}
+            onPointerDown={onGift}
+            data-gift-pack
+            className="rounded-md border-2 border-data-dim bg-data/10 px-4 py-2.5 font-forge text-sm font-bold tracking-[0.18em] text-data disabled:opacity-50"
+          >
+            {t('card.openGift')}
+          </motion.button>
+        )}
       </div>
+      {pack.gift?.available && (
+        <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
+          <span>{t('card.giftValue', { value: priceText(pack.gift.valueGold, 'gold'), buyback: priceText(pack.gift.buyback, 'gold') })}</span>
+          <Info id="packs.gift" />
+        </p>
+      )}
     </section>
   )
 }
@@ -149,7 +176,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
     setSelling(false)
     if (r.ok) {
       play('tick', { gain: 0.6, rate: 1.3 })
-      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: priceText(r.data.refund, r.data.currency) }), body: t('toast.soldBack.body') })
+      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: openingPriceText(r.data.refund, r.data.currency) ?? fmtAmount(r.data.refund, 2) }), body: t('toast.soldBack.body') })
       onClose()
     } else {
       pushToast({ tone: 'risk', title: refusal(r) })
@@ -170,7 +197,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[72] flex flex-col items-center justify-center gap-5 bg-black/90 px-4 font-mono text-amber">
-      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{(pack?.name ?? opening.packId).toUpperCase()}</p>
+      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: (pack?.name ?? opening.packId).toUpperCase() }) : (pack?.name ?? opening.packId).toUpperCase()}</p>
       {phase === 'shake' ? (
         <motion.div
           animate={{ rotate: [0, -4, 4, -6, 6, -3, 3, 0], y: [0, -2, 0, -4, 0] }}
@@ -213,7 +240,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
             <button type="button" onPointerDown={onClose} className="pressable rounded-md bg-amber px-4 py-2 font-bold text-ink">
               {t('crate.keep')}
             </button>
-            {canSell && (
+            {canSell && openingPriceText(opening.buybackAmount, opening.currency) && (
               <span className="flex items-center justify-center gap-2">
                 <button
                   type="button"
@@ -221,7 +248,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
                   onPointerDown={() => void sell()}
                   className="flex-1 rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim disabled:opacity-50"
                 >
-                  {t('crate.sellBackUntil', { price: priceText(opening.buybackAmount, opening.currency), s: secondsLeft })}
+                  {t('crate.sellBackUntil', { price: openingPriceText(opening.buybackAmount, opening.currency), s: secondsLeft })}
                 </button>
                 <Info id="packs.buyback" />
               </span>
@@ -256,6 +283,20 @@ export function Packs() {
     setActive(r.data.opening)
   }
 
+  const openGift = async () => {
+    if (busy) return
+    unlockAudio()
+    setBusy(true)
+    const r = await openGiftPack()
+    setBusy(false)
+    if (!r.ok) {
+      pushToast({ tone: 'risk', title: refusal(r) })
+      play('tick', { gain: 0.4 })
+      return
+    }
+    setActive(r.data.opening)
+  }
+
   const list = openings?.data ?? []
 
   return (
@@ -273,7 +314,7 @@ export function Packs() {
           <>
             <div className="grid gap-4 md:grid-cols-2">
               {packs.map((pack) => (
-                <PackCard key={pack.id} pack={pack} busy={busy} onOpen={(p, c) => void open(p, c)} />
+                <PackCard key={pack.id} pack={pack} busy={busy} onOpen={(p, c) => void open(p, c)} onGift={() => void openGift()} />
               ))}
             </div>
 

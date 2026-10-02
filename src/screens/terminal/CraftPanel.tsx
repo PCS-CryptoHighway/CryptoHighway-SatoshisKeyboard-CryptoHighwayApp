@@ -96,6 +96,10 @@ export function CraftPanel() {
   const { t } = useTranslation('terminal')
   const wallet = useGame((s) => s.wallet)
   const privacy = useGame((s) => s.craftPrivacy)
+  const privacyLabels = [
+    ['hideLive', t('ranked.hideLive')],
+    ['blockCopy', t('ranked.blockCopy')],
+  ] as const
   const windowStart = useGame((s) => s.competition.windowStart)
   const uid = useSession((s) => s.uid)
   const now = useClockNow(1_000)
@@ -145,32 +149,18 @@ export function CraftPanel() {
           </div>
         </>
       )}
-      {TERMINAL_SOURCE === 'server' ? (
+      {(TERMINAL_SOURCE === 'server' || wallet) && (
         <div className="flex flex-wrap items-center gap-3 text-[11px]">
-          <ServerPrivacy
-            labels={[
-              ['hideLive', t('ranked.hideLive')],
-              ['blockCopy', t('ranked.blockCopy')],
-            ]}
-          />
-          <Info id="craft.privacy" />
-          <Link to="/leaderboards" className="ml-auto text-amber underline-offset-2 hover:underline">
-            {t('ranked.leaderboards')}
-          </Link>
-        </div>
-      ) : wallet && (
-        <div className="flex flex-wrap items-center gap-3 text-[11px]">
-          {(
-            [
-              ['hideLive', t('ranked.hideLive')],
-              ['blockCopy', t('ranked.blockCopy')],
-            ] as const
-          ).map(([key, label]) => (
-            <label key={key} className="flex cursor-pointer items-center gap-1.5 text-amber-dim">
-              <input type="checkbox" checked={privacy[key]} onChange={(e) => useGame.getState().setCraftPrivacy({ [key]: e.target.checked })} className="accent-amber" />
-              {label}
-            </label>
-          ))}
+          {TERMINAL_SOURCE === 'server' ? (
+            <ServerPrivacy labels={privacyLabels} />
+          ) : (
+            privacyLabels.map(([key, label]) => (
+              <label key={key} className="flex cursor-pointer items-center gap-1.5 text-amber-dim">
+                <input type="checkbox" checked={privacy[key]} onChange={(e) => useGame.getState().setCraftPrivacy({ [key]: e.target.checked })} className="accent-amber" />
+                {label}
+              </label>
+            ))
+          )}
           <Info id="craft.privacy" />
           <Link to="/leaderboards" className="ml-auto text-amber underline-offset-2 hover:underline">
             {t('ranked.leaderboards')}

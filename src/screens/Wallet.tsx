@@ -99,7 +99,7 @@ export function Wallet() {
         </header>
 
         {!w ? (
-          <ServerLine failure={wallet === undefined ? undefined : wallet.failure} />
+          <ServerLine failure={wallet === undefined ? undefined : wallet.failure} accountMissing />
         ) : (
           <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
             <div className="space-y-4">

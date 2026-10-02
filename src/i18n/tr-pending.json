@@ -144,7 +144,8 @@
     "cutoffs.keys",
     "cutoffs.h2o",
     "cutoffs.best",
-    "cutoffs.none"
+    "cutoffs.none",
+    "server.accountMissing"
   ],
   "agent": [
     "side.long",
@@ -914,7 +915,15 @@
     "ladder.real.standard",
     "ladder.real.ancientLegendary",
     "ladder.real.primal",
-    "ladder.real.pal"
+    "ladder.real.pal",
+    "strike.refused.NO_KEYS",
+    "strike.refused.MATERIAL_REQUIRED",
+    "strike.refused.MATERIAL_NOT_IDENTICAL",
+    "strike.refused.MATERIAL_IN_USE",
+    "strike.refused.STRIKE_ID_REUSED",
+    "recipe.copyEquipped",
+    "recipe.copyOpenPosition",
+    "recipe.noCopies"
   ],
   "fx": [
     "cutoff.script.frozen",
@@ -1280,7 +1289,10 @@
     "keyboard.state",
     "keyboard.equipped",
     "keyboard.onShelf",
-    "keyboard.trialEnds"
+    "keyboard.trialEnds",
+    "cosmetics.unknownKind",
+    "cosmetics.serial",
+    "cosmetics.more"
   ],
   "landing": [
     "prompt.press"
@@ -1669,7 +1681,13 @@
     "focus.trades",
     "focus.stakeValue",
     "focus.batteryValue",
-    "focus.batteryUnknown"
+    "focus.batteryUnknown",
+    "code.DUEL_LIVE",
+    "code.MARKET_INVALID",
+    "code.MAX_PLUS",
+    "code.ATTEMPT_ID_REUSED",
+    "code.INVALID_ATTEMPT_ID",
+    "code.NO_GOLD"
   ],
   "manipulation": [
     "kind.whaleBuy",
@@ -1833,7 +1851,11 @@
     "recent.empty",
     "recent.scrolls",
     "recent.meta",
-    "recent.meta.soldBack"
+    "recent.meta.soldBack",
+    "toast.giftUsed",
+    "toast.giftCosmeticOnly",
+    "toast.needKeys",
+    "card.giftValue"
   ],
   "social": [
     "chat.title",

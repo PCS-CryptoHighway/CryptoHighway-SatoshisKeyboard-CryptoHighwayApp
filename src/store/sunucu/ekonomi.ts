@@ -4,6 +4,7 @@ import { verifyRoll } from '@ch/sk-core/rules/dice'
 import type { ApiFailure, ApiResult } from '../../api/client'
 import {
   CLIENT_SEED_PATTERN,
+  fetchCosmeticShelf,
   fetchForgeItems,
   fetchForgeLog,
   fetchForgePreview,
@@ -15,7 +16,9 @@ import {
   postForgeStrike,
   postPackOpen,
   postPackSellBack,
+  postWalletLink,
   type ClientSeedChange,
+  type CosmeticShelf,
   type DiceRoll,
   type ForgeItems,
   type ForgeLogEntry,
@@ -30,6 +33,8 @@ import {
   type RevealedSeed,
   type SkBalances,
   type SkWallet,
+  type WalletLink,
+  type WalletProvider,
 } from '../../api/ekonomi'
 import { holdPoll } from '../../api/poll'
 import { getSession, subscribeSession } from '../../api/session'
@@ -54,22 +59,31 @@ type EconomyState = {
   seeds?: Answer<ForgeSeeds>
   packs?: Answer<PackCatalogEntry[]>
   openings?: Answer<PackOpening[]>
-  // The Quantum Reforge preview of one selection (`keyboardId:boost`); a new selection starts unanswered.
+  // The player's SK cosmetics (CH items, S2-k `sk` view).
+  cosmetics?: Answer<CosmeticShelf>
+  // The Quantum Reforge preview of one selection (`keyboardId:boost:material`); a new selection starts unanswered.
   preview?: { key: string; answer?: Answer<ForgePreview> }
 }
 
 export const useEconomy = create<EconomyState>()(() => ({}))
 
 // Another session (or none) must not see the last player's wallet: everything is forgotten when it changes.
-subscribeSession(() => useEconomy.setState({ wallet: undefined, items: undefined, log: undefined, seeds: undefined, packs: undefined, openings: undefined, preview: undefined }, true))
+subscribeSession(() => useEconomy.setState({ wallet: undefined, items: undefined, log: undefined, seeds: undefined, packs: undefined, openings: undefined, cosmetics: undefined, preview: undefined }, true))
 
 export const WALLET_MS = 30_000
 export const ITEMS_MS = 30_000
 export const LOG_MS = 60_000
 export const PACKS_MS = 300_000
 export const OPENINGS_MS = 30_000
+export const COSMETICS_MS = 60_000
 
-type Surface = 'wallet' | 'items' | 'log' | 'seeds' | 'packs' | 'openings'
+type Surface = 'wallet' | 'items' | 'log' | 'seeds' | 'packs' | 'openings' | 'cosmetics'
+
+// The items list is the player's own (`/users/:uid/items`): the session's uid is the path.
+function fetchCosmetics(signal?: AbortSignal): Promise<ApiResult<CosmeticShelf>> {
+  const uid = getSession()?.uid
+  return uid ? fetchCosmeticShelf(uid, signal) : Promise.resolve({ ok: false, reason: 'signed-out' })
+}
 
 const FETCH: { [K in Surface]: (signal?: AbortSignal) => Promise<ApiResult<NonNullable<EconomyState[K]> extends Answer<infer T> ? T : never>> } = {
   wallet: fetchWallet,
@@ -78,9 +92,10 @@ const FETCH: { [K in Surface]: (signal?: AbortSignal) => Promise<ApiResult<NonNu
   seeds: fetchForgeSeeds,
   packs: fetchPacks,
   openings: fetchPackOpenings,
+  cosmetics: fetchCosmetics,
 }
 
-const EVERY: Record<Surface, number> = { wallet: WALLET_MS, items: ITEMS_MS, log: LOG_MS, seeds: LOG_MS, packs: PACKS_MS, openings: OPENINGS_MS }
+const EVERY: Record<Surface, number> = { wallet: WALLET_MS, items: ITEMS_MS, log: LOG_MS, seeds: LOG_MS, packs: PACKS_MS, openings: OPENINGS_MS, cosmetics: COSMETICS_MS }
 
 function apply<K extends Surface>(surface: K, result: ApiResult<unknown>) {
   useEconomy.setState({ [surface]: answerOf(result) } as Partial<EconomyState>)
@@ -96,12 +111,14 @@ export async function refresh(surface: Surface): Promise<void> {
 }
 
 // WS `sk:wallet` (sk-cuzdan/cuzdan.socket.ts): a nudge that carries no balance; the wallet is read again from REST.
-// Items change with a strike, a pack, a trial or the starter kit; openings with a pack.
+// Items change with a strike, a pack, a trial or the starter kit; openings and cosmetics with a pack. Connecting
+// (`starterPack`, cuzdan.service.ts baglamayiYaz) brings the starter pack, the kit and the gift pack's availability.
 const NUDGE_REFRESH: Record<string, Surface[]> = {
   forge: ['items', 'log'],
-  pack: ['items', 'openings'],
+  pack: ['items', 'openings', 'cosmetics'],
   trial: ['items'],
   starterKit: ['items'],
+  starterPack: ['items', 'packs'],
 }
 let nudgeHolders = 0
 let stopNudge: (() => void) | null = null
@@ -148,6 +165,7 @@ export const useForgeLog = () => useSurface('log')
 export const useForgeSeeds = () => useSurface('seeds')
 export const usePackCatalog = () => useSurface('packs')
 export const usePackOpenings = () => useSurface('openings')
+export const useCosmeticShelf = () => useSurface('cosmetics')
 
 // The balances the top bar shows: the server's, or null when it has not said (signed out, closed, offline).
 export function useServerBalances(): { balances: SkBalances | null; failure: Answer<SkWallet>['failure'] | undefined } {
@@ -156,30 +174,31 @@ export function useServerBalances(): { balances: SkBalances | null; failure: Ans
 }
 
 // ── the Quantum Reforge preview ─────────────────────────────────────────────
-const previewKey = (keyboardId: string, boost: boolean) => `${keyboardId}:${boost ? 1 : 0}`
+// `material`: 'copy' = a Copy Scroll; otherwise the id of an identical keyboard (S2-k).
+const previewKey = (keyboardId: string, boost: boolean, material: 'copy' | string) => `${keyboardId}:${boost ? 1 : 0}:${material}`
 
-export async function loadPreview(keyboardId: string, boost: boolean, signal?: AbortSignal): Promise<void> {
-  const key = previewKey(keyboardId, boost)
+export async function loadPreview(keyboardId: string, boost: boolean, material: 'copy' | string = 'copy', signal?: AbortSignal): Promise<void> {
+  const key = previewKey(keyboardId, boost, material)
   if (useEconomy.getState().preview?.key !== key) useEconomy.setState({ preview: { key } })
   if (!getSession()) {
     useEconomy.setState({ preview: { key, answer: { data: null, failure: { reason: 'signed-out' } } } })
     return
   }
-  const result = await fetchForgePreview(keyboardId, boost, signal)
+  const result = await fetchForgePreview(keyboardId, boost, material, signal)
   if (signal?.aborted || useEconomy.getState().preview?.key !== key) return
   useEconomy.setState({ preview: { key, answer: answerOf(result) } })
 }
 
-export function useForgePreview(keyboardId: string | null, boost: boolean): Answer<ForgePreview> | undefined {
+export function useForgePreview(keyboardId: string | null, boost: boolean, material: 'copy' | string = 'copy'): Answer<ForgePreview> | undefined {
   const items = useEconomy((s) => s.items?.data)
   useEffect(() => {
     if (!keyboardId) return
     const controller = new AbortController()
-    void loadPreview(keyboardId, boost, controller.signal)
+    void loadPreview(keyboardId, boost, material, controller.signal)
     return () => controller.abort()
     // A new item list (after a strike, a pack, a nudge) can change the cost, the chance or the blocker: asked again.
-  }, [keyboardId, boost, items])
-  return useEconomy((s) => (keyboardId && s.preview?.key === previewKey(keyboardId, boost) ? s.preview.answer : undefined))
+  }, [keyboardId, boost, material, items])
+  return useEconomy((s) => (keyboardId && s.preview?.key === previewKey(keyboardId, boost, material) ? s.preview.answer : undefined))
 }
 
 // ── actions: each one is the server's, and each answer is honest ───────────
@@ -202,10 +221,12 @@ function patchBalances(balances: SkBalances) {
   if (wallet?.data) useEconomy.setState({ wallet: { data: { ...wallet.data, balances }, failure: null } })
 }
 
-export async function strikeForge(keyboardId: string, boost: boolean): Promise<ApiResult<ForgeStrike>> {
+// The material is the player's choice: a Copy Scroll, or one identical keyboard (spent on the strike, win or lose).
+export async function strikeForge(keyboardId: string, boost: boolean, material: 'copy' | string = 'copy'): Promise<ApiResult<ForgeStrike>> {
   if (!getSession()) return { ok: false, reason: 'signed-out' }
   const strikeId = newId()
-  const result = await once(() => postForgeStrike({ strikeId, keyboardId, boost, copy: true }))
+  const body = material === 'copy' ? { strikeId, keyboardId, boost, copy: true } : { strikeId, keyboardId, boost, copy: false, materialId: material }
+  const result = await once(() => postForgeStrike(body))
   if (result.ok) await Promise.all([refresh('items'), refresh('wallet'), refresh('log'), refresh('seeds')])
   return result
 }
@@ -214,11 +235,44 @@ export async function openPack(packId: PackCatalogEntry['id'], currency: PackCur
   if (!getSession()) return { ok: false, reason: 'signed-out' }
   const openingId = newId()
   const result = await once(() => postPackOpen({ openingId, packId, currency }))
-  if (result.ok) {
-    patchBalances(result.data.balances)
-    await Promise.all([refresh('openings'), refresh('items')])
-  }
+  if (result.ok) await afterOpening(result.data)
   return result
+}
+
+// The one free Cosmetic Pack per connected wallet (S2-k). The server keeps it to one (409 GIFT_PACK_USED); the
+// catalogue is read again so the gift button goes away with it.
+export async function openGiftPack(): Promise<ApiResult<PackOpen>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  const openingId = newId()
+  const result = await once(() => postPackOpen({ openingId, packId: 'cosmetic', gift: true }))
+  if (result.ok) await afterOpening(result.data)
+  if (result.ok || result.code === 'GIFT_PACK_USED') await refresh('packs')
+  return result
+}
+
+async function afterOpening(open: PackOpen): Promise<void> {
+  patchBalances(open.balances)
+  const held = useEconomy.getState()
+  await Promise.all([refresh('openings'), refresh('items'), ...(held.cosmetics !== undefined ? [refresh('cosmetics')] : [])])
+}
+
+// ── connecting Apple or Google (DERSLER KARAR 36) ───────────────────────────
+// Connected = Apple or Google proven by the token; there is no e-mail way. After a connection the wallet is READ
+// AGAIN from the server (GET /sk/wallet), not patched from the link answer: the starter pack, the kit and the trial
+// land on the server in the same call, and the gift pack becomes available.
+export async function linkWallet(provider: WalletProvider, birthDate?: string): Promise<ApiResult<WalletLink>> {
+  if (!getSession()) return { ok: false, reason: 'signed-out' }
+  const result = await postWalletLink(provider, birthDate)
+  if (result.ok) await accountLinked()
+  return result
+}
+
+// The other way in: the account was linked with Apple or Google through CH (`/users/me/link`, the server writes the
+// same connection). The sign-in layer (W3) calls this once that link has returned.
+export async function accountLinked(): Promise<void> {
+  if (!getSession()) return
+  const held = useEconomy.getState()
+  await Promise.all([refresh('wallet'), refresh('items'), refresh('packs'), ...(held.cosmetics !== undefined ? [refresh('cosmetics')] : [])])
 }
 
 export async function sellBackPack(openingId: string): Promise<ApiResult<PackSellBack>> {
@@ -226,7 +280,8 @@ export async function sellBackPack(openingId: string): Promise<ApiResult<PackSel
   const result = await postPackSellBack(openingId)
   if (result.ok) {
     patchBalances(result.data.balances)
-    await Promise.all([refresh('openings'), refresh('items')])
+    const held = useEconomy.getState()
+    await Promise.all([refresh('openings'), refresh('items'), ...(held.cosmetics !== undefined ? [refresh('cosmetics')] : [])])
   }
   return result
 }

@@ -31,11 +31,19 @@ export function blockerLine(p: ForgePreview, lang: string): string | null {
   return lang.startsWith('tr') ? p.blockerText.tr : p.blockerText.en
 }
 
+// What a failed strike costs, in the server's words (engel.rules KAYIP_BEYANI) when it sends them.
+export function failLine(p: ForgePreview, lang: string, fallback: string): string {
+  if (!p.failNote) return fallback
+  return lang.startsWith('tr') ? p.failNote.tr : p.failNote.en
+}
+
 // What the next strike costs and how likely it is, as the server previews it (GET /sk/forge/preview).
 export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboard | null; kind: 'master' | 'keyboard'; preview: Answer<ForgePreview> | undefined; items: ForgeItems; wallet: SkWallet | null }) {
   const { t, i18n } = useTranslation('forge')
   const boost = useForgeSelection((s) => s.boost)
   const setBoost = useForgeSelection((s) => s.setBoost)
+  const material = useForgeSelection((s) => s.material)
+  const setMaterial = useForgeSelection((s) => s.setMaterial)
   const master = items.masters[0] ?? null
 
   if (!item) return <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{t('recipe.pick')}</section>
@@ -79,11 +87,38 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
         info={<Info id="forge.keys" />}
       />
 
+      {/* S2-k: every strike needs an identical item or a Copy Scroll; the server lists the identical copies. */}
       <div className="mt-2 rounded-md border border-line p-2">
         <div className="mb-1 flex items-center justify-between text-amber-dim">
-          {t('recipe.materialServer')} <Info id="forge.copy" />
+          {t('recipe.material')} <Info id="forge.copy" />
         </div>
-        <span className="inline-block rounded-sm border border-amber bg-amber/10 px-2 py-1 text-amber">{t('scroll.copy', { n: items.scrolls.copy })}</span>
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            aria-pressed={kind === 'master' || material === 'copy'}
+            onPointerDown={() => setMaterial('copy')}
+            className={`rounded-sm border px-2 py-1 ${kind === 'master' || material === 'copy' ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
+          >
+            {t('scroll.copy', { n: items.scrolls.copy })}
+          </button>
+          {kind === 'keyboard' &&
+            (pre.copies ?? []).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                data-material={c.id}
+                aria-pressed={material === c.id}
+                onPointerDown={() => setMaterial(c.id)}
+                className={`rounded-sm border px-2 py-1 text-left ${material === c.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
+              >
+                {t('recipe.copyItem', { tier: tierName(c.tier), plus: c.plus, serial: c.serial })}
+                {(c.equipped || c.openPosition) && (
+                  <span className="block text-[10px] text-amber-faint">{c.openPosition ? t('recipe.copyOpenPosition') : t('recipe.copyEquipped')}</span>
+                )}
+              </button>
+            ))}
+        </div>
+        {kind === 'keyboard' && pre.copies != null && pre.copies.length === 0 && <p className="mt-1 text-[10px] text-amber-faint">{t('recipe.noCopies')}</p>}
       </div>
 
       <div className="mt-2 flex items-center justify-between rounded-md border border-line p-2">
@@ -112,7 +147,7 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
         </span>
         <span className={`font-forge text-2xl font-bold ${chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{(chance / 100).toFixed(chance % 100 ? 1 : 0)}%</span>
       </div>
-      <p className="mt-1 text-[10px] text-amber-faint">{t('recipe.failNote')}</p>
+      <p className="mt-1 text-[10px] text-amber-faint">{failLine(pre, i18n.language, t('recipe.failNote'))}</p>
 
       {kind === 'keyboard' && master && (
         <p className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-dim">

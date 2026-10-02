@@ -25,6 +25,7 @@ export function Forge() {
   const kind = useForgeSelection((s) => s.kind)
   const id = useForgeSelection((s) => s.id)
   const boost = useForgeSelection((s) => s.boost)
+  const material = useForgeSelection((s) => s.material)
 
   // The selection follows the server's list: the first Master when nothing (or something gone) is selected.
   useEffect(() => {
@@ -41,7 +42,14 @@ export function Forge() {
   }, [hasBoost])
 
   const item = data ? ((kind === 'master' ? data.masters : data.keyboards).find((k) => k.id === id) ?? null) : null
-  const preview = useForgePreview(item?.id ?? null, boost && hasBoost)
+  // A Master has no identical copies (S2-k): its material is always a Copy Scroll.
+  const chosen = kind === 'master' ? 'copy' : material
+  const preview = useForgePreview(item?.id ?? null, boost && hasBoost, chosen)
+  // The chosen copy left the server's list (spent on a strike, moved, gone): back to a Copy Scroll.
+  const copies = preview?.data?.copies
+  useEffect(() => {
+    if (chosen !== 'copy' && copies && !copies.some((c) => c.id === chosen)) useForgeSelection.getState().setMaterial('copy')
+  }, [chosen, copies])
   const keyUnits = wallet?.data?.balances.keyUnits ?? null
 
   return (

@@ -33,6 +33,9 @@ function HammerIcon() {
 function refusal(r: Extract<ApiResult<unknown>, { ok: false }>, pre: ForgePreview | null, lang: string): string {
   if (pre && r.code && r.code === pre.blocker) return blockerLine(pre, lang) ?? r.code
   if (r.code === 'NO_GOLD' || r.code === 'NO_FUNDS' || r.code === 'NO_COPY_SCROLL' || r.code === 'NO_BOOST_SCROLL') return tGlobal(`forge:strike.refused.${r.code}`)
+  // S2-k: the server's own blocker codes for KEYS and the identical-item material; a raced strike answers one of them
+  // with "nothing was spent".
+  if (r.code === 'NO_KEYS' || r.code === 'MATERIAL_REQUIRED' || r.code === 'MATERIAL_NOT_IDENTICAL' || r.code === 'MATERIAL_IN_USE' || r.code === 'STRIKE_ID_REUSED') return tGlobal(`forge:strike.refused.${r.code}`)
   if (r.code === 'ACCOUNT_REQUIRED') return tGlobal('account:server.accountRequired')
   if (r.reason === 'offline') return tGlobal('forge:strike.offline')
   if (r.reason === 'signed-out') return tGlobal('account:server.signedOut')
@@ -47,6 +50,7 @@ const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(re
 export function Anvil({ item, kind, preview, log }: { item: SkKeyboard | null; kind: 'master' | 'keyboard'; preview: Answer<ForgePreview> | undefined; log: ForgeLogEntry[] | null }) {
   const { t, i18n } = useTranslation('forge')
   const boost = useForgeSelection((s) => s.boost)
+  const material = useForgeSelection((s) => s.material)
   const kbRef = useRef<KeyboardApi>(null)
   const artRef = useRef<HTMLDivElement>(null)
   const [striking, setStriking] = useState(false)
@@ -86,7 +90,7 @@ export function Anvil({ item, kind, preview, log }: { item: SkKeyboard | null; k
     setStriking(true)
     setStamp(null)
     const started = performance.now()
-    const request = strikeForge(item.id, boost)
+    const request = strikeForge(item.id, boost, kind === 'master' ? 'copy' : material)
     HIT_TIMES.forEach((at, i) =>
       window.setTimeout(() => {
         play('hammer', { gain: 0.9, rate: 0.96 + i * 0.04 })

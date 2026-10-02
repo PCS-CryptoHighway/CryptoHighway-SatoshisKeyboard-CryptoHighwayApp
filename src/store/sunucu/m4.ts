@@ -377,6 +377,13 @@ const KNOWN_CODES = new Set([
   'DUEL_OVER',
   'LOADOUT_FULL',
   'MATCH_BUSY',
+  // Server-3 (3eab805d): the duel queue's coin choice and rematch, LFA + with gold and its attempt id.
+  'DUEL_LIVE',
+  'MARKET_INVALID',
+  'MAX_PLUS',
+  'ATTEMPT_ID_REUSED',
+  'INVALID_ATTEMPT_ID',
+  'NO_GOLD',
 ])
 
 // The i18n key (namespace m4) that says why the server did not do it: its own code when the client knows the words,

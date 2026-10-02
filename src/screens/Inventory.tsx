@@ -11,14 +11,55 @@ import { play } from '../fx/audio'
 import { globalLevel } from '@ch/sk-core/rules/forge'
 import { fmtLeverage, keyboardName, tierName } from '@ch/sk-core/rules/keyboard'
 import type { SkKeyboard } from '../api/ekonomi'
-import { useForgeItems } from '../store/sunucu/ekonomi'
+import { useCosmeticShelf, useForgeItems } from '../store/sunucu/ekonomi'
+import { CosmeticGlyph, RARITY_COLOR } from '../components/cosmetics/CosmeticGlyph'
+import { KIND_LABEL, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { useTranslation } from '../i18n'
 import { useForgeSelection } from './forge/forgeSelection'
 import { keyboardNote } from './forge/ItemPicker'
 import { ServerLine } from './forge/ServerLine'
 
 // W5: the shelf is the game server's (GET /sk/forge/items: keyboards, Masters, scrolls). Nothing on it is an NFT and
-// nothing converts into one (M2 D8). Cosmetics have no server list the web reads yet, so that tab says so.
+// nothing converts into one (M2 D8). Cosmetics come from the player's own items list (CH GET /users/:uid/items,
+// SK_COSMETIC rows with the S2-k `sk` view: name, rarity, kind, serial); a variant the catalogue does not know is
+// shown by name only.
+
+// The cosmetics tab: asked only while it is open.
+function CosmeticShelfTab() {
+  const { t } = useTranslation('inventory')
+  const shelf = useCosmeticShelf()
+  if (!shelf?.data) return <ServerLine failure={shelf === undefined ? undefined : shelf.failure} />
+  const items = shelf.data.items
+  if (items.length === 0) {
+    return (
+      <p className="text-xs text-amber-dim">
+        {t('cosmetics.empty')}{' '}
+        <Link to="/packs" className="text-amber underline-offset-2 hover:underline">
+          {t('cosmetics.toPacks')}
+        </Link>
+      </p>
+    )
+  }
+  return (
+    <>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+        {items.map((c) => (
+          <div key={c.userItemId} data-cosmetic={c.cosmeticId ?? 'unknown'} className="flex flex-col items-center rounded-md border border-line bg-panel-2 px-2 py-3 text-center">
+            <span className="flex h-14 items-center justify-center">{c.kind && c.rarity ? <CosmeticGlyph kind={c.kind} rarity={c.rarity} size={48} /> : <span aria-hidden="true" className="font-forge text-3xl text-amber-dim before:content-['✦']" />}</span>
+            <span className="mt-2 block w-full truncate text-xs font-bold" style={c.rarity ? { color: RARITY_COLOR[c.rarity] } : undefined}>
+              {c.name}
+            </span>
+            <span className="block w-full truncate text-[10px] text-amber-dim">
+              {c.rarity && c.kind ? t('cosmetic.subtitle', { rarity: RARITY_LABEL[c.rarity], kind: KIND_LABEL[c.kind] }) : t('cosmetics.unknownKind')}
+            </span>
+            <span className="mt-1 text-[10px] tabular-nums text-amber-faint">{t('cosmetics.serial', { serial: c.serial.toLocaleString('en-US') })}</span>
+          </div>
+        ))}
+      </div>
+      {shelf.data.more && <p className="mt-2 text-[10px] text-amber-faint">{t('cosmetics.more')}</p>}
+    </>
+  )
+}
 
 type Tab = 'keyboards' | 'master' | 'scrolls' | 'cosmetics'
 
@@ -275,14 +316,7 @@ export function Inventory() {
                     ))}
                   </div>
                 )}
-                {tab === 'cosmetics' && (
-                  <p className="text-xs text-amber-dim">
-                    {t('cosmetics.notRead')}{' '}
-                    <Link to="/packs" className="text-amber underline-offset-2 hover:underline">
-                      {t('cosmetics.toPacks')}
-                    </Link>
-                  </p>
-                )}
+                {tab === 'cosmetics' && <CosmeticShelfTab />}
               </section>
 
               <aside className="flex flex-col gap-3">
