@@ -1748,7 +1748,6 @@
     "card.giftValue"
   ],
   "social": [
-    "chat.title",
     "chat.online",
     "chat.keeper",
     "chat.addReaction",
@@ -1756,7 +1755,6 @@
     "chat.placeholder",
     "chat.connect",
     "chat.message",
-    "chat.send",
     "chat.slowMode",
     "chat.toast.slow",
     "chat.empty"
