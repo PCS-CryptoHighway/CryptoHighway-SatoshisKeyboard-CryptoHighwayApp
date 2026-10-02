@@ -1,0 +1,274 @@
+{
+  "eyebrow": {
+    "en": "TRANSPARENCY · DAY {{day}} · DEMO DATA",
+    "tr": "ŞEFFAFLIK · GÜN {{day}} · DEMO VERİ"
+  },
+  "title": {
+    "en": "The buyback, in the open",
+    "tr": "Geri alım, açıkta"
+  },
+  "lead": {
+    "en": "Every day we buy back at $1 with the announced budget. Anyone can check it here, weak days included.",
+    "tr": "Her gün açıklanan bütçeyle $1 fiyatla geri alırız. Zayıf günler dahil, herkes burada denetleyebilir."
+  },
+  "addresses": {
+    "en": "addresses are demo accounts",
+    "tr": "adresler demo hesaplardır"
+  },
+  "vacuum.label": {
+    "en": "Sell orders at 1.00 USDC flowing into the buyback order",
+    "tr": "1,00 USDC'den satış emirleri geri alım emrine akıyor"
+  },
+  "vacuum.ask": {
+    "en": "ASK {{price}}",
+    "tr": "SATIŞ {{price}}"
+  },
+  "vacuum.bid": {
+    "en": "BID",
+    "tr": "ALIŞ"
+  },
+  "today.title": {
+    "en": "TODAY’S BUYBACK",
+    "tr": "BUGÜNÜN GERİ ALIMI"
+  },
+  "today.of": {
+    "en": "of {{target}} KEYS bought back at 1.00 USDC",
+    "tr": "/ {{target}} KEYS · 1,00 USDC'den geri alındı"
+  },
+  "today.queue": {
+    "en": "Players’ sell orders at 1.00 fill the company’s bid in the order they were placed. The company waits in the same queue.",
+    "tr": "Oyuncuların 1,00'dan satış emirleri şirketin alış teklifini veriliş sırasıyla doldurur. Şirket de aynı sırada bekler."
+  },
+  "today.weak": {
+    "en": "Weak day: yesterday’s revenue covers {{covered}} of {{need}} KEYS. {{left}} KEYS stay in circulation.",
+    "tr": "Zayıf gün: dünün geliri {{need}} KEYS'in {{covered}} kadarını karşılıyor. {{left}} KEYS dolaşımda kalır."
+  },
+  "figure.reserveSub": {
+    "en": "not deposited anywhere",
+    "tr": "hiçbir yere yatırılmadı"
+  },
+  "figure.stockSub": {
+    "en": "buyback, forge, packs, fees",
+    "tr": "geri alım, forge, paketler, ücretler"
+  },
+  "figure.keysTreasury": {
+    "en": "KEYS TREASURY",
+    "tr": "KEYS HAZİNESİ"
+  },
+  "figure.keysTreasurySub": {
+    "en": "next payout {{n}} at 00:00 UTC",
+    "tr": "sonraki ödeme {{n}} · 00:00 UTC"
+  },
+  "figure.h2oTreasury": {
+    "en": "H2O TREASURY",
+    "tr": "H2O HAZİNESİ"
+  },
+  "figure.h2oTreasurySub": {
+    "en": "sells H2O, pays H2O rewards",
+    "tr": "H2O satar, H2O ödüllerini öder"
+  },
+  "figure.referral": {
+    "en": "REFERRAL FEES",
+    "tr": "YÖNLENDİRME ÜCRETLERİ"
+  },
+  "figure.referralSub": {
+    "en": "today · {{n}} USDC in 30 days",
+    "tr": "bugün · 30 günde {{n}} USDC"
+  },
+  "figure.locked": {
+    "en": "LOCKED FOR VOTING",
+    "tr": "OY İÇİN KİLİTLİ"
+  },
+  "figure.lockedSub": {
+    "en": "the company does not vote",
+    "tr": "şirket oy kullanmaz"
+  },
+  "history.title_one": {
+    "en": "LAST 30 DAYS · {{count}} WEAK DAY",
+    "tr": "SON 30 GÜN · {{count}} ZAYIF GÜN"
+  },
+  "history.title_other": {
+    "en": "LAST 30 DAYS · {{count}} WEAK DAYS",
+    "tr": "SON 30 GÜN · {{count}} ZAYIF GÜN"
+  },
+  "history.tap": {
+    "en": "tap a bar",
+    "tr": "bir çubuğa dokun"
+  },
+  "history.budget": {
+    "en": " · budget ",
+    "tr": " · bütçe "
+  },
+  "history.revenue": {
+    "en": "{{day}} revenue: H2O sales {{h2o}} · referral {{referral}} · platform fee {{platform}}",
+    "tr": "{{day}} geliri: H2O satışı {{h2o}} · yönlendirme {{referral}} · platform ücreti {{platform}}"
+  },
+  "history.short": {
+    "en": "Short by {{short}} USDC: {{short}} of that day’s {{need}} KEYS stayed in circulation.",
+    "tr": "{{short}} USDC eksik: o günün {{need}} KEYS'inin {{short}} kadarı dolaşımda kaldı."
+  },
+  "history.covered": {
+    "en": "Covered: all {{need}} KEYS distributed that day were bought back at 1 USDC.",
+    "tr": "Karşılandı: o gün dağıtılan {{need}} KEYS'in tamamı 1 USDC'den geri alındı."
+  },
+  "chart.label": {
+    "en": "Buyback budget against the {{need}} USDC need over the last 30 days",
+    "tr": "Son 30 günde {{need}} USDC ihtiyaca karşı geri alım bütçesi"
+  },
+  "chart.need": {
+    "en": "need {{need}} USDC",
+    "tr": "ihtiyaç {{need}} USDC"
+  },
+  "emission.lead": {
+    "en": "3 Ranked lanes × 625 KEYS: trade PnL average, account % and team. Weekly, monthly and season rewards come on top.",
+    "tr": "3 Ranked kulvarı × 625 KEYS: işlem PnL ortalaması, hesap % ve takım. Haftalık, aylık ve sezon ödülleri bunlara eklenir."
+  },
+  "emission.period": {
+    "en": "PERIOD",
+    "tr": "DÖNEM"
+  },
+  "emission.distributed": {
+    "en": "KEYS DISTRIBUTED",
+    "tr": "DAĞITILAN KEYS"
+  },
+  "emission.buyback": {
+    "en": "BUYBACK AT 1 USDC",
+    "tr": "1 USDC'DEN GERİ ALIM"
+  },
+  "emission.month": {
+    "en": "Month (30 days)",
+    "tr": "Ay (30 gün)"
+  },
+  "emission.year": {
+    "en": "Year",
+    "tr": "Yıl"
+  },
+  "emission.supplyLasts": {
+    "en": "21 million KEYS last",
+    "tr": "21 milyon KEYS'in yettiği süre"
+  },
+  "emission.supplySpan": {
+    "en": "~{{years}} years ({{days}} days)",
+    "tr": "~{{years}} yıl ({{days}} gün)"
+  },
+  "emission.noFloor": {
+    "en": "We never say “the $1 floor is guaranteed”. On a day revenue falls short, the difference stays in circulation and the day stays on this page.",
+    "tr": "Asla “$1 tabanı garanti” demeyiz. Gelirin yetmediği bir günde fark dolaşımda kalır ve o gün bu sayfada kalır."
+  },
+  "serverOnly": {
+    "en": "These figures come from the game server’s ledger; this web build doesn’t read it yet, so no number is shown.",
+    "tr": "Bu rakamlar oyun sunucusunun defterinden gelir; bu web sürümü onu henüz okumuyor, bu yüzden sayı gösterilmez."
+  },
+  "leadLedger": {
+    "en": "The game’s own ledger, day by day: what players staked, what came back, what was minted and burned. Every number is a sum of the game server’s ledger rows.",
+    "tr": "Oyunun kendi defteri, gün gün: oyuncuların ne yatırdığı, ne geri döndüğü, ne basılıp ne yakıldığı. Her sayı oyun sunucusunun defter satırlarının toplamıdır."
+  },
+  "phase3": {
+    "en": "These six belong to the buyback design (Phase 3). The game’s ledger doesn’t carry them yet, so no number is shown.",
+    "tr": "Bu altısı geri alım tasarımına ait (Aşama 3). Oyunun defteri bunları henüz taşımıyor, bu yüzden sayı gösterilmez."
+  },
+  "ledger.today": {
+    "en": "TODAY · STILL RUNNING",
+    "tr": "BUGÜN · HÂLÂ SÜRÜYOR"
+  },
+  "ledger.rowsToday": {
+    "en": "ledger rows so far today (UTC)",
+    "tr": "bugün şimdiye dek defter satırı (UTC)"
+  },
+  "ledger.minted": {
+    "en": "Minted",
+    "tr": "Basılan"
+  },
+  "ledger.burned": {
+    "en": "Burned",
+    "tr": "Yakılan"
+  },
+  "ledger.stakedPaid": {
+    "en": "{{staked}} staked · {{paid}} back",
+    "tr": "{{staked}} yatırıldı · {{paid}} geri döndü"
+  },
+  "ledger.arcadePaidPct": {
+    "en": "Arcade pools paid back",
+    "tr": "Arcade havuzlarının geri ödenen payı"
+  },
+  "ledger.marginPaid": {
+    "en": "{{margin}} margin · {{paid}} paid",
+    "tr": "{{margin}} teminat · {{paid}} ödendi"
+  },
+  "ledger.events": {
+    "en": "Events",
+    "tr": "Olaylar"
+  },
+  "ledger.launch": {
+    "en": "Launch fees",
+    "tr": "Lansman ücretleri"
+  },
+  "ledger.keysMinted": {
+    "en": "KEYS minted",
+    "tr": "Basılan KEYS"
+  },
+  "ledger.notMeasured": {
+    "en": "not measured",
+    "tr": "ölçülmedi"
+  },
+  "ledger.h2oPaid": {
+    "en": "H2O paid",
+    "tr": "Ödenen H2O"
+  },
+  "ledger.goldPaid": {
+    "en": "Gold paid",
+    "tr": "Ödenen gold"
+  },
+  "ledger.partial": {
+    "en": "Today is still running: its total is signed only after the day closes.",
+    "tr": "Bugün hâlâ sürüyor: toplamı ancak gün kapanınca imzalanır."
+  },
+  "ledger.unsigned": {
+    "en": "No signature on this day.",
+    "tr": "Bu günde imza yok."
+  },
+  "ledger.signed": {
+    "en": "Signed by the game server (key {{key}}). This page doesn’t check the signature yet.",
+    "tr": "Oyun sunucusu imzaladı (anahtar {{key}}). Bu sayfa imzayı henüz denetlemiyor."
+  },
+  "ledger.quietDay": {
+    "en": "No ledger row this day.",
+    "tr": "Bu gün defter satırı yok."
+  },
+  "ledger.kind": {
+    "en": "KIND",
+    "tr": "TÜR"
+  },
+  "ledger.rows": {
+    "en": "ROWS",
+    "tr": "SATIR"
+  },
+  "ledger.usd": {
+    "en": "USD",
+    "tr": "USD"
+  },
+  "ledger.chartLabel": {
+    "en": "Ledger rows per day over the last {{n}} closed days",
+    "tr": "Son {{n}} kapanmış günde günlük defter satırları"
+  },
+  "ledger.history": {
+    "en": "LAST {{n}} CLOSED DAYS",
+    "tr": "SON {{n}} KAPANMIŞ GÜN"
+  },
+  "ledger.noDays": {
+    "en": "No closed day on the ledger yet.",
+    "tr": "Defterde henüz kapanmış gün yok."
+  },
+  "ledger.dayRows": {
+    "en": " · {{n}} ledger rows",
+    "tr": " · {{n}} defter satırı"
+  },
+  "titleLedger": {
+    "en": "The ledger, in the open",
+    "tr": "Defter, açıkta"
+  },
+  "ledger.historyAll": {
+    "en": "CLOSED DAYS",
+    "tr": "KAPANMIŞ GÜNLER"
+  }
+}
