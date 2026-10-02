@@ -1,0 +1,350 @@
+{
+  "board.title": {
+    "en": "TODAY’S ARENA BOARD",
+    "tr": "BUGÜNÜN ARENA TABLOSU"
+  },
+  "board.ofTotal": {
+    "en": "of {{total}}",
+    "tr": "/ {{total}}"
+  },
+  "board.points": {
+    "en": "{{points}} pts",
+    "tr": "{{points}} puan"
+  },
+  "board.cutoffIn": {
+    "en": "cutoff in {{time}}",
+    "tr": "kesime {{time}}"
+  },
+  "header.kicker": {
+    "en": "PVP ARENA · FUN",
+    "tr": "PVP ARENA · FUN"
+  },
+  "header.lead": {
+    "en": "Same market, same balance, your own keyboard’s leverage. Win the duel on percent PnL, or outlast 19 others in the battle royale.",
+    "tr": "Aynı piyasa, aynı bakiye, kendi klavyenin kaldıracı. Düelloyu yüzde PnL ile kazan ya da battle royale'de 19 kişiden uzun dayan."
+  },
+  "header.navAria": {
+    "en": "Arena",
+    "tr": "Arena"
+  },
+  "keys.long": {
+    "en": "↑ LONG",
+    "tr": "↑ LONG"
+  },
+  "keys.longHint": {
+    "en": "↑ or L",
+    "tr": "↑ ya da L"
+  },
+  "keys.closeHint": {
+    "en": "Space or X",
+    "tr": "Boşluk ya da X"
+  },
+  "keys.short": {
+    "en": "↓ SHORT",
+    "tr": "↓ SHORT"
+  },
+  "keys.shortHint": {
+    "en": "↓ or S",
+    "tr": "↓ ya da S"
+  },
+  "position.open": {
+    "en": "{{side}} {{size}} at ${{entry}} · {{pnl}} · liq ${{liq}}",
+    "tr": "{{side}} {{size}}, giriş ${{entry}} · {{pnl}} · lik ${{liq}}"
+  },
+  "error.noKeyboard": {
+    "en": "Equip a keyboard first",
+    "tr": "Önce bir klavye kuşan"
+  },
+  "duel.error.noWallet": {
+    "en": "Connect a wallet to duel",
+    "tr": "Düello için bir cüzdan bağla"
+  },
+  "duel.error.noPrice": {
+    "en": "Waiting for the live price",
+    "tr": "Canlı fiyat bekleniyor"
+  },
+  "duel.error.busy": {
+    "en": "A duel is already running",
+    "tr": "Zaten süren bir düello var"
+  },
+  "duel.outcome.draw": {
+    "en": "DRAW",
+    "tr": "BERABERE"
+  },
+  "duel.short.draw": {
+    "en": "DRAW",
+    "tr": "B"
+  },
+  "duel.forfeitTag": {
+    "en": " · forfeit",
+    "tr": " · pes"
+  },
+  "duel.resultPcts": {
+    "en": "You <you>{{youPct}}</you> · {{them}} <them>{{themPct}}</them>",
+    "tr": "Sen <you>{{youPct}}</you> · {{them}} <them>{{themPct}}</them>"
+  },
+  "duel.eloChange": {
+    "en": "ELO {{before}} → <b>{{after}}</b>",
+    "tr": "ELO {{before}} → <b>{{after}}</b>"
+  },
+  "duel.rewardsOne": {
+    "en": "+{{gold}} gold · +{{points}} arena points · {{trades}} trade",
+    "tr": "+{{gold}} gold · +{{points}} arena puanı · {{trades}} işlem"
+  },
+  "duel.rewardsMany": {
+    "en": "+{{gold}} gold · +{{points}} arena points · {{trades}} trades",
+    "tr": "+{{gold}} gold · +{{points}} arena puanı · {{trades}} işlem"
+  },
+  "duel.rematch": {
+    "en": "REMATCH · {{market}} · {{min}} MIN",
+    "tr": "RÖVANŞ · {{market}} · {{min}} DK"
+  },
+  "duel.minutes": {
+    "en": "{{min}} min",
+    "tr": "{{min}} dk"
+  },
+  "duel.balanceLabel": {
+    "en": "Balance, both sides",
+    "tr": "Bakiye, iki taraf için de"
+  },
+  "duel.balanceValue": {
+    "en": "{{amount}} · separate from your own",
+    "tr": "{{amount}} · kendi bakiyenden ayrı"
+  },
+  "duel.yourKeyboard": {
+    "en": "Your keyboard",
+    "tr": "Klavyen"
+  },
+  "duel.noneEquipped": {
+    "en": "none equipped",
+    "tr": "kuşanılı yok"
+  },
+  "duel.batteryValue": {
+    "en": "{{gold}} gold · no H2O",
+    "tr": "{{gold}} gold · H2O yok"
+  },
+  "duel.find": {
+    "en": "FIND AN OPPONENT · {{market}} · {{min}} MIN",
+    "tr": "RAKİP BUL · {{market}} · {{min}} DK"
+  },
+  "duel.hint": {
+    "en": "The higher percent PnL at the bell wins. ↑ or L long, ↓ or S short, Space or X close.",
+    "tr": "Sonunda yüzde PnL'i yüksek olan kazanır. ↑ ya da L long, ↓ ya da S short, Boşluk ya da X kapat."
+  },
+  "duel.leagueAround": {
+    "en": "{{league}} LEAGUE · AROUND YOU",
+    "tr": "{{league}} LİGİ · ÇEVRENDEKİLER"
+  },
+  "duel.liveKicker": {
+    "en": "DUEL · {{min}} MIN · {{market}}",
+    "tr": "DÜELLO · {{min}} DK · {{market}}"
+  },
+  "duel.flatOne": {
+    "en": "Flat · {{leverage}} on the whole {{balance}} duel balance · {{trades}} trade",
+    "tr": "Boşta · tüm {{balance}} düello bakiyesinde {{leverage}} · {{trades}} işlem"
+  },
+  "duel.flatMany": {
+    "en": "Flat · {{leverage}} on the whole {{balance}} duel balance · {{trades}} trades",
+    "tr": "Boşta · tüm {{balance}} düello bakiyesinde {{leverage}} · {{trades}} işlem"
+  },
+  "duel.vs": {
+    "en": "VS",
+    "tr": "VS"
+  },
+  "duel.rule.balance": {
+    "en": "Same market and the same {{balance}} balance for both.",
+    "tr": "İkisi için de aynı piyasa ve aynı {{balance}} bakiye."
+  },
+  "duel.rule.leverage": {
+    "en": "Each side trades with their own keyboard’s leverage.",
+    "tr": "Her taraf kendi klavyesinin kaldıracıyla işlem yapar."
+  },
+  "duel.rule.bell": {
+    "en": "The higher percent PnL at the bell wins; a draw within 0.01 points.",
+    "tr": "Sonunda yüzde PnL'i yüksek olan kazanır; 0,01 puan içindeyse berabere."
+  },
+  "duel.rule.rewards": {
+    "en": "Win 10 gold, draw 5, loss 0 · ELO moves by the expected result.",
+    "tr": "Galibiyet 10 gold, beraberlik 5, mağlubiyet 0 · ELO beklenen sonuca göre değişir."
+  },
+  "royale.error.noWallet": {
+    "en": "Connect a wallet to join",
+    "tr": "Katılmak için bir cüzdan bağla"
+  },
+  "royale.prize.first": {
+    "en": "1st",
+    "tr": "1."
+  },
+  "royale.prize.second": {
+    "en": "2nd",
+    "tr": "2."
+  },
+  "royale.prize.third": {
+    "en": "3rd",
+    "tr": "3."
+  },
+  "royale.prize.top10": {
+    "en": "4th–10th",
+    "tr": "4.–10."
+  },
+  "royale.prize.top20": {
+    "en": "11th–20th",
+    "tr": "11.–20."
+  },
+  "royale.verdict.podium": {
+    "en": "PODIUM · {{place}}",
+    "tr": "KÜRSÜ · {{place}}"
+  },
+  "royale.verdict.top10": {
+    "en": "TOP 10 · {{place}}",
+    "tr": "İLK 10 · {{place}}"
+  },
+  "royale.verdict.out": {
+    "en": "ELIMINATED · {{place}}",
+    "tr": "ELENDİN · {{place}}"
+  },
+  "royale.aPlayer": {
+    "en": "A player",
+    "tr": "Bir oyuncu"
+  },
+  "royale.banner.youOut": {
+    "en": "You are out · {{place}}",
+    "tr": "Elendin · {{place}}"
+  },
+  "royale.banner.manyOut": {
+    "en": "{{n}} players out · {{standing}} standing",
+    "tr": "{{n}} oyuncu elendi · {{standing}} ayakta"
+  },
+  "royale.banner.oneOut": {
+    "en": "{{name}} is out · {{place}}",
+    "tr": "{{name}} elendi · {{place}}"
+  },
+  "royale.banner.youWin": {
+    "en": "You are the last one standing",
+    "tr": "Ayakta kalan son kişi sensin"
+  },
+  "royale.banner.outAndWinner": {
+    "en": "{{text}} · {{winner}} wins",
+    "tr": "{{text}} · kazanan {{winner}}"
+  },
+  "royale.banner.winner": {
+    "en": "{{winner}} wins the royale",
+    "tr": "Royale'i {{winner}} kazandı"
+  },
+  "royale.banner.liveSecs": {
+    "en": "The royale is live · lowest PnL out every {{secs}}s",
+    "tr": "Royale başladı · her {{secs}} sn'de en düşük PnL çıkar"
+  },
+  "royale.cosmeticFallback": {
+    "en": "cosmetic",
+    "tr": "kozmetik"
+  },
+  "royale.goldShort": {
+    "en": "+{{gold}}g",
+    "tr": "+{{gold}}g"
+  },
+  "royale.lobbyKicker": {
+    "en": "BATTLE ROYALE · {{market}} · {{players}} PLAYERS",
+    "tr": "BATTLE ROYALE · {{market}} · {{players}} OYUNCU"
+  },
+  "royale.lobbyOpensIn": {
+    "en": "Lobby opens in {{time}}",
+    "tr": "Lobi {{time}} içinde açılır"
+  },
+  "royale.inLobby": {
+    "en": "{{n}} / {{max}} in the lobby",
+    "tr": "Lobide {{n}} / {{max}}"
+  },
+  "royale.lobbyRules": {
+    "en": " · lowest PnL out every minute · last one standing wins",
+    "tr": " · her dakika en düşük PnL çıkar · ayakta kalan son kişi kazanır"
+  },
+  "royale.leave": {
+    "en": "Leave · battery back",
+    "tr": "Ayrıl · batarya geri"
+  },
+  "royale.join": {
+    "en": "JOIN · {{gold}} GOLD BATTERY",
+    "tr": "KATIL · {{gold}} GOLD BATARYA"
+  },
+  "royale.rules": {
+    "en": "Everyone gets {{balance}} and their own keyboard’s leverage ({{leverage}} for you). ↑ or L long, ↓ or S short, Space or X close.",
+    "tr": "Herkes {{balance}} ve kendi klavyesinin kaldıracını alır (senin için {{leverage}}). ↑ ya da L long, ↓ ya da S short, Boşluk ya da X kapat."
+  },
+  "royale.prizeGold": {
+    "en": "{{gold}} gold",
+    "tr": "{{gold}} gold"
+  },
+  "royale.prizeCosmetic": {
+    "en": " · {{name}} cosmetic",
+    "tr": " · {{name}} kozmetiği"
+  },
+  "royale.pointsNote": {
+    "en": "Plus arena points for today’s board, which pays H2O and gold at the cutoff.",
+    "tr": "Ayrıca bugünün tablosu için arena puanı; tablo kesimde H2O ve gold öder."
+  },
+  "royale.nextOut": {
+    "en": "NEXT ELIMINATION · {{n}} STANDING",
+    "tr": "SONRAKİ ELEME · {{n}} AYAKTA"
+  },
+  "royale.fast": {
+    "en": "FAST · EVERY {{secs}}S",
+    "tr": "HIZLI · HER {{secs}} SN"
+  },
+  "royale.rankOf": {
+    "en": "#{{rank}} of {{n}}",
+    "tr": "#{{rank}} / {{n}}"
+  },
+  "royale.youLowest": {
+    "en": "You’re the lowest · {{pct}}",
+    "tr": "En düşük sensin · {{pct}}"
+  },
+  "royale.beat": {
+    "en": " · beat {{name}}",
+    "tr": " · geçmen gereken: {{name}}"
+  },
+  "royale.lowestNow": {
+    "en": "Lowest right now: {{name}} {{pct}}",
+    "tr": "Şu an en düşük: {{name}} {{pct}}"
+  },
+  "royale.flat": {
+    "en": "Flat · {{leverage}} on the whole {{balance}} royale balance",
+    "tr": "Boşta · tüm {{balance}} royale bakiyesinde {{leverage}}"
+  },
+  "royale.outlasted": {
+    "en": "You outlasted {{n}} players",
+    "tr": "{{n}} oyuncudan uzun dayandın"
+  },
+  "royale.winnerIs": {
+    "en": "Winner: {{name}}",
+    "tr": "Kazanan: {{name}}"
+  },
+  "royale.stillStanding": {
+    "en": "{{n}} still standing",
+    "tr": "{{n}} kişi hâlâ ayakta"
+  },
+  "royale.rewards": {
+    "en": "+{{gold}} gold · +{{points}} arena points",
+    "tr": "+{{gold}} gold · +{{points}} arena puanı"
+  },
+  "royale.leaveForNext": {
+    "en": "LEAVE FOR THE NEXT ROYALE",
+    "tr": "SONRAKİ ROYALE İÇİN AYRIL"
+  },
+  "royale.standings": {
+    "en": "STANDINGS · {{market}}",
+    "tr": "SIRALAMA · {{market}}"
+  },
+  "duel.error.noOpponent": {
+    "en": "No opponent yet: duels match real players on the game server. No gold was taken.",
+    "tr": "Henüz rakip yok: düellolar oyun sunucusunda gerçek oyuncularla eşleşir. Gold alınmadı."
+  },
+  "royale.error.noPlayers": {
+    "en": "No one else in this royale yet: seats fill with real players on the game server. No gold was taken.",
+    "tr": "Bu royale'de henüz başka kimse yok: koltuklar oyun sunucusunda gerçek oyuncularla dolar. Gold alınmadı."
+  },
+  "royale.seatsFromServer": {
+    "en": "Seats fill with real players from the game server",
+    "tr": "Koltuklar oyun sunucusundan gerçek oyuncularla dolar"
+  }
+}
