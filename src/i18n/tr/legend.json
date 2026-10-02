@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Satoshi’s Keyboard",
+  "rule.handoff.title": "Devir",
+  "rule.shield.title": "Günlük kalkan",
+  "rule.keeper.title": "Koruyucu ne alır",
+  "rule.vault.title": "Kasa kuralı",
+  "claim.block.WALLET_REQUIRED": "Önce hesabını Apple ya da Google ile bağla."
+}
