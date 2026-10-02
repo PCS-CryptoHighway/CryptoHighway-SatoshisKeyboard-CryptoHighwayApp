@@ -1744,18 +1744,6 @@
     "toast.needKeys",
     "card.giftValue"
   ],
-  "social": [
-    "chat.online",
-    "chat.keeper",
-    "chat.addReaction",
-    "chat.react",
-    "chat.placeholder",
-    "chat.connect",
-    "chat.message",
-    "chat.slowMode",
-    "chat.toast.slow",
-    "chat.empty"
-  ],
   "terminal": [
     "mode.fun.tagline",
     "mode.ranked.tagline",

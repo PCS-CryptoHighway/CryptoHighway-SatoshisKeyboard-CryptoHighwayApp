@@ -1,4 +1,14 @@
 {
   "chat.title": "FUN SOHBETİ · GLOBAL",
-  "chat.send": "Gönder"
+  "chat.online": "{{players}} çevrimiçi",
+  "chat.keeper": "KORUYUCU No. {{no}}",
+  "chat.addReaction": "Tepki ekle",
+  "chat.react": "Tepki ver: {{reaction}}",
+  "chat.placeholder": "gm de",
+  "chat.connect": "Sohbet için bir cüzdan bağla",
+  "chat.message": "Sohbet mesajı",
+  "chat.send": "Gönder",
+  "chat.slowMode": "yavaş mod 2 sn",
+  "chat.toast.slow": "Yavaş mod: 2 saniyede bir mesaj",
+  "chat.empty": "Burada henüz başka kimse yok. Diğer oyuncuların mesajları oyun sunucusundan gelir."
 }
