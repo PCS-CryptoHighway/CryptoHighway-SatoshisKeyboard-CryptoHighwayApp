@@ -49,7 +49,7 @@
   },
   "list.loading": {
     "en": "No line open: each one opens with a live price from the game server.",
-    "tr": "Açık çizgi yok: her biri oyun sunucusundan gelen canlı fiyatla açılır."
+    "tr": "Açık hat yok: her biri oyun sunucusundan gelen canlı fiyatla açılır."
   },
   "list.connect": {
     "en": "Connect a wallet to buy.",

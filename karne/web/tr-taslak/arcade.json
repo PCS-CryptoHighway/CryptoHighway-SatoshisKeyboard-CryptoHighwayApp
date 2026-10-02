@@ -21,7 +21,7 @@
   },
   "desk.nextLocksIn": {
     "en": "next round locks in ",
-    "tr": "sonraki tur kilitlenir "
+    "tr": "sonraki turun kilidine "
   },
   "desk.usClosed": {
     "en": "US exchange closed · opens in {{time}}",
@@ -117,7 +117,7 @@
   },
   "history.winStreak": {
     "en": "{{n}} wins in a row",
-    "tr": "{{n}} üst üste kazanç"
+    "tr": "üst üste {{n}} kazanç"
   },
   "history.empty": {
     "en": "No rounds yet.",
