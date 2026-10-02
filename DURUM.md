@@ -2,6 +2,40 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-03 · Web-7 — KARAR 52 sanal $ biçimi (web W1) + CH pazar yeri eksiltme ölçümü, dal `w-web7` ← `origin/w-web6` 4e21ffb, worktree `CryptoHighwayApp-web7` (Opus 5.5 · High; orkestra dilimi) · kural `SANAL-DOLAR-ISTEMCI-KURALI.md` · vektörler Server `sk-sanal-dolar` 07a913da (`sk`de değil)
+
+**(1)** override TR + `fmtDays` TR işleri `w-web6` 4e21ffb'de yapılmıştı (mesajlar çapraz geçti); bu dal onu içerir.
+**(2) KARAR 52.** `@ch/sk-core` `fmtUsd(usd, lang)` · `fmtSignedUsd(usd, lang)` · YENİ `fmtUsdShort(usd, lang)` — `lang` zorunlu, varsayılan yok; `$` önde, 2 hane, ASCII `-`
+(paradan U+2212 kalktı), -0 → `$0.00`, sonlu değil → `—`; kısa biçim −∞'a aşağı (negatif kademe atlar, 999.9'a kırpılmaz), TR `B Mn Mr Tn` U+00A0 ile. Ölçü sunucunun
+kullandığı `Intl` — **19 vektör × 2 dil birebir** (kopya `tests/fixtures/sanal-dolar-vektorleri.json`, Server 07a913da dosyasıyla bayt bayt karşılaştırılır).
+Çağrı yerleri (≈230): ekranlar seçili dil (`currentLang()`), yalnız İngilizce kurucular (ⓘ canlı satırlar · yerel motor toast'ları · üretilmiş kalabalık sohbeti) `'en'`,
+ajan bağlamı `lang` taşır. Elle "$" + kısa/tam sayı yazan yerler biçimleyiciye geçti: perps akışı, launch piyasa değeri + toast, tasfiye satırları, Kasa tutarları
+(`p1xToUsd(p1x, lang)`), Arcade/ArcadeStage bahis tuşları, Launch alım tuşları, Manipulation teminat/defter/şerit boyutları; katalogda "${{…}}" taşıyan 6 sanal $
+anahtarı `$`sız (hepsi TR-pending). Piyasa fiyatı, gold, KEYS, adet ve U+2212 kullanan `fmtNum/fmtInt/fmtPct` bu dilimde DEĞİL (KARAR 52 (i)).
+**Katalog bekçisi** (Server `tr-para-bicimi` desenleri aynen): TR'de en-US biçim yok, EN'de TR biçim yok. **4 TR ⓘ satırı** (`arcade.round.how.3` · `terminal.costs.how.1` ·
+`wallet.connect.connects.here` · `wallet.starter.connects.here`) Server aynasından en-US biçim taşıyor — Server 07a913da'da zaten düzelmiş (test ölçer); ayna o commit'i
+geçince kapanır, liste yalnız daralır.
+**(3) Eksiltme ölçümü — CH pazar yeri (kod yok):**
+
+| Yüzey | Sunucu ucu | iOS (`origin/sk` 8b18c89e) | RN (`origin/sk` 92082f3) | Web |
+|---|---|---|---|---|
+| Coin/eşya LIMIT + MARKET emri, emirlerim, işlemlerim | `/marketplace/deployments` · `/market/quote|buy|sell` · `/trades/me` · `/pairs` · `/snapshot` | `MarketPlaceService` + `MarketPlaceViewModel`/`MyOrdersViewModel`/`TradeViewModel` → Terminal (`TerminalActionPanel`, `SelectPairSheet`, `TerminalCashCard`), `CryptoHighwayHome` | `marketplace.service` → `LimitOrderScreen`, `TerminalProScreen` (+`TradePairDetailScreen`), `LastTransactionScreen` | **YOK** (yalnız `/pairs` + `/snapshot` okuması, Web-6 COINS) |
+| Kasa (canlı fiyat masası) | `/marketplace/coins/vault/*` | `SK/Coin/*` | **YOK** (yalnız sözleşme listesinde) | VAR (Web-6) |
+| Oyuncu ilanları (liste · satın al · teklif · market-buy) | `/store/items…` | `StoreItemsService` + `StoreItemsViewModel` (Silkroad `MerchantItems`, `ProfileItem`) | `storeItem.service` → Terminal › Merchant içeriği, profil | **YOK** |
+| Resmi raf (Caravan) + mağaza teklifleri | `/caravan/official/purchase` · `/caravan/items/current` · `/store-offers/*` | `SKCaravanOfficial`, `CaravanSection` | `CaravanContent`, `PaketRafi` | **YOK** |
+| Takas (v3 exchange) | `/v3/exchange/list|buy` | `ExchangeService` tanımlı, **hiçbir ekrandan çağrılmıyor** | yok | YOK |
+
+Sonuç: web'de CH pazar yerinin dört yüzeyi (emir, ilan, resmi raf, emirlerim/işlemlerim) yok → eksiltme açığı; takas iOS'ta da ölü kod.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **66 süit · 650/650** (taban 4e21ffb 65 · 638;
++12 `tests/web7-sanal-dolar.test.ts`; güncellenen: sk-core `core.test` U+2212 → ASCII, `web3-sunucu3` kaynak deseni, `web6-sunucu` p1xToUsd dilli, `theme-lint` iki bilinen
+sızıntının satır no'su (import satırı kaydırdı, sızıntı aynı); silinen test 0) · **mutasyon 10/10 kırmızı + kontrol yeşil** (`karne/web/web7/mutasyon.py`; S4 "küçük tutar
+yuvarlanır" ve S8 "JSX elle $" ilk turda yeşildi → bekçi sıkılaştı; S8'in genişlemesi 6 gerçek elle-$ yeri daha buldu, düzeltildi) · ad taraması 0.
+**Ölçülemedi:** TR seçiliyken ekran karesi (TR listelenmiyor, `?lang=tr` ile açılabilir; bu dilimde kare çekilmedi) · Safari/Firefox `roundingMode: 'floor'` desteği (Chrome
+ve Node 24 ölçüldü).
+**Açık:** (1) CH pazar yeri web'de (tablo) — eksiltme dilimi. (2) RN'de Kasa yok. (3) ⓘ aynası 07a913da'yı geçince 4 TR satırı kapanır. (4) KARAR 52 (i): fiyat/gold/KEYS/adet
+ikinci dilim. (5) `main`e ff orkestranın.
+
 ## 2026-10-02 · Web-6 — COINS + CANLI FİYAT MASASI web'de (eksiltme açığı kapandı) · Arena/MF kurul kademesi · royale koltuk klavyesi, dal `w-web6` ← `origin/w-web5` 3cb0bcb, worktree `CryptoHighwayApp-web6`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-coin` 59612be0 + `sk-lfk-uclar` a035e22f (son ikisi opsiyonel)
 
 **(2) Eksiltme: COINS / Kasa.** iOS Item Terminal › COINS (`IOS/CryptoHighway/SK/Coin/*`, salt okundu) web'de yoktu. Yeni `/coins` (MORE › COINS):
