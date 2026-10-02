@@ -1,0 +1,450 @@
+{
+  "council.eyebrow": {
+    "en": "DESIGN COUNCIL · 21 SEATS",
+    "tr": "TASARIM KONSEYİ · 21 KOLTUK"
+  },
+  "council.title": {
+    "en": "The round table",
+    "tr": "Yuvarlak masa"
+  },
+  "council.lead": {
+    "en": "Twenty-one Primal Ancient Legendary owners with the longest unbroken Daily Streak. Break the streak and the seat passes on the same day.",
+    "tr": "En uzun kesintisiz Günlük Seri'ye sahip yirmi bir Primal Ancient Legendary sahibi. Seriyi bozarsan koltuk aynı gün el değiştirir."
+  },
+  "council.tableLabel": {
+    "en": "Twenty-one seats around the council table",
+    "tr": "Konsey masasının çevresindeki yirmi bir koltuk"
+  },
+  "council.seats": {
+    "en": "SEATS",
+    "tr": "KOLTUKLAR"
+  },
+  "council.seat": {
+    "en": "Seat {{n}} · ",
+    "tr": "Koltuk {{n}} · "
+  },
+  "council.since": {
+    "en": "{{days}} · since {{date}}",
+    "tr": "{{days}} · {{date}} tarihinden beri"
+  },
+  "council.yourSeat": {
+    "en": "YOUR SEAT",
+    "tr": "KOLTUĞUN"
+  },
+  "council.youHold": {
+    "en": "You hold seat {{n}}.",
+    "tr": "{{n}}. koltuk senin."
+  },
+  "council.nextAt": {
+    "en": "Next in line at {{n}}.",
+    "tr": "Sıradaki yerin: {{n}}."
+  },
+  "council.gap": {
+    "en": "Seat 21 needs {{days}} more.",
+    "tr": "21. koltuk için {{days}} daha gerek."
+  },
+  "council.yourStreak": {
+    "en": "Your streak:",
+    "tr": "Serin:"
+  },
+  "council.lastSeat": {
+    "en": "Seat 21 holds {{days}}.",
+    "tr": "21. koltuktaki seri: {{days}}."
+  },
+  "council.changes": {
+    "en": "SEAT CHANGES · LAST 14 DAYS",
+    "tr": "KOLTUK DEĞİŞİKLİKLERİ · SON 14 GÜN"
+  },
+  "council.noChanges": {
+    "en": "No streak broke at the table in the last 14 days.",
+    "tr": "Son 14 günde masada hiçbir seri bozulmadı."
+  },
+  "council.broke": {
+    "en": "broke a {{n}}-day streak",
+    "tr": "{{n}} günlük seriyi bozdu"
+  },
+  "council.seatTo": {
+    "en": "→ seat to",
+    "tr": "→ koltuğu alan:"
+  },
+  "council.nextInLine": {
+    "en": "NEXT IN LINE",
+    "tr": "SIRADAKİLER"
+  },
+  "council.does": {
+    "en": "WHAT THE COUNCIL DOES",
+    "tr": "KONSEY NE YAPAR"
+  },
+  "council.power.term": {
+    "en": "Power",
+    "tr": "Yetki"
+  },
+  "council.power.def": {
+    "en": "Advice. The final call stays with the company.",
+    "tr": "Danışmanlık. Son söz şirkette kalır."
+  },
+  "council.binding.term": {
+    "en": "Binding",
+    "tr": "Bağlayıcı"
+  },
+  "council.binding.def": {
+    "en": "Only approving disqualification notes the company proposes.",
+    "tr": "Yalnız şirketin önerdiği diskalifiye notlarını onaylamak."
+  },
+  "council.inScope.term": {
+    "en": "In scope",
+    "tr": "Kapsamda"
+  },
+  "council.inScope.def": {
+    "en": "New modes and modules, visuals and sound, the AI agent’s behavior, season themes and events.",
+    "tr": "Yeni modlar ve modüller, görsel ve ses, AI ajanının davranışı, sezon temaları ve etkinlikler."
+  },
+  "council.outScope.term": {
+    "en": "Out of scope",
+    "tr": "Kapsam dışı"
+  },
+  "council.outScope.def": {
+    "en": "The economy, new items and tiers, the Ranked market set, the new-player experience.",
+    "tr": "Ekonomi, yeni eşyalar ve kademeler, Ranked piyasa takımı, yeni oyuncu deneyimi."
+  },
+  "council.testing.term": {
+    "en": "Testing",
+    "tr": "Test"
+  },
+  "council.testing.def": {
+    "en": "Design builds only. Released content opens for members and everyone at the same moment.",
+    "tr": "Yalnız tasarım sürümleri. Yayınlanan içerik üyelere ve herkese aynı anda açılır."
+  },
+  "council.onTable": {
+    "en": "ON THE TABLE · EXAMPLES",
+    "tr": "MASADA · ÖRNEKLER"
+  },
+  "consult.mergeFall.scope": {
+    "en": "Modes and modules",
+    "tr": "Modlar ve modüller"
+  },
+  "consult.mergeFall.title": {
+    "en": "Merge Fall speed curve",
+    "tr": "Merge Fall hız eğrisi"
+  },
+  "consult.mergeFall.stage": {
+    "en": "Members are testing the design build",
+    "tr": "Üyeler tasarım sürümünü deniyor"
+  },
+  "consult.aiCost.scope": {
+    "en": "AI agent behavior",
+    "tr": "AI ajanı davranışı"
+  },
+  "consult.aiCost.title": {
+    "en": "Should the AI read the cost line aloud before a 250x battery?",
+    "tr": "AI, 250x bataryadan önce maliyet satırını sesli okusun mu?"
+  },
+  "consult.aiCost.stage": {
+    "en": "Feedback open",
+    "tr": "Geri bildirim açık"
+  },
+  "consult.themes.scope": {
+    "en": "Season themes and events",
+    "tr": "Sezon temaları ve etkinlikler"
+  },
+  "consult.themes.title": {
+    "en": "Three theme drafts for Season 4",
+    "tr": "4. Sezon için üç tema taslağı"
+  },
+  "consult.themes.stage": {
+    "en": "The chosen three go to the player vote",
+    "tr": "Seçilen üçü oyuncu oylamasına gider"
+  },
+  "vote.eyebrow": {
+    "en": "PLAYER VOTE · BINDING, NARROW",
+    "tr": "OYUNCU OYLAMASI · BAĞLAYICI, DAR"
+  },
+  "vote.title": {
+    "en": "Your KEYS, your say",
+    "tr": "KEYS senin, söz senin"
+  },
+  "vote.lead": {
+    "en": "Only topics that don’t touch the economy. The council prepares the options; the market set needs nobody.",
+    "tr": "Yalnız ekonomiye dokunmayan konular. Seçenekleri konsey hazırlar; piyasa takımı kimseye ihtiyaç duymaz."
+  },
+  "vote.closesIn": {
+    "en": "closes Monday 00:00 UTC in",
+    "tr": "Pazartesi 00:00 UTC'de kapanır · kalan"
+  },
+  "vote.forgeKeys": {
+    "en": "FORGE KEYS",
+    "tr": "FORGE KEYS"
+  },
+  "vote.forgeKeysSub": {
+    "en": "spent on your keyboards’ forge",
+    "tr": "klavyelerinin forge'una harcanan"
+  },
+  "vote.lockedSub": {
+    "en": "returns when each vote ends",
+    "tr": "her oylama bitince geri döner"
+  },
+  "vote.inWallet": {
+    "en": "KEYS IN WALLET",
+    "tr": "CÜZDANDAKİ KEYS"
+  },
+  "vote.inWalletSub": {
+    "en": "lock any of it to add weight",
+    "tr": "ağırlık eklemek için istediğin kadarını kilitle"
+  },
+  "vote.company": {
+    "en": "THE COMPANY",
+    "tr": "ŞİRKET"
+  },
+  "vote.companySub": {
+    "en": "does not vote",
+    "tr": "oy vermez"
+  },
+  "vote.topic.theme": {
+    "en": "SEASON THEME",
+    "tr": "SEZON TEMASI"
+  },
+  "vote.topic.module": {
+    "en": "NEXT MODULE",
+    "tr": "SONRAKİ MODÜL"
+  },
+  "vote.topic.markets": {
+    "en": "RANKED MARKET SET",
+    "tr": "RANKED PİYASA TAKIMI"
+  },
+  "vote.byCode": {
+    "en": "APPLIED BY CODE",
+    "tr": "KODLA UYGULANIR"
+  },
+  "vote.appliedAuto": {
+    "en": "APPLIED AUTOMATICALLY",
+    "tr": "OTOMATİK UYGULANIR"
+  },
+  "vote.publicWord": {
+    "en": "COMPANY’S PUBLIC WORD",
+    "tr": "ŞİRKETİN AÇIK SÖZÜ"
+  },
+  "vote.options": {
+    "en": "Options: {{by}}",
+    "tr": "Seçenekler: {{by}}"
+  },
+  "vote.yourVote": {
+    "en": " · YOUR VOTE",
+    "tr": " · SEÇİMİN"
+  },
+  "vote.fromChampions": {
+    "en": "Two options come from last season’s champions.",
+    "tr": "İki seçenek geçen sezonun şampiyonlarından gelir."
+  },
+  "vote.yourWeight": {
+    "en": "Your weight {{weight}} · {{locked}} locked until Monday 00:00 UTC",
+    "tr": "Ağırlığın {{weight}} · {{locked}} Pazartesi 00:00 UTC'ye kadar kilitli"
+  },
+  "vote.connect": {
+    "en": "Connect a wallet to vote.",
+    "tr": "Oy vermek için bir cüzdan bağla."
+  },
+  "vote.nextSet": {
+    "en": "Next week’s Ranked set: {{markets}}",
+    "tr": "Gelecek haftanın Ranked takımı: {{markets}}"
+  },
+  "vote.won": {
+    "en": "{{label}} won with {{share}}%",
+    "tr": "{{label}} %{{share}} ile kazandı"
+  },
+  "vote.dialogTitle": {
+    "en": "Vote: {{label}}",
+    "tr": "Oy: {{label}}"
+  },
+  "vote.lockLabel": {
+    "en": "LOCK KEYS FOR THIS VOTE",
+    "tr": "BU OYLAMA İÇİN KEYS KİLİTLE"
+  },
+  "vote.dlForge": {
+    "en": "Forge KEYS",
+    "tr": "Forge KEYS"
+  },
+  "vote.dlLocked": {
+    "en": "Locked now",
+    "tr": "Şu an kilitli"
+  },
+  "vote.dlWeight": {
+    "en": "Weight",
+    "tr": "Ağırlık"
+  },
+  "vote.lockNote": {
+    "en": "Locked in Jupiter Lock until Monday 00:00 UTC. No early exit. The lock’s network fee comes out of key. (On the web, nothing is on chain.)",
+    "tr": "Pazartesi 00:00 UTC'ye kadar token kilidinde kilitli. Erken çıkış yok. Kilidin ağ ücreti key'den çıkar. (Web'de hiçbir şey zincirde değil.)"
+  },
+  "vote.noWeight": {
+    "en": "No weight yet: your keyboards have no forge KEYS. Lock KEYS to vote.",
+    "tr": "Henüz ağırlık yok: klavyelerinin forge KEYS'i yok. Oy vermek için KEYS kilitle."
+  },
+  "vote.youHave": {
+    "en": "You have {{n}}.",
+    "tr": "{{n}} var."
+  },
+  "vote.confirm": {
+    "en": "Lock and vote",
+    "tr": "Kilitle ve oy ver"
+  },
+  "council.empty": {
+    "en": "No seat taken yet. Seats go to real Primal Ancient Legendary owners on the game server.",
+    "tr": "Henüz dolu koltuk yok. Koltuklar oyun sunucusundaki gerçek Primal Ancient Legendary sahiplerine gider."
+  },
+  "vote.noResults": {
+    "en": "No result yet: last week’s votes are real players’ weights from the game server.",
+    "tr": "Henüz sonuç yok: geçen haftanın oyları oyun sunucusundaki gerçek oyuncuların ağırlıklarıdır."
+  },
+  "server.waiting": {
+    "en": "Asking the game server…",
+    "tr": "Oyun sunucusuna soruluyor…"
+  },
+  "server.signed-out": {
+    "en": "Needs a signed-in player: the game server shows this only to an account.",
+    "tr": "Giriş yapmış bir oyuncu gerekir: oyun sunucusu bunu yalnız bir hesaba gösterir."
+  },
+  "server.closed": {
+    "en": "Not open on the game server yet.",
+    "tr": "Oyun sunucusunda henüz açık değil."
+  },
+  "server.refused": {
+    "en": "The game server said no ({{code}}).",
+    "tr": "Oyun sunucusu reddetti ({{code}})."
+  },
+  "server.offline": {
+    "en": "OFFLINE · the game server did not answer.",
+    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi."
+  },
+  "server.malformed": {
+    "en": "The game server’s answer could not be read, so nothing is shown.",
+    "tr": "Oyun sunucusunun yanıtı okunamadı, bu yüzden hiçbir şey gösterilmiyor."
+  },
+  "council.noKeyboards": {
+    "en": "Primal Ancient Legendary keyboards are not in the game yet, so every seat is empty.",
+    "tr": "Primal Ancient Legendary klavyeler henüz oyunda yok, bu yüzden bütün koltuklar boş."
+  },
+  "council.emptySeat": {
+    "en": "empty",
+    "tr": "boş"
+  },
+  "council.unbroken": {
+    "en": "{{days}} unbroken",
+    "tr": "{{days}} kesintisiz"
+  },
+  "council.needPal": {
+    "en": "A seat needs a Primal Ancient Legendary keyboard.",
+    "tr": "Koltuk için bir Primal Ancient Legendary klavye gerekir."
+  },
+  "council.needStreak": {
+    "en": "A seat needs an unbroken Daily Streak.",
+    "tr": "Koltuk için kesintisiz bir Günlük Seri gerekir."
+  },
+  "council.changesWeek": {
+    "en": "SEAT CHANGES · LAST 7 DAYS",
+    "tr": "KOLTUK DEĞİŞİKLİKLERİ · SON 7 GÜN"
+  },
+  "council.noChangesWeek": {
+    "en": "No seat changed hands in the last 7 days.",
+    "tr": "Son 7 günde hiçbir koltuk el değiştirmedi."
+  },
+  "council.lostSeat": {
+    "en": "lost seat {{n}}",
+    "tr": "{{n}}. koltuğu kaybetti"
+  },
+  "council.seatEmptied": {
+    "en": "· the seat stayed empty",
+    "tr": "· koltuk boş kaldı"
+  },
+  "council.noWaitlist": {
+    "en": "Nobody is waiting for a seat.",
+    "tr": "Koltuk bekleyen kimse yok."
+  },
+  "vote.eyebrowAdvisory": {
+    "en": "PLAYER VOTE · ADVISORY, NARROW",
+    "tr": "OYUNCU OYLAMASI · DANIŞMA, DAR"
+  },
+  "vote.refused.VOTE_CLOSED": {
+    "en": "This vote is closed.",
+    "tr": "Bu oylama kapandı."
+  },
+  "vote.refused.ALREADY_VOTED": {
+    "en": "You already voted on this one.",
+    "tr": "Bunda zaten oy verdin."
+  },
+  "vote.refused.NO_KEYS": {
+    "en": "Not enough KEYS to lock.",
+    "tr": "Kilitlemeye yetecek KEYS yok."
+  },
+  "vote.refused.NO_WEIGHT": {
+    "en": "No weight yet: weight is a keyboard’s forge KEYS or KEYS locked here.",
+    "tr": "Henüz ağırlık yok: ağırlık, bir klavyenin forge KEYS'i ya da burada kilitlenen KEYS'tir."
+  },
+  "vote.refused.OPTION_NOT_FOUND": {
+    "en": "That option is no longer on the game server.",
+    "tr": "O seçenek artık oyun sunucusunda yok."
+  },
+  "vote.refused.ACCOUNT_REQUIRED": {
+    "en": "Create your game account first.",
+    "tr": "Önce oyun hesabını oluştur."
+  },
+  "vote.noVotes": {
+    "en": "No votes were cast.",
+    "tr": "Hiç oy verilmedi."
+  },
+  "vote.tie": {
+    "en": "Tie: no option won.",
+    "tr": "Eşitlik: hiçbir seçenek kazanmadı."
+  },
+  "vote.resultWeight": {
+    "en": "{{voters}} voters · {{weight}} weight",
+    "tr": "{{voters}} oy veren · {{weight}} ağırlık"
+  },
+  "vote.keysNotInGame": {
+    "en": "KEYS are not in the game yet",
+    "tr": "KEYS henüz oyunda yok"
+  },
+  "vote.noProposal": {
+    "en": "No proposal this week.",
+    "tr": "Bu hafta öneri yok."
+  },
+  "vote.optionBy": {
+    "en": "by {{by}}",
+    "tr": "öneren: {{by}}"
+  },
+  "vote.voters_one": {
+    "en": "{{count}} voter",
+    "tr": "{{count}} oy veren"
+  },
+  "vote.voters_other": {
+    "en": "{{count}} voters",
+    "tr": "{{count}} oy veren"
+  },
+  "vote.noWeightNoKeys": {
+    "en": "No weight yet: your keyboards have no forge KEYS, and KEYS are not in the game to lock.",
+    "tr": "Henüz ağırlık yok: klavyelerinin forge KEYS'i yok ve kilitlenecek KEYS henüz oyunda yok."
+  },
+  "vote.resultsReal": {
+    "en": "RESULTS · REAL WEIGHTS",
+    "tr": "SONUÇLAR · GERÇEK AĞIRLIKLAR"
+  },
+  "vote.advisory": {
+    "en": "The community votes; applying the result is the company’s call, and it says so publicly.",
+    "tr": "Topluluk oy verir; sonucu uygulamak şirketin kararıdır ve şirket bunu açıkça söyler."
+  },
+  "vote.keysUnit": {
+    "en": "KEYS",
+    "tr": "KEYS"
+  },
+  "vote.lockClosed": {
+    "en": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards’ forge KEYS.",
+    "tr": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın klavyelerinin forge KEYS'idir."
+  },
+  "vote.lockNoteServer": {
+    "en": "Locked KEYS leave your balance until the vote ends (Monday 00:00 UTC), then come back. No early exit.",
+    "tr": "Kilitlenen KEYS oylama bitene kadar (Pazartesi 00:00 UTC) bakiyenden çıkar, sonra geri gelir. Erken çıkış yok."
+  },
+  "vote.leadServer": {
+    "en": "Only topics that don’t touch the economy. The game’s makers write each week’s proposals; your KEYS weigh the answer, and the result is advice.",
+    "tr": "Yalnız ekonomiye dokunmayan konular. Her haftanın önerilerini oyunun yapımcıları yazar; cevabı KEYS'in tartar ve sonuç bir tavsiyedir."
+  }
+}
