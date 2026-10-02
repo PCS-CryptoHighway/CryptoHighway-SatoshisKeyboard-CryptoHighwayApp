@@ -30,6 +30,7 @@
   "guide": "REHBER",
   "gold": "{{amount}} gold",
   "h2o": "{{amount}} H2O",
+  "balances.offline": "BAKİYELER ÇEVRİMDIŞI",
   "day": "Gün {{days}}",
   "connect": "Bağla",
   "chat.aria": "Fun sohbeti",

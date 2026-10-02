@@ -1,22 +1,6 @@
 {
-  "hall.lead": {
-    "en": "Each season’s winner of the two individual lanes, written for good. No power, no access: only the name.",
-    "tr": "Her sezon iki bireysel kulvarın kazananı, kalıcı olarak yazılır. Güç yok, erişim yok: yalnız ad."
-  },
   "hall.seeLeaders": {
     "en": "See who leads",
     "tr": "Öndekileri gör"
-  },
-  "hall.empty": {
-    "en": "No champion yet. Season 1 is in progress; its two lane winners are written here once real players finish it.",
-    "tr": "Henüz şampiyon yok. Sezon 1 sürüyor; iki kulvar kazananı, gerçek oyuncular sezonu bitirince buraya yazılır."
-  },
-  "hall.noteNoLanes": {
-    "en": "The ranked lanes were not running this season, so no champion was written.",
-    "tr": "Sıralama kulvarları bu sezon koşmadı, bu yüzden şampiyon yazılmadı."
-  },
-  "hall.notePartial": {
-    "en": "The ranked lanes ran for part of this season, so no champion was written.",
-    "tr": "Sıralama kulvarları bu sezonun yalnız bir kısmında koştu, bu yüzden şampiyon yazılmadı."
   }
 }

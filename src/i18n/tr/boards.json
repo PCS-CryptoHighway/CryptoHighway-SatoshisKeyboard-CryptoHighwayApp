@@ -38,6 +38,7 @@
   "you": "Sen",
   "hall.eyebrow": "ŞAMPİYONLAR SALONU",
   "hall.title": "Kalan adlar",
+  "hall.lead": "Her sezon iki bireysel kulvarın kazananı, kalıcı olarak yazılır. Güç yok, erişim yok: yalnız ad.",
   "hall.season": "SEZON {{season}}",
   "hall.seasonDay": "· {{day}}. gün / {{length}} · bitişe {{left}}",
   "hall.seasonRange": "SEZON {{season}} · {{from}} – {{to}}",
@@ -55,7 +56,10 @@
   "hall.designCredit": "Konsept, renk, ad ve hikâye: {{handle}}; oyunun tasarımcıları amber fosforla çizdi. Satışlardan pay yok.",
   "hall.voteOnIt": "Oy ver",
   "empty": "Bu tahtada henüz gerçek oyuncu yok. Tahta oyun sunucusundan dolar; bu web sürümü onu henüz okumuyor.",
+  "hall.empty": "Henüz şampiyon yok. Sezon 1 sürüyor; iki kulvar kazananı, gerçek oyuncular sezonu bitirince buraya yazılır.",
   "hall.score": "puan {{value}}",
   "hall.season1": "Sezon 1 başlamadı.",
-  "hall.noChampion": "Bu sezon için şampiyon yazılmadı."
+  "hall.noChampion": "Bu sezon için şampiyon yazılmadı.",
+  "hall.noteNoLanes": "Sıralama kulvarları bu sezon koşmadı, bu yüzden şampiyon yazılmadı.",
+  "hall.notePartial": "Sıralama kulvarları bu sezonun yalnız bir kısmında koştu, bu yüzden şampiyon yazılmadı."
 }

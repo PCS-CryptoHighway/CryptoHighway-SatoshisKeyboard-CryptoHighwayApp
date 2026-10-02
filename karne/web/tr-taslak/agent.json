@@ -1,15 +1,11 @@
 {
   "route.forge": {
     "en": "the forge",
-    "tr": "Forge"
-  },
-  "glossary.liquidation": {
-    "en": "Liquidation is the price where the margin is gone. The order form shows it before you open; a notification comes when three quarters of the way is covered.",
-    "tr": "Likidasyon teminatın bittiği fiyattır. Emir formu onu açmadan önce gösterir; yolun dörtte üçü kapanınca bildirim gelir."
+    "tr": "Quantum Reforge"
   },
   "glossary.forge": {
     "en": "The forge restores my power: every + adds 0.1x across 2,490 levels. Items never burn; a failed strike keeps the item.",
-    "tr": "Forge gücümü geri getirir: 2.490 seviye boyunca her + 0.1x ekler. Eşya asla yanmaz; başarısız vuruş eşyayı korur."
+    "tr": "Quantum Reforge gücümü geri getirir: 2.490 seviye boyunca her + 0.1x ekler. Eşya asla yanmaz; başarısız vuruş eşyayı korur."
   },
   "glossary.cutoff": {
     "en": "Every day at {{hour}}:00 UTC the boards freeze and rewards land in winners’ wallets within seconds.",
@@ -17,7 +13,7 @@
   },
   "glossary.craft": {
     "en": "Ranked is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don’t count there: the forge cost is the defense.",
-    "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: forge bedeli savunmadır."
+    "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: reforge bedeli savunmadır."
   },
   "help.realMoney": {
     "en": "Real money · buy 10 H2O on Jupiter · your wallet signs",
@@ -25,7 +21,7 @@
   },
   "trial.running": {
     "en": "Trial {{tier}} for {{left}} more. Fun modules only; when time is up it turns to embers and flows back to the forge.",
-    "tr": "Deneme {{tier}} · {{left}} kaldı. Yalnız Fun modülleri; süre bitince köze döner ve forge'a geri akar."
+    "tr": "Deneme {{tier}} · {{left}} kaldı. Yalnız Fun modülleri; süre bitince köze döner ve Quantum Reforge'a geri akar."
   },
   "reply.closeArmed": {
     "en": "The CLOSE key on your position is armed. Press it to take the result. I never pull the trigger.",
@@ -33,7 +29,7 @@
   },
   "reply.trailingStop": {
     "en": "Trailing stop {{value}}%",
-    "tr": "Trailing stop %{{value}}"
+    "tr": "İzleyen stop %{{value}}"
   },
   "realTx.how": {
     "en": "Tell me the amount and the tokens, like \"buy 10 H2O on Jupiter\" or \"swap 0.5 SOL to KEYS on Jupiter\".",
@@ -49,18 +45,6 @@
   },
   "talk.who": {
     "en": "I’m the AI inside this keyboard. Satoshi typed on me in 2009, then I went dark. The forge brings my power back, tier by tier.",
-    "tr": "Bu klavyenin içindeki AI'yım. Satoshi 2009'da benimle yazdı, sonra karardım. Forge gücümü kademe kademe geri getirir."
-  },
-  "reading.head": {
-    "en": "{{market}} ${{price}} · 1h {{h1}} · 15m {{m15}} · range ${{low}}–${{high}}. {{lean}}",
-    "tr": "{{market}} ${{price}} · 1 sa {{h1}} · 15 dk {{m15}} · aralık ${{low}}–${{high}}. {{lean}}"
-  },
-  "reading.leverage": {
-    "en": "At my {{lev}}, liquidation sits about {{liq}}% from entry; a 1% move is {{move}}% of the margin.",
-    "tr": "{{lev}} kaldıraçla likidasyon girişten yaklaşık %{{liq}} uzakta; %1'lik hareket teminatta %{{move}} eder."
-  },
-  "says.copied": {
-    "en": "Copied {{handle}}’s side: {{side}} {{market}}. {{lev}}the margin and the key are yours.",
-    "tr": "{{handle}} tarafı kopyalandı: {{side}} {{market}}. {{lev}}teminat ve tuş senin."
+    "tr": "Bu klavyenin içindeki AI'yım. Satoshi 2009'da benimle yazdı, sonra karardım. Quantum Reforge gücümü kademe kademe geri getirir."
   }
 }

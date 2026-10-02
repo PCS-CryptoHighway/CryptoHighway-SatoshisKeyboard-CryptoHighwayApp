@@ -1,27 +1,11 @@
 {
-  "detail.coreNftMint": {
-    "en": "Core NFT {{mint}}",
-    "tr": "Zincirde basılı eşya {{mint}}"
-  },
-  "detail.toNft": {
-    "en": "To NFT · {{h2o}} H2O",
-    "tr": "Zincirde bas · {{h2o}} H2O"
-  },
-  "detail.dice": {
-    "en": "+ and reforge roll the forge’s verifiable dice; nothing burns.",
-    "tr": "+ ve reforge, Quantum Reforge'un doğrulanabilir zarını atar; hiçbir şey yanmaz."
-  },
-  "toast.minted": {
-    "en": "Minted as a Metaplex Core NFT",
-    "tr": "Zincirde basılı eşya olarak basıldı"
-  },
   "focus.error.noFunds": {
     "en": "A session needs a {{stake}} stake",
-    "tr": "Seans için {{stake}} miktar gerekir"
+    "tr": "Seans için {{stake}} yatırmak gerekir"
   },
   "focus.stakeLabel": {
     "en": "Stake from your balance",
-    "tr": "Bakiyenden yatırılan miktar"
+    "tr": "Bakiyenden yatırılan"
   },
   "focus.lockOnButton": {
     "en": "LOCK ON {{coin}} · {{min}} MIN",

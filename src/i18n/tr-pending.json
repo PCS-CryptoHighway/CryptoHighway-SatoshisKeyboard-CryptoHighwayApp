@@ -6,7 +6,6 @@
     "wallet.sessionUntil",
     "wallet.connectHint",
     "nfts.empty",
-    "nfts.scrollKind",
     "activity.kind.SK_ARENA_STAKE",
     "activity.kind.SK_EVENT_BUY",
     "activity.kind.SK_LEGEND_CLAIM",
@@ -15,7 +14,6 @@
   ],
   "agent": [
     "route.forge",
-    "glossary.liquidation",
     "glossary.forge",
     "glossary.cutoff",
     "glossary.craft",
@@ -26,16 +24,12 @@
     "realTx.how",
     "realTx.gameOrReal",
     "order.ready",
-    "talk.who",
-    "reading.head",
-    "reading.leverage",
-    "says.copied"
+    "talk.who"
   ],
   "appbar": [
     "nav.forge",
     "guide.step.terminal.body",
-    "guide.step.end.body",
-    "balances.offline"
+    "guide.step.end.body"
   ],
   "arcade": [
     "desk.nextLocksIn",
@@ -45,11 +39,7 @@
     "board.empty"
   ],
   "boards": [
-    "hall.lead",
-    "hall.seeLeaders",
-    "hall.empty",
-    "hall.noteNoLanes",
-    "hall.notePartial"
+    "hall.seeLeaders"
   ],
   "btcfall": [
     "server.preview"
@@ -63,7 +53,6 @@
     "vote.nextSet",
     "vote.dlForge",
     "vote.noWeight",
-    "server.offline",
     "vote.refused.NO_WEIGHT",
     "vote.noWeightNoKeys",
     "vote.lockClosed"
@@ -73,10 +62,8 @@
   ],
   "forge": [
     "strike.refused.NO_FUNDS",
-    "strike.offline",
     "fairness.override",
-    "log.kind.keyboard",
-    "recipe.mint"
+    "log.kind.keyboard"
   ],
   "fx": [
     "cutoff.kickerPresenter",
@@ -85,7 +72,6 @@
     "cutoff.landed",
     "throne.backToForge",
     "throne.burned",
-    "transform.minted",
     "trialEnd.goToForge"
   ],
   "growth": [
@@ -391,30 +377,18 @@
     "transparency.page.connects.here"
   ],
   "inventory": [
-    "nft.core",
-    "scroll.counts",
-    "scroll.convert",
-    "toast.scrollMinted",
-    "toast.cosmeticMinted",
-    "cosmetic.convert"
+    "toast.cosmeticMinted"
   ],
   "launch": [
-    "toast.claimed",
     "feed.vested",
-    "detail.halfToCreator",
     "detail.vested",
-    "own.creatorFees",
-    "page.intro"
+    "feed.by",
+    "detail.by"
   ],
   "legend": [
-    "shield.downYours",
     "claim.forgeLink"
   ],
   "lfk": [
-    "detail.coreNftMint",
-    "detail.toNft",
-    "detail.dice",
-    "toast.minted",
     "focus.error.noFunds",
     "focus.stakeLabel",
     "focus.lockOnButton"
@@ -431,52 +405,27 @@
     "book.walks",
     "book.eatsOne",
     "book.eatsMany",
-    "chart.simBadge",
     "chart.h1",
-    "show.creatorSold",
-    "show.creatorSoldFell",
-    "show.creatorSoldFellHolder"
+    "chart.simBadge"
   ],
   "packs": [
-    "crate.forced",
-    "toast.offline"
+    "crate.forced"
   ],
   "terminal": [
-    "chart.line.TP",
-    "chart.line.SL",
-    "chart.line.TRAIL",
-    "feed.offlineCount",
     "ai.chip.brief",
     "ai.typing",
-    "intro.lanes.body",
-    "intro.trial.body",
     "order.problem.tp.long",
     "order.problem.tp.short",
     "order.problem.sl.long",
     "order.problem.sl.short",
-    "order.enterMargin",
     "order.optional",
-    "order.perHour",
-    "position.tp",
-    "position.sl",
-    "token.title",
-    "token.organicBuyers",
-    "server.code.MARGIN_TOO_SMALL",
     "server.code.trailPct",
-    "ranked.signedOut",
     "server.code.TRIAL_ENDED",
     "token.verified"
   ],
   "transparency": [
     "eyebrow",
     "addresses",
-    "figure.stockSub",
-    "emission.lead",
-    "leadLedger",
-    "ledger.stakedPaid",
-    "ledger.marginPaid"
-  ],
-  "wallet": [
-    "script.session"
+    "figure.stockSub"
   ]
 }

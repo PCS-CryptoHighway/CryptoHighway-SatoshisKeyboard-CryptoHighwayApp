@@ -1,20 +1,4 @@
 {
-  "chart.line.TP": {
-    "en": "TP",
-    "tr": "TP"
-  },
-  "chart.line.SL": {
-    "en": "SL",
-    "tr": "SL"
-  },
-  "chart.line.TRAIL": {
-    "en": "TRAIL",
-    "tr": "TRAIL"
-  },
-  "feed.offlineCount": {
-    "en": "{{n}} OFFLINE",
-    "tr": "{{n}} ÇEVRİMDIŞI"
-  },
   "ai.chip.brief": {
     "en": "Brief",
     "tr": "Özet"
@@ -23,73 +7,33 @@
     "en": "› reading the tape…",
     "tr": "› bant okunuyor…"
   },
-  "intro.lanes.body": {
-    "en": "Three daily lanes pay 625 KEYS each: trade PnL average and account % to their top 100 players, team to the top 100 teams.",
-    "tr": "Üç günlük kulvarın her biri 625 KEYS öder: işlem PnL ortalaması ve hesap % kendi ilk 100 oyuncusuna, takım ilk 100 takıma."
-  },
-  "intro.trial.body": {
-    "en": "The Quantum Reforge cost is what keeps fake accounts out of the KEYS lanes.",
-    "tr": "Sahte hesapları KEYS kulvarlarının dışında tutan şey Quantum Reforge bedelidir."
-  },
   "order.problem.tp.long": {
     "en": "Take-profit must be above the price for a long.",
-    "tr": "Long'da take-profit fiyatın üstünde olmalı."
+    "tr": "Long'da kâr al fiyatın üstünde olmalı."
   },
   "order.problem.tp.short": {
     "en": "Take-profit must be below the price for a short.",
-    "tr": "Short'ta take-profit fiyatın altında olmalı."
+    "tr": "Short'ta kâr al fiyatın altında olmalı."
   },
   "order.problem.sl.long": {
     "en": "Stop-loss must be below the price for a long.",
-    "tr": "Long'da stop-loss fiyatın altında olmalı."
+    "tr": "Long'da zarar durdur fiyatın altında olmalı."
   },
   "order.problem.sl.short": {
     "en": "Stop-loss must be above the price for a short.",
-    "tr": "Short'ta stop-loss fiyatın üstünde olmalı."
-  },
-  "order.enterMargin": {
-    "en": "Enter a margin first",
-    "tr": "Önce teminat gir"
+    "tr": "Short'ta zarar durdur fiyatın üstünde olmalı."
   },
   "order.optional": {
     "en": "Stop-loss, take-profit and trailing stop are optional",
-    "tr": "Stop-loss, take-profit ve trailing stop isteğe bağlı"
-  },
-  "order.perHour": {
-    "en": "{{value}} / h",
-    "tr": "{{value}} / sa"
-  },
-  "position.tp": {
-    "en": "TP",
-    "tr": "TP"
-  },
-  "position.sl": {
-    "en": "SL",
-    "tr": "SL"
-  },
-  "token.title": {
-    "en": "TOKEN REPORT CARD · {{market}}",
-    "tr": "TOKEN RAPORU · {{market}}"
-  },
-  "token.organicBuyers": {
-    "en": "Organic buyers, 24 h",
-    "tr": "Organik alıcılar, 24 sa"
-  },
-  "server.code.MARGIN_TOO_SMALL": {
-    "en": "This margin does not cover the opening costs.",
-    "tr": "Bu teminat açılış maliyetlerini karşılamıyor."
+    "tr": "Kâr al, zarar durdur ve izleyen stop isteğe bağlı"
   },
   "server.code.trailPct": {
     "en": "The trailing distance must be between 0 and 100%.",
-    "tr": "Trailing mesafesi %0 ile %100 arasında olmalı."
-  },
-  "ranked.signedOut": {
-    "en": "Ranked lanes are scored on the game server. Sign in to see your place.",
-    "tr": "Ranked kulvarları oyun sunucusunda puanlanır. Yerini görmek için giriş yap."
+    "tr": "İzleyen stop mesafesi %0 ile %100 arasında olmalı."
   },
   "server.code.TRIAL_ENDED": {
     "en": "This trial keyboard has gone back to the forge.",
-    "tr": "Bu deneme klavyesi forge'a geri döndü."
+    "tr": "Bu deneme klavyesi Quantum Reforge'a geri döndü."
   },
   "token.verified": {
     "en": "Jupiter verified",

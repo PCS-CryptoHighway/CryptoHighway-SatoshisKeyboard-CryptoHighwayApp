@@ -15,24 +15,12 @@
     "en": "Your {{side}} eats {{n}} levels, outlined.",
     "tr": "{{side}} emrin {{n}} seviye yer, çerçeveli."
   },
+  "chart.h1": {
+    "en": "1h",
+    "tr": "1sa"
+  },
   "chart.simBadge": {
     "en": "SIM",
     "tr": "SIM"
-  },
-  "chart.h1": {
-    "en": "1h",
-    "tr": "1s"
-  },
-  "show.creatorSold": {
-    "en": "The creator sold the launch bag.",
-    "tr": "Yaratıcı lansman çantasını sattı."
-  },
-  "show.creatorSoldFell": {
-    "en": "The creator sold the launch bag. The price fell {{pct}}%.",
-    "tr": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü."
-  },
-  "show.creatorSoldFellHolder": {
-    "en": "The creator sold the launch bag. The price fell {{pct}}%, and your bag with it.",
-    "tr": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü, çantan da onunla."
   }
 }

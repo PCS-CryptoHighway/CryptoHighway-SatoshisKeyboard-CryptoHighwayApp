@@ -1,26 +1,18 @@
 {
-  "toast.claimed": {
-    "en": "Claimed {{amount}} in creator fees",
-    "tr": "{{amount}} yaratıcı ücreti alındı"
-  },
   "feed.vested": {
     "en": "VESTED {{pct}}%",
-    "tr": "VESTING %{{pct}}"
-  },
-  "detail.halfToCreator": {
-    "en": "half to the creator",
-    "tr": "yarısı yaratıcıya"
+    "tr": "VESTED %{{pct}}"
   },
   "detail.vested": {
     "en": "{{pct}}% vested",
-    "tr": "%{{pct}} vesting'de"
+    "tr": "%{{pct}} vested"
   },
-  "own.creatorFees": {
-    "en": "creator fees",
-    "tr": "yaratıcı ücreti"
+  "feed.by": {
+    "en": "by {{creator}} · {{ago}} ago",
+    "tr": "yaratıcı {{creator}} · {{ago}} önce"
   },
-  "page.intro": {
-    "en": "Jupiter Studio’s bonding-curve rules, with virtual dollars. Buys push the price up the curve, a full curve graduates to a pool, and the creator earns half the fees. Pumps, snipers and rugs, without minting anything real.",
-    "tr": "Bağlanma eğrisiyle çıkış kuralları, sanal dolarla. Alımlar fiyatı eğride yukarı iter, dolan eğri havuza mezun olur ve yaratıcı ücretlerin yarısını kazanır. Pump'lar, sniper'lar ve rug'lar; gerçek hiçbir şey basmadan."
+  "detail.by": {
+    "en": "by {{creator}} · {{ago}} ago · virtual token, nothing minted",
+    "tr": "yaratıcı {{creator}} · {{ago}} önce · sanal token, hiçbir şey basılmadı"
   }
 }

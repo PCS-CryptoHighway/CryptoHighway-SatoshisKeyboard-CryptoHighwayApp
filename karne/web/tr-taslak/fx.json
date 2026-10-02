@@ -1,7 +1,7 @@
 {
   "cutoff.kickerPresenter": {
     "en": "CUTOFF · RUN BY THE PRESENTER",
-    "tr": "KESİM · SUNUMCU BAŞLATTI"
+    "tr": "CUTOFF · RUN BY THE PRESENTER"
   },
   "cutoff.rent": {
     "en": "Token account rent · −{{amount}} from your first KEYS reward",
@@ -17,18 +17,14 @@
   },
   "throne.backToForge": {
     "en": "Back to the forge",
-    "tr": "Forge'a dön"
+    "tr": "Quantum Reforge'a dön"
   },
   "throne.burned": {
     "en": "Primal Ancient Legendary burned · −21,000,000 key (0.21 KEYS) to the for-sale stock",
     "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,21 KEYS)"
   },
-  "transform.minted": {
-    "en": "Minted as a Metaplex Core NFT · {{mint}} · {{h2o}} H2O",
-    "tr": "Zincirde basıldı · {{mint}} · {{h2o}} H2O"
-  },
   "trialEnd.goToForge": {
     "en": "Go to the forge",
-    "tr": "Forge'a git"
+    "tr": "Quantum Reforge'a git"
   }
 }

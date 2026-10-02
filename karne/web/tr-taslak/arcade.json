@@ -5,11 +5,11 @@
   },
   "toast.refund": {
     "en": "{{market}} {{n}} MIN: level, stake back",
-    "tr": "{{market}} {{n}} DK: kilitle aynı seviye, miktar geri"
+    "tr": "{{market}} {{n}} DK: kilitle aynı seviye, yatırdığın tutar iade edildi"
   },
   "header.usOpenPresenter": {
     "en": "US EXCHANGE OPEN · PRESENTER",
-    "tr": "ABD BORSASI AÇIK · SUNUM"
+    "tr": "US EXCHANGE OPEN · PRESENTER"
   },
   "history.winStreak": {
     "en": "{{n}} wins in a row",

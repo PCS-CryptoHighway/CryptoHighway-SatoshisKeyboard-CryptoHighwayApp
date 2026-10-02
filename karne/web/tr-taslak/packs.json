@@ -1,10 +1,6 @@
 {
   "crate.forced": {
     "en": "Presenter override: this result was forced.",
-    "tr": "Sunum müdahalesi: bu sonuç zorla belirlendi."
-  },
-  "toast.offline": {
-    "en": "OFFLINE · the game server didn’t answer. If the pack opened, it is in your openings.",
-    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi. Paket açıldıysa açılışlarında görünür."
+    "tr": "Presenter override: this result was forced."
   }
 }

@@ -27,6 +27,7 @@
   "toast.giftUsed": "Hediye paketi zaten açıldı.",
   "toast.giftCosmeticOnly": "Hediye paketi bir kozmetik paketidir.",
   "toast.needKeys": "Bu paket için KEYS yetmiyor.",
+  "toast.offline": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi. Paket açıldıysa açılışlarında görünür.",
   "header.kicker": "PAKETLER",
   "header.title": "Bir sandık aç",
   "header.blurb": "Açık oranlar, doğrulanabilir zar ve çıkanı istemezsen açılış anında %85 geri.",

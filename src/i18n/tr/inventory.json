@@ -1,5 +1,6 @@
 {
   "nft.form": "Biçim",
+  "nft.core": "Zincirde basılı eşya {{address}}",
   "nft.inGameItem": "Oyun içi eşya",
   "card.turnAria": "Kartı çevir",
   "card.tapToTurn": "ÇEVİRMEK İÇİN DOKUN",
@@ -48,8 +49,11 @@
   "scroll.copy.blurb": "Quantum Reforge'da özdeş bir eşyanın yerine geçer.",
   "scroll.boost.name": "Boost Scroll",
   "scroll.boost.blurb": "Bir Quantum Reforge vuruşunu kesinleştirir.",
+  "scroll.counts": "{{plain}} oyun içi · {{nft}} zincirde basılı",
   "scroll.countServer": "{{n}} oyun içi",
+  "scroll.convert": "Birini zincirde basılı eşyaya dönüştür · {{cost}} H2O",
   "toast.convertNeeds": "Dönüştürmek {{cost}} H2O ister",
+  "toast.scrollMinted": "{{name}} zincirde basıldı",
   "toast.mintPaid": "Basım için {{cost}} H2O ödendi",
   "cosmetics.empty": "Henüz kozmetik yok. Bir paket aç, Günlük Seri'ni sürdür ya da Merge Fall ve PvP Arena'da kazan.",
   "cosmetics.unknownKind": "Bu sürümün kataloğunda yok",
@@ -59,5 +63,6 @@
   "cosmetics.toPacks": "Paketleri aç",
   "action.equip": "Kuşan",
   "action.forgeIt": "Reforge et",
-  "keyboard.trialNote": "Deneme klavyeleri reforge edilemez ve takas edilemez."
+  "keyboard.trialNote": "Deneme klavyeleri reforge edilemez ve takas edilemez.",
+  "cosmetic.convert": "Zincirde basılı eşyaya dönüştür · {{cost}} H2O"
 }

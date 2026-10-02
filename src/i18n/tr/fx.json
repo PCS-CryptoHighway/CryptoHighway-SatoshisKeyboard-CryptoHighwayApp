@@ -48,6 +48,7 @@
   "transform.powerReturns": "GÜÇ GERİ DÖNÜYOR",
   "transform.masterName": "Quantum Reforge Master {{tier}} +0",
   "transform.subtitle": "{{name}} · kaldıraç {{leverage}} kalır, sayaç sıfırlanır",
+  "transform.minted": "Zincirde basıldı · {{mint}} · {{h2o}} H2O",
   "trialEnd.aiPlus": "Geri mi istiyorsun? Reforge et. Standard'ın şimdiden +{{plus}}.",
   "trialEnd.aiZero": "Geri mi istiyorsun? Reforge et. Standard'ın +0'da bekliyor.",
   "trialEnd.title": "Deneme biter",

@@ -1,10 +1,6 @@
 {
-  "shield.downYours": {
-    "en": "No shield: any Primal Ancient Legendary owner who pays today takes it from you. Earn a reward in any Ranked KEYS lane at the cutoff to raise the shield.",
-    "tr": "Kalkan yok: bugün ödeyen her Primal Ancient Legendary sahibi onu senden alır. Kalkanı kaldırmak için kesimde herhangi bir Ranked KEYS kulvarında ödül kazan."
-  },
   "claim.forgeLink": {
     "en": "The forge ends at 250x",
-    "tr": "Reforge 250x'te biter"
+    "tr": "Quantum Reforge 250x'te biter"
   }
 }

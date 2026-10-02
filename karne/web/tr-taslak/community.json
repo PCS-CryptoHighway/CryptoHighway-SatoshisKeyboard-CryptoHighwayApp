@@ -9,11 +9,11 @@
   },
   "vote.forgeKeys": {
     "en": "FORGE KEYS",
-    "tr": "FORGE KEYS"
+    "tr": "REFORGE KEYS"
   },
   "vote.forgeKeysSub": {
     "en": "spent on your keyboards’ forge",
-    "tr": "klavyelerinin forge'una harcanan"
+    "tr": "klavyelerinin reforge'una harcanan"
   },
   "vote.topic.markets": {
     "en": "RANKED MARKET SET",
@@ -25,26 +25,22 @@
   },
   "vote.dlForge": {
     "en": "Forge KEYS",
-    "tr": "Forge KEYS"
+    "tr": "Reforge KEYS"
   },
   "vote.noWeight": {
     "en": "No weight yet: your keyboards have no forge KEYS. Lock KEYS to vote.",
-    "tr": "Henüz ağırlık yok: klavyelerinin forge KEYS'i yok. Oy vermek için KEYS kilitle."
-  },
-  "server.offline": {
-    "en": "OFFLINE · the game server did not answer.",
-    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi."
+    "tr": "Henüz ağırlık yok: klavyelerinin reforge KEYS'i yok. Oy vermek için KEYS kilitle."
   },
   "vote.refused.NO_WEIGHT": {
     "en": "No weight yet: weight is a keyboard’s forge KEYS or KEYS locked here.",
-    "tr": "Henüz ağırlık yok: ağırlık, bir klavyenin forge KEYS'i ya da burada kilitlenen KEYS'tir."
+    "tr": "Henüz ağırlık yok: ağırlık, bir klavyenin reforge KEYS'i ya da burada kilitlenen KEYS'tir."
   },
   "vote.noWeightNoKeys": {
     "en": "No weight yet: your keyboards have no forge KEYS, and KEYS are not in the game to lock.",
-    "tr": "Henüz ağırlık yok: klavyelerinin forge KEYS'i yok ve kilitlenecek KEYS henüz oyunda yok."
+    "tr": "Henüz ağırlık yok: klavyelerinin reforge KEYS'i yok ve kilitlenecek KEYS henüz oyunda yok."
   },
   "vote.lockClosed": {
     "en": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards’ forge KEYS.",
-    "tr": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın klavyelerinin forge KEYS'idir."
+    "tr": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın klavyelerinin reforge KEYS'idir."
   }
 }

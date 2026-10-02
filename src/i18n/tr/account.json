@@ -47,6 +47,7 @@
   "phantom.body": "Üründe bu adres herhangi bir Solana cüzdanında aynı KEYS, H2O ve NFT'lerle açılır ve aşağıdaki her imza bir gezginde açılır. Bu cüzdan yalnız bu tarayıcıda var.",
   "nfts.title": "NFT'LER · {{n}}",
   "nfts.mint": "{{kind}} · basım",
+  "nfts.scrollKind": "Scroll · zincirde basılı eşya",
   "activity.title": "HAREKETLER",
   "activity.empty": "Zincirde henüz hiçbir şey yok. İlk kesim ödülün 00:00 UTC'den saniyeler sonra burada görünür.",
   "activity.emptyServer": "Henüz hareket yok. Başlangıç paketi, paketler, Quantum Reforge vuruşları ve ödüller oyun sunucusu kaydettikçe burada görünür.",

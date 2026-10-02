@@ -21,19 +21,15 @@
   },
   "nfts.empty": {
     "en": "None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.",
-    "tr": "Henüz yok. Forge'da bir klavyeyi Paragon'a dönüştür ya da envanterindeki bir kozmetiği çevir."
-  },
-  "nfts.scrollKind": {
-    "en": "Scroll · Core NFT",
-    "tr": "Scroll · zincirde basılı eşya"
+    "tr": "Henüz yok. Quantum Reforge'da bir klavyeyi Paragon'a dönüştür ya da envanterindeki bir kozmetiği çevir."
   },
   "activity.kind.SK_ARENA_STAKE": {
     "en": "PvP Arena stake",
-    "tr": "PvP Arena bahsi"
+    "tr": "PvP Arena · yatırılan"
   },
   "activity.kind.SK_EVENT_BUY": {
     "en": "Event market stake",
-    "tr": "Olay piyasası bahsi"
+    "tr": "Olay piyasası · yatırılan"
   },
   "activity.kind.SK_LEGEND_CLAIM": {
     "en": "Satoshi’s Keyboard claim",
@@ -41,7 +37,7 @@
   },
   "activity.kind.SK_FOCUS_STAKE": {
     "en": "Focus session stake",
-    "tr": "Odak seansı bahsi"
+    "tr": "Odak seansı · yatırılan"
   },
   "card.signed": {
     "en": "signed · session key {{key}}",

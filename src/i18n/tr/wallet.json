@@ -30,6 +30,7 @@
   "script.passkey": "> bu cihazda passkey oluşturuluyor",
   "script.social": "> giriş yapılıyor: {{provider}}",
   "script.approve": "> onayla: {{provider}}",
+  "script.session": "> oturum anahtarı imzalanıyor · yalnız işlem · 24 sa",
   "script.connected": "> bağlandı",
   "approving.note": "Tek imza, dar kapsam, oynarken açılır pencere yok"
 }

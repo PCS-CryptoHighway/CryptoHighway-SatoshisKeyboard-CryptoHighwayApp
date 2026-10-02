@@ -231,6 +231,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   tr: {
     'info:craft.trial.how.1': { why: 'threat', allow: ['sahte hesap'] },
     'info:trial.unlock.how.2': { why: 'threat', allow: ['sahte hesaplara'] },
+    'terminal:intro.trial.body': { why: 'threat', allow: ['Sahte hesapları'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['sahte indirim'] },
   },
 }

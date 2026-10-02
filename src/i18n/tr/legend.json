@@ -11,6 +11,7 @@
   "shield.protected": "BUGÜN KORUMADA",
   "shield.vulnerable": "BUGÜN SAVUNMASIZ",
   "shield.up": "Son kesimde bir Ranked ödülünden 1 KEYS'lik kalkan çıktı. Sonraki kesime dek kimse onu alamaz.",
+  "shield.downYours": "Kalkan yok: bugün ödeyen her Primal Ancient Legendary sahibi onu senden alır. Kalkanı kaldırmak için kesimde herhangi bir Ranked KEYS kulvarında ödül kazan.",
   "shield.down": "Son kesimde Ranked ödülü yok, bu yüzden kalkan yok. Bugün ödeyen her Primal Ancient Legendary sahibi onu alır.",
   "nextCutoff": "sonraki kesime",
   "watching": "· izleyen {{n}} Primal Ancient Legendary sahibi: {{names}}",

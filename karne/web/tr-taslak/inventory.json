@@ -1,26 +1,6 @@
 {
-  "nft.core": {
-    "en": "Core NFT {{address}}",
-    "tr": "Zincirde basılı eşya {{address}}"
-  },
-  "scroll.counts": {
-    "en": "{{plain}} in-game · {{nft}} Core NFT",
-    "tr": "{{plain}} oyun içi · {{nft}} zincirde basılı"
-  },
-  "scroll.convert": {
-    "en": "Convert one to Core NFT · {{cost}} H2O",
-    "tr": "Birini zincirde basılı eşyaya dönüştür · {{cost}} H2O"
-  },
-  "toast.scrollMinted": {
-    "en": "{{name}} minted as a Core NFT",
-    "tr": "{{name}} zincirde basıldı"
-  },
   "toast.cosmeticMinted": {
     "en": "Minted as a Metaplex Core NFT",
-    "tr": "Metaplex Core NFT olarak basıldı"
-  },
-  "cosmetic.convert": {
-    "en": "Convert to Core NFT · {{cost}} H2O",
-    "tr": "Zincirde basılı eşyaya dönüştür · {{cost}} H2O"
+    "tr": "Zincirde basıldı"
   }
 }

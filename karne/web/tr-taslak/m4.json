@@ -5,7 +5,7 @@
   },
   "code.FORGE_NOT_OPEN": {
     "en": "this needs the verifiable dice of the forge",
-    "tr": "bunun için forge'un doğrulanabilir zarı gerekir"
+    "tr": "bunun için Quantum Reforge'un doğrulanabilir zarı gerekir"
   },
   "preview": {
     "en": "Numbers during play are a preview; the result is the game server's.",
@@ -13,10 +13,10 @@
   },
   "mf.dropsPending": {
     "en": "Cosmetic drops recorded: {{n}}. They reach your inventory when the forge opens.",
-    "tr": "Kaydedilen kozmetik düşüşler: {{n}}. Forge açılınca envanterine ulaşırlar."
+    "tr": "Kaydedilen kozmetik düşüşler: {{n}}. Quantum Reforge açılınca envanterine ulaşırlar."
   },
   "items.log.title": {
     "en": "FORGE RECORD",
-    "tr": "FORGE KAYDI"
+    "tr": "QUANTUM REFORGE KAYDI"
   }
 }

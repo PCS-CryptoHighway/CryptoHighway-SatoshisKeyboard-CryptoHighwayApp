@@ -3,20 +3,12 @@
     "en": "Not enough virtual dollars for this step.",
     "tr": "Bu adım için sanal dolar yetmiyor."
   },
-  "strike.offline": {
-    "en": "OFFLINE · the game server didn’t answer. If the strike went through, it is in the record.",
-    "tr": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi. Vuruş geçtiyse kayıttadır."
-  },
   "fairness.override": {
     "en": "· {{n}} presenter override",
-    "tr": "· {{n}} sunum müdahalesi"
+    "tr": "· {{n}} presenter override"
   },
   "log.kind.keyboard": {
     "en": "Keyboard",
-    "tr": "Keyboard"
-  },
-  "recipe.mint": {
-    "en": "Core NFT mint",
-    "tr": "Zincirde basım"
+    "tr": "Klavye"
   }
 }

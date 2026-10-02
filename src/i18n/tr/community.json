@@ -74,6 +74,7 @@
   "server.signed-out": "Giriş yapmış bir oyuncu gerekir: oyun sunucusu bunu yalnız bir hesaba gösterir.",
   "server.closed": "Oyun sunucusunda henüz açık değil.",
   "server.refused": "Oyun sunucusu reddetti ({{code}}).",
+  "server.offline": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi.",
   "server.malformed": "Oyun sunucusunun yanıtı okunamadı, bu yüzden hiçbir şey gösterilmiyor.",
   "council.noKeyboards": "Primal Ancient Legendary klavyeler henüz oyunda yok, bu yüzden bütün koltuklar boş.",
   "council.emptySeat": "boş",
