@@ -1,12 +1,19 @@
 {
   "eyebrow": "LEADERBOARDS",
+  "cutoffIn": "kesime",
   "group.fun": "FUN",
   "lane.play": "CryptoMarket",
+  "lane.arcade": "Arcade",
   "lane.lfa": "LFK",
+  "lane.mergeFall": "Merge Fall",
+  "lane.arena": "PvP Arena",
   "lane.volume": "Hacim",
   "period.daily": "GÜNLÜK",
   "period.weekly": "HAFTALIK",
   "period.monthly": "AYLIK",
   "period.all": "TÜM ZAMANLAR",
-  "hall.eyebrow": "ŞAMPİYONLAR SALONU"
+  "loadingBoard": "Tahta yükleniyor…",
+  "you": "Sen",
+  "hall.eyebrow": "ŞAMPİYONLAR SALONU",
+  "hall.lane.account": "HESAP %"
 }
