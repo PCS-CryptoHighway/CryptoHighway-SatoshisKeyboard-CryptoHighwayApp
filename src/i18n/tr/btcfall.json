@@ -1,8 +1,12 @@
 {
   "kicker": "BTC FALL",
   "hud.next": "SIRADAKİ",
+  "hud.best": "BURADA EN İYİ",
   "ladder.title": "MERDİVEN",
   "start.button": "BAŞLA",
+  "over.title": "KOŞU BİTTİ",
+  "over.sensor": "Kutu çizginin üstünde dolu kaldı.",
+  "over.out": "Bir coin kenardan taştı.",
   "over.again": "YENİDEN OYNA",
   "status.offline": "ÇEVRİMDIŞI"
 }
