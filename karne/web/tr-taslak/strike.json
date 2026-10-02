@@ -1,0 +1,42 @@
+{
+  "live.costs": {
+    "en": "Costs are on us for your First Strike",
+    "tr": "First Strike'ının maliyetleri bizden"
+  },
+  "result.beat": {
+    "en": "You beat <b>{{pct}}%</b> of players this minute",
+    "tr": "Bu dakika oyuncuların <b>%{{pct}}</b> kadarını geçtin"
+  },
+  "result.ranking": {
+    "en": "Ranking you against this minute…",
+    "tr": "Bu dakikanın oyuncularıyla sıralanıyorsun…"
+  },
+  "result.flat": {
+    "en": "Flat: the price held still. Nothing burned, no real money.",
+    "tr": "Başa baş: fiyat yerinde durdu. Hiçbir şey yanmadı, gerçek para yok."
+  },
+  "result.lost": {
+    "en": "nothing burned, no real money",
+    "tr": "hiçbir şey yanmadı, gerçek para yok"
+  },
+  "result.costs": {
+    "en": "Costs on us: this strike would have cost {{cost}}",
+    "tr": "Maliyetler bizden: bu strike {{cost}} tutardı"
+  },
+  "board.title": {
+    "en": "FIRST STRIKE · THIS MINUTE",
+    "tr": "İLK STRIKE · BU DAKİKA"
+  },
+  "arcade.result.title": {
+    "en": "ARCADE · {{market}} 1-MIN ROUND · RESULT",
+    "tr": "ARCADE · {{market}} 1 DAKİKALIK TUR · SONUÇ"
+  },
+  "arcade.pick": {
+    "en": "Pick a side before the lock. ↑ and ↓ work too.",
+    "tr": "Kilitten önce bir taraf seç. ↑ ve ↓ da çalışır."
+  },
+  "arcade.toast.nextRound": {
+    "en": "The next round starts in 0:12.",
+    "tr": "Sonraki tur 0:12 içinde başlar."
+  }
+}
