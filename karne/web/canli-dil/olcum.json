@@ -1,0 +1,546 @@
+[
+  {
+    "file": "landing-en-393.png",
+    "path": "/fun/?lang=en",
+    "htmlLang": "en",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 357
+  },
+  {
+    "file": "landing-tr-393.png",
+    "path": "/fun/?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 357
+  },
+  {
+    "file": "landing-en-desktop.png",
+    "path": "/fun/?lang=en",
+    "htmlLang": "en",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 365
+  },
+  {
+    "file": "landing-tr-desktop.png",
+    "path": "/fun/?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 367
+  },
+  {
+    "file": "landing-en-768.png",
+    "path": "/fun/?lang=en",
+    "htmlLang": "en",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 365
+  },
+  {
+    "file": "landing-tr-768.png",
+    "path": "/fun/?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 367
+  },
+  {
+    "file": "landing-en-1280.png",
+    "path": "/fun/?lang=en",
+    "htmlLang": "en",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 365
+  },
+  {
+    "file": "landing-tr-1280.png",
+    "path": "/fun/?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": null,
+    "navWrapped": false,
+    "chip": null,
+    "strip": {
+      "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK",
+      "shown": true
+    },
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 367
+  },
+  {
+    "file": "terminal-en-393.png",
+    "path": "/fun/terminal?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " LIVE DATA · VIRTUAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1708
+  },
+  {
+    "file": "terminal-tr-393.png",
+    "path": "/fun/terminal?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " CANLI VERİ · SANAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1723
+  },
+  {
+    "file": "terminal-en-desktop.png",
+    "path": "/fun/terminal?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1603
+  },
+  {
+    "file": "terminal-tr-desktop.png",
+    "path": "/fun/terminal?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1615
+  },
+  {
+    "file": "terminal-en-768.png",
+    "path": "/fun/terminal?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1732
+  },
+  {
+    "file": "terminal-tr-768.png",
+    "path": "/fun/terminal?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1746
+  },
+  {
+    "file": "terminal-en-1280.png",
+    "path": "/fun/terminal?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1603
+  },
+  {
+    "file": "terminal-tr-1280.png",
+    "path": "/fun/terminal?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1615
+  },
+  {
+    "file": "manipulation-en-393.png",
+    "path": "/fun/manipulation?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " LIVE DATA · VIRTUAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1209
+  },
+  {
+    "file": "manipulation-tr-393.png",
+    "path": "/fun/manipulation?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " CANLI VERİ · SANAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1212
+  },
+  {
+    "file": "manipulation-en-desktop.png",
+    "path": "/fun/manipulation?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1104
+  },
+  {
+    "file": "manipulation-tr-desktop.png",
+    "path": "/fun/manipulation?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1104
+  },
+  {
+    "file": "manipulation-en-768.png",
+    "path": "/fun/manipulation?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1233
+  },
+  {
+    "file": "manipulation-tr-768.png",
+    "path": "/fun/manipulation?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1235
+  },
+  {
+    "file": "manipulation-en-1280.png",
+    "path": "/fun/manipulation?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1104
+  },
+  {
+    "file": "manipulation-tr-1280.png",
+    "path": "/fun/manipulation?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1104
+  },
+  {
+    "file": "events-en-393.png",
+    "path": "/fun/events?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " LIVE DATA · VIRTUAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1027
+  },
+  {
+    "file": "events-tr-393.png",
+    "path": "/fun/events?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": " CANLI VERİ · SANAL $ i",
+      "shown": false
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1032
+  },
+  {
+    "file": "events-en-desktop.png",
+    "path": "/fun/events?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 922
+  },
+  {
+    "file": "events-tr-desktop.png",
+    "path": "/fun/events?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 924
+  },
+  {
+    "file": "events-en-768.png",
+    "path": "/fun/events?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1051
+  },
+  {
+    "file": "events-tr-768.png",
+    "path": "/fun/events?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 1055
+  },
+  {
+    "file": "events-en-1280.png",
+    "path": "/fun/events?lang=en",
+    "htmlLang": "en",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "LIVE DATA · VIRTUAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 922
+  },
+  {
+    "file": "events-tr-1280.png",
+    "path": "/fun/events?lang=tr",
+    "htmlLang": "tr",
+    "headerClipped": false,
+    "navWrapped": false,
+    "chip": {
+      "text": "CANLI VERİ · SANAL $\ni",
+      "shown": true
+    },
+    "strip": null,
+    "liveLanguageWords": [],
+    "consoleErrors": [],
+    "overflow": false,
+    "playerRequests": [],
+    "chars": 924
+  }
+]
