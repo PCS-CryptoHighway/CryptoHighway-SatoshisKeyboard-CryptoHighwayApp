@@ -104,7 +104,7 @@ describe('info sheets: server catalog parity', () => {
   })
 
   it('a group the server has not approved in Turkish falls back to English, counted', () => {
-    for (const id of ids.filter((i) => source.trWaitingGroups.includes(INFO[i as InfoId].group))) {
+    for (const id of ids.filter((i) => (source.trWaitingGroups as string[]).includes(INFO[i as InfoId].group))) {
       expect(pending.has(`${id}.title`), id).toBe(true)
       setLang('tr')
       expect(infoEntry(id as InfoId).title, id).toBe(en[`${id}.title`])

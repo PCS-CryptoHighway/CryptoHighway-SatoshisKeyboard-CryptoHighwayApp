@@ -65,7 +65,7 @@ const AMBIENT = [
   'what is H2O even for',
   'H2O cools the AI, read the i sheet',
   'rugged on the launchpad lol',
-  'sKEYS pumping on the sim market',
+  'sKEYS pumping on the in-game market',
   '250x is a lifestyle',
   'stop-loss saved me',
   'took profit, touching grass',

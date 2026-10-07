@@ -32,12 +32,12 @@ export type ManipInstrument = {
 // launched, traded on real orders. Outside the test runner none of these copies is listed and their seeded valuation
 // never answers; the table stays only for the labels on the player's own past orders and positions.
 const COPIES: readonly ManipInstrument[] = [
-  { id: 'KEYS', name: 'Sim KEYS', short: 'sKEYS', unit: '1 sim KEYS = 100,000,000 sim key', anchor: 1.04, vol: 0.16, depth: 2_000, tick: 0.001, halfLifeMs: 4 * 60_000 },
-  { id: 'H2O', name: 'Sim H2O', short: 'sH2O', unit: '1 sim H2O', anchor: 0.1, vol: 0.2, depth: 1_400, tick: 0.0012, halfLifeMs: 5 * 60_000 },
-  { id: 'GOLD', name: 'Sim gold', short: 'sGOLD', unit: '100 sim gold', anchor: 1, vol: 0.18, depth: 900, tick: 0.0015, halfLifeMs: 6 * 60_000 },
-  { id: 'PARAGON', name: 'Sim Paragon keyboard', short: 'sPARAGON', unit: 'floor of one sim Paragon keyboard NFT', anchor: 120, vol: 0.3, depth: 480, tick: 0.004, halfLifeMs: 12 * 60_000 },
-  { id: 'PAL', name: 'Sim Primal Ancient Legendary keyboard', short: 'sPAL', unit: 'floor of one sim Primal Ancient Legendary keyboard NFT', anchor: 14_000, vol: 0.34, depth: 2_600, tick: 0.006, halfLifeMs: 20 * 60_000 },
-  { id: 'RELIC', name: 'Sim relic cosmetic', short: 'sRELIC', unit: 'floor of one sim relic cosmetic NFT', anchor: 45, vol: 0.38, depth: 260, tick: 0.005, halfLifeMs: 15 * 60_000 },
+  { id: 'KEYS', name: 'In-game KEYS', short: 'sKEYS', unit: '1 in-game KEYS = 100,000,000 in-game key', anchor: 1.04, vol: 0.16, depth: 2_000, tick: 0.001, halfLifeMs: 4 * 60_000 },
+  { id: 'H2O', name: 'In-game H2O', short: 'sH2O', unit: '1 in-game H2O', anchor: 0.1, vol: 0.2, depth: 1_400, tick: 0.0012, halfLifeMs: 5 * 60_000 },
+  { id: 'GOLD', name: 'In-game gold', short: 'sGOLD', unit: '100 in-game gold', anchor: 1, vol: 0.18, depth: 900, tick: 0.0015, halfLifeMs: 6 * 60_000 },
+  { id: 'PARAGON', name: 'In-game Paragon keyboard', short: 'sPARAGON', unit: 'floor of one in-game Paragon keyboard NFT', anchor: 120, vol: 0.3, depth: 480, tick: 0.004, halfLifeMs: 12 * 60_000 },
+  { id: 'PAL', name: 'In-game Primal Ancient Legendary keyboard', short: 'sPAL', unit: 'floor of one in-game Primal Ancient Legendary keyboard NFT', anchor: 14_000, vol: 0.34, depth: 2_600, tick: 0.006, halfLifeMs: 20 * 60_000 },
+  { id: 'RELIC', name: 'In-game relic cosmetic', short: 'sRELIC', unit: 'floor of one in-game relic cosmetic NFT', anchor: 45, vol: 0.38, depth: 260, tick: 0.005, halfLifeMs: 15 * 60_000 },
 ]
 
 export const MANIP_INSTRUMENTS: readonly ManipInstrument[] = SIM_CROWD ? COPIES : []

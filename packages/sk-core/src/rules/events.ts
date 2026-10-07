@@ -74,8 +74,8 @@ const MATCHES = [
 ] as const
 
 const MACRO = [
-  { title: 'Demo inflation print above 3.0%?', detail: 'A demo economic release with a simulated result.' },
-  { title: 'Demo rate decision: rates held?', detail: 'A demo central bank meeting with a simulated result.' },
+  { title: 'Generated inflation print above 3.0%?', detail: 'A generated economic release; the game draws its result.' },
+  { title: 'Generated rate decision: rates held?', detail: 'A generated central bank meeting; the game draws its result.' },
 ] as const
 
 // Sports and economics events for a UTC day. Their results are simulated in the prototype.
@@ -105,8 +105,8 @@ export function demoMarkets(seed: string, now: number): EventMarket[] {
     resolved: null,
   })
   return [
-    make('sports-a', 'sports', `${matchA[0]} to beat ${matchA[1]}?`, 'A demo match with a simulated result.', at(19)),
-    make('sports-b', 'sports', `${matchB[0]} to beat ${matchB[1]}?`, 'A demo match with a simulated result.', at(21.5)),
+    make('sports-a', 'sports', `${matchA[0]} to beat ${matchA[1]}?`, 'A generated match; the game draws its result.', at(19)),
+    make('sports-b', 'sports', `${matchB[0]} to beat ${matchB[1]}?`, 'A generated match; the game draws its result.', at(21.5)),
     make('macro', 'economics', macro.title, macro.detail, at(14)),
   ]
 }

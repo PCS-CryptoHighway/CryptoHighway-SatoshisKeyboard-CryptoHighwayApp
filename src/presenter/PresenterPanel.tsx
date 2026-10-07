@@ -463,7 +463,7 @@ export function PresenterPanel() {
             Replay trial: {tierName(tier)}
           </Btn>
         ))}
-        <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
+        <Btn onClick={() => useGame.getState().resetDemo()}>Reset session</Btn>
       </div>
     </aside>
   )

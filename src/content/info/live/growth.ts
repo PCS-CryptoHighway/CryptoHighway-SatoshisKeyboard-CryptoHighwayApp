@@ -171,7 +171,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Selected', inst.short],
       ['Unit', inst.unit],
-      ['Sim price', `$${fmtPrice(mid)}`],
+      ['In-game price', `$${fmtPrice(mid)}`],
       ['Start price', `$${fmtPrice(inst.anchor)}`],
     ]
   },
