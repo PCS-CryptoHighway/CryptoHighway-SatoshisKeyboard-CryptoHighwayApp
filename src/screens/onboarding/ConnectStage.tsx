@@ -31,7 +31,7 @@ function ConnectOffer() {
       className="w-full max-w-[560px] rounded-lg border border-amber bg-panel/95 p-4 text-center shadow-2xl sm:p-5"
     >
       <p className="text-base font-bold sm:text-lg">{t('wallet:offer.title')}</p>
-      <p className="mt-1 text-sm text-amber-dim">{t('wallet:offer.sub', { gold: fmtAmount(gold) })}</p>
+      <p className="mt-1 text-sm text-amber-dim">{t('wallet:offer.sub', { gold: fmtAmount(gold, currentLang()) })}</p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button
           type="button"
@@ -102,7 +102,7 @@ function Identity() {
         <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel/90 px-3 py-2 text-left text-xs">
           <div>
             <div className="font-bold">{keyboardName('standard', 0)}</div>
-            <div className="text-amber-dim">{t('wallet:identity.levels', { leverage: fmtLeverage(leverageOf('standard', 0)) })}</div>
+            <div className="text-amber-dim">{t('wallet:identity.levels', { leverage: fmtLeverage(leverageOf('standard', 0), currentLang()) })}</div>
           </div>
           <Info id="bar.standard" />
         </div>

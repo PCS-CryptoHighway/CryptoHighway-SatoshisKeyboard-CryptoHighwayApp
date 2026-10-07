@@ -13,6 +13,7 @@ import { useGame } from '../../store/store'
 import { Info } from '../info/Info'
 import { KeyboardArt, type KeyboardApi } from '../keyboard/KeyboardArt'
 import { TIER_LOOK } from '../keyboard/tierPalette'
+import { currentLang } from '../../i18n/lang'
 
 // Minute 10 and minute 20: a stronger trial keyboard wakes up.
 export function TrialUnlockCinematic() {
@@ -73,7 +74,7 @@ export function TrialUnlockCinematic() {
         <p className="mt-3 text-sm text-amber/90">{TIER_LOOK[show.tier].describe}</p>
         <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-xs tabular-nums text-amber-dim">
           <span>{keyboardName(show.tier, show.plus)}</span>
-          <span className="font-bold text-amber">{fmtLeverage(leverageOf(show.tier, show.plus))}</span>
+          <span className="font-bold text-amber">{fmtLeverage(leverageOf(show.tier, show.plus), currentLang())}</span>
           <span>{t('trialUnlock.timeLeft', { time: fmtClock(remaining) })}</span>
           <Info id="trial.unlock" />
         </p>

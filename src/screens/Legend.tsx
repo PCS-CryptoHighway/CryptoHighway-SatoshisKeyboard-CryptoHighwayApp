@@ -16,6 +16,7 @@ import { play } from '../fx/audio'
 import { claimThroneOnServer, useServerLegend } from '../store/sunucu/topluluk'
 import { useGame } from '../store/store'
 import { i18n, useTranslation } from '../i18n'
+import { currentLang } from '../i18n/lang'
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
@@ -192,7 +193,7 @@ export function Legend() {
                     )}
                   </Requirement>
                   <Requirement ok={req.keys}>
-                    {t('claim.price', { have: legend.claim.haveKeyUnits == null ? '—' : fmtKeys(legend.claim.haveKeyUnits, 2) })}
+                    {t('claim.price', { have: legend.claim.haveKeyUnits == null ? '—' : fmtKeys(legend.claim.haveKeyUnits, currentLang(), 2) })}
                   </Requirement>
                   <Requirement ok={req.wallet}>{t('claim.wallet')}</Requirement>
                   {current && <Requirement ok={req.shieldDown}>{t('claim.noShield')}</Requirement>}

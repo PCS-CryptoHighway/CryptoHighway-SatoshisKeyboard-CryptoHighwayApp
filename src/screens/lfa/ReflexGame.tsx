@@ -28,6 +28,7 @@ import { lfaLoadout, useGame, type LfaRun } from '../../store/store'
 import { LaserRun, type LaserLoadoutItem, type LaserSummary } from './laserRun'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
+import { currentLang } from '../../i18n/lang'
 
 type Hud = { left: number; score: number; combo: number; windowPct: number; hits: number; misses: number }
 type Pop = { id: number; x: number; y: number; text: string; tone: 'hit' | 'drop' | 'bad' }
@@ -148,7 +149,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         say(t('banner.drop', { item: LFA_BASE_BY_ID[drop.baseId].name, rarity: RARITY_LABEL[drop.rarity] }), RARITY_COLOR[drop.rarity])
       } else {
         play('chime', { gain: 0.5 })
-        say(t('banner.dropGold', { gold: fmtInt(drop.gold) }))
+        say(t('banner.dropGold', { gold: fmtInt(drop.gold, currentLang()) }))
       }
       return 1
     }
@@ -158,7 +159,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       say(t('banner.drop', { item: itemName(grant.item), rarity: RARITY_LABEL[grant.item.rarity] }), RARITY_COLOR[grant.item.rarity])
     } else {
       play('chime', { gain: 0.5 })
-      say(t('banner.dropGold', { gold: fmtInt(grant.gold) }))
+      say(t('banner.dropGold', { gold: fmtInt(grant.gold, currentLang()) }))
     }
     return 1
   }
@@ -325,7 +326,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
           kbRef.current?.setHeat(Math.min(1, combo / 25))
           play('zap', { gain: 0.45, rate: 1 + Math.min(combo, REFLEX.comboCap) / 80 })
           burst(tg.code, 'spark', 8 + Math.min(30, combo), 0.7 + Math.min(combo, 40) / 60)
-          pop(tg.code, `+${fmtInt(points)}`, 'hit')
+          pop(tg.code, `+${fmtInt(points, currentLang())}`, 'hit')
           // A new tier of 10: the keyboard pulses; the roll (if any is left) follows in drop().
           const tierNow = Math.floor(combo / REFLEX.dropEvery)
           if (tierNow > tierSeen) {
@@ -461,7 +462,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
             {t('reflex.score')} <Info id="lfa.reflex" />
           </p>
-          <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(hud.score)}</p>
+          <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(hud.score, currentLang())}</p>
         </div>
         <div>
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
@@ -554,7 +555,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
                   {shown.grade}
                 </motion.p>
                 <p className="flex items-center gap-1.5 text-sm tabular-nums">
-                  {t('reflex.resultLine', { score: fmtInt(shown.score), combo: shown.combo, hits: shown.hits, misses: shown.misses })} <Info id="lfa.grade" />
+                  {t('reflex.resultLine', { score: fmtInt(shown.score, currentLang()), combo: shown.combo, hits: shown.hits, misses: shown.misses })} <Info id="lfa.grade" />
                 </p>
                 {shown.gold != null && (
                   <p className="text-sm tabular-nums text-amber">

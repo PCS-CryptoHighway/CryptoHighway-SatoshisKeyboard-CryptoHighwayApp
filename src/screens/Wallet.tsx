@@ -54,9 +54,9 @@ function ActivityRow({ a }: { a: SkActivity }) {
   const known = (ACTIVITY_KINDS as readonly string[]).includes(a.kind)
   const parts = [
     a.usdCents !== 0 ? signed(a.usdCents, fmtUsd(Math.abs(centsToUsd(a.usdCents)), currentLang())) : '',
-    a.gold !== 0 ? t('activity.gold', { n: signed(a.gold, fmtAmount(Math.abs(a.gold), 1)) }) : '',
+    a.gold !== 0 ? t('activity.gold', { n: signed(a.gold, fmtAmount(Math.abs(a.gold), currentLang(), 1)) }) : '',
     ...a.items.map((i) => {
-      const n = signed(i.quantity, i.itemCode === 'H2O' ? fmtAmount(Math.abs(centiToH2o(i.quantity)), 2) : fmtAmount(Math.abs(i.quantity), 0))
+      const n = signed(i.quantity, i.itemCode === 'H2O' ? fmtAmount(Math.abs(centiToH2o(i.quantity)), currentLang(), 2) : fmtAmount(Math.abs(i.quantity), currentLang(), 0))
       const key = ITEM_KEYS[i.itemCode]
       return key ? t(key, { n }) : t('activity.item.other', { n, code: i.itemCode })
     }),
@@ -117,7 +117,7 @@ export function Wallet() {
                     <dt className="flex items-center gap-1 text-[9px] tracking-[0.15em] text-amber-dim">
                       {t('game.gold')} <Info id="bar.gold" />
                     </dt>
-                    <dd className="text-amber">{t('game.goldAmount', { n: fmtAmount(w.balances.gold, 1) })}</dd>
+                    <dd className="text-amber">{t('game.goldAmount', { n: fmtAmount(w.balances.gold, currentLang(), 1) })}</dd>
                   </div>
                 </dl>
               </section>
@@ -125,9 +125,9 @@ export function Wallet() {
               <section className="rounded-lg border border-line bg-panel px-3 py-1">
                 {/* ⓘ ids are the server's: its `wallet.keys` page is the wallet's H2O page; KEYS come from the Ranked lanes. */}
                 <ul>
-                  <TokenRow symbol="H2O" name="H2O" info={<Info id="wallet.keys" />} note={t('token.inGame')} amount={`${fmtAmount(centiToH2o(w.balances.h2oCenti), 2)} H2O`} />
+                  <TokenRow symbol="H2O" name="H2O" info={<Info id="wallet.keys" />} note={t('token.inGame')} amount={`${fmtAmount(centiToH2o(w.balances.h2oCenti), currentLang(), 2)} H2O`} />
                   {w.balances.keyUnits != null && (
-                    <TokenRow symbol="KEYS" name="KEYS" info={<Info id="craft.lanes" />} note={t('token.keysInGame')} amount={fmtKeys(w.balances.keyUnits, 2)} />
+                    <TokenRow symbol="KEYS" name="KEYS" info={<Info id="craft.lanes" />} note={t('token.keysInGame')} amount={fmtKeys(w.balances.keyUnits, currentLang(), 2)} />
                   )}
                 </ul>
               </section>

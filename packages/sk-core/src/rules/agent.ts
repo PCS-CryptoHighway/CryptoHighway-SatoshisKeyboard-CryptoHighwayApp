@@ -209,11 +209,11 @@ function balanceText(ctx: AgentContext): AgentText {
   const batteries = Math.floor((b.gold + 1e-9) / lev)
   return say('balance.line', {
     usd: fmtUsd(b.usd, ctx.lang),
-    gold: fmtAmount(b.gold, 1),
-    h2o: fmtAmount(b.h2o, 1),
-    keys: fmtKeys(b.key),
+    gold: fmtAmount(b.gold, ctx.lang, 1),
+    h2o: fmtAmount(b.h2o, ctx.lang, 1),
+    keys: fmtKeys(b.key, ctx.lang),
     batteries: plural(batteries, 'playBattery', 'playBatteries'),
-    lev: fmtLeverage(lev),
+    lev: fmtLeverage(lev, ctx.lang),
   })
 }
 
@@ -225,10 +225,10 @@ function positionText(ctx: AgentContext): AgentText {
     return say('position.line', {
       side: p.side.toUpperCase(),
       market: p.marketId,
-      lev: fmtLeverage(p.leverage),
+      lev: fmtLeverage(p.leverage, ctx.lang),
       pnl: fmtSignedUsd(p.pnlNet, ctx.lang),
-      pct: fmtPct(p.pnlPct),
-      liq: fmtPrice(p.liqPrice),
+      pct: fmtPct(p.pnlPct, ctx.lang),
+      liq: fmtPrice(p.liqPrice, ctx.lang),
       away: away.toFixed(2),
       tight: away < 1.5 ? say('position.tight') : '',
     })
@@ -284,8 +284,12 @@ export function parseRealTx(text: string): RealTxRequest | null {
   return null
 }
 
+// Lines built without a context (a reading, a line the AI says on its own, a transaction's description) write their
+// numbers in the interface language at the moment they are built — the same rule as currentLang() on a screen.
+const uiLang = (): MoneyLang => ((i18next.language ?? '').toLowerCase().startsWith('tr') ? 'tr' : 'en')
+
 export function describeTx(tx: RealTxRequest): Msg {
-  return say(tx.amountIn === 'to' ? 'tx.buy' : 'tx.swap', { amount: fmtAmount(tx.amount, 4), from: tx.from, to: tx.to })
+  return say(tx.amountIn === 'to' ? 'tx.buy' : 'tx.swap', { amount: fmtAmount(tx.amount, uiLang(), 4), from: tx.from, to: tx.to })
 }
 
 export const REAL_TX = {
@@ -323,10 +327,10 @@ function conditionReply(text: string, words: readonly string[], ctx: AgentContex
   const op: 'above' | 'below' = /\b(above|over|breaks)\b|>/.test(text) ? 'above' : /\b(below|under|loses)\b|</.test(text) ? 'below' : current != null && price < current ? 'below' : 'above'
   const then: Side | null = /\bthen\s+(long|buy)\b|\bprefill\s+(a\s+)?long\b/.test(text) ? 'long' : /\bthen\s+(short|sell)\b|\bprefill\s+(a\s+)?short\b/.test(text) ? 'short' : null
   const already = current != null && (op === 'above' ? current >= price : current <= price)
-  const now = current != null ? say('cond.now', { price: fmtPrice(current) }) : ''
+  const now = current != null ? say('cond.now', { price: fmtPrice(current, ctx.lang) }) : ''
   const after = then ? say('cond.afterFill', { side: then.toUpperCase() }) : say('cond.afterTell')
   return {
-    reply: say('cond.waiting', { market, op: opWord(op), price: fmtPrice(price), now, after, already: already ? say('cond.already') : '' }),
+    reply: say('cond.waiting', { market, op: opWord(op), price: fmtPrice(price, ctx.lang), now, after, already: already ? say('cond.already') : '' }),
     action: { type: 'condition', condition: { market, op, price, then } },
   }
 }
@@ -416,7 +420,7 @@ function understand(input: string, ctx: AgentContext): Said {
       reply:
         list.length === 0
           ? say('cond.listEmpty', { max: scope.conditions })
-          : list.map((c) => say('cond.listLine', { market: c.market, op: opWord(c.op), price: fmtPrice(c.price), then: c.then ? say('cond.listThen', { side: sideWord(c.then) }) : '' })),
+          : list.map((c) => say('cond.listLine', { market: c.market, op: opWord(c.op), price: fmtPrice(c.price, ctx.lang), then: c.then ? say('cond.listThen', { side: sideWord(c.then) }) : '' })),
       action: null,
     }
   }
@@ -543,20 +547,20 @@ export function readingMsg(market: MarketId, r: MarketReading, ctx: Pick<AgentCo
   const scope = scopeOf(ctx.tier)
   const lean = say(`reading.lean.${r.trend}`)
   const lines: AgentText[] = [
-    say('reading.head', { market, price: fmtPrice(r.price), h1: fmtPct(r.change1h), m15: fmtPct(r.change15m), low: fmtPrice(r.low1h), high: fmtPrice(r.high1h), lean }),
+    say('reading.head', { market, price: fmtPrice(r.price, uiLang()), h1: fmtPct(r.change1h, uiLang()), m15: fmtPct(r.change15m, uiLang()), low: fmtPrice(r.low1h, uiLang()), high: fmtPrice(r.high1h, uiLang()), lean }),
   ]
   if (scope.deep) {
     if (r.ema20 != null && r.ema50 != null) {
       const up = r.ema20 >= r.ema50
-      lines.push(say(up ? 'reading.emaUp' : 'reading.emaDown', { vol: r.volPct.toFixed(3), atr: fmtPrice(r.atr) }))
+      lines.push(say(up ? 'reading.emaUp' : 'reading.emaDown', { vol: r.volPct.toFixed(3), atr: fmtPrice(r.atr, uiLang()) }))
     }
-    lines.push(say('reading.levels', { low: fmtPrice(r.low1h), high: fmtPrice(r.high1h) }))
-    if (ctx.leverage) lines.push(say('reading.leverage', { lev: fmtLeverage(ctx.leverage), liq: Math.max(0, 100 / ctx.leverage - 0.2).toFixed(1), move: ctx.leverage.toFixed(1) }))
+    lines.push(say('reading.levels', { low: fmtPrice(r.low1h, uiLang()), high: fmtPrice(r.high1h, uiLang()) }))
+    if (ctx.leverage) lines.push(say('reading.leverage', { lev: fmtLeverage(ctx.leverage, uiLang()), liq: Math.max(0, 100 / ctx.leverage - 0.2).toFixed(1), move: ctx.leverage.toFixed(1) }))
   } else {
     lines.push(say('reading.locked'))
   }
   if (scope.crossMarket && other) {
-    lines.push(say(Math.abs(r.change1h) >= Math.abs(other.change1h) ? 'reading.crossHarder' : 'reading.crossSofter', { other: other.market, pct: fmtPct(other.change1h), market }))
+    lines.push(say(Math.abs(r.change1h) >= Math.abs(other.change1h) ? 'reading.crossHarder' : 'reading.crossSofter', { other: other.market, pct: fmtPct(other.change1h, uiLang()), market }))
   }
   lines.push(say('reading.footer'))
   return lines
@@ -581,20 +585,20 @@ export function conditionMet(c: Pick<AgentCondition, 'op' | 'price'>, price: num
 // Lines the AI says on its own when something happens. It speaks; it never acts.
 export const AGENT_SAYS = {
   liquidationClose: (market: MarketId, side: Side, price: number, liq: number): AgentText =>
-    say('says.liquidationClose', { market, side: sideWord(side), price: fmtPrice(price), liq: fmtPrice(liq) }),
+    say('says.liquidationClose', { market, side: sideWord(side), price: fmtPrice(price, uiLang()), liq: fmtPrice(liq, uiLang()) }),
   rankDropped: (label: string, before: number, after: number): AgentText => say('says.rankDropped', { label, before, after }),
   bigLiquidation: (market: MarketId, leverage: number, side: Side, size: string): AgentText => say('says.bigLiquidation', { leverage, side: sideWord(side), market, size }),
-  watchMove: (market: MarketId, pct: number): AgentText => say('says.watchMove', { market, pct: fmtPct(pct), brief: market.toLowerCase() }),
+  watchMove: (market: MarketId, pct: number): AgentText => say('says.watchMove', { market, pct: fmtPct(pct, uiLang()), brief: market.toLowerCase() }),
   conditionHit: (c: Pick<AgentCondition, 'market' | 'op' | 'price' | 'then'>, price: number): AgentText =>
     say('says.conditionHit', {
       market: c.market,
       op: opWord(c.op),
-      price: fmtPrice(c.price),
-      now: fmtPrice(price),
+      price: fmtPrice(c.price, uiLang()),
+      now: fmtPrice(price, uiLang()),
       filled: c.then ? say('says.conditionFilled', { side: c.then.toUpperCase(), market: c.market }) : '',
     }),
   copied: (handle: string, market: MarketId, side: Side, leverage: number | null): AgentText =>
-    say('says.copied', { handle, side: side.toUpperCase(), market, lev: leverage != null ? say('says.copiedLeverage', { lev: fmtLeverage(leverage) }) : '' }),
+    say('says.copied', { handle, side: side.toUpperCase(), market, lev: leverage != null ? say('says.copiedLeverage', { lev: fmtLeverage(leverage, uiLang()) }) : '' }),
   realTxCancelled: (): AgentText => say('says.realTxCancelled'),
   realTxDemo: (): AgentText => say('says.realTxDemo'),
 }

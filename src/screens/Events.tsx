@@ -128,7 +128,7 @@ export function Events() {
                   <h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>
                   <p className="text-amber-dim">
                     {m.detail}
-                    {q && m.line ? t('market.now', { price: fmtPrice(q.price) }) : ''}
+                    {q && m.line ? t('market.now', { price: fmtPrice(q.price, currentLang()) }) : ''}
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {(['yes', 'no'] as const).map((s) => {
@@ -214,7 +214,7 @@ export function Events() {
                       <span className="min-w-0 truncate text-amber-dim">{m.title}</span>
                       <span className={`shrink-0 font-bold ${m.resolved?.yes ? 'text-data' : 'text-ember'}`}>
                         {m.resolved?.yes ? t('side.yes') : t('side.no')}
-                        {m.resolved?.price != null ? ` · $${fmtPrice(m.resolved.price)}` : ''}
+                        {m.resolved?.price != null ? ` · $${fmtPrice(m.resolved.price, currentLang())}` : ''}
                       </span>
                     </li>
                   ))}

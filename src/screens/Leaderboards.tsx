@@ -78,10 +78,10 @@ const FUN_H2O_POOL: Partial<Record<Lane, number>> = {
 
 function rewardText(lane: Lane, period: Period, rank: number): string {
   const h2o = FUN_H2O_POOL[lane]
-  if (h2o != null) return rank <= 100 ? `${fmtAmount(laneReward(rank, h2o), 1)} H2O` : ''
+  if (h2o != null) return rank <= 100 ? `${fmtAmount(laneReward(rank, h2o), currentLang(), 1)} H2O` : ''
   if (lane !== 'tradeAvg' && lane !== 'account') return ''
   const r = laneReward(rank, period === 'weekly' ? DEMO.rewards.weeklyPool : period === 'monthly' ? DEMO.rewards.monthlyPool : 625)
-  return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), 2) : ''
+  return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), currentLang(), 2) : ''
 }
 
 function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
@@ -93,8 +93,8 @@ type View = { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | 
 
 // What today's cutoff would pay the player's place, as the server computed it (`preview`, KEYS in key units).
 function previewText(p: MyLane['preview']): string {
-  if (p.key > 0) return fmtKeys(p.key, 2)
-  return p.h2o > 0 ? `${fmtAmount(p.h2o, 1)} H2O` : ''
+  if (p.key > 0) return fmtKeys(p.key, currentLang(), 2)
+  return p.h2o > 0 ? `${fmtAmount(p.h2o, currentLang(), 1)} H2O` : ''
 }
 
 // The player's own row: the crowd board's `me` when the server sent rows, else the player's place on that lane from
@@ -109,9 +109,9 @@ const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yo
 function formatValue(lane: Lane, v: number, t: TFunction) {
   if (lane === 'volume') return fmtUsd(v, currentLang())
   if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
-  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v) })
+  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v, currentLang()) })
   if (lane === 'winRate') return `${v.toFixed(0)}%`
-  return fmtPct(v)
+  return fmtPct(v, currentLang())
 }
 
 export function Leaderboards() {
@@ -205,22 +205,22 @@ export function Leaderboards() {
                       <span className="w-8 text-amber-dim">{tm.rank === 1 ? '♛' : `#${tm.rank}`}</span>
                       <span className="min-w-0 flex-1 truncate font-bold">{tm.name}</span>
                       <span className="text-amber-dim">{t('team.active', { n: tm.members })}</span>
-                      <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score)}</span>
-                      <span className="w-24 text-right text-amber">{laneReward(tm.rank) > 0 ? fmtKeys(Math.round(laneReward(tm.rank) * KEY_PER_KEYS), 1) : ''}</span>
+                      <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score, currentLang())}</span>
+                      <span className="w-24 text-right text-amber">{laneReward(tm.rank) > 0 ? fmtKeys(Math.round(laneReward(tm.rank) * KEY_PER_KEYS), currentLang(), 1) : ''}</span>
                     </li>
                   ))}
                 </ol>
                 {team.you && (
                   <div className="mt-3 rounded-md border border-line p-2">
                     <p className="flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                      {t('team.yours', { name: team.you.name, rank: team.you.rank, total: fmtInt(team.ranked ?? 0) })} <Info id="craft.team" />
+                      {t('team.yours', { name: team.you.name, rank: team.you.rank, total: fmtInt(team.ranked ?? 0, currentLang()) })} <Info id="craft.team" />
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {team.topFive.map((m) => (
                         <li key={m.handle} className={`flex justify-between tabular-nums ${m.you ? 'text-amber' : 'text-amber-dim'}`}>
                           <span>{m.handle}</span>
                           <span>
-                            {t('team.share', { value: fmtPct(m.value), share: (m.share * 100).toFixed(0) })}
+                            {t('team.share', { value: fmtPct(m.value, currentLang()), share: (m.share * 100).toFixed(0) })}
                           </span>
                         </li>
                       ))}
@@ -237,7 +237,7 @@ export function Leaderboards() {
             ) : (
               <>
                 <p className="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                  {board.ranked != null && <span>{t('rankedCount', { n: fmtInt(board.ranked) })}</span>}
+                  {board.ranked != null && <span>{t('rankedCount', { n: fmtInt(board.ranked, currentLang()) })}</span>}
                   {lastCutoff && (lane === 'tradeAvg' || lane === 'account') && (
                     <>
                       <span>{t('recordsOpen')}</span>
@@ -263,14 +263,14 @@ export function Leaderboards() {
                   <div className="mt-2 space-y-1 border-t border-line pt-2">
                     {board.ghost && (
                       <div className="flex items-center gap-3 rounded-sm border border-dashed border-line px-2 py-1 tabular-nums opacity-60">
-                        <span className="w-8 text-amber-dim">#{fmtInt(board.ghost.rank)}</span>
+                        <span className="w-8 text-amber-dim">#{fmtInt(board.ghost.rank, currentLang())}</span>
                         <span className="min-w-0 flex-1 truncate">{board.ghost.handle}</span>
                         <span>{formatValue(lane, board.ghost.value, t)}</span>
                         <Info id="craft.ghost" />
                       </div>
                     )}
                     <div className="flex items-center gap-3 rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold tabular-nums">
-                      <span className="w-14">#{fmtInt(board.you.rank)}</span>
+                      <span className="w-14">#{fmtInt(board.you.rank, currentLang())}</span>
                       <span className="min-w-0 flex-1 truncate">{board.you.handle}</span>
                       <span>{formatValue(lane, board.you.value, t)}</span>
                       <span className="hidden w-24 text-right sm:inline">{board.you.reward}</span>

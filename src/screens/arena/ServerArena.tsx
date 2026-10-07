@@ -41,7 +41,7 @@ import { currentLang } from '../../i18n/lang'
 const FORFEIT_ARM_MS = 2_500
 const OUTCOME = { win: { labelKey: 'duel.outcome.victory', color: 'text-data' }, draw: { labelKey: 'duel.outcome.draw', color: 'text-amber' }, loss: { labelKey: 'duel.outcome.defeat', color: 'text-ember' } } as const
 const marketOf = (id: string) => MARKET_BY_ID[id as MarketId] ?? null
-const signed = (n: number) => `${n >= 0 ? '+' : ''}${fmtInt(n)}`
+const signed = (n: number) => `${n >= 0 ? '+' : ''}${fmtInt(n, currentLang())}`
 
 function useMatchTrade(kind: 'duel' | 'royale', matchId: string | null, market: string | null, position: MatchPosition | null, cashUsd: number | null) {
   const [busy, setBusy] = useState(false)
@@ -75,7 +75,7 @@ function ServerPosition({ position, cashUsd }: { position: MatchPosition | null;
   return (
     <p className="mt-2 tabular-nums text-amber-dim">
       {position
-        ? t('m4:focus.position', { side: t(position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
+        ? t('m4:focus.position', { side: t(position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice, currentLang()), liq: fmtPrice(position.liqPrice, currentLang()) })
         : t('m4:duel.server.cash', { cash: fmtUsd(cashUsd, currentLang()) })}
     </p>
   )
@@ -119,7 +119,7 @@ function LiveDuel({ duel, now }: { duel: DuelView; now: number }) {
           </div>
           <div>
             <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('duel.liveKicker', { min: duel.durationS / 60, market: (m?.name ?? duel.market).toUpperCase() })}</p>
-            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
+            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '…'}</p>
           </div>
         </div>
         <span className="flex items-center gap-1.5">
@@ -131,9 +131,9 @@ function LiveDuel({ duel, now }: { duel: DuelView; now: number }) {
       </div>
       {!duel.live && <p className="mt-2 text-[11px] text-ember">{t('m4:duel.server.noPrice')}</p>}
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <PnlBar label={`${duel.you.handle || t('player.you')} · ${fmtInt(duel.you.elo)}`} pct={youPct ?? 0} scale={scale} you leading={youPct != null && themPct != null && youPct > themPct + 0.01} />
+        <PnlBar label={`${duel.you.handle || t('player.you')} · ${fmtInt(duel.you.elo, currentLang())}`} pct={youPct ?? 0} scale={scale} you leading={youPct != null && themPct != null && youPct > themPct + 0.01} />
         <PnlBar
-          label={`${duel.them.handle} · ${fmtInt(duel.them.elo)} · ${duel.them.hasPosition ? t('m4:duel.server.themPosition') : t('m4:duel.server.themFlat')}`}
+          label={`${duel.them.handle} · ${fmtInt(duel.them.elo, currentLang())} · ${duel.them.hasPosition ? t('m4:duel.server.themPosition') : t('m4:duel.server.themFlat')}`}
           pct={themPct ?? 0}
           scale={scale}
           you={false}
@@ -162,10 +162,10 @@ function DuelResult({ duel }: { duel: DuelView }) {
         {r.forfeit ? t('duel.outcome.forfeit') : t(OUTCOME[r.outcome].labelKey)}
       </motion.p>
       <p className="mt-2 tabular-nums">
-        {duel.you.handle || t('player.you')} {duel.you.pnlPct != null ? fmtPct(duel.you.pnlPct) : '—'} · {duel.them.handle} {duel.them.pnlPct != null ? fmtPct(duel.them.pnlPct) : '—'}
+        {duel.you.handle || t('player.you')} {duel.you.pnlPct != null ? fmtPct(duel.you.pnlPct, currentLang()) : '—'} · {duel.them.handle} {duel.them.pnlPct != null ? fmtPct(duel.them.pnlPct, currentLang()) : '—'}
       </p>
       <p className="mt-1 flex items-center justify-center gap-1.5 tabular-nums text-amber">
-        {t('m4:duel.server.result', { delta: signed(r.eloDelta), gold: r.gold, points: fmtInt(r.points) })} <Info id="arena.rewards" />
+        {t('m4:duel.server.result', { delta: signed(r.eloDelta), gold: r.gold, points: fmtInt(r.points, currentLang()) })} <Info id="arena.rewards" />
       </p>
       <p className="text-[10px] text-amber-dim">{t('m4:source.server')}</p>
     </div>
@@ -174,7 +174,7 @@ function DuelResult({ duel }: { duel: DuelView }) {
 
 // A seat's keyboard as the server froze it for this royale: tier +plus · leverage (the default slot has no tier).
 function seatKeyboardText(k: SeatKeyboard, t: (key: string, o?: Record<string, unknown>) => string): string {
-  return k.tier ? t('m4:royale.server.seatKeyboard', { tier: tierName(k.tier), plus: k.plus ?? 0, leverage: fmtLeverage(k.leverage) }) : t('m4:royale.server.seatDefault', { leverage: fmtLeverage(k.leverage) })
+  return k.tier ? t('m4:royale.server.seatKeyboard', { tier: tierName(k.tier), plus: k.plus ?? 0, leverage: fmtLeverage(k.leverage, currentLang()) }) : t('m4:royale.server.seatDefault', { leverage: fmtLeverage(k.leverage, currentLang()) })
 }
 
 export function ServerDuelPage() {
@@ -248,7 +248,7 @@ export function ServerDuelPage() {
                   <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                     {t('m4:queue.title', { min: q.durationS / 60, market: q.market })} <Info id="arena.duel" />
                   </p>
-                  <p className="tabular-nums text-amber">{t('m4:queue.line', { waited: fmtDuration(q.waitedSeconds * 1000), queued: q.queued, window: fmtInt(q.windowElo) })}</p>
+                  <p className="tabular-nums text-amber">{t('m4:queue.line', { waited: fmtDuration(q.waitedSeconds * 1000), queued: q.queued, window: fmtInt(q.windowElo, currentLang()) })}</p>
                   {q.queued <= 1 && <p className="mt-2 text-amber-dim">{t('m4:queue.nobody')}</p>}
                   <p className="mt-2 text-[11px] text-amber-dim">{t('m4:queue.expires', { time: fmtClock(Math.max(0, Date.parse(q.expiresAt) - now)) })}</p>
                   <button type="button" disabled={busy} onPointerDown={() => void leave()} className="pressable mt-3 w-full rounded-md border border-amber px-3 py-2 font-bold tracking-[0.15em] text-amber disabled:opacity-40">
@@ -329,7 +329,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('royale.lobbyKicker', { market: (m?.name ?? royale.market).toUpperCase(), players: royale.seatCount })}</p>
-          <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
+          <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '…'}</p>
         </div>
         <div className="text-right tabular-nums">
           <p className="font-bold text-amber">{t('m4:royale.server.standing', { n: royale.standing })}</p>
@@ -344,7 +344,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
               {s.out ? `#${s.place ?? '—'}` : `${i + 1}.`} {s.you ? t('royale.you') : s.handle || t('royale.aPlayer')}
               {s.keyboard && <span className="ml-1 text-[10px] font-normal text-amber-faint">{seatKeyboardText(s.keyboard, t)}</span>}
             </span>
-            <span className={s.out ? '' : (s.pnlPct ?? 0) >= 0 ? 'text-data' : 'text-ember'}>{s.out ? t('m4:royale.server.out', { place: s.place ?? '—' }) : s.pnlPct != null ? fmtPct(s.pnlPct) : '…'}</span>
+            <span className={s.out ? '' : (s.pnlPct ?? 0) >= 0 ? 'text-data' : 'text-ember'}>{s.out ? t('m4:royale.server.out', { place: s.place ?? '—' }) : s.pnlPct != null ? fmtPct(s.pnlPct, currentLang()) : '…'}</span>
           </li>
         ))}
       </ul>
@@ -357,7 +357,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
           <ServerPosition position={you.position} cashUsd={you.cashUsd} />
         </>
       )}
-      {you?.out && <p className="mt-3 text-center font-bold text-amber">{t('m4:royale.server.youPlace', { place: you.place != null ? fmtOrdinal(you.place) : '—', gold: you.gold ?? 0, points: fmtInt(you.points ?? 0) })}</p>}
+      {you?.out && <p className="mt-3 text-center font-bold text-amber">{t('m4:royale.server.youPlace', { place: you.place != null ? fmtOrdinal(you.place) : '—', gold: you.gold ?? 0, points: fmtInt(you.points ?? 0, currentLang()) })}</p>}
       <FailLine k="m4:focus.tradeFailed" fail={fail} />
     </section>
   )
@@ -423,7 +423,7 @@ export function ServerRoyalePage() {
               {done && royale.status === 'CANCELLED' && <p className="mb-3 rounded-md border border-line p-3 text-center text-ember">{t('m4:royale.server.cancelled')}</p>}
               {done && royale.status === 'DONE' && royale.you && (
                 <p className="mb-3 rounded-md border border-amber-dim p-3 text-center font-bold text-amber">
-                  {t('m4:royale.server.youPlace', { place: royale.you.place != null ? fmtOrdinal(royale.you.place) : '—', gold: royale.you.gold ?? 0, points: fmtInt(royale.you.points ?? 0) })}
+                  {t('m4:royale.server.youPlace', { place: royale.you.place != null ? fmtOrdinal(royale.you.place) : '—', gold: royale.you.gold ?? 0, points: fmtInt(royale.you.points ?? 0, currentLang()) })}
                 </p>
               )}
               {status === undefined ? (

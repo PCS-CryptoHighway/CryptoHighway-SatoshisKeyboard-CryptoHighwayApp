@@ -63,14 +63,14 @@ function PositionCard({ pos }: { pos: Position }) {
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
-            {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage)} · {t(`mode.${pos.mode ?? 'fun'}`)}
+            {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage, currentLang())} · {t(`mode.${pos.mode ?? 'fun'}`)}
           </div>
           <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
           <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
           <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
-            {m ? fmtPct(m.pnlPct) : ''} <Info id="terminal.position" />
+            {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
           </div>
         </div>
       </div>
@@ -78,11 +78,11 @@ function PositionCard({ pos }: { pos: Position }) {
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.entry')}</dt>
-          <dd>${fmtPrice(pos.entryPrice)}</dd>
+          <dd>${fmtPrice(pos.entryPrice, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.mark')}</dt>
-          <dd>{live ? `$${fmtPrice(live.price)}` : '—'}</dd>
+          <dd>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>
@@ -92,7 +92,7 @@ function PositionCard({ pos }: { pos: Position }) {
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.liq')} <Info id="terminal.liquidation" />
           </dt>
-          <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice)}` : '—'}</dd>
+          <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice, currentLang())}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
@@ -111,7 +111,7 @@ function PositionCard({ pos }: { pos: Position }) {
             <dt className="flex items-center gap-1 text-amber-dim">
               {t('position.trailingAt')} <Info id="terminal.orders" />
             </dt>
-            <dd>${fmtPrice(trailStopPrice(pos) ?? 0)}</dd>
+            <dd>${fmtPrice(trailStopPrice(pos) ?? 0, currentLang())}</dd>
           </div>
         )}
       </dl>
@@ -245,14 +245,14 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
-            {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage)} · {t(`mode.${pos.mode}`)}
+            {pos.side === 'long' ? t('side.long') : t('side.short')} {market.id} · {fmtLeverage(pos.leverage, currentLang())} · {t(`mode.${pos.mode}`)}
           </div>
           <div className="text-[10px] text-amber-dim">{dto.keyboard ? t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
           <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
           <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
-            {m ? fmtPct(m.pnlPct) : ''} <Info id="terminal.position" />
+            {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
           </div>
         </div>
       </div>
@@ -260,11 +260,11 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.entry')}</dt>
-          <dd>${fmtPrice(pos.entryPrice)}</dd>
+          <dd>${fmtPrice(pos.entryPrice, currentLang())}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.mark')}</dt>
-          <dd>{live ? `$${fmtPrice(live.price)}` : '—'}</dd>
+          <dd>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>
@@ -274,7 +274,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('position.liq')} <Info id="terminal.liquidation" />
           </dt>
-          <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice)}` : dto.liqPrice != null ? `$${fmtPrice(dto.liqPrice)}` : '—'}</dd>
+          <dd className="text-ember">{m ? `$${fmtPrice(m.liqPrice, currentLang())}` : dto.liqPrice != null ? `$${fmtPrice(dto.liqPrice, currentLang())}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="flex items-center gap-1 text-amber-dim">
@@ -293,7 +293,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
             <dt className="flex items-center gap-1 text-amber-dim">
               {t('position.trailingAt')} <Info id="terminal.orders" />
             </dt>
-            <dd>${fmtPrice(trailStopPrice(pos) ?? 0)}</dd>
+            <dd>${fmtPrice(trailStopPrice(pos) ?? 0, currentLang())}</dd>
           </div>
         )}
       </dl>
@@ -343,12 +343,12 @@ function ClassicPositionCard({ dto }: { dto: ServerPosition }) {
   return (
     <div className="rounded-md border border-line bg-panel-2 p-3 text-xs">
       <div className={`font-bold ${dto.side === 'long' ? 'text-data' : 'text-ember'}`}>
-        {dto.side === 'long' ? t('side.long') : t('side.short')} {dto.marketId} · {fmtLeverage(dto.leverage)}
+        {dto.side === 'long' ? t('side.long') : t('side.short')} {dto.marketId} · {fmtLeverage(dto.leverage, currentLang())}
       </div>
       <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] tabular-nums">
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.entry')}</dt>
-          <dd>{dto.entryPrice != null ? `$${fmtPrice(dto.entryPrice)}` : '—'}</dd>
+          <dd>{dto.entryPrice != null ? `$${fmtPrice(dto.entryPrice, currentLang())}` : '—'}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-amber-dim">{t('position.size')}</dt>

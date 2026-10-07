@@ -125,7 +125,7 @@ export function useGameEngine() {
               warnedLiquidation.add(current.id)
               play('heartbeat', { gain: 0.7 })
               const title = `Liquidation is close · ${current.marketId} ${current.side.toUpperCase()}`
-              const body = `Price $${fmtPrice(q.price)}, liquidation at $${fmtPrice(m.liqPrice)}.`
+              const body = `Price $${fmtPrice(q.price, 'en')}, liquidation at $${fmtPrice(m.liqPrice, 'en')}.`
               useGame.getState().pushNotice({ kind: 'liquidation', title, body, at: now })
               pushToast({ tone: 'risk', title, body })
               agentSay(AGENT_SAYS.liquidationClose(current.marketId, current.side, q.price, m.liqPrice), { kind: 'alert' })
@@ -307,7 +307,7 @@ export function useGameEngine() {
         if (q || !focus.position) {
           const run = s.finishFocus(q?.price ?? 0, now)
           if (run && appPath() !== '/lfk') {
-            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0, 'en')} · ${fmtInt(run.score)} points` })
+            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0, 'en')} · ${fmtInt(run.score, 'en')} points` })
           }
         }
       }

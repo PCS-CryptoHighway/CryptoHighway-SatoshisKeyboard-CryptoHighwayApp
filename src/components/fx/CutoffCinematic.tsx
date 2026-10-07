@@ -7,6 +7,7 @@ import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { ceremonyPaid, ceremonyScript, dismissCeremony, startCutoffWatch, useIlerleme } from '../../store/sunucu/ilerleme'
 import { Info } from '../info/Info'
+import { currentLang } from '../../i18n/lang'
 
 const STEP_MS = 520
 
@@ -81,9 +82,9 @@ export function CutoffCinematic() {
                 </span>
                 <span className="shrink-0 tabular-nums">
                   <span className="text-amber-dim">{l.rank ? `#${l.rank.toLocaleString('en-US')}` : '—'}</span>
-                  {l.value != null && <span className="ml-2 text-amber-dim">{fmtPct(l.value)}</span>}
+                  {l.value != null && <span className="ml-2 text-amber-dim">{fmtPct(l.value, currentLang())}</span>}
                   <span className={`ml-3 font-bold ${linePaid ? 'text-data' : 'text-amber-faint'}`}>
-                    {l.key > 0 ? `+${fmtKeys(l.key, 2)}` : linePaid ? t('cutoff.rewardH2oGold', { h2o: fmtAmount(l.h2o, 2), gold: fmtAmount(l.gold, 2) }) : t('cutoff.noReward')}
+                    {l.key > 0 ? `+${fmtKeys(l.key, currentLang(), 2)}` : linePaid ? t('cutoff.rewardH2oGold', { h2o: fmtAmount(l.h2o, currentLang(), 2), gold: fmtAmount(l.gold, currentLang(), 2) }) : t('cutoff.noReward')}
                   </span>
                 </span>
               </motion.li>
@@ -95,12 +96,12 @@ export function CutoffCinematic() {
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 space-y-1 text-xs">
             {record.rentKeyUnits > 0 && (
               <p className="flex items-center gap-1.5 text-amber-dim">
-                {t('cutoff.rent', { amount: fmtKeys(record.rentKeyUnits, 2) })} <Info id="craft.cutoff" />
+                {t('cutoff.rent', { amount: fmtKeys(record.rentKeyUnits, currentLang(), 2) })} <Info id="craft.cutoff" />
               </p>
             )}
             {record.shieldKeyUnits > 0 && (
               <p className="flex items-center gap-1.5 text-data">
-                {t('cutoff.shielded', { amount: fmtKeys(record.shieldKeyUnits, 2) })} <Info id="legend.shield" />
+                {t('cutoff.shielded', { amount: fmtKeys(record.shieldKeyUnits, currentLang(), 2) })} <Info id="legend.shield" />
               </p>
             )}
             <p className="font-forge text-2xl font-bold text-amber">{record.summary}</p>

@@ -111,7 +111,7 @@ describe('2 · the start card’s keyboard and the board’s tier/plus', () => {
   it('the server screens draw the start card from focusKeyboard and the board’s keyboard from the rows', () => {
     const src = webFile('src/screens/lfa/ServerLfk.tsx')
     expect(src).toContain("me.focusKeyboard ? t('m4:focus.batteryValue', { gold: me.focusKeyboard.battery.gold })")
-    expect(src).toContain('fmtLeverage(me.focusKeyboard.leverage)')
+    expect(src).toContain('fmtLeverage(me.focusKeyboard.leverage, currentLang())')
     expect(src).toMatch(/b\.you\?\.tier && /)
     expect(src).toMatch(/b\.rows\[0\]\?\.tier && /)
   })

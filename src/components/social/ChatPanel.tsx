@@ -10,6 +10,7 @@ import { useCrowdCount } from '../../store/crowd'
 import { pushToast } from '../fx/toastStore'
 import { Info } from '../info/Info'
 import { KeyboardIcon } from '../keyboard/KeyboardIcon'
+import { currentLang } from '../../i18n/lang'
 
 // Play's open room. Emoji reactions, slow mode, and the keeper's title. Craft has no chat.
 export function ChatPanel({ tall = false }: { tall?: boolean }) {
@@ -51,7 +52,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
           {online != null && (
             <>
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-              {t('chat.online', { players: fmtInt(online) })}
+              {t('chat.online', { players: fmtInt(online, currentLang()) })}
             </>
           )}{' '}
           <Info id="social.chat" />

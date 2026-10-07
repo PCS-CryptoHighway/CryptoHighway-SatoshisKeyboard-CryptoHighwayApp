@@ -10,6 +10,7 @@ import { fmtLeverage, keyboardName, leverageOf, tierName, type Tier } from '@ch/
 import type { NftInfo } from '../../store/store'
 import { KeyboardArt, type KeyboardApi } from '../keyboard/KeyboardArt'
 import { MasterArt } from '../keyboard/MasterArt'
+import { currentLang } from '../../i18n/lang'
 
 export type Cinematic = { kind: 'keyboard' | 'master'; from: Tier; to: Tier; minted: NftInfo | null }
 
@@ -108,12 +109,12 @@ export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; o
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="mt-3 text-sm">
                   {t('transform.subtitle', {
                     name: cine.kind === 'keyboard' ? keyboardName(cine.to, 0) : t('transform.masterName', { tier: tierName(cine.to) }),
-                    leverage: fmtLeverage(leverageOf(cine.to, 0)),
+                    leverage: fmtLeverage(leverageOf(cine.to, 0), currentLang()),
                   })}
                 </motion.p>
                 {cine.minted && (
                   <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-2 text-xs text-data">
-                    {t('transform.minted', { mint: shortAddress(cine.minted.mint), h2o: fmtAmount(cine.minted.h2oPaid, 1) })}
+                    {t('transform.minted', { mint: shortAddress(cine.minted.mint), h2o: fmtAmount(cine.minted.h2oPaid, currentLang(), 1) })}
                   </motion.p>
                 )}
               </>

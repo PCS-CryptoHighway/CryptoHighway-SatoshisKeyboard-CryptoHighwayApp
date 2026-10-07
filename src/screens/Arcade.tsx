@@ -132,7 +132,7 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
         <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : '…'}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 tabular-nums">
-        <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price)}` : '—'}</span>
+        <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
         <span className="text-[10px] text-amber-dim">{allowed ? t('pool.locks', { time: fmtDuration(next.lockAt - now) }) : t('pool.exchangeClosed')}</span>
       </span>
       <PoolBar up={pools.up} down={pools.down} />
@@ -259,7 +259,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       </div>
 
       <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
-        <span className="font-forge text-3xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '—'}</span>
+        <span className="font-forge text-3xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '—'}</span>
         <span className="text-right text-xs tabular-nums">
           {allowed ? (
             <>
@@ -276,7 +276,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       <p className="flex items-center justify-between text-[11px] tabular-nums">
         <span className="flex items-center gap-1 text-amber-dim">
           {t('desk.runningCloses', { time: fmtDuration(running.closeAt - now) })}
-          {runningLock != null ? t('desk.lock', { price: fmtPrice(runningLock) }) : ''} <Info id="arcade.running" />
+          {runningLock != null ? t('desk.lock', { price: fmtPrice(runningLock, currentLang()) }) : ''} <Info id="arcade.running" />
         </span>
         <span className={runningSide === 'up' ? 'text-data' : runningSide === 'down' ? 'text-ember' : 'text-amber-dim'}>{runningSide ? t('desk.ahead', { side: t(`side.${runningSide}`) }) : ''}</span>
       </p>
@@ -539,7 +539,7 @@ export function Arcade() {
                     </span>
                     <span className="flex gap-3">
                       <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit, currentLang())}</span>
-                      <span className="w-20 text-right text-amber-dim">{fmtAmount(laneReward(r.rank, DEMO.rewards.arcadeH2OPool), 1)} H2O</span>
+                      <span className="w-20 text-right text-amber-dim">{fmtAmount(laneReward(r.rank, DEMO.rewards.arcadeH2OPool), currentLang(), 1)} H2O</span>
                     </span>
                   </li>
                 ))}
@@ -547,12 +547,12 @@ export function Arcade() {
               {board.you && board.you.rank > board.rows.length && (
                 <p className="mt-1 flex justify-between border-t border-line pt-1 font-bold tabular-nums text-amber">
                   <span>
-                    #{fmtInt(board.you.rank)} {board.you.handle}
+                    #{fmtInt(board.you.rank, currentLang())} {board.you.handle}
                   </span>
                   <span>{fmtSignedUsd(board.you.profit, currentLang())}</span>
                 </p>
               )}
-              {board.total == null ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total) })}</p>}
+              {board.total == null ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total, currentLang()) })}</p>}
             </section>
           </aside>
         </div>

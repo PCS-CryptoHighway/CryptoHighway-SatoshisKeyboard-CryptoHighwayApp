@@ -12,6 +12,7 @@ import type { Tier } from '@ch/sk-core/rules/keyboard'
 import type { Position } from '@ch/sk-core/rules/perps'
 import type { ArenaMe, M4Board } from '../../api/m4'
 import { useGame, utcDayKey } from '../../store/store'
+import { currentLang } from '../../i18n/lang'
 
 export type TradeAction = 'long' | 'short' | 'close'
 
@@ -27,9 +28,9 @@ function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | 
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total) })}</span>} ·{' '}
+          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total, currentLang()) })}</span>} ·{' '}
           {board?.you?.tier && <span className="mr-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(board.you.tier), plus: board.you.plus ?? 0 })} ·</span>}
-          <span className="text-amber">{t('board.points', { points: fmtInt(board?.you?.value ?? 0) })}</span>
+          <span className="text-amber">{t('board.points', { points: fmtInt(board?.you?.value ?? 0, currentLang()) })}</span>
         </p>
         <p className="tabular-nums text-amber-dim">{t('board.cutoffIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
         <p className="text-[10px] text-amber-faint">{board && board.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
@@ -67,8 +68,8 @@ function BoardCard({ now }: { now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total) })}</span>} ·{' '}
-          <span className="text-amber">{t('board.points', { points: fmtInt(points) })}</span>
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.ofTotal', { total: fmtInt(board.total, currentLang()) })}</span>} ·{' '}
+          <span className="text-amber">{t('board.points', { points: fmtInt(points, currentLang()) })}</span>
         </p>
         <p className="tabular-nums text-amber-dim">{t('board.cutoffIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
       </Link>
@@ -101,7 +102,7 @@ export function ArenaHeader({ now, active, server }: { now: number; active: 'due
             <div className="rounded-md border border-line bg-panel px-3 py-2 text-xs">
               <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('header.eloLeague')}</p>
               <p className="tabular-nums">
-                <b className="text-lg text-amber">{elo != null ? fmtInt(elo) : '—'}</b> <span className="text-amber-dim">{leagueName ?? ''}</span>
+                <b className="text-lg text-amber">{elo != null ? fmtInt(elo, currentLang()) : '—'}</b> <span className="text-amber-dim">{leagueName ?? ''}</span>
               </p>
             </div>
             <Info id="arena.elo" />
@@ -178,7 +179,7 @@ export function PnlBar({ label, pct, scale, you, leading, tier }: { label: strin
           <span className="truncate">{label}</span>
           {leading && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.1em] text-ink">{t('pnl.leading')}</span>}
         </span>
-        <b className={`shrink-0 tabular-nums ${pct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(pct)}</b>
+        <b className={`shrink-0 tabular-nums ${pct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(pct, currentLang())}</b>
       </div>
       <div className="relative mt-1 h-3 overflow-hidden rounded-full bg-panel-2">
         <div className="absolute inset-y-0 left-1/2 w-px bg-amber-dim" />

@@ -39,9 +39,9 @@ function tintedRgb(): string[] {
 // Line numbers re-measured after the W2 i18n merge (sk-web-birlesim) shifted these files; values unchanged.
 const KNOWN_LEAKS = [
   'src/components/agent/RealTxSheet.tsx:131 rgba(255,90,31,0.25)',
-  'src/components/fx/TransformCinematic.tsx:77 rgba(255,90,31,0.14)',
+  'src/components/fx/TransformCinematic.tsx:78 rgba(255,90,31,0.14)',
   'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
-  'src/screens/Legend.tsx:121 rgba(255,194,51,0.28)',
+  'src/screens/Legend.tsx:122 rgba(255,194,51,0.28)',
   'src/screens/Profile.tsx:235 rgba(255,176,0,0.45)',
 ]
 

@@ -4,6 +4,7 @@ import { TIER_LOOK } from '../../components/keyboard/tierPalette'
 import { useTranslation } from '../../i18n'
 import { TIERS, fmtLeverage, type Tier } from '@ch/sk-core/rules/keyboard'
 import type { ForgeItems } from '../../api/ekonomi'
+import { currentLang } from '../../i18n/lang'
 
 // Where each band sits against real exchanges (i18n keys in the `forge` namespace).
 const REAL_WORLD: Partial<Record<Tier, string>> = {
@@ -31,7 +32,7 @@ export function TierLadder({ items }: { items: ForgeItems | null }) {
             <KeyboardArt tier={tier.id} alive={false} />
             <div className="mt-1.5 text-[11px] font-bold">{tier.name}</div>
             <div className="text-[10px] tabular-nums text-amber-dim">
-              {tier.id === 'pal' ? t('ladder.pal') : t('ladder.range', { from: fmtLeverage(tier.from), to: fmtLeverage(tier.to), levels: tier.levels.toLocaleString('en-US') })}
+              {tier.id === 'pal' ? t('ladder.pal') : t('ladder.range', { from: fmtLeverage(tier.from, currentLang()), to: fmtLeverage(tier.to, currentLang()), levels: tier.levels.toLocaleString('en-US') })}
             </div>
             <div className="mt-1 text-[10px] leading-snug text-amber-faint">{TIER_LOOK[tier.id].describe}</div>
             {REAL_WORLD[tier.id] && <div className="mt-1 text-[10px] text-data-dim">{t(REAL_WORLD[tier.id] ?? '')}</div>}

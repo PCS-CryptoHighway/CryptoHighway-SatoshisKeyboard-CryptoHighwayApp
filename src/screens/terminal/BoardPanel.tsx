@@ -23,6 +23,7 @@ import { serverRefusal } from './OrderPanel'
 import { CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type CrowdBoard, type CrowdRow } from '../../store/crowd'
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
+import { currentLang } from '../../i18n/lang'
 
 // A row the generators made carries a keyboard; a row from the game server carries what the server says the player
 // holds now (`live`, S2-b'): live · flat · hidden, the open position, whether it may be copied.
@@ -129,7 +130,7 @@ export function BoardPanel() {
       const before = lastKeys.current.get(f.handle)
       lastKeys.current.set(f.handle, key)
       if (before != null && before !== key && held) {
-        agentSay(t('board.followedOpened', { handle: f.handle, side: held.side.toUpperCase(), market: held.market, leverage: fmtLeverage(held.leverage) }))
+        agentSay(t('board.followedOpened', { handle: f.handle, side: held.side.toUpperCase(), market: held.market, leverage: fmtLeverage(held.leverage, currentLang()) }))
       }
     }
   }, [now, following, seed])
@@ -165,7 +166,7 @@ export function BoardPanel() {
     const p = live.position
     return (
       <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
-        {live.keyboard && <p className="text-amber-dim">{t('board.equipped', { keyboard: live.keyboard.name, leverage: fmtLeverage(live.keyboard.leverage) })}</p>}
+        {live.keyboard && <p className="text-amber-dim">{t('board.equipped', { keyboard: live.keyboard.name, leverage: fmtLeverage(live.keyboard.leverage, currentLang()) })}</p>}
         {live.state === 'hidden' ? (
           <p className="text-amber-dim">{t('board.hiddenLine')}</p>
         ) : p ? (
@@ -173,11 +174,11 @@ export function BoardPanel() {
             {t('board.heldServer', {
               side: p.side.toUpperCase(),
               market: p.marketId,
-              price: fmtPrice(p.entryPrice),
-              leverage: fmtLeverage(p.leverage),
+              price: fmtPrice(p.entryPrice, currentLang()),
+              leverage: fmtLeverage(p.leverage, currentLang()),
               keyboard: p.keyboard.name,
               ago: fmtAgo(p.ageMs),
-              pnl: p.pnlPct == null ? t('board.pnlOffline') : fmtPct(p.pnlPct),
+              pnl: p.pnlPct == null ? t('board.pnlOffline') : fmtPct(p.pnlPct, currentLang()),
             })}
           </p>
         ) : (
@@ -214,10 +215,10 @@ export function BoardPanel() {
     return (
       <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
         <p className="text-amber-dim">
-          {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus))}
+          {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus), currentLang())}
         </p>
         <p className={held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-dim'}>
-          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry), ago: fmtAgo(now - held.openedAt), pnl: fmtPct(held.pnlPct) }) : t('board.noPosition')}
+          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry, currentLang()), ago: fmtAgo(now - held.openedAt), pnl: fmtPct(held.pnlPct, currentLang()) }) : t('board.noPosition')}
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           <button
@@ -255,7 +256,7 @@ export function BoardPanel() {
         {players != null && (
           <span className="flex items-center gap-2 text-data">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            {t('board.players', { n: fmtInt(players) })}
+            {t('board.players', { n: fmtInt(players, currentLang()) })}
           </span>
         )}
         <span className="flex items-center gap-1.5 text-[10px] text-amber-faint">
@@ -298,7 +299,7 @@ export function BoardPanel() {
                   {player && <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
                     {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('board.flat')}
                   </span>}
-                  <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct)}</span>
+                  <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct, currentLang())}</span>
                 </button>
                 {expanded && player && detail(player, held)}
                 {expanded && !player && row.live?.state && serverDetail(row)}
@@ -326,7 +327,7 @@ export function BoardPanel() {
                       {f.handle} <span className="text-amber">★</span>
                     </span>
                     <span className={`shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
-                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct)}` : t('board.flat')}
+                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct, currentLang())}` : t('board.flat')}
                     </span>
                   </button>
                   {expanded && detail(f, held)}
@@ -340,9 +341,9 @@ export function BoardPanel() {
       {!(board && board.total == null) && <div className="mt-2 border-t border-line pt-2 text-[11px]">
         {board?.you ? (
           <div className="flex items-center gap-2 tabular-nums">
-            <span className="w-14 font-bold text-amber">#{fmtInt(board.you.rank)}</span>
+            <span className="w-14 font-bold text-amber">#{fmtInt(board.you.rank, currentLang())}</span>
             <span className="min-w-0 flex-1 truncate font-bold">{board.you.handle}</span>
-            <span className={board.you.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(board.you.pnlPct)}</span>
+            <span className={board.you.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(board.you.pnlPct, currentLang())}</span>
           </div>
         ) : (
           <p className="text-amber-dim">{wallet ? t('board.placing') : t('board.connect')}</p>

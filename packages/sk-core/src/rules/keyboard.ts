@@ -2,6 +2,8 @@
 // Each + adds 0.1x. At the end of a band no + is pressed; the keyboard transforms into the next tier,
 // the transformation adds no leverage and the counter resets (Ancient +1 is 10.1x).
 
+import { fmtLeverageText, type MoneyLang } from '../core/format'
+
 export type Tier = 'standard' | 'paragon' | 'ancient' | 'legendary' | 'ancient-legendary' | 'primal' | 'pal'
 
 export type TierBand = { id: Tier; name: string; from: number; to: number; levels: number }
@@ -57,6 +59,7 @@ export function batteryCost(mode: Mode, leverage: number): { gold: number; h2o: 
   return { gold: leverage, h2o: mode === 'ranked' ? leverage : 0 }
 }
 
-export function fmtLeverage(x: number): string {
-  return `${x.toFixed(1)}x`
+// KARAR 62: EN 1.0x · TR 1,0x (one decimal, small ASCII x after the number) — core/format fmtLeverageText.
+export function fmtLeverage(x: number, lang: MoneyLang): string {
+  return fmtLeverageText(x, lang, 1)
 }

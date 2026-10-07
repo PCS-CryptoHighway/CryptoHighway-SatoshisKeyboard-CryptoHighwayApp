@@ -72,18 +72,18 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
           ? t(kind === 'master' ? 'recipe.levelMaster' : 'recipe.level', {
               from: step.from.plus,
               to: step.to.plus,
-              fromLeverage: fmtLeverage(leverageOf(step.from.tier, step.from.plus)),
-              toLeverage: fmtLeverage(leverageOf(step.to.tier, step.to.plus)),
+              fromLeverage: fmtLeverage(leverageOf(step.from.tier, step.from.plus), currentLang()),
+              toLeverage: fmtLeverage(leverageOf(step.to.tier, step.to.plus), currentLang()),
             })
           : t('recipe.transform', { from: tierName(step.from.tier), to: tierName(step.to.tier) })}
       </p>
 
-      <Line label={t('recipe.gold')} value={fmtAmount(pre.cost.gold)} have={balances ? fmtAmount(balances.gold, 1) : undefined} ok={!balances || balances.gold >= pre.cost.gold} />
+      <Line label={t('recipe.gold')} value={fmtAmount(pre.cost.gold, currentLang())} have={balances ? fmtAmount(balances.gold, currentLang(), 1) : undefined} ok={!balances || balances.gold >= pre.cost.gold} />
       <Line label={t('recipe.usd')} value={fmtUsd(usd, currentLang())} have={balances ? fmtUsd(centsToUsd(balances.usdCents), currentLang()) : undefined} ok={!balances || balances.usdCents >= pre.cost.usd} />
       <Line
         label={t('recipe.keys')}
-        value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, 4) : t('recipe.keysZero')}
-        have={pre.cost.keys > 0 && balances?.keyUnits != null ? fmtKeys(balances.keyUnits, 4) : undefined}
+        value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, currentLang(), 4) : t('recipe.keysZero')}
+        have={pre.cost.keys > 0 && balances?.keyUnits != null ? fmtKeys(balances.keyUnits, currentLang(), 4) : undefined}
         ok={pre.cost.keys === 0 || (balances?.keyUnits != null && balances.keyUnits >= pre.cost.keys)}
         info={<Info id="forge.keys" />}
       />

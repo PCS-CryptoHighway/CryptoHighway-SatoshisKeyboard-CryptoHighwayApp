@@ -33,12 +33,15 @@ describe('rng', () => {
 })
 
 describe('format', () => {
-  it('renders design-doc numbers in en-US', () => {
-    expect(fmtInt(1875)).toBe('1,875')
-    expect(fmtInt(684375)).toBe('684,375')
-    expect(fmtInt(21_000_000)).toBe('21,000,000')
-    expect(fmtNum(0.21, 2)).toBe('0.21')
-    expect(fmtKeys(21_000_000)).toBe('0.21 KEYS')
+  it('renders design-doc numbers in the language given (KARAR 52 i: EN en-US, TR the design doc\'s own 1.875 / 0,21)', () => {
+    expect(fmtInt(1875, 'en')).toBe('1,875')
+    expect(fmtInt(684375, 'en')).toBe('684,375')
+    expect(fmtInt(21_000_000, 'en')).toBe('21,000,000')
+    expect(fmtNum(0.21, 'en', 2)).toBe('0.21')
+    expect(fmtKeys(21_000_000, 'en')).toBe('0.21 KEYS')
+    expect(fmtInt(1875, 'tr')).toBe('1.875')
+    expect(fmtNum(0.21, 'tr', 2)).toBe('0,21')
+    expect(fmtKeys(21_000_000, 'tr')).toBe('0,21 KEYS')
     expect(KEY_PER_KEYS).toBe(100_000_000)
   })
 
@@ -47,7 +50,8 @@ describe('format', () => {
     expect(fmtSignedUsd(38.2, 'en')).toBe('+$38.20')
     expect(fmtSignedUsd(-21.4, 'en')).toBe('-$21.40')
     expect(fmtSignedUsd(-21.4, 'tr')).toBe('-$21,40')
-    expect(fmtPct(3.8, 1)).toBe('+3.8%')
+    expect(fmtPct(3.8, 'en', 1)).toBe('+3.8%')
+    expect(fmtPct(-3.8, 'tr', 1)).toBe('-%3,8')
     expect(fmtClock(29 * 60_000 + 12_000)).toBe('29:12')
   })
 })

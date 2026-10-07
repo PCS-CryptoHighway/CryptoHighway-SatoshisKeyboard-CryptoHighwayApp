@@ -13,6 +13,7 @@ import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, refreshPrivacy, setServerPrivacy, useServerTerminal } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
 import { pushToast } from '../../components/fx/toastStore'
+import { currentLang } from '../../i18n/lang'
 
 type PrivacyKey = 'hideLive' | 'blockCopy'
 
@@ -62,10 +63,10 @@ function LaneRow({ label, info, rank, value, reward, ghost, noBoard, asking }: {
         <Info id={info} />
       </div>
       <div className="mt-1 flex items-end justify-between gap-2">
-        <span className="font-forge text-2xl font-bold tabular-nums text-amber">{rank ? `#${fmtInt(rank)}` : '—'}</span>
+        <span className="font-forge text-2xl font-bold tabular-nums text-amber">{rank ? `#${fmtInt(rank, currentLang())}` : '—'}</span>
         <span className="text-right text-xs tabular-nums">
-          <span className={value != null && value < 0 ? 'text-ember' : 'text-data'}>{value != null ? fmtPct(value) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('ranked.noTrade')}</span>
-          <span className="block text-[10px] text-amber-dim">{reward === undefined ? '' : reward > 0 ? t('ranked.rewardIfNow', { keys: fmtKeys(Math.round(reward * KEY_PER_KEYS), 2) }) : rank ? t('ranked.outsideTop') : ''}</span>
+          <span className={value != null && value < 0 ? 'text-ember' : 'text-data'}>{value != null ? fmtPct(value, currentLang()) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('ranked.noTrade')}</span>
+          <span className="block text-[10px] text-amber-dim">{reward === undefined ? '' : reward > 0 ? t('ranked.rewardIfNow', { keys: fmtKeys(Math.round(reward * KEY_PER_KEYS), currentLang(), 2) }) : rank ? t('ranked.outsideTop') : ''}</span>
         </span>
       </div>
       {ghost && gap != null && (
@@ -141,9 +142,9 @@ export function CraftPanel() {
               <Info id="craft.team" />
             </div>
             <div className="mt-1 flex items-end justify-between gap-2">
-              <span className="font-forge text-2xl font-bold tabular-nums">{lanes.team.rank ? `#${fmtInt(lanes.team.rank)}` : '—'}</span>
+              <span className="font-forge text-2xl font-bold tabular-nums">{lanes.team.rank ? `#${fmtInt(lanes.team.rank, currentLang())}` : '—'}</span>
               <span className="text-right text-[11px] tabular-nums text-amber-dim">
-                {lanes.team.value != null ? fmtPct(lanes.team.value) : lanes.team.asking ? '…' : lanes.team.noBoard ? t('ranked.noBoard') : t('ranked.teamNoTrades')}
+                {lanes.team.value != null ? fmtPct(lanes.team.value, currentLang()) : lanes.team.asking ? '…' : lanes.team.noBoard ? t('ranked.noBoard') : t('ranked.teamNoTrades')}
               </span>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { tierName } from '@ch/sk-core/rules/keyboard'
 import type { ForgeLogEntry } from '../../api/ekonomi'
 import type { Answer } from '../../store/sunucu/ekonomi'
 import { ServerLine } from './ServerLine'
+import { currentLang } from '../../i18n/lang'
 
 // The server's Quantum Reforge record (GET /sk/forge/log), newest first.
 export function ForgeLog({ log }: { log: Answer<ForgeLogEntry[]> | undefined }) {
@@ -44,7 +45,7 @@ export function ForgeLog({ log }: { log: Answer<ForgeLogEntry[]> | undefined }) 
                   </td>
                   <td className="py-1.5 text-right">{t('log.odds', { chance: (e.chanceBps / 100).toFixed(0), roll: e.roll.bps })}</td>
                   <td className="py-1.5 text-right">
-                    {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold), keys: fmtKeys(e.cost.keys, 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold) })}
+                    {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold, currentLang()), keys: fmtKeys(e.cost.keys, currentLang(), 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold, currentLang()) })}
                   </td>
                   <td className={`py-1.5 text-right font-bold ${e.success ? 'text-data' : 'text-amber-dim'}`}>{e.success ? t('log.result.success') : t('log.result.fail')}</td>
                 </tr>

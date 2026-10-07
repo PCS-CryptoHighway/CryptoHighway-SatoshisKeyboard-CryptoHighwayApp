@@ -15,6 +15,7 @@ import { PACK_CURRENCIES, isPackCurrency, packAmount, type OpeningCurrency, type
 import type { ApiResult } from '../api/client'
 import { openGiftPack, openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
+import { currentLang } from '../i18n/lang'
 
 // W5: packs are the game server's (GET /sk/packs, POST /sk/packs/open, …/sell-back, GET /sk/packs/openings). The roll
 // is made and kept by the server; the crate only opens once the server has answered. Gold or H2O: KEYS-priced opening
@@ -24,7 +25,7 @@ import { ServerLine } from './forge/ServerLine'
 const CURRENCY_LABEL_KEY: Record<PackCurrency, string> = { gold: 'packs:currency.gold', h2o: 'packs:currency.h2o' }
 
 function priceText(amount: number, currency: PackCurrency) {
-  return `${fmtAmount(packAmount(amount, currency), 2)} ${t(CURRENCY_LABEL_KEY[currency])}`
+  return `${fmtAmount(packAmount(amount, currency), currentLang(), 2)} ${t(CURRENCY_LABEL_KEY[currency])}`
 }
 
 // An opening made elsewhere may have been paid in another currency; this screen only words gold and H2O amounts.
@@ -176,7 +177,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
     setSelling(false)
     if (r.ok) {
       play('tick', { gain: 0.6, rate: 1.3 })
-      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: openingPriceText(r.data.refund, r.data.currency) ?? fmtAmount(r.data.refund, 2) }), body: t('toast.soldBack.body') })
+      pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: openingPriceText(r.data.refund, r.data.currency) ?? fmtAmount(r.data.refund, currentLang(), 2) }), body: t('toast.soldBack.body') })
       onClose()
     } else {
       pushToast({ tone: 'risk', title: refusal(r) })

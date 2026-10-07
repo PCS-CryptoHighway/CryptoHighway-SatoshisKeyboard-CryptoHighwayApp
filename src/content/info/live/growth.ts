@@ -15,8 +15,8 @@ import type { LiveCtx, LiveMap, LiveRows } from './types'
 // Live values for the trial, streak, quests, invite, gift, manipulation and launch sheets.
 
 const dayKey = (ms: number) => new Date(ms).toISOString().slice(0, 10)
-const pct = (n: number, digits = 1) => `${fmtNum(n, digits)}%`
-const gold = (n: number) => `${fmtAmount(n, 1)} gold`
+const pct = (n: number, digits = 1) => `${fmtNum(n, 'en', digits)}%`
+const gold = (n: number) => `${fmtAmount(n, 'en', 1)} gold`
 
 const KIND: Record<ImpactKind, string> = { 'whale-buy': 'Whale buy', 'whale-sell': 'Whale sell', pump: 'Pump', dump: 'Dump', you: 'You', liquidation: 'Liquidation' }
 const STATUS: Record<TokenStatus, string> = { new: 'New', pumping: 'Pumping', dumping: 'Dumping', bonding: 'On the curve', graduated: 'Graduated', rugged: 'Rugged' }
@@ -53,7 +53,7 @@ function launchNow({ game, now }: LiveCtx) {
 function giftsWaiting({ game, now }: LiveCtx): LiveRows {
   const waiting = game.gifts.filter((g) => g.status === 'waiting')
   return [
-    ['Waiting to be claimed', `${fmtInt(waiting.length)} · ${fmtAmount(waiting.reduce((n, g) => n + g.h2o, 0), 2)} H2O`],
+    ['Waiting to be claimed', `${fmtInt(waiting.length, 'en')} · ${fmtAmount(waiting.reduce((n, g) => n + g.h2o, 0), 'en', 2)} H2O`],
     ['Next return in', waiting.length > 0 ? fmtDuration(Math.min(...waiting.map((g) => g.expiresAt)) - now) : 'Nothing waiting'],
   ]
 }
@@ -69,7 +69,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Remaining', game.trialEndedAt != null ? 'Ended' : fmtClock(phase.remaining)],
       ['Next unlock', phase.next ? `Trial ${tierName(phase.next.tier)} in ${fmtClock(phase.next.atMs - phase.elapsed)}` : 'None left'],
-      ['Steps done', `${fmtInt(steps.filter((s) => s.done(check, minutes)).length)} of ${fmtInt(steps.length)}`],
+      ['Steps done', `${fmtInt(steps.filter((s) => s.done(check, minutes)).length, 'en')} of ${fmtInt(steps.length, 'en')}`],
     ]
   },
   'trial.unlock': ({ game, now }) => {
@@ -77,7 +77,7 @@ export const GROWTH_LIVE: LiveMap = {
     if (!trial || trial.trialEndsAt == null) return [['Trial keyboard', 'None right now']]
     return [
       ['Keyboard', displayName(trial)],
-      ['Leverage', `${fmtNum(leverageOf(trial.tier, trial.plus), 1)}x`],
+      ['Leverage', `${fmtNum(leverageOf(trial.tier, trial.plus), 'en', 1)}x`],
       ['Left', fmtClock(trial.trialEndsAt - now)],
     ]
   },
@@ -86,9 +86,9 @@ export const GROWTH_LIVE: LiveMap = {
     const closing = game.positions.filter((p) => trials.has(p.keyboardId)).length + game.manip.positions.filter((p) => trials.has(p.keyboardId)).length
     return [
       ['Ends in', game.trialStartedAt == null ? 'Not started' : game.trialEndedAt != null ? 'Ended' : fmtClock(game.trialStartedAt + DEMO.trial.durationMs - now)],
-      ['Trial keyboards', fmtInt(trials.size)],
-      ['Positions that will close', fmtInt(closing)],
-      ['Your own keyboards', fmtInt(game.keyboards.length - trials.size)],
+      ['Trial keyboards', fmtInt(trials.size, 'en')],
+      ['Positions that will close', fmtInt(closing, 'en')],
+      ['Your own keyboards', fmtInt(game.keyboards.length - trials.size, 'en')],
     ]
   },
   'streak.page': (ctx) => {
@@ -98,15 +98,15 @@ export const GROWTH_LIVE: LiveMap = {
       ['Streak', fmtDays(days)],
       ['Kept today', kept ? 'Yes' : 'Not yet'],
       ['Day ends in', fmtDuration(utcMidnight(ctx.now) + DAY_MS - ctx.now)],
-      ['Next milestone', next ? `Day ${fmtInt(next.day)}` : 'All reached'],
+      ['Next milestone', next ? `Day ${fmtInt(next.day, 'en')}` : 'All reached'],
     ]
   },
   'streak.gold': (ctx) => {
     const { kept, days } = streakNow(ctx)
     return [
-      ['Today', kept ? `${fmtInt(streakGold(days))} gold, paid` : `${fmtInt(streakGold(days + 1))} gold on your first position`],
-      [kept ? 'Tomorrow' : 'Tomorrow, if kept today', `${fmtInt(streakGold(kept ? days + 1 : days + 2))} gold`],
-      ['Most in a day', `${fmtInt(DEMO.streak.capGold)} gold`],
+      ['Today', kept ? `${fmtInt(streakGold(days), 'en')} gold, paid` : `${fmtInt(streakGold(days + 1), 'en')} gold on your first position`],
+      [kept ? 'Tomorrow' : 'Tomorrow, if kept today', `${fmtInt(streakGold(kept ? days + 1 : days + 2), 'en')} gold`],
+      ['Most in a day', `${fmtInt(DEMO.streak.capGold, 'en')} gold`],
     ]
   },
   'streak.milestones': (ctx) => {
@@ -114,8 +114,8 @@ export const GROWTH_LIVE: LiveMap = {
     const next = nextMilestone(days)
     const reached = ctx.game.streakMilestones
     return [
-      ['Reached', reached.length > 0 ? reached.map((d) => `Day ${fmtInt(d)}`).join(', ') : 'None yet'],
-      ['Next', next ? `Day ${fmtInt(next.day)} · ${fmtDays(next.day - days)} to go` : 'All reached'],
+      ['Reached', reached.length > 0 ? reached.map((d) => `Day ${fmtInt(d, 'en')}`).join(', ') : 'None yet'],
+      ['Next', next ? `Day ${fmtInt(next.day, 'en')} · ${fmtDays(next.day - days)} to go` : 'All reached'],
     ]
   },
   'quests.page': ({ game }) => {
@@ -123,31 +123,31 @@ export const GROWTH_LIVE: LiveMap = {
     const open = QUESTS.filter((q) => !game.questsClaimed.includes(q.id))
     const ready = open.filter((q) => q.value(snapshot) >= q.goal)
     return [
-      ['Claimed', `${fmtInt(QUESTS.length - open.length)} of ${fmtInt(QUESTS.length)}`],
-      ['Ready to claim', `${fmtInt(ready.length)} · ${fmtInt(ready.reduce((n, q) => n + q.gold, 0))} gold`],
-      ['Still to earn', `${fmtInt(open.reduce((n, q) => n + q.gold, 0))} gold`],
+      ['Claimed', `${fmtInt(QUESTS.length - open.length, 'en')} of ${fmtInt(QUESTS.length, 'en')}`],
+      ['Ready to claim', `${fmtInt(ready.length, 'en')} · ${fmtInt(ready.reduce((n, q) => n + q.gold, 0), 'en')} gold`],
+      ['Still to earn', `${fmtInt(open.reduce((n, q) => n + q.gold, 0), 'en')} gold`],
     ]
   },
   'week.page': ({ game }) => {
     const snapshot = questSnapshot(game)
     const next = FIRST_WEEK.find((d) => !d.done(snapshot))
     return [
-      ['Done', `${fmtInt(FIRST_WEEK.filter((d) => d.done(snapshot)).length)} of ${fmtInt(FIRST_WEEK.length)}`],
-      ['Next', next ? `Day ${fmtInt(next.day)}: ${next.title}` : 'All done'],
+      ['Done', `${fmtInt(FIRST_WEEK.filter((d) => d.done(snapshot)).length, 'en')} of ${fmtInt(FIRST_WEEK.length, 'en')}`],
+      ['Next', next ? `Day ${fmtInt(next.day, 'en')}: ${next.title}` : 'All done'],
     ]
   },
   'invite.page': ({ game }) => {
     const playing = game.invites.filter((i) => i.rewarded).length
     return [
-      ['Invites sent', fmtInt(game.invites.length)],
-      ['Playing', fmtInt(playing)],
-      ['Waiting for a first game', fmtInt(game.invites.length - playing)],
-      ['Invite gold earned', `${fmtInt(playing * DEMO.invite.inviterGold)} gold`],
+      ['Invites sent', fmtInt(game.invites.length, 'en')],
+      ['Playing', fmtInt(playing, 'en')],
+      ['Waiting for a first game', fmtInt(game.invites.length - playing, 'en')],
+      ['Invite gold earned', `${fmtInt(playing * DEMO.invite.inviterGold, 'en')} gold`],
     ]
   },
   'gift.page': (ctx) => [
-    ['Network fee now', `${fmtAmount(networkFeeInH2O(ctx.quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 2)} H2O`],
-    ['Your H2O', `${fmtAmount(ctx.game.balances.h2o, 2)} H2O`],
+    ['Network fee now', `${fmtAmount(networkFeeInH2O(ctx.quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 'en', 2)} H2O`],
+    ['Your H2O', `${fmtAmount(ctx.game.balances.h2o, 'en', 2)} H2O`],
     ...giftsWaiting(ctx),
   ],
   'gift.code': (ctx) => giftsWaiting(ctx),
@@ -155,14 +155,14 @@ export const GROWTH_LIVE: LiveMap = {
     const latest = game.notices[0]
     return [
       ['Switch', game.notifyOptIn ? 'On' : 'Off'],
-      ['Unread in the bell', fmtInt(game.notices.filter((n) => !n.read).length)],
+      ['Unread in the bell', fmtInt(game.notices.filter((n) => !n.read).length, 'en')],
       ['Latest', latest ? `${latest.title} · ${fmtAgo(now - latest.at)} ago` : 'None yet'],
     ]
   },
   'manip.page': ({ game }) => [
     ['Virtual dollars', fmtUsd(game.balances.usd, 'en')],
     ['Your gold', gold(game.balances.gold)],
-    ['Open positions', fmtInt(game.manip.positions.length)],
+    ['Open positions', fmtInt(game.manip.positions.length, 'en')],
     ['Realized today', fmtSignedUsd(realizedToday(game).pnl, 'en')],
   ],
   'manip.copies': (ctx) => {
@@ -171,8 +171,8 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Selected', inst.short],
       ['Unit', inst.unit],
-      ['Sim price', `$${fmtPrice(mid)}`],
-      ['Start price', `$${fmtPrice(inst.anchor)}`],
+      ['Sim price', `$${fmtPrice(mid, 'en')}`],
+      ['Start price', `$${fmtPrice(inst.anchor, 'en')}`],
     ]
   },
   'manip.market': (ctx) => {
@@ -181,9 +181,9 @@ export const GROWTH_LIVE: LiveMap = {
     const base = basePrice(ctx.game.worldSeed, inst, ctx.now)
     return [
       ['Instrument', inst.short],
-      ['Price', `$${fmtPrice(mid)}`],
-      ['Crowd valuation', `$${fmtPrice(base)}`],
-      ['Pushes in the price', fmtPct((mid / base - 1) * 100)],
+      ['Price', `$${fmtPrice(mid, 'en')}`],
+      ['Crowd valuation', `$${fmtPrice(base, 'en')}`],
+      ['Pushes in the price', fmtPct((mid / base - 1) * 100, 'en')],
     ]
   },
   'manip.book': (ctx) => {
@@ -195,7 +195,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Instrument', inst.short],
       ['Spread', pct(inst.tick * 100, 2)],
-      ['Best bid · ask', bid && ask ? `$${fmtPrice(bid.price)} · $${fmtPrice(ask.price)}` : '—'],
+      ['Best bid · ask', bid && ask ? `$${fmtPrice(bid.price, 'en')} · $${fmtPrice(ask.price, 'en')}` : '—'],
       ['First level', bid && ask ? `${fmtUsd(bid.size, 'en')} bid · ${fmtUsd(ask.size, 'en')} ask` : '—'],
     ]
   },
@@ -206,9 +206,9 @@ export const GROWTH_LIVE: LiveMap = {
     const inst = oldest ? MANIP_BY_ID[oldest.instrumentId] : null
     const mark = oldest && inst ? priceNow(game.worldSeed, inst, now, game.manip.impacts) : Number.NaN
     return [
-      ['Leverage', kb ? `${fmtNum(leverage, 1)}x` : 'No keyboard equipped'],
+      ['Leverage', kb ? `${fmtNum(leverage, 'en', 1)}x` : 'No keyboard equipped'],
       ['Cost to open', kb ? `${gold(leverage)} · no H2O` : '—'],
-      ['Open positions', fmtInt(game.manip.positions.length)],
+      ['Open positions', fmtInt(game.manip.positions.length, 'en')],
       ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark), 'en') : 'no market, coming back whole'}` : 'None'],
     ]
   },
@@ -216,25 +216,25 @@ export const GROWTH_LIVE: LiveMap = {
     const alarms = recentAlarms(game.worldSeed, now, 30_000, game.manip.impacts)
     const latest = alarms[0]
     return [
-      ['Pushes, last 30 seconds', fmtInt(alarms.length)],
-      ['Latest', latest ? `${KIND[latest.kind]} ${MANIP_BY_ID[latest.instrumentId].short} ${fmtPct((Math.exp(latest.logImpact) - 1) * 100, 1)} · ${fmtAgo(now - latest.at)} ago` : 'Quiet'],
+      ['Pushes, last 30 seconds', fmtInt(alarms.length, 'en')],
+      ['Latest', latest ? `${KIND[latest.kind]} ${MANIP_BY_ID[latest.instrumentId].short} ${fmtPct((Math.exp(latest.logImpact) - 1) * 100, 'en', 1)} · ${fmtAgo(now - latest.at)} ago` : 'Quiet'],
     ]
   },
   'manip.records': ({ game, now }) => [
-    ['Your orders today', fmtInt(game.manip.orders.filter((o) => o.at > game.competition.windowStart).length)],
+    ['Your orders today', fmtInt(game.manip.orders.filter((o) => o.at > game.competition.windowStart).length, 'en')],
     ['Records open in', fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
   ],
   'manip.board': ({ game, now }) => {
     const today = realizedToday(game)
     return [
       ['Your profit today', fmtSignedUsd(today.pnl, 'en')],
-      ['Board value', fmtPct((today.pnl / Math.max(1, game.competition.startBalance)) * 100)],
-      ['Counted items', fmtInt(today.count)],
+      ['Board value', fmtPct((today.pnl / Math.max(1, game.competition.startBalance)) * 100, 'en')],
+      ['Counted items', fmtInt(today.count, 'en')],
       ['Cutoff in', fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
     ]
   },
   'launch.page': ({ game }) => [
-    ['Launch fee', `${fmtInt(DEMO.manipulation.launchFeeGold)} gold`],
+    ['Launch fee', `${fmtInt(DEMO.manipulation.launchFeeGold, 'en')} gold`],
     ['Your gold', gold(game.balances.gold)],
     ['Your launches', game.manip.launches.length > 0 ? game.manip.launches.map((d) => `$${d.ticker}`).join(', ') : 'None yet'],
   ],
@@ -242,8 +242,8 @@ export const GROWTH_LIVE: LiveMap = {
     const feed = feedTokens(game.worldSeed, now, game.manip.launches)
     const newest = feed[0]
     return [
-      ['Launches listed', fmtInt(feed.length)],
-      ['Yours', fmtInt(feed.filter((d) => d.you).length)],
+      ['Launches listed', fmtInt(feed.length, 'en')],
+      ['Yours', fmtInt(feed.filter((d) => d.you).length, 'en')],
       ['Newest', newest ? `$${newest.ticker} · ${fmtAgo(now - newest.launchedAt)} ago` : 'None'],
     ]
   },
@@ -253,8 +253,8 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       ['Token', `$${t.def.ticker}`],
       ['Status', STATUS[tokenStatus(t.def, t.state, ctx.now)]],
-      ['5-minute change', fmtPct(recentChange(t.state, ctx.now, 5 * 60_000) * 100, 1)],
-      ['Holders', fmtInt(t.state.holders)],
+      ['5-minute change', fmtPct(recentChange(t.state, ctx.now, 5 * 60_000) * 100, 'en', 1)],
+      ['Holders', fmtInt(t.state.holders, 'en')],
     ]
   },
   'launch.bags': ({ game, now }) => {
@@ -271,7 +271,7 @@ export const GROWTH_LIVE: LiveMap = {
       cost += mine.reduce((n, b) => n + b.cost, 0)
     }
     return [
-      ['Bags', fmtInt(game.manip.bags.length)],
+      ['Bags', fmtInt(game.manip.bags.length, 'en')],
       ['Worth if sold now', fmtUsd(value, 'en')],
       ['Against what you paid', fmtSignedUsd(value - cost, 'en')],
     ]
@@ -281,9 +281,9 @@ export const GROWTH_LIVE: LiveMap = {
     if (!t) return NO_TOKEN
     return [
       ['Token', `$${t.def.ticker}`],
-      ['Price', `$${fmtPrice(curvePrice(t.state.curve))}`],
+      ['Price', `$${fmtPrice(curvePrice(t.state.curve), 'en')}`],
       ['Market cap', fmtUsdShort(marketCap(t.state.curve), 'en')],
-      ['Sold on the curve', `${fmtCompact(t.state.curve.sold)} tokens`],
+      ['Sold on the curve', `${fmtCompact(t.state.curve.sold, 'en')} tokens`],
     ]
   },
   'launch.graduation': (ctx) => {
@@ -338,8 +338,8 @@ export const GROWTH_LIVE: LiveMap = {
     const drop = curvePrice(sellCurve(t.state.curve, bag.tokens, t.feeBps).curve) / curvePrice(t.state.curve) - 1
     return [
       ['Token', `$${t.def.ticker}`],
-      ['Your launch bag', `${fmtCompact(bag.tokens)} tokens`],
-      ['Price after selling it', fmtPct(drop * 100, 0)],
+      ['Your launch bag', `${fmtCompact(bag.tokens, 'en')} tokens`],
+      ['Price after selling it', fmtPct(drop * 100, 'en', 0)],
       ['Counts as a rug', drop <= RUG_DROP - 1 ? 'Yes' : 'No'],
     ]
   },

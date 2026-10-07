@@ -10,6 +10,7 @@ import { useClockNow } from '../core/useTicker'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { useServerHall } from '../store/sunucu/topluluk'
 import { i18n, useTranslation } from '../i18n'
+import { currentLang } from '../i18n/lang'
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
@@ -46,7 +47,7 @@ function Plaque({ season, c }: { season: number; c: HallChampion }) {
         {c.rank > 1 ? ` · #${c.rank}` : ''}
       </p>
       <p className="mt-1 font-forge text-2xl font-bold tracking-[0.06em] text-amber sm:text-3xl">{c.handle ?? t('legend:unnamed')}</p>
-      <p className="text-xs tabular-nums text-amber-dim">{t('hall.score', { value: fmtNum(c.score) })}</p>
+      <p className="text-xs tabular-nums text-amber-dim">{t('hall.score', { value: fmtNum(c.score, currentLang()) })}</p>
     </article>
   )
 }

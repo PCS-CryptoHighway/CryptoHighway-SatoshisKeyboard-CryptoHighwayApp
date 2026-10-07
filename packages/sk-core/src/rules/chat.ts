@@ -159,7 +159,7 @@ export function reactTo(world: ChatWorld, event: ChatEvent, you: string | null, 
   })
   switch (event.kind) {
     case 'move':
-      return [say(fill(rng.pick(event.pct >= 0 ? ON_PUMP : ON_DUMP), { m: event.market, pct: fmtPct(event.pct) }), 1)]
+      return [say(fill(rng.pick(event.pct >= 0 ? ON_PUMP : ON_DUMP), { m: event.market, pct: fmtPct(event.pct, 'en') }), 1)]
     case 'liquidation': {
       const vars = { m: event.market, lev: String(event.leverage), side: event.side, size: fmtUsdShort(event.sizeUsd, 'en'), loss: fmtUsdShort(event.lossUsd, 'en') }
       const count = event.sizeUsd >= 1_000_000 ? rng.int(2, 3) : 1

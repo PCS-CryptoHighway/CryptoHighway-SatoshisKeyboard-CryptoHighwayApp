@@ -4,6 +4,7 @@ import { fmtPrice } from '@ch/sk-core/core/format'
 import { useFeedStatus, usePrices, useQuote, useWatchSymbols } from '../../store/prices'
 import { useTerminal } from './terminalStore'
 import { useTranslation } from '../../i18n'
+import { currentLang } from '../../i18n/lang'
 
 const SYMBOLS = MARKETS.map((m) => m.symbol)
 
@@ -25,7 +26,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
         <span className="block text-[10px] text-amber-dim">{market.name}</span>
       </span>
       <span className="text-right">
-        <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? fmtPrice(quote.price) : '—'}</span>
+        <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? fmtPrice(quote.price, currentLang()) : '—'}</span>
         {status === 'offline' && <span className="block text-[9px] tracking-[0.2em] text-ember">{t('feed.offline')}</span>}
       </span>
     </button>

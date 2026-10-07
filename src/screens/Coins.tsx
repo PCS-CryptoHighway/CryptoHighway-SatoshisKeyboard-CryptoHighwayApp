@@ -121,7 +121,7 @@ function Desk({ pair, side: initial, onClose }: { pair: CoinPair; side: DeskSide
       <dl className="mt-2 space-y-1 tabular-nums">
         <div className="flex justify-between gap-2">
           <dt className="text-amber-dim">{t('desk.livePrice')}</dt>
-          <dd className={live ? 'text-data' : 'text-amber-faint'}>{live ? `$${fmtPrice(quote.price)}` : '—'}</dd>
+          <dd className={live ? 'text-data' : 'text-amber-faint'}>{live ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</dd>
         </div>
       </dl>
       <label className="mt-2 flex items-center gap-2 rounded-sm border border-line bg-ink px-2 focus-within:border-amber-dim">
@@ -204,7 +204,7 @@ function CoinCard({ pair, deskOpen, onDesk }: { pair: CoinPair; deskOpen: DeskSi
         </div>
         <SymbolStatusBadge symbol={symbolOf(coin)} />
       </div>
-      <p className="mt-1 text-xl font-bold tabular-nums text-amber">{status === 'live' && quote ? `$${fmtPrice(quote.price)}` : '—'}</p>
+      <p className="mt-1 text-xl font-bold tabular-nums text-amber">{status === 'live' && quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</p>
       {holding && (
         <p className="mt-1 tabular-nums text-amber-dim" data-holding={coin}>
           {t('holding', { amount: e8ToCoin(holding.quantityE8), coin })}
@@ -251,7 +251,7 @@ function CoinCard({ pair, deskOpen, onDesk }: { pair: CoinPair; deskOpen: DeskSi
 // A book price is P1X per coin (it may carry a fraction: JUP 32.83) → "$0.3283".
 function p1xPriceText(p1x: string): string {
   const n = Number(p1x)
-  return Number.isFinite(n) ? `$${fmtPrice(centsToUsd(n))}` : '—'
+  return Number.isFinite(n) ? `$${fmtPrice(centsToUsd(n), currentLang())}` : '—'
 }
 
 function DeskRecord() {

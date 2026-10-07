@@ -16,6 +16,7 @@ import { LFA_AFFIXES, LFA_BASE_BY_ID, LFA_MAX_PLUS, affixValue, passiveValue, pl
 import { mintCostH2O } from '@ch/sk-core/rules/nft'
 import { useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame, type LfaItem } from '../../store/store'
+import { currentLang } from '../../i18n/lang'
 
 const SOL = ['SOLUSDT']
 
@@ -26,13 +27,13 @@ export function itemName(it: Pick<LfaItem, 'baseId' | 'plus'>): string {
 export function passiveText(it: LfaItemStats): string {
   const p = LFA_BASE_BY_ID[it.baseId].passive
   const v = passiveValue(it)
-  return `${p.unit === 'ms' ? `+${fmtInt(v)} ms` : `+${v}%`} ${p.label}`
+  return `${p.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${v}%`} ${p.label}`
 }
 
 export function affixText(it: LfaItemStats): string {
   const a = LFA_AFFIXES[it.affix]
   const v = affixValue(it)
-  return `${a.unit === 'ms' ? `+${fmtInt(v)} ms` : `+${v}%`} ${a.label}`
+  return `${a.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${v}%`} ${a.label}`
 }
 
 // Loadout, the item shelf and what can be done to an item: equip, +, reforge, convert.
@@ -55,7 +56,7 @@ export function LfaItems() {
   const plus = (it: LfaItem, target: Element | null) => {
     const r = useGame.getState().plusLfa(it.id)
     if (r.status === 'no-gold') {
-      pushToast({ tone: 'risk', title: msg('lfk:toast.plusNoGold', { gold: fmtInt(plusCostGold(it.plus)) }) })
+      pushToast({ tone: 'risk', title: msg('lfk:toast.plusNoGold', { gold: fmtInt(plusCostGold(it.plus), currentLang()) }) })
       return
     }
     if (r.status !== 'success' && r.status !== 'fail') return
@@ -63,18 +64,18 @@ export function LfaItems() {
     if (r.status === 'success') {
       play('stamp', { gain: 0.6 })
       emitAt(target, 'spark', 36, 1.2)
-      pushToast({ tone: 'good', title: `${LFA_BASE_BY_ID[it.baseId].name} +${it.plus + 1}`, body: msg('lfk:toast.plusOkBody', { roll: fmtInt(r.rollBps), chance: fmtInt(r.chanceBps) }) })
+      pushToast({ tone: 'good', title: `${LFA_BASE_BY_ID[it.baseId].name} +${it.plus + 1}`, body: msg('lfk:toast.plusOkBody', { roll: fmtInt(r.rollBps, currentLang()), chance: fmtInt(r.chanceBps, currentLang()) }) })
     } else {
       play('hiss', { gain: 0.4 })
       emitAt(target, 'steam', 14, 0.8)
-      pushToast({ tone: 'info', title: msg('lfk:toast.plusFail'), body: msg('lfk:toast.plusFailBody', { roll: fmtInt(r.rollBps), chance: fmtInt(r.chanceBps), plus: it.plus }) })
+      pushToast({ tone: 'info', title: msg('lfk:toast.plusFail'), body: msg('lfk:toast.plusFailBody', { roll: fmtInt(r.rollBps, currentLang()), chance: fmtInt(r.chanceBps, currentLang()), plus: it.plus }) })
     }
   }
 
   const reforge = (it: LfaItem, target: Element | null) => {
     const r = useGame.getState().reforgeLfa(it.id)
     if (r === 'no-gold') {
-      pushToast({ tone: 'risk', title: msg('lfk:toast.reforgeNoGold', { gold: fmtInt(reforgeCostGold(it.rarity)) }) })
+      pushToast({ tone: 'risk', title: msg('lfk:toast.reforgeNoGold', { gold: fmtInt(reforgeCostGold(it.rarity), currentLang()) }) })
       return
     }
     if (r !== 'ok') return
@@ -86,13 +87,13 @@ export function LfaItems() {
 
   const convert = (it: LfaItem, target: Element | null) => {
     if (!useGame.getState().convertLfa(it.id, mintH2O, clock.now())) {
-      pushToast({ tone: 'risk', title: msg('lfk:toast.convertNoH2O', { h2o: fmtAmount(mintH2O, 1) }) })
+      pushToast({ tone: 'risk', title: msg('lfk:toast.convertNoH2O', { h2o: fmtAmount(mintH2O, currentLang(), 1) }) })
       return
     }
     play('stamp')
     play('chime', { gain: 0.6 })
     emitAt(target, 'spark', 30, 1)
-    pushToast({ tone: 'good', title: msg('lfk:toast.minted'), body: msg('lfk:toast.mintedBody', { h2o: fmtAmount(mintH2O, 1) }) })
+    pushToast({ tone: 'good', title: msg('lfk:toast.minted'), body: msg('lfk:toast.mintedBody', { h2o: fmtAmount(mintH2O, currentLang(), 1) }) })
   }
 
   return (
@@ -145,7 +146,7 @@ export function LfaItems() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-amber">{itemName(it)}</span>
                   <span className="block text-[10px]" style={{ color: RARITY_COLOR[it.rarity] }}>
-                    {t('items.meta', { rarity: RARITY_LABEL[it.rarity], serial: fmtInt(it.serial) })}
+                    {t('items.meta', { rarity: RARITY_LABEL[it.rarity], serial: fmtInt(it.serial, currentLang()) })}
                     {it.nft ? ` · ${t('items.coreNft')}` : ''}
                   </span>
                 </span>
@@ -163,7 +164,7 @@ export function LfaItems() {
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-amber">{itemName(selected)}</p>
               <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
-                {t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial) })}
+                {t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial, currentLang()) })}
               </p>
             </div>
           </div>
@@ -203,13 +204,13 @@ export function LfaItems() {
               onPointerDown={(e) => plus(selected, e.currentTarget)}
               className="pressable rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber disabled:opacity-40"
             >
-              {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus)), pct: plusChanceBps(selected.plus) / 100 })}
+              {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus), currentLang()), pct: plusChanceBps(selected.plus) / 100 })}
             </button>
             <button type="button" onPointerDown={(e) => reforge(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber">
-              {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity)) })}
+              {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}
             </button>
             <button type="button" disabled={selected.nft != null} onPointerDown={(e) => convert(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40">
-              {selected.nft ? t('items.coreNft') : t('detail.toNft', { h2o: fmtAmount(mintH2O, 1) })}
+              {selected.nft ? t('items.coreNft') : t('detail.toNft', { h2o: fmtAmount(mintH2O, currentLang(), 1) })}
             </button>
           </div>
           <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-dim">

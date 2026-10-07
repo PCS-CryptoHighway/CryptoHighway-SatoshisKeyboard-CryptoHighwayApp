@@ -198,11 +198,11 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                 <Info id="bar.usd" />
               </Stat>
               <Stat attr={{ 'data-gold-counter': '' }}>
-                <CountUp value={balances.gold} format={(n) => t('appbar:gold', { amount: fmtAmount(n, 1) })} />
+                <CountUp value={balances.gold} format={(n) => t('appbar:gold', { amount: fmtAmount(n, currentLang(), 1) })} />
                 <Info id="bar.gold" />
               </Stat>
               <Stat>
-                <CountUp value={centiToH2o(balances.h2oCenti)} format={(n) => t('appbar:h2o', { amount: fmtAmount(n, 2) })} className="text-data" />
+                <CountUp value={centiToH2o(balances.h2oCenti)} format={(n) => t('appbar:h2o', { amount: fmtAmount(n, currentLang(), 2) })} className="text-data" />
                 <Info id="bar.h2o" />
               </Stat>
             </>

@@ -39,6 +39,7 @@ import type { M4Board, MfGame, MfMove, MfResult, MfSample } from '../api/m4'
 import { finishMergeFall as finishServerGame, startMergeFall, useM4Crowd, useM4Own, useMfBoard, useMfGames, whyKey, type M4Fail } from '../store/sunucu/m4'
 import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
 import { palette } from '../theme/palette'
+import { currentLang } from '../i18n/lang'
 
 const BTC = ['BTCUSDT']
 
@@ -144,12 +145,12 @@ function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | 
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} · {t('board.best')}{' '}
+          {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} · {t('board.best')}{' '}
           {board?.you?.tier && <span className="mr-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(board.you.tier), plus: board.you.plus ?? 0 })} ·</span>}
-          <span className="text-amber">{board?.you ? fmtInt(board.you.value) : '—'}</span>
+          <span className="text-amber">{board?.you ? fmtInt(board.you.value, currentLang()) : '—'}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          {t('board.leaderCutoff', { leader: board?.rows[0] ? fmtInt(board.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {t('board.leaderCutoff', { leader: board?.rows[0] ? fmtInt(board.rows[0].value, currentLang()) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
           {board?.rows[0]?.tier && <span className="ml-1 text-[10px]">{t('m4:board.leaderKeyboard', { handle: board.rows[0].handle, tier: tierName(board.rows[0].tier), plus: board.rows[0].plus ?? 0 })}</span>}
         </p>
         <p className="text-[10px] text-amber-faint">{board && board.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
@@ -193,11 +194,11 @@ function LocalBoardCard({ now }: { now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} · {t('board.best')}{' '}
-          <span className="text-amber">{fmtInt(best)}</span>
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} · {t('board.best')}{' '}
+          <span className="text-amber">{fmtInt(best, currentLang())}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score, currentLang()) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
         </p>
       </Link>
       <Info id="mf.board" />
@@ -218,7 +219,7 @@ function TierLadder({ highest }: { highest: number }) {
             <span className="w-4 text-right font-bold">{i + 1}</span>
             <KeyboardIcon tier={tn} size={26} />
             <span className="min-w-0 flex-1 truncate">{tierName(tn)}</span>
-            <span className="w-14 text-right">{i === 0 ? '—' : `+${fmtInt(tierPoints(i))}`}</span>
+            <span className="w-14 text-right">{i === 0 ? '—' : `+${fmtInt(tierPoints(i), currentLang())}`}</span>
             <span className="w-9 text-right text-[10px] text-amber-dim">{mfDropChance(i) > 0 ? `${Math.round(mfDropChance(i) * 100)}%` : ''}</span>
           </li>
         ))}
@@ -242,7 +243,7 @@ function ServerGames({ games, now }: { games: readonly MfGame[] | null | undefin
             <li key={g.id} className="flex items-center gap-2">
               {g.tierMax != null ? <KeyboardIcon tier={MF_TIERS[g.tierMax]!} size={22} /> : <span className="w-[22px]" />}
               <span className="min-w-0 flex-1 truncate text-amber-dim">{g.status === 'VOID' ? t('m4:runs.void') : g.tierMax != null ? tierName(MF_TIERS[g.tierMax]!) : '—'}</span>
-              <span className="text-amber">{g.score != null ? fmtInt(g.score) : '—'}</span>
+              <span className="text-amber">{g.score != null ? fmtInt(g.score, currentLang()) : '—'}</span>
               <span className="w-16 text-right text-amber-dim">{g.gold != null ? t('games.gold', { gold: g.gold }) : ''}</span>
               <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(g.startedAt))}</span>
             </li>
@@ -266,7 +267,7 @@ function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: num
             <li key={g.id} className="flex items-center gap-2">
               <KeyboardIcon tier={MF_TIERS[g.highestTier]!} size={22} />
               <span className="min-w-0 flex-1 truncate text-amber-dim">{tierName(MF_TIERS[g.highestTier]!)}</span>
-              <span className="text-amber">{fmtInt(g.score)}</span>
+              <span className="text-amber">{fmtInt(g.score, currentLang())}</span>
               <span className="w-16 text-right text-amber-dim">
                 {t('games.gold', { gold: g.gold })}{g.drops > 0 ? ` · ${g.drops}` : ''}
               </span>
@@ -342,7 +343,7 @@ export function MergeFall() {
       play('click', { gain: 0.55, rate: 0.75 + e.toTier * 0.13 })
       if (e.chain >= 2) {
         play('tick', { gain: 0.4, rate: 1 + e.chain * 0.15 })
-        say(t('banner.chain', { chain: e.chain, points: fmtInt(e.points) }))
+        say(t('banner.chain', { chain: e.chain, points: fmtInt(e.points, currentLang()) }))
       }
       // A server game's drops are the server's roll at the end (its seed, its record of your first drop).
       if (e.toTier >= 2 && !s.serverId) {
@@ -558,7 +559,7 @@ export function MergeFall() {
                 <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
                   {t('hud.score')} <Info id="mf.score" />
                 </p>
-                <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(view.score)}</p>
+                <p className="text-2xl font-bold tabular-nums text-amber">{fmtInt(view.score, currentLang())}</p>
                 <p className="text-[10px] tabular-nums text-amber-dim">
                   {t('hud.merges', { n: view.merges })}{view.drops > 0 ? ` · ${t('hud.drops', { n: view.drops })}` : ''}
                 </p>
@@ -648,7 +649,7 @@ export function MergeFall() {
                 <motion.div key={palAt} initial={{ opacity: 0.4, scale: 1.2 }} animate={{ opacity: 1, scale: 1 }} className="absolute inset-0 z-[4] flex flex-col items-center justify-center gap-2 bg-ink/80 p-3 text-center">
                   <KeyboardIcon tier="pal" size={110} />
                   <p className="glow font-forge text-lg font-bold leading-tight text-amber sm:text-xl">{t('pal.title')}</p>
-                  <p className="text-xs text-amber">{t('pal.body', { points: fmtInt(tierPoints(PAL_TIER)) })}</p>
+                  <p className="text-xs text-amber">{t('pal.body', { points: fmtInt(tierPoints(PAL_TIER), currentLang()) })}</p>
                   <Info id="mf.pal" />
                 </motion.div>
               )}
@@ -674,7 +675,7 @@ export function MergeFall() {
                         {served?.kind === 'server' ? (
                           <>
                             <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`glow text-4xl font-bold tabular-nums ${served.res.status === 'DONE' ? 'text-amber' : 'text-amber-dim'}`}>
-                              {served.res.score != null ? fmtInt(served.res.score) : '—'}
+                              {served.res.score != null ? fmtInt(served.res.score, currentLang()) : '—'}
                             </motion.p>
                             {served.res.tierMax != null && (
                               <p className="flex items-center gap-1.5 text-sm text-amber">
@@ -692,7 +693,7 @@ export function MergeFall() {
                         ) : (
                           <>
                             <motion.p initial={{ scale: 1.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`glow text-4xl font-bold tabular-nums ${served?.kind === 'local' || served == null ? 'text-amber' : 'text-amber-dim'}`}>
-                              {fmtInt(result.score)}
+                              {fmtInt(result.score, currentLang())}
                             </motion.p>
                             <p className="flex items-center gap-1.5 text-sm text-amber">
                               <KeyboardIcon tier={MF_TIERS[result.highestTier]!} size={28} /> {tierName(MF_TIERS[result.highestTier]!)}

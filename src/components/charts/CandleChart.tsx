@@ -1,6 +1,8 @@
 import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { useEffect, useRef } from 'react'
-import { priceDigits } from '@ch/sk-core/core/format'
+import { useTranslation } from '../../i18n'
+import { normalizeLang } from '../../i18n/lang'
+import { applyAxis, type AxisState } from './axis'
 import type { Candle } from '@ch/sk-core/rules/candles'
 import { palette } from '../../theme/palette'
 
@@ -13,7 +15,9 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
   const hostRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
-  const drawnRef = useRef<{ key: string; first: number; last: number; digits: number } | null>(null)
+  const drawnRef = useRef<{ key: string; first: number; last: number } | null>(null)
+  const axisRef = useRef<AxisState>(null)
+  const lang = normalizeLang(useTranslation().i18n.language)
   const linesRef = useRef<IPriceLine[]>([])
 
   useEffect(() => {
@@ -49,6 +53,7 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
       chartRef.current = null
       seriesRef.current = null
       drawnRef.current = null
+      axisRef.current = null
       linesRef.current = []
     }
   }, [])
@@ -57,17 +62,16 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
     const series = seriesRef.current
     const last = candles[candles.length - 1]
     if (!series || !last) return
-    const digits = priceDigits(last.close)
     const drawn = drawnRef.current
-    if (drawn?.digits !== digits) series.applyOptions({ priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } })
+    if (chartRef.current) axisRef.current = applyAxis(chartRef.current, series, last.close, lang, axisRef.current)
     if (!drawn || drawn.key !== seriesKey || drawn.first !== candles[0]!.time || last.time < drawn.last) {
       series.setData(candles.map(toBar))
       if (drawn?.key !== seriesKey) chartRef.current?.timeScale().scrollToRealTime()
     } else {
       for (const c of candles) if (c.time >= drawn.last) series.update(toBar(c))
     }
-    drawnRef.current = { key: seriesKey, first: candles[0]!.time, last: last.time, digits }
-  }, [candles, seriesKey])
+    drawnRef.current = { key: seriesKey, first: candles[0]!.time, last: last.time }
+  }, [candles, seriesKey, lang])
 
   const linesKey = lines.map((l) => `${l.title}:${l.price.toPrecision(8)}`).join('|')
 

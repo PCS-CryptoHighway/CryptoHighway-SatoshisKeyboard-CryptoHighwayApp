@@ -252,11 +252,11 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] tabular-nums">
         <div>
           <div className="text-amber-dim">{t('strike:arcade.lock')}</div>
-          <div>{lock != null ? `$${fmtPrice(lock)}` : t('strike:arcade.locking')}</div>
+          <div>{lock != null ? `$${fmtPrice(lock, currentLang())}` : t('strike:arcade.locking')}</div>
         </div>
         <div className="text-center">
           <div className="text-amber-dim">{t('strike:arcade.now')}</div>
-          <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown)}</div>
+          <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown, currentLang())}</div>
         </div>
         <div className="text-right">
           <div className="text-amber-dim">{t('strike:arcade.you')}</div>
@@ -330,7 +330,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
           : t(`strike:arcade.${s.outcome === 'win' && s.jackpot ? 'wentJackpot' : 'went'}.${s.winningSide === 'up' ? 'up' : 'down'}`)}
       </p>
       <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
-        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0), close: fmtPrice(entry.closePrice ?? 0) })}
+        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0, currentLang()), close: fmtPrice(entry.closePrice ?? 0, currentLang()) })}
       </p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button type="button" onPointerDown={toTerminal} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">

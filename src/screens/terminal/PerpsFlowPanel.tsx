@@ -49,7 +49,7 @@ export function PerpsFlowPanel() {
                   layout={!craft}
                   initial={craft ? false : { opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  title={t('flow.rowTitle', { owner: shortAddress(p.owner), entry: fmtPrice(p.entry), liq: fmtPrice(p.liq) })}
+                  title={t('flow.rowTitle', { owner: shortAddress(p.owner), entry: fmtPrice(p.entry, currentLang()), liq: fmtPrice(p.liq, currentLang()) })}
                   className={`flex items-center gap-1.5 rounded-sm px-1.5 py-1 ${liquidation ? 'bg-ember/10' : ''} ${liquidation && big && !craft && e.id === flashId ? 'animate-shake' : ''}`}
                 >
                   <span className={`w-8 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>

@@ -103,7 +103,7 @@ export function FocusSession() {
       if (r.outcome.win) {
         play('zap', { gain: 0.5, rate: 1 + Math.min(r.outcome.comboAfter, 10) / 20 })
         emitAt(target, 'spark', 16 + r.outcome.comboAfter * 4, 1)
-        say(t('focus.banner.combo', { points: fmtInt(r.outcome.points), combo: r.outcome.comboAfter }))
+        say(t('focus.banner.combo', { points: fmtInt(r.outcome.points, currentLang()), combo: r.outcome.comboAfter }))
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
@@ -119,7 +119,7 @@ export function FocusSession() {
       say(t('banner.drop', { item: itemName(r.grant.item), rarity: RARITY_LABEL[r.grant.item.rarity] }), RARITY_COLOR[r.grant.item.rarity])
     } else if (r.grant && r.grant.gold > 0) {
       play('chime', { gain: 0.5 })
-      say(t('banner.dropGold', { gold: fmtInt(r.grant.gold) }))
+      say(t('banner.dropGold', { gold: fmtInt(r.grant.gold, currentLang()) }))
     }
     if (r.opened) play('thock', { gain: 0.7 })
   }
@@ -205,10 +205,10 @@ export function FocusSession() {
             <div className="space-y-0.5 tabular-nums">
               <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.over', { coin: result.coin })}</p>
               <p className={`text-lg font-bold ${(result.pnl ?? 0) >= 0 ? 'text-data' : 'text-ember'}`}>
-                {fmtSignedUsd(result.pnl ?? 0, currentLang())} ({fmtPct(result.pnlPct ?? 0)})
+                {fmtSignedUsd(result.pnl ?? 0, currentLang())} ({fmtPct(result.pnlPct ?? 0, currentLang())})
               </p>
               <p className="flex items-center gap-1.5">
-                {t('focus.resultLine', { score: fmtInt(result.score), trades: result.trades, hits: result.hits, combo: result.maxCombo })} <Info id="lfa.grade" />
+                {t('focus.resultLine', { score: fmtInt(result.score, currentLang()), trades: result.trades, hits: result.hits, combo: result.maxCombo })} <Info id="lfa.grade" />
               </p>
               <p className="text-amber">
                 {t('result.gold', { gold: result.gold })}{result.drops > 0 ? ` · ${t(result.drops === 1 ? 'result.drop' : 'result.drops', { n: result.drops })}` : ''}
@@ -221,7 +221,7 @@ export function FocusSession() {
           {MARKETS.map((m) => (
             <button key={m.id} type="button" onPointerDown={() => setCoin(m.id)} className={`rounded-md border px-2 py-2 text-left ${coin === m.id ? 'border-amber bg-amber/10' : 'border-line hover:border-amber-dim'}`}>
               <span className="block font-bold text-amber">{m.id}</span>
-              <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price)}` : '…'}</span>
+              <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price, currentLang())}` : '…'}</span>
             </button>
           ))}
         </div>
@@ -240,7 +240,7 @@ export function FocusSession() {
           </div>
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('focus.keyboard')}</dt>
-            <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage)}` : t('focus.noneEquipped')}</dd>
+            <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage, currentLang())}` : t('focus.noneEquipped')}</dd>
           </div>
           <div className="flex justify-between gap-2">
             <dt className="text-amber-dim">{t('focus.battery')}</dt>
@@ -271,7 +271,7 @@ export function FocusSession() {
           </div>
           <div>
             <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.lockedOnMarket', { market: market.name.toUpperCase() })}</p>
-            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
+            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '…'}</p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-4 tabular-nums">
@@ -289,7 +289,7 @@ export function FocusSession() {
           </div>
           <div>
             <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.points')}</p>
-            <p className="text-lg font-bold text-amber">{fmtInt(focus.points)}</p>
+            <p className="text-lg font-bold text-amber">{fmtInt(focus.points, currentLang())}</p>
             <p className="flex items-center gap-1 text-amber-dim">
               {t('focus.dropChance', { pct: Math.round(nextChance * 100) })} <Info id="lfa.drops" />
             </p>
@@ -324,8 +324,8 @@ export function FocusSession() {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {focus.position && mark
-            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size, currentLang()), entry: fmtPrice(focus.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice) })
-            : t('focus.flat', { leverage: fmtLeverage(focus.leverage), balance: fmtUsd(focus.balance, currentLang()) })}
+            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size, currentLang()), entry: fmtPrice(focus.position.entryPrice, currentLang()), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
+            : t('focus.flat', { leverage: fmtLeverage(focus.leverage, currentLang()), balance: fmtUsd(focus.balance, currentLang()) })}
         </span>
         <span className="flex items-center gap-2">
           {lockOn && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lockOn')}</span>}
@@ -369,7 +369,7 @@ export function FocusSession() {
                 </span>
                 <span className={l.pnl >= 0 ? 'text-data' : 'text-ember'}>
                   {fmtSignedUsd(l.pnl, currentLang())}
-                  {l.points > 0 ? ` · +${fmtInt(l.points)}` : ''}
+                  {l.points > 0 ? ` · +${fmtInt(l.points, currentLang())}` : ''}
                 </span>
               </li>
             ))

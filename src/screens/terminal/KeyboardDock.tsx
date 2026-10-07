@@ -16,6 +16,7 @@ import { useSession } from '../../api/session'
 import { pushToast } from '../../components/fx/toastStore'
 import { TERMINAL_SOURCE, equipKeyboard, holdKeyboardSlots, positionFromServer, useServerTerminal } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
+import { currentLang } from '../../i18n/lang'
 
 // The browser's own engine (prototype): its keyboards, batteries and positions.
 function LocalKeyboardDock() {
@@ -64,7 +65,7 @@ function LocalKeyboardDock() {
       <div className="mt-2 text-xs font-bold leading-snug">{displayName(equipped)}</div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-dim">
         <span className="flex items-center gap-1 text-amber">
-          {fmtLeverage(leverageOf(equipped.tier, equipped.plus))} <Info id="terminal.leverage" />
+          {fmtLeverage(leverageOf(equipped.tier, equipped.plus), currentLang())} <Info id="terminal.leverage" />
         </span>
         <span className="flex items-center gap-1">
           {t('dock.batteries', { fun: equipped.batteries, ranked: equipped.craftBatteries ?? 0 })} <Info id="terminal.battery" />
@@ -168,7 +169,7 @@ function ServerKeyboardDock() {
       <div className="mt-2 text-xs font-bold leading-snug">{equipped ? equipped.name : t('dock.server.defaultName')}</div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-dim">
         <span className="flex items-center gap-1 text-amber">
-          {equipped ? fmtLeverage(equipped.leverage) : t('dock.server.defaultLeverage')} <Info id="terminal.leverage" />
+          {equipped ? fmtLeverage(equipped.leverage, currentLang()) : t('dock.server.defaultLeverage')} <Info id="terminal.leverage" />
         </span>
         {equipped?.trialEndsAt != null && (
           <span className="flex items-center gap-1">

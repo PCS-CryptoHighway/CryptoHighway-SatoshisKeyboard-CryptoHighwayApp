@@ -12,6 +12,7 @@ import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useCrowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { currentLang } from '../../i18n/lang'
 
 export function LeaderboardSlide() {
   const beat = useOnboarding((s) => s.beat)
@@ -62,7 +63,7 @@ export function LeaderboardSlide() {
           {online != null && (
             <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-              {t('strike:board.live', { players: fmtInt(online) })} <Info id="strike.result" />
+              {t('strike:board.live', { players: fmtInt(online, currentLang()) })} <Info id="strike.result" />
             </div>
           )}
           <ol className="space-y-1">
@@ -73,18 +74,18 @@ export function LeaderboardSlide() {
                 <span className="hidden text-[10px] text-amber-faint sm:inline">
                   {tierName(row.tier)} +{row.plus}
                 </span>
-                <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct)}</span>
+                <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct, currentLang())}</span>
               </li>
             ))}
           </ol>
           <div className="my-1 text-center text-amber-faint">⋯</div>
           <div className="flex items-center justify-between gap-2 rounded-sm border border-amber bg-amber/10 px-2 py-1.5 tabular-nums">
             <span className="flex items-center gap-1 font-bold text-amber">
-              #<CountUp value={rank} format={fmtInt} durationMs={1_400} />
+              #<CountUp value={rank} format={(n) => fmtInt(n, currentLang())} durationMs={1_400} />
               {field.rankAfter < field.rankAtZero && <span className="text-data">▲</span>}
             </span>
             <span className="min-w-0 flex-1 truncate font-bold">{wallet?.handle ?? t('strike:board.you')}</span>
-            <span className={outcome.trade.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(outcome.trade.pnlPct)}</span>
+            <span className={outcome.trade.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(outcome.trade.pnlPct, currentLang())}</span>
           </div>
           <AnimatePresence>
             {chat && (

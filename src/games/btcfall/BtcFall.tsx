@@ -15,6 +15,7 @@ import { verifyLedger, type LedgerVerdict } from './ledger'
 import { BtcFallRenderer } from './render'
 import { POWERS, TIERS, WORLD, easeOutExpo, layoutFor, tierPoints, tierSpec, type Tier } from './rules'
 import { bestScore, loadRuns, saveRun, type StoredRun } from './storage'
+import { currentLang } from '../../i18n/lang'
 
 // The phone the original shipped on. The box keeps exactly this aspect on every screen: it is
 // as tall as the viewport allows and letterboxed sideways, so the walls stand where the
@@ -326,9 +327,9 @@ export function BtcFall() {
                     {t('hud.score')}
                     <Info id="btcfall.score" className="pointer-events-auto" />
                   </p>
-                  <p className="text-xl font-bold tabular-nums leading-tight text-amber">{fmtInt(shown)}</p>
+                  <p className="text-xl font-bold tabular-nums leading-tight text-amber">{fmtInt(shown, currentLang())}</p>
                   <p className="text-[10px] tabular-nums text-amber-dim">
-                    {t('hud.merges')} {fmtInt(merges)} · {t('hud.drops')} {fmtInt(drops)}
+                    {t('hud.merges')} {fmtInt(merges, currentLang())} · {t('hud.drops')} {fmtInt(drops, currentLang())}
                   </p>
                 </div>
                 <div className="text-center">
@@ -343,7 +344,7 @@ export function BtcFall() {
                 </div>
                 <div className="text-right">
                   <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('hud.best')}</p>
-                  <p className="text-xl font-bold tabular-nums leading-tight text-amber">{fmtInt(Math.max(best, score))}</p>
+                  <p className="text-xl font-bold tabular-nums leading-tight text-amber">{fmtInt(Math.max(best, score), currentLang())}</p>
                   <p className="text-[10px] tabular-nums text-amber-dim">{t('hud.tier', { n: highest })}</p>
                 </div>
               </div>
@@ -365,7 +366,7 @@ export function BtcFall() {
                   </p>
                   <p className="text-xs text-amber/85">{over.reason === 'sensor' ? t('over.sensor') : t('over.out')}</p>
                   <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('over.score')}</p>
-                  <p className="font-forge text-4xl font-bold text-amber">{fmtInt(over.score)}</p>
+                  <p className="font-forge text-4xl font-bold text-amber">{fmtInt(over.score, currentLang())}</p>
                   <p className="max-w-[36ch] text-[11px] text-amber-dim">
                     {over.verdict.ok ? t('over.ledgerOk', { merges: over.verdict.merges, drops: over.verdict.drops }) : t('over.ledgerBad', { reason: over.verdict.reason })}
                   </p>
@@ -374,7 +375,7 @@ export function BtcFall() {
                       ? t('server.sending')
                       : served?.kind === 'done'
                         ? served.res.valid
-                          ? t('server.counted', { score: fmtInt(served.res.serverScore ?? 0) })
+                          ? t('server.counted', { score: fmtInt(served.res.serverScore ?? 0, currentLang()) })
                           : t('server.void', { reason: served.res.voidReason ?? '—' })
                         : served?.kind === 'unsent'
                           ? t('server.notSent', { why: t(whyKey(served.fail)) })
@@ -424,7 +425,7 @@ export function BtcFall() {
                     <span className="w-4 text-right font-bold">{spec.tier}</span>
                     <Logo tier={spec.tier} className="h-6 w-6 shrink-0" />
                     <span className="min-w-0 flex-1 truncate">{t('hud.tier', { n: spec.tier })}</span>
-                    <span className="w-14 text-right">{spec.tier === 1 ? '—' : `+${fmtInt(tierPoints(spec.tier))}`}</span>
+                    <span className="w-14 text-right">{spec.tier === 1 ? '—' : `+${fmtInt(tierPoints(spec.tier), currentLang())}`}</span>
                   </li>
                 ))}
               </ul>
@@ -442,7 +443,7 @@ export function BtcFall() {
                     <li key={r.id} className="flex items-center gap-2">
                       <Logo tier={r.highest} className="h-5 w-5 shrink-0" />
                       <span className="min-w-0 flex-1 truncate text-amber-dim">{t('hud.tier', { n: r.highest })}</span>
-                      <span className="text-amber">{fmtInt(r.score)}</span>
+                      <span className="text-amber">{fmtInt(r.score, currentLang())}</span>
                       <span className="w-14 text-right text-amber-dim">{fmtDuration(r.durationMs)}</span>
                       <span className="w-14 text-right text-amber-faint">{t('runs.ago', { ago: fmtAgo(now - r.startedAt) })}</span>
                     </li>

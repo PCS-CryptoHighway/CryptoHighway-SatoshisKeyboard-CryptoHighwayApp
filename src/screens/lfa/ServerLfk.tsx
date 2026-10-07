@@ -30,7 +30,7 @@ import { currentLang } from '../../i18n/lang'
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const knownBase = (id: string): id is LfaBaseId => id in LFA_BASE_BY_ID
 const label = (it: LfkItem) => `${it.name}${it.plus > 0 ? ` +${it.plus}` : ''}`
-const statText = (s: LfkItem['passive']) => `${s.unit === 'ms' ? `+${fmtInt(s.value)} ms` : `+${s.value}%`} ${s.label}`
+const statText = (s: LfkItem['passive']) => `${s.unit === 'ms' ? `+${fmtInt(s.value, currentLang())} ms` : `+${s.value}%`} ${s.label}`
 
 // Today's LFK board: real finished runs only (best run per player, LASER and LSA); nobody yet = the empty line.
 export function ServerLfkBoard({ me, now }: { me: LfkMe; now: number }) {
@@ -42,12 +42,12 @@ export function ServerLfkBoard({ me, now }: { me: LfkMe; now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {b.you ? <b className="text-amber">#{fmtInt(b.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>}
-          {b.you?.tier && <span className="ml-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(b.you.tier), plus: b.you.plus ?? 0 })}</span>} {b.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(b.total) })}</span>} · {t('board.best')}{' '}
-          <span className="text-amber">{b.you ? fmtInt(b.you.value) : '—'}</span>
+          {b.you ? <b className="text-amber">#{fmtInt(b.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>}
+          {b.you?.tier && <span className="ml-1 text-[10px] text-amber-dim">{t('m4:board.keyboard', { tier: tierName(b.you.tier), plus: b.you.plus ?? 0 })}</span>} {b.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(b.total, currentLang()) })}</span>} · {t('board.best')}{' '}
+          <span className="text-amber">{b.you ? fmtInt(b.you.value, currentLang()) : '—'}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          {t('board.leaderCutoff', { leader: b.rows[0] ? fmtInt(b.rows[0].value) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {t('board.leaderCutoff', { leader: b.rows[0] ? fmtInt(b.rows[0].value, currentLang()) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
           {b.rows[0]?.tier && <span className="ml-1 text-[10px]">{t('m4:board.leaderKeyboard', { handle: b.rows[0].handle, tier: tierName(b.rows[0].tier), plus: b.rows[0].plus ?? 0 })}</span>}
         </p>
         <p className="text-[10px] text-amber-faint">{b.total === 0 ? t('m4:board.nobody') : t('m4:board.server')}</p>
@@ -76,9 +76,9 @@ export function ServerRuns({ me, now }: { me: LfkMe; now: number }) {
                   ? `${r.kind === 'laser' ? 'LASER' : 'LSA'} · ${t('m4:runs.void')}`
                   : r.kind === 'laser'
                     ? t('runs.reflex', { combo: r.maxCombo ?? 0 })
-                    : t('m4:runs.focusPct', { coin: r.market ?? '—', pct: fmtPct(r.pnlPct ?? 0) })}
+                    : t('m4:runs.focusPct', { coin: r.market ?? '—', pct: fmtPct(r.pnlPct ?? 0, currentLang()) })}
               </span>
-              <span className="text-amber">{r.points != null ? fmtInt(r.points) : '—'}</span>
+              <span className="text-amber">{r.points != null ? fmtInt(r.points, currentLang()) : '—'}</span>
               <span className="w-16 text-right text-amber-dim">{r.gold != null ? t('runs.gold', { gold: r.gold }) : ''}</span>
               <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(r.at))}</span>
             </li>
@@ -115,8 +115,8 @@ function ForgeRecord({ itemId }: { itemId: string }) {
         {log.data.slice(0, 5).map((r) => (
           <li key={r.attemptId} className={r.action === 'plus' && !r.success ? 'text-amber-dim' : 'text-amber'}>
             {r.action === 'reforge'
-              ? t('items.log.reforge', { affix: statText(r.item.secondary), gold: fmtInt(r.costGold) })
-              : t(r.success ? 'items.log.plusOk' : 'items.log.plusFail', { plus: r.item.plus, roll: fmtInt(r.rolls[0]!.bps), chance: fmtInt(r.chanceBps ?? 0), gold: fmtInt(r.costGold) })}
+              ? t('items.log.reforge', { affix: statText(r.item.secondary), gold: fmtInt(r.costGold, currentLang()) })
+              : t(r.success ? 'items.log.plusOk' : 'items.log.plusFail', { plus: r.item.plus, roll: fmtInt(r.rolls[0]!.bps, currentLang()), chance: fmtInt(r.chanceBps ?? 0, currentLang()), gold: fmtInt(r.costGold, currentLang()) })}
           </li>
         ))}
       </ul>
@@ -147,7 +147,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
     if (!r.ok) {
       play('tick', { gain: 0.4 })
       const cost = typeof r.details?.costGold === 'number' ? r.details.costGold : action === 'plus' ? plusCostGold(it.plus) : reforgeCostGold(it.rarity)
-      if (r.code === 'NO_GOLD') pushToast({ tone: 'risk', title: t(action === 'plus' ? 'toast.plusNoGold' : 'toast.reforgeNoGold', { gold: fmtInt(cost) }) })
+      if (r.code === 'NO_GOLD') pushToast({ tone: 'risk', title: t(action === 'plus' ? 'toast.plusNoGold' : 'toast.reforgeNoGold', { gold: fmtInt(cost, currentLang()) }) })
       else pushToast({ tone: 'risk', title: t(whyKey(r)) })
       return
     }
@@ -159,11 +159,11 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
     } else if (d.success) {
       play('stamp', { gain: 0.6 })
       emitAt(target, 'spark', 36, 1.2)
-      pushToast({ tone: 'good', title: label(d.item), body: t('toast.plusOkBody', { roll: fmtInt(d.rolls[0]!.bps), chance: fmtInt(d.chanceBps ?? 0) }) })
+      pushToast({ tone: 'good', title: label(d.item), body: t('toast.plusOkBody', { roll: fmtInt(d.rolls[0]!.bps, currentLang()), chance: fmtInt(d.chanceBps ?? 0, currentLang()) }) })
     } else {
       play('hiss', { gain: 0.4 })
       emitAt(target, 'steam', 14, 0.8)
-      pushToast({ tone: 'info', title: t('toast.plusFail'), body: t('toast.plusFailBody', { roll: fmtInt(d.rolls[0]!.bps), chance: fmtInt(d.chanceBps ?? 0), plus: d.item.plus }) })
+      pushToast({ tone: 'info', title: t('toast.plusFail'), body: t('toast.plusFailBody', { roll: fmtInt(d.rolls[0]!.bps, currentLang()), chance: fmtInt(d.chanceBps ?? 0, currentLang()), plus: d.item.plus }) })
     }
   }
 
@@ -232,7 +232,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-amber">{label(selected)}</p>
               <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
-                {selected.serial != null && selected.season != null ? t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial) }) : RARITY_LABEL[selected.rarity]}
+                {selected.serial != null && selected.season != null ? t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial, currentLang()) }) : RARITY_LABEL[selected.rarity]}
               </p>
             </div>
           </div>
@@ -271,7 +271,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
                 onPointerDown={(e) => void forge(selected, 'plus', e.currentTarget)}
                 className="pressable rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber disabled:opacity-40"
               >
-                {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus)), pct: plusChanceBps(selected.plus) / 100 })}
+                {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus), currentLang()), pct: plusChanceBps(selected.plus) / 100 })}
               </button>
             ) : (
               <button type="button" disabled className="rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold text-amber opacity-40">
@@ -286,7 +286,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
                 onPointerDown={(e) => void forge(selected, 'reforge', e.currentTarget)}
                 className="pressable col-span-2 rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40"
               >
-                {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity)) })}
+                {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}
               </button>
             )}
           </div>
@@ -446,10 +446,10 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
               ) : (
                 <>
                   <p className={`text-lg font-bold ${res.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>
-                    {fmtUsd(res.equityEndP1x / 100, currentLang())} ({fmtPct(res.pnlPct)})
+                    {fmtUsd(res.equityEndP1x / 100, currentLang())} ({fmtPct(res.pnlPct, currentLang())})
                   </p>
                   <p className="flex items-center gap-1.5">
-                    {fmtInt(res.points)} · {t('m4:focus.trades', { trades: res.trades, wins: res.wins, combo: res.maxCombo })} <Info id="lfa.grade" />
+                    {fmtInt(res.points, currentLang())} · {t('m4:focus.trades', { trades: res.trades, wins: res.wins, combo: res.maxCombo })} <Info id="lfa.grade" />
                   </p>
                   <p className="text-amber">
                     {t('result.gold', { gold: res.gold })}
@@ -466,7 +466,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
           {MARKETS.map((m) => (
             <button key={m.id} type="button" onPointerDown={() => setCoin(m.id)} className={`rounded-md border px-2 py-2 text-left ${coin === m.id ? 'border-amber bg-amber/10' : 'border-line hover:border-amber-dim'}`}>
               <span className="block font-bold text-amber">{m.id}</span>
-              <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price)}` : '…'}</span>
+              <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price, currentLang())}` : '…'}</span>
             </button>
           ))}
         </div>
@@ -488,7 +488,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
               <dt className="flex items-center gap-1 text-amber-dim">
                 {t('focus.keyboard')} <Info id="lfa.focus" />
               </dt>
-              <dd className="text-right">{t('m4:focus.keyboardValue', { name: me.focusKeyboard.name, leverage: fmtLeverage(me.focusKeyboard.leverage) })}</dd>
+              <dd className="text-right">{t('m4:focus.keyboardValue', { name: me.focusKeyboard.name, leverage: fmtLeverage(me.focusKeyboard.leverage, currentLang()) })}</dd>
             </div>
           )}
           <div className="flex justify-between gap-2">
@@ -524,7 +524,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
           </div>
           <div>
             <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.lockedOnMarket', { market: market.name.toUpperCase() })}</p>
-            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
+            <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '…'}</p>
           </div>
         </div>
         <div className="tabular-nums">
@@ -556,7 +556,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {position
-            ? t('m4:focus.position', { side: t(`focus.side.${position.side}`), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice), liq: fmtPrice(position.liqPrice) })
+            ? t('m4:focus.position', { side: t(`focus.side.${position.side}`), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice, currentLang()), liq: fmtPrice(position.liqPrice, currentLang()) })
             : t('m4:focus.flat', { cash: fmtUsd(cash, currentLang()) })}
         </span>
         <button type="button" disabled={busy} onPointerDown={() => void end()} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-faint underline-offset-2 hover:text-amber disabled:opacity-40">

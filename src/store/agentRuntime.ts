@@ -229,7 +229,7 @@ export function askAgent(input: string, navigate: (to: AgentRoute) => void) {
 export function demoWatchAlert(market: MarketId, pct: number) {
   agentSay(AGENT_SAYS.watchMove(market, pct), { kind: 'alert' })
   play('tick', { gain: 0.35 })
-  if (appPath() !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct)} in 5 minutes`, body: 'A market your AI watches moved fast.' })
+  if (appPath() !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct, 'en')} in 5 minutes`, body: 'A market your AI watches moved fast.' })
 }
 
 // Watched markets and waiting conditions, checked every second wherever the player is.
@@ -271,8 +271,8 @@ export function useAgentEngine() {
         play('chime', { gain: 0.4 })
         pushToast({
           tone: 'info',
-          title: msg(`agent:toast.condition.${c.op}`, { market: c.market, price: fmtPrice(c.price) }),
-          body: c.then ? msg('agent:toast.conditionFilled', { side: c.then.toUpperCase(), market: c.market }) : msg('agent:toast.conditionNow', { price: fmtPrice(q.price) }),
+          title: msg(`agent:toast.condition.${c.op}`, { market: c.market, price: fmtPrice(c.price, currentLang()) }),
+          body: c.then ? msg('agent:toast.conditionFilled', { side: c.then.toUpperCase(), market: c.market }) : msg('agent:toast.conditionNow', { price: fmtPrice(q.price, currentLang()) }),
         })
       }
     }, 1_000)
