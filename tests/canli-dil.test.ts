@@ -9,7 +9,7 @@ import { NAMESPACES, resources, setLang } from '../src/i18n'
 // WEB CANLI DİL NÖBETİ (web canli-dil, 2026-10-07) — Reader 2026-10-06 aynen: "bu konuyu konuşmuştuk Live Data - Virtual $
 // yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime · canlı ve gerçek dünyada olduklarını hissetmeleri
 // gerekiyor · zaten gerçekte de bayat değiliz ki canlı ve virtual'ız." Plan §0.3 "Canlı dil"; Server twin
-// `tests/sk/canli-dil.test.ts` (sk-canli-dil fd29bfd7, then 661cc221: KARAR 64/65).
+// `tests/sk/canli-dil.test.ts` (sk-canli-dil fd29bfd7, then 661cc221: KARAR 64/65, then 70f0a1b0: LAST TRADE).
 //
 // Everything the web can draw is read, with NO exception list: every catalog string in EN and TR after the wording table
 // (the mirrored info sheets included), every info sheet field as drawn, every string literal / template text / JSX text in
@@ -23,7 +23,7 @@ import { NAMESPACES, resources, setLang } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
-const SERVER_SHA = '661cc221'
+const SERVER_SHA = '70f0a1b0'
 
 // Turkish capitals are written out: JS /i does not fold "İ" to "i" (the Server measured "SİMÜLE" slipping past /simüle/i).
 // Word edges by letter, not \b: Turkish "İsim" (name) is not "sim".

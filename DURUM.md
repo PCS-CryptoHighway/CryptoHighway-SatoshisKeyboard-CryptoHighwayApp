@@ -4,6 +4,9 @@
 
 ## 2026-10-07 · WEB CANLI DİL SÜPÜRMESİ — web'in çizebildiği her metinde simulated/simülasyon/simüle/demo/sim/stale/bayat 0, istisnasız · yeni nöbet `tests/canli-dil.test.ts`, dal `canli-dil` ← `origin/main` 1d340c0, worktree `CryptoHighwayApp-canli-dil`, Vite 5205 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · Server ikizi `sk-canli-dil` fd29bfd7 (`sk`de değil)
 
+**10-07 ek 2 (orkestra, tur 7) — ayna Server `sk-canli-dil` 70f0a1b0:** yalnız ⓘ `ch.item.price.how.2` EN+TR değişti ("old price, marked as old" / "eski fiyat"
+→ **LAST TRADE / SON İŞLEM** işareti; yukarıdaki "Açık (3)" kapandı). Sabitler 70f0a1b0'a (`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15); ayna `--check` temiz.
+
 **10-07 ek (orkestra, son tur) — ayna Server `sk-canli-dil` 661cc221 (fd29bfd7 + KARAR 64/65; `KARAR-NOTU-ROL-3-2026-10-07.md` §5, DERSLER 64–65):** ayna yalnız
 6 TR ⓘ satırı değiştirdi (`ch.activity.dailyop` başlık "Günlük Görev" → **Günlük Operasyon**, gövde görev → operasyon; `ch.activity.streak.how.0/2` "Günlük Görev ödülü"
 → Günlük Operasyon). Web'in kendi metninde (katalog EN+TR + kaynak dizeleri) KARAR 64/65 ihlali **0** (ölçüldü: Daily Challenge · Daily Ops · Günlük Görev · Günlük

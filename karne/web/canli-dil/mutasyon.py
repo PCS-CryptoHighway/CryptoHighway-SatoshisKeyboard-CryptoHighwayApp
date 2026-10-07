@@ -18,7 +18,7 @@ M = [
  ('C12 TR chip "Canlı Veri" capital V', 'src/i18n/tr/landing.json', '●\\u00a0Canlı\\u00a0veri\\u00a0·', '●\\u00a0Canlı Veri · Sanal $ ·', T),
  ('C13 TR Günlük Seri back (KARAR 60)', 'src/i18n/tr/strike.json', '"Gün {{days}} · Daily Streak başladı"', '"Gün {{days}} · Günlük Seri başladı"', T),
  ('C14 slogan part without the canonical slogan', 'src/i18n/en/strike.json', '"offer.note": "Virtual money. Real market. No sign-up."', '"offer.note": "Real prices. Virtual money · real discipline."', T),
- ('C15 info mirror moved off the Server commit', 'src/content/info/source.json', '"commit": "661cc221', '"commit": "fd29bfd7', T),
+ ('C15 info mirror moved off the Server commit', 'src/content/info/source.json', '"commit": "70f0a1b0', '"commit": "661cc221', T),
  ('C16 dot written as text, not drawn', 'src/components/layout/AppBar.tsx', '<span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-current" /> {t(', '<span aria-hidden>●</span> {t(', T),
  ('C17 KARAR 65: TR Günlük Görev back on the Daily Operation', 'src/i18n/tr/info.json', '"ch.activity.dailyop.title": "Günlük Operasyon"', '"ch.activity.dailyop.title": "Günlük Görev"', T),
  ('C18 KARAR 65: EN Daily Challenge', 'src/i18n/en/landing.json', '{\n', '{\n  "zzTest": "Claim the Daily Challenge purse",\n', T),
