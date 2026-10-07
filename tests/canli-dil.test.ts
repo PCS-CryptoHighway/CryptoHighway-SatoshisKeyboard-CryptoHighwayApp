@@ -9,7 +9,7 @@ import { NAMESPACES, resources, setLang } from '../src/i18n'
 // WEB CANLI DİL NÖBETİ (web canli-dil, 2026-10-07) — Reader 2026-10-06 aynen: "bu konuyu konuşmuştuk Live Data - Virtual $
 // yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime · canlı ve gerçek dünyada olduklarını hissetmeleri
 // gerekiyor · zaten gerçekte de bayat değiliz ki canlı ve virtual'ız." Plan §0.3 "Canlı dil"; Server twin
-// `tests/sk/canli-dil.test.ts` (sk-canli-dil fd29bfd7).
+// `tests/sk/canli-dil.test.ts` (sk-canli-dil fd29bfd7, then 661cc221: KARAR 64/65).
 //
 // Everything the web can draw is read, with NO exception list: every catalog string in EN and TR after the wording table
 // (the mirrored info sheets included), every info sheet field as drawn, every string literal / template text / JSX text in
@@ -23,7 +23,7 @@ import { NAMESPACES, resources, setLang } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
-const SERVER_SHA = 'fd29bfd7'
+const SERVER_SHA = '661cc221'
 
 // Turkish capitals are written out: JS /i does not fold "İ" to "i" (the Server measured "SİMÜLE" slipping past /simüle/i).
 // Word edges by letter, not \b: Turkish "İsim" (name) is not "sim".
@@ -184,6 +184,36 @@ describe('web canlı dil — role rule: one chip form, the canonical slogan, IN-
       }
     }
     expect(bad).toEqual([])
+  })
+
+  it('KARAR 64: the CH 1.3 "seri" that counts the Daily Streak is Streak in Turkish (purse, shield, board, longest); a chain of runs stays "seri"', () => {
+    const SERI_ROLU = /seri kesesi|seri kalkanı|seri tahtası|seri tablosu|en uzun seri|serin birden|bir seri kırıl|kırılan bir seri/iu
+    expect(CATALOG.filter(([w, s]) => w.startsWith('tr ') && SERI_ROLU.test(s)).map(([w, s]) => `${w} → ${s}`)).toEqual([])
+    const bad: string[] = []
+    for (const ns of NAMESPACES) {
+      for (const [k, en] of Object.entries(resources.en[ns] ?? {})) {
+        const tr = resources.tr[ns]?.[k]
+        if (tr !== undefined && /streak (?:purse|shield|board)|longest streak/i.test(en) && !/Streak/.test(tr)) bad.push(`${ns}:${k} → ${tr}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
+
+  it('KARAR 65: the day\'s one LFA target is Daily Operation / DAILY OP (TR Günlük Operasyon / GÜNLÜK OP); the quest strip is DAILY QUESTS / GÜNLÜK GÖREVLER', () => {
+    // EN: Daily Challenge and Daily Ops are gone. TR: "Günlük Görev" (singular) and "Günlük Meydan" are gone; GÜNLÜK GÖREVLER stays (quests).
+    const enBad = CATALOG.filter(([w, s]) => w.startsWith('en ') && /daily challenge|daily ops\b/i.test(s))
+    const trBad = CATALOG.filter(([w, s]) => w.startsWith('tr ') && (/günlük görev(?!ler)|günlük meydan/iu.test(s) || /GÜNLÜK GÖREV(?!LER)/u.test(s)))
+    const srcBad = SOURCE.filter(([, s]) => /daily challenge|daily ops\b|günlük görev(?!ler)|günlük meydan/iu.test(s))
+    expect([...enBad, ...trBad, ...srcBad].map(([w, s]) => `${w} → ${s.slice(0, 120)}`)).toEqual([])
+    const bad: string[] = []
+    for (const ns of NAMESPACES) {
+      for (const [k, en] of Object.entries(resources.en[ns] ?? {})) {
+        const tr = resources.tr[ns]?.[k]
+        if (tr !== undefined && /daily op(?:eration)?\b/i.test(en) && !/günlük op(?:erasyon)?/iu.test(tr.replace(/GÜNLÜK OP/gu, 'günlük op'))) bad.push(`${ns}:${k} → ${tr}`)
+      }
+    }
+    expect(bad).toEqual([])
+    expect(resources.tr.info!['ch.activity.dailyop.title']).toBe('Günlük Operasyon')
   })
 
   it('KARAR 49: Train chips in Turkish are DERSLER / PATİKALAR — LESSONS / YOLLAR 0 in Turkish', () => {

@@ -4,6 +4,16 @@
 
 ## 2026-10-07 · WEB CANLI DİL SÜPÜRMESİ — web'in çizebildiği her metinde simulated/simülasyon/simüle/demo/sim/stale/bayat 0, istisnasız · yeni nöbet `tests/canli-dil.test.ts`, dal `canli-dil` ← `origin/main` 1d340c0, worktree `CryptoHighwayApp-canli-dil`, Vite 5205 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · Server ikizi `sk-canli-dil` fd29bfd7 (`sk`de değil)
 
+**10-07 ek (orkestra, son tur) — ayna Server `sk-canli-dil` 661cc221 (fd29bfd7 + KARAR 64/65; `KARAR-NOTU-ROL-3-2026-10-07.md` §5, DERSLER 64–65):** ayna yalnız
+6 TR ⓘ satırı değiştirdi (`ch.activity.dailyop` başlık "Günlük Görev" → **Günlük Operasyon**, gövde görev → operasyon; `ch.activity.streak.how.0/2` "Günlük Görev ödülü"
+→ Günlük Operasyon). Web'in kendi metninde (katalog EN+TR + kaynak dizeleri) KARAR 64/65 ihlali **0** (ölçüldü: Daily Challenge · Daily Ops · Günlük Görev · Günlük
+Meydan · Streak rolünde "seri" yok; "başarı serisi" = forge "run of successes", ayrı rol, kalır) → kod değişmedi. Nöbete iki madde: **KARAR 64** (TR seri kesesi/
+kalkanı/tahtası/tablosu, en uzun seri, serin birden… 0; EN streak purse/shield/board/longest → TR Streak) · **KARAR 65** (EN Daily Challenge / Daily Ops 0; TR
+Günlük Görev tekil ve Günlük Meydan 0, GÜNLÜK GÖREVLER kalır; EN Daily Op(eration) → TR Günlük Op(erasyon); ⓘ başlığı Günlük Operasyon). Sabitler 661cc221'e
+(`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15). **Kanıt:** tsc 0 · lint 0 hata · 259 · vitest **67 süit · 666/666** · nöbet 16/16 · **mutasyon 20/20 kırmızı
++ kontrol yeşil** (+C17 TR Günlük Görev · C18 EN Daily Challenge · C19 TR seri kesesi · C20 TR en uzun seri) · ayna `--check` temiz · ad taraması 0. Kare çekilmedi:
+değişen yalnız TR ⓘ metni, düzen değişmedi. **Bağımlılık aynı:** `main`e Server `sk-canli-dil` `sk`ye girdikten sonra.
+
 **Dayanak:** Reader 2026-10-06 aynen: "bu konuyu konuşmuştuk Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime · canlı ve
 gerçek dünyada olduklarını hissetmeleri gerekiyor · zaten gerçekte de bayat değiliz ki canlı ve virtual'ız." · Reader 10-07 "ilerle … paralel çakışmadan" · plan §0.3 "Canlı dil".
 
