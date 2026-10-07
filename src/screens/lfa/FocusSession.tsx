@@ -8,7 +8,7 @@ import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtMultiplier, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -284,7 +284,7 @@ export function FocusSession() {
             <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">
               {t('focus.combo')} <Info id="lfa.focus" />
             </p>
-            <p className={`text-lg font-bold ${focus.combo >= 3 ? 'glow text-amber' : 'text-amber'}`}>×{focus.combo}</p>
+            <p className={`text-lg font-bold ${focus.combo >= 3 ? 'glow text-amber' : 'text-amber'}`}>{fmtMultiplier(focus.combo, currentLang(), { min: 0, max: 0 })}</p>
             <p className="text-amber-dim">{t('focus.nextMult', { mult: comboMultiplier(focus.combo + 1).toFixed(1) })}</p>
           </div>
           <div>

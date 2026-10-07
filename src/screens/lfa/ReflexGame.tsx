@@ -5,7 +5,7 @@ import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Info } from '../../components/info/Info'
 import { KeyboardArt, type KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { clock } from '../../core/clock'
-import { fmtInt } from '@ch/sk-core/core/format'
+import { fmtInt, fmtMultiplier } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
@@ -469,7 +469,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
             {t('reflex.combo')} <Info id="lfa.combo" />
           </p>
           <p className={`text-2xl font-bold tabular-nums ${hud.combo >= 10 ? 'glow text-amber' : 'text-amber'}`}>
-            ×{hud.combo} <span className="text-xs text-amber-dim">{comboMultiplier(hud.combo).toFixed(1)}x</span>
+            {fmtMultiplier(hud.combo, currentLang(), { min: 0, max: 0 })} <span className="text-xs text-amber-dim">{fmtMultiplier(comboMultiplier(hud.combo), currentLang(), { min: 1, max: 1 })}</span>
           </p>
         </div>
         <div>

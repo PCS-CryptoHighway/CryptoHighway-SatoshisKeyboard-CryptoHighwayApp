@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtAgo, fmtAmount, fmtClock, fmtCompact, fmtDays, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtClock, fmtCompact, fmtDays, fmtDuration, fmtInt, fmtLeverageText, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { FIRST_WEEK, QUESTS, nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
@@ -77,7 +77,7 @@ export const GROWTH_LIVE: LiveMap = {
     if (!trial || trial.trialEndsAt == null) return [['Trial keyboard', 'None right now']]
     return [
       ['Keyboard', displayName(trial)],
-      ['Leverage', `${fmtNum(leverageOf(trial.tier, trial.plus), 'en', 1)}x`],
+      ['Leverage', fmtLeverageText(leverageOf(trial.tier, trial.plus), 'en')],
       ['Left', fmtClock(trial.trialEndsAt - now)],
     ]
   },
@@ -206,7 +206,7 @@ export const GROWTH_LIVE: LiveMap = {
     const inst = oldest ? MANIP_BY_ID[oldest.instrumentId] : null
     const mark = oldest && inst ? priceNow(game.worldSeed, inst, now, game.manip.impacts) : Number.NaN
     return [
-      ['Leverage', kb ? `${fmtNum(leverage, 'en', 1)}x` : 'No keyboard equipped'],
+      ['Leverage', kb ? fmtLeverageText(leverage, 'en') : 'No keyboard equipped'],
       ['Cost to open', kb ? `${gold(leverage)} · no H2O` : '—'],
       ['Open positions', fmtInt(game.manip.positions.length, 'en')],
       ['Oldest position', oldest && inst ? `${oldest.side} ${inst.short} · ${Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark), 'en') : 'no market, coming back whole'}` : 'None'],

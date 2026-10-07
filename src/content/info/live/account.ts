@@ -1,6 +1,6 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { WALLET_ROLE, brand } from '../../../i18n/brands'
-import { KEY_PER_KEYS, fmtAgo, fmtAmount, fmtClock, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtClock, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
 import { shortAddress } from '@ch/sk-core/rules/handles'
@@ -28,7 +28,7 @@ const walletLabel = (kind: WalletKind): string => {
   return role ? brand(role, true) : (SIGN_IN_LABEL[kind] ?? kind)
 }
 
-const lev = (tier: Tier, plus: number) => `${fmtNum(leverageOf(tier, plus), 'en', 1)}x`
+const lev = (tier: Tier, plus: number) => fmtLeverageText(leverageOf(tier, plus), 'en')
 
 // The SOL price the prototype converts with: the last one seen, or the demo fallback.
 const solUsd = (c: LiveCtx) => c.quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback

@@ -11,7 +11,7 @@ import { Flame } from '../../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -262,7 +262,7 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
           <div className="text-amber-dim">{t('strike:arcade.you')}</div>
           <div>
             {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake, currentLang())}
-            {multiple != null && <span className="text-amber-dim"> ×{multiple.toFixed(2)}</span>}
+            {multiple != null && <span className="text-amber-dim"> {fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 })}</span>}
           </div>
         </div>
       </div>
