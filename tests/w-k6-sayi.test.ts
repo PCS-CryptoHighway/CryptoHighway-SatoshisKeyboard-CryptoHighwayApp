@@ -9,12 +9,12 @@ import { resources } from '../src/i18n'
 
 // W-K6 (K6-TR-BICIM-MIMARI-NOTU-2026-10-07.md §2.3 + §3.2; KARAR 52 a, d, i · KARAR 62): every number the web draws is
 // written in the app's language, by one formatter per kind, with the language required. The rules and the vectors are
-// the Server's (S-K6 `sk-k6-sayi` c676f8ea: sayi.rules.ts + tests/icerik/sayi-vektorleri.json v2); the web keeps a
+// the Server's (S-K6 `sk-k6-sayi` 564b6a50: sayi.rules.ts + tests/icerik/sayi-vektorleri.json v3); the web keeps a
 // byte-for-byte copy in tests/fixtures and checks it against the Server commit when the Server repo is next to it.
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
-const SHA = 'c676f8ea'
+const SHA = '564b6a50' // v3 (c676f8ea was v2): the exact-value rule at the binary half edge
 const FIXTURE = join(ROOT, 'tests/fixtures/sayi-vektorleri.json')
 type Row = { n: number; en: string; tr: string; min?: number; max?: number; hane?: number; s?: string }
 const V = JSON.parse(readFileSync(FIXTURE, 'utf8')) as Record<'sayi' | 'fiyat' | 'yuzde' | 'dize' | 'kaldirac' | 'carpan' | 'eksen', Row[]> & { surum: number }
@@ -33,9 +33,11 @@ describe('the shared vectors (Server sayi-vektorleri.json v2)', () => {
     expect(readFileSync(FIXTURE, 'utf8')).toBe(execFileSync('git', ['-C', SERVER, 'show', `${SHA}:tests/icerik/sayi-vektorleri.json`], { encoding: 'utf8' }))
   })
 
-  it('version 2, every group present with its count (number 10 · price 5 · percent 5 · string 5 · leverage 6 · multiplier 4 · axis 5)', () => {
-    expect(V.surum).toBe(2)
-    expect([V.sayi, V.fiyat, V.yuzde, V.dize, V.kaldirac, V.carpan, V.eksen].map((g) => g.length)).toEqual([10, 5, 5, 5, 6, 4, 5])
+  it('version 3, every group present with its count (number 11 · price 6 · percent 5 · string 5 · leverage 6 · multiplier 4 · axis 5)', () => {
+    expect(V.surum).toBe(3)
+    expect([V.sayi, V.fiyat, V.yuzde, V.dize, V.kaldirac, V.carpan, V.eksen].map((g) => g.length)).toEqual([11, 6, 5, 5, 6, 4, 5])
+    // v3's two edges: the digits come from the exact binary value (toFixed), never from Intl's shortest decimal form.
+    expect([fmtNumber(1.005, 'en', { min: 2, max: 2 }), fmtPrice(0.000012345, 'tr')]).toEqual(['1.00', '0,00001234'])
   })
 
   for (const lang of LANGS) {

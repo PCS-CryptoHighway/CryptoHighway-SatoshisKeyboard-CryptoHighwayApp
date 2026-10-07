@@ -19,6 +19,7 @@ zaman ekseni uygulama dilinin yerel ayarı; eksen + son değer + artı imleci + 
 LFA refleks kombo `×5 · 1.5x` → `5x · 1.5x` · odak kombo · iki ⓘ canlı satır. U+2212: `Wallet.tsx` işareti + EN `fx.json` 3 satır. Kare bulgusu: açık pozisyonun TP/SL
 alanları TR'de `83747.7` (noktalı) doluyordu → `toInputText` (dilin ondalığı, gruplamasız, ayrıştırıcıyla gidip gelir); teminat yüzde tuşları ve oy kilidi tuşu da.
 **Ayna:** `tests/fixtures/sayi-vektorleri.json` = Server c676f8ea dosyası bayt bayt (v2: sayı 10 · fiyat 5 · yüzde 5 · dize 5 · kaldıraç 6 · çarpan 4 · eksen 5).
+**10-07 ek:** ayna Server `sk-k6-sayi` **564b6a50 (v3)** bayt eşit: +`1.005 → 1.00` (sayı) · +`0.000012345 → 0.00001234` (fiyat) — rakam kesin ikili değerden (`toFixed`), Intl yalnız ayraç; web biçimleyicisi zaten öyle (değişiklik yok). Mutasyon +N16 "Intl gibi yuvarlama" kırmızı → sayı **16/16** · vitest 69 süit · 714/714.
 **Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 258** (taban 259; bir uyarı azaldı) · `vite build` OK + crowd-guard **0** · `vitest` **68 süit · 698/698**
 (taban 683; yeni `tests/w-k6-sayi.test.ts` 14 + `w-k6-girdi` +1; güncellenen sabitler: sk-core `core.test` en-US → dilli, `price-feed`/`web5-sunucu` kaynak deseni, `theme-lint`
 iki bilinen sızıntının satır no'su — import satırı kaydırdı) · **mutasyon** sayı **15/15** + girdi **11/11** kırmızı, kontroller yeşil (`karne/web/w-k6-girdi/mutasyon{-sayi,}.py`) ·
