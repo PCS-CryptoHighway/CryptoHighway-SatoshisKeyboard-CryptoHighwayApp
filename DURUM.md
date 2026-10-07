@@ -59,6 +59,80 @@ büyüklük satırı (pozisyonun açılacağı sayı). Pozisyon açma tuşu baş
 **Ortam notu:** `CryptoHighwayApp-web7` worktree'si (ve `node_modules`'ü) bu dilim sırasında başka bir yerden kaldırıldı; `node_modules` bağı `CryptoHighwayApp-tr2`'ye
 (aynı kilit dosyası) çevrildi. `CryptoHighwayApp-canli-dil`'in bağı da web7'yi gösteriyordu (o dal bitmişti).
 **Açık:** W-K6'nın kalanı (§2.3 + §3.2 biçimleyiciler) S-K6'yı bekler · `main`e birleşme Reader/orkestra.
+## 2026-10-07 · WEB CANLI DİL SÜPÜRMESİ — web'in çizebildiği her metinde simulated/simülasyon/simüle/demo/sim/stale/bayat 0, istisnasız · yeni nöbet `tests/canli-dil.test.ts`, dal `canli-dil` ← `origin/main` 1d340c0, worktree `CryptoHighwayApp-canli-dil`, Vite 5205 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · Server ikizi `sk-canli-dil` fd29bfd7 (`sk`de değil)
+
+**10-07 ek 2 (orkestra, tur 7) — ayna Server `sk-canli-dil` 70f0a1b0:** yalnız ⓘ `ch.item.price.how.2` EN+TR değişti ("old price, marked as old" / "eski fiyat"
+→ **LAST TRADE / SON İŞLEM** işareti; yukarıdaki "Açık (3)" kapandı). Sabitler 70f0a1b0'a (`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15); ayna `--check` temiz.
+
+**10-07 ek (orkestra, son tur) — ayna Server `sk-canli-dil` 661cc221 (fd29bfd7 + KARAR 64/65; `KARAR-NOTU-ROL-3-2026-10-07.md` §5, DERSLER 64–65):** ayna yalnız
+6 TR ⓘ satırı değiştirdi (`ch.activity.dailyop` başlık "Günlük Görev" → **Günlük Operasyon**, gövde görev → operasyon; `ch.activity.streak.how.0/2` "Günlük Görev ödülü"
+→ Günlük Operasyon). Web'in kendi metninde (katalog EN+TR + kaynak dizeleri) KARAR 64/65 ihlali **0** (ölçüldü: Daily Challenge · Daily Ops · Günlük Görev · Günlük
+Meydan · Streak rolünde "seri" yok; "başarı serisi" = forge "run of successes", ayrı rol, kalır) → kod değişmedi. Nöbete iki madde: **KARAR 64** (TR seri kesesi/
+kalkanı/tahtası/tablosu, en uzun seri, serin birden… 0; EN streak purse/shield/board/longest → TR Streak) · **KARAR 65** (EN Daily Challenge / Daily Ops 0; TR
+Günlük Görev tekil ve Günlük Meydan 0, GÜNLÜK GÖREVLER kalır; EN Daily Op(eration) → TR Günlük Op(erasyon); ⓘ başlığı Günlük Operasyon). Sabitler 661cc221'e
+(`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15). **Kanıt:** tsc 0 · lint 0 hata · 259 · vitest **67 süit · 666/666** · nöbet 16/16 · **mutasyon 20/20 kırmızı
++ kontrol yeşil** (+C17 TR Günlük Görev · C18 EN Daily Challenge · C19 TR seri kesesi · C20 TR en uzun seri) · ayna `--check` temiz · ad taraması 0. Kare çekilmedi:
+değişen yalnız TR ⓘ metni, düzen değişmedi. **Bağımlılık aynı:** `main`e Server `sk-canli-dil` `sk`ye girdikten sonra.
+
+**Dayanak:** Reader 2026-10-06 aynen: "bu konuyu konuşmuştuk Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime · canlı ve
+gerçek dünyada olduklarını hissetmeleri gerekiyor · zaten gerçekte de bayat değiliz ki canlı ve virtual'ız." · Reader 10-07 "ilerle … paralel çakışmadan" · plan §0.3 "Canlı dil".
+
+**(1) ⓘ aynası Server fd29bfd7'ye taşındı** (`SK_SERVER_REF=fd29bfd7 node scripts/info-tr-al.ts`; = `sk` 935f55a2 + `sk-canli-dil`). Ⓘ metni web'de elle
+düzeltilmez, Server'dan gelir; canlı dil orada yapılmıştı. Sonuç: "Live Data · Virtual $" / "Canlı veri · Sanal $", TR Daily Streak (KARAR 60), 252 → 267 sayfa
+(15 el yazısı Train ⓘ), +233 onaylı TR satır, BTC Fall TR geldi, KARAR 52'nin 4 en-US TR satırı kapandı (`SERVER_OWNED_TR` boş). Test sabitleri aynayı izledi
+(sayfa sayısı, el yazısı gruplar, SHA, BTC Fall TR, landing başlığı; "Breakout: real or fake?" K6'da `term` = piyasa terimi). **Bağımlılık:** bu dal `main`e,
+Server `sk-canli-dil` `sk`ye girdikten sonra (ya da birlikte) gider; o gün ayna `origin/sk`den yeniden koşulur, çıktı aynı olmalı.
+
+**(2) Web'in kendi metni (yalnız söz; davranış, öğe, akış aynı):**
+
+| Yer | Eski → Yeni |
+|---|---|
+| üst çubuk çipi `appbar:badge.virtual` (yanında LIVE rozeti yok) | VIRTUAL $ → **● LIVE DATA · VIRTUAL $** · TR VIRTUAL $ → **● CANLI VERİ · SANAL $** (TR = iOS `pro.sim.watermark`, onaylı kaynak; nokta çizilen şekil, metin değil) |
+| landing şeridi | ● Live prices · Virtual $ · … → **● Live Data · Virtual $** · … · TR ● Canlı fiyat · VIRTUAL $ · … → **● Canlı veri · Sanal $** · … (Server `info-tr/landing.icerik.tr.json:7`); "no real money · no blockchain" kalır |
+| `index.html` meta | "… Prototype, no real money." (KARAR 24 ihlali) → "… Live Data · Virtual $ — no real money." |
+| Manipülasyon | rozet SIM → **IN-GAME** · toast "simulated book / market" → "in-game book / market" · altı kopya "Sim KEYS…" → "In-game KEYS…" (ticker sKEYS kalır) · ⓘ canlı satır "Sim price" → "In-game price" · kalabalık sohbeti "sim market" → "in-game market" |
+| üretilmiş event'ler (SIM_CROWD arkasında) | "Demo … / with a simulated result" → "Generated … ; the game draws its result" |
+| Şeffaflık (SIM_CROWD arkasında) | DEMO DATA / demo accounts → **GENERATED DATA** / generated accounts (dürüst etiket kalır, kelime değişir) |
+| sunucu paneli | "Reset demo" → "Reset session" · "sim worker" → "engine worker" · sahne notu "the demo wallet" → "the in-game wallet" |
+| TR `strike:arcade.streakStarted` | "Günlük Seri başladı" → **"Daily Streak başladı"** (KARAR 60; nöbet ilk koşuda buldu) |
+| üst çubuk menüsü (görsel) | çip ~90 px uzadı, 1280'de MORE iki satıra kırıldı (EN+TR, ölçüldü; taban kırılmıyordu) → menü tuşları 2xl altında 6 px dolgu, 2xl'de 8 px: tek satır |
+
+K6 (`tests/urun-yuzeyi.test.ts`) istisna listeleri daraldı: `generated`/`simOnly` girdilerinin hepsi gitti (`LIVE_SOURCE_KEEP` boş); kalanlar yalnız
+threat ("fake accounts"), negation ("no fake discounts"), term ("real or fake?").
+
+**(3) Yeni nöbet `tests/canli-dil.test.ts` (14), istisna listesi YOK:** katalog EN+TR (ayna dahil, tablo uygulanmış) · ⓘ çizildiği gibi · `src` + `@ch/sk-core`
+her dize TypeScript AST ile (sunucu paneli ve SIM_CROWD arkası dahil; grep değil — `chat.ts` regex'teki kontrol karakteri yüzünden grep'e ikili görünüyor ve "sim
+market"i saklıyordu) · sayfa başı (title, meta). Desen Server'ınkine `sim`/`SIM` ve harf sınırı eklenmiş hâli (TR "İsim" ≠ sim; JS /i "İ"yi katlamaz → SİMÜLE
+ayrıca). "never a … price / asla …" inkâr cümlesi 0. Rol kuralı: çip tek biçim (4 izinli yazım), slogan parçası geçen dize kanonik sloganı taşır, EN IN-GAME →
+TR OYUN İÇİ, KARAR 60 Daily Streak, KARAR 49 DERSLER/PATİKALAR; Server fd29bfd7 feragat başlığı + priceTag web şeridinin çipiyle aynı, ayna o commit.
+**Bilerek kalan (bu kelimeler değil):** "replayed from your inputs / replays every merge" = sunucu doğrulaması (Server de bıraktı) · "Breakout: real or fake?" ·
+ⓘ `ch.item.price.how.2` "old price, marked as old" / TR "eski fiyat" = eşya pazarının son işlem fiyatı (canlı fiyat akışı değil), Server metni — Server'a not.
+**Web'de feragat/hukuki metin yok** (ölçüldü: `/app-disclaimer` okuyan kod 0, Terms/Privacy ekranı 0) → Server c0b28586/fd29bfd7 ile birebirlik uygulanacak yer yok;
+iOS'taki ilk açılış feragatinin web'de olmaması eksiltme açığı olabilir → orkestraya.
+
+**Karar (KARAR 16 — Strategic Marketing; Reader'a sorulmadı):** kök SM = `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/`
+1. `SM/Live Call Recordings /Student Q&A/COPY DOMINATION CALLS/Replay COPY DOMINATION CALL # 11 - Home Page Design/02-ALTYAZI.md` [2850–2880 sn] — ne olduğunu
+   söylemeyen ad okuru şaşırtır → çip ne olduğunu söyler: LIVE DATA · VIRTUAL $; SIM_CROWD'ın ürettiği içerik "generated" der (dürüst ad), "demo" demez.
+2. `SM/5 - Advanced Persuasion/Writing for Influence/Create "Effects" In the Mind Of Your Reader/LIVE BEGINNER CALLS #7 - HOW THEY THINK ABOUT THEIR PROBLEMS/02-ALTYAZI-ASR-SES.vtt`
+   [00:44:09–00:44:20] — okurun dili → oyuncunun her yerde gördüğü söz tek: "Live Data · Virtual $" / "Canlı veri · Sanal $", in-game / OYUN İÇİ.
+3. `SM/5 - Advanced Persuasion/Writing for Influence/The Winner's Writing Process/Get clarity FIRST/02-ALTYAZI.md` satır 14–16 — net değilse sonuç vermez → inkâr
+   cümlesi yok, "simulated" yerine ne olduğu (in-game) yazılır.
+Derslerin sessiz kaldığı yer: "engine worker" ve "Reset session" araç sözü (oyuncuya gitmez); seçim kod adına (`src/sim` işçisi) değil işine dayanıyor.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban; çipin noktası literal değil şekil, ilk hâli +1 uyarıydı) · `vite build` OK +
+crowd-guard **0** (38 JS) · `vitest` **67 süit · 664/664** (taban 66 · 650; +14 `tests/canli-dil.test.ts`; silinen test 0) · **mutasyon 16/16 kırmızı + kontrol yeşil**
+(`karne/web/canli-dil/mutasyon.py`: toast, SIM rozeti, SIM_CROWD arkası, sunucu paneli, TR bayat, TR SİMÜLE, EN STALE, inkâr cümlesi, meta prototype, çip karışık
+yazım ×2, çip VIRTUAL $'a dönüş, Günlük Seri, slogan parçası, ayna SHA'sı, noktanın metin olması) · kareler `karne/web/canli-dil/` **32** (landing · terminal ·
+manipulation · events × EN/TR × 393/768/1280/1440, başsız Chrome CDP): konsol 0 · taşma 0 · başlık kesilmesi 0 · menü kırılması 0 · oturumsuz oyuncu isteği 0 ·
+çizilen sayfa metninde yasak kelime 0 · TR büyük harf "CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK" (İ doğru, `html lang=tr`) · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (landing vuruşları, kod dokunulmadı; kare 7. sn'de yazı tamam) · ses — kod yolu değişmedi (toast `play()` aynı),
+çıkış **ölçülemedi** (başsız tarayıcı) · anatomi + M0 — çip M0'ın "LIVE DATA · VIRTUAL $"ı ile aynı söz, yer aynı; 1280 menü kırılması bulundu ve düzeltildi ·
+oynanış — kural/akış değişmedi; manipülasyon piyasası üründe boş durumda (araçlar SIM_CROWD arkasında), yeni sözler yalnız orada çizilir.
+**Ölçülemedi:** oturumlu üst çubuk (gold/H2O/streak istatistikleriyle 1280 sağ taraf; taban da `overflow-x-auto` ile kayıyordu) · SIM_CROWD açıkken manipülasyon
+ve Şeffaflık kareleri · yerleşik tarayıcı paneli gizliydi → kareler başsız Chrome'dan.
+**Açık:** (1) `main`e ff orkestranın — Server `sk-canli-dil` → `sk` sonrası (yukarıda). (2) Web'de feragat/Terms/Privacy yüzeyi yok (eksiltme sorusu). (3) Server
+ⓘ `ch.item.price.how.2` "old price" sözü (Server dilimi). (4) TR şerit + çip TR'si iOS onaylı kaynağa dayanıyor; şeridin geri kalanı main'deki TR'dir (`tr-onay`
+şerit için "no approved source" diyor — web TR onay hattının işi).
 
 ## 2026-10-03 · Web-7 — KARAR 52 sanal $ biçimi (web W1) + CH pazar yeri eksiltme ölçümü, dal `w-web7` ← `origin/w-web6` 4e21ffb, worktree `CryptoHighwayApp-web7` (Opus 5.5 · High; orkestra dilimi) · kural `SANAL-DOLAR-ISTEMCI-KURALI.md` · vektörler Server `sk-sanal-dolar` 07a913da (`sk`de değil)
 

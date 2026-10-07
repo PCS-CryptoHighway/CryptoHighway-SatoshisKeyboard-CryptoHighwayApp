@@ -1,8 +1,8 @@
 {
-  "eyebrow": "TRANSPARENCY · DAY {{day}} · DEMO DATA",
+  "eyebrow": "TRANSPARENCY · DAY {{day}} · GENERATED DATA",
   "title": "The buyback, in the open",
   "lead": "Every day we buy back at $1 with the announced budget. Anyone can check it here, weak days included.",
-  "addresses": "addresses are demo accounts",
+  "addresses": "addresses are generated accounts",
   "vacuum.label": "Sell orders at 1.00 USDC flowing into the buyback order",
   "vacuum.ask": "ASK {{price}}",
   "vacuum.bid": "BID",

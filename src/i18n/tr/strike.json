@@ -43,7 +43,7 @@
   "arcade.winning": "Şu an kazanıyorsun",
   "arcade.losing": "Şu an kaybediyorsun",
   "arcade.level": "Kilitle aynı seviyede",
-  "arcade.streakStarted": "Gün {{days}} · Günlük Seri başladı",
+  "arcade.streakStarted": "Gün {{days}} · Daily Streak başladı",
   "arcade.jackpot": "JACKPOT",
   "arcade.refund": "Kilitle aynı seviye: miktar geri döndü.",
   "arcade.went.up": "Bitcoin yukarı gitti.",

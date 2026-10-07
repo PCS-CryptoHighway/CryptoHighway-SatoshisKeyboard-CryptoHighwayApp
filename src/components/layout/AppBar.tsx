@@ -130,16 +130,17 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           <span className="hidden text-xs font-bold tracking-[0.2em] lg:inline">SATOSHI&apos;S KEYBOARD</span>
         </Link>
         <span className="hidden shrink-0 items-center gap-1 rounded-sm border border-line px-1.5 py-0.5 text-[9px] tracking-[0.2em] text-amber-dim sm:flex">
-          {t('appbar:badge.virtual')} <Info id="landing.prototype" />
+          <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-current" /> {t('appbar:badge.virtual')} <Info id="landing.prototype" />
         </span>
+        {/* The chip reads LIVE DATA · VIRTUAL $ (web canli-dil): 6 px link padding below 2xl keeps the nav on one line at 1280. */}
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t('appbar:nav.aria')}>
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim hover:text-amber" activeProps={{ className: 'bg-amber/10 text-amber' }}>
+            <Link key={n.to} to={n.to} className="rounded-sm px-1.5 py-1 text-[11px] 2xl:px-2 tracking-[0.15em] text-amber-dim hover:text-amber" activeProps={{ className: 'bg-amber/10 text-amber' }}>
               {t(n.labelKey)}
             </Link>
           ))}
           <DropdownMenu.Root modal={false}>
-            <DropdownMenu.Trigger className="rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">{t('appbar:nav.more')}</DropdownMenu.Trigger>
+            <DropdownMenu.Trigger className="rounded-sm px-1.5 py-1 text-[11px] 2xl:px-2 tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">{t('appbar:nav.more')}</DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Content align="start" sideOffset={6} className="z-[62] min-w-[210px] rounded-md border border-line bg-panel p-1 font-mono shadow-2xl">
                 {MORE.map((m) => (

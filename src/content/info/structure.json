@@ -659,6 +659,51 @@
   "token.card": {
     "group": "token"
   },
+  "train.page": {
+    "group": "train"
+  },
+  "train.lesson": {
+    "group": "train"
+  },
+  "train.lessons": {
+    "group": "train"
+  },
+  "train.paths": {
+    "group": "train"
+  },
+  "train.truemind": {
+    "group": "train"
+  },
+  "train.practice": {
+    "group": "train"
+  },
+  "train.masterclass": {
+    "group": "train"
+  },
+  "train.ders.p01": {
+    "group": "train"
+  },
+  "train.ders.p02": {
+    "group": "train"
+  },
+  "train.ders.p03": {
+    "group": "train"
+  },
+  "train.ders.p04": {
+    "group": "train"
+  },
+  "train.ders.p05": {
+    "group": "train"
+  },
+  "train.ders.p06": {
+    "group": "train"
+  },
+  "train.ders.p07": {
+    "group": "train"
+  },
+  "train.ders.p08": {
+    "group": "train"
+  },
   "transparency.page": {
     "group": "transparency"
   },

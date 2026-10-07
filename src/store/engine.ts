@@ -70,8 +70,8 @@ export function closeManipWithFeedback(positionId: string, now: number, reason: 
       closed.reason === 'no-market'
         ? 'This copy has no market any more. Your margin and gold are back; nothing gained or lost.'
         : reason === 'liquidation'
-          ? 'Margin lost. The forced close hit the simulated book.'
-          : `${fmtSignedUsd(closed.pnl, 'en')} in the simulated market`,
+          ? 'Margin lost. The forced close hit the in-game book.'
+          : `${fmtSignedUsd(closed.pnl, 'en')} in the in-game market`,
   })
   return closed
 }
