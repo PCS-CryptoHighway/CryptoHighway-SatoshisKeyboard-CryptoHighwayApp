@@ -2,6 +2,37 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-07 · W-K6 kalanı — web'in çizdiği her sayı uygulama dilinde (KARAR 52 i, 62 · K6 notu §2.3 + §3.2), aynı dal `w-k6-girdi` (Opus 5.5 · High; orkestra dilimi) · Server S-K6 `sk-k6-sayi` c676f8ea · **`main`e birleşmedi**
+
+**Biçimleyiciler (`@ch/sk-core/core/format.ts`):** `fmtNum · fmtInt · fmtPct · fmtPrice · fmtKeys · fmtAmount · fmtCompact` ve `rules/keyboard.ts fmtLeverage` dili **zorunlu**
+alır (varsayılan yok). Kurallar Server `sayi.rules.ts`in birebir aynası: `fmtNumber` = sayiMetni · `fmtPct` = yuzdeMetni (TR `+%9,38`) · `fmtPrice` = fiyatSayisi ·
+`fmtAxis`/`axisPriceFormatter` = eksenSayisi · `fmtLeverageText` = kaldiracMetni (`1,0x`) · `fmtMultiplier` = carpanMetni · `fmtDecimalString` = sayiDizesiMetni. U+2212 kalktı
+(ASCII `-`); `toLocaleString` kalktı; `fmtCompact` TR'de sanal $ kısa birimleri (`12,3 B · 4,56 Mn · 1,2 Mr`, KARAR 52 emsali). `fmtDays`/`fmtOrdinal` İngilizce kurucu
+olarak `'en'` (ekran `fmtDaysT` artık seçili dil).
+**Çağrılar (~700, AST kod dönüştürücü):** dosyanın KARAR 52 diliminde `fmtUsd`'ye verdiği dil aynen (ⓘ canlı satırlar · yerel motor toast'ları `'en'`, ekranlar
+`currentLang()`, ajan `ctx.lang`); bağlamsız ajan satırları (okuma, kendiliğinden söz, işlem tanımı) kurulduğu anın arayüz dilini okur (`i18next.language`); ajan koşul
+toast'ları ve `fmtDaysT` seçili dil.
+**Grafik ekseni (§3.2):** `src/components/charts/axis.ts applyAxis` — grafik başına tek biçimleyici, hane son kapanıştan sabit (K6-b), `$` yok (K6-a), `minMove = 10^-hane`,
+zaman ekseni uygulama dilinin yerel ayarı; eksen + son değer + artı imleci + TP/SL/giriş/likidasyon çizgi etiketleri. `CandleChart` (manip · launch) ve terminal
+`PriceChart` (daha önce hiç `priceFormat` yoktu) kullanır; dil değişince eksen yeniden çizilmeden biçimlenir.
+**Nöbetin bulduğu, düzeltilen:** el yazısı çarpan 5 yerde → `fmtMultiplier`/`fmtLeverageText` (KARAR 62 b, c): Arcade ödeme katı `▲ ×1.85` → `▲ 1.85x` · onboarding Arcade ·
+LFA refleks kombo `×5 · 1.5x` → `5x · 1.5x` · odak kombo · iki ⓘ canlı satır. U+2212: `Wallet.tsx` işareti + EN `fx.json` 3 satır. Kare bulgusu: açık pozisyonun TP/SL
+alanları TR'de `83747.7` (noktalı) doluyordu → `toInputText` (dilin ondalığı, gruplamasız, ayrıştırıcıyla gidip gelir); teminat yüzde tuşları ve oy kilidi tuşu da.
+**Ayna:** `tests/fixtures/sayi-vektorleri.json` = Server c676f8ea dosyası bayt bayt (v2: sayı 10 · fiyat 5 · yüzde 5 · dize 5 · kaldıraç 6 · çarpan 4 · eksen 5).
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 258** (taban 259; bir uyarı azaldı) · `vite build` OK + crowd-guard **0** · `vitest` **68 süit · 698/698**
+(taban 683; yeni `tests/w-k6-sayi.test.ts` 14 + `w-k6-girdi` +1; güncellenen sabitler: sk-core `core.test` en-US → dilli, `price-feed`/`web5-sunucu` kaynak deseni, `theme-lint`
+iki bilinen sızıntının satır no'su — import satırı kaydırdı) · **mutasyon** sayı **15/15** + girdi **11/11** kırmızı, kontroller yeşil (`karne/web/w-k6-girdi/mutasyon{-sayi,}.py`) ·
+kareler `karne/web/w-k6-girdi/terminal-{en,tr}-{desktop,393}.png` + `kare-sayi.json` (başsız Chrome; sunucu paneli sahnesi + TP/SL dilde YAZILARAK): TR kotasyon `$83.422,57` ·
+eksen `83.600,00` · SL çizgi etiketi `83.080,40` · pozisyon `-$1,63 · -%0,65` · klavye `5,0x` · bilet `5,0x` · TP/SL alanı `83747,7`; EN `83,600.00` · `-0.65%` · `5.0x`;
+konsol hatası 0 · taşma 0 · M0 aynı ekran `m0-terminal.png` · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (yalnız metin biçimi; grafik yeniden çizilmeden biçimlenir) · ses/haptik — kod yolu değişmedi, çıkış **ölçülemedi** · anatomi —
+M0 ile aynı yerleşim (piyasalar · kotasyon kartı · sağ eksen); **fark (önceden var):** M0 üst çubuğunda bakiye (`$10,038 · gold · H2O`) var, web üst çubuğunda bu durumda
+bakiye yok → "üst çubuk bakiyesi" karesi web'de çekilemedi · oynanış — girdi ve gösterim aynı dilde, TR'de yazılan TP/SL doğru fiyata konuyor.
+**Ölçülemedi:** oturumlu sunucu bileti/pozisyonu (W3 yok) · 1440 TR üst çubukta MORE iki satıra kırılıyor (deneme klavyesi + gün + kulpla; taban da aynı, bu dilim değiştirmedi;
+`canli-dil` dalında dolgu düzeltmesi var).
+**Açık (orkestraya):** KARAR 62 statik metinleri (W10: katalogda `3 × Copy Scroll`, `×` glifleri, EN `fx.json` `21,000,000 key`) ayrı dilim · ⓘ aynasındaki U+2212 (6) Server'ın ·
+TR i18n'de eksik etiketler (`costs paid`, `borrow so far`, `mark`, `Update orders`) TR onay hattının.
+
 ## 2026-10-07 · W-K6 ilk commit — web emir girdisinde TR virgül hatası (tutar 100×), dal `w-k6-girdi` ← `main` 1d340c0, worktree `CryptoHighwayApp-w-k6-girdi`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · plan `K6-TR-BICIM-MIMARI-NOTU-2026-10-07.md` §4.1 W-K6 (yalnız "girdi virgül hatası"; W-K6'nın kalanı S-K6'yı bekler)
 
 **Dayanak:** Reader 10-07 "ilerle bütün bekleyen çipleri paralel çakışmadan işlendir".

@@ -6,7 +6,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { KEY_PER_KEYS, decimalInputChars, fmtInt, fmtKeys, parseDecimalInput } from '@ch/sk-core/core/format'
+import { KEY_PER_KEYS, decimalInputChars, toInputText, fmtInt, fmtKeys, parseDecimalInput } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -243,7 +243,7 @@ export function Vote() {
                     </button>
                   ))}
                   {haveKeyUnits != null && (
-                    <button type="button" onPointerDown={() => setLock(String(Math.floor(haveKeyUnits / 1_000_000) / 100))} className="rounded-sm border border-line px-2 py-0.5 text-[10px] text-amber-dim hover:text-amber">
+                    <button type="button" onPointerDown={() => setLock(toInputText(Math.floor(haveKeyUnits / 1_000_000) / 100, currentLang()))} className="rounded-sm border border-line px-2 py-0.5 text-[10px] text-amber-dim hover:text-amber">
                       {t('vote.all')}
                     </button>
                   )}

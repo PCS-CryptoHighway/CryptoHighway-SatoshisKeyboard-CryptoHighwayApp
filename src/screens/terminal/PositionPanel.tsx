@@ -4,7 +4,7 @@ import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { decimalInputChars, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtPct, toInputText, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
@@ -28,9 +28,9 @@ function PositionCard({ pos }: { pos: Position }) {
   const now = useClockNow(250)
   const keyboard = useGame((s) => s.keyboards.find((k) => k.id === pos.keyboardId))
   const armedAt = useTerminal((s) => s.armedClose)
-  const [tp, setTp] = useState(pos.tp?.toString() ?? '')
-  const [sl, setSl] = useState(pos.sl?.toString() ?? '')
-  const [trail, setTrail] = useState(pos.trailPct?.toString() ?? '')
+  const [tp, setTp] = useState(pos.tp != null ? toInputText(pos.tp, currentLang()) : '')
+  const [sl, setSl] = useState(pos.sl != null ? toInputText(pos.sl, currentLang()) : '')
+  const [trail, setTrail] = useState(pos.trailPct != null ? toInputText(pos.trailPct, currentLang()) : '')
 
   const m = live ? markPosition(pos, live.price, now) : null
   const armed = now - armedAt < 8_000 && armedAt > 0
@@ -199,9 +199,9 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
   const live = useQuote(market.symbol)
   const now = useClockNow(250)
   const armedAt = useTerminal((s) => s.armedClose)
-  const [tp, setTp] = useState(dto.tp?.toString() ?? '')
-  const [sl, setSl] = useState(dto.sl?.toString() ?? '')
-  const [trail, setTrail] = useState(dto.trailPct?.toString() ?? '')
+  const [tp, setTp] = useState(dto.tp != null ? toInputText(dto.tp, currentLang()) : '')
+  const [sl, setSl] = useState(dto.sl != null ? toInputText(dto.sl, currentLang()) : '')
+  const [trail, setTrail] = useState(dto.trailPct != null ? toInputText(dto.trailPct, currentLang()) : '')
   const [pending, setPending] = useState(false)
   if (!pos) return null
 

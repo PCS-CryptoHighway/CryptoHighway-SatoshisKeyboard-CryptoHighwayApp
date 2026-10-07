@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { decimalInputChars, parseDecimalInput, type MoneyLang } from '@ch/sk-core/core/format'
+import { decimalInputChars, parseDecimalInput, toInputText, type MoneyLang } from '@ch/sk-core/core/format'
 import { optionalNumber } from '../src/screens/terminal/OrderPanel'
 import { setLang } from '../src/i18n'
 
@@ -58,6 +58,11 @@ describe('parseDecimalInput — both separators, both languages (the vectors are
     })
   }
 
+  it('a number put into a field reads like typing in that language and parses back to itself (presets, TP/SL refill)', () => {
+    for (const lang of ['en', 'tr'] as const) for (const n of [83747.7, 250.5, 0.00123, 12, 1234.56]) expect(parseDecimalInput(toInputText(n, lang), lang)).toBe(n)
+    expect([toInputText(83747.7, 'tr'), toInputText(83747.7, 'en'), toInputText(Number.NaN, 'tr')]).toEqual(['83747,7', '83747.7', ''])
+  })
+
   it('the field keeps both marks (it never throws the comma away)', () => {
     expect(decimalInputChars('2,99')).toBe('2,99')
     expect(decimalInputChars('$ 1.234,5 USD')).toBe('1.234,5')
@@ -97,5 +102,9 @@ describe('the terminal reads the field in the app language', () => {
     expect(read('src/screens/terminal/PositionPanel.tsx').match(/set\(decimalInputChars\(e\.target\.value\)\)/g)).toHaveLength(2)
     expect(read('src/screens/Vote.tsx')).toMatch(/setLock\(decimalInputChars\(e\.target\.value\)\)/)
     expect(read('src/screens/Vote.tsx')).toMatch(/parseDecimalInput\(lock, currentLang\(\)\)/)
+    // Fields filled by the game write the app language too (no String(n) / n.toString() into a field).
+    expect(read('src/screens/terminal/PositionPanel.tsx').match(/toInputText\((?:pos|dto)\.(?:tp|sl|trailPct), currentLang\(\)\)/g)).toHaveLength(6)
+    expect(read('src/screens/terminal/PositionPanel.tsx')).not.toMatch(/\?\.toString\(\) \?\? ''/)
+    expect(read('src/screens/terminal/OrderPanel.tsx')).not.toMatch(/margin: String\(|margin: marginShare\(/)
   })
 })

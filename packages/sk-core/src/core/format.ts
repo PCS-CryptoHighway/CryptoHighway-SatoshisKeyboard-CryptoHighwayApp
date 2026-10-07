@@ -237,5 +237,13 @@ export function parseDecimalInput(text: string, lang: MoneyLang): number | null 
 }
 const groupsOk = (parts: string[]) => parts[0]!.length >= 1 && parts[0]!.length <= 3 && parts.slice(1).every((p) => /^[0-9]{3}$/.test(p))
 
+// A number put INTO an editable field (a preset key, a field filled from the position): the language's decimal mark, no
+// grouping, so it reads like the player's own typing and parses back to the same value (TR 83747,7 · EN 83747.7).
+export function toInputText(n: number, lang: MoneyLang): string {
+  if (!Number.isFinite(n)) return ''
+  const s = String(n)
+  return lang === 'tr' ? s.replace('.', ',') : s
+}
+
 // Keeps only what a typed number can hold: digits and both marks (the parser above reads them).
 export const decimalInputChars = (text: string) => text.replace(/[^0-9.,]/g, '')
