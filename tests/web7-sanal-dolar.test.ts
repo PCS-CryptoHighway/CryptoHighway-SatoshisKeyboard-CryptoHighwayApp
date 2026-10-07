@@ -108,17 +108,12 @@ const catalog = (lang: 'en' | 'tr') =>
   readdirSync(join(ROOT, 'src/i18n', lang)).flatMap((f) => Object.entries(JSON.parse(readFileSync(join(ROOT, 'src/i18n', lang, f), 'utf8')) as Record<string, string>).map(([k, v]) => [`${lang}/${f}:${k}`, v] as const))
 
 // The info catalog is the server's text mirrored as it is (scripts/info-tr-al.ts, Server `sk`); the web does not edit it.
-// These four approved Turkish lines carry an en-US form at `sk` f7b4404f; Server `sk-sanal-dolar` 07a913da already fixed
-// them, so they close when the info mirror moves past that commit. The list only shrinks.
-const SERVER_OWNED_TR = [
-  'tr/info.json:arcade.round.how.3 (doubleUnit)',
-  'tr/info.json:terminal.costs.how.1 (enShort)',
-  'tr/info.json:wallet.connect.connects.here (doubleUnit)',
-  'tr/info.json:wallet.starter.connects.here (doubleUnit)',
-]
+// These four approved Turkish lines carried an en-US form at `sk` f7b4404f; Server `sk-sanal-dolar` 07a913da fixed them,
+// and the mirror moved past it (fd29bfd7, web canli-dil): the list is empty and only shrinks, so it stays empty.
+const SERVER_OWNED_TR: string[] = []
 
 describe('hand-written money in the catalogs', () => {
-  it('Turkish text has no en-US money forms (the four server-owned lines of the info mirror aside, a list that only shrinks)', () => {
+  it('Turkish text has no en-US money forms (the server-owned list of the info mirror is empty since fd29bfd7)', () => {
     const rows = catalog('tr')
     expect(rows.length).toBeGreaterThan(500)
     const hits = rows.flatMap(([k, v]) => Object.entries(TR_FORBIDDEN).filter(([, re]) => re.test(v)).map(([n]) => `${k} (${n})`))

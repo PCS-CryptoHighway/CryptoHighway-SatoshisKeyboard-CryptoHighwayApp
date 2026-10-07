@@ -198,7 +198,8 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
       expect(resources[lang].appbar!['badge.virtual']).toBe('VIRTUAL $')
       expect(resources[lang].appbar).not.toHaveProperty('prototype')
     }
-    expect(resources.en.info!['landing.prototype.title']).toBe('Live data · Virtual $')
+    expect(resources.en.info!['landing.prototype.title']).toBe('Live Data · Virtual $')
+    expect(resources.tr.info!['landing.prototype.title']).toBe('Canlı veri · Sanal $')
   })
 })
 
@@ -211,10 +212,11 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
 //   generated an honest label on content this web build still generates. Taking the word away would hide that
 //             (KARAR 24 b: "durum neyse o söylenir"); the owner who closes it is named, and the word goes with the content
 //   simOnly   drawn only behind SIM_CROWD (KARAR 21): never in a build; the gate is checked below
+//   term      a market term about the real market, not about the game (Train lesson "Breakout: real or fake?")
 // Word edges by letter, not by \b: Turkish \"İsim\" (name) is not \"sim\".
 const LIVE = /(?<!\p{L})(?:demos?|sim|fak(?:e|ed|es|ing)|mock\p{L}*)(?!\p{L})|simulat|simül|sahte|prototyp|prototip/giu
 
-type LiveKeep = { why: 'threat' | 'negation' | 'generated' | 'simOnly'; allow: string[]; owner?: string; gate?: RegExp; file?: string }
+type LiveKeep = { why: 'threat' | 'negation' | 'generated' | 'simOnly' | 'term'; allow: string[]; owner?: string; gate?: RegExp; file?: string }
 const MANIP = 'synthetic manipulation market (sim/manip-market.ts): KAYNAK İZİ EKT800A0 · DURUM K9 açık (1) — KARAR 21 path, closes when the screen reads the server market'
 const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   en: {
@@ -222,6 +224,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'info:trial.unlock.how.2': { why: 'threat', allow: ['fake accounts'] },
     'terminal:intro.trial.body': { why: 'threat', allow: ['fake accounts'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['no fake discounts'] },
+    'info:train.ders.p03.title': { why: 'term', allow: ['real or fake?'] },
     'manipulation:chart.simBadge': { why: 'generated', allow: ['SIM'], owner: MANIP },
     'transparency:eyebrow': { why: 'simOnly', allow: ['DEMO DATA'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('eyebrow', \{ day: DEMO_DAY \}\)/ },
     'transparency:addresses': { why: 'simOnly', allow: ['demo accounts'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('addresses'\)/ },
@@ -232,6 +235,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'info:craft.trial.how.1': { why: 'threat', allow: ['sahte hesap'] },
     'info:trial.unlock.how.2': { why: 'threat', allow: ['sahte hesaplara'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['sahte indirim'] },
+    'info:train.ders.p03.title': { why: 'term', allow: ['gerçek mi, sahte mi?'] },
   },
 }
 const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {
