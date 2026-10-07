@@ -4,7 +4,7 @@ import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
@@ -129,7 +129,7 @@ function PositionCard({ pos }: { pos: Position }) {
             <input
               inputMode="decimal"
               value={value}
-              onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ''))}
+              onChange={(e) => set(decimalInputChars(e.target.value))}
               className="rounded-sm border border-line bg-ink px-1.5 py-1 text-xs text-amber focus:border-amber-dim focus:outline-none"
             />
           </label>
@@ -311,7 +311,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
             <input
               inputMode="decimal"
               value={value}
-              onChange={(e) => set(e.target.value.replace(/[^0-9.]/g, ''))}
+              onChange={(e) => set(decimalInputChars(e.target.value))}
               className="rounded-sm border border-line bg-ink px-1.5 py-1 text-xs text-amber focus:border-amber-dim focus:outline-none"
             />
           </label>

@@ -5,7 +5,7 @@ import { Info } from '../../components/info/Info'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtAmount, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtAmount, fmtPrice, fmtUsd, parseDecimalInput } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
@@ -23,9 +23,10 @@ import { TERMINAL_SOURCE, openServerPosition, useServerQuote } from '../../store
 import { useTerminal } from './terminalStore'
 import { currentLang } from '../../i18n/lang'
 
+// A typed price or distance in the app's language (both marks are read: TR "2,99" is 2.99, never 299).
 export function optionalNumber(s: string): number | null {
-  const n = Number(s)
-  return s.trim() !== '' && Number.isFinite(n) && n > 0 ? n : null
+  const n = parseDecimalInput(s, currentLang())
+  return n != null && n > 0 ? n : null
 }
 
 export function triggerProblem(side: Side, price: number, tp: number | null, sl: number | null): string | null {
@@ -53,7 +54,7 @@ function Field({ label, value, onChange, placeholder, suffix }: { label: string;
         <input
           inputMode="decimal"
           value={value}
-          onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ''))}
+          onChange={(e) => onChange(decimalInputChars(e.target.value))}
           placeholder={placeholder}
           className="w-full min-w-0 bg-transparent px-2 py-1.5 text-xs text-amber placeholder:text-amber-faint focus:outline-none"
         />
@@ -82,7 +83,7 @@ function LocalOrderPanel() {
   const craft = mode === 'ranked'
   const trialInCraft = craft && keyboard?.trialEndsAt != null
   const leverage = keyboard ? leverageOf(keyboard.tier, keyboard.plus) : null
-  const margin = Number(form.margin)
+  const margin = parseDecimalInput(form.margin, currentLang()) ?? Number.NaN
   const costs = live && leverage && margin > 0 ? quoteCosts(market, form.side, margin, leverage, live.price) : null
   const battery = leverage ? batteryCost(mode, leverage) : null
   const fee = craft ? networkFeeInH2O(sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct) : 0
@@ -356,7 +357,7 @@ function ServerOrderPanel() {
   const mode = useGame((s) => s.terminalMode)
   const uid = useSession((s) => s.uid)
   const market = MARKET_BY_ID[marketId]
-  const margin = Number(form.margin)
+  const margin = parseDecimalInput(form.margin, currentLang()) ?? Number.NaN
   const quote = useServerQuote(uid && margin > 0 ? { marketId: marketId as TerminalMarketId, side: form.side, margin, mode } : null)
   const [pending, setPending] = useState(false)
   const patch = useTerminal.getState().patchForm

@@ -2,6 +2,33 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-07 · W-K6 ilk commit — web emir girdisinde TR virgül hatası (tutar 100×), dal `w-k6-girdi` ← `main` 1d340c0, worktree `CryptoHighwayApp-w-k6-girdi`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · plan `K6-TR-BICIM-MIMARI-NOTU-2026-10-07.md` §4.1 W-K6 (yalnız "girdi virgül hatası"; W-K6'nın kalanı S-K6'yı bekler)
+
+**Dayanak:** Reader 10-07 "ilerle bütün bekleyen çipleri paralel çakışmadan işlendir".
+**Ölçülen (düzeltmeden önce, tarayıcı, `karne/web/w-k6-girdi/girdi-once.json`):** terminal TEMİNAT alanı `/[^0-9.]/` ile virgülü siliyordu. 5,0x deneme
+klavyesinde: TR `2,99` → alan `299` → büyüklük **$1.495,00** (doğrusu $14,95, 100×) · TR `1.234,5` → `1.2345` → $6,17 (1000× küçük) · EN `2,99` → 299. Aynı
+filtre: `PositionPanel.tsx:132,314` (açık pozisyonun TP/SL/izleyen stop alanları) ve **`Vote.tsx:233`** (KEYS kilit miktarı, orkestranın listesinde yoktu; aynı
+tür, düzeltildi). `Coins.tsx` virgülü zaten tutuyor ve belirsiz girdide tutar uydurmuyor (`coinToE8` → malformed); dokunulmadı.
+**Düzeltme:** `@ch/sk-core/core/format.ts` `parseDecimalInput(text, lang)` (tek ayrıştırıcı) + `decimalInputChars` (alan rakam ve iki ayracı tutar). Kural
+(testte vektörle yazılı): iki ayraç birlikteyse **sonuncu ondalık**, öteki binlik · tek ayraç birden çoksa yalnız binlik, gruplar 3 hane (değilse null) · tek
+ayraç bir kez: dilin kendi ondalığı ondalık; öteki dilin ayracı da ondalık (`2.99` TR = 2,99), **yalnız** sıfır olmayan 1–3 hane + tam 3 hane ise o dilin binliği
+(`1.234` TR = 1234 · `1,234` EN = 1234; `0.234` her dilde 0,234) · boşluk/NBSP yok sayılır, sondaki tek ayraç yazılmakta olan sayı (`2,` = 2), işaret/harf/çift
+ayraç → null (bilet kapalı kalır, tutar tahmin edilmez). Çağrı yerleri: OrderPanel teminat (yerel + sunucu bileti) ve `optionalNumber` (TP · SL · izleyen stop;
+PositionPanel de onu kullanır), PositionPanel iki alan, Vote kilit. Dil = uygulamanın seçili dili (`currentLang()`, KARAR 52 b).
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **67 süit · 683/683**
+(taban 650; +33 `tests/w-k6-girdi.test.ts`: 29 vektör × EN/TR, alan filtresi, rapor vakası, `optionalNumber` TR/EN, kaynak bekçisi: `[^0-9.]/g` 0 ve dört yer
+ayrıştırıcıdan okur) · **mutasyon 11/11 kırmızı + kontrol yeşil** (`karne/web/w-k6-girdi/mutasyon.py`) · tarayıcı (başsız Chrome CDP, sunucu paneli "Trading
+floor" sahnesiyle tarayıcı içi cüzdan + deneme klavyesi; `girdi.json`): EN `2.99`/`2,99` → $14.95 · EN `1,234.5` → $6,172.50 · TR `2,99`/`2.99` → **$14,95** ·
+TR `1.234,5` → **$6.172,50**; kareler `margin-*.png` (düzeltme sonrası) · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (yalnız `onChange` okuma mantığı) · ses/haptik — kod yolu değişmedi, çıkış **ölçülemedi** (başsız) · anatomi — alan
+M0 ile aynı yapı (`M0/m0/sk.js` MARGIN · `inputmode=decimal` · 250 · USD; işaretleme karşılaştırması), **yan yana kare çekilmedi** (kota) · oynanış — girdi akışı:
+virgül artık alanda kalır ve bilet doğru büyüklüğü gösterir; okunamayan girdi bileti kapalı tutar (eski davranış: yanlış tutarla açık).
+**Ölçülemedi:** ağ isteğindeki tutar — oturumsuz web'de pozisyon tarayıcının kendi motorunda açılır, sunucu emri oturum ister (W3 yok); ölçülen tutar biletin
+büyüklük satırı (pozisyonun açılacağı sayı). Pozisyon açma tuşu başsız koşuda tetiklenmedi.
+**Ortam notu:** `CryptoHighwayApp-web7` worktree'si (ve `node_modules`'ü) bu dilim sırasında başka bir yerden kaldırıldı; `node_modules` bağı `CryptoHighwayApp-tr2`'ye
+(aynı kilit dosyası) çevrildi. `CryptoHighwayApp-canli-dil`'in bağı da web7'yi gösteriyordu (o dal bitmişti).
+**Açık:** W-K6'nın kalanı (§2.3 + §3.2 biçimleyiciler) S-K6'yı bekler · `main`e birleşme Reader/orkestra.
+
 ## 2026-10-03 · Web-7 — KARAR 52 sanal $ biçimi (web W1) + CH pazar yeri eksiltme ölçümü, dal `w-web7` ← `origin/w-web6` 4e21ffb, worktree `CryptoHighwayApp-web7` (Opus 5.5 · High; orkestra dilimi) · kural `SANAL-DOLAR-ISTEMCI-KURALI.md` · vektörler Server `sk-sanal-dolar` 07a913da (`sk`de değil)
 
 **(1)** override TR + `fmtDays` TR işleri `w-web6` 4e21ffb'de yapılmıştı (mesajlar çapraz geçti); bu dal onu içerir.

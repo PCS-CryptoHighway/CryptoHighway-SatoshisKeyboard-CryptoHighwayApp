@@ -6,7 +6,8 @@ import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { KEY_PER_KEYS, fmtInt, fmtKeys } from '@ch/sk-core/core/format'
+import { KEY_PER_KEYS, decimalInputChars, fmtInt, fmtKeys, parseDecimalInput } from '@ch/sk-core/core/format'
+import { currentLang } from '../i18n/lang'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { voteWeek, voteWeightKey } from '@ch/sk-core/rules/community'
@@ -69,7 +70,7 @@ export function Vote() {
   const forgeKey = vote?.myWeight.forgeKeyUnits ?? 0
   const keysInGame = vote?.myWeight.keysAvailable ?? false
   const lockedNow = vote ? vote.proposals.reduce((n, p) => n + (p.myVote?.lockedKeyUnits ?? 0), 0) : 0
-  const lockKey = keysInGame ? Math.max(0, Math.round((Number.parseFloat(lock) || 0) * KEY_PER_KEYS)) : 0
+  const lockKey = keysInGame ? Math.max(0, Math.round((parseDecimalInput(lock, currentLang()) ?? 0) * KEY_PER_KEYS)) : 0
   const weight = voteWeightKey(forgeKey, lockKey)
   const tooMuch = haveKeyUnits != null && lockKey > haveKeyUnits
   // Without forge KEYS and without KEYS to lock, no vote can carry weight: the options are not buttons then (D3).
@@ -230,7 +231,7 @@ export function Vote() {
                     id="vote-lock"
                     inputMode="decimal"
                     value={lock}
-                    onChange={(e) => setLock(e.target.value.replace(/[^0-9.]/g, ''))}
+                    onChange={(e) => setLock(decimalInputChars(e.target.value))}
                     className="w-full rounded-sm border border-line bg-panel px-2 py-1.5 tabular-nums text-amber outline-none focus:border-amber"
                   />
                   <span className="text-xs text-amber-dim">{t('vote.keysUnit')}</span>
