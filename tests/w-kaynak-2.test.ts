@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import ts from 'typescript'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // w-kaynak-2 (Blok 80) · values the game server never said, part two (DERSLER Kural 3, KARAR 75 a).
@@ -262,5 +263,62 @@ describe('(2) no wallet address in the sheets: the game server keeps none (KARAR
     for (const f of ['account.ts', 'agent.ts', 'forge.ts', 'growth.ts', 'play.ts', 'terminal.ts']) {
       expect(readFileSync(join(ROOT, 'src/content/info/live', f), 'utf8'), f).not.toMatch(/\.address\b|shortAddress/)
     }
+  })
+})
+
+// (3) KARAR 76 (KARAR-NOTU-BASIM-2026-10-08.md): the game server mints nothing (M2 §9 D8). The LFK item shelf's
+//     "To NFT" button priced a mint with the design numbers, took this browser's H2O and said "Minted as a Metaplex
+//     Core NFT". Behind the born-closed VITE_SK_MINT switch it is not drawn, nor its `inventory.nft` sheet; the code,
+//     the rule and the catalog keys stay (no deletion), and the switch opens only when a real server mint exists.
+describe('(3) no mint button while the game server mints nothing (KARAR 76)', () => {
+  const src = readFileSync(join(ROOT, 'src/screens/lfa/LfaItems.tsx'), 'utf8')
+  const sf = ts.createSourceFile('LfaItems.tsx', src, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX)
+  // Every node whose text names `needle`, and whether a `MINT_ON_SERVER && …` guard encloses it.
+  const gated = (needle: string): boolean[] => {
+    const out: boolean[] = []
+    const visit = (n: ts.Node, guard: boolean) => {
+      const g = guard || (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken && n.left.getText(sf) === 'MINT_ON_SERVER')
+      if (ts.isStringLiteral(n) && n.text === needle) out.push(g)
+      if (ts.isJsxAttribute(n) && n.initializer && ts.isStringLiteral(n.initializer) && n.initializer.text === needle) out.push(g)
+      n.forEachChild((c) => visit(c, g))
+    }
+    visit(sf, false)
+    return out
+  }
+
+  it('the switch is born closed', async () => {
+    const cfg = await import('../src/api/config')
+    expect(cfg.MINT_ON_SERVER).toBe(false)
+    expect(readFileSync(join(ROOT, 'src/api/config.ts'), 'utf8')).toMatch(/export const MINT_ON_SERVER: boolean = import\.meta\.env\?\.VITE_SK_MINT === 'server'/)
+  })
+
+  it('the mint button and its inventory.nft sheet are drawn only behind MINT_ON_SERVER', () => {
+    expect(src).toMatch(/import \{[^}]*\bMINT_ON_SERVER\b[^}]*\} from '\.\.\/\.\.\/api\/config'/)
+    for (const needle of ['detail.toNft', 'items.coreNft', 'inventory.nft']) {
+      const g = gated(needle)
+      expect(g.length, needle).toBeGreaterThan(0)
+      expect(g.every(Boolean), needle).toBe(true)
+    }
+  })
+
+  it('nothing else hides behind it: equip, + and reforge stay ungated', () => {
+    for (const needle of ['detail.equip', 'detail.reforge', 'lfa.plus', 'lfa.reforge']) {
+      const g = gated(needle)
+      expect(g.length, needle).toBeGreaterThan(0)
+      expect(g.some(Boolean), needle).toBe(false)
+    }
+  })
+
+  it('the SOL price is watched only for the mint', () => {
+    expect(src).toMatch(/useWatchSymbols\(MINT_ON_SERVER \? SOL : NONE\)/)
+  })
+
+  it('the catalog keys and the local rule stay (nothing deleted)', () => {
+    for (const lang of ['en', 'tr']) {
+      const raw = readFileSync(join(ROOT, `src/i18n/${lang}/lfk.json`), 'utf8')
+      for (const k of ['toNft', 'coreNft', 'minted', 'mintedBody', 'convertNoH2O']) expect(raw, `${lang} ${k}`).toMatch(new RegExp(`"[a-zA-Z.]*\\.${k}"`))
+    }
+    expect(readFileSync(join(ROOT, 'src/store/store.ts'), 'utf8')).toContain('convertLfa:')
+    expect(src).toContain('useGame.getState().convertLfa(')
   })
 })
