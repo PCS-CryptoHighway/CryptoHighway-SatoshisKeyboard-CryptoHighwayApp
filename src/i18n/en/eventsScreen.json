@@ -1,8 +1,6 @@
 {
-  "category.crypto": "CRYPTO",
   "category.economics": "ECONOMICS",
   "category.sports": "SPORTS",
-  "category.crypto.note": "resolves with the Binance price",
   "category.demo.note": "in-game event, in-game result",
   "toast.closed": "This market has closed",
   "header.kicker": "EVENT MARKETS",

@@ -1,0 +1,760 @@
+{
+  "origin": "http://127.0.0.1:5217",
+  "at": "2026-10-08T21:11:34.222Z",
+  "rows": [
+    {
+      "name": "leaderboards",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "Trade PnL average",
+          "right": 146,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Account %",
+          "right": 232,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Team",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Cryptomarket",
+          "right": 113,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipulation",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 330,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 100,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 185,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Volume",
+          "right": 74,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Win rate",
+          "right": 152,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "DAILY",
+          "right": 68,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "WEEKLY",
+          "right": 135,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "MONTHLY",
+          "right": 209,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "ALL TIME",
+          "right": 291,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [],
+      "chipsTwoLines": []
+    },
+    {
+      "name": "leaderboards",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "İşlem PnL ortalaması",
+          "right": 166,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Hesap %",
+          "right": 238,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Takım",
+          "right": 297,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "CryptoMarket",
+          "right": 113,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipülasyon",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 330,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 100,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 185,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Hacim",
+          "right": 67,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Kazanma oranı",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "GÜNLÜK",
+          "right": 75,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "HAFTALIK",
+          "right": 157,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "AYLIK",
+          "right": 217,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "TÜM ZAMANLAR",
+          "right": 329,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [],
+      "chipsTwoLines": []
+    },
+    {
+      "name": "leaderboards",
+      "lang": "en",
+      "width": 1280,
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "Trade PnL average",
+          "right": 236,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Account %",
+          "right": 322,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Team",
+          "right": 374,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Cryptomarket",
+          "right": 491,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 557,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipulation",
+          "right": 662,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 708,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 800,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 885,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Volume",
+          "right": 963,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Win rate",
+          "right": 1042,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "DAILY",
+          "right": 158,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "WEEKLY",
+          "right": 225,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "MONTHLY",
+          "right": 299,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "ALL TIME",
+          "right": 381,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [],
+      "chipsTwoLines": []
+    },
+    {
+      "name": "leaderboards",
+      "lang": "tr",
+      "width": 1280,
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "İşlem PnL ortalaması",
+          "right": 256,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Hesap %",
+          "right": 328,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Takım",
+          "right": 387,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "CryptoMarket",
+          "right": 504,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 570,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipülasyon",
+          "right": 675,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 721,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 813,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 898,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Hacim",
+          "right": 969,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Kazanma oranı",
+          "right": 1081,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "GÜNLÜK",
+          "right": 165,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "HAFTALIK",
+          "right": 247,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "AYLIK",
+          "right": 307,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "TÜM ZAMANLAR",
+          "right": 419,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [],
+      "chipsTwoLines": []
+    },
+    {
+      "name": "arcade",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/arcade",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "GUIDE",
+        "i",
+        "Connect",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANIPULATION",
+        "LFK",
+        "FORGE",
+        "PACKS",
+        "BOARDS",
+        "LEGEND",
+        "INVENTORY",
+        "EVENT MARKETS",
+        "TOKEN LAUNCH",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "COUNCIL",
+        "VOTE",
+        "HALL OF CHAMPIONS",
+        "STREAK & QUESTS",
+        "INVITE & GIFT",
+        "PROFILE",
+        "TRANSPARENCY",
+        "ARCADE · 22 POOLS · FUN MODULE",
+        "i",
+        "Up or down. The crowd pays.",
+        "US EXCHANGE CLOSED · opens in 16:19:18",
+        "i",
+        "ALL 22",
+        "1 MIN",
+        "5 MIN",
+        "15 MIN",
+        "EVENT MARKETS →",
+        "BITCOIN · 1 MIN",
+        "LIVE",
+        "$81,703.75",
+        "locks 0:18"
+      ]
+    },
+    {
+      "name": "arcade",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/arcade",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "REHBER",
+        "i",
+        "Bağla",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANİPÜLASYON",
+        "LFK",
+        "FORGE",
+        "PAKETLER",
+        "TABLOLAR",
+        "LEGEND",
+        "ENVANTER",
+        "OLAY PİYASALARI",
+        "TOKEN LANSMANI",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "KONSEY",
+        "OYLAMA",
+        "ŞAMPİYONLAR SALONU",
+        "STREAK & GÖREVLER",
+        "DAVET & HEDİYE",
+        "PROFİL",
+        "ŞEFFAFLIK",
+        "ARCADE · 22 HAVUZ · FUN MODÜLÜ",
+        "i",
+        "Yukarı ya da aşağı. Kalabalık öder.",
+        "ABD BORSASI KAPALI · açılış 16:19:09",
+        "i",
+        "HEPSİ 22",
+        "1 DK",
+        "5 DK",
+        "15 DK",
+        "OLAY PİYASALARI →",
+        "BITCOIN · 1 DK",
+        "CANLI",
+        "$81.712,82",
+        "kilit 0:09"
+      ]
+    },
+    {
+      "name": "events",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/events",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "GUIDE",
+        "i",
+        "Connect",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANIPULATION",
+        "LFK",
+        "FORGE",
+        "PACKS",
+        "BOARDS",
+        "LEGEND",
+        "INVENTORY",
+        "EVENT MARKETS",
+        "TOKEN LAUNCH",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "COUNCIL",
+        "VOTE",
+        "HALL OF CHAMPIONS",
+        "STREAK & QUESTS",
+        "INVITE & GIFT",
+        "PROFILE",
+        "TRANSPARENCY",
+        "EVENT MARKETS",
+        "NEXT UPDATE",
+        "IN-GAME EVENTS",
+        "i",
+        "Call it before it happens",
+        "YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1. Back to the Arcade",
+        "CRYPTO · RESOLVES WITH THE BINANCE PRICE",
+        "closes in 1:49:02",
+        "Bitcoin above $81,750 at 23:00 UTC?",
+        "Resolves with the Binance price at the close. Now $81,712.82.",
+        "YES 48¢",
+        "NO 52¢",
+        "CRYPTO · RESOLVES WITH THE BINANCE PRICE",
+        "closes in 1:49:02"
+      ]
+    },
+    {
+      "name": "events",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/events",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "REHBER",
+        "i",
+        "Bağla",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANİPÜLASYON",
+        "LFK",
+        "FORGE",
+        "PAKETLER",
+        "TABLOLAR",
+        "LEGEND",
+        "ENVANTER",
+        "OLAY PİYASALARI",
+        "TOKEN LANSMANI",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "KONSEY",
+        "OYLAMA",
+        "ŞAMPİYONLAR SALONU",
+        "STREAK & GÖREVLER",
+        "DAVET & HEDİYE",
+        "PROFİL",
+        "ŞEFFAFLIK",
+        "OLAY PİYASALARI",
+        "SONRAKİ GÜNCELLEME",
+        "OYUN İÇİ OLAYLAR",
+        "i",
+        "Olmadan önce bil",
+        "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat ihtimaldir ve doğru çıkan bir pay $1 öder. Arcade'e dön",
+        "KRİPTO · BINANCE FİYATIYLA ÇÖZÜLÜR",
+        "kapanış 1:48:54",
+        "Bitcoin above $81,750 at 23:00 UTC?",
+        "Resolves with the Binance price at the close. Şimdi $81.712,82.",
+        "EVET 48¢",
+        "HAYIR 52¢",
+        "KRİPTO · BINANCE FİYATIYLA ÇÖZÜLÜR",
+        "kapanış 1:48:54"
+      ]
+    },
+    {
+      "name": "terminal",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/terminal",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "GUIDE",
+        "i",
+        "Connect",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANIPULATION",
+        "LFK",
+        "FORGE",
+        "PACKS",
+        "BOARDS",
+        "LEGEND",
+        "INVENTORY",
+        "EVENT MARKETS",
+        "TOKEN LAUNCH",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "COUNCIL",
+        "VOTE",
+        "HALL OF CHAMPIONS",
+        "STREAK & QUESTS",
+        "INVITE & GIFT",
+        "PROFILE",
+        "TRANSPARENCY",
+        "No keyboard yet. Connect a wallet to get your Standard keyboard.",
+        "LEVERAGED FLOW",
+        "OFFLINE",
+        "i",
+        "No live flow. Big positions and liquidations appear here once the game server carries them.",
+        "TOKEN REPORT CARD · BTC",
+        "OFFLINE",
+        "i",
+        "Mint authority",
+        "—",
+        "Freeze authority",
+        "—",
+        "Top 10 holders",
+        "—"
+      ]
+    },
+    {
+      "name": "terminal",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/terminal",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        "REHBER",
+        "i",
+        "Bağla",
+        "i",
+        "TERMINAL",
+        "ARCADE",
+        "MANİPÜLASYON",
+        "LFK",
+        "FORGE",
+        "PAKETLER",
+        "TABLOLAR",
+        "LEGEND",
+        "ENVANTER",
+        "OLAY PİYASALARI",
+        "TOKEN LANSMANI",
+        "MERGE FALL",
+        "BTC FALL",
+        "COINS",
+        "PVP ARENA",
+        "KONSEY",
+        "OYLAMA",
+        "ŞAMPİYONLAR SALONU",
+        "STREAK & GÖREVLER",
+        "DAVET & HEDİYE",
+        "PROFİL",
+        "ŞEFFAFLIK",
+        "Henüz klavye yok. Standard klavyeni almak için bir cüzdan bağla.",
+        "KALDIRAÇLI AKIŞ",
+        "ÇEVRİMDIŞI",
+        "i",
+        "Canlı akış yok. Büyük pozisyonlar ve likidasyonlar, oyun sunucusu onları taşıdığında burada görünür.",
+        "TOKEN KARNESİ · BTC",
+        "ÇEVRİMDIŞI",
+        "i",
+        "Mint yetkisi",
+        "—",
+        "Freeze yetkisi",
+        "—",
+        "İlk 10 sahip",
+        "—"
+      ]
+    },
+    {
+      "m0": "ch-boards",
+      "opened": true
+    },
+    {
+      "m0": "arcade",
+      "opened": true
+    },
+    {
+      "m0": "fun-terminal",
+      "opened": true
+    },
+    {
+      "m0": "events",
+      "opened": true
+    }
+  ]
+}

@@ -21,8 +21,8 @@ import { upper } from '../i18n/caps'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
-const CATEGORY: Record<EventCategory, { labelKey: string; noteKey: string }> = {
-  crypto: { labelKey: 'category.crypto', noteKey: 'category.crypto.note' },
+// The crypto card's header is the Server's one line (`events:kategori`, Blok 114); the generated categories keep theirs.
+const CATEGORY: Record<Exclude<EventCategory, 'crypto'>, { labelKey: string; noteKey: string }> = {
   economics: { labelKey: 'category.economics', noteKey: 'category.demo.note' },
   sports: { labelKey: 'category.sports', noteKey: 'category.demo.note' },
 }
@@ -123,7 +123,7 @@ export function Events() {
                 <article key={m.id} className={`rounded-lg border bg-panel p-3 text-xs ${isPicked ? 'border-amber' : 'border-line'}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.18em]">
                     <span className={m.category === 'crypto' ? 'text-data' : 'text-amber-dim'}>
-                      {t(CATEGORY[m.category].labelKey)} · {upper(t(CATEGORY[m.category].noteKey))}
+                      {m.category === 'crypto' ? t('events:kategori') : `${t(CATEGORY[m.category].labelKey)} · ${upper(t(CATEGORY[m.category].noteKey))}`}
                     </span>
                     <span className="tabular-nums text-amber-dim">{t('events:kapanis', { p1: fmtDuration(m.closesAt - now) })}</span>
                   </div>
