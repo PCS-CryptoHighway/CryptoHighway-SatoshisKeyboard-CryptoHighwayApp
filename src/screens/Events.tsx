@@ -17,6 +17,7 @@ import { CRYPTO_LINES, cryptoMarket, demoMarkets, demoYesCents, lineYesCents, ty
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { currentLang } from '../i18n/lang'
+import { eventQuestion } from './eventQuestion'
 import { upper } from '../i18n/caps'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
@@ -129,7 +130,7 @@ export function Events() {
                     </span>
                     <span className="tabular-nums text-amber-dim">{t('events:kapanis', { p1: fmtDuration(m.closesAt - now) })}</span>
                   </div>
-                  <h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>
+                  <h2 className="mt-1 text-sm font-bold text-amber">{eventQuestion(m, currentLang())}</h2>
                   <p className="text-amber-dim">
                     {m.category === 'crypto' ? t('market.cryptoDetail') : m.detail}
                     {q && m.line ? t('market.now', { price: fmtPrice(q.price, currentLang()) }) : ''}
@@ -190,7 +191,7 @@ export function Events() {
                     const valueNow = m && !m.resolved ? (p.shares * (p.side === 'yes' ? yesCents(m, now) : 100 - yesCents(m, now))) / 100 : null
                     return (
                       <li key={p.id} className="border-b border-line/60 pb-1.5 last:border-b-0">
-                        <p className="truncate text-amber">{m?.title ?? t('positions.closedMarket')}</p>
+                        <p className="truncate text-amber">{m ? eventQuestion(m, currentLang()) : t('positions.closedMarket')}</p>
                         <p className="flex justify-between tabular-nums">
                           <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
                             {t(eventSideKey(p.side))} · {fmtNum(p.shares, currentLang(), 2)} @ {p.priceCents}¢
@@ -215,7 +216,7 @@ export function Events() {
                 <ul className="mt-1 space-y-1">
                   {resolved.map((m) => (
                     <li key={m.id} className="flex justify-between gap-2">
-                      <span className="min-w-0 truncate text-amber-dim">{m.title}</span>
+                      <span className="min-w-0 truncate text-amber-dim">{eventQuestion(m, currentLang())}</span>
                       <span className={`shrink-0 font-bold ${m.resolved?.yes ? 'text-data' : 'text-ember'}`}>
                         {m.resolved?.yes ? t('events:evet') : t('events:hayir')}
                         {m.resolved?.price != null ? ` · $${fmtPrice(m.resolved.price, currentLang())}` : ''}

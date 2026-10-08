@@ -19,7 +19,8 @@
 //   K1 the streak flame over the Escape key sits wholly above the key, centred on it, on one line
 //   Q1 (Server Blok 118, sk-tr-tek-cumle a527bcc7) `events:soru` TR reads the hour before the price; the web `events`
 //      copy is that commit's, and every place that names a crypto event's question (card, open position, resolved row)
-//      draws the Server sentence: EN = the sk-core title byte for byte, TR "Bitcoin, 23:00 UTC'de $81.750 üstünde mi?"
+//      draws the Server sentence with the line as a price (iOS SKSayi.fiyat): EN "Bitcoin above $81,750.00 at 23:00 UTC?",
+//      TR "Bitcoin, 23:00 UTC'de $81.750,00 üstünde mi?"
 //
 // The Server is read from git only (SK_SERVER_DIR, default ../Server; ref pinned to b59befa4). No Server = not measured
 // (skipped), never green.
@@ -354,15 +355,15 @@ describe.skipIf(!PRESENT118)(`Q1 · events:soru is the Server's question (${SHA1
     expect(resources.tr.events!.soru).toBe("{{p1}}, {{p3}} UTC'de {{p2}} üstünde mi?")
   })
 
-  it('eventQuestion: EN is the sk-core title, TR the Server order; a market without a line keeps its title', async () => {
+  it('eventQuestion: the Server sentence with the line as a price; a market without a line keeps its title', async () => {
     const { eventQuestion } = await import('../src/screens/eventQuestion')
     const at = Date.UTC(2026, 9, 9, 21, 10)
     const btc = cryptoMarket('BTCUSDT', 81_700, at)
-    expect(eventQuestion(btc, 'en')).toBe(btc.title)
-    expect(eventQuestion(btc, 'tr')).toBe("Bitcoin, 23:00 UTC'de $81.750 üstünde mi?")
+    expect(eventQuestion(btc, 'en')).toBe('Bitcoin above $81,750.00 at 23:00 UTC?')
+    expect(eventQuestion(btc, 'tr')).toBe("Bitcoin, 23:00 UTC'de $81.750,00 üstünde mi?")
     const sol = cryptoMarket('SOLUSDT', 141.2, at, 2)
-    expect(eventQuestion(sol, 'en')).toBe(sol.title)
-    const other = { ...btc, line: undefined, title: 'Generated rate decision: rates held?' } as EventMarket
+    expect(eventQuestion(sol, 'en')).toBe('Solana above $142.000 at 01:00 UTC?')
+    const other: EventMarket = { ...btc, line: null, title: 'Generated rate decision: rates held?' }
     expect(eventQuestion(other, 'tr')).toBe(other.title)
   })
 

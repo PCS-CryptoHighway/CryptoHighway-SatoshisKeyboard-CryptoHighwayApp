@@ -90,11 +90,16 @@ const MOVED: Record<(typeof COPIES)[number], Record<string, string>> = {
 }
 
 describe.skipIf(!PRESENT)(`N1 · arcade, events and terminal are Server copies (${SHA})`, () => {
+  // At the Server commit the copy was taken from (source.json), which holds 67f42daf: Blok 119 moved it to Server 118
+  // a527bcc7 (events:soru TR order).
   it('the three groups are the Server files verbatim (every key, value and order), in EN and TR', () => {
+    const commit = JSON.parse(read('src/content/info/source.json')).server.commit as string
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, commit])).not.toThrow()
+    const atCopy = (lang: string, g: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${commit}:src/content/sk/i18n/${lang}/${g}.json`], { encoding: 'utf8' })) as Record<string, string>
     for (const g of COPIES) {
       for (const lang of LANGS) {
         const web = JSON.parse(read(`src/i18n/${lang}/${g}.json`)) as Record<string, string>
-        expect(Object.entries(web), `${lang}/${g}`).toEqual(Object.entries(serverGroup(lang, g)))
+        expect(Object.entries(web), `${lang}/${g}`).toEqual(Object.entries(atCopy(lang, g)))
       }
     }
   })
