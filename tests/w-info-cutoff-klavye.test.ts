@@ -105,13 +105,15 @@ beforeEach(() => {
     trialEndedAt: null,
   } as never)
   store.useIlerleme.setState({ streak: undefined, guide: undefined, quests: undefined, history: undefined })
-  useServerTerminal.setState({ positions: undefined })
+  useServerTerminal.setState({ positions: undefined, manipPositions: undefined })
   useEconomy.setState({ items: undefined })
 })
 const withServer = () => {
   store.useIlerleme.setState({ history: { data: serverHistory, reason: null }, guide: { data: serverGuide, reason: null } })
   useServerTerminal.setState({
     positions: { data: [{ id: 'p1', keyboard: { id: 'kb-paragon' } }, { id: 'p2', keyboard: { id: 'kb-own-1' } }, { id: 'p3', keyboard: null }] as never },
+    // KARAR 75 (b), w-kaynak-2: the trial closes manipulation positions too; the server answered none open.
+    manipPositions: { data: [] },
   })
   useEconomy.setState({
     items: { data: { keyboards: [kb('kb-paragon', 'paragon', 30, 'Paragon +30', ENDS), kb('kb-own-1', 'rare', 2, 'Rare +2', null), kb('kb-own-2', 'epic', 0, 'Epic', null)] } as never, failure: null },
