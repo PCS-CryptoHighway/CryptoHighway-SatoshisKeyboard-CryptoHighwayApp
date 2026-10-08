@@ -62,15 +62,15 @@ export const EXCEPTIONS: Record<string, string> = {
 const TABLO = 'tablo'
 export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/appbar:nav.boards': TABLO, // 59 n: menu/drawer BOARDS → TABLOLAR (not PANOLAR)
-  'tr/arcade:board.title': TABLO,
+  'tr/arcade:tahta': TABLO, // Blok 114: the Server's line (was the web's arcade board.title)
   'tr/leaderboards:eyebrow': TABLO, // LEADERBOARDS → LİDERLİK TABLOLARI
   'tr/leaderboards:loadingBoard': TABLO,
   'tr/leaderboards:empty': TABLO,
-  'tr/terminal:board.loading': TABLO,
-  'tr/terminal:board.connect': TABLO,
-  'tr/terminal:board.followedOpened': TABLO,
-  'tr/terminal:board.empty': TABLO,
-  'tr/terminal:ranked.noBoard': TABLO,
+  'tr/terminal:tahta.bekliyor': TABLO, // Blok 114: the Server's line (was board.loading)
+  'tr/terminalScreen:board.connect': TABLO,
+  'tr/terminalScreen:board.followedOpened': TABLO,
+  'tr/terminalScreen:board.empty': TABLO,
+  'tr/terminalScreen:ranked.noBoard': TABLO,
   'taslak/arcade:board.empty': TABLO,
   'taslak/m4:source.local': TABLO,
 }

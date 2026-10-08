@@ -46,7 +46,7 @@ function fromServer(view: CrowdBoard, board: FunBoard | null): Board {
 function liveMark(live: FunBoardRow | undefined, t: (k: string) => string): { text: string; tone: string } | null {
   if (!live?.state) return null
   if (live.state === 'hidden') return { text: t('board.hidden'), tone: 'text-amber-faint' }
-  if (live.state === 'flat' || !live.side || !live.marketId) return { text: t('board.flat'), tone: 'text-amber-faint' }
+  if (live.state === 'flat' || !live.side || !live.marketId) return { text: t('terminal:tahta.flat'), tone: 'text-amber-faint' }
   return { text: `${live.side === 'long' ? '↑' : '↓'} ${live.marketId}`, tone: live.side === 'long' ? 'text-data' : 'text-ember' }
 }
 
@@ -79,7 +79,7 @@ function heldBy(seed: string, player: Player, now: number): Held | null {
 }
 
 export function BoardPanel() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const wallet = useGame((s) => s.wallet)
   const seed = useGame((s) => s.worldSeed)
   const following = useGame((s) => s.social.following)
@@ -183,7 +183,7 @@ export function BoardPanel() {
             })}
           </p>
         ) : (
-          <p className="text-amber-dim">{t('board.noPosition')}</p>
+          <p className="text-amber-dim">{t('terminal:tahta.pozisyonYok')}</p>
         )}
         {!row.you && live.state === 'live' && (
           <div className="mt-1 flex flex-wrap gap-1.5">
@@ -219,7 +219,7 @@ export function BoardPanel() {
           {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus), currentLang())}
         </p>
         <p className={held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-dim'}>
-          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry, currentLang()), ago: fmtAgoT(now - held.openedAt), pnl: fmtPct(held.pnlPct, currentLang()) }) : t('board.noPosition')}
+          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry, currentLang()), ago: fmtAgoT(now - held.openedAt), pnl: fmtPct(held.pnlPct, currentLang()) }) : t('terminal:tahta.pozisyonYok')}
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           <button
@@ -227,7 +227,7 @@ export function BoardPanel() {
             onPointerDown={() => follow(player)}
             className={`rounded-sm border px-2 py-0.5 font-bold tracking-[0.12em] ${followed ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:text-amber'}`}
           >
-            {followed ? t('board.following') : t('board.follow')}
+            {followed ? t('board.following') : t('terminal:tahta.takip')}
           </button>
           <button
             type="button"
@@ -237,7 +237,7 @@ export function BoardPanel() {
             }}
             className="rounded-sm border border-data-dim px-2 py-0.5 font-bold tracking-[0.12em] text-data disabled:opacity-40"
           >
-            {held ? t('board.copyHeld', { side: held.side.toUpperCase(), market: held.market }) : t('board.copy')}
+            {held ? t('board.copyHeld', { side: held.side.toUpperCase(), market: held.market }) : t('terminal:tahta.kopyala')}
           </button>
         </div>
       </div>
@@ -250,22 +250,22 @@ export function BoardPanel() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-1 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>{t('board.title')}</span>
+        <span>{t('terminal:tahta.baslik')}</span>
         <Info id="terminal.leaderboard" />
       </h2>
       <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
         {players != null && (
           <span className="flex items-center gap-2 text-data">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-            {t('board.players', { n: fmtInt(players, currentLang()) })}
+            {t(players === 1 ? 'terminal:tahta.oyuncuTek' : 'terminal:tahta.oyuncuCok', { p1: fmtInt(players, currentLang()) })}
           </span>
         )}
         <span className="flex items-center gap-1.5 text-[10px] text-amber-faint">
-          {t('board.hint')} <Info id="social.board" />
+          {t('terminal:tahta.ipucu')} <Info id="social.board" />
         </span>
       </div>
       {!board ? (
-        <p className="text-xs text-amber-dim">{t('board.loading')}</p>
+        <p className="text-xs text-amber-dim">{t('terminal:tahta.bekliyor')}</p>
       ) : board.total == null ? (
         <p className="text-xs text-amber-dim">{t('board.empty')}</p>
       ) : (
@@ -298,7 +298,7 @@ export function BoardPanel() {
                   {/* A server row says what the server says (live · flat · hidden); an older server says nothing. */}
                   {mark && <span className={`relative shrink-0 text-[10px] ${mark.tone}`}>{mark.text}</span>}
                   {player && <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
-                    {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('board.flat')}
+                    {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('terminal:tahta.flat')}
                   </span>}
                   <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct, currentLang())}</span>
                 </button>
@@ -328,7 +328,7 @@ export function BoardPanel() {
                       {f.handle} <span className="text-amber">★</span>
                     </span>
                     <span className={`shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
-                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct, currentLang())}` : t('board.flat')}
+                      {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market} ${fmtPct(held.pnlPct, currentLang())}` : t('terminal:tahta.flat')}
                     </span>
                   </button>
                   {expanded && detail(f, held)}

@@ -1,0 +1,22 @@
+{
+  "category.crypto": "CRYPTO",
+  "category.economics": "ECONOMICS",
+  "category.sports": "SPORTS",
+  "category.crypto.note": "resolves with the Binance price",
+  "category.demo.note": "in-game event, in-game result",
+  "toast.closed": "This market has closed",
+  "header.kicker": "EVENT MARKETS",
+  "header.nextUpdate": "NEXT UPDATE",
+  "header.demoEvents": "IN-GAME EVENTS",
+  "header.title": "Call it before it happens",
+  "header.intro": "YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1.",
+  "header.backToArcade": "Back to the Arcade",
+  "list.loading": "No line open: each one opens with a live price from the game server.",
+  "list.connect": "Connect a wallet to buy.",
+  "market.now": " Now ${{price}}.",
+  "ticket.pays": "{{shares}} shares · pays {{amount}} if {{side}}",
+  "ticket.buy": "Buy {{side}} · {{amount}}",
+  "positions.empty": "No positions yet.",
+  "positions.closedMarket": "Closed market",
+  "resolved.empty": "Nothing has closed yet."
+}

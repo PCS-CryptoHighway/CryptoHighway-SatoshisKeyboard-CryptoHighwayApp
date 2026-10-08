@@ -156,10 +156,11 @@ describe('M3 · TR toasts are Turkish', () => {
 
   it('the close-reason line names TP/SL the KARAR 58 (c) way in TR (history, position, live orders)', () => {
     const tr = resources.tr
-    expect(tr.terminal!['history.reason.stop-loss']).toBe('zarar durdur')
-    expect(tr.terminal!['history.reason.take-profit']).toBe('kâr al')
-    expect(tr.terminal!['history.reason.trailing-stop']).toBe('izleyen stop')
-    expect(tr.terminal!['position.trailingAt']).toBe('izleyen stop')
+    // Blok 114: the record's close reasons are the Server's `terminal:sebep.*` lines (tests/w-ns-ayrim.test.ts L1).
+    expect(tr.terminal!['sebep.sl']).toBe('zarar durdur')
+    expect(tr.terminal!['sebep.tp']).toBe('kâr al')
+    expect(tr.terminal!['sebep.trail']).toBe('izleyen stop')
+    expect(tr.terminal!['poz.trail']).toBe('izleyen stop')
     expect(tr.liveTerminal!['orders.sl']).toBe('Zarar durdur')
     expect(tr.liveTerminal!['orders.tp']).toBe('Kâr al')
     expect(tr.liveTerminal!['orders.trail']).toBe('İzleyen stop')

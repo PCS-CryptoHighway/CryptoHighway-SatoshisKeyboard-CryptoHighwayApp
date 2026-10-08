@@ -28,8 +28,8 @@ export function optionalNumber(s: string): number | null {
 }
 
 export function triggerProblem(side: Side, price: number, tp: number | null, sl: number | null): string | null {
-  if (tp != null && (side === 'long' ? tp <= price : tp >= price)) return tGlobal(`terminal:order.problem.tp.${side}`)
-  if (sl != null && (side === 'long' ? sl >= price : sl <= price)) return tGlobal(`terminal:order.problem.sl.${side}`)
+  if (tp != null && (side === 'long' ? tp <= price : tp >= price)) return tGlobal(`terminalScreen:order.problem.tp.${side}`)
+  if (sl != null && (side === 'long' ? sl >= price : sl <= price)) return tGlobal(`terminalScreen:order.problem.sl.${side}`)
   return null
 }
 
@@ -69,7 +69,7 @@ export const serverNetworkFee = (battery: Battery | null | undefined): number | 
 // The browser's own engine (prototype): the keyboard, its batteries and the in-browser position. It charges no network
 // fee: the game server has none to say for it.
 function LocalOrderPanel() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
   const mode = useGame((s) => s.terminalMode)
@@ -166,7 +166,7 @@ function LocalOrderPanel() {
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>
-          {t('order.title', { mode: t(`mode.${mode}`), market: market.id })}
+          {t('terminal:yeniPozisyon', { p1: t(`mode.${mode}`), p2: market.id })}
         </span>
         <span className="flex items-center gap-1 text-amber">
           {fmtLeverage(leverage, currentLang())} <Info id="terminal.leverage" />
@@ -186,7 +186,7 @@ function LocalOrderPanel() {
         </p>
       )}
       <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-amber-dim">
-        {t('order.side')} <Info id="terminal.side" />
+        {t('terminal:taraf')} <Info id="terminal.side" />
       </p>
       <div className="grid grid-cols-2 gap-2">
         {(['long', 'short'] as const).map((side) => (
@@ -237,7 +237,7 @@ function LocalOrderPanel() {
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="col-span-2">
-          <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
+          <Field label={t('terminal:marjin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
           <div className="mt-1 flex gap-1">
             {[0.1, 0.25, 0.5, 1].map((f) => (
               <button
@@ -246,16 +246,16 @@ function LocalOrderPanel() {
                 onPointerDown={() => patch({ margin: toInputText(Math.floor(usd * f * 100) / 100, currentLang()) })}
                 className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
               >
-                {f === 1 ? t('order.max') : fmtPercent(f * 100, currentLang())}
+                {f === 1 ? t('terminal:max') : fmtPercent(f * 100, currentLang())}
               </button>
             ))}
             <Info id="terminal.margin" className="self-center" />
           </div>
         </div>
-        <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
-        <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
+        <Field label={t('terminal:tp')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('terminal:fiyat')} />
+        <Field label={t('terminal:sl')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('terminal:fiyat')} />
         <div className="col-span-2 sm:col-span-4">
-          <Field label={t('order.trailingStop')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('order.distancePlaceholder')} suffix="%" />
+          <Field label={t('terminal:trail')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('terminal:mesafe')} suffix="%" />
         </div>
       </div>
       <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
@@ -264,15 +264,15 @@ function LocalOrderPanel() {
 
       {costs && (
         <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
-          <Row label={t('order.row.size')} value={fmtUsd(costs.size, currentLang())} info={<Info id="terminal.margin" />} />
-          <Row label={t('order.row.entry')} value={`$${fmtPrice(costs.entryPrice, currentLang())}`} />
-          <Row label={t('order.row.openFee')} value={fmtUsd(costs.openFee, currentLang())} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.impact')} value={fmtUsd(costs.impactFee, currentLang())} />
-          <Row label={t('order.row.slippage')} value={fmtUsd(costs.slippageUsd, currentLang())} />
-          <Row label={t('order.row.closeFee')} value={fmtUsd(costs.closeFee, currentLang())} />
-          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(costs.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
-          <Row label={t('order.row.battery')} value={t('order.batteryLoaded', { cost: batteryText, loaded })} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          <Row label={t('terminal:k.size')} value={fmtUsd(costs.size, currentLang())} info={<Info id="terminal.margin" />} />
+          <Row label={t('terminal:k.entry')} value={`$${fmtPrice(costs.entryPrice, currentLang())}`} />
+          <Row label={t('terminal:k.openFee')} value={fmtUsd(costs.openFee, currentLang())} info={<Info id="terminal.costs" />} />
+          <Row label={t('terminal:k.impact')} value={fmtUsd(costs.impactFee, currentLang())} />
+          <Row label={t('terminal:k.slippage')} value={fmtUsd(costs.slippageUsd, currentLang())} />
+          <Row label={t('terminal:k.closeFee')} value={fmtUsd(costs.closeFee, currentLang())} />
+          <Row label={t('terminal:k.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('terminal:k.liq')} value={<span className="text-ember">${fmtPrice(costs.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
+          <Row label={t('terminal:k.battery')} value={t('order.batteryLoaded', { cost: batteryText, loaded })} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
           <p className="pt-1 text-[10px] text-amber-dim">
             {t('order.jupiterCompare', { cost: fmtUsd(costs.openCosts + costs.closeFee, currentLang()) })}
           </p>
@@ -288,29 +288,29 @@ export type ServerRefusal = { reason: ApiFailure; status?: number; code?: string
 
 // One honest line for a request the server did not carry out, in the player's language. Never a made-up result.
 export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Side; close?: boolean }): string {
-  if (r.reason === 'signed-out') return tGlobal('terminal:server.signedOut')
-  if (r.reason === 'malformed') return tGlobal('terminal:server.malformed')
+  if (r.reason === 'signed-out') return tGlobal('terminalScreen:server.signedOut')
+  if (r.reason === 'malformed') return tGlobal('terminalScreen:server.malformed')
   // 404s with the server's own code are about that thing, not a closed terminal.
-  if (r.code === 'POSITION_NOT_FOUND') return tGlobal('terminal:server.code.POSITION_NOT_FOUND')
-  if (r.code === 'PLAYER_NOT_FOUND') return tGlobal('terminal:server.code.PLAYER_NOT_FOUND')
-  if (r.code === 'KEYBOARD_NOT_FOUND') return tGlobal('terminal:server.code.KEYBOARD_NOT_FOUND')
-  if (r.code === 'SIGNING_KEY_MISSING') return tGlobal('terminal:server.code.SIGNING_KEY_MISSING')
-  if (r.reason === 'closed') return tGlobal('terminal:server.closed')
-  if (r.reason === 'offline') return tGlobal('terminal:server.offline')
+  if (r.code === 'POSITION_NOT_FOUND') return tGlobal('terminalScreen:server.code.POSITION_NOT_FOUND')
+  if (r.code === 'PLAYER_NOT_FOUND') return tGlobal('terminalScreen:server.code.PLAYER_NOT_FOUND')
+  if (r.code === 'KEYBOARD_NOT_FOUND') return tGlobal('terminalScreen:server.code.KEYBOARD_NOT_FOUND')
+  if (r.code === 'SIGNING_KEY_MISSING') return tGlobal('terminalScreen:server.code.SIGNING_KEY_MISSING')
+  if (r.reason === 'closed') return tGlobal('terminalScreen:server.closed')
+  if (r.reason === 'offline') return tGlobal('terminalScreen:server.offline')
   switch (r.code) {
     case 'PRICE_OFFLINE':
-      return tGlobal(ctx.close ? 'terminal:server.code.PRICE_OFFLINE.close' : 'terminal:server.code.PRICE_OFFLINE', { market: ctx.market })
+      return tGlobal(ctx.close ? 'terminalScreen:server.code.PRICE_OFFLINE.close' : 'terminalScreen:server.code.PRICE_OFFLINE', { market: ctx.market })
     case 'POSITION_OPEN':
-      return tGlobal('terminal:order.busyLine')
+      return tGlobal('terminalScreen:order.busyLine')
     case 'NO_FUNDS':
-      return tGlobal('terminal:order.noUsd')
+      return tGlobal('terminalScreen:order.noUsd')
     case 'NO_BATTERY':
-      return tGlobal('terminal:server.code.NO_BATTERY', { gold: typeof r.details?.gold === 'number' ? fmtAmount(r.details.gold, currentLang(), 0) : '—' })
+      return tGlobal('terminalScreen:server.code.NO_BATTERY', { gold: typeof r.details?.gold === 'number' ? fmtAmount(r.details.gold, currentLang(), 0) : '—' })
     case 'TRIGGER_INVALID': {
       const field = r.details?.field
-      if (field === 'trailPct') return tGlobal('terminal:server.code.trailPct')
-      if ((field === 'tp' || field === 'sl') && ctx.side) return tGlobal(`terminal:order.problem.${field}.${ctx.side}`)
-      return tGlobal('terminal:server.refused', { code: r.code })
+      if (field === 'trailPct') return tGlobal('terminalScreen:server.code.trailPct')
+      if ((field === 'tp' || field === 'sl') && ctx.side) return tGlobal(`terminalScreen:order.problem.${field}.${ctx.side}`)
+      return tGlobal('terminalScreen:server.refused', { code: r.code })
     }
     case 'MARGIN_TOO_SMALL':
     case 'RANKED_NOT_OPEN':
@@ -324,16 +324,16 @@ export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Si
     case 'TRIAL_ENDED':
     case 'LEGEND_LOST':
     case 'EQUIP_BUSY':
-      return tGlobal(`terminal:server.code.${r.code}`)
+      return tGlobal(`terminalScreen:server.code.${r.code}`)
     case 'MATCH_MARKET':
-      return tGlobal('terminal:server.code.MATCH_MARKET', { market: typeof r.details?.marketId === 'string' ? r.details.marketId : '—' })
+      return tGlobal('terminalScreen:server.code.MATCH_MARKET', { market: typeof r.details?.marketId === 'string' ? r.details.marketId : '—' })
     default:
-      return tGlobal('terminal:server.refused', { code: r.code ?? String(r.status ?? '') })
+      return tGlobal('terminalScreen:server.refused', { code: r.code ?? String(r.status ?? '') })
   }
 }
 
 // The trailing distance the server takes: (0, 100) % (terminal.rules.ts tetikSorunu).
-export const trailProblem = (trailPct: number | null): string | null => (trailPct != null && !(trailPct > 0 && trailPct < 100) ? tGlobal('terminal:server.code.trailPct') : null)
+export const trailProblem = (trailPct: number | null): string | null => (trailPct != null && !(trailPct > 0 && trailPct < 100) ? tGlobal('terminalScreen:server.code.trailPct') : null)
 
 const SIDES: readonly Side[] = ['long', 'short']
 
@@ -349,7 +349,7 @@ export function marginShare(usdCents: number, share: number): string {
 }
 
 function ServerOrderPanel() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
   const filledAt = useTerminal((s) => s.filledAt)
@@ -407,7 +407,7 @@ function ServerOrderPanel() {
 
   const header = (
     <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-      <span>{t('order.title', { mode: t(`mode.${mode}`), market: market.id })}</span>
+      <span>{t('terminal:yeniPozisyon', { p1: t(`mode.${mode}`), p2: market.id })}</span>
       <span className="flex items-center gap-1 text-amber">
         {q?.keyboard && <span className="max-w-[16ch] truncate text-amber-dim normal-case tracking-normal">{q.keyboard.name} ·</span>}
         {q ? fmtLeverage(q.leverage, currentLang()) : '—'} <Info id="terminal.leverage" />
@@ -443,7 +443,7 @@ function ServerOrderPanel() {
       {!blocked && (
         <>
           <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.15em] text-amber-dim">
-            {t('order.side')} <Info id="terminal.side" />
+            {t('terminal:taraf')} <Info id="terminal.side" />
           </p>
           <div className="grid grid-cols-2 gap-2">
             {SIDES.map((side) => (
@@ -466,7 +466,7 @@ function ServerOrderPanel() {
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="col-span-2">
-          <Field label={t('order.margin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
+          <Field label={t('terminal:marjin')} value={form.margin} onChange={(v) => patch({ margin: v })} placeholder="250" suffix="USD" />
           <div className="mt-1 flex gap-1">
             {balances &&
               MARGIN_SHARES.map((f) => (
@@ -477,17 +477,17 @@ function ServerOrderPanel() {
                   onPointerDown={() => patch({ margin: toInputText(Number(marginShare(balances.usdCents, f)), currentLang()) })}
                   className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
                 >
-                  {f === 1 ? t('order.max') : fmtPercent(f * 100, currentLang())}
+                  {f === 1 ? t('terminal:max') : fmtPercent(f * 100, currentLang())}
                 </button>
               ))}
             <Info id="terminal.margin" className="self-center" />
           </div>
           {balances && <p className="mt-0.5 text-[10px] text-amber-faint">{t('order.balanceServer', { usd: fmtUsd(centsToUsd(balances.usdCents), currentLang()) })}</p>}
         </div>
-        <Field label={t('order.takeProfit')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('order.pricePlaceholder')} />
-        <Field label={t('order.stopLoss')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('order.pricePlaceholder')} />
+        <Field label={t('terminal:tp')} value={form.tp} onChange={(v) => patch({ tp: v })} placeholder={t('terminal:fiyat')} />
+        <Field label={t('terminal:sl')} value={form.sl} onChange={(v) => patch({ sl: v })} placeholder={t('terminal:fiyat')} />
         <div className="col-span-2 sm:col-span-4">
-          <Field label={t('order.trailingStop')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('order.distancePlaceholder')} suffix="%" />
+          <Field label={t('terminal:trail')} value={form.trailPct} onChange={(v) => patch({ trailPct: v })} placeholder={t('terminal:mesafe')} suffix="%" />
         </div>
       </div>
       <p className="mt-1 flex items-center gap-1.5 text-[10px] text-amber-faint">
@@ -497,16 +497,16 @@ function ServerOrderPanel() {
       {quote === undefined && margin > 0 && <p className="mt-3 text-[11px] text-amber-dim">{t('server.asking')}</p>}
       {q && (
         <dl className="mt-3 space-y-1 border-t border-line pt-2 text-[11px]">
-          <Row label={t('order.row.size')} value={fmtUsd(q.size, currentLang())} info={<Info id="terminal.margin" />} />
-          <Row label={t('order.row.entry')} value={`$${fmtPrice(q.entryPrice, currentLang())}`} />
-          <Row label={t('order.row.openFee')} value={fmtUsd(q.openFee, currentLang())} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.impact')} value={fmtUsd(q.impactFee, currentLang())} />
-          <Row label={t('order.row.slippage')} value={fmtUsd(q.slippageUsd, currentLang())} />
-          <Row label={t('order.row.closeFee')} value={fmtUsd(q.closeFee, currentLang())} />
-          <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
-          <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(q.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
-          <Row label={t('order.row.battery')} value={batteryText} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
-          {networkFee != null && <Row label={t('order.row.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(networkFee, currentLang(), 2) })} info={<Info id="craft.fee" />} />}
+          <Row label={t('terminal:k.size')} value={fmtUsd(q.size, currentLang())} info={<Info id="terminal.margin" />} />
+          <Row label={t('terminal:k.entry')} value={`$${fmtPrice(q.entryPrice, currentLang())}`} />
+          <Row label={t('terminal:k.openFee')} value={fmtUsd(q.openFee, currentLang())} info={<Info id="terminal.costs" />} />
+          <Row label={t('terminal:k.impact')} value={fmtUsd(q.impactFee, currentLang())} />
+          <Row label={t('terminal:k.slippage')} value={fmtUsd(q.slippageUsd, currentLang())} />
+          <Row label={t('terminal:k.closeFee')} value={fmtUsd(q.closeFee, currentLang())} />
+          <Row label={t('terminal:k.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
+          <Row label={t('terminal:k.liq')} value={<span className="text-ember">${fmtPrice(q.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
+          <Row label={t('terminal:k.battery')} value={batteryText} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          {networkFee != null && <Row label={t('terminal:k.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(networkFee, currentLang(), 2) })} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">{t('order.jupiterCompare', { cost: fmtUsd(q.openCosts + q.closeFee, currentLang()) })}</p>
           <p className="text-[10px] text-amber-faint">{t('server.priceAt', { price: fmtPrice(q.markPrice, currentLang()), age: priceAge })}</p>
         </dl>

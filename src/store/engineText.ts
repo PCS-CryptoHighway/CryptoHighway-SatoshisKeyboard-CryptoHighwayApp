@@ -12,8 +12,8 @@ type Text = { title: Msg; body: Msg }
 
 export function closeToast(reason: CloseReason, market: string, side: string, pnlNet: number): Text {
   return {
-    title: msg(`terminal:toast.close.${reason}`, { market, side: side.toUpperCase() }),
-    body: reason === 'liquidation' ? msg('terminal:toast.close.liquidatedBody') : msg('terminal:toast.close.pnl', { pnl: fmtSignedUsd(pnlNet, currentLang()) }),
+    title: msg(`terminalScreen:toast.close.${reason}`, { market, side: side.toUpperCase() }),
+    body: reason === 'liquidation' ? msg('terminalScreen:toast.close.liquidatedBody') : msg('terminalScreen:toast.close.pnl', { pnl: fmtSignedUsd(pnlNet, currentLang()) }),
   }
 }
 

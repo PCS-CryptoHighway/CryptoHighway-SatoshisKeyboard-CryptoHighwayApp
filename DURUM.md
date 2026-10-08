@@ -3,6 +3,10 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-ns-ayrim` ← `w-boards-104` a4a4c91: arcade/events/terminal ad ayrımı + Leaderboards 393 + glossary.duel, worktree `CryptoHighwayApp-w-ns-ayrim`, Vite 5217 · başsız Chrome 9397 (orkestra local_8d536373, Blok 114; Opus 5.5 · High) — main push YOK
+
+**(1) ad ayrımı ✓** (`0f27c61` 🔴 14/16 → kod): Server 67f42daf `arcade` 47 · `events` 23 · `terminal` 129 anahtar; web aynı adlı 54 · 27 · 282 anahtar, ortak anahtar **0**; aynı rol 82 satır (70 aynı EN + 12 yalnız yer tutucu adı farklı `{{n}}` ↔ `{{p1}}`). Web satırları `arcadeScreen` · `eventsScreen` · `terminalScreen` (ad = dosyanın tuttuğu iş, KARAR 22 d + AI Agents tek kaynak [00:16:46–00:17:05], ikisi diskten açıldı); üç grup Server bayt bayt kopyası (UI_COPIES + SERVER_GROUPS); 82 satır Server anahtarını okur (değerden kurulan: `serverLabels.ts` arcadeSideKey · eventSideKey · closeReasonKey). TR farkı Server lehine 4 satır: Boyut → Büyüklük ×2, "{{time}} içinde kapanır" → "kapanış {{p1}}", TOKEN RAPORU → TOKEN KARNESİ. Store göçü **gerekmedi** (kalıcı bildirimler growth/kesimKayit; toast kaydedilmez — S1). C1 istisnası kalktı (w-boards-104 C1 de boş liste). Eski 11 nöbet yeni adlara taşındı.
+
 ## 2026-10-08 · `w-boards-104` ← `w-info-101` 674208f: boards ad çakışması + TR sayı eki + Forge kademe TR, worktree `CryptoHighwayApp-w-boards-104`, Vite 5216 · başsız Chrome 9396 (orkestra local_8d536373, Blok 112; Opus 5.5 · High) — main push YOK
 
 **(1) boards ✓** (`7cd40a5` 🔴 21/21 → `da46f20`): web'in 64 anahtarlık `boards`u Server 104 grubuyla aynı adı taşıyordu → web satırları `leaderboards`; `boards` + `kesimKayit` Server 4636f503 kopyası (UI_COPIES, SERVER_GROUPS); aynı rolün web kopyaları (Leaderboards 28 · Profile kesim 7 · tören kulvar adı 13 + ödül satırı 1 · ödülsüz cümle 1 · tahta ödül satırları 3) kalktı, ekranlar Server anahtarını okur; store v5 eski zil kaydını taşır. Ayna pin 75524aee → 4636f503. Açık: web `arcade` · `events` · `terminal` da Server grup adı (kopya değil) → C1 nöbeti üçünü adıyla tutar, orkestraya.

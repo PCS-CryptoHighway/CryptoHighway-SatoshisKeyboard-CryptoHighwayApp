@@ -15,7 +15,7 @@ function tokenFacts(_id: MarketId): Card | null {
 
 // Token report card next to the market. Information only: it doesn't filter markets.
 export function TokenCard() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const card = tokenFacts(marketId)
   const labels = [t('token.mint'), t('token.freeze'), t('token.top10'), t('token.organicBuyers'), t('token.organicScore'), t('token.verified')]
@@ -32,7 +32,7 @@ export function TokenCard() {
   return (
     <section className="rounded-md border border-line bg-panel p-3 text-[11px]">
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>{t('token.title', { market: MARKET_BY_ID[marketId].id })}</span>
+        <span>{t('terminal:jeton.baslik', { p1: MARKET_BY_ID[marketId].id })}</span>
         <span className="flex items-center gap-1.5">
           {!card && <StatusBadge status="offline" />}
           <Info id="token.card" />

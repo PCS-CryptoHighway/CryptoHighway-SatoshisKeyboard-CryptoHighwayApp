@@ -31,7 +31,7 @@ describe('capitals by the text’s own language', () => {
   })
 
   it('a Turkish line keeps its İ, an English page changes nothing', () => {
-    expect(upper(resources.tr.events!['category.demo.note']!, 'tr')).toBe('OYUN İÇİ OLAY, OYUN İÇİ SONUÇ')
+    expect(upper(resources.tr.eventsScreen!['category.demo.note']!, 'tr')).toBe('OYUN İÇİ OLAY, OYUN İÇİ SONUÇ')
     expect(upper('Uyandırmak için bir tuşa bas', 'tr')).toBe('UYANDIRMAK İÇİN BİR TUŞA BAS')
     expect(capsLang('Uyandırmak için bir tuşa bas', 'tr')).toBeUndefined()
     expect(capsLang('Press any key to wake it', 'en')).toBeUndefined()

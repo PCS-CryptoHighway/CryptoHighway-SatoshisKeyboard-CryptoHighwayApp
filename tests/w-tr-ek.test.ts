@@ -14,8 +14,8 @@ const files = (dir: string): string[] =>
 
 describe('Arcade countdown line', () => {
   it('TR reads the iOS / Server words, not pending', () => {
-    expect(PENDING.arcade ?? []).not.toContain('desk.nextLocksIn')
-    expect(resources.tr.arcade?.['desk.nextLocksIn']).toBe('sonraki tur kilitlenir ')
+    expect(PENDING.arcadeScreen ?? []).not.toContain('desk.nextLocksIn')
+    expect(resources.tr.arcadeScreen?.['desk.nextLocksIn']).toBe('sonraki tur kilitlenir ')
   })
 })
 
@@ -32,8 +32,8 @@ describe('feed status words come from the catalog (KARAR 58 b)', () => {
   })
 
   it('the catalog words the screens use exist in both languages', () => {
-    expect(resources.en.terminal?.['feed.live']).toBe('LIVE')
-    expect(resources.tr.terminal?.['feed.live']).toBe('CANLI')
-    expect(resources.tr.terminal?.['feed.offline']).toBe('ÇEVRİMDIŞI')
+    expect(resources.en.terminalScreen?.['feed.live']).toBe('LIVE')
+    expect(resources.tr.terminalScreen?.['feed.live']).toBe('CANLI')
+    expect(resources.tr.terminalScreen?.['feed.offline']).toBe('ÇEVRİMDIŞI')
   })
 })

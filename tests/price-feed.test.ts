@@ -244,7 +244,7 @@ describe('terminal side panels without a server source', () => {
     expect(src).toMatch(/useFeedStatus\(symbol\)/)
     // Keyed at the W2 merge: the words live in the terminal catalog, the values stay the real price and its age.
     expect(src).toMatch(/t\('chart\.offline\.lastPrice', \{ price: fmtPrice\(quote\.price, currentLang\(\)\), age: fmtAgoT\(now - quote\.ts\) \}\)/)
-    const en = JSON.parse(readFileSync('src/i18n/en/terminal.json', 'utf8')) as Record<string, string>
+    const en = JSON.parse(readFileSync('src/i18n/en/terminalScreen.json', 'utf8')) as Record<string, string>
     expect(en['chart.offline.lastPrice']).toBe('· last price ${{price}} · {{age}} ago')
     expect(src).not.toMatch(/simCandles|createRng|Math\.random/)
   })

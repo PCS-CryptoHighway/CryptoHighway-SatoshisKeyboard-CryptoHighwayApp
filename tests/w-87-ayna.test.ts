@@ -19,6 +19,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { closeReasonKey } from '../src/screens/serverLabels'
 
 const memory = new Map<string, string>()
 vi.stubGlobal('localStorage', {
@@ -113,8 +114,9 @@ describe.skipIf(!PRESENT)('K2 · the closed row says why with the server’s wor
     it(`terminal history, ${lang}: legend-lost and trial-ended = sebep.*`, () => {
       const term = catalog(lang, 'terminal')
       setLang(lang)
-      expect(tGlobal('terminal:history.reason.legend-lost')).toBe(term['sebep.legendLost'])
-      expect(tGlobal('terminal:history.reason.trial-ended')).toBe(term['sebep.trialEnded'])
+      // Blok 114: the record reads the Server key itself (serverLabels.ts closeReasonKey), no web copy in between.
+      expect(tGlobal(closeReasonKey('legend-lost'))).toBe(term['sebep.legendLost'])
+      expect(tGlobal(closeReasonKey('trial-ended'))).toBe(term['sebep.trialEnded'])
     })
   }
 

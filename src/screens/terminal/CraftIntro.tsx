@@ -2,7 +2,7 @@ import { Dialog } from 'radix-ui'
 import { Info } from '../../components/info/Info'
 import { useTranslation } from '../../i18n'
 
-// Text keys: `terminal:intro.<key>.title` / `.body`.
+// Text keys: `terminalScreen:intro.<key>.title` / `.body`.
 const POINTS = [
   { key: 'lanes', info: 'craft.lanes' },
   { key: 'battery', info: 'craft.battery' },
@@ -13,7 +13,7 @@ const POINTS = [
 
 // Shown once, the first time the player moves into Craft.
 export function CraftIntro({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   return (
     <Dialog.Root
       open={open}

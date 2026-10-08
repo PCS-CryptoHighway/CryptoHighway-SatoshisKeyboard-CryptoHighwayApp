@@ -28,7 +28,7 @@
     "guide.step.end.body",
     "nav.coins"
   ],
-  "arcade": [
+  "arcadeScreen": [
     "toast.refund",
     "header.usOpenPresenter",
     "history.winStreak",
@@ -108,7 +108,7 @@
     "vote.noWeightNoKeys",
     "vote.lockClosed"
   ],
-  "events": [
+  "eventsScreen": [
     "list.loading"
   ],
   "forge": [
@@ -159,7 +159,7 @@
   "packs": [
     "crate.forced"
   ],
-  "terminal": [
+  "terminalScreen": [
     "ai.chip.brief",
     "order.problem.tp.long",
     "order.problem.tp.short",

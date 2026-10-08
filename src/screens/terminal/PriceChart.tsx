@@ -89,7 +89,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     })
   }, [marketId])
 
-  const { t, i18n } = useTranslation('terminal')
+  const { t, i18n } = useTranslation('terminalScreen')
   // A language switch re-forms the axis and the line labels without redrawing the chart.
   const lang = normalizeLang(i18n.language)
   useEffect(() => {
@@ -107,7 +107,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     if (!position) return
     const add = (price: number | null, color: string, title: string, lineStyle: LineStyle) => {
       if (price == null || !(price > 0)) return
-      // The title passed in is the line's id; its label is `terminal:chart.line.<id>`.
+      // The title passed in is the line's id; its label is `terminalScreen:chart.line.<id>`.
       linesRef.current.push(series.createPriceLine({ price, color, lineWidth: 1, lineStyle, axisLabelVisible: true, title: t(`chart.line.${title}`) }))
     }
     add(position.entryPrice, palette.chart.priceLine, 'ENTRY', LineStyle.Solid)
@@ -127,7 +127,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
 
 // OFFLINE over the chart: the last real price and how old it is. Nothing is drawn in its place.
 function OfflineLine({ symbol }: { symbol: string }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   useWatchSymbols([symbol])
   const status = useFeedStatus(symbol)
   const quote = useQuote(symbol)

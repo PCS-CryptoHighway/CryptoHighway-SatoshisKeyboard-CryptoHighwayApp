@@ -4,22 +4,21 @@ import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { fmtLeverage } from '@ch/sk-core/rules/keyboard'
-import type { SignedTrade } from '@ch/sk-core/rules/trade-log'
 import { useSession } from '../../api/session'
 import type { ServerTrade } from '../../api/terminal'
 import type { Verdict } from '../../core/imza'
 import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
+import { closeReasonKey } from '../serverLabels'
 import { currentLang } from '../../i18n/lang'
 
-// Every close reason has its label at `terminal:history.reason.<reason>`.
-const reasonKey = (reason: SignedTrade['reason']) => `history.reason.${reason}`
+// Every close reason has its label: the Server's `terminal:sebep.*`, Strike's own timer line (serverLabels.ts).
 
 // The browser's own engine keeps its trades in this browser. They carry an HMAC made with a secret the browser
 // derives itself, which proves nothing to anyone: they are shown as this browser's records, never as signed.
 function LocalTradeHistory() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const history = useGame((s) => s.history)
 
   const now = new Date(clock.now())
@@ -55,7 +54,7 @@ function LocalTradeHistory() {
                   <td className="py-1.5">
                     <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
                     <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode ?? 'fun'}`)}</span>
-                    <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
+                    <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
                   </td>
                   <td className="py-1.5">
                     ${fmtPrice(trade.entryPrice, currentLang())} → ${fmtPrice(trade.exitPrice, currentLang())}
@@ -78,7 +77,7 @@ function LocalTradeHistory() {
 
 const VERDICT_KEY: Record<Verdict | 'checking', string> = {
   valid: 'history.valid',
-  invalid: 'history.invalid',
+  invalid: 'terminal:kayit.gecersiz',
   unsigned: 'history.unsigned',
   'unknown-key': 'history.unknownKey',
   unsupported: 'history.unsupported',
@@ -86,7 +85,7 @@ const VERDICT_KEY: Record<Verdict | 'checking', string> = {
 }
 
 function SignatureCell({ trade }: { trade: ServerTrade }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const verdict = useServerTerminal((s) => s.verdicts[trade.id])
   // Closed while the server had no signing key (K4): nothing to check, and it is not called signed.
   if (trade.signature == null) return <span className="text-[10px] text-amber-dim">{t('history.unsigned')}</span>
@@ -105,7 +104,7 @@ function SignatureCell({ trade }: { trade: ServerTrade }) {
         onPointerDown={() => void check()}
         className={`rounded-sm border px-1.5 text-[10px] hover:border-amber-dim ${verdict === 'valid' ? 'border-data-dim text-data' : verdict === 'invalid' ? 'border-ember/60 text-ember' : 'border-line text-amber'}`}
       >
-        {verdict === undefined ? t('history.verify') : t(VERDICT_KEY[verdict], { key: trade.signatureKeyId })}
+        {verdict === undefined ? t('terminal:kayit.dogrula') : t(VERDICT_KEY[verdict], { key: trade.signatureKeyId })}
       </button>
     </>
   )
@@ -116,7 +115,7 @@ const entryExit = (t: ServerTrade) => `$${fmtPrice(t.entryPrice, currentLang())}
 // The record the game server keeps and signs (Ed25519): each "Verify" checks the signature here, in this browser,
 // against the server's public key (core/imza.ts).
 function ServerTradeHistory() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const uid = useSession((s) => s.uid)
   const trades = useServerTerminal((s) => s.trades)
   const page = trades?.data
@@ -124,7 +123,7 @@ function ServerTradeHistory() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>{t('history.title')}</span>
+        <span>{t('terminal:kayit.baslik')}</span>
         <Info id="terminal.history" />
       </h2>
       {page && (
@@ -139,7 +138,7 @@ function ServerTradeHistory() {
       ) : !page ? (
         <p className="text-xs text-amber-dim">{serverRefusal(trades.failure!, { market: '' })}</p>
       ) : page.items.length === 0 ? (
-        <p className="text-xs text-amber-dim">{t('history.empty')}</p>
+        <p className="text-xs text-amber-dim">{t('terminal:kayit.bos')}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-[11px] tabular-nums">
@@ -159,7 +158,7 @@ function ServerTradeHistory() {
                     <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
                     <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
                     {trade.source === 'first-strike' && <span className="ml-1 rounded-sm border border-amber-dim px-1 text-[9px] tracking-wider text-amber">{t('history.source.first-strike')}</span>}
-                    <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
+                    <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
                   </td>
                   <td className="py-1.5">{entryExit(trade)}</td>
                   <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>

@@ -9,7 +9,7 @@ import { currentLang } from '../../i18n/lang'
 const SYMBOLS = MARKETS.map((m) => m.symbol)
 
 function MarketRow({ market, active }: { market: Market; active: boolean }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const quote = useQuote(market.symbol)
   const status = useFeedStatus(market.symbol)
   const down = quote != null && quote.price < quote.prev
@@ -34,7 +34,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
 }
 
 export function MarketList() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   useWatchSymbols(SYMBOLS)
   const live = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'live').length)
@@ -42,7 +42,7 @@ export function MarketList() {
   return (
     <section>
       <h2 className="mb-1.5 flex items-center gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
-        {t('markets.title')} <Info id="terminal.markets" />
+        {t('terminal:markets')} <Info id="terminal.markets" />
         <span className="ml-auto flex items-center gap-1.5">
           {offline > 0 ? t('feed.offlineCount', { n: offline }) : live === SYMBOLS.length ? t('feed.live') : t('feed.connecting')} <Info id="terminal.feed" />
         </span>

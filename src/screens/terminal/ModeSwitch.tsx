@@ -10,7 +10,7 @@ import { useTerminal } from './terminalStore'
 
 // Play ↔ Craft. The move into Craft darkens the whole screen for a moment: Craft's identity starts in the first second.
 export function ModeSwitch() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const mode = useGame((s) => s.terminalMode)
   const request = useTerminal((s) => s.modeRequest)
   const [veil, setVeil] = useState(false)

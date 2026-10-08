@@ -25,7 +25,7 @@ import { useTerminal } from './terminal/terminalStore'
 import { currentLang } from '../i18n/lang'
 
 function ChartHeader() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const market = MARKET_BY_ID[marketId]
   const live = useQuote(market.symbol)
@@ -33,7 +33,7 @@ function ChartHeader() {
   return (
     <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel px-3 py-2">
       <div>
-        <div className="text-[10px] tracking-[0.22em] text-amber-dim">{t('chart.pair', { market: market.id })}</div>
+        <div className="text-[10px] tracking-[0.22em] text-amber-dim">{t('terminal:grafik.baslik', { p1: market.id })}</div>
         <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
@@ -45,7 +45,7 @@ function ChartHeader() {
 }
 
 export function Terminal() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
   // The terminal on the game server (VITE_SK_TERMINAL=server): held while this screen is up; nothing without a session.

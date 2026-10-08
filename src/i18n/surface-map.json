@@ -359,7 +359,7 @@
           "Jupiter is asked for written approval"
         ]
       },
-      "terminal:token.verified": {
+      "terminalScreen:token.verified": {
         "why": "dataSource",
         "allow": [
           "Jupiter verified"

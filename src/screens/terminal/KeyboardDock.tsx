@@ -20,7 +20,7 @@ import { currentLang } from '../../i18n/lang'
 
 // The browser's own engine (prototype): its keyboards, batteries and positions.
 function LocalKeyboardDock() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const keyboards = useGame((s) => s.keyboards)
   const equippedId = useGame((s) => s.equippedId)
   const positions = useGame((s) => s.positions)
@@ -58,7 +58,7 @@ function LocalKeyboardDock() {
   return (
     <section className="rounded-md border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-        <span>{t('dock.title')}</span>
+        <span>{t('terminal:klavye.baslik')}</span>
         <Info id="terminal.heat" />
       </h2>
       <KeyboardArt ref={kbRef} tier={equipped.tier} legend={equipped.legend} awake={equipped.tier !== 'standard' || position != null} />
@@ -107,7 +107,7 @@ function LocalKeyboardDock() {
 const DEFAULT_SLOT_TIER = TIERS[0]!.id
 
 function ServerKeyboardDock() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const uid = useSession((s) => s.uid)
   const slots = useServerTerminal((s) => s.slots)
   const positions = useServerTerminal((s) => s.positions?.data ?? null)
@@ -143,7 +143,7 @@ function ServerKeyboardDock() {
 
   const header = (
     <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-      <span>{t('dock.title')}</span>
+      <span>{t('terminal:klavye.baslik')}</span>
       <Info id="terminal.heat" />
     </h2>
   )

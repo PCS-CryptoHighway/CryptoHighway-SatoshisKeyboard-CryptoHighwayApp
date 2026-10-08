@@ -258,12 +258,12 @@ describe('S1 · a bell notice saved before this block still reads', () => {
   })
 })
 
-describe.skipIf(!PRESENT)('C1 · a web namespace named like a Server group is a copy (three measured exceptions)', () => {
-  // Measured 10-08 (Blok 112): the web's own `arcade` (54 keys), `events` (27) and `terminal` (282) share a name with
-  // Server groups (47 · 23 · 129 keys) and are not copies. Renaming them is its own slice (reported to the orchestra);
-  // a fourth collision is red here.
-  const OPEN = ['arcade', 'events', 'terminal']
-  it('every web namespace that is a Server group name is in SERVER_GROUPS, or one of the three', () => {
+describe.skipIf(!PRESENT)('C1 · a web namespace named like a Server group is a copy (no exception left)', () => {
+  // Measured 10-08 (Blok 112): the web's own `arcade` (54 keys), `events` (27) and `terminal` (282) shared a name with
+  // Server groups (47 · 23 · 129 keys) and were not copies. Blok 114 (w-ns-ayrim) moved them to `arcadeScreen`,
+  // `eventsScreen`, `terminalScreen` and made the three Server copies; any collision is red here.
+  const OPEN: string[] = []
+  it('every web namespace that is a Server group name is in SERVER_GROUPS', () => {
     const serverGroups = execFileSync('git', ['-C', SERVER, 'ls-tree', '--name-only', `${SHA}:src/content/sk/i18n/en`], { encoding: 'utf8' })
       .split('\n').filter(Boolean).map((f) => f.replace(/\.json$/, ''))
     const listed = (/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1] ?? '').match(/'[^']+'/g)?.map((s) => s.slice(1, -1)) ?? []

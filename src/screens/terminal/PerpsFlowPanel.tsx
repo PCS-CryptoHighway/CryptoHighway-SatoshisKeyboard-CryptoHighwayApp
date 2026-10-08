@@ -14,7 +14,7 @@ import { fmtAgoT } from '../../i18n/ago'
 // Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Fun, quiet in Ranked.
 // The game server does not carry this flow, so the panel is OFFLINE: the generated book is not started.
 export function PerpsFlowPanel() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const events = usePerpsFeed((s) => s.events)
   const flashId = usePerpsFeed((s) => s.flashId)
   const craft = useGame((s) => s.terminalMode === 'ranked')

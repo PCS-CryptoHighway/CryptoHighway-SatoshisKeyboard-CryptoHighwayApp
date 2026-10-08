@@ -20,7 +20,7 @@ type PrivacyKey = 'hideLive' | 'blockCopy'
 // The board privacy as the game server keeps it (GET/PUT /sk/terminal/privacy, S2-b'): a box shows the server's
 // state and changes only when the server has written the new one. No answer yet → the boxes are not drawn.
 function ServerPrivacy({ labels }: { labels: readonly (readonly [PrivacyKey, string])[] }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const uid = useSession((s) => s.uid)
   const privacy = useServerTerminal((s) => s.privacy)
   useEffect(() => {
@@ -54,7 +54,7 @@ const THIN_GAP = 0.5
 // `reward`: what this place would pay at the cutoff, when the server says it (the lane boards do not yet: not drawn).
 // `noBoard`: the server gave no board for this lane, which is not the same as "no Ranked trade yet".
 function LaneRow({ label, info, rank, value, reward, ghost, noBoard, asking }: { label: string; info: 'craft.lanes' | 'craft.team'; rank: number | null; value: number | null; reward?: number; ghost: { handle: string; value: number } | null; noBoard?: boolean; asking?: boolean }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const gap = ghost && value != null ? ghost.value - value : null
   return (
     <div className="rounded-md border border-line bg-black/40 p-2.5">
@@ -65,7 +65,7 @@ function LaneRow({ label, info, rank, value, reward, ghost, noBoard, asking }: {
       <div className="mt-1 flex items-end justify-between gap-2">
         <span className="font-forge text-2xl font-bold tabular-nums text-amber">{rank ? `#${fmtInt(rank, currentLang())}` : '—'}</span>
         <span className="text-right text-xs tabular-nums">
-          <span className={value != null && value < 0 ? 'text-ember' : 'text-data'}>{value != null ? fmtPct(value, currentLang()) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('ranked.noTrade')}</span>
+          <span className={value != null && value < 0 ? 'text-ember' : 'text-data'}>{value != null ? fmtPct(value, currentLang()) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('terminal:kulvar.islemYok')}</span>
           <span className="block text-[10px] text-amber-dim">{reward === undefined ? '' : reward > 0 ? t('ranked.rewardIfNow', { keys: fmtKeys(Math.round(reward * KEY_PER_KEYS), currentLang()) }) : rank ? t('ranked.outsideTop') : ''}</span>
         </span>
       </div>
@@ -94,12 +94,12 @@ function laneView(board: LaneBoard | null | undefined): LaneView {
 // The Ranked lanes as the game server scores them (GET /sk/boards, store/crowd.ts). Without the server's crowd
 // source or a session, nothing is asked: one line says so, and no lane is drawn from the browser's own trades.
 export function CraftPanel() {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const wallet = useGame((s) => s.wallet)
   const privacy = useGame((s) => s.craftPrivacy)
   const privacyLabels = [
-    ['hideLive', t('ranked.hideLive')],
-    ['blockCopy', t('ranked.blockCopy')],
+    ['hideLive', t('terminal:kulvar.canliGizle')],
+    ['blockCopy', t('terminal:kulvar.kopyaEngelle')],
   ] as const
   const windowStart = useGame((s) => s.competition.windowStart)
   const uid = useSession((s) => s.uid)
@@ -125,7 +125,7 @@ export function CraftPanel() {
   return (
     <section className="flex flex-col gap-2.5 rounded-md border border-amber-faint bg-black/60 p-3">
       <h2 className="flex items-center justify-between text-[10px] tracking-[0.25em] text-amber-dim">
-        <span>{t('ranked.title')}</span>
+        <span>{t('terminal:kulvar.baslik')}</span>
         <span className="flex items-center gap-1.5 tabular-nums text-amber">
           {t('ranked.cutoffIn', { time: fmtDuration(cutoffAt - now) })} <Info id="craft.cutoff" />
         </span>
@@ -134,8 +134,8 @@ export function CraftPanel() {
         <p className="text-xs text-amber-dim">{t('ranked.signedOut')}</p>
       ) : (
         <>
-          <LaneRow label={t('ranked.lane.tradeAvg')} info="craft.lanes" {...lanes.tradeAvg} />
-          <LaneRow label={t('ranked.lane.account')} info="craft.lanes" {...lanes.account} />
+          <LaneRow label={t('terminal:kulvar.islemOrt')} info="craft.lanes" {...lanes.tradeAvg} />
+          <LaneRow label={t('terminal:kulvar.hesap')} info="craft.lanes" {...lanes.account} />
           <div className="rounded-md border border-line bg-black/40 p-2.5 text-xs">
             <div className="flex items-center justify-between text-[10px] tracking-[0.2em] text-amber-dim">
               <span>{t('ranked.team', { name: t('ranked.yourTeam') })}</span>
@@ -164,7 +164,7 @@ export function CraftPanel() {
           )}
           <Info id="craft.privacy" />
           <Link to="/leaderboards" className="ml-auto text-amber underline-offset-2 hover:underline">
-            {t('ranked.leaderboards')}
+            {t('terminal:kulvar.tahtalar')}
           </Link>
         </div>
       )}

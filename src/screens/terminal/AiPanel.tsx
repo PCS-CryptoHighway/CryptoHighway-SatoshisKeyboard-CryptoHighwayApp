@@ -13,7 +13,7 @@ import { useTerminal } from './terminalStore'
 import { currentLang } from '../../i18n/lang'
 
 // Tapping a chip and typing its words do the same thing.
-// The command is what the AI's parser reads (English); the label is `terminal:ai.chip.<key>`.
+// The command is what the AI's parser reads (English); the label is `terminalScreen:ai.chip.<key>`.
 const CHIPS: ReadonlyArray<{ key: string; command: (market: string) => string }> = [
   { key: 'brief', command: (m) => `brief ${m}` },
   { key: 'myPosition', command: () => 'my position' },
@@ -24,14 +24,14 @@ const CHIPS: ReadonlyArray<{ key: string; command: (market: string) => string }>
 ]
 
 function greeting(tier: string, watches: number, conditions: number): string {
-  const watching = watches >= 4 ? tGlobal('terminal:ai.greeting.allMarkets') : tGlobal(watches === 1 ? 'terminal:ai.greeting.markets.one' : 'terminal:ai.greeting.markets.other', { n: watches })
-  const waiting = conditions === 0 ? tGlobal('terminal:ai.greeting.noConditions') : tGlobal(conditions === 1 ? 'terminal:ai.greeting.conditions.one' : 'terminal:ai.greeting.conditions.other', { n: conditions })
-  return tGlobal('terminal:ai.greeting', { tier, watching, waiting })
+  const watching = watches >= 4 ? tGlobal('terminalScreen:ai.greeting.allMarkets') : tGlobal(watches === 1 ? 'terminalScreen:ai.greeting.markets.one' : 'terminalScreen:ai.greeting.markets.other', { n: watches })
+  const waiting = conditions === 0 ? tGlobal('terminalScreen:ai.greeting.noConditions') : tGlobal(conditions === 1 ? 'terminalScreen:ai.greeting.conditions.one' : 'terminalScreen:ai.greeting.conditions.other', { n: conditions })
+  return tGlobal('terminalScreen:ai.greeting', { tier, watching, waiting })
 }
 
 // The keyboard's AI beside the chart. It fills orders, reads markets and runs errands; it never trades.
 export function AiPanel({ mode }: { mode: TerminalMode }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('terminalScreen')
   const open = useGame((s) => s.agent.panel[mode])
   const tier = useGame((s) => s.keyboards.find((k) => k.id === s.equippedId)?.tier ?? null)
   const watches = useGame((s) => s.agent.watches)

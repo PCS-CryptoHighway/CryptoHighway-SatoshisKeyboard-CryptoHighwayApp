@@ -35,8 +35,8 @@ describe('fmtAgoT', () => {
 
 describe('OFFLINE in Turkish is one word (role rule)', () => {
   it('the terminal feed line is Turkish, not pending', () => {
-    expect(PENDING.terminal ?? []).not.toContain('feed.offline')
-    expect(resources.tr.terminal?.['feed.offline']).toBe('ÇEVRİMDIŞI')
+    expect(PENDING.terminalScreen ?? []).not.toContain('feed.offline')
+    expect(resources.tr.terminalScreen?.['feed.offline']).toBe('ÇEVRİMDIŞI')
   })
 
   it('every Turkish line whose English is OFFLINE reads ÇEVRİMDIŞI', () => {

@@ -239,6 +239,9 @@
     "iz",
     "paket",
     "boards",
-    "kesimKayit"
+    "kesimKayit",
+    "arcade",
+    "events",
+    "terminal"
   ]
 }

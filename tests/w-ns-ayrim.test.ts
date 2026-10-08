@@ -1,12 +1,12 @@
 // Web Blok 114 (w-ns-ayrim), part 1: the names `arcade`, `events` and `terminal`.
 // The Server catalog has groups with these three names (Server 105 sk-keys-hane 67f42daf: 47 · 23 · 129 keys). The web
-// had its own namespaces with the same names (54 · 27 · 282 keys) that were not copies: 0 keys in common, and 79 web
-// lines whose English is a Server line of the same group (the same screen line written twice). Blok 112's C1 guard held
+// had its own namespaces with the same names (54 · 27 · 282 keys) that were not copies: 0 keys in common, and 82 web
+// lines that are a Server line of the same group (the same screen line written twice; 12 with other placeholder names). Blok 112's C1 guard held
 // the three by name; this block closes them, the way `boards` became `leaderboards` (Blok 112):
 //   N1 `arcade`, `events`, `terminal` are verbatim copies of Server 67f42daf (info-tr-al UI_COPIES, i18n-parite
 //      SERVER_GROUPS); the web's own screen lines live in `arcadeScreen`, `eventsScreen`, `terminalScreen` (a name that
 //      says what the file holds, DERSLER KARAR 22 d; one source of truth per line, KARAR 16)
-//   R1 the 79 moved web keys are gone from the screen namespaces; no source file asks for them
+//   R1 the 82 moved web keys are gone from the screen namespaces; no source file asks for them
 //   R2 the screen namespaces hold no line whose English is a line of the Server group (one role, one place)
 //   L1 the screens draw the moved lines from the Server keys (EN = Server EN, TR = Server TR), the dynamic ones too:
 //      Arcade up/down, Events yes/no, the trade record's close reasons
@@ -46,15 +46,19 @@ const srcFiles = (dir: string): string[] =>
     d.isDirectory() ? srcFiles(join(dir, d.name)) : /\.(ts|tsx)$/.test(d.name) ? [join(dir, d.name)] : [],
   )
 
-// Old web key (in the old same-name namespace) → the Server key of that group. Measured 10-08 against 67f42daf: the
-// English is the same text; the Turkish too, except `order.row.size` / `position.size` (web "Boyut" / "boyut", Server
-// "Büyüklük" / "büyüklük" — the Server's word is drawn now).
+// Old web key (in the old same-name namespace) → the Server key of that group. Measured 10-08 against 67f42daf: 70 lines
+// with the same English, 12 more that differ only in placeholder names. The Turkish is the same too, except
+// `order.row.size` / `position.size` (web "Boyut", Server "Büyüklük"), `market.closesIn` (web "{{time}} içinde kapanır",
+// Server "kapanış {{p1}}") and `token.title` (web "TOKEN RAPORU", Server "TOKEN KARNESİ"): the Server's line is drawn now.
 const MOVED: Record<(typeof COPIES)[number], Record<string, string>> = {
   arcade: {
     'side.up': 'up', 'side.down': 'down', 'desk.lastRounds': 'sonTurlar', 'jackpot.title': 'jackpot', 'jackpot.body': 'jackpot.alt',
     'history.title': 'turlar', 'history.running': 'kosuyor', 'history.waiting': 'bekliyor', 'board.title': 'tahta',
+    // The same line with other placeholder names ({{n}} ↔ {{p1}}).
+    'unit.minutes': 'filtre.dk', 'strip.streak': 'serix', 'pool.locks': 'kilit', 'desk.ifWins': 'kat', 'desk.pool': 'havuz', 'desk.inNext': 'icindesin',
   },
-  events: { 'side.yes': 'evet', 'side.no': 'hayir', 'toast.noFunds': 'hata.bakiye', 'positions.title': 'pozisyonlar', 'resolved.title': 'cozulen' },
+  events: { 'side.yes': 'evet', 'side.no': 'hayir', 'toast.noFunds': 'hata.bakiye', 'positions.title': 'pozisyonlar', 'resolved.title': 'cozulen',
+    'market.closesIn': 'kapanis', 'positions.now': 'simdi' },
   terminal: {
     'markets.title': 'markets',
     'board.title': 'tahta.baslik', 'board.hint': 'tahta.ipucu', 'board.loading': 'tahta.bekliyor', 'board.flat': 'tahta.flat',
@@ -74,6 +78,7 @@ const MOVED: Record<(typeof COPIES)[number], Record<string, string>> = {
     'history.reason.manual': 'sebep.manual', 'history.reason.liquidation': 'sebep.liquidation', 'history.reason.stop-loss': 'sebep.sl',
     'history.reason.take-profit': 'sebep.tp', 'history.reason.trailing-stop': 'sebep.trail', 'history.reason.trial-ended': 'sebep.trialEnded',
     'history.reason.legend-lost': 'sebep.legendLost',
+    'chart.pair': 'grafik.baslik', 'board.players': 'tahta.oyuncuCok', 'order.title': 'yeniPozisyon', 'token.title': 'jeton.baslik',
   },
 }
 
@@ -143,11 +148,13 @@ describe('R1 · the moved web keys are gone and nothing asks for them', () => {
 })
 
 describe.skipIf(!PRESENT)('R2 · one role, one place: no screen line repeats its Server group', () => {
-  it('the screen namespaces hold no line whose EN is a line of the same-name Server group', () => {
+  // Placeholder names do not make a line another line: `{{n}} MIN` and `{{p1}} MIN` are one role.
+  const norm = (v: string) => v.replace(/\{\{\s*[^}]+\}\}/g, '{{}}')
+  it.each(LANGS)('%s: the screen namespaces hold no line of the same-name Server group', (lang) => {
     const dup: string[] = []
     for (const g of COPIES) {
-      const server = new Map(Object.entries(serverGroup('en', g)).map(([k, v]) => [v, k]))
-      for (const [k, v] of Object.entries(resources.en[SCREEN[g]] ?? {})) if (server.has(v)) dup.push(`${SCREEN[g]}:${k} = ${g}:${server.get(v)} "${v}"`)
+      const server = new Map(Object.entries(serverGroup(lang, g)).map(([k, v]) => [norm(v), k]))
+      for (const [k, v] of Object.entries(resources[lang][SCREEN[g]] ?? {})) if (server.has(norm(v))) dup.push(`${SCREEN[g]}:${k} = ${g}:${server.get(norm(v))} "${v}"`)
     }
     expect(dup).toEqual([])
   })
@@ -163,8 +170,7 @@ describe.skipIf(!PRESENT)('L1 · the screens draw the Server lines', () => {
   })
 
   it.each(LANGS)('%s: Arcade up/down and Events yes/no are the Server words', async (lang) => {
-    const { arcadeSideKey } = await import('../src/screens/Arcade')
-    const { eventSideKey } = await import('../src/screens/Events')
+    const { arcadeSideKey, eventSideKey } = await import('../src/screens/serverLabels')
     const a = serverGroup(lang, 'arcade')
     const e = serverGroup(lang, 'events')
     await i18n.changeLanguage(lang)
@@ -175,7 +181,7 @@ describe.skipIf(!PRESENT)('L1 · the screens draw the Server lines', () => {
   })
 
   it.each(LANGS)('%s: every close reason the record draws is the Server sebep line (strike-timer stays the web line)', async (lang) => {
-    const { closeReasonKey } = await import('../src/screens/terminal/TradeHistory')
+    const { closeReasonKey } = await import('../src/screens/serverLabels')
     const s = serverGroup(lang, 'terminal')
     await i18n.changeLanguage(lang)
     const want: Record<string, string> = {

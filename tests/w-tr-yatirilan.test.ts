@@ -185,13 +185,13 @@ describe('Y4 · tuş, tuş kapağı, şerit (KARAR 77)', () => {
 
   it('the tape is "şerit" on every surface, the terminal line included; "bant" never stands for it', () => {
     const tape = pairs.filter((p) => /\btape\b/i.test(p.en))
-    expect(tape.map((p) => `${p.ns}:${p.k}`)).toContain('terminal:ai.typing')
+    expect(tape.map((p) => `${p.ns}:${p.k}`)).toContain('terminalScreen:ai.typing')
     for (const p of tape) {
       expect(isPending(p.ns, p.k), `${p.ns}:${p.k}`).toBe(false)
       const tr = p.tr!.toLocaleLowerCase('tr') // ŞERİT has a dotted İ
       expect(tr, `${p.ns}:${p.k}`).toMatch(/şeri[td]/) // şerit, şeridi
       expect(tr, `${p.ns}:${p.k}`).not.toMatch(/\bbant/)
     }
-    expect(resources.tr.terminal!['ai.typing']).toBe('› şerit okunuyor…')
+    expect(resources.tr.terminalScreen!['ai.typing']).toBe('› şerit okunuyor…')
   })
 })

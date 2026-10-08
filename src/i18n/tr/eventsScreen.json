@@ -1,0 +1,21 @@
+{
+  "category.crypto": "KRİPTO",
+  "category.economics": "EKONOMİ",
+  "category.sports": "SPOR",
+  "category.crypto.note": "Binance fiyatıyla çözülür",
+  "category.demo.note": "oyun içi olay, oyun içi sonuç",
+  "toast.closed": "Bu piyasa kapandı",
+  "header.kicker": "OLAY PİYASALARI",
+  "header.nextUpdate": "SONRAKİ GÜNCELLEME",
+  "header.demoEvents": "OYUN İÇİ OLAYLAR",
+  "header.title": "Olmadan önce bil",
+  "header.intro": "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat ihtimaldir ve doğru çıkan bir pay $1 öder.",
+  "header.backToArcade": "Arcade'e dön",
+  "list.connect": "Almak için bir cüzdan bağla.",
+  "market.now": " Şimdi ${{price}}.",
+  "ticket.pays": "{{shares}} pay · {{side}} çıkarsa {{amount}} öder",
+  "ticket.buy": "{{side}} al · {{amount}}",
+  "positions.empty": "Henüz pozisyon yok.",
+  "positions.closedMarket": "Kapanmış piyasa",
+  "resolved.empty": "Henüz hiçbir şey kapanmadı."
+}

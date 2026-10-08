@@ -223,7 +223,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   en: {
     'info:craft.trial.how.1': { why: 'threat', allow: ['fake accounts'] },
     'info:trial.unlock.how.2': { why: 'threat', allow: ['fake accounts'] },
-    'terminal:intro.trial.body': { why: 'threat', allow: ['fake accounts'] },
+    'terminalScreen:intro.trial.body': { why: 'threat', allow: ['fake accounts'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['no fake discounts'] },
     'info:train.ders.p03.title': { why: 'term', allow: ['real or fake?'] },
     // Web canli-dil (2026-10-07, Reader 10-06 "Live Data · Virtual $"): the SIM badge reads IN-GAME, the Transparency
@@ -235,7 +235,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   tr: {
     'info:craft.trial.how.1': { why: 'threat', allow: ['sahte hesap'] },
     'info:trial.unlock.how.2': { why: 'threat', allow: ['sahte hesaplara'] },
-    'terminal:intro.trial.body': { why: 'threat', allow: ['Sahte hesapları'] },
+    'terminalScreen:intro.trial.body': { why: 'threat', allow: ['Sahte hesapları'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['sahte indirim'] },
     'info:train.ders.p03.title': { why: 'term', allow: ['gerçek mi, sahte mi?'] },
   },
