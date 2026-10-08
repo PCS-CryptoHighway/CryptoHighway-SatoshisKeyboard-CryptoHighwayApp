@@ -56,7 +56,7 @@ const TRIAL_JUMPS = [
   { id: 'm9', min: 9, label: '9:00 · A quick Merge Fall', to: '/merge-fall' },
   { id: 'm10', min: 9 + 55 / 60, label: '9:55 · Trial Ancient unlocks', to: '/terminal' },
   { id: 'm11', min: 10.5, label: '10:30 · PvP duel', to: '/arena/duel' },
-  { id: 'm14', min: 14, label: '14:00 · Laser Focus Again', to: '/lfk' },
+  { id: 'm14', min: 14, label: '14:00 · LFK', to: '/lfk' },
   { id: 'm17', min: 17, label: '17:00 · Taste Craft', to: '/terminal' },
   { id: 'm20', min: 19 + 55 / 60, label: '19:55 · Trial Legendary unlocks', to: '/terminal' },
   { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
@@ -359,7 +359,7 @@ export function PresenterPanel() {
       </div>
 
       <div className="mb-3 space-y-1">
-        <div className="text-amber-dim">Laser Focus Again</div>
+        <div className="text-amber-dim">LFK</div>
         <div className="flex flex-wrap gap-1">
           <Btn active={lfaRelic} onClick={() => useGame.getState().setForceLfaRelic(!lfaRelic)}>
             Next LFK drop: relic

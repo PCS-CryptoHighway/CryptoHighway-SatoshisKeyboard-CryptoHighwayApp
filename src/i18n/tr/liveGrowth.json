@@ -148,7 +148,7 @@
   "launch.protection": "Koruma",
   "launch.normalFeeIn": "Normal ücrete",
   "launch.alreadyNormal": "Zaten normal",
-  "launch.vested": "Vesting'li",
+  "launch.vested": "Vested",
   "launch.curveAndPool": "Eğri ve havuzda işlem gören",
   "launch.ofSupply": "arzın {{pct}} kadarı",
   "launch.cliffEndsIn": "Uçurumun bitişine",

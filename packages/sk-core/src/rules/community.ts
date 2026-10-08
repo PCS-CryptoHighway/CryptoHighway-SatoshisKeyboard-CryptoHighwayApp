@@ -241,7 +241,7 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
       opensAt,
       endsAt,
       options: [
-        { id: 'lfa', label: 'Laser Focus Again', detail: 'More item powers and a longer focus session.', botKey: w(10_000, 35_000), by: null },
+        { id: 'lfa', label: 'LFK', detail: 'More item powers and a longer focus session.', botKey: w(10_000, 35_000), by: null },
         { id: 'merge-fall', label: 'Merge Fall', detail: 'A weekly speed ladder tied to Bitcoin’s volatility.', botKey: w(10_000, 35_000), by: null },
         { id: 'arena', label: 'PvP Arena', detail: 'Team duels and a bigger battle royale.', botKey: w(10_000, 35_000), by: null },
       ],
