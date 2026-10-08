@@ -1,0 +1,84 @@
+{
+  "origin": "http://127.0.0.1:5213",
+  "at": "2026-10-08T15:47:47.208Z",
+  "hunted": 66,
+  "rows": [
+    {
+      "name": "en",
+      "lang": "en",
+      "readIn": "en",
+      "steps": {
+        "path": "/fun/arcade",
+        "alert": true,
+        "dockShut": true
+      },
+      "toast": "SK·AI · SOL +1.24% in 5 minutes\nA market your AI watches moved fast.",
+      "box": {
+        "x": 12,
+        "y": 788,
+        "w": 360,
+        "h": 52,
+        "right": 21,
+        "scrollW": 0
+      },
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "tr",
+      "lang": "tr",
+      "readIn": "tr",
+      "steps": {
+        "path": "/fun/arcade",
+        "alert": true,
+        "dockShut": true
+      },
+      "toast": "SK·AI · SOL 5 dakikada +%1,24\nAI'ının izlediği bir piyasa hızlı oynadı.",
+      "box": {
+        "x": 12,
+        "y": 788,
+        "w": 360,
+        "h": 52,
+        "right": 21,
+        "scrollW": 0
+      },
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "en-read-tr",
+      "lang": "en",
+      "readIn": "tr",
+      "steps": {
+        "path": "/fun/arcade",
+        "alert": true,
+        "switched": "ok",
+        "dockShut": true
+      },
+      "toast": "SK·AI · SOL 5 dakikada +1.24%\nAI'ının izlediği bir piyasa hızlı oynadı.",
+      "box": {
+        "x": 12,
+        "y": 788,
+        "w": 360,
+        "h": 52,
+        "right": 21,
+        "scrollW": 0
+      },
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "arcade",
+      "toastAnatomy": "rounded-md border bg-panel/95 px-3 py-2 font-mono text-xs shadow-xl backdrop-blur ${TONE[t.tone]}",
+      "opened": true,
+      "pressed": "▲ UP×1.47 if it wins · live",
+      "toast": null
+    }
+  ]
+}
