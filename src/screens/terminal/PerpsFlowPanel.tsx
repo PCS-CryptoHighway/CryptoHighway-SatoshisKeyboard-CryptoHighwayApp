@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Info } from '../../components/info/Info'
 import { StatusBadge } from '../../components/layout/StatusBadge'
-import { fmtAgo, fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
 import { currentLang } from '../../i18n/lang'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
@@ -9,6 +9,7 @@ import { shortAddress } from '@ch/sk-core/rules/handles'
 import { PERPS_FLOW, flowTotals } from '@ch/sk-core/rules/perps-flow'
 import { usePerpsFeed } from '../../store/perpsFlow'
 import { useGame } from '../../store/store'
+import { fmtAgoT } from '../../i18n/ago'
 
 // Big positions and liquidations on Jupiter Perps, beside the chart. Loud in Fun, quiet in Ranked.
 // The game server does not carry this flow, so the panel is OFFLINE: the generated book is not started.
@@ -59,7 +60,7 @@ export function PerpsFlowPanel() {
                   </span>
                   <span className={`min-w-0 flex-1 text-right ${big ? 'font-bold text-amber' : ''}`}>{fmtUsdShort(p.sizeUsd, currentLang())}</span>
                   <span className="hidden w-[74px] shrink-0 text-right text-[10px] text-amber-faint sm:inline lg:hidden">{shortAddress(p.owner)}</span>
-                  <span className="w-8 shrink-0 text-right text-[10px] text-amber-faint">{fmtAgo(now - e.at)}</span>
+                  <span className="w-8 shrink-0 text-right text-[10px] text-amber-faint">{fmtAgoT(now - e.at)}</span>
                 </motion.li>
               )
             })}

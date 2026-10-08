@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { AppBar } from '../../components/layout/AppBar'
-import { fmtAgo, fmtDuration, fmtInt } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import { LOGO_URL } from './assets'
@@ -16,6 +16,7 @@ import { BtcFallRenderer } from './render'
 import { POWERS, TIERS, WORLD, easeOutExpo, layoutFor, tierPoints, tierSpec, type Tier } from './rules'
 import { bestScore, loadRuns, saveRun, type StoredRun } from './storage'
 import { currentLang } from '../../i18n/lang'
+import { fmtAgoT } from '../../i18n/ago'
 
 // The phone the original shipped on. The box keeps exactly this aspect on every screen: it is
 // as tall as the viewport allows and letterboxed sideways, so the walls stand where the
@@ -445,7 +446,7 @@ export function BtcFall() {
                       <span className="min-w-0 flex-1 truncate text-amber-dim">{t('hud.tier', { n: r.highest })}</span>
                       <span className="text-amber">{fmtInt(r.score, currentLang())}</span>
                       <span className="w-14 text-right text-amber-dim">{fmtDuration(r.durationMs)}</span>
-                      <span className="w-14 text-right text-amber-faint">{t('runs.ago', { ago: fmtAgo(now - r.startedAt) })}</span>
+                      <span className="w-14 text-right text-amber-faint">{t('runs.ago', { ago: fmtAgoT(now - r.startedAt) })}</span>
                     </li>
                   ))}
                 </ul>

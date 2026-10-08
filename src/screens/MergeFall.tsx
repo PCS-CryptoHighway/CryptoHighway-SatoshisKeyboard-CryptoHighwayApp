@@ -9,7 +9,7 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { TIER_LOOK } from '../components/keyboard/tierPalette'
 import { AppBar } from '../components/layout/AppBar'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtDuration, fmtInt, fmtNum, fmtPercent } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtNum, fmtPercent } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
@@ -40,6 +40,7 @@ import { finishMergeFall as finishServerGame, startMergeFall, useM4Crowd, useM4O
 import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
+import { fmtAgoT } from '../i18n/ago'
 
 const BTC = ['BTCUSDT']
 
@@ -245,7 +246,7 @@ function ServerGames({ games, now }: { games: readonly MfGame[] | null | undefin
               <span className="min-w-0 flex-1 truncate text-amber-dim">{g.status === 'VOID' ? t('m4:runs.void') : g.tierMax != null ? tierName(MF_TIERS[g.tierMax]!) : '—'}</span>
               <span className="text-amber">{g.score != null ? fmtInt(g.score, currentLang()) : '—'}</span>
               <span className="w-16 text-right text-amber-dim">{g.gold != null ? t('games.gold', { gold: g.gold }) : ''}</span>
-              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(g.startedAt))}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - Date.parse(g.startedAt))}</span>
             </li>
           ))}
         </ul>
@@ -271,7 +272,7 @@ function RecentGames({ games, now }: { games: readonly MergeFallGame[]; now: num
               <span className="w-16 text-right text-amber-dim">
                 {t('games.gold', { gold: g.gold })}{g.drops > 0 ? ` · ${g.drops}` : ''}
               </span>
-              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - g.at)}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - g.at)}</span>
             </li>
           ))}
         </ul>

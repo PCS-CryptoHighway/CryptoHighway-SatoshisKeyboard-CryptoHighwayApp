@@ -5,7 +5,7 @@ import { Info } from '../../components/info/Info'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID, MARKETS, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtAgo, fmtInt, fmtPct, fmtPrice } from '@ch/sk-core/core/format'
+import { fmtInt, fmtPct, fmtPrice } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
@@ -24,6 +24,7 @@ import { CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type Crow
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 import { currentLang } from '../../i18n/lang'
+import { fmtAgoT } from '../../i18n/ago'
 
 // A row the generators made carries a keyboard; a row from the game server carries what the server says the player
 // holds now (`live`, S2-b'): live · flat · hidden, the open position, whether it may be copied.
@@ -177,7 +178,7 @@ export function BoardPanel() {
               price: fmtPrice(p.entryPrice, currentLang()),
               leverage: fmtLeverage(p.leverage, currentLang()),
               keyboard: p.keyboard.name,
-              ago: fmtAgo(p.ageMs),
+              ago: fmtAgoT(p.ageMs),
               pnl: p.pnlPct == null ? t('board.pnlOffline') : fmtPct(p.pnlPct, currentLang()),
             })}
           </p>
@@ -218,7 +219,7 @@ export function BoardPanel() {
           {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus), currentLang())}
         </p>
         <p className={held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-dim'}>
-          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry, currentLang()), ago: fmtAgo(now - held.openedAt), pnl: fmtPct(held.pnlPct, currentLang()) }) : t('board.noPosition')}
+          {held ? t('board.held', { side: held.side.toUpperCase(), market: held.market, price: fmtPrice(held.entry, currentLang()), ago: fmtAgoT(now - held.openedAt), pnl: fmtPct(held.pnlPct, currentLang()) }) : t('board.noPosition')}
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           <button

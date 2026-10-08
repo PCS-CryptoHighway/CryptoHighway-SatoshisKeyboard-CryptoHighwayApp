@@ -17,7 +17,7 @@
   "unit.gold": "{{n}} gold",
   "feed.connecting": "BAĞLANIYOR",
   "feed.live": "CANLI",
-  "feed.offline": "OFFLINE",
+  "feed.offline": "ÇEVRİMDIŞI",
   "signIn.passkey": "Passkey",
   "signIn.google": "Google ile giriş",
   "signIn.x": "X ile giriş",

@@ -8,7 +8,7 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { useTranslation } from '../i18n'
@@ -25,6 +25,7 @@ import { useM4Crowd } from '../store/sunucu/m4'
 import { ServerRoyalePage } from './arena/ServerArena'
 import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 import { currentLang } from '../i18n/lang'
+import { fmtAgoT } from '../i18n/ago'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
@@ -202,7 +203,7 @@ function LocalArenaRoyale() {
                 {r.cosmetic ? ` · ${COSMETIC_BY_ID[r.cosmetic]?.name ?? t('royale.cosmeticFallback')}` : ''}
               </span>
               <span className="text-amber">{t('royale.goldShort', { gold: r.gold })}</span>
-              <span className="w-12 text-right text-amber-faint">{fmtAgo(now - r.at)}</span>
+              <span className="w-12 text-right text-amber-faint">{fmtAgoT(now - r.at)}</span>
             </li>
           ))}
         </ul>

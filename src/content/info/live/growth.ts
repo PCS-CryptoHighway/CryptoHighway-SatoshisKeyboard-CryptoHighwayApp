@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { KEY_PER_KEYS, fmtAgo, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmtLeverageText, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { KEY_PER_KEYS, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmtLeverageText, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { FIRST_WEEK, QUESTS, nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
@@ -13,6 +13,7 @@ import { pathCheck, questSnapshot } from '../../../store/progress'
 import { feedTokens, findTokenDef, tokenStateAt } from '../../../store/tokens'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
+import { fmtAgoT } from '../../../i18n/ago'
 
 // Live values for the trial, streak, quests, invite, gift, manipulation and launch sheets.
 
@@ -23,7 +24,7 @@ const pct = (n: number, digits = 1) => fmtPercent(n, lang(), { min: digits, max:
 const int = (n: number) => fmtInt(n, lang())
 const gold = (n: number) => L('gold', { n: fmtAmount(n, lang(), 1) })
 const goldInt = (n: number) => L('gold', { n: int(n) })
-const ago = (ms: number) => L('ago', { t: fmtAgo(ms) })
+const ago = (ms: number) => L('ago', { t: fmtAgoT(ms) })
 const ofMax = (n: number, max: number) => L('nOfMax', { n: int(n), max: int(max) })
 const day = (n: number) => L('day', { n: int(n) })
 const ticker = (t: string) => `$${t}`
@@ -166,7 +167,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       [L('notify.switch'), game.notifyOptIn ? L('on') : L('off')],
       [L('notify.unread'), int(game.notices.filter((n) => !n.read).length)],
-      [L('latest'), latest ? L('notify.latestValue', { title: latest.title, ago: fmtAgo(now - latest.at) }) : L('noneYet')],
+      [L('latest'), latest ? L('notify.latestValue', { title: latest.title, ago: fmtAgoT(now - latest.at) }) : L('noneYet')],
     ]
   },
   'manip.page': ({ game }) => [
@@ -235,7 +236,7 @@ export const GROWTH_LIVE: LiveMap = {
       [
         L('latest'),
         latest
-          ? L('manip.whaleValue', { kind: L(`kind.${latest.kind}`), inst: MANIP_BY_ID[latest.instrumentId].short, change: fmtPct((Math.exp(latest.logImpact) - 1) * 100, lang(), 1), ago: fmtAgo(now - latest.at) })
+          ? L('manip.whaleValue', { kind: L(`kind.${latest.kind}`), inst: MANIP_BY_ID[latest.instrumentId].short, change: fmtPct((Math.exp(latest.logImpact) - 1) * 100, lang(), 1), ago: fmtAgoT(now - latest.at) })
           : L('manip.quiet'),
       ],
     ]
@@ -264,7 +265,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       [L('launch.listed'), int(feed.length)],
       [L('launch.yoursCount'), int(feed.filter((d) => d.you).length)],
-      [L('launch.newest'), newest ? L('launch.newestValue', { ticker: ticker(newest.ticker), ago: fmtAgo(now - newest.launchedAt) }) : L('none')],
+      [L('launch.newest'), newest ? L('launch.newestValue', { ticker: ticker(newest.ticker), ago: fmtAgoT(now - newest.launchedAt) }) : L('none')],
     ]
   },
   'launch.status': (ctx) => {
@@ -352,7 +353,7 @@ export const GROWTH_LIVE: LiveMap = {
   'launch.rug': (ctx) => {
     const t = launchNow(ctx)
     if (!t) return noToken()
-    const status = t.state.ruggedAt != null ? L('launch.ruggedAgo', { ago: fmtAgo(ctx.now - t.state.ruggedAt) }) : L('launch.notRugged')
+    const status = t.state.ruggedAt != null ? L('launch.ruggedAgo', { ago: fmtAgoT(ctx.now - t.state.ruggedAt) }) : L('launch.notRugged')
     const bag = ctx.game.manip.bags.find((b) => b.tokenId === t.def.id && b.dev)
     if (!bag)
       return [

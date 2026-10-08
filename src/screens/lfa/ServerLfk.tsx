@@ -6,7 +6,7 @@ import { Ring } from '../../components/fx/Ring'
 import { Info } from '../../components/info/Info'
 import { LfaGlyph } from '../../components/lfa/LfaGlyph'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtDuration, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
@@ -23,6 +23,7 @@ import { endFocus, equipLfk, focusPower, forgeLfk, loadLfkForgeLog, matchTrade, 
 import { useGame } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
 import { currentLang } from '../../i18n/lang'
+import { fmtAgoT } from '../../i18n/ago'
 
 // The LFK page for a signed-in player: everything here is the game server's (W8). Items, loadout, runs and the
 // board are your game account's; a focus session's bankroll, battery and trades go through the server's terminal.
@@ -80,7 +81,7 @@ export function ServerRuns({ me, now }: { me: LfkMe; now: number }) {
               </span>
               <span className="text-amber">{r.points != null ? fmtInt(r.points, currentLang()) : '—'}</span>
               <span className="w-16 text-right text-amber-dim">{r.gold != null ? t('runs.gold', { gold: r.gold }) : ''}</span>
-              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(r.at))}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - Date.parse(r.at))}</span>
             </li>
           ))}
         </ul>

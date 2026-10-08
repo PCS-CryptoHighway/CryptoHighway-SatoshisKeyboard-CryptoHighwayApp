@@ -4,7 +4,7 @@ import { Ring } from '../../components/fx/Ring'
 import { Info } from '../../components/info/Info'
 import { AppBar } from '../../components/layout/AppBar'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -33,6 +33,7 @@ import {
 import { PriceChart } from '../terminal/PriceChart'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './ArenaShared'
 import { currentLang } from '../../i18n/lang'
+import { fmtAgoT } from '../../i18n/ago'
 
 // The arena for a signed-in player with the server crowd (W8): real players only. The queue shows the real wait,
 // the real window and the real count of players waiting; with nobody else there it says so and waits (no bot ever
@@ -300,7 +301,7 @@ export function ServerDuelPage() {
                         {d.status === 'VOID' ? ` · ${t('m4:runs.void')}` : ''}
                       </span>
                       <span className={(d.result?.eloDelta ?? 0) >= 0 ? 'text-data' : 'text-ember'}>{d.result ? signed(d.result.eloDelta) : ''}</span>
-                      <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(d.endsAt))}</span>
+                      <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - Date.parse(d.endsAt))}</span>
                     </li>
                   ))}
                 </ul>
@@ -471,7 +472,7 @@ export function ServerRoyalePage() {
                         {r.status === 'CANCELLED' ? ` · ${t('m4:runs.void')}` : ''}
                       </span>
                       <span className="text-amber-dim">{r.gold != null ? t('royale.goldShort', { gold: r.gold }) : ''}</span>
-                      <span className="w-10 text-right text-amber-faint">{fmtAgo(now - Date.parse(r.slotAt))}</span>
+                      <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - Date.parse(r.slotAt))}</span>
                     </li>
                   ))}
                 </ul>

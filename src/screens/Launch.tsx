@@ -8,7 +8,7 @@ import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -18,6 +18,7 @@ import { useGame, type LaunchResult } from '../store/store'
 import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
+import { fmtAgoT } from '../i18n/ago'
 
 const STATUS: Record<TokenStatus, { labelKey: string; className: string }> = {
   new: { labelKey: 'status.new', className: 'border-amber text-amber' },
@@ -240,7 +241,7 @@ function FeedCard({ def, state, now, selected }: { def: TokenDef; state: TokenSt
               {def.you && <span className="rounded-sm bg-amber px-1 text-[9px] font-bold text-ink">{t('feed.yours')}</span>}
             </span>
             <span className="block truncate text-[10px] text-amber-faint">
-              {def.you ? t('feed.byYou', { ago: fmtAgo(now - def.launchedAt) }) : t('feed.by', { creator: def.creator, ago: fmtAgo(now - def.launchedAt) })}
+              {def.you ? t('feed.byYou', { ago: fmtAgoT(now - def.launchedAt) }) : t('feed.by', { creator: def.creator, ago: fmtAgoT(now - def.launchedAt) })}
             </span>
           </span>
           <StatusChip status={status} />
@@ -329,7 +330,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
             <Info id="launch.status" />
           </p>
           <p className="text-[11px] text-amber-dim">
-            {def.you ? t('detail.byYou', { ago: fmtAgo(now - def.launchedAt) }) : t('detail.by', { creator: def.creator, ago: fmtAgo(now - def.launchedAt) })}
+            {def.you ? t('detail.byYou', { ago: fmtAgoT(now - def.launchedAt) }) : t('detail.by', { creator: def.creator, ago: fmtAgoT(now - def.launchedAt) })}
           </p>
         </div>
       </div>
@@ -489,7 +490,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
               const who = tx.kind === 'you' ? t('trades.you') : tx.kind === 'dev' || tx.kind === 'rug' ? (def.you ? t('trades.you') : def.creator) : t('trades.anon')
               return (
                 <li key={`${tx.at}-${i}`} className="flex items-center gap-2">
-                  <span className="w-12 text-amber-faint">{fmtAgo(now - tx.at)}</span>
+                  <span className="w-12 text-amber-faint">{fmtAgoT(now - tx.at)}</span>
                   <span className={`inline-block w-12 rounded-sm text-center text-[9px] font-bold tracking-[0.1em] ${k.className}`}>{k.labelKey ? t(k.labelKey) : ''}</span>
                   <span className="min-w-0 flex-1 truncate text-amber-dim">{who}</span>
                   <span className={tx.side === 'buy' ? 'text-data' : 'text-ember'}>

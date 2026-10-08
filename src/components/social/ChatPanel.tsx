@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../../i18n'
 import { msg } from '../../i18n/msg'
-import { fmtAgo, fmtInt } from '@ch/sk-core/core/format'
+import { fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { CHAT, type Reaction } from '@ch/sk-core/rules/chat'
 import { tierName } from '@ch/sk-core/rules/keyboard'
@@ -11,6 +11,7 @@ import { pushToast } from '../fx/toastStore'
 import { Info } from '../info/Info'
 import { KeyboardIcon } from '../keyboard/KeyboardIcon'
 import { currentLang } from '../../i18n/lang'
+import { fmtAgoT } from '../../i18n/ago'
 
 // Play's open room. Emoji reactions, slow mode, and the keeper's title. Craft has no chat.
 export function ChatPanel({ tall = false }: { tall?: boolean }) {
@@ -79,7 +80,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
                 )}
                 <span className={`min-w-0 truncate font-bold ${m.kind === 'you' ? 'text-amber' : 'text-data'}`}>{m.handle}</span>
                 {m.keeperNo != null && <span className="shrink-0 rounded-sm bg-amber px-1 text-[8px] font-bold tracking-[0.1em] text-ink">{t('chat.keeper', { no: m.keeperNo })}</span>}
-                <span className="ml-auto shrink-0 text-[9px] text-amber-faint">{fmtAgo(now - m.at)}</span>
+                <span className="ml-auto shrink-0 text-[9px] text-amber-faint">{fmtAgoT(now - m.at)}</span>
               </div>
               <p className="break-words text-amber/90">{m.text}</p>
               {/* The server's room has no reactions yet (S6): no button that would only change this screen. */}

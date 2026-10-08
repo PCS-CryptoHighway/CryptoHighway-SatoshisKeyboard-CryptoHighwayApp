@@ -2,7 +2,7 @@ import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, t
 import { useEffect, useRef, useState } from 'react'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtAgo, fmtPrice } from '@ch/sk-core/core/format'
+import { fmtPrice } from '@ch/sk-core/core/format'
 import { followCandles } from '../../sim/candles'
 import type { Candle } from '@ch/sk-core/rules/candles'
 import { markPosition, trailStopPrice, type Position } from '@ch/sk-core/rules/perps'
@@ -12,6 +12,7 @@ import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
 import { currentLang, normalizeLang } from '../../i18n/lang'
 import { applyAxis, type AxisState } from '../../components/charts/axis'
+import { fmtAgoT } from '../../i18n/ago'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
 
@@ -142,7 +143,7 @@ function OfflineLine({ symbol }: { symbol: string }) {
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
       <p className="rounded-sm border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
         <span className="tracking-[0.2em] text-ember">{t('feed.offline')}</span>{' '}
-        {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price, currentLang()), age: fmtAgo(now - quote.ts) }) : t('chart.offline.noPrice')}
+        {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price, currentLang()), age: fmtAgoT(now - quote.ts) }) : t('chart.offline.noPrice')}
       </p>
     </div>
   )

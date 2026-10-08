@@ -1,6 +1,6 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { WALLET_ROLE, brand } from '../../../i18n/brands'
-import { fmtAgo, fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { fmtDaysT } from '../../../i18n/days'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
@@ -12,6 +12,7 @@ import { trialPhase } from '@ch/sk-core/rules/trial'
 import { TRIAL_PARAGON_ID, utcDayKey, type NftInfo, type WalletKind } from '../../../store/store'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
+import { fmtAgoT } from '../../../i18n/ago'
 
 // Live values for the landing, First Strike, wallet, top bar and account sheets.
 
@@ -263,7 +264,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     return [
       [L('activity.rewardTransfers'), fmtInt(rewards.length, lang())],
       [L('activity.itemMints'), fmtInt(mintedItems(c.game).length, lang())],
-      [L('activity.lastReward'), last ? L('activity.lastRewardValue', { ago: fmtAgo(c.now - last.cutoffAt), s: fmtNum(last.confirmMs / 1000, lang(), 1) }) : L('noneYet')],
+      [L('activity.lastReward'), last ? L('activity.lastRewardValue', { ago: fmtAgoT(c.now - last.cutoffAt), s: fmtNum(last.confirmMs / 1000, lang(), 1) }) : L('noneYet')],
     ]
   },
 

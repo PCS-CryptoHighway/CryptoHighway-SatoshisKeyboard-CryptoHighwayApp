@@ -2,7 +2,7 @@ import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arc
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { NETWORK_FEE_SOL, networkFeeInH2O } from '@ch/sk-core/rules/nft'
@@ -12,6 +12,7 @@ import { fmtDaysT } from '../../../i18n/days'
 import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
+import { fmtAgoT } from '../../../i18n/ago'
 
 // Live values for the terminal, Craft, leaderboards, Arcade and event market sheets.
 
@@ -25,7 +26,7 @@ const span = (ms: number) => (ms >= DAY ? `${fmtDaysT(Math.floor(ms / DAY))} ${f
 const onOff = (on: boolean) => L(on ? 'on' : 'off')
 const feedLabel = (status: string) => L(status === 'live' ? 'feed.live' : status === 'offline' ? 'feed.offline' : 'feed.connecting')
 const modeName = (ranked: boolean) => L(ranked ? 'mode.craft' : 'mode.play')
-const ago = (ms: number) => L('ago', { time: fmtAgo(ms) })
+const ago = (ms: number) => L('ago', { time: fmtAgoT(ms) })
 const usd = (price: number) => `$${fmtPrice(price, lang())}`
 
 const equipped = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)
@@ -150,7 +151,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return x
       ? [
           [L('netPnl'), `${fmtSignedUsd(x.m.pnlNet, lang())} · ${fmtPct(x.m.pnlPct, lang())}`],
-          [L('held'), fmtAgo(x.m.heldMs)],
+          [L('held'), fmtAgoT(x.m.heldMs)],
           [L('openPositions'), fmtInt(ctx.game.positions.length, lang())],
         ]
       : []

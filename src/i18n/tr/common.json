@@ -15,5 +15,8 @@
   "language.en": "English",
   "language.tr": "Türkçe",
   "days_one": "{{n}} gün",
-  "days_other": "{{n}} gün"
+  "days_other": "{{n}} gün",
+  "ago.s": "{{s}} sn",
+  "ago.m": "{{m}} dk",
+  "ago.hm": "{{h}} sa {{m}} dk"
 }

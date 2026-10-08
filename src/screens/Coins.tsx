@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { pushToast } from '../components/fx/toastStore'
 import { AppBar } from '../components/layout/AppBar'
 import { SymbolStatusBadge } from '../components/layout/StatusBadge'
-import { fmtAgo, fmtPrice } from '@ch/sk-core/core/format'
+import { fmtPrice } from '@ch/sk-core/core/format'
 import { MARKETS } from '@ch/sk-core/config/markets'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -16,6 +16,7 @@ import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useServerBalances } from '../store/sunucu/ekonomi'
 import { deskTrade, holdingOf, moreDeskHistory, useCoinsScreen } from '../store/sunucu/coins'
 import { ServerLine } from './forge/ServerLine'
+import { fmtAgoT } from '../i18n/ago'
 
 // COINS · LIVE PRICE DESK — the web twin of iOS Item Terminal › COINS (SKCoinsGovdesi + SKKasaSayfasi). Every coin the
 // server lists: its live price from the game server (the feed's own OFFLINE, per-coin threshold), the book of real
@@ -274,7 +275,7 @@ function DeskRecord() {
                 <span className={x.side === 'BUY' ? 'text-data' : 'text-ember'}>{t(x.side === 'BUY' ? 'record.buy' : 'record.sell', { amount: x.quantity, coin: x.coinSymbol })}</span>
                 <span className="text-amber-dim">{t('record.at', { price: p1xPriceText(x.priceP1x) })}</span>
                 <span className="text-amber">{t(x.side === 'BUY' ? 'record.paid' : 'record.received', { net: p1xToUsd(x.netP1x, currentLang()), fee: p1xToUsd(x.feeP1x, currentLang()) })}</span>
-                <span className="w-12 text-right text-amber-faint">{fmtAgo(now - Date.parse(x.createdAt))}</span>
+                <span className="w-12 text-right text-amber-faint">{fmtAgoT(now - Date.parse(x.createdAt))}</span>
               </li>
             ))}
           </ul>

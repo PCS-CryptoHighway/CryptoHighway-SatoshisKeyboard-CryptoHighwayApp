@@ -17,7 +17,7 @@
   "cond.nowThen": "şimdi {{price}} · sonra {{then}}",
   "cond.none": "bekleyen yok",
   "flow.title": "Akış",
-  "flow.offline": "OFFLINE",
+  "flow.offline": "ÇEVRİMDIŞI",
   "flow.longs": "Likide olan long'lar, 10 dk",
   "flow.shorts": "Likide olan short'lar, 10 dk",
   "flow.opens": "Büyük açılışlar, 10 dk",

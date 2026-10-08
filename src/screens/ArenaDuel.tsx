@@ -7,7 +7,7 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtClock, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { useTranslation } from '../i18n'
@@ -23,6 +23,7 @@ import { useM4Crowd } from '../store/sunucu/m4'
 import { ServerDuelPage } from './arena/ServerArena'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 import { currentLang } from '../i18n/lang'
+import { fmtAgoT } from '../i18n/ago'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const INTRO_MS = 2_400
@@ -161,7 +162,7 @@ function LocalArenaDuel() {
                 {d.eloAfter >= d.eloBefore ? '+' : ''}
                 {d.eloAfter - d.eloBefore}
               </span>
-              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - d.at)}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - d.at)}</span>
             </li>
           ))}
         </ul>

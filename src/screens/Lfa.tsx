@@ -3,7 +3,7 @@ import { useTranslation } from '../i18n'
 import { useMemo, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { fmtAgo, fmtDuration, fmtInt, fmtSignedUsd } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtSignedUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { lfaBoard } from '@ch/sk-core/rules/lfa'
@@ -14,6 +14,7 @@ import { LfaItems } from './lfa/LfaItems'
 import { ReflexGame } from './lfa/ReflexGame'
 import { ServerFocusSession, ServerLfaItems, ServerLfkBoard, ServerRuns } from './lfa/ServerLfk'
 import { currentLang } from '../i18n/lang'
+import { fmtAgoT } from '../i18n/ago'
 
 function BoardCard({ now }: { now: number }) {
   const { t } = useTranslation('lfk')
@@ -75,7 +76,7 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
               <span className="w-16 text-right text-amber-dim">
                 {t('runs.gold', { gold: r.gold })}{r.drops > 0 ? ` · ${r.drops}` : ''}
               </span>
-              <span className="w-10 text-right text-amber-faint">{fmtAgo(now - r.at)}</span>
+              <span className="w-10 text-right text-amber-faint">{fmtAgoT(now - r.at)}</span>
             </li>
           ))}
         </ul>
