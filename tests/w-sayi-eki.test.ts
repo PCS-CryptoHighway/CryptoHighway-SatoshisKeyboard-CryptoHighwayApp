@@ -2,8 +2,10 @@
 // iOS Blok 106 (IOS-paket-blurb a97b2142, CryptoHighway/Utils/TurkceSayiEki.swift) and RN Blok 109 (sk-rn-sayi-eki,
 // src/sk/sayi/turkceSayiEki.ts) rebuild the suffix after a number from how the number is read: "GÜN %d'İ AL" with 3 is
 // "GÜN 3'Ü AL", not "3'İ". The written suffix only names its family; templates and EN never change.
-//   E1 the iOS claim table, read from the iOS probe itself (tools/i18n/tr_sayi_eki_probe.swift @ a97b2142, 63 lines +
-//      the plural path = 64 claims), holds for the web helper (src/i18n/sayiEki.ts), line for line
+//   E1 the iOS claim table, read from the iOS probe itself (tools/i18n/tr_sayi_eki_probe.swift), holds for the web helper
+//      (src/i18n/sayiEki.ts), line for line. a97b2142 (Blok 106): 63 lines + the plural path = 64 claims; 1c68141c
+//      (iOS Blok 117, web Blok 119): 85 lines + the plural path = 86 — decimals read after the comma as their own
+//      number ("1,00" → sıfır → 'dan), -ki outside vowel harmony ("6'daki", "2'ninki"), the fight bout line positional
 //   E2 the translation layer: a TR catalog line `{{n}}'ek` reads with the suffix the number takes; EN and the catalog
 //      text stay as written; a value the helper cannot read leaves the suffix alone
 //   E3 measured 10-08: the web's TR catalogs hold no `{{x}}'ek` line today, so E2 is the layer's guard; every literal
@@ -18,7 +20,7 @@ import { i18n, resources } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS'))
-const IOS_SHA = 'a97b2142'
+const IOS_SHA = '1c68141c' // a97b2142 until web Blok 119 (iOS Blok 106 → 117)
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', IOS, 'cat-file', '-e', `${IOS_SHA}^{commit}`])
@@ -49,10 +51,10 @@ function claims(): { rows: Claim[]; plural: { metin: string; sablon: string; arg
 }
 
 describe.skipIf(!PRESENT)(`E1 · the iOS claim table (${IOS_SHA}) holds for the web helper`, () => {
-  it('the probe has 63 template lines + the plural path = 64 claims', () => {
+  it('the probe has 85 template lines + the plural path = 86 claims', () => {
     const { rows } = claims()
-    expect(rows.length).toBe(63)
-    expect(execFileSync('git', ['-C', IOS, 'show', `${IOS_SHA}:tools/i18n/tr_sayi_eki_probe.swift`], { encoding: 'utf8' }).match(/^\s*bak\(/gm)!.length).toBe(63)
+    expect(rows.length).toBe(85)
+    expect(execFileSync('git', ['-C', IOS, 'show', `${IOS_SHA}:tools/i18n/tr_sayi_eki_probe.swift`], { encoding: 'utf8' }).match(/^\s*bak\(/gm)!.length).toBe(85)
   })
 
   it('every claim, line for line', async () => {
