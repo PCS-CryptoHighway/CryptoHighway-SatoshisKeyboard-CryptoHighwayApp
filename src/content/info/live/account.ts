@@ -235,7 +235,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     [L('balance'), fmtKeys(c.game.balances.key, lang(), 2)],
     [L('keys.inKey'), fmtInt(c.game.balances.key, lang())],
     [L('wonAtCutoffs'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.totalKeyUnits, 0), lang(), 2) : UNKNOWN],
-    [L('tokenAccount.label'), c.game.competition.firstKeysPaid ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
+    [L('tokenAccount.label'), c.server.keysAccountOpen == null ? UNKNOWN : c.server.keysAccountOpen ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
   ],
   'wallet.sol': (c) => {
     const sol = solUsd(c)
@@ -245,10 +245,12 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('sol.craftFee'), `${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang(), 2)} H2O`],
     ]
   },
+  // The KEYS token account as the server opens it (with the first KEYS cutoff record); "—" until the server has said,
+  // and then the rent it has paid reads "—" too unless the records are there.
   'wallet.rent': (c) => {
-    if (c.game.competition.firstKeysPaid) {
+    if (c.server.keysAccountOpen !== false) {
       return [
-        [L('tokenAccount.label'), L('tokenAccount.open')],
+        [L('tokenAccount.label'), c.server.keysAccountOpen ? L('tokenAccount.open') : UNKNOWN],
         [L('rent.paid'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.rentKeyUnits, 0), lang(), 4) : UNKNOWN],
       ]
     }

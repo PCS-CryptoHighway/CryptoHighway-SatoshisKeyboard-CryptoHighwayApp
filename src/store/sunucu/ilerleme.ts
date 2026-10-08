@@ -31,7 +31,7 @@ import { onFrame, wantTopic } from '../../api/ws'
 import { clock } from '../../core/clock'
 import { useGame } from '../store'
 import type { SkKeyboard } from '../../api/ekonomi'
-import type { ServerPosition } from '../../api/terminal'
+import type { ServerPosition, ServerTrade } from '../../api/terminal'
 import { useEconomy } from './ekonomi'
 import { useServerTerminal } from './terminal'
 
@@ -100,6 +100,10 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
 // `cutoffs`: the newest page of the player's cutoff records (GET /sk/cutoff/history), the page the Profile screen sums.
 // `positions` and `keyboards`: the terminal's open positions and the forge shelf's keyboards (store/sunucu/terminal.ts,
 // ekonomi.ts), for the rows about the trial keyboards (the trial's own keyboards are `guide.trial.keyboards`).
+// `keysAccountOpen`: the server opens the KEYS token account with the first cutoff record that paid KEYS
+// (kesim.service.ts `dahaOnceKeysAldiMi`: an earlier record with totalKey > 0). Read from the same history: true once a
+// record has KEYS; false only when every record is on this page (no `nextCursor`) and none has; null otherwise.
+// `trades`: the server's signed trade record page (GET /sk/terminal/trades), as the terminal holds it.
 export type ServerProgress = {
   streak: ServerStreak | null
   guide: ServerGuide | null
@@ -107,6 +111,13 @@ export type ServerProgress = {
   cutoffs: CutoffRecord[] | null
   positions: ServerPosition[] | null
   keyboards: SkKeyboard[] | null
+  keysAccountOpen: boolean | null
+  trades: ServerTrade[] | null
+}
+function keysAccountOpen(h: CutoffHistory | null): boolean | null {
+  if (!h) return null
+  if (h.records.some((r) => r.totalKeyUnits > 0)) return true
+  return h.nextCursor == null ? false : null
 }
 export function serverProgress(): ServerProgress {
   const s = useIlerleme.getState()
@@ -117,6 +128,8 @@ export function serverProgress(): ServerProgress {
     cutoffs: s.history?.data?.records ?? null,
     positions: useServerTerminal.getState().positions?.data ?? null,
     keyboards: useEconomy.getState().items?.data?.keyboards ?? null,
+    keysAccountOpen: keysAccountOpen(s.history?.data ?? null),
+    trades: useServerTerminal.getState().trades?.data?.items ?? null,
   }
 }
 

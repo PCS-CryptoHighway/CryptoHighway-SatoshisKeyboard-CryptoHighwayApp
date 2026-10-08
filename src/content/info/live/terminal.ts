@@ -245,7 +245,7 @@ export const TERMINAL_LIVE: LiveMap = {
   'craft.cutoff': (ctx) => [
     [L('cutoff.next'), cutoffIn(ctx)],
     [L('lastCutoff'), ctx.server.cutoffs ? (ctx.server.cutoffs[0]?.summary ?? L('noneYet')) : UNKNOWN],
-    [L('cutoff.keys'), ctx.game.competition.firstKeysPaid ? L('open') : L('cutoff.keysLater')],
+    [L('cutoff.keys'), ctx.server.keysAccountOpen == null ? UNKNOWN : ctx.server.keysAccountOpen ? L('open') : L('cutoff.keysLater')],
   ],
 
   'boards.periods': (ctx) => {
@@ -283,7 +283,9 @@ export const TERMINAL_LIVE: LiveMap = {
     const records = ctx.server.cutoffs
     const last = records?.[0]
     return [
-      [L('records.signed'), fmtInt(ctx.game.history.length, lang())],
+      // The server's trade record rows that carry its signature (GET /sk/terminal/trades); the browser's own records are
+      // signed by nobody and are not counted here.
+      [L('records.signed'), ctx.server.trades ? fmtInt(ctx.server.trades.filter((t) => t.signature != null).length, lang()) : UNKNOWN],
       [L('lastCutoff'), !records ? UNKNOWN : last ? ago(ctx.now - Date.parse(last.cutoffAt)) : L('noneYet')],
     ]
   },
