@@ -121,11 +121,11 @@ export function Leaderboards() {
 
         <div className="mb-3 flex flex-wrap gap-4">
           {groups.map((g) => (
-            <div key={g}>
+            <div key={g} className="min-w-0 max-w-full">
               <p className="mb-1 flex items-center gap-1.5 text-[9px] tracking-[0.25em] text-amber-faint">
                 {groupLabel(g)} {g === 'unrewarded' ? <Info id="boards.unrewarded" /> : g === 'fun' ? <Info id="boards.play" /> : <Info id="craft.lanes" />}
               </p>
-              <div className="flex gap-1">
+              <div className="flex flex-wrap gap-1">
                 {LANES.filter((l) => l.group === g).map((l) => (
                   <button
                     key={l.id}
@@ -134,7 +134,7 @@ export function Leaderboards() {
                       setLane(l.id)
                       if (l.id !== 'tradeAvg' && l.id !== 'account') setPeriod('daily')
                     }}
-                    className={`rounded-sm border px-2.5 py-1 text-[11px] ${lane === l.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
+                    className={`whitespace-nowrap rounded-sm border px-2.5 py-1 text-[11px] ${lane === l.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
                   >
                     {laneLabel(l.id)}
                   </button>
@@ -145,7 +145,7 @@ export function Leaderboards() {
         </div>
 
         {periodic && (
-          <div className="mb-3 flex items-center gap-1">
+          <div className="mb-3 flex flex-wrap items-center gap-1">
             {(['daily', 'weekly', 'monthly', 'all'] as const).map((p) => (
               <button
                 key={p}
@@ -153,7 +153,7 @@ export function Leaderboards() {
                 onPointerDown={() => {
                   setPeriod(p)
                 }}
-                className={`rounded-sm border px-2 py-0.5 text-[10px] tracking-[0.15em] ${period === p ? 'border-amber text-amber' : 'border-line text-amber-dim'}`}
+                className={`whitespace-nowrap rounded-sm border px-2 py-0.5 text-[10px] tracking-[0.15em] ${period === p ? 'border-amber text-amber' : 'border-line text-amber-dim'}`}
               >
                 {periodLabel(p)}
               </button>
