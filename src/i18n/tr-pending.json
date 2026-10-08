@@ -139,12 +139,7 @@
   "inventory": [
     "toast.cosmeticMinted"
   ],
-  "launch": [
-    "feed.vested",
-    "detail.vested",
-    "feed.by",
-    "detail.by"
-  ],
+  "launch": [],
   "legend": [
     "claim.forgeLink"
   ],

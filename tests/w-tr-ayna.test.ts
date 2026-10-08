@@ -13,6 +13,10 @@ import { TRIAL_PATH } from '@ch/sk-core/rules/trial'
 //       "Laser Focus Again" is CH's LFA, a different game (one letter apart, AD-ROL-TAHTA plan §9). No web-owned text
 //       names the page that way. The info sheets are the Server's (`info.json`, `iz.json`, mirrored) and are left out:
 //       their LFA titles are a Server slice.
+//   (d) Launch (2nd order, 2026-10-08): "by {{creator}}" is "yaratıcı {{creator}}" in Turkish (KARAR 57 b; the draft's
+//       "çıkaran" becomes yaratıcı) and a Turkish percent sign stands before the number (%20, KARAR 52 i): no Turkish
+//       line writes "{{x}}%". A key missing from both TR and the pending list falls back to English unseen; that is
+//       `i18n-parite` "TR keys plus pending keys equal EN keys exactly" (a removed TR key goes red there).
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER_OWNED = new Set(['info.json', 'iz.json'])
@@ -55,7 +59,7 @@ describe('W-tr-ayna: one role, one Turkish word (KARAR 57, 59)', () => {
   it('(b) VESTED: the Turkish of every "vested" line keeps the English word, with no Turkish suffix on it', () => {
     const vested = rows().filter((r) => VESTED_EN.test(r.en) && r.tr !== undefined)
     expect(vested.length).toBeGreaterThan(0)
-    const bad = vested.filter((r) => !/VESTED|Vested/.test(r.tr!) || /vesting'/i.test(r.tr!)).map((r) => `${r.file} ${r.key}: ${r.tr}`)
+    const bad = vested.filter((r) => !/\bvested\b/i.test(r.tr!) || /vest(ing|ed)'/i.test(r.tr!)).map((r) => `${r.file} ${r.key}: ${r.tr}`)
     expect(bad).toEqual([])
   })
 
@@ -74,5 +78,19 @@ describe('W-tr-ayna: one role, one Turkish word (KARAR 57, 59)', () => {
     expect(TRIAL_PATH.find((s) => s.id === 'lfa')?.title).toBe('LFK')
     const presenter = readFileSync(resolve(ROOT, 'src/presenter/PresenterPanel.tsx'), 'utf8')
     expect(presenter.split('\n').filter((l) => LFA_NAME.test(l) && !l.trim().startsWith('//'))).toEqual([])
+  })
+
+  it('(d) Launch: the creator is yaratıcı, the percent sign leads in Turkish, and the four lines are no longer pending', () => {
+    const by = rows().filter((r) => /\bby \{\{creator\}\}/.test(r.en))
+    expect(by.length).toBeGreaterThanOrEqual(2)
+    expect(by.filter((r) => !r.tr?.includes('yaratıcı {{creator}}')).map((r) => `${r.file} ${r.key}: ${r.tr ?? '<no TR>'}`)).toEqual([])
+    const postfix = rows().filter((r) => r.tr !== undefined && /\}\}%/.test(r.tr)).map((r) => `${r.file} ${r.key}: ${r.tr}`)
+    expect(postfix).toEqual([])
+    const pending: Record<string, string[]> = JSON.parse(readFileSync(resolve(ROOT, 'src/i18n/tr-pending.json'), 'utf8'))
+    for (const key of ['feed.by', 'detail.by', 'feed.vested', 'detail.vested']) {
+      expect(pending.launch ?? []).not.toContain(key)
+      expect(read('tr', 'launch.json')[key], key).toBeTypeOf('string')
+    }
+    expect(read('tr', 'launch.json')['feed.vested']).toBe('VESTED %{{pct}}')
   })
 })
