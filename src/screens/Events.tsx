@@ -22,6 +22,8 @@ import { upper } from '../i18n/caps'
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
 // The crypto card's header is the Server's one line (`events:kategori`, Blok 114); the generated categories keep theirs.
+// Its detail line is the web's own (`market.cryptoDetail`, Blok 116: the Server and the iOS card have none); the sk-core
+// field stays English and is drawn only for the generated categories.
 const CATEGORY: Record<Exclude<EventCategory, 'crypto'>, { labelKey: string; noteKey: string }> = {
   economics: { labelKey: 'category.economics', noteKey: 'category.demo.note' },
   sports: { labelKey: 'category.sports', noteKey: 'category.demo.note' },
@@ -129,7 +131,7 @@ export function Events() {
                   </div>
                   <h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>
                   <p className="text-amber-dim">
-                    {m.detail}
+                    {m.category === 'crypto' ? t('market.cryptoDetail') : m.detail}
                     {q && m.line ? t('market.now', { price: fmtPrice(q.price, currentLang()) }) : ''}
                   </p>
                   <div className="mt-2 grid grid-cols-2 gap-2">

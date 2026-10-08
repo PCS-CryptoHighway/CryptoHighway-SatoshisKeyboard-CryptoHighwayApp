@@ -12,6 +12,7 @@
   "list.loading": "No line open: each one opens with a live price from the game server.",
   "list.connect": "Connect a wallet to buy.",
   "market.now": " Now ${{price}}.",
+  "market.cryptoDetail": "Resolves with the Binance price at the close.",
   "ticket.pays": "{{shares}} shares · pays {{amount}} if {{side}}",
   "ticket.buy": "Buy {{side}} · {{amount}}",
   "positions.empty": "No positions yet.",

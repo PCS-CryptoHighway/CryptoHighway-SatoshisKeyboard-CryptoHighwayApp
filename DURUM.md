@@ -7,6 +7,7 @@
 
 **Ölçüm (Server-keys-hane @ 67f42daf):** (1) "Resolves with the Binance price at the close." Server `events` grubunda yok (başlık `events:kategori` ve ⓘ `events.icerik` gövdesi başka rol); iOS `SKEventKarti` kartında detail satırı yok → web'in kendi satırı. (2) `strike:arcade.*` 38 satırın 9'u Server `arcade` ile aynı EN; 12'si aynı rol, iOS Server anahtarından çiziyor (`SKTurMasasi` kilitFiyati/simdi/sen/kapanis/kilitten/gitti, `SKArcadeBilesenleri` kilit; yan düğme ▲ + `arcade:up` Arcade.tsx'te). (3) `events:soru` dokunulmadı.
 - 🔴 nöbet `tests/w-events-strike.test.ts` (E1 E2 S1 S2): 9 kırmızı / 5 yeşil (ölçüm + E2).
+- **(1) Events detail ✓** `eventsScreen:market.cryptoDetail` EN = sk-core cümlesi (eksiltme yok), TR "Kapanıştaki Binance fiyatıyla çözülür." (başlık `events:kategori` TR "BINANCE FİYATIYLA ÇÖZÜLÜR" ile aynı söz); pending'e girmedi. Kart kripto satırında anahtarı çizer, sk-core `detail` yalnız üretilmiş kategoride (kalabalık kapısı kapalı → listelenmez). E1 yeşil.
 
 ## 2026-10-09 · `w-ns-ayrim` ← `w-boards-104` a4a4c91: arcade/events/terminal ad ayrımı + Leaderboards 393 + glossary.duel, worktree `CryptoHighwayApp-w-ns-ayrim`, Vite 5217 · başsız Chrome 9397 (orkestra local_8d536373, Blok 114; Opus 5.5 · High) — main push YOK
 

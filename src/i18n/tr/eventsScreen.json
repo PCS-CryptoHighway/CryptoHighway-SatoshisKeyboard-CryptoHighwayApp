@@ -11,6 +11,7 @@
   "header.backToArcade": "Arcade'e dön",
   "list.connect": "Almak için bir cüzdan bağla.",
   "market.now": " Şimdi ${{price}}.",
+  "market.cryptoDetail": "Kapanıştaki Binance fiyatıyla çözülür.",
   "ticket.pays": "{{shares}} pay · {{side}} çıkarsa {{amount}} öder",
   "ticket.buy": "{{side}} al · {{amount}}",
   "positions.empty": "Henüz pozisyon yok.",
