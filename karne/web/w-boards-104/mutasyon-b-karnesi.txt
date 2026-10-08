@@ -1,0 +1,8 @@
+M0   base                                                 expect=GREEN result=GREEN  Tests  133 passed (133)
+M4a  record KEYS back to two places                       expect=RED   result=RED    HELD  tsc ok  Tests  3 failed | 130 passed (133)
+M4b  record summary written in Turkish                    expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 131 passed (133)
+M4c  info mirror source back to 4636f503                  expect=RED   result=RED    HELD  tsc ok  Tests  4 failed | 129 passed (133)
+M4d  an info line back to two-place KEYS                  expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 131 passed (133)
+C3   control: a comment in cutoff.ts                      expect=GREEN result=GREEN  HELD  tsc ok  Tests  133 passed (133)
+M0'  restored                                             expect=GREEN result=GREEN  Tests  133 passed (133)
+HELD 5/5 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
