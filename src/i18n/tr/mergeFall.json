@@ -10,7 +10,7 @@
   "games.title": "OYUNLARIN",
   "games.empty": "Henüz oyun yok.",
   "games.gold": "+{{gold}}g",
-  "banner.chain": "ZİNCİR ×{{chain}} · +{{points}}",
+  "banner.chain": "ZİNCİR {{chain}}x · +{{points}}",
   "banner.cosmeticDrop": "KOZMETİK DÜŞÜŞ · {{name}} · {{rarity}}",
   "page.kicker": "MERGE FALL · FUN",
   "page.title": "Merge Fall",
@@ -28,7 +28,7 @@
   "idle.start": "BAŞLA",
   "idle.orSpace": "ya da Boşluk'a bas",
   "over.title": "KUTU TAŞTI",
-  "over.line": "{{merges}} birleşme · en iyi zincir ×{{chain}} · +{{gold}} gold",
+  "over.line": "{{merges}} birleşme · en iyi zincir {{chain}}x · +{{gold}} gold",
   "over.cosmetic": "{{n}} kozmetik",
   "over.cosmetics": "{{n}} kozmetik",
   "over.again": "YENİDEN OYNA"
