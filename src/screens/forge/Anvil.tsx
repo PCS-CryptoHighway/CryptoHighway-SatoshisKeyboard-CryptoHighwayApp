@@ -37,7 +37,7 @@ const PLAIN_BLOCKERS = ['TRIAL', 'MAX', 'MASTER_MISSING', 'LEGEND_LOST'] as cons
 const WORDED_BLOCKERS = ['MASTER_LEVEL', 'MASTER_TIER'] as const
 
 // A blocker refusal carries the Server's own sentence in both languages (forge.service engelHatasi: { blocker, en, tr }).
-function serverWords(r: Extract<ApiResult<unknown>, { ok: false }>, lang: string): string | null {
+export function serverWords(r: Extract<ApiResult<unknown>, { ok: false }>, lang: string): string | null {
   const en = r.details?.en
   const tr = r.details?.tr
   if (typeof en !== 'string' || typeof tr !== 'string' || r.details?.blocker !== r.code) return null

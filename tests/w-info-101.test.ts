@@ -25,6 +25,7 @@ import { i18n, resources } from '../src/i18n'
 import { parsePacks } from '../src/api/ekonomi'
 import { previewForge, type ForgeArgs } from '../src/store/forgeRules'
 import type { Balances, Keyboard, Master, Scrolls } from '../src/store/store'
+import { serverWords } from '../src/screens/forge/Anvil'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
@@ -100,6 +101,10 @@ describe.skipIf(!PRESENT)('P1 · a pack line is the Server catalog key paket:blu
     }
   })
 
+  it('info-tr-al keeps copying the group (a re-run cannot drop it)', () => {
+    expect(read('scripts/info-tr-al.ts')).toMatch(/const UI_COPIES = \[[^\]]*'paket'/)
+  })
+
   it('every pack the web reads has its blurb key in EN and TR, and TR is not the English', () => {
     for (const id of ['scroll', 'cosmetic']) {
       expect(resources.en.paket?.[`blurb.${id}`], id).toBeTruthy()
@@ -110,7 +115,8 @@ describe.skipIf(!PRESENT)('P1 · a pack line is the Server catalog key paket:blu
 
   it('the Packs card draws the key, not the DTO’s English; the parsed pack carries no blurb', () => {
     const src = read('src/screens/Packs.tsx')
-    expect(src).toMatch(/paket:blurb\.\$\{pack\.id\}/)
+    // The drawn text is the key itself (not only the existence check beside it).
+    expect(src).toMatch(/>\{tGlobal\(`paket:blurb\.\$\{pack\.id\}`\)\}</)
     expect(src).not.toMatch(/pack\.blurb/)
     const money = { gold: 1, h2o: 1 }
     const packs = parsePacks([{ id: 'scroll', name: 'Scroll Pack', blurb: 'Quantum Reforge materials: Copy Scrolls and Boost Scrolls.', price: money, chainFee: money, buyback: money, odds: [{ id: 'a', label: 'A', weightBps: 10000, rarity: 'common' }], gift: null }])
@@ -189,6 +195,14 @@ describe('A1 · the anvil words every Server blocker code from the catalog', () 
   it('TRIAL · MAX · MASTER_* · LEGEND_LOST have their own line, not "refused CODE"', () => {
     const src = read('src/screens/forge/Anvil.tsx')
     for (const code of ['TRIAL', 'MAX', 'MASTER_MISSING', 'MASTER_LEVEL', 'MASTER_TIER', 'LEGEND_LOST']) expect(src, code).toMatch(new RegExp(`'${code}'`))
+  })
+
+  it('a refusal that carries the Server’s own words is read in the page language, and only for its own code', () => {
+    const r = { ok: false as const, reason: 'refused' as never, code: 'MASTER_LEVEL', details: { blocker: 'MASTER_LEVEL', en: 'Your Master is at level 7.', tr: 'Master’ın seviyesi 7.' } }
+    expect(serverWords(r, 'tr')).toBe('Master’ın seviyesi 7.')
+    expect(serverWords(r, 'en')).toBe('Your Master is at level 7.')
+    expect(serverWords({ ...r, code: 'MASTER_TIER' }, 'tr')).toBeNull()
+    expect(serverWords({ ...r, details: { blocker: 'MASTER_LEVEL', en: 'x' } }, 'tr')).toBeNull()
   })
 })
 
