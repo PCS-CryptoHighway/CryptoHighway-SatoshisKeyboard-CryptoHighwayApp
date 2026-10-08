@@ -11,7 +11,7 @@
 //   C1 the cutoff record keeps the Server's English `summary` (open exception, Server Blok 105 owns it) and every lane
 //      label it builds is drawn from the catalog in both languages
 //   T1 Transparency, a weak day in the history: the USDC shortfall is said once, the KEYS left in circulation is its own
-//      number through fmtKeysNumber (DERSLER KARAR 79; twin of today.weak)
+//      number through fmtKeysNumber (DERSLER KARAR 80; twin of today.weak)
 //
 // The Server is read from git only (`SK_SERVER_DIR`, default ../Server; ref pinned to 75524aee). No Server = not
 // measured (skipped), never green.
@@ -207,7 +207,7 @@ describe('C1 · the cutoff record: Server English kept apart, every lane label f
   })
 })
 
-describe('T1 · Transparency, a weak day in the history (KARAR 79)', () => {
+describe('T1 · Transparency, a weak day in the history (KARAR 80)', () => {
   it('EN and TR say the USDC shortfall once and the KEYS left as their own number', () => {
     for (const lang of LANGS) {
       const s = resources[lang].transparency!['history.short']!

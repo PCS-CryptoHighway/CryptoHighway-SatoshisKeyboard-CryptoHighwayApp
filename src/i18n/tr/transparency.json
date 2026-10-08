@@ -24,7 +24,7 @@
   "history.tap": "bir çubuğa dokun",
   "history.budget": " · bütçe ",
   "history.revenue": "{{day}} geliri: H2O satışı {{h2o}} · yönlendirme {{referral}} · platform ücreti {{platform}}",
-  "history.short": "{{short}} USDC eksik: o günün {{need}} KEYS'inin {{short}} kadarı dolaşımda kaldı.",
+  "history.short": "{{short}} USDC eksik: o günün {{need}} KEYS'inden {{left}} KEYS dolaşımda kaldı.",
   "history.covered": "Karşılandı: o gün dağıtılan {{need}} KEYS'in tamamı 1 USDC'den geri alındı.",
   "chart.label": "Son 30 günde {{need}} USDC ihtiyaca karşı geri alım bütçesi",
   "chart.need": "ihtiyaç {{need}} USDC",

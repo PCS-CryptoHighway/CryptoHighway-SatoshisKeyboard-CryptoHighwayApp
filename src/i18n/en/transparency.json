@@ -27,7 +27,7 @@
   "history.tap": "tap a bar",
   "history.budget": " · budget ",
   "history.revenue": "{{day}} revenue: H2O sales {{h2o}} · referral {{referral}} · platform fee {{platform}}",
-  "history.short": "Short by {{short}} USDC: {{short}} of that day’s {{need}} KEYS stayed in circulation.",
+  "history.short": "Short by {{short}} USDC: {{left}} of that day’s {{need}} KEYS stayed in circulation.",
   "history.covered": "Covered: all {{need}} KEYS distributed that day were bought back at 1 USDC.",
   "chart.label": "Buyback budget against the {{need}} USDC need over the last 30 days",
   "chart.need": "need {{need}} USDC",

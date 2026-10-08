@@ -563,7 +563,7 @@ export function Transparency() {
             </p>
             {day.short > 0 ? (
               <p className="text-ember sm:col-span-2">
-                {t('history.short', { short: fmtInt(Math.round(day.short), currentLang()), need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()) })}
+                {t('history.short', { short: fmtInt(Math.round(day.short), currentLang()), need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()), left: fmtKeysNumber(Math.round(day.short) * KEY_PER_KEYS, currentLang()) })}
               </p>
             ) : (
               <p className="text-data sm:col-span-2">{t('history.covered', { need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()) })}</p>

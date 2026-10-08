@@ -130,7 +130,7 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
   const ARGS_KEYS: Record<string, string[]> = {
     'transparency:today.of': ['target'],
     'transparency:today.weak': ['covered', 'need', 'left'],
-    'transparency:history.short': ['need'],
+    'transparency:history.short': ['need', 'left'],
     'transparency:history.covered': ['need'],
   }
   it('the catalog texts with "{{x}} KEYS" are the listed ones (EN + TR)', () => {
