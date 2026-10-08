@@ -48,9 +48,9 @@ beforeEach(() => {
 })
 
 describe('KARAR 75 (a) · the ⓘ rows with no server source are hidden', () => {
-  it('bar.wallet: no NFTs row; address, KEYS, H2O stay', () => {
+  it('bar.wallet: no NFTs row; KEYS, H2O stay (the address row went too, KARAR 75 a — w-kaynak-2)', () => {
     expect(labels('bar.wallet')).not.toContain('NFTs')
-    expect(labels('bar.wallet')).toEqual([A('address'), 'KEYS', 'H2O'])
+    expect(labels('bar.wallet')).toEqual(['KEYS', 'H2O'])
   })
 
   it('wallet.page: no NFTs row and no "at fixed prices" dollar value', () => {

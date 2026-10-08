@@ -1,0 +1,262 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+// w-kaynak-2 (Blok 80) · values the game server never said, part two (DERSLER Kural 3, KARAR 75 a).
+// (1) The LFK sheets (`lfa.*`) are opened by the browser's own LFK page and by the signed-in page (ServerLfk), which
+//     draws GET /sk/lfk/me. The sheets read only the browser's game, so a signed-in player saw counts the page never
+//     showed. One counter: a sheet reads the page's own source (ServerProgress `lfk`, the page's `own && me` pick);
+//     a row the server does not say is not drawn.
+// (2) `bar.wallet` and `wallet.handle` drew this browser's wallet address; the game server keeps none (sk-cuzdan).
+//     KARAR 75 (a): the row is hidden, no "none" row, the `address` key stays in the catalog.
+
+vi.stubEnv('VITE_SK_CROWD', 'server')
+
+const memory = new Map<string, string>()
+vi.stubGlobal('localStorage', {
+  getItem: (k: string) => memory.get(k) ?? null,
+  setItem: (k: string, v: string) => void memory.set(k, v),
+  removeItem: (k: string) => void memory.delete(k),
+  clear: () => memory.clear(),
+  key: () => null,
+  length: 0,
+})
+
+const { useGame } = await import('../src/store/store')
+const { useEconomy } = await import('../src/store/sunucu/ekonomi')
+const { useM4 } = await import('../src/store/sunucu/m4')
+const { serverProgress } = await import('../src/store/sunucu/ilerleme')
+const { setSession } = await import('../src/api/session')
+const { INFO_LIVE } = await import('../src/content/info/live')
+const { liveT } = await import('../src/content/info/live/lt')
+const { comboWindowMs, dropChance, loadoutEffects, passiveValue } = await import('@ch/sk-core/rules/lfa')
+const { fmtClock, fmtDuration, fmtNum, fmtPercent } = await import('@ch/sk-core/core/format')
+
+const ROOT = join(import.meta.dirname, '..')
+const NOW = Date.UTC(2026, 9, 8, 12)
+const ctx = () => ({ game: useGame.getState(), now: NOW, quote: () => undefined, server: serverProgress() })
+const rows = (id: string) => INFO_LIVE[id as keyof typeof INFO_LIVE]!(ctx())
+const labels = (id: string) => rows(id).map((r) => r[0])
+const value = (id: string, label: string) => rows(id).find((r) => r[0] === label)?.[1]
+const P = liveT('livePlay')
+const A = liveT('liveAccount')
+
+// The server's LFK answer: numbers far from the browser's own game, so a row that reads the wrong one shows it.
+const item = (id: string, over: Record<string, unknown> = {}) => ({
+  id,
+  baseId: 'sigil',
+  name: 'Keycap Sigil',
+  mode: 'both',
+  rarity: 'epic',
+  plus: 7,
+  roll: 0.9,
+  affix: 'drop',
+  affixRoll: 0.8,
+  passive: { label: 'drop chance', unit: '%', value: 9 },
+  secondary: { label: 'drop chance', unit: '%', value: 7 },
+  active: { id: 'lucky-strike', name: 'Lucky Strike', durationMs: 0 },
+  equipped: true,
+  serial: 1001,
+  season: 1,
+  reforges: 4,
+  ...over,
+})
+const SIGIL = item('srv-1')
+const LENS = item('srv-2', { baseId: 'lens', name: 'Focus Lens', affix: 'window', active: { id: 'slow-glow', name: 'Slow Glow', durationMs: 6000 }, reforges: 2, plus: 3 })
+const BENCH = item('srv-3', { equipped: false, reforges: 1, plus: 1 })
+const FOCUS = {
+  sessionId: 'f1',
+  status: 'OPEN',
+  market: 'ETH',
+  durationS: 600,
+  startedAt: new Date(NOW - 120_000).toISOString(),
+  endsAt: new Date(NOW + 480_000).toISOString(),
+  remainingMs: 480_000,
+  bankrollP1x: 87_654,
+  stakeP1x: 100_000,
+  batteryGold: 3,
+  loadout: [SIGIL, LENS],
+  powers: [{ itemId: 'srv-2', at: NOW - 60_000 }],
+  result: null,
+  leverage: 10,
+  keyboardId: null,
+}
+const run = (over: Record<string, unknown>) => ({ kind: 'laser', id: 'r1', status: 'DONE', at: new Date(NOW - 60_000).toISOString(), points: 4321, grade: 'S', gold: 17, maxCombo: 30, market: null, pnlPct: null, voidReason: null, ...over })
+const ME = {
+  items: [SIGIL, LENS, BENCH],
+  loadout: [SIGIL, LENS],
+  slots: 3,
+  runs: [run({}), run({ id: 'r0', kind: 'focus', grade: 'B', points: 900, gold: 5, at: new Date(NOW - 3_600_000).toISOString() })],
+  openFocus: null as unknown,
+  board: { rows: [], you: { rank: 2, userId: 'u', handle: 'me', you: true, value: 4321, count: 6, tier: 'standard', plus: 0 }, total: 9, windowStart: new Date(Date.UTC(2026, 9, 8)).toISOString() },
+  forgeRequires: null,
+  forgeOpen: true,
+  forgeSeed: { hash: 'h', nonceCount: 42, rotateAt: 100 },
+  focusKeyboard: null,
+}
+const SERVER_GOLD = 321
+
+beforeEach(() => {
+  const s = useGame.getState()
+  // The browser's own LFK: one weak item, two old runs, its own focus session, its own gold and dice.
+  const local = { id: 'loc-1', baseId: 'diode', rarity: 'common', plus: 0, roll: 0.1, affix: 'gold', affixRoll: 0.1, reforges: 9, at: NOW - 10 }
+  useGame.setState({
+    wallet: { ...(s.wallet ?? {}), address: 'So1anaLocalAddress1111111111111111111111111', kind: 'passkey', handle: 'local', connectedAt: NOW } as never,
+    balances: { ...s.balances, gold: 777 },
+    dice: { ...s.dice, nonce: 5 },
+    lfa: {
+      ...s.lfa,
+      items: [local as never],
+      loadout: ['loc-1', null, null] as never,
+      runs: [{ id: 'l1', kind: 'reflex', at: NOW - 1000, score: 11, grade: 'D', gold: 1, maxCombo: 2, drops: 0 } as never],
+      firstDropDone: true,
+      focus: { coin: 'BTC', endsAt: NOW + 30_000, balance: 1000, position: null, combo: 2.5, points: 99, usedActives: [] } as never,
+    },
+  })
+  // A new session clears the m4 and economy stores (subscribeSession): sign in first, then the server's answer arrives.
+  setSession({ uid: 'u', token: async () => 't' })
+  useEconomy.setState({ wallet: { data: { connected: true, provider: 'APPLE', account: { guest: false, linked: true }, balances: { usdCents: 1, gold: SERVER_GOLD, h2oCenti: 0, keyUnits: null }, equipped: null, activity: [], connectPrompt: null }, failure: null } as never })
+  useM4.setState({ lfk: { data: { ...ME, openFocus: null } as never } })
+})
+afterEach(() => setSession(null))
+
+describe('(1) the LFK sheets read the page\'s own source', () => {
+  it('serverProgress carries the page\'s pick: the server answer with a session, null without', () => {
+    expect(serverProgress().lfk?.runs[0]?.id).toBe('r1')
+    expect(serverProgress().lfkBoard).toBe(true)
+    setSession(null)
+    expect(serverProgress().lfk).toBeNull()
+    expect(serverProgress().lfkBoard).toBe(false)
+    setSession({ uid: 'u', token: async () => 't' })
+    useM4.setState({ lfk: undefined })
+    expect(serverProgress().lfk).toBeNull()
+  })
+
+  it('lfa.page: runs and best today from the server board, items from the server', () => {
+    expect(value('lfa.page', P('lfa.runsToday'))).toBe('6')
+    expect(value('lfa.page', P('bestToday'))).toBe('4,321')
+    expect(value('lfa.page', P('lfa.lfkItems'))).toBe('3')
+    expect(value('lfa.page', P('lfa.focusSession'))).toBe(P('lfa.noneRunning'))
+  })
+
+  it('lfa.page and lfa.focus: the server\'s open session, its cash as the page draws it; no preview rows', () => {
+    useM4.setState({ lfk: { data: { ...ME, openFocus: FOCUS } as never } })
+    expect(value('lfa.page', P('lfa.focusSession'))).toBe(P('timeLeft', { name: 'ETH', time: fmtClock(480_000) }))
+    expect(rows('lfa.focus')).toEqual([
+      [P('focus.lockedOn'), P('timeLeft', { name: 'ETH', time: fmtClock(480_000) })],
+      [P('focus.sessionCash'), '$876.54'],
+    ])
+    useM4.setState({ lfk: { data: { ...ME, openFocus: null } as never } })
+    expect(rows('lfa.focus')).toEqual([[P('focus.session'), P('lfa.noneRunning')]])
+  })
+
+  it('lfa.items and lfa.powers: the server loadout and slots; powers used in the server session', () => {
+    expect(rows('lfa.items')).toEqual([
+      [P('items.items'), '3'],
+      [P('items.equipped'), P('nOfMax', { n: '2', max: '3' })],
+    ])
+    useM4.setState({ lfk: { data: { ...ME, openFocus: FOCUS } as never } })
+    expect(rows('lfa.powers')).toEqual([
+      [P('powers.slot', { n: '1' }), 'Lucky Strike'],
+      [P('powers.slot', { n: '2' }), P('powers.usedThisSession', { name: 'Slow Glow' })],
+      [P('powers.slot', { n: '3' }), P('powers.empty')],
+    ])
+  })
+
+  it('lfa.combo and lfa.drops: the shared rules on the server loadout; sure first item while the server holds none', () => {
+    const stats = [SIGIL, LENS].map((i) => ({ baseId: i.baseId, rarity: i.rarity, plus: i.plus, roll: i.roll, affix: i.affix, affixRoll: i.affixRoll })) as never[]
+    const e = loadoutEffects(stats)
+    expect(e.windowMs).toBeGreaterThan(0)
+    expect(passiveValue(stats[0]!)).toBeGreaterThan(0)
+    expect(value('lfa.combo', P('combo.windowAt0'))).toBe(P('seconds', { n: fmtNum(comboWindowMs(0, e.windowMs) / 1000, 'en') }))
+    expect(value('lfa.drops', P('drops.bonus'))).toBe(P('drops.bonusValue', { pct: fmtPercent(e.dropPct, 'en', { min: 1, max: 1 }) }))
+    expect(value('lfa.drops', P('drops.chanceAt'))).toBe(`${fmtPercent(dropChance(10, e.dropPct) * 100, 'en')} · ${fmtPercent(dropChance(40, e.dropPct) * 100, 'en')}`)
+    expect(value('lfa.drops', P('drops.sureFirst'))).toBe(P('used'))
+    useM4.setState({ lfk: { data: { ...ME, items: [], loadout: [] } as never } })
+    expect(value('lfa.drops', P('drops.sureFirst'))).toBe(P('drops.nextReflexRoll'))
+  })
+
+  it('lfa.grade: the server\'s newest run; a void run or none draws no row', () => {
+    expect(rows('lfa.grade')).toEqual([
+      [P('grade.last'), P('grade.reflex', { grade: 'S' })],
+      [P('score'), '4,321'],
+      [P('goldPaid'), P('gold', { n: '17' })],
+    ])
+    useM4.setState({ lfk: { data: { ...ME, runs: [run({ status: 'VOID', grade: null, points: null, gold: null })] } as never } })
+    expect(rows('lfa.grade')).toEqual([])
+    useM4.setState({ lfk: { data: { ...ME, runs: [] } as never } })
+    expect(rows('lfa.grade')).toEqual([])
+  })
+
+  it('lfa.reforge and lfa.plus: wallet gold, the server items, the server dice counter', () => {
+    expect(rows('lfa.reforge')).toEqual([
+      [P('yourGold'), P('gold', { n: String(SERVER_GOLD) })],
+      [P('reforge.done'), '7'],
+      [P('diceNonce'), '42'],
+    ])
+    expect(rows('lfa.plus')).toEqual([
+      [P('yourGold'), P('gold', { n: String(SERVER_GOLD) })],
+      [P('plus.highest'), '+7'],
+      [P('diceNonce'), '42'],
+    ])
+  })
+
+  it('a value the server does not say draws no row: closed forge (no seed), an older server (reforges null), no wallet yet', () => {
+    useM4.setState({ lfk: { data: { ...ME, forgeOpen: false, forgeSeed: null, items: [SIGIL, { ...LENS, reforges: null }] } as never } })
+    expect(labels('lfa.reforge')).toEqual([P('yourGold')])
+    expect(labels('lfa.plus')).toEqual([P('yourGold'), P('plus.highest')])
+    useEconomy.setState({ wallet: undefined })
+    expect(value('lfa.plus', P('yourGold'))).toBe('—')
+  })
+
+  it('lfa.board: the server board when the page draws it (session + server crowd)', () => {
+    expect(rows('lfa.board')).toEqual([
+      [P('yourBestToday'), '4,321'],
+      [P('lfa.runsToday'), '6'],
+      [P('cutoffIn'), fmtDuration(12 * 3_600_000)],
+    ])
+  })
+
+  it('without the server answer every LFK sheet is the browser\'s game, as the page', () => {
+    setSession(null)
+    expect(value('lfa.page', P('lfa.runsToday'))).toBe('1')
+    expect(value('lfa.page', P('lfa.lfkItems'))).toBe('1')
+    expect(value('lfa.items', P('items.equipped'))).toBe(P('nOfMax', { n: '1', max: '3' }))
+    expect(value('lfa.reforge', P('yourGold'))).toBe(P('gold', { n: '777' }))
+    expect(value('lfa.reforge', P('diceNonce'))).toBe('5')
+    expect(value('lfa.focus', P('focus.combo'))).toBeDefined()
+    expect(value('lfa.board', P('yourBestToday'))).toBe('11')
+    expect(value('lfa.grade', P('score'))).toBe('11')
+  })
+
+  it('the page picks the same source the sheets read (Lfa.tsx)', () => {
+    const src = readFileSync(join(ROOT, 'src/screens/Lfa.tsx'), 'utf8')
+    expect(src).toContain('const server = own && me ? me : null')
+    expect(src).toMatch(/\{server && crowd \? <ServerLfkBoard me=\{server\}/)
+    const m4 = readFileSync(join(ROOT, 'src/store/sunucu/m4.ts'), 'utf8')
+    expect(m4).toMatch(/return own \? s\.lfk\?\.data : null|own \? s\.lfk\?\.data : null/)
+  })
+})
+
+describe('(2) no wallet address in the sheets: the game server keeps none (KARAR 75 a)', () => {
+  it('bar.wallet: KEYS and H2O only, no address row', () => {
+    expect(labels('bar.wallet')).not.toContain(A('address'))
+  })
+
+  it('the same role: wallet.handle draws the handle, no address', () => {
+    expect(labels('wallet.handle')).toEqual([A('handle')])
+  })
+
+  it('the key stays in the catalog (nothing deleted)', () => {
+    for (const lang of ['en', 'tr']) {
+      const cat = JSON.parse(readFileSync(join(ROOT, `src/i18n/${lang}/liveAccount.json`), 'utf8')) as Record<string, unknown>
+      expect(cat.address, lang).toBeTypeOf('string')
+    }
+  })
+
+  it('no live sheet reads a wallet address', () => {
+    for (const f of ['account.ts', 'agent.ts', 'forge.ts', 'growth.ts', 'play.ts', 'terminal.ts']) {
+      expect(readFileSync(join(ROOT, 'src/content/info/live', f), 'utf8'), f).not.toMatch(/\.address\b|shortAddress/)
+    }
+  })
+})
