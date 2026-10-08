@@ -24,6 +24,7 @@ const M = [
   ['M5 deletion: followedOpened loses tablo', 'RED', TE, 'İstersen tablodan kopyala.', 'İstersen kopyala.'],
   ['M6 pending draft goes back to Tahta', 'RED', DR, 'Tablo oyun sunucusundan gelir.', 'Tahta oyun sunucusundan gelir.'],
   ['M6b menu BOARDS back to PANOLAR (opposite role)', 'RED', 'src/i18n/tr/appbar.json', '"TABLOLAR"', '"PANOLAR"'],
+  ['M6c Turkish eyebrow back to LEADERBOARDS (P5)', 'RED', BO, '"LİDERLİK TABLOLARI"', '"LEADERBOARDS"'],
   ['M7 unanchored TR value: TAHTASI (İ/ı)', 'RED', AR, '"ARCADE TABLOSU · BUGÜN"', '"ARCADE TABLOSU · BUGÜN · TAHTASI"'],
   ['M8 source literal sentence with Tahta', 'RED', SRC, '// `noBoard`: the server gave no board', "const _x = 'Tahta yok'; // `noBoard`: the server gave no board"],
   ['M9 dead exception: Merge Fall loses tahta', 'RED', M4, 'tahtanı yeniden kuruyor', 'sahanı yeniden kuruyor'],

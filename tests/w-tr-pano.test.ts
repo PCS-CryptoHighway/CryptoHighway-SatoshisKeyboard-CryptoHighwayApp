@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest'
 //   P2 role anchors: each fixed line carries its role word (no green by deletion), never the opposite one.
 //   P3 exceptions are alive: the key exists, still says "tahta", and its English says "board".
 //   P4 vacuum floor.
+//   P5 no Turkish value says "Leaderboard" (59 n).
 
 const ROOT = resolve(import.meta.dirname, '..')
 const lower = (s: string) => s.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase()
@@ -62,6 +63,7 @@ const TABLO = 'tablo'
 export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/appbar:nav.boards': TABLO, // 59 n: menu/drawer BOARDS → TABLOLAR (not PANOLAR)
   'tr/arcade:board.title': TABLO,
+  'tr/boards:eyebrow': TABLO, // LEADERBOARDS → LİDERLİK TABLOLARI
   'tr/boards:loadingBoard': TABLO,
   'tr/boards:empty': TABLO,
   'tr/terminal:board.loading': TABLO,
@@ -118,6 +120,11 @@ describe('w-tr-pano · KARAR 59 n', () => {
         if (OPPOSITE[role].test(lower(v))) bad.push(`${id} carries the opposite role`)
       }
     }
+    expect(bad).toEqual([])
+  })
+
+  it('P5 no Turkish "Leaderboard" (59 n: liderlik tablosu / tablo)', () => {
+    const bad = [...values].filter(([, v]) => /leader\s*board/.test(lower(v))).map(([id]) => id)
     expect(bad).toEqual([])
   })
 
