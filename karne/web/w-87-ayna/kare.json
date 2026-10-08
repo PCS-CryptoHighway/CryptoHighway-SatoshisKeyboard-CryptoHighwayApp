@@ -1,0 +1,60 @@
+{
+  "origin": "http://127.0.0.1:5214",
+  "at": "2026-10-08T15:59:51.314Z",
+  "rows": [
+    {
+      "name": "manip",
+      "lang": "en",
+      "path": "/fun/manipulation",
+      "htmlLang": "en",
+      "overflow": 0,
+      "englishLeft": [],
+      "closedRows": 0,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "manip",
+      "lang": "tr",
+      "path": "/fun/manipulation",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "englishLeft": [],
+      "closedRows": 0,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "boards",
+      "lang": "en",
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "englishLeft": [],
+      "closedRows": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "boards",
+      "lang": "tr",
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "englishLeft": [],
+      "closedRows": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "manip",
+      "opened": true,
+      "text": "9:41\n●●● ▲ ▮\n≡\nGUIDE ✓\n$10,038\n40,000 gold\n40 H2O\nDay 1\n11\nFUN\nRANKED\ni\nTERMINAL\nARCADE\nMANIPULATION\nEVENTS\n\nMANIPULATION MODE · FUN\nIN-GAME MARKET\ni\n\nMove the market\n\nOne shared in-game market of virtual copies. Your orders really move the price, and so do the whales. Nothing real changes hands. Launch a token →\n\nTODAY’S MANIPULATION BOARD\n\nnot ranked yet of 1,100 · 0.00%\n\nleader +122.76% · cutoff in 4:48:56\n\ni\nQuiet book: no whale, pump or dump in the last 30 seconds.\ni\n\nVIRTUAL COPIES\ni\n\nsKEYS\n+1.9%\nVirtual KEYS\n$1.063\nsH2O\n−6.7%\nVirtual H2O\n$0.10767\nsGOLD\n+1.6%\nVirtual gold\n$0.84393\nsPARAG"
+    },
+    {
+      "m0": "ch-boards",
+      "opened": true,
+      "text": "9:41\n●●● ▲ ▮\n≡\nGUIDE ✓\n$10,038\n40,000 gold\n40 H2O\nDay 1\n11\nBTC\nETH\nSOL\ni\nPRO\nACTIVITY\nITEM TERMINAL\nQUANTUM REFORGE\nINVENTORY\nLEADERBOARDS\nWALLET\nSTREAK\nDAILY CHALLENGE\nACHIEVEMENTS\nHIGHWAY PASS\nLIVE EVENTS\nVIP\nORDERS\nCLASH\nFIGHT ARENA\nMINERIFT\nBTC FALL\nSEFER\nHUNT\nTME\nHONEST PART\nGAMES\nTUTORIALS\nSETTINGS\nNOTIFICATIONS\nLFA Rank ›\nLeaderboard standings.\n▤\n🏆 HALL OF FAME\nThis board cannot be bought.\nRank is raw taps inside the 3.7 s phase. Items, VIP and subscriptions move nothing here.\nDaily ▾\nLaser Focus Again ▾\nRANK\nUSERNAME\nSCORE\ndecision ◯⚡● STILL HAND YOU\n83\nelnurkarimov ◯⚡●\nNOT YET\n@amber"
+    }
+  ]
+}
