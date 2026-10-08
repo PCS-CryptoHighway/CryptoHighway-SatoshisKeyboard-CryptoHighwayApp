@@ -329,3 +329,59 @@ describe('(3) no mint button while the game server mints nothing (KARAR 76)', ()
     expect(src).toContain('useGame.getState().convertLfa(')
   })
 })
+
+// (4) KARAR 75 (b), Server Blok 73 (sk-manip-klavye 79694fd9): a manipulation position is opened on the equipped
+//     keyboard and carries it (`keyboard`, the terminal's KlavyeOzeti; null on a row from before), and the trial's end
+//     closes the manipulation positions on a trial keyboard too (`closeReason: 'trial-ended'`). The trial sheet's
+//     "positions that will close" counted the terminal's only: it counts both, from the server's two answers, and reads
+//     "—" while either is unanswered. The web reads GET /sk/manip/positions for it (held with the terminal's positions).
+describe('(4) the trial closes manipulation positions too: the sheet counts them (KARAR 75 b)', async () => {
+  const manip = await import('../src/api/manip')
+  const { useServerTerminal } = await import('../src/store/sunucu/terminal')
+  const { useIlerleme } = await import('../src/store/sunucu/ilerleme')
+  const G = liveT('liveGrowth')
+  const KB = (id: string | null) => ({ id, name: id ?? 'Standard', tier: 'standard', plus: 0, leverage: 5, serial: null, legend: false, trialEndsAt: null })
+  const row = (id: string, status: string, keyboard: unknown, closeReason: unknown = null) => ({ id, instrument: 'L1', side: 'long', marginUsd: 100, leverage: 5, qty: 1, entry: 1, liq: 0.8, gold: 5, status, openedAt: new Date(NOW).toISOString(), closedAt: null, closePrice: null, pnlUsd: null, markPrice: 1, unrealizedUsd: 0, keyboard, closeReason })
+
+  it('parseManipPositions: the server rows, keyboard as the terminal\'s summary; an older row null; a bad shape refused', () => {
+    const out = manip.parseManipPositions({ positions: [row('m1', 'OPEN', KB('t1')), row('m2', 'CLOSED', null, 'trial-ended'), row('m3', 'OPEN', undefined)] })
+    expect(out?.map((p) => [p.id, p.status, p.keyboard?.id ?? null, p.closeReason])).toEqual([
+      ['m1', 'OPEN', 't1', null],
+      ['m2', 'CLOSED', null, 'trial-ended'],
+      ['m3', 'OPEN', null, null],
+    ])
+    expect(manip.parseManipPositions({ positions: [row('m1', 'OPEN', { id: 't1' })] })).toBeNull()
+    expect(manip.parseManipPositions({ positions: [row('m1', 'OPEN', null, 'gone')] })).toBeNull()
+    expect(manip.parseManipPositions({ open: [] })).toBeNull()
+  })
+
+  it('reads GET /sk/manip/positions with the session, held while the terminal holds its positions', () => {
+    expect(readFileSync(join(ROOT, 'src/api/manip.ts'), 'utf8')).toContain("apiGet('/sk/manip/positions', parseManipPositions, { auth: true, signal })")
+    const term = readFileSync(join(ROOT, 'src/store/sunucu/terminal.ts'), 'utf8')
+    const start = term.slice(term.indexOf('export function startServerTerminal'))
+    expect(start).toMatch(/holdPoll\('sk\/manip\/positions', POSITIONS_MS, fetchManipPositions, \(r\) => useServerTerminal\.setState\(\{ manipPositions: said\(r\) \}\), true\)/)
+    expect(term).toMatch(/useServerTerminal\.setState\(\{[^}]*manipPositions: undefined[^}]*\}, true\)/)
+  })
+
+  it('trial.end: terminal + open manipulation positions on a trial keyboard; "—" while either is unanswered', () => {
+    useIlerleme.setState({ guide: { data: { trial: { tier: 'ember', endsAt: new Date(NOW + 60_000).toISOString(), ended: false, keyboards: [{ id: 't1' }] } } as never, reason: null } })
+    useServerTerminal.setState({ positions: { data: [{ keyboard: KB('t1') }, { keyboard: KB('own') }] as never } })
+    const label = G('trial.positionsClosing')
+    expect(serverProgress().manipPositions).toBeNull()
+    expect(value('trial.end', label)).toBe('—')
+    useServerTerminal.setState({ manipPositions: { data: manip.parseManipPositions({ positions: [row('m1', 'OPEN', KB('t1')), row('m2', 'CLOSED', KB('t1'), 'trial-ended'), row('m3', 'OPEN', KB('own')), row('m4', 'OPEN', null), row('m5', 'LIQUIDATED', KB('t1'), 'liquidation')] })! } })
+    expect(serverProgress().manipPositions?.length).toBe(5)
+    expect(value('trial.end', label)).toBe('2')
+    useServerTerminal.setState({ positions: undefined })
+    expect(value('trial.end', label)).toBe('—')
+  })
+
+  it('the manip.position sheet says what the server says (mirror of 79694fd9): leverage from the equipped keyboard', () => {
+    const en = JSON.parse(readFileSync(join(ROOT, 'src/i18n/en/info.json'), 'utf8')) as Record<string, string>
+    const tr = JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr/info.json'), 'utf8')) as Record<string, string>
+    expect(en['manip.position.how.0']).toContain('The leverage comes from the keyboard you have equipped')
+    expect(en['manip.position.how.0']).not.toContain('until keyboards arrive')
+    expect(tr['manip.position.how.0']).toContain('Kaldıraç kuşandığın klavyeden gelir')
+    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('79694fd9')
+  })
+})
