@@ -3,10 +3,6 @@
     "en": "Brief",
     "tr": "Özet"
   },
-  "ai.typing": {
-    "en": "› reading the tape…",
-    "tr": "› bant okunuyor…"
-  },
   "order.problem.tp.long": {
     "en": "Take-profit must be above the price for a long.",
     "tr": "Long'da kâr al fiyatın üstünde olmalı."

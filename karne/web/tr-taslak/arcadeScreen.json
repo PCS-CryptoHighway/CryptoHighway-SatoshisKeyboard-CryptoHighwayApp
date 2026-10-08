@@ -1,8 +1,4 @@
 {
-  "desk.nextLocksIn": {
-    "en": "next round locks in ",
-    "tr": "sonraki turun kilidine "
-  },
   "toast.refund": {
     "en": "{{market}} {{n}} MIN: level, stake back",
     "tr": "{{market}} {{n}} DK: kilitle aynı seviye, yatırdığın tutar iade edildi"

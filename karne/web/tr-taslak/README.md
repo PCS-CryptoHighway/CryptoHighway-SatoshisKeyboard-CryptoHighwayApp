@@ -16,8 +16,25 @@ gerekir (kod işi, ayrı dilim).
 ## Blok 124 okuması → web Blok 129 (2026-10-09)
 `DENETIM-TR-ONAY-2026-10-09.md` (yazmayan oturum) §E: `forge.json`'un 9 satırı ONAY → `src/i18n/tr/forge.json`'a taşındı,
 pending'den ve buradan çıktı (`tier.look.*` 8 + `log.kind.keyboard` "Klavye"). `fairness.override` SOR (TR = EN; kodda çizen
-yer 0) → burada ve pending'de kalır. §G: `arcade.json › board.empty` (dosya adı Blok 114 öncesi; anahtar `arcadeScreen`)
+yer 0) → burada ve pending'de kalır. §G: `arcade.json › board.empty` (Blok 131'den beri `arcadeScreen.json`)
 TR'si 124 önerisiyle yeniden yazıldı — yazan bu dilim, onay yeni okumada.
+
+## Blok 131 temizliği (2026-10-09) — taslak yalnız bekleyeni, bugünkü EN'e karşı taşır
+Nöbet `tests/w-tr-taslak.test.ts` (D1–D6): dosya adı = i18n ad alanı · anahtar canlı EN'de · anahtar `tr-pending.json`'da ·
+taslağın `en`'i bugünkü EN. Bulunan ve düzeltilen:
+- **Ad:** `arcade.json` → `arcadeScreen.json`, `boards.json` → `leaderboards.json`, `events.json` → `eventsScreen.json`,
+  `terminal.json` → `terminalScreen.json` (Blok 112/114 ad ayrımı; aynı adlı `arcade`/`events`/`terminal` artık Server grubu).
+- **Bayat anahtar:** `forge › strike.refused.NO_FUNDS` (EN'den Blok 119 / KARAR 83'te kalktı).
+- **Yayındaki satır (82):** TR'si zaten `src/i18n/tr/<ns>.json`'da olan, pending'de olmayan satırlar taslaktan çıktı:
+  `info` 64 (ⓘ TR'si Server aynasından geliyor; 51'inde taslak sözü yayındakinden farklıydı) · `account` 4 · `launch` 4 ·
+  `lfk` 3 · `m4` 5 · `arcadeScreen › desk.nextLocksIn` · `terminalScreen › ai.typing`. Yayındakinden farklı taslak sözler
+  (`account` SK_ARENA_STAKE/SK_EVENT_BUY/SK_FOCUS_STAKE, `desk.nextLocksIn`, `m4 › preview`, `ai.typing`, `info` 51) git
+  `8c8aab8`'de durur; yayındaki söz bu dilimde değişmedi.
+- **Eski EN (6):** `fx › cutoff.rent`, `cutoff.shielded` (− → -), `throne.burned` (0.21 → 0.2100 KEYS; TR 0,2100 KEYS, KARAR 52 i) ·
+  `manipulation › chart.simBadge` EN "IN-GAME" → TR taslağı "OYUN İÇİ" (aynı rolün onaylı TR'si: `forge › picker.badge.inGame`,
+  `inventory › badge.inGame`; eski "SIM" canlı dile aykırıydı) · `transparency › eyebrow`, `addresses` EN "GENERATED" →
+  TR = EN (eski taslak da EN kopyasıydı; çeviri yeni okumanın, rol çatışması #7).
+- **Dokunulmadı:** `forge › fairness.override` (SOR) · `arcadeScreen › board.empty` (124 önerisi) — yeni TR onay okumasında.
 
 ## Onaylanan (393) — taslak değil, kaynaktan
 `scripts/tr-onay.ts` mantığıyla (Server `origin/sk` f7b4404f sk kataloğu + iOS 2.0 `origin/sk` + web'in onaylı namespace'leri):

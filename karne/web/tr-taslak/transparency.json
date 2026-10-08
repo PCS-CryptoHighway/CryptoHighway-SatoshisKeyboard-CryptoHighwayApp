@@ -1,11 +1,11 @@
 {
   "eyebrow": {
-    "en": "TRANSPARENCY · DAY {{day}} · DEMO DATA",
-    "tr": "TRANSPARENCY · DAY {{day}} · DEMO DATA"
+    "en": "TRANSPARENCY · DAY {{day}} · GENERATED DATA",
+    "tr": "TRANSPARENCY · DAY {{day}} · GENERATED DATA"
   },
   "addresses": {
-    "en": "addresses are demo accounts",
-    "tr": "addresses are demo accounts"
+    "en": "addresses are generated accounts",
+    "tr": "addresses are generated accounts"
   },
   "figure.stockSub": {
     "en": "buyback, forge, packs, fees",
