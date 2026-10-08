@@ -9,6 +9,7 @@ import { agentSay } from '../../store/agentRuntime'
 import { useQuote, useWatchSymbols } from '../../store/prices'
 import { useRealTx } from '../../store/realTx'
 import { Info } from '../info/Info'
+import { currentLang } from '../../i18n/lang'
 
 const HOLD_MS = 1_200
 const SYMBOLS = ['SOLUSDT', 'JUPUSDT', 'SIM:H2OUSD', 'SIM:KEYSUSD']
@@ -140,9 +141,9 @@ export function RealTxSheet() {
 
               {quote ? (
                 <dl className="mt-3 space-y-1 rounded-sm border border-line p-2 tabular-nums">
-                  <Row label={t('realTx.row.pay')} value={`${fmtAmount(quote.payAmount, 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue)}`} />
-                  <Row label={t('realTx.row.receive')} value={`${fmtAmount(quote.getAmount, 4)} ${quote.getToken}`} strong />
-                  <Row label={t('realTx.row.minimum')} value={`${fmtAmount(quote.minReceived, 4)} ${quote.getToken}`} />
+                  <Row label={t('realTx.row.pay')} value={`${fmtAmount(quote.payAmount, currentLang(), 6)} ${quote.payToken}`} note={`≈ ${fmtUsd(quote.usdValue, currentLang())}`} />
+                  <Row label={t('realTx.row.receive')} value={`${fmtAmount(quote.getAmount, currentLang(), 4)} ${quote.getToken}`} strong />
+                  <Row label={t('realTx.row.minimum')} value={`${fmtAmount(quote.minReceived, currentLang(), 4)} ${quote.getToken}`} />
                   <Row label={t('realTx.row.route')} value={quote.route.join(' → ')} />
                   <Row label={t('realTx.row.impact')} value={quote.priceImpactPct < 0.001 ? '<0.001%' : `${quote.priceImpactPct.toFixed(3)}%`} />
                   <Row label={t('realTx.row.fee')} value={`${quote.networkFeeSol} SOL`} />
@@ -151,7 +152,7 @@ export function RealTxSheet() {
                 <p className="mt-3 text-amber-dim">{t('realTx.loading')}</p>
               )}
               <p className="mt-1.5 text-[10px] tabular-nums text-amber-faint">
-                SOL {sol ? `$${fmtPrice(sol.price)} ${sol.status === 'live' ? 'LIVE' : 'OFFLINE'}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price)}` : 'OFFLINE'} · H2O {h2o ? `$${fmtPrice(h2o.price)}` : 'OFFLINE'} · KEYS {keys ? `$${fmtPrice(keys.price)}` : 'OFFLINE'}
+                SOL {sol ? `$${fmtPrice(sol.price, currentLang())} ${sol.status === 'live' ? 'LIVE' : 'OFFLINE'}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price, currentLang())}` : 'OFFLINE'} · H2O {h2o ? `$${fmtPrice(h2o.price, currentLang())}` : 'OFFLINE'} · KEYS {keys ? `$${fmtPrice(keys.price, currentLang())}` : 'OFFLINE'}
               </p>
 
               <p className="mt-3 rounded-sm border border-ember/70 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{t('realTx.warning')}</p>

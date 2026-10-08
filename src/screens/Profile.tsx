@@ -13,6 +13,7 @@ import { ServerLine } from '../components/guide/ServerLine'
 import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
 import { useGame } from '../store/store'
 import { useTranslation } from '../i18n'
+import { currentLang } from '../i18n/lang'
 
 type Filter = 'all' | Mode
 
@@ -56,17 +57,17 @@ function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
   const last = points[points.length - 1]!
   const up = last >= 0
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('profile.curveLabel', { value: fmtSignedUsd(last) })}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('profile.curveLabel', { value: fmtSignedUsd(last, currentLang()) })}>
       <path d={`${line}L${x(points.length - 1)},${y(0)}L${x(0)},${y(0)}Z`} className={up ? 'fill-data/10' : 'fill-ember/10'} />
       <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} className="stroke-line" strokeDasharray="4 4" />
       <path d={line} fill="none" className={up ? 'stroke-data' : 'stroke-ember'} strokeWidth={2} strokeLinejoin="round" />
       <circle cx={x(points.length - 1)} cy={y(last)} r={4} className={up ? 'fill-data' : 'fill-ember'} />
       <text x={P + 2} y={y(max) + 11} className="fill-amber-dim text-[10px]">
-        {fmtSignedUsd(max)}
+        {fmtSignedUsd(max, currentLang())}
       </text>
       {min < 0 && (
         <text x={P + 2} y={y(min) - 4} className="fill-amber-dim text-[10px]">
-          {fmtSignedUsd(min)}
+          {fmtSignedUsd(min, currentLang())}
         </text>
       )}
     </svg>
@@ -134,12 +135,12 @@ export function Profile() {
 
   // [catalog key, value, note]; labels read `profile.tile.<key>`.
   const tiles: Array<[string, string, string?]> = [
-    ['closed', fmtInt(stats.n)],
+    ['closed', fmtInt(stats.n, currentLang())],
     ['winRate', `${stats.winRate.toFixed(0)}%`, t('profile.winsOf', { wins: stats.wins, n: stats.n })],
-    ['net', fmtSignedUsd(stats.net), t('profile.afterCosts')],
-    ['average', fmtPct(stats.avgPct)],
-    ['volume', fmtUsd(stats.volume)],
-    ['liquidations', fmtInt(stats.liquidations)],
+    ['net', fmtSignedUsd(stats.net, currentLang()), t('profile.afterCosts')],
+    ['average', fmtPct(stats.avgPct, currentLang())],
+    ['volume', fmtUsd(stats.volume, currentLang())],
+    ['liquidations', fmtInt(stats.liquidations, currentLang())],
   ]
 
   return (
@@ -217,11 +218,11 @@ export function Profile() {
                     <li key={tr.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-line/60 py-1.5 tabular-nums last:border-b-0">
                       <span className="text-amber-faint">{new Date(tr.closedAt).toISOString().slice(5, 16).replace('T', ' ')}</span>
                       <span className="min-w-0 truncate">
-                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage)} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode ?? 'fun'}`)}</span>
+                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode ?? 'fun'}`)}</span>
                         {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
                       <span className={tr.pnlNet >= 0 ? 'text-data' : 'text-ember'}>
-                        {fmtSignedUsd(tr.pnlNet)} <span className="hidden sm:inline">· {fmtPct(tr.pnlPct)}</span>
+                        {fmtSignedUsd(tr.pnlNet, currentLang())} <span className="hidden sm:inline">· {fmtPct(tr.pnlPct, currentLang())}</span>
                       </span>
                     </li>
                   ))}
@@ -243,11 +244,11 @@ export function Profile() {
                   <p className="text-[10px] text-amber-dim">{t(`card.scope.${filter}`)}</p>
                 </div>
               </div>
-              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${stats.net >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(stats.net)}</p>
+              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${stats.net >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(stats.net, currentLang())}</p>
               <dl className="mt-2 grid grid-cols-3 gap-2 text-xs tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.trades')}</dt>
-                  <dd className="text-amber">{fmtInt(stats.n)}</dd>
+                  <dd className="text-amber">{fmtInt(stats.n, currentLang())}</dd>
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.winRate')}</dt>
@@ -255,7 +256,7 @@ export function Profile() {
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.best')}</dt>
-                  <dd className="text-amber">{stats.best ? fmtPct(stats.best.pnlPct) : '—'}</dd>
+                  <dd className="text-amber">{stats.best ? fmtPct(stats.best.pnlPct, currentLang()) : '—'}</dd>
                 </div>
               </dl>
               <p className="mt-3 font-mono text-[10px] text-amber-faint">
@@ -276,7 +277,7 @@ export function Profile() {
               )}
               {tamper && (
                 <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`mt-2 text-xs ${tamper.ok ? 'text-data' : 'text-ember'}`}>
-                  {t('card.tamperResult', { from: fmtSignedUsd(tamper.from), to: fmtSignedUsd(tamper.to) })} {tamper.ok ? t('card.stillValid') : t('card.fails')}
+                  {t('card.tamperResult', { from: fmtSignedUsd(tamper.from, currentLang()), to: fmtSignedUsd(tamper.to, currentLang()) })} {tamper.ok ? t('card.stillValid') : t('card.fails')}
                 </motion.p>
               )}
             </div>
@@ -291,16 +292,16 @@ export function Profile() {
               <dl className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
-                  <dd className="text-amber">{fmtKeys(keysEarned, 2)}</dd>
+                  <dd className="text-amber">{fmtKeys(keysEarned, currentLang(), 2)}</dd>
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.h2o')}</dt>
-                  <dd className="text-amber">{fmtAmount(h2oEarned, 2)} H2O</dd>
+                  <dd className="text-amber">{fmtAmount(h2oEarned, currentLang(), 2)} H2O</dd>
                 </div>
                 <div className="col-span-2">
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.best')}</dt>
                   <dd className="text-amber">
-                    {bestLine?.rank != null ? `#${fmtInt(bestLine.rank)} · ${t(`fx:cutoff.lane.${bestLine.lane}`, { defaultValue: bestLine.label })}` : t('cutoffs.none')}
+                    {bestLine?.rank != null ? `#${fmtInt(bestLine.rank, currentLang())} · ${t(`fx:cutoff.lane.${bestLine.lane}`, { defaultValue: bestLine.label })}` : t('cutoffs.none')}
                   </dd>
                 </div>
               </dl>

@@ -22,9 +22,9 @@ const span = (ms: number) => {
 const mintCost: LiveFn = ({ game, quote }) => {
   const solUsd = quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback
   return [
-    ['SOL price', fmtUsd(solUsd)],
-    ['Mint cost now', `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 1)} H2O`],
-    ['Your H2O', fmtAmount(game.balances.h2o, 1)],
+    ['SOL price', fmtUsd(solUsd, 'en')],
+    ['Mint cost now', `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 'en', 1)} H2O`],
+    ['Your H2O', fmtAmount(game.balances.h2o, 'en', 1)],
   ]
 }
 
@@ -34,8 +34,8 @@ const dice: LiveFn = ({ game }) => {
   return [
     ['Committed seed hash', `${game.dice.hash.slice(0, 16)}…`],
     ['Your seed', game.dice.clientSeed],
-    ['Next nonce', fmtInt(game.dice.nonce)],
-    ['Rolls until the seed is revealed', fmtInt(every - (game.dice.nonce % every))],
+    ['Next nonce', fmtInt(game.dice.nonce, 'en')],
+    ['Rolls until the seed is revealed', fmtInt(every - (game.dice.nonce % every), 'en')],
   ]
 }
 
@@ -44,9 +44,9 @@ const voteWeight: LiveFn = ({ game }) => {
   const forgeKey = game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0)
   const lockedKey = game.votes.filter((v) => !v.returned).reduce((n, v) => n + v.lockedKey, 0)
   return [
-    ['Keyboards’ forge KEYS', fmtKeys(forgeKey, 2)],
-    ['Locked for votes', fmtKeys(lockedKey, 2)],
-    ['KEYS in wallet', fmtKeys(game.balances.key, 2)],
+    ['Keyboards’ forge KEYS', fmtKeys(forgeKey, 'en', 2)],
+    ['Locked for votes', fmtKeys(lockedKey, 'en', 2)],
+    ['KEYS in wallet', fmtKeys(game.balances.key, 'en', 2)],
   ]
 }
 
@@ -55,7 +55,7 @@ const keeper: LiveFn = (ctx) => {
   const current = ctx.game.legend.chain[0] ?? worldKeepers(ctx.game.worldSeed, anchorDay(ctx))[0]
   if (!current) return []
   return [
-    ['Keeper', `No. ${fmtInt(current.no)} · ${current.handle}`],
+    ['Keeper', `No. ${fmtInt(current.no, 'en')} · ${current.handle}`],
     ['Held', fmtDays(daysHeld(current, ctx.now))],
   ]
 }
@@ -63,25 +63,25 @@ const keeper: LiveFn = (ctx) => {
 // Live values for the forge, packs, inventory, legend and community sheets.
 export const FORGE_LIVE: LiveMap = {
   'forge.recipe': ({ game }) => [
-    ['Copy Scrolls', fmtInt(game.scrolls.copy + game.scrolls.copyNft)],
-    ['Boost Scrolls', fmtInt(game.scrolls.boost + game.scrolls.boostNft)],
-    ['gold', fmtAmount(game.balances.gold)],
-    ['Virtual $', fmtUsd(game.balances.usd)],
+    ['Copy Scrolls', fmtInt(game.scrolls.copy + game.scrolls.copyNft, 'en')],
+    ['Boost Scrolls', fmtInt(game.scrolls.boost + game.scrolls.boostNft, 'en')],
+    ['gold', fmtAmount(game.balances.gold, 'en')],
+    ['Virtual $', fmtUsd(game.balances.usd, 'en')],
   ],
   'forge.keys': ({ game }) => [
-    ['First KEYS step', fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), 4)],
-    ['Ratio per step', fmtNum(FORGE_PARAMS.keysRatio, 5)],
-    ['One full curve', `${fmtInt(keysForFullCurve(FORGE_PARAMS))} KEYS`],
-    ['Your KEYS', fmtKeys(game.balances.key, 4)],
+    ['First KEYS step', fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), 'en', 4)],
+    ['Ratio per step', fmtNum(FORGE_PARAMS.keysRatio, 'en', 5)],
+    ['One full curve', `${fmtInt(keysForFullCurve(FORGE_PARAMS), 'en')} KEYS`],
+    ['Your KEYS', fmtKeys(game.balances.key, 'en', 4)],
   ],
   'forge.master': ({ game }) => {
     const master = game.masters[0]
     if (!master) return []
     const key = stepCost(nextStep(master), FORGE_PARAMS).key
     return [
-      ['Master', `${tierName(master.tier)} +${fmtInt(master.plus)}`],
-      ['Caps items at level', fmtInt(globalLevel(master))],
-      ['KEYS for its next step', key > 0 ? fmtKeys(key, 4) : 'none'],
+      ['Master', `${tierName(master.tier)} +${fmtInt(master.plus, 'en')}`],
+      ['Caps items at level', fmtInt(globalLevel(master), 'en')],
+      ['KEYS for its next step', key > 0 ? fmtKeys(key, 'en', 4) : 'none'],
     ]
   },
   'forge.dice': dice,
@@ -90,34 +90,34 @@ export const FORGE_LIVE: LiveMap = {
     if (!kb) return []
     return [
       ['Equipped keyboard', displayName(kb)],
-      ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus))],
-      ['Levels before it transforms', kb.tier === 'pal' ? 'none: the top of the ladder' : fmtInt(TIER_BY_ID[kb.tier].levels - kb.plus)],
+      ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus), 'en')],
+      ['Levels before it transforms', kb.tier === 'pal' ? 'none: the top of the ladder' : fmtInt(TIER_BY_ID[kb.tier].levels - kb.plus, 'en')],
     ]
   },
   'forge.nft': mintCost,
-  'forge.hot': ({ game }) => [['Successes in a row', fmtInt(game.forgeHot)]],
+  'forge.hot': ({ game }) => [['Successes in a row', fmtInt(game.forgeHot, 'en')]],
   'packs.odds': dice,
   'packs.currency': ({ game }) => [
-    ['gold', fmtAmount(game.balances.gold)],
-    ['H2O', fmtAmount(game.balances.h2o)],
-    ['KEYS', fmtKeys(game.balances.key, 2)],
+    ['gold', fmtAmount(game.balances.gold, 'en')],
+    ['H2O', fmtAmount(game.balances.h2o, 'en')],
+    ['KEYS', fmtKeys(game.balances.key, 'en', 2)],
   ],
   'packs.gift': ({ game }) => [['Gift pack', game.giftPackOpened ? 'opened' : 'not opened yet']],
   'inventory.weight': ({ game }) => [
-    ['Keyboards’ forge KEYS', fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), 4)],
-    ['Master’s forge KEYS, not counted', fmtKeys(game.masters[0]?.keysSpent ?? 0, 4)],
+    ['Keyboards’ forge KEYS', fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), 'en', 4)],
+    ['Master’s forge KEYS, not counted', fmtKeys(game.masters[0]?.keysSpent ?? 0, 'en', 4)],
   ],
   'inventory.nft': mintCost,
   'inventory.cosmetics': ({ game }) => [
-    ['Owned', fmtInt(game.cosmetics.length)],
-    ['Converted to Core NFTs', fmtInt(game.cosmetics.filter((c) => c.nft != null).length)],
+    ['Owned', fmtInt(game.cosmetics.length, 'en')],
+    ['Converted to Core NFTs', fmtInt(game.cosmetics.filter((c) => c.nft != null).length, 'en')],
   ],
   'legend.page': keeper,
   'legend.keeper': keeper,
   'legend.handoff': ({ game }) => [
-    ['Price', `${fmtInt(LEGEND_PRICE_KEY)} key (${fmtKeys(LEGEND_PRICE_KEY, 2)})`],
-    ['Your KEYS', fmtKeys(game.balances.key, 2)],
-    ['Your Primal Ancient Legendary keyboards', fmtInt(game.keyboards.filter((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend).length)],
+    ['Price', `${fmtInt(LEGEND_PRICE_KEY, 'en')} key (${fmtKeys(LEGEND_PRICE_KEY, 'en', 2)})`],
+    ['Your KEYS', fmtKeys(game.balances.key, 'en', 2)],
+    ['Your Primal Ancient Legendary keyboards', fmtInt(game.keyboards.filter((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend).length, 'en')],
   ],
   'legend.shield': ({ game, now }) => {
     const yours = game.legend.chain[0]?.you === true
@@ -125,12 +125,12 @@ export const FORGE_LIVE: LiveMap = {
     return [
       ['Keeper today', shielded ? 'protected' : 'vulnerable'],
       ['Next cutoff in', fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
-      ['Daily shield', fmtKeys(PROTECTION_KEY, 0)],
+      ['Daily shield', fmtKeys(PROTECTION_KEY, 'en', 0)],
     ]
   },
   'legend.weight': ({ game }) => {
     const held = game.keyboards.find((k) => k.legend)
-    return held ? [['Its weight now', fmtKeys(held.keysSpent, 2)]] : []
+    return held ? [['Its weight now', fmtKeys(held.keysSpent, 'en', 2)]] : []
   },
   'council.seats': ({ game, now }) => {
     const { seats } = council(palOwners(game.worldSeed, dayIndex(now)))
@@ -145,7 +145,7 @@ export const FORGE_LIVE: LiveMap = {
     const { live } = hallOfChampions(ctx.game.worldSeed, anchorDay(ctx), DEMO.seasons.lengthDays)
     const day = Math.min(DEMO.seasons.lengthDays, Math.floor((ctx.now - live.from) / DAY_MS) + 1)
     return [
-      ['Live season', `Season ${fmtInt(live.season)} · day ${fmtInt(day)} of ${fmtInt(DEMO.seasons.lengthDays)}`],
+      ['Live season', `Season ${fmtInt(live.season, 'en')} · day ${fmtInt(day, 'en')} of ${fmtInt(DEMO.seasons.lengthDays, 'en')}`],
       ['Ends in', span(live.to - ctx.now)],
     ]
   },
@@ -154,7 +154,7 @@ export const FORGE_LIVE: LiveMap = {
     if (!season) return []
     const left = season.to + DEMO.seasons.disputeDays * DAY_MS - ctx.now
     return [
-      [`Season ${fmtInt(season.season)} reward`, `${fmtInt(DEMO.seasons.championKeys)} KEYS`],
+      [`Season ${fmtInt(season.season, 'en')} reward`, `${fmtInt(DEMO.seasons.championKeys, 'en')} KEYS`],
       ['Dispute window', left > 0 ? `${span(left)} left` : 'closed'],
     ]
   },

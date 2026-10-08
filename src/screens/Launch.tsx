@@ -8,7 +8,7 @@ import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtCompact, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtCompact, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -17,6 +17,7 @@ import { RUG_DROP, recentChange, rugDrop, tokenStatus, type TokenDef, type Token
 import { useGame, type LaunchResult } from '../store/store'
 import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
 import { palette } from '../theme/palette'
+import { currentLang } from '../i18n/lang'
 
 const STATUS: Record<TokenStatus, { labelKey: string; className: string }> = {
   new: { labelKey: 'status.new', className: 'border-amber text-amber' },
@@ -106,7 +107,7 @@ function LaunchForm() {
     play('whoosh', { gain: 0.7 })
     play('stamp', { gain: 0.5 })
     emitAt(target, 'ember', 40, 1.2)
-    pushToast({ tone: 'good', title: msg('launch:toast.live', { ticker: r.def.ticker }), body: devBuy > 0 ? msg('launch:toast.liveDevBuy', { amount: fmtUsd(devBuy) }) : msg('launch:toast.liveNoDevBuy') })
+    pushToast({ tone: 'good', title: msg('launch:toast.live', { ticker: r.def.ticker }), body: devBuy > 0 ? msg('launch:toast.liveDevBuy', { amount: fmtUsd(devBuy, currentLang()) }) : msg('launch:toast.liveNoDevBuy') })
   }
 
   return (
@@ -133,7 +134,7 @@ function LaunchForm() {
       <div className="mt-1 grid grid-cols-4 gap-1">
         {DEMO.manipulation.devBuys.map((a) => (
           <button key={a} type="button" onPointerDown={() => setDevBuy(a)} className={`rounded-sm border px-1 py-1 tabular-nums ${devBuy === a ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
-            {a === 0 ? t('form.devBuyNone') : `$${fmtInt(a)}`}
+            {a === 0 ? t('form.devBuyNone') : fmtUsd(a, currentLang())}
           </button>
         ))}
       </div>
@@ -157,8 +158,8 @@ function LaunchForm() {
       </div>
       <p className="mt-3 tabular-nums text-amber-dim">
         {devBuy > 0
-          ? t('form.costDevBuy', { gold: DEMO.manipulation.launchFeeGold, amount: fmtUsd(devBuy), cap: fmtCompact(marketCap(newCurve(vestPct))) })
-          : t('form.cost', { gold: DEMO.manipulation.launchFeeGold, cap: fmtCompact(marketCap(newCurve(vestPct))) })}{' '}
+          ? t('form.costDevBuy', { gold: DEMO.manipulation.launchFeeGold, amount: fmtUsd(devBuy, currentLang()), cap: fmtUsdShort(marketCap(newCurve(vestPct)), currentLang()) })
+          : t('form.cost', { gold: DEMO.manipulation.launchFeeGold, cap: fmtUsdShort(marketCap(newCurve(vestPct)), currentLang()) })}{' '}
         <Info id="launch.curve" className="align-middle" />
       </p>
       <button type="button" disabled={!wallet || usd + 1e-9 < devBuy} onPointerDown={(e) => launch(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold tracking-[0.1em] text-ink disabled:opacity-40">
@@ -203,7 +204,7 @@ function YourTokens({ now }: { now: number }) {
                       {def.you ? t('bags.yourLaunch') : t('bags.bag')} · {t(STATUS[tokenStatus(def, state, now)].labelKey).toLowerCase()}
                     </span>
                   </span>
-                  <span className={tokens === 0 ? 'text-amber-dim' : value >= cost ? 'text-data' : 'text-ember'}>{tokens > 0 ? `${fmtUsd(value)} (${fmtSignedUsd(value - cost)})` : t('bags.sold')}</span>
+                  <span className={tokens === 0 ? 'text-amber-dim' : value >= cost ? 'text-data' : 'text-ember'}>{tokens > 0 ? `${fmtUsd(value, currentLang())} (${fmtSignedUsd(value - cost, currentLang())})` : t('bags.sold')}</span>
                 </button>
               </li>
             )
@@ -243,10 +244,10 @@ function FeedCard({ def, state, now, selected }: { def: TokenDef; state: TokenSt
         </span>
         <span className="relative mt-2 flex items-center justify-between gap-2 tabular-nums">
           <span>
-            {t('feed.mcap')} <b className="text-amber">${fmtCompact(marketCap(state.curve))}</b>
+            {t('feed.mcap')} <b className="text-amber">{fmtUsdShort(marketCap(state.curve), currentLang())}</b>
           </span>
-          <span className="text-amber-dim">{t('feed.holders', { n: fmtInt(state.holders) })}</span>
-          <span className={change >= 0 ? 'text-data' : 'text-ember'}>{t('feed.change5m', { pct: fmtPct(change * 100, 1) })}</span>
+          <span className="text-amber-dim">{t('feed.holders', { n: fmtInt(state.holders, currentLang()) })}</span>
+          <span className={change >= 0 ? 'text-data' : 'text-ember'}>{t('feed.change5m', { pct: fmtPct(change * 100, currentLang(), 1) })}</span>
         </span>
         <span className="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-panel-2">
           <span className={`absolute inset-y-0 left-0 ${status === 'graduated' ? 'bg-data' : status === 'rugged' ? 'bg-ember' : 'bg-amber'}`} style={{ width: `${Math.max(2, progress * 100)}%` }} />
@@ -302,7 +303,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
     play(won ? 'chime' : 'hiss', { gain: 0.45 })
     emitAt(target, won ? 'keycap' : 'steam', 16, 0.8)
     if (args.dev) setConfirmRug(false)
-    if (r.pnl != null) pushToast({ tone: won ? 'good' : 'risk', title: msg('launch:toast.sold', { ticker: def.ticker }), body: msg('launch:toast.soldBody', { amount: fmtUsd(r.quote), pnl: fmtSignedUsd(r.pnl) }) })
+    if (r.pnl != null) pushToast({ tone: won ? 'good' : 'risk', title: msg('launch:toast.sold', { ticker: def.ticker }), body: msg('launch:toast.soldBody', { amount: fmtUsd(r.quote, currentLang()), pnl: fmtSignedUsd(r.pnl, currentLang()) }) })
   }
 
   const claim = (target: Element | null) => {
@@ -310,7 +311,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
     if (n <= 0) return
     play('chime', { gain: 0.5 })
     emitAt(target, 'keycap', 16, 0.8)
-    pushToast({ tone: 'good', title: msg('launch:toast.claimed', { amount: fmtUsd(n) }), body: msg('launch:toast.claimedBody') })
+    pushToast({ tone: 'good', title: msg('launch:toast.claimed', { amount: fmtUsd(n, currentLang()) }), body: msg('launch:toast.claimedBody') })
   }
 
   return (
@@ -335,24 +336,24 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
           <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
             {t('detail.price')} <Info id="launch.curve" />
           </p>
-          <p className="font-bold text-amber">${fmtPrice(price)}</p>
+          <p className="font-bold text-amber">${fmtPrice(price, currentLang())}</p>
         </div>
         <div>
           <p className="text-[10px] tracking-[0.15em] text-amber-dim">{t('detail.marketCap')}</p>
-          <p className="font-bold text-amber">${fmtCompact(marketCap(state.curve))}</p>
+          <p className="font-bold text-amber">{fmtUsdShort(marketCap(state.curve), currentLang())}</p>
         </div>
         <div>
           <p className="text-[10px] tracking-[0.15em] text-amber-dim">{t('detail.holders')}</p>
-          <p className="font-bold text-amber">{fmtInt(state.holders)}</p>
+          <p className="font-bold text-amber">{fmtInt(state.holders, currentLang())}</p>
         </div>
       </div>
 
       <div className="mt-3">
         <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
           <span className="flex items-center gap-1.5 text-amber-dim">
-            {state.curve.graduated ? t('detail.graduated') : t('detail.raised', { raised: fmtUsd(state.curve.raised), goal: fmtUsd(CURVE.graduationQuote) })} <Info id="launch.graduation" />
+            {state.curve.graduated ? t('detail.graduated') : t('detail.raised', { raised: fmtUsd(state.curve.raised, currentLang()), goal: fmtUsd(CURVE.graduationQuote, currentLang()) })} <Info id="launch.graduation" />
           </span>
-          {!state.curve.graduated && <span className="text-amber">{t('detail.toGo', { amount: fmtUsd(toGraduate) })}</span>}
+          {!state.curve.graduated && <span className="text-amber">{t('detail.toGo', { amount: fmtUsd(toGraduate, currentLang()) })}</span>}
         </div>
         <div className="relative mt-1.5 h-2.5 rounded-full bg-panel-2">
           <div className={`absolute inset-y-0 left-0 rounded-full ${state.curve.graduated ? 'bg-data' : status === 'rugged' ? 'bg-ember' : 'bg-amber'}`} style={{ width: `${Math.max(1.5, graduationProgress(state.curve) * 100)}%` }} />
@@ -384,21 +385,21 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
       <div className="mt-3 rounded-md border border-line p-2.5">
         <p className="flex justify-between text-[10px] tracking-[0.2em] text-amber-dim">
           <span>{t('buy.title', { ticker: def.ticker })}</span>
-          <span className="tabular-nums tracking-normal">{t('buy.balance', { amount: fmtUsd(usd) })}</span>
+          <span className="tabular-nums tracking-normal">{t('buy.balance', { amount: fmtUsd(usd, currentLang()) })}</span>
         </p>
         <div className="mt-1.5 grid grid-cols-4 gap-1">
           {DEMO.manipulation.buys.map((a) => (
             <button key={a} type="button" onPointerDown={() => setAmount(a)} className={`rounded-sm border px-1 py-1 tabular-nums ${amount === a ? 'border-data bg-data text-ink' : 'border-line text-amber'}`}>
-              ${fmtInt(a)}
+              {fmtUsdShort(a, currentLang())}
             </button>
           ))}
         </div>
         <p className="mt-1.5 tabular-nums text-amber-dim">
-          {t('buy.preview', { tokens: fmtCompact(buyPreview.out), pct: fmtPct(buyMove * 100, 1) })}
+          {t('buy.preview', { tokens: fmtCompact(buyPreview.out, currentLang()), pct: fmtPct(buyMove * 100, currentLang(), 1) })}
           {buyPreview.graduatedNow ? ` ${t('buy.graduates')}` : ''} <Info id="launch.curve" className="align-middle" />
         </p>
         <button type="button" disabled={!wallet || usd + 1e-9 < amount} onPointerDown={(e) => trade({ side: 'buy', quote: amount }, e.currentTarget)} className="pressable mt-2 w-full rounded-md bg-data px-3 py-1.5 font-bold text-ink disabled:opacity-40">
-          {wallet ? t('buy.button', { amount: fmtUsd(amount) }) : t('buy.connect')}
+          {wallet ? t('buy.button', { amount: fmtUsd(amount, currentLang()) }) : t('buy.connect')}
         </button>
       </div>
 
@@ -407,7 +408,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
           <p className="flex justify-between gap-2">
             <span className="text-[10px] tracking-[0.2em] text-amber-dim">{t('bag.title')}</span>
             <span>
-              {t('bag.holding', { tokens: fmtCompact(bag.tokens), cost: fmtUsd(bag.cost) })}
+              {t('bag.holding', { tokens: fmtCompact(bag.tokens, currentLang()), cost: fmtUsd(bag.cost, currentLang()) })}
             </span>
           </p>
           <p className="mt-0.5 flex justify-between gap-2">
@@ -415,7 +416,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
               {t('bag.ifSold')} <Info id="launch.bags" />
             </span>
             <b className={bagValue >= bag.cost ? 'text-data' : 'text-ember'}>
-              {fmtUsd(bagValue)} ({fmtSignedUsd(bagValue - bag.cost)})
+              {fmtUsd(bagValue, currentLang())} ({fmtSignedUsd(bagValue - bag.cost, currentLang())})
             </b>
           </p>
           <div className="mt-1.5 grid grid-cols-3 gap-1">
@@ -436,7 +437,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
               {t('own.creatorFees')} <Info id="launch.fees" />
             </span>
             <span className="flex items-center gap-2">
-              <b className="text-amber">{fmtUsd(fees)}</b>
+              <b className="text-amber">{fmtUsd(fees, currentLang())}</b>
               <button type="button" disabled={fees < 0.01} onPointerDown={(e) => claim(e.currentTarget)} className="pressable rounded-sm border border-amber px-2 py-0.5 font-bold text-amber disabled:opacity-40">
                 {t('own.claim')}
               </button>
@@ -447,7 +448,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
               <p className="mt-2 flex justify-between gap-2">
                 <span className="text-amber-dim">{t('own.launchBag')}</span>
                 <span>
-                  {t('own.launchBagValue', { tokens: fmtCompact(launchBag.tokens), value: fmtUsd(launchBagValue), pnl: fmtSignedUsd(launchBagValue - launchBag.cost) })}
+                  {t('own.launchBagValue', { tokens: fmtCompact(launchBag.tokens, currentLang()), value: fmtUsd(launchBagValue, currentLang()), pnl: fmtSignedUsd(launchBagValue - launchBag.cost, currentLang()) })}
                 </span>
               </p>
               <button
@@ -455,7 +456,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
                 onPointerDown={(e) => (confirmRug ? trade({ side: 'sell', tokens: launchBag.tokens, dev: true }, e.currentTarget) : setConfirmRug(true))}
                 className={`pressable mt-1.5 w-full rounded-md border-2 px-3 py-1.5 font-bold ${confirmRug ? 'border-ember bg-ember text-ink' : 'border-ember text-ember'}`}
               >
-                {confirmRug ? t('own.confirmSell', { amount: fmtUsd(launchBagValue) }) : t(isRug ? 'own.rugSell' : 'own.sell', { pct: fmtPct(bagDrop * 100, 0) })}
+                {confirmRug ? t('own.confirmSell', { amount: fmtUsd(launchBagValue, currentLang()) }) : t(isRug ? 'own.rugSell' : 'own.sell', { pct: fmtPct(bagDrop * 100, currentLang(), 0) })}
               </button>
               <p className="mt-1 flex items-center gap-1.5 text-[11px] text-amber-dim">
                 {confirmRug ? (isRug ? t('own.rugWarning') : t('own.saleShown')) : t('own.rugRule')} <Info id="launch.rug" />
@@ -489,7 +490,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
                   <span className={`inline-block w-12 rounded-sm text-center text-[9px] font-bold tracking-[0.1em] ${k.className}`}>{k.labelKey ? t(k.labelKey) : ''}</span>
                   <span className="min-w-0 flex-1 truncate text-amber-dim">{who}</span>
                   <span className={tx.side === 'buy' ? 'text-data' : 'text-ember'}>
-                    {tx.side === 'buy' ? t('trades.buy', { amount: fmtUsd(tx.quote) }) : t('trades.sell', { amount: fmtUsd(tx.quote) })}
+                    {tx.side === 'buy' ? t('trades.buy', { amount: fmtUsd(tx.quote, currentLang()) }) : t('trades.sell', { amount: fmtUsd(tx.quote, currentLang()) })}
                   </span>
                 </li>
               )
@@ -541,7 +542,7 @@ export function Launch() {
       known.add(def.id)
       if (first || def.id === selected?.def.id) continue
       play('whoosh', { gain: 0.4 })
-      pushToast({ tone: 'good', title: msg('launch:toast.graduated', { ticker: def.ticker }), body: msg('launch:toast.graduatedBody', { cap: fmtCompact(marketCap(state.curve)) }) })
+      pushToast({ tone: 'good', title: msg('launch:toast.graduated', { ticker: def.ticker }), body: msg('launch:toast.graduatedBody', { cap: fmtUsdShort(marketCap(state.curve), currentLang()) }) })
     }
   })
 

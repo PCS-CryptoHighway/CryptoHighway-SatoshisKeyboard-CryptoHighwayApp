@@ -22,6 +22,7 @@ import { PriceChart } from './terminal/PriceChart'
 import { useM4Crowd } from '../store/sunucu/m4'
 import { ServerDuelPage } from './arena/ServerArena'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
+import { currentLang } from '../i18n/lang'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const INTRO_MS = 2_400
@@ -187,12 +188,12 @@ function LocalArenaDuel() {
                     <Trans
                       t={t}
                       i18nKey="duel.resultPcts"
-                      values={{ youPct: fmtPct(result.youPct), them: result.opponent.handle, themPct: fmtPct(result.themPct) }}
+                      values={{ youPct: fmtPct(result.youPct, currentLang()), them: result.opponent.handle, themPct: fmtPct(result.themPct, currentLang()) }}
                       components={{ you: <b className={result.youPct >= 0 ? 'text-data' : 'text-ember'} />, them: <b className={result.themPct >= 0 ? 'text-data' : 'text-ember'} /> }}
                     />
                   </p>
                   <p className="mt-1 flex items-center justify-center gap-1.5 tabular-nums text-amber">
-                    <Trans t={t} i18nKey="duel.eloChange" values={{ before: fmtInt(result.eloBefore), after: fmtInt(result.eloAfter) }} components={{ b: <b /> }} />{' '}
+                    <Trans t={t} i18nKey="duel.eloChange" values={{ before: fmtInt(result.eloBefore, currentLang()), after: fmtInt(result.eloAfter, currentLang()) }} components={{ b: <b /> }} />{' '}
                     <span className={result.eloAfter >= result.eloBefore ? 'text-data' : 'text-ember'}>
                       ({result.eloAfter >= result.eloBefore ? '+' : ''}
                       {result.eloAfter - result.eloBefore})
@@ -217,7 +218,7 @@ function LocalArenaDuel() {
                 {MARKETS.map((m) => (
                   <button key={m.id} type="button" onPointerDown={() => setMarket(m.id)} className={`rounded-md border px-2 py-2 text-left ${market === m.id ? 'border-amber bg-amber/10' : 'border-line hover:border-amber-dim'}`}>
                     <span className="block font-bold text-amber">{m.id}</span>
-                    <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price)}` : '…'}</span>
+                    <span className="block tabular-nums text-amber-dim">{quotes[m.symbol] ? `$${fmtPrice(quotes[m.symbol]!.price, currentLang())}` : '…'}</span>
                   </button>
                 ))}
               </div>
@@ -231,11 +232,11 @@ function LocalArenaDuel() {
               <dl className="mt-3 space-y-1 tabular-nums">
                 <div className="flex justify-between gap-2">
                   <dt className="text-amber-dim">{t('duel.balanceLabel')}</dt>
-                  <dd>{t('duel.balanceValue', { amount: fmtUsd(ARENA.balance) })}</dd>
+                  <dd>{t('duel.balanceValue', { amount: fmtUsd(ARENA.balance, currentLang()) })}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
                   <dt className="text-amber-dim">{t('duel.yourKeyboard')}</dt>
-                  <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage)}` : t('duel.noneEquipped')}</dd>
+                  <dd className="truncate text-right">{kb ? `${displayName(kb)} · ${fmtLeverage(leverage, currentLang())}` : t('duel.noneEquipped')}</dd>
                 </div>
                 <div className="flex justify-between gap-2">
                   <dt className="flex items-center gap-1 text-amber-dim">
@@ -258,7 +259,7 @@ function LocalArenaDuel() {
                   {ladder.map((r) => (
                     <li key={r.handle} className={`flex justify-between rounded-sm px-1.5 py-0.5 ${r.you ? 'border border-amber bg-amber/10 font-bold text-amber' : 'text-amber-dim'}`}>
                       <span>{r.you ? (wallet?.handle ?? t('player.you')) : r.handle}</span>
-                      <span>{fmtInt(r.elo)}</span>
+                      <span>{fmtInt(r.elo, currentLang())}</span>
                     </li>
                   ))}
                 </ul>
@@ -297,7 +298,7 @@ function LocalArenaDuel() {
                   <p className="text-[10px] tracking-[0.25em] text-amber-dim">
                     {t('duel.liveKicker', { min: duel.durationMs / 60_000, market: m.name.toUpperCase() })}
                   </p>
-                  <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '…'}</p>
+                  <p className="text-2xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '…'}</p>
                 </div>
               </div>
               <span className="flex items-center gap-1.5">
@@ -310,7 +311,7 @@ function LocalArenaDuel() {
 
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <PnlBar label={wallet?.handle ?? t('player.you')} pct={youPct} scale={scale} you leading={youPct > themPct + ARENA.drawBandPct} tier={kb?.tier} />
-              <PnlBar label={`${duel.opponent.handle} · ${fmtInt(duel.opponent.elo)} · ${fmtLeverage(duel.opponent.leverage)}`} pct={themPct} scale={scale} you={false} leading={themPct > youPct + ARENA.drawBandPct} tier={duel.opponent.tier} />
+              <PnlBar label={`${duel.opponent.handle} · ${fmtInt(duel.opponent.elo, currentLang())} · ${fmtLeverage(duel.opponent.leverage, currentLang())}`} pct={themPct} scale={scale} you={false} leading={themPct > youPct + ARENA.drawBandPct} tier={duel.opponent.tier} />
             </div>
 
             <div className="relative mt-3 h-[260px]">
@@ -322,8 +323,8 @@ function LocalArenaDuel() {
             </div>
             <p className="mt-2 tabular-nums text-amber-dim">
               {duel.position && mark
-                ? t('position.open', { side: t(duel.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(duel.position.size), entry: fmtPrice(duel.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet), liq: fmtPrice(mark.liqPrice) })
-                : t(duel.trades === 1 ? 'duel.flatOne' : 'duel.flatMany', { leverage: fmtLeverage(duel.leverage), balance: fmtUsd(duel.balance), trades: duel.trades })}
+                ? t('position.open', { side: t(duel.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(duel.position.size, currentLang()), entry: fmtPrice(duel.position.entryPrice, currentLang()), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
+                : t(duel.trades === 1 ? 'duel.flatOne' : 'duel.flatMany', { leverage: fmtLeverage(duel.leverage, currentLang()), balance: fmtUsd(duel.balance, currentLang()), trades: duel.trades })}
             </p>
 
             <AnimatePresence>
@@ -333,7 +334,7 @@ function LocalArenaDuel() {
                     <KeyboardIcon tier={kb?.tier ?? 'standard'} size={76} />
                     <p className="mt-1 truncate font-bold text-amber">{wallet?.handle ?? t('player.you')}</p>
                     <p className="tabular-nums text-amber-dim">
-                      {fmtInt(duel.elo)} · {fmtLeverage(duel.leverage)}
+                      {fmtInt(duel.elo, currentLang())} · {fmtLeverage(duel.leverage, currentLang())}
                     </p>
                   </motion.div>
                   <motion.p initial={{ scale: 2.6, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 14 }} className="glow font-forge text-5xl font-bold text-ember">
@@ -343,7 +344,7 @@ function LocalArenaDuel() {
                     <KeyboardIcon tier={duel.opponent.tier} size={76} />
                     <p className="mt-1 truncate font-bold text-amber">{duel.opponent.handle}</p>
                     <p className="tabular-nums text-amber-dim">
-                      {fmtInt(duel.opponent.elo)} · {fmtLeverage(duel.opponent.leverage)}
+                      {fmtInt(duel.opponent.elo, currentLang())} · {fmtLeverage(duel.opponent.leverage, currentLang())}
                     </p>
                   </motion.div>
                 </motion.div>
@@ -356,7 +357,7 @@ function LocalArenaDuel() {
                 {t('duel.rules')} <Info id="arena.duel" />
               </p>
               <ul className="list-disc space-y-1 pl-4 text-amber-dim">
-                <li>{t('duel.rule.balance', { balance: fmtUsd(ARENA.balance) })}</li>
+                <li>{t('duel.rule.balance', { balance: fmtUsd(ARENA.balance, currentLang()) })}</li>
                 <li>{t('duel.rule.leverage')}</li>
                 <li>{t('duel.rule.bell')}</li>
                 <li>{t('duel.rule.rewards')}</li>

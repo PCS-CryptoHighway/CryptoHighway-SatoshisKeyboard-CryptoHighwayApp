@@ -8,6 +8,7 @@ import { globalLevel } from '@ch/sk-core/rules/forge'
 import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import type { ForgeItems, SkKeyboard } from '../../api/ekonomi'
 import { useForgeSelection } from './forgeSelection'
+import { currentLang } from '../../i18n/lang'
 
 function Row({ active, disabled = false, onPick, icon, title, sub, badge }: { active: boolean; disabled?: boolean; onPick: () => void; icon: ReactNode; title: string; sub: string; badge: string }) {
   return (
@@ -86,7 +87,7 @@ export function ItemPicker({ items }: { items: ForgeItems }) {
                 onPick={() => select('keyboard', k.id)}
                 icon={<KeyboardIcon tier={k.tier} size={36} />}
                 title={t('picker.keyboard.name', { tier: tierName(k.tier), plus: k.plus })}
-                sub={note ?? t('picker.keyboard.sub', { leverage: fmtLeverage(k.leverage), level: globalLevel(k) })}
+                sub={note ?? t('picker.keyboard.sub', { leverage: fmtLeverage(k.leverage, currentLang()), level: globalLevel(k) })}
                 badge={k.trialEndsAt != null ? t('picker.badge.trial') : t('picker.badge.inGame')}
               />
             )

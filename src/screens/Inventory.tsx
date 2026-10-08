@@ -18,6 +18,7 @@ import { useTranslation } from '../i18n'
 import { useForgeSelection } from './forge/forgeSelection'
 import { keyboardNote } from './forge/ItemPicker'
 import { ServerLine } from './forge/ServerLine'
+import { currentLang } from '../i18n/lang'
 
 // W5: the shelf is the game server's (GET /sk/forge/items: keyboards, Masters, scrolls). Nothing on it is an NFT and
 // nothing converts into one (M2 D8). Cosmetics come from the player's own items list (CH GET /users/:uid/items,
@@ -174,7 +175,7 @@ export function Inventory() {
             <KeyboardArt tier={kb.tier} legend={kb.legend} alive={false} />
             <div className="mt-3 text-center font-forge text-base font-bold">{keyboardName(kb.tier, kb.plus)}</div>
             <div className="text-center text-[11px] text-amber-dim">
-              {t('keyboard.subtitle', { leverage: fmtLeverage(kb.leverage), level: globalLevel(kb), describe: TIER_LOOK[kb.tier].describe })}
+              {t('keyboard.subtitle', { leverage: fmtLeverage(kb.leverage, currentLang()), level: globalLevel(kb), describe: TIER_LOOK[kb.tier].describe })}
             </div>
           </>
         }
@@ -270,7 +271,7 @@ export function Inventory() {
                           onPick={() => setSelectedId(k.id)}
                           art={<KeyboardIcon tier={k.tier} size={72} />}
                           title={t('shelf.itemTitle', { tier: tierName(k.tier), plus: k.plus })}
-                          sub={`${fmtLeverage(k.leverage)}${k.equipped ? t('shelf.equippedSuffix') : ''}`}
+                          sub={`${fmtLeverage(k.leverage, currentLang())}${k.equipped ? t('shelf.equippedSuffix') : ''}`}
                           badge={k.trialEndsAt != null ? t('badge.trial') : t('badge.inGame')}
                         />
                       ))}

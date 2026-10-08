@@ -10,6 +10,7 @@ import { tierName } from '@ch/sk-core/rules/keyboard'
 import { agentSay, askAgent, markAgentRead, useAgentFeed } from '../../store/agentRuntime'
 import { useGame, type TerminalMode } from '../../store/store'
 import { useTerminal } from './terminalStore'
+import { currentLang } from '../../i18n/lang'
 
 // Tapping a chip and typing its words do the same thing.
 // The command is what the AI's parser reads (English); the label is `terminal:ai.chip.<key>`.
@@ -120,7 +121,7 @@ export function AiPanel({ mode }: { mode: TerminalMode }) {
               onPointerDown={() => useGame.getState().removeCondition(c.id)}
               className="rounded-sm border border-amber-dim px-1.5 py-0.5 tabular-nums text-amber hover:border-amber"
             >
-              {c.market} {c.op} ${fmtPrice(c.price)}
+              {c.market} {c.op} ${fmtPrice(c.price, currentLang())}
               {c.then ? ` → ${c.then.toUpperCase()}` : ''} ✕
             </button>
           ))}

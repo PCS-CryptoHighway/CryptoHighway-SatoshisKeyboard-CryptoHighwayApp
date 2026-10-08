@@ -13,6 +13,7 @@ import { FocusSession } from './lfa/FocusSession'
 import { LfaItems } from './lfa/LfaItems'
 import { ReflexGame } from './lfa/ReflexGame'
 import { ServerFocusSession, ServerLfaItems, ServerLfkBoard, ServerRuns } from './lfa/ServerLfk'
+import { currentLang } from '../i18n/lang'
 
 function BoardCard({ now }: { now: number }) {
   const { t } = useTranslation('lfk')
@@ -41,11 +42,11 @@ function BoardCard({ now }: { now: number }) {
       <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
-          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank)}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total) })}</span>} · {t('board.best')}{' '}
-          <span className="text-amber">{fmtInt(best)}</span>
+          {board.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} · {t('board.best')}{' '}
+          <span className="text-amber">{fmtInt(best, currentLang())}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
-          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
+          {t('board.leaderCutoff', { leader: board.rows[0] ? fmtInt(board.rows[0].score, currentLang()) : '—', cutoff: fmtDuration(nextCutoffAt(windowStart) - now) })}
         </p>
       </Link>
       <Info id="lfa.board" />
@@ -68,9 +69,9 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
             <li key={r.id} className="flex items-center gap-2">
               <b className="w-5 font-forge text-base text-amber">{r.grade}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
-                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0) })}
+                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0, currentLang()) })}
               </span>
-              <span className="text-amber">{fmtInt(r.score)}</span>
+              <span className="text-amber">{fmtInt(r.score, currentLang())}</span>
               <span className="w-16 text-right text-amber-dim">
                 {t('runs.gold', { gold: r.gold })}{r.drops > 0 ? ` · ${r.drops}` : ''}
               </span>

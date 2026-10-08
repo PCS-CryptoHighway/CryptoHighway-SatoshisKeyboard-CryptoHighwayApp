@@ -6,7 +6,8 @@ import { ServerLine } from '../components/guide/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { pushToast } from '../components/fx/toastStore'
-import { fmtDays, fmtDuration } from '@ch/sk-core/core/format'
+import { fmtDuration } from '@ch/sk-core/core/format'
+import { fmtDaysT } from '../i18n/days'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -180,7 +181,7 @@ export function Streak() {
                     <div className="h-full origin-left bg-amber" style={{ transform: `scaleX(${progress})` }} />
                   </div>
                   <p className="mt-1 text-[10px] text-amber-dim">
-                    {!streak ? '—' : got ? t('milestones.got') : t('milestones.toGo', { days: fmtDays(Math.max(0, m.day - days)) })}
+                    {!streak ? '—' : got ? t('milestones.got') : t('milestones.toGo', { days: fmtDaysT(Math.max(0, m.day - days)) })}
                   </p>
                 </div>
               )

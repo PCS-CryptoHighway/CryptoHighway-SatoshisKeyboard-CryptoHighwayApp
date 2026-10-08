@@ -18,6 +18,7 @@ import { ConnectStage } from './onboarding/ConnectStage'
 import { LeaderboardSlide } from './onboarding/LeaderboardSlide'
 import { StrikeStage } from './onboarding/StrikeStage'
 import { useOnboarding } from './onboarding/onboarding'
+import { currentLang } from '../i18n/lang'
 
 const BTC = MARKET_BY_ID.BTC.symbol
 const WATCHED = [BTC]
@@ -216,7 +217,7 @@ export function Landing() {
       )}
       {!showAppBar && gold > 0 && (
         <div data-gold-counter className="fixed right-3 top-10 z-30 flex items-center gap-1.5 rounded-sm border border-amber-dim bg-panel/90 px-2 py-1 text-xs tabular-nums">
-          {t('appbar:gold', { amount: fmtAmount(gold) })} <Info id="bar.gold" />
+          {t('appbar:gold', { amount: fmtAmount(gold, currentLang()) })} <Info id="bar.gold" />
         </div>
       )}
 
@@ -248,7 +249,7 @@ export function Landing() {
               <TraceCode code="FKEZ4MKK" className="-ml-0.5 justify-start" />
             </span>
             <span className={`text-lg font-bold tabular-nums transition-colors sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>
-              {quote ? `$${fmtPrice(quote.price)}` : '—'}
+              {quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}
             </span>
             <span className="flex items-center gap-2">
               <SymbolStatusBadge symbol={BTC} />

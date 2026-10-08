@@ -327,7 +327,7 @@ export function PresenterPanel() {
         </div>
         <div className="tabular-nums">audio output ≈ {audioLatencyMs().toFixed(1)} ms</div>
         <div className="tabular-nums">
-          sim worker {sim.ready ? 'ready' : 'starting'} · round trip {Number.isNaN(sim.rttMs) ? '—' : `${sim.rttMs.toFixed(1)} ms`}
+          engine worker {sim.ready ? 'ready' : 'starting'} · round trip {Number.isNaN(sim.rttMs) ? '—' : `${sim.rttMs.toFixed(1)} ms`}
         </div>
       </div>
 
@@ -463,7 +463,7 @@ export function PresenterPanel() {
             Replay trial: {tierName(tier)}
           </Btn>
         ))}
-        <Btn onClick={() => useGame.getState().resetDemo()}>Reset demo</Btn>
+        <Btn onClick={() => useGame.getState().resetDemo()}>Reset session</Btn>
       </div>
     </aside>
   )

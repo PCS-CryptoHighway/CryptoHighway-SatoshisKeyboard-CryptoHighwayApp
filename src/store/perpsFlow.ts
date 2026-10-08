@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { create } from 'zustand'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtCompact } from '@ch/sk-core/core/format'
+import { fmtUsdShort } from '@ch/sk-core/core/format'
 import { play } from '../fx/audio'
 import { AGENT_SAYS } from '@ch/sk-core/rules/agent'
 import { FLOW_MARKETS, PERPS_FLOW, startFlow, stepFlow, whaleLiquidation, type FlowEvent, type FlowMomentum, type FlowPrices, type FlowState } from '@ch/sk-core/rules/perps-flow'
@@ -10,6 +10,7 @@ import { agentSay } from './agentRuntime'
 import { chatReact } from './chatRuntime'
 import { getQuote, useWatchSymbols } from './prices'
 import { useGame } from './store'
+import { currentLang } from '../i18n/lang'
 
 // The Jupiter Perps flow at runtime: one book for the whole app, stepped every second while the panel is on screen.
 
@@ -60,7 +61,7 @@ function announce(fresh: readonly FlowEvent[]) {
   chatReact({ kind: 'liquidation', market: p.market, side: p.side, leverage: p.leverage, sizeUsd: p.sizeUsd, lossUsd: top.lossUsd }, top.id)
   if (Date.now() - lastAgentLine > 120_000) {
     lastAgentLine = Date.now()
-    agentSay(AGENT_SAYS.bigLiquidation(p.market, p.leverage, p.side, `$${fmtCompact(p.sizeUsd)}`), { kind: 'alert' })
+    agentSay(AGENT_SAYS.bigLiquidation(p.market, p.leverage, p.side, fmtUsdShort(p.sizeUsd, currentLang())), { kind: 'alert' })
   }
 }
 

@@ -12,6 +12,7 @@ import { Recipe } from './forge/Recipe'
 import { ServerLine } from './forge/ServerLine'
 import { TierLadder } from './forge/TierLadder'
 import { useForgeSelection } from './forge/forgeSelection'
+import { currentLang } from '../i18n/lang'
 
 // W5: the Quantum Reforge runs on the game server (GET /sk/forge/items, /preview, POST /strike, /log, /seeds). The
 // screen picks, previews and strikes; the server rolls, charges and records. Nothing here is computed for the player
@@ -66,7 +67,7 @@ export function Forge() {
             <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
               <span>{t('scroll.copy', { n: data.scrolls.copy })}</span>
               <span>{t('scroll.boost', { n: data.scrolls.boost })}</span>
-              {keyUnits != null && <span className="text-data">{fmtKeys(keyUnits, 2)}</span>}
+              {keyUnits != null && <span className="text-data">{fmtKeys(keyUnits, currentLang(), 2)}</span>}
               <Info id="forge.recipe" />
             </div>
           )}

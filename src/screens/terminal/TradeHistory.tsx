@@ -11,6 +11,7 @@ import type { Verdict } from '../../core/imza'
 import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
+import { currentLang } from '../../i18n/lang'
 
 // Every close reason has its label at `terminal:history.reason.<reason>`.
 const reasonKey = (reason: SignedTrade['reason']) => `history.reason.${reason}`
@@ -32,7 +33,7 @@ function LocalTradeHistory() {
         <Info id="terminal.history" />
       </h2>
       <p className="mb-2 text-[11px]">
-        {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(monthCosts)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
+        {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(monthCosts, currentLang())}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
       </p>
       {history.length === 0 ? (
         <p className="text-xs text-amber-dim">{t('history.empty.local')}</p>
@@ -52,18 +53,18 @@ function LocalTradeHistory() {
               {history.slice(0, 12).map((trade) => (
                 <tr key={trade.id} className="border-t border-line">
                   <td className="py-1.5">
-                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage)}{' '}
+                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
                     <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode ?? 'fun'}`)}</span>
                     <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
                   </td>
                   <td className="py-1.5">
-                    ${fmtPrice(trade.entryPrice)} → ${fmtPrice(trade.exitPrice)}
+                    ${fmtPrice(trade.entryPrice, currentLang())} → ${fmtPrice(trade.exitPrice, currentLang())}
                   </td>
                   <td className={`py-1.5 text-right ${trade.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>
-                    {fmtSignedUsd(trade.pnlNet)}
-                    <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
+                    {fmtSignedUsd(trade.pnlNet, currentLang())}
+                    <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
                   </td>
-                  <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total)}</td>
+                  <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total, currentLang())}</td>
                   <td className="py-1.5 text-[10px] text-amber-dim">{t('history.local')}</td>
                 </tr>
               ))}
@@ -110,7 +111,7 @@ function SignatureCell({ trade }: { trade: ServerTrade }) {
   )
 }
 
-const entryExit = (t: ServerTrade) => `$${fmtPrice(t.entryPrice)} → $${fmtPrice(t.exitPrice)}`
+const entryExit = (t: ServerTrade) => `$${fmtPrice(t.entryPrice, currentLang())} → $${fmtPrice(t.exitPrice, currentLang())}`
 
 // The record the game server keeps and signs (Ed25519): each "Verify" checks the signature here, in this browser,
 // against the server's public key (core/imza.ts).
@@ -128,7 +129,7 @@ function ServerTradeHistory() {
       </h2>
       {page && (
         <p className="mb-2 text-[11px]">
-          {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(page.monthCostsUsd)}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
+          {t('history.monthPaid.before')} <b className="text-amber">{fmtUsd(page.monthCostsUsd, currentLang())}</b> {t('history.monthPaid.after')} <Info id="terminal.costs" className="ml-1 align-middle" />
         </p>
       )}
       {!uid ? (
@@ -155,19 +156,19 @@ function ServerTradeHistory() {
               {page.items.slice(0, 12).map((trade) => (
                 <tr key={trade.id} className="border-t border-line">
                   <td className="py-1.5">
-                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage)}{' '}
+                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
                     <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
                     {trade.source === 'first-strike' && <span className="ml-1 rounded-sm border border-amber-dim px-1 text-[9px] tracking-wider text-amber">{t('history.source.first-strike')}</span>}
                     <div className="text-[10px] text-amber-dim">{t(reasonKey(trade.reason))}</div>
                   </td>
                   <td className="py-1.5">{entryExit(trade)}</td>
                   <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
-                    {fmtSignedUsd(trade.pnlNetUsd)}
-                    <div className="text-[10px]">{fmtPct(trade.pnlPct)}</div>
+                    {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
+                    <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
                   </td>
                   {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
                   <td className="py-1.5 text-right">
-                    {fmtUsd(trade.costs.total)}
+                    {fmtUsd(trade.costs.total, currentLang())}
                     {trade.costsGifted && <div className="text-[10px] text-amber-dim">{t('history.giftedBy')}</div>}
                   </td>
                   <td className="py-1.5">

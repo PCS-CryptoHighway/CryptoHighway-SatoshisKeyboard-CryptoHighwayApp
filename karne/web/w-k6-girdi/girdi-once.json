@@ -1,0 +1,80 @@
+[
+  {
+    "lang": "en",
+    "typed": "2.99",
+    "found": true,
+    "field": "2.99",
+    "size": "$14.95",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "OPEN POSITIONS i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nSize\ni\n$14.95\nEntry (est.)\n$83,490.35\nOpen fee\ni\n$0.01\nPrice impact\n$0.00\nSlippage (est.)\n$0.00\nClose fee (est.)\n$0.01\nBorrow\ni\n$0.00 / h\nLiquidation\ni\n$67,056.29\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $0.02 to open and close, plus borrow. In-game parameters."
+  },
+  {
+    "lang": "en",
+    "typed": "2,99",
+    "found": true,
+    "field": "299",
+    "size": "$1,495.00",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "OPEN POSITIONS i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nSize\ni\n$1,495.00\nEntry (est.)\n$83,480.35\nOpen fee\ni\n$0.90\nPrice impact\n$0.00\nSlippage (est.)\n$0.15\nClose fee (est.)\n$0.90\nBorrow\ni\n$0.02 / h\nLiquidation\ni\n$67,048.26\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $1.94 to open and close, plus borrow. In-game parameters."
+  },
+  {
+    "lang": "en",
+    "typed": "1,234.5",
+    "found": true,
+    "field": "1234.5",
+    "size": "$6,172.50",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "OPEN POSITIONS i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nSize\ni\n$6,172.50\nEntry (est.)\n$83,476.35\nOpen fee\ni\n$3.70\nPrice impact\n$0.00\nSlippage (est.)\n$0.62\nClose fee (est.)\n$3.70\nBorrow\ni\n$0.07 / h\nLiquidation\ni\n$67,045.06\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $8.03 to open and close, plus borrow. In-game parameters."
+  },
+  {
+    "lang": "tr",
+    "typed": "2,99",
+    "found": true,
+    "field": "299",
+    "size": "$1.495,00",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "AÇIK POZİSYONLAR i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nBoyut\ni\n$1.495,00\nEntry (est.)\n$83,476.46\nOpen fee\ni\n$0,90\nPrice impact\n$0,00\nSlippage (est.)\n$0,15\nClose fee (est.)\n$0,90\nBorrow\ni\n$0,02 / h\nLiquidation\ni\n$67,045.14\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $1,94 to open and close, plus borrow. In-game parameters."
+  },
+  {
+    "lang": "tr",
+    "typed": "2.99",
+    "found": true,
+    "field": "2.99",
+    "size": "$14,95",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "AÇIK POZİSYONLAR i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nBoyut\ni\n$14,95\nEntry (est.)\n$83,490.78\nOpen fee\ni\n$0,01\nPrice impact\n$0,00\nSlippage (est.)\n$0,00\nClose fee (est.)\n$0,01\nBorrow\ni\n$0,00 / h\nLiquidation\ni\n$67,056.63\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $0,02 to open and close, plus borrow. In-game parameters."
+  },
+  {
+    "lang": "tr",
+    "typed": "1.234,5",
+    "found": true,
+    "field": "1.2345",
+    "size": "$6,17",
+    "lev": "5.0",
+    "openButton": null,
+    "positions": "AÇIK POZİSYONLAR i No open position. The keyboard is cool and waiting.",
+    "requests": [],
+    "errors": [],
+    "ticket": "NEW POSITION · FUN · BTC\n5.0x\ni\n\nSIDE\ni\n\n↑ LONG\n↓ SHORT\nMARGIN\nUSD\n10%\n25%\n50%\nMAX\ni\nTAKE-PROFIT\nSTOP-LOSS\nTRAILING STOP\n%\n\nStop-loss, take-profit and trailing stop are optional\ni\n\nBoyut\ni\n$6,17\nEntry (est.)\n$83,493.27\nOpen fee\ni\n$0,00\nPrice impact\n$0,00\nSlippage (est.)\n$0,00\nClose fee (est.)\n$0,00\nBorrow\ni\n$0,00 / h\nLiquidation\ni\n$67,058.63\nBattery\ni\n5 gold · 0 loaded\n\nOn an on-chain perps exchange this position would cost about $0,01 to open and close, plus borrow. In-game parameters."
+  }
+]

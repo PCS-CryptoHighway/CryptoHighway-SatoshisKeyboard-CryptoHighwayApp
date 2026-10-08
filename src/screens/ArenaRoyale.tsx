@@ -24,6 +24,7 @@ import { PriceChart } from './terminal/PriceChart'
 import { useM4Crowd } from '../store/sunucu/m4'
 import { ServerRoyalePage } from './arena/ServerArena'
 import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
+import { currentLang } from '../i18n/lang'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
@@ -197,7 +198,7 @@ function LocalArenaRoyale() {
             <li key={r.id} className="flex items-center gap-2">
               <b className={`w-10 ${r.place <= 3 ? 'text-amber' : 'text-amber-dim'}`}>{fmtOrdinal(r.place)}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
-                {r.market} · {fmtPct(r.pnlPct)}
+                {r.market} · {fmtPct(r.pnlPct, currentLang())}
                 {r.cosmetic ? ` · ${COSMETIC_BY_ID[r.cosmetic]?.name ?? t('royale.cosmeticFallback')}` : ''}
               </span>
               <span className="text-amber">{t('royale.goldShort', { gold: r.gold })}</span>
@@ -273,7 +274,7 @@ function LocalArenaRoyale() {
                 </div>
               )}
               <p className="mx-auto mt-3 max-w-[60ch] text-[11px] text-amber-dim">
-                {t('royale.rules', { balance: fmtUsd(ARENA.balance), leverage: equipped || royale ? fmtLeverage(leverage) : '—' })}
+                {t('royale.rules', { balance: fmtUsd(ARENA.balance, currentLang()), leverage: equipped || royale ? fmtLeverage(leverage, currentLang()) : '—' })}
               </p>
             </section>
             <aside className="space-y-3">
@@ -331,7 +332,7 @@ function LocalArenaRoyale() {
                     <Info id="arena.elimination" />
                   </p>
                   <p className="text-2xl font-bold tabular-nums text-amber">
-                    {market.id} {price != null ? `$${fmtPrice(price)}` : '…'}
+                    {market.id} {price != null ? `$${fmtPrice(price, currentLang())}` : '…'}
                   </p>
                 </div>
               </div>
@@ -356,7 +357,7 @@ function LocalArenaRoyale() {
                   </motion.p>
                 ) : lowest ? (
                   <motion.p key="lowest" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`rounded-md px-2 py-1.5 text-center tabular-nums ${lowest.you ? 'animate-pulse bg-ember/15 font-bold text-ember' : 'text-amber-dim'}`}>
-                    {lowest.you ? `${t('royale.youLowest', { pct: fmtPct(lowest.pnlPct) })}${above ? t('royale.beat', { name: above.handle }) : ''}` : t('royale.lowestNow', { name: lowest.handle, pct: fmtPct(lowest.pnlPct) })}
+                    {lowest.you ? `${t('royale.youLowest', { pct: fmtPct(lowest.pnlPct, currentLang()) })}${above ? t('royale.beat', { name: above.handle }) : ''}` : t('royale.lowestNow', { name: lowest.handle, pct: fmtPct(lowest.pnlPct, currentLang()) })}
                   </motion.p>
                 ) : null}
               </AnimatePresence>
@@ -370,10 +371,10 @@ function LocalArenaRoyale() {
             </div>
             <p className="mt-2 tabular-nums text-amber-dim">
               {royale.position && mark
-                ? t('position.open', { side: t(royale.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(royale.position.size), entry: fmtPrice(royale.position.entryPrice), pnl: fmtSignedUsd(mark.pnlNet), liq: fmtPrice(mark.liqPrice) })
+                ? t('position.open', { side: t(royale.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(royale.position.size, currentLang()), entry: fmtPrice(royale.position.entryPrice, currentLang()), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
                 : out
                   ? t('royale.outClosed')
-                  : t('royale.flat', { leverage: fmtLeverage(royale.leverage), balance: fmtUsd(royale.balance) })}
+                  : t('royale.flat', { leverage: fmtLeverage(royale.leverage, currentLang()), balance: fmtUsd(royale.balance, currentLang()) })}
             </p>
 
             {place != null && (
@@ -383,7 +384,7 @@ function LocalArenaRoyale() {
                 {record && (
                   <p className="mt-1 flex items-center justify-center gap-1.5 tabular-nums text-amber-dim">
                     <span>
-                      {t('royale.rewards', { gold: record.gold, points: fmtInt(record.points) })}
+                      {t('royale.rewards', { gold: record.gold, points: fmtInt(record.points, currentLang()) })}
                       {record.cosmetic ? ` · ${COSMETIC_BY_ID[record.cosmetic]?.name ?? t('royale.cosmeticFallback')}` : ''}
                     </span>
                     <Info id="arena.rewards" />
@@ -417,8 +418,8 @@ function LocalArenaRoyale() {
                     <span className={`min-w-0 flex-1 truncate ${gone ? 'line-through' : ''} ${r.you ? 'font-bold text-amber' : ''}`}>{r.handle}</span>
                     {danger && <span className="shrink-0 rounded-sm bg-ember px-1 text-[9px] font-bold tracking-[0.08em] text-ink">{t('royale.danger')}</span>}
                     {r.place === 1 && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.08em] text-ink">{t('royale.winner')}</span>}
-                    <span className="w-9 shrink-0 text-right text-[10px] text-amber-faint">{fmtLeverage(r.leverage)}</span>
-                    <span className={`w-16 shrink-0 text-right ${r.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(r.pnlPct)}</span>
+                    <span className="w-9 shrink-0 text-right text-[10px] text-amber-faint">{fmtLeverage(r.leverage, currentLang())}</span>
+                    <span className={`w-16 shrink-0 text-right ${r.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(r.pnlPct, currentLang())}</span>
                   </motion.li>
                 )
               })}

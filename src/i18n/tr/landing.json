@@ -1,9 +1,9 @@
 {
   "intro.line1": "> 2009. Satoshi Bitcoin'i bu klavyede yazdı.",
   "intro.line2": "> Sonra karanlığa gömüldü.",
-  "strip": "● Canlı fiyat · VIRTUAL $ · gerçek para yok · zincir yok",
   "prompt.tap": "Klavyeye dokun",
   "prompt.press": "Uyandırmak için bir tuşa bas",
   "ai.wake": "2009'dan beri uyuyordum. Piyasa canlı. Hissetmek ister misin?",
-  "status.live": "CANLI"
+  "status.live": "CANLI",
+  "strip": "●\u00a0Canlı\u00a0veri\u00a0· Sanal\u00a0$\u00a0· gerçek\u00a0para\u00a0yok\u00a0· zincir\u00a0yok"
 }

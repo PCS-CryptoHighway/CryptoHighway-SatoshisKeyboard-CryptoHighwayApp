@@ -154,7 +154,7 @@ describe('KARAR 22 · no third-party brand name on the product surface', () => {
   })
 
   it('the real-swap examples the player is told to type still reach the real-swap path', () => {
-    const ctx = { leverage: 5, keyboardName: 'Test' }
+    const ctx = { lang: 'en' as const, leverage: 5, keyboardName: 'Test' }
     for (const lang of LANGS) {
       for (const text of [resources[lang].agent?.['realTx.how'], resources[lang].info?.['agent.realtx.how.0']]) {
         const examples = [...(text ?? '').matchAll(/"([^"]+)"/g)].map((m) => m[1]!)
@@ -194,11 +194,13 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
 
   it('the landing strip and the top-bar badge say what the build is', () => {
     for (const lang of LANGS) {
-      expect(resources[lang].landing!.strip).toMatch(/VIRTUAL\s\$|Virtual\s\$/u)
-      expect(resources[lang].appbar!['badge.virtual']).toBe('VIRTUAL $')
+      // Plan §0.3 "Canlı dil": a money chip with no LIVE badge beside it reads LIVE DATA · VIRTUAL $ (TR CANLI VERİ · SANAL $).
+      expect(resources[lang].landing!.strip).toMatch(lang === 'en' ? /Live\sData\s· Virtual\s\$/u : /Canlı\sveri\s· Sanal\s\$/u)
+      expect(resources[lang].appbar!['badge.virtual']).toBe(lang === 'en' ? 'LIVE DATA · VIRTUAL $' : 'CANLI VERİ · SANAL $')
       expect(resources[lang].appbar).not.toHaveProperty('prototype')
     }
-    expect(resources.en.info!['landing.prototype.title']).toBe('Live data · Virtual $')
+    expect(resources.en.info!['landing.prototype.title']).toBe('Live Data · Virtual $')
+    expect(resources.tr.info!['landing.prototype.title']).toBe('Canlı veri · Sanal $')
   })
 })
 
@@ -211,10 +213,11 @@ describe('KARAR 24 · "prototype" is not a name for the product', () => {
 //   generated an honest label on content this web build still generates. Taking the word away would hide that
 //             (KARAR 24 b: "durum neyse o söylenir"); the owner who closes it is named, and the word goes with the content
 //   simOnly   drawn only behind SIM_CROWD (KARAR 21): never in a build; the gate is checked below
+//   term      a market term about the real market, not about the game (Train lesson "Breakout: real or fake?")
 // Word edges by letter, not by \b: Turkish \"İsim\" (name) is not \"sim\".
 const LIVE = /(?<!\p{L})(?:demos?|sim|fak(?:e|ed|es|ing)|mock\p{L}*)(?!\p{L})|simulat|simül|sahte|prototyp|prototip/giu
 
-type LiveKeep = { why: 'threat' | 'negation' | 'generated' | 'simOnly'; allow: string[]; owner?: string; gate?: RegExp; file?: string }
+type LiveKeep = { why: 'threat' | 'negation' | 'generated' | 'simOnly' | 'term'; allow: string[]; owner?: string; gate?: RegExp; file?: string }
 const MANIP = 'synthetic manipulation market (sim/manip-market.ts): KAYNAK İZİ EKT800A0 · DURUM K9 açık (1) — KARAR 21 path, closes when the screen reads the server market'
 const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
   en: {
@@ -222,9 +225,10 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'info:trial.unlock.how.2': { why: 'threat', allow: ['fake accounts'] },
     'terminal:intro.trial.body': { why: 'threat', allow: ['fake accounts'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['no fake discounts'] },
-    'manipulation:chart.simBadge': { why: 'generated', allow: ['SIM'], owner: MANIP },
-    'transparency:eyebrow': { why: 'simOnly', allow: ['DEMO DATA'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('eyebrow', \{ day: DEMO_DAY \}\)/ },
-    'transparency:addresses': { why: 'simOnly', allow: ['demo accounts'], file: 'src/screens/Transparency.tsx', gate: /if \(!SIM_CROWD\) return null[\s\S]*if \(!model \|\| !addresses\) \{[\s\S]*?\n {2}\}[\s\S]*t\('addresses'\)/ },
+    'info:train.ders.p03.title': { why: 'term', allow: ['real or fake?'] },
+    // Web canli-dil (2026-10-07, Reader 10-06 "Live Data · Virtual $"): the SIM badge reads IN-GAME, the Transparency
+    // labels say GENERATED DATA / generated accounts (still behind SIM_CROWD, still honest), and every generated
+    // source string below says in-game or generated — the kept list for the live language is down to its reasons.
     // W6-topluluk (2026-10-02): the invite screen reads the game server; its demo friend and demo claim left with
     // their keys (growth:invite.tryDemo, growth:gift.friendClaims), so their two simOnly entries left too.
   },
@@ -233,25 +237,10 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'info:trial.unlock.how.2': { why: 'threat', allow: ['sahte hesaplara'] },
     'terminal:intro.trial.body': { why: 'threat', allow: ['Sahte hesapları'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['sahte indirim'] },
+    'info:train.ders.p03.title': { why: 'term', allow: ['gerçek mi, sahte mi?'] },
   },
 }
-const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {
-  'packages/sk-core/src/rules/manip-market.ts': {
-    why: 'generated',
-    owner: MANIP,
-    allow: ['Sim KEYS', '1 sim KEYS = 100,000,000 sim key', 'Sim H2O', '1 sim H2O', 'Sim gold', '100 sim gold', 'Sim Paragon keyboard', 'floor of one sim Paragon keyboard NFT', 'Sim Primal Ancient Legendary keyboard', 'floor of one sim Primal Ancient Legendary keyboard NFT', 'Sim relic cosmetic', 'floor of one sim relic cosmetic NFT'],
-  },
-  'src/content/info/live/growth.ts': { why: 'generated', owner: MANIP, allow: ['Sim price'] },
-  // src/store is the H session's file (core store); its toast says the same as the screen until the market is real.
-  'src/store/engine.ts': { why: 'generated', owner: `${MANIP} · file of the H session (src/store)`, allow: ['Margin lost. The forced close hit the simulated book.', ' in the simulated market'] },
-  'packages/sk-core/src/rules/events.ts': {
-    why: 'generated',
-    owner: 'generated sports and economics events (demoMarkets): K4 / DURUM K9 açık (2) — KARAR 21 path; header and note already say IN-GAME',
-    allow: ['Demo inflation print above 3.0%?', 'A demo economic release with a simulated result.', 'Demo rate decision: rates held?', 'A demo central bank meeting with a simulated result.', 'A demo match with a simulated result.'],
-  },
-  // The chat crowd lines run only behind SIM_CROWD; tests/crowd-gate.test.ts proves the chat generators are empty in the product run.
-  'packages/sk-core/src/rules/chat.ts': { why: 'simOnly', allow: ['sKEYS pumping on the sim market'] },
-}
+const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {}
 
 // Text the player can read in a source file: string literals, template text and JSX text. A single token with
 // a dot, colon, slash, underscore or dash is an identifier (an i18n key, a market symbol, a storage key), not text.
@@ -345,7 +334,7 @@ describe('K6 · live language: no demo, simulated, fake, mock or prototype on th
   }, AST_TIMEOUT)
 
   it('the strip, the wallet and the landing sheet say what the build is (KARAR 24 language)', () => {
-    expect(resources.en.landing!.strip).toMatch(/Live\sprices/u)
+    expect(resources.en.landing!.strip).toMatch(/Live\sData/u)
     expect(resources.en.account!['wallet.eyebrow']).toBe('WALLET · VIRTUAL $')
     expect(resources.en.info!['landing.prototype.how.1']).toContain('virtual $')
     // The decision line ("… demo player field" on strike.result) is a builder note: not mirrored, so not drawn (W-izi).

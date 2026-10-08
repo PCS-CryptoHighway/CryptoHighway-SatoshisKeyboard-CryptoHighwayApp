@@ -4,7 +4,7 @@ import type { TFunction } from 'i18next'
 import { ServerLine } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
-import { fmtDays } from '@ch/sk-core/core/format'
+import { fmtDaysT } from '../i18n/days'
 import { COUNCIL_SEATS } from '@ch/sk-core/rules/community'
 import { useServerCouncil, useServerCouncilMe } from '../store/sunucu/topluluk'
 import { i18n, useTranslation } from '../i18n'
@@ -103,7 +103,7 @@ export function Council() {
                 </span>
                 {!seat.empty && (
                   <span className="flex items-center gap-1 tabular-nums">
-                    <Flame /> {t('council.unbroken', { days: fmtDays(seat.streak) })}
+                    <Flame /> {t('council.unbroken', { days: fmtDaysT(seat.streak) })}
                   </span>
                 )}
               </motion.div>
@@ -125,13 +125,13 @@ export function Council() {
                     <b className="text-data">{t('council.youHold', { n: me.rank })}</b>
                   ) : (
                     <>
-                      <b className="text-amber">{t('council.nextAt', { n: me.rank })}</b> <span className="text-amber-dim">{t('council.gap', { days: fmtDays(me.gap) })}</span>
+                      <b className="text-amber">{t('council.nextAt', { n: me.rank })}</b> <span className="text-amber-dim">{t('council.gap', { days: fmtDaysT(me.gap) })}</span>
                     </>
                   )}
                 </p>
               ) : (
                 <p className="mt-1 text-amber/90">
-                  {seatReason(t, me.reason)} {lastSeat && !lastSeat.empty && t('council.lastSeat', { days: fmtDays(lastSeat.streak) })}
+                  {seatReason(t, me.reason)} {lastSeat && !lastSeat.empty && t('council.lastSeat', { days: fmtDaysT(lastSeat.streak) })}
                 </p>
               )}
             </div>
@@ -153,7 +153,7 @@ export function Council() {
                       {c.to != null || c.toStreak != null ? (
                         <>
                           <span className="text-amber-dim">{t('council.seatTo')}</span> <span className="text-data">{c.to ?? unnamed}</span>
-                          {c.toStreak != null && ` (${fmtDays(c.toStreak)})`}
+                          {c.toStreak != null && ` (${fmtDaysT(c.toStreak)})`}
                         </>
                       ) : (
                         <span className="text-amber-dim">{t('council.seatEmptied')}</span>
@@ -177,7 +177,7 @@ export function Council() {
                       <span className="text-amber-dim">{COUNCIL_SEATS + i + 1}. </span>
                       {w.handle ?? unnamed}
                     </span>
-                    <span className="text-amber-dim">{fmtDays(w.streak)}</span>
+                    <span className="text-amber-dim">{fmtDaysT(w.streak)}</span>
                   </li>
                 ))}
               </ol>

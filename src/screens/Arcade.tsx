@@ -11,7 +11,7 @@ import { AppBar, Flame } from '../components/layout/AppBar'
 import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, poolIdOf, poolScale, type ArcadePool } from '@ch/sk-core/config/arcade-markets'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -24,6 +24,7 @@ import { laneReward } from '@ch/sk-core/rules/rewards'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type ArcadeEntry } from '../store/store'
+import { currentLang } from '../i18n/lang'
 
 type Filter = 'all' | 60_000 | 300_000 | 900_000
 
@@ -131,14 +132,14 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
         <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : '…'}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 tabular-nums">
-        <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price)}` : '—'}</span>
+        <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
         <span className="text-[10px] text-amber-dim">{allowed ? t('pool.locks', { time: fmtDuration(next.lockAt - now) }) : t('pool.exchangeClosed')}</span>
       </span>
       <PoolBar up={pools.up} down={pools.down} />
       <span className="flex items-center justify-between text-[10px] tabular-nums">
-        <span className="text-data">▲ ×{payoutMultiple(pools, 'up').toFixed(2)}</span>
-        <span className="text-amber-dim">{fmtUsd(pools.up + pools.down)}</span>
-        <span className="text-ember">▼ ×{payoutMultiple(pools, 'down').toFixed(2)}</span>
+        <span className="text-data">▲ {fmtMultiplier(payoutMultiple(pools, 'up'), currentLang(), { min: 2, max: 2 })}</span>
+        <span className="text-amber-dim">{fmtUsd(pools.up + pools.down, currentLang())}</span>
+        <span className="text-ember">▼ {fmtMultiplier(payoutMultiple(pools, 'down'), currentLang(), { min: 2, max: 2 })}</span>
       </span>
       <span className="flex min-h-[14px] items-center justify-between gap-2">
         <ResultStrip results={results} />
@@ -258,7 +259,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       </div>
 
       <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
-        <span className="font-forge text-3xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price)}` : '—'}</span>
+        <span className="font-forge text-3xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '—'}</span>
         <span className="text-right text-xs tabular-nums">
           {allowed ? (
             <>
@@ -275,14 +276,14 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       <p className="flex items-center justify-between text-[11px] tabular-nums">
         <span className="flex items-center gap-1 text-amber-dim">
           {t('desk.runningCloses', { time: fmtDuration(running.closeAt - now) })}
-          {runningLock != null ? t('desk.lock', { price: fmtPrice(runningLock) }) : ''} <Info id="arcade.running" />
+          {runningLock != null ? t('desk.lock', { price: fmtPrice(runningLock, currentLang()) }) : ''} <Info id="arcade.running" />
         </span>
         <span className={runningSide === 'up' ? 'text-data' : runningSide === 'down' ? 'text-ember' : 'text-amber-dim'}>{runningSide ? t('desk.ahead', { side: t(`side.${runningSide}`) }) : ''}</span>
       </p>
       {mineRunning && !mineRunning.settlement && (
         <p className="mt-1 text-center text-xs font-bold tabular-nums">
           <span className="text-amber">
-            {t('desk.you', { side: t(`side.${mineRunning.side}`), stake: fmtUsd(mineRunning.stake) })}
+            {t('desk.you', { side: t(`side.${mineRunning.side}`), stake: fmtUsd(mineRunning.stake, currentLang()) })}
           </span>{' '}
           <span className={runningSide === mineRunning.side ? 'text-data' : runningSide ? 'text-ember' : 'text-amber-dim'}>{runningSide === mineRunning.side ? t('desk.winning') : runningSide ? t('desk.losing') : ''}</span>
         </p>
@@ -290,11 +291,11 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
 
       <div className="mt-3">
         <div className="mb-1 flex items-center justify-between text-[11px] tabular-nums">
-          <span className="text-data">{t('desk.poolUp', { amount: fmtUsd(pools.up) })}</span>
+          <span className="text-data">{t('desk.poolUp', { amount: fmtUsd(pools.up, currentLang()) })}</span>
           <span className="flex items-center gap-1 text-amber-dim">
-            {t('desk.pool', { amount: fmtUsd(pools.up + pools.down) })} <Info id="arcade.pool" />
+            {t('desk.pool', { amount: fmtUsd(pools.up + pools.down, currentLang()) })} <Info id="arcade.pool" />
           </span>
-          <span className="text-ember">{t('desk.poolDown', { amount: fmtUsd(pools.down) })}</span>
+          <span className="text-ember">{t('desk.poolDown', { amount: fmtUsd(pools.down, currentLang()) })}</span>
         </div>
         <PoolBar up={pools.up} down={pools.down} />
       </div>
@@ -312,7 +313,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
               onPointerDown={() => setStake(s)}
               className={`rounded-sm border px-2 py-1 tabular-nums ${stake === s ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'} disabled:opacity-40`}
             >
-              ${fmtInt(s)}
+              {fmtUsdShort(s, currentLang())}
             </button>
           ))}
         </div>
@@ -323,7 +324,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       <p className="mt-2 text-center text-xs">
         {mineNext ? (
           <span className="text-data">
-            {t('desk.inNext', { side: t(`side.${mineNext.side}`), stake: fmtUsd(mineNext.stake) })}
+            {t('desk.inNext', { side: t(`side.${mineNext.side}`), stake: fmtUsd(mineNext.stake, currentLang()) })}
           </span>
         ) : !wallet ? (
           <span className="text-amber-dim">{t('desk.connect')}</span>
@@ -378,7 +379,7 @@ function JackpotBurst({ entry, onDone }: { entry: ArcadeEntry | null; onDone: ()
           className="pointer-events-none fixed inset-0 z-[71] flex flex-col items-center justify-center bg-black/55"
         >
           <p className="glow font-forge text-6xl font-bold tracking-[0.2em] text-amber sm:text-7xl">{t('jackpot.title')}</p>
-          <p className="mt-2 text-2xl font-bold tabular-nums text-data">{fmtSignedUsd(entry.settlement.profit)}</p>
+          <p className="mt-2 text-2xl font-bold tabular-nums text-data">{fmtSignedUsd(entry.settlement.profit, currentLang())}</p>
           <p className="text-sm text-amber">{t('jackpot.body')}</p>
         </motion.div>
       )}
@@ -430,7 +431,7 @@ export function Arcade() {
       } else if (s.outcome === 'loss') {
         play('hiss', { gain: 0.5 })
       }
-      pushToast({ tone: s.outcome === 'loss' ? 'risk' : 'good', title: s.outcome === 'refund' ? msg('arcade:toast.refund', label) : s.outcome === 'win' ? msg('arcade:toast.won', { ...label, amount: fmtSignedUsd(s.profit) }) : msg('arcade:toast.lost', { ...label, amount: fmtUsd(e.stake) }), body: s.winningSide ? msg(s.winningSide === 'up' ? 'arcade:toast.wentUp' : 'arcade:toast.wentDown') : undefined })
+      pushToast({ tone: s.outcome === 'loss' ? 'risk' : 'good', title: s.outcome === 'refund' ? msg('arcade:toast.refund', label) : s.outcome === 'win' ? msg('arcade:toast.won', { ...label, amount: fmtSignedUsd(s.profit, currentLang()) }) : msg('arcade:toast.lost', { ...label, amount: fmtUsd(e.stake, currentLang()) }), body: s.winningSide ? msg(s.winningSide === 'up' ? 'arcade:toast.wentUp' : 'arcade:toast.wentDown') : undefined })
     }
   }, [entries])
 
@@ -514,10 +515,10 @@ export function Arcade() {
                     return (
                       <li key={e.roundId} className="flex items-center justify-between gap-2">
                         <button type="button" onPointerDown={() => setSelectedId(poolIdOf(e.market, e.closeAt - e.lockAt))} className="min-w-0 truncate text-left text-amber hover:underline">
-                          {ARCADE_MARKET_BY_ID[e.market].name} {minutes(t, e.closeAt - e.lockAt)} · <span className={e.side === 'up' ? 'text-data' : 'text-ember'}>{t(`side.${e.side}`)}</span> {fmtUsd(e.stake)}
+                          {ARCADE_MARKET_BY_ID[e.market].name} {minutes(t, e.closeAt - e.lockAt)} · <span className={e.side === 'up' ? 'text-data' : 'text-ember'}>{t(`side.${e.side}`)}</span> {fmtUsd(e.stake, currentLang())}
                         </button>
                         <span className={s ? (s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber-dim') : 'text-amber-dim'}>
-                          {s ? (s.jackpot && s.outcome === 'win' ? t('history.jackpot', { profit: fmtSignedUsd(s.profit) }) : fmtSignedUsd(s.profit)) : e.lockPrice != null ? t('history.running') : t('history.waiting')}
+                          {s ? (s.jackpot && s.outcome === 'win' ? t('history.jackpot', { profit: fmtSignedUsd(s.profit, currentLang()) }) : fmtSignedUsd(s.profit, currentLang())) : e.lockPrice != null ? t('history.running') : t('history.waiting')}
                         </span>
                       </li>
                     )
@@ -537,8 +538,8 @@ export function Arcade() {
                       <span className="text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span> {r.handle}
                     </span>
                     <span className="flex gap-3">
-                      <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit)}</span>
-                      <span className="w-20 text-right text-amber-dim">{fmtAmount(laneReward(r.rank, DEMO.rewards.arcadeH2OPool), 1)} H2O</span>
+                      <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit, currentLang())}</span>
+                      <span className="w-20 text-right text-amber-dim">{fmtAmount(laneReward(r.rank, DEMO.rewards.arcadeH2OPool), currentLang(), 1)} H2O</span>
                     </span>
                   </li>
                 ))}
@@ -546,12 +547,12 @@ export function Arcade() {
               {board.you && board.you.rank > board.rows.length && (
                 <p className="mt-1 flex justify-between border-t border-line pt-1 font-bold tabular-nums text-amber">
                   <span>
-                    #{fmtInt(board.you.rank)} {board.you.handle}
+                    #{fmtInt(board.you.rank, currentLang())} {board.you.handle}
                   </span>
-                  <span>{fmtSignedUsd(board.you.profit)}</span>
+                  <span>{fmtSignedUsd(board.you.profit, currentLang())}</span>
                 </p>
               )}
-              {board.total == null ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total) })}</p>}
+              {board.total == null ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(board.total, currentLang()) })}</p>}
             </section>
           </aside>
         </div>

@@ -247,12 +247,14 @@ describe('KAYNAK IZI: the two-tap bubble (iOS SKIzBalonu)', () => {
 })
 
 describe('BTC Fall info sheets (Server home, W-izi)', () => {
-  it('all five sheets open from the BTC Fall screen; Turkish waits and falls back to English, counted', () => {
+  it('all five sheets open from the BTC Fall screen; their Turkish arrived with the mirror (fd29bfd7)', () => {
     const text = readFileSync('src/games/btcfall/BtcFall.tsx', 'utf8')
     const used = new Set([...text.matchAll(/<Info\s+id="(btcfall\.[^"]+)"/g)].map((m) => m[1]))
     const pages = Object.keys(INFO).filter((id) => id.startsWith('btcfall.'))
     expect(pages.length).toBe(5)
     expect([...used].sort()).toEqual(pages.sort())
-    expect(source.trWaitingGroups).toContain('btcfall')
+    // Until web canli-dil the group waited for Turkish (fell back to English, counted); the Server approved it.
+    expect(source.trWaitingGroups).not.toContain('btcfall')
+    for (const id of pages) expect(resources.tr.info, id).toHaveProperty([`${id}.title`])
   })
 })

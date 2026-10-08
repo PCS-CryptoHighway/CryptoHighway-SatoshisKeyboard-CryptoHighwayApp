@@ -20,6 +20,7 @@ import { crowdCount } from '../../store/crowd'
 import { getQuote, useQuote } from '../../store/prices'
 import { TRIAL_PARAGON_ID, useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { currentLang } from '../../i18n/lang'
 
 const MARKET = MARKET_BY_ID.BTC
 const LEVERAGE = leverageOf(DEMO.firstStrike.trial.tier, DEMO.firstStrike.trial.plus)
@@ -233,7 +234,7 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
   return (
     <div className="flex w-full max-w-[760px] flex-col items-center gap-3">
       <div className="flex items-center gap-2 text-[11px] tracking-[0.2em]">
-        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">{t('strike:trial.badge', { leverage: fmtLeverage(LEVERAGE) })}</span>
+        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">{t('strike:trial.badge', { leverage: fmtLeverage(LEVERAGE, currentLang()) })}</span>
         <Info id="strike.trial" />
       </div>
       {!strike || !mark ? (
@@ -244,13 +245,13 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
             <div className={`font-bold ${strike.position.side === 'long' ? 'text-data' : 'text-ember'}`}>
               {t(strike.position.side === 'long' ? 'strike:live.long' : 'strike:live.short', { market: MARKET.id })}
             </div>
-            <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(strike.position.entryPrice) })}</div>
-            <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(strike.position.size) })}</div>
+            <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(strike.position.entryPrice, currentLang()) })}</div>
+            <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(strike.position.size, currentLang()) })}</div>
           </div>
           <div className="text-center">
-            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${mark.pnlNet >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(mark.pnlNet)}</div>
+            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${mark.pnlNet >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(mark.pnlNet, currentLang())}</div>
             <div className="flex items-center justify-center gap-2 text-sm tabular-nums">
-              {fmtPct(mark.pnlPct)} <Info id="strike.pnl" />
+              {fmtPct(mark.pnlPct, currentLang())} <Info id="strike.pnl" />
             </div>
             <div className="h-5">
               {combo >= 3 && (
@@ -333,10 +334,10 @@ function ResultCard() {
       className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${won ? 'border-data' : flat ? 'border-amber' : 'border-ember'}`}
     >
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">
-        {t('strike:result.title', { side: t(trade.side === 'long' ? 'strike:key.long' : 'strike:key.short'), market: MARKET.id, leverage: fmtLeverage(trade.leverage) })}
+        {t('strike:result.title', { side: t(trade.side === 'long' ? 'strike:key.long' : 'strike:key.short'), market: MARKET.id, leverage: fmtLeverage(trade.leverage, currentLang()) })}
       </div>
       <div className={`mt-2 text-4xl font-bold tabular-nums sm:text-5xl ${won ? 'glow text-data' : flat ? 'text-amber' : 'text-ember'}`}>
-        {fmtSignedUsd(trade.pnlNet)} <span className="text-2xl sm:text-3xl">({fmtPct(trade.pnlPct)})</span>
+        {fmtSignedUsd(trade.pnlNet, currentLang())} <span className="text-2xl sm:text-3xl">({fmtPct(trade.pnlPct, currentLang())})</span>
       </div>
       <p className="mt-2 flex items-center justify-center gap-2 text-sm">
         {won ? (
@@ -365,7 +366,7 @@ function ResultCard() {
         )}
       </div>
       <p className="mt-3 flex items-center justify-center gap-2 text-[11px] text-amber-dim">
-        {t('strike:result.costs', { cost: fmtUsd(trade.giftedCosts) })} <Info id="strike.costs" />
+        {t('strike:result.costs', { cost: fmtUsd(trade.giftedCosts, currentLang()) })} <Info id="strike.costs" />
       </p>
       {gold > 0 && <FlyingGold amount={gold} />}
     </motion.div>

@@ -10,6 +10,8 @@ import { useTranslation } from '../../i18n'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
+import { currentLang, normalizeLang } from '../../i18n/lang'
+import { applyAxis, type AxisState } from '../../components/charts/axis'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
 
@@ -18,6 +20,8 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
   const linesRef = useRef<IPriceLine[]>([])
+  const axisRef = useRef<AxisState>(null)
+  const lastCloseRef = useRef<number | null>(null)
   const stored = useGame((s) => s.positions.find((p) => p.marketId === marketId))
   // A focus session passes its own position; the terminal's lives in the store.
   const position = override !== undefined ? override : stored
@@ -54,6 +58,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       chart.remove()
       chartRef.current = null
       seriesRef.current = null
+      axisRef.current = null
       linesRef.current = []
     }
   }, [])
@@ -62,10 +67,20 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     const series = seriesRef.current
     if (!series) return
     series.setData([])
+    const axis = (close: number) => {
+      lastCloseRef.current = close
+      if (chartRef.current) axisRef.current = applyAxis(chartRef.current, series, close, currentLang(), axisRef.current)
+    }
     // History from the server, read again when the feed comes back LIVE; without it the chart starts from the live ticks alone.
     return followCandles(MARKET_BY_ID[marketId].symbol, {
-      set: (candles) => series.setData(candles.map(toBar)),
-      update: (candle) => series.update(toBar(candle)),
+      set: (candles) => {
+        if (candles.length) axis(candles[candles.length - 1]!.close)
+        series.setData(candles.map(toBar))
+      },
+      update: (candle) => {
+        axis(candle.close)
+        series.update(toBar(candle))
+      },
       loaded: (first) => {
         if (first) chartRef.current?.timeScale().scrollToRealTime()
       },
@@ -73,6 +88,12 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   }, [marketId])
 
   const { t, i18n } = useTranslation('terminal')
+  // A language switch re-forms the axis and the line labels without redrawing the chart.
+  const lang = normalizeLang(i18n.language)
+  useEffect(() => {
+    const series = seriesRef.current
+    if (series && chartRef.current && lastCloseRef.current != null) axisRef.current = applyAxis(chartRef.current, series, lastCloseRef.current, lang, axisRef.current)
+  }, [lang])
   const lineKey = position ? `${position.id}:${position.tp}:${position.sl}:${position.trailPct}:${position.trailAnchor.toPrecision(6)}:${i18n.language}` : 'none'
 
   // lineKey covers every field the lines use (and the language of their labels); the position object changes on unrelated updates.
@@ -121,7 +142,7 @@ function OfflineLine({ symbol }: { symbol: string }) {
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
       <p className="rounded-sm border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
         <span className="tracking-[0.2em] text-ember">{t('feed.offline')}</span>{' '}
-        {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price), age: fmtAgo(now - quote.ts) }) : t('chart.offline.noPrice')}
+        {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price, currentLang()), age: fmtAgo(now - quote.ts) }) : t('chart.offline.noPrice')}
       </p>
     </div>
   )

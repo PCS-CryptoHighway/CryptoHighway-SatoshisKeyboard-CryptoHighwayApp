@@ -47,7 +47,7 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
   pushToast({
     tone: reason === 'liquidation' || trade.pnlNet < 0 ? 'risk' : 'good',
     title: `${REASON_TITLE[reason]} · ${pos.marketId} ${pos.side.toUpperCase()}`,
-    body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet)} after costs`,
+    body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet, 'en')} after costs`,
   })
   // Play chat notices your trades. Craft stays private, and the First Strike has its own moment.
   if ((pos.mode ?? 'fun') === 'fun' && !pos.waived && reason !== 'strike-timer' && reason !== 'trial-ended') {
@@ -70,8 +70,8 @@ export function closeManipWithFeedback(positionId: string, now: number, reason: 
       closed.reason === 'no-market'
         ? 'This copy has no market any more. Your margin and gold are back; nothing gained or lost.'
         : reason === 'liquidation'
-          ? 'Margin lost. The forced close hit the simulated book.'
-          : `${fmtSignedUsd(closed.pnl)} in the simulated market`,
+          ? 'Margin lost. The forced close hit the in-game book.'
+          : `${fmtSignedUsd(closed.pnl, 'en')} in the in-game market`,
   })
   return closed
 }
@@ -125,7 +125,7 @@ export function useGameEngine() {
               warnedLiquidation.add(current.id)
               play('heartbeat', { gain: 0.7 })
               const title = `Liquidation is close · ${current.marketId} ${current.side.toUpperCase()}`
-              const body = `Price $${fmtPrice(q.price)}, liquidation at $${fmtPrice(m.liqPrice)}.`
+              const body = `Price $${fmtPrice(q.price, 'en')}, liquidation at $${fmtPrice(m.liqPrice, 'en')}.`
               useGame.getState().pushNotice({ kind: 'liquidation', title, body, at: now })
               pushToast({ tone: 'risk', title, body })
               agentSay(AGENT_SAYS.liquidationClose(current.marketId, current.side, q.price, m.liqPrice), { kind: 'alert' })
@@ -274,7 +274,7 @@ export function useGameEngine() {
           for (const e of allImpacts(s.worldSeed, inst, since, now, m.impacts)) {
             if ((e.kind !== 'whale-buy' && e.kind !== 'whale-sell') || e.at <= since || e.at > now) continue
             play('clang', { gain: 0.35, rate: 0.6 })
-            pushToast({ tone: 'risk', title: `Whale alarm · ${inst.short}`, body: `A whale ${e.kind === 'whale-buy' ? 'bought' : 'sold'} about ${fmtUsd(e.size)} at once. You have a position there.` })
+            pushToast({ tone: 'risk', title: `Whale alarm · ${inst.short}`, body: `A whale ${e.kind === 'whale-buy' ? 'bought' : 'sold'} about ${fmtUsd(e.size, 'en')} at once. You have a position there.` })
           }
         }
       }
@@ -307,7 +307,7 @@ export function useGameEngine() {
         if (q || !focus.position) {
           const run = s.finishFocus(q?.price ?? 0, now)
           if (run && appPath() !== '/lfk') {
-            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0)} · ${fmtInt(run.score)} points` })
+            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0, 'en')} · ${fmtInt(run.score, 'en')} points` })
           }
         }
       }

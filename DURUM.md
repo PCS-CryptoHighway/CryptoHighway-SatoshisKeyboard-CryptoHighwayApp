@@ -2,6 +2,244 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-07 · W-K6 kalanı — web'in çizdiği her sayı uygulama dilinde (KARAR 52 i, 62 · K6 notu §2.3 + §3.2), aynı dal `w-k6-girdi` (Opus 5.5 · High; orkestra dilimi) · Server S-K6 `sk-k6-sayi` c676f8ea · **`main`e birleşmedi**
+
+**Biçimleyiciler (`@ch/sk-core/core/format.ts`):** `fmtNum · fmtInt · fmtPct · fmtPrice · fmtKeys · fmtAmount · fmtCompact` ve `rules/keyboard.ts fmtLeverage` dili **zorunlu**
+alır (varsayılan yok). Kurallar Server `sayi.rules.ts`in birebir aynası: `fmtNumber` = sayiMetni · `fmtPct` = yuzdeMetni (TR `+%9,38`) · `fmtPrice` = fiyatSayisi ·
+`fmtAxis`/`axisPriceFormatter` = eksenSayisi · `fmtLeverageText` = kaldiracMetni (`1,0x`) · `fmtMultiplier` = carpanMetni · `fmtDecimalString` = sayiDizesiMetni. U+2212 kalktı
+(ASCII `-`); `toLocaleString` kalktı; `fmtCompact` TR'de sanal $ kısa birimleri (`12,3 B · 4,56 Mn · 1,2 Mr`, KARAR 52 emsali). `fmtDays`/`fmtOrdinal` İngilizce kurucu
+olarak `'en'` (ekran `fmtDaysT` artık seçili dil).
+**Çağrılar (~700, AST kod dönüştürücü):** dosyanın KARAR 52 diliminde `fmtUsd`'ye verdiği dil aynen (ⓘ canlı satırlar · yerel motor toast'ları `'en'`, ekranlar
+`currentLang()`, ajan `ctx.lang`); bağlamsız ajan satırları (okuma, kendiliğinden söz, işlem tanımı) kurulduğu anın arayüz dilini okur (`i18next.language`); ajan koşul
+toast'ları ve `fmtDaysT` seçili dil.
+**Grafik ekseni (§3.2):** `src/components/charts/axis.ts applyAxis` — grafik başına tek biçimleyici, hane son kapanıştan sabit (K6-b), `$` yok (K6-a), `minMove = 10^-hane`,
+zaman ekseni uygulama dilinin yerel ayarı; eksen + son değer + artı imleci + TP/SL/giriş/likidasyon çizgi etiketleri. `CandleChart` (manip · launch) ve terminal
+`PriceChart` (daha önce hiç `priceFormat` yoktu) kullanır; dil değişince eksen yeniden çizilmeden biçimlenir.
+**Nöbetin bulduğu, düzeltilen:** el yazısı çarpan 5 yerde → `fmtMultiplier`/`fmtLeverageText` (KARAR 62 b, c): Arcade ödeme katı `▲ ×1.85` → `▲ 1.85x` · onboarding Arcade ·
+LFA refleks kombo `×5 · 1.5x` → `5x · 1.5x` · odak kombo · iki ⓘ canlı satır. U+2212: `Wallet.tsx` işareti + EN `fx.json` 3 satır. Kare bulgusu: açık pozisyonun TP/SL
+alanları TR'de `83747.7` (noktalı) doluyordu → `toInputText` (dilin ondalığı, gruplamasız, ayrıştırıcıyla gidip gelir); teminat yüzde tuşları ve oy kilidi tuşu da.
+**Ayna:** `tests/fixtures/sayi-vektorleri.json` = Server c676f8ea dosyası bayt bayt (v2: sayı 10 · fiyat 5 · yüzde 5 · dize 5 · kaldıraç 6 · çarpan 4 · eksen 5).
+**10-07 ek:** ayna Server `sk-k6-sayi` **564b6a50 (v3)** bayt eşit: +`1.005 → 1.00` (sayı) · +`0.000012345 → 0.00001234` (fiyat) — rakam kesin ikili değerden (`toFixed`), Intl yalnız ayraç; web biçimleyicisi zaten öyle (değişiklik yok). Mutasyon +N16 "Intl gibi yuvarlama" kırmızı → sayı **16/16** · vitest 69 süit · 714/714.
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 258** (taban 259; bir uyarı azaldı) · `vite build` OK + crowd-guard **0** · `vitest` **68 süit · 698/698**
+(taban 683; yeni `tests/w-k6-sayi.test.ts` 14 + `w-k6-girdi` +1; güncellenen sabitler: sk-core `core.test` en-US → dilli, `price-feed`/`web5-sunucu` kaynak deseni, `theme-lint`
+iki bilinen sızıntının satır no'su — import satırı kaydırdı) · **mutasyon** sayı **15/15** + girdi **11/11** kırmızı, kontroller yeşil (`karne/web/w-k6-girdi/mutasyon{-sayi,}.py`) ·
+kareler `karne/web/w-k6-girdi/terminal-{en,tr}-{desktop,393}.png` + `kare-sayi.json` (başsız Chrome; sunucu paneli sahnesi + TP/SL dilde YAZILARAK): TR kotasyon `$83.422,57` ·
+eksen `83.600,00` · SL çizgi etiketi `83.080,40` · pozisyon `-$1,63 · -%0,65` · klavye `5,0x` · bilet `5,0x` · TP/SL alanı `83747,7`; EN `83,600.00` · `-0.65%` · `5.0x`;
+konsol hatası 0 · taşma 0 · M0 aynı ekran `m0-terminal.png` · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (yalnız metin biçimi; grafik yeniden çizilmeden biçimlenir) · ses/haptik — kod yolu değişmedi, çıkış **ölçülemedi** · anatomi —
+M0 ile aynı yerleşim (piyasalar · kotasyon kartı · sağ eksen); **fark (önceden var):** M0 üst çubuğunda bakiye (`$10,038 · gold · H2O`) var, web üst çubuğunda bu durumda
+bakiye yok → "üst çubuk bakiyesi" karesi web'de çekilemedi · oynanış — girdi ve gösterim aynı dilde, TR'de yazılan TP/SL doğru fiyata konuyor.
+**Ölçülemedi:** oturumlu sunucu bileti/pozisyonu (W3 yok) · 1440 TR üst çubukta MORE iki satıra kırılıyor (deneme klavyesi + gün + kulpla; taban da aynı, bu dilim değiştirmedi;
+`canli-dil` dalında dolgu düzeltmesi var).
+**Açık (orkestraya):** KARAR 62 statik metinleri (W10: katalogda `3 × Copy Scroll`, `×` glifleri, EN `fx.json` `21,000,000 key`) ayrı dilim · ⓘ aynasındaki U+2212 (6) Server'ın ·
+TR i18n'de eksik etiketler (`costs paid`, `borrow so far`, `mark`, `Update orders`) TR onay hattının.
+
+## 2026-10-07 · W-K6 ilk commit — web emir girdisinde TR virgül hatası (tutar 100×), dal `w-k6-girdi` ← `main` 1d340c0, worktree `CryptoHighwayApp-w-k6-girdi`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · plan `K6-TR-BICIM-MIMARI-NOTU-2026-10-07.md` §4.1 W-K6 (yalnız "girdi virgül hatası"; W-K6'nın kalanı S-K6'yı bekler)
+
+**Dayanak:** Reader 10-07 "ilerle bütün bekleyen çipleri paralel çakışmadan işlendir".
+**Ölçülen (düzeltmeden önce, tarayıcı, `karne/web/w-k6-girdi/girdi-once.json`):** terminal TEMİNAT alanı `/[^0-9.]/` ile virgülü siliyordu. 5,0x deneme
+klavyesinde: TR `2,99` → alan `299` → büyüklük **$1.495,00** (doğrusu $14,95, 100×) · TR `1.234,5` → `1.2345` → $6,17 (1000× küçük) · EN `2,99` → 299. Aynı
+filtre: `PositionPanel.tsx:132,314` (açık pozisyonun TP/SL/izleyen stop alanları) ve **`Vote.tsx:233`** (KEYS kilit miktarı, orkestranın listesinde yoktu; aynı
+tür, düzeltildi). `Coins.tsx` virgülü zaten tutuyor ve belirsiz girdide tutar uydurmuyor (`coinToE8` → malformed); dokunulmadı.
+**Düzeltme:** `@ch/sk-core/core/format.ts` `parseDecimalInput(text, lang)` (tek ayrıştırıcı) + `decimalInputChars` (alan rakam ve iki ayracı tutar). Kural
+(testte vektörle yazılı): iki ayraç birlikteyse **sonuncu ondalık**, öteki binlik · tek ayraç birden çoksa yalnız binlik, gruplar 3 hane (değilse null) · tek
+ayraç bir kez: dilin kendi ondalığı ondalık; öteki dilin ayracı da ondalık (`2.99` TR = 2,99), **yalnız** sıfır olmayan 1–3 hane + tam 3 hane ise o dilin binliği
+(`1.234` TR = 1234 · `1,234` EN = 1234; `0.234` her dilde 0,234) · boşluk/NBSP yok sayılır, sondaki tek ayraç yazılmakta olan sayı (`2,` = 2), işaret/harf/çift
+ayraç → null (bilet kapalı kalır, tutar tahmin edilmez). Çağrı yerleri: OrderPanel teminat (yerel + sunucu bileti) ve `optionalNumber` (TP · SL · izleyen stop;
+PositionPanel de onu kullanır), PositionPanel iki alan, Vote kilit. Dil = uygulamanın seçili dili (`currentLang()`, KARAR 52 b).
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **67 süit · 683/683**
+(taban 650; +33 `tests/w-k6-girdi.test.ts`: 29 vektör × EN/TR, alan filtresi, rapor vakası, `optionalNumber` TR/EN, kaynak bekçisi: `[^0-9.]/g` 0 ve dört yer
+ayrıştırıcıdan okur) · **mutasyon 11/11 kırmızı + kontrol yeşil** (`karne/web/w-k6-girdi/mutasyon.py`) · tarayıcı (başsız Chrome CDP, sunucu paneli "Trading
+floor" sahnesiyle tarayıcı içi cüzdan + deneme klavyesi; `girdi.json`): EN `2.99`/`2,99` → $14.95 · EN `1,234.5` → $6,172.50 · TR `2,99`/`2.99` → **$14,95** ·
+TR `1.234,5` → **$6.172,50**; kareler `margin-*.png` (düzeltme sonrası) · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (yalnız `onChange` okuma mantığı) · ses/haptik — kod yolu değişmedi, çıkış **ölçülemedi** (başsız) · anatomi — alan
+M0 ile aynı yapı (`M0/m0/sk.js` MARGIN · `inputmode=decimal` · 250 · USD; işaretleme karşılaştırması), **yan yana kare çekilmedi** (kota) · oynanış — girdi akışı:
+virgül artık alanda kalır ve bilet doğru büyüklüğü gösterir; okunamayan girdi bileti kapalı tutar (eski davranış: yanlış tutarla açık).
+**Ölçülemedi:** ağ isteğindeki tutar — oturumsuz web'de pozisyon tarayıcının kendi motorunda açılır, sunucu emri oturum ister (W3 yok); ölçülen tutar biletin
+büyüklük satırı (pozisyonun açılacağı sayı). Pozisyon açma tuşu başsız koşuda tetiklenmedi.
+**Ortam notu:** `CryptoHighwayApp-web7` worktree'si (ve `node_modules`'ü) bu dilim sırasında başka bir yerden kaldırıldı; `node_modules` bağı `CryptoHighwayApp-tr2`'ye
+(aynı kilit dosyası) çevrildi. `CryptoHighwayApp-canli-dil`'in bağı da web7'yi gösteriyordu (o dal bitmişti).
+**Açık:** W-K6'nın kalanı (§2.3 + §3.2 biçimleyiciler) S-K6'yı bekler · `main`e birleşme Reader/orkestra.
+## 2026-10-07 · WEB CANLI DİL SÜPÜRMESİ — web'in çizebildiği her metinde simulated/simülasyon/simüle/demo/sim/stale/bayat 0, istisnasız · yeni nöbet `tests/canli-dil.test.ts`, dal `canli-dil` ← `origin/main` 1d340c0, worktree `CryptoHighwayApp-canli-dil`, Vite 5205 (Opus 5.5 · High; orkestra dilimi) · **`main`e birleşmedi** · Server ikizi `sk-canli-dil` fd29bfd7 (`sk`de değil)
+
+**10-07 ek 2 (orkestra, tur 7) — ayna Server `sk-canli-dil` 70f0a1b0:** yalnız ⓘ `ch.item.price.how.2` EN+TR değişti ("old price, marked as old" / "eski fiyat"
+→ **LAST TRADE / SON İŞLEM** işareti; yukarıdaki "Açık (3)" kapandı). Sabitler 70f0a1b0'a (`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15); ayna `--check` temiz.
+
+**10-07 ek (orkestra, son tur) — ayna Server `sk-canli-dil` 661cc221 (fd29bfd7 + KARAR 64/65; `KARAR-NOTU-ROL-3-2026-10-07.md` §5, DERSLER 64–65):** ayna yalnız
+6 TR ⓘ satırı değiştirdi (`ch.activity.dailyop` başlık "Günlük Görev" → **Günlük Operasyon**, gövde görev → operasyon; `ch.activity.streak.how.0/2` "Günlük Görev ödülü"
+→ Günlük Operasyon). Web'in kendi metninde (katalog EN+TR + kaynak dizeleri) KARAR 64/65 ihlali **0** (ölçüldü: Daily Challenge · Daily Ops · Günlük Görev · Günlük
+Meydan · Streak rolünde "seri" yok; "başarı serisi" = forge "run of successes", ayrı rol, kalır) → kod değişmedi. Nöbete iki madde: **KARAR 64** (TR seri kesesi/
+kalkanı/tahtası/tablosu, en uzun seri, serin birden… 0; EN streak purse/shield/board/longest → TR Streak) · **KARAR 65** (EN Daily Challenge / Daily Ops 0; TR
+Günlük Görev tekil ve Günlük Meydan 0, GÜNLÜK GÖREVLER kalır; EN Daily Op(eration) → TR Günlük Op(erasyon); ⓘ başlığı Günlük Operasyon). Sabitler 661cc221'e
+(`canli-dil` SERVER_SHA, `web6-tr` SHA, mutasyon C15). **Kanıt:** tsc 0 · lint 0 hata · 259 · vitest **67 süit · 666/666** · nöbet 16/16 · **mutasyon 20/20 kırmızı
++ kontrol yeşil** (+C17 TR Günlük Görev · C18 EN Daily Challenge · C19 TR seri kesesi · C20 TR en uzun seri) · ayna `--check` temiz · ad taraması 0. Kare çekilmedi:
+değişen yalnız TR ⓘ metni, düzen değişmedi. **Bağımlılık aynı:** `main`e Server `sk-canli-dil` `sk`ye girdikten sonra.
+
+**Dayanak:** Reader 2026-10-06 aynen: "bu konuyu konuşmuştuk Live Data - Virtual $ yazacaktı, bayat fiyat ne dostum simülasyondan daha iğrenç bir kelime · canlı ve
+gerçek dünyada olduklarını hissetmeleri gerekiyor · zaten gerçekte de bayat değiliz ki canlı ve virtual'ız." · Reader 10-07 "ilerle … paralel çakışmadan" · plan §0.3 "Canlı dil".
+
+**(1) ⓘ aynası Server fd29bfd7'ye taşındı** (`SK_SERVER_REF=fd29bfd7 node scripts/info-tr-al.ts`; = `sk` 935f55a2 + `sk-canli-dil`). Ⓘ metni web'de elle
+düzeltilmez, Server'dan gelir; canlı dil orada yapılmıştı. Sonuç: "Live Data · Virtual $" / "Canlı veri · Sanal $", TR Daily Streak (KARAR 60), 252 → 267 sayfa
+(15 el yazısı Train ⓘ), +233 onaylı TR satır, BTC Fall TR geldi, KARAR 52'nin 4 en-US TR satırı kapandı (`SERVER_OWNED_TR` boş). Test sabitleri aynayı izledi
+(sayfa sayısı, el yazısı gruplar, SHA, BTC Fall TR, landing başlığı; "Breakout: real or fake?" K6'da `term` = piyasa terimi). **Bağımlılık:** bu dal `main`e,
+Server `sk-canli-dil` `sk`ye girdikten sonra (ya da birlikte) gider; o gün ayna `origin/sk`den yeniden koşulur, çıktı aynı olmalı.
+
+**(2) Web'in kendi metni (yalnız söz; davranış, öğe, akış aynı):**
+
+| Yer | Eski → Yeni |
+|---|---|
+| üst çubuk çipi `appbar:badge.virtual` (yanında LIVE rozeti yok) | VIRTUAL $ → **● LIVE DATA · VIRTUAL $** · TR VIRTUAL $ → **● CANLI VERİ · SANAL $** (TR = iOS `pro.sim.watermark`, onaylı kaynak; nokta çizilen şekil, metin değil) |
+| landing şeridi | ● Live prices · Virtual $ · … → **● Live Data · Virtual $** · … · TR ● Canlı fiyat · VIRTUAL $ · … → **● Canlı veri · Sanal $** · … (Server `info-tr/landing.icerik.tr.json:7`); "no real money · no blockchain" kalır |
+| `index.html` meta | "… Prototype, no real money." (KARAR 24 ihlali) → "… Live Data · Virtual $ — no real money." |
+| Manipülasyon | rozet SIM → **IN-GAME** · toast "simulated book / market" → "in-game book / market" · altı kopya "Sim KEYS…" → "In-game KEYS…" (ticker sKEYS kalır) · ⓘ canlı satır "Sim price" → "In-game price" · kalabalık sohbeti "sim market" → "in-game market" |
+| üretilmiş event'ler (SIM_CROWD arkasında) | "Demo … / with a simulated result" → "Generated … ; the game draws its result" |
+| Şeffaflık (SIM_CROWD arkasında) | DEMO DATA / demo accounts → **GENERATED DATA** / generated accounts (dürüst etiket kalır, kelime değişir) |
+| sunucu paneli | "Reset demo" → "Reset session" · "sim worker" → "engine worker" · sahne notu "the demo wallet" → "the in-game wallet" |
+| TR `strike:arcade.streakStarted` | "Günlük Seri başladı" → **"Daily Streak başladı"** (KARAR 60; nöbet ilk koşuda buldu) |
+| üst çubuk menüsü (görsel) | çip ~90 px uzadı, 1280'de MORE iki satıra kırıldı (EN+TR, ölçüldü; taban kırılmıyordu) → menü tuşları 2xl altında 6 px dolgu, 2xl'de 8 px: tek satır |
+
+K6 (`tests/urun-yuzeyi.test.ts`) istisna listeleri daraldı: `generated`/`simOnly` girdilerinin hepsi gitti (`LIVE_SOURCE_KEEP` boş); kalanlar yalnız
+threat ("fake accounts"), negation ("no fake discounts"), term ("real or fake?").
+
+**(3) Yeni nöbet `tests/canli-dil.test.ts` (14), istisna listesi YOK:** katalog EN+TR (ayna dahil, tablo uygulanmış) · ⓘ çizildiği gibi · `src` + `@ch/sk-core`
+her dize TypeScript AST ile (sunucu paneli ve SIM_CROWD arkası dahil; grep değil — `chat.ts` regex'teki kontrol karakteri yüzünden grep'e ikili görünüyor ve "sim
+market"i saklıyordu) · sayfa başı (title, meta). Desen Server'ınkine `sim`/`SIM` ve harf sınırı eklenmiş hâli (TR "İsim" ≠ sim; JS /i "İ"yi katlamaz → SİMÜLE
+ayrıca). "never a … price / asla …" inkâr cümlesi 0. Rol kuralı: çip tek biçim (4 izinli yazım), slogan parçası geçen dize kanonik sloganı taşır, EN IN-GAME →
+TR OYUN İÇİ, KARAR 60 Daily Streak, KARAR 49 DERSLER/PATİKALAR; Server fd29bfd7 feragat başlığı + priceTag web şeridinin çipiyle aynı, ayna o commit.
+**Bilerek kalan (bu kelimeler değil):** "replayed from your inputs / replays every merge" = sunucu doğrulaması (Server de bıraktı) · "Breakout: real or fake?" ·
+ⓘ `ch.item.price.how.2` "old price, marked as old" / TR "eski fiyat" = eşya pazarının son işlem fiyatı (canlı fiyat akışı değil), Server metni — Server'a not.
+**Web'de feragat/hukuki metin yok** (ölçüldü: `/app-disclaimer` okuyan kod 0, Terms/Privacy ekranı 0) → Server c0b28586/fd29bfd7 ile birebirlik uygulanacak yer yok;
+iOS'taki ilk açılış feragatinin web'de olmaması eksiltme açığı olabilir → orkestraya.
+
+**Karar (KARAR 16 — Strategic Marketing; Reader'a sorulmadı):** kök SM = `/Users/Shared/Masters/strategic-marketing/Live-Captions&Screens/Strategic Marketing/`
+1. `SM/Live Call Recordings /Student Q&A/COPY DOMINATION CALLS/Replay COPY DOMINATION CALL # 11 - Home Page Design/02-ALTYAZI.md` [2850–2880 sn] — ne olduğunu
+   söylemeyen ad okuru şaşırtır → çip ne olduğunu söyler: LIVE DATA · VIRTUAL $; SIM_CROWD'ın ürettiği içerik "generated" der (dürüst ad), "demo" demez.
+2. `SM/5 - Advanced Persuasion/Writing for Influence/Create "Effects" In the Mind Of Your Reader/LIVE BEGINNER CALLS #7 - HOW THEY THINK ABOUT THEIR PROBLEMS/02-ALTYAZI-ASR-SES.vtt`
+   [00:44:09–00:44:20] — okurun dili → oyuncunun her yerde gördüğü söz tek: "Live Data · Virtual $" / "Canlı veri · Sanal $", in-game / OYUN İÇİ.
+3. `SM/5 - Advanced Persuasion/Writing for Influence/The Winner's Writing Process/Get clarity FIRST/02-ALTYAZI.md` satır 14–16 — net değilse sonuç vermez → inkâr
+   cümlesi yok, "simulated" yerine ne olduğu (in-game) yazılır.
+Derslerin sessiz kaldığı yer: "engine worker" ve "Reset session" araç sözü (oyuncuya gitmez); seçim kod adına (`src/sim` işçisi) değil işine dayanıyor.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban; çipin noktası literal değil şekil, ilk hâli +1 uyarıydı) · `vite build` OK +
+crowd-guard **0** (38 JS) · `vitest` **67 süit · 664/664** (taban 66 · 650; +14 `tests/canli-dil.test.ts`; silinen test 0) · **mutasyon 16/16 kırmızı + kontrol yeşil**
+(`karne/web/canli-dil/mutasyon.py`: toast, SIM rozeti, SIM_CROWD arkası, sunucu paneli, TR bayat, TR SİMÜLE, EN STALE, inkâr cümlesi, meta prototype, çip karışık
+yazım ×2, çip VIRTUAL $'a dönüş, Günlük Seri, slogan parçası, ayna SHA'sı, noktanın metin olması) · kareler `karne/web/canli-dil/` **32** (landing · terminal ·
+manipulation · events × EN/TR × 393/768/1280/1440, başsız Chrome CDP): konsol 0 · taşma 0 · başlık kesilmesi 0 · menü kırılması 0 · oturumsuz oyuncu isteği 0 ·
+çizilen sayfa metninde yasak kelime 0 · TR büyük harf "CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK" (İ doğru, `html lang=tr`) · ad taraması 0.
+**Deneyim kabulü:** animasyon/efekt — değişmedi (landing vuruşları, kod dokunulmadı; kare 7. sn'de yazı tamam) · ses — kod yolu değişmedi (toast `play()` aynı),
+çıkış **ölçülemedi** (başsız tarayıcı) · anatomi + M0 — çip M0'ın "LIVE DATA · VIRTUAL $"ı ile aynı söz, yer aynı; 1280 menü kırılması bulundu ve düzeltildi ·
+oynanış — kural/akış değişmedi; manipülasyon piyasası üründe boş durumda (araçlar SIM_CROWD arkasında), yeni sözler yalnız orada çizilir.
+**Ölçülemedi:** oturumlu üst çubuk (gold/H2O/streak istatistikleriyle 1280 sağ taraf; taban da `overflow-x-auto` ile kayıyordu) · SIM_CROWD açıkken manipülasyon
+ve Şeffaflık kareleri · yerleşik tarayıcı paneli gizliydi → kareler başsız Chrome'dan.
+**Açık:** (1) `main`e ff orkestranın — Server `sk-canli-dil` → `sk` sonrası (yukarıda). (2) Web'de feragat/Terms/Privacy yüzeyi yok (eksiltme sorusu). (3) Server
+ⓘ `ch.item.price.how.2` "old price" sözü (Server dilimi). (4) TR şerit + çip TR'si iOS onaylı kaynağa dayanıyor; şeridin geri kalanı main'deki TR'dir (`tr-onay`
+şerit için "no approved source" diyor — web TR onay hattının işi).
+
+## 2026-10-03 · Web-7 — KARAR 52 sanal $ biçimi (web W1) + CH pazar yeri eksiltme ölçümü, dal `w-web7` ← `origin/w-web6` 4e21ffb, worktree `CryptoHighwayApp-web7` (Opus 5.5 · High; orkestra dilimi) · kural `SANAL-DOLAR-ISTEMCI-KURALI.md` · vektörler Server `sk-sanal-dolar` 07a913da (`sk`de değil)
+
+**(1)** override TR + `fmtDays` TR işleri `w-web6` 4e21ffb'de yapılmıştı (mesajlar çapraz geçti); bu dal onu içerir.
+**(2) KARAR 52.** `@ch/sk-core` `fmtUsd(usd, lang)` · `fmtSignedUsd(usd, lang)` · YENİ `fmtUsdShort(usd, lang)` — `lang` zorunlu, varsayılan yok; `$` önde, 2 hane, ASCII `-`
+(paradan U+2212 kalktı), -0 → `$0.00`, sonlu değil → `—`; kısa biçim −∞'a aşağı (negatif kademe atlar, 999.9'a kırpılmaz), TR `B Mn Mr Tn` U+00A0 ile. Ölçü sunucunun
+kullandığı `Intl` — **19 vektör × 2 dil birebir** (kopya `tests/fixtures/sanal-dolar-vektorleri.json`, Server 07a913da dosyasıyla bayt bayt karşılaştırılır).
+Çağrı yerleri (≈230): ekranlar seçili dil (`currentLang()`), yalnız İngilizce kurucular (ⓘ canlı satırlar · yerel motor toast'ları · üretilmiş kalabalık sohbeti) `'en'`,
+ajan bağlamı `lang` taşır. Elle "$" + kısa/tam sayı yazan yerler biçimleyiciye geçti: perps akışı, launch piyasa değeri + toast, tasfiye satırları, Kasa tutarları
+(`p1xToUsd(p1x, lang)`), Arcade/ArcadeStage bahis tuşları, Launch alım tuşları, Manipulation teminat/defter/şerit boyutları; katalogda "${{…}}" taşıyan 6 sanal $
+anahtarı `$`sız (hepsi TR-pending). Piyasa fiyatı, gold, KEYS, adet ve U+2212 kullanan `fmtNum/fmtInt/fmtPct` bu dilimde DEĞİL (KARAR 52 (i)).
+**Katalog bekçisi** (Server `tr-para-bicimi` desenleri aynen): TR'de en-US biçim yok, EN'de TR biçim yok. **4 TR ⓘ satırı** (`arcade.round.how.3` · `terminal.costs.how.1` ·
+`wallet.connect.connects.here` · `wallet.starter.connects.here`) Server aynasından en-US biçim taşıyor — Server 07a913da'da zaten düzelmiş (test ölçer); ayna o commit'i
+geçince kapanır, liste yalnız daralır.
+**(3) Eksiltme ölçümü — CH pazar yeri (kod yok):**
+
+| Yüzey | Sunucu ucu | iOS (`origin/sk` 8b18c89e) | RN (`origin/sk` 92082f3) | Web |
+|---|---|---|---|---|
+| Coin/eşya LIMIT + MARKET emri, emirlerim, işlemlerim | `/marketplace/deployments` · `/market/quote|buy|sell` · `/trades/me` · `/pairs` · `/snapshot` | `MarketPlaceService` + `MarketPlaceViewModel`/`MyOrdersViewModel`/`TradeViewModel` → Terminal (`TerminalActionPanel`, `SelectPairSheet`, `TerminalCashCard`), `CryptoHighwayHome` | `marketplace.service` → `LimitOrderScreen`, `TerminalProScreen` (+`TradePairDetailScreen`), `LastTransactionScreen` | **YOK** (yalnız `/pairs` + `/snapshot` okuması, Web-6 COINS) |
+| Kasa (canlı fiyat masası) | `/marketplace/coins/vault/*` | `SK/Coin/*` | **YOK** (yalnız sözleşme listesinde) | VAR (Web-6) |
+| Oyuncu ilanları (liste · satın al · teklif · market-buy) | `/store/items…` | `StoreItemsService` + `StoreItemsViewModel` (Silkroad `MerchantItems`, `ProfileItem`) | `storeItem.service` → Terminal › Merchant içeriği, profil | **YOK** |
+| Resmi raf (Caravan) + mağaza teklifleri | `/caravan/official/purchase` · `/caravan/items/current` · `/store-offers/*` | `SKCaravanOfficial`, `CaravanSection` | `CaravanContent`, `PaketRafi` | **YOK** |
+| Takas (v3 exchange) | `/v3/exchange/list|buy` | `ExchangeService` tanımlı, **hiçbir ekrandan çağrılmıyor** | yok | YOK |
+
+Sonuç: web'de CH pazar yerinin dört yüzeyi (emir, ilan, resmi raf, emirlerim/işlemlerim) yok → eksiltme açığı; takas iOS'ta da ölü kod.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 (uygulama + sk-core) · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **66 süit · 650/650** (taban 4e21ffb 65 · 638;
++12 `tests/web7-sanal-dolar.test.ts`; güncellenen: sk-core `core.test` U+2212 → ASCII, `web3-sunucu3` kaynak deseni, `web6-sunucu` p1xToUsd dilli, `theme-lint` iki bilinen
+sızıntının satır no'su (import satırı kaydırdı, sızıntı aynı); silinen test 0) · **mutasyon 10/10 kırmızı + kontrol yeşil** (`karne/web/web7/mutasyon.py`; S4 "küçük tutar
+yuvarlanır" ve S8 "JSX elle $" ilk turda yeşildi → bekçi sıkılaştı; S8'in genişlemesi 6 gerçek elle-$ yeri daha buldu, düzeltildi) · ad taraması 0.
+**Ölçülemedi:** TR seçiliyken ekran karesi (TR listelenmiyor, `?lang=tr` ile açılabilir; bu dilimde kare çekilmedi) · Safari/Firefox `roundingMode: 'floor'` desteği (Chrome
+ve Node 24 ölçüldü).
+**Açık:** (1) CH pazar yeri web'de (tablo) — eksiltme dilimi. (2) RN'de Kasa yok. (3) ⓘ aynası 07a913da'yı geçince 4 TR satırı kapanır. (4) KARAR 52 (i): fiyat/gold/KEYS/adet
+ikinci dilim. (5) `main`e ff orkestranın.
+
+## 2026-10-02 · Web-6 — COINS + CANLI FİYAT MASASI web'de (eksiltme açığı kapandı) · Arena/MF kurul kademesi · royale koltuk klavyesi, dal `w-web6` ← `origin/w-web5` 3cb0bcb, worktree `CryptoHighwayApp-web6`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-coin` 59612be0 + `sk-lfk-uclar` a035e22f (son ikisi opsiyonel)
+
+**(2) Eksiltme: COINS / Kasa.** iOS Item Terminal › COINS (`IOS/CryptoHighway/SK/Coin/*`, salt okundu) web'de yoktu. Yeni `/coins` (MORE › COINS):
+`src/api/coins.ts` (`/marketplace/pairs` coin ağları sunucu sırasıyla · `/snapshot/:id` defter · `/coins/vault/trade` · `/history` · eldeki adet
+`/users/:uid/items?query=item.coinSymbol!=null` → `quantityE8`/`availableQuantityE8`), `src/store/sunucu/coins.ts` (oturumsuz istek yok · 404 → "masa kapalı"
+· cevap yok OFFLINE · takas tek istek, cevap kaybolursa **aynı clientKey** ile bir kez daha), `src/screens/Coins.tsx`: coin kartı (canlı fiyat + akışın
+kendi OFFLINE'ı, coin başına eşik · defter: en iyi alış/satış + açık emir sayısı ya da "No offers yet" · eldeki adet yalnız sunucu sayıyorsa) · MASA:
+BUY/SELL · adet (adım + tam kat + $5 asgari) · canlı fiyat · DEĞER / ÜCRET %0,1 / ÖDERSİN-ALIRSIN · REVIEW → ONAY → tek POST → makbuz + defter. Tahmin
+sunucunun `kasaTutari`sının **tam sayı (BigInt) ikizi**; sunucunun kendi vektörüyle birebir (0,5 SOL @ $119,63 → BUY 5982/5988/6 · SELL 5981/5975/6).
+Canlı fiyat yoksa tahmin ve tuş yok (yedek fiyat yok). clientKey adet/yön değişince yenilenir (aynı anahtar başka sayılarla 409 CLIENT_KEY_REUSED).
+`quantityE8` sk-coin `sk`de olmadığı için 3000'de coin satırı gelmez → adet **çizilmez** (sıfır yazılmaz). Coin adları terminalin `@ch/sk-core` markets
+tablosundan (KARAR 22 marka bekçisi kendi listemi yakaladı → tek kaynağa döndü; PAXG adsız, sembolle). EN metinler iOS `SKCoin.strings` EN'iyle aynı
+anlam; `coins` namespace TR yok → 56 anahtar pending.
+**(1)** `M4BoardRow.tier/plus` Arena ve Merge Fall kurul kartlarında (sen + MF lideri); royale `seats[].keyboard` / `you.keyboard` (`{tier|null, plus|null,
+leverage, batteryGold}`, yarım çift malformed, alan yoksa null) koltuk listesinde "· Paragon +3 · 2.3×" / "· default slot · 1.0×".
+**(3) Server iş satırı (kod yazılmadı):** `GET /market/prices` (`market.service.ts getPrices`) yalnız `SYMBOL_TO_COINGECKO` = BTC/ETH/SOL/PAXG okur →
+**JUP hiç taşınmaz**; oturumsuz web'de (poll yolu) JUP kalıcı OFFLINE, Kasa'da JUP tahmini ve tuşu açılmaz. Öneri: `getPrices` Binance `proxy:price:*`
+anahtarından (JUP dahil, `binance.service` zaten yazıyor) okusun ya da JUP eşlemesi eklensin.
+
+**10-03 ek (orkestra, web TR diliminin iki kod engeli — `CryptoHighwayApp-tr/DURUM.md` "Açık" 2–3):**
+(a) `scripts/info-tr-al.ts`: `web-overrides.json` sayfasına `tr` alanı (`durum: "onayli" | "taslak"` + alanlar). **Yalnız `onayli`** TR `tr/info.json`a yazılır ve
+pending'den düşer (KARAR 23: yazan onaylamaz); `taslak` pending kalır, kendi sebebiyle ("web override TR draft (awaiting review)"); İngilizce override'ı olmayan alan,
+satır sayısı farkı ya da bilinmeyen durum → betik hiçbir şey yazmaz (çıkış 1). Override TR'si yokken çıktı bayt bayt aynı (`--check` temiz).
+(b) Ekrandaki gün sayısı: `@ch/sk-core` `fmtDays` İngilizce kalır (dilsiz kurucular); ekranlar (Council · Legend · Streak) `src/i18n/days.ts` `fmtDaysT` →
+`common:days_one/_other` ("{{n}} day(s)"). TR değeri kodda YOK — onay hattından gelir (`common` +2 pending; taslak "{{n}} gün" TR diliminin işi).
+Kanıt: yeni `tests/web6-tr.test.ts` **7/7** (betik geçici kökte gerçekten koşturulur: onaylı → TR yazılır, taslak → pending + sebep, uyumsuz → çıkış 1,
+repo `--check` temiz; EN "1 day / 5 days / 1,234 days", TR onaylıysa katalogdan, değilse EN'e düşer) · mutasyon `karne/web/web6/mutasyon-tr.py` **6/6 kırmızı +
+kontrol yeşil** · `tests/theme-lint.test.ts` bilinen sızıntı satırı 120 → 121 (Legend'e bir import satırı; aynı sızıntı) · tam süit **65 süit · 638/638** ·
+`tr-pending.json` betiğin kendi sırasına normalize edildi (içerik aynı) · `tr-pending` 2469 → 2471.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** (37 JS) · `vitest` **64 süit · 631/631**
+(taban 3cb0bcb: 63 · 616; +15 yeni `tests/web6-sunucu.test.ts`; silinen test 0) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web6/mutasyon.py`;
+H1 "alansız coin satırı sıfır okunur" ve B1 "MF kademe çizilmez" ilk turda yeşildi → bekçi sıkılaştı → kırmızı) · kareler `karne/web/web6/` 16 (coins ·
+arena · merge-fall · lfk × EN/TR × 393/masaüstü): konsol 0 · taşma 0 · **oturumsuz oyuncu isteği 0** (`/marketplace` dahil) · ad taraması 0 · `tr-pending`
+2410 → 2469 (+56 coins, +1 appbar, +2 m4).
+
+**Ölçülemedi:** oturumlu her şey (W3 yok): dolu COINS listesi, defter, masa takası + makbuz, Kasa defteri, eldeki adet, dolu kurul kademesi, koltuk
+klavyesi; `SK_COIN_KASA_ENABLED` 3000'de ölçülmedi.
+
+**Açık:** (1) JUP fiyatı Server'da (yukarıda). (2) Coin LIMIT emri (pazar defterine emir, bant 400 COIN_PRICE_OUT_OF_BAND) web'de yok — iOS COINS'te de
+yalnız Kasa var; CH pazar yeri ekranı web'de ayrı iş. (3) `offlineCoins` (`/pnl/stats`) web'de okunmuyor (web'de PnL/net değer ekranı yok). (4) `main`e
+ff orkestranın.
+
+## 2026-10-02 · Web-5 — odak pozisyonu sunucudan · LSA başlatma klavyesi · LFK kurul kademesi · coin başına OFFLINE, dal `w-web5` ← `origin/w-web4` 7a68743, worktree `CryptoHighwayApp-web5`, Vite 5202 (Opus 5.5 · High; orkestra dilimi) · sözleşme Server `sk` f7b4404f + `sk-lfk-uclar` a035e22f + `sk-coin` 59612be0 (ikisi `sk`de değil → opsiyonel okunur)
+
+**(3) W8 kapanışı — odak pozisyonu.** `parseFocusSession` `position` okur (terminal PositionDTO; `parseMatchPosition`): alan yok (eski sunucu) →
+`undefined`, ekran kendi açtığı pozisyonla eskisi gibi; `null` → açık yok; bozuk → malformed. `leverage` + `keyboardId` (S5-a′) da okunur (yoksa null).
+`ServerFocusSession` her 2 sn okumada ve `/me.openFocus`ta sunucunun pozisyonunu alır → **sayfa yenilenince açık pozisyon geri gelir**, kapatma mevcut
+`POST /sk/terminal/positions/:id/close` (`postMatchClose`) ile; W8'in `POSITION_OPEN` sorunu sunucu dalı inince kapanır.
+**(1) LSA başlatma kartı:** `/me.focusKeyboard` (klavye adı · kaldıraç · batarya gold) → "Keyboard: <ad> · 2.3×" ve batarya satırı artık sunucunun sayısı
+("taken at the start" yalnız sunucu söylemezse). **(2) Kurul:** `M4BoardRow` + `tier/plus` (çift halinde; kademe TIERS'ten; yarım çift malformed); LFK
+kurul kartında sen ve lider için "· Paragon +3" (null → çizilmez). Arena/MF kurulları aynı ayrıştırıcıdan geçer (ekranları bu dilimde değişmedi).
+**(4) Coin OFFLINE:** `sim/prices.ts` `COIN_STALE_MS` BTC/ETH/SOL 5 sn · JUP 39 sn · PAXG 33 sn (sunucunun ölçtüğü `COIN_TAZE_MS`, test sk-coin
+kaynağıyla karşılaştırır). **Bulgu + onarım:** sunucunun WS `market:price_update` çerçevesi yalnız son flush'ta işlem gören coinleri taşır
+(`binance.service` 500 ms, "yeni trade geldiyse"); web "çerçevede yoksa kaynak yok" deyip coini **anında** OFFLINE yapıyordu (oturumlu her sessiz
+PAXG/JUP saniyesi). Çerçeve artık `partial`: eksik coin sessizdir, coin eşiği karar verir; tam anlık görüntüde (poll) eksik coin yine anında OFFLINE.
+Not: `/market/prices` JUP taşımıyor (yalnız BTC/ETH/SOL/PAXG, CoinGecko eşlemesi) → JUP'un oturumsuz OFFLINE'ı eşik değil kaynak yokluğu.
+**`quantityE8`:** web'de coin elde tutma okuyan ekran YOK (ölçüldü: `/users/:id/items` yalnız kozmetik rafı için, SK_COSMETIC süzgeciyle) → okunacak
+yer yok, kod yazılmadı; GOLD çipi `/sk/wallet`ten.
+
+**Kanıt (HEAD bu satır):** `tsc` 0 · lint **0 hata · 259** (= taban) · `vite build` OK + crowd-guard **0** · `vitest` **63 süit · 616/616** (taban 7a68743:
+62 · 604; +12 yeni `tests/web5-sunucu.test.ts`; silinen test 0) · **mutasyon 12/12 kırmızı + kontrol yeşil** (`karne/web/web5/mutasyon.py`; P3 ilk turda
+yeşildi → "çerçeve kısmi işaretli" bekçisi eklendi → kırmızı) · kareler `karne/web/web5/` 8 (terminal + LFK × EN/TR × 393/masaüstü): konsol 0 · taşma 0 ·
+oturumsuz oyuncu isteği 0 · ad taraması 0 · `tr-pending` 2407 → 2410 (+3 m4).
+
+**Ölçülemedi:** oturumlu akışlar (W3 yok): yenileme sonrası odak pozisyonu, başlatma kartı dolu, kurul kademesi dolu, WS yolunda sessiz coin; `sk-lfk-uclar`
+ve `sk-coin` `sk`ye inmediği için 3000'de bu alanlar yok.
+
+**Açık:** (1) Arena/MF kurul ekranlarında kademe çizimi (ayrıştırıcı hazır). (2) Royale `seats[].keyboard` / `you.keyboard` (sk-lfk-uclar) web'de okunmuyor.
+(3) Coin elde tutma ekranı web'de yok (Kasa/coin envanteri) — eksiltme denetimine. (4) `main`e ff orkestranın.
+
 ## 2026-10-03 · WEB TR bağımsız denetimi (KARAR 23; taslakları yazan onaylamaz — bu oturum hiçbirini yazmadı), dal `w-tr2` ← `origin/w-tr` ad808be, worktree `CryptoHighwayApp-tr2` (Fable 5.1 · High; orkestra dilimi) — yalnız TR dosyaları + tr-pending + taslak klasörü + 1 test fikstürü, ürün kodu yok
 
 **Ne yapıldı:** 26 web namespace'inin 1717 taslak satırı tek tek EN ile okundu (anlam · sayı/birim · yer tutucu/tag · rol kelimesi Server `sk` f7b4404f + iOS `sk` 8b18c89e + web onaylı TR'de grep · marka 0 · simulated/demo 0 · KARAR 52 biçim · sığma = karakter bütçesi). Sınıflar: **A** onaylı →

@@ -1,5 +1,5 @@
 import type { MarketId } from '../config/markets'
-import { fmtCompact, fmtPct, fmtSignedUsd } from '../core/format'
+import { fmtPct, fmtSignedUsd, fmtUsdShort } from '../core/format'
 import { createRng, type Rng } from '../core/rng'
 import { makeHandle } from './handles'
 import type { Tier } from './keyboard'
@@ -65,7 +65,7 @@ const AMBIENT = [
   'what is H2O even for',
   'H2O cools the AI, read the i sheet',
   'rugged on the launchpad lol',
-  'sKEYS pumping on the sim market',
+  'sKEYS pumping on the in-game market',
   '250x is a lifestyle',
   'stop-loss saved me',
   'took profit, touching grass',
@@ -159,16 +159,16 @@ export function reactTo(world: ChatWorld, event: ChatEvent, you: string | null, 
   })
   switch (event.kind) {
     case 'move':
-      return [say(fill(rng.pick(event.pct >= 0 ? ON_PUMP : ON_DUMP), { m: event.market, pct: fmtPct(event.pct) }), 1)]
+      return [say(fill(rng.pick(event.pct >= 0 ? ON_PUMP : ON_DUMP), { m: event.market, pct: fmtPct(event.pct, 'en') }), 1)]
     case 'liquidation': {
-      const vars = { m: event.market, lev: String(event.leverage), side: event.side, size: `$${fmtCompact(event.sizeUsd)}`, loss: `$${fmtCompact(event.lossUsd)}` }
+      const vars = { m: event.market, lev: String(event.leverage), side: event.side, size: fmtUsdShort(event.sizeUsd, 'en'), loss: fmtUsdShort(event.lossUsd, 'en') }
       const count = event.sizeUsd >= 1_000_000 ? rng.int(2, 3) : 1
       return Array.from({ length: count }, () => say(fill(rng.pick(ON_LIQ), vars), 1.6))
     }
     case 'your-close': {
       if (!you) return []
       const pool = event.liquidated ? ON_YOUR_LIQ : event.pnl >= 0 ? ON_YOUR_WIN : ON_YOUR_LOSS
-      return [say(fill(rng.pick(pool), { you, pnl: fmtSignedUsd(event.pnl) }), 1.2)]
+      return [say(fill(rng.pick(pool), { you, pnl: fmtSignedUsd(event.pnl, 'en') }), 1.2)]
     }
     case 'you-said':
       if (!you) return []

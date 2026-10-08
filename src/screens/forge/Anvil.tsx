@@ -15,6 +15,7 @@ import { hotStreak, strikeForge, type Answer } from '../../store/sunucu/ekonomi'
 import { useForgeSelection } from './forgeSelection'
 import { blockerLine } from './Recipe'
 import { alpha, palette } from '../../theme/palette'
+import { currentLang } from '../../i18n/lang'
 
 const HIT_TIMES = [0, 230, 460]
 const RESOLVE_MS = 720
@@ -179,12 +180,12 @@ export function Anvil({ item, kind, preview, log }: { item: SkKeyboard | null; k
         <div className="font-forge text-6xl font-bold leading-none text-amber">+{item.plus}</div>
         <div className="mt-1 text-xs tracking-[0.2em] text-amber-dim">
           {tierName(item.tier).toUpperCase()}
-          {kind === 'keyboard' ? ` · ${fmtLeverage(item.leverage)}` : ''}
+          {kind === 'keyboard' ? ` · ${fmtLeverage(item.leverage, currentLang())}` : ''}
         </div>
         <div className="mt-1 text-[11px] text-amber">
           {step?.type === 'level' && step.to
             ? kind === 'keyboard'
-              ? t('anvil.next.levelLeverage', { plus: step.to.plus, leverage: fmtLeverage(leverageOf(step.to.tier, step.to.plus)) })
+              ? t('anvil.next.levelLeverage', { plus: step.to.plus, leverage: fmtLeverage(leverageOf(step.to.tier, step.to.plus), currentLang()) })
               : t('anvil.next.level', { plus: step.to.plus })
             : step?.type === 'transform' && step.to
               ? t('anvil.next.transform', { tier: tierName(step.to.tier) })

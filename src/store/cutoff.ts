@@ -110,7 +110,7 @@ export function buildCutoffRecord(a: {
   const totalKey = afterRent - shield.feeKey
   const h2o = Math.round(lines.reduce((n, l) => n + l.h2o, 0) * 100) / 100
   const gold = Math.round(lines.reduce((n, l) => n + l.gold, 0) * 100) / 100
-  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 2)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 2)} gold` : ''].filter(Boolean)
+  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 'en', 2)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 'en', 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 'en', 2)} gold` : ''].filter(Boolean)
   const digest = sha256Hex(`${a.id}:${totalKey}:${h2o}:${gold}`)
 
   return {

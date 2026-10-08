@@ -12,6 +12,7 @@ import { emitAt } from '../fx/particles'
 import { useTranslation } from '../i18n'
 import { acceptInviteOnServer, claimGiftOnServer, useServerGifts, useServerInvite } from '../store/sunucu/topluluk'
 import { palette } from '../theme/palette'
+import { currentLang } from '../i18n/lang'
 
 function Qr({ text, size = 132 }: { text: string; size?: number }) {
   const [svg, setSvg] = useState('')
@@ -106,7 +107,7 @@ export function Invite() {
     if (r.ok) {
       play('chime', { gain: 0.6 })
       if (el) emitAt(el, 'keycap', 18, 0.9)
-      pushToast({ tone: 'good', title: { key: 'growth:gift.claimedItem', params: { qty: fmtInt(r.data.qty), item: r.data.itemCode } } })
+      pushToast({ tone: 'good', title: { key: 'growth:gift.claimedItem', params: { qty: fmtInt(r.data.qty, currentLang()), item: r.data.itemCode } } })
       return true
     }
     play('hiss', { gain: 0.5 })
@@ -114,7 +115,7 @@ export function Invite() {
     return false
   }
 
-  const giftLine = (g: GiftRow) => t('gift.item', { qty: fmtInt(g.qty), item: g.itemCode, level: g.level })
+  const giftLine = (g: GiftRow) => t('gift.item', { qty: fmtInt(g.qty, currentLang()), item: g.itemCode, level: g.level })
   const giftState = (g: GiftRow) =>
     g.status === 'CLAIMED' ? t('gift.statusClaimed') : g.status === 'RETURNED' ? t('gift.statusReturned') : t('gift.waitingServer', { left: fmtDuration(Date.parse(g.expiresAt) - now) })
 
@@ -157,7 +158,7 @@ export function Invite() {
 
             {invite && (
               <p className="mt-2 tabular-nums text-amber-dim">
-                {t('invite.totals', { sent: fmtInt(invite.totals.SENT), joined: fmtInt(invite.totals.JOINED), playing: fmtInt(invite.totals.PLAYING), gold: fmtInt(invite.totals.goldEarned) })}
+                {t('invite.totals', { sent: fmtInt(invite.totals.SENT, currentLang()), joined: fmtInt(invite.totals.JOINED, currentLang()), playing: fmtInt(invite.totals.PLAYING, currentLang()), gold: fmtInt(invite.totals.goldEarned, currentLang()) })}
               </p>
             )}
             {invite?.invites.length === 0 && <p className="mt-3 text-amber-dim">{t('invite.realOnly')}</p>}

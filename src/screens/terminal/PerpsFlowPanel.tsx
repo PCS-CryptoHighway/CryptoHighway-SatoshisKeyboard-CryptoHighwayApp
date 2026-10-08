@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Info } from '../../components/info/Info'
 import { StatusBadge } from '../../components/layout/StatusBadge'
-import { fmtAgo, fmtCompact, fmtPrice } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
+import { currentLang } from '../../i18n/lang'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import { shortAddress } from '@ch/sk-core/rules/handles'
@@ -30,7 +31,7 @@ export function PerpsFlowPanel() {
       </h2>
       {events.length > 0 && (
         <p className="mb-2 text-[10px] tabular-nums text-amber-dim">
-          {t('flow.liquidated')} <span className="text-data">{t('flow.longs', { value: fmtCompact(totals.longsUsd) })}</span> · <span className="text-ember">{t('flow.shorts', { value: fmtCompact(totals.shortsUsd) })}</span>
+          {t('flow.liquidated')} <span className="text-data">{t('flow.longs', { value: fmtUsdShort(totals.longsUsd, currentLang()) })}</span> · <span className="text-ember">{t('flow.shorts', { value: fmtUsdShort(totals.shortsUsd, currentLang()) })}</span>
         </p>
       )}
       {events.length === 0 ? (
@@ -48,7 +49,7 @@ export function PerpsFlowPanel() {
                   layout={!craft}
                   initial={craft ? false : { opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  title={t('flow.rowTitle', { owner: shortAddress(p.owner), entry: fmtPrice(p.entry), liq: fmtPrice(p.liq) })}
+                  title={t('flow.rowTitle', { owner: shortAddress(p.owner), entry: fmtPrice(p.entry, currentLang()), liq: fmtPrice(p.liq, currentLang()) })}
                   className={`flex items-center gap-1.5 rounded-sm px-1.5 py-1 ${liquidation ? 'bg-ember/10' : ''} ${liquidation && big && !craft && e.id === flashId ? 'animate-shake' : ''}`}
                 >
                   <span className={`w-8 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>
@@ -56,7 +57,7 @@ export function PerpsFlowPanel() {
                   <span className={`w-14 shrink-0 ${p.side === 'long' ? 'text-data' : 'text-ember'}`}>
                     {p.side === 'long' ? '↑' : '↓'} {p.leverage}x
                   </span>
-                  <span className={`min-w-0 flex-1 text-right ${big ? 'font-bold text-amber' : ''}`}>${fmtCompact(p.sizeUsd)}</span>
+                  <span className={`min-w-0 flex-1 text-right ${big ? 'font-bold text-amber' : ''}`}>{fmtUsdShort(p.sizeUsd, currentLang())}</span>
                   <span className="hidden w-[74px] shrink-0 text-right text-[10px] text-amber-faint sm:inline lg:hidden">{shortAddress(p.owner)}</span>
                   <span className="w-8 shrink-0 text-right text-[10px] text-amber-faint">{fmtAgo(now - e.at)}</span>
                 </motion.li>

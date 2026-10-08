@@ -6,7 +6,7 @@ import { TIERS, leverageOf } from '../src/rules/keyboard'
 import { PERPS_FLOW, crossed, flowTotals, liqPrice, slotOpen, stepFlow, whaleLiquidation, type FlowEvent, type FlowPosition } from '../src/rules/perps-flow'
 import { botPosition, entryFromOffset, positionPnlPct, toggleFollow } from '../src/rules/social'
 
-const base = { leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
+const base = { lang: 'en' as const, leverage: 5, keyboardName: "Satoshi's Keyboard Paragon +30" }
 const PRICES = { BTC: 100_000, ETH: 2_500, SOL: 100, JUP: 0.5 }
 
 function candles(closes: number[]): Candle[] {

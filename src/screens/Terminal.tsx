@@ -22,6 +22,7 @@ import { PriceChart } from './terminal/PriceChart'
 import { TokenCard } from './terminal/TokenCard'
 import { TradeHistory } from './terminal/TradeHistory'
 import { useTerminal } from './terminal/terminalStore'
+import { currentLang } from '../i18n/lang'
 
 function ChartHeader() {
   const { t } = useTranslation('terminal')
@@ -33,7 +34,7 @@ function ChartHeader() {
     <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel px-3 py-2">
       <div>
         <div className="text-[10px] tracking-[0.22em] text-amber-dim">{t('chart.pair', { market: market.id })}</div>
-        <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price)}` : '—'}</div>
+        <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
         <SymbolStatusBadge symbol={market.symbol} />

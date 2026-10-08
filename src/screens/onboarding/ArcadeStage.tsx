@@ -11,7 +11,7 @@ import { Flame } from '../../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -21,6 +21,7 @@ import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { currentLang } from '../../i18n/lang'
 
 type KbRef = RefObject<KeyboardApi | null>
 const SYMBOL = MARKET_BY_ID.BTC.symbol
@@ -40,11 +41,11 @@ function PoolBar({ up, down }: { up: number; down: number }) {
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up) })}</span>
+        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up, currentLang()) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
-          {t('strike:arcade.pool.total', { amount: fmtUsd(total) })} <Info id="arcade.pool" />
+          {t('strike:arcade.pool.total', { amount: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
         </span>
-        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down) })}</span>
+        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down, currentLang()) })}</span>
       </div>
       <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-ember">
         <div className="absolute inset-y-0 left-0 w-full origin-left bg-data transition-transform duration-150" style={{ transform: `scaleX(${share})` }} />
@@ -159,7 +160,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
               onPointerDown={() => setStake(s)}
               className={`rounded-sm border px-2 py-1 tabular-nums ${stake === s ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'} disabled:opacity-40`}
             >
-              ${fmtInt(s)}
+              {fmtUsdShort(s, currentLang())}
             </button>
           ))}
         </div>
@@ -168,7 +169,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       <p className="mt-2 min-h-[1.25rem] text-center text-sm">
         {entry ? (
           <span className="text-data">
-            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake) })}
+            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake, currentLang()) })}
           </span>
         ) : (
           <span className="text-amber-dim">{t('strike:arcade.pick')}</span>
@@ -251,17 +252,17 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] tabular-nums">
         <div>
           <div className="text-amber-dim">{t('strike:arcade.lock')}</div>
-          <div>{lock != null ? `$${fmtPrice(lock)}` : t('strike:arcade.locking')}</div>
+          <div>{lock != null ? `$${fmtPrice(lock, currentLang())}` : t('strike:arcade.locking')}</div>
         </div>
         <div className="text-center">
           <div className="text-amber-dim">{t('strike:arcade.now')}</div>
-          <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown)}</div>
+          <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown, currentLang())}</div>
         </div>
         <div className="text-right">
           <div className="text-amber-dim">{t('strike:arcade.you')}</div>
           <div>
-            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake)}
-            {multiple != null && <span className="text-amber-dim"> ×{multiple.toFixed(2)}</span>}
+            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake, currentLang())}
+            {multiple != null && <span className="text-amber-dim"> {fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 })}</span>}
           </div>
         </div>
       </div>
@@ -321,7 +322,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: 'BTC' })}</div>
       {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('strike:arcade.jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
-        {s.outcome === 'win' ? <CountUp value={s.profit} format={fmtSignedUsd} durationMs={900} /> : fmtSignedUsd(s.profit)}
+        {s.outcome === 'win' ? <CountUp value={s.profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(s.profit, currentLang())}
       </div>
       <p className="mt-2 text-sm text-amber/90">
         {s.outcome === 'refund'
@@ -329,7 +330,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
           : t(`strike:arcade.${s.outcome === 'win' && s.jackpot ? 'wentJackpot' : 'went'}.${s.winningSide === 'up' ? 'up' : 'down'}`)}
       </p>
       <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
-        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0), close: fmtPrice(entry.closePrice ?? 0) })}
+        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0, currentLang()), close: fmtPrice(entry.closePrice ?? 0, currentLang()) })}
       </p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button type="button" onPointerDown={toTerminal} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">

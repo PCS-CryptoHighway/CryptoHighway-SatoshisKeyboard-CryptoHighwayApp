@@ -144,6 +144,13 @@ const btcFallRoute = createRoute({
   component: lazyRouteComponent(() => import('./games/btcfall/BtcFall'), 'BtcFall'),
 })
 
+// COINS · LIVE PRICE DESK (iOS Item Terminal › COINS).
+const coinsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/coins',
+  component: lazyRouteComponent(() => import('./screens/Coins'), 'Coins'),
+})
+
 const arenaRoyaleRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/arena/royale',
@@ -175,6 +182,7 @@ const routeTree = rootRoute.addChildren([
   arenaDuelRoute,
   arenaRoyaleRoute,
   btcFallRoute,
+  coinsRoute,
 ])
 
 // The address the player came in on picks the prefix: /ranked/… opens Ranked, everything else Fun.
