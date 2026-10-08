@@ -15,13 +15,13 @@ import { fmtClock, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsd
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
-import { Trans } from 'react-i18next'
 import { useTranslation } from '../../i18n'
 import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type Round } from '@ch/sk-core/rules/arcade'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { currentLang } from '../../i18n/lang'
+import { arcadeSideKey } from '../serverLabels'
 
 type KbRef = RefObject<KeyboardApi | null>
 const SYMBOL = MARKET_BY_ID.BTC.symbol
@@ -34,6 +34,22 @@ function useEntry(round: Round | null) {
   return useGame((s) => (round ? s.arcade.find((e) => e.roundId === round.id) : undefined))
 }
 
+// The round's lines that the Server `arcade` group owns are drawn from it (Blok 116, tests/w-events-strike.test.ts S1),
+// the way iOS draws them (SKTurMasasi): one role, one place. The Server text carries no markup, so the countdown's value
+// is set in bold here, where {{p1}} stands.
+const VALUE = '\u0000'
+
+function BoldValue({ line, value }: { line: string; value: string }) {
+  const [before = '', after = ''] = line.split(VALUE)
+  return (
+    <>
+      {before}
+      <b className="text-amber">{value}</b>
+      {after}
+    </>
+  )
+}
+
 function PoolBar({ up, down }: { up: number; down: number }) {
   const total = up + down
   const share = total > 0 ? up / total : 0.5
@@ -43,7 +59,7 @@ function PoolBar({ up, down }: { up: number; down: number }) {
       <div className="flex items-center justify-between text-[11px] tabular-nums">
         <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up, currentLang()) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
-          {t('strike:arcade.pool.total', { amount: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
+          {t('arcade:havuz', { p1: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
         </span>
         <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down, currentLang()) })}</span>
       </div>
@@ -67,8 +83,8 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
         up ? 'border-data text-data' : 'border-ember text-ember'
       } ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
-      <span className="text-xl tracking-[0.25em]">{up ? t('strike:arcade.side.up') : t('strike:arcade.side.down')}</span>
-      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('strike:arcade.ifWins', { multiple: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
+      <span className="text-xl tracking-[0.25em]">{up ? `▲ ${t('arcade:up')}` : `▼ ${t('arcade:down')}`}</span>
+      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('arcade:kat', { p1: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
     </motion.button>
   )
 }
@@ -142,7 +158,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
           {t('strike:arcade.call.title', { market: 'BTC' })} <Info id="arcade.round" />
         </span>
         <span className="text-sm tabular-nums">
-          <Trans i18nKey="strike:arcade.startsIn" values={{ time: fmtClock(round.lockAt - now) }} components={{ b: <b className="text-amber" /> }} />
+          <BoldValue line={t('arcade:kilit', { p1: VALUE })} value={fmtClock(round.lockAt - now)} />
         </span>
       </div>
       <PoolBar up={pools.up} down={pools.down} />
@@ -169,7 +185,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       <p className="mt-2 min-h-[1.25rem] text-center text-sm">
         {entry ? (
           <span className="text-data">
-            {t('strike:arcade.youreIn', { side: t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down'), stake: fmtUsd(entry.stake, currentLang()) })}
+            {t('strike:arcade.youreIn', { side: t(arcadeSideKey(entry.side)), stake: fmtUsd(entry.stake, currentLang()) })}
           </span>
         ) : (
           <span className="text-amber-dim">{t('strike:arcade.pick')}</span>
@@ -246,29 +262,29 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
           {t('strike:arcade.locked.title', { market: 'BTC' })} <Info id="arcade.round" />
         </span>
         <span className="text-sm tabular-nums">
-          <Trans i18nKey="strike:arcade.closesIn" values={{ time: fmtClock(remaining) }} components={{ b: <b className="text-amber" /> }} />
+          <BoldValue line={t('arcade:kapanis', { p1: VALUE })} value={fmtClock(remaining)} />
         </span>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] tabular-nums">
         <div>
-          <div className="text-amber-dim">{t('strike:arcade.lock')}</div>
+          <div className="text-amber-dim">{t('arcade:kilitFiyati')}</div>
           <div>{lock != null ? `$${fmtPrice(lock, currentLang())}` : t('strike:arcade.locking')}</div>
         </div>
         <div className="text-center">
-          <div className="text-amber-dim">{t('strike:arcade.now')}</div>
+          <div className="text-amber-dim">{t('arcade:simdi')}</div>
           <div className={winning === 'up' ? 'text-data' : winning === 'down' ? 'text-ember' : ''}>${fmtPrice(shown, currentLang())}</div>
         </div>
         <div className="text-right">
-          <div className="text-amber-dim">{t('strike:arcade.you')}</div>
+          <div className="text-amber-dim">{t('arcade:sen')}</div>
           <div>
-            {t(entry.side === 'up' ? 'strike:arcade.word.up' : 'strike:arcade.word.down')} {fmtUsd(entry.stake, currentLang())}
+            {t(arcadeSideKey(entry.side))} {fmtUsd(entry.stake, currentLang())}
             {multiple != null && <span className="text-amber-dim"> {fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 })}</span>}
           </div>
         </div>
       </div>
       <Sparkline points={points} baseline={lock} height={72} className="mt-2" />
       <p className={`mt-1 text-center text-sm font-bold ${winning === entry.side ? 'text-data' : winning ? 'text-ember' : 'text-amber-dim'}`}>
-        {winning === entry.side ? t('strike:arcade.winning') : winning ? t('strike:arcade.losing') : t('strike:arcade.level')}
+        {winning === entry.side ? t('arcade:kazaniyor') : winning ? t('arcade:kaybediyor') : t('arcade:duz')}
       </p>
       <p className="mt-2 flex items-center justify-center gap-2 text-[11px] text-amber">
         <Flame /> {t('strike:arcade.streakStarted', { days })} <Info id="bar.streak" />
@@ -320,17 +336,17 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
       className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${s.outcome === 'win' ? 'border-data' : s.outcome === 'loss' ? 'border-ember' : 'border-amber'}`}
     >
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: 'BTC' })}</div>
-      {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('strike:arcade.jackpot')}</div>}
+      {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('arcade:jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
         {s.outcome === 'win' ? <CountUp value={s.profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(s.profit, currentLang())}
       </div>
       <p className="mt-2 text-sm text-amber/90">
         {s.outcome === 'refund'
-          ? t('strike:arcade.refund')
-          : t(`strike:arcade.${s.outcome === 'win' && s.jackpot ? 'wentJackpot' : 'went'}.${s.winningSide === 'up' ? 'up' : 'down'}`)}
+          ? t('arcade:iade.duz')
+          : t(s.outcome === 'win' && s.jackpot ? 'arcade:gitti.kucuk' : 'arcade:gitti', { p1: t(arcadeSideKey(s.winningSide === 'up' ? 'up' : 'down')) })}
       </p>
       <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
-        {t('strike:arcade.lockClose', { lock: fmtPrice(entry.lockPrice ?? 0, currentLang()), close: fmtPrice(entry.closePrice ?? 0, currentLang()) })}
+        {t('arcade:kilitten', { p1: `$${fmtPrice(entry.lockPrice ?? 0, currentLang())}`, p2: `$${fmtPrice(entry.closePrice ?? 0, currentLang())}` })}
       </p>
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
         <button type="button" onPointerDown={toTerminal} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">

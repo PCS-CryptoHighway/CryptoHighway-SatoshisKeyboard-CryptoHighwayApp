@@ -12,7 +12,7 @@
 //      the desk labels (`arcade:kilitFiyati` · `simdi` · `sen`), the lock → close line (`arcade:kilitten`) and the result
 //      sentence (`arcade:gitti` / `gitti.kucuk` with the side word). One role, one place (KARAR 16, 22 d): the stage
 //      reads the Server key; the web copy is gone.
-//   S2 the strike namespace holds no line of the Server `arcade` group (letter case ignored), in EN and TR.
+//   S2 the strike arcade round holds no line of the Server `arcade` group (letter case ignored), in EN and TR.
 //
 // The Server is read from git only (SK_SERVER_DIR, default ../Server; ref pinned to 67f42daf). No Server = not measured
 // (skipped), never green.
@@ -138,10 +138,12 @@ describe.skipIf(!PRESENT)(`S1/S2 · one role, one place against the Server arcad
 
   // Placeholder names and letter case do not make a line another line: `pool {{amount}}` and `pool {{p1}}`, `lock` and `LOCK`.
   const norm = (v: string) => v.replace(/<\/?b>/g, '').replace(/\{\{\s*[^}]+\}\}/g, '{{}}').toLowerCase().trim()
-  it.each(LANGS)('%s: strike holds no line of the Server arcade group', (lang) => {
+  // Only the Arcade round's lines: `strike:board.you` ("YOU" for a row without a handle) is the board's role, whose Server
+  // line is `m3:piyasa.board.sen` (another group, reported).
+  it.each(LANGS)('%s: the strike arcade round holds no line of the Server arcade group', (lang) => {
     const server = new Map(Object.entries(serverGroup(lang, 'arcade')).map(([k, v]) => [norm(v), k]))
     const dup: string[] = []
-    for (const [k, v] of Object.entries(resources[lang].strike ?? {})) if (typeof v === 'string' && server.has(norm(v))) dup.push(`strike:${k} = arcade:${server.get(norm(v))} "${v}"`)
+    for (const [k, v] of Object.entries(resources[lang].strike ?? {})) if (k.startsWith('arcade.') && typeof v === 'string' && server.has(norm(v))) dup.push(`strike:${k} = arcade:${server.get(norm(v))} "${v}"`)
     expect(dup).toEqual([])
   })
 
