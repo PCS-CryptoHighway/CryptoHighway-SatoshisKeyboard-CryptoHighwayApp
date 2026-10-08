@@ -146,8 +146,8 @@ describe.skipIf(!PRESENT)(`S1/S2 · one role, one place against the Server arcad
 
   // Placeholder names and letter case do not make a line another line: `pool {{amount}}` and `pool {{p1}}`, `lock` and `LOCK`.
   const norm = (v: string) => v.replace(/<\/?b>/g, '').replace(/\{\{\s*[^}]+\}\}/g, '{{}}').toLowerCase().trim()
-  // Only the Arcade round's lines: `strike:board.you` ("YOU" for a row without a handle) is the board's role, whose Server
-  // line is `m3:piyasa.board.sen` (another group, reported).
+  // Only the Arcade round's lines: `strike:board.you` ("YOU" for a row without a handle) is the First Strike board's row
+  // (Blok 131: iOS `uyanis.tablo.sen`, w-tr-taslak B1; the Server's `m3:piyasa.board.sen` has its words, another role).
   it.each(LANGS)('%s: the strike arcade round holds no line of the Server arcade group', (lang) => {
     const server = new Map(Object.entries(serverGroup(lang, 'arcade')).map(([k, v]) => [norm(v), k]))
     const dup: string[] = []

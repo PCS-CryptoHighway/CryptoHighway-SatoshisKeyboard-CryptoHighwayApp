@@ -14,8 +14,9 @@
 //      the KEYS with four places (0.2100 KEYS, never the old 0.21)
 //   A1 one role, one key in the Arcade round (Blok 116 c): First Strike's round and the Arcade desk share the pool
 //      side lines, the pick line (Server `arcade:sec` + the web's keys hint) and the entry toasts; the funds toast is
-//      the Server's `events:hata.bakiye`. `strike:board.you` stays (its Server twin `m3:piyasa.board.sen` is not copied
-//      to the web): measured and written
+//      the Server's `events:hata.bakiye`. `strike:board.you` stays (same words as the Server's `m3:piyasa.board.sen`,
+//      which the web does not copy; Blok 131: that is the Manipulation board's row — the First Strike role is iOS
+//      `uyanis.tablo.sen`, w-tr-taslak B1): measured and written
 //   K1 the streak flame over the Escape key sits wholly above the key, centred on it, on one line
 //   Q1 (Server Blok 118, sk-tr-tek-cumle a527bcc7) `events:soru` TR reads the hour before the price; the web `events`
 //      copy is that commit's, and every place that names a crypto event's question (card, open position, resolved row)
@@ -311,7 +312,7 @@ describe('A1 · First Strike’s round and the Arcade desk share their lines (Bl
     expect(`${resources.tr.arcade!.sec} ${resources.tr.arcadeScreen!['desk.keysHint']}`).toBe('Kilitten önce bir taraf seç. ↑ ve ↓ da çalışır.')
   })
 
-  it.skipIf(!PRESENT)('strike:board.you is measured against the Server m3 twin, which the web does not copy', () => {
+  it.skipIf(!PRESENT)('strike:board.you has the words of the Server m3 line (another role, Blok 131 B1), which the web does not copy', () => {
     const m3 = (lang: string) => serverGroup(lang, 'm3')['piyasa.board.sen']
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).not.toContain(`'m3'`)
     for (const lang of LANGS) expect(resources[lang].strike?.['board.you'], lang).toBe(m3(lang))
