@@ -8,6 +8,7 @@ import { TIER_BY_ID, displayName, fmtLeverage, leverageOf, tierName } from '@ch/
 import { LEGEND_PRICE_KEY, PROTECTION_KEY, daysHeld, worldKeepers } from '@ch/sk-core/rules/legend'
 import { mintCostH2O } from '@ch/sk-core/rules/nft'
 import { fmtDaysT } from '../../../i18n/days'
+import { goldOf, h2oOf, keysOf, keysRow, usdOf } from './balances'
 import { UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap } from './types'
@@ -68,17 +69,18 @@ const keeper: LiveFn = (ctx) => {
 // Live values for the forge, packs, inventory, legend and community sheets.
 export const FORGE_LIVE: LiveMap = {
   // KARAR 75 (a): scrolls without the NFT-converted ones (no mint on the game server).
-  'forge.recipe': ({ game }) => [
+  // The balances are the server's (GET /sk/wallet), as the top bar draws them.
+  'forge.recipe': ({ game, server }) => [
     [L('recipe.copy'), fmtInt(game.scrolls.copy, lang())],
     [L('recipe.boost'), fmtInt(game.scrolls.boost, lang())],
-    [L('gold'), fmtAmount(game.balances.gold, lang())],
-    [L('recipe.usd'), fmtUsd(game.balances.usd, lang())],
+    [L('gold'), goldOf(server.balances)],
+    [L('recipe.usd'), usdOf(server.balances)],
   ],
-  'forge.keys': ({ game }) => [
+  'forge.keys': ({ server }) => [
     [L('keys.first'), fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), lang(), 4)],
     [L('keys.ratio'), fmtNum(FORGE_PARAMS.keysRatio, lang(), 5)],
     [L('keys.curve'), `${fmtInt(keysForFullCurve(FORGE_PARAMS), lang())} KEYS`],
-    [L('yourKeys'), fmtKeys(game.balances.key, lang(), 4)],
+    ...keysRow(L('yourKeys'), keysOf(server.balances, 4)),
   ],
   'forge.master': ({ game }) => {
     const master = game.masters[0]
@@ -103,10 +105,11 @@ export const FORGE_LIVE: LiveMap = {
   'forge.nft': mintCost,
   'forge.hot': ({ game }) => [[L('hot.streak'), fmtInt(game.forgeHot, lang())]],
   'packs.odds': dice,
-  'packs.currency': ({ game }) => [
-    [L('gold'), fmtAmount(game.balances.gold, lang())],
-    ['H2O', fmtAmount(game.balances.h2o, lang())],
-    ['KEYS', fmtKeys(game.balances.key, lang(), 2)],
+  // The balances are the server's (GET /sk/wallet), as the pack screen and the top bar draw them.
+  'packs.currency': ({ server }) => [
+    [L('gold'), goldOf(server.balances)],
+    ['H2O', h2oOf(server.balances)],
+    ...keysRow('KEYS', keysOf(server.balances)),
   ],
   'packs.gift': ({ game }) => [[L('gift.label'), game.giftPackOpened ? L('gift.opened') : L('gift.notYet')]],
   'inventory.weight': ({ game }) => [

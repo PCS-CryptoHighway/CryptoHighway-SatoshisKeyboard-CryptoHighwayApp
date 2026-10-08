@@ -294,8 +294,16 @@ describe('KARAR 75 (a) — ⓘ live rows a screen opens read no local NFT and no
   })
 })
 
-describe('w-sunucu-deger · ⓘ live rows a screen opens read no balance of this browser', () => {
-  const gated = gatedInfoIds()
+// The gate: the ⓘ the economy screens and the top bar open (FILES above) — the surfaces that draw only the server's
+// balances. Other screens (terminal, manipulation, LFK, vote, legend) still run on this browser's engine and their ⓘ
+// read the same engine as the screen does (one counter there too); they move with their screens.
+describe('w-sunucu-deger · ⓘ the economy screens and the top bar open read no balance of this browser', () => {
+  const live = new Set([...LIVE_SRC.values()].flatMap((s) => [...s.entries.keys()]))
+  const gated = new Set(PARSED.flatMap((p) => p.literals.filter((l) => live.has(l))))
+
+  it('finds the gates (vacuum check)', () => {
+    for (const id of ['bar.usd', 'bar.gold', 'bar.h2o', 'bar.wallet', 'wallet.page', 'wallet.keys', 'wallet.connect', 'forge.recipe', 'forge.keys', 'packs.currency']) expect(gated.has(id), id).toBe(true)
+  })
 
   it('the guard sees a local balance read where one is (control: wallet.value, no screen opens it)', () => {
     const acc = LIVE_SRC.get(`${LIVE_DIR}/account.ts`)!

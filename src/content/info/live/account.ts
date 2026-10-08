@@ -9,6 +9,7 @@ import { displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/
 import { mintCostH2O, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
 import type { NftInfo, WalletKind } from '../../../store/store'
+import { goldOf, h2oOf, keysOf, keysRow, keyUnitsOf, unit, usdOf } from './balances'
 import { serverTierName, UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
@@ -121,7 +122,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     if (w) return [[L('connect.connectedWith'), walletLabel(w.kind)], [L('handle'), w.handle]]
     const { usd, gold: starterGold, h2o } = DEMO.starterPack
     return [
-      [L('connect.goldWaiting'), gold(fmtAmount(c.game.balances.gold, lang()))],
+      [L('connect.goldWaiting'), unit(goldOf(c.server.balances), gold)],
       [L('connect.starterPack'), L('connect.starterValue', { usd: fmtUsd(usd, lang()), gold: fmtInt(starterGold, lang()), h2o: fmtInt(h2o, lang()) })],
     ]
   },
@@ -140,16 +141,16 @@ export const ACCOUNT_LIVE: LiveMap = {
   'wallet.handle': (c) => (c.game.wallet ? [[L('handle'), c.game.wallet.handle], [L('address'), shortAddress(c.game.wallet.address)]] : [[L('handle'), L('noneUntilConnect')]]),
   'wallet.starter': (c) => [
     [L('status'), c.game.wallet ? L('starter.received') : L('starter.waiting')],
-    [L('starter.virtualNow'), fmtUsd(c.game.balances.usd, lang())],
+    [L('starter.virtualNow'), usdOf(c.server.balances)],
   ],
 
   'bar.usd': (c) => [
-    [L('usd.free'), fmtUsd(c.game.balances.usd, lang())],
+    [L('usd.free'), usdOf(c.server.balances)],
     [L('usd.inPositions'), fmtUsd(c.game.positions.reduce((n, p) => n + p.margin, 0), lang())],
     [L('usd.dayStart'), fmtUsd(c.game.competition.startBalance, lang())],
   ],
   'bar.gold': (c) => {
-    const rows: LiveRows = [[L('balance'), gold(fmtAmount(c.game.balances.gold, lang(), 1))]]
+    const rows: LiveRows = [[L('balance'), unit(goldOf(c.server.balances, 1), gold)]]
     const k = c.game.keyboards.find((x) => x.id === c.game.equippedId)
     if (k) {
       const x = leverageOf(k.tier, k.plus)
@@ -160,7 +161,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   },
   // KARAR 75 (a): no dollar value at the design H2O price (`h2o.valueAt` stays in the catalog).
   'bar.h2o': (c) => [
-    [L('balance'), `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
+    [L('balance'), unit(h2oOf(c.server.balances, 2), (n) => `${n} H2O`)],
     [L('wonAtCutoffs'), c.server.cutoffs ? `${fmtAmount(c.server.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O` : UNKNOWN],
   ],
   // The trial on the game server's clock (GET /sk/path `trial`), the same the guide draws; "—" before it answers.
@@ -195,8 +196,8 @@ export const ACCOUNT_LIVE: LiveMap = {
     if (!w) return [[L('wallet'), L('notConnected')]]
     return [
       [L('address'), shortAddress(w.address)],
-      ['KEYS', fmtKeys(c.game.balances.key, lang(), 2)],
-      ['H2O', `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
+      ...keysRow('KEYS', keysOf(c.server.balances)),
+      ['H2O', unit(h2oOf(c.server.balances, 2), (n) => `${n} H2O`)],
     ]
   },
   // KARAR 75 (a): scrolls without the NFT-converted ones (no mint on the game server).
@@ -215,13 +216,8 @@ export const ACCOUNT_LIVE: LiveMap = {
   },
 
   // KARAR 75 (a): no NFT count and no dollar value at the design prices (`page.atFixedPrices` stays in the catalog).
-  'wallet.page': (c) => {
-    const { key, h2o } = c.game.balances
-    return [
-      ['KEYS', fmtKeys(key, lang(), 2)],
-      ['H2O', `${fmtAmount(h2o, lang(), 2)} H2O`],
-    ]
-  },
+  // The balances are the server's (GET /sk/wallet), as the wallet screen draws them.
+  'wallet.page': (c) => [...keysRow('KEYS', keysOf(c.server.balances)), ['H2O', unit(h2oOf(c.server.balances, 2), (n) => `${n} H2O`)]],
   'wallet.value': (c) => {
     const keys = (c.game.balances.key / KEY_PER_KEYS) * DEMO.rewards.keysUsd
     const h2o = c.game.balances.h2o * DEMO.nft.h2oUsd
@@ -232,8 +228,8 @@ export const ACCOUNT_LIVE: LiveMap = {
     ]
   },
   'wallet.keys': (c) => [
-    [L('balance'), fmtKeys(c.game.balances.key, lang(), 2)],
-    [L('keys.inKey'), fmtInt(c.game.balances.key, lang())],
+    ...keysRow(L('balance'), keysOf(c.server.balances)),
+    ...keysRow(L('keys.inKey'), keyUnitsOf(c.server.balances)),
     [L('wonAtCutoffs'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.totalKeyUnits, 0), lang(), 2) : UNKNOWN],
     [L('tokenAccount.label'), c.server.keysAccountOpen == null ? UNKNOWN : c.server.keysAccountOpen ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
   ],

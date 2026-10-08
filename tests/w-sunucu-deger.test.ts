@@ -79,12 +79,12 @@ describe('(i) the order panel: the network fee is the server\'s number or no row
     expect(local).not.toMatch(/loadBattery\([^)]*,[^)]*,[^)]*\)/)
   })
 
-  it('the server panel draws the row only behind serverNetworkFee(q.battery)', () => {
+  it('the server panel draws the row only behind serverNetworkFee(quote battery)', () => {
     const server = text(fn('ServerOrderPanel'))
-    expect(server).toContain('serverNetworkFee(q.battery)')
+    expect(server).toMatch(/serverNetworkFee\(q\??\.battery\)/)
     const row = /\{(\w+) != null && <Row label=\{t\('order\.row\.networkFee'\)\} value=\{t\('order\.networkFeeValue', \{ fee: fmtAmount\(\1, /.exec(server)
     expect(row, 'networkFee row gated by the server fee').not.toBeNull()
-    expect(server).toMatch(new RegExp(`const ${row![1]} = serverNetworkFee\\(q\\.battery\\)`))
+    expect(server).toMatch(new RegExp(`const ${row![1]} = serverNetworkFee\\(q\\??\\.battery\\)`))
   })
 })
 

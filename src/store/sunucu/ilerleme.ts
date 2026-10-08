@@ -30,7 +30,7 @@ import { getSession, subscribeSession } from '../../api/session'
 import { onFrame, wantTopic } from '../../api/ws'
 import { clock } from '../../core/clock'
 import { useGame } from '../store'
-import type { SkKeyboard } from '../../api/ekonomi'
+import type { SkBalances, SkKeyboard } from '../../api/ekonomi'
 import type { ServerPosition, ServerTrade } from '../../api/terminal'
 import { useEconomy } from './ekonomi'
 import { useServerTerminal } from './terminal'
@@ -104,6 +104,7 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
 // (kesim.service.ts `dahaOnceKeysAldiMi`: an earlier record with totalKey > 0). Read from the same history: true once a
 // record has KEYS; false only when every record is on this page (no `nextCursor`) and none has; null otherwise.
 // `trades`: the server's signed trade record page (GET /sk/terminal/trades), as the terminal holds it.
+// `balances`: the wallet's balances (GET /sk/wallet), the ones the top bar and the wallet screen draw.
 export type ServerProgress = {
   streak: ServerStreak | null
   guide: ServerGuide | null
@@ -113,6 +114,7 @@ export type ServerProgress = {
   keyboards: SkKeyboard[] | null
   keysAccountOpen: boolean | null
   trades: ServerTrade[] | null
+  balances: SkBalances | null
 }
 function keysAccountOpen(h: CutoffHistory | null): boolean | null {
   if (!h) return null
@@ -130,6 +132,7 @@ export function serverProgress(): ServerProgress {
     keyboards: useEconomy.getState().items?.data?.keyboards ?? null,
     keysAccountOpen: keysAccountOpen(s.history?.data ?? null),
     trades: useServerTerminal.getState().trades?.data?.items ?? null,
+    balances: useEconomy.getState().wallet?.data?.balances ?? null,
   }
 }
 

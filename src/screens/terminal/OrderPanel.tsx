@@ -2,7 +2,6 @@ import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
-import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
 import { decimalInputChars, fmtAmount, fmtPercent, fmtPrice, fmtUsd, parseDecimalInput, toInputText } from '@ch/sk-core/core/format'
@@ -10,11 +9,10 @@ import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
-import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { openPosition, quote as quoteCosts, type Side } from '@ch/sk-core/rules/perps'
 import type { ApiFailure } from '../../api/client'
 import { useSession } from '../../api/session'
-import type { TerminalMarketId } from '../../api/terminal'
+import type { Battery, TerminalMarketId } from '../../api/terminal'
 import { getQuote, useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { centsToUsd } from '../../api/ekonomi'
@@ -64,7 +62,12 @@ function Field({ label, value, onChange, placeholder, suffix }: { label: string;
   )
 }
 
-// The browser's own engine (prototype): the keyboard, its batteries and the in-browser position.
+// The network fee in H2O is the game server's (the quote's `battery.networkFeeH2o`; terminal.rules.ts sends 0: no
+// on-chain step). A row only when the server charges one; no "none" row, no fee priced here (KARAR 75 a, Kural 3).
+export const serverNetworkFee = (battery: Battery | null | undefined): number | null => (battery && battery.networkFeeH2o > 0 ? battery.networkFeeH2o : null)
+
+// The browser's own engine (prototype): the keyboard, its batteries and the in-browser position. It charges no network
+// fee: the game server has none to say for it.
 function LocalOrderPanel() {
   const { t } = useTranslation('terminal')
   const marketId = useTerminal((s) => s.marketId)
@@ -72,7 +75,6 @@ function LocalOrderPanel() {
   const mode = useGame((s) => s.terminalMode)
   const market = MARKET_BY_ID[marketId]
   const live = useQuote(market.symbol)
-  const sol = useQuote('SOLUSDT')
   const usd = useGame((s) => s.balances.usd)
   const gold = useGame((s) => s.balances.gold)
   const h2o = useGame((s) => s.balances.h2o)
@@ -86,9 +88,8 @@ function LocalOrderPanel() {
   const margin = parseDecimalInput(form.margin, currentLang()) ?? Number.NaN
   const costs = live && leverage && margin > 0 ? quoteCosts(market, form.side, margin, leverage, live.price) : null
   const battery = leverage ? batteryCost(mode, leverage) : null
-  const fee = craft ? networkFeeInH2O(sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct) : 0
   const loaded = keyboard ? (craft ? (keyboard.craftBatteries ?? 0) : keyboard.batteries) : 0
-  const canAffordBattery = battery != null && gold + 1e-9 >= battery.gold && h2o + 1e-9 >= battery.h2o + fee
+  const canAffordBattery = battery != null && gold + 1e-9 >= battery.gold && h2o + 1e-9 >= battery.h2o
   const filledAt = useTerminal((s) => s.filledAt)
   const filledBy = useTerminal((s) => s.filledBy)
   const patch = useTerminal.getState().patchForm
@@ -143,7 +144,7 @@ function LocalOrderPanel() {
   const loadAndOpen = (side: Side) => {
     const game = useGame.getState()
     if (!keyboard) return
-    if (!game.loadBattery(keyboard.id, mode, fee)) {
+    if (!game.loadBattery(keyboard.id, mode)) {
       pushToast({ tone: 'risk', title: craft ? t('order.noGoldH2o') : t('order.noGold') })
       return
     }
@@ -212,7 +213,7 @@ function LocalOrderPanel() {
           </div>
           <p className="mt-1 text-amber-dim">
             {t('order.batteryOpens', {
-              cost: craft ? t('order.costWithFee', { cost: batteryText, fee: fmtAmount(fee, currentLang(), 2) }) : batteryText,
+              cost: batteryText,
               keyboard: displayName(keyboard),
             })}
           </p>
@@ -230,7 +231,7 @@ function LocalOrderPanel() {
               {t('common:notNow')}
             </button>
           </div>
-          {craft && !canAffordBattery && battery && h2o + 1e-9 < battery.h2o + fee && <p className="mt-1.5 text-[11px] text-ember">{t('order.noH2o')}</p>}
+          {craft && !canAffordBattery && battery && h2o + 1e-9 < battery.h2o && <p className="mt-1.5 text-[11px] text-ember">{t('order.noH2o')}</p>}
         </div>
       )}
 
@@ -272,7 +273,6 @@ function LocalOrderPanel() {
           <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(costs.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
           <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(costs.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
           <Row label={t('order.row.battery')} value={t('order.batteryLoaded', { cost: batteryText, loaded })} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
-          {craft && <Row label={t('order.row.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(fee, currentLang(), 2) })} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">
             {t('order.jupiterCompare', { cost: fmtUsd(costs.openCosts + costs.closeFee, currentLang()) })}
           </p>
@@ -427,6 +427,7 @@ function ServerOrderPanel() {
   }
 
   const priceAge = q ? Math.max(0, Math.round((clock.now() - Date.parse(q.priceAt)) / 1000)) : null
+  const networkFee = serverNetworkFee(q?.battery)
   const batteryText = q ? (q.battery.h2o > 0 ? t('order.cost.ranked', { gold: fmtAmount(q.battery.gold, currentLang(), 1), h2o: fmtAmount(q.battery.h2o, currentLang(), 1) }) : t('order.cost.fun', { gold: fmtAmount(q.battery.gold, currentLang(), 1) })) : ''
 
   return (
@@ -505,6 +506,7 @@ function ServerOrderPanel() {
           <Row label={t('order.row.borrow')} value={t('order.perHour', { value: fmtUsd(q.borrowPerHour, currentLang()) })} info={<Info id="terminal.costs" />} />
           <Row label={t('order.row.liquidation')} value={<span className="text-ember">${fmtPrice(q.liqPrice, currentLang())}</span>} info={<Info id="terminal.liquidation" />} />
           <Row label={t('order.row.battery')} value={batteryText} info={<Info id={craft ? 'craft.battery' : 'terminal.battery'} />} />
+          {networkFee != null && <Row label={t('order.row.networkFee')} value={t('order.networkFeeValue', { fee: fmtAmount(networkFee, currentLang(), 2) })} info={<Info id="craft.fee" />} />}
           <p className="pt-1 text-[10px] text-amber-dim">{t('order.jupiterCompare', { cost: fmtUsd(q.openCosts + q.closeFee, currentLang()) })}</p>
           <p className="text-[10px] text-amber-faint">{t('server.priceAt', { price: fmtPrice(q.markPrice, currentLang()), age: priceAge })}</p>
         </dl>
