@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-info-tr` ← `origin/w-lang` 789c13c: ⓘ canlı satırları TR + RC2 web (KARAR 59 kombo), worktree `CryptoHighwayApp-w-info-tr`, Vite 5207 (orkestra local_518f9c8c; Opus 5.5 · High) — main push YOK
+
+**W-info-tr ✅ a097073 + b207144:** `src/content/info/live/*` (6 dosya, ~430 satır) baştan sona İngilizceydi (etiket + `'en'` sayı). Satırlar istemcinin kendi sabitleri (Server metni değil) → altı namespace `liveAgent…liveTerminal` (559 anahtar, EN metni birebir aynı; 5 dosya paralel ajanla, sözlük web TR kataloglarından), sayılar `lang()` (TR `%0,0`, `1,70 sn`), sıra `ordinal()` (TR `7. gün`). `common:days` TR'si eklendi ("{{n}} gün", pending'den çıktı) → bütün gün sayıları TR. Kanıt: `tests/w-info-tr.test.ts` önce 3 kırmızı (444 yer · 318 satır · 16 yüzde) → 3/3 · KARAR 59/60/52 yasak sözcük taraması 0.
+**RC2 web ✅ 47068a1:** TR kataloglarında mekanik "combo" zaten 0 (tek geçiş merdiven adları, `info:overlay.tier.how.0`, KARAR 59 d′ adıyla istisna). Refleks/Odak afişleri koddaydı İngilizce ("COMBO BROKEN", "TIME IS UP" … 7 afiş) → `lfk` kataloğu, TR "KOMBO KIRILDI", "SÜRE DOLDU". Kanıt: `tests/rc2-kombo.test.ts` önce 1 kırmızı (4 yer) → 3/3 (istisna silinirse kırmızı).
+**Kanıt (dilim):** `tsc` 0 · eslint 0 hata / 257 uyarı · `vitest run` **76 dosya · 753/753** · kareler `karne/web/w-info-tr/` (`mf.speed|lfa.combo|streak.page-{en,tr}-393.png` + `kare.json`; başsız Chrome CDP, ⓘ açılıp CANLI DEĞERLER okundu, konsol hatası 0) · ad taraması 0.
+**Deneyim kabulü:** (1) animasyon: dokunulmadı, hitch ölçülemedi · (2) ses/haptik: dokunulmadı, ölçülmedi · (3) anatomi: ⓘ sayfası yerleşimi değişmedi (etiket sol, değer sağ); M0 yan yana kare alınmadı → ölçülemedi · (4) akış: ⓘ dokunuşu sayfayı açıyor, canlı satırlar 250 ms'de TR yenileniyor; terminal/forge ⓘ'leri pozisyon/eşya olmadan canlı satır göstermiyor → o sayfalar ölçülemedi.
+**Açık:** `fmtAgo` birimleri (`4m`, `3h`) TR'de İngilizce kısaltma → kuyruktaki "TR Sefer 4h→sa" dilimi · TR `terminal:feed.offline` satırı yok (pending), canlı satırlar OFFLINE yazar.
+
 ## 2026-10-08 · `w-lang` ← `origin/web-dev-dugme` 31779fb (= `web-birlesim` e32e5b8 + W-dev-dugme): W-lang + W-tr-yuzde + TR büyük İ, worktree `CryptoHighwayApp-w-lang`, Vite 5206 (orkestra local_c0a2c8fd; Opus 5.5 · High) — main push YOK
 
 **(a) W-lang ✅ 8ef45bb:** geliştirme/önizleme sunucusunun `/` → `/fun` sıçraması sorguyu düşürüyordu; artık `/?lang=tr` → `/fun?lang=tr` (`scripts/mode-addresses.ts`, `vite.config.ts`ten ayrıldı). Üretimde Server `sk-web` `/` yönlendirmesi yapmıyor (yalnız `/fun*`, `/ranked*`, `/game/*`), eşi yok. Sıra değişmedi: `?lang=` > kalıcı tercih > tarayıcı dili (`src/i18n/lang.ts`). Kanıt: `tests/w-lang.test.ts` önce 2 kırmızı → 3/3 · tarayıcı 5206 `/?lang=tr` → `html lang=tr`, "CANLI VERİ · SANAL $".

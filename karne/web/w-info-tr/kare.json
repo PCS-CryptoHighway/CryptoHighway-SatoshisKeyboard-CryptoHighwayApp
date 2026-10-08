@@ -1,0 +1,84 @@
+{
+  "origin": "http://localhost:5207",
+  "at": "2026-10-08T05:02:53.834Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "merge-fall",
+      "info": "mf.speed",
+      "opened": "mf.speed",
+      "live": "LIVE VALUES | BTC feed | LIVE | Volatility spike | off"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.combo",
+      "opened": "lfa.combo",
+      "live": "LIVE VALUES | Window at combo 0 | 1.70 s | Longest window | 2.80 s | Slower drain from items | 0.0%"
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": "streak.page",
+      "live": "LIVE VALUES | Streak | 0 days | Kept today | Not yet | Day ends in | 18:57:50 | Next milestone | Day 7"
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "terminal.",
+      "opened": "terminal.position",
+      "live": null
+    },
+    {
+      "lang": "en",
+      "page": "forge",
+      "info": "forge.",
+      "opened": false,
+      "live": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "merge-fall",
+      "info": "mf.speed",
+      "opened": "mf.speed",
+      "live": "CANLI DEĞERLER | BTC akışı | CANLI | Oynaklık sıçraması | kapalı"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.combo",
+      "opened": "lfa.combo",
+      "live": "CANLI DEĞERLER | Kombo 0 iken pencere | 1,70 sn | En uzun pencere | 2,80 sn | Eşyalardan daha yavaş boşalma | %0,0"
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": "streak.page",
+      "live": "CANLI DEĞERLER | Daily Streak | 0 gün | Bugün korundu | Henüz değil | Günün bitişine | 18:57:19 | Sıradaki kilometre taşı | 7. gün"
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "terminal.",
+      "opened": "terminal.position",
+      "live": null
+    },
+    {
+      "lang": "tr",
+      "page": "forge",
+      "info": "forge.",
+      "opened": false,
+      "live": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
