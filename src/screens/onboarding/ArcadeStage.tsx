@@ -57,11 +57,11 @@ function PoolBar({ up, down }: { up: number; down: number }) {
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between text-[11px] tabular-nums">
-        <span className="text-data">{t('strike:arcade.pool.up', { amount: fmtUsd(up, currentLang()) })}</span>
+        <span className="text-data">{t('arcadeScreen:desk.poolUp', { amount: fmtUsd(up, currentLang()) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
           {t('arcade:havuz', { p1: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
         </span>
-        <span className="text-ember">{t('strike:arcade.pool.down', { amount: fmtUsd(down, currentLang()) })}</span>
+        <span className="text-ember">{t('arcadeScreen:desk.poolDown', { amount: fmtUsd(down, currentLang()) })}</span>
       </div>
       <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-ember">
         <div className="absolute inset-y-0 left-0 w-full origin-left bg-data transition-transform duration-150" style={{ transform: `scaleX(${share})` }} />
@@ -135,7 +135,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
       play('thock', { gain: 0.7 })
       kbRef.current?.flash(side === 'up' ? 'ArrowRight' : 'ArrowLeft')
     } else {
-      pushToast({ tone: 'risk', title: result === 'no-gold' ? t('strike:arcade.toast.noGold') : result === 'no-funds' ? t('strike:arcade.toast.noFunds') : t('strike:arcade.toast.already') })
+      pushToast({ tone: 'risk', title: result === 'no-gold' ? t('arcadeScreen:toast.noGold') : result === 'no-funds' ? t('events:hata.bakiye') : t('arcadeScreen:toast.alreadyIn') })
     }
   }
 
@@ -189,7 +189,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
             {t('strike:arcade.youreIn', { side: t(arcadeSideKey(entry.side)), stake: fmtUsd(entry.stake, currentLang()) })}
           </span>
         ) : (
-          <span className="text-amber-dim">{t('strike:arcade.pick')}</span>
+          <span className="text-amber-dim">{`${t('arcade:sec')} ${t('arcadeScreen:desk.keysHint')}`}</span>
         )}
       </p>
     </motion.div>

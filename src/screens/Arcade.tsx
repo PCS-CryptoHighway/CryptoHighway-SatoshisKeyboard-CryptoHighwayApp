@@ -228,7 +228,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
       useGame.getState().markStreak(clock.now())
     } else {
       play('hiss', { gain: 0.4 })
-      pushToast({ tone: 'risk', title: msg(result === 'no-gold' ? 'arcadeScreen:toast.noGold' : result === 'no-funds' ? 'arcadeScreen:toast.noFunds' : 'arcadeScreen:toast.alreadyIn') })
+      pushToast({ tone: 'risk', title: msg(result === 'no-gold' ? 'arcadeScreen:toast.noGold' : result === 'no-funds' ? 'events:hata.bakiye' : 'arcadeScreen:toast.alreadyIn') })
     }
   }
 
@@ -331,7 +331,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
         ) : !wallet ? (
           <span className="text-amber-dim">{t('desk.connect')}</span>
         ) : (
-          <span className="text-amber-dim">{t('desk.pick')}</span>
+          <span className="text-amber-dim">{`${t('arcade:sec')} ${t('desk.keysHint')}`}</span>
         )}
       </p>
 
