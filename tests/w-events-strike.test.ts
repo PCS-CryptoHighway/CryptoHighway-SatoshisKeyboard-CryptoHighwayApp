@@ -122,7 +122,10 @@ describe('S1 · the Strike arcade round reads the Server arcade lines', () => {
     const src = read(STAGE)
     const missing = [...new Set(Object.values(MOVED).filter((k): k is string => k != null))].filter((k) => !src.includes(`'arcade:${k}'`))
     expect(missing).toEqual([])
-    expect(src).toContain('arcadeSideKey(')
+    // The side word: in "You're in", in the desk's YOU column and in the result sentence.
+    expect(src).toContain('side: t(arcadeSideKey(entry.side)), stake:')
+    expect(src).toContain('{t(arcadeSideKey(entry.side))} {fmtUsd(entry.stake')
+    expect(src).toMatch(/'arcade:gitti\.kucuk' : 'arcade:gitti', \{ p1: t\(arcadeSideKey\(/)
     // The side button is the Arcade screen's: an arrow and the Server word.
     expect(src).toContain("`▲ ${t('arcade:up')}`")
     expect(src).toContain("`▼ ${t('arcade:down')}`")
