@@ -1,0 +1,142 @@
+{
+  "origin": "http://127.0.0.1:5205",
+  "at": "2026-10-08T10:21:23.794Z",
+  "rows": [
+    {
+      "lang": "tr",
+      "steps": {
+        "connect": "Bağla",
+        "passkey": "Passkey\nAnahtar bu cihazda kalır\ntek dokunuş",
+        "confirm": "Evet, passkey oluştur",
+        "done": null,
+        "fun.ids": "terminal.battery terminal.side terminal.battery",
+        "fun.row": [
+          "batarya 0 Fun · 0 Ranked",
+          "Batarya"
+        ],
+        "fun.opened": "terminal.battery",
+        "fun.sheet": {
+          "title": "Batarya · AI Token Credit",
+          "text": [
+            "NEDİR",
+            "",
+            "✕",
+            "Batarya · AI Token Credit",
+            "",
+            "Bir batarya bir pozisyondur.",
+            "",
+            "NASIL ÇALIŞIR",
+            "›",
+            "Fun: kaldıraç × 1 gold. Ranked: kaldıraç × 1 gold + kaldıraç × 1 H2O. 250x Ranked bataryası 250 gold + 250 H2O'dur.",
+            "›",
+            "Batarya, pozisyonu açılınca harcanır ve sonuç ne olursa olsun geri gelmez. Likidasyon onu yakar.",
+            "›",
+            "Klavyeyi yükseltmek yüklü bataryaları korur; o bataryalar yeni kaldıraçla açılır."
+          ],
+          "overflow": 0,
+          "page": 0
+        },
+        "fun.closed": "TAMAM",
+        "fun.after": false,
+        "ranked.ids": "terminal.battery terminal.side craft.battery",
+        "ranked.row": [
+          "batarya 0 Fun · 0 Ranked",
+          "Batarya"
+        ],
+        "ranked.opened": "craft.battery",
+        "ranked.sheet": {
+          "title": "Ranked bataryası",
+          "text": [
+            "NEDİR",
+            "",
+            "✕",
+            "Ranked bataryası",
+            "",
+            "Bir Ranked bataryası bir Ranked pozisyonu açar.",
+            "",
+            "NASIL ÇALIŞIR",
+            "›",
+            "Tasarım, henüz oyunda değil: maliyet kaldıraç × 1 gold + kaldıraç × 1 H2O.",
+            "›",
+            "Tasarım, henüz oyunda değil: her Ranked bataryası ayrıca ağ ücretini H2O ile, kendi satırında öder; o H2O şirkete gider.",
+            "›",
+            "Tasarım, henüz oyunda değil: H2O tek bir zincir işlemiyle hazineye döner; sonrasında pozisyon açmak anlıktır."
+          ],
+          "overflow": 0,
+          "page": 0
+        },
+        "ranked.closed": "TAMAM",
+        "ranked.after": false
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "steps": {
+        "connect": null,
+        "passkey": null,
+        "confirm": null,
+        "done": null,
+        "fun.ids": "terminal.battery terminal.side terminal.battery",
+        "fun.row": [
+          "batteries 0 Fun · 0 Ranked",
+          "Battery"
+        ],
+        "fun.opened": "terminal.battery",
+        "fun.sheet": {
+          "title": "Battery · AI Token Credit",
+          "text": [
+            "WHAT IT IS",
+            "",
+            "✕",
+            "Battery · AI Token Credit",
+            "",
+            "One battery is one position.",
+            "",
+            "HOW IT WORKS",
+            "›",
+            "Fun: leverage × 1 gold. Ranked: leverage × 1 gold + leverage × 1 H2O. A 250x Ranked battery is 250 gold + 250 H2O.",
+            "›",
+            "A battery is spent when its position opens and never comes back, whatever the result. Liquidation burns it.",
+            "›",
+            "Upgrading a keyboard keeps loaded batteries; they open at the new leverage."
+          ],
+          "overflow": 0,
+          "page": 0
+        },
+        "fun.closed": "DONE",
+        "fun.after": false,
+        "ranked.ids": "terminal.battery terminal.side craft.battery",
+        "ranked.row": [
+          "batteries 0 Fun · 0 Ranked",
+          "Battery"
+        ],
+        "ranked.opened": "craft.battery",
+        "ranked.sheet": {
+          "title": "Ranked battery",
+          "text": [
+            "WHAT IT IS",
+            "",
+            "✕",
+            "Ranked battery",
+            "",
+            "One Ranked battery opens one Ranked position.",
+            "",
+            "HOW IT WORKS",
+            "›",
+            "Design, not in the game yet: the cost is leverage × 1 gold + leverage × 1 H2O.",
+            "›",
+            "Design, not in the game yet: each Ranked battery also pays the network fee in H2O, on its own line; that H2O goes to the company.",
+            "›",
+            "Design, not in the game yet: the H2O goes back to the treasury in one on-chain transaction; opening the position afterwards is instant."
+          ],
+          "overflow": 0,
+          "page": 0
+        },
+        "ranked.closed": "DONE",
+        "ranked.after": false
+      },
+      "errors": []
+    }
+  ]
+}

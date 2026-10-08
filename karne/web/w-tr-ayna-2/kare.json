@@ -1,0 +1,365 @@
+{
+  "origin": "http://127.0.0.1:5205",
+  "at": "2026-10-08T10:19:17.992Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "terminal.battery",
+      "opened": null,
+      "overflow": {
+        "page": 0,
+        "sheet": null,
+        "title": null
+      },
+      "lines": [],
+      "inThisGame": null,
+      "png": "terminal.battery-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "craft.battery",
+      "opened": null,
+      "overflow": {
+        "page": 0,
+        "sheet": null,
+        "title": null
+      },
+      "lines": [],
+      "inThisGame": null,
+      "png": "craft.battery-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "arena/duel",
+      "info": "arena.page",
+      "opened": "arena.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "PvP Arena"
+      },
+      "lines": [
+        "Battery",
+        "One battery powers a match: 1 gold per 1x of leverage, no H2O, so 1 gold today."
+      ],
+      "inThisGame": "Opponents are real players matched by the game server; this web build isn’t connected to the match queue yet, so no duel or royale starts and no gold is taken. Prices from the game server.",
+      "png": "arena.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": "lfa.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "TODAY’S LFK BOARD",
+        "LOADOUT · POWERS WORK ONLY IN LFK",
+        "YOUR LFK ITEMS · 0",
+        "LFK",
+        "The better the combo, the higher the drop chance: gold and LFK items fall."
+      ],
+      "inThisGame": "On the game server: reflex runs and focus sessions are live. Every run is replayed from your inputs, and its gold and items are credited when it ends. CryptoHighway’s own Laser Focus Again is a separate game.",
+      "png": "lfa.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": "lfa.items",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK items"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "TODAY’S LFK BOARD",
+        "LOADOUT · POWERS WORK ONLY IN LFK",
+        "YOUR LFK ITEMS · 0",
+        "LFK items",
+        "Items with powers that work only inside LFK."
+      ],
+      "inThisGame": "In-game item kinds and values.",
+      "png": "lfa.items-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.board",
+      "opened": "lfa.board",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK board"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "TODAY’S LFK BOARD",
+        "LOADOUT · POWERS WORK ONLY IN LFK",
+        "YOUR LFK ITEMS · 0",
+        "LFK board",
+        "Today’s best LFK score."
+      ],
+      "inThisGame": "Pools: 400 H2O and 250 gold a day. The board ranks real players from the game server; until this web build reads it, it stays empty and no board rank is paid at the cutoff. Board cosmetics aren’t included here.",
+      "png": "lfa.board-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "launch",
+      "info": "launch.page",
+      "opened": "launch.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Virtual token launch"
+      },
+      "lines": [
+        "TOKEN LAUNCH",
+        "MANIPULATION MODE · VIRTUAL TOKEN LAUNCH",
+        "Launch a token",
+        "Bonding-curve launch rules, with virtual dollars. Buys push the price up the curve, a full curve graduates to a pool, and the creator earns half the fees. Pumps, snipers and rugs, without minting anything real. The in-game market →",
+        "Connect a wallet to launch",
+        "Your launches and bags show up here.",
+        "LIVE LAUNCHES · LAST 90 MINUTES",
+        "No other launches yet. They come from the game server; your own launches show here."
+      ],
+      "inThisGame": "Other players’ launches come from the game server; this web build doesn’t read them yet, so only your own launches show. On your own token only your own trades move the price: no sniper, crowd or whale is generated.",
+      "png": "launch.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "manipulation",
+      "info": "manip.page",
+      "opened": "manip.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Manipulation mode"
+      },
+      "lines": [
+        "TOKEN LAUNCH",
+        "One shared in-game market for the virtual tokens players launch. Only real players’ orders move a price, yours included. Nothing real changes hands. Launch a token →",
+        "Instruments are the virtual tokens players launch, traded on real orders. None is listed here yet, and no price is drawn in its place. Your own launches trade on the launch screen.",
+        "LAUNCH A TOKEN",
+        "A Fun module where real players trade the virtual tokens other real players launched: a real limit order book and a bonding curve, and only real orders move the price.",
+        "Instruments are the virtual tokens launched by real players in this game; nothing else trades here.",
+        "Virtual token launches on bonding-curve launch rules are part of the mode.",
+        "Organized groups can steer the in-game price and move profit to each other; launching a token and trading against the players who buy it makes that very easy, and that profit can reach the module’s H2O board."
+      ],
+      "inThisGame": "This web build doesn’t read the game server’s market yet, so no instrument is listed. Nothing is generated in its place: no crowd, market maker or whale.",
+      "png": "manip.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "transparency",
+      "info": "transparency.reserve",
+      "opened": "transparency.reserve",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Buyback reserve"
+      },
+      "lines": [
+        "Filled by gold and H2O sales, USDC batteries, packs, referral fees and the platform fee."
+      ],
+      "inThisGame": "Not in this game yet: no reserve wallet exists, so no figure is shown.",
+      "png": "transparency.reserve-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "terminal.battery",
+      "opened": null,
+      "overflow": {
+        "page": 0,
+        "sheet": null,
+        "title": null
+      },
+      "lines": [],
+      "inThisGame": null,
+      "png": "terminal.battery-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "craft.battery",
+      "opened": null,
+      "overflow": {
+        "page": 0,
+        "sheet": null,
+        "title": null
+      },
+      "lines": [],
+      "inThisGame": null,
+      "png": "craft.battery-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "arena/duel",
+      "info": "arena.page",
+      "opened": "arena.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "PvP Arena"
+      },
+      "lines": [
+        "Batarya",
+        "Bir maçı tek batarya besler: kaldıracın 1x'i başına 1 gold, H2O yok; bugün 1 gold."
+      ],
+      "inThisGame": "Rakipler, oyun sunucusunun eşleştirdiği gerçek oyunculardır; bu web sürümü eşleşme kuyruğuna henüz bağlı değil, bu yüzden düello ya da royale başlamaz ve gold alınmaz. Fiyatlar oyun sunucusundan gelir.",
+      "png": "arena.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": "lfa.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "BUGÜNÜN LFK TABLOSU",
+        "DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+        "LFK EŞYALARIN · 0",
+        "LFK",
+        "Kombo iyileştikçe düşüş şansı artar: gold ve LFK eşyaları düşer."
+      ],
+      "inThisGame": "Oyun sunucusunda: refleks koşuları ve odak seansları açık. Her koşu girdilerinden yeniden oynanır; gold ve eşyalar bitişte işlenir. CryptoHighway'in kendi Laser Focus Again'i ayrı bir oyundur.",
+      "png": "lfa.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": "lfa.items",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK eşyaları"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "BUGÜNÜN LFK TABLOSU",
+        "DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+        "LFK EŞYALARIN · 0",
+        "LFK eşyaları",
+        "Yalnız LFK içinde çalışan güçleri olan eşyalar."
+      ],
+      "inThisGame": "Oyun içi eşya türleri ve değerleri.",
+      "png": "lfa.items-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.board",
+      "opened": "lfa.board",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "LFK tablosu"
+      },
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "BUGÜNÜN LFK TABLOSU",
+        "DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+        "LFK EŞYALARIN · 0",
+        "LFK tablosu",
+        "Bugünün en iyi LFK puanı."
+      ],
+      "inThisGame": "Havuzlar: günde 400 H2O ve 250 gold. Tablo oyun sunucusundaki gerçek oyuncuları sıralar; bu web sürümü onu okuyana kadar boş kalır ve kesimde hiçbir tablo sırasına ödeme yapılmaz. Tablo kozmetikleri burada yok.",
+      "png": "lfa.board-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "launch",
+      "info": "launch.page",
+      "opened": "launch.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Sanal token lansmanı"
+      },
+      "lines": [
+        "TOKEN LANSMANI",
+        "MANİPÜLASYON MODU · SANAL TOKEN LANSMANI",
+        "Bir token piyasaya sür",
+        "Bağlanma eğrisiyle lansman kuralları, sanal dolarla. Alımlar fiyatı eğride yukarı iter, dolan eğri havuza mezun olur ve yaratıcı ücretlerin yarısını kazanır. Pump'lar, sniper'lar ve rug'lar; gerçek hiçbir şey basmadan. Oyun içi piyasa →",
+        "Lansman için cüzdan bağla",
+        "Lansmanların ve çantaların burada görünür.",
+        "CANLI LANSMANLAR · SON 90 DAKİKA",
+        "Henüz başka lansman yok. Lansmanlar oyun sunucusundan gelir; kendi lansmanların burada görünür."
+      ],
+      "inThisGame": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi tokenında fiyatı yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez.",
+      "png": "launch.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "manipulation",
+      "info": "manip.page",
+      "opened": "manip.page",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Manipülasyon modu"
+      },
+      "lines": [
+        "TOKEN LANSMANI",
+        "Oyuncuların piyasaya sürdüğü sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez. Bir token piyasaya sür →",
+        "Enstrümanlar oyuncuların piyasaya sürdüğü sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
+        "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal tokenları alıp sattığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+        "Enstrümanlar bu oyunda gerçek oyuncuların piyasaya sürdüğü sanal tokenlardır; burada başka hiçbir şey işlem görmez.",
+        "Bağlanma eğrisi lansman kurallarıyla sanal token lansmanları modun parçasıdır.",
+        "Örgütlü gruplar oyun içi fiyatı yönlendirip kârı birbirine taşıyabilir; token piyasaya sürüp onu alan oyunculara karşı işlem yapmak bunu çok kolaylaştırır ve o kâr modülün H2O tablosuna ulaşabilir."
+      ],
+      "inThisGame": "Bu web sürümü oyun sunucusunun piyasasını henüz okumaz, bu yüzden hiçbir enstrüman listelenmez. Onun yerine hiçbir şey üretilmez: kalabalık, piyasa yapıcı ya da balina yok.",
+      "png": "manip.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "transparency",
+      "info": "transparency.reserve",
+      "opened": "transparency.reserve",
+      "overflow": {
+        "page": 0,
+        "sheet": 0,
+        "title": "Geri alım rezervi"
+      },
+      "lines": [
+        "gold ve H2O satışları, USDC bataryaları, paketler, yönlendirme ücretleri ve platform ücretiyle dolar."
+      ],
+      "inThisGame": "Bu oyunda henüz yok: rezerv cüzdanı yok, bu yüzden rakam gösterilmez.",
+      "png": "transparency.reserve-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
