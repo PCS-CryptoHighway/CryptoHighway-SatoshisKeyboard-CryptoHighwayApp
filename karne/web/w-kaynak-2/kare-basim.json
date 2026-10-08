@@ -1,0 +1,38 @@
+{
+  "origin": "http://127.0.0.1:5209",
+  "at": "2026-10-08T13:36:30.854Z",
+  "rows": [
+    {
+      "lang": "en",
+      "items": 1,
+      "shelf": {
+        "buttons": [
+          "Equip",
+          "+2 · 23 gold · 85%",
+          "Reforge · 31 gold"
+        ],
+        "toNft": false,
+        "inventoryNftInfo": false,
+        "overflow": 0
+      },
+      "png": "lfk-esya-en-393.png",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "items": 1,
+      "shelf": {
+        "buttons": [
+          "Kuşan",
+          "+2 · 23 gold · %85",
+          "Reforge · 31 gold"
+        ],
+        "toNft": false,
+        "inventoryNftInfo": false,
+        "overflow": 0
+      },
+      "png": "lfk-esya-tr-393.png",
+      "errors": []
+    }
+  ]
+}
