@@ -197,6 +197,14 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
     expect(read('src/screens/forge/Anvil.tsx')).not.toMatch(/strike\.refused\.\$\{r\.code\}`\)[^\n]*NO_/)
   })
 
+  it('a preview without the Server sentence names the code from the catalog, never the bare code', async () => {
+    const { blockerLine } = await import('../src/screens/forge/Recipe')
+    for (const lang of LANGS) {
+      expect(blockerLine({ blocker: 'NO_GOLD', blockerText: null } as never, lang)).toBe(serverGroup(lang, 'ors')['engel.goldyok'])
+      expect(blockerLine({ blocker: null, blockerText: null } as never, lang)).toBeNull()
+    }
+  })
+
   it('the local preview (store/forgeRules.ts) words NO_* from the same Server catalog', () => {
     const src = read('src/store/forgeRules.ts')
     expect(src).not.toMatch(/strike\.refused\.NO_/)
@@ -242,7 +250,12 @@ describe('L1 · the Legend reason is the Server’s claim.reasonText (KARAR 84)'
     expect(parseLegend(legendBody({ reasonText: { en: 'x' } }))).toBeNull()
   })
 
-  it('the screen draws reasonText in the page language; the web copy of the reasons is gone', () => {
+  it('the screen draws reasonText in the page language; the web copy of the reasons is gone', async () => {
+    const { reasonLine } = await import('../src/screens/Legend')
+    const legend = parseLegend(legendBody({ reasonText: { en: 'You already hold it.', tr: 'Zaten senin elinde.' } }))!
+    expect(reasonLine(legend, 'tr')).toBe('Zaten senin elinde.')
+    expect(reasonLine(legend, 'en')).toBe('You already hold it.')
+    expect(reasonLine(parseLegend(legendBody({ block: null, canClaim: true, reasonText: null }))!, 'tr')).toBeNull()
     const src = read('src/screens/Legend.tsx')
     expect(src).toMatch(/claim\.reasonText/)
     expect(src).not.toMatch(/claim\.noKeys|claim\.noKeyboards|`claim\.block\.\$\{/)

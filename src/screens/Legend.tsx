@@ -63,7 +63,7 @@ function howText(t: TFunction, how: string): string {
 // Why the throne cannot change hands for this player now: the Server's own reason in the page language (GET /sk/legend
 // claim.reasonText, efsane.service sebepMetni, DERSLER KARAR 84). It also says when KEYS or keyboards are not in the
 // game yet. The web keeps no copy of these lines.
-const reasonLine = (legend: LegendData, lang: string): string | null => {
+export const reasonLine = (legend: LegendData, lang: string): string | null => {
   const r = legend.claim.reasonText
   return r ? (lang.startsWith('tr') ? r.tr : r.en) : null
 }
