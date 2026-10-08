@@ -65,7 +65,7 @@
   "activity.kind.SK_PACK_OPEN": "Paket açıldı",
   "activity.kind.SK_PACK_BUYBACK": "Paket geri satıldı",
   "activity.kind.SK_CUTOFF_REWARD": "Kesim ödülü",
-  "activity.kind.SK_STREAK_REWARD": "Günlük Seri ödülü",
+  "activity.kind.SK_STREAK_REWARD": "Daily Streak ödülü",
   "activity.kind.SK_QUEST_REWARD": "Görev ödülü",
   "activity.kind.SK_TRIAL": "Deneme klavyesi",
   "activity.kind.SK_POSITION_OPEN": "Pozisyon açıldı",

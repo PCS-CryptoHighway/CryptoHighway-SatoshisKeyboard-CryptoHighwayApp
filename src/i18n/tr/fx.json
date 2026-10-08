@@ -56,7 +56,7 @@
   "trialEnd.minute30": "30. DAKİKA",
   "trialEnd.quests": "GÖREVLER",
   "trialEnd.questProgress": "{{value}}/{{goal}} · {{gold}} gold",
-  "trialEnd.streak": "GÜNLÜK SERİ",
+  "trialEnd.streak": "DAILY STREAK",
   "trialEnd.day": "Gün {{n}}",
   "trialEnd.streakHint": "Her gün bir pozisyon aç. Kazanmak gerekmez.",
   "trialEnd.notifications": "BİLDİRİMLER",
@@ -71,7 +71,7 @@
   "trialUnlock.timeLeft": "Yalnız Fun modülleri · {{time}} kaldı",
   "trialUnlock.equip": "Kuşan",
   "trialUnlock.later": "Sonra",
-  "streak.title": "{{days}} günlük seri · +{{gold}} gold",
-  "streak.milestone": "{{day}}. gün kilometre taşı: bir seri kozmetiği ve bir rozet envanterinde.",
+  "streak.title": "Daily Streak {{days}}. gün · +{{gold}} gold",
+  "streak.milestone": "{{day}}. gün kilometre taşı: bir Daily Streak kozmetiği ve bir rozet envanterinde.",
   "streak.keep": "Seriyi korumak için yarın bir pozisyon aç."
 }
