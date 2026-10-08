@@ -1,0 +1,219 @@
+// Web Blok 114 (w-ns-ayrim), part 1: the names `arcade`, `events` and `terminal`.
+// The Server catalog has groups with these three names (Server 105 sk-keys-hane 67f42daf: 47 · 23 · 129 keys). The web
+// had its own namespaces with the same names (54 · 27 · 282 keys) that were not copies: 0 keys in common, and 79 web
+// lines whose English is a Server line of the same group (the same screen line written twice). Blok 112's C1 guard held
+// the three by name; this block closes them, the way `boards` became `leaderboards` (Blok 112):
+//   N1 `arcade`, `events`, `terminal` are verbatim copies of Server 67f42daf (info-tr-al UI_COPIES, i18n-parite
+//      SERVER_GROUPS); the web's own screen lines live in `arcadeScreen`, `eventsScreen`, `terminalScreen` (a name that
+//      says what the file holds, DERSLER KARAR 22 d; one source of truth per line, KARAR 16)
+//   R1 the 79 moved web keys are gone from the screen namespaces; no source file asks for them
+//   R2 the screen namespaces hold no line whose English is a line of the Server group (one role, one place)
+//   L1 the screens draw the moved lines from the Server keys (EN = Server EN, TR = Server TR), the dynamic ones too:
+//      Arcade up/down, Events yes/no, the trade record's close reasons
+//   S1 no saved record names one of the three namespaces (the bell's notices are growth/kesimKayit lines): the store
+//      needs no key migration for this block
+//   C1 a web namespace named like a Server group is a copy: no exception left
+//
+// The Server is read from git only (`../Server`, ref pinned to 67f42daf). No Server = not measured (skipped), never green.
+import { execFileSync } from 'node:child_process'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { i18n, resources } from '../src/i18n'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const SHA = '67f42daf'
+const PRESENT = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
+const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const LANGS = ['en', 'tr'] as const
+const COPIES = ['arcade', 'events', 'terminal'] as const
+const SCREEN: Record<(typeof COPIES)[number], string> = { arcade: 'arcadeScreen', events: 'eventsScreen', terminal: 'terminalScreen' }
+
+afterAll(() => void i18n.changeLanguage('en'))
+
+const srcFiles = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? srcFiles(join(dir, d.name)) : /\.(ts|tsx)$/.test(d.name) ? [join(dir, d.name)] : [],
+  )
+
+// Old web key (in the old same-name namespace) → the Server key of that group. Measured 10-08 against 67f42daf: the
+// English is the same text; the Turkish too, except `order.row.size` / `position.size` (web "Boyut" / "boyut", Server
+// "Büyüklük" / "büyüklük" — the Server's word is drawn now).
+const MOVED: Record<(typeof COPIES)[number], Record<string, string>> = {
+  arcade: {
+    'side.up': 'up', 'side.down': 'down', 'desk.lastRounds': 'sonTurlar', 'jackpot.title': 'jackpot', 'jackpot.body': 'jackpot.alt',
+    'history.title': 'turlar', 'history.running': 'kosuyor', 'history.waiting': 'bekliyor', 'board.title': 'tahta',
+  },
+  events: { 'side.yes': 'evet', 'side.no': 'hayir', 'toast.noFunds': 'hata.bakiye', 'positions.title': 'pozisyonlar', 'resolved.title': 'cozulen' },
+  terminal: {
+    'markets.title': 'markets',
+    'board.title': 'tahta.baslik', 'board.hint': 'tahta.ipucu', 'board.loading': 'tahta.bekliyor', 'board.flat': 'tahta.flat',
+    'board.follow': 'tahta.takip', 'board.copy': 'tahta.kopyala', 'board.noPosition': 'tahta.pozisyonYok',
+    'ranked.title': 'kulvar.baslik', 'ranked.lane.tradeAvg': 'kulvar.islemOrt', 'ranked.lane.account': 'kulvar.hesap',
+    'ranked.noTrade': 'kulvar.islemYok', 'ranked.hideLive': 'kulvar.canliGizle', 'ranked.blockCopy': 'kulvar.kopyaEngelle',
+    'ranked.leaderboards': 'kulvar.tahtalar', 'dock.title': 'klavye.baslik',
+    'order.side': 'taraf', 'order.margin': 'marjin', 'order.max': 'max', 'order.takeProfit': 'tp', 'order.stopLoss': 'sl',
+    'order.trailingStop': 'trail', 'order.pricePlaceholder': 'fiyat', 'order.distancePlaceholder': 'mesafe',
+    'order.row.size': 'k.size', 'order.row.entry': 'k.entry', 'order.row.openFee': 'k.openFee', 'order.row.impact': 'k.impact',
+    'order.row.slippage': 'k.slippage', 'order.row.closeFee': 'k.closeFee', 'order.row.borrow': 'k.borrow',
+    'order.row.liquidation': 'k.liq', 'order.row.battery': 'k.battery', 'order.row.networkFee': 'k.networkFee',
+    'position.entry': 'poz.entry', 'position.mark': 'poz.mark', 'position.size': 'poz.size', 'position.liq': 'poz.liq',
+    'position.costsPaid': 'poz.odenen', 'position.borrowSoFar': 'poz.odunc', 'position.trailingAt': 'poz.trail',
+    'position.trail': 'poz.trailPct', 'position.close': 'poz.kapat', 'position.title': 'poz.baslik', 'position.none': 'poz.bos',
+    'history.title': 'kayit.baslik', 'history.empty': 'kayit.bos', 'history.verify': 'kayit.dogrula', 'history.invalid': 'kayit.gecersiz',
+    'history.reason.manual': 'sebep.manual', 'history.reason.liquidation': 'sebep.liquidation', 'history.reason.stop-loss': 'sebep.sl',
+    'history.reason.take-profit': 'sebep.tp', 'history.reason.trailing-stop': 'sebep.trail', 'history.reason.trial-ended': 'sebep.trialEnded',
+    'history.reason.legend-lost': 'sebep.legendLost',
+  },
+}
+
+describe.skipIf(!PRESENT)(`N1 · arcade, events and terminal are Server copies (${SHA})`, () => {
+  it('the three groups are the Server files verbatim (every key, value and order), in EN and TR', () => {
+    for (const g of COPIES) {
+      for (const lang of LANGS) {
+        const web = JSON.parse(read(`src/i18n/${lang}/${g}.json`)) as Record<string, string>
+        expect(Object.entries(web), `${lang}/${g}`).toEqual(Object.entries(serverGroup(lang, g)))
+      }
+    }
+  })
+
+  it('info-tr-al copies them (UI_COPIES) and the parity test checks them (SERVER_GROUPS)', () => {
+    const uiCopies = /const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1] ?? ''
+    const groups = /const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1] ?? ''
+    for (const g of COPIES) {
+      expect(uiCopies, 'UI_COPIES').toContain(`'${g}'`)
+      expect(groups, 'SERVER_GROUPS').toContain(`'${g}'`)
+    }
+  })
+
+  it('the web screen lines are their own namespaces, and none of the three holds a web line', () => {
+    expect(resources.en.arcadeScreen?.['header.title']).toBeDefined()
+    expect(resources.en.terminalScreen?.['order.optional']).toBeDefined()
+    expect(resources.en.eventsScreen?.['ticket.buy']).toBeDefined()
+    for (const g of COPIES) expect(Object.keys(resources.en[g] ?? {}).sort(), g).toEqual(Object.keys(serverGroup('en', g)).sort())
+  })
+
+  it('every screen reads its own lines from the screen namespace', () => {
+    const files = srcFiles('src').filter((f) => /useTranslation\(/.test(read(f)))
+    const hits = files.filter((f) => /useTranslation\(\[?'(arcade|events|terminal)'/.test(read(f)))
+    expect(hits).toEqual([])
+    expect(read('src/screens/Arcade.tsx')).toMatch(/useTranslation\('arcadeScreen'\)/)
+    expect(read('src/screens/Events.tsx')).toMatch(/useTranslation\('eventsScreen'\)/)
+    expect(read('src/screens/terminal/OrderPanel.tsx')).toMatch(/useTranslation\('terminalScreen'\)/)
+  })
+})
+
+describe('R1 · the moved web keys are gone and nothing asks for them', () => {
+  it('no screen namespace keeps them, in either language; tr-pending names only real namespaces', () => {
+    const pending = JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
+    for (const g of COPIES) {
+      for (const k of Object.keys(MOVED[g])) {
+        for (const lang of LANGS) expect(resources[lang][SCREEN[g]]?.[k], `${lang}/${SCREEN[g]}:${k}`).toBeUndefined()
+        expect(pending[SCREEN[g]] ?? [], `pending ${SCREEN[g]}:${k}`).not.toContain(k)
+      }
+      // A Server group is copied with its TR; the web keeps no pending list for it.
+      expect(Object.keys(pending), g).not.toContain(g)
+    }
+  })
+
+  it('no source file names an old web key of the three namespaces', () => {
+    const hits: string[] = []
+    for (const f of srcFiles('src')) {
+      const src = read(f)
+      for (const g of COPIES) {
+        // `ns:key` addressed from anywhere: only Server keys may follow `arcade:` / `events:` / `terminal:`.
+        for (const m of src.matchAll(new RegExp(`['\`]${g}:([A-Za-z0-9.\\-]+)`, 'g'))) {
+          if (!PRESENT) continue
+          if (!(m[1]! in serverGroup('en', g)) && !m[1]!.endsWith('.')) hits.push(`${f}: ${g}:${m[1]}`)
+        }
+      }
+    }
+    expect(hits).toEqual([])
+  })
+})
+
+describe.skipIf(!PRESENT)('R2 · one role, one place: no screen line repeats its Server group', () => {
+  it('the screen namespaces hold no line whose EN is a line of the same-name Server group', () => {
+    const dup: string[] = []
+    for (const g of COPIES) {
+      const server = new Map(Object.entries(serverGroup('en', g)).map(([k, v]) => [v, k]))
+      for (const [k, v] of Object.entries(resources.en[SCREEN[g]] ?? {})) if (server.has(v)) dup.push(`${SCREEN[g]}:${k} = ${g}:${server.get(v)} "${v}"`)
+    }
+    expect(dup).toEqual([])
+  })
+})
+
+describe.skipIf(!PRESENT)('L1 · the screens draw the Server lines', () => {
+  it('every moved line is drawn by its Server key somewhere in the screens', () => {
+    const all = srcFiles('src').map(read).join('\n')
+    const missing: string[] = []
+    const dynamic = new Set(['up', 'down', 'evet', 'hayir', 'sebep.manual', 'sebep.liquidation', 'sebep.sl', 'sebep.tp', 'sebep.trail', 'sebep.trialEnded', 'sebep.legendLost'])
+    for (const g of COPIES) for (const sk of Object.values(MOVED[g])) if (!dynamic.has(sk) && !all.includes(`'${g}:${sk}'`)) missing.push(`${g}:${sk}`)
+    expect(missing).toEqual([])
+  })
+
+  it.each(LANGS)('%s: Arcade up/down and Events yes/no are the Server words', async (lang) => {
+    const { arcadeSideKey } = await import('../src/screens/Arcade')
+    const { eventSideKey } = await import('../src/screens/Events')
+    const a = serverGroup(lang, 'arcade')
+    const e = serverGroup(lang, 'events')
+    await i18n.changeLanguage(lang)
+    expect(i18n.t(arcadeSideKey('up'))).toBe(a.up)
+    expect(i18n.t(arcadeSideKey('down'))).toBe(a.down)
+    expect(i18n.t(eventSideKey('yes'))).toBe(e.evet)
+    expect(i18n.t(eventSideKey('no'))).toBe(e.hayir)
+  })
+
+  it.each(LANGS)('%s: every close reason the record draws is the Server sebep line (strike-timer stays the web line)', async (lang) => {
+    const { closeReasonKey } = await import('../src/screens/terminal/TradeHistory')
+    const s = serverGroup(lang, 'terminal')
+    await i18n.changeLanguage(lang)
+    const want: Record<string, string> = {
+      manual: 'manual', liquidation: 'liquidation', 'stop-loss': 'sl', 'take-profit': 'tp', 'trailing-stop': 'trail', 'trial-ended': 'trialEnded', 'legend-lost': 'legendLost',
+    }
+    for (const [r, k] of Object.entries(want)) expect(i18n.t(closeReasonKey(r as never)), r).toBe(s[`sebep.${k}`])
+    expect(closeReasonKey('strike-timer')).toBe('terminalScreen:history.reason.strike-timer')
+    expect(i18n.exists(closeReasonKey('strike-timer'))).toBe(true)
+    // The position panel's closed-trade title uses the same map.
+    expect(read('src/screens/terminal/PositionPanel.tsx')).toContain('closeReasonKey(')
+  })
+
+  it.each(LANGS)('%s: the terminal order rows are the Server cost rows', async (lang) => {
+    const s = serverGroup(lang, 'terminal')
+    await i18n.changeLanguage(lang)
+    for (const k of ['k.size', 'k.entry', 'k.openFee', 'k.impact', 'k.slippage', 'k.closeFee', 'k.liq', 'k.battery']) expect(i18n.t(`terminal:${k}`), k).toBe(s[k])
+    const src = read('src/screens/terminal/OrderPanel.tsx')
+    for (const k of ['k.size', 'k.entry', 'k.openFee', 'k.impact', 'k.slippage', 'k.closeFee', 'k.liq', 'k.battery', 'taraf', 'marjin']) expect(src, k).toContain(`'terminal:${k}'`)
+  })
+})
+
+describe('S1 · no saved record names the three namespaces', () => {
+  it('the bell notices are built from growth / kesimKayit lines only', () => {
+    const src = read('src/store/noticeText.ts')
+    const keys = [...src.matchAll(/msg\(['`]([a-zA-Z]+):/g)].map((m) => m[1]!)
+    expect(keys.length).toBeGreaterThan(0)
+    expect([...new Set(keys)].filter((ns) => (COPIES as readonly string[]).includes(ns) || Object.values(SCREEN).includes(ns))).toEqual([])
+    // The persisted state holds Msg only in `notices` (store.ts Notice type); the toasts are not saved.
+    expect(read('src/components/fx/toastStore.ts')).not.toMatch(/persist\(/)
+  })
+})
+
+describe.skipIf(!PRESENT)('C1 · a web namespace named like a Server group is a copy (no exception)', () => {
+  it('every web namespace that is a Server group name is in SERVER_GROUPS', () => {
+    const serverGroups = execFileSync('git', ['-C', SERVER, 'ls-tree', '--name-only', `${SHA}:src/content/sk/i18n/en`], { encoding: 'utf8' })
+      .split('\n').filter(Boolean).map((f) => f.replace(/\.json$/, ''))
+    const listed = (/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1] ?? '').match(/'[^']+'/g)?.map((s) => s.slice(1, -1)) ?? []
+    const clash = Object.keys(resources.en).filter((ns) => serverGroups.includes(ns) && !listed.includes(ns))
+    expect(clash).toEqual([])
+  })
+})
