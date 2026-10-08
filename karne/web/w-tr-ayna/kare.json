@@ -1,0 +1,183 @@
+{
+  "origin": "http://localhost:5205",
+  "at": "2026-10-08T08:56:02.080Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK"
+      ],
+      "inThisGame": null,
+      "png": "lfk-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": "lfa.page",
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "TODAY’S LFK BOARD",
+        "LOADOUT · POWERS WORK ONLY IN LFK",
+        "YOUR LFK ITEMS · 0",
+        "Laser Focus Again",
+        "The better the combo, the higher the drop chance: gold and LFA items fall."
+      ],
+      "inThisGame": "On the game server: reflex runs and focus sessions are live. Every run is replayed from your inputs, and its gold and items are credited when it ends. CryptoHighway’s own Laser Focus Again is a separate game.",
+      "png": "lfa.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "LFK",
+        "LFK"
+      ],
+      "inThisGame": null,
+      "png": "leaderboards-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "boards.periods",
+      "opened": "boards.periods",
+      "lines": [
+        "Design, not in the game yet: weekly and monthly lanes building up until the period ends.",
+        "Design, not in the game yet: weekly, monthly and season KEYS on top of the daily 625 per lane.",
+        "The daily cutoff runs on the game server every minute after 00:00 UTC and pays each finished day once. Design, not in the game yet: weekly (1,250 KEYS per lane) and monthly (2,500) lanes, which need the Ranked lanes’ source; all time pays nothing."
+      ],
+      "inThisGame": "The daily cutoff runs on the game server every minute after 00:00 UTC and pays each finished day once. Design, not in the game yet: weekly (1,250 KEYS per lane) and monthly (2,500) lanes, which need the Ranked lanes’ source; all time pays nothing.",
+      "png": "boards.periods-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "arcade",
+      "info": "arcade.pool",
+      "opened": "arcade.pool",
+      "lines": [
+        "Every real stake in the round sits in one pot.",
+        "The losers’ stakes go to the winners in proportion to what they put in. If no one picked the winning side, no bet was made: every stake comes back, and the gold entry stays spent.",
+        "Payout multiple = whole pool ÷ your side’s pool, stake included.",
+        "If the close equals the lock price, everyone gets their stake back.",
+        "Only real players’ stakes, pooled on the game server: no crowd is added, and a side no one picked shows 0. The pool freezes at the lock and every multiple is written from it."
+      ],
+      "inThisGame": "Only real players’ stakes, pooled on the game server: no crowd is added, and a side no one picked shows 0. The pool freezes at the lock and every multiple is written from it.",
+      "png": "arcade.pool-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "hall",
+      "info": "hall.page",
+      "opened": "hall.page",
+      "lines": [
+        "Each season’s winner of the two individual lanes, written for good. No power, no access: only the name.",
+        "The season winners of the two individual lanes, written permanently.",
+        "Seasons of 60 days on the game server; Season 1 starts on the first day the hall runs. Champions come only from the real ranked lanes; until those lanes run, a season closes without a champion and says why."
+      ],
+      "inThisGame": "Seasons of 60 days on the game server; Season 1 starts on the first day the hall runs. Champions come only from the real ranked lanes; until those lanes run, a season closes without a champion and says why.",
+      "png": "hall.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "LFK EŞYALARIN · 0"
+      ],
+      "inThisGame": null,
+      "png": "lfk-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": "lfa.page",
+      "lines": [
+        "LFK",
+        "LFK · FUN",
+        "LFK",
+        "BUGÜNÜN LFK TABLOSU",
+        "DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+        "LFK EŞYALARIN · 0",
+        "Laser Focus Again",
+        "Kombo iyileştikçe düşüş şansı artar: gold ve LFA eşyaları düşer."
+      ],
+      "inThisGame": "Oyun sunucusunda: refleks koşuları ve odak seansları açık. Her koşu girdilerinden yeniden oynanır; gold ve eşyalar bitişte işlenir. CryptoHighway'in kendi Laser Focus Again'i ayrı bir oyundur.",
+      "png": "lfa.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "LFK",
+        "LFK"
+      ],
+      "inThisGame": null,
+      "png": "leaderboards-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "boards.periods",
+      "opened": "boards.periods",
+      "lines": [
+        "Tasarım, henüz oyunda değil: dönem bitene kadar biriken haftalık ve aylık kulvarlar.",
+        "Tasarım, henüz oyunda değil: kulvar başına günlük 625'in üstüne gelen haftalık, aylık ve sezon KEYS'i.",
+        "Günlük kesim oyun sunucusunda 00:00 UTC'den sonra her dakika koşar ve biten her günü bir kez öder. Tasarım, henüz oyunda değil: Ranked kulvarlarının kaynağını bekleyen haftalık (kulvar başına 1.250 KEYS) ve aylık (2.500) kulvarlar; tüm zamanlar hiçbir şey ödemez."
+      ],
+      "inThisGame": "Günlük kesim oyun sunucusunda 00:00 UTC'den sonra her dakika koşar ve biten her günü bir kez öder. Tasarım, henüz oyunda değil: Ranked kulvarlarının kaynağını bekleyen haftalık (kulvar başına 1.250 KEYS) ve aylık (2.500) kulvarlar; tüm zamanlar hiçbir şey ödemez.",
+      "png": "boards.periods-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "info": "arcade.pool",
+      "opened": "arcade.pool",
+      "lines": [
+        "Turda gerçekten yatırılan her tutar tek potta durur.",
+        "Kaybedenlerin yatırdıkları kazananlara koydukları oranda gider. Kazanan tarafı kimse seçmediyse tur kurulmamıştır: yatırılan her tutar geri gelir, giriş gold'u harcanmış kalır.",
+        "Ödeme katsayısı = bütün havuz ÷ kendi tarafının havuzu, yatırılan dahil.",
+        "Kapanış kilit fiyatına eşitse herkes yatırdığı tutarı geri alır.",
+        "Oyun sunucusunda yalnız gerçek oyuncuların yatırdıkları: kalabalık eklenmez, kimsenin seçmediği taraf 0 gösterir. Havuz kilitte donar, her katsayı ondan yazılır."
+      ],
+      "inThisGame": "Oyun sunucusunda yalnız gerçek oyuncuların yatırdıkları: kalabalık eklenmez, kimsenin seçmediği taraf 0 gösterir. Havuz kilitte donar, her katsayı ondan yazılır.",
+      "png": "arcade.pool-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "hall",
+      "info": "hall.page",
+      "opened": "hall.page",
+      "lines": [
+        "Her sezon iki bireysel kulvarın kazananı, kalıcı olarak yazılır. Güç yok, erişim yok: yalnız ad.",
+        "İki bireysel kulvarın sezon kazananları, kalıcı olarak yazılır.",
+        "Oyun sunucusunda 60 günlük sezonlar; Sezon 1 salonun ilk koştuğu gün başlar. Şampiyonlar yalnız gerçek sıralama kulvarlarından gelir; o kulvarlar koşana dek sezon şampiyonsuz kapanır ve nedenini yazar."
+      ],
+      "inThisGame": "Oyun sunucusunda 60 günlük sezonlar; Sezon 1 salonun ilk koştuğu gün başlar. Şampiyonlar yalnız gerçek sıralama kulvarlarından gelir; o kulvarlar koşana dek sezon şampiyonsuz kapanır ve nedenini yazar.",
+      "png": "hall.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
