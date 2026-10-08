@@ -93,6 +93,19 @@ describe.skipIf(!PRESENT)(`I1 · the ⓘ mirror is Server Blok 101 (${SHA})`, ()
   })
 })
 
+// The ⓘ now says yatırılan for the duel's $1,000 (Server 101, KARAR 57 e); the Arena screen's own lines in that role follow.
+// The live duel/royale balance (flat line, liquidation toast) is another role and keeps "bakiye".
+describe('I2 · the Arena screen calls the $1,000 stake yatırılan, like its ⓘ (KARAR 57 e)', () => {
+  it('stake lines say yatırılan, never bakiye; the live balance lines keep bakiye', () => {
+    const arena = resources.tr.arena!
+    for (const k of ['header.lead', 'duel.newDuel', 'duel.balanceLabel', 'duel.rule.balance']) {
+      expect(arena[k], k).toMatch(/[Yy]atırılan|YATIRILAN/)
+      expect(arena[k], k).not.toMatch(/bakiye|BAKİYE/i)
+    }
+    for (const k of ['duel.flatOne', 'royale.flat', 'duel.toast.liquidatedBody']) expect(arena[k], k).toMatch(/bakiye/i)
+  })
+})
+
 describe.skipIf(!PRESENT)('P1 · a pack line is the Server catalog key paket:blurb.<id>', () => {
   it('the web `paket` group is the Server’s, byte for byte, in both languages', () => {
     for (const lang of LANGS) {
