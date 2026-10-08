@@ -31,7 +31,7 @@ const ITEM_KEYS: Record<string, string> = {
   SK_COSMETIC: 'activity.item.cosmetic',
 }
 
-// The sign goes with the number: "+300 gold", "-120 gold", "+3 × Copy Scroll".
+// The sign goes with the number: "+300 gold", "-120 gold", "+3x Copy Scroll".
 const signed = (n: number, text: string) => `${n > 0 ? '+' : n < 0 ? '-' : ''}${text}`
 
 function TokenRow({ symbol, name, info, note, amount }: { symbol: string; name: string; info: ReactNode; note: string; amount: string }) {

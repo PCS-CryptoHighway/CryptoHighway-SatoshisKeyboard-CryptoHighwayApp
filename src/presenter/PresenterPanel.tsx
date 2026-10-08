@@ -307,7 +307,7 @@ export function PresenterPanel() {
         <div className="flex flex-wrap gap-1">
           {[1, 10, 60, 600].map((s) => (
             <Btn key={s} active={speed === s} onClick={() => clock.setSpeed(s)}>
-              {s}×
+              {s}x
             </Btn>
           ))}
           <Btn onClick={() => clock.jump(60_000)}>+1m</Btn>

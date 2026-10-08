@@ -2177,7 +2177,6 @@
     "board.copyBlocked",
     "dock.server.defaultSlot",
     "dock.server.defaultName",
-    "dock.server.defaultLeverage",
     "dock.server.positionHere",
     "dock.server.openSuffix",
     "server.code.KEYBOARD_NOT_FOUND",

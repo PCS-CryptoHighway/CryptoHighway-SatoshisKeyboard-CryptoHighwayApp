@@ -10,7 +10,7 @@
   "games.title": "YOUR GAMES",
   "games.empty": "No games yet.",
   "games.gold": "+{{gold}}g",
-  "banner.chain": "CHAIN ×{{chain}} · +{{points}}",
+  "banner.chain": "CHAIN {{chain}}x · +{{points}}",
   "banner.cosmeticDrop": "COSMETIC DROP · {{name}} · {{rarity}}",
   "page.kicker": "MERGE FALL · FUN",
   "page.title": "Merge Fall",
@@ -28,7 +28,7 @@
   "idle.start": "START",
   "idle.orSpace": "or press Space",
   "over.title": "THE BOX OVERFLOWED",
-  "over.line": "{{merges}} merges · best chain ×{{chain}} · +{{gold}} gold",
+  "over.line": "{{merges}} merges · best chain {{chain}}x · +{{gold}} gold",
   "over.cosmetic": "{{n}} cosmetic",
   "over.cosmetics": "{{n}} cosmetics",
   "over.again": "PLAY AGAIN"

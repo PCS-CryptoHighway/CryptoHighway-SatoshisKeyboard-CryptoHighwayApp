@@ -101,7 +101,7 @@ function LocalKeyboardDock() {
 
 // ── the keyboard slot on the game server (S2-b' /sk/keyboard/*) ─────────────────────────────────────────────────
 // The server equips; the dock shows what it says. Flag off (404) → the terminal opens on the default slot,
-// Standard +0, 1.0×, and the dock says so. The leverage is the server's for that keyboard; the battery per open is
+// Standard +0, 1.0x (TR 1,0x), and the dock says so. The leverage is the server's for that keyboard; the battery per open is
 // on the order panel's quote. Open positions stay on the keyboard that opened them.
 // The default slot is the ladder's first tier, Standard (the server's `klavyeOzeti(null)`).
 const DEFAULT_SLOT_TIER = TIERS[0]!.id
@@ -169,7 +169,7 @@ function ServerKeyboardDock() {
       <div className="mt-2 text-xs font-bold leading-snug">{equipped ? equipped.name : t('dock.server.defaultName')}</div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-amber-dim">
         <span className="flex items-center gap-1 text-amber">
-          {equipped ? fmtLeverage(equipped.leverage, currentLang()) : t('dock.server.defaultLeverage')} <Info id="terminal.leverage" />
+          {equipped ? fmtLeverage(equipped.leverage, currentLang()) : fmtLeverage(leverageOf(DEFAULT_SLOT_TIER, 0), currentLang())} <Info id="terminal.leverage" />
         </span>
         {equipped?.trialEndsAt != null && (
           <span className="flex items-center gap-1">
