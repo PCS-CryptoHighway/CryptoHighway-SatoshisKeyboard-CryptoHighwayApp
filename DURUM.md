@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-tr-taslak-temiz` ← `w-tr-onay-forge` 8c8aab8: TR taslak temizliği (bayat anahtar · dosya adı = ad alanı · yayındaki satır · eski EN) + `strike:board.you` rol ölçümü, worktree `CryptoHighwayApp-w-tr-taslak-temiz`, Vite 5221 · başsız Chrome 9401 (orkestra local_1ba99a12, Blok 131; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Blok 129 "görüldü, yapılmadı" (b)(c) · Server `Server-tr-tek-cumle` @ a527bcc7 (vitest kökü) · iOS ac30b063 (salt okundu).
+- 🔴 `ecad9df` nöbet `tests/w-tr-taslak.test.ts` (D1–D6 · B1): **5 kırmızı** (D1 ad ×4 · D2 bayat 18 · D3 yayında 98 · D4 eski EN 6 · D5 dokunulmaz satırlar `arcadeScreen` dosyasında yok); B1 ilk koşuda yeşil (metin doğru, aşağıda).
+
 ## 2026-10-09 · `w-tr-onay-forge` ← `w-paket-113` d47bb13: Forge TR onaylı 9 satır + `board.empty` TR taslağı + TR sayı eki yasası S6/S7 aynası (iOS 122) + `strike:arcade.youreIn` rol ölçümü, worktree `CryptoHighwayApp-w-tr-onay-forge`, Vite 5220 · başsız Chrome 9400 (orkestra local_b0792b2c, Blok 129; Opus 5.5 · High) — main push YOK
 
 **Kaynak:** Blok 124 denetimi `DENETIM-TR-ONAY-2026-10-09.md` §E/§G (yazmayan oturum, Fable 5.1) · iOS `sk-ios-tr-ek-soru` **ac30b063** (Blok 122, probe `// Canlı şablonlar (Blok 122)`) · Server `Server-tr-tek-cumle` @ a527bcc7 (Blok 118; vitest kökü).
