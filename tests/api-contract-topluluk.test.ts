@@ -81,7 +81,8 @@ describe('recorded answers of the local server: every community surface needs a 
 
 // ── 2. the server's source at the contract commit ────────────────────────────────────────────────────────────────
 
-export const CONTRACT_SHA = '24b2d3c7'
+// 24b2d3c7 until Blok 119; b59befa4 (Server 113) writes claim.reasonText (KARAR 84), which parseLegend reads.
+export const CONTRACT_SHA = 'b59befa4'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
 

@@ -244,6 +244,7 @@ describe.skipIf(!hasServer)(`web canlı dil — the same words as the Server (sk
 
   it('the info mirror is that Server commit (scripts/info-tr-al.ts)', async () => {
     const source = (await import('../src/content/info/source.json')).default as { server: { commit: string } }
-    expect(source.server.commit.startsWith(SERVER_SHA)).toBe(true)
+    // The mirror may move on to a later Server commit that holds these words (Blok 119: b59befa4 ⊇ 67f42daf).
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SERVER_SHA, source.server.commit as string])).not.toThrow()
   })
 })

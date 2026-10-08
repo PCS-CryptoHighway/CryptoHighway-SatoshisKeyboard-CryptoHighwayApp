@@ -14,7 +14,7 @@ import { fmtDaysT } from '../src/i18n/days'
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
 // The info mirror's Server commit (src/content/info/source.json); was f7b4404f until web canli-dil, then fd29bfd7, 661cc221, 70f0a1b0; 35b1ec0f since W-info-x (sk-k6-ek, KARAR 62 multiplier glyph), 53d59e06 since W-tr-ek (sk-tr-info-rol), 3609339f since W-tr-ayna (sk-birlesim-4), f3c94050 since W-tr-ayna-2 (sk-tr-kusan-yaldiz on sk-birlesim-5), c87231b6 since W-info-cutoff-klavye (sk-birlesim-6 + Blok 61: "piyasaya sür", "Canlı tablo"), 79694fd9 since w-kaynak-2 (sk-manip-klavye Blok 73, KARAR 75 b), 75524aee since w-info-101 (sk-tr-info-3 Blok 101: TP/SL, yatırılan, pazar, paket blurb).
-const SHA = '67f42daf' // 75524aee since w-info-101; 67f42daf since w-boards-104 (Server 105 sk-keys-hane ⊇ 104 sk-i18n-boards ⊇ 101)
+const SHA = 'b59befa4' // 75524aee since w-info-101; 67f42daf since w-boards-104 (Server 105 sk-keys-hane ⊇ 104 sk-i18n-boards ⊇ 101); b59befa4 since w-paket-113 (Server 113 sk-tr-paket-forge ⊇ 105)
 const hasServer = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
