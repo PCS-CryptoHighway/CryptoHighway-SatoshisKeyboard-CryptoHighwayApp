@@ -1,0 +1,284 @@
+{
+  "origin": "http://localhost:5208",
+  "at": "2026-10-08T11:27:11.692Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": true,
+      "sheet": {
+        "title": "Daily Streak",
+        "pairs": [
+          [
+            "Streak",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "streak.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "streak.gold",
+      "opened": true,
+      "sheet": {
+        "title": "Daily streak gold",
+        "pairs": [
+          [
+            "Today",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "streak.milestones",
+      "opened": true,
+      "sheet": {
+        "title": "Streak milestones",
+        "pairs": [
+          [
+            "Reached",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "quests.page",
+      "opened": true,
+      "sheet": {
+        "title": "Quests",
+        "pairs": [
+          [
+            "Claimed",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "quests.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "week.page",
+      "opened": true,
+      "sheet": {
+        "title": "The first seven days",
+        "pairs": [
+          [
+            "Done",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "week.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "trial.path",
+      "opened": true,
+      "sheet": {
+        "title": "Your first steps",
+        "pairs": [
+          [
+            "Steps done",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "trial.path-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "bar.streak",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "bar.trial",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "council",
+      "info": "council.seats",
+      "opened": true,
+      "sheet": {
+        "title": "Who sits",
+        "pairs": [
+          [
+            "Your Daily Streak",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": true,
+      "sheet": {
+        "title": "Daily Streak",
+        "pairs": [
+          [
+            "Daily Streak",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "streak.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "streak.gold",
+      "opened": true,
+      "sheet": {
+        "title": "Daily Streak gold'u",
+        "pairs": [
+          [
+            "Bugün",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "streak.milestones",
+      "opened": true,
+      "sheet": {
+        "title": "Streak taşları",
+        "pairs": [
+          [
+            "Ulaşılan",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "quests.page",
+      "opened": true,
+      "sheet": {
+        "title": "Görevler",
+        "pairs": [
+          [
+            "Alınan",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "quests.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "week.page",
+      "opened": true,
+      "sheet": {
+        "title": "İlk yedi gün",
+        "pairs": [
+          [
+            "Biten",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "week.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "trial.path",
+      "opened": true,
+      "sheet": {
+        "title": "İlk adımların",
+        "pairs": [
+          [
+            "Biten adımlar",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "trial.path-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "bar.streak",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "bar.trial",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "council",
+      "info": "council.seats",
+      "opened": true,
+      "sheet": {
+        "title": "Kim oturur",
+        "pairs": [
+          [
+            "Senin Daily Streak'in",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
