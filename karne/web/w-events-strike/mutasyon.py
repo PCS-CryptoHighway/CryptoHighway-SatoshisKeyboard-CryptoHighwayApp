@@ -39,6 +39,7 @@ MUTATIONS = [
     ("M2e", "RED", "desk label NOW drawn from another key", [(ST, "{t('arcade:simdi')}", "{t('arcade:sen')}")]),
     ("M2f", "RED", "lock → close line back on a web literal", [(ST, "{t('arcade:kilitten', { p1:", "{t('strike:arcade.entry', { p1:")]),
     ("M2g", "RED", "the side word no longer through arcadeSideKey", [(ST, "side: t(arcadeSideKey(entry.side)), stake:", "side: entry.side, stake:")]),
+    ("M2h", "RED", "side label may break onto two lines again", [(ST, 'className="whitespace-nowrap text-xl tracking-[0.2em] sm:tracking-[0.25em]"', 'className="text-xl tracking-[0.25em]"')]),
     ("C1", "GREEN", "control: a comment in the stage", [(ST, "function PoolBar(", "// control\nfunction PoolBar(")]),
     ("C2", "GREEN", "control: another TR wording of the detail", [(EVT, '"market.cryptoDetail": "Kapanıştaki Binance fiyatıyla çözülür.",', '"market.cryptoDetail": "Kapanış anındaki Binance fiyatıyla çözülür.",')]),
 ]

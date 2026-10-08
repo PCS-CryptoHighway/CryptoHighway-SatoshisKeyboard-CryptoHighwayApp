@@ -129,6 +129,8 @@ describe('S1 · the Strike arcade round reads the Server arcade lines', () => {
     // The side button is the Arcade screen's: an arrow and the Server word.
     expect(src).toContain("`▲ ${t('arcade:up')}`")
     expect(src).toContain("`▼ ${t('arcade:down')}`")
+    // Frames 10-09: at 393 the stage's "▲ YUKARI" broke onto two lines while "▼ AŞAĞI" did not; the label stays on one line.
+    expect(src).toMatch(/className="whitespace-nowrap text-xl tracking-\[0\.2em\] sm:tracking-\[0\.25em\]">\{up \? `▲/)
   })
 })
 

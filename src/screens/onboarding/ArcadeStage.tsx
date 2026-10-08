@@ -83,7 +83,8 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
         up ? 'border-data text-data' : 'border-ember text-ember'
       } ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
-      <span className="text-xl tracking-[0.25em]">{up ? `▲ ${t('arcade:up')}` : `▼ ${t('arcade:down')}`}</span>
+      {/* One line on both sides, as on the Arcade screen: at 393 the stage's padding left "▲ YUKARI" on two lines (Blok 116). */}
+      <span className="whitespace-nowrap text-xl tracking-[0.2em] sm:tracking-[0.25em]">{up ? `▲ ${t('arcade:up')}` : `▼ ${t('arcade:down')}`}</span>
       <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('arcade:kat', { p1: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
     </motion.button>
   )

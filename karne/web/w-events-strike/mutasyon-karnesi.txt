@@ -1,4 +1,3 @@
-C1   control: a comment in the stage                      expect=GREEN result=GREEN  HELD  tsc ok  Tests  46 passed (46)
 C2   control: another TR wording of the detail            expect=GREEN result=GREEN  HELD  tsc ok  Tests  46 passed (46)
 M0   base                                                 expect=GREEN result=GREEN  Tests  46 passed (46)
 M1a  crypto card back on the raw sk-core detail           expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 45 passed (46)
@@ -12,7 +11,8 @@ M2d  side button on the wrong Server word                 expect=RED   result=RE
 M2e  desk label NOW drawn from another key                expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 45 passed (46)
 M2f  lock → close line back on a web literal              expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 45 passed (46)
 M2g  the side word no longer through arcadeSideKey        expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 45 passed (46)
+M2h  side label may break onto two lines again            expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 45 passed (46)
 C1   control: a comment in the stage                      expect=GREEN result=GREEN  HELD  tsc ok  Tests  46 passed (46)
 C2   control: another TR wording of the detail            expect=GREEN result=GREEN  HELD  tsc ok  Tests  46 passed (46)
 M0'  restored                                             expect=GREEN result=GREEN  Tests  46 passed (46)
-HELD 13/13 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
+HELD 14/14 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
