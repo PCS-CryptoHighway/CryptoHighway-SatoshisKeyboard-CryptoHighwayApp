@@ -210,23 +210,16 @@ const LIVE_SRC = new Map<string, LiveSrc>(
   }),
 )
 
-// What a live function reads, following the helpers it calls in the live maps.
-function localChainReads(file: string, root: ts.Node): string[] {
+// What a live function reads, following the helpers it calls in the live maps. `pick` names what one node reads.
+function liveReads(file: string, root: ts.Node, pick: (m: ts.Node, sf: ts.SourceFile) => string | null): string[] {
   const out = new Set<string>()
   const seen = new Set<ts.Node>()
   const walk = (src: LiveSrc, fileName: string, n: ts.Node) => {
     if (seen.has(n)) return
     seen.add(n)
     const visit = (m: ts.Node) => {
-      if (ts.isPropertyAccessExpression(m)) {
-        if (LOCAL_NFT_NAMES.has(m.name.text) && m.expression.getText(src.sf) !== 'DEMO') out.add(`.${m.name.text}`)
-        const text = m.getText(src.sf)
-        if (DESIGN_PRICE.test(text) && !ts.isPropertyAccessExpression(m.parent)) out.add(text)
-      }
-      if (ts.isBindingElement(m)) {
-        const name = (m.propertyName ?? m.name).getText(src.sf)
-        if (LOCAL_NFT_NAMES.has(name)) out.add(`{ ${name} }`)
-      }
+      const got = pick(m, src.sf)
+      if (got) out.add(got)
       if (ts.isIdentifier(m) && !(ts.isPropertyAccessExpression(m.parent) && m.parent.name === m)) {
         const local = src.decls.get(m.text)
         if (local && local !== root) walk(src, fileName, local)
@@ -242,6 +235,25 @@ function localChainReads(file: string, root: ts.Node): string[] {
   walk(LIVE_SRC.get(file)!, file, root)
   return [...out].sort()
 }
+
+const localChainReads = (file: string, root: ts.Node) =>
+  liveReads(file, root, (m, sf) => {
+    if (ts.isPropertyAccessExpression(m)) {
+      if (LOCAL_NFT_NAMES.has(m.name.text) && m.expression.getText(sf) !== 'DEMO') return `.${m.name.text}`
+      const text = m.getText(sf)
+      if (DESIGN_PRICE.test(text) && !ts.isPropertyAccessExpression(m.parent)) return text
+    }
+    if (ts.isBindingElement(m)) {
+      const name = (m.propertyName ?? m.name).getText(sf)
+      if (LOCAL_NFT_NAMES.has(name)) return `{ ${name} }`
+    }
+    return null
+  })
+
+// w-sunucu-deger (Blok 76) · a balance (USD, gold, H2O, KEYS) is the game server's (GET /sk/wallet), the one the top bar
+// and the wallet screen draw: an ⓘ a screen opens reads no `game.balances` (this browser's own economy).
+const localBalanceReads = (file: string, root: ts.Node) =>
+  liveReads(file, root, (m, sf) => (ts.isPropertyAccessExpression(m) && m.name.text === 'balances' && /(^|\.)game$/.test(m.expression.getText(sf)) ? m.getText(sf) : null))
 
 // Every ⓘ id a screen or a component opens: any string literal outside the ⓘ content that names a live entry.
 function gatedInfoIds(): Set<string> {
@@ -278,6 +290,44 @@ describe('KARAR 75 (a) — ⓘ live rows a screen opens read no local NFT and no
         if (reads.length) bad.push(`${id} (${file.slice(LIVE_DIR.length + 1)}): ${reads.join(', ')}`)
       }
     }
+    expect(bad).toEqual([])
+  })
+})
+
+describe('w-sunucu-deger · ⓘ live rows a screen opens read no balance of this browser', () => {
+  const gated = gatedInfoIds()
+
+  it('the guard sees a local balance read where one is (control: wallet.value, no screen opens it)', () => {
+    const acc = LIVE_SRC.get(`${LIVE_DIR}/account.ts`)!
+    expect(gated.has('wallet.value')).toBe(false)
+    expect(localBalanceReads(`${LIVE_DIR}/account.ts`, acc.entries.get('wallet.value')!)).toEqual(['c.game.balances'])
+  })
+
+  it('no gated ⓘ reads game.balances', () => {
+    const bad: string[] = []
+    for (const [file, src] of LIVE_SRC) {
+      for (const [id, fn] of src.entries) {
+        if (!gated.has(id)) continue
+        const reads = localBalanceReads(file, fn)
+        if (reads.length) bad.push(`${id} (${file.slice(LIVE_DIR.length + 1)}): ${reads.join(', ')}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
+})
+
+// w-sunucu-deger (Blok 76) · the screens price nothing with the design numbers either: no network fee or mint cost
+// from DEMO.nft / DEMO.rewards.keysUsd on the terminal's order panel (the server sends `battery.networkFeeH2o`).
+describe('w-sunucu-deger · the order panel prices nothing with the design numbers', () => {
+  const p = parse('src/screens/terminal/OrderPanel.tsx')
+  it('no rules/nft import and no design price', () => {
+    expect(p.imports.filter((i) => /rules\/nft$/.test(i))).toEqual([])
+    const bad: string[] = []
+    const visit = (n: ts.Node) => {
+      if (ts.isPropertyAccessExpression(n) && DESIGN_PRICE.test(n.getText(p.sf)) && !ts.isPropertyAccessExpression(n.parent)) bad.push(n.getText(p.sf))
+      n.forEachChild(visit)
+    }
+    visit(p.sf)
     expect(bad).toEqual([])
   })
 })
