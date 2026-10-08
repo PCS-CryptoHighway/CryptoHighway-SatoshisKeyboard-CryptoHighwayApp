@@ -34,9 +34,6 @@
     "history.winStreak",
     "board.empty"
   ],
-  "boards": [
-    "hall.seeLeaders"
-  ],
   "btcfall": [
     "server.preview"
   ],
@@ -135,6 +132,9 @@
     "toast.cosmeticMinted"
   ],
   "launch": [],
+  "leaderboards": [
+    "hall.seeLeaders"
+  ],
   "legend": [
     "claim.forgeLink"
   ],

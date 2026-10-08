@@ -134,6 +134,5 @@
   "notify.lane.tradeAvg": "işlem PnL ortalaması",
   "notify.lane.account": "hesap %",
   "notify.reward.title": "Ödüller cüzdanına indi",
-  "notify.reward.none": "Kesim: bu kez ödül yok",
-  "notify.reward.noneBody": "Bu kez ödüllü bir ilk 100'de sıran yok."
+  "notify.reward.none": "Kesim: bu kez ödül yok"
 }

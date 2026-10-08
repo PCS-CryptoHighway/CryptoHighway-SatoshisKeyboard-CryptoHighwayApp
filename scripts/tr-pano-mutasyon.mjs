@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const AR = 'src/i18n/tr/arcade.json'
-const BO = 'src/i18n/tr/boards.json'
+const BO = 'src/i18n/tr/leaderboards.json' // the web namespace was `boards` until Blok 112
 const TE = 'src/i18n/tr/terminal.json'
 const M4 = 'src/i18n/tr/m4.json'
 const IN = 'src/i18n/tr/info.json'

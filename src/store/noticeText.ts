@@ -34,14 +34,15 @@ export function droppedNotice(lane: DroppedLane, before: number, rank: number): 
   }
 }
 
-// The reward line is numbers and units only (KEYS, H2O, gold read the same in every language); no reward is a sentence.
+// The reward line is numbers and units (the Server's `kesimKayit` +H2O / +gold lines, Blok 112); no reward is the
+// Server's sentence too (`kesimKayit:odulYok`, the line iOS draws under the cutoff records).
 type Reward = { totalKey: number; h2o: number; gold: number }
 const rewardParts = (r: Reward, lang: ReturnType<typeof currentLang>) =>
-  [r.totalKey > 0 ? `+${fmtKeys(r.totalKey, lang)}` : '', r.h2o > 0 ? `+${fmtAmount(r.h2o, lang, 2)} H2O` : '', r.gold > 0 ? `+${fmtAmount(r.gold, lang, 2)} gold` : ''].filter(Boolean)
+  [r.totalKey > 0 ? `+${fmtKeys(r.totalKey, lang)}` : '', r.h2o > 0 ? t('kesimKayit:h2oArti', { p1: fmtAmount(r.h2o, lang, 2) }) : '', r.gold > 0 ? t('kesimKayit:goldArti', { p1: fmtAmount(r.gold, lang, 2) }) : ''].filter(Boolean)
 
 export function rewardNotice(record: Reward & { summary: string }): Text {
   const parts = rewardParts(record, currentLang())
-  if (parts.length === 0) return { title: msg('growth:notify.reward.none'), body: msg('growth:notify.reward.noneBody') }
+  if (parts.length === 0) return { title: msg('growth:notify.reward.none'), body: msg('kesimKayit:odulYok') }
   return { title: msg('growth:notify.reward.title'), body: parts.join(' · ') }
 }
 
@@ -50,5 +51,5 @@ export function rewardNotice(record: Reward & { summary: string }): Text {
 // (`kesim.rules` fmtKeys), so no screen draws it.
 export function rewardSummary(r: Reward): string {
   const parts = rewardParts(r, currentLang())
-  return parts.length ? parts.join(' · ') : t('growth:notify.reward.noneBody')
+  return parts.length ? parts.join(' · ') : t('kesimKayit:odulYok')
 }

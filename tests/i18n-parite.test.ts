@@ -9,7 +9,7 @@ import { acceptLanguageHeader, normalizeLang } from '../src/i18n/lang'
 
 // Group names owned by the server SK catalog (`Server/src/content/sk/i18n/{en,tr}/<group>.json`,
 // seeded from the iOS `sk.*` keys). A web namespace may use one only as a verbatim copy.
-const SERVER_GROUPS = ['bar', 'bilgi', 'birim', 'bolum', 'cekmece', 'cip', 'iz', 'kabuk', 'paket', 'pending', 'pil', 'rail', 'sekme']
+const SERVER_GROUPS = ['bar', 'bilgi', 'birim', 'boards', 'bolum', 'cekmece', 'cip', 'iz', 'kabuk', 'kesimKayit', 'paket', 'pending', 'pil', 'rail', 'sekme']
 const SERVER_I18N = join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk/i18n')
 // CI'da kardeş Server deposu yok → ⚪ ölçülemedi (atlanır); Server kökü VARSA grup dosyası eksikliği kırmızıdır.
 const SERVER_ROOT_PRESENT = existsSync(join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk'))

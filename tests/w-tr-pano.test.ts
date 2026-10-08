@@ -63,9 +63,9 @@ const TABLO = 'tablo'
 export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/appbar:nav.boards': TABLO, // 59 n: menu/drawer BOARDS → TABLOLAR (not PANOLAR)
   'tr/arcade:board.title': TABLO,
-  'tr/boards:eyebrow': TABLO, // LEADERBOARDS → LİDERLİK TABLOLARI
-  'tr/boards:loadingBoard': TABLO,
-  'tr/boards:empty': TABLO,
+  'tr/leaderboards:eyebrow': TABLO, // LEADERBOARDS → LİDERLİK TABLOLARI
+  'tr/leaderboards:loadingBoard': TABLO,
+  'tr/leaderboards:empty': TABLO,
   'tr/terminal:board.loading': TABLO,
   'tr/terminal:board.connect': TABLO,
   'tr/terminal:board.followedOpened': TABLO,

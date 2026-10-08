@@ -16,17 +16,15 @@ import { boardRewardText } from './boardRewardText'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
+import { groupLabel, joinHint, laneLabel, periodLabel, pointsText, rankedCountText, recordsOpenText, type Group, type Lane, type Period } from './leaderboardLabels'
 import { currentLang } from '../i18n/lang'
 
-type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
-type Period = 'daily' | 'weekly' | 'monthly' | 'all'
 
 // A server row has no keyboard: no tier is drawn for it (store/crowd.ts laneBoardView).
 type Row = { rank: number; handle: string; tier?: Tier; plus?: number; value: number; you: boolean; reward: string }
 
-type Group = 'ranked' | 'fun' | 'unrewarded'
-
-// Labels live in the `boards` catalog: `lane.<id>` and `group.<group>`.
+// Group, lane, period, join and count lines are the Server's `boards` group (screens/leaderboardLabels.ts, Blok 112);
+// the screen's own lines (header, teams, Hall) are the web `leaderboards` namespace.
 const LANES: Array<{ id: Lane; group: Group }> = [
   { id: 'tradeAvg', group: 'ranked' },
   { id: 'account', group: 'ranked' },
@@ -40,20 +38,6 @@ const LANES: Array<{ id: Lane; group: Group }> = [
   { id: 'volume', group: 'unrewarded' },
   { id: 'winRate', group: 'unrewarded' },
 ]
-
-const JOIN_HINT: Record<Lane, string> = {
-  play: 'join.play',
-  arcade: 'join.arcade',
-  manip: 'join.manip',
-  lfa: 'join.lfa',
-  mergeFall: 'join.mergeFall',
-  arena: 'join.arena',
-  tradeAvg: 'join.ranked',
-  account: 'join.ranked',
-  team: 'join.ranked',
-  volume: 'join.ranked',
-  winRate: 'join.ranked',
-}
 
 // KARAR 21: with the game server as crowd source a lane's rows are the server's (GET /sk/boards, today's window).
 // A lane or period the server has no board for (volume, win rate, all-time, teams) keeps its empty line.
@@ -92,16 +76,16 @@ function withMine(view: View, mine: MyLane | null, lane: Lane, t: TFunction): Vi
 
 const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yourShare: 0, yourReward: 0 }
 
-function formatValue(lane: Lane, v: number, t: TFunction) {
+function formatValue(lane: Lane, v: number) {
   if (lane === 'volume') return fmtUsd(v, currentLang())
   if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
-  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v, currentLang()) })
+  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return pointsText(fmtInt(v, currentLang()))
   if (lane === 'winRate') return fmtPercent(v, currentLang())
   return fmtPct(v, currentLang())
 }
 
 export function Leaderboards() {
-  const { t } = useTranslation('boards')
+  const { t } = useTranslation('leaderboards')
   const [lane, setLane] = useState<Lane>('account')
   const [period, setPeriod] = useState<Period>('daily')
   const now = useClockNow(1_000)
@@ -139,7 +123,7 @@ export function Leaderboards() {
           {groups.map((g) => (
             <div key={g}>
               <p className="mb-1 flex items-center gap-1.5 text-[9px] tracking-[0.25em] text-amber-faint">
-                {t(`group.${g}`)} {g === 'unrewarded' ? <Info id="boards.unrewarded" /> : g === 'fun' ? <Info id="boards.play" /> : <Info id="craft.lanes" />}
+                {groupLabel(g)} {g === 'unrewarded' ? <Info id="boards.unrewarded" /> : g === 'fun' ? <Info id="boards.play" /> : <Info id="craft.lanes" />}
               </p>
               <div className="flex gap-1">
                 {LANES.filter((l) => l.group === g).map((l) => (
@@ -152,7 +136,7 @@ export function Leaderboards() {
                     }}
                     className={`rounded-sm border px-2.5 py-1 text-[11px] ${lane === l.id ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
                   >
-                    {t(`lane.${l.id}`)}
+                    {laneLabel(l.id)}
                   </button>
                 ))}
               </div>
@@ -171,7 +155,7 @@ export function Leaderboards() {
                 }}
                 className={`rounded-sm border px-2 py-0.5 text-[10px] tracking-[0.15em] ${period === p ? 'border-amber text-amber' : 'border-line text-amber-dim'}`}
               >
-                {t(`period.${p}`)}
+                {periodLabel(p)}
               </button>
             ))}
             <Info id="boards.periods" />
@@ -223,10 +207,10 @@ export function Leaderboards() {
             ) : (
               <>
                 <p className="mb-2 flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
-                  {board.ranked != null && <span>{t('rankedCount', { n: fmtInt(board.ranked, currentLang()) })}</span>}
+                  {board.ranked != null && <span>{rankedCountText(fmtInt(board.ranked, currentLang()))}</span>}
                   {lastCutoff && (lane === 'tradeAvg' || lane === 'account') && (
                     <>
-                      <span>{t('recordsOpen')}</span>
+                      <span>{recordsOpenText()}</span>
                       <Info id="boards.records" />
                     </>
                   )}
@@ -239,7 +223,7 @@ export function Leaderboards() {
                         <span className="w-8 text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span>
                         {r.tier && <KeyboardIcon tier={r.tier} size={22} />}
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
-                        <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value, t)}</span>
+                        <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value)}</span>
                         <span className="hidden w-44 shrink-0 whitespace-nowrap text-right text-amber sm:inline">{r.reward}</span>
                       </span>
                     </li>
@@ -251,20 +235,20 @@ export function Leaderboards() {
                       <div className="flex items-center gap-3 rounded-sm border border-dashed border-line px-2 py-1 tabular-nums opacity-60">
                         <span className="w-8 text-amber-dim">#{fmtInt(board.ghost.rank, currentLang())}</span>
                         <span className="min-w-0 flex-1 truncate">{board.ghost.handle}</span>
-                        <span>{formatValue(lane, board.ghost.value, t)}</span>
+                        <span>{formatValue(lane, board.ghost.value)}</span>
                         <Info id="craft.ghost" />
                       </div>
                     )}
                     <div className="flex items-center gap-3 rounded-sm border border-amber bg-amber/10 px-2 py-1.5 font-bold tabular-nums">
                       <span className="w-14">#{fmtInt(board.you.rank, currentLang())}</span>
                       <span className="min-w-0 flex-1 truncate">{board.you.handle}</span>
-                      <span>{formatValue(lane, board.you.value, t)}</span>
+                      <span>{formatValue(lane, board.you.value)}</span>
                       <span className="hidden w-44 shrink-0 whitespace-nowrap text-right sm:inline">{board.you.reward}</span>
                     </div>
                   </div>
                 )}
                 {/* KARAR 21: with no real board, the join hint would promise a place that can't appear. */}
-                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{t(JOIN_HINT[lane])}</p>}
+                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{joinHint(lane)}</p>}
                 {/* The player's own place is the server's: without its answer, the one honest line instead of a row. */}
                 {serverLane && !mine?.data && <ServerLine answer={mine} className="mt-2 text-amber-faint" />}
               </>

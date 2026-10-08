@@ -443,7 +443,7 @@ describe.skipIf(!hasCommit)(`the server's source at ${ILERLEME_CONTRACT_SHA} sti
     // The cutoff ceremony's lane names: every server lane has its catalog line.
     const ids = [...block(rules, /export const KULVARLAR/).matchAll(/id: '(\w+)'/g)].map((m) => m[1])
     expect(ids.length).toBe(13)
-    const fx = JSON.parse(readFileSync(join(SRC, 'i18n', 'en', 'fx.json'), 'utf8')) as Record<string, string>
-    for (const id of ids) expect(fx[`cutoff.lane.${id}`], id).toBeTruthy()
+    const lanes = JSON.parse(readFileSync(join(SRC, 'i18n', 'en', 'kesimKayit.json'), 'utf8')) as Record<string, string> // Server copy since Blok 112
+    for (const id of ids) expect(lanes[`kulvar.${id}`], id).toBeTruthy()
   })
 })

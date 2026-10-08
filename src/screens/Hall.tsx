@@ -30,7 +30,7 @@ const SEASON_NOTES: Record<string, string> = {
 const seasonNote = (t: TFunction, note: string) => (SEASON_NOTES[note] ? t(SEASON_NOTES[note]) : note)
 
 function Plaque({ season, c }: { season: number; c: HallChampion }) {
-  const { t } = useTranslation('boards')
+  const { t } = useTranslation('leaderboards')
   const reduce = useReducedMotion()
   return (
     <article className={`relative overflow-hidden rounded-md border-2 p-4 ${c.you ? 'border-amber' : 'border-amber-dim'} bg-linear-to-b from-panel-2 via-panel-deep to-ink`}>
@@ -53,7 +53,7 @@ function Plaque({ season, c }: { season: number; c: HallChampion }) {
 }
 
 function Season({ season }: { season: HallSeason }) {
-  const { t } = useTranslation('boards')
+  const { t } = useTranslation('leaderboards')
   return (
     <section className="mb-8">
       <p className="mb-2 text-[10px] tracking-[0.3em] text-amber-dim">
@@ -73,7 +73,7 @@ function Season({ season }: { season: HallSeason }) {
 }
 
 export function Hall() {
-  const { t } = useTranslation('boards')
+  const { t } = useTranslation('leaderboards')
   // KARAR 21: seasons and champions are the game server's (real lane winners); before a season closes there is none.
   const answer = useServerHall()
   const hall = answer?.ok ? answer.data : null

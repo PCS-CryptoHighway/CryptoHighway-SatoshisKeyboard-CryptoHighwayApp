@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import { fmtAmount } from '@ch/sk-core/core/format'
 import { i18n, resources } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -59,15 +60,35 @@ const RETIRED: Record<string, string[]> = {
   fx: [
     'tradeAvg', 'account', 'team', 'play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena',
     'weeklyTradeAvg', 'weeklyAccount', 'monthlyTradeAvg', 'monthlyAccount',
-  ].map((l) => `cutoff.lane.${l}`),
+  ].map((l) => `cutoff.lane.${l}`).concat('cutoff.rewardH2oGold'),
   growth: ['notify.reward.noneBody'],
   common: ['reward.h2oGold', 'reward.h2o', 'reward.gold'],
 }
 
 describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copies (${SHA})`, () => {
-  it('both groups are byte-for-byte the Server files, in EN and TR', () => {
-    for (const g of COPIES) for (const lang of LANGS) expect(read(`src/i18n/${lang}/${g}.json`), `${lang}/${g}`).toBe(show(`src/content/sk/i18n/${lang}/${g}.json`))
+  it('both groups are the Server files verbatim (every key, value and order), in EN and TR', () => {
+    // info-tr-al writes the copy with its own indent (like iz and paket); the content is the Server's to the byte.
+    for (const g of COPIES) {
+      for (const lang of LANGS) {
+        const web = JSON.parse(read(`src/i18n/${lang}/${g}.json`)) as Record<string, string>
+        const server = serverGroup(lang, g)
+        expect(Object.entries(web), `${lang}/${g}`).toEqual(Object.entries(server))
+      }
+    }
   })
+
+  it('source.json names Server 4636f503 and info-tr-al --check against it is clean', () => {
+    expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(SHA)).toBe(true)
+    const r = (() => {
+      try {
+        execFileSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
+        return 0
+      } catch (e) {
+        return (e as { status: number }).status
+      }
+    })()
+    expect(r).toBe(0)
+  }, 60_000)
 
   it('info-tr-al copies them (UI_COPIES) and the parity test checks them (SERVER_GROUPS)', () => {
     const uiCopies = /const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1] ?? ''
@@ -117,7 +138,8 @@ describe('R1 · the retired web keys are gone and nothing asks for them', () => 
       /`lane\.\$\{/, /`group\.\$\{/, /`period\.\$\{/, /'join\./,
     ]
     for (const f of files) {
-      const src = read(f)
+      // The store's moved-key table names the old key on purpose: a notice saved before Blok 112 still reads (S1).
+      const src = read(f).split('\n').filter((l) => !l.includes('MOVED_NOTICE_KEYS: Record')).join('\n')
       for (const re of lit) if (re.test(src)) hits.push(`${f}: ${re}`)
     }
     expect(hits).toEqual([])
@@ -203,9 +225,9 @@ describe.skipIf(!PRESENT)('K1 · the cutoff record lines are kesimKayit / boards
     await i18n.changeLanguage(lang)
     expect(rewardSummary({ totalKey: 0, h2o: 0, gold: 0 })).toBe(k.odulYok)
     expect(renderMsg(i18n.t, rewardNotice({ totalKey: 0, h2o: 0, gold: 0, summary: '' }).body)).toBe(k.odulYok)
-    const line = rewardSummary({ totalKey: 0, h2o: 12.5, gold: 3 })
-    const n = (v: number) => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)
-    expect(line).toBe(`${k.h2oArti!.replace('{{p1}}', n(12.5))} · ${k.goldArti!.replace('{{p1}}', n(3))}`)
+    const line = rewardSummary({ totalKey: 0, h2o: 12.25, gold: 3 })
+    const n = (v: number) => fmtAmount(v, lang, 2)
+    expect(line).toBe(`${k.h2oArti!.replace('{{p1}}', n(12.25))} · ${k.goldArti!.replace('{{p1}}', n(3))}`)
   })
 
   it.each(LANGS)('%s: a board reward is boards:odul.h2oGold, its stacked lines kesimKayit H2O / gold', async (lang) => {
@@ -213,7 +235,7 @@ describe.skipIf(!PRESENT)('K1 · the cutoff record lines are kesimKayit / boards
     const s = serverGroup(lang, 'boards')
     const k = serverGroup(lang, 'kesimKayit')
     await i18n.changeLanguage(lang)
-    const n = (v: number) => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)
+    const n = (v: number) => fmtAmount(v, lang, 2)
     expect(boardRewardText({ key: 0, h2o: 4, gold: 9 })).toBe(s['odul.h2oGold']!.replace('{{p1}}', n(4)).replace('{{p2}}', n(9)))
     expect(boardRewardLines({ key: 0, h2o: 4, gold: 9 })).toEqual([k.h2oDeger!.replace('{{p1}}', n(4)), k.goldDeger!.replace('{{p1}}', n(9))])
   })

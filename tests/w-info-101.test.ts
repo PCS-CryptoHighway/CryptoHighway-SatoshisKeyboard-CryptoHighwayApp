@@ -61,18 +61,10 @@ describe.skipIf(!PRESENT)(`I1 · the ⓘ mirror is Server Blok 101 (${SHA})`, ()
   const en = JSON.parse(read('src/i18n/en/info.json')) as Record<string, string>
   const tr = JSON.parse(read('src/i18n/tr/info.json')) as Record<string, string>
 
-  it('source.json names the Server commit and --check against it is clean', () => {
-    expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(SHA)).toBe(true)
-    const r = (() => {
-      try {
-        execFileSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
-        return 0
-      } catch (e) {
-        return (e as { status: number }).status
-      }
-    })()
-    expect(r).toBe(0)
-  }, 60_000)
+  it('source.json names the Server commit, or a later one that holds it (Blok 112: 4636f503 ⊇ 75524aee; --check moved there)', () => {
+    const commit = JSON.parse(read('src/content/info/source.json')).server.commit as string
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, commit]), `${commit} does not hold ${SHA}`).not.toThrow()
+  })
 
   it('Arena and the balance call the $1,000 stake yatırılan (KARAR 57 e)', () => {
     for (const k of ['arena.page.how.0', 'arena.page.tradeoffs.0', 'arena.duel.how.0', 'arena.duel.how.5', 'bar.usd.what']) expect(tr[k], k).toMatch(/yatır/i)
@@ -220,11 +212,11 @@ describe('A1 · the anvil words every Server blocker code from the catalog', () 
 })
 
 describe('C1 · the cutoff record: Server English kept apart, every lane label from the catalog', () => {
-  it('each lane the record builds has fx:cutoff.lane.<id> in EN and TR', () => {
+  it('each lane the record builds has kesimKayit:kulvar.<id> in EN and TR (fx:cutoff.lane.<id> until Blok 112)', () => {
     const src = read('src/store/cutoff.ts')
     const lanes = new Set([...src.matchAll(/lane(?:: |\()'([a-zA-Z]+)'/g)].map((m) => m[1]!))
     expect(lanes.size).toBeGreaterThanOrEqual(13)
-    for (const id of lanes) for (const lang of LANGS) expect(resources[lang].fx?.[`cutoff.lane.${id}`], `${lang} ${id}`).toBeTruthy()
+    for (const id of lanes) for (const lang of LANGS) expect(resources[lang].kesimKayit?.[`kulvar.${id}`], `${lang} ${id}`).toBeTruthy()
   })
 
   it("the only 'en' in cutoff.ts is the Server summary copy (Blok 105 owns its language)", () => {

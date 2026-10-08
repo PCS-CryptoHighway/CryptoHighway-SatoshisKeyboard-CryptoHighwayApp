@@ -71,8 +71,8 @@ describe('W-tr-ayna: one role, one Turkish word (KARAR 57, 59)', () => {
       .flatMap((r) => [r.en, r.tr ?? ''].filter((v) => LFA_NAME.test(v)).map((v) => `${r.file} ${r.key}: ${v}`))
     expect(bad).toEqual([])
     for (const lang of ['en', 'tr']) {
-      expect(read(lang, 'boards.json')['lane.lfa']).toBe('LFK')
-      expect(read(lang, 'fx.json')['cutoff.lane.lfa']).toBe('Fun · LFK')
+      expect(read(lang, 'boards.json')['kulvar.lfa']).toBe('LFK') // Server boards copy since Blok 112
+      expect(read(lang, 'kesimKayit.json')['kulvar.lfa']).toBe('Fun · LFK')
       expect(read(lang, 'agent.json')['route.lfk']).toBe('LFK')
       expect(read(lang, 'appbar.json')['nav.lfk']).toBe('LFK')
       expect(read(lang, 'lfk.json')['page.title']).toBe('LFK')

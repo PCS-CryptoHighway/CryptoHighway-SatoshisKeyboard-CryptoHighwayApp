@@ -138,8 +138,8 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
     for (const lang of LANGS)
       for (const [ns, table] of Object.entries(resources[lang] as Record<string, Record<string, string>>))
         for (const [k, s] of Object.entries(table)) if (typeof s === 'string' && /\{\{\w+\}\}\s?KEYS/.test(s)) found.add(`${ns}:${k}`)
-    // boards:hall.dispute is in the catalog but no screen draws it (only the ⓘ `hall.dispute` builds its own row).
-    expect([...found].sort()).toEqual([...Object.keys(ARGS_KEYS), 'boards:hall.dispute'].sort())
+    // leaderboards:hall.dispute is in the catalog but no screen draws it (only the ⓘ `hall.dispute` builds its own row).
+    expect([...found].sort()).toEqual([...Object.keys(ARGS_KEYS), 'leaderboards:hall.dispute'].sort())
     const callers = parsed.flatMap(({ p, f }) => {
       const out: string[] = []
       visit(f, (n) => {

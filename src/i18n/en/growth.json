@@ -135,6 +135,5 @@
   "notify.lane.tradeAvg": "trade PnL average",
   "notify.lane.account": "account %",
   "notify.reward.title": "Rewards landed in your wallet",
-  "notify.reward.none": "Cutoff: no reward this time",
-  "notify.reward.noneBody": "No rank in a paid top 100 this time."
+  "notify.reward.none": "Cutoff: no reward this time"
 }

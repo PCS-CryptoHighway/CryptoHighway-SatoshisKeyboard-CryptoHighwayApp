@@ -146,13 +146,6 @@
   "card.tamperResult": "Best trade {{from}} → {{to}}:",
   "card.stillValid": "signature still valid",
   "card.fails": "✕ signature fails. Nobody can alter this card.",
-  "cutoffs.title": "CUTOFF REWARDS",
-  "cutoffs.keys": "KEYS EARNED",
-  "cutoffs.h2o": "H2O EARNED",
-  "cutoffs.gold": "GOLD EARNED",
-  "cutoffs.goldValue": "{{n}} gold",
-  "cutoffs.best": "BEST FINISH",
-  "cutoffs.none": "no cutoff yet",
   "legal.title": "PRIVACY AND POLICIES",
   "legal.terms": "Terms of Use",
   "legal.privacy": "Privacy Policy"

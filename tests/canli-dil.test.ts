@@ -23,7 +23,7 @@ import { NAMESPACES, resources, setLang } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
-const SERVER_SHA = '75524aee'
+const SERVER_SHA = '4636f503' // 75524aee until Blok 112 (Server 104 sk-i18n-boards, ⊇ 101)
 
 // Turkish capitals are written out: JS /i does not fold "İ" to "i" (the Server measured "SİMÜLE" slipping past /simüle/i).
 // Word edges by letter, not \b: Turkish "İsim" (name) is not "sim".

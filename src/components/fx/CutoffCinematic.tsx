@@ -8,6 +8,7 @@ import { emit } from '../../fx/particles'
 import { ceremonyPaid, ceremonyScript, dismissCeremony, startCutoffWatch, useIlerleme } from '../../store/sunucu/ilerleme'
 import { rewardSummary } from '../../store/noticeText'
 import { Info } from '../info/Info'
+import { cutoffLaneLabel } from '../../screens/leaderboardLabels'
 import { currentLang } from '../../i18n/lang'
 
 const STEP_MS = 520
@@ -78,14 +79,14 @@ export function CutoffCinematic() {
             return (
               <motion.li key={l.lane} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex items-center justify-between gap-3 border-b border-line/60 pb-1.5">
                 <span className="min-w-0 truncate text-amber-dim">
-                  {t(`cutoff.lane.${l.lane}`, { defaultValue: l.label })}
+                  {cutoffLaneLabel(l.lane, l.label)}
                   {l.share != null && l.share > 0 ? t('cutoff.yourShare', { pct: fmtInt(l.share * 100, currentLang()) }) : ''}
                 </span>
                 <span className="shrink-0 tabular-nums">
                   <span className="text-amber-dim">{l.rank ? `#${fmtInt(l.rank, currentLang())}` : '—'}</span>
                   {l.value != null && <span className="ml-2 text-amber-dim">{fmtPct(l.value, currentLang())}</span>}
                   <span className={`ml-3 font-bold ${linePaid ? 'text-data' : 'text-amber-faint'}`}>
-                    {l.key > 0 ? `+${fmtKeys(l.key, currentLang())}` : linePaid ? t('cutoff.rewardH2oGold', { h2o: fmtAmount(l.h2o, currentLang(), 2), gold: fmtAmount(l.gold, currentLang(), 2) }) : t('cutoff.noReward')}
+                    {l.key > 0 ? `+${fmtKeys(l.key, currentLang())}` : linePaid ? `${t('kesimKayit:h2oArti', { p1: fmtAmount(l.h2o, currentLang(), 2) })} · ${t('kesimKayit:goldArti', { p1: fmtAmount(l.gold, currentLang(), 2) })}` : t('cutoff.noReward')}
                   </span>
                 </span>
               </motion.li>

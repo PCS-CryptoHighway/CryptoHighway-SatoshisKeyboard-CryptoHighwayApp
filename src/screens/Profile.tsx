@@ -12,6 +12,7 @@ import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '@ch/
 import { ServerLine } from '../components/guide/ServerLine'
 import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
 import { rewardSummary } from '../store/noticeText'
+import { cutoffLaneLabel } from './leaderboardLabels'
 import { useGame } from '../store/store'
 import { useTranslation } from '../i18n'
 import { currentLang } from '../i18n/lang'
@@ -288,28 +289,28 @@ export function Profile() {
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
-                {t('cutoffs.title')} <Info id="craft.cutoff" />
+                {t('kesimKayit:baslik')} <Info id="craft.cutoff" />
               </p>
               {!cutoffHistory?.data ? (
                 <ServerLine answer={cutoffHistory} className="mt-2 text-amber-dim" />
               ) : (
               <dl className="mt-2 grid grid-cols-3 gap-2 tabular-nums">
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('kesimKayit:keys')}</dt>
                   <dd className="text-amber">{fmtKeys(keysEarned, currentLang())}</dd>
                 </div>
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.h2o')}</dt>
-                  <dd className="text-amber">{fmtAmount(h2oEarned, currentLang(), 2)} H2O</dd>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('kesimKayit:h2o')}</dt>
+                  <dd className="text-amber">{t('kesimKayit:h2oDeger', { p1: fmtAmount(h2oEarned, currentLang(), 2) })}</dd>
                 </div>
                 <div>
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.gold')}</dt>
-                  <dd className="text-amber">{t('cutoffs.goldValue', { n: fmtAmount(goldEarned, currentLang(), 2) })}</dd>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('kesimKayit:gold')}</dt>
+                  <dd className="text-amber">{t('kesimKayit:goldDeger', { p1: fmtAmount(goldEarned, currentLang(), 2) })}</dd>
                 </div>
                 <div className="col-span-3">
-                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.best')}</dt>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('kesimKayit:enIyi')}</dt>
                   <dd className="text-amber">
-                    {bestLine?.rank != null ? `#${fmtInt(bestLine.rank, currentLang())} · ${t(`fx:cutoff.lane.${bestLine.lane}`, { defaultValue: bestLine.label })}` : t('cutoffs.none')}
+                    {bestLine?.rank != null ? `#${fmtInt(bestLine.rank, currentLang())} · ${cutoffLaneLabel(bestLine.lane, bestLine.label)}` : t('kesimKayit:yok')}
                   </dd>
                 </div>
               </dl>

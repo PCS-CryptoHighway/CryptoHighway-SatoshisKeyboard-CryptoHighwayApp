@@ -75,7 +75,15 @@ import type { Msg } from '../i18n/msg'
 import { rewardNotice } from './noticeText'
 
 const STORAGE_KEY = 'sk:state:v2'
-const STORE_VERSION = 4
+const STORE_VERSION = 5
+
+// Catalog keys a saved notice may still name after its line moved (a notice outlives a release, store/noticeText.ts).
+// Blok 112: the no-reward line is the Server's `kesimKayit:odulYok` (one role, one place).
+const MOVED_NOTICE_KEYS: Record<string, string> = { 'growth:notify.reward.noneBody': 'kesimKayit:odulYok' }
+const movedMsg = (m: Msg): Msg => (typeof m === 'string' || !MOVED_NOTICE_KEYS[m.key] ? m : { ...m, key: MOVED_NOTICE_KEYS[m.key]! })
+export function migrateNotices<T extends { title: Msg; body: Msg }>(notices: readonly T[]): T[] {
+  return notices.map((n) => ({ ...n, title: movedMsg(n.title), body: movedMsg(n.body) }))
+}
 
 export const TRIAL_PARAGON_ID = 'trial-paragon'
 export const STANDARD_ID = 'standard-1'
@@ -2152,6 +2160,10 @@ export const useGame = create<GameState>()(
           if (agent?.panel && ('play' in agent.panel || 'craft' in agent.panel)) {
             agent.panel = { fun: agent.panel.play ?? true, ranked: agent.panel.craft ?? false }
           }
+          p.schema = STORE_VERSION
+        }
+        if (version < 5) {
+          p.notices = migrateNotices((p.notices as Notice[] | undefined) ?? [])
           p.schema = STORE_VERSION
         }
         return p as unknown as GameState
