@@ -1,0 +1,265 @@
+{
+  "origin": "http://localhost:5203",
+  "at": "2026-10-08T03:27:09.766Z",
+  "rows": [
+    {
+      "view": "desktop",
+      "lang": "en",
+      "first": {
+        "open": true,
+        "title": "Live Data · Virtual $",
+        "paragraphs": 15,
+        "accept": "I UNDERSTAND →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "en"
+      },
+      "keyUnderNotice": {
+        "open": true,
+        "typed": false
+      },
+      "after": {
+        "open": false,
+        "seen": "true",
+        "version": "6",
+        "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN i > 2009. Satoshi wrote Bitcoin on this keyboard. > Then it went dark. BTC / USDT FKEZ4MKK $82,949.40 LIVE i ESC 1 2 3 4 5 6 7 8 9 0 - = DEL TAB"
+      },
+      "profile": {
+        "text": "PRIVACY AND POLICIES Live Data · Virtual $ › Terms of Use ↗ Privacy Policy ↗",
+        "links": [
+          "/sk-api/terms",
+          "/sk-api/privacy"
+        ]
+      },
+      "pages": [
+        {
+          "href": "/sk-api/terms",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Terms of Use — CryptoHighway"
+        },
+        {
+          "href": "/sk-api/privacy",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Privacy Policy — CryptoHighway"
+        }
+      ],
+      "reopened": {
+        "open": true,
+        "title": "Live Data · Virtual $",
+        "paragraphs": 15,
+        "accept": "I UNDERSTAND →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "en"
+      },
+      "policy": {
+        "open": true,
+        "version": "5"
+      },
+      "policyAfter": {
+        "open": false,
+        "version": "6"
+      },
+      "errors": []
+    },
+    {
+      "view": "desktop",
+      "lang": "tr",
+      "first": {
+        "open": true,
+        "title": "Canlı veri · Sanal $",
+        "paragraphs": 15,
+        "accept": "ANLADIM →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "tr"
+      },
+      "keyUnderNotice": {
+        "open": true,
+        "typed": false
+      },
+      "after": {
+        "open": false,
+        "seen": "true",
+        "version": "6",
+        "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK i > 2009. Satoshi Bitcoin'i bu klavyede yazdı. > Sonra karanlığa gömüldü. BTC / USDT FKEZ4MKK $82.921,77 CANLI i ESC 1 2 3 4 5 6 7 8 9 0 - = DEL T"
+      },
+      "profile": {
+        "text": "GİZLİLİK VE POLİTİKALAR Canlı veri · Sanal $ › Kullanım Koşulları ↗ Gizlilik Politikası ↗",
+        "links": [
+          "/sk-api/terms?lang=tr",
+          "/sk-api/privacy?lang=tr"
+        ]
+      },
+      "pages": [
+        {
+          "href": "/sk-api/terms?lang=tr",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Kullanım Şartları — CryptoHighway"
+        },
+        {
+          "href": "/sk-api/privacy?lang=tr",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Gizlilik Politikası — CryptoHighway"
+        }
+      ],
+      "reopened": {
+        "open": true,
+        "title": "Canlı veri · Sanal $",
+        "paragraphs": 15,
+        "accept": "ANLADIM →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "tr"
+      },
+      "policy": {
+        "open": true,
+        "version": "5"
+      },
+      "policyAfter": {
+        "open": false,
+        "version": "6"
+      },
+      "errors": []
+    },
+    {
+      "view": "393",
+      "lang": "en",
+      "first": {
+        "open": true,
+        "title": "Live Data · Virtual $",
+        "paragraphs": 15,
+        "accept": "I UNDERSTAND →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "en"
+      },
+      "keyUnderNotice": {
+        "open": true,
+        "typed": false
+      },
+      "after": {
+        "open": false,
+        "seen": "true",
+        "version": "6",
+        "text": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN i > 2009. Satoshi wrote Bitcoin on this keyboard. > Then it went dark. BTC / USDT FKEZ4MKK $82,948.98 LIVE i ESC 1 2 3 4 5 6 7 8 9 0 - = DEL TAB"
+      },
+      "profile": {
+        "text": "PRIVACY AND POLICIES Live Data · Virtual $ › Terms of Use ↗ Privacy Policy ↗",
+        "links": [
+          "/sk-api/terms",
+          "/sk-api/privacy"
+        ]
+      },
+      "pages": [
+        {
+          "href": "/sk-api/terms",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Terms of Use — CryptoHighway"
+        },
+        {
+          "href": "/sk-api/privacy",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Privacy Policy — CryptoHighway"
+        }
+      ],
+      "reopened": {
+        "open": true,
+        "title": "Live Data · Virtual $",
+        "paragraphs": 15,
+        "accept": "I UNDERSTAND →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "en"
+      },
+      "policy": {
+        "open": true,
+        "version": "5"
+      },
+      "policyAfter": {
+        "open": false,
+        "version": "6"
+      },
+      "errors": []
+    },
+    {
+      "view": "393",
+      "lang": "tr",
+      "first": {
+        "open": true,
+        "title": "Canlı veri · Sanal $",
+        "paragraphs": 15,
+        "accept": "ANLADIM →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "tr"
+      },
+      "keyUnderNotice": {
+        "open": true,
+        "typed": false
+      },
+      "after": {
+        "open": false,
+        "seen": "true",
+        "version": "6",
+        "text": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK i > 2009. Satoshi Bitcoin'i bu klavyede yazdı. > Sonra karanlığa gömüldü. BTC / USDT FKEZ4MKK $82.980,01 CANLI i ESC 1 2 3 4 5 6 7 8 9 0 - = DEL T"
+      },
+      "profile": {
+        "text": "GİZLİLİK VE POLİTİKALAR Canlı veri · Sanal $ › Kullanım Koşulları ↗ Gizlilik Politikası ↗",
+        "links": [
+          "/sk-api/terms?lang=tr",
+          "/sk-api/privacy?lang=tr"
+        ]
+      },
+      "pages": [
+        {
+          "href": "/sk-api/terms?lang=tr",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Kullanım Şartları — CryptoHighway"
+        },
+        {
+          "href": "/sk-api/privacy?lang=tr",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "title": "Gizlilik Politikası — CryptoHighway"
+        }
+      ],
+      "reopened": {
+        "open": true,
+        "title": "Canlı veri · Sanal $",
+        "paragraphs": 15,
+        "accept": "ANLADIM →",
+        "offline": true,
+        "focus": "disclaimer-accept",
+        "overflow": false,
+        "lang": "tr"
+      },
+      "policy": {
+        "open": true,
+        "version": "5"
+      },
+      "policyAfter": {
+        "open": false,
+        "version": "6"
+      },
+      "errors": []
+    },
+    {
+      "m0": "Live Data · Virtual $ This is a practice environment. All positions and balances are virtual. Prices are live and update in real time, and trades and PnL follow the real market — with virtual money only. Nothing here pays out real-world value. Real prices. Fake money. The decisions are yours. I UNDERSTAND"
+    }
+  ]
+}

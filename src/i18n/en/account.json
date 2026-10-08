@@ -150,5 +150,8 @@
   "cutoffs.keys": "KEYS EARNED",
   "cutoffs.h2o": "H2O EARNED",
   "cutoffs.best": "BEST FINISH",
-  "cutoffs.none": "no cutoff yet"
+  "cutoffs.none": "no cutoff yet",
+  "legal.title": "PRIVACY AND POLICIES",
+  "legal.terms": "Terms of Use",
+  "legal.privacy": "Privacy Policy"
 }

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "recordedAt": "2026-10-08T03:08:03.719Z",
+    "base": "http://localhost:3000",
+    "serverCheckout": "2676bc5e",
+    "processCommit": "not measurable from outside",
+    "path": "/app-disclaimer",
+    "headers": {
+      "Accept-Language": "en"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "firstLaunch": {
+        "title": "Live Data · Virtual $",
+        "body": "This is a practice environment. All positions and balances are virtual.\n\nPrices are live and update in real time, and trades and PnL follow the real market — with virtual money only. Nothing here pays out real-world value.\n\nReal prices. Virtual money. The decisions are yours.\n\n— Full notice —\n\n• All balances — virtual dollars (virtual $) and Gold — and all items are virtual. They have no real-world monetary value, cannot be exchanged for real money, cryptocurrency or any real-world asset, and cannot be transferred outside this app.\n\n• Virtual $ is never sold and is not part of any subscription or in-app purchase. You receive it only free of charge: a one-time starter amount when you connect your account with Apple or Google, rewards for playing, and rewarded ads where offered.\n\n• Gold can be earned in play or bought as virtual content. It is used only inside the game (Quantum Reforge upgrades and the player marketplace).\n\n• BTC, ETH, SOL, JUP and PAXG prices come from Binance's public market data stream, relayed live by our servers. If the connection drops, the app shows OFFLINE until the live price returns. No real trading, transfer, custody or mining takes place.\n\n• Binance is a trademark of its owner. CryptoHighway is not affiliated with, endorsed by, sponsored by or licensed by Binance. We only read its public market data.\n\n• BTC, ETH, SOL, JUP and PAXG appear only as live price references for gameplay. CryptoHighway is not affiliated with Jupiter or any other crypto project, and it does not sell, hold or transfer any crypto asset.\n\n• Trades, PnL, fees and liquidations follow the game's published rules, modeled on real exchange rules; each real-world number carries its source code (Source Trace). The discipline you practice is real; the money is not. There are no deposits, withdrawals or real orders.\n\n• The Quantum Reforge upgrade system shows the exact success probability before every attempt. Committing maximum resources (equal-level sacrifice + 5 Boost Scrolls) yields a deterministic 100% guaranteed upgrade — there is always a non-random path forward.\n\n• Subscriptions unlock in-game content — Gold, equipment and items — some of which carry ongoing in-game effects. Virtual $ is never included. Subscriptions auto-renew at the price and interval shown in the App Store unless cancelled at least 24 hours before the end of the current period. You can cancel anytime in Settings → Apple Account → Subscriptions.\n\n• This app is for entertainment and discipline training only. Nothing here is financial advice, an investment recommendation or a guarantee of real-world trading results.\n\n• By continuing, you confirm that you understand this is a game with no real-world monetary value and accept these terms.",
+        "acceptLabel": "I Understand"
+      },
+      "tradingFooter": {
+        "text": "Live prices, virtual money — for gameplay only. No real transactions are executed. Price data via public market data feeds (e.g. Binance)."
+      },
+      "priceTag": "Live Data · Virtual $",
+      "currencySymbol": "P1X",
+      "currencyName": "P1X",
+      "locale": "en",
+      "policyVersion": 6,
+      "policyLastUpdated": "2026-10-07"
+    }
+  }
+}

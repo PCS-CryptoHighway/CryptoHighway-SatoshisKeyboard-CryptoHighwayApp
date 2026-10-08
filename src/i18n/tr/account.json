@@ -4,5 +4,8 @@
   "game.gold": "GOLD",
   "profile.modeLabel": "Mod",
   "profile.filter.fun": "FUN",
-  "profile.filter.ranked": "RANKED"
+  "profile.filter.ranked": "RANKED",
+  "legal.title": "GİZLİLİK VE POLİTİKALAR",
+  "legal.terms": "Kullanım Koşulları",
+  "legal.privacy": "Gizlilik Politikası"
 }

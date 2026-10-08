@@ -17,7 +17,7 @@ const [BASE_ARG, ...ONLY] = process.argv.slice(2)
 const BASE = BASE_ARG ?? 'http://localhost:3000'
 const OUT = join(import.meta.dirname, '..', 'tests', 'fixtures', 'sk-api')
 
-// [file, path]. Klines and the source trail are cut to a few items: the shape is the contract, not the length.
+// [file, path, headers?]. Klines and the source trail are cut to a few items: the shape is the contract, not the length.
 export const RECORDS = [
   ['sk-time', '/sk/time'],
   ['sk-bootstrap', '/sk/bootstrap'],
@@ -73,6 +73,9 @@ export const RECORDS = [
   ['m4-arena-queue', '/sk/arena/queue'],
   ['m4-arena-royale', '/sk/arena/royale'],
   ['m4-arena-board', '/sk/arena/board'],
+  // The first-launch notice (api/legal.ts): public, answered in the asked language with its policy version.
+  ['app-disclaimer-en', '/app-disclaimer', { 'Accept-Language': 'en' }],
+  ['app-disclaimer-tr', '/app-disclaimer', { 'Accept-Language': 'tr' }],
 ]
 // Only some records, the others stay as they were recorded: names after the base URL (ONLY), or SK_API_ONLY as a list
 // name1,name2 or as one prefix (SK_API_ONLY=m4- takes every m4-* file) — a slice records its own, not everyone's.
@@ -106,8 +109,8 @@ async function main() {
   }
   mkdirSync(OUT, { recursive: true })
   const meta = { recordedAt: new Date().toISOString(), base: BASE, serverCheckout: serverCommit(), processCommit: 'not measurable from outside' }
-  for (const [name, path] of RECORDS.filter(([name]) => picked(name))) {
-    const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(8_000) })
+  for (const [name, path, headers = {}] of RECORDS.filter(([name]) => picked(name))) {
+    const res = await fetch(`${BASE}${path}`, { headers: { Accept: 'application/json', ...headers }, signal: AbortSignal.timeout(8_000) })
     const text = await res.text()
     let body
     try {
@@ -115,7 +118,7 @@ async function main() {
     } catch {
       body = { text }
     }
-    writeFileSync(join(OUT, `${name}.json`), `${JSON.stringify({ meta: { ...meta, path }, status: res.status, body: trim(name, body) }, null, 2)}\n`)
+    writeFileSync(join(OUT, `${name}.json`), `${JSON.stringify({ meta: { ...meta, path, ...(Object.keys(headers).length ? { headers } : {}) }, status: res.status, body: trim(name, body) }, null, 2)}\n`)
     console.log(`${res.status} ${path}`)
   }
 }

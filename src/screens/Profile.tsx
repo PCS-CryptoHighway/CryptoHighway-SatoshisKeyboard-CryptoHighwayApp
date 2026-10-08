@@ -14,6 +14,8 @@ import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
 import { useGame } from '../store/store'
 import { useTranslation } from '../i18n'
 import { currentLang } from '../i18n/lang'
+import { legalPageUrl } from '../api/legal'
+import { legal, useLegal } from '../store/legal'
 
 type Filter = 'all' | Mode
 
@@ -317,9 +319,43 @@ export function Profile() {
                 </ul>
               )}
             </section>
+
+            <LegalSection />
           </aside>
         </div>
       </main>
     </div>
+  )
+}
+
+// The first-launch notice again, and the published Terms of Use and Privacy Policy (iOS settings, RN `SettingsScreen`
+// "Privacy and Policies"). The notice's name is the server's own title; the pages are the server's (`legal.route.ts`).
+const LEGAL_PAGES = ['terms', 'privacy'] as const
+
+function LegalSection() {
+  const { t, i18n } = useTranslation('account')
+  const lang = i18n.language === 'tr' ? 'tr' : 'en'
+  useLegal((s) => s.server[lang])
+  const row = 'pressable flex w-full items-center justify-between gap-2 py-1.5 text-left text-amber'
+  return (
+    <section className="rounded-lg border border-line bg-panel p-3 text-xs" data-testid="profile-legal">
+      <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('legal.title')}</p>
+      <ul className="mt-2 divide-y divide-line">
+        <li>
+          <button type="button" className={row} onClick={() => legal.reopen(lang)}>
+            <span className="min-w-0 truncate">{legal.text(lang).firstLaunch.title}</span>
+            <span aria-hidden="true" className="text-amber-dim">›</span>
+          </button>
+        </li>
+        {LEGAL_PAGES.map((page) => (
+          <li key={page}>
+            <a className={row} href={legalPageUrl(page, lang)} target="_blank" rel="noopener noreferrer">
+              <span className="min-w-0 truncate">{t(`legal.${page}`)}</span>
+              <span aria-hidden="true" className="text-amber-dim">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
