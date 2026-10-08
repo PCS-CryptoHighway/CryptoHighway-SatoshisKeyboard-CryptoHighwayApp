@@ -1,4 +1,4 @@
-# w-tr-pano mutasyon karnesi — f611f01 üstünde, 2026-10-08 16:11
+# w-tr-pano mutasyon karnesi — 7e1aa0a üstünde, 2026-10-08 16:15
 M1 ARCADE TABLOSU → TAHTASI: want=RED got=RED HELD
 M2 boards Tablo yükleniyor → Tahta: want=RED got=RED HELD
 M3 terminal connect Tabloda → Tahtada: want=RED got=RED HELD
@@ -6,6 +6,7 @@ M4 terminal ranked.noBoard tablo → pano (opposite role): want=RED got=RED HELD
 M5 deletion: followedOpened loses tablo: want=RED got=RED HELD
 M6 pending draft goes back to Tahta: want=RED got=RED HELD
 M6b menu BOARDS back to PANOLAR (opposite role): want=RED got=RED HELD
+M6c Turkish eyebrow back to LEADERBOARDS (P5): want=RED got=RED HELD
 M7 unanchored TR value: TAHTASI (İ/ı): want=RED got=RED HELD
 M8 source literal sentence with Tahta: want=RED got=RED HELD
 M9 dead exception: Merge Fall loses tahta: want=RED got=RED HELD
@@ -17,4 +18,4 @@ K2 CONTROL: comment with tahta: want=GREEN got=GREEN HELD
 K3 CONTROL: glued identifier tahtaCanli: want=GREEN got=GREEN HELD
 M0' restored, base: GREEN
 
-HELD 16/16 · git status: ?? karne/web/w-tr-pano/arcade-en-393.png | ?? karne/web/w-tr-pano/arcade-tr-393.png | ?? karne/web/w-tr-pano/kare.json | ?? karne/web/w-tr-pano/kare.mjs | ?? karne/web/w-tr-pano/leaderboards-en-393.png | ?? karne/web/w-tr-pano/leaderboards-tr-393.png | ?? karne/web/w-tr-pano/terminal-en-393.png | ?? karne/web/w-tr-pano/terminal-tr-393.png
+HELD 17/17 · git status: clean
