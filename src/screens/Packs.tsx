@@ -7,7 +7,7 @@ import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { useClockNow } from '../core/useTicker'
 import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
-import { t, useTranslation } from '../i18n'
+import { i18n, t, t as tGlobal, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
 import { cosmeticBlurb, cosmeticKindLabel } from './cosmeticText'
@@ -59,7 +59,7 @@ function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-forge text-xl font-bold text-amber">{pack.name}</h2>
-          <p className="mt-0.5 text-xs text-amber-dim">{pack.blurb}</p>
+          {i18n.exists(`paket:blurb.${pack.id}`) && <p className="mt-0.5 text-xs text-amber-dim">{tGlobal(`paket:blurb.${pack.id}`)}</p>}
         </div>
         <Info id="packs.currency" />
       </div>

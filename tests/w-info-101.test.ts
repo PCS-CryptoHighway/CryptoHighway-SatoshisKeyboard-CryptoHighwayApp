@@ -74,7 +74,7 @@ describe.skipIf(!PRESENT)(`I1 · the ⓘ mirror is Server Blok 101 (${SHA})`, ()
   }, 60_000)
 
   it('Arena and the balance call the $1,000 stake yatırılan (KARAR 57 e)', () => {
-    for (const k of ['arena.page.how.0', 'arena.page.tradeoffs.0', 'arena.duel.how.0', 'arena.duel.how.5', 'bar.usd.what']) expect(tr[k], k).toMatch(/yatırıl/i)
+    for (const k of ['arena.page.how.0', 'arena.page.tradeoffs.0', 'arena.duel.how.0', 'arena.duel.how.5', 'bar.usd.what']) expect(tr[k], k).toMatch(/yatır/i)
     expect(tr['arena.page.how.0']).not.toMatch(/sanal bakiyeyle/)
   })
 

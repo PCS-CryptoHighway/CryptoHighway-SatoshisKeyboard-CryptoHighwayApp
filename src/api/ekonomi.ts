@@ -413,7 +413,9 @@ export type PackOdds = { id: string; label: string; weightBps: number; rarity: R
 // unopened and connected; worth `valueGold`, sold back for `buyback` gold. null on the Scroll Pack (and from an
 // older server).
 export type PackGift = { available: boolean; valueGold: number; buyback: number }
-export type PackCatalogEntry = { id: 'scroll' | 'cosmetic'; name: string; blurb: string; price: ByCurrency; chainFee: ByCurrency; buyback: ByCurrency; odds: PackOdds[]; gift: PackGift | null }
+// The line under a pack's name is the Server catalog key `paket:blurb.<id>` (EN = PACKS, TR approved; Server Blok 101):
+// the DTO's English `blurb` is read only to check the answer is a pack, never kept, so no screen can draw it in TR.
+export type PackCatalogEntry = { id: 'scroll' | 'cosmetic'; name: string; price: ByCurrency; chainFee: ByCurrency; buyback: ByCurrency; odds: PackOdds[]; gift: PackGift | null }
 const parseGift = (v: unknown): PackGift | null => {
   const g = obj(v)
   const available = bool(g?.available)
@@ -440,7 +442,7 @@ const parsePack = (v: unknown): PackCatalogEntry | null => {
   const odds = list(p?.odds, parseOdds)
   const gift = p?.gift === undefined || p?.gift === null ? null : (parseGift(p.gift) ?? undefined)
   if (gift === undefined) return null
-  return id && name != null && blurb != null && price && chainFee && buyback && odds ? { id, name, blurb, price, chainFee, buyback, odds, gift } : null
+  return id && name != null && blurb != null && price && chainFee && buyback && odds ? { id, name, price, chainFee, buyback, odds, gift } : null
 }
 export const parsePacks: Parse<PackCatalogEntry[]> = (body) => list(body, parsePack)
 export const fetchPacks = (signal?: AbortSignal) => apiGet('/sk/packs', parsePacks, { auth: true, signal })
