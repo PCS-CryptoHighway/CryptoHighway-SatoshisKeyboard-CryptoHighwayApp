@@ -129,7 +129,7 @@ function PoolCard({ pool, now, selected, results, onSelect }: { pool: ArcadePool
         <span className="font-bold text-amber">
           {market.name.toUpperCase()} · {minutes(t, pool.roundMs)}
         </span>
-        <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : '…'}</span>
+        <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? t('terminal:feed.live') : status === 'offline' ? t('terminal:feed.offline') : '…'}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 tabular-nums">
         <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
@@ -254,7 +254,7 @@ function RoundDesk({ pool, now, results }: { pool: ArcadePool; now: number; resu
         </p>
         <span className="text-[10px] text-amber-faint">
           {market.source}
-          {status === 'live' ? ' · live' : status === 'offline' ? ' · offline' : ''}
+          {status === 'live' ? ` · ${t('terminal:feed.live')}` : status === 'offline' ? ` · ${t('terminal:feed.offline')}` : ''}
         </span>
       </div>
 

@@ -33,7 +33,6 @@
     "nav.coins"
   ],
   "arcade": [
-    "desk.nextLocksIn",
     "toast.refund",
     "header.usOpenPresenter",
     "history.winStreak",

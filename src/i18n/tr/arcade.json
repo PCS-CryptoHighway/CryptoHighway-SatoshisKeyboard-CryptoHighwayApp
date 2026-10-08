@@ -8,6 +8,7 @@
   "pool.in": "İÇİNDE · {{side}}",
   "pool.running": "KOŞUYOR",
   "desk.ifWins": "kazanırsa {{multiple}}",
+  "desk.nextLocksIn": "sonraki tur kilitlenir ",
   "desk.usClosed": "ABD borsası kapalı · açılış {{time}}",
   "desk.runningCloses": "süren tur · kapanış {{time}}",
   "desk.lock": " · kilit ${{price}}",
