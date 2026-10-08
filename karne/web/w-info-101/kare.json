@@ -1,0 +1,258 @@
+{
+  "origin": "http://127.0.0.1:5216",
+  "at": "2026-10-08T20:04:44.174Z",
+  "rows": [
+    {
+      "name": "terminal-perps-flow",
+      "lang": "en",
+      "info": "perps.flow",
+      "opened": true,
+      "sheet": "WHAT IT IS\n\n✕\nPerps flow\n\nBig positions opening and liquidations among this game’s players, beside the chart. Design, not in the game yet: the same flow read from an on-chain perps exchange.\n\nHOW IT WORKS\n›\nPositions of $1,000 or more on BTC, ETH, SOL and JUP: a tenth of the biggest position a new player can open today (the $10,000 starter pack at 1x). Each row shows market, side, leverage and a size band, never a name or an account.\n›\nA position is liquidated when the price crosses its liquidation price: entry × (1 - (1 ÷ leverage - 0.2%)) for a long, entry × (1 + (1 ÷ leverage - 0.2%)) for a short.\n›\nThe header adds up the size of every position liquidated on each side over the last 10 minutes, big or small.\n›\nEveryone sees the same flow, so it is information, not an edge. A big liquidation also appears in world chat as a system line.\nIN THIS GAME\n\nOFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions.\n\nTRADE-OFFS\n›\nContinuous on-chain reads cost money every day.\n›\nA liquidation feed can tempt players into chasing moves.\nLIVE VALUES\nFlow\nOFFLINE\nSOURCE TRACE\nKLFRHRG8\nLK259C7F\nEPMAMFDP\nEP9TJWWG\nDONE",
+      "path": "/fun/terminal",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [
+        "No live flow. Big positions and liquidations appear here once the game server carries them.",
+        "No open position. The keyboard is cool and waiting.",
+        "This month you paid $0.00 in costs. i"
+      ],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "terminal-perps-flow",
+      "lang": "tr",
+      "info": "perps.flow",
+      "opened": true,
+      "sheet": "NEDİR\n\n✕\nPerps akışı\n\nBu oyunun oyuncularının açtığı büyük pozisyonlar ve likidasyonlar, grafiğin yanında. Tasarım, henüz oyunda değil: aynı akışın zincir üstü kaldıraçlı borsadan okunması.\n\nNASIL ÇALIŞIR\n›\nBTC, ETH, SOL ve JUP’ta $1.000 ve üzeri pozisyonlar: yeni bir oyuncunun bugün açabileceği en büyük pozisyonun onda biri (1x’te $10.000’lık başlangıç paketi). Her satır piyasa, yön, kaldıraç ve bir büyüklük aralığı gösterir; asla bir ad ya da hesap göstermez.\n›\nFiyat likidasyon fiyatını geçince pozisyon likide edilir: long için giriş × (1 - (1 ÷ kaldıraç - %0,2)), short için giriş × (1 + (1 ÷ kaldıraç - %0,2)).\n›\nBaşlık, son 10 dakikada her iki tarafta likide edilen her pozisyonun büyüklüğünü toplar, büyük ya da küçük.\n›\nAkışı herkes aynı görür; bu yüzden bir bilgidir, bir üstünlük değil. Büyük bir likidasyon dünya sohbetinde de sistem satırı olarak görünür.\nBU OYUNDA\n\nÇEVRİMDIŞI: oyun sunucusu Perps akışını henüz taşımıyor, bu yüzden panel üretilmiş pozisyon göstermez, boş kalır.\n\nDENGELER\n›\nSürekli zincir okuması her gün para götürür.\n›\nBir likidasyon akışı, oyuncuları hareketin peşinden koşmaya kışkırtabilir.\nCANLI DEĞERLER\nAkış\nÇEVRİMDIŞI\nKAYNAK İZİ\nKLFRHRG8\nLK259C7F\nEPMAMFDP\nEP9TJWWG\nTAMAM",
+      "path": "/fun/terminal",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [
+        "Canlı akış yok. Büyük pozisyonlar ve likidasyonlar, oyun sunucusu onları taşıdığında burada görünür.",
+        "Açık pozisyon yok. Klavye serin, bekliyor.",
+        "Bu ay $0,00 ücret ödedin. i"
+      ],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "terminal-craft-fee",
+      "lang": "en",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "path": "/fun/terminal",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [
+        "No live flow. Big positions and liquidations appear here once the game server carries them.",
+        "No open position. The keyboard is cool and waiting.",
+        "This month you paid $0.00 in costs. i"
+      ],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "terminal-craft-fee",
+      "lang": "tr",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "path": "/fun/terminal",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [
+        "Canlı akış yok. Büyük pozisyonlar ve likidasyonlar, oyun sunucusu onları taşıdığında burada görünür.",
+        "Açık pozisyon yok. Klavye serin, bekliyor.",
+        "Bu ay $0,00 ücret ödedin. i"
+      ],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "arena-duel",
+      "lang": "en",
+      "info": "arena.duel",
+      "opened": true,
+      "sheet": "WHAT IT IS\n\n✕\nDuel\n\nOne on one for 1, 3 or 5 minutes.\n\nHOW IT WORKS\n›\nSame market, same $1,000 balance: pick BTC, ETH or SOL when you queue, or take the one turning every 10 minutes. Both trade at 1x today. Design, not in the game yet: each with their own keyboard’s leverage.\n›\nThe higher percent PnL at the end wins; within 0.01 percentage points it’s a draw.\n›\nThe opponent’s PnL bar runs live across from yours.\n›\nGold: 10 for a win, 5 for a draw, none for a loss (in-game). Arena points for the daily board.\n›\nPlayers can’t stop the clock early. Forfeit (press twice) counts as a loss: your rating drops and it pays no gold and no arena points.\n›\nThe $1,000 comes out of your shared balance when the duel starts, and what’s left goes back at the end: the duel’s profit or loss is yours.\nIN THIS GAME\n\nOn the game server: real players only, queued by length and paired by the closest rating; the rating window widens the longer you wait, and an unmatched entry lapses after 10 minutes. With no live price for 60 seconds, the duel is void and both players get the $1,000 and the battery back.\n\nTRADE-OFFS\n›\nIn a one-minute duel, costs and luck weigh more than skill.\nSOURCE TRACE\nBKMFT8FD\nDONE",
+      "path": "/fun/arena/duel",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "arena-duel",
+      "lang": "tr",
+      "info": "arena.duel",
+      "opened": true,
+      "sheet": "NEDİR\n\n✕\nDüello\n\n1, 3 ya da 5 dakika birebir.\n\nNASIL ÇALIŞIR\n›\nAynı piyasa, aynı yatırılan $1.000: kuyruğa girerken BTC, ETH ya da SOL seç ya da 10 dakikada bir dönen piyasayı al; bugün ikisi de 1x. Tasarım, henüz oyunda değil: herkesin kendi klavye kaldıracı.\n›\nSonunda yüzde PnL'i yüksek olan kazanır; 0,01 yüzde puan içindeyse berabere.\n›\nRakibin PnL çubuğu seninkinin karşısında canlı akar.\n›\nGold: galibiyete 10, beraberliğe 5, mağlubiyete yok (oyun içi). Günlük tabloya arena puanı.\n›\nOyuncular saati erken durduramaz. Çekilme (iki kez bas) mağlubiyet sayılır: puanın düşer, gold ve arena puanı ödenmez.\n›\nYatırılan $1.000 düello başında ortak bakiyenden çıkar, kalan sonda geri döner: düellonun kârı ya da zararı senindir.\nBU OYUNDA\n\nOyun sunucusunda: yalnız gerçek oyuncular; süreye göre kuyruk, en yakın puanla eşleşme. Bekledikçe puan aralığı genişler, eşleşmeyen giriş 10 dakikada düşer. 60 saniye canlı fiyat yoksa düello geçersiz olur; ikisi de $1.000 ve bataryayı geri alır.\n\nDENGELER\n›\nBir dakikalık düelloda maliyet ve şans beceriden ağır basar.\nKAYNAK İZİ\nBKMFT8FD\nTAMAM",
+      "path": "/fun/arena/duel",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "manip-position",
+      "lang": "en",
+      "info": "manip.position",
+      "opened": true,
+      "sheet": "WHAT IT IS\n\n✕\nPositions in manipulation mode\n\nA long position on a launch token: your margin buys tokens on the curve, held apart from your bag until you close.\n\nHOW IT WORKS\n›\nCost: 1 gold per 1x of leverage, rounded up, and no H2O. The leverage comes from the keyboard you have equipped, the same rule as the terminal; with no keyboard equipped it is 1.0x (Standard), so 1 gold. Trial keyboards count too: a position opened with one closes when the trial ends, selling on the curve at that moment. Satoshi’s Keyboard follows the same rule: when the next keeper takes it, a position opened with it closes, selling on the curve.\n›\nMargin comes from the shared virtual dollar balance: $100, $500, $1,000 or $5,000; size = margin × leverage. Only the margin leaves your balance; the rest of the size is lent and paid back out of the sale when you close.\n›\nOpening buys on the curve and closing sells on it, so a big position moves the price twice — and pays the curve fee both ways.\n›\nLiquidation when the curve price crosses the point where 90% of the margin is lost: the forced sale hits the curve in the same transaction as the trade that pushed it there.\n›\nShort needs a lender of tokens; there is none in the game yet, so short is refused (SHORT_NOT_AVAILABLE). One open position per token.\nIN THIS GAME\n\nLiquidations are checked four times a second against the market price. A position left on a virtual copy, which has no market any more, comes back whole: margin and gold.\n\nTRADE-OFFS\n›\nA creator dumping a big launch bag can crash the curve far enough to liquidate every long on it.\nLIVE VALUE",
+      "path": "/fun/manipulation",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "manip-position",
+      "lang": "tr",
+      "info": "manip.position",
+      "opened": true,
+      "sheet": "NEDİR\n\n✕\nManipülasyon modunda pozisyon\n\nBir lansman tokenında long pozisyon: teminatın eğriden token alır, kapatana dek çantandan ayrı tutulur.\n\nNASIL ÇALIŞIR\n›\nMaliyet: 1x kaldıraç başına 1 gold, yukarı yuvarlanır; H2O yok. Kaldıraç kuşandığın klavyeden gelir, terminaldeki kuralın aynısı; kuşanılı klavye yoksa 1,0x (Standard), yani 1 gold. Deneme klavyeleri de sayılır: biriyle açılan pozisyon deneme bitince kapanır, o an eğriye satar. Satoshi’s Keyboard'da da kural aynı: sonraki koruyucu onu alınca, onunla açılan pozisyon kapanır, eğriye satar.\n›\nTeminat ortak sanal dolar bakiyesinden gelir: $100, $500, $1.000 ya da $5.000; büyüklük = teminat × kaldıraç. Bakiyenden yalnız teminat düşer; büyüklüğün kalanı ödünç verilir ve kapanışta satıştan geri ödenir.\n›\nAçış eğriden alır, kapanış eğriye satar; bu yüzden büyük pozisyon fiyatı iki kez oynatır ve eğri ücretini iki yönde öder.\n›\nEğri fiyatı teminatın %90'ının kaybedildiği noktayı geçince likidasyon: zorunlu satış, fiyatı oraya iten işlemle aynı transaction'da eğriye vurur.\n›\nShort, token ödünç veren birini gerektirir; oyunda henüz yok, bu yüzden short reddedilir (SHORT_NOT_AVAILABLE). Token başına tek açık pozisyon.\nBU OYUNDA\n\nLikidasyon piyasa fiyatına göre saniyede dört kez denetlenir. Artık piyasası olmayan sanal bir kopyada kalan pozisyon bütünüyle geri gelir: teminat ve gold.\n\nDENGELER\n›\nBüyük bir lansman çantasını boşaltan yaratıcı eğriyi, üstündeki her long'u likide edecek kadar çökertebilir.\nCANLI DEĞERLER\nKaldıraç\nKuşanılmış klavye yok\nAçma maliyeti\n—\nAçık pozisyonlar\n0\nEn eski pozisyon\nYok\nKAYNAK İZİ\nLK2ZH79B\nTAMAM",
+      "path": "/fun/manipulation",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency-stock",
+      "lang": "en",
+      "info": "transparency.stock",
+      "opened": true,
+      "sheet": "WHAT IT IS\n\n✕\nKEYS for sale\n\nDesign, not in the game yet: The game’s own stock of KEYS for sale.\n\nHOW IT WORKS\n›\nFilled by KEYS bought back at 1 USDC, KEYS spent on reforging, Satoshi’s Keyboard, its daily shield and KEYS packs, plus marketplace commissions and fees taken in key.\n›\nThe 85% sell-back on KEYS packs is paid from this stock, so no KEYS leave the treasury.\n›\nThe company sells at a price it sets; there is no fixed price.\n›\nThe company’s sell orders wait in the same queue as players’ orders.\nIN THIS GAME\n\nNot in this game yet: no figure is shown.\n\nDONE",
+      "path": "/fun/transparency",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency-stock",
+      "lang": "tr",
+      "info": "transparency.stock",
+      "opened": true,
+      "sheet": "NEDİR\n\n✕\nSatıştaki KEYS\n\nTasarım, henüz oyunda değil: Oyunun satıştaki kendi KEYS stoğu.\n\nNASIL ÇALIŞIR\n›\n1 USDC'den geri alınan KEYS, reforge'a harcanan KEYS, Satoshi’s Keyboard, günlük kalkanı ve KEYS paketleri, ayrıca pazar komisyonları ve key olarak alınan ücretlerle dolar.\n›\nKEYS paketlerindeki %85 geri satış bu stoktan ödenir; böylece hazineden KEYS çıkmaz.\n›\nŞirket kendi belirlediği fiyattan satar; sabit fiyat yok.\n›\nŞirketin satış emirleri oyuncuların emirleriyle aynı sırada bekler.\nBU OYUNDA\n\nBu oyunda henüz yok: hiçbir rakam gösterilmez.\n\nTAMAM",
+      "path": "/fun/transparency",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "packs",
+      "lang": "en",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/packs",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "packs",
+      "lang": "tr",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/packs",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge",
+      "lang": "en",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/forge",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge",
+      "lang": "tr",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/forge",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency",
+      "lang": "en",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/transparency",
+      "htmlLang": "en",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency",
+      "lang": "tr",
+      "info": null,
+      "opened": null,
+      "sheet": null,
+      "path": "/fun/transparency",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "packLines": [],
+      "history": null,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "fun-terminal",
+      "opened": true
+    },
+    {
+      "m0": "arena",
+      "opened": true
+    },
+    {
+      "m0": "manip",
+      "opened": true
+    }
+  ]
+}

@@ -31,7 +31,7 @@ CORE = "packages/sk-core/src/rules/forge.ts"
 AN = "src/screens/forge/Anvil.tsx"
 TP = "src/screens/Transparency.tsx"
 TRT = "src/i18n/tr/transparency.json"
-TESTS = ["tests/w-info-101.test.ts", "tests/w-keys-hane.test.ts", "tests/i18n-parite.test.ts", "tests/web6-tr.test.ts", "tests/w-kaynak-2.test.ts"]
+TESTS = ["tests/w-info-101.test.ts", "tests/w-keys-hane.test.ts", "tests/i18n-parite.test.ts", "tests/web6-tr.test.ts", "tests/w-kaynak-2.test.ts", "tests/demo-zincir.test.ts", "tests/w-tr-yatirilan.test.ts"]
 
 # (name, expect, rule, [(file, old, new), ...])
 MUTATIONS = [
