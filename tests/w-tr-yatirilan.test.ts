@@ -156,17 +156,12 @@ describe('Y3 · the notification bell', () => {
 describe('Y4 · tuş, tuş kapağı, şerit (KARAR 77)', () => {
   const COSMETIC_KEYS = new Set([...COSMETICS, ...STREAK_COSMETICS].map((c) => `cosmetic.blurb.${c.id}`))
   const pairs = Object.entries(resources.en).flatMap(([ns, c]) => Object.entries(c).map(([k, en]) => ({ ns, k, en, tr: resources.tr[ns]?.[k] })))
-  // Open exception (Blok 107): `paket` is the Server's group copied byte for byte (i18n-parite); the Cosmetic Pack line
-  // names cosmetic keycaps (the second test's role, "tuş kapağı") but Server 101 (75524aee) writes them "Klavye
-  // görünümleri". The fix is the Server's text (then iOS and web mirror it). Closes itself: the check below turns red
-  // the day the Server copy says "tuş kapa…", and this line goes.
-  const SERVER_COPY_OPEN = 'paket:blurb.cosmetic'
-  it('open exception: the Server pack line still words cosmetic keycaps without "tuş kapağı"', () => {
-    expect(resources.tr.paket?.['blurb.cosmetic'], SERVER_COPY_OPEN).not.toMatch(/tuş kapa/i)
-  })
+  // The Cosmetic Pack line (Server `paket`, a verbatim copy) names cosmetic keycaps: the third test's role. Blok 107
+  // held it open while Server 101 wrote "Klavye görünümleri"; Server 113 (b59befa4, KARAR 81) says "Tuş kapakları".
+  const PACK_COSMETIC = 'paket:blurb.cosmetic'
 
   it('a keycap the player presses is "tuş" in TR, never "kapak"', () => {
-    const piece = pairs.filter((p) => /keycap/i.test(p.en) && !/Keycap Sigil/.test(p.en) && !COSMETIC_KEYS.has(p.k) && p.k !== 'cosmetic.kind.keycaps' && `${p.ns}:${p.k}` !== SERVER_COPY_OPEN)
+    const piece = pairs.filter((p) => /keycap/i.test(p.en) && !/Keycap Sigil/.test(p.en) && !COSMETIC_KEYS.has(p.k) && p.k !== 'cosmetic.kind.keycaps' && `${p.ns}:${p.k}` !== PACK_COSMETIC)
     expect(piece.length).toBeGreaterThan(20)
     for (const p of piece) {
       expect(p.tr, `${p.ns}:${p.k}`).toMatch(/tuş/i)
@@ -181,6 +176,8 @@ describe('Y4 · tuş, tuş kapağı, şerit (KARAR 77)', () => {
     }
     const caps = [...COSMETICS, ...STREAK_COSMETICS].filter((c) => c.kind === 'keycaps' && /keycap|\bcaps?\b/i.test(c.blurb))
     for (const c of caps) expect(resources.tr.common![`cosmetic.blurb.${c.id}`], c.id).toMatch(/kapa[kğ]/i)
+    expect(resources.en.paket?.['blurb.cosmetic'], PACK_COSMETIC).toMatch(/^Keycaps/)
+    expect(resources.tr.paket?.['blurb.cosmetic'], PACK_COSMETIC).toMatch(/^Tuş kapakları/)
   })
 
   it('the tape is "şerit" on every surface, the terminal line included; "bant" never stands for it', () => {

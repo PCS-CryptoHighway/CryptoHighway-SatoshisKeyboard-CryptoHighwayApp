@@ -99,9 +99,12 @@ describe('I2 · the Arena screen calls the $1,000 stake yatırılan, like its �
 })
 
 describe.skipIf(!PRESENT)('P1 · a pack line is the Server catalog key paket:blurb.<id>', () => {
+  // At the Server commit the copy was taken from (source.json; I1 checks it holds 75524aee). Blok 119 moved it to
+  // b59befa4 (Server 113: pack names, odds labels, the Cosmetic Pack line).
   it('the web `paket` group is the Server’s, byte for byte, in both languages', () => {
+    const commit = JSON.parse(read('src/content/info/source.json')).server.commit as string
     for (const lang of LANGS) {
-      const server = JSON.parse(show(`src/content/sk/i18n/${lang}/paket.json`)) as Record<string, string>
+      const server = JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${commit}:src/content/sk/i18n/${lang}/paket.json`], { encoding: 'utf8' })) as Record<string, string>
       expect(resources[lang].paket, `${lang}/paket`).toEqual(server)
     }
   })
