@@ -1,0 +1,59 @@
+{
+  "origin": "http://127.0.0.1:5212",
+  "at": "2026-10-08T15:17:31.254Z",
+  "hunted": 23,
+  "rows": [
+    {
+      "name": "en",
+      "lang": "en",
+      "steps": {
+        "connect": true,
+        "phantom": true,
+        "cutoff": "done",
+        "notices": 1,
+        "presenterOpen": false,
+        "aria": "Notifications, 1 unread"
+      },
+      "bell": "NOTIFICATIONS · WEB PUSH IN THE PRODUCT\ni\n\nREWARD\nCutoff: no reward this time\nNo rank in a paid top 100 this time.",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "en-read-tr",
+      "lang": "tr",
+      "steps": {
+        "presenterOpen": false,
+        "aria": "Bildirimler, 0 okunmamış"
+      },
+      "bell": "BİLDİRİMLER · ÜRÜNDE WEB PUSH\ni\n\nÖDÜL\nKesim: bu kez ödül yok\nBu kez ödüllü bir ilk 100'de sıran yok.",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "tr",
+      "lang": "tr",
+      "steps": {
+        "connect": true,
+        "phantom": true,
+        "cutoff": "done",
+        "notices": 1,
+        "presenterOpen": false,
+        "aria": "Bildirimler, 1 okunmamış"
+      },
+      "bell": "BİLDİRİMLER · ÜRÜNDE WEB PUSH\ni\n\nÖDÜL\nKesim: bu kez ödül yok\nBu kez ödüllü bir ilk 100'de sıran yok.",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "ch-notifications",
+      "opened": true,
+      "text": "9:41 ●●● ▲ ▮ ≡ GUIDE ✓ $10,038 40,000 gold 40 H2O Day 1 11 BTC ETH SOL i PRO ACTIVITY ITEM TERMINAL QUANTUM REFORGE INVENTORY LEADERBOARDS WALLET STREAK DAILY CHALLENGE ACHIEVEMENTS HIGHWAY PASS LIVE EVENTS VIP ORDERS CLASH FIGHT ARENA MINERIFT BTC FALL SEFER HUNT TME HONEST PART GAMES TUTORIALS SETTINGS NOTIFICATIONS NOTIFICATIONS 95 · Read All Rewards landed · +40 H2O · Arcade lane 2m 1 READY — LIVE EVENT 10m Cutoff in 5 min · you are #47 1h @ember_line accepted your offer · #0417 3h Fun Train"
+    }
+  ]
+}
