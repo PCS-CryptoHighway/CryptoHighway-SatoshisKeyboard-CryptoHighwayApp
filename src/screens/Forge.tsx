@@ -67,7 +67,7 @@ export function Forge() {
             <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
               <span>{t('scroll.copy', { n: data.scrolls.copy })}</span>
               <span>{t('scroll.boost', { n: data.scrolls.boost })}</span>
-              {keyUnits != null && <span className="text-data">{fmtKeys(keyUnits, currentLang(), 2)}</span>}
+              {keyUnits != null && <span className="text-data">{fmtKeys(keyUnits, currentLang())}</span>}
               <Info id="forge.recipe" />
             </div>
           )}

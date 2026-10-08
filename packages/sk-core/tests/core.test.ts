@@ -38,10 +38,10 @@ describe('format', () => {
     expect(fmtInt(684375, 'en')).toBe('684,375')
     expect(fmtInt(21_000_000, 'en')).toBe('21,000,000')
     expect(fmtNum(0.21, 'en', 2)).toBe('0.21')
-    expect(fmtKeys(21_000_000, 'en')).toBe('0.21 KEYS')
+    expect(fmtKeys(21_000_000, 'en')).toBe('0.2100 KEYS')
     expect(fmtInt(1875, 'tr')).toBe('1.875')
     expect(fmtNum(0.21, 'tr', 2)).toBe('0,21')
-    expect(fmtKeys(21_000_000, 'tr')).toBe('0,21 KEYS')
+    expect(fmtKeys(21_000_000, 'tr')).toBe('0,2100 KEYS')
     expect(KEY_PER_KEYS).toBe(100_000_000)
   })
 

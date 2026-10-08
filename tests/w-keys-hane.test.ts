@@ -96,6 +96,12 @@ function visit(f: ts.SourceFile, fn: (n: ts.Node) => void) {
   }
   go(f)
 }
+// The one open exception (H3): the local cutoff record's `summary`, the Server's text byte for byte.
+const isServerCopy = (p: string, n: ts.Node) => {
+  let up: ts.Node | undefined = n
+  while (up && !(ts.isVariableDeclaration(up) && ts.isIdentifier(up.name))) up = up.parent
+  return p === 'src/store/cutoff.ts' && !!up && ((up as ts.VariableDeclaration).name as ts.Identifier).text === 'serverSummaryKeys'
+}
 const at = (p: string, f: ts.SourceFile, n: ts.Node) => `${p}:${f.getLineAndCharacterOfPosition(n.getStart()).line + 1}`
 
 describe('H2 · KEYS amounts come only from the one formatter (role rule: table, wallet, pack, craft, forge, ⓘ)', () => {
@@ -113,7 +119,7 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
     for (const { p, f } of parsed) {
       if (resolve(ROOT, p) === FORMAT) continue
       visit(f, (n) => {
-        if (ts.isTemplateSpan(n) && /^\s*KEYS\b/.test(n.literal.text)) bad.push(at(p, f, n))
+        if (ts.isTemplateSpan(n) && /^\s*KEYS\b/.test(n.literal.text) && !isServerCopy(p, n)) bad.push(at(p, f, n))
         if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken && ts.isStringLiteralLike(n.right) && /^\s*KEYS\b/.test(n.right.text)) bad.push(at(p, f, n))
       })
     }
@@ -160,7 +166,7 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
         if (!init || !ts.isCallExpression(init) || !ts.isIdentifier(init.expression) || init.expression.text !== 'fmtKeysNumber') bad.push(`${at(src.p, src.f, n)} ${key.text}.${name}`)
       }
     })
-    expect(calls).toBe(5)
+    expect(calls).toBe(4)
     expect(bad).toEqual([])
   })
 
@@ -169,5 +175,41 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
     expect(src).toMatch(/emission\.\$\{period\}[\s\S]{0,200}fmtKeysNumber\(/)
     expect(src).toMatch(/t\('ledger\.keysMinted'\), d\.keysMinted == null \? t\('ledger\.notMeasured'\) : fmtKeysNumber\(/)
     expect(src).toMatch(/figure\.keysTreasurySub', \{ n: fmtKeys\(/)
+  })
+})
+
+// The cutoff record's `summary` is the Server's English line with KEYS at two decimals (Server `kesim.rules` fmtKeys,
+// digits = 2). The screens draw the reward in the app language from the record's numbers; the local record keeps the
+// Server's text (w-odul-kalan C1) through one named copy, which must go the day the Server writes four.
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
+const serverKesim = (() => {
+  try {
+    return execFileSync('git', ['-C', SERVER, 'show', `${REF}:src/features/sk-kesim/kesim.rules.ts`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  } catch {
+    return null
+  }
+})()
+
+describe('H3 · the cutoff reward line: the app language on screen, the Server copy only in the record', () => {
+  it('no screen, component or ⓘ draws a cutoff record’s `summary`; the three draw rewardSummary', () => {
+    const bad: string[] = []
+    for (const { p, f } of parsed) {
+      if (p.startsWith('src/api/') || p === 'src/store/cutoff.ts') continue
+      visit(f, (n) => {
+        if (ts.isPropertyAccessExpression(n) && n.name.text === 'summary') bad.push(`${at(p, f, n)} ${n.getText(f)}`)
+      })
+    }
+    expect(bad).toEqual([])
+    for (const file of ['src/components/fx/CutoffCinematic.tsx', 'src/screens/Profile.tsx', 'src/content/info/live/terminal.ts'])
+      expect(readFileSync(join(ROOT, file), 'utf8'), file).toMatch(/rewardSummary\(\{ totalKey: [^,]+totalKeyUnits, h2o: [^,]+\.h2o, gold: [^}]+goldPaid \}\)/)
+  })
+
+  it.skipIf(serverKesim == null)(`the record copy lives exactly while the Server's summary writes two decimals (${REF})`, () => {
+    const serverTwo = /export function fmtKeys\(keyUnits: number, digits = 2\)/.test(serverKesim!) && /`\+\$\{fmtKeys\(totalKey, 2\)\}`/.test(serverKesim!)
+    const cutoff = readFileSync(join(ROOT, 'src/store/cutoff.ts'), 'utf8')
+    const copy = /const serverSummaryKeys = \(key: number\) => `\$\{fmtNum\(key \/ KEY_PER_KEYS, 'en', 2\)\} KEYS`/.test(cutoff)
+    expect({ serverTwo, copy }).toEqual({ serverTwo, copy: serverTwo })
+    expect(cutoff.match(/serverSummaryKeys\(/g)).toHaveLength(1)
   })
 })

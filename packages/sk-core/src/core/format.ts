@@ -145,8 +145,24 @@ export function fmtDecimalString(text: string, lang: MoneyLang): string {
   return (minus && !zero ? '-' : '') + group(whole.replace(/^0+(?=\d)/, ''), g) + (frac ? decimal + frac : '')
 }
 
-export function fmtKeys(key: number, lang: MoneyLang, digits = 2): string {
-  return `${fmtNum(key / KEY_PER_KEYS, lang, digits)} KEYS`
+// KEYS (KARAR 52 i · SANAL-DOLAR-ISTEMCI-KURALI.md "KEYS sabit hane"): four fixed decimals everywhere, no digits
+// argument — iOS `SKKeysBicim` and Server `keysMetni` write the same. iOS's rounding: integer key units to 0.0001 KEYS
+// (1e4 units), half away from zero, no float; a negative that rounds to zero carries no sign. EN 0.6720 · TR 0,6720.
+const KEYS_DIGITS = 4
+const KEYS_SCALE = 10 ** KEYS_DIGITS // 0.0001 KEYS steps in one KEYS
+const KEYS_STEP = KEY_PER_KEYS / KEYS_SCALE // key units in one 0.0001 KEYS step
+export function fmtKeysNumber(key: number, lang: MoneyLang): string {
+  if (!Number.isFinite(key)) return NOT_A_NUMBER
+  const m = Math.abs(Math.round(key))
+  const tenThousandths = Math.floor((m + KEYS_STEP / 2) / KEYS_STEP)
+  const whole = Math.floor(tenThousandths / KEYS_SCALE)
+  const frac = String(tenThousandths % KEYS_SCALE).padStart(KEYS_DIGITS, '0')
+  const sign = key < 0 && tenThousandths !== 0 ? '-' : ''
+  const { group: g, decimal } = SEPARATORS[lang]
+  return sign + group(String(whole), g) + decimal + frac
+}
+export function fmtKeys(key: number, lang: MoneyLang): string {
+  return Number.isFinite(key) ? `${fmtKeysNumber(key, lang)} KEYS` : NOT_A_NUMBER
 }
 
 export function fmtClock(ms: number): string {

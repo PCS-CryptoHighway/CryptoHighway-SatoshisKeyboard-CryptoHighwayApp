@@ -229,7 +229,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   'wallet.keys': (c) => [
     ...keysRow(L('balance'), keysOf(c.server.balances)),
     ...keysRow(L('keys.inKey'), keyUnitsOf(c.server.balances)),
-    [L('wonAtCutoffs'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.totalKeyUnits, 0), lang(), 2) : UNKNOWN],
+    [L('wonAtCutoffs'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.totalKeyUnits, 0), lang()) : UNKNOWN],
     [L('tokenAccount.label'), c.server.keysAccountOpen == null ? UNKNOWN : c.server.keysAccountOpen ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
   ],
   'wallet.sol': (c) => {
@@ -246,13 +246,13 @@ export const ACCOUNT_LIVE: LiveMap = {
     if (c.server.keysAccountOpen !== false) {
       return [
         [L('tokenAccount.label'), c.server.keysAccountOpen ? L('tokenAccount.open') : UNKNOWN],
-        [L('rent.paid'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.rentKeyUnits, 0), lang(), 4) : UNKNOWN],
+        [L('rent.paid'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.rentKeyUnits, 0), lang()) : UNKNOWN],
       ]
     }
     return [
       [L('tokenAccount.label'), L('tokenAccount.notOpenYet')],
       [L('rent.rent'), `${fmtNumber(TOKEN_ACCOUNT_RENT_SOL, lang(), { min: 0, max: 8 })} SOL`],
-      [L('rent.inKeysNow'), `${fmtNum(rentInKeys(solUsd(c), DEMO.rewards.keysUsd), lang(), 4)} KEYS`],
+      [L('rent.inKeysNow'), fmtKeys(Math.round(rentInKeys(solUsd(c), DEMO.rewards.keysUsd) * KEY_PER_KEYS), lang())],
     ]
   },
   'wallet.nfts': (c) => {

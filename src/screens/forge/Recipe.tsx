@@ -82,8 +82,8 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
       <Line label={t('recipe.usd')} value={fmtUsd(usd, currentLang())} have={balances ? fmtUsd(centsToUsd(balances.usdCents), currentLang()) : undefined} ok={!balances || balances.usdCents >= pre.cost.usd} />
       <Line
         label={t('recipe.keys')}
-        value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, currentLang(), 4) : t('recipe.keysZero')}
-        have={pre.cost.keys > 0 && balances?.keyUnits != null ? fmtKeys(balances.keyUnits, currentLang(), 4) : undefined}
+        value={pre.cost.keys > 0 ? fmtKeys(pre.cost.keys, currentLang()) : t('recipe.keysZero')}
+        have={pre.cost.keys > 0 && balances?.keyUnits != null ? fmtKeys(balances.keyUnits, currentLang()) : undefined}
         ok={pre.cost.keys === 0 || (balances?.keyUnits != null && balances.keyUnits >= pre.cost.keys)}
         info={<Info id="forge.keys" />}
       />

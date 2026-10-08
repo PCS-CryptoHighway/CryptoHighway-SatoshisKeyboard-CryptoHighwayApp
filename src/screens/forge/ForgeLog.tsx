@@ -45,7 +45,7 @@ export function ForgeLog({ log }: { log: Answer<ForgeLogEntry[]> | undefined }) 
                   </td>
                   <td className="py-1.5 text-right">{t('log.odds', { chance: fmtInt(e.chanceBps / 100, currentLang()), roll: e.roll.bps })}</td>
                   <td className="py-1.5 text-right">
-                    {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold, currentLang()), keys: fmtKeys(e.cost.keys, currentLang(), 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold, currentLang()) })}
+                    {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold, currentLang()), keys: fmtKeys(e.cost.keys, currentLang()) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold, currentLang()) })}
                   </td>
                   <td className={`py-1.5 text-right font-bold ${e.success ? 'text-data' : 'text-amber-dim'}`}>{e.success ? t('log.result.success') : t('log.result.fail')}</td>
                 </tr>

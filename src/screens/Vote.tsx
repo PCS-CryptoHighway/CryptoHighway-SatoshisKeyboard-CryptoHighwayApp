@@ -40,7 +40,7 @@ function ResultRow({ r }: { r: VoteResult }) {
         <span className="text-amber">
           {r.winner == null ? t('vote.noVotes') : r.tie ? t('vote.tie') : t('vote.won', { label: r.winner.label, share: fmtInt(r.winner.share * 100, currentLang()) })}
         </span>
-        <span className="block text-[10px] tabular-nums text-amber-dim">{t('vote.resultWeight', { voters: fmtInt(r.voters, currentLang()), weight: fmtKeys(r.totalWeightKeyUnits, currentLang(), 2) })}</span>
+        <span className="block text-[10px] tabular-nums text-amber-dim">{t('vote.resultWeight', { voters: fmtInt(r.voters, currentLang()), weight: fmtKeys(r.totalWeightKeyUnits, currentLang()) })}</span>
       </span>
       <span className={`rounded-sm border px-1.5 py-0.5 text-[9px] tracking-[0.15em] ${r.appliedBy === 'code' ? 'border-data text-data' : 'border-amber-dim text-amber-dim'}`}>
         {r.appliedBy === 'code' ? t('vote.appliedAuto') : t('vote.publicWord')}
@@ -112,26 +112,26 @@ export function Vote() {
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
               {t('vote.forgeKeys')} <Info id="vote.weight" />
             </p>
-            <p className="text-lg font-bold tabular-nums text-amber">{vote ? fmtKeys(forgeKey, currentLang(), 2) : '—'}</p>
+            <p className="text-lg font-bold tabular-nums text-amber">{vote ? fmtKeys(forgeKey, currentLang()) : '—'}</p>
             <p className="text-[10px] text-amber-faint">{t('vote.forgeKeysSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
               {t('vote.locked')} <Info id="vote.lock" />
             </p>
-            <p className="text-lg font-bold tabular-nums text-amber">{vote ? fmtKeys(lockedNow, currentLang(), 2) : '—'}</p>
+            <p className="text-lg font-bold tabular-nums text-amber">{vote ? fmtKeys(lockedNow, currentLang()) : '—'}</p>
             <p className="text-[10px] text-amber-faint">{t('vote.lockedSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
             <p className="text-[10px] tracking-[0.15em] text-amber-dim">{t('vote.inWallet')}</p>
-            <p className="text-lg font-bold tabular-nums text-amber">{haveKeyUnits != null ? fmtKeys(haveKeyUnits, currentLang(), 2) : '—'}</p>
+            <p className="text-lg font-bold tabular-nums text-amber">{haveKeyUnits != null ? fmtKeys(haveKeyUnits, currentLang()) : '—'}</p>
             <p className="text-[10px] text-amber-faint">{vote && !keysInGame ? t('vote.keysNotInGame') : t('vote.inWalletSub')}</p>
           </div>
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
               {t('vote.company')} <Info id="vote.company" />
             </p>
-            <p className="text-lg font-bold tabular-nums text-amber">{fmtKeys(0, currentLang(), 0)}</p>
+            <p className="text-lg font-bold tabular-nums text-amber">{fmtKeys(0, currentLang())}</p>
             <p className="text-[10px] text-amber-faint">{t('vote.companySub')}</p>
           </div>
         </section>
@@ -181,7 +181,7 @@ export function Vote() {
                             </span>
                             <span className="shrink-0 text-right tabular-nums">
                               <span className="block text-amber">{fmtPercent(share * 100, currentLang(), { min: 1, max: 1 })}</span>
-                              <span className="block text-[10px] text-amber-dim">{fmtKeys(o.weightKeyUnits, currentLang(), 0)}</span>
+                              <span className="block text-[10px] text-amber-dim">{fmtKeys(o.weightKeyUnits, currentLang())}</span>
                               <span className="block text-[10px] text-amber-faint">{t('vote.voters', { count: o.voters })}</span>
                             </span>
                           </span>
@@ -192,7 +192,7 @@ export function Vote() {
                 </ul>
                 {mine && (
                   <p className="mt-2 text-[10px] tabular-nums text-amber">
-                    {t('vote.yourWeight', { weight: fmtKeys(mine.weightKeyUnits, currentLang(), 2), locked: fmtKeys(mine.lockedKeyUnits, currentLang(), 2) })}
+                    {t('vote.yourWeight', { weight: fmtKeys(mine.weightKeyUnits, currentLang()), locked: fmtKeys(mine.lockedKeyUnits, currentLang()) })}
                   </p>
                 )}
               </section>
@@ -254,17 +254,17 @@ export function Vote() {
             )}
             <dl className="mt-3 grid grid-cols-2 gap-y-1 text-xs tabular-nums">
               <dt className="text-amber-dim">{t('vote.dlForge')}</dt>
-              <dd className="text-right">{fmtKeys(forgeKey, currentLang(), 2)}</dd>
+              <dd className="text-right">{fmtKeys(forgeKey, currentLang())}</dd>
               <dt className="text-amber-dim">{t('vote.dlLocked')}</dt>
-              <dd className="text-right">{fmtKeys(lockKey, currentLang(), 2)}</dd>
+              <dd className="text-right">{fmtKeys(lockKey, currentLang())}</dd>
               <dt className="flex items-center gap-1.5 font-bold">
                 {t('vote.dlWeight')} <Info id="vote.weight" />
               </dt>
-              <dd className="text-right font-bold">{fmtKeys(weight, currentLang(), 2)}</dd>
+              <dd className="text-right font-bold">{fmtKeys(weight, currentLang())}</dd>
             </dl>
             <p className="mt-2 text-[10px] text-amber-dim">{t('vote.lockNoteServer')}</p>
             {weight <= 0 && <p className="mt-2 text-[11px] text-ember">{keysInGame ? t('vote.noWeight') : t('vote.noWeightNoKeys')}</p>}
-            {tooMuch && <p className="mt-2 text-[11px] text-ember">{t('vote.youHave', { n: fmtKeys(haveKeyUnits ?? 0, currentLang(), 2) })}</p>}
+            {tooMuch && <p className="mt-2 text-[11px] text-ember">{t('vote.youHave', { n: fmtKeys(haveKeyUnits ?? 0, currentLang()) })}</p>}
             <div className="mt-4 flex gap-2">
               <button type="button" disabled={weight <= 0 || tooMuch || busy} onPointerDown={() => void confirm()} className="pressable flex-1 rounded-md bg-amber px-3 py-2.5 font-bold text-ink disabled:opacity-40">
                 {t('vote.confirm')}

@@ -97,7 +97,7 @@ describe('(ii) the ⓘ balance rows read the game server\'s wallet, as the scree
 
   it('wallet.page and bar.wallet: KEYS and H2O are the server\'s', () => {
     for (const id of ['wallet.page', 'bar.wallet']) {
-      expect(value(id, 'KEYS'), id).toBe('2.50 KEYS')
+      expect(value(id, 'KEYS'), id).toBe('2.5000 KEYS')
       expect(value(id, 'H2O'), id).toBe('12.5 H2O')
     }
   })
@@ -109,7 +109,7 @@ describe('(ii) the ⓘ balance rows read the game server\'s wallet, as the scree
   it('the same role: bar.usd, bar.gold, wallet.keys, wallet.connect, wallet.starter', () => {
     expect(value('bar.usd', A('usd.free'))).toBe('$1,234.56')
     expect(value('bar.gold', A('balance'))).toBe(A('unit.gold', { n: '321' }))
-    expect(value('wallet.keys', A('balance'))).toBe('2.50 KEYS')
+    expect(value('wallet.keys', A('balance'))).toBe('2.5000 KEYS')
     expect(value('wallet.keys', A('keys.inKey'))).toBe('250,000,000')
     expect(value('wallet.starter', A('starter.virtualNow'))).toBe('$1,234.56')
     useGame.setState({ wallet: null })

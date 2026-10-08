@@ -127,7 +127,7 @@ export function Wallet() {
                 <ul>
                   <TokenRow symbol="H2O" name="H2O" info={<Info id="wallet.keys" />} note={t('token.inGame')} amount={`${fmtAmount(centiToH2o(w.balances.h2oCenti), currentLang(), 2)} H2O`} />
                   {w.balances.keyUnits != null && (
-                    <TokenRow symbol="KEYS" name="KEYS" info={<Info id="craft.lanes" />} note={t('token.keysInGame')} amount={fmtKeys(w.balances.keyUnits, currentLang(), 2)} />
+                    <TokenRow symbol="KEYS" name="KEYS" info={<Info id="craft.lanes" />} note={t('token.keysInGame')} amount={fmtKeys(w.balances.keyUnits, currentLang())} />
                   )}
                 </ul>
               </section>

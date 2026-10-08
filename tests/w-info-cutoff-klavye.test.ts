@@ -136,15 +136,17 @@ describe('the cutoff rows say what the Profile screen says: the server’s recor
   it('won at cutoffs, rent paid, reward transfers: sums of the server’s records', () => {
     withServer()
     expect(value('bar.h2o', 1)).toBe(`${fmtAmount(3.5, lang(), 2)} H2O`)
-    expect(value('wallet.keys', 2)).toBe(fmtKeys(2_500_000, lang(), 2))
-    expect(value('wallet.rent', 1)).toBe(fmtKeys(1300, lang(), 4))
+    expect(value('wallet.keys', 2)).toBe(fmtKeys(2_500_000, lang()))
+    expect(value('wallet.rent', 1)).toBe(fmtKeys(1300, lang()))
     expect(value('wallet.activity', 0)).toBe('1')
     expect(value('wallet.activity', 1)).toContain(fmtAgoT(12 * 60 * MIN))
   })
 
-  it('the last cutoff: the server’s newest record, its summary and its gold', () => {
+  it('the last cutoff: the server’s newest record, its reward and its gold', () => {
     withServer()
-    expect(value('craft.cutoff', 1)).toBe('Ranked #4 · 2.50 KEYS')
+    // Blok 103 (KARAR 52 i): the reward line from the record's numbers in the app language, as the ceremony and
+    // Profile draw it — not the Server's English `summary` with KEYS at two decimals.
+    expect(value('craft.cutoff', 1)).toBe(`+${fmtKeys(2_500_000, lang())} · +${fmtAmount(3.5, lang(), 2)} H2O · +${fmtAmount(12, lang(), 2)} gold`)
     expect(value('boards.play', 1)).toContain(fmtAmount(3.5, lang()))
     expect(value('boards.play', 1)).toContain(fmtAmount(12, lang()))
     expect(value('boards.records', 1)).toContain(fmtAgoT(12 * 60 * MIN))

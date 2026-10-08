@@ -12,7 +12,7 @@ type Balances = SkBalances | null
 export const usdOf = (b: Balances): string => (b ? fmtUsd(centsToUsd(b.usdCents), lang()) : UNKNOWN)
 export const goldOf = (b: Balances, maxDigits?: number): string => (b ? fmtAmount(b.gold, lang(), maxDigits) : UNKNOWN)
 export const h2oOf = (b: Balances, maxDigits?: number): string => (b ? fmtAmount(centiToH2o(b.h2oCenti), lang(), maxDigits) : UNKNOWN)
-export const keysOf = (b: Balances, digits = 2): string | null => (!b ? UNKNOWN : b.keyUnits == null ? null : fmtKeys(b.keyUnits, lang(), digits))
+export const keysOf = (b: Balances): string | null => (!b ? UNKNOWN : b.keyUnits == null ? null : fmtKeys(b.keyUnits, lang()))
 export const keyUnitsOf = (b: Balances): string | null => (!b ? UNKNOWN : b.keyUnits == null ? null : fmtInt(b.keyUnits, lang()))
 
 // A unit around a known amount; "—" stays bare.

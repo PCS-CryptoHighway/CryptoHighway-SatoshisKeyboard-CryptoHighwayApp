@@ -50,9 +50,9 @@ const voteWeight: LiveFn = ({ game }) => {
   const forgeKey = game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0)
   const lockedKey = game.votes.filter((v) => !v.returned).reduce((n, v) => n + v.lockedKey, 0)
   return [
-    [L('weight.keyboards'), fmtKeys(forgeKey, lang(), 2)],
-    [L('weight.locked'), fmtKeys(lockedKey, lang(), 2)],
-    [L('weight.wallet'), fmtKeys(game.balances.key, lang(), 2)],
+    [L('weight.keyboards'), fmtKeys(forgeKey, lang())],
+    [L('weight.locked'), fmtKeys(lockedKey, lang())],
+    [L('weight.wallet'), fmtKeys(game.balances.key, lang())],
   ]
 }
 
@@ -77,10 +77,10 @@ export const FORGE_LIVE: LiveMap = {
     [L('recipe.usd'), usdOf(server.balances)],
   ],
   'forge.keys': ({ server }) => [
-    [L('keys.first'), fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), lang(), 4)],
+    [L('keys.first'), fmtKeys(Math.round(FORGE_PARAMS.keysFirst * KEY_PER_KEYS), lang())],
     [L('keys.ratio'), fmtNum(FORGE_PARAMS.keysRatio, lang(), 5)],
-    [L('keys.curve'), `${fmtInt(keysForFullCurve(FORGE_PARAMS), lang())} KEYS`],
-    ...keysRow(L('yourKeys'), keysOf(server.balances, 4)),
+    [L('keys.curve'), fmtKeys(Math.round(keysForFullCurve(FORGE_PARAMS) * KEY_PER_KEYS), lang())],
+    ...keysRow(L('yourKeys'), keysOf(server.balances)),
   ],
   'forge.master': ({ game }) => {
     const master = game.masters[0]
@@ -89,7 +89,7 @@ export const FORGE_LIVE: LiveMap = {
     return [
       [L('master.master'), `${tierName(master.tier)} +${fmtInt(master.plus, lang())}`],
       [L('master.caps'), fmtInt(globalLevel(master), lang())],
-      [L('master.nextKeys'), key > 0 ? fmtKeys(key, lang(), 4) : L('none')],
+      [L('master.nextKeys'), key > 0 ? fmtKeys(key, lang()) : L('none')],
     ]
   },
   'forge.dice': dice,
@@ -113,8 +113,8 @@ export const FORGE_LIVE: LiveMap = {
   ],
   'packs.gift': ({ game }) => [[L('gift.label'), game.giftPackOpened ? L('gift.opened') : L('gift.notYet')]],
   'inventory.weight': ({ game }) => [
-    [L('weight.keyboards'), fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), lang(), 4)],
-    [L('weight.master'), fmtKeys(game.masters[0]?.keysSpent ?? 0, lang(), 4)],
+    [L('weight.keyboards'), fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), lang())],
+    [L('weight.master'), fmtKeys(game.masters[0]?.keysSpent ?? 0, lang())],
   ],
   // KARAR 75 (a): the LFA item page opens this one, and nothing is minted on the game server (M2 §9 D8): no SOL
   // price, no mint cost (`mint.solPrice`, `mint.costNow` stay in the catalog; forge.nft, which no screen opens, keeps them).
@@ -124,8 +124,8 @@ export const FORGE_LIVE: LiveMap = {
   'legend.page': keeper,
   'legend.keeper': keeper,
   'legend.handoff': ({ game }) => [
-    [L('handoff.price'), L('handoff.priceValue', { key: fmtInt(LEGEND_PRICE_KEY, lang()), keys: fmtKeys(LEGEND_PRICE_KEY, lang(), 2) })],
-    [L('yourKeys'), fmtKeys(game.balances.key, lang(), 2)],
+    [L('handoff.price'), L('handoff.priceValue', { key: fmtInt(LEGEND_PRICE_KEY, lang()), keys: fmtKeys(LEGEND_PRICE_KEY, lang()) })],
+    [L('yourKeys'), fmtKeys(game.balances.key, lang())],
     [L('handoff.pal'), fmtInt(game.keyboards.filter((k) => k.tier === 'pal' && k.trialEndsAt == null && !k.legend).length, lang())],
   ],
   'legend.shield': ({ game, now }) => {
@@ -134,12 +134,12 @@ export const FORGE_LIVE: LiveMap = {
     return [
       [L('shield.today'), shielded ? L('shield.protected') : L('shield.vulnerable')],
       [L('shield.cutoff'), fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
-      [L('shield.daily'), fmtKeys(PROTECTION_KEY, lang(), 0)],
+      [L('shield.daily'), fmtKeys(PROTECTION_KEY, lang())],
     ]
   },
   'legend.weight': ({ game }) => {
     const held = game.keyboards.find((k) => k.legend)
-    return held ? [[L('legend.weight'), fmtKeys(held.keysSpent, lang(), 2)]] : []
+    return held ? [[L('legend.weight'), fmtKeys(held.keysSpent, lang())]] : []
   },
   'council.seats': ({ game, now, server }) => {
     const { seats } = council(palOwners(game.worldSeed, dayIndex(now)))
@@ -163,7 +163,7 @@ export const FORGE_LIVE: LiveMap = {
     if (!season) return []
     const left = season.to + DEMO.seasons.disputeDays * DAY_MS - ctx.now
     return [
-      [L('season.reward', { season: fmtInt(season.season, lang()) }), `${fmtInt(DEMO.seasons.championKeys, lang())} KEYS`],
+      [L('season.reward', { season: fmtInt(season.season, lang()) }), fmtKeys(Math.round(DEMO.seasons.championKeys * KEY_PER_KEYS), lang())],
       [L('dispute.window'), left > 0 ? L('dispute.left', { left: span(left) }) : L('dispute.closed')],
     ]
   },

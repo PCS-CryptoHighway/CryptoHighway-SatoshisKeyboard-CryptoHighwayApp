@@ -193,7 +193,7 @@ export function Legend() {
                     )}
                   </Requirement>
                   <Requirement ok={req.keys}>
-                    {t('claim.price', { have: legend.claim.haveKeyUnits == null ? '—' : fmtKeys(legend.claim.haveKeyUnits, currentLang(), 2) })}
+                    {t('claim.price', { have: legend.claim.haveKeyUnits == null ? '—' : fmtKeys(legend.claim.haveKeyUnits, currentLang()) })}
                   </Requirement>
                   <Requirement ok={req.wallet}>{t('claim.wallet')}</Requirement>
                   {current && <Requirement ok={req.shieldDown}>{t('claim.noShield')}</Requirement>}

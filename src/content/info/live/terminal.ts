@@ -8,6 +8,7 @@ import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rule
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { fmtDaysT } from '../../../i18n/days'
 import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
+import { rewardSummary } from '../../../store/noticeText'
 import { UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
@@ -237,7 +238,7 @@ export const TERMINAL_LIVE: LiveMap = {
   // The last cutoff: the server's newest record (GET /sk/cutoff/history), the one the Profile screen lists first.
   'craft.cutoff': (ctx) => [
     [L('cutoff.next'), cutoffIn(ctx)],
-    [L('lastCutoff'), ctx.server.cutoffs ? (ctx.server.cutoffs[0]?.summary ?? L('noneYet')) : UNKNOWN],
+    [L('lastCutoff'), ctx.server.cutoffs ? (ctx.server.cutoffs[0] ? rewardSummary({ totalKey: ctx.server.cutoffs[0].totalKeyUnits, h2o: ctx.server.cutoffs[0].h2o, gold: ctx.server.cutoffs[0].goldPaid }) : L('noneYet')) : UNKNOWN],
     [L('cutoff.keys'), ctx.server.keysAccountOpen == null ? UNKNOWN : ctx.server.keysAccountOpen ? L('open') : L('cutoff.keysLater')],
   ],
 

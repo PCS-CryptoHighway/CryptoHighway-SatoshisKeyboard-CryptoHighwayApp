@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { KEY_PER_KEYS, fmtAmount, fmtKeys } from '@ch/sk-core/core/format'
+import { KEY_PER_KEYS, fmtAmount, fmtNum } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { sha256Hex } from '@ch/sk-core/core/sha256'
 import { arcadeBoard } from '@ch/sk-core/rules/arcade'
@@ -20,6 +20,11 @@ import { useGame, utcDayKey, type CutoffRecord, type RewardLine } from './store'
 type PeriodLanes = { tradeAvg: LaneBoard; account: LaneBoard }
 
 const toKey = (keys: number) => Math.round(keys * KEY_PER_KEYS)
+// Open exception (Blok 103, KARAR 52 i): the record's `summary` is the Server's text byte for byte (w-odul-kalan C1),
+// and the Server's `kesim.rules` fmtKeys still writes KEYS with two decimals in English. No screen draws `summary`
+// (they draw `rewardSummary`, four decimals, the app language); this copy closes the day the Server writes four —
+// w-keys-hane H3 reads the Server and turns red while it is still here.
+const serverSummaryKeys = (key: number) => `${fmtNum(key / KEY_PER_KEYS, 'en', 2)} KEYS`
 
 // Pure: final boards in, the lines and totals that land in the wallet out.
 export function buildCutoffRecord(a: {
@@ -110,7 +115,7 @@ export function buildCutoffRecord(a: {
   const totalKey = afterRent - shield.feeKey
   const h2o = Math.round(lines.reduce((n, l) => n + l.h2o, 0) * 100) / 100
   const gold = Math.round(lines.reduce((n, l) => n + l.gold, 0) * 100) / 100
-  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 'en', 2)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 'en', 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 'en', 2)} gold` : ''].filter(Boolean)
+  const parts = [totalKey > 0 ? `+${serverSummaryKeys(totalKey)}` : '', h2o > 0 ? `+${fmtAmount(h2o, 'en', 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 'en', 2)} gold` : ''].filter(Boolean)
   const digest = sha256Hex(`${a.id}:${totalKey}:${h2o}:${gold}`)
 
   return {

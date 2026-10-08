@@ -47,7 +47,7 @@ export function previewForge(s: Snapshot, a: ForgeArgs): ForgePreview {
     (duplicate && s.positions.some((p) => p.keyboardId === duplicate.id) ? 'That copy carries an open position.' : null) ??
     (s.balances.gold + 1e-9 < cost.gold ? `This step needs ${fmtAmount(cost.gold, 'en')} gold.` : null) ??
     (s.balances.usd + 1e-9 < cost.usd ? `This step needs $${fmtAmount(cost.usd, 'en')} in virtual dollars.` : null) ??
-    (s.balances.key < cost.key ? `This step needs ${fmtKeys(cost.key, 'en', 4)}.` : null) ??
+    (s.balances.key < cost.key ? `This step needs ${fmtKeys(cost.key, 'en')}.` : null) ??
     (s.balances.h2o + 1e-9 < mintH2O ? `Minting the Core NFT needs ${fmtAmount(mintH2O, 'en', 1)} H2O.` : null)
 
   return { item, step, cost, chance, minting, mintH2O, duplicate, problem }

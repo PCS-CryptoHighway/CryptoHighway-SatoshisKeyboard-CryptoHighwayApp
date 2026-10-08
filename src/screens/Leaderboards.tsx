@@ -192,7 +192,7 @@ export function Leaderboards() {
                       <span className="min-w-0 flex-1 truncate font-bold">{tm.name}</span>
                       <span className="text-amber-dim">{t('team.active', { n: tm.members })}</span>
                       <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score, currentLang())}</span>
-                      <span className="w-24 text-right text-amber">{laneReward(tm.rank, TEAM_POOL) > 0 ? fmtKeys(Math.round(laneReward(tm.rank, TEAM_POOL) * KEY_PER_KEYS), currentLang(), 1) : ''}</span>
+                      <span className="w-24 text-right text-amber">{laneReward(tm.rank, TEAM_POOL) > 0 ? fmtKeys(Math.round(laneReward(tm.rank, TEAM_POOL) * KEY_PER_KEYS), currentLang()) : ''}</span>
                     </li>
                   ))}
                 </ol>

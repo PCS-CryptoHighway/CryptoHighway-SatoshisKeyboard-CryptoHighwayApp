@@ -11,6 +11,7 @@ import { displayName, fmtLeverage, type Mode } from '@ch/sk-core/rules/keyboard'
 import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
 import { ServerLine } from '../components/guide/ServerLine'
 import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
+import { rewardSummary } from '../store/noticeText'
 import { useGame } from '../store/store'
 import { useTranslation } from '../i18n'
 import { currentLang } from '../i18n/lang'
@@ -295,7 +296,7 @@ export function Profile() {
               <dl className="mt-2 grid grid-cols-3 gap-2 tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
-                  <dd className="text-amber">{fmtKeys(keysEarned, currentLang(), 2)}</dd>
+                  <dd className="text-amber">{fmtKeys(keysEarned, currentLang())}</dd>
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.h2o')}</dt>
@@ -318,7 +319,7 @@ export function Profile() {
                   {cutoffs.slice(0, 6).map((c) => (
                     <li key={c.windowStart} className="flex justify-between gap-2 tabular-nums">
                       <span className="text-amber-dim">{new Date(c.cutoffAt).toISOString().slice(0, 10)}</span>
-                      <span className="min-w-0 truncate text-right">{c.summary}</span>
+                      <span className="min-w-0 truncate text-right">{rewardSummary({ totalKey: c.totalKeyUnits, h2o: c.h2o, gold: c.goldPaid })}</span>
                     </li>
                   ))}
                 </ul>

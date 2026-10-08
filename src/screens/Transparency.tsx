@@ -5,7 +5,7 @@ import { ServerLine } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtAmount, fmtInt, fmtNum, fmtPercent, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtKeys, fmtKeysNumber, fmtNum, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS, utcMidnight } from '@ch/sk-core/rules/competition'
@@ -201,7 +201,7 @@ function Emission() {
             ].map(([period, v]) => (
               <tr key={period} className="border-b border-line/60">
                 <td className="py-1.5 text-amber-dim">{t(`emission.${period}`)}</td>
-                <td className="py-1.5 text-right text-amber">{fmtInt(Number(v), currentLang())}</td>
+                <td className="py-1.5 text-right text-amber">{fmtKeysNumber(Number(v) * KEY_PER_KEYS, currentLang())}</td>
                 <td className="py-1.5 text-right text-amber">{fmtInt(Number(v), currentLang())} USDC</td>
               </tr>
             ))}
@@ -237,7 +237,7 @@ function LedgerFigures({ d }: { d: LedgerDay }) {
     [t('ledger.positions'), t('ledger.marginPaid', { margin: fmtUsd(d.positions.marginUsd, currentLang()), paid: fmtUsd(d.positions.paidUsd, currentLang()) })],
     [t('ledger.events'), t('ledger.stakedPaid', { staked: fmtUsd(d.events.stakedUsd, currentLang()), paid: fmtUsd(d.events.paidUsd, currentLang()) })],
     [t('ledger.launch'), fmtUsd(d.launch.feesUsd, currentLang())],
-    [t('ledger.keysMinted'), d.keysMinted == null ? t('ledger.notMeasured') : fmtAmount(d.keysMinted, currentLang(), 8)],
+    [t('ledger.keysMinted'), d.keysMinted == null ? t('ledger.notMeasured') : fmtKeysNumber(Math.round(d.keysMinted * KEY_PER_KEYS), currentLang())],
     [t('ledger.h2oPaid'), fmtAmount(d.h2oPaid, currentLang(), 2)],
     [t('ledger.goldPaid'), fmtInt(d.goldPaid, currentLang())],
   ]
@@ -449,7 +449,7 @@ export function Transparency() {
       h2oTreasuryOpen: Math.round(r.range(7_600_000, 8_900_000)),
       lockedOpen: Math.round(r.range(170_000, 210_000)),
       lockedDrift: r.range(-2_000, 3_500),
-      asks: [1.0, 1.0, 1.0, 1.01, 1.02].map((p) => ({ price: fmtNum(p, currentLang(), 2), size: `${fmtInt(Math.round(r.range(40, 900)), currentLang())} KEYS` })),
+      asks: [1.0, 1.0, 1.0, 1.01, 1.02].map((p) => ({ price: fmtNum(p, currentLang(), 2), size: fmtKeys(Math.round(r.range(40, 900)) * KEY_PER_KEYS, currentLang()) })),
     }
   }, [seed, todayStart])
 
@@ -512,7 +512,7 @@ export function Transparency() {
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-x-3">
               <span className="font-forge text-4xl font-bold tabular-nums text-amber">{fmtInt(Math.floor(filled), currentLang())}</span>
-              <span className="text-sm text-amber-dim">{t('today.of', { target: fmtInt(Math.round(target), currentLang()) })}</span>
+              <span className="text-sm text-amber-dim">{t('today.of', { target: fmtKeysNumber(Math.round(target) * KEY_PER_KEYS, currentLang()) })}</span>
             </div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-panel-2">
               <div className="h-full origin-left rounded-full bg-amber transition-transform duration-700" style={{ transform: `scaleX(${target > 0 ? filled / target : 0})` }} />
@@ -521,7 +521,7 @@ export function Transparency() {
             <p className="text-[11px] text-amber-dim">{t('today.queue')}</p>
             {target < DAILY && (
               <p className="mt-2 rounded-sm border border-ember/60 px-2 py-1.5 text-[11px] text-ember">
-                {t('today.weak', { covered: fmtInt(Math.round(target), currentLang()), need: fmtInt(DAILY, currentLang()), left: fmtInt(Math.round(DAILY - target), currentLang()) })}
+                {t('today.weak', { covered: fmtKeysNumber(Math.round(target) * KEY_PER_KEYS, currentLang()), need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()), left: fmtKeysNumber(Math.round(DAILY - target) * KEY_PER_KEYS, currentLang()) })}
               </p>
             )}
           </section>
@@ -529,8 +529,8 @@ export function Transparency() {
           <section className="rounded-lg border border-line bg-panel px-3 py-1">
             <ul>
               <Figure label={t('figure.reserve')} info={<Info id="transparency.reserve" />} value={`${fmtInt(Math.round(reserve), currentLang())} USDC`} sub={t('figure.reserveSub')} address={addresses.reserve} />
-              <Figure label={t('figure.stock')} info={<Info id="transparency.stock" />} value={`${fmtInt(Math.round(stock), currentLang())} KEYS`} sub={t('figure.stockSub')} address={addresses.market} />
-              <Figure label={t('figure.keysTreasury')} info={<Info id="transparency.treasuries" />} value={`${fmtInt(keysTreasury, currentLang())} KEYS`} sub={t('figure.keysTreasurySub', { n: fmtInt(DAILY, currentLang()) })} address={addresses.keysTreasury} />
+              <Figure label={t('figure.stock')} info={<Info id="transparency.stock" />} value={fmtKeys(Math.round(stock) * KEY_PER_KEYS, currentLang())} sub={t('figure.stockSub')} address={addresses.market} />
+              <Figure label={t('figure.keysTreasury')} info={<Info id="transparency.treasuries" />} value={fmtKeys(keysTreasury * KEY_PER_KEYS, currentLang())} sub={t('figure.keysTreasurySub', { n: fmtKeys(DAILY * KEY_PER_KEYS, currentLang()) })} address={addresses.keysTreasury} />
               <Figure label={t('figure.h2oTreasury')} info={<Info id="transparency.treasuries" />} value={`${fmtInt(Math.round(h2oTreasury), currentLang())} H2O`} sub={t('figure.h2oTreasurySub')} address={addresses.h2oTreasury} />
               <Figure
                 label={t('figure.referral')}
@@ -539,7 +539,7 @@ export function Transparency() {
                 sub={t('figure.referralSub', { n: fmtInt(Math.round(referral30), currentLang()) })}
                 address={addresses.referral}
               />
-              <Figure label={t('figure.locked')} info={<Info id="transparency.locked" />} value={`${fmtInt(Math.round(locked), currentLang())} KEYS`} sub={t('figure.lockedSub')} address={addresses.vote} />
+              <Figure label={t('figure.locked')} info={<Info id="transparency.locked" />} value={fmtKeys(Math.round(locked) * KEY_PER_KEYS, currentLang())} sub={t('figure.lockedSub')} address={addresses.vote} />
             </ul>
           </section>
         </div>
@@ -563,10 +563,10 @@ export function Transparency() {
             </p>
             {day.short > 0 ? (
               <p className="text-ember sm:col-span-2">
-                {t('history.short', { short: fmtInt(Math.round(day.short), currentLang()), need: fmtInt(DAILY, currentLang()) })}
+                {t('history.short', { short: fmtInt(Math.round(day.short), currentLang()), need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()) })}
               </p>
             ) : (
-              <p className="text-data sm:col-span-2">{t('history.covered', { need: fmtInt(DAILY, currentLang()) })}</p>
+              <p className="text-data sm:col-span-2">{t('history.covered', { need: fmtKeysNumber(DAILY * KEY_PER_KEYS, currentLang()) })}</p>
             )}
           </div>
         </section>

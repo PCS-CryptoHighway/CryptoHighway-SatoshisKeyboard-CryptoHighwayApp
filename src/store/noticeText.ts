@@ -35,13 +35,20 @@ export function droppedNotice(lane: DroppedLane, before: number, rank: number): 
 }
 
 // The reward line is numbers and units only (KEYS, H2O, gold read the same in every language); no reward is a sentence.
-export function rewardNotice(record: { totalKey: number; h2o: number; gold: number; summary: string }): Text {
-  const lang = currentLang()
-  const parts = [
-    record.totalKey > 0 ? `+${fmtKeys(record.totalKey, lang, 2)}` : '',
-    record.h2o > 0 ? `+${fmtAmount(record.h2o, lang, 2)} H2O` : '',
-    record.gold > 0 ? `+${fmtAmount(record.gold, lang, 2)} gold` : '',
-  ].filter(Boolean)
+type Reward = { totalKey: number; h2o: number; gold: number }
+const rewardParts = (r: Reward, lang: ReturnType<typeof currentLang>) =>
+  [r.totalKey > 0 ? `+${fmtKeys(r.totalKey, lang)}` : '', r.h2o > 0 ? `+${fmtAmount(r.h2o, lang, 2)} H2O` : '', r.gold > 0 ? `+${fmtAmount(r.gold, lang, 2)} gold` : ''].filter(Boolean)
+
+export function rewardNotice(record: Reward & { summary: string }): Text {
+  const parts = rewardParts(record, currentLang())
   if (parts.length === 0) return { title: msg('growth:notify.reward.none'), body: msg('growth:notify.reward.noneBody') }
   return { title: msg('growth:notify.reward.title'), body: parts.join(' · ') }
+}
+
+// A cutoff's reward line on a screen (the ceremony, Profile, the ⓘ "last cutoff"), in the app language — the bell's
+// line (KARAR 52 i, Blok 103). The record's `summary` is the Server's English text with KEYS at two decimals
+// (`kesim.rules` fmtKeys), so no screen draws it.
+export function rewardSummary(r: Reward): string {
+  const parts = rewardParts(r, currentLang())
+  return parts.length ? parts.join(' · ') : t('growth:notify.reward.noneBody')
 }
