@@ -119,5 +119,21 @@
   "gift.refused.NOT_FRIEND": "Hediyeler yalnız arkadaşlar arasında geçer: gönderenine döndü.",
   "gift.refused.ACCOUNT_REQUIRED": "Önce oyun hesabını oluştur.",
   "gift.h2oTitle": "H2O HEDİYE ET",
-  "gift.h2oClosed": "H2O hediye etmek oyun sunucusunda henüz açık değil."
+  "gift.h2oClosed": "H2O hediye etmek oyun sunucusunda henüz açık değil.",
+  "notify.bell.aria": "Bildirimler, {{count}} okunmamış",
+  "notify.bell.title": "BİLDİRİMLER · ÜRÜNDE WEB PUSH",
+  "notify.bell.empty": "Henüz bir şey yok. Ödüller, yaklaşan likidasyonlar ve ilk 100'deki yerin için haber alırsın.",
+  "notify.kind.liquidation": "LİKİDASYON",
+  "notify.kind.reward": "ÖDÜL",
+  "notify.kind.dropped": "SIRALAMA",
+  "notify.liquidation.title": "Likidasyon yakın · {{market}} {{side}}",
+  "notify.liquidation.body": "Fiyat ${{price}}, likidasyon ${{liq}}.",
+  "notify.dropped.title.tradeAvg": "İlk 100'ün dışında · işlem PnL ortalaması",
+  "notify.dropped.title.account": "İlk 100'ün dışında · hesap %",
+  "notify.dropped.body": "Sıran #{{before}} → #{{rank}} oldu.",
+  "notify.lane.tradeAvg": "işlem PnL ortalaması",
+  "notify.lane.account": "hesap %",
+  "notify.reward.title": "Ödüller cüzdanına indi",
+  "notify.reward.none": "Kesim: bu kez ödül yok",
+  "notify.reward.noneBody": "Bu kez ödüllü bir ilk 100'de sıran yok."
 }

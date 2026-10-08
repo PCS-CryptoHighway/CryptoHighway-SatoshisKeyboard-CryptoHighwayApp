@@ -42,6 +42,7 @@
   "ai.stopWatching": "İzlemeyi bırak",
   "ai.watchChip": "İZLE {{market}} ✕",
   "ai.removeCondition": "Bu koşulu kaldır",
+  "ai.typing": "› şerit okunuyor…",
   "ai.placeholder": "long sol 250 · brief btc · help",
   "ai.inputAria": "Klavyenin AI'ına komut",
   "ai.send": "Gönder",

@@ -71,6 +71,8 @@ import type { AgentCondition } from '@ch/sk-core/rules/agent'
 import { toggleFollow as toggleFollowList } from '@ch/sk-core/rules/social'
 import { seedHash, unitHash } from '@ch/sk-core/rules/hash'
 import { baseFromPath } from '../core/appPath'
+import type { Msg } from '../i18n/msg'
+import { rewardNotice } from './noticeText'
 
 const STORAGE_KEY = 'sk:state:v2'
 const STORE_VERSION = 4
@@ -187,7 +189,8 @@ export type Balances = { usd: number; gold: number; h2o: number; key: number }
 
 export type TerminalMode = 'fun' | 'ranked'
 
-export type Notice = { id: string; kind: 'liquidation' | 'reward' | 'dropped'; title: string; body: string; at: number; read: boolean }
+// title/body: catalog messages rendered where they are shown (store/noticeText.ts); older saved notices are plain text.
+export type Notice = { id: string; kind: 'liquidation' | 'reward' | 'dropped'; title: Msg; body: Msg; at: number; read: boolean }
 
 export type RewardLine = { lane: string; label: string; rank: number | null; value: number | null; key: number; h2o: number; gold: number; share: number | null }
 
@@ -1128,14 +1131,13 @@ export const useGame = create<GameState>()(
       applyCutoff: (record) => {
         const s = get()
         if (s.cutoffs.some((c) => c.id === record.id)) return
-        const rewarded = record.totalKey > 0 || record.h2o > 0 || record.gold > 0
         set({
           balances: { ...s.balances, key: s.balances.key + record.totalKey, h2o: cents(s.balances.h2o + record.h2o), gold: cents(s.balances.gold + record.gold) },
           competition: { ...s.competition, windowStart: record.cutoffAt, startBalance: s.balances.usd, firstKeysPaid: s.competition.firstKeysPaid || record.grossKey > 0 },
           legend: record.keeper ? { ...s.legend, playerProtectedUntil: record.keeper === 'protected' ? nextCutoffAt(record.cutoffAt) : null } : s.legend,
           cutoffs: [record, ...s.cutoffs].slice(0, 60),
           notices: [
-            { id: `n-${record.id}`, kind: 'reward' as const, title: rewarded ? 'Rewards landed in your wallet' : 'Cutoff: no reward this time', body: record.summary, at: record.cutoffAt, read: false },
+            { id: `n-${record.id}`, kind: 'reward' as const, ...rewardNotice(record), at: record.cutoffAt, read: false },
             ...s.notices,
           ].slice(0, 40),
           cutoffShow: record,

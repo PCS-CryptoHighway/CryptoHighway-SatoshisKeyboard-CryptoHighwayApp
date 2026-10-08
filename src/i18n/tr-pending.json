@@ -6,10 +6,7 @@
     "wallet.sessionUntil",
     "wallet.connectHint",
     "nfts.empty",
-    "activity.kind.SK_ARENA_STAKE",
-    "activity.kind.SK_EVENT_BUY",
     "activity.kind.SK_LEGEND_CLAIM",
-    "activity.kind.SK_FOCUS_STAKE",
     "card.signed"
   ],
   "agent": [
@@ -158,7 +155,6 @@
   ],
   "terminal": [
     "ai.chip.brief",
-    "ai.typing",
     "order.problem.tp.long",
     "order.problem.tp.short",
     "order.problem.sl.long",

@@ -120,5 +120,21 @@
   "gift.refused.NOT_FRIEND": "Gifts pass only between friends: it went back to its sender.",
   "gift.refused.ACCOUNT_REQUIRED": "Create your game account first.",
   "gift.h2oTitle": "GIFT H2O",
-  "gift.h2oClosed": "Gifting H2O is not open on the game server yet."
+  "gift.h2oClosed": "Gifting H2O is not open on the game server yet.",
+  "notify.bell.aria": "Notifications, {{count}} unread",
+  "notify.bell.title": "NOTIFICATIONS · WEB PUSH IN THE PRODUCT",
+  "notify.bell.empty": "Nothing yet. You’ll hear about rewards, close liquidations and your top 100 spot.",
+  "notify.kind.liquidation": "LIQUIDATION",
+  "notify.kind.reward": "REWARD",
+  "notify.kind.dropped": "RANK",
+  "notify.liquidation.title": "Liquidation is close · {{market}} {{side}}",
+  "notify.liquidation.body": "Price ${{price}}, liquidation at ${{liq}}.",
+  "notify.dropped.title.tradeAvg": "Out of the top 100 · trade PnL average",
+  "notify.dropped.title.account": "Out of the top 100 · account %",
+  "notify.dropped.body": "You slipped from #{{before}} to #{{rank}}.",
+  "notify.lane.tradeAvg": "trade PnL average",
+  "notify.lane.account": "account %",
+  "notify.reward.title": "Rewards landed in your wallet",
+  "notify.reward.none": "Cutoff: no reward this time",
+  "notify.reward.noneBody": "No rank in a paid top 100 this time."
 }

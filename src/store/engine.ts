@@ -23,6 +23,7 @@ import { findTokenDef, tokenStateAt } from './tokens'
 import { useGame, type ManipCloseReason } from './store'
 import { AGENT_SAYS } from '@ch/sk-core/rules/agent'
 import { agentSay } from './agentRuntime'
+import { droppedLaneLabel, droppedNotice, liquidationNotice } from './noticeText'
 import { chatReact } from './chatRuntime'
 import { appPath } from '../core/appPath'
 
@@ -126,8 +127,7 @@ export function useGameEngine() {
             if (room > 0 && Math.abs(q.price - m.liqPrice) / room < 0.25) {
               warnedLiquidation.add(current.id)
               play('heartbeat', { gain: 0.7 })
-              const title = `Liquidation is close · ${current.marketId} ${current.side.toUpperCase()}`
-              const body = `Price $${fmtPrice(q.price, 'en')}, liquidation at $${fmtPrice(m.liqPrice, 'en')}.`
+              const { title, body } = liquidationNotice(current.marketId, current.side, q.price, m.liqPrice)
               useGame.getState().pushNotice({ kind: 'liquidation', title, body, at: now })
               pushToast({ tone: 'risk', title, body })
               agentSay(AGENT_SAYS.liquidationClose(current.marketId, current.side, q.price, m.liqPrice), { kind: 'alert' })
@@ -349,19 +349,19 @@ export function useGameEngine() {
           trades: trades.map((t) => ({ pnlPct: t.pnlPct, pnlNet: t.pnlNet, notional: t.size, closedAt: t.closedAt })),
         },
       }).then((b) => {
-        for (const [lane, label, rank] of [
-          ['tradeAvg', 'trade PnL average', b.tradeAvg.you?.rank],
-          ['account', 'account %', b.account.you?.rank],
+        for (const [lane, rank] of [
+          ['tradeAvg', b.tradeAvg.you?.rank],
+          ['account', b.account.you?.rank],
         ] as const) {
           if (rank == null) continue
           const key = `${windowStart}:${lane}`
           const before = lastRanks.get(key)
           lastRanks.set(key, rank)
           if (before != null && before <= 100 && rank > 100) {
-            const title = `Out of the top 100 · ${label}`
-            useGame.getState().pushNotice({ kind: 'dropped', title, body: `You slipped from #${before} to #${rank}.`, at: clock.now() })
+            const { title, body } = droppedNotice(lane, before, rank)
+            useGame.getState().pushNotice({ kind: 'dropped', title, body, at: clock.now() })
             pushToast({ tone: 'risk', title, body: `#${before} → #${rank}` })
-            agentSay(AGENT_SAYS.rankDropped(label, before, rank), { kind: 'alert' })
+            agentSay(AGENT_SAYS.rankDropped(droppedLaneLabel(lane), before, rank), { kind: 'alert' })
           }
         }
       })

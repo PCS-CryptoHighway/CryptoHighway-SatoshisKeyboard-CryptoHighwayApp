@@ -11,6 +11,8 @@ import { feedTokens, findTokenDef, tokenStateAt } from '../../../store/tokens'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
 import { fmtAgoT } from '../../../i18n/ago'
+import { t } from '../../../i18n'
+import { renderMsg } from '../../../i18n/msg'
 
 // Live values for the trial, streak, quests, invite, gift, manipulation and launch sheets.
 
@@ -186,7 +188,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       [L('notify.switch'), game.notifyOptIn ? L('on') : L('off')],
       [L('notify.unread'), int(game.notices.filter((n) => !n.read).length)],
-      [L('latest'), latest ? L('notify.latestValue', { title: latest.title, ago: fmtAgoT(now - latest.at) }) : L('noneYet')],
+      [L('latest'), latest ? L('notify.latestValue', { title: renderMsg(t, latest.title), ago: fmtAgoT(now - latest.at) }) : L('noneYet')],
     ]
   },
   'manip.page': ({ game }) => [

@@ -180,8 +180,9 @@ describe('Y4 · tuş, tuş kapağı, şerit (KARAR 77)', () => {
     expect(tape.map((p) => `${p.ns}:${p.k}`)).toContain('terminal:ai.typing')
     for (const p of tape) {
       expect(isPending(p.ns, p.k), `${p.ns}:${p.k}`).toBe(false)
-      expect(p.tr, `${p.ns}:${p.k}`).toMatch(/şerit/i)
-      expect(p.tr, `${p.ns}:${p.k}`).not.toMatch(/\bbant/i)
+      const tr = p.tr!.toLocaleLowerCase('tr') // ŞERİT has a dotted İ
+      expect(tr, `${p.ns}:${p.k}`).toMatch(/şeri[td]/) // şerit, şeridi
+      expect(tr, `${p.ns}:${p.k}`).not.toMatch(/\bbant/)
     }
     expect(resources.tr.terminal!['ai.typing']).toBe('› şerit okunuyor…')
   })
