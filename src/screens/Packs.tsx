@@ -206,7 +206,7 @@ function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[72] flex flex-col items-center justify-center gap-5 bg-black/90 px-4 font-mono text-amber">
-      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: packName(opening.packId).toUpperCase() }) : packName(opening.packId).toUpperCase()}</p>
+      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: upper(packName(opening.packId)) }) : upper(packName(opening.packId))}</p>
       {phase === 'shake' ? (
         <motion.div
           animate={{ rotate: [0, -4, 4, -6, 6, -3, 3, 0], y: [0, -2, 0, -4, 0] }}

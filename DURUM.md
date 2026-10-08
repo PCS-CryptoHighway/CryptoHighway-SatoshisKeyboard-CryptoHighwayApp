@@ -9,6 +9,7 @@
 - 🔴 nöbet `tests/w-paket-113.test.ts` (P1–P3 · F1–F2 · L1 · A1 · K1): 19 kırmızı / 18 yeşil.
 - **(1) paket kopyası ✓** `info-tr-al` ← b59befa4: `paket` +11 anahtar (ad ×2 · oran ×9), `blurb.cosmetic` TR "Tuş kapakları…" → Y4 açık istisnası (`SERVER_COPY_OPEN`) silindi, satır artık tuş kapağı rolünün iddiasında; w-info-101 P1 karşılaştırması source.json commit'ine taşındı. P1 yeşil.
 - **(2) Packs ad/oran ✓** kart başlığı `paket:ad.<id>`, oran satırı `paket:oran.<paket>.<oran>` (KARAR 82; katalogda yoksa id); DTO `name`/`label` çizilmez, Crate'in kullanılmayan `pack` prop'u kalktı. P2 yeşil.
+- **(5) kasa başlığı ✓** `upper(packName(id))` (caps.ts: metnin kendi dili) → TR "KOZMETİK PAKETİ", EN "COSMETIC PACK". **Aynı rol taraması:** `src` içindeki 41 `toUpperCase()` alıcısı (i18n dışı) tek tek sınıflandı; çevrilen metin yalnız kasa başlığıydı, kalanlar doğası İngilizce (taraf/ticker kodu · piyasa, kademe, lig, eşya adı · tuş kodu) → nöbet P3 alıcı listesini tutar, yeni çevrilen alıcı kırmızı. P3 yeşil.
 
 ## 2026-10-09 · `w-events-strike` ← `w-ns-ayrim` 43af594: Events kripto `detail` TR + Strike `strike:arcade.*` → Server `arcade` tek kaynak, worktree `CryptoHighwayApp-w-events-strike`, Vite 5218 · başsız Chrome 9398 (orkestra local_8d536373, Blok 116; Opus 5.5 · High) — main push YOK
 
