@@ -8,6 +8,7 @@
 **Kaynak:** Blok 129 "görüldü, yapılmadı" (b)(c) · Server `Server-tr-tek-cumle` @ a527bcc7 (vitest kökü) · iOS ac30b063 (salt okundu).
 - 🔴 `ecad9df` nöbet `tests/w-tr-taslak.test.ts` (D1–D6 · B1): **5 kırmızı** (D1 ad ×4 · D2 bayat 18 · D3 yayında 98 · D4 eski EN 6 · D5 dokunulmaz satırlar `arcadeScreen` dosyasında yok); B1 ilk koşuda yeşil (metin doğru, aşağıda).
 - **(1) forge `strike.refused.NO_FUNDS` ✓** taslaktan kalktı (anahtar Blok 119 / KARAR 83'te EN+TR'den kalkmıştı; ret artık Server `ors` + `hata.yetersiz`). Taslak `forge` = yalnız `fairness.override` (SOR, dokunulmadı).
+- **(2) dosya adı = ad alanı ✓** `arcade.json` → `arcadeScreen.json` **ve aynı rolde 3 dosya daha** (Blok 112/114 ad ayrımından kalma): `boards.json` → `leaderboards.json` · `events.json` → `eventsScreen.json` · `terminal.json` → `terminalScreen.json` (anahtarları web ekran ad alanının; aynı adlı `arcade`/`events`/`terminal` artık Server grubu). Yol birlikte değişti: w-tr-pano ROLE `taslak/arcadeScreen:board.empty` · `scripts/tr-pano-mutasyon.mjs` · w-tr-onay-forge O2 · `karne/web/w-tr-onay-forge/mutasyon.py` (129 arşivi koşabilir kalsın). D1 yeşil.
 
 ## 2026-10-09 · `w-tr-onay-forge` ← `w-paket-113` d47bb13: Forge TR onaylı 9 satır + `board.empty` TR taslağı + TR sayı eki yasası S6/S7 aynası (iOS 122) + `strike:arcade.youreIn` rol ölçümü, worktree `CryptoHighwayApp-w-tr-onay-forge`, Vite 5220 · başsız Chrome 9400 (orkestra local_b0792b2c, Blok 129; Opus 5.5 · High) — main push YOK
 
