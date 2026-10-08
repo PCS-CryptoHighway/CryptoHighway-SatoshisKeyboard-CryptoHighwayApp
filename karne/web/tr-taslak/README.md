@@ -13,6 +13,12 @@ sil; parite + dil kapısı testleri yeşil kalmalı. `info` taslakları (64, web
 `scripts/info-tr-al.ts` override alanına TR yazmıyor (`trValue = undefined`) — `web-overrides.json`'a `tr` alanı + betikte okuma
 gerekir (kod işi, ayrı dilim).
 
+## Blok 124 okuması → web Blok 129 (2026-10-09)
+`DENETIM-TR-ONAY-2026-10-09.md` (yazmayan oturum) §E: `forge.json`'un 9 satırı ONAY → `src/i18n/tr/forge.json`'a taşındı,
+pending'den ve buradan çıktı (`tier.look.*` 8 + `log.kind.keyboard` "Klavye"). `fairness.override` SOR (TR = EN; kodda çizen
+yer 0) → burada ve pending'de kalır. §G: `arcade.json › board.empty` (dosya adı Blok 114 öncesi; anahtar `arcadeScreen`)
+TR'si 124 önerisiyle yeniden yazıldı — yazan bu dilim, onay yeni okumada.
+
 ## Onaylanan (393) — taslak değil, kaynaktan
 `scripts/tr-onay.ts` mantığıyla (Server `origin/sk` f7b4404f sk kataloğu + iOS 2.0 `origin/sk` + web'in onaylı namespace'leri):
 aynı EN metnin onaylı TR'si, tek aday, `tr-denetim` sayı/yapı/olumsuzluk denetimi geçti; rol ve bağlam elle denetlendi.
