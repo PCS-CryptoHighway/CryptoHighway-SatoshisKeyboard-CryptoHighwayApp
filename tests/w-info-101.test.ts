@@ -163,19 +163,20 @@ describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it 
     }
   }
 
-  // The rest: the anvil's own catalog lines (the sentence the anvil shows when the Server refuses with that code).
+  // The rest: the anvil's own catalog lines (the sentence the anvil shows when the Server refuses with that code). The
+  // NO_* codes read the Server catalog `ors` since Blok 119 (KARAR 83 e; tests/w-paket-113 F1).
   const CATALOG_CASES: Array<[string, World, Partial<ForgeArgs>]> = [
-    ['anvil.empty', world({ keyboards: [] }), {}],
-    ['strike.refused.NO_BOOST_SCROLL', world({ scrolls: { ...scrolls, boost: 0 } }), { boost: true }],
-    ['strike.refused.NO_COPY_SCROLL', world({ scrolls: { ...scrolls, copy: 0 } }), {}],
-    ['strike.refused.MATERIAL_NOT_IDENTICAL', world(), { material: 'nope' }],
-    ['strike.refused.MATERIAL_IN_USE', world({ keyboards: [kb(), kb({ id: 'k2' })], positions: [{ keyboardId: 'k2' }] }), { material: 'k2' }],
-    ['strike.refused.NO_GOLD', world({ balances: { ...rich, gold: 0 } }), {}],
+    ['forge:anvil.empty', world({ keyboards: [] }), {}],
+    ['ors:engel.boostyok', world({ scrolls: { ...scrolls, boost: 0 } }), { boost: true }],
+    ['ors:engel.copyyok', world({ scrolls: { ...scrolls, copy: 0 } }), {}],
+    ['forge:strike.refused.MATERIAL_NOT_IDENTICAL', world(), { material: 'nope' }],
+    ['forge:strike.refused.MATERIAL_IN_USE', world({ keyboards: [kb(), kb({ id: 'k2' })], positions: [{ keyboardId: 'k2' }] }), { material: 'k2' }],
+    ['ors:engel.goldyok', world({ balances: { ...rich, gold: 0 } }), {}],
   ]
   for (const lang of LANGS) {
     for (const [key, w, a] of CATALOG_CASES) {
-      it(`${lang} · ${key} from the forge catalog`, () => {
-        expect(preview(w, a, lang)).toBe(cat(lang, `forge:${key}`))
+      it(`${lang} · ${key} from the catalog`, () => {
+        expect(preview(w, a, lang)).toBe(cat(lang, key))
       })
     }
     it(`${lang} · minting the Core NFT names the H2O in the language’s numbers`, () => {
@@ -187,7 +188,7 @@ describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it 
   }
 
   it('TR never answers with the English sentence, and the catalog keys exist in both languages', () => {
-    for (const key of ['strike.refused.TRIAL', 'strike.refused.MAX', 'strike.refused.MASTER_MISSING', 'strike.refused.MASTER_LEVEL', 'strike.refused.MASTER_TIER', 'strike.refused.LEGEND_LOST', 'mint.needH2o', 'strike.refused.NO_FUNDS']) {
+    for (const key of ['strike.refused.TRIAL', 'strike.refused.MAX', 'strike.refused.MASTER_MISSING', 'strike.refused.MASTER_LEVEL', 'strike.refused.MASTER_TIER', 'strike.refused.LEGEND_LOST', 'mint.needH2o']) {
       expect(resources.en.forge?.[key], `en ${key}`).toBeTruthy()
       expect(resources.tr.forge?.[key], `tr ${key}`).toBeTruthy()
     }

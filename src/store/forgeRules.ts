@@ -7,6 +7,7 @@ import { mintCostH2O } from '@ch/sk-core/rules/nft'
 import type { Position } from '@ch/sk-core/rules/perps'
 import { i18n } from '../i18n'
 import { currentLang } from '../i18n/lang'
+import { orsEngelKey } from '../screens/forge/orsEngel'
 import type { Balances, Keyboard, Master, Scrolls } from './store'
 
 export type ForgeArgs = { kind: ForgeItemKind; id: string; boost: boolean; material: 'copy' | string; solUsd: number }
@@ -29,6 +30,8 @@ const NO_COST: StepCost = { gold: 0, usd: 0, key: 0 }
 // The forge's refusal line in one language (KARAR 52 b: the app's language, or the one the caller asks for). Rule codes
 // read the anvil's catalog line, the Server's own sentence for that code (engel.rules engelMetni; tests/w-info-101 F1).
 const line = (lang: MoneyLang, key: string, params: Record<string, unknown> = {}) => String(i18n.t(`forge:${key}`, { lng: lang, ...params }))
+// A NO_* code has no forge line: the Server catalog `ors`, by the iOS table (KARAR 83 e).
+const serverLine = (lang: MoneyLang, code: string) => String(i18n.t(orsEngelKey(code), { lng: lang }))
 
 // The Master cap (sk-core capBlocker, the Server's MASTER_* codes): no item goes above the Master's level or tier.
 function masterProblem(kind: ForgeItemKind, step: ForgeStep, master: Forgeable | null, lang: MoneyLang): string | null {
@@ -57,13 +60,13 @@ export function previewForge(s: Snapshot, a: ForgeArgs, lang: MoneyLang = curren
 
   const problem =
     masterProblem(a.kind, step, s.masters[0] ?? null, lang) ??
-    (a.boost && s.scrolls.boost + s.scrolls.boostNft < 1 ? line(lang, 'strike.refused.NO_BOOST_SCROLL') : null) ??
-    (a.material === 'copy' && s.scrolls.copy + s.scrolls.copyNft < 1 ? line(lang, 'strike.refused.NO_COPY_SCROLL') : null) ??
+    (a.boost && s.scrolls.boost + s.scrolls.boostNft < 1 ? serverLine(lang, 'NO_BOOST_SCROLL') : null) ??
+    (a.material === 'copy' && s.scrolls.copy + s.scrolls.copyNft < 1 ? serverLine(lang, 'NO_COPY_SCROLL') : null) ??
     (a.material !== 'copy' && !duplicate ? line(lang, 'strike.refused.MATERIAL_NOT_IDENTICAL') : null) ??
     (duplicate && s.positions.some((p) => p.keyboardId === duplicate.id) ? line(lang, 'strike.refused.MATERIAL_IN_USE') : null) ??
-    (s.balances.gold + 1e-9 < cost.gold ? line(lang, 'strike.refused.NO_GOLD') : null) ??
-    (s.balances.usd + 1e-9 < cost.usd ? line(lang, 'strike.refused.NO_FUNDS') : null) ??
-    (s.balances.key < cost.key ? line(lang, 'strike.refused.NO_KEYS') : null) ??
+    (s.balances.gold + 1e-9 < cost.gold ? serverLine(lang, 'NO_GOLD') : null) ??
+    (s.balances.usd + 1e-9 < cost.usd ? serverLine(lang, 'NO_FUNDS') : null) ??
+    (s.balances.key < cost.key ? serverLine(lang, 'NO_KEYS') : null) ??
     (s.balances.h2o + 1e-9 < mintH2O ? line(lang, 'mint.needH2o', { h2o: fmtAmount(mintH2O, lang, 1) }) : null)
 
   return { item, step, cost, chance, minting, mintH2O, duplicate, problem }

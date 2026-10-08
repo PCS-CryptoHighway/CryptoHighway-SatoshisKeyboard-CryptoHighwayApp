@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Info } from '../../components/info/Info'
 import { fmtAmount, fmtKeys, fmtPercent, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
-import { useTranslation } from '../../i18n'
+import { i18n, useTranslation } from '../../i18n'
+import { orsEngelKey } from './orsEngel'
 import { globalLevel } from '@ch/sk-core/rules/forge'
 import { fmtLeverage, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
 import { centsToUsd, type ForgeItems, type ForgePreview, type SkKeyboard, type SkWallet } from '../../api/ekonomi'
@@ -26,9 +27,10 @@ function Line({ label, value, have, ok = true, info }: { label: string; value: R
   )
 }
 
-// The server's blocker line in the interface language (engel.rules gives both).
+// The server's blocker line in the interface language (engel.rules gives both); without it, the Server catalog line for
+// the code (KARAR 83), never the bare code.
 export function blockerLine(p: ForgePreview, lang: string): string | null {
-  if (!p.blockerText) return p.blocker
+  if (!p.blockerText) return p.blocker == null ? null : String(i18n.t(orsEngelKey(p.blocker), { lng: lang }))
   return lang.startsWith('tr') ? p.blockerText.tr : p.blockerText.en
 }
 

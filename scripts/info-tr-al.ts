@@ -10,6 +10,7 @@
 //                                  `kullanim` lines on info pages, the same table iOS generates (tools/kaynak-izi/izler.py)
 //   src/i18n/{en,tr}/iz.json       the server UI group `iz` (the source-trace labels), a verbatim copy
 //   src/i18n/{en,tr}/paket.json    the server UI group `paket` (pack lines; Packs reads `paket:blurb.<id>`), a verbatim copy
+//   src/i18n/{en,tr}/ors.json      the server UI group `ors` (forge refusals without the Server's sentence, KARAR 83), a verbatim copy
 //   src/content/info/source.json   where it came from: server commit, manifest, counts, pending by reason
 //
 // Idempotent: the output depends only on the server commit and the two web input files
@@ -62,7 +63,7 @@ const REGISTER = 'src/content/sk/kaynak-izi/kayit.json'
 // (iOS tools/sk-bilgi/ayna.py), so the same line is read in the server's own file.
 const REGISTER_INFO_PREFIX = 'IOS/CryptoHighway/SK/Bilgi/icerik/'
 // Server UI groups the web ships as verbatim copies (tests/i18n-parite.test.ts checks them against the server).
-const UI_COPIES = ['iz', 'paket', 'boards', 'kesimKayit', 'arcade', 'events', 'terminal']
+const UI_COPIES = ['iz', 'paket', 'boards', 'kesimKayit', 'arcade', 'events', 'terminal', 'ors']
 
 function notMeasured(message: string): never {
   console.error(`info-tr-al: NOT MEASURED - ${message}`)

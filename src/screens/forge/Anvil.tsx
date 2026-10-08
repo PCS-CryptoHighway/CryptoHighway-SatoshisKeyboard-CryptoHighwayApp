@@ -6,7 +6,7 @@ import { Info } from '../../components/info/Info'
 import { KeyboardArt, type KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { MasterArt } from '../../components/keyboard/MasterArt'
 import { play, unlockAudio } from '../../fx/audio'
-import { t as tGlobal, useTranslation } from '../../i18n'
+import { i18n as i18nGlobal, t as tGlobal, useTranslation } from '../../i18n'
 import { emit } from '../../fx/particles'
 import { fmtLeverage, keyboardName, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
 import type { ApiResult } from '../../api/client'
@@ -14,6 +14,7 @@ import type { ForgeLogEntry, ForgePreview, SkKeyboard } from '../../api/ekonomi'
 import { hotStreak, strikeForge, type Answer } from '../../store/sunucu/ekonomi'
 import { useForgeSelection } from './forgeSelection'
 import { blockerLine } from './Recipe'
+import { orsEngelKey } from './orsEngel'
 import { alpha, palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
 import { fmtNum } from '@ch/sk-core/core/format'
@@ -44,18 +45,19 @@ export function serverWords(r: Extract<ApiResult<unknown>, { ok: false }>, lang:
   return lang.startsWith('tr') ? tr : en
 }
 
-// A refused strike, in one honest line: the server's own blocker text when it is one of its rule codes.
-function refusal(r: Extract<ApiResult<unknown>, { ok: false }>, pre: ForgePreview | null, lang: string): string {
+// A refused strike, in one honest line: the server's own blocker text when it is one of its rule codes. A NO_* code
+// (KARAR 83) has no web copy: the preview's Server sentence when it is the same code, else the Server catalog `ors`.
+export function strikeRefusal(r: Extract<ApiResult<unknown>, { ok: false }>, pre: ForgePreview | null, lang: string): string {
   if (pre && r.code && r.code === pre.blocker) return blockerLine(pre, lang) ?? r.code
   if (r.code && (WORDED_BLOCKERS as readonly string[]).includes(r.code)) {
     const said = serverWords(r, lang)
     if (said) return said
   }
   if (r.code && (PLAIN_BLOCKERS as readonly string[]).includes(r.code)) return tGlobal(`forge:strike.refused.${r.code}`)
-  if (r.code === 'NO_GOLD' || r.code === 'NO_FUNDS' || r.code === 'NO_COPY_SCROLL' || r.code === 'NO_BOOST_SCROLL') return tGlobal(`forge:strike.refused.${r.code}`)
-  // S2-k: the server's own blocker codes for KEYS and the identical-item material; a raced strike answers one of them
-  // with "nothing was spent".
-  if (r.code === 'NO_KEYS' || r.code === 'MATERIAL_REQUIRED' || r.code === 'MATERIAL_NOT_IDENTICAL' || r.code === 'MATERIAL_IN_USE' || r.code === 'STRIKE_ID_REUSED') return tGlobal(`forge:strike.refused.${r.code}`)
+  if (r.code === 'NO_GOLD' || r.code === 'NO_FUNDS' || r.code === 'NO_COPY_SCROLL' || r.code === 'NO_BOOST_SCROLL' || r.code === 'NO_KEYS') return String(i18nGlobal.t(orsEngelKey(r.code), { lng: lang }))
+  // S2-k: the server's own blocker codes for the identical-item material; a raced strike answers one of them with
+  // "nothing was spent".
+  if (r.code === 'MATERIAL_REQUIRED' || r.code === 'MATERIAL_NOT_IDENTICAL' || r.code === 'MATERIAL_IN_USE' || r.code === 'STRIKE_ID_REUSED') return tGlobal(`forge:strike.refused.${r.code}`)
   if (r.code === 'ACCOUNT_REQUIRED') return tGlobal('account:server.accountRequired')
   if (r.reason === 'offline') return tGlobal('forge:strike.offline')
   if (r.reason === 'signed-out') return tGlobal('account:server.signedOut')
@@ -122,7 +124,7 @@ export function Anvil({ item, kind, preview, log }: { item: SkKeyboard | null; k
     const res = await request
     await wait(RESOLVE_MS - (performance.now() - started))
     if (!res.ok) {
-      pushToast({ tone: 'risk', title: refusal(res, pre, i18n.language) })
+      pushToast({ tone: 'risk', title: strikeRefusal(res, pre, i18n.language) })
       setStriking(false)
       return
     }

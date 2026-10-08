@@ -26,8 +26,9 @@ import { i18n, resources } from '../src/i18n'
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const SHA = '4636f503'
-// The ⓘ mirror moved on to Server 105 (sk-keys-hane 67f42daf ⊇ 104; boards/kesimKayit unchanged there, ⓘ KEYS places).
-const MIRROR = '67f42daf'
+// The ⓘ mirror moved on to Server 105 (sk-keys-hane 67f42daf ⊇ 104; boards/kesimKayit unchanged there, ⓘ KEYS places),
+// then to Server 113 (sk-tr-paket-forge b59befa4 ⊇ 105; Blok 119: paket names/odds, the `ors` copy; ⓘ unchanged).
+const MIRROR = 'b59befa4'
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -79,7 +80,7 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server 67f42daf (⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+  it('source.json names Server b59befa4 (⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
     expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
     expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {

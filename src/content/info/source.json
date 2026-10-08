@@ -242,6 +242,7 @@
     "kesimKayit",
     "arcade",
     "events",
-    "terminal"
+    "terminal",
+    "ors"
   ]
 }
