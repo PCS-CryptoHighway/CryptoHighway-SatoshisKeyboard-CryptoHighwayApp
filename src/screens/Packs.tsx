@@ -35,6 +35,12 @@ function openingPriceText(amount: number, currency: OpeningCurrency): string | n
   return isPackCurrency(currency) ? priceText(amount, currency) : null
 }
 
+// A pack's name and an odds row's label are definitions, translated (DERSLER KARAR 82): the Server catalog keys
+// `paket:ad.<id>` and `paket:oran.<pack>.<row>`. The DTO's `name`/`label` are English code names and are not drawn; a
+// pack or row the catalog does not know yet shows its id.
+const packName = (id: string) => (i18n.exists(`paket:ad.${id}`) ? tGlobal(`paket:ad.${id}`) : id)
+const oddsLabel = (packId: string, rowId: string) => (i18n.exists(`paket:oran.${packId}.${rowId}`) ? tGlobal(`paket:oran.${packId}.${rowId}`) : rowId)
+
 // One honest toast for a refused open or sell-back.
 function refusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
   if (r.code === 'INSUFFICIENT_GOLD') return t('packs:toast.needGold')
@@ -58,7 +64,7 @@ function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy
     <section className="flex flex-col rounded-lg border-2 border-line bg-panel-2 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-forge text-xl font-bold text-amber">{pack.name}</h2>
+          <h2 className="font-forge text-xl font-bold text-amber">{packName(pack.id)}</h2>
           {i18n.exists(`paket:blurb.${pack.id}`) && <p className="mt-0.5 text-xs text-amber-dim">{tGlobal(`paket:blurb.${pack.id}`)}</p>}
         </div>
         <Info id="packs.currency" />
@@ -90,7 +96,7 @@ function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy
             <li key={row.id} className="flex items-center justify-between gap-2 tabular-nums">
               <span className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full" style={{ background: RARITY_COLOR[row.rarity] }} />
-                {row.label}
+                {oddsLabel(pack.id, row.id)}
               </span>
               <span className="text-amber-dim">{fmtPercent(row.weightBps / 100, currentLang(), row.weightBps % 100 ? { min: 1, max: 1 } : { min: 0, max: 0 })}</span>
             </li>
@@ -131,7 +137,7 @@ function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy
   )
 }
 
-function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCatalogEntry | undefined; onClose: () => void }) {
+function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void }) {
   const { t } = useTranslation('packs')
   const [phase, setPhase] = useState<'shake' | 'reveal'>('shake')
   const [selling, setSelling] = useState(false)
@@ -200,7 +206,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[72] flex flex-col items-center justify-center gap-5 bg-black/90 px-4 font-mono text-amber">
-      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: (pack?.name ?? opening.packId).toUpperCase() }) : (pack?.name ?? opening.packId).toUpperCase()}</p>
+      <p className="text-[10px] tracking-[0.4em] text-amber-dim">{opening.gift ? t('crate.header.gift', { pack: packName(opening.packId).toUpperCase() }) : packName(opening.packId).toUpperCase()}</p>
       {phase === 'shake' ? (
         <motion.div
           animate={{ rotate: [0, -4, 4, -6, 6, -3, 3, 0], y: [0, -2, 0, -4, 0] }}
@@ -347,7 +353,7 @@ export function Packs() {
           </>
         )}
       </main>
-      <AnimatePresence>{active && <Crate key={active.id} opening={active} pack={packs?.find((p) => p.id === active.packId)} onClose={() => setActive(null)} />}</AnimatePresence>
+      <AnimatePresence>{active && <Crate key={active.id} opening={active} onClose={() => setActive(null)} />}</AnimatePresence>
     </div>
   )
 }

@@ -115,7 +115,7 @@ describe('P3 · capitals by the text’s own language', () => {
   const ENGLISH_BY_NATURE = new Set([
     'r.topic', 'p.topic', 'e.side', 'side', 'p.side', 'held.side', 'c.side', 'tr.side', 'trade.side', 'batteryFor', 'c.then',
     'inst.name', 'market.name', 'm.name', 'leagueOf(elo).name', 'active.name', 'it.activeName', 'tierName(item.tier)', 'tierName(tier)',
-    '(m?.name ?? duel.market)', '(m?.name ?? royale.market)', 'e.key', 'e.target.value', 'names',
+    '(m?.name ?? duel.market)', '(m?.name ?? royale.market)', 'e.key', 'e.target.value', 'names', 'ticker.trim()',
   ])
   it('no other text goes through toUpperCase() (receivers measured 10-09)', () => {
     // The receiver: walk back from `.toUpperCase()` over names, dots, `?.` and balanced brackets.
@@ -142,7 +142,7 @@ describe('P3 · capitals by the text’s own language', () => {
       const text = readFileSync(f, 'utf8')
       for (const m of text.matchAll(/\.toUpperCase\(\)/g)) {
         const recv = receiver(text, m.index)
-        if (!ENGLISH_BY_NATURE.has(recv)) found.push(`${f.slice(ROOT.length + 1)}: ${recv}`)
+        if (!ENGLISH_BY_NATURE.has(recv)) found.push(`${f}: ${recv}`)
       }
     }
     expect(found).toEqual([])
