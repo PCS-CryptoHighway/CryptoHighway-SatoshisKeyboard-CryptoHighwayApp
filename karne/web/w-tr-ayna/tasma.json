@@ -1,0 +1,307 @@
+{
+  "origin": "http://localhost:5205",
+  "at": "2026-10-08T09:08:59.105Z",
+  "rows": [
+    {
+      "width": 393,
+      "lang": "tr",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Bir token piyasaya sür",
+          "w": 369,
+          "h": 72,
+          "lines": 2,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "$AMOWL piyasaya sür",
+          "w": 343,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "lang": "tr",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Bir token piyasaya sür →",
+          "w": 202,
+          "h": 18,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "BİR TOKEN PİYASAYA SÜR",
+          "w": 224,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "lang": "en",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Launch a token",
+          "w": 369,
+          "h": 36,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Launch $AMOWL",
+          "w": 343,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "lang": "en",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Launch a token →",
+          "w": 353,
+          "h": 38,
+          "lines": 2,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "LAUNCH A TOKEN",
+          "w": 152,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "lang": "tr",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Bir token piyasaya sür",
+          "w": 744,
+          "h": 40,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "$AMOWL piyasaya sür",
+          "w": 718,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "lang": "tr",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Bir token piyasaya sür →",
+          "w": 538,
+          "h": 38,
+          "lines": 2,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "BİR TOKEN PİYASAYA SÜR",
+          "w": 224,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Launch a token",
+          "w": 744,
+          "h": 40,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Launch $AMOWL",
+          "w": 718,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Launch a token →",
+          "w": 134,
+          "h": 18,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "LAUNCH A TOKEN",
+          "w": 152,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "lang": "tr",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Bir token piyasaya sür",
+          "w": 1256,
+          "h": 40,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "$AMOWL piyasaya sür",
+          "w": 254,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "lang": "tr",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Bir token piyasaya sür →",
+          "w": 538,
+          "h": 38,
+          "lines": 2,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "BİR TOKEN PİYASAYA SÜR",
+          "w": 224,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "page": "launch",
+      "found": [
+        {
+          "tag": "H1",
+          "text": "Launch a token",
+          "w": 1256,
+          "h": 40,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Launch $AMOWL",
+          "w": 254,
+          "h": 32,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "page": "manipulation",
+      "found": [
+        {
+          "tag": "A",
+          "text": "Launch a token →",
+          "w": 134,
+          "h": 18,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        },
+        {
+          "tag": "A",
+          "text": "LAUNCH A TOKEN",
+          "w": 152,
+          "h": 30,
+          "lines": 1,
+          "overflowX": false,
+          "offscreen": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

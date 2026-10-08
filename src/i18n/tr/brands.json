@@ -10,7 +10,7 @@
   "feePayer": "ağ ücreti ödeyicisi",
   "tokenLock": "token kilidi",
   "tokenLock.loc": "token kilidinde",
-  "bondingLaunch": "bağlanma eğrisiyle çıkış",
+  "bondingLaunch": "bağlanma eğrisiyle lansman",
   "leveragedFlow": "kaldıraçlı akış",
   "perpsVenue": "zincir üstü kaldıraçlı borsa",
   "perpsVenue.loc": "zincir üstü kaldıraçlı borsada",

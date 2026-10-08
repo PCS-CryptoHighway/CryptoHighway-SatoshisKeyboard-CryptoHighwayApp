@@ -1,0 +1,66 @@
+{
+  "origin": "http://localhost:5205",
+  "at": "2026-10-08T09:06:16.777Z",
+  "rows": [
+    {
+      "lang": "tr",
+      "steps": {
+        "connect": null,
+        "passkey": null,
+        "confirm": null,
+        "done": null,
+        "wallet": "connected",
+        "ticker": "AMOWL",
+        "vest": "%20",
+        "launch": "$AMOWL çıkar",
+        "feedLines": [
+          "Bağlanma eğrisiyle çıkış kuralları, sanal dolarla. Alımlar fiyatı eğride yukarı iter, dolan eğri havuza mezun olur ve yaratıcı ücretlerin yarısını kazanır. Pump'lar, sniper'lar ve rug'lar; gerçek hiçbir şey basmadan. Oyun içi piyasa →",
+          "senden · 3 sn önce",
+          "VESTED %20",
+          "senden · 3 sn önce · sanal token, hiçbir şey basılmadı",
+          "yarısı yaratıcıya",
+          "%20 vested",
+          "yaratıcı ücreti"
+        ],
+        "open": "$AMOWL çıkar",
+        "detailLines": [
+          "Bağlanma eğrisiyle çıkış kuralları, sanal dolarla. Alımlar fiyatı eğride yukarı iter, dolan eğri havuza mezun olur ve yaratıcı ücretlerin yarısını kazanır. Pump'lar, sniper'lar ve rug'lar; gerçek hiçbir şey basmadan. Oyun içi piyasa →",
+          "senden · 7 sn önce",
+          "VESTED %20",
+          "senden · 7 sn önce · sanal token, hiçbir şey basılmadı",
+          "yarısı yaratıcıya",
+          "%20 vested",
+          "yaratıcı ücreti"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "steps": {
+        "connect": null,
+        "passkey": null,
+        "confirm": null,
+        "done": null,
+        "wallet": "connected",
+        "ticker": "AMOWL",
+        "vest": "20%",
+        "launch": "$AMOWL your launch · new\n$686.76 (-$313.24)",
+        "feedLines": [
+          "by you · 27s ago",
+          "VESTED 20%",
+          "by you · 27s ago · virtual token, nothing minted",
+          "20% vested"
+        ],
+        "open": "Launch $AMOWL",
+        "detailLines": [
+          "by you · 31s ago",
+          "VESTED 20%",
+          "by you · 31s ago · virtual token, nothing minted",
+          "20% vested"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

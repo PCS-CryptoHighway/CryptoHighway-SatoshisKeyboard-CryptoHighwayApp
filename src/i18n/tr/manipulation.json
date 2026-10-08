@@ -71,8 +71,8 @@
   "page.kicker": "MANİPÜLASYON MODU · FUN",
   "page.badge": "OYUN İÇİ PİYASA",
   "page.title": "Piyasayı oynat",
-  "page.intro": "Oyuncuların çıkardığı sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez.",
-  "page.launchLink": "Bir token çıkar →",
+  "page.intro": "Oyuncuların piyasaya sürdüğü sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez.",
+  "page.launchLink": "Bir token piyasaya sür →",
   "chart.m5": "5dk",
   "show.graduated": "MEZUN",
   "show.movedToPool": "${{ticker}} havuza geçti",
@@ -88,6 +88,6 @@
   "show.creatorSoldFellHolder": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü, çantan da onunla.",
   "records.noPushes": "Henüz adlı itiş yok: bunlar oyun sunucusunun yayımladığı gerçek oyuncu emirleridir.",
   "market.empty": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
-  "market.emptyBody": "Enstrümanlar oyuncuların çıkardığı sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
-  "market.launch": "BİR TOKEN ÇIKAR"
+  "market.emptyBody": "Enstrümanlar oyuncuların piyasaya sürdüğü sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
+  "market.launch": "BİR TOKEN PİYASAYA SÜR"
 }

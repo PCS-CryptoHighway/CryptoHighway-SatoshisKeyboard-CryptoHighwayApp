@@ -17,6 +17,9 @@ import { TRIAL_PATH } from '@ch/sk-core/rules/trial'
 //       "çıkaran" becomes yaratıcı) and a Turkish percent sign stands before the number (%20, KARAR 52 i): no Turkish
 //       line writes "{{x}}%". A key missing from both TR and the pending list falls back to English unseen; that is
 //       `i18n-parite` "TR keys plus pending keys equal EN keys exactly" (a removed TR key goes red there).
+//   (e) KARAR 59 h: launch is "lansman", its verb "piyasaya sür-"; in the launch role "çıkar", "çıkış", "torba" are 0
+//       (çıkış is exit elsewhere). Read by role: every key whose English says launch, plus the brand line the Launch
+//       intro is built from (`brands:bondingLaunch`) and the intro itself.
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER_OWNED = new Set(['info.json', 'iz.json'])
@@ -52,7 +55,7 @@ describe('W-tr-ayna: one role, one Turkish word (KARAR 57, 59)', () => {
   it('(a) stake: no Turkish line in that role says miktar, sermaye, bankrol or bahis', () => {
     const stake = rows().filter((r) => STAKE_EN.test(r.en) && r.tr !== undefined)
     expect(stake.length).toBeGreaterThan(5)
-    const bad = stake.filter((r) => STAKE_TR_FORBIDDEN.test(r.tr!)).map((r) => `${r.file} ${r.key}: ${r.tr}`)
+    const bad = stake.filter((r) => STAKE_TR_FORBIDDEN.test(r.tr!.toLocaleLowerCase('tr'))).map((r) => `${r.file} ${r.key}: ${r.tr}`)
     expect(bad).toEqual([])
   })
 
@@ -92,5 +95,12 @@ describe('W-tr-ayna: one role, one Turkish word (KARAR 57, 59)', () => {
       expect(read('tr', 'launch.json')[key], key).toBeTypeOf('string')
     }
     expect(read('tr', 'launch.json')['feed.vested']).toBe('VESTED %{{pct}}')
+  })
+
+  it('(e) launch: no Turkish line in the launch role says çıkar, çıkış or torba', () => {
+    const launch = rows().filter((r) => r.tr !== undefined && (/launch/i.test(r.en) || (r.file === 'brands.json' && r.key === 'bondingLaunch') || (r.file === 'launch.json' && r.key === 'page.intro')))
+    expect(launch.length).toBeGreaterThan(10)
+    // JS /i does not fold Turkish I/ı ("ÇIKAR" slips past /çıkar/i): lower-case in Turkish first.
+    expect(launch.filter((r) => /çıkar|çıkış|torba/.test(r.tr!.toLocaleLowerCase('tr'))).map((r) => `${r.file} ${r.key}: ${r.tr}`)).toEqual([])
   })
 })
