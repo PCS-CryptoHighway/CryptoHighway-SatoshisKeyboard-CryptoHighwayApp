@@ -220,9 +220,9 @@ function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 420, damping: 16 }}
         style={{ transformOrigin: '50% 100%' }}
-        className="flex flex-col items-center font-mono text-[10px] leading-none font-bold text-amber"
+        className="flex items-center gap-0.5 pb-0.5 font-mono text-[10px] leading-none font-bold text-amber"
       >
-        <Flame className="h-7 w-6" />
+        <Flame className="h-4 w-3.5" />
         <span className="glow whitespace-nowrap">{t('appbar:day', { days })}</span>
       </motion.div>
     </div>,
