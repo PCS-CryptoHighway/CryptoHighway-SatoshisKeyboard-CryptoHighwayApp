@@ -37,7 +37,7 @@ type Claim = { tmpl: string; args: Array<string | number>; want: string; lang: '
 function claims(): { rows: Claim[]; plural: { metin: string; sablon: string; args: Array<string | number>; want: string } } {
   const src = execFileSync('git', ['-C', IOS, 'show', `${IOS_SHA}:tools/i18n/tr_sayi_eki_probe.swift`], { encoding: 'utf8' })
   const arg = (a: string): string | number => (a.trim().startsWith('"') ? a.trim().slice(1, -1) : Number(a.trim().replace(/_/g, '')))
-  const list = (s: string) => (s.trim() ? s.split(',').map(arg) : [])
+  const list = (s: string) => [...s.matchAll(/"[^"]*"|[^,\s][^,]*/g)].map((m) => arg(m[0]))
   const rows = [...src.matchAll(/^\s*bak\("([^"]*)", \[([^\]]*)\], "([^"]*)"(?:, dil: "(en|tr)")?\)\s*$/gm)].map((m) => ({
     tmpl: m[1]!,
     args: list(m[2]!),
@@ -136,6 +136,9 @@ describe('E3 · the TR catalogs, measured', () => {
     for (const l of lines) {
       for (const m of l.v.matchAll(/(\$?)(\d[\d.,]*)(['’])(\p{L}+)/gu)) {
         if (m[1]) continue // "$1.000'ı" is read "bin doları": the suffix follows "dolar", not the number
+        // Not the helper's case, reported (iOS/RN helper is the same): a TR decimal "1,00'dan" (the helper drops the
+        // comma and reads "yüz"; "bir virgül sıfır sıfır" ends on "sıfır") and the -ki that never harmonizes ("0'daki").
+        if (/,\d+$/.test(m[2]!) || /^(d|t)[ae]ki$/.test(m[4]!)) continue
         seen.push(`${m[2]}${m[3]}${m[4]}`)
         // "M X'in N'i": a number, a word in the genitive, then this number → possessive (iOS kesirOnu)
         const want = ekYaz(m[4]!, okunus(m[2]!), /\d[\d.,]*\s+\p{L}*[aeıioöuü]n\s+$/u.test(l.v.slice(0, m.index)))

@@ -12,6 +12,7 @@ import { initReactI18next, useTranslation } from 'react-i18next'
 import { FALLBACK_LANG, LANGS, type Lang, detectLang, normalizeLang, setCurrentLang, storeLang } from './lang'
 import { applySurface } from './surface'
 import pendingFile from './tr-pending.json'
+import { SAYI_EKI, sayiEkiPostProcessor } from './sayiEki'
 
 type Catalog = Record<string, string>
 
@@ -48,7 +49,9 @@ export const LISTED_LANGS: readonly Lang[] = listedLangs()
 const initial = detectLang(LISTED_LANGS)
 setCurrentLang(initial)
 
-void i18next.use(initReactI18next).init({
+// TR number suffix (Blok 112, src/i18n/sayiEki.ts): a TR line `{{n}}'e` reads "3'e", "6'ya" — the post-processor
+// rebuilds the suffix from how the value is read; the catalog text stays as written.
+void i18next.use(initReactI18next).use(sayiEkiPostProcessor).init({
   resources,
   lng: initial,
   fallbackLng: FALLBACK_LANG,
@@ -60,6 +63,8 @@ void i18next.use(initReactI18next).init({
   interpolation: { escapeValue: false },
   returnNull: false,
   initAsync: false,
+  postProcess: [SAYI_EKI],
+  postProcessPassResolved: true,
 })
 
 function followLang(lang: Lang): void {
