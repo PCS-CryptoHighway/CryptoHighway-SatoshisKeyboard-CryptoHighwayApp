@@ -8,6 +8,7 @@ import { TIER_BY_ID, displayName, fmtLeverage, leverageOf, tierName } from '@ch/
 import { LEGEND_PRICE_KEY, PROTECTION_KEY, daysHeld, worldKeepers } from '@ch/sk-core/rules/legend'
 import { mintCostH2O } from '@ch/sk-core/rules/nft'
 import { fmtDaysT } from '../../../i18n/days'
+import { UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap } from './types'
 
@@ -136,11 +137,11 @@ export const FORGE_LIVE: LiveMap = {
     const held = game.keyboards.find((k) => k.legend)
     return held ? [[L('legend.weight'), fmtKeys(held.keysSpent, lang(), 2)]] : []
   },
-  'council.seats': ({ game, now }) => {
+  'council.seats': ({ game, now, server }) => {
     const { seats } = council(palOwners(game.worldSeed, dayIndex(now)))
     const last = seats[COUNCIL_SEATS - 1]
-    // KARAR 21: no seat, no line; never "0 days" for a seat nobody holds.
-    return [[L('council.streak'), fmtDaysT(game.streak.days)], ...(last ? [[L('council.lastSeat', { n: fmtInt(COUNCIL_SEATS, lang()) }), fmtDaysT(last.streak)] as [string, string]] : [])]
+    // KARAR 21: no seat, no line; never "0 days" for a seat nobody holds. The player's streak is the server's one counter.
+    return [[L('council.streak'), server.streak ? fmtDaysT(server.streak.currentStreak) : UNKNOWN], ...(last ? [[L('council.lastSeat', { n: fmtInt(COUNCIL_SEATS, lang()) }), fmtDaysT(last.streak)] as [string, string]] : [])]
   },
   'vote.page': ({ now }) => [[L('vote.closesIn'), span(voteWeek(now).endsAt - now)]],
   'vote.weight': voteWeight,

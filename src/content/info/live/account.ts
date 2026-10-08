@@ -3,13 +3,13 @@ import { WALLET_ROLE, brand } from '../../../i18n/brands'
 import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { fmtDaysT } from '../../../i18n/days'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
-import { nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
+import { streakGold } from '@ch/sk-core/rules/growth'
 import { shortAddress } from '@ch/sk-core/rules/handles'
 import { displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { mintCostH2O, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
-import { trialPhase } from '@ch/sk-core/rules/trial'
-import { TRIAL_PARAGON_ID, utcDayKey, type NftInfo, type WalletKind } from '../../../store/store'
+import { TRIAL_PARAGON_ID, type NftInfo, type WalletKind } from '../../../store/store'
+import { serverTierName, UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
 import { fmtAgoT } from '../../../i18n/ago'
@@ -158,27 +158,30 @@ export const ACCOUNT_LIVE: LiveMap = {
     [L('h2o.valueAt', { price: fmtNum(DEMO.nft.h2oUsd, lang(), 2) }), fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, lang())],
     [L('wonAtCutoffs'), `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O`],
   ],
+  // The trial on the game server's clock (GET /sk/path `trial`), the same the guide draws; "—" before it answers.
   'bar.trial': (c) => {
-    const p = trialPhase(c.game.trialStartedAt, c.now)
-    if (!p) return [[L('status'), L('trial.startsWithStrike')]]
-    if (p.ended || c.game.trialEndedAt != null) return [[L('status'), L('trial.backToForge')]]
+    const guide = c.server.guide
+    if (!guide) return [[L('status'), UNKNOWN]]
+    const t = guide.trial
+    if (!t) return [[L('status'), L('trial.startsWithStrike')]]
+    const left = Date.parse(t.endsAt) - c.now
+    if (t.ended || left <= 0) return [[L('status'), L('trial.backToForge')]]
+    const elapsed = c.now - Date.parse(t.startedAt)
     return [
-      [L('trial.remaining'), fmtClock(p.remaining)],
-      [L('trial.unlocked'), p.unlocked.map((u) => tierName(u.tier)).join(', ')],
-      [L('trial.next'), p.next ? L('trial.nextIn', { tier: tierName(p.next.tier), time: fmtClock(p.next.atMs - p.elapsed) }) : L('none')],
+      [L('trial.remaining'), fmtClock(left)],
+      [L('trial.unlocked'), t.unlocked.map((u) => serverTierName(u.tier)).join(', ')],
+      [L('trial.next'), t.next ? L('trial.nextIn', { tier: serverTierName(t.next.tier), time: fmtClock(Math.max(0, t.next.atMs - elapsed)) }) : L('none')],
     ]
   },
+  // The streak: the server's one counter (GET /sk/streak), the same Day N the top bar's flame and the Streak screen show.
   'bar.streak': (c) => {
-    const s = c.game.streak
-    const kept = s.lastDay === utcDayKey(c.now)
-    const alive = kept || s.lastDay === utcDayKey(c.now - DAY_MS)
-    const days = alive ? s.days : 0
-    const milestone = nextMilestone(days)
+    const s = c.server.streak
+    if (!s) return [[L('streak.streak'), UNKNOWN]]
     return [
-      [L('streak.streak'), fmtDaysT(days)],
-      [L('streak.keptToday'), kept ? L('yes') : L('streak.notYet', { left: fmtDuration(DAY_MS - (c.now % DAY_MS)) })],
-      [kept ? L('streak.tomorrowPays') : L('streak.todayPays'), gold(fmtInt(streakGold(days + 1), lang()))],
-      [L('streak.nextMilestone'), milestone ? L('streak.day', { day: fmtInt(milestone.day, lang()) }) : L('streak.allReached')],
+      [L('streak.streak'), fmtDaysT(s.currentStreak)],
+      [L('streak.keptToday'), s.todayCounted ? L('yes') : L('streak.notYet', { left: fmtDuration(DAY_MS - (c.now % DAY_MS)) })],
+      [s.todayCounted ? L('streak.tomorrowPays') : L('streak.todayPays'), gold(fmtInt(s.todayCounted ? streakGold(s.currentStreak + 1) : s.goldToday, lang()))],
+      [L('streak.nextMilestone'), s.next ? L('streak.day', { day: fmtInt(s.next.day, lang()) }) : L('streak.allReached')],
     ]
   },
   'bar.wallet': (c) => {

@@ -44,6 +44,7 @@
   "streak.nextMilestone": "Sıradaki kilometre taşı",
   "streak.today": "Bugün",
   "streak.todayPaid": "{{n}} gold, ödendi",
+  "streak.todayClaim": "{{n}} gold alınmayı bekliyor",
   "streak.todayOnFirst": "ilk pozisyonunda {{n}} gold",
   "streak.tomorrow": "Yarın",
   "streak.tomorrowIfKept": "Yarın, bugün korunursa",

@@ -91,6 +91,14 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
   return useIlerleme((s) => s.streak)
 }
 
+// What the info sheets' live rows read (content/info/live): the same answers the screens draw, nothing counted here.
+// null where the server has not answered; a row then reads "—", never this browser's own counter.
+export type ServerProgress = { streak: ServerStreak | null; guide: ServerGuide | null; quests: ServerQuest[] | null }
+export function serverProgress(): ServerProgress {
+  const s = useIlerleme.getState()
+  return { streak: s.streak?.data ?? null, guide: s.guide?.data ?? null, quests: s.quests?.data ?? null }
+}
+
 export function useServerGuide(): Answer<ServerGuide> | undefined {
   usePoll('sk/path', GUIDE_MS, fetchGuide, applyGuide)
   return useIlerleme((s) => s.guide)

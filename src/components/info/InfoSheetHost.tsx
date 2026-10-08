@@ -6,6 +6,7 @@ import { clock } from '../../core/clock'
 import { useTranslation } from '../../i18n'
 import { getQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
+import { serverProgress } from '../../store/sunucu/ilerleme'
 import { INFO_SCENE, TraceFlow, TracePage, TraceScene } from '../kaynak-izi/TraceCode'
 import { TraceLayer } from '../kaynak-izi/TraceLayer'
 import { traceCodes } from '../kaynak-izi/table'
@@ -127,7 +128,7 @@ export function InfoSheetHost() {
     // Live values never break a sheet.
     const read = () => {
       try {
-        setValues(live ? live() : registered!({ game: useGame.getState(), now: clock.now(), quote: getQuote }))
+        setValues(live ? live() : registered!({ game: useGame.getState(), now: clock.now(), quote: getQuote, server: serverProgress() }))
       } catch {
         setValues([])
       }

@@ -44,6 +44,7 @@
   "streak.nextMilestone": "Next milestone",
   "streak.today": "Today",
   "streak.todayPaid": "{{n}} gold, paid",
+  "streak.todayClaim": "{{n}} gold to claim",
   "streak.todayOnFirst": "{{n}} gold on your first position",
   "streak.tomorrow": "Tomorrow",
   "streak.tomorrowIfKept": "Tomorrow, if kept today",

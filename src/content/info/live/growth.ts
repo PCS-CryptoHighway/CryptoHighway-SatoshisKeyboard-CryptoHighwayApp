@@ -2,14 +2,12 @@ import { DEMO } from '@ch/sk-core/config/demo-params'
 import { KEY_PER_KEYS, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmtLeverageText, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
-import { FIRST_WEEK, QUESTS, nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
-import { displayName, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
+import { streakGold } from '@ch/sk-core/rules/growth'
+import { TIERS, displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { RUG_DROP, recentChange, tokenStatus } from '@ch/sk-core/rules/launchpad'
 import { MANIP_BY_ID, basePrice, bookAt, positionPnl, priceNow, recentAlarms } from '@ch/sk-core/rules/manip-market'
 import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
-import { trialPhase, visiblePath } from '@ch/sk-core/rules/trial'
 import { fmtDaysT } from '../../../i18n/days'
-import { pathCheck, questSnapshot } from '../../../store/progress'
 import { feedTokens, findTokenDef, tokenStateAt } from '../../../store/tokens'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
@@ -19,7 +17,6 @@ import { fmtAgoT } from '../../../i18n/ago'
 
 const L = liveT('liveGrowth')
 
-const dayKey = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 const pct = (n: number, digits = 1) => fmtPercent(n, lang(), { min: digits, max: digits })
 const int = (n: number) => fmtInt(n, lang())
 const gold = (n: number) => L('gold', { n: fmtAmount(n, lang(), 1) })
@@ -33,14 +30,11 @@ const usdPrice = (n: number) => `$${fmtPrice(n, lang())}`
 const noToken = (): LiveRows => [[L('token'), L('token.none')]]
 // KARAR 29: no instrument is listed until real players' tokens come from the game server; no price is drawn for one.
 const noMarket = (): LiveRows => [[L('market.instruments'), L('market.none')]]
+// A row the game server has not answered: never this browser's own counter.
+export const UNKNOWN = '—'
+// A tier the server names: its name when the rules know it, else the id as sent.
+export const serverTierName = (tier: string) => (TIERS.some((t) => t.id === tier) ? tierName(tier as Tier) : tier)
 const unitOf = (id: string) => L(`unit.${id}`, { n: int(KEY_PER_KEYS) })
-
-// The streak as the Streak screen reads it: a missed day since the last kept one means day 0.
-function streakNow({ game, now }: LiveCtx) {
-  const kept = game.streak.lastDay === dayKey(now)
-  const days = kept || game.streak.lastDay === dayKey(now - DAY_MS) ? game.streak.days : 0
-  return { kept, days }
-}
 
 function manipNow({ game, now }: LiveCtx) {
   const inst = MANIP_BY_ID[game.manipSelected]
@@ -70,17 +64,19 @@ function giftsWaiting({ game, now }: LiveCtx): LiveRows {
 }
 
 export const GROWTH_LIVE: LiveMap = {
-  'trial.path': ({ game, now }) => {
-    const started = game.trialStartedAt
-    const phase = trialPhase(started, now)
-    if (started == null || !phase) return [[L('trial.trial'), L('trial.startsWithStrike')]]
-    const check = pathCheck(game)
-    const minutes = ((game.trialEndedAt ?? now) - started) / 60_000
-    const steps = visiblePath()
+  // The trial and its path as the game server keeps them (GET /sk/path `trial`, `progress`), the same the guide draws.
+  'trial.path': ({ server, now }) => {
+    const guide = server.guide
+    if (!guide) return [[L('trial.stepsDone'), UNKNOWN]]
+    const t = guide.trial
+    const steps: [string, string] = [L('trial.stepsDone'), ofMax(guide.progress.done, guide.progress.total)]
+    if (!t) return [[L('trial.trial'), L('trial.startsWithStrike')], steps]
+    const left = Date.parse(t.endsAt) - now
+    const elapsed = now - Date.parse(t.startedAt)
     return [
-      [L('trial.remaining'), game.trialEndedAt != null ? L('ended') : fmtClock(phase.remaining)],
-      [L('trial.nextUnlock'), phase.next ? L('trial.nextUnlockValue', { tier: tierName(phase.next.tier), clock: fmtClock(phase.next.atMs - phase.elapsed) }) : L('trial.noneLeft')],
-      [L('trial.stepsDone'), ofMax(steps.filter((s) => s.done(check, minutes)).length, steps.length)],
+      [L('trial.remaining'), t.ended || left <= 0 ? L('ended') : fmtClock(left)],
+      [L('trial.nextUnlock'), t.next ? L('trial.nextUnlockValue', { tier: serverTierName(t.next.tier), clock: fmtClock(Math.max(0, t.next.atMs - elapsed)) }) : L('trial.noneLeft')],
+      steps,
     ]
   },
   'trial.unlock': ({ game, now }) => {
@@ -102,49 +98,57 @@ export const GROWTH_LIVE: LiveMap = {
       [L('trial.ownKeyboards'), int(game.keyboards.length - trials.size)],
     ]
   },
-  'streak.page': (ctx) => {
-    const { kept, days } = streakNow(ctx)
-    const next = nextMilestone(days)
+  // The streak, its gold and milestones: the server's one counter (GET /sk/streak), the same Day N the Streak screen draws.
+  'streak.page': ({ server, now }) => {
+    const s = server.streak
+    if (!s) return [[L('streak.streak'), UNKNOWN]]
     return [
-      [L('streak.streak'), fmtDaysT(days)],
-      [L('streak.keptToday'), kept ? L('yes') : L('notYet')],
-      [L('streak.dayEndsIn'), fmtDuration(utcMidnight(ctx.now) + DAY_MS - ctx.now)],
-      [L('streak.nextMilestone'), next ? day(next.day) : L('allReached')],
+      [L('streak.streak'), fmtDaysT(s.currentStreak)],
+      [L('streak.keptToday'), s.todayCounted ? L('yes') : L('notYet')],
+      [L('streak.dayEndsIn'), fmtDuration(utcMidnight(now) + DAY_MS - now)],
+      [L('streak.nextMilestone'), s.next ? day(s.next.day) : L('allReached')],
     ]
   },
-  'streak.gold': (ctx) => {
-    const { kept, days } = streakNow(ctx)
+  'streak.gold': ({ server }) => {
+    const s = server.streak
+    if (!s) return [[L('streak.today'), UNKNOWN]]
+    // goldToday is what the claim pays today; the player claims it (D3), playing alone pays nothing.
+    const today = !s.todayCounted ? 'streak.todayOnFirst' : s.claimedToday ? 'streak.todayPaid' : 'streak.todayClaim'
     return [
-      [L('streak.today'), kept ? L('streak.todayPaid', { n: int(streakGold(days)) }) : L('streak.todayOnFirst', { n: int(streakGold(days + 1)) })],
-      [kept ? L('streak.tomorrow') : L('streak.tomorrowIfKept'), goldInt(streakGold(kept ? days + 1 : days + 2))],
+      [L('streak.today'), L(today, { n: int(s.goldToday) })],
+      [s.todayCounted ? L('streak.tomorrow') : L('streak.tomorrowIfKept'), goldInt(streakGold(s.currentStreak + (s.todayCounted ? 1 : 2)))],
       [L('streak.mostInADay'), goldInt(DEMO.streak.capGold)],
     ]
   },
-  'streak.milestones': (ctx) => {
-    const { days } = streakNow(ctx)
-    const next = nextMilestone(days)
-    const reached = ctx.game.streakMilestones
+  'streak.milestones': ({ server }) => {
+    const s = server.streak
+    if (!s) return [[L('streak.reached'), UNKNOWN]]
+    const reached = s.milestones.filter((m) => m.reachedAt != null)
     return [
-      [L('streak.reached'), reached.length > 0 ? reached.map((d) => day(d)).join(', ') : L('noneYet')],
-      [L('next'), next ? L('streak.nextValue', { day: day(next.day), left: fmtDaysT(next.day - days) }) : L('allReached')],
+      [L('streak.reached'), reached.length > 0 ? reached.map((m) => day(m.day)).join(', ') : L('noneYet')],
+      [L('next'), s.next ? L('streak.nextValue', { day: day(s.next.day), left: fmtDaysT(s.next.daysLeft) }) : L('allReached')],
     ]
   },
-  'quests.page': ({ game }) => {
-    const snapshot = questSnapshot(game)
-    const open = QUESTS.filter((q) => !game.questsClaimed.includes(q.id))
-    const ready = open.filter((q) => q.value(snapshot) >= q.goal)
+  // The SK quests as the server lists them (GET /quests/home, its `sk.` rows), the same the Streak screen draws.
+  'quests.page': ({ server }) => {
+    const quests = server.quests
+    if (!quests) return [[L('quests.claimed'), UNKNOWN]]
+    const open = quests.filter((q) => !q.claimed)
+    const ready = open.filter((q) => q.completed)
     return [
-      [L('quests.claimed'), ofMax(QUESTS.length - open.length, QUESTS.length)],
-      [L('quests.ready'), L('quests.readyValue', { n: int(ready.length), gold: int(ready.reduce((n, q) => n + q.gold, 0)) })],
-      [L('quests.stillToEarn'), goldInt(open.reduce((n, q) => n + q.gold, 0))],
+      [L('quests.claimed'), ofMax(quests.length - open.length, quests.length)],
+      [L('quests.ready'), L('quests.readyValue', { n: int(ready.length), gold: int(ready.reduce((n, q) => n + q.rewardGold, 0)) })],
+      [L('quests.stillToEarn'), goldInt(open.reduce((n, q) => n + q.rewardGold, 0))],
     ]
   },
-  'week.page': ({ game }) => {
-    const snapshot = questSnapshot(game)
-    const next = FIRST_WEEK.find((d) => !d.done(snapshot))
+  // The first week as the server counts it (GET /sk/path `week`), in its words; a row it does not count is not "next".
+  'week.page': ({ server }) => {
+    const week = server.guide?.week
+    if (!week) return [[L('week.done'), UNKNOWN]]
+    const next = week.find((d) => d.done === false)
     return [
-      [L('week.done'), ofMax(FIRST_WEEK.filter((d) => d.done(snapshot)).length, FIRST_WEEK.length)],
-      [L('next'), next ? L('week.nextValue', { day: day(next.day), title: L(`week.task.${next.day}`) }) : L('week.allDone')],
+      [L('week.done'), ofMax(week.filter((d) => d.done === true).length, week.length)],
+      [L('next'), next ? L('week.nextValue', { day: day(next.day), title: next.title }) : week.every((d) => d.done === true) ? L('week.allDone') : UNKNOWN],
     ]
   },
   'invite.page': ({ game }) => {
