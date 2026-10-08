@@ -360,7 +360,8 @@ describe('(4) the trial closes manipulation positions too: the sheet counts them
     const term = readFileSync(join(ROOT, 'src/store/sunucu/terminal.ts'), 'utf8')
     const start = term.slice(term.indexOf('export function startServerTerminal'))
     expect(start).toMatch(/holdPoll\('sk\/manip\/positions', POSITIONS_MS, fetchManipPositions, \(r\) => useServerTerminal\.setState\(\{ manipPositions: said\(r\) \}\), true\)/)
-    expect(term).toMatch(/useServerTerminal\.setState\(\{[^}]*manipPositions: undefined[^}]*\}, true\)/)
+    // Another player's session sees none of these rows.
+    expect(term).toMatch(/subscribeSession\(\(\) => \{[\s\S]*?useServerTerminal\.setState\(\{ positions: undefined, manipPositions: undefined,/)
   })
 
   it('trial.end: terminal + open manipulation positions on a trial keyboard; "—" while either is unanswered', () => {

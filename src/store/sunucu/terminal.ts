@@ -31,6 +31,7 @@ import {
   type TradePage,
   type TriggerPatch,
 } from '../../api/terminal'
+import { fetchManipPositions, type ServerManipPosition } from '../../api/manip'
 import { onFrame } from '../../api/ws'
 import { verifyServerTrade, type Verdict } from '../../core/imza'
 
@@ -52,6 +53,9 @@ const said = <T>(r: ApiResult<T>): Said<T> => (r.ok ? { data: r.data } : { data:
 
 type ServerTerminalState = {
   positions?: Said<ServerPosition[]>
+  // The player's manipulation positions (GET /sk/manip/positions, Server Blok 73): opened on the equipped keyboard like
+  // the terminal's and closed with them when a trial ends (KARAR 75 b). Held with the terminal's positions.
+  manipPositions?: Said<ServerManipPosition[]>
   trades?: Said<TradePage>
   signingKey?: Said<SigningKey>
   // The player's board privacy on the server (S2-b' `SkTerminalPrivacy`): read when the Ranked panel is up.
@@ -74,7 +78,7 @@ const closingHere = new Set<string>()
 subscribeSession(() => {
   closeKeys.clear()
   closingHere.clear()
-  useServerTerminal.setState({ positions: undefined, trades: undefined, signingKey: undefined, privacy: undefined, slots: undefined, verdicts: {} }, true)
+  useServerTerminal.setState({ positions: undefined, manipPositions: undefined, trades: undefined, signingKey: undefined, privacy: undefined, slots: undefined, verdicts: {} }, true)
 })
 
 export const POSITIONS_MS = 5_000
@@ -115,6 +119,7 @@ export function onServerClose(listener: ClosedListener): () => void {
 export function startServerTerminal(): () => void {
   if (TERMINAL_SOURCE !== 'server') return () => {}
   const stopPositions = holdPoll('sk/terminal/positions', POSITIONS_MS, fetchPositions, (r) => useServerTerminal.setState({ positions: said(r) }), true)
+  const stopManip = holdPoll('sk/manip/positions', POSITIONS_MS, fetchManipPositions, (r) => useServerTerminal.setState({ manipPositions: said(r) }), true)
   const stopTrades = holdPoll('sk/terminal/trades', TRADES_MS, (signal) => fetchTrades(TRADE_PAGE, undefined, signal), (r) => useServerTerminal.setState({ trades: said(r) }), true)
   const stopDirty = onFrame('positionsDirty', () => {
     if (!getSession()) return
@@ -131,6 +136,7 @@ export function startServerTerminal(): () => void {
   })
   return () => {
     stopPositions()
+    stopManip()
     stopTrades()
     stopDirty()
     stopClosed()

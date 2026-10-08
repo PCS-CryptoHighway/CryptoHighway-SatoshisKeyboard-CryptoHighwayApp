@@ -32,6 +32,7 @@ import { clock } from '../../core/clock'
 import { useGame } from '../store'
 import type { SkBalances, SkKeyboard } from '../../api/ekonomi'
 import type { ServerPosition, ServerTrade } from '../../api/terminal'
+import type { ServerManipPosition } from '../../api/manip'
 import { useEconomy } from './ekonomi'
 import { useServerTerminal } from './terminal'
 import { m4Crowd, lfkSource, useM4 } from './m4'
@@ -107,6 +108,7 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
 // record has KEYS; false only when every record is on this page (no `nextCursor`) and none has; null otherwise.
 // `trades`: the server's signed trade record page (GET /sk/terminal/trades), as the terminal holds it.
 // `balances`: the wallet's balances (GET /sk/wallet), the ones the top bar and the wallet screen draw.
+// `manipPositions`: the manipulation positions (GET /sk/manip/positions), held with the terminal's (terminal.ts).
 // `lfk`: the LFK page's answer (GET /sk/lfk/me) when the page draws it (m4.ts `lfkSource`), else null: the page is then
 // this browser's game and so are its sheets. `lfkBoard`: the page draws the server's board too (a session and the
 // server crowd source, KARAR 21 — Lfa.tsx `server && crowd`); otherwise the board card is this browser's.
@@ -116,6 +118,7 @@ export type ServerProgress = {
   quests: ServerQuest[] | null
   cutoffs: CutoffRecord[] | null
   positions: ServerPosition[] | null
+  manipPositions: ServerManipPosition[] | null
   keyboards: SkKeyboard[] | null
   keysAccountOpen: boolean | null
   trades: ServerTrade[] | null
@@ -138,6 +141,7 @@ export function serverProgress(): ServerProgress {
     quests: s.quests?.data ?? null,
     cutoffs: s.history?.data?.records ?? null,
     positions: useServerTerminal.getState().positions?.data ?? null,
+    manipPositions: useServerTerminal.getState().manipPositions?.data ?? null,
     keyboards: useEconomy.getState().items?.data?.keyboards ?? null,
     keysAccountOpen: keysAccountOpen(s.history?.data ?? null),
     trades: useServerTerminal.getState().trades?.data?.items ?? null,

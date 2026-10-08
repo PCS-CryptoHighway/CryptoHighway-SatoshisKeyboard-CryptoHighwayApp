@@ -26,7 +26,7 @@ describe('live rows: no English written into code', () => {
 })
 
 describe('live rows: a Turkish page reads Turkish', () => {
-  const ctx = (): LiveCtx => ({ game: useGame.getState(), now: Date.UTC(2026, 9, 8, 12), quote: () => undefined, server: { streak: null, guide: null, quests: null, cutoffs: null, positions: null, keyboards: null, keysAccountOpen: null, trades: null, balances: null, lfk: null, lfkBoard: false } })
+  const ctx = (): LiveCtx => ({ game: useGame.getState(), now: Date.UTC(2026, 9, 8, 12), quote: () => undefined, server: { streak: null, guide: null, quests: null, cutoffs: null, positions: null, keyboards: null, keysAccountOpen: null, trades: null, balances: null, lfk: null, lfkBoard: false, manipPositions: null } })
   const rows = (lang: 'en' | 'tr') => {
     setLang(lang)
     return Object.entries(INFO_LIVE).flatMap(([id, fn]) => (fn!(ctx()) ?? []).map(([k, v]) => ({ id, k, v })))

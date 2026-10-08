@@ -100,10 +100,16 @@ export const GROWTH_LIVE: LiveMap = {
     const t = guide.trial
     const trials = new Set(t?.keyboards.map((k) => k.id) ?? [])
     const left = t ? Date.parse(t.endsAt) - now : 0
+    // KARAR 75 (b), Server Blok 73: the trial's end closes the open terminal AND manipulation positions on its keyboards.
+    const onTrial = (k: { id: string | null } | null) => k?.id != null && trials.has(k.id)
+    const closing =
+      server.positions && server.manipPositions
+        ? server.positions.filter((p) => onTrial(p.keyboard)).length + server.manipPositions.filter((p) => p.status === 'OPEN' && onTrial(p.keyboard)).length
+        : null
     return [
       [L('trial.endsIn'), !t ? L('trial.notStarted') : t.ended || left <= 0 ? L('ended') : fmtClock(left)],
       [L('trial.keyboards'), int(trials.size)],
-      [L('trial.positionsClosing'), server.positions ? int(server.positions.filter((p) => p.keyboard?.id != null && trials.has(p.keyboard.id)).length) : UNKNOWN],
+      [L('trial.positionsClosing'), closing == null ? UNKNOWN : int(closing)],
       [L('trial.ownKeyboards'), server.keyboards ? int(server.keyboards.filter((k) => k.trialEndsAt == null).length) : UNKNOWN],
     ]
   },
