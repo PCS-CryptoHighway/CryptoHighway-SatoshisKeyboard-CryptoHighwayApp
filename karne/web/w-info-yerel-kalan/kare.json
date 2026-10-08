@@ -1,0 +1,162 @@
+{
+  "origin": "http://127.0.0.1:5205",
+  "at": "2026-10-08T12:15:50.172Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.rent",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Cutoff",
+        "pairs": [
+          [
+            "Next cutoff in",
+            "11:44:45"
+          ],
+          [
+            "Last cutoff",
+            "—"
+          ],
+          [
+            "KEYS token account",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "boards.records",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "profile",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Cutoff",
+        "pairs": [
+          [
+            "Next cutoff in",
+            "11:44:37"
+          ],
+          [
+            "Last cutoff",
+            "—"
+          ],
+          [
+            "KEYS token account",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.rent",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Kesim",
+        "pairs": [
+          [
+            "Sonraki kesime kalan",
+            "11:44:21"
+          ],
+          [
+            "Son kesim",
+            "—"
+          ],
+          [
+            "KEYS token hesabı",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "boards.records",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "profile",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Kesim",
+        "pairs": [
+          [
+            "Sonraki kesime kalan",
+            "11:44:11"
+          ],
+          [
+            "Son kesim",
+            "—"
+          ],
+          [
+            "KEYS token hesabı",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
