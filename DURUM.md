@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `web-birlesim` ← `origin/w-tr2` 2fe8cf0 + `origin/web-feragat` b9b7982 (feragat + Şartlar/Gizlilik + KARAR 62 W10), worktree `CryptoHighwayApp-web-birlesim` (orkestra local_640730ca; Opus 5.5 · High) — main push YOK
+
+**Ne yapıldı:** `git merge origin/web-feragat`; 3 çakışma (DURUM, `tr-pending.json`, TR `account.json`), iki taraf korunarak çözüldü (TR çeviri w-tr2'den, yasal etiketler web-feragat'tan, pending üç yönlü küme). Üretilen dosyalar elle seçilmedi: `yasal-ayna --check` Server 2676bc5e ile eşit · `info-tr-al --check` (70f0a1b0) 0 stale. W10 EN çarpanları `Nx` yaptı → w-tr2'nin eski EN'e göre yazılmış **22 TR satırı** KARAR 62'ye çekildi (Nx, kaldıraçta ondalık virgül; EN'de kalkan `dock.server.defaultLeverage` TR'den de kalktı); `karar62-statik` iki satırı ("0.1x", "250.0x") yakaladı, düzeltildi. TR-ONAY'a "Ek 2": feragat/gizlilik TR metinleri (⚖ sunucu metni, dokunulmadı, Reader) + 22 KARAR 62 satırı.
+**Kanıt:** `tsc` 0 · `eslint` 0 hata / 258 uyarı (w-tr2 ile aynı) · `build` ✓ (crowd-guard 0) · `vitest run` **71 dosya · 735/735** (ilk tam koşu 734/735: `karar62-statik` gerçek bulgu, düzeltmeden sonra ikinci koşu; zaman aşımı yok) · canlı dil nöbeti yeşil · ad taraması (`git diff origin/main...HEAD` + satırlar) 0. Kareler `karne/web/web-birlesim/` 12: feragat → Anladım → Profil GİZLİLİK VE POLİTİKALAR, EN+TR × 1280+390 (taze profil, giriş yok; feragat yerel oyun sunucusundan canlı, kabulden sonra yeniden açılmıyor).
+**Açık:** main ← `web-birlesim` ff Reader'da (`BIRLESIM-BETIGI-2.md` Blok 11) · W-dev-dugme dilimi bu dalın üstünde.
+
 ## 2026-10-08 · `w-tr2` TR menü/düğme taşma turu (orkestra local_640730ca; Opus 5.5 · High), aynı worktree — yalnız TR katalog satırı, ürün kodu yok
 
 **Ne yapıldı:** 22 ekran × 1280/1024/768/390 × EN/TR = 176 DOM ölçümü (etiket iki satır mı, ata ya da kendi kutusu kesiyor mu). TR'ye özgü 3 bulgu düzeltildi: `appbar:nav.more` "DAHA FAZLA ▾" → **"DİĞER ▾"** (1280'de 22 ekranda iki satır + sağ ⓘ kesik; orkestra kararı) · `launch:form.connect` + `error.noWallet` "Lansman için cüzdan bağla" (1024/1280 iki satır) · aynı turda bulunan **fazladan $** (`${{cap}}`/`${{value}}`, biçimleyici zaten $ koyuyor → "$$26,6 B") 6 satırda kalktı (rol kuralı: hepsi tarandı). Tarama sonrası TR'ye özgü kırılma **0**.
