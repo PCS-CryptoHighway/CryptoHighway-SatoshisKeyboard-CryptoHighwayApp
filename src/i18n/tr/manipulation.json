@@ -76,7 +76,7 @@
   "chart.m5": "5dk",
   "show.graduated": "MEZUN",
   "show.movedToPool": "${{ticker}} havuza geçti",
-  "show.marketCap": "piyasa değeri ${{cap}} · sanal token",
+  "show.marketCap": "piyasa değeri {{cap}} · sanal token",
   "show.rugged": "RUG",
   "show.creatorGraduated": "Lansmanın eğrisini doldurdu. Her işlem ücretinin yarısı sana gelmeye devam eder.",
   "show.holderGraduated": "Çantandaki bir token eğrisini doldurdu ve havuza geçti.",

@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-tr2` TR menü/düğme taşma turu (orkestra local_640730ca; Opus 5.5 · High), aynı worktree — yalnız TR katalog satırı, ürün kodu yok
+
+**Ne yapıldı:** 22 ekran × 1280/1024/768/390 × EN/TR = 176 DOM ölçümü (etiket iki satır mı, ata ya da kendi kutusu kesiyor mu). TR'ye özgü 3 bulgu düzeltildi: `appbar:nav.more` "DAHA FAZLA ▾" → **"DİĞER ▾"** (1280'de 22 ekranda iki satır + sağ ⓘ kesik; orkestra kararı) · `launch:form.connect` + `error.noWallet` "Lansman için cüzdan bağla" (1024/1280 iki satır) · aynı turda bulunan **fazladan $** (`${{cap}}`/`${{value}}`, biçimleyici zaten $ koyuyor → "$$26,6 B") 6 satırda kalktı (rol kuralı: hepsi tarandı). Tarama sonrası TR'ye özgü kırılma **0**.
+**Dokunulmayan (liste `TR-ONAY-2026-10-08.md` › Ek):** Dev alımı `$1.000,00`/`$5.000,00` kutudan taşıyor — **EN'de de** (`$1,000.00`), sayı biçimi/yerleşim kodu → kod dilimi (KARAR 52/62) · satır içi nesir bağlantıları · iki dilde ortak bildirim satırı · 390'da marka sekmeleri.
+**Kanıt:** `tsc` 0 · `vitest run` **69 dosya · 714/714** (tek koşu, yeniden koşu yok) · kareler `karne/web/w-tr2/menu-tasma/` (öncesi 4 + sonrası 24) · ham ölçüm `tarama-once.jsonl` / `tarama-sonra.jsonl` + `tara.mjs` · ad taraması 0.
+**Açık:** (1) Dev alımı düğme taşması (EN+TR) → kod dilimi. (2) `w-tr2` → `main` ff Reader'da.
+
 ## 2026-10-08 · `w-tr2` ← `origin/main` e0d1d66 (canlı dil + W-K6) birleşimi + TR onay tablosu, worktree `CryptoHighwayApp-tr2` (Opus 5.5 · High; orkestra işi, main push YOK)
 
 **Ne yapıldı:** `git merge origin/main` (w-tr2 84 önde, main 21 önde). 4 çakışma iki taraf korunarak: TR `appbar`/`landing` main'in canlı dil satırları (`badge.virtual`, şerit "Canlı veri · Sanal $") + w-tr2 çevirileri; `tr-pending.json` üç yönlü küme birleşimi (her namespace'te pending = EN − TR, 26/26 tutarlı; toplam **218**); DURUM iki tarafın bölümleri. main'in canlı dil nöbeti w-tr2'nin 16 onaylı TR satırında "Günlük Seri / seri" yakaladı → **KARAR 60 (b)** uygulandı (Daily Streak / DAILY STREAK / "Streak ve görevler"; eski hâller tabloda). TR onay tablosu: `TR-ONAY-2026-10-08.md` — main'e göre eklenen **2020** TR satırı (anahtar · EN · TR · ekran · not), değişen 0, hukuki (Şartlar/Gizlilik/feragat) **0**, feragat benzeri oyun içi 4, sığma bulgusu 1.
