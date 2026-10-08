@@ -127,6 +127,10 @@ describe('(1) the LFK sheets read the page\'s own source', () => {
     setSession(null)
     expect(serverProgress().lfk).toBeNull()
     expect(serverProgress().lfkBoard).toBe(false)
+    // An answer still in the store with nobody signed in is not the page's source (Lfa.tsx `own && me`).
+    useM4.setState({ lfk: { data: ME as never } })
+    expect(serverProgress().lfk).toBeNull()
+    expect(serverProgress().lfkBoard).toBe(false)
     setSession({ uid: 'u', token: async () => 't' })
     useM4.setState({ lfk: undefined })
     expect(serverProgress().lfk).toBeNull()
