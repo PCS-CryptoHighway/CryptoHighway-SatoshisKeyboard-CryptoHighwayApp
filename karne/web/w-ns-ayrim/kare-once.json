@@ -1,0 +1,226 @@
+{
+  "origin": "http://127.0.0.1:5217",
+  "at": "2026-10-08T21:05:12.634Z",
+  "rows": [
+    {
+      "name": "leaderboards",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "Trade PnL average",
+          "right": 146,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Account %",
+          "right": 232,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Team",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Cryptomarket",
+          "right": 113,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipulation",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 330,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 389,
+          "lines": 2,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 448,
+          "lines": 2,
+          "visible": false
+        },
+        {
+          "text": "Volume",
+          "right": 74,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Win rate",
+          "right": 152,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "DAILY",
+          "right": 68,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "WEEKLY",
+          "right": 135,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "MONTHLY",
+          "right": 209,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "ALL TIME",
+          "right": 291,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [
+        "PvP Arena"
+      ],
+      "chipsTwoLines": [
+        "Merge Fall",
+        "PvP Arena"
+      ]
+    },
+    {
+      "name": "leaderboards",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0,
+      "chips": [
+        {
+          "text": "İşlem PnL ortalaması",
+          "right": 166,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Hesap %",
+          "right": 238,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Takım",
+          "right": 297,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "CryptoMarket",
+          "right": 113,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Arcade",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Manipülasyon",
+          "right": 284,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "LFK",
+          "right": 330,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Merge Fall",
+          "right": 389,
+          "lines": 2,
+          "visible": true
+        },
+        {
+          "text": "PvP Arena",
+          "right": 448,
+          "lines": 2,
+          "visible": false
+        },
+        {
+          "text": "Hacim",
+          "right": 67,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "Kazanma oranı",
+          "right": 179,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "GÜNLÜK",
+          "right": 75,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "HAFTALIK",
+          "right": 157,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "AYLIK",
+          "right": 217,
+          "lines": 1,
+          "visible": true
+        },
+        {
+          "text": "TÜM ZAMANLAR",
+          "right": 329,
+          "lines": 1,
+          "visible": true
+        }
+      ],
+      "chipsHidden": [
+        "PvP Arena"
+      ],
+      "chipsTwoLines": [
+        "Merge Fall",
+        "PvP Arena"
+      ]
+    }
+  ]
+}
