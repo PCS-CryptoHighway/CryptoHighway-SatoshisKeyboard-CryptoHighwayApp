@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-lang` ← `origin/web-birlesim`: W-lang + W-tr-yuzde + TR büyük İ, worktree `CryptoHighwayApp-w-lang`, Vite 5206 (orkestra local_c0a2c8fd; Opus 5.5 · High) — main push YOK
+
+**(a) W-lang ✅ e1d42cb:** geliştirme/önizleme sunucusunun `/` → `/fun` sıçraması sorguyu düşürüyordu; artık `/?lang=tr` → `/fun?lang=tr` (`scripts/mode-addresses.ts`, `vite.config.ts`ten ayrıldı). Üretimde Server `sk-web` `/` yönlendirmesi yapmıyor (yalnız `/fun*`, `/ranked*`, `/game/*`), eşi yok. Sıra değişmedi: `?lang=` > kalıcı tercih > tarayıcı dili (`src/i18n/lang.ts`). Kanıt: `tests/w-lang.test.ts` önce 2 kırmızı → 3/3 · tarayıcı 5206 `/?lang=tr` → `html lang=tr`, "CANLI VERİ · SANAL $".
+**(b) W-tr-yuzde:** sürüyor. **(c) TR büyük İ:** sürüyor (klavye tuşunda "SHİFT" görüldü).
+
 ## 2026-10-08 · W-dev-dugme — Lansman "Dev alımı" düğmeleri tutarı kısaltmadan sığar, dal `web-dev-dugme` ← `web-birlesim` e32e5b8, worktree `CryptoHighwayApp-web-dev-dugme` (orkestra local_640730ca; Opus 5.5 · High)
 
 **Ne yapıldı:** `$1,000.00`/`$5,000.00` (TR `$1.000,00`/`$5.000,00`) 1024/1280'de dar form sütununda düğmeden taşıyordu (EN+TR). Orkestra kararı: tutar kısaltılmaz (KARAR 52 kesin değer) → yerleşim sığdırır. `Launch.tsx` dev alımı satırı container query: sütun 20rem altındaysa 2×2, üstündeyse 1×4; düğme içi `whitespace-nowrap`; yazı rolü ve boyutu aynı. Aynı roldeki öteki tutar düğmeleri tarandı: Arcade/ilk adım stake satırı otomatik genişlikli flex (taşmıyor), Lansman detay alım satırı `fmtUsdShort` (kısa biçim) — taramada 0.
