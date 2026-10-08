@@ -196,8 +196,10 @@ describe('E3 · the TR catalogs, measured', () => {
   const files = readdirSync(join(ROOT, 'src/i18n/tr')).filter((f) => f.endsWith('.json'))
   const lines = files.flatMap((f) => Object.entries(JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr', f), 'utf8')) as Record<string, string>).map(([k, v]) => ({ at: `${f}:${k}`, v })))
 
-  it('no TR catalog line writes a suffix after a placeholder today (10-08: 0)', () => {
-    expect(lines.filter((l) => /\}\}['’]\p{L}/u.test(l.v)).map((l) => l.at)).toEqual([])
+  // 10-08 and 10-09: no such line. Since Blok 129 a new one is allowed only with its own claims (S6 · W_LIVE).
+  it('a TR catalog line with a suffix after a placeholder is one the S6 table holds', () => {
+    const held = new Set(Object.keys(W_LIVE).map((k) => `${k.slice(0, k.indexOf(':'))}.json:${k.slice(k.indexOf(':') + 1)}`))
+    expect(lines.filter((l) => /\}\}['’]\p{L}/u.test(l.v) && !held.has(l.at)).map((l) => l.at)).toEqual([])
   })
 
   it('every literal number with a suffix already agrees with the helper (outside $ amounts)', async () => {
