@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 // W-tr-pano (2026-10-08): Turkish "tahta" by role (KARAR 59 n + o), mirror of Server Blok 71 (`tests/sk/tr-pano.test.ts`)
 // and RN Blok 77 (`tools/nobet/tr_pano.py`).
-//   leaderboard / ranking "board"        → tablo   (ARCADE TABLOSU, "Tablo yükleniyor…", "Tabloda görünmek için…")
+//   leaderboard / ranking "board"        → tablo   (ARCADE TABLOSU, menu BOARDS → TABLOLAR, "Tablo yükleniyor…")
 //   quest board / Daily Challenge board  → pano    (no Turkish web line carries this role today)
 //   play field (BTC Fall, Merge Fall)    → tahta STAYS, named exceptions below
 // English and keys are not touched (59 o).
@@ -60,6 +60,7 @@ export const EXCEPTIONS: Record<string, string> = {
 
 const TABLO = 'tablo'
 export const ROLE: Record<string, 'tablo' | 'pano'> = {
+  'tr/appbar:nav.boards': TABLO, // 59 n: menu/drawer BOARDS → TABLOLAR (not PANOLAR)
   'tr/arcade:board.title': TABLO,
   'tr/boards:loadingBoard': TABLO,
   'tr/boards:empty': TABLO,
