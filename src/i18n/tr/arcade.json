@@ -46,7 +46,7 @@
   "history.jackpot": "JACKPOT {{profit}}",
   "history.running": "koşuyor",
   "history.waiting": "kilit bekleniyor",
-  "board.title": "ARCADE TAHTASI · BUGÜN",
+  "board.title": "ARCADE TABLOSU · BUGÜN",
   "board.footer": "bugün {{n}} oyuncu · kesimde H2O ve gold öder",
   "desk.liveEntriesEmpty": "Henüz başka giriş yok. Girişler oyun sunucusundan gelir."
 }
