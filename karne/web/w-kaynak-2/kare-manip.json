@@ -1,0 +1,80 @@
+{
+  "origin": "http://127.0.0.1:5209",
+  "at": "2026-10-08T13:47:34.554Z",
+  "rows": [
+    {
+      "lang": "en",
+      "wallet": true
+    },
+    {
+      "lang": "en",
+      "page": "manipulation",
+      "info": "manip.position",
+      "opened": true,
+      "sheet": {
+        "title": "Positions in manipulation mode",
+        "pairs": [
+          [
+            "Leverage",
+            "1.0x"
+          ],
+          [
+            "Cost to open",
+            "1 gold · no H2O"
+          ],
+          [
+            "Open positions",
+            "0"
+          ],
+          [
+            "Oldest position",
+            "None"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "manip.position-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "wallet": true
+    },
+    {
+      "lang": "tr",
+      "page": "manipulation",
+      "info": "manip.position",
+      "opened": true,
+      "sheet": {
+        "title": "Manipülasyon modunda pozisyon",
+        "pairs": [
+          [
+            "Kaldıraç",
+            "1,0x"
+          ],
+          [
+            "Açma maliyeti",
+            "1 gold · H2O yok"
+          ],
+          [
+            "Açık pozisyonlar",
+            "0"
+          ],
+          [
+            "En eski pozisyon",
+            "Yok"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "manip.position-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
