@@ -174,12 +174,12 @@ describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it 
       const w = world({ keyboards: [kb({ plus: 10 })], masters: [master({ tier: 'paragon' })], balances: { ...rich, h2o: 0 } })
       const p = previewForge(w as never, args, lang)
       expect(p.minting).toBe(true)
-      expect(p.problem).toBe(cat(lang, 'forge:strike.refused.MINT_H2O', { h2o: fmtAmount(p.mintH2O, lang, 1) }))
+      expect(p.problem).toBe(cat(lang, 'forge:mint.needH2o', { h2o: fmtAmount(p.mintH2O, lang, 1) }))
     })
   }
 
   it('TR never answers with the English sentence, and the catalog keys exist in both languages', () => {
-    for (const key of ['strike.refused.TRIAL', 'strike.refused.MAX', 'strike.refused.MASTER_MISSING', 'strike.refused.MASTER_LEVEL', 'strike.refused.MASTER_TIER', 'strike.refused.LEGEND_LOST', 'strike.refused.MINT_H2O', 'strike.refused.NO_FUNDS']) {
+    for (const key of ['strike.refused.TRIAL', 'strike.refused.MAX', 'strike.refused.MASTER_MISSING', 'strike.refused.MASTER_LEVEL', 'strike.refused.MASTER_TIER', 'strike.refused.LEGEND_LOST', 'mint.needH2o', 'strike.refused.NO_FUNDS']) {
       expect(resources.en.forge?.[key], `en ${key}`).toBeTruthy()
       expect(resources.tr.forge?.[key], `tr ${key}`).toBeTruthy()
     }

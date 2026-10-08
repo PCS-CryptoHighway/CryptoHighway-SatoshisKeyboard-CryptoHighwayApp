@@ -156,9 +156,17 @@ describe('Y3 · the notification bell', () => {
 describe('Y4 · tuş, tuş kapağı, şerit (KARAR 77)', () => {
   const COSMETIC_KEYS = new Set([...COSMETICS, ...STREAK_COSMETICS].map((c) => `cosmetic.blurb.${c.id}`))
   const pairs = Object.entries(resources.en).flatMap(([ns, c]) => Object.entries(c).map(([k, en]) => ({ ns, k, en, tr: resources.tr[ns]?.[k] })))
+  // Open exception (Blok 107): `paket` is the Server's group copied byte for byte (i18n-parite); the Cosmetic Pack line
+  // names cosmetic keycaps (the second test's role, "tuş kapağı") but Server 101 (75524aee) writes them "Klavye
+  // görünümleri". The fix is the Server's text (then iOS and web mirror it). Closes itself: the check below turns red
+  // the day the Server copy says "tuş kapa…", and this line goes.
+  const SERVER_COPY_OPEN = 'paket:blurb.cosmetic'
+  it('open exception: the Server pack line still words cosmetic keycaps without "tuş kapağı"', () => {
+    expect(resources.tr.paket?.['blurb.cosmetic'], SERVER_COPY_OPEN).not.toMatch(/tuş kapa/i)
+  })
 
   it('a keycap the player presses is "tuş" in TR, never "kapak"', () => {
-    const piece = pairs.filter((p) => /keycap/i.test(p.en) && !/Keycap Sigil/.test(p.en) && !COSMETIC_KEYS.has(p.k) && p.k !== 'cosmetic.kind.keycaps')
+    const piece = pairs.filter((p) => /keycap/i.test(p.en) && !/Keycap Sigil/.test(p.en) && !COSMETIC_KEYS.has(p.k) && p.k !== 'cosmetic.kind.keycaps' && `${p.ns}:${p.k}` !== SERVER_COPY_OPEN)
     expect(piece.length).toBeGreaterThan(20)
     for (const p of piece) {
       expect(p.tr, `${p.ns}:${p.k}`).toMatch(/tuş/i)

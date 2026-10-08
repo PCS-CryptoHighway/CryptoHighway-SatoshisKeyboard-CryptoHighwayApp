@@ -64,7 +64,7 @@ export function previewForge(s: Snapshot, a: ForgeArgs, lang: MoneyLang = curren
     (s.balances.gold + 1e-9 < cost.gold ? line(lang, 'strike.refused.NO_GOLD') : null) ??
     (s.balances.usd + 1e-9 < cost.usd ? line(lang, 'strike.refused.NO_FUNDS') : null) ??
     (s.balances.key < cost.key ? line(lang, 'strike.refused.NO_KEYS') : null) ??
-    (s.balances.h2o + 1e-9 < mintH2O ? line(lang, 'strike.refused.MINT_H2O', { h2o: fmtAmount(mintH2O, lang, 1) }) : null)
+    (s.balances.h2o + 1e-9 < mintH2O ? line(lang, 'mint.needH2o', { h2o: fmtAmount(mintH2O, lang, 1) }) : null)
 
   return { item, step, cost, chance, minting, mintH2O, duplicate, problem }
 }
