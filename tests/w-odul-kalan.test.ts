@@ -23,6 +23,7 @@ import { join, relative, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { COSMETICS, COSMETIC_BY_ID, KIND_LABEL, STREAK_COSMETICS, type CosmeticKind } from '@ch/sk-core/rules/cosmetics'
 import { sha256Hex } from '@ch/sk-core/core/sha256'
+import { demoMintAddress } from '@ch/sk-core/rules/nft'
 import { closesMonth, closesWeek, monthKey, nextCutoffAt, utcMidnight, weekKey } from '@ch/sk-core/rules/competition'
 import { rentInKeys } from '@ch/sk-core/rules/rewards'
 import { protectionFor } from '@ch/sk-core/rules/legend'
@@ -174,6 +175,17 @@ const INPUTS = Array.from({ length: 24 }, (_, k) => ({
   forced: false,
   keeper: k % 3 === 2,
 }))
+// The keeper's 1 KEYS shield on a reward under 1 KEYS, rent due: the shield is taken after the rent, so these are the
+// inputs where "after rent" and "gross" differ (a big reward hits the 1 KEYS cap either way).
+const SMALL = [0.4, 0.8, 1.2, 2.5].map((keys, k) => ({
+  ...INPUTS[0]!,
+  id: `cutoff-small-${k}`,
+  craft: { tradeAvg: lane(40 + k, 1.1, keys), account: lane(null, 0, 0), team: { you: null, yourShare: 0, yourReward: 0, rows: [], ranked: 40, topFive: [] } },
+  play: { rank: 7, value: 1 },
+  firstKeysPaid: false,
+  keeper: true,
+}))
+INPUTS.push(...SMALL)
 
 describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () => {
   it('field for field, every input', () => {
@@ -181,10 +193,13 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
       const mine = buildCutoffRecord(input as Parameters<typeof buildCutoffRecord>[0]) as unknown as Rec
       const theirs = server!.buildCutoffRecord(input)
       // The web record shows its digest as a demo signature (`txSignature`, `confirmMs`); the Server signs the digest.
-      const { txSignature: _sig, confirmMs: _ms, ...rest } = mine
+      // So the web's signature must be the one made from the Server's digest.
+      const { txSignature, confirmMs, ...rest } = mine as Rec & { txSignature: string; confirmMs: number }
       const { digest, ...theirRest } = theirs
       expect(rest, input.id).toEqual(theirRest)
-      expect(sha256Hex(`${mine.id}:${mine.totalKey}:${mine.h2o}:${mine.gold}`), input.id).toBe(digest)
+      expect(digest, input.id).toBe(sha256Hex(`${theirs.id}:${theirs.totalKey}:${theirs.h2o}:${theirs.gold}`))
+      expect(txSignature, input.id).toBe(demoMintAddress(`${digest}:a`) + demoMintAddress(`${digest}:b`))
+      expect(confirmMs, input.id).toBe(400 + (parseInt(digest!.slice(0, 4), 16) % 1_600))
     }
   })
 
@@ -194,6 +209,8 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
     expect([...lanes].sort()).toEqual(['account', 'arcade', 'arena', 'lfa', 'manip', 'mergeFall', 'monthlyAccount', 'monthlyTradeAvg', 'play', 'team', 'tradeAvg', 'weeklyAccount', 'weeklyTradeAvg'])
     expect(all.some((r) => r.rentKey > 0)).toBe(true)
     expect(all.some((r) => r.protectionKey > 0)).toBe(true)
+    // A shield under the 1 KEYS cap, rent due: where after-rent and gross differ.
+    expect(all.some((r) => r.rentKey > 0 && r.protectionKey > 0 && r.protectionKey < 100_000_000)).toBe(true)
     const none = server!.buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null })
     expect(none.summary).toBe((buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null } as Parameters<typeof buildCutoffRecord>[0]) as unknown as Rec).summary)
   })
@@ -201,8 +218,12 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
 
 describe.skipIf(!PRESENT)('C2 · window, rent and shield rules are the Server’s numbers', () => {
   it('closesWeek, closesMonth, nextCutoffAt, utcMidnight, weekKey, monthKey over two years of hours', () => {
+    // Every midnight (where a cutoff lands and a week or a month can close) and an off-hour on every day.
     const start = Date.UTC(2026, 0, 1)
-    for (let t = start; t < start + 2 * 366 * 86_400_000; t += 3_600_000 * 7 + 13_000) {
+    const times = Array.from({ length: 2 * 366 }, (_, d) => start + d * 86_400_000).flatMap((m) => [m, m + 3_600_000 * 7 + 13_000, m - 1])
+    expect(times.filter((t) => closesWeek(t)).length).toBeGreaterThan(100)
+    expect(times.filter((t) => closesMonth(t)).length).toBe(25) // 2026-01-01 … 2028-01-01
+    for (const t of times) {
       expect(closesWeek(t), `closesWeek ${t}`).toBe(server!.closesWeek(t))
       expect(closesMonth(t), `closesMonth ${t}`).toBe(server!.closesMonth(t))
       expect(nextCutoffAt(t), `nextCutoffAt ${t}`).toBe(server!.nextCutoffAt(t))
