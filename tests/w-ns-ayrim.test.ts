@@ -33,7 +33,14 @@ const PRESENT = (() => {
   }
 })()
 const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
-const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
+// One `git show` per group: R1 asks for a group once per `arcade:` / `events:` / `terminal:` hit in the sources, and a
+// process per hit timed out (5 s) under the full suite once Blok 116 added the Strike stage's Server lines (measured 10-09).
+const groups = new Map<string, Record<string, string>>()
+const serverGroup = (lang: string, g: string) => {
+  const key = `${lang}/${g}`
+  if (!groups.has(key)) groups.set(key, JSON.parse(show(`src/content/sk/i18n/${key}.json`)) as Record<string, string>)
+  return groups.get(key)!
+}
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const LANGS = ['en', 'tr'] as const
 const COPIES = ['arcade', 'events', 'terminal'] as const
