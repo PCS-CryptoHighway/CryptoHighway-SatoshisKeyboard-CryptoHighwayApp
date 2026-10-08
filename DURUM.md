@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-events-strike` ← `w-ns-ayrim` 43af594: Events kripto `detail` TR + Strike `strike:arcade.*` → Server `arcade` tek kaynak, worktree `CryptoHighwayApp-w-events-strike`, Vite 5218 · başsız Chrome 9398 (orkestra local_8d536373, Blok 116; Opus 5.5 · High) — main push YOK
+
+**Ölçüm (Server-keys-hane @ 67f42daf):** (1) "Resolves with the Binance price at the close." Server `events` grubunda yok (başlık `events:kategori` ve ⓘ `events.icerik` gövdesi başka rol); iOS `SKEventKarti` kartında detail satırı yok → web'in kendi satırı. (2) `strike:arcade.*` 38 satırın 9'u Server `arcade` ile aynı EN; 12'si aynı rol, iOS Server anahtarından çiziyor (`SKTurMasasi` kilitFiyati/simdi/sen/kapanis/kilitten/gitti, `SKArcadeBilesenleri` kilit; yan düğme ▲ + `arcade:up` Arcade.tsx'te). (3) `events:soru` dokunulmadı.
+- 🔴 nöbet `tests/w-events-strike.test.ts` (E1 E2 S1 S2): 9 kırmızı / 5 yeşil (ölçüm + E2).
+
 ## 2026-10-09 · `w-ns-ayrim` ← `w-boards-104` a4a4c91: arcade/events/terminal ad ayrımı + Leaderboards 393 + glossary.duel, worktree `CryptoHighwayApp-w-ns-ayrim`, Vite 5217 · başsız Chrome 9397 (orkestra local_8d536373, Blok 114; Opus 5.5 · High) — main push YOK
 
 **(1) ad ayrımı ✓** (`0f27c61` 🔴 14/16 → kod): Server 67f42daf `arcade` 47 · `events` 23 · `terminal` 129 anahtar; web aynı adlı 54 · 27 · 282 anahtar, ortak anahtar **0**; aynı rol 82 satır (70 aynı EN + 12 yalnız yer tutucu adı farklı `{{n}}` ↔ `{{p1}}`). Web satırları `arcadeScreen` · `eventsScreen` · `terminalScreen` (ad = dosyanın tuttuğu iş, KARAR 22 d + AI Agents tek kaynak [00:16:46–00:17:05], ikisi diskten açıldı); üç grup Server bayt bayt kopyası (UI_COPIES + SERVER_GROUPS); 82 satır Server anahtarını okur (değerden kurulan: `serverLabels.ts` arcadeSideKey · eventSideKey · closeReasonKey). TR farkı Server lehine 4 satır: Boyut → Büyüklük ×2, "{{time}} içinde kapanır" → "kapanış {{p1}}", TOKEN RAPORU → TOKEN KARNESİ. Store göçü **gerekmedi** (kalıcı bildirimler growth/kesimKayit; toast kaydedilmez — S1). C1 istisnası kalktı (w-boards-104 C1 de boş liste). Eski 11 nöbet yeni adlara taşındı.
