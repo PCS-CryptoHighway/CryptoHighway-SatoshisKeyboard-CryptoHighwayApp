@@ -17,6 +17,9 @@
 //      the Server's `events:hata.bakiye`. `strike:board.you` stays (its Server twin `m3:piyasa.board.sen` is not copied
 //      to the web): measured and written
 //   K1 the streak flame over the Escape key sits wholly above the key, centred on it, on one line
+//   Q1 (Server Blok 118, sk-tr-tek-cumle a527bcc7) `events:soru` TR reads the hour before the price; the web `events`
+//      copy is that commit's, and every place that names a crypto event's question (card, open position, resolved row)
+//      draws the Server sentence: EN = the sk-core title byte for byte, TR "Bitcoin, 23:00 UTC'de $81.750 üstünde mi?"
 //
 // The Server is read from git only (SK_SERVER_DIR, default ../Server; ref pinned to b59befa4). No Server = not measured
 // (skipped), never green.
@@ -29,6 +32,7 @@ import { fmtKeys } from '@ch/sk-core/core/format'
 import { i18n, resources } from '../src/i18n'
 import { upper } from '../src/i18n/caps'
 import { parseLegend } from '../src/api/topluluk'
+import { cryptoMarket, type EventMarket } from '@ch/sk-core/rules/events'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
@@ -327,5 +331,45 @@ describe('K1 · the streak flame sits above the Escape key, on one line', () => 
     // The day line itself (another nowrap in the file is the side button's).
     expect(src).toMatch(/className="[^"]*\bwhitespace-nowrap\b[^"]*">\{t\('appbar:day'/)
     expect(src).toMatch(/flameAnchor\(/)
+  })
+})
+
+// ── Q · the crypto event question (Server 118) ─────────────────────────────────────────────────────────────────────
+
+const SHA118 = 'a527bcc7'
+const PRESENT118 = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA118}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+
+describe.skipIf(!PRESENT118)(`Q1 · events:soru is the Server's question (${SHA118})`, () => {
+  const group118 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${SHA118}:src/content/sk/i18n/${lang}/events.json`], { encoding: 'utf8' })) as Record<string, string>
+
+  it('the web events group is Server 118 byte for byte (TR: the hour before the price)', () => {
+    for (const lang of LANGS) expect(Object.entries(resources[lang].events ?? {}), lang).toEqual(Object.entries(group118(lang)))
+    expect(resources.tr.events!.soru).toBe("{{p1}}, {{p3}} UTC'de {{p2}} üstünde mi?")
+  })
+
+  it('eventQuestion: EN is the sk-core title, TR the Server order; a market without a line keeps its title', async () => {
+    const { eventQuestion } = await import('../src/screens/eventQuestion')
+    const at = Date.UTC(2026, 9, 9, 21, 10)
+    const btc = cryptoMarket('BTCUSDT', 81_700, at)
+    expect(eventQuestion(btc, 'en')).toBe(btc.title)
+    expect(eventQuestion(btc, 'tr')).toBe("Bitcoin, 23:00 UTC'de $81.750 üstünde mi?")
+    const sol = cryptoMarket('SOLUSDT', 141.2, at, 2)
+    expect(eventQuestion(sol, 'en')).toBe(sol.title)
+    const other = { ...btc, line: undefined, title: 'Generated rate decision: rates held?' } as EventMarket
+    expect(eventQuestion(other, 'tr')).toBe(other.title)
+  })
+
+  it('every place that names a crypto event draws eventQuestion, never the bare title', () => {
+    const src = read('src/screens/Events.tsx')
+    expect(src.match(/eventQuestion\(/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
+    expect(src).not.toMatch(/\{m\??\.title\b/)
+    expect(read('tests/w-events-strike.test.ts')).not.toMatch(/not\.toContain\('events:soru'\)/)
   })
 })

@@ -5,7 +5,8 @@
 //      line. So it is the web's own line: `eventsScreen:market.cryptoDetail`, EN = the sk-core sentence (nothing
 //      dropped), TR written, not pending (KARAR 23). The generated categories keep their sk-core detail (they are not
 //      listed while the crowd gate is shut, KARAR 29 e).
-//   E2 `events:soru` stays unwired: its TR places swap the price and the hour (Blok 114 a; Server + iOS slice).
+//   E2 `events:soru` stayed unwired while its TR places swapped the price and the hour (Blok 114 a); Server 118 fixed
+//      the order and web Blok 119 draws it (tests/w-paket-113 Q1).
 //   S1 the Arcade round inside First Strike (`strike:arcade.*`) carried lines of the Server `arcade` group: 9 with the
 //      same English, and 12 more of the same role that iOS draws from the Server key (SKTurMasasi, SKArcadeBilesenleri):
 //      the side buttons (▲ + `arcade:up`), the lock countdown (`arcade:kilit`), the close countdown (`arcade:kapanis`),
@@ -92,9 +93,11 @@ describe.skipIf(!PRESENT)(`E1 · measured: the Server has no such line (${SHA})`
   })
 })
 
-describe('E2 · events:soru stays untouched (its TR order is the Server and iOS slice)', () => {
-  it('the card does not draw events:soru', () => {
-    expect(read(EVENTS)).not.toContain('events:soru')
+// Closed in web Blok 119: Server 118 (a527bcc7) put the hour before the price in TR; the card draws the key through
+// eventQuestion (tests/w-paket-113 Q1).
+describe('E2 · events:soru is drawn once its TR order is the Server’s (Blok 119)', () => {
+  it('the card reads the question through eventQuestion', () => {
+    expect(read(EVENTS)).toMatch(/eventQuestion\(/)
   })
 })
 
