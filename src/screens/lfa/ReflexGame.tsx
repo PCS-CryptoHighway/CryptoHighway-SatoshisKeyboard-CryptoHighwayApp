@@ -11,19 +11,16 @@ import { emit } from '../../fx/particles'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { seedHash } from '@ch/sk-core/rules/hash'
 import {
-  LFA_AFFIXES,
   LFA_BASE_BY_ID,
   REFLEX,
   TARGET_CODES,
   comboMultiplier,
   dropChance,
   loadoutEffects,
-  type LfaAffixId,
-  type LfaBaseId,
   type LfaDrop,
 } from '@ch/sk-core/rules/lfa'
 import type { LaserLedger, LaserResult, LaserStart, LfkItem } from '../../api/m4'
-import { finishLaser, startLaser, useLfkMe, useM4Own, whyKey, type M4Answer, type M4Fail } from '../../store/sunucu/m4'
+import { finishLaser, lfkItemStats, startLaser, useLfkMe, useM4Own, whyKey, type M4Answer, type M4Fail } from '../../store/sunucu/m4'
 import { lfaLoadout, useGame, type LfaRun } from '../../store/store'
 import { LaserRun, type LaserLoadoutItem, type LaserSummary } from './laserRun'
 import { itemName } from './LfaItems'
@@ -51,8 +48,8 @@ const IDLE_HUD: Hud = { left: REFLEX.runMs, score: 0, combo: 0, windowPct: 0, hi
 const DIGITS = ['Digit1', 'Digit2', 'Digit3']
 
 function serverStats(it: LfkItem): LaserLoadoutItem | null {
-  if (!(it.baseId in LFA_BASE_BY_ID) || !(it.affix in LFA_AFFIXES)) return null
-  return { id: it.id, baseId: it.baseId as LfaBaseId, rarity: it.rarity, plus: it.plus, roll: it.roll, affix: it.affix as LfaAffixId, affixRoll: it.affixRoll }
+  const stats = lfkItemStats(it)
+  return stats ? { id: it.id, ...stats } : null
 }
 
 const serverSlot = (it: LfkItem): Slot => ({ id: it.id, activeId: it.active.id, activeName: it.active.name, label: `${it.name}${it.plus > 0 ? ` +${it.plus}` : ''}` })

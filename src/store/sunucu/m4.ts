@@ -38,6 +38,7 @@ import {
   type LaserLedger,
   type LaserResult,
   type LaserStart,
+  type LfkItem,
   type LfkMe,
   type M4Board,
   type MatchClose,
@@ -54,6 +55,7 @@ import { getSession, subscribeSession, useSession } from '../../api/session'
 import { refresh as refreshEconomy } from './ekonomi'
 import { onFrame, sendFrame, useSocket, wantTopic } from '../../api/ws'
 import { CROWD_SOURCE, type Said } from '../crowd'
+import { LFA_AFFIXES, LFA_BASE_BY_ID, type LfaAffixId, type LfaBaseId, type LfaItemStats } from '@ch/sk-core/rules/lfa'
 
 // The M4 games as the game server keeps them (W8): LFK (LASER, LSA focus, items), SK Merge Fall, the arena and its
 // board. Screens read here and nowhere else for a signed-in player's server runs; with nobody signed in nothing is
@@ -128,6 +130,20 @@ export function useLfkMe(): LfkMe | null | undefined {
   const own = useM4Own()
   usePoll(own, 'sk/lfk/me', LFK_MS, fetchLfkMe, (data) => useM4.setState({ lfk: { data } }))
   return useM4((s) => (own ? s.lfk?.data : null))
+}
+
+// The LFK page's source, as the page picks it (screens/Lfa.tsx: `own && me ? me : null`): the game server's answer
+// while a session holds one, else null and the page is this browser's game. The info sheets the page opens read the
+// same pick (content/info/live/play.ts), so a sheet never counts a number the page does not show (DERSLER Kural 3).
+export function lfkSource(uid: string | null, s: Pick<M4State, 'lfk'>): LfkMe | null {
+  return m4Own(uid) ? (s.lfk?.data ?? null) : null
+}
+
+// A server item as the shared LFA rules read it (the stats the server's LASER replay uses); null for a base or affix
+// this client does not know.
+export function lfkItemStats(it: LfkItem): LfaItemStats | null {
+  if (!(it.baseId in LFA_BASE_BY_ID) || !(it.affix in LFA_AFFIXES)) return null
+  return { baseId: it.baseId as LfaBaseId, rarity: it.rarity, plus: it.plus, roll: it.roll, affix: it.affix as LfaAffixId, affixRoll: it.affixRoll }
 }
 
 export function refreshLfk(): Promise<void> {

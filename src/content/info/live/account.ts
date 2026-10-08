@@ -4,7 +4,6 @@ import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmt
 import { fmtDaysT } from '../../../i18n/days'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { streakGold } from '@ch/sk-core/rules/growth'
-import { shortAddress } from '@ch/sk-core/rules/handles'
 import { displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { mintCostH2O, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
@@ -138,7 +137,8 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('sessionKey'), last ? last.sessionKeyId.slice(0, 12) : '—'],
     ]
   },
-  'wallet.handle': (c) => (c.game.wallet ? [[L('handle'), c.game.wallet.handle], [L('address'), shortAddress(c.game.wallet.address)]] : [[L('handle'), L('noneUntilConnect')]]),
+  // KARAR 75 (a): no address row — the game server keeps no wallet address (sk-cuzdan); `address` stays in the catalog.
+  'wallet.handle': (c) => (c.game.wallet ? [[L('handle'), c.game.wallet.handle]] : [[L('handle'), L('noneUntilConnect')]]),
   'wallet.starter': (c) => [
     [L('status'), c.game.wallet ? L('starter.received') : L('starter.waiting')],
     [L('starter.virtualNow'), usdOf(c.server.balances)],
@@ -191,11 +191,10 @@ export const ACCOUNT_LIVE: LiveMap = {
     ]
   },
   // KARAR 75 (a): no NFT count — nothing is minted on the game server (M2 §9 D8).
+  // KARAR 75 (a): no address row — the game server keeps no wallet address (sk-cuzdan); `address` stays in the catalog.
   'bar.wallet': (c) => {
-    const w = c.game.wallet
-    if (!w) return [[L('wallet'), L('notConnected')]]
+    if (!c.game.wallet) return [[L('wallet'), L('notConnected')]]
     return [
-      [L('address'), shortAddress(w.address)],
       ...keysRow('KEYS', keysOf(c.server.balances)),
       ['H2O', unit(h2oOf(c.server.balances, 2), (n) => `${n} H2O`)],
     ]

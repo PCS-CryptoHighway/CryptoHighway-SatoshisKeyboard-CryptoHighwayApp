@@ -34,6 +34,8 @@ import type { SkBalances, SkKeyboard } from '../../api/ekonomi'
 import type { ServerPosition, ServerTrade } from '../../api/terminal'
 import { useEconomy } from './ekonomi'
 import { useServerTerminal } from './terminal'
+import { m4Crowd, lfkSource, useM4 } from './m4'
+import type { LfkMe } from '../../api/m4'
 
 // The player's progress, only as the game server keeps it: streak and its gold, quests, the guide and its trial
 // replay, the daily cutoff records and the player's own place on today's boards (api/ilerleme.ts).
@@ -105,6 +107,9 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
 // record has KEYS; false only when every record is on this page (no `nextCursor`) and none has; null otherwise.
 // `trades`: the server's signed trade record page (GET /sk/terminal/trades), as the terminal holds it.
 // `balances`: the wallet's balances (GET /sk/wallet), the ones the top bar and the wallet screen draw.
+// `lfk`: the LFK page's answer (GET /sk/lfk/me) when the page draws it (m4.ts `lfkSource`), else null: the page is then
+// this browser's game and so are its sheets. `lfkBoard`: the page draws the server's board too (a session and the
+// server crowd source, KARAR 21 — Lfa.tsx `server && crowd`); otherwise the board card is this browser's.
 export type ServerProgress = {
   streak: ServerStreak | null
   guide: ServerGuide | null
@@ -115,6 +120,8 @@ export type ServerProgress = {
   keysAccountOpen: boolean | null
   trades: ServerTrade[] | null
   balances: SkBalances | null
+  lfk: LfkMe | null
+  lfkBoard: boolean
 }
 function keysAccountOpen(h: CutoffHistory | null): boolean | null {
   if (!h) return null
@@ -123,6 +130,8 @@ function keysAccountOpen(h: CutoffHistory | null): boolean | null {
 }
 export function serverProgress(): ServerProgress {
   const s = useIlerleme.getState()
+  const uid = getSession()?.uid ?? null
+  const lfk = lfkSource(uid, useM4.getState())
   return {
     streak: s.streak?.data ?? null,
     guide: s.guide?.data ?? null,
@@ -133,6 +142,8 @@ export function serverProgress(): ServerProgress {
     keysAccountOpen: keysAccountOpen(s.history?.data ?? null),
     trades: useServerTerminal.getState().trades?.data?.items ?? null,
     balances: useEconomy.getState().wallet?.data?.balances ?? null,
+    lfk,
+    lfkBoard: lfk != null && m4Crowd(uid),
   }
 }
 
