@@ -94,6 +94,7 @@
   "activity.itemMints": "Item mints",
   "activity.lastReward": "Last reward",
   "activity.lastRewardValue": "{{ago}} ago · confirmed in {{s}} s",
+  "activity.lastRewardAgo": "{{ago}} ago",
   "profile.closedTrades": "Closed trades",
   "profile.winRate": "Win rate",
   "profile.openNotShown": "Open positions, not shown",

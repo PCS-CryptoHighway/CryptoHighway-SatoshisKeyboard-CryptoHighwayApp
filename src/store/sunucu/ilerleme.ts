@@ -30,6 +30,10 @@ import { getSession, subscribeSession } from '../../api/session'
 import { onFrame, wantTopic } from '../../api/ws'
 import { clock } from '../../core/clock'
 import { useGame } from '../store'
+import type { SkKeyboard } from '../../api/ekonomi'
+import type { ServerPosition } from '../../api/terminal'
+import { useEconomy } from './ekonomi'
+import { useServerTerminal } from './terminal'
 
 // The player's progress, only as the game server keeps it: streak and its gold, quests, the guide and its trial
 // replay, the daily cutoff records and the player's own place on today's boards (api/ilerleme.ts).
@@ -93,10 +97,27 @@ export function useServerStreak(): Answer<ServerStreak> | undefined {
 
 // What the info sheets' live rows read (content/info/live): the same answers the screens draw, nothing counted here.
 // null where the server has not answered; a row then reads "—", never this browser's own counter.
-export type ServerProgress = { streak: ServerStreak | null; guide: ServerGuide | null; quests: ServerQuest[] | null }
+// `cutoffs`: the newest page of the player's cutoff records (GET /sk/cutoff/history), the page the Profile screen sums.
+// `positions` and `keyboards`: the terminal's open positions and the forge shelf's keyboards (store/sunucu/terminal.ts,
+// ekonomi.ts), for the rows about the trial keyboards (the trial's own keyboards are `guide.trial.keyboards`).
+export type ServerProgress = {
+  streak: ServerStreak | null
+  guide: ServerGuide | null
+  quests: ServerQuest[] | null
+  cutoffs: CutoffRecord[] | null
+  positions: ServerPosition[] | null
+  keyboards: SkKeyboard[] | null
+}
 export function serverProgress(): ServerProgress {
   const s = useIlerleme.getState()
-  return { streak: s.streak?.data ?? null, guide: s.guide?.data ?? null, quests: s.quests?.data ?? null }
+  return {
+    streak: s.streak?.data ?? null,
+    guide: s.guide?.data ?? null,
+    quests: s.quests?.data ?? null,
+    cutoffs: s.history?.data?.records ?? null,
+    positions: useServerTerminal.getState().positions?.data ?? null,
+    keyboards: useEconomy.getState().items?.data?.keyboards ?? null,
+  }
 }
 
 export function useServerGuide(): Answer<ServerGuide> | undefined {

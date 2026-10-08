@@ -10,6 +10,7 @@ import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rule
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { fmtDaysT } from '../../../i18n/days'
 import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
+import { UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
 import { fmtAgoT } from '../../../i18n/ago'
@@ -240,9 +241,10 @@ export const TERMINAL_LIVE: LiveMap = {
     [L('privacy.hide'), onOff(ctx.game.craftPrivacy.hideLive)],
     [L('privacy.block'), onOff(ctx.game.craftPrivacy.blockCopy)],
   ],
+  // The last cutoff: the server's newest record (GET /sk/cutoff/history), the one the Profile screen lists first.
   'craft.cutoff': (ctx) => [
     [L('cutoff.next'), cutoffIn(ctx)],
-    [L('lastCutoff'), ctx.game.cutoffs[0]?.summary ?? L('noneYet')],
+    [L('lastCutoff'), ctx.server.cutoffs ? (ctx.server.cutoffs[0]?.summary ?? L('noneYet')) : UNKNOWN],
     [L('cutoff.keys'), ctx.game.competition.firstKeysPaid ? L('open') : L('cutoff.keysLater')],
   ],
 
@@ -266,18 +268,23 @@ export const TERMINAL_LIVE: LiveMap = {
     ]
   },
   'boards.play': (ctx) => {
-    const last = ctx.game.cutoffs[0]
+    const records = ctx.server.cutoffs
+    const last = records?.[0]
     return [
       [L('play.today'), fmtInt(sinceCutoff(ctx, 'fun').length, lang())],
-      [L('lastCutoff'), last ? (last.h2o > 0 || last.gold > 0 ? L('play.reward', { h2o: fmtAmount(last.h2o, lang()), gold: fmtAmount(last.gold, lang()) }) : L('play.noReward')) : L('noneYet')],
+      [
+        L('lastCutoff'),
+        !records ? UNKNOWN : last ? (last.h2o > 0 || last.goldPaid > 0 ? L('play.reward', { h2o: fmtAmount(last.h2o, lang()), gold: fmtAmount(last.goldPaid, lang()) }) : L('play.noReward')) : L('noneYet'),
+      ],
       [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
   'boards.records': (ctx) => {
-    const last = ctx.game.cutoffs[0]
+    const records = ctx.server.cutoffs
+    const last = records?.[0]
     return [
       [L('records.signed'), fmtInt(ctx.game.history.length, lang())],
-      [L('lastCutoff'), last ? ago(ctx.now - last.cutoffAt) : L('noneYet')],
+      [L('lastCutoff'), !records ? UNKNOWN : last ? ago(ctx.now - Date.parse(last.cutoffAt)) : L('noneYet')],
     ]
   },
 

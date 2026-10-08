@@ -94,6 +94,7 @@
   "activity.itemMints": "Eşya basımları",
   "activity.lastReward": "Son ödül",
   "activity.lastRewardValue": "{{ago}} önce · {{s}} sn'de onaylandı",
+  "activity.lastRewardAgo": "{{ago}} önce",
   "profile.closedTrades": "Kapanan işlemler",
   "profile.winRate": "Kazanma oranı",
   "profile.openNotShown": "Açık pozisyonlar, gösterilmez",

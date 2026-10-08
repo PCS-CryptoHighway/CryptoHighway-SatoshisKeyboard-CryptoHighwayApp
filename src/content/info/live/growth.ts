@@ -3,7 +3,7 @@ import { KEY_PER_KEYS, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmt
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { streakGold } from '@ch/sk-core/rules/growth'
-import { TIERS, displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
+import { TIERS, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { RUG_DROP, recentChange, tokenStatus } from '@ch/sk-core/rules/launchpad'
 import { MANIP_BY_ID, basePrice, bookAt, positionPnl, priceNow, recentAlarms } from '@ch/sk-core/rules/manip-market'
 import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
@@ -79,23 +79,33 @@ export const GROWTH_LIVE: LiveMap = {
       steps,
     ]
   },
-  'trial.unlock': ({ game, now }) => {
-    const trial = game.keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now).pop()
+  // The trial keyboards the server says the player still holds (GET /sk/path `trial.keyboards`, by serial): the newest
+  // unlock is the last one, under the server's own name.
+  'trial.unlock': ({ server, now }) => {
+    const guide = server.guide
+    if (!guide) return [[L('trial.keyboard'), UNKNOWN]]
+    const trial = guide.trial?.keyboards.filter((k) => k.trialEndsAt != null && Date.parse(k.trialEndsAt) > now).pop()
     if (!trial || trial.trialEndsAt == null) return [[L('trial.keyboard'), L('trial.noneNow')]]
     return [
-      [L('keyboard'), displayName(trial)],
-      [L('leverage'), fmtLeverageText(leverageOf(trial.tier, trial.plus), lang())],
-      [L('trial.left'), fmtClock(trial.trialEndsAt - now)],
+      [L('keyboard'), trial.name],
+      [L('leverage'), fmtLeverageText(leverageOf(trial.tier as Tier, trial.plus), lang())],
+      [L('trial.left'), fmtClock(Date.parse(trial.trialEndsAt) - now)],
     ]
   },
-  'trial.end': ({ game, now }) => {
-    const trials = new Set(game.keyboards.filter((k) => k.trialEndsAt != null).map((k) => k.id))
-    const closing = game.positions.filter((p) => trials.has(p.keyboardId)).length + game.manip.positions.filter((p) => trials.has(p.keyboardId)).length
+  // The trial's end on the server's clock, its keyboards, the terminal's open positions on them (GET
+  // /sk/terminal/positions: `keyboard`, the one each was opened on) and the forge shelf's own keyboards (GET
+  // /sk/forge/items). A source not answered reads "—".
+  'trial.end': ({ server, now }) => {
+    const guide = server.guide
+    if (!guide) return [[L('trial.endsIn'), UNKNOWN]]
+    const t = guide.trial
+    const trials = new Set(t?.keyboards.map((k) => k.id) ?? [])
+    const left = t ? Date.parse(t.endsAt) - now : 0
     return [
-      [L('trial.endsIn'), game.trialStartedAt == null ? L('trial.notStarted') : game.trialEndedAt != null ? L('ended') : fmtClock(game.trialStartedAt + DEMO.trial.durationMs - now)],
+      [L('trial.endsIn'), !t ? L('trial.notStarted') : t.ended || left <= 0 ? L('ended') : fmtClock(left)],
       [L('trial.keyboards'), int(trials.size)],
-      [L('trial.positionsClosing'), int(closing)],
-      [L('trial.ownKeyboards'), int(game.keyboards.length - trials.size)],
+      [L('trial.positionsClosing'), server.positions ? int(server.positions.filter((p) => p.keyboard?.id != null && trials.has(p.keyboard.id)).length) : UNKNOWN],
+      [L('trial.ownKeyboards'), server.keyboards ? int(server.keyboards.filter((k) => k.trialEndsAt == null).length) : UNKNOWN],
     ]
   },
   // The streak, its gold and milestones: the server's one counter (GET /sk/streak), the same Day N the Streak screen draws.

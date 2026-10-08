@@ -8,7 +8,7 @@ import { shortAddress } from '@ch/sk-core/rules/handles'
 import { displayName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { mintCostH2O, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
-import { TRIAL_PARAGON_ID, type NftInfo, type WalletKind } from '../../../store/store'
+import type { NftInfo, WalletKind } from '../../../store/store'
 import { serverTierName, UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
@@ -102,12 +102,17 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('strike.gold'), c.game.firstStrikeRewarded ? L('strike.alreadyPaid') : L('strike.goldOffer', { win: fmtInt(rewardGold.win, lang()), loss: fmtInt(rewardGold.loss, lang()) })],
     ]
   },
+  // The Paragon on loan: the server's trial keyboard (GET /sk/path `trial.keyboards`), the one the guide draws.
   'strike.trial': (c) => {
-    const k = c.game.keyboards.find((x) => x.id === TRIAL_PARAGON_ID)
-    if (!k || k.trialEndsAt == null) return [[L('status'), c.game.trialEndedAt != null ? L('trial.ended') : L('trial.startsWithStrike')]]
+    const guide = c.server.guide
+    if (!guide) return [[L('status'), UNKNOWN]]
+    const t = guide.trial
+    if (!t) return [[L('status'), L('trial.startsWithStrike')]]
+    const k = t.keyboards.find((x) => x.tier === 'paragon' && x.trialEndsAt != null && Date.parse(x.trialEndsAt) > c.now)
+    if (!k || k.trialEndsAt == null) return [[L('status'), L('trial.ended')]]
     return [
-      [L('trial.remaining'), fmtClock(k.trialEndsAt - c.now)],
-      [L('leverage'), lev(k.tier, k.plus)],
+      [L('trial.remaining'), fmtClock(Date.parse(k.trialEndsAt) - c.now)],
+      [L('leverage'), lev(k.tier as Tier, k.plus)],
     ]
   },
 
@@ -156,7 +161,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   'bar.h2o': (c) => [
     [L('balance'), `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
     [L('h2o.valueAt', { price: fmtNum(DEMO.nft.h2oUsd, lang(), 2) }), fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, lang())],
-    [L('wonAtCutoffs'), `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O`],
+    [L('wonAtCutoffs'), c.server.cutoffs ? `${fmtAmount(c.server.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O` : UNKNOWN],
   ],
   // The trial on the game server's clock (GET /sk/path `trial`), the same the guide draws; "—" before it answers.
   'bar.trial': (c) => {
@@ -229,7 +234,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   'wallet.keys': (c) => [
     [L('balance'), fmtKeys(c.game.balances.key, lang(), 2)],
     [L('keys.inKey'), fmtInt(c.game.balances.key, lang())],
-    [L('wonAtCutoffs'), fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.totalKey, 0), lang(), 2)],
+    [L('wonAtCutoffs'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.totalKeyUnits, 0), lang(), 2) : UNKNOWN],
     [L('tokenAccount.label'), c.game.competition.firstKeysPaid ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
   ],
   'wallet.sol': (c) => {
@@ -244,7 +249,7 @@ export const ACCOUNT_LIVE: LiveMap = {
     if (c.game.competition.firstKeysPaid) {
       return [
         [L('tokenAccount.label'), L('tokenAccount.open')],
-        [L('rent.paid'), fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.rentKey, 0), lang(), 4)],
+        [L('rent.paid'), c.server.cutoffs ? fmtKeys(c.server.cutoffs.reduce((n, r) => n + r.rentKeyUnits, 0), lang(), 4) : UNKNOWN],
       ]
     }
     return [
@@ -261,13 +266,15 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('nfts.mintCostNow'), `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd(c), DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang(), 1)} H2O`],
     ]
   },
+  // The reward transfers: the server's cutoff records that paid (GET /sk/cutoff/history, newest first). The record
+  // carries when the server credited it (`paidAt`), not a chain confirmation time: the row says only when.
   'wallet.activity': (c) => {
-    const rewards = c.game.cutoffs.filter((r) => r.totalKey > 0 || r.h2o > 0)
-    const last = rewards[0]
+    const rewards = c.server.cutoffs?.filter((r) => r.totalKeyUnits > 0 || r.h2o > 0) ?? null
+    const last = rewards?.[0]
     return [
-      [L('activity.rewardTransfers'), fmtInt(rewards.length, lang())],
+      [L('activity.rewardTransfers'), rewards ? fmtInt(rewards.length, lang()) : UNKNOWN],
       [L('activity.itemMints'), fmtInt(mintedItems(c.game).length, lang())],
-      [L('activity.lastReward'), last ? L('activity.lastRewardValue', { ago: fmtAgoT(c.now - last.cutoffAt), s: fmtNum(last.confirmMs / 1000, lang(), 1) }) : L('noneYet')],
+      [L('activity.lastReward'), !rewards ? UNKNOWN : last ? L('activity.lastRewardAgo', { ago: fmtAgoT(c.now - Date.parse(last.cutoffAt)) }) : L('noneYet')],
     ]
   },
 
