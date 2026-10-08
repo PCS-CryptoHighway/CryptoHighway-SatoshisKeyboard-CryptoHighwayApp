@@ -143,23 +143,8 @@
   "legend": [
     "claim.forgeLink"
   ],
-  "lfk": [
-    "focus.error.noFunds",
-    "focus.stakeLabel",
-    "focus.lockOnButton"
-  ],
-  "m4": [
-    "source.local",
-    "code.FORGE_NOT_OPEN",
-    "preview",
-    "mf.dropsPending",
-    "items.log.title",
-    "focus.keyboardValue",
-    "board.keyboard",
-    "board.leaderKeyboard",
-    "royale.server.seatKeyboard",
-    "royale.server.seatDefault"
-  ],
+  "lfk": [],
+  "m4": [],
   "manipulation": [
     "ticket.levels",
     "book.walks",

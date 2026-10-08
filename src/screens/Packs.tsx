@@ -10,12 +10,14 @@ import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { COSMETIC_BY_ID, KIND_LABEL, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { COSMETIC_BY_ID, KIND_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { PACK_CURRENCIES, isPackCurrency, packAmount, type OpeningCurrency, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
 import type { ApiResult } from '../api/client'
 import { openGiftPack, openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
 import { currentLang } from '../i18n/lang'
+import { upper } from '../i18n/caps'
+import { rarityLabel } from './lfa/lfaText'
 
 // W5: packs are the game server's (GET /sk/packs, POST /sk/packs/open, …/sell-back, GET /sk/packs/openings). The roll
 // is made and kept by the server; the crate only opens once the server has answered. Gold or H2O: KEYS-priced opening
@@ -220,7 +222,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
           style={{ borderColor: color, boxShadow: `0 0 50px ${color}55` }}
         >
           <div className="text-[10px] font-bold tracking-[0.35em]" style={{ color }}>
-            {RARITY_LABEL[rarity].toUpperCase()}
+            {upper(rarityLabel(rarity))}
           </div>
           <div className="mt-3 flex justify-center">
             {cosmetic ? <CosmeticGlyph kind={cosmetic.kind} rarity={cosmetic.rarity} size={96} /> : <span className="font-forge text-5xl font-bold">✦</span>}

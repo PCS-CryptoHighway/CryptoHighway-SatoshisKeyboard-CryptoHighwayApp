@@ -14,7 +14,7 @@ import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
-import { COSMETIC_BY_ID, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { COSMETIC_BY_ID } from '@ch/sk-core/rules/cosmetics'
 import { seedHash } from '@ch/sk-core/rules/hash'
 import { tierName } from '@ch/sk-core/rules/keyboard'
 import {
@@ -41,6 +41,7 @@ import { useGame, utcDayKey, type MergeFallGame } from '../store/store'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
 import { fmtAgoT } from '../i18n/ago'
+import { rarityLabel } from './lfa/lfaText'
 
 const BTC = ['BTCUSDT']
 
@@ -353,7 +354,7 @@ export function MergeFall() {
           const def = COSMETIC_BY_ID[owned.defId]
           s.drops += 1
           play('rarity', { gain: 0.6, rate: def?.rarity === 'relic' ? 1.35 : def?.rarity === 'epic' ? 1.2 : 1 })
-          if (def) say(t('banner.cosmeticDrop', { name: def.name, rarity: RARITY_LABEL[def.rarity] }), RARITY_COLOR[def.rarity])
+          if (def) say(t('banner.cosmeticDrop', { name: def.name, rarity: rarityLabel(def.rarity) }), RARITY_COLOR[def.rarity])
         }
       }
       if (e.toTier === PAL_TIER) {

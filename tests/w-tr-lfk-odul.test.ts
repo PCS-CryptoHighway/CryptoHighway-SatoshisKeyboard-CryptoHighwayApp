@@ -15,7 +15,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 import { LFA_AFFIXES, LFA_BASES, type LfaAffixId, type LfaBaseId } from '@ch/sk-core/rules/lfa'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { PENDING, resources, setLang } from '../src/i18n'
-import { activeDescribe, affixLabel, passiveLabel, rarityLabel, serverStatText } from '../src/screens/lfa/lfaText'
+import { activeDescribe, affixLabel, passiveLabel, rarityLabel, serverPassiveText, serverSecondaryText } from '../src/screens/lfa/lfaText'
 import { affixText, passiveText } from '../src/screens/lfa/LfaItems'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -36,9 +36,9 @@ const AFFIXES = Object.keys(LFA_AFFIXES) as LfaAffixId[]
 
 // L2: the 13 keys that were pending in `lfk` + `m4`, and where their Turkish comes from.
 const FILLED: Record<string, { tr: string; from: string }> = {
-  'lfk:focus.stakeLabel': { tr: 'Bakiyenden bankrol', from: 'iOS SKLfk lsa.stake' },
+  'lfk:focus.stakeLabel': { tr: 'Bakiyenden yatırılan', from: 'KARAR 59 k (stake = yatırılan; iOS lsa.stake still says bankrol) + w-tr draft' },
   'lfk:focus.lockOnButton': { tr: '{{coin}} ÜZERİNE KİLİTLEN · {{min}} DK', from: 'iOS SKLfk lsa.start' },
-  'lfk:focus.error.noFunds': { tr: 'Seans için {{stake}} bankrol gerekir', from: 'iOS SKLfk lsa.error.funds' },
+  'lfk:focus.error.noFunds': { tr: 'Seans için {{stake}} yatırmak gerekir', from: 'KARAR 59 k (iOS lsa.error.funds still says bankrol) + w-tr draft' },
   'm4:royale.server.seatDefault': { tr: '· varsayılan yuva · {{leverage}}', from: 'Server info-tr terminal "varsayılan yuva"' },
   'm4:focus.keyboardValue': { tr: '{{name}} · {{leverage}}', from: 'symbols only, KARAR 23 b' },
   'm4:board.keyboard': { tr: '· {{tier}} +{{plus}}', from: 'symbols only, KARAR 23 b' },
@@ -75,12 +75,17 @@ describe('L2 · Turkish from the iOS / Server Turkish, or the reviewed draft', (
     }
   })
 
-  it.skipIf(!IOS_PRESENT)('the focus lines are iOS SKLfk byte for byte (placeholders renamed)', () => {
+  it.skipIf(!IOS_PRESENT)('the lock-on button is iOS SKLfk byte for byte (placeholders renamed)', () => {
     const tr = strings(gitShow(IOS, IOS_REF, 'CryptoHighway/Localization/tr.lproj/SKLfk.strings'))
     const ph = (s: string, names: string[]) => names.reduce((acc, n) => acc.replace(/%@|%d/, `{{${n}}}`), s)
-    expect(value('tr', 'lfk:focus.stakeLabel')).toBe(tr.get('lsa.stake'))
     expect(value('tr', 'lfk:focus.lockOnButton')).toBe(ph(tr.get('lsa.start')!, ['coin', 'min']))
-    expect(value('tr', 'lfk:focus.error.noFunds')).toBe(ph(tr.get('lsa.error.funds')!, ['stake']))
+  })
+
+  it('the stake lines follow KARAR 59 k, not the older iOS word', () => {
+    for (const id of ['lfk:focus.stakeLabel', 'lfk:focus.error.noFunds']) {
+      expect(value('tr', id), id).toMatch(/yatır/)
+      expect(value('tr', id)!.toLocaleLowerCase('tr'), id).not.toMatch(/bankrol|sermaye|bahis|miktar/)
+    }
   })
 })
 
@@ -149,13 +154,13 @@ describe('L3 · item text from the catalog, Turkish on a Turkish page', () => {
   it("a server item's English label is shown in the page language; an unknown id keeps the server's text", () => {
     setLang('tr')
     const server = { baseId: 'sigil', affix: 'gold', passive: { label: 'drop chance', unit: '%', value: 6 }, secondary: { label: 'run gold', unit: '%', value: 9 } }
-    expect(serverStatText(server, 'passive')).toContain('düşüş şansı')
-    expect(serverStatText(server, 'passive')).not.toContain('drop chance')
-    expect(serverStatText(server, 'secondary')).toContain("koşu gold'u")
-    expect(serverStatText(server, 'secondary')).not.toContain('run gold')
+    expect(serverPassiveText(server)).toContain('düşüş şansı')
+    expect(serverPassiveText(server)).not.toContain('drop chance')
+    expect(serverSecondaryText(server)).toContain("koşu gold'u")
+    expect(serverSecondaryText(server)).not.toContain('run gold')
     const future = { ...server, baseId: 'prism', affix: 'luck', passive: { label: 'prism glow', unit: '%', value: 6 }, secondary: { label: 'luck', unit: '%', value: 3 } }
-    expect(serverStatText(future, 'passive')).toContain('prism glow')
-    expect(serverStatText(future, 'secondary')).toContain('luck')
+    expect(serverPassiveText(future)).toContain('prism glow')
+    expect(serverSecondaryText(future)).toContain('luck')
   })
 })
 

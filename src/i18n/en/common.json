@@ -18,5 +18,9 @@
   "days_other": "{{n}} days",
   "ago.s": "{{s}}s",
   "ago.m": "{{m}}m",
-  "ago.hm": "{{h}}h {{m}}m"
+  "ago.hm": "{{h}}h {{m}}m",
+  "rarity.common": "Common",
+  "rarity.rare": "Rare",
+  "rarity.epic": "Epic",
+  "rarity.relic": "Relic"
 }

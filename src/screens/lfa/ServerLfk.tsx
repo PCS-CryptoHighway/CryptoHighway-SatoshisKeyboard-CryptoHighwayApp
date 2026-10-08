@@ -7,7 +7,6 @@ import { Info } from '../../components/info/Info'
 import { LfaGlyph } from '../../components/lfa/LfaGlyph'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { fmtClock, fmtDuration, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
-import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { FOCUS, LFA_BASE_BY_ID, LFA_MAX_PLUS, plusChanceBps, plusCostGold, reforgeCostGold, type LfaBaseId } from '@ch/sk-core/rules/lfa'
@@ -24,6 +23,7 @@ import { useGame } from '../../store/store'
 import { PriceChart } from '../terminal/PriceChart'
 import { currentLang } from '../../i18n/lang'
 import { fmtAgoT } from '../../i18n/ago'
+import { activeDescribe, rarityLabel, serverPassiveText, serverSecondaryText } from './lfaText'
 
 // The LFK page for a signed-in player: everything here is the game server's (W8). Items, loadout, runs and the
 // board are your game account's; a focus session's bankroll, battery and trades go through the server's terminal.
@@ -31,7 +31,6 @@ import { fmtAgoT } from '../../i18n/ago'
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const knownBase = (id: string): id is LfaBaseId => id in LFA_BASE_BY_ID
 const label = (it: LfkItem) => `${it.name}${it.plus > 0 ? ` +${it.plus}` : ''}`
-const statText = (s: LfkItem['passive']) => `${s.unit === 'ms' ? `+${fmtInt(s.value, currentLang())} ms` : `+${fmtPercent(s.value, currentLang(), { min: 0, max: 2 })}`} ${s.label}`
 
 // Today's LFK board: real finished runs only (best run per player, LASER and LSA); nobody yet = the empty line.
 export function ServerLfkBoard({ me, now }: { me: LfkMe; now: number }) {
@@ -116,7 +115,7 @@ function ForgeRecord({ itemId }: { itemId: string }) {
         {log.data.slice(0, 5).map((r) => (
           <li key={r.attemptId} className={r.action === 'plus' && !r.success ? 'text-amber-dim' : 'text-amber'}>
             {r.action === 'reforge'
-              ? t('items.log.reforge', { affix: statText(r.item.secondary), gold: fmtInt(r.costGold, currentLang()) })
+              ? t('items.log.reforge', { affix: serverSecondaryText(r.item), gold: fmtInt(r.costGold, currentLang()) })
               : t(r.success ? 'items.log.plusOk' : 'items.log.plusFail', { plus: r.item.plus, roll: fmtInt(r.rolls[0]!.bps, currentLang()), chance: fmtInt(r.chanceBps ?? 0, currentLang()), gold: fmtInt(r.costGold, currentLang()) })}
           </li>
         ))}
@@ -156,7 +155,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
     play('hammer', { gain: 0.6 })
     if (d.action === 'reforge') {
       emitAt(target, 'ember', 24, 1)
-      pushToast({ tone: 'good', title: t('toast.reforged'), body: t('toast.reforgedBody', { affix: statText(d.item.secondary) }) })
+      pushToast({ tone: 'good', title: t('toast.reforged'), body: t('toast.reforgedBody', { affix: serverSecondaryText(d.item) }) })
     } else if (d.success) {
       play('stamp', { gain: 0.6 })
       emitAt(target, 'spark', 36, 1.2)
@@ -183,7 +182,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-bold text-amber">{label(it)}</span>
                   <span className="block truncate text-[10px] text-amber-dim">
-                    {it.active.name} · {statText(it.passive)}
+                    {it.active.name} · {serverPassiveText(it)}
                   </span>
                 </span>
                 <button type="button" aria-label={t('items.unequip')} onPointerDown={() => void equip(it, false)} className="px-1 text-amber-dim hover:text-amber">
@@ -216,7 +215,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-amber">{label(it)}</span>
                   <span className="block text-[10px]" style={{ color: RARITY_COLOR[it.rarity] }}>
-                    {RARITY_LABEL[it.rarity]}
+                    {rarityLabel(it.rarity)}
                   </span>
                 </span>
                 {it.equipped && <span className="text-[9px] tracking-[0.15em] text-data">{t('items.equipped')}</span>}
@@ -233,7 +232,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-amber">{label(selected)}</p>
               <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
-                {selected.serial != null && selected.season != null ? t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial, currentLang()) }) : RARITY_LABEL[selected.rarity]}
+                {selected.serial != null && selected.season != null ? t('detail.meta', { rarity: rarityLabel(selected.rarity), season: selected.season, serial: fmtInt(selected.serial, currentLang()) }) : rarityLabel(selected.rarity)}
               </p>
             </div>
           </div>
@@ -242,7 +241,7 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
               <dt className="flex items-center gap-1 text-amber-dim">
                 {t('detail.passive')} <Info id="lfa.items" />
               </dt>
-              <dd className="text-right">{statText(selected.passive)}</dd>
+              <dd className="text-right">{serverPassiveText(selected)}</dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="flex items-center gap-1 text-amber-dim">
@@ -250,14 +249,14 @@ export function ServerLfaItems({ me }: { me: LfkMe }) {
               </dt>
               <dd className="text-right">
                 <b className="text-amber">{selected.active.name}</b>
-                {knownBase(selected.baseId) ? `: ${LFA_BASE_BY_ID[selected.baseId].active.describe}` : ''}
+                {knownBase(selected.baseId) ? `: ${activeDescribe(selected.baseId)}` : ''}
               </dd>
             </div>
             <div className="flex justify-between gap-3">
               <dt className="flex items-center gap-1 text-amber-dim">
                 {t('detail.secondary')} <Info id="lfa.reforge" />
               </dt>
-              <dd className="text-right">{statText(selected.secondary)}</dd>
+              <dd className="text-right">{serverSecondaryText(selected)}</dd>
             </div>
           </dl>
           <div className="mt-2 grid grid-cols-2 gap-1.5">

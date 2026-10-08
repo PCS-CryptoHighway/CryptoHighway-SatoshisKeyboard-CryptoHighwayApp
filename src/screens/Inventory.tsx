@@ -13,12 +13,13 @@ import { fmtLeverage, keyboardName, tierName } from '@ch/sk-core/rules/keyboard'
 import type { SkKeyboard } from '../api/ekonomi'
 import { useCosmeticShelf, useForgeItems } from '../store/sunucu/ekonomi'
 import { CosmeticGlyph, RARITY_COLOR } from '../components/cosmetics/CosmeticGlyph'
-import { KIND_LABEL, RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { KIND_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { useTranslation } from '../i18n'
 import { useForgeSelection } from './forge/forgeSelection'
 import { keyboardNote } from './forge/ItemPicker'
 import { ServerLine } from './forge/ServerLine'
 import { currentLang } from '../i18n/lang'
+import { rarityLabel } from './lfa/lfaText'
 import { fmtInt } from '@ch/sk-core/core/format'
 
 // W5: the shelf is the game server's (GET /sk/forge/items: keyboards, Masters, scrolls). Nothing on it is an NFT and
@@ -52,7 +53,7 @@ function CosmeticShelfTab() {
               {c.name}
             </span>
             <span className="block w-full truncate text-[10px] text-amber-dim">
-              {c.rarity && c.kind ? t('cosmetic.subtitle', { rarity: RARITY_LABEL[c.rarity], kind: KIND_LABEL[c.kind] }) : t('cosmetics.unknownKind')}
+              {c.rarity && c.kind ? t('cosmetic.subtitle', { rarity: rarityLabel(c.rarity), kind: KIND_LABEL[c.kind] }) : t('cosmetics.unknownKind')}
             </span>
             <span className="mt-1 text-[10px] tabular-nums text-amber-faint">{t('cosmetics.serial', { serial: fmtInt(c.serial, currentLang()) })}</span>
           </div>

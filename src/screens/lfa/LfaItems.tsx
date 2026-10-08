@@ -11,12 +11,12 @@ import { clock } from '../../core/clock'
 import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
-import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { shortAddress } from '@ch/sk-core/rules/handles'
 import { LFA_AFFIXES, LFA_BASE_BY_ID, LFA_MAX_PLUS, affixValue, passiveValue, plusChanceBps, plusCostGold, reforgeCostGold, type LfaItemStats } from '@ch/sk-core/rules/lfa'
 import { mintCostH2O } from '@ch/sk-core/rules/nft'
 import { useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame, type LfaItem } from '../../store/store'
+import { activeDescribe, affixLabel, passiveLabel, rarityLabel, statLine } from './lfaText'
 import { currentLang } from '../../i18n/lang'
 
 const SOL = ['SOLUSDT']
@@ -28,14 +28,11 @@ export function itemName(it: Pick<LfaItem, 'baseId' | 'plus'>): string {
 
 export function passiveText(it: LfaItemStats): string {
   const p = LFA_BASE_BY_ID[it.baseId].passive
-  const v = passiveValue(it)
-  return `${p.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${fmtPercent(v, currentLang(), { min: 0, max: 2 })}`} ${p.label}`
+  return statLine(p.unit, passiveValue(it), passiveLabel(it.baseId, ''))
 }
 
 export function affixText(it: LfaItemStats): string {
-  const a = LFA_AFFIXES[it.affix]
-  const v = affixValue(it)
-  return `${a.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${fmtPercent(v, currentLang(), { min: 0, max: 2 })}`} ${a.label}`
+  return statLine(LFA_AFFIXES[it.affix].unit, affixValue(it), affixLabel(it.affix, ''))
 }
 
 // Loadout, the item shelf and what can be done to an item: equip, +, reforge, convert.
@@ -149,7 +146,7 @@ export function LfaItems() {
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-amber">{itemName(it)}</span>
                   <span className="block text-[10px]" style={{ color: RARITY_COLOR[it.rarity] }}>
-                    {t('items.meta', { rarity: RARITY_LABEL[it.rarity], serial: fmtInt(it.serial, currentLang()) })}
+                    {t('items.meta', { rarity: rarityLabel(it.rarity), serial: fmtInt(it.serial, currentLang()) })}
                     {MINT_ON_SERVER && it.nft ? ` · ${t('items.coreNft')}` : ''}
                   </span>
                 </span>
@@ -167,7 +164,7 @@ export function LfaItems() {
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-amber">{itemName(selected)}</p>
               <p className="text-[11px]" style={{ color: RARITY_COLOR[selected.rarity] }}>
-                {t('detail.meta', { rarity: RARITY_LABEL[selected.rarity], season: selected.season, serial: fmtInt(selected.serial, currentLang()) })}
+                {t('detail.meta', { rarity: rarityLabel(selected.rarity), season: selected.season, serial: fmtInt(selected.serial, currentLang()) })}
               </p>
             </div>
           </div>
@@ -183,7 +180,7 @@ export function LfaItems() {
                 {t('detail.active')} <Info id="lfa.powers" />
               </dt>
               <dd className="text-right">
-                <b className="text-amber">{LFA_BASE_BY_ID[selected.baseId].active.name}</b>: {LFA_BASE_BY_ID[selected.baseId].active.describe}
+                <b className="text-amber">{LFA_BASE_BY_ID[selected.baseId].active.name}</b>: {activeDescribe(selected.baseId)}
               </dd>
             </div>
             <div className="flex justify-between gap-3">

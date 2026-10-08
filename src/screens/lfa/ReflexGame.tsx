@@ -8,7 +8,6 @@ import { clock } from '../../core/clock'
 import { fmtInt, fmtMultiplier, fmtNum } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
-import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { seedHash } from '@ch/sk-core/rules/hash'
 import {
   LFA_BASE_BY_ID,
@@ -26,6 +25,7 @@ import { LaserRun, type LaserLoadoutItem, type LaserSummary } from './laserRun'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
+import { rarityLabel } from './lfaText'
 
 type Hud = { left: number; score: number; combo: number; windowPct: number; hits: number; misses: number }
 type Pop = { id: number; x: number; y: number; text: string; tone: 'hit' | 'drop' | 'bad' }
@@ -143,7 +143,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     if (server) {
       if (drop.kind === 'item') {
         play('rarity', { gain: 0.7, rate: drop.rarity === 'relic' ? 1.35 : drop.rarity === 'epic' ? 1.2 : 1 })
-        say(t('banner.drop', { item: LFA_BASE_BY_ID[drop.baseId].name, rarity: RARITY_LABEL[drop.rarity] }), RARITY_COLOR[drop.rarity])
+        say(t('banner.drop', { item: LFA_BASE_BY_ID[drop.baseId].name, rarity: rarityLabel(drop.rarity) }), RARITY_COLOR[drop.rarity])
       } else {
         play('chime', { gain: 0.5 })
         say(t('banner.dropGold', { gold: fmtInt(drop.gold, currentLang()) }))
@@ -153,7 +153,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     const grant = useGame.getState().grantLfaDrop(drop, 'reflex', clock.now())
     if (grant.item) {
       play('rarity', { gain: 0.7, rate: grant.item.rarity === 'relic' ? 1.35 : grant.item.rarity === 'epic' ? 1.2 : 1 })
-      say(t('banner.drop', { item: itemName(grant.item), rarity: RARITY_LABEL[grant.item.rarity] }), RARITY_COLOR[grant.item.rarity])
+      say(t('banner.drop', { item: itemName(grant.item), rarity: rarityLabel(grant.item.rarity) }), RARITY_COLOR[grant.item.rarity])
     } else {
       play('chime', { gain: 0.5 })
       say(t('banner.dropGold', { gold: fmtInt(grant.gold, currentLang()) }))

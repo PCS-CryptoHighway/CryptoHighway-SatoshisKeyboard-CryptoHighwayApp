@@ -1,4 +1,5 @@
 {
+  "source.local": "Bu sayfada henüz oyun hesabı yok: bu koşu yalnız bu tarayıcıda sayılır ve hiçbir tabloya ulaşmaz.",
   "source.server": "Oyun sunucusu tarafından sayıldı.",
   "why.signed-out": "bu sayfada oyun hesabı yok",
   "why.closed": "bu oyun oyun sunucusunda henüz açık değil",
@@ -15,6 +16,7 @@
   "code.ROYALE_STARTED": "royale zaten başladı",
   "code.ALREADY_SEATED": "zaten koltuğun var",
   "code.RUN_EXPIRED": "koşu 10 dakika içinde bitirilmedi",
+  "code.FORGE_NOT_OPEN": "bunun için Quantum Reforge'un doğrulanabilir zarı gerekir",
   "code.POSITION_OPEN": "bu maçta zaten açık pozisyonun var",
   "code.MATCH_OVER": "maç bitti",
   "code.MATCH_MARKET": "bu maç başka bir coin'de oynanıyor",
@@ -32,6 +34,7 @@
   "code.ITEM_NOT_FOUND": "bu eşya hesabında yok",
   "retry": "YENİDEN GÖNDER",
   "connecting": "Oyun sunucusuna soruluyor…",
+  "preview": "Oyun sırasındaki sayılar yalnız bir önizleme; sonuç oyun sunucusunun.",
   "laser.notStarted": "Oyun sunucusu koşu başlatmadı ({{why}}): bu koşu yalnız bu tarayıcıda sayılır.",
   "laser.resumed": "Oyun sunucusundaki açık koşun kendi tohumuyla sürüyor.",
   "laser.sending": "Oyun sunucusu koşunu yeniden oynatıyor…",
@@ -40,6 +43,10 @@
   "laser.notSent": "Henüz sayılmadı: {{why}}.",
   "laser.serverResult": "{{score}} puan · kombo {{combo}} · {{hits}} isabet, {{misses}} sönen, {{wrong}} yanlış tuş",
   "board.server": "yalnız gerçek koşular, oyun sunucusundan",
+  "board.keyboard": "· {{tier}} +{{plus}}",
+  "board.leaderKeyboard": "· {{handle}}: {{tier}} +{{plus}}",
+  "royale.server.seatKeyboard": "· {{tier}} +{{plus}} · {{leverage}}",
+  "royale.server.seatDefault": "· varsayılan yuva · {{leverage}}",
   "board.nobody": "bugün kimse bitirmedi",
   "runs.server": "KOŞULARIN · OYUN SUNUCUSU",
   "runs.void": "geçersiz",
@@ -48,6 +55,7 @@
   "items.serverEmpty": "Oyun hesabında henüz eşya yok. İlk LASER düşüşün kesin bir eşyadır.",
   "items.equip": "Kuşan",
   "items.forgeLocked": "+ ve reforge: {{why}}.",
+  "items.log.title": "QUANTUM REFORGE KAYDI",
   "items.log.plusOk": "+{{plus}} · zar {{roll}}, {{chance}} altında · {{gold}} gold",
   "items.log.plusFail": "+ tutmadı · zar {{roll}}, {{chance}} altı gerekiyordu · {{gold}} gold",
   "items.log.reforge": "Reforge oldu · {{affix}} · {{gold}} gold",
@@ -64,6 +72,7 @@
   "mf.sending": "Oyun sunucusu tahtanı yeniden kuruyor…",
   "mf.counted": "Oyun sunucusu yeniden kurdu ve saydı.",
   "mf.void": "Oyun sunucusu bu oyunu saymadı ({{reason}}): hiçbir şey ödenmez.",
+  "mf.dropsPending": "Kaydedilen kozmetik düşüşler: {{n}}. Quantum Reforge açılınca envanterine ulaşırlar.",
   "mf.notSent": "Henüz sayılmadı: {{why}}.",
   "mf.gamesServer": "OYUNLARIN · OYUN SUNUCUSU",
   "arena.market": "Piyasayı her 10 dakikada bir oyun sunucusu seçer: şu an {{market}}.",
@@ -99,5 +108,6 @@
   "focus.trades": "İşlemler: {{trades}} · kazanılan {{wins}} · en iyi odak kombosu {{combo}}",
   "focus.stakeValue": "Oyun hesabından $1.000, sonunda sonuçla birlikte geri gelir",
   "focus.batteryValue": "Oyun hesabından {{gold}} gold",
-  "focus.batteryUnknown": "başlangıçta oyun hesabından alınır"
+  "focus.batteryUnknown": "başlangıçta oyun hesabından alınır",
+  "focus.keyboardValue": "{{name}} · {{leverage}}"
 }

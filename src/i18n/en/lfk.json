@@ -127,5 +127,19 @@
   "focus.banner.reflexOnly": "{{item}} WORKS IN REFLEX RUNS",
   "reflex.banner.focusOnly": "{{item}} WORKS IN FOCUS SESSIONS",
   "reflex.banner.comboSaved": "{{item}} · COMBO SAVED",
-  "reflex.banner.comboBroken": "COMBO {{n}} BROKEN"
+  "reflex.banner.comboBroken": "COMBO {{n}} BROKEN",
+  "base.lens.passive": "targets burn longer",
+  "base.lens.describe": "For 6 seconds new targets burn twice as long.",
+  "base.diode.passive": "combo window",
+  "base.diode.describe": "The next 8 hits add 2 to the combo.",
+  "base.sigil.passive": "drop chance",
+  "base.sigil.describe": "The next drop roll has double the chance.",
+  "base.heatsink.passive": "slower combo drain",
+  "base.heatsink.describe": "The next broken combo is saved.",
+  "base.scope.passive": "a losing close this small keeps the focus combo",
+  "base.scope.describe": "For 30 seconds profitable closes add 2 to the combo.",
+  "affix.gold": "run gold",
+  "affix.points": "points",
+  "affix.drop": "drop chance",
+  "affix.window": "combo window"
 }

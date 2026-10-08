@@ -12,7 +12,6 @@ import { fmtClock, fmtInt, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtSignedUsd
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
-import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { FOCUS, LFA_BASE_BY_ID, comboMultiplier, dropChance, focusDropCombo, loadoutEffects } from '@ch/sk-core/rules/lfa'
 import { markPosition } from '@ch/sk-core/rules/perps'
@@ -22,6 +21,7 @@ import { PriceChart } from '../terminal/PriceChart'
 import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
+import { rarityLabel } from './lfaText'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const START_ERROR = {
@@ -116,7 +116,7 @@ export function FocusSession() {
     if (r.grant?.item) {
       play('rarity', { gain: 0.7, rate: r.grant.item.rarity === 'relic' ? 1.35 : 1.1 })
       emitAt(target, 'keycap', 40, 1.3)
-      say(t('banner.drop', { item: itemName(r.grant.item), rarity: RARITY_LABEL[r.grant.item.rarity] }), RARITY_COLOR[r.grant.item.rarity])
+      say(t('banner.drop', { item: itemName(r.grant.item), rarity: rarityLabel(r.grant.item.rarity) }), RARITY_COLOR[r.grant.item.rarity])
     } else if (r.grant && r.grant.gold > 0) {
       play('chime', { gain: 0.5 })
       say(t('banner.dropGold', { gold: fmtInt(r.grant.gold, currentLang()) }))
