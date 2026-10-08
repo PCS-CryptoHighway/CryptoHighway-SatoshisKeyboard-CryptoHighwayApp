@@ -11,18 +11,21 @@ import { TraceLayer } from '../kaynak-izi/TraceLayer'
 import { traceCodes } from '../kaynak-izi/table'
 import { useTrace } from '../kaynak-izi/traceStore'
 import { useInfoSheet } from './infoStore'
+import { capsLang } from '../../i18n/caps'
 
 // The info sheet: the same sections, in the same order, as iOS SKBilgiSayfasi —
 // WHAT IT IS · HOW IT WORKS · IN THIS GAME · TRADE-OFFS · LIVE VALUES · SOURCE TRACE · DONE.
 // No builder note reaches it (plan §0.3): no product line, no decision reference, no on-chain badge. The catalog
 // does not even carry them (src/content/info/types.ts), and tests/kaynak-izi.test.ts holds the drawn sheet to it.
 
-const label = 'text-[10px] uppercase tracking-[0.22em] text-amber-dim'
+const label = 'text-[10px] uppercase tracking-[0.22em] text-amber-dim' // caps: every use sets lang={capsLang(text)}
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-4">
-      <h3 className={`mb-1.5 ${label}`}>{title}</h3>
+      <h3 className={`mb-1.5 ${label}`} lang={capsLang(title)}>
+        {title}
+      </h3>
       <div className="text-amber/90">{children}</div>
     </section>
   )
@@ -93,7 +96,7 @@ export function InfoSheetBody({ id, entry, values, onDone }: { id: InfoId; entry
         </Section>
       )}
 
-      <button type="button" onClick={onDone} className="pressable mt-2 min-h-[44px] w-full rounded-md bg-amber px-5 py-2 font-bold uppercase tracking-[0.15em] text-ink">
+      <button type="button" onClick={onDone} lang={capsLang(t('sheet.done'))} className="pressable mt-2 min-h-[44px] w-full rounded-md bg-amber px-5 py-2 font-bold uppercase tracking-[0.15em] text-ink">
         {t('sheet.done')}
       </button>
     </>
@@ -160,7 +163,9 @@ export function InfoSheetHost() {
             <TraceScene.Provider value={INFO_SCENE}>
               <TracePage.Provider value={openId}>
                 <div className="mb-1 flex items-start justify-between gap-4">
-                  <p className={label}>{t('sheet.what')}</p>
+                  <p className={label} lang={capsLang(t('sheet.what'))}>
+                    {t('sheet.what')}
+                  </p>
                   <Dialog.Close aria-label={t('common:close')} className="-mt-1 px-1 text-amber-dim hover:text-amber">
                     ✕
                   </Dialog.Close>

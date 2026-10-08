@@ -20,6 +20,7 @@ import { LeaderboardSlide } from './onboarding/LeaderboardSlide'
 import { StrikeStage } from './onboarding/StrikeStage'
 import { useOnboarding } from './onboarding/onboarding'
 import { currentLang } from '../i18n/lang'
+import { capsLang } from '../i18n/caps'
 
 const BTC = MARKET_BY_ID.BTC.symbol
 const WATCHED = [BTC]
@@ -214,7 +215,10 @@ export function Landing() {
       {showAppBar ? (
         <AppBar />
       ) : (
-        <div className="fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-2 border-b border-line bg-ink/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-amber-dim backdrop-blur">
+        <div
+          lang={capsLang(t('landing:strip'))}
+          className="fixed inset-x-0 top-0 z-30 flex items-center justify-center gap-2 border-b border-line bg-ink/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-amber-dim backdrop-blur"
+        >
           <span>{t('landing:strip')}</span>
           <Info id="landing.prototype" />
         </div>
@@ -271,7 +275,9 @@ export function Landing() {
 
         <div className={`relative z-10 flex w-full max-w-[980px] flex-col items-center gap-3 ${beat === 'strike-offer' ? 'sm:-mt-12' : ''}`}>
           {beat === 'prompt' && (
-            <span className="animate-pulse-amber text-xs uppercase tracking-[0.3em] sm:text-sm">{coarse ? t('landing:prompt.tap') : t('landing:prompt.press')}</span>
+            <span lang={capsLang(coarse ? t('landing:prompt.tap') : t('landing:prompt.press'))} className="animate-pulse-amber text-xs uppercase tracking-[0.3em] sm:text-sm">
+              {coarse ? t('landing:prompt.tap') : t('landing:prompt.press')}
+            </span>
           )}
           {beat === 'awake' && aiChars > 0 && (
             <p className="flex w-full items-start gap-3 text-sm text-data sm:text-base">

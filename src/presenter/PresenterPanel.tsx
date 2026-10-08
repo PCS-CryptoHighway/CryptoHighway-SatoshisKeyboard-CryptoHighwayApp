@@ -36,6 +36,8 @@ function Btn({ onClick, children, active = false }: { onClick: () => void; child
           onClick()
         }
       }}
+      // The presenter panel is written in English only (scene names, speeds, jumps).
+      lang="en"
       className={`rounded-sm border px-2 py-1 text-[11px] uppercase tracking-wider transition-colors ${
         active ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'
       }`}

@@ -78,6 +78,7 @@ export function DisclaimerOverlay() {
           type="button"
           onClick={accept}
           data-testid="disclaimer-accept"
+          lang={open.locale ?? undefined}
           className="pressable mx-5 mb-6 mt-5 rounded-xl bg-linear-to-br from-data to-amber py-4 text-[13px] font-black uppercase tracking-[2px] text-ink"
         >
           {acceptLabel} →

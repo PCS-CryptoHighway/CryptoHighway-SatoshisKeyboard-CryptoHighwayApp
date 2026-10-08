@@ -103,6 +103,7 @@ export function TransformCinematic({ cine, onDone }: { cine: Cinematic | null; o
                   animate={{ opacity: 1, letterSpacing: '0.16em' }}
                   transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
                   className="glow font-forge text-4xl font-bold uppercase text-amber sm:text-6xl"
+                  lang="en"
                 >
                   {tierName(cine.to)}
                 </motion.h2>

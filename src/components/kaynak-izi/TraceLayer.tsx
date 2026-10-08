@@ -6,6 +6,7 @@ import { useServer } from '../../store/server'
 import { useInfoSheet } from '../info/infoStore'
 import { tracePages } from './table'
 import { measureLive, registerState, useTrace, type OpenTrace, type TraceLive } from './traceStore'
+import { capsLang } from '../../i18n/caps'
 
 // A scene's bubble layer (iOS SKIzBalonKatmani). The bubble floats above the content of its scene, never inside the
 // code's own box (a card would cut it off). While a bubble is open a clear layer under it takes the taps: a tap on the
@@ -156,8 +157,8 @@ export function BubbleView({ open, state, record, live }: { open: OpenTrace; sta
 
   return (
     <div className="space-y-2">
-      {state === 'connecting' && <p className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('baglaniyor')}</p>}
-      {state === 'offline' && <p className="text-[10px] uppercase tracking-[0.22em] text-gold">{t('offlineIpucu')}</p>}
+      {state === 'connecting' && <p lang={capsLang(t('baglaniyor'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('baglaniyor')}</p>}
+      {state === 'offline' && <p lang={capsLang(t('offlineIpucu'))} className="text-[10px] uppercase tracking-[0.22em] text-gold">{t('offlineIpucu')}</p>}
       {state === 'ready' &&
         (record ? (
           <>
@@ -165,16 +166,16 @@ export function BubbleView({ open, state, record, live }: { open: OpenTrace; sta
             {open.step === 2 && <Details record={record} live={live} />}
           </>
         ) : (
-          <p className="text-[10px] uppercase tracking-[0.22em] text-ember">{t('kayittaYok')}</p>
+          <p lang={capsLang(t('kayittaYok'))} className="text-[10px] uppercase tracking-[0.22em] text-ember">{t('kayittaYok')}</p>
         ))}
       {open.step === 1 ? (
         // The promise is written only when it can be kept: the register is here and holds the code.
-        state === 'ready' && record && <p className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('ipucu')}</p>
+        state === 'ready' && record && <p lang={capsLang(t('ipucu'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('ipucu')}</p>
       ) : (
         <>
           <SheetLinks code={open.code} page={open.page} />
           <Row label={t('etiket.kod')}>
-            <span className="select-all whitespace-nowrap text-[10px] uppercase tracking-[0.22em] text-amber-dim">{open.code}</span>
+            <span lang="en" className="select-all whitespace-nowrap text-[10px] uppercase tracking-[0.22em] text-amber-dim">{open.code}</span>
           </Row>
         </>
       )}
@@ -198,7 +199,10 @@ function Details({ record, live }: { record: SourceTrailRecord; live?: TraceLive
   return (
     <>
       <Row label={t('etiket.durum')}>
-        <span className={`rounded-sm border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.22em] ${status?.tone ?? 'border-gold text-gold'}`}>
+        <span
+          lang={status ? capsLang(t(status.key)) : 'en'}
+          className={`rounded-sm border px-1.5 py-0.5 text-[10px] uppercase tracking-[0.22em] ${status?.tone ?? 'border-gold text-gold'}`}
+        >
           {status ? t(status.key) : record.durum}
         </span>
       </Row>
@@ -270,7 +274,7 @@ function SheetLinks({ code, page }: { code: string; page: string | null }) {
   if (pages.length === 0) return null
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('info:sheet.how')}</p>
+      <p lang={capsLang(t('info:sheet.how'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('info:sheet.how')}</p>
       <div className="flex flex-wrap gap-x-4">
         {pages.map((p) => (
           <button
@@ -312,7 +316,7 @@ function DocLink({ url }: { url: string }) {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline gap-2">
-      <span className="shrink-0 whitespace-nowrap text-[10px] uppercase tracking-[0.22em] text-amber-dim">{label}</span>
+      <span lang={capsLang(label)} className="shrink-0 whitespace-nowrap text-[10px] uppercase tracking-[0.22em] text-amber-dim">{label}</span>
       <span className="ml-auto min-w-0 text-right text-amber/90">{children}</span>
     </div>
   )

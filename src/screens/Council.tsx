@@ -8,6 +8,7 @@ import { fmtDaysT } from '../i18n/days'
 import { COUNCIL_SEATS } from '@ch/sk-core/rules/community'
 import { useServerCouncil, useServerCouncilMe } from '../store/sunucu/topluluk'
 import { i18n, useTranslation } from '../i18n'
+import { upper } from '../i18n/caps'
 
 const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
 
@@ -204,7 +205,7 @@ export function Council() {
             <ul className="mt-2 space-y-2">
               {CONSULTATIONS.map((c) => (
                 <li key={c}>
-                  <p className="text-[10px] tracking-[0.15em] text-amber-faint">{t(`consult.${c}.scope`).toLocaleUpperCase(i18n.language)}</p>
+                  <p className="text-[10px] tracking-[0.15em] text-amber-faint">{upper(t(`consult.${c}.scope`))}</p>
                   <p className="font-bold text-amber">{t(`consult.${c}.title`)}</p>
                   <p className="text-amber-dim">{t(`consult.${c}.stage`)}</p>
                 </li>

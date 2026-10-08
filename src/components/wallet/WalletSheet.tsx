@@ -8,6 +8,7 @@ import { WALLET_ROLE, brand } from '../../i18n/brands'
 import { useGame, type WalletKind } from '../../store/store'
 import { Info } from '../info/Info'
 import { palette } from '../../theme/palette'
+import { capsLang } from '../../i18n/caps'
 
 type Step = 'choose' | 'confirm' | 'approving' | 'qr'
 
@@ -142,7 +143,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
           {step === 'choose' && (
             <div className="space-y-4">
               <section className="space-y-2">
-                <h3 className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                <h3 lang={capsLang(t('wallet:sheet.newToCrypto'))} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
                   {t('wallet:sheet.newToCrypto')} <Info id="wallet.passkey" />
                 </h3>
                 <Option title={t('wallet:sheet.passkey')} note={t('wallet:sheet.passkey.note')} onPick={() => pickWithConfirm('passkey')}>
@@ -155,7 +156,9 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                 </div>
               </section>
               <section className="space-y-2">
-                <h3 className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">{t('wallet:sheet.haveWallet')}</h3>
+                <h3 lang={capsLang(t('wallet:sheet.haveWallet'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                  {t('wallet:sheet.haveWallet')}
+                </h3>
                 {/* One option per role: the three extension kinds share one name, so one button. */}
                 <Option title={label('phantom')} note={t('wallet:sheet.browser.note')} onPick={() => approve('phantom')} />
                 <Option title={label('jupiter-mobile')} note={t('wallet:sheet.qr.note')} onPick={() => setStep('qr')} />

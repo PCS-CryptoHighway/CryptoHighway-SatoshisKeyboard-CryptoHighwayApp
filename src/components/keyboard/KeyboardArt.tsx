@@ -198,6 +198,8 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
       className={`kb tier-${tier} ${legend ? 'legend' : ''} ${awake ? 'awake' : ''} ${className}`}
       style={vars}
       role="img"
+      // A US-layout keyboard: key legends and the label are English, so "shift" reads SHIFT on a Turkish page too.
+      lang="en"
       aria-label={legend ? `Satoshi's Keyboard. ${look.describe}` : `Satoshi's Keyboard, ${tier} tier. ${look.describe}`}
     >
       <defs>

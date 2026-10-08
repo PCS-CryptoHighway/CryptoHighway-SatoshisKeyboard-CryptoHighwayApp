@@ -16,6 +16,7 @@ import { CRYPTO_LINES, cryptoMarket, demoMarkets, demoYesCents, lineYesCents, ty
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { currentLang } from '../i18n/lang'
+import { upper } from '../i18n/caps'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
@@ -121,7 +122,7 @@ export function Events() {
                 <article key={m.id} className={`rounded-lg border bg-panel p-3 text-xs ${isPicked ? 'border-amber' : 'border-line'}`}>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] tracking-[0.18em]">
                     <span className={m.category === 'crypto' ? 'text-data' : 'text-amber-dim'}>
-                      {t(CATEGORY[m.category].labelKey)} · {t(CATEGORY[m.category].noteKey).toUpperCase()}
+                      {t(CATEGORY[m.category].labelKey)} · {upper(t(CATEGORY[m.category].noteKey))}
                     </span>
                     <span className="tabular-nums text-amber-dim">{t('market.closesIn', { time: fmtDuration(m.closesAt - now) })}</span>
                   </div>
