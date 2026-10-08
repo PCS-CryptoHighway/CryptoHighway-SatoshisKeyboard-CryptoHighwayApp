@@ -1,0 +1,248 @@
+// Web Blok 112 (w-boards-104), part 1: the name `boards` and the two Server groups of the leaderboard and cutoff records.
+// Server Blok 104 (sk-i18n-boards 4636f503, DERSLER KARAR 81) gave the Server catalog the iOS groups `boards` (31 keys,
+// the leaderboard screen) and `kesimKayit` (25 keys, the cutoff records). The web had its own 64-key namespace called
+// `boards`, and its own copies of the same lines in four more places (Profile cutoffs, the cutoff ceremony's lane names,
+// the no-reward line, the board reward lines). One role, one place:
+//   N1 `boards` and `kesimKayit` are verbatim copies of Server 4636f503 (info-tr-al UI_COPIES, i18n-parite SERVER_GROUPS);
+//      the web's own leaderboard lines live in `leaderboards` (KARAR 59 n: LİDERLİK TABLOLARI / tablo)
+//   R1 the retired web keys are gone in both languages, and no source file asks for them
+//   R2 the touched web namespaces hold no line that is a Server boards/kesimKayit line (the same text twice = one role
+//      in two places)
+//   L1 Leaderboards draws its group, lane, period, join, points and count lines from `boards:` (EN = Server EN,
+//      TR = Server TR); the records line from `kesimKayit:`
+//   K1 Profile's cutoff block, the ceremony's lane names, the bell's no-reward line and the board reward lines are
+//      `kesimKayit:` / `boards:` lines
+//   S1 a bell notice saved before this block (`growth:notify.reward.noneBody`) still reads after the store migrates
+//   C1 a web namespace named like a Server group is a copy, except the three measured and reported here
+//
+// The Server is read from git only (`../Server`, ref pinned to 4636f503). No Server = not measured (skipped), never green.
+import { execFileSync } from 'node:child_process'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
+import { i18n, resources } from '../src/i18n'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const SHA = '4636f503'
+const PRESENT = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
+const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const LANGS = ['en', 'tr'] as const
+const COPIES = ['boards', 'kesimKayit'] as const
+
+afterAll(() => void i18n.changeLanguage('en'))
+
+const srcFiles = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? srcFiles(join(dir, d.name)) : /\.(ts|tsx)$/.test(d.name) ? [join(dir, d.name)] : [],
+  )
+
+// The web keys whose line is now the Server's (namespace:key). `boards:` here is the OLD web namespace.
+const RETIRED: Record<string, string[]> = {
+  leaderboards: [
+    'group.ranked', 'group.fun', 'group.unrewarded',
+    ...['tradeAvg', 'account', 'team', 'play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena', 'volume', 'winRate'].map((l) => `lane.${l}`),
+    'period.daily', 'period.weekly', 'period.monthly', 'period.all',
+    'points', 'rankedCount', 'recordsOpen',
+    ...['play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena', 'ranked'].map((l) => `join.${l}`),
+  ],
+  account: ['cutoffs.title', 'cutoffs.keys', 'cutoffs.h2o', 'cutoffs.gold', 'cutoffs.goldValue', 'cutoffs.best', 'cutoffs.none'],
+  fx: [
+    'tradeAvg', 'account', 'team', 'play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena',
+    'weeklyTradeAvg', 'weeklyAccount', 'monthlyTradeAvg', 'monthlyAccount',
+  ].map((l) => `cutoff.lane.${l}`),
+  growth: ['notify.reward.noneBody'],
+  common: ['reward.h2oGold', 'reward.h2o', 'reward.gold'],
+}
+
+describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copies (${SHA})`, () => {
+  it('both groups are byte-for-byte the Server files, in EN and TR', () => {
+    for (const g of COPIES) for (const lang of LANGS) expect(read(`src/i18n/${lang}/${g}.json`), `${lang}/${g}`).toBe(show(`src/content/sk/i18n/${lang}/${g}.json`))
+  })
+
+  it('info-tr-al copies them (UI_COPIES) and the parity test checks them (SERVER_GROUPS)', () => {
+    const uiCopies = /const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1] ?? ''
+    const groups = /const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1] ?? ''
+    for (const g of COPIES) {
+      expect(uiCopies, 'UI_COPIES').toContain(`'${g}'`)
+      expect(groups, 'SERVER_GROUPS').toContain(`'${g}'`)
+    }
+  })
+
+  it('the web leaderboard lines are the `leaderboards` namespace (eyebrow LİDERLİK TABLOLARI, KARAR 59 n)', () => {
+    expect(resources.en.leaderboards?.eyebrow).toBe('LEADERBOARDS')
+    expect(resources.tr.leaderboards?.eyebrow).toBe('LİDERLİK TABLOLARI')
+    expect(resources.en.leaderboards?.['hall.eyebrow']).toBe('HALL OF CHAMPIONS')
+    // The web's own lines are not in the copy, and the copy holds nothing the web wrote.
+    expect(resources.en.boards?.eyebrow).toBeUndefined()
+    expect(Object.keys(resources.en.boards ?? {}).sort()).toEqual(Object.keys(serverGroup('en', 'boards')).sort())
+  })
+
+  it('Leaderboards and Hall read their own lines from `leaderboards`', () => {
+    for (const f of ['src/screens/Leaderboards.tsx', 'src/screens/Hall.tsx']) {
+      const src = read(f)
+      expect(src, f).not.toMatch(/useTranslation\('boards'\)/)
+      expect(src, f).toMatch(/useTranslation\('leaderboards'\)/)
+    }
+  })
+})
+
+describe('R1 · the retired web keys are gone and nothing asks for them', () => {
+  it('no catalog keeps them, in either language, and tr-pending does not name them', () => {
+    const pending = JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
+    for (const [ns, keys] of Object.entries(RETIRED)) {
+      for (const k of keys) {
+        for (const lang of LANGS) expect(resources[lang][ns]?.[k], `${lang}/${ns}:${k}`).toBeUndefined()
+        expect(pending[ns] ?? [], `pending ${ns}:${k}`).not.toContain(k)
+      }
+    }
+    expect(Object.keys(pending)).not.toContain('boards')
+  })
+
+  it('no source file names a retired key', () => {
+    const files = srcFiles('src')
+    const hits: string[] = []
+    const lit = [
+      /fx:cutoff\.lane\./, /'cutoff\.lane\./, /`cutoff\.lane\./, /cutoffs\.(title|keys|h2o|gold|goldValue|best|none)'/,
+      /notify\.reward\.noneBody/, /common:reward\./, /t\('points'/, /t\('rankedCount'/, /t\('recordsOpen'/,
+      /`lane\.\$\{/, /`group\.\$\{/, /`period\.\$\{/, /'join\./,
+    ]
+    for (const f of files) {
+      const src = read(f)
+      for (const re of lit) if (re.test(src)) hits.push(`${f}: ${re}`)
+    }
+    expect(hits).toEqual([])
+  })
+})
+
+describe.skipIf(!PRESENT)('R2 · one role, one place: no web line repeats a Server boards/kesimKayit line', () => {
+  it('the touched namespaces hold no line equal to a copy line', () => {
+    const touched = ['leaderboards', 'account', 'fx', 'growth', 'common']
+    const dup: string[] = []
+    for (const lang of LANGS) {
+      const server = new Map<string, string>()
+      for (const g of COPIES) for (const [k, v] of Object.entries(serverGroup(lang, g))) server.set(v, `${g}:${k}`)
+      for (const ns of touched) {
+        for (const [k, v] of Object.entries(resources[lang][ns] ?? {})) {
+          if (server.has(v) && v.length >= 6) dup.push(`${lang}/${ns}:${k} = ${server.get(v)} "${v}"`)
+        }
+      }
+    }
+    expect(dup).toEqual([])
+  })
+})
+
+describe.skipIf(!PRESENT)('L1 · Leaderboards draws the Server lines', () => {
+  const LANES = ['tradeAvg', 'account', 'team', 'play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena', 'volume', 'winRate'] as const
+  const load = () => import('../src/screens/leaderboardLabels')
+
+  it.each(LANGS)('%s: lane, group and period labels are the Server text', async (lang) => {
+    const m = await load()
+    const s = serverGroup(lang, 'boards')
+    await i18n.changeLanguage(lang)
+    for (const l of LANES) expect(m.laneLabel(l), l).toBe(s[`kulvar.${l}`])
+    expect(m.groupLabel('ranked')).toBe(s['grup.ranked'])
+    expect(m.groupLabel('fun')).toBe(s['grup.fun'])
+    expect(m.groupLabel('unrewarded')).toBe(s['grup.odulsuz'])
+    expect(m.periodLabel('daily')).toBe(s['donem.gunluk'])
+    expect(m.periodLabel('weekly')).toBe(s['donem.haftalik'])
+    expect(m.periodLabel('monthly')).toBe(s['donem.aylik'])
+    expect(m.periodLabel('all')).toBe(s['donem.tumZamanlar'])
+  })
+
+  it.each(LANGS)('%s: join hints, points, ranked count and the records line', async (lang) => {
+    const m = await load()
+    const s = serverGroup(lang, 'boards')
+    const k = serverGroup(lang, 'kesimKayit')
+    await i18n.changeLanguage(lang)
+    const join: Record<string, string> = { play: 'play', arcade: 'arcade', manip: 'manip', lfa: 'lfa', mergeFall: 'mergeFall', arena: 'arena', tradeAvg: 'ranked', account: 'ranked', team: 'ranked', volume: 'ranked', winRate: 'ranked' }
+    for (const l of LANES) expect(m.joinHint(l), l).toBe(s[`katil.${join[l]}`])
+    expect(m.pointsText('1,250')).toBe(s.puan!.replace('{{p1}}', '1,250'))
+    expect(m.rankedCountText('12')).toBe(s.sirada!.replace('{{p1}}', '12'))
+    expect(m.recordsOpenText()).toBe(k.kayitlarAcik)
+  })
+
+  it('the screen draws them through the helper (no own label map left)', () => {
+    const src = read('src/screens/Leaderboards.tsx')
+    for (const fn of ['laneLabel', 'groupLabel', 'periodLabel', 'joinHint', 'pointsText', 'rankedCountText', 'recordsOpenText']) expect(src, fn).toContain(`${fn}(`)
+    expect(src).not.toMatch(/JOIN_HINT/)
+  })
+})
+
+describe.skipIf(!PRESENT)('K1 · the cutoff record lines are kesimKayit / boards lines', () => {
+  it('Profile cutoff block reads kesimKayit (title, the three totals, best finish, none)', () => {
+    const src = read('src/screens/Profile.tsx')
+    for (const k of ['baslik', 'keys', 'h2o', 'gold', 'goldDeger', 'h2oDeger', 'enIyi', 'yok']) expect(src, k).toContain(`kesimKayit:${k}'`)
+    expect(src).toContain('cutoffLaneLabel(')
+  })
+
+  it.each(LANGS)('%s: every lane the cutoff record builds has its kesimKayit name; the ceremony draws it', async (lang) => {
+    const { cutoffLaneLabel } = await import('../src/screens/leaderboardLabels')
+    const k = serverGroup(lang, 'kesimKayit')
+    const lanes = new Set([...read('src/store/cutoff.ts').matchAll(/lane(?:: |\()'([a-zA-Z]+)'/g)].map((m) => m[1]!))
+    expect(lanes.size).toBe(13)
+    await i18n.changeLanguage(lang)
+    for (const id of lanes) expect(cutoffLaneLabel(id, 'fallback'), id).toBe(k[`kulvar.${id}`])
+    expect(cutoffLaneLabel('notALane', 'Server label')).toBe('Server label')
+    expect(read('src/components/fx/CutoffCinematic.tsx')).toContain('cutoffLaneLabel(')
+  })
+
+  it.each(LANGS)('%s: no reward is kesimKayit:odulYok; the reward parts are kesimKayit +H2O / +gold', async (lang) => {
+    const { rewardSummary, rewardNotice } = await import('../src/store/noticeText')
+    const { renderMsg } = await import('../src/i18n/msg')
+    const k = serverGroup(lang, 'kesimKayit')
+    await i18n.changeLanguage(lang)
+    expect(rewardSummary({ totalKey: 0, h2o: 0, gold: 0 })).toBe(k.odulYok)
+    expect(renderMsg(i18n.t, rewardNotice({ totalKey: 0, h2o: 0, gold: 0, summary: '' }).body)).toBe(k.odulYok)
+    const line = rewardSummary({ totalKey: 0, h2o: 12.5, gold: 3 })
+    const n = (v: number) => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)
+    expect(line).toBe(`${k.h2oArti!.replace('{{p1}}', n(12.5))} · ${k.goldArti!.replace('{{p1}}', n(3))}`)
+  })
+
+  it.each(LANGS)('%s: a board reward is boards:odul.h2oGold, its stacked lines kesimKayit H2O / gold', async (lang) => {
+    const { boardRewardText, boardRewardLines } = await import('../src/screens/boardRewardText')
+    const s = serverGroup(lang, 'boards')
+    const k = serverGroup(lang, 'kesimKayit')
+    await i18n.changeLanguage(lang)
+    const n = (v: number) => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v)
+    expect(boardRewardText({ key: 0, h2o: 4, gold: 9 })).toBe(s['odul.h2oGold']!.replace('{{p1}}', n(4)).replace('{{p2}}', n(9)))
+    expect(boardRewardLines({ key: 0, h2o: 4, gold: 9 })).toEqual([k.h2oDeger!.replace('{{p1}}', n(4)), k.goldDeger!.replace('{{p1}}', n(9))])
+  })
+})
+
+describe('S1 · a bell notice saved before this block still reads', () => {
+  it('the store migrates the saved no-reward key to kesimKayit:odulYok', async () => {
+    const { migrateNotices } = await import('../src/store/store')
+    const saved = [
+      { id: 'a', kind: 'reward', title: { key: 'growth:notify.reward.none' }, body: { key: 'growth:notify.reward.noneBody' }, at: 1, read: false },
+      { id: 'b', kind: 'reward', title: 'plain', body: '+1.0000 KEYS', at: 2, read: true },
+    ]
+    const out = migrateNotices(saved)
+    expect(out[0]!.body).toEqual({ key: 'kesimKayit:odulYok' })
+    expect(out[0]!.title).toEqual({ key: 'growth:notify.reward.none' })
+    expect(out[1]).toEqual(saved[1])
+  })
+})
+
+describe.skipIf(!PRESENT)('C1 · a web namespace named like a Server group is a copy (three measured exceptions)', () => {
+  // Measured 10-08 (Blok 112): the web's own `arcade` (54 keys), `events` (27) and `terminal` (282) share a name with
+  // Server groups (47 · 23 · 129 keys) and are not copies. Renaming them is its own slice (reported to the orchestra);
+  // a fourth collision is red here.
+  const OPEN = ['arcade', 'events', 'terminal']
+  it('every web namespace that is a Server group name is in SERVER_GROUPS, or one of the three', () => {
+    const serverGroups = execFileSync('git', ['-C', SERVER, 'ls-tree', '--name-only', `${SHA}:src/content/sk/i18n/en`], { encoding: 'utf8' })
+      .split('\n').filter(Boolean).map((f) => f.replace(/\.json$/, ''))
+    const listed = (/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1] ?? '').match(/'[^']+'/g)?.map((s) => s.slice(1, -1)) ?? []
+    const clash = Object.keys(resources.en).filter((ns) => serverGroups.includes(ns) && !listed.includes(ns))
+    expect(clash.sort()).toEqual(OPEN)
+  })
+})
