@@ -113,7 +113,15 @@
   ],
   "forge": [
     "fairness.override",
-    "log.kind.keyboard"
+    "log.kind.keyboard",
+    "tier.look.standard",
+    "tier.look.paragon",
+    "tier.look.ancient",
+    "tier.look.legendary",
+    "tier.look.ancient-legendary",
+    "tier.look.primal",
+    "tier.look.pal",
+    "tier.look.legend"
   ],
   "fx": [
     "cutoff.kickerPresenter",

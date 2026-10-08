@@ -12,7 +12,7 @@ import { TRIAL_UNLOCKS, trialIdOf } from '@ch/sk-core/rules/trial'
 import { useGame } from '../../store/store'
 import { Info } from '../info/Info'
 import { KeyboardArt, type KeyboardApi } from '../keyboard/KeyboardArt'
-import { TIER_LOOK } from '../keyboard/tierPalette'
+import { tierLookLine } from '../keyboard/tierPalette'
 import { currentLang } from '../../i18n/lang'
 
 // Minute 10 and minute 20: a stronger trial keyboard wakes up.
@@ -71,7 +71,7 @@ export function TrialUnlockCinematic() {
         <motion.div ref={artRef} initial={{ y: 28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15, duration: 0.5 }} className="mx-auto mt-4 w-full max-w-[440px]">
           <KeyboardArt ref={kbRef} tier={show.tier} awake />
         </motion.div>
-        <p className="mt-3 text-sm text-amber/90">{TIER_LOOK[show.tier].describe}</p>
+        <p className="mt-3 text-sm text-amber/90">{tierLookLine(show.tier)}</p>
         <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2 text-xs tabular-nums text-amber-dim">
           <span>{keyboardName(show.tier, show.plus)}</span>
           <span className="font-bold text-amber">{fmtLeverage(leverageOf(show.tier, show.plus), currentLang())}</span>

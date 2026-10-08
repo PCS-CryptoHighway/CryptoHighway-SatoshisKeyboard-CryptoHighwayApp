@@ -114,5 +114,13 @@
   "ladder.real.standard": "Entry level",
   "ladder.real.ancientLegendary": "50x is Hyperliquid’s cap",
   "ladder.real.primal": "125x is the Binance, OKX and Bitget cap",
-  "ladder.real.pal": "Jupiter Perps’ cap"
+  "ladder.real.pal": "Jupiter Perps’ cap",
+  "tier.look.standard": "Faded plastic, no light.",
+  "tier.look.paragon": "A metal edge and a faint amber glow between the keys.",
+  "tier.look.ancient": "Worn dark metal with a steady light.",
+  "tier.look.legendary": "Lines of code engraved in the metal; the light reads out of the lines.",
+  "tier.look.ancient-legendary": "The same lines set into dark metal, with steady, strong light from the grooves.",
+  "tier.look.primal": "Light pulsing like a heartbeat through the cracks.",
+  "tier.look.pal": "It can barely hold what is inside; embers leak from every seam.",
+  "tier.look.legend": "Whole again: gold light under every key, and a slow beam crossing the case."
 }

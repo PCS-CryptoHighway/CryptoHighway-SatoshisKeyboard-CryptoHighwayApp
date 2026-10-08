@@ -2,7 +2,7 @@ import { memo, useEffect, useId, useImperativeHandle, useMemo, useRef, type CSSP
 import { emit } from '../../fx/particles'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import '../../styles/keyboard.css'
-import { LEGEND_LOOK, TIER_LOOK } from './tierPalette'
+import { LEGEND_LOOK, TIER_LOOK, tierLookLine } from './tierPalette'
 import { palette } from '../../theme/palette'
 
 export type { Tier }
@@ -200,7 +200,7 @@ function KeyboardArtImpl({ tier = 'standard', legend = false, awake = false, ori
       role="img"
       // A US-layout keyboard: key legends and the label are English, so "shift" reads SHIFT on a Turkish page too.
       lang="en"
-      aria-label={legend ? `Satoshi's Keyboard. ${look.describe}` : `Satoshi's Keyboard, ${tier} tier. ${look.describe}`}
+      aria-label={legend ? `Satoshi's Keyboard. ${tierLookLine('legend', 'en')}` : `Satoshi's Keyboard, ${tier} tier. ${tierLookLine(tier, 'en')}`}
     >
       <defs>
         <filter id={`glow-${uid}`} x="-10%" y="-10%" width="120%" height="120%">

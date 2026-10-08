@@ -1,6 +1,6 @@
 import { Info } from '../../components/info/Info'
 import { KeyboardArt } from '../../components/keyboard/KeyboardArt'
-import { TIER_LOOK } from '../../components/keyboard/tierPalette'
+import { tierLookLine } from '../../components/keyboard/tierPalette'
 import { useTranslation } from '../../i18n'
 import { TIERS, fmtLeverage, type Tier } from '@ch/sk-core/rules/keyboard'
 import type { ForgeItems } from '../../api/ekonomi'
@@ -35,7 +35,7 @@ export function TierLadder({ items }: { items: ForgeItems | null }) {
             <div className="text-[10px] tabular-nums text-amber-dim">
               {tier.id === 'pal' ? t('ladder.pal') : t('ladder.range', { from: fmtLeverage(tier.from, currentLang()), to: fmtLeverage(tier.to, currentLang()), levels: fmtInt(tier.levels, currentLang()) })}
             </div>
-            <div className="mt-1 text-[10px] leading-snug text-amber-faint">{TIER_LOOK[tier.id].describe}</div>
+            <div className="mt-1 text-[10px] leading-snug text-amber-faint">{tierLookLine(tier.id)}</div>
             {REAL_WORLD[tier.id] && <div className="mt-1 text-[10px] text-data-dim">{t(REAL_WORLD[tier.id] ?? '')}</div>}
             {keyboard?.tier === tier.id && <div className="mt-auto pt-1 text-[10px] font-bold text-amber">{t('ladder.yours')}</div>}
           </li>

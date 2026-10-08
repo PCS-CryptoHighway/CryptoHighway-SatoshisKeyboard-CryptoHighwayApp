@@ -1,7 +1,11 @@
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import { TIER_COLORS } from '../../theme/tiers'
+import { t } from '../../i18n'
+import type { Lang } from '../../i18n/lang'
 
 // One silhouette for every tier. Only material and light change: the returning power shows as light.
+// What each look is, in words, is a catalog line (`forge:tier.look.<tier>`, Blok 112): the Forge ladder, the Inventory
+// card, the trial ceremony and the art's accessible name draw it through tierLookLine.
 
 export type TierLook = {
   caseTop: string
@@ -13,42 +17,44 @@ export type TierLook = {
   legend: string
   glow: string
   glowBase: number
-  describe: string
 }
 
 // The one Satoshi's Keyboard: nothing leaks any more, the whole case holds the light.
 export const LEGEND_LOOK: TierLook = {
   ...TIER_COLORS.legend,
-  glowBase: 0.85, describe: 'Whole again: gold light under every key, and a slow beam crossing the case.',
+  glowBase: 0.85,
 }
 
 export const TIER_LOOK: Record<Tier, TierLook> = {
   standard: {
     ...TIER_COLORS.standard,
-    glowBase: 0, describe: 'Faded plastic, no light.',
+    glowBase: 0,
   },
   paragon: {
     ...TIER_COLORS.paragon,
-    glowBase: 0.25, describe: 'A metal edge and a faint amber glow between the keys.',
+    glowBase: 0.25,
   },
   ancient: {
     ...TIER_COLORS.ancient,
-    glowBase: 0.42, describe: 'Worn dark metal with a steady light.',
+    glowBase: 0.42,
   },
   legendary: {
     ...TIER_COLORS.legendary,
-    glowBase: 0.34, describe: 'Lines of code engraved in the metal; the light reads out of the lines.',
+    glowBase: 0.34,
   },
   'ancient-legendary': {
     ...TIER_COLORS['ancient-legendary'],
-    glowBase: 0.58, describe: 'The same lines set into dark metal, with steady, strong light from the grooves.',
+    glowBase: 0.58,
   },
   primal: {
     ...TIER_COLORS.primal,
-    glowBase: 0.36, describe: 'Light pulsing like a heartbeat through the cracks.',
+    glowBase: 0.36,
   },
   pal: {
     ...TIER_COLORS.pal,
-    glowBase: 0.72, describe: 'It can barely hold what is inside; embers leak from every seam.',
+    glowBase: 0.72,
   },
 }
+
+// The tier's look in words, in the page language (or `lng`: the art's accessible name stays English with its lang="en").
+export const tierLookLine = (tier: Tier | 'legend', lng?: Lang): string => t(`forge:tier.look.${tier}`, lng ? { lng } : undefined)

@@ -5,7 +5,7 @@ import { Info } from '../components/info/Info'
 import { KeyboardArt } from '../components/keyboard/KeyboardArt'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { MasterArt } from '../components/keyboard/MasterArt'
-import { TIER_LOOK } from '../components/keyboard/tierPalette'
+import { TIER_LOOK, tierLookLine } from '../components/keyboard/tierPalette'
 import { AppBar } from '../components/layout/AppBar'
 import { play } from '../fx/audio'
 import { globalLevel } from '@ch/sk-core/rules/forge'
@@ -177,7 +177,7 @@ export function Inventory() {
             <KeyboardArt tier={kb.tier} legend={kb.legend} alive={false} />
             <div className="mt-3 text-center font-forge text-base font-bold">{keyboardName(kb.tier, kb.plus)}</div>
             <div className="text-center text-[11px] text-amber-dim">
-              {t('keyboard.subtitle', { leverage: fmtLeverage(kb.leverage, currentLang()), level: globalLevel(kb), describe: TIER_LOOK[kb.tier].describe })}
+              {t('keyboard.subtitle', { leverage: fmtLeverage(kb.leverage, currentLang()), level: globalLevel(kb), describe: tierLookLine(kb.tier) })}
             </div>
           </>
         }
