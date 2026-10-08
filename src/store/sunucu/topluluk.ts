@@ -117,6 +117,13 @@ async function write<T>(call: () => Promise<ApiResult<T>>, ...changes: Surface[]
   return r
 }
 
+// A refused handoff: the legend is asked again so its reason (claim.reasonText) is the one the refusal had.
+export async function refreshServerLegend(): Promise<ApiResult<api.Legend> | undefined> {
+  if (!CROWD_SERVER) return undefined
+  await refresh('legend')
+  return useTopluluk.getState().legend
+}
+
 // The server picks the first eligible Primal Ancient Legendary when no keyboard is named.
 export const claimThroneOnServer = (keyboardId?: string) => write(() => api.claimLegend(keyboardId), 'legend', 'vote')
 export const castVoteOnServer = (optionId: string, lockKeyUnits: number) => write(() => api.castVote(optionId, lockKeyUnits), 'vote', 'legend')

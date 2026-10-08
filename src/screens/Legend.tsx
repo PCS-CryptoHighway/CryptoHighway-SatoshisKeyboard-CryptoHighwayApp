@@ -3,7 +3,9 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Dialog } from 'radix-ui'
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
-import { CLAIM_BLOCKS, type ClaimBlock, type Legend as LegendData } from '../api/topluluk'
+import { CLAIM_BLOCKS, type Legend as LegendData } from '../api/topluluk'
+import type { ApiResult } from '../api/client'
+import type { Msg } from '../i18n/msg'
 import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
@@ -13,7 +15,7 @@ import { fmtDuration, fmtKeys } from '@ch/sk-core/core/format'
 import { fmtDaysT } from '../i18n/days'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
-import { claimThroneOnServer, useServerLegend } from '../store/sunucu/topluluk'
+import { claimThroneOnServer, refreshServerLegend, useServerLegend } from '../store/sunucu/topluluk'
 import { useGame } from '../store/store'
 import { i18n, useTranslation } from '../i18n'
 import { currentLang } from '../i18n/lang'
@@ -58,15 +60,26 @@ function howText(t: TFunction, how: string): string {
   return from ? t('record.howFrom', { no: from[1] }) : how
 }
 
-// Why the throne cannot change hands for this player now, in the screen's words (efsane.rules.ts claimCheck order).
-// Without KEYS or keyboards in the game at all, the handoff is closed for everyone, and the line says so.
-function blockText(t: TFunction, legend: LegendData): string | null {
-  if (!legend.sources.keys) return t('claim.noKeys')
-  if (!legend.sources.keyboards) return t('claim.noKeyboards')
-  return legend.claim.block ? t(`claim.block.${legend.claim.block}`) : null
+// Why the throne cannot change hands for this player now: the Server's own reason in the page language (GET /sk/legend
+// claim.reasonText, efsane.service sebepMetni, DERSLER KARAR 84). It also says when KEYS or keyboards are not in the
+// game yet. The web keeps no copy of these lines.
+const reasonLine = (legend: LegendData, lang: string): string | null => {
+  const r = legend.claim.reasonText
+  return r ? (lang.startsWith('tr') ? r.tr : r.en) : null
 }
 
-const CLAIM_REFUSALS: readonly string[] = [...CLAIM_BLOCKS, 'ACCOUNT_REQUIRED'] satisfies readonly (ClaimBlock | 'ACCOUNT_REQUIRED')[]
+const ACCOUNT_REFUSAL: readonly string[] = ['ACCOUNT_REQUIRED']
+
+// A refused handoff names the reason the Server has now (the legend is asked again); a code it no longer holds, or
+// another refusal, keeps the screen's generic line.
+async function refusalText(result: Extract<ApiResult<unknown>, { ok: false }>): Promise<Msg> {
+  if (result.code && (CLAIM_BLOCKS as readonly string[]).includes(result.code)) {
+    const fresh = await refreshServerLegend()
+    const said = fresh?.ok && fresh.data.claim.block === result.code ? reasonLine(fresh.data, currentLang()) : null
+    if (said) return said
+  }
+  return refusalMsg(result, ACCOUNT_REFUSAL, 'legend:claim.block')
+}
 
 export function Legend() {
   const { t } = useTranslation('legend')
@@ -85,7 +98,7 @@ export function Legend() {
   const req = legend?.claim.requirements
   // The handoff exists only with KEYS and keyboards in the game: without them no button is drawn (D3), only the reason.
   const handoffOpen = legend != null && legend.sources.keys && legend.sources.keyboards
-  const blocked = legend ? blockText(t, legend) : null
+  const blocked = legend ? reasonLine(legend, currentLang()) : null
   const unnamed = t('unnamed')
 
   const claim = async () => {
@@ -98,7 +111,7 @@ export function Legend() {
       pushToast({ tone: 'good', title: { key: 'legend:claimed', params: { no: result.data.no } } })
     } else {
       play('hiss', { gain: 0.5 })
-      pushToast({ tone: 'risk', title: refusalMsg(result, CLAIM_REFUSALS, 'legend:claim.block') })
+      pushToast({ tone: 'risk', title: await refusalText(result) })
     }
   }
 

@@ -48,6 +48,9 @@ export type Legend = {
     canClaim: boolean
     haveKeyUnits: number | null
     needKeyUnits: number
+    // Why the throne cannot change hands for this player now, in both languages (efsane.service sebepMetni, KARAR 84).
+    // An older Server sends only its English `reason`: then that sentence stands for both.
+    reasonText: { en: string; tr: string } | null
   }
   // Whether KEYS and keyboards are in the game at all: without them the throne cannot change hands.
   sources: { keys: boolean; keyboards: boolean }
@@ -64,6 +67,16 @@ const parseKeeperRow = (v: unknown): KeeperRow | null => {
   const you = bool(r?.you)
   if (no == null || handle === undefined || since == null || until === undefined || daysHeld == null || how == null || palSerial === undefined || you == null) return null
   return { no, handle, since, until, daysHeld, how, palSerial, you }
+}
+// `claim.reasonText` {en, tr} | null; without the field (an older Server) its English `reason` stands for both.
+// undefined = malformed.
+function parseReasonText(text: unknown, reason: unknown): { en: string; tr: string } | null | undefined {
+  if (text === null) return null
+  if (text !== undefined) {
+    const t = obj(text)
+    return t && typeof t.en === 'string' && typeof t.tr === 'string' ? { en: t.en, tr: t.tr } : undefined
+  }
+  return typeof reason === 'string' ? { en: reason, tr: reason } : null
 }
 export const parseLegend: Parse<Legend> = (body) => {
   const b = obj(body)
@@ -85,6 +98,7 @@ export const parseLegend: Parse<Legend> = (body) => {
   const canClaim = bool(c?.canClaim)
   const haveKeyUnits = numOrNull(c?.haveKeyUnits)
   const needKeyUnits = num(c?.needKeyUnits)
+  const reasonText = parseReasonText(c?.reasonText, c?.reason)
   const s = obj(b?.sources)
   const keysSource = bool(s?.keys)
   const keyboards = bool(s?.keyboards)
@@ -92,13 +106,14 @@ export const parseLegend: Parse<Legend> = (body) => {
   if (keyUnits == null || maxKeyUnits == null || nextCutoffAt == null || !record) return null
   if (pal == null || keys == null || shieldDown == null || wallet == null || (c?.block !== null && block == null)) return null
   if (canClaim == null || haveKeyUnits === undefined || needKeyUnits == null || keysSource == null || keyboards == null) return null
+  if (reasonText === undefined) return null
   return {
     keeper: keeperRow ? { ...keeperRow, protected: isProtected!, protectedUntil: protectedUntil! } : null,
     price: { keyUnits },
     shield: { maxKeyUnits },
     nextCutoffAt,
     record,
-    claim: { requirements: { pal, keys, shieldDown, wallet }, block, canClaim, haveKeyUnits, needKeyUnits },
+    claim: { requirements: { pal, keys, shieldDown, wallet }, block, canClaim, haveKeyUnits, needKeyUnits, reasonText },
     sources: { keys: keysSource, keyboards },
   }
 }

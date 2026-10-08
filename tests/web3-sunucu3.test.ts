@@ -172,7 +172,8 @@ describe('KARAR 36: connecting Apple or Google, then the wallet is read again', 
     expect(src).toContain("export type WalletProvider = 'APPLE' | 'GOOGLE'")
     // Every account sentence on the web that answers ACCOUNT_REQUIRED for a paying gate names Apple or Google.
     const en = (ns: string) => JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src', 'i18n', 'en', `${ns}.json`), 'utf8')) as Record<string, string>
-    for (const [ns, key] of [['account', 'server.accountRequired'], ['appbar', 'guide.replay.code.ACCOUNT_REQUIRED'], ['growth', 'claim.code.ACCOUNT_REQUIRED'], ['legend', 'claim.block.WALLET_REQUIRED']] as const)
+    // Legend's WALLET_REQUIRED reason is the Server's (claim.reasonText, KARAR 84; Blok 119 dropped the web copy).
+    for (const [ns, key] of [['account', 'server.accountRequired'], ['appbar', 'guide.replay.code.ACCOUNT_REQUIRED'], ['growth', 'claim.code.ACCOUNT_REQUIRED']] as const)
       expect(en(ns)[key], `${ns}:${key}`).toBe('Connect your account with Apple or Google first.')
     expect(en('growth')['invite.linkRequired']).toMatch(/Apple or Google/)
     for (const ns of ['account', 'appbar', 'growth', 'legend', 'wallet', 'packs', 'forge'])
