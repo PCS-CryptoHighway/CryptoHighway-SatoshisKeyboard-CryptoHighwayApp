@@ -5,7 +5,8 @@
 ## 2026-10-08 · `w-lang` ← `origin/web-birlesim`: W-lang + W-tr-yuzde + TR büyük İ, worktree `CryptoHighwayApp-w-lang`, Vite 5206 (orkestra local_c0a2c8fd; Opus 5.5 · High) — main push YOK
 
 **(a) W-lang ✅ e1d42cb:** geliştirme/önizleme sunucusunun `/` → `/fun` sıçraması sorguyu düşürüyordu; artık `/?lang=tr` → `/fun?lang=tr` (`scripts/mode-addresses.ts`, `vite.config.ts`ten ayrıldı). Üretimde Server `sk-web` `/` yönlendirmesi yapmıyor (yalnız `/fun*`, `/ranked*`, `/game/*`), eşi yok. Sıra değişmedi: `?lang=` > kalıcı tercih > tarayıcı dili (`src/i18n/lang.ts`). Kanıt: `tests/w-lang.test.ts` önce 2 kırmızı → 3/3 · tarayıcı 5206 `/?lang=tr` → `html lang=tr`, "CANLI VERİ · SANAL $".
-**(b) W-tr-yuzde:** sürüyor. **(c) TR büyük İ:** sürüyor (klavye tuşunda "SHİFT" görüldü).
+**(c) TR büyük İ ✅ 5b7ae82:** kök: `html lang=tr` iken CSS `uppercase` ve `toLocaleUpperCase('tr')` her i'yi İ yapıyor; İngilizce metin "WAKE İT", klavye tuşu "SHİFT". Ters yönü de vardı: `toUpperCase()` TR metinde İ'yi düşürüyordu (Events "OYUN IÇI"). `src/i18n/caps.ts` (`textLang`/`upper`/`capsLang`): katalog metni TR girdisi EN ile aynıysa (bekleyen ya da bilerek İngilizce) İngilizcedir. 18 CSS büyük-harf yeri `lang=` taşıyor; klavye SVG `lang="en"`; feragat düğmesi sunucunun `locale`ı; tier adı `lang="en"`; Events + Council `upper()`. Kanıt: `tests/tr-buyuk-harf.test.ts` önce 4 kırmızı (18 yer listesi) → 5/5 · tarama 25 ekran TR (giriş yok): önce 4 ekranda "SHİFT", sonra "SHIFT" (svg `lang=en`).
+**(b) W-tr-yuzde:** sürüyor.
 
 ## 2026-10-08 · W-dev-dugme — Lansman "Dev alımı" düğmeleri tutarı kısaltmadan sığar, dal `web-dev-dugme` ← `web-birlesim` e32e5b8, worktree `CryptoHighwayApp-web-dev-dugme` (orkestra local_640730ca; Opus 5.5 · High)
 
