@@ -186,6 +186,21 @@ const SMALL = [0.4, 0.8, 1.2, 2.5].map((keys, k) => ({
   keeper: true,
 }))
 INPUTS.push(...SMALL)
+// Server 113 (KARAR 84 F-2): the summary names the gold given (rounded). A lone rank-100 Play lane pays 0.48 gold:
+// the record keeps 0.48, the wallet gets 0 and the line names no gold.
+const GOLD_UNDER_HALF = ['arena', 'lfa'].map((laneId, k) => ({
+  ...INPUTS[0]!,
+  id: `cutoff-gold-${k}`,
+  craft: null,
+  play: { rank: null, value: null },
+  arcade: undefined,
+  manip: { rank: null },
+  mergeFall: undefined,
+  weekly: null,
+  monthly: null,
+  [laneId]: { rank: 100 },
+}))
+INPUTS.push(...GOLD_UNDER_HALF)
 
 describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () => {
   it('field for field, every input', () => {
@@ -211,6 +226,8 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
     expect(all.some((r) => r.protectionKey > 0)).toBe(true)
     // A shield under the 1 KEYS cap, rent due: where after-rent and gross differ.
     expect(all.some((r) => r.rentKey > 0 && r.protectionKey > 0 && r.protectionKey < 100_000_000)).toBe(true)
+    // A gold under one half: kept in the record, not named in the line.
+    expect(all.some((r) => (r as Rec & { gold: number }).gold > 0 && (r as Rec & { gold: number }).gold < 0.5 && !/gold/.test(r.summary))).toBe(true)
     const none = server!.buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null })
     expect(none.summary).toBe((buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null } as Parameters<typeof buildCutoffRecord>[0]) as unknown as Rec).summary)
   })
