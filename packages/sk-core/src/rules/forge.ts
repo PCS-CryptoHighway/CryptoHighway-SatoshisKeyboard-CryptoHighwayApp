@@ -83,16 +83,23 @@ export function chanceBps(step: ForgeStep, p: ForgeParams, boost: boolean): numb
 }
 
 // Quantum Reforge Master: no item levels above the Master's level, and no tier above the Master's tier.
-export function capProblem(kind: ForgeItemKind, step: ForgeStep, master: Forgeable | null): string | null {
+// The Master cap as a code (the Server's engel.rules MASTER_* codes, same rule): a client words it in its own language.
+export type CapBlocker = { code: 'MASTER_MISSING' } | { code: 'MASTER_LEVEL'; level: number } | { code: 'MASTER_TIER'; tier: Tier }
+
+export function capBlocker(kind: ForgeItemKind, step: ForgeStep, master: Forgeable | null): CapBlocker | null {
   if (kind === 'master' || step.type === 'max') return null
-  if (!master) return 'You need a Quantum Reforge Master to forge.'
-  if (step.type === 'level' && globalLevel(step.to) > globalLevel(master)) {
-    return `Your Master is at level ${globalLevel(master)}. Forge the Master first: no item goes above its level, so strike the Master, then the item.`
-  }
-  if (step.type === 'transform' && tierIndex(master.tier) < tierIndex(step.to.tier)) {
-    return `A ${tierName(step.to.tier)} keyboard needs a ${tierName(step.to.tier)} Master first.`
-  }
+  if (!master) return { code: 'MASTER_MISSING' }
+  if (step.type === 'level' && globalLevel(step.to) > globalLevel(master)) return { code: 'MASTER_LEVEL', level: globalLevel(master) }
+  if (step.type === 'transform' && tierIndex(master.tier) < tierIndex(step.to.tier)) return { code: 'MASTER_TIER', tier: step.to.tier }
   return null
+}
+
+export function capProblem(kind: ForgeItemKind, step: ForgeStep, master: Forgeable | null): string | null {
+  const b = capBlocker(kind, step, master)
+  if (!b) return null
+  if (b.code === 'MASTER_MISSING') return 'You need a Quantum Reforge Master to forge.'
+  if (b.code === 'MASTER_LEVEL') return `Your Master is at level ${b.level}. Forge the Master first: no item goes above its level, so strike the Master, then the item.`
+  return `A ${tierName(b.tier)} keyboard needs a ${tierName(b.tier)} Master first.`
 }
 
 // KEYS to take one item from the Paragon transformation to Primal Ancient Legendary.
