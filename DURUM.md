@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-tr-ayna` ← `origin/w-tr-ek` f9a0322: ⓘ aynası Server `sk-birlesim-4` 3609339f + LFK ad dilimi + KARAR 57/59 web TR + VESTED guard ölçümü, worktree `CryptoHighwayApp-w-tr-ayna` (orkestra local_0c1ead9f, Blok 52; Opus 5.5 · High) — main push YOK
+
+**Taban ölçümü:** `web-birlesim` e32e5b8 · `w-info-x` 965db26 · `w-info-tr` 6dbedf7 · `w-lang` 789c13c · `web-dev-dugme` · `web-feragat` · `canli-dil` · `main` e0d1d66 hepsi `w-tr-ek` f9a0322'nin atası (önde 0) → taban f9a0322.
+**(1) ⓘ aynası (sürüyor):** `info-tr-al` Server 3609339f'den (4df185b9 · 1ea52a96 · 53d59e06 ⊂): TR ⓘ 57 satır değişti — şerit → kulvar (KARAR 57 a), bahis/stake → yatırılan (57 e), kurucu → yaratıcı (57 b), TAKE PROFIT/STOP LOSS → KÂR AL/ZARAR DURDUR (58 c), VIRTUAL $ → sanal $ / SANAL $; EN değişmedi, pending 0. SHA sabitleyen `canli-dil` + `web6-tr` 3609339f'ye.
+
 ## 2026-10-08 · `w-tr-ek` ← `origin/w-info-x` 965db26: ⓘ aynası Server `sk-tr-info-rol` 53d59e06 + Arcade geri sayımı TR + durum sözü katalogdan + web override TR'leri, worktree `CryptoHighwayApp-w-tr-ek`, Vite 5209 (orkestra local_518f9c8c → b4153ff6; Opus 5.5 · High) — main push YOK
 
 **(2) ✅ 5480bc1:** `arcade:desk.nextLocksIn` TR "sonraki tur kilitlenir " (iOS `sk.arcade.kilitSonraki` / Server `arcade.kilitSonraki` sözü), pending'den çıktı. Aynı rol (KARAR 58 b): kodda sabit LIVE/OFFLINE yazan 3 yer (Arcade havuz kartı, Arcade masa kaynak satırı ` · live`, ajan gerçek işlem fiyat satırı ×4) → `terminal:feed.live/offline`. EN'de masa satırı " · live" → " · LIVE" (rozet sözü). Nöbet `tests/w-tr-ek.test.ts`: önce 2 kırmızı (3 yer) → 3/3.

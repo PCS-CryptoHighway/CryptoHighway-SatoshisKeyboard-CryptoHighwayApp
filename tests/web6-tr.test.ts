@@ -13,8 +13,8 @@ import { fmtDaysT } from '../src/i18n/days'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(ROOT, '..', 'Server')
-// The info mirror's Server commit (src/content/info/source.json); was f7b4404f until web canli-dil, then fd29bfd7, 661cc221, 70f0a1b0; 35b1ec0f since W-info-x (sk-k6-ek, KARAR 62 multiplier glyph), 53d59e06 since W-tr-ek (sk-tr-info-rol).
-const SHA = '53d59e06'
+// The info mirror's Server commit (src/content/info/source.json); was f7b4404f until web canli-dil, then fd29bfd7, 661cc221, 70f0a1b0; 35b1ec0f since W-info-x (sk-k6-ek, KARAR 62 multiplier glyph), 53d59e06 since W-tr-ek (sk-tr-info-rol), 3609339f since W-tr-ayna (sk-birlesim-4).
+const SHA = '3609339f'
 const hasServer = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
