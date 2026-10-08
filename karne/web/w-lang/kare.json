@@ -1,0 +1,102 @@
+{
+  "origin": "http://localhost:5206",
+  "at": "2026-10-08T04:41:19.324Z",
+  "rows": [
+    {
+      "lang": "en",
+      "landing": {
+        "href": "http://localhost:5206/fun",
+        "html": "en",
+        "kb": "en",
+        "legends": [
+          "CAPS",
+          "ENTER",
+          "SHIFT",
+          "SHIFT"
+        ],
+        "strip": "● LIVE DATA · VIRTUAL $ · NO REAL MONEY · NO BLOCKCHAIN"
+      },
+      "pages": {
+        "merge-fall": {
+          "pct": [
+            "0.013%",
+            "2%",
+            "5%",
+            "12%",
+            "25%",
+            "60%"
+          ],
+          "range": "BTC 1-min range 0.013%",
+          "speed": "a row every 0.68 s"
+        },
+        "packs": {
+          "pct": [
+            "85%"
+          ],
+          "range": null,
+          "speed": null
+        },
+        "launch": {
+          "pct": [
+            "0%",
+            "10%",
+            "20%",
+            "50%",
+            "80%"
+          ],
+          "range": null,
+          "speed": "here."
+        }
+      },
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "landing": {
+        "href": "http://localhost:5206/fun/?lang=tr",
+        "html": "tr",
+        "kb": "en",
+        "legends": [
+          "CAPS",
+          "ENTER",
+          "SHIFT",
+          "SHIFT"
+        ],
+        "strip": "● CANLI VERİ · SANAL $ · GERÇEK PARA YOK · ZİNCİR YOK"
+      },
+      "pages": {
+        "merge-fall": {
+          "pct": [
+            "%0,000",
+            "%2",
+            "%5",
+            "%12",
+            "%25",
+            "%60"
+          ],
+          "range": "BTC 1 dk aralığı %0,000",
+          "speed": "her 0,76 sn'de bir sıra"
+        },
+        "packs": {
+          "pct": [
+            "%85"
+          ],
+          "range": null,
+          "speed": null
+        },
+        "launch": {
+          "pct": [
+            "%0",
+            "%10",
+            "%20",
+            "%50",
+            "%80"
+          ],
+          "range": null,
+          "speed": null
+        }
+      },
+      "errors": []
+    }
+  ]
+}

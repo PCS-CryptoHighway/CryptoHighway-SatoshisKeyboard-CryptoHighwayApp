@@ -585,11 +585,17 @@ export function MergeFall() {
             <div className="mx-auto mt-2 flex max-w-[520px] flex-wrap items-center justify-between gap-2 rounded-md border border-line px-2 py-1.5 text-[11px] tabular-nums">
               <span className="flex items-center gap-1.5">
                 <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? t('terminal:feed.live') : fall.status === 'offline' ? t('terminal:feed.offline') : '…'}</span>
-                <Trans t={t} i18nKey="speed.range" values={{ pct: fmtPercent(fall.volPct, currentLang(), { min: 3, max: 3 }) }} components={{ b: <b className="text-amber" /> }} />
+                <span>
+                  <Trans t={t} i18nKey="speed.range" values={{ pct: fmtPercent(fall.volPct, currentLang(), { min: 3, max: 3 }) }} components={{ b: <b className="text-amber" /> }} />
+                </span>
                 {fall.spike && <span className="rounded-sm bg-ember px-1 text-[9px] font-bold text-ink">SPIKE</span>}
               </span>
               <span className="flex items-center gap-1.5 text-amber-dim">
-                <Trans t={t} i18nKey="speed.rowEvery" values={{ s: fmtNum(fall.fallMs / 1000, currentLang(), 2) }} components={{ b: <b className="text-amber" /> }} /> <Info id="mf.speed" />
+                {/* One flex item: the row's gap would split "<b>0,62 sn</b>'de" (TR suffix) from its number. */}
+                <span>
+                  <Trans t={t} i18nKey="speed.rowEvery" values={{ s: fmtNum(fall.fallMs / 1000, currentLang(), 2) }} components={{ b: <b className="text-amber" /> }} />
+                </span>{' '}
+                <Info id="mf.speed" />
               </span>
             </div>
 
