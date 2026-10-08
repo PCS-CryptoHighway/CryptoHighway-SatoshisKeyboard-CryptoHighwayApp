@@ -67,9 +67,10 @@ const keeper: LiveFn = (ctx) => {
 
 // Live values for the forge, packs, inventory, legend and community sheets.
 export const FORGE_LIVE: LiveMap = {
+  // KARAR 75 (a): scrolls without the NFT-converted ones (no mint on the game server).
   'forge.recipe': ({ game }) => [
-    [L('recipe.copy'), fmtInt(game.scrolls.copy + game.scrolls.copyNft, lang())],
-    [L('recipe.boost'), fmtInt(game.scrolls.boost + game.scrolls.boostNft, lang())],
+    [L('recipe.copy'), fmtInt(game.scrolls.copy, lang())],
+    [L('recipe.boost'), fmtInt(game.scrolls.boost, lang())],
     [L('gold'), fmtAmount(game.balances.gold, lang())],
     [L('recipe.usd'), fmtUsd(game.balances.usd, lang())],
   ],
@@ -112,11 +113,11 @@ export const FORGE_LIVE: LiveMap = {
     [L('weight.keyboards'), fmtKeys(game.keyboards.filter((k) => k.trialEndsAt == null).reduce((n, k) => n + k.keysSpent, 0), lang(), 4)],
     [L('weight.master'), fmtKeys(game.masters[0]?.keysSpent ?? 0, lang(), 4)],
   ],
-  'inventory.nft': mintCost,
-  'inventory.cosmetics': ({ game }) => [
-    [L('cosmetics.owned'), fmtInt(game.cosmetics.length, lang())],
-    [L('cosmetics.nft'), fmtInt(game.cosmetics.filter((c) => c.nft != null).length, lang())],
-  ],
+  // KARAR 75 (a): the LFA item page opens this one, and nothing is minted on the game server (M2 §9 D8): no SOL
+  // price, no mint cost (`mint.solPrice`, `mint.costNow` stay in the catalog; forge.nft, which no screen opens, keeps them).
+  'inventory.nft': ({ game }) => [[L('mint.yourH2O'), fmtAmount(game.balances.h2o, lang(), 1)]],
+  // KARAR 75 (a): no NFT count (`cosmetics.nft` stays in the catalog).
+  'inventory.cosmetics': ({ game }) => [[L('cosmetics.owned'), fmtInt(game.cosmetics.length, lang())]],
   'legend.page': keeper,
   'legend.keeper': keeper,
   'legend.handoff': ({ game }) => [

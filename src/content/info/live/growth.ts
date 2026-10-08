@@ -6,7 +6,6 @@ import { streakGold } from '@ch/sk-core/rules/growth'
 import { TIERS, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { RUG_DROP, recentChange, tokenStatus } from '@ch/sk-core/rules/launchpad'
 import { MANIP_BY_ID, basePrice, bookAt, positionPnl, priceNow, recentAlarms } from '@ch/sk-core/rules/manip-market'
-import { networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { fmtDaysT } from '../../../i18n/days'
 import { feedTokens, findTokenDef, tokenStateAt } from '../../../store/tokens'
 import { lang, liveT } from './lt'
@@ -170,8 +169,8 @@ export const GROWTH_LIVE: LiveMap = {
       [L('invite.goldEarned'), goldInt(playing * DEMO.invite.inviterGold)],
     ]
   },
+  // KARAR 75 (a): no network fee in H2O — the game server takes none (no on-chain step; `gift.networkFee` stays in the catalog).
   'gift.page': (ctx) => [
-    [L('gift.networkFee'), L('h2o', { n: fmtAmount(networkFeeInH2O(ctx.quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang(), 2) })],
     [L('gift.yourH2o'), L('h2o', { n: fmtAmount(ctx.game.balances.h2o, lang(), 2) })],
     ...giftsWaiting(ctx),
   ],

@@ -1,11 +1,9 @@
 import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
-import { DEMO } from '@ch/sk-core/config/demo-params'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
-import { NETWORK_FEE_SOL, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rules/perps'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { fmtDaysT } from '../../../i18n/days'
@@ -212,14 +210,9 @@ export const TERMINAL_LIVE: LiveMap = {
     ]
   },
   'craft.battery': batteryRows,
-  'craft.fee': (ctx) => {
-    const quote = ctx.quote('SOLUSDT')
-    const sol = quote?.price ?? DEMO.nft.solUsdFallback
-    return [
-      [L('fee.solPrice'), quote ? usd(sol) : L('fee.fallback', { price: usd(sol) })],
-      [L('fee.network'), `${fmtAmount(NETWORK_FEE_SOL, lang(), 9)} SOL = ${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang())} H2O`],
-    ]
-  },
+  // KARAR 75 (a): the game server sends the network fee as 0 H2O (no on-chain step), so the design fee and the SOL
+  // price it is worked out from are not shown (`fee.solPrice`, `fee.fallback`, `fee.network` stay in the catalog).
+  'craft.fee': () => [],
   'craft.trial': (ctx) => {
     const kb = equipped(ctx)
     return kb ? [[L('equipped'), displayName(kb)], [L('trial.craft'), kb.trialEndsAt == null ? L('trial.allowed') : L('trial.blocked', { time: fmtDuration(kb.trialEndsAt - ctx.now) })]] : []

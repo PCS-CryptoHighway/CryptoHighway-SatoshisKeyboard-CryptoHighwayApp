@@ -158,9 +158,9 @@ export const ACCOUNT_LIVE: LiveMap = {
     }
     return rows
   },
+  // KARAR 75 (a): no dollar value at the design H2O price (`h2o.valueAt` stays in the catalog).
   'bar.h2o': (c) => [
     [L('balance'), `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
-    [L('h2o.valueAt', { price: fmtNum(DEMO.nft.h2oUsd, lang(), 2) }), fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, lang())],
     [L('wonAtCutoffs'), c.server.cutoffs ? `${fmtAmount(c.server.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O` : UNKNOWN],
   ],
   // The trial on the game server's clock (GET /sk/path `trial`), the same the guide draws; "—" before it answers.
@@ -189,6 +189,7 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('streak.nextMilestone'), s.next ? L('streak.day', { day: fmtInt(s.next.day, lang()) }) : L('streak.allReached')],
     ]
   },
+  // KARAR 75 (a): no NFT count — nothing is minted on the game server (M2 §9 D8).
   'bar.wallet': (c) => {
     const w = c.game.wallet
     if (!w) return [[L('wallet'), L('notConnected')]]
@@ -196,30 +197,29 @@ export const ACCOUNT_LIVE: LiveMap = {
       [L('address'), shortAddress(w.address)],
       ['KEYS', fmtKeys(c.game.balances.key, lang(), 2)],
       ['H2O', `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
-      ['NFTs', fmtInt(nftCount(c.game), lang())],
     ]
   },
+  // KARAR 75 (a): scrolls without the NFT-converted ones (no mint on the game server).
   'bar.standard': (c) => {
     const own = c.game.keyboards.filter((x) => x.trialEndsAt == null)
     const k = own.find((x) => x.id === c.game.equippedId) ?? own[0]
     if (!k) return [[L('standard.yourKeyboard'), L('standard.arrives')]]
     const m = c.game.masters[0]
-    const { copy, copyNft, boost, boostNft } = c.game.scrolls
+    const { copy, boost } = c.game.scrolls
     return [
       [L('standard.yourKeyboard'), displayName(k)],
       [L('leverage'), lev(k.tier, k.plus)],
       [L('standard.master'), m ? `${tierName(m.tier)} +${fmtInt(m.plus, lang())}` : L('none')],
-      [L('standard.scrolls'), `${fmtInt(copy + copyNft, lang())} · ${fmtInt(boost + boostNft, lang())}`],
+      [L('standard.scrolls'), `${fmtInt(copy, lang())} · ${fmtInt(boost, lang())}`],
     ]
   },
 
+  // KARAR 75 (a): no NFT count and no dollar value at the design prices (`page.atFixedPrices` stays in the catalog).
   'wallet.page': (c) => {
     const { key, h2o } = c.game.balances
     return [
       ['KEYS', fmtKeys(key, lang(), 2)],
       ['H2O', `${fmtAmount(h2o, lang(), 2)} H2O`],
-      ['NFTs', fmtInt(nftCount(c.game), lang())],
-      [L('page.atFixedPrices'), fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd, lang())],
     ]
   },
   'wallet.value': (c) => {
@@ -270,12 +270,12 @@ export const ACCOUNT_LIVE: LiveMap = {
   },
   // The reward transfers: the server's cutoff records that paid (GET /sk/cutoff/history, newest first). The record
   // carries when the server credited it (`paidAt`), not a chain confirmation time: the row says only when.
+  // KARAR 75 (a): no item mints row (`activity.itemMints` stays in the catalog) until the server has a mint record.
   'wallet.activity': (c) => {
     const rewards = c.server.cutoffs?.filter((r) => r.totalKeyUnits > 0 || r.h2o > 0) ?? null
     const last = rewards?.[0]
     return [
       [L('activity.rewardTransfers'), rewards ? fmtInt(rewards.length, lang()) : UNKNOWN],
-      [L('activity.itemMints'), fmtInt(mintedItems(c.game).length, lang())],
       [L('activity.lastReward'), !rewards ? UNKNOWN : last ? L('activity.lastRewardAgo', { ago: fmtAgoT(c.now - Date.parse(last.cutoffAt)) }) : L('noneYet')],
     ]
   },

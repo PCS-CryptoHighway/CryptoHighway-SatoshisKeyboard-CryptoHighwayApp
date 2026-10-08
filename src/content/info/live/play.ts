@@ -73,12 +73,12 @@ export const PLAY_LIVE: LiveMap = {
       [L('points'), fmtInt(f.points, lang())],
     ]
   },
+  // KARAR 75 (a): no Core NFT count — nothing is minted on the game server (`items.coreNfts` stays in the catalog).
   'lfa.items': (ctx) => {
     const { items, loadout } = ctx.game.lfa
     return [
       [L('items.items'), fmtInt(items.length, lang())],
       [L('items.equipped'), nOfMax(loadout.filter((id) => id != null).length, loadout.length)],
-      [L('items.coreNfts'), fmtInt(items.filter((i) => i.nft != null).length, lang())],
     ]
   },
   'lfa.powers': (ctx) => {

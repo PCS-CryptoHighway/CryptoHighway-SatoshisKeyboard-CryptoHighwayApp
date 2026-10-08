@@ -171,3 +171,113 @@ describe('demo chain proof 0 — wallet, packs, Quantum Reforge, inventory, top 
     expect(FILES.map((f) => relative(ROOT, join(ROOT, f)))).toEqual(expect.arrayContaining([...SCREENS, APPBAR, `${FORGE_DIR}/Anvil.tsx`, `${FORGE_DIR}/Recipe.tsx`, `${FORGE_DIR}/Fairness.tsx`]))
   })
 })
+
+// KARAR 75 (a) · the same rule for the ⓘ live rows: an ⓘ some screen opens counts nothing the game server has no
+// source for. No local NFT read (`.nft`, `copyNft`, `boostNft`, `h2oPaid`, the account map's `nftCount` /
+// `mintedItems`) and no design price (`DEMO.nft`, `DEMO.rewards.keysUsd`) in its live function or in any helper it
+// reaches in the live maps. The keys stay in the catalog (liveAccount.json): a row comes back the day the server has a
+// mint record to read it from. ⓘ pages no screen opens (`wallet.nfts/sol/rent/value`) are not drawn today; open one
+// and this goes red.
+const LIVE_DIR = 'src/content/info/live'
+const LIVE_FILES = readdirSync(join(ROOT, LIVE_DIR)).filter((f) => f.endsWith('.ts')).map((f) => `${LIVE_DIR}/${f}`)
+const LOCAL_NFT_NAMES = new Set(['nft', 'copyNft', 'boostNft', 'h2oPaid'])
+const DESIGN_PRICE = /^DEMO\.(nft\b|rewards\.keysUsd\b)/
+
+type LiveSrc = { sf: ts.SourceFile; decls: Map<string, ts.Node>; imports: Map<string, string>; entries: Map<string, ts.Node> }
+const LIVE_SRC = new Map<string, LiveSrc>(
+  LIVE_FILES.map((file) => {
+    const sf = ts.createSourceFile(file, readFileSync(join(ROOT, file), 'utf8'), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS)
+    const decls = new Map<string, ts.Node>()
+    const imports = new Map<string, string>()
+    const entries = new Map<string, ts.Node>()
+    for (const st of sf.statements) {
+      if (ts.isFunctionDeclaration(st) && st.name) decls.set(st.name.text, st)
+      if (ts.isImportDeclaration(st) && ts.isStringLiteral(st.moduleSpecifier) && st.moduleSpecifier.text.startsWith('./')) {
+        const named = st.importClause?.namedBindings
+        if (named && ts.isNamedImports(named)) for (const el of named.elements) imports.set(el.name.text, `${LIVE_DIR}/${st.moduleSpecifier.text.slice(2)}.ts`)
+      }
+      if (ts.isVariableStatement(st)) {
+        for (const d of st.declarationList.declarations) {
+          if (!ts.isIdentifier(d.name) || !d.initializer) continue
+          decls.set(d.name.text, d.initializer)
+          if (ts.isObjectLiteralExpression(d.initializer)) {
+            for (const p of d.initializer.properties) if (ts.isPropertyAssignment(p) && ts.isStringLiteral(p.name)) entries.set(p.name.text, p.initializer)
+          }
+        }
+      }
+    }
+    return [file, { sf, decls, imports, entries }]
+  }),
+)
+
+// What a live function reads, following the helpers it calls in the live maps.
+function localChainReads(file: string, root: ts.Node): string[] {
+  const out = new Set<string>()
+  const seen = new Set<ts.Node>()
+  const walk = (src: LiveSrc, fileName: string, n: ts.Node) => {
+    if (seen.has(n)) return
+    seen.add(n)
+    const visit = (m: ts.Node) => {
+      if (ts.isPropertyAccessExpression(m)) {
+        if (LOCAL_NFT_NAMES.has(m.name.text) && m.expression.getText(src.sf) !== 'DEMO') out.add(`.${m.name.text}`)
+        const text = m.getText(src.sf)
+        if (DESIGN_PRICE.test(text) && !ts.isPropertyAccessExpression(m.parent)) out.add(text)
+      }
+      if (ts.isBindingElement(m)) {
+        const name = (m.propertyName ?? m.name).getText(src.sf)
+        if (LOCAL_NFT_NAMES.has(name)) out.add(`{ ${name} }`)
+      }
+      if (ts.isIdentifier(m) && !(ts.isPropertyAccessExpression(m.parent) && m.parent.name === m)) {
+        const local = src.decls.get(m.text)
+        if (local && local !== root) walk(src, fileName, local)
+        const from = src.imports.get(m.text)
+        const other = from ? LIVE_SRC.get(from) : undefined
+        const there = other?.decls.get(m.text)
+        if (other && there) walk(other, from!, there)
+      }
+      m.forEachChild(visit)
+    }
+    visit(n)
+  }
+  walk(LIVE_SRC.get(file)!, file, root)
+  return [...out].sort()
+}
+
+// Every ⓘ id a screen or a component opens: any string literal outside the ⓘ content that names a live entry.
+function gatedInfoIds(): Set<string> {
+  const live = new Set([...LIVE_SRC.values()].flatMap((s) => [...s.entries.keys()]))
+  const gated = new Set<string>()
+  const walkDir = (dir: string): string[] =>
+    readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkDir(`${dir}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${dir}/${e.name}`] : []))
+  for (const file of walkDir('src').filter((f) => !f.startsWith('src/content/info/'))) {
+    for (const l of parse(file).literals) if (live.has(l)) gated.add(l)
+  }
+  return gated
+}
+
+describe('KARAR 75 (a) — ⓘ live rows a screen opens read no local NFT and no design price', () => {
+  const gated = gatedInfoIds()
+
+  it('finds the gates (vacuum check)', () => {
+    expect(gated.size).toBeGreaterThan(100)
+    for (const id of ['bar.wallet', 'wallet.page', 'wallet.activity']) expect(gated.has(id), id).toBe(true)
+  })
+
+  it('the guard sees a local NFT read and a design price where one is (control)', () => {
+    const acc = LIVE_SRC.get(`${LIVE_DIR}/account.ts`)!
+    expect(localChainReads(`${LIVE_DIR}/account.ts`, acc.entries.get('wallet.nfts')!)).toEqual(expect.arrayContaining(['.nft', '.h2oPaid', 'DEMO.nft.h2oUsd', 'DEMO.nft.mintSol']))
+    expect(localChainReads(`${LIVE_DIR}/account.ts`, acc.entries.get('wallet.value')!)).toEqual(expect.arrayContaining(['DEMO.rewards.keysUsd', 'DEMO.nft.h2oUsd']))
+  })
+
+  it('no gated ⓘ reads a local NFT or a design price', () => {
+    const bad: string[] = []
+    for (const [file, src] of LIVE_SRC) {
+      for (const [id, fn] of src.entries) {
+        if (!gated.has(id)) continue
+        const reads = localChainReads(file, fn)
+        if (reads.length) bad.push(`${id} (${file.slice(LIVE_DIR.length + 1)}): ${reads.join(', ')}`)
+      }
+    }
+    expect(bad).toEqual([])
+  })
+})
