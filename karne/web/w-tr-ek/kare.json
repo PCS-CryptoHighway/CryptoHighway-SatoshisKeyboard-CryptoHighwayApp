@@ -1,0 +1,176 @@
+{
+  "origin": "http://localhost:5209",
+  "at": "2026-10-08T06:19:09.766Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "arcade",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "LIVE",
+        "LIVE",
+        "LIVE",
+        "LIVE",
+        "LIVE",
+        "LIVE",
+        "LIVE",
+        "LIVE"
+      ],
+      "inThisGame": null,
+      "png": "arcade-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "arcade",
+      "info": "arcade.streak",
+      "opened": "arcade.streak",
+      "lines": [
+        "UP 3x",
+        "UP 3x",
+        "UP 3x",
+        "UP 3x",
+        "UP 3x",
+        "“UP 3x” means the last three rounds all closed higher than they locked."
+      ],
+      "inThisGame": "Built from the game server’s price record; a market without one shows no history.",
+      "png": "arcade.streak-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "arcade",
+      "info": "arcade.page",
+      "opened": "arcade.page",
+      "lines": [
+        "IN THIS GAME"
+      ],
+      "inThisGame": "Only your own stakes in this web build: other players’ stakes and the day’s board come from the game server, which this build doesn’t read yet, so a pool nobody else joined shows 0 and the board stays empty. Live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE.",
+      "png": "arcade.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "terminal.feed",
+      "opened": "terminal.feed",
+      "lines": [
+        "OFFLINE",
+        "OFFLINE",
+        "LIVE",
+        "LIVE",
+        "LIVE and OFFLINE prices",
+        "LIVE: the game server’s price, read every second (pushed over its socket once you are signed in).",
+        "OFFLINE: the server gave no fresh price for 5 seconds, or does not carry this market. The last real price stays on screen and no price is made up.",
+        "While OFFLINE shows, positions, triggers and Arcade rounds wait for the next real price."
+      ],
+      "inThisGame": "The browser calls only the game server (GET /market/prices every second); the server reads the exchanges. SpaceX, KEYS and H2O have no source on the server yet, so they show OFFLINE.",
+      "png": "terminal.feed-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "events",
+      "info": "events.page",
+      "opened": "events.page",
+      "lines": [
+        "YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1. Back to the Arcade",
+        "YES 44¢",
+        "NO 56¢",
+        "YES 36¢",
+        "NO 64¢",
+        "YES 35¢",
+        "NO 65¢",
+        "Back YES or NO with virtual dollars: $10, $50, $100 or $250."
+      ],
+      "inThisGame": "Crypto lines only: one per coin, one step above the live price, closing at the full hour after next, and resolved with the live Binance price at the close. In this web build the YES price is a chance computed from the live price; the game server’s pool split replaces it. No sports or economics event is listed until a real result source is connected.",
+      "png": "events.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "info": null,
+      "opened": null,
+      "lines": [
+        "CANLI",
+        "CANLI",
+        "CANLI",
+        "CANLI",
+        "CANLI",
+        "CANLI",
+        "CANLI",
+        "CANLI"
+      ],
+      "inThisGame": null,
+      "png": "arcade-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "info": "arcade.streak",
+      "opened": "arcade.streak",
+      "lines": [
+        "YUKARI 3x",
+        "YUKARI 3x",
+        "YUKARI 3x",
+        "YUKARI 3x",
+        "YUKARI 3x",
+        "“YUKARI 3x”, son üç turun da kilitlendiğinden yüksek kapandığı demektir."
+      ],
+      "inThisGame": "Oyun sunucusunun fiyat kaydından kurulur; kaydı olmayan piyasa geçmiş göstermez.",
+      "png": "arcade.streak-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "info": "arcade.page",
+      "opened": "arcade.page",
+      "lines": [
+        "BU OYUNDA"
+      ],
+      "inThisGame": "Bu web sürümünde yalnız senin yatırdıkların var: öteki oyuncuların yatırdıkları ve günün tablosu oyun sunucusundan gelir; bu sürüm onları henüz okumaz, bu yüzden başka kimsenin katılmadığı havuz 0 gösterir ve tablo boş kalır. Sunucunun piyasayı taşıdığı yerde canlı fiyatlar oyun sunucusundan gelir; SpaceX, KEYS ve H2O ÇEVRİMDIŞI görünür.",
+      "png": "arcade.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "terminal.feed",
+      "opened": "terminal.feed",
+      "lines": [
+        "ÇEVRİMDIŞI",
+        "ÇEVRİMDIŞI",
+        "CANLI",
+        "CANLI",
+        "CANLI ve ÇEVRİMDIŞI fiyatlar",
+        "CANLI: oyun sunucusunun fiyatı, her saniye okunur (giriş yaptıktan sonra sunucunun soketi üzerinden itilir).",
+        "ÇEVRİMDIŞI: sunucu 5 saniyedir taze fiyat vermedi ya da bu piyasayı taşımıyor. Son gerçek fiyat ekranda kalır ve hiçbir fiyat uydurulmaz.",
+        "ÇEVRİMDIŞI görünürken pozisyonlar, tetikler ve Arcade turları sonraki gerçek fiyatı bekler."
+      ],
+      "inThisGame": "Tarayıcı yalnız oyun sunucusunu çağırır (her saniye GET /market/prices); borsaları sunucu okur. SpaceX, KEYS ve H2O'nun sunucuda henüz kaynağı yok, bu yüzden ÇEVRİMDIŞI görünürler.",
+      "png": "terminal.feed-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "events",
+      "info": "events.page",
+      "opened": "events.page",
+      "lines": [
+        "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat ihtimaldir ve doğru çıkan bir pay $1 öder. Arcade'e dön",
+        "EVET 44¢",
+        "HAYIR 56¢",
+        "EVET 35¢",
+        "HAYIR 65¢",
+        "EVET 34¢",
+        "HAYIR 66¢",
+        "Sanal dolarla EVET ya da HAYIR'a koy: $10, $50, $100 ya da $250."
+      ],
+      "inThisGame": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; sonraki saat başını izleyen saat başında kapanır ve kapanışta canlı Binance fiyatıyla sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir ihtimaldir; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez.",
+      "png": "events.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
