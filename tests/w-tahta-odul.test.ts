@@ -150,3 +150,13 @@ describe('O4 · the drawn reward carries the gold', () => {
     }
   })
 })
+
+describe('O4 · every surface that sums what cutoffs paid counts the gold', () => {
+  it('Profile’s cutoff card has a gold cell next to KEYS and H2O; the wallet ⓘ counts a gold-paying record', () => {
+    const profile = readFileSync(resolve(ROOT, 'src/screens/Profile.tsx'), 'utf8')
+    expect(profile).toMatch(/c\.goldPaid/)
+    expect(profile).toMatch(/t\('cutoffs\.gold'\)/)
+    const info = readFileSync(resolve(ROOT, 'src/content/info/live/account.ts'), 'utf8')
+    expect(info).toMatch(/r\.totalKeyUnits > 0 \|\| r\.h2o > 0 \|\| r\.goldPaid > 0/)
+  })
+})
