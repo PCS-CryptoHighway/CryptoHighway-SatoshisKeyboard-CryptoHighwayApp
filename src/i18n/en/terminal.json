@@ -269,5 +269,14 @@
   "history.signedBy": "Ed25519 · key {{key}}",
   "ranked.signedOut": "Ranked lanes are scored on the game server. Sign in to see your place.",
   "ranked.noBoard": "no board from the server",
-  "server.notAsked": "Not asked: there is no signed-in account."
+  "server.notAsked": "Not asked: there is no signed-in account.",
+  "toast.close.liquidation": "Liquidated · {{market}} {{side}}",
+  "toast.close.stop-loss": "Stop-loss hit · {{market}} {{side}}",
+  "toast.close.take-profit": "Take-profit hit · {{market}} {{side}}",
+  "toast.close.trailing-stop": "Trailing stop hit · {{market}} {{side}}",
+  "toast.close.manual": "Position closed · {{market}} {{side}}",
+  "toast.close.strike-timer": "First Strike closed · {{market}} {{side}}",
+  "toast.close.trial-ended": "Trial ended, position closed · {{market}} {{side}}",
+  "toast.close.liquidatedBody": "Margin lost, battery burned. The loss counts on the leaderboard.",
+  "toast.close.pnl": "{{pnl}} after costs"
 }

@@ -4,7 +4,7 @@ import { Ring } from '../../components/fx/Ring'
 import { Info } from '../../components/info/Info'
 import { AppBar } from '../../components/layout/AppBar'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
-import { fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -34,6 +34,7 @@ import { PriceChart } from '../terminal/PriceChart'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './ArenaShared'
 import { currentLang } from '../../i18n/lang'
 import { fmtAgoT } from '../../i18n/ago'
+import { ordinal } from '../../i18n/ordinal'
 
 // The arena for a signed-in player with the server crowd (W8): real players only. The queue shows the real wait,
 // the real window and the real count of players waiting; with nobody else there it says so and waits (no bot ever
@@ -358,7 +359,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
           <ServerPosition position={you.position} cashUsd={you.cashUsd} />
         </>
       )}
-      {you?.out && <p className="mt-3 text-center font-bold text-amber">{t('m4:royale.server.youPlace', { place: you.place != null ? fmtOrdinal(you.place) : '—', gold: you.gold ?? 0, points: fmtInt(you.points ?? 0, currentLang()) })}</p>}
+      {you?.out && <p className="mt-3 text-center font-bold text-amber">{t('m4:royale.server.youPlace', { place: you.place != null ? ordinal(you.place) : '—', gold: you.gold ?? 0, points: fmtInt(you.points ?? 0, currentLang()) })}</p>}
       <FailLine k="m4:focus.tradeFailed" fail={fail} />
     </section>
   )
@@ -424,7 +425,7 @@ export function ServerRoyalePage() {
               {done && royale.status === 'CANCELLED' && <p className="mb-3 rounded-md border border-line p-3 text-center text-ember">{t('m4:royale.server.cancelled')}</p>}
               {done && royale.status === 'DONE' && royale.you && (
                 <p className="mb-3 rounded-md border border-amber-dim p-3 text-center font-bold text-amber">
-                  {t('m4:royale.server.youPlace', { place: royale.you.place != null ? fmtOrdinal(royale.you.place) : '—', gold: royale.you.gold ?? 0, points: fmtInt(royale.you.points ?? 0, currentLang()) })}
+                  {t('m4:royale.server.youPlace', { place: royale.you.place != null ? ordinal(royale.you.place) : '—', gold: royale.you.gold ?? 0, points: fmtInt(royale.you.points ?? 0, currentLang()) })}
                 </p>
               )}
               {status === undefined ? (
@@ -466,7 +467,7 @@ export function ServerRoyalePage() {
                 <ul className="space-y-1 tabular-nums">
                   {me.royales.slice(0, 6).map((r) => (
                     <li key={r.id} className="flex items-center gap-2">
-                      <b className="w-9 text-amber">{r.status === 'CANCELLED' ? '—' : r.place != null ? fmtOrdinal(r.place) : '—'}</b>
+                      <b className="w-9 text-amber">{r.status === 'CANCELLED' ? '—' : r.place != null ? ordinal(r.place) : '—'}</b>
                       <span className="min-w-0 flex-1 truncate text-amber-dim">
                         {r.market} · {r.seatCount}
                         {r.status === 'CANCELLED' ? ` · ${t('m4:runs.void')}` : ''}

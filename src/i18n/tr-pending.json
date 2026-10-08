@@ -6,7 +6,6 @@
     "wallet.sessionUntil",
     "wallet.connectHint",
     "nfts.empty",
-    "activity.kind.SK_LEGEND_CLAIM",
     "card.signed"
   ],
   "agent": [

@@ -89,5 +89,15 @@
   "records.noPushes": "Henüz adlı itiş yok: bunlar oyun sunucusunun yayımladığı gerçek oyuncu emirleridir.",
   "market.empty": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
   "market.emptyBody": "Enstrümanlar oyuncuların piyasaya sürdüğü sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
-  "market.launch": "BİR TOKEN PİYASAYA SÜR"
+  "market.launch": "BİR TOKEN PİYASAYA SÜR",
+  "toast.close.manual": "Pozisyon kapatıldı · {{instrument}} {{side}}",
+  "toast.close.liquidation": "Likide edildi · {{instrument}} {{side}}",
+  "toast.close.trial-ended": "Deneme bitti, pozisyon kapatıldı · {{instrument}} {{side}}",
+  "toast.close.no-market": "Piyasa yok, pozisyon iade edildi · {{instrument}} {{side}}",
+  "toast.noMarketBody": "Bu kopyanın artık piyasası yok. Teminatın ve gold'un geri döndü; kâr da zarar da yok.",
+  "toast.liquidatedBody": "Teminat gitti. Zorunlu kapanış oyun içi deftere vurdu.",
+  "toast.pnl": "Oyun içi piyasada {{pnl}}",
+  "toast.whale.title": "Balina alarmı · {{instrument}}",
+  "toast.whale.bought": "Bir balina tek seferde yaklaşık {{amount}} aldı. Orada pozisyonun var.",
+  "toast.whale.sold": "Bir balina tek seferde yaklaşık {{amount}} sattı. Orada pozisyonun var."
 }

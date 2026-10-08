@@ -83,6 +83,7 @@
   "activity.kind.SK_TOKEN_TRADE": "Token lansmanı işlemi",
   "activity.kind.SK_LAUNCH_FEE": "Token lansmanı ücreti",
   "activity.kind.SK_CREATOR_FEES": "Yaratıcı ücreti",
+  "activity.kind.SK_LEGEND_CLAIM": "Satoshi’s Keyboard alındı",
   "activity.kind.SK_VOTE_LOCK": "Oy kilitlendi",
   "activity.kind.SK_VOTE_RETURN": "Oy iade edildi",
   "activity.kind.SK_FOCUS_STAKE": "Odak seansına yatırılan",

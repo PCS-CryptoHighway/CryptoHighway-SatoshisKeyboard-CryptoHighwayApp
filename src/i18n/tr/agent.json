@@ -145,6 +145,8 @@
   "toast.condition.below": "SK·AI · {{market}} ${{price}} altında",
   "toast.conditionFilled": "{{side}} {{market}} emir formunda. Tuş senin.",
   "toast.conditionNow": "Şu an ${{price}}.",
+  "toast.watchMove": "SK·AI · {{market}} 5 dakikada {{pct}}",
+  "toast.watchMoveBody": "AI'ının izlediği bir piyasa hızlı oynadı.",
   "realTx.banner": "GERÇEK İŞLEM · SENİN CÜZDANIN · OYUN EMRİ DEĞİL",
   "realTx.title": "Zincir üstü swap",
   "realTx.description": "SK·AI barındırılan bir swap servisiyle şunu hazırladı: {{tx}}. İmzasızdır. SK·AI anahtar tutmaz ve onu gönderemez.",

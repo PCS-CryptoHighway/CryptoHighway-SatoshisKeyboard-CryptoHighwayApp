@@ -129,6 +129,13 @@
   "royale.danger": "TEHLİKE",
   "royale.winner": "KAZANAN",
   "duel.error.noOpponent": "Henüz rakip yok: düellolar oyun sunucusunda gerçek oyuncularla eşleşir. Gold alınmadı.",
+  "duel.toast.liquidated": "Düello: likide edildi",
+  "duel.toast.liquidatedBody": "Düello bakiyen bitti. Düello sonuna kadar sürer.",
   "royale.error.noPlayers": "Bu royale'de henüz başka kimse yok: koltuklar oyun sunucusunda gerçek oyuncularla dolar. Gold alınmadı.",
-  "royale.seatsFromServer": "Koltuklar oyun sunucusundan gerçek oyuncularla dolar"
+  "royale.seatsFromServer": "Koltuklar oyun sunucusundan gerçek oyuncularla dolar",
+  "royale.toast.liquidated": "Royale: likide edildi",
+  "royale.toast.liquidatedBody": "Royale bakiyen bitti; sıradaki elenen muhtemelen sen olacaksın.",
+  "royale.toast.won": "Battle royale'i kazandın",
+  "royale.toast.out": "Royale'den çıktın · {{place}}",
+  "royale.toast.gold": "+{{gold}} gold"
 }

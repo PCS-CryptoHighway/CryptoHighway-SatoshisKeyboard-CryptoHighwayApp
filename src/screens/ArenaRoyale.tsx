@@ -8,7 +8,7 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtClock, fmtDuration, fmtInt, fmtOrdinal, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { useTranslation } from '../i18n'
@@ -26,6 +26,7 @@ import { ServerRoyalePage } from './arena/ServerArena'
 import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 import { currentLang } from '../i18n/lang'
 import { fmtAgoT } from '../i18n/ago'
+import { ordinal } from '../i18n/ordinal'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
@@ -43,9 +44,9 @@ type Banner = { at: number; text: string; tone: 'you' | 'out' | 'live' }
 
 function verdict(t: TFunction, place: number): { title: string; tone: string } {
   if (place === 1) return { title: t('royale.verdict.last'), tone: 'text-amber' }
-  if (place <= 3) return { title: t('royale.verdict.podium', { place: fmtOrdinal(place) }), tone: 'text-amber' }
-  if (place <= 10) return { title: t('royale.verdict.top10', { place: fmtOrdinal(place) }), tone: 'text-amber/85' }
-  return { title: t('royale.verdict.out', { place: fmtOrdinal(place) }), tone: 'text-ember' }
+  if (place <= 3) return { title: t('royale.verdict.podium', { place: ordinal(place) }), tone: 'text-amber' }
+  if (place <= 10) return { title: t('royale.verdict.top10', { place: ordinal(place) }), tone: 'text-amber/85' }
+  return { title: t('royale.verdict.out', { place: ordinal(place) }), tone: 'text-ember' }
 }
 
 // A signed-in player with the server crowd plays real players on the game server (W8); otherwise this browser's
@@ -137,10 +138,10 @@ function LocalArenaRoyale() {
     const youOut = fresh.some((o) => o.id === 'you')
     const last = fresh[fresh.length - 1]!
     let text = youOut
-      ? t('royale.banner.youOut', { place: fmtOrdinal(royale.yourPlace ?? last.place) })
+      ? t('royale.banner.youOut', { place: ordinal(royale.yourPlace ?? last.place) })
       : fresh.length > 1
         ? t('royale.banner.manyOut', { n: fresh.length, standing: ARENA.royalePlayers - royale.outs.length })
-        : t('royale.banner.oneOut', { name: nameOf(last.id), place: fmtOrdinal(last.place) })
+        : t('royale.banner.oneOut', { name: nameOf(last.id), place: ordinal(last.place) })
     if (royale.finished) {
       const winnerName = nameOf(royale.winner?.id ?? '')
       text = royale.yourPlace === 1 ? t('royale.banner.youWin') : youOut ? t('royale.banner.outAndWinner', { text, winner: winnerName }) : t('royale.banner.winner', { winner: winnerName })
@@ -197,7 +198,7 @@ function LocalArenaRoyale() {
         <ul className="space-y-1 tabular-nums">
           {records.slice(0, 6).map((r) => (
             <li key={r.id} className="flex items-center gap-2">
-              <b className={`w-10 ${r.place <= 3 ? 'text-amber' : 'text-amber-dim'}`}>{fmtOrdinal(r.place)}</b>
+              <b className={`w-10 ${r.place <= 3 ? 'text-amber' : 'text-amber-dim'}`}>{ordinal(r.place)}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
                 {r.market} · {fmtPct(r.pnlPct, currentLang())}
                 {r.cosmetic ? ` · ${COSMETIC_BY_ID[r.cosmetic]?.name ?? t('royale.cosmeticFallback')}` : ''}
@@ -339,7 +340,7 @@ function LocalArenaRoyale() {
               </div>
               <div className="text-right tabular-nums">
                 <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('royale.yourPlace')}</p>
-                <p className={`text-lg font-bold ${youDanger && !finished ? 'text-ember' : 'text-amber'}`}>{place != null ? fmtOrdinal(place) : t('royale.rankOf', { rank: yourAliveRank, n: standing.length })}</p>
+                <p className={`text-lg font-bold ${youDanger && !finished ? 'text-ember' : 'text-amber'}`}>{place != null ? ordinal(place) : t('royale.rankOf', { rank: yourAliveRank, n: standing.length })}</p>
               </div>
             </div>
 
@@ -414,7 +415,7 @@ function LocalArenaRoyale() {
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                     className={`flex items-center gap-2 rounded-sm px-1.5 py-1 ${r.you ? 'ring-1 ring-inset ring-amber' : ''} ${hit ? 'animate-shake bg-ember/25' : danger ? 'bg-ember/15' : r.you ? 'bg-amber/10' : ''} ${gone && !hit ? 'opacity-45' : ''}`}
                   >
-                    <span className="w-9 shrink-0 text-amber-dim">{r.place != null ? fmtOrdinal(r.place) : `#${i + 1}`}</span>
+                    <span className="w-9 shrink-0 text-amber-dim">{r.place != null ? ordinal(r.place) : `#${i + 1}`}</span>
                     <KeyboardIcon tier={r.tier} size={22} />
                     <span className={`min-w-0 flex-1 truncate ${gone ? 'line-through' : ''} ${r.you ? 'font-bold text-amber' : ''}`}>{r.handle}</span>
                     {danger && <span className="shrink-0 rounded-sm bg-ember px-1 text-[9px] font-bold tracking-[0.08em] text-ink">{t('royale.danger')}</span>}

@@ -35,6 +35,7 @@ describe('M1 · the engine builds no English sentence', () => {
         const code = line.replace(/\/\/.*$/, '')
         for (const m of code.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)) {
           const s = m[2]!.replace(/\$\{[^}]*\}/g, '')
+          if (/^[a-zA-Z]+:[\w.-]+/.test(s)) continue // a catalog key (ns:key), not text
           if (/[A-Za-z]{2,}[ ,.:;][A-Za-z]{2,}/.test(s)) hits.push(`${i + 1}: ${s}`)
         }
       })
@@ -158,17 +159,19 @@ describe('M3 · TR toasts are Turkish', () => {
     expect(tr.terminal!['history.reason.take-profit']).toBe('kâr al')
     expect(tr.terminal!['history.reason.trailing-stop']).toBe('izleyen stop')
     expect(tr.terminal!['position.trailingAt']).toBe('izleyen stop')
+    expect(tr.liveTerminal!['orders.sl']).toBe('Zarar durdur')
+    expect(tr.liveTerminal!['orders.tp']).toBe('Kâr al')
     expect(tr.liveTerminal!['orders.trail']).toBe('İzleyen stop')
     const hits = Object.entries(tr).flatMap(([ns, c]) => Object.entries(c).filter(([, v]) => /stop-loss|take-profit|trailing stop/i.test(v)).map(([k]) => `${ns}:${k}`))
     expect(hits).toEqual([])
   })
 
-  it('a royale place is "5." in TR on the royale screen too, never an English ordinal', async () => {
+  it('a royale place is "5." in TR on the royale screens too (local and server), never an English ordinal', async () => {
     const { ordinal } = await import('../src/i18n/ordinal')
     expect(ordinal(5, 'en')).toBe('5th')
     expect(ordinal(5, 'tr')).toBe('5.')
     expect(ordinal(1234, 'tr')).toBe('1.234.')
-    expect(read('screens/ArenaRoyale.tsx')).not.toMatch(/fmtOrdinal/)
+    for (const f of ['screens/ArenaRoyale.tsx', 'screens/arena/ServerArena.tsx', 'store/engine.ts', 'store/engineText.ts']) expect(read(f), f).not.toMatch(/fmtOrdinal/)
   })
 })
 
@@ -179,5 +182,23 @@ describe('M4 · the Satoshi’s Keyboard claim row', () => {
     expect(isPending('account', 'activity.kind.SK_LEGEND_CLAIM')).toBe(false)
     expect(resources.tr.account!['activity.kind.SK_LEGEND_CLAIM']).toBe('Satoshi’s Keyboard alındı')
     expect(resources.en.account!['activity.kind.SK_LEGEND_CLAIM']).toBe('Satoshi’s Keyboard claim')
+  })
+})
+
+// ── M5 · the AI watch toast (same role: it fires on any screen but the terminal) ───────────────────────────────────
+
+describe('M5 · the AI watch toast', () => {
+  it('comes from the catalog: EN byte for byte, TR Turkish, the percent in the toast’s language', () => {
+    const src = read('store/agentRuntime.ts')
+    expect(src).not.toMatch(/in 5 minutes|moved fast|fmtPct\(pct, 'en'\)/)
+    expect(src).toMatch(/msg\('agent:toast\.watchMove'/)
+    setLang('en')
+    expect(t('agent:toast.watchMove', { market: 'SOL', pct: '+1.24%' })).toBe('SK·AI · SOL +1.24% in 5 minutes')
+    expect(t('agent:toast.watchMoveBody')).toBe('A market your AI watches moved fast.')
+    setLang('tr')
+    expect(t('agent:toast.watchMove', { market: 'SOL', pct: '+%1,24' })).toBe('SK·AI · SOL 5 dakikada +%1,24')
+    expect(t('agent:toast.watchMoveBody')).not.toMatch(ENGLISH)
+    for (const key of ['toast.watchMove', 'toast.watchMoveBody']) expect(isPending('agent', key), key).toBe(false)
+    setLang('en')
   })
 })

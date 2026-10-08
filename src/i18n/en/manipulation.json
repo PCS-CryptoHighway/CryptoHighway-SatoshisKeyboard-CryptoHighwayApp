@@ -95,5 +95,15 @@
   "records.noPushes": "No named pushes yet: they are real players’ orders, published by the game server.",
   "market.empty": "EMPTY · NO TOKEN ON THE MARKET YET",
   "market.emptyBody": "Instruments are the virtual tokens players launch, traded on real orders. None is listed here yet, and no price is drawn in its place. Your own launches trade on the launch screen.",
-  "market.launch": "LAUNCH A TOKEN"
+  "market.launch": "LAUNCH A TOKEN",
+  "toast.close.manual": "Position closed · {{instrument}} {{side}}",
+  "toast.close.liquidation": "Liquidated · {{instrument}} {{side}}",
+  "toast.close.trial-ended": "Trial ended, position closed · {{instrument}} {{side}}",
+  "toast.close.no-market": "No market, position returned · {{instrument}} {{side}}",
+  "toast.noMarketBody": "This copy has no market any more. Your margin and gold are back; nothing gained or lost.",
+  "toast.liquidatedBody": "Margin lost. The forced close hit the in-game book.",
+  "toast.pnl": "{{pnl}} in the in-game market",
+  "toast.whale.title": "Whale alarm · {{instrument}}",
+  "toast.whale.bought": "A whale bought about {{amount}} at once. You have a position there.",
+  "toast.whale.sold": "A whale sold about {{amount}} at once. You have a position there."
 }

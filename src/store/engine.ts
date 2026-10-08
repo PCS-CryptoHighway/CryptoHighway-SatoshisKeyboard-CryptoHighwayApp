@@ -4,7 +4,7 @@ import { rollLocalWindow } from './sunucu/ilerleme'
 import { ARCADE_MARKET_BY_ID, poolScale } from '@ch/sk-core/config/arcade-markets'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtNumber, fmtOrdinal, fmtPct, fmtSignedUsd } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtPct } from '@ch/sk-core/core/format'
 import { pushToast } from '../components/fx/toastStore'
 import { currentLang } from '../i18n/lang'
 import { msg } from '../i18n/msg'
@@ -15,7 +15,6 @@ import { inviteStage } from '@ch/sk-core/rules/growth'
 import { trialPhase } from '@ch/sk-core/rules/trial'
 import { checkTriggers, closePosition, markPosition, nextTrailAnchor, type CloseReason, type Position } from '@ch/sk-core/rules/perps'
 import { getQuote, usePrices, useWatchSymbols } from './prices'
-import { fmtInt, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { marketCap } from '@ch/sk-core/rules/bonding-curve'
 import { recentChange, rugDrop } from '@ch/sk-core/rules/launchpad'
 import { MANIP_BY_ID, allImpacts, crossedLiquidation, priceNow } from '@ch/sk-core/rules/manip-market'
@@ -24,6 +23,7 @@ import { useGame, type ManipCloseReason } from './store'
 import { AGENT_SAYS } from '@ch/sk-core/rules/agent'
 import { agentSay } from './agentRuntime'
 import { droppedLaneLabel, droppedNotice, liquidationNotice } from './noticeText'
+import { closeToast, duelLiquidatedToast, focusLiquidatedToast, focusOverToast, manipCloseToast, royaleLiquidatedToast, royaleResultToast, whaleToast } from './engineText'
 import { chatReact } from './chatRuntime'
 import { appPath } from '../core/appPath'
 
@@ -31,27 +31,13 @@ const warnedLiquidation = new Set<string>()
 const lastRanks = new Map<string, number>()
 let lastWhaleCheck = 0
 
-const REASON_TITLE: Record<CloseReason, string> = {
-  liquidation: 'Liquidated',
-  'stop-loss': 'Stop-loss hit',
-  'take-profit': 'Take-profit hit',
-  'trailing-stop': 'Trailing stop hit',
-  manual: 'Position closed',
-  'strike-timer': 'First Strike closed',
-  'trial-ended': 'Trial ended, position closed',
-}
-
 export function closeWithFeedback(pos: Position, price: number, now: number, reason: CloseReason) {
   const trade = closePosition(pos, price, now, reason)
   const signed = useGame.getState().settlePosition(trade)
   if (!signed) return null
   if (reason === 'liquidation') play('clang', { gain: 0.5, rate: 0.8 })
   else play(trade.pnlNet >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
-  pushToast({
-    tone: reason === 'liquidation' || trade.pnlNet < 0 ? 'risk' : 'good',
-    title: `${REASON_TITLE[reason]} · ${pos.marketId} ${pos.side.toUpperCase()}`,
-    body: reason === 'liquidation' ? 'Margin lost, battery burned. The loss counts on the leaderboard.' : `${fmtSignedUsd(trade.pnlNet, 'en')} after costs`,
-  })
+  pushToast({ tone: reason === 'liquidation' || trade.pnlNet < 0 ? 'risk' : 'good', ...closeToast(reason, pos.marketId, pos.side, trade.pnlNet) })
   // Play chat notices your trades. Craft stays private, and the First Strike has its own moment.
   if ((pos.mode ?? 'fun') === 'fun' && !pos.waived && reason !== 'strike-timer' && reason !== 'trial-ended') {
     chatReact({ kind: 'your-close', market: pos.marketId, pnl: trade.pnlNet, liquidated: reason === 'liquidation' }, `close-${pos.id}`)
@@ -59,23 +45,12 @@ export function closeWithFeedback(pos: Position, price: number, now: number, rea
   return signed
 }
 
-const MANIP_TITLE: Record<ManipCloseReason, string> = { manual: 'Position closed', liquidation: 'Liquidated', 'trial-ended': 'Trial ended, position closed', 'no-market': 'No market, position returned' }
-
 export function closeManipWithFeedback(positionId: string, now: number, reason: ManipCloseReason) {
   const closed = useGame.getState().closeManip(positionId, now, reason)
   if (!closed) return null
   if (reason === 'liquidation') play('clang', { gain: 0.5, rate: 0.8 })
   else play(closed.pnl >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
-  pushToast({
-    tone: reason === 'liquidation' || closed.pnl < 0 ? 'risk' : 'good',
-    title: `${MANIP_TITLE[closed.reason]} · ${MANIP_BY_ID[closed.instrumentId].short} ${closed.side.toUpperCase()}`,
-    body:
-      closed.reason === 'no-market'
-        ? 'This copy has no market any more. Your margin and gold are back; nothing gained or lost.'
-        : reason === 'liquidation'
-          ? 'Margin lost. The forced close hit the in-game book.'
-          : `${fmtSignedUsd(closed.pnl, 'en')} in the in-game market`,
-  })
+  pushToast({ tone: reason === 'liquidation' || closed.pnl < 0 ? 'risk' : 'good', ...manipCloseToast(closed.reason, MANIP_BY_ID[closed.instrumentId].short, closed.side, closed.pnl) })
   return closed
 }
 
@@ -168,7 +143,7 @@ export function useGameEngine() {
         if (q && checkTriggers(duel.position, q.price, now) === 'liquidation') {
           game.duelTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
           play('clang', { gain: 0.5, rate: 0.8 })
-          pushToast({ tone: 'risk', title: 'Duel: liquidated', body: 'Your duel balance is gone. The duel runs to the end.' })
+          pushToast({ tone: 'risk', ...duelLiquidatedToast() })
         }
       }
       const royale = game.arena.royale
@@ -177,7 +152,7 @@ export function useGameEngine() {
         if (q && checkTriggers(royale.position, q.price, now) === 'liquidation') {
           game.royaleTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
           play('clang', { gain: 0.5, rate: 0.8 })
-          pushToast({ tone: 'risk', title: 'Royale: liquidated', body: 'Your royale balance is gone; the next elimination will likely be you.' })
+          pushToast({ tone: 'risk', ...royaleLiquidatedToast() })
         }
       }
 
@@ -188,7 +163,7 @@ export function useGameEngine() {
         if (q && checkTriggers(focus.position, q.price, now) === 'liquidation') {
           game.focusTrade({ action: 'close', price: q.price, now, reason: 'liquidation' })
           play('clang', { gain: 0.5, rate: 0.8 })
-          pushToast({ tone: 'risk', title: 'Focus session liquidated', body: 'The session balance is gone; the session ends.' })
+          pushToast({ tone: 'risk', ...focusLiquidatedToast() })
         }
       }
 
@@ -276,7 +251,7 @@ export function useGameEngine() {
           for (const e of allImpacts(s.worldSeed, inst, since, now, m.impacts)) {
             if ((e.kind !== 'whale-buy' && e.kind !== 'whale-sell') || e.at <= since || e.at > now) continue
             play('clang', { gain: 0.35, rate: 0.6 })
-            pushToast({ tone: 'risk', title: `Whale alarm · ${inst.short}`, body: `A whale ${e.kind === 'whale-buy' ? 'bought' : 'sold'} about ${fmtUsd(e.size, 'en')} at once. You have a position there.` })
+            pushToast({ tone: 'risk', ...whaleToast(inst.short, e.kind, e.size) })
           }
         }
       }
@@ -298,7 +273,7 @@ export function useGameEngine() {
         if (q) {
           const tick = s.royaleTick(q.price, now)
           if (tick.record && !appPath().startsWith('/arena')) {
-            pushToast({ tone: tick.record.place <= 3 ? 'good' : 'info', title: tick.record.place === 1 ? 'You won the battle royale' : `Out of the royale · ${fmtOrdinal(tick.record.place)}`, body: `+${tick.record.gold} gold` })
+            pushToast({ tone: tick.record.place <= 3 ? 'good' : 'info', ...royaleResultToast(tick.record.place, tick.record.gold) })
           }
         }
       }
@@ -309,7 +284,7 @@ export function useGameEngine() {
         if (q || !focus.position) {
           const run = s.finishFocus(q?.price ?? 0, now)
           if (run && appPath() !== '/lfk') {
-            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', title: `Focus session over · grade ${run.grade}`, body: `${fmtSignedUsd(run.pnl ?? 0, 'en')} · ${fmtInt(run.score, 'en')} points` })
+            pushToast({ tone: (run.pnl ?? 0) >= 0 ? 'good' : 'risk', ...focusOverToast(run.grade, run.pnl ?? 0, run.score) })
           }
         }
       }

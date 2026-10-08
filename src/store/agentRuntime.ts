@@ -229,7 +229,7 @@ export function askAgent(input: string, navigate: (to: AgentRoute) => void) {
 export function demoWatchAlert(market: MarketId, pct: number) {
   agentSay(AGENT_SAYS.watchMove(market, pct), { kind: 'alert' })
   play('tick', { gain: 0.35 })
-  if (appPath() !== '/terminal') pushToast({ tone: 'info', title: `SK·AI · ${market} ${fmtPct(pct, 'en')} in 5 minutes`, body: 'A market your AI watches moved fast.' })
+  if (appPath() !== '/terminal') pushToast({ tone: 'info', title: msg('agent:toast.watchMove', { market, pct: fmtPct(pct, currentLang()) }), body: msg('agent:toast.watchMoveBody') })
 }
 
 // Watched markets and waiting conditions, checked every second wherever the player is.

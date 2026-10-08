@@ -157,6 +157,8 @@
   "toast.condition.below": "SK·AI · {{market}} below ${{price}}",
   "toast.conditionFilled": "{{side}} {{market}} is on the order form. The key is yours.",
   "toast.conditionNow": "Now ${{price}}.",
+  "toast.watchMove": "SK·AI · {{market}} {{pct}} in 5 minutes",
+  "toast.watchMoveBody": "A market your AI watches moved fast.",
   "realTx.banner": "REAL TRANSACTION · YOUR WALLET · NOT A GAME ORDER",
   "realTx.title": "Swap on Jupiter",
   "realTx.description": "SK·AI prepared {{tx}} with Jupiter’s hosted Trading MCP (mcp.jup.ag). It is unsigned. SK·AI holds no keys and can’t send it.",
