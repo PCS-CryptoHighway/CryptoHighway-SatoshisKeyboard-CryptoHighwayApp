@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-paket-113` ← `w-events-strike` b27cd77: Server 113 aynası (paket ad/oran · forge ret · Legend gerekçesi) + Arcade kopyaları + Strike alevi, worktree `CryptoHighwayApp-w-paket-113`, Vite 5219 · başsız Chrome 9399 (orkestra local_b0792b2c, Blok 119; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Server `Server-tr-paket-forge` @ b59befa4 (Blok 113; SK_SERVER_DIR/SK_SERVER_REF).
+- 🔴 nöbet `tests/w-paket-113.test.ts` (P1–P3 · F1–F2 · L1 · A1 · K1): 19 kırmızı / 18 yeşil.
+
 ## 2026-10-09 · `w-events-strike` ← `w-ns-ayrim` 43af594: Events kripto `detail` TR + Strike `strike:arcade.*` → Server `arcade` tek kaynak, worktree `CryptoHighwayApp-w-events-strike`, Vite 5218 · başsız Chrome 9398 (orkestra local_8d536373, Blok 116; Opus 5.5 · High) — main push YOK
 
 **Ölçüm (Server-keys-hane @ 67f42daf):** (1) "Resolves with the Binance price at the close." Server `events` grubunda yok (başlık `events:kategori` ve ⓘ `events.icerik` gövdesi başka rol); iOS `SKEventKarti` kartında detail satırı yok → web'in kendi satırı. (2) `strike:arcade.*` 38 satırın 9'u Server `arcade` ile aynı EN; 12'si aynı rol, iOS Server anahtarından çiziyor (`SKTurMasasi` kilitFiyati/simdi/sen/kapanis/kilitten/gitti, `SKArcadeBilesenleri` kilit; yan düğme ▲ + `arcade:up` Arcade.tsx'te). (3) `events:soru` dokunulmadı.

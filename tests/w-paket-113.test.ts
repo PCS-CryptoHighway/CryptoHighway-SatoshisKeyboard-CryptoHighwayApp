@@ -1,0 +1,317 @@
+// Web Blok 119 (w-paket-113): the Server Blok 113 mirror (sk-tr-paket-forge b59befa4) and the copies Blok 116 saw.
+//   P1 the `paket` group is Server b59befa4 byte for byte; the Y4 open exception (Blok 107, `paket:blurb.cosmetic`)
+//      is gone because the Server line now says "tuş kapakları" (KARAR 77 b, 81)
+//   P2 Packs draws a pack's name from `paket:ad.<id>` and an odds row from `paket:oran.<pack>.<row>` (KARAR 82); the
+//      DTO's English `name`/`label` stay code names, never drawn
+//   P3 the crate header is the catalog name in the capitals of its own language ("KOZMETİK PAKETİ"), and no
+//      translated text on a screen goes through the language-blind `toUpperCase()` (the receivers that may are listed)
+//   F1 the forge's NO_* refusal has one home, the Server (KARAR 83): the preview's `blockerText`, else the Server
+//      catalog `ors:engel.*` by the iOS table (SKOrsEngelMetni); the web's `forge:strike.refused.NO_*` copy is gone and
+//      `ors` is a verbatim Server copy
+//   F2 the forge refusals the web still words itself are engel.rules › engelMetni byte for byte, in both languages
+//   L1 Legend's reason is `GET /sk/legend` › `claim.reasonText` in the page language (KARAR 84); the web copy
+//      (`legend:claim.block.*`, `claim.noKeys/noKeyboards`) is gone, and every web line naming the handoff price says
+//      the KEYS with four places (0.2100 KEYS, never the old 0.21)
+//   A1 one role, one key in the Arcade round (Blok 116 c): First Strike's round and the Arcade desk share the pool
+//      side lines, the pick line (Server `arcade:sec` + the web's keys hint) and the entry toasts; the funds toast is
+//      the Server's `events:hata.bakiye`. `strike:board.you` stays (its Server twin `m3:piyasa.board.sen` is not copied
+//      to the web): measured and written
+//   K1 the streak flame over the Escape key sits wholly above the key, centred on it, on one line
+//
+// The Server is read from git only (SK_SERVER_DIR, default ../Server; ref pinned to b59befa4). No Server = not measured
+// (skipped), never green.
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { fmtKeys } from '@ch/sk-core/core/format'
+import { i18n, resources } from '../src/i18n'
+import { upper } from '../src/i18n/caps'
+import { parseLegend } from '../src/api/topluluk'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const SHA = 'b59befa4'
+const PRESENT = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
+const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const LANGS = ['en', 'tr'] as const
+const pending = () => JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
+const srcFiles = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? srcFiles(join(dir, d.name)) : /\.(ts|tsx)$/.test(d.name) ? [join(dir, d.name)] : [],
+  )
+
+type Engel = { kod: string; seviye?: number; kademe?: string; gold?: number; usd?: number; keys?: number; haveKeys?: number; keysEarnable?: boolean }
+let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
+let tmp = ''
+beforeAll(async () => {
+  if (!PRESENT) return
+  tmp = mkdtempSync(join(tmpdir(), 'w-paket-113-'))
+  const tar = execFileSync('git', ['-C', SERVER, 'archive', SHA, 'src/features'], { maxBuffer: 1 << 30 })
+  execFileSync('tar', ['-x', '-C', tmp], { input: tar })
+  engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
+}, 60_000)
+afterAll(() => {
+  if (tmp) rmSync(tmp, { recursive: true, force: true })
+  void i18n.changeLanguage('en')
+})
+
+// ── P · packs ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+describe.skipIf(!PRESENT)(`P1 · the paket group is Server Blok 113 (${SHA})`, () => {
+  it('src/i18n/{en,tr}/paket.json are the Server files verbatim (keys, values, order)', () => {
+    for (const lang of LANGS) expect(Object.entries(resources[lang].paket ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'paket')))
+  })
+
+  it('the Cosmetic Pack line says tuş kapakları, and the Y4 open exception is gone', () => {
+    expect(resources.tr.paket?.['blurb.cosmetic']).toMatch(/^Tuş kapakları/)
+    expect(read('tests/w-tr-yatirilan.test.ts')).not.toMatch(/SERVER_COPY_OPEN/)
+  })
+})
+
+describe('P2 · a pack’s name and odds rows come from the catalog (KARAR 82)', () => {
+  const src = read('src/screens/Packs.tsx')
+
+  it('the card title draws paket:ad.<id>, the odds row paket:oran.<pack>.<row>; the DTO English is not drawn', () => {
+    expect(src).toMatch(/packName\(pack\.id\)/)
+    expect(src).toMatch(/oddsLabel\(pack\.id, row\.id\)/)
+    expect(src).not.toMatch(/\{pack\.name\}|\{row\.label\}|pack\?\.name|pack\.name \?\?/)
+  })
+
+  it('every pack and odds row the Server sells has its key in EN and TR, TR not the English except the Scroll names', () => {
+    for (const id of ['scroll', 'cosmetic']) {
+      expect(resources.en.paket?.[`ad.${id}`], id).toBeTruthy()
+      expect(resources.tr.paket?.[`ad.${id}`], id).toBeTruthy()
+      expect(resources.tr.paket?.[`ad.${id}`], id).not.toBe(resources.en.paket?.[`ad.${id}`])
+    }
+    const rows = Object.keys(resources.en.paket ?? {}).filter((k) => k.startsWith('oran.'))
+    expect(rows.length).toBe(9)
+    for (const k of rows) expect(resources.tr.paket?.[k], k).toBeTruthy()
+  })
+})
+
+describe('P3 · capitals by the text’s own language', () => {
+  it('the crate header reads the catalog name through upper(): KOZMETİK PAKETİ in TR, COSMETIC PACK in EN', () => {
+    const src = read('src/screens/Packs.tsx')
+    expect(src).not.toMatch(/\.toUpperCase\(\)/)
+    expect(src).toMatch(/upper\(packName\(/)
+    expect(upper(resources.tr.paket!['ad.cosmetic']!, 'tr')).toBe('KOZMETİK PAKETİ')
+    expect(upper(resources.en.paket!['ad.cosmetic']!, 'en')).toBe('COSMETIC PACK')
+  })
+
+  // Every language-blind `toUpperCase()` on a screen, by what it upper-cases. Each one is English by nature: a side or
+  // ticker code, a market, tier, league or item name (game data, drawn in English on every page), or a key code.
+  // A translated text is not on this list: it goes through `upper()` (src/i18n/caps.ts).
+  const ENGLISH_BY_NATURE = new Set([
+    'r.topic', 'p.topic', 'e.side', 'side', 'p.side', 'held.side', 'c.side', 'tr.side', 'trade.side', 'batteryFor', 'c.then',
+    'inst.name', 'market.name', 'm.name', 'leagueOf(elo).name', 'active.name', 'it.activeName', 'tierName(item.tier)', 'tierName(tier)',
+    '(m?.name ?? duel.market)', '(m?.name ?? royale.market)', 'e.key', 'e.target.value', 'names',
+  ])
+  it('no other text goes through toUpperCase() (receivers measured 10-09)', () => {
+    // The receiver: walk back from `.toUpperCase()` over names, dots, `?.` and balanced brackets.
+    const receiver = (text: string, end: number) => {
+      let i = end
+      while (i > 0) {
+        const c = text[i - 1]!
+        if (c === ')' || c === ']') {
+          const open = c === ')' ? '(' : '['
+          let depth = 0
+          do {
+            i -= 1
+            if (text[i] === c) depth += 1
+            else if (text[i] === open) depth -= 1
+          } while (i > 0 && depth > 0)
+        } else if (/[\w.?$]/.test(c)) i -= 1
+        else break
+      }
+      return text.slice(i, end)
+    }
+    const found: string[] = []
+    for (const f of srcFiles('src')) {
+      if (f.includes('/src/i18n/')) continue
+      const text = readFileSync(f, 'utf8')
+      for (const m of text.matchAll(/\.toUpperCase\(\)/g)) {
+        const recv = receiver(text, m.index)
+        if (!ENGLISH_BY_NATURE.has(recv)) found.push(`${f.slice(ROOT.length + 1)}: ${recv}`)
+      }
+    }
+    expect(found).toEqual([])
+  })
+})
+
+// ── F · forge refusals ────────────────────────────────────────────────────────────────────────────────────────────
+
+const NO_CODES = ['NO_GOLD', 'NO_FUNDS', 'NO_COPY_SCROLL', 'NO_BOOST_SCROLL', 'NO_KEYS'] as const
+// The iOS table (SKOrsServisi.swift › SKOrsEngelMetni.anahtar), the same keys on the web.
+const IOS_TABLE: Record<string, string> = {
+  MASTER_MISSING: 'engel.masteryok', MASTER_LEVEL: 'engel.masterseviye', MASTER_TIER: 'engel.masterkademe', KEYS_REQUIRED: 'engel.standardbitti',
+  MATERIAL_REQUIRED: 'engel.malzeme', NO_COPY_SCROLL: 'engel.copyyok', NO_BOOST_SCROLL: 'engel.boostyok', NO_GOLD: 'engel.goldyok',
+  NO_FUNDS: 'hata.yetersiz', KEYBOARD_NOT_FOUND: 'engel.esyayok', LEGEND_LOST: 'engel.kayip', TRIAL: 'engel.trial', MAX: 'engel.tepe',
+}
+
+describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)', () => {
+  it('the web forge catalog keeps no strike.refused.NO_* line, in either language or in pending', () => {
+    for (const code of NO_CODES) {
+      for (const lang of LANGS) expect(resources[lang].forge?.[`strike.refused.${code}`], `${lang} ${code}`).toBeUndefined()
+      expect(pending().forge ?? [], code).not.toContain(`strike.refused.${code}`)
+    }
+  })
+
+  it('`ors` is a Server copy: info-tr-al copies it, the parity test checks it, the files are the Server’s', () => {
+    expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
+    expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
+    for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'ors')))
+  })
+
+  it('the code → key table is the iOS one, and every NO_* code has a line in both languages', async () => {
+    const { orsEngelKey } = await import('../src/screens/forge/orsEngel')
+    for (const [code, key] of Object.entries(IOS_TABLE)) expect(orsEngelKey(code), code).toBe(`ors:${key}`)
+    expect(orsEngelKey('SOMETHING_NEW')).toBe('ors:engel.genel')
+    expect(orsEngelKey('NO_KEYS')).toBe('ors:engel.genel')
+    for (const code of NO_CODES) for (const lang of LANGS) expect(String(i18n.t(orsEngelKey(code), { lng: lang })), `${lang} ${code}`).not.toMatch(/^ors:/)
+  })
+
+  it('a refused strike: the preview’s Server sentence when the code is the preview’s, else the Server catalog', async () => {
+    const { strikeRefusal } = await import('../src/screens/forge/Anvil')
+    const refused = (code: string) => ({ ok: false as const, reason: 'refused' as never, code })
+    const nogold = engelMetni({ kod: 'NO_GOLD', gold: 1500 })
+    const pre = { blocker: 'NO_GOLD', blockerText: nogold } as never
+    for (const lang of LANGS) {
+      expect(strikeRefusal(refused('NO_GOLD'), pre, lang)).toBe(nogold[lang])
+      expect(strikeRefusal(refused('NO_COPY_SCROLL'), null, lang)).toBe(engelMetni({ kod: 'NO_COPY_SCROLL' })[lang])
+      expect(strikeRefusal(refused('NO_BOOST_SCROLL'), null, lang)).toBe(engelMetni({ kod: 'NO_BOOST_SCROLL' })[lang])
+      expect(strikeRefusal(refused('NO_GOLD'), null, lang)).toBe(serverGroup(lang, 'ors')['engel.goldyok'])
+      expect(strikeRefusal(refused('NO_FUNDS'), null, lang)).toBe(serverGroup(lang, 'ors')['hata.yetersiz'])
+      expect(strikeRefusal(refused('NO_KEYS'), null, lang)).toBe(serverGroup(lang, 'ors')['engel.genel'])
+    }
+    expect(read('src/screens/forge/Anvil.tsx')).not.toMatch(/strike\.refused\.\$\{r\.code\}`\)[^\n]*NO_/)
+  })
+
+  it('the local preview (store/forgeRules.ts) words NO_* from the same Server catalog', () => {
+    const src = read('src/store/forgeRules.ts')
+    expect(src).not.toMatch(/strike\.refused\.NO_/)
+    expect(src).toMatch(/orsEngelKey\(/)
+  })
+})
+
+describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni byte for byte', () => {
+  const CASES: Array<[string, Engel, Record<string, unknown>]> = [
+    ['TRIAL', { kod: 'TRIAL' }, {}],
+    ['MAX', { kod: 'MAX' }, {}],
+    ['MASTER_MISSING', { kod: 'MASTER_MISSING' }, {}],
+    ['LEGEND_LOST', { kod: 'LEGEND_LOST' }, {}],
+    ['MATERIAL_REQUIRED', { kod: 'MATERIAL_REQUIRED' }, {}],
+    ['MATERIAL_NOT_IDENTICAL', { kod: 'MATERIAL_NOT_IDENTICAL' }, {}],
+    ['MATERIAL_IN_USE', { kod: 'MATERIAL_IN_USE' }, {}],
+    ['MASTER_LEVEL', { kod: 'MASTER_LEVEL', seviye: 7 }, { level: 7 }],
+    ['MASTER_TIER', { kod: 'MASTER_TIER', kademe: 'paragon' }, { tier: 'Paragon' }],
+  ]
+  for (const lang of LANGS)
+    for (const [code, e, params] of CASES)
+      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(engelMetni(e)[lang]))
+})
+
+// ── L · Legend ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const legendBody = (claim: Record<string, unknown>) => ({
+  keeper: null,
+  price: { keyUnits: 21_000_000, keys: 0.21 },
+  shield: { maxKeyUnits: 1 },
+  nextCutoffAt: '2026-10-10T00:00:00.000Z',
+  record: [],
+  claim: { requirements: { pal: false, keys: false, shieldDown: true, wallet: true }, block: 'NO_KEYS', canClaim: false, haveKeyUnits: 0, needKeyUnits: 21_000_000, ...claim },
+  sources: { keys: true, keyboards: true },
+})
+
+describe('L1 · the Legend reason is the Server’s claim.reasonText (KARAR 84)', () => {
+  it('parseLegend keeps reasonText {en, tr}; an older Server without it gives its English reason', () => {
+    const text = { en: 'Not enough KEYS: the handoff costs 21,000,000 key (0.2100 KEYS).', tr: 'KEYS yetmiyor: devir 21.000.000 key (0,2100 KEYS) tutar.' }
+    expect(parseLegend(legendBody({ reason: text.en, reasonText: text }))?.claim.reasonText).toEqual(text)
+    expect(parseLegend(legendBody({ reason: text.en }))?.claim.reasonText).toEqual({ en: text.en, tr: text.en })
+    expect(parseLegend(legendBody({ block: null, canClaim: true, reason: null, reasonText: null }))?.claim.reasonText).toBeNull()
+    expect(parseLegend(legendBody({ reasonText: { en: 'x' } }))).toBeNull()
+  })
+
+  it('the screen draws reasonText in the page language; the web copy of the reasons is gone', () => {
+    const src = read('src/screens/Legend.tsx')
+    expect(src).toMatch(/claim\.reasonText/)
+    expect(src).not.toMatch(/claim\.noKeys|claim\.noKeyboards|`claim\.block\.\$\{/)
+    for (const lang of LANGS) {
+      for (const k of ['claim.noKeys', 'claim.noKeyboards', 'claim.block.ALREADY_KEEPER', 'claim.block.WALLET_REQUIRED', 'claim.block.KEEPER_PROTECTED', 'claim.block.NOT_PAL_OWNER', 'claim.block.NO_KEYS'])
+        expect(resources[lang].legend?.[k], `${lang} legend:${k}`).toBeUndefined()
+    }
+  })
+
+  it('every web line naming the handoff price says it with four KEYS places', () => {
+    const lines = LANGS.flatMap((lang) => Object.entries(resources[lang]).filter(([ns]) => ns !== 'info').flatMap(([ns, c]) => Object.entries(c).map(([k, v]) => ({ lang, at: `${lang} ${ns}:${k}`, v }))))
+    // "21,000,000 key" alone is the key count; where the KEYS it makes is said beside it, that is the role.
+    const price = lines.filter((l) => /21[.,]000[.,]000 key \(/.test(l.v))
+    expect(price.length).toBeGreaterThanOrEqual(5)
+    for (const l of price) expect(l.v, l.at).toContain(`(${fmtKeys(21_000_000, l.lang)})`)
+    for (const l of lines) expect(l.v, l.at).not.toMatch(/\b\d+[.,]\d{1,3} KEYS\)/)
+  })
+})
+
+// ── A · one key per role in the Arcade round ──────────────────────────────────────────────────────────────────────
+
+describe('A1 · First Strike’s round and the Arcade desk share their lines (Blok 116 c)', () => {
+  const STAGE = read('src/screens/onboarding/ArcadeStage.tsx')
+  const ARCADE = read('src/screens/Arcade.tsx')
+
+  it('the strike copies are gone (EN, TR, pending)', () => {
+    for (const k of ['arcade.pick', 'arcade.toast.already', 'arcade.toast.noFunds', 'arcade.toast.noGold', 'arcade.pool.up', 'arcade.pool.down']) {
+      for (const lang of LANGS) expect(resources[lang].strike?.[k], `${lang} strike:${k}`).toBeUndefined()
+      expect(pending().strike ?? [], k).not.toContain(k)
+    }
+    for (const k of ['desk.pick', 'toast.noFunds']) for (const lang of LANGS) expect(resources[lang].arcadeScreen?.[k], `${lang} arcadeScreen:${k}`).toBeUndefined()
+  })
+
+  it('both surfaces draw the same keys', () => {
+    for (const src of [STAGE, ARCADE]) {
+      expect(src).toMatch(/arcadeScreen:desk\.poolUp|'desk\.poolUp'/)
+      expect(src).toMatch(/arcadeScreen:desk\.poolDown|'desk\.poolDown'/)
+      expect(src).toMatch(/'arcade:sec'/)
+      expect(src).toMatch(/arcadeScreen:desk\.keysHint|'desk\.keysHint'/)
+      expect(src).toMatch(/'arcadeScreen:toast\.alreadyIn'/)
+      expect(src).toMatch(/'arcadeScreen:toast\.noGold'/)
+      expect(src).toMatch(/'events:hata\.bakiye'/)
+    }
+  })
+
+  it('the pick line is the Server sentence plus the keys hint; TR reads "↑ ve ↓ da" (aşağı → -da)', () => {
+    expect(`${resources.en.arcade!.sec} ${resources.en.arcadeScreen!['desk.keysHint']}`).toBe('Pick a side before the lock. ↑ and ↓ work too.')
+    expect(`${resources.tr.arcade!.sec} ${resources.tr.arcadeScreen!['desk.keysHint']}`).toBe('Kilitten önce bir taraf seç. ↑ ve ↓ da çalışır.')
+  })
+
+  it.skipIf(!PRESENT)('strike:board.you is measured against the Server m3 twin, which the web does not copy', () => {
+    const m3 = (lang: string) => serverGroup(lang, 'm3')['piyasa.board.sen']
+    expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).not.toContain(`'m3'`)
+    for (const lang of LANGS) expect(resources[lang].strike?.['board.you'], lang).toBe(m3(lang))
+  })
+})
+
+// ── K · the flame over Escape ─────────────────────────────────────────────────────────────────────────────────────
+
+describe('K1 · the streak flame sits above the Escape key, on one line', () => {
+  it('the box is centred on the key and ends where the key begins', async () => {
+    const { flameAnchor } = await import('../src/screens/onboarding/flameAnchor')
+    for (const key of [{ left: 12, top: 600, width: 24, height: 24 }, { left: 40, top: 500, width: 52, height: 48 }]) {
+      const a = flameAnchor(key)
+      expect(a.x).toBe(key.left + key.width / 2)
+      expect(a.bottom).toBe(key.top)
+    }
+    const src = read('src/screens/onboarding/ArcadeStage.tsx')
+    expect(src).toMatch(/whitespace-nowrap/)
+    expect(src).toMatch(/flameAnchor\(/)
+  })
+})
