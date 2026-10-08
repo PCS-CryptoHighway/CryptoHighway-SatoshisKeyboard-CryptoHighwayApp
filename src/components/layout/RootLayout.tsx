@@ -16,6 +16,7 @@ import { Toasts } from '../fx/Toasts'
 import { TrialEndCinematic } from '../fx/TrialEndCinematic'
 import { TrialUnlockCinematic } from '../fx/TrialUnlockCinematic'
 import { InfoSheetHost } from '../info/InfoSheetHost'
+import { DisclaimerOverlay } from '../legal/DisclaimerOverlay'
 import { useInfoSheet } from '../info/infoStore'
 import { ROOT_SCENE } from '../kaynak-izi/TraceCode'
 import { TraceLayer } from '../kaynak-izi/TraceLayer'
@@ -143,6 +144,8 @@ export function RootLayout() {
         <ManipShowOverlay />
         <RealTxSheet />
         <InfoSheetHost />
+        {/* The first-launch notice draws over everything, the info sheet included (iOS, RN). */}
+        <DisclaimerOverlay />
         {/* The page's source-trace bubbles (KAYNAK IZI); the info sheet draws its own. */}
         <TraceLayer scene={ROOT_SCENE} />
         {PresenterPanel && (

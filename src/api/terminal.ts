@@ -73,7 +73,7 @@ export type TerminalCode = (typeof TERMINAL_CODES)[number]
 export const terminalCode = (code: string | undefined): TerminalCode | null => TERMINAL_CODES.find((c) => c === code) ?? null
 
 // ── the keyboard a quote or a position uses · terminal.rules.ts KlavyeOzeti (S2-b') ───────────────────────────────
-// `id` null = the default slot (Standard +0, 1.0×), not a keyboard of the player's. `leverage` is the server's for
+// `id` null = the default slot (Standard +0, 1.0x), not a keyboard of the player's. `leverage` is the server's for
 // that keyboard; the battery is max(1, floor(leverage)) gold. A field this server does not send yet (an older
 // server) is absent: null, and nothing is drawn for it — never a stand-in keyboard.
 const TIER_IDS: readonly Tier[] = TIERS.map((t) => t.id)
@@ -378,7 +378,7 @@ export const fetchPrivacy = (signal?: AbortSignal) => apiGet('/sk/terminal/priva
 export const putPrivacy = (patch: Partial<TerminalPrivacy>) => apiPut('/sk/terminal/privacy', patch, parsePrivacy, { auth: true })
 
 // ── S2-b' · equipping a keyboard · sk-klavye/kusanma.service.ts (behind SK_TERMINAL_KLAVYE_ENABLED: 404 while off,
-// and then the terminal opens on the default slot, Standard +0, 1.0×) ──────────────────────────────────────────
+// and then the terminal opens on the default slot, Standard +0, 1.0x) ──────────────────────────────────────────
 // GET /sk/keyboard/equipped → { equipped: SkKeyboardDTO|null, keyboards: [SkKeyboardDTO & {openPositionId}],
 // openPositionId }. `equipped` null = the default slot. `keyboards` = permanent + running trial + a Keeper's legend
 // (an ended trial, a lost legend and Masters are not there). `openPositionId`: the open Fun position on that keyboard

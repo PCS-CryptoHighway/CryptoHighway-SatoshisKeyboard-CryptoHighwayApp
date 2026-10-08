@@ -13,6 +13,7 @@ import { emitAt } from '../fx/particles'
 import { useTranslation } from '../i18n'
 import { useQuote, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
+import { useLegal } from '../store/legal'
 import { ArcadeStage } from './onboarding/ArcadeStage'
 import { ConnectStage } from './onboarding/ConnectStage'
 import { LeaderboardSlide } from './onboarding/LeaderboardSlide'
@@ -71,6 +72,8 @@ export function Landing() {
   const wallet = useGame((s) => s.wallet)
   const gold = useGame((s) => s.balances.gold)
   const quote = useQuote(BTC)
+  // The awakening starts only after the first-launch notice is accepted (iOS, RN).
+  const noticeOpen = useLegal((s) => s.open != null)
   const [elapsed, setElapsed] = useState(0)
   const [aiChars, setAiChars] = useState(0)
   const [coarse] = useState(() => window.matchMedia('(pointer: coarse)').matches)
@@ -93,7 +96,7 @@ export function Landing() {
 
   // Intro: typing lines, keyboard fade-in, then the prompt.
   useEffect(() => {
-    if (beat !== 'intro') return
+    if (beat !== 'intro' || noticeOpen) return
     const start = performance.now()
     let raf = 0
     const frame = (now: number) => {
@@ -108,9 +111,10 @@ export function Landing() {
     }
     raf = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(raf)
-  }, [beat])
+  }, [beat, noticeOpen])
 
   const wake = useCallback((code: string) => {
+    if (useLegal.getState().open) return
     // Same frame: light the key before anything else.
     kbRef.current?.flash(code)
     unlockAudio()

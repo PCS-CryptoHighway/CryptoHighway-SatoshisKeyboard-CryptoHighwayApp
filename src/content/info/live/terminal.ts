@@ -2,7 +2,7 @@ import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arc
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { NETWORK_FEE_SOL, networkFeeInH2O } from '@ch/sk-core/rules/nft'
@@ -306,7 +306,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return [
       ['Last locked pool', fmtUsd(pools.up + pools.down, 'en')],
       [`Your side, ${e.side.toUpperCase()}`, fmtUsd(side, 'en')],
-      ['Multiple if it wins', side > 0 ? `×${fmtNum((pools.up + pools.down) / side, 'en', 2)}` : '—'],
+      ['Multiple if it wins', side > 0 ? fmtMultiplier((pools.up + pools.down) / side, 'en', { min: 2, max: 2 }) : '—'],
     ]
   },
   'arcade.stocks': (ctx) => {

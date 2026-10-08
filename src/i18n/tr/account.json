@@ -139,5 +139,8 @@
   "cutoffs.keys": "KAZANILAN KEYS",
   "cutoffs.h2o": "KAZANILAN H2O",
   "cutoffs.best": "EN İYİ SIRA",
-  "cutoffs.none": "henüz kesim yok"
+  "cutoffs.none": "henüz kesim yok",
+  "legal.title": "GİZLİLİK VE POLİTİKALAR",
+  "legal.terms": "Kullanım Koşulları",
+  "legal.privacy": "Gizlilik Politikası"
 }

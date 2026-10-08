@@ -1,5 +1,5 @@
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtNum, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtMultiplier, fmtNum, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { ARENA, LEAGUES, botPnlPct, leagueOf, royaleSchedule } from '@ch/sk-core/rules/arena'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { LFA_BASE_BY_ID, comboWindowMs, dropChance, loadoutEffects } from '@ch/sk-core/rules/lfa'
@@ -62,7 +62,7 @@ export const PLAY_LIVE: LiveMap = {
     return [
       ['Locked on', `${f.coin} · ${fmtClock(f.endsAt - ctx.now)} left`],
       ['Session balance', fmtUsd(balance, 'en')],
-      ['Focus combo', `×${fmtInt(f.combo, 'en')}`],
+      ['Focus combo', fmtMultiplier(f.combo, 'en')],
       ['Points', fmtInt(f.points, 'en')],
     ]
   },
@@ -128,7 +128,7 @@ export const PLAY_LIVE: LiveMap = {
     return [
       ['Last score', fmtInt(last.score, 'en')],
       ['Gold paid', `${fmtInt(last.gold, 'en')} of ${fmtInt(MF.goldCap, 'en')}`],
-      ['Best chain', `×${fmtInt(last.maxChain, 'en')}`],
+      ['Best chain', fmtMultiplier(last.maxChain, 'en')],
     ]
   },
   'mf.drops': (ctx) => [

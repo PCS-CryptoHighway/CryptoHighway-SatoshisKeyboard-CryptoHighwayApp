@@ -68,7 +68,7 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
       } ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
       <span className="text-xl tracking-[0.25em]">{up ? t('strike:arcade.side.up') : t('strike:arcade.side.down')}</span>
-      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('strike:arcade.ifWins', { multiple: multiple.toFixed(2) })}</span>
+      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('strike:arcade.ifWins', { multiple: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
     </motion.button>
   )
 }

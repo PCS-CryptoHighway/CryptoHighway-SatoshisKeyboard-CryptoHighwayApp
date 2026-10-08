@@ -1,0 +1,36 @@
+{
+  "origin": "http://localhost:5203",
+  "at": "2026-10-08T03:36:03.253Z",
+  "rows": [
+    {
+      "lang": "en",
+      "dock": null,
+      "dockShot": false,
+      "arcade": {
+        "ifWins": "1.00x if it wins",
+        "streak": "DOWN 4x",
+        "payout": [
+          "▲ 0.00x",
+          "▼ 0.00x"
+        ]
+      },
+      "arcadeShot": true,
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "dock": null,
+      "dockShot": false,
+      "arcade": {
+        "ifWins": "1,00x if it wins",
+        "streak": "DOWN 5x",
+        "payout": [
+          "▲ 0,00x",
+          "▼ 0,00x"
+        ]
+      },
+      "arcadeShot": true,
+      "errors": []
+    }
+  ]
+}

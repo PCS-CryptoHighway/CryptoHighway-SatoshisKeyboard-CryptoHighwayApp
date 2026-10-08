@@ -175,7 +175,7 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
       className={`flex flex-col items-center rounded-lg border-2 px-3 py-3 font-bold shadow-[0_6px_0_var(--color-key-shadow)] ${up ? 'border-data text-data' : 'border-ember text-ember'} ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
       <span className="text-xl tracking-[0.25em]">{up ? `▲ ${t('side.up')}` : `▼ ${t('side.down')}`}</span>
-      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('desk.ifWins', { multiple: multiple.toFixed(2) })}</span>
+      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('desk.ifWins', { multiple: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
     </motion.button>
   )
 }
