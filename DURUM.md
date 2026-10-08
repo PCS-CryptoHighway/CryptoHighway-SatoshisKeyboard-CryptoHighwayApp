@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-tr2` ← `origin/main` e0d1d66 (canlı dil + W-K6) birleşimi + TR onay tablosu, worktree `CryptoHighwayApp-tr2` (Opus 5.5 · High; orkestra işi, main push YOK)
+
+**Ne yapıldı:** `git merge origin/main` (w-tr2 84 önde, main 21 önde). 4 çakışma iki taraf korunarak: TR `appbar`/`landing` main'in canlı dil satırları (`badge.virtual`, şerit "Canlı veri · Sanal $") + w-tr2 çevirileri; `tr-pending.json` üç yönlü küme birleşimi (her namespace'te pending = EN − TR, 26/26 tutarlı; toplam **218**); DURUM iki tarafın bölümleri. main'in canlı dil nöbeti w-tr2'nin 16 onaylı TR satırında "Günlük Seri / seri" yakaladı → **KARAR 60 (b)** uygulandı (Daily Streak / DAILY STREAK / "Streak ve görevler"; eski hâller tabloda). TR onay tablosu: `TR-ONAY-2026-10-08.md` — main'e göre eklenen **2020** TR satırı (anahtar · EN · TR · ekran · not), değişen 0, hukuki (Şartlar/Gizlilik/feragat) **0**, feragat benzeri oyun içi 4, sığma bulgusu 1.
+**Kanıt:** `tsc` 0 · `vitest run` **69 dosya · 714/714** · `info-tr-al --check` (70f0a1b0) 0 stale · ad taraması 0. İlk tam koşuda `btcfall/server-parity` 5 sn zaman aşımı (makine yükü), ikinci tam koşuda yeşil. Kareler `karne/web/w-tr2/` (başsız Chrome CDP, `?lang=tr`, giriş yok): 8 ekran × EN/TR 1280 + 3 × EN/TR 393 + `yanyana-{terminal,leaderboards,manipulation}-393.png` (M0 | EN | TR).
+**Bulgu:** TR 1280'de üst nav "DAHA FAZLA ▾" iki satıra kırılıyor, sağdaki ⓘ kesiliyor (EN tek satır) → öneri `appbar:nav.more` "DİĞER ▾" (orkestra onayı; bu oturum yazmadı).
+**Ölçülemedi:** giriş gerektiren yüzeylerin TR karesi (hesap yok, bilerek) · Safari/Firefox.
+**Açık:** (1) `w-tr2` → `main` **ff** (main w-tr2'nin atası) — orkestra/Reader. (2) TR onayı (tablo) orkestra; nav.more kararı. (3) Önceki açıklar (B 83 + C 7 denetçi, TR kapısı kapalı) sürüyor.
+
 ## 2026-10-07 · W-K6 kalanı — web'in çizdiği her sayı uygulama dilinde (KARAR 52 i, 62 · K6 notu §2.3 + §3.2), aynı dal `w-k6-girdi` (Opus 5.5 · High; orkestra dilimi) · Server S-K6 `sk-k6-sayi` c676f8ea · **`main`e birleşmedi**
 
 **Biçimleyiciler (`@ch/sk-core/core/format.ts`):** `fmtNum · fmtInt · fmtPct · fmtPrice · fmtKeys · fmtAmount · fmtCompact` ve `rules/keyboard.ts fmtLeverage` dili **zorunlu**
