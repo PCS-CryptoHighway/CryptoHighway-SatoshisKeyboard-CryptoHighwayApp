@@ -203,7 +203,8 @@ describe('H3 · the cutoff reward line: the app language on screen, the Server c
   it.skipIf(serverKesim == null)(`the local record writes KEYS the way the Server's summary does (${REF})`, () => {
     // Server Blok 105 (KARAR 79 b): the stored `summary` is kesimOzetMetni(…, 'en'), KEYS from keysMetni (4 fixed
     // places, iOS rounding) = the web's fmtKeys. The two-decimal copy (Blok 103 exception) closed with it (Blok 112).
-    const serverFour = /summary: kesimOzetMetni\(\{ keyUnits: totalKey, h2o, gold \}, 'en'\)/.test(serverKesim!) && /`\+\$\{keysMetni\(t\.keyUnits, dil\)\}`/.test(serverKesim!)
+    // Server Blok 113 (KARAR 84 F-2) passes the gold given (goldTamSayi) into the same line; KEYS unchanged.
+    const serverFour = /summary: kesimOzetMetni\(\{ keyUnits: totalKey, h2o, gold(?:: goldTamSayi\(gold\))? \}, 'en'\)/.test(serverKesim!) && /`\+\$\{keysMetni\(t\.keyUnits, dil\)\}`/.test(serverKesim!)
     const cutoff = readFileSync(join(ROOT, 'src/store/cutoff.ts'), 'utf8')
     expect(serverFour, 'the Server summary is four places (Blok 105); a two-place Server needs the old copy back').toBe(true)
     expect(cutoff).not.toMatch(/serverSummaryKeys/)

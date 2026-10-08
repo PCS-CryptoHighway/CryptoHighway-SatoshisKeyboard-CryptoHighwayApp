@@ -22,7 +22,9 @@ type PeriodLanes = { tradeAvg: LaneBoard; account: LaneBoard }
 const toKey = (keys: number) => Math.round(keys * KEY_PER_KEYS)
 // The record's `summary` is the Server's English line byte for byte (w-odul-kalan C1): Server Blok 105 builds it with
 // kesimOzetMetni in English, KEYS from keysMetni (four places, iOS rounding) = fmtKeys. No screen draws `summary` (they
-// draw `rewardSummary` in the app language). The two-place copy of Blok 103 closed in Blok 112.
+// draw `rewardSummary` in the app language). The two-place copy of Blok 103 closed in Blok 112. Server Blok 113 (KARAR 84,
+// F-2): the line names the gold GIVEN, the whole number the wallet gets (kesim.rules goldTamSayi = Math.round); `gold`
+// (the rule's two-place result) stays the record's number and the digest's.
 
 // Pure: final boards in, the lines and totals that land in the wallet out.
 export function buildCutoffRecord(a: {
@@ -113,7 +115,8 @@ export function buildCutoffRecord(a: {
   const totalKey = afterRent - shield.feeKey
   const h2o = Math.round(lines.reduce((n, l) => n + l.h2o, 0) * 100) / 100
   const gold = Math.round(lines.reduce((n, l) => n + l.gold, 0) * 100) / 100
-  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 'en')}` : '', h2o > 0 ? `+${fmtAmount(h2o, 'en', 2)} H2O` : '', gold > 0 ? `+${fmtAmount(gold, 'en', 2)} gold` : ''].filter(Boolean)
+  const goldGiven = Math.round(gold)
+  const parts = [totalKey > 0 ? `+${fmtKeys(totalKey, 'en')}` : '', h2o > 0 ? `+${fmtAmount(h2o, 'en', 2)} H2O` : '', goldGiven > 0 ? `+${fmtAmount(goldGiven, 'en', 0)} gold` : ''].filter(Boolean)
   const digest = sha256Hex(`${a.id}:${totalKey}:${h2o}:${gold}`)
 
   return {
