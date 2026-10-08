@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-08 · `w-boards-104` ← `w-info-101` 674208f: boards ad çakışması + TR sayı eki + Forge kademe TR, worktree `CryptoHighwayApp-w-boards-104`, Vite 5216 · başsız Chrome 9396 (orkestra local_8d536373, Blok 112; Opus 5.5 · High) — main push YOK · SÜRÜYOR
+
+**(1) boards ✓** (`7cd40a5` 🔴 21/21 → `da46f20`): web'in 64 anahtarlık `boards`u Server 104 grubuyla aynı adı taşıyordu → web satırları `leaderboards`; `boards` + `kesimKayit` Server 4636f503 kopyası (UI_COPIES, SERVER_GROUPS); aynı rolün web kopyaları (Leaderboards 28 · Profile kesim 7 · tören kulvar adı 13 + ödül satırı 1 · ödülsüz cümle 1 · tahta ödül satırları 3) kalktı, ekranlar Server anahtarını okur; store v5 eski zil kaydını taşır. Ayna pin 75524aee → 4636f503. Açık: web `arcade` · `events` · `terminal` da Server grup adı (kopya değil) → C1 nöbeti üçünü adıyla tutar, orkestraya.
+
+
 ## 2026-10-08 · `w-info-101` ← `w-keys-hane` 85baa5f: ⓘ aynası ← Server Blok 101 + Packs `paket:blurb.<id>` + forge dili + Transparency `history.short` (KARAR 80), worktree `CryptoHighwayApp-w-info-101`, Vite 5216 · başsız Chrome 9396 (orkestra local_1593f526, Blok 107; Opus 5.5 · High) — main push YOK
 
 **Ayna kaynağı:** Server **Blok 101** `sk-tr-info-3` **75524aee** (⊇ 95 881e7bd9; `sk`ye BİRLEŞMEDİ) → bu dal Server 101'den SONRA birleşir.
