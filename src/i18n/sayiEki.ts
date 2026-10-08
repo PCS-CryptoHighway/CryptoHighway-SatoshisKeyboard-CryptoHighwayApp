@@ -1,5 +1,5 @@
 // TR SAYI EKİ — the suffix after a number follows how the number is READ (web Blok 112; iOS
-// `CryptoHighway/Utils/TurkceSayiEki.swift` a97b2142 / Blok 106 and RN `src/sk/sayi/turkceSayiEki.ts` Blok 109, line for
+// `CryptoHighway/Utils/TurkceSayiEki.swift` a97b2142 / Blok 106 (1c68141c / Blok 117: decimals, -ki) and RN `src/sk/sayi/turkceSayiEki.ts` Blok 109, line for
 // line: same families, same reading, same claim table — tests/w-sayi-eki.test.ts E1 runs the iOS probe itself).
 //
 // A TR line that wrote the suffix fixed printed "GÜN 3'İ AL" for 3 (right: "3'Ü"), "2'İ" for 2 (right: "2'Yİ"). In
@@ -12,8 +12,9 @@
 // "M X'in N'i" fraction ("5 parçanın 2'si"), accusative otherwise ("GÜN 2'Yİ AL"). An unknown suffix is left alone.
 //
 // TEXT ARGUMENT: "21:00" reads the hour (yirmi bir → 'de), "22:30" the minutes (otuz → 'da); "Mayıs 2026" the year
-// (altı → 'dan); "2,5" / "1.000" the digits without separators (beş, bin); a text ending in a letter follows its own
-// last vowel.
+// (altı → 'dan); "1.000" the dot is the thousands separator (bin); after a decimal comma the digits are their own number
+// ("1,00" → sıfır → 'dan, "2,50" → elli; iOS Blok 117); a text ending in a letter follows its own last vowel.
+// -ki stays out of vowel harmony ("6'daki", "2'ninki", "3'ünki"); a suffix after it follows its i ("6'dakiler").
 //
 // The web's catalogs are i18next (`{{name}}` placeholders): `sayiEkiPostProcessor` fixes the TRANSLATED TEXT after
 // interpolation (the iOS plural path, `ciktiyiDuzelt`), reading the raw TR line from i18next; the printf form
@@ -127,8 +128,11 @@ export const metinOkunusu = (metin: string): Okunus | undefined => {
     // Saat: "21:00" saat okunur, "22:30" dakika.
     if (basamak.every(c => c === '0')) basamak = sondanAl(h.slice(0, bas - 1), rakamMi)
   } else {
-    // Ayırıcılı / ondalık: "1.000" → 1000 (bin) · "2,5" → 25 (beş).
-    basamak = sondanAl(h, c => rakamMi(c) || c === '.' || c === ',').filter(c => c !== '.' && c !== ',')
+    // Ayırıcılı / ondalık: nokta binlik ("1.000" → bin); virgülden sonrası kendi sayısı ("1,00" → sıfır · "2,50" →
+    // elli · "1.000,40" → kırk). iOS Blok 117; eskiden virgül atılıp "1,00" yüz okunuyordu.
+    const govde = sondanAl(h, c => rakamMi(c) || c === '.' || c === ',')
+    const v = govde.lastIndexOf(',')
+    basamak = v >= 0 && v + 1 < govde.length ? govde.slice(v + 1).filter(c => c !== '.') : govde.filter(c => c !== '.' && c !== ',')
   }
   if (basamak.length === 0) return undefined
   const n = BigInt(basamak.slice(-18).join(''))
@@ -167,7 +171,7 @@ const coz = (e: string[], kesir: boolean): [Tur, string[]] | undefined => {
   if (DUSUK.has(ilk)) return ['yonelme', e.slice(1)]
   if (YUKSEK.has(ilk)) {
     const kalan = e.slice(1)
-    if (kalan.length === 1 && kalan[0] === 'n') return ['ilgi', kalan]
+    if ((kalan.length === 1 && kalan[0] === 'n') || (kalan[0] === 'n' && kalan[1] === 'k')) return ['ilgi', kalan]
     if (kalan[0] === 'n') return ['iyelik', kalan]
     return [kesir ? 'iyelik' : 'belirtme', kalan]
   }
@@ -231,8 +235,16 @@ export const ekYaz = (yazili: string, o: Okunus | undefined, kesir: boolean): st
       cikti = [d, genis(v), 'n']
       break
   }
+  let kiYeri = false
   for (const h of kalan) {
     const onceki = [...cikti].reverse().find(x => UNLULER.has(x)) ?? v
+    // -ki uyuma girmez: "k"dan sonraki dar ünlü hep "i".
+    if (kiYeri && (h === 'i' || h === 'ı')) {
+      cikti.push('i')
+      kiYeri = false
+      continue
+    }
+    kiYeri = h === 'k'
     if (YUKSEK.has(h)) cikti.push(dar(onceki))
     else if (DUSUK.has(h)) cikti.push(genis(onceki))
     else if (h === 'd' || h === 't') cikti.push(SERTLER.has(cikti[cikti.length - 1] ?? o.sonHarf) ? 't' : 'd')
