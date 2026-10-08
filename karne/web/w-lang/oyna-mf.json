@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-08T04:43:52.701Z",
+  "samples": [
+    {
+      "speed": "her 0,73 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,004",
+      "score": null,
+      "merges": "0 birleşme"
+    },
+    {
+      "speed": "her 0,71 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,007",
+      "score": null,
+      "merges": "0 birleşme"
+    },
+    {
+      "speed": "her 0,71 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,007",
+      "score": null,
+      "merges": "0 birleşme"
+    },
+    {
+      "speed": "her 0,66 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,015",
+      "score": null,
+      "merges": "0 birleşme"
+    },
+    {
+      "speed": "her 0,51 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,048",
+      "score": null,
+      "merges": "0 birleşme"
+    },
+    {
+      "speed": "her 0,50 sn'de bir sıra",
+      "range": "BTC 1 dk aralığı %0,053",
+      "score": null,
+      "merges": "0 birleşme"
+    }
+  ],
+  "errors": []
+}
