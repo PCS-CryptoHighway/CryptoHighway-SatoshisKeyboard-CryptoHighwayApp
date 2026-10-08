@@ -1,27 +1,9 @@
-import { defineConfig, type Connect } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { versionFile } from './scripts/version-plugin'
 import { SK_CORE_ALIAS } from './scripts/sk-core-alias'
-
-// The game answers at /fun and /ranked (and every screen under them); its files live under /game/.
-// In production the server does this (Server src/features/sk-web); here the dev and preview servers do the same.
-const GAME_BASE = '/game/'
-const MODE_PATH = /^\/(fun|ranked)(\/[^.]*)?$/i
-
-function modeAddresses(): Connect.NextHandleFunction {
-  return (req, res, next) => {
-    const path = (req.url ?? '/').split('?')[0]
-    if (path === '/' || path === '/game' || path === GAME_BASE || path === `${GAME_BASE}index.html`) {
-      res.statusCode = 302
-      res.setHeader('Location', '/fun')
-      res.end()
-      return
-    }
-    if (MODE_PATH.test(path)) req.url = `${GAME_BASE}index.html`
-    next()
-  }
-}
+import { GAME_BASE, modeAddresses } from './scripts/mode-addresses'
 
 // The browser talks only to the game server. In dev, /sk-api is forwarded to it (SK_API_TARGET,
 // default the local server). The Origin header is dropped so the server sees a same-origin call.
