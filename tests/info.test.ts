@@ -139,6 +139,19 @@ describe('info sheets: server catalog parity', () => {
 
 describe('interface language', () => {
   it('has no Turkish characters in the source', () => {
-    for (const { file, text } of SOURCES) expect(text, file).not.toMatch(/[çğıöşüÇĞİÖŞÜ]/)
+    for (const { file, text } of SOURCES) {
+      if (file.replace(/\\/g, '/').endsWith('src/i18n/sayiEki.ts')) continue // language data, checked just below
+      expect(text, file).not.toMatch(/[çğıöşüÇĞİÖŞÜ]/)
+    }
+  })
+
+  // The TR number-suffix helper (Blok 112) is Turkish language data: number words and letters, never a sentence a
+  // player reads. Outside its comments, a literal with a Turkish letter is one word or a letter class, no space.
+  it('the number-suffix helper holds only Turkish words and letters, no interface sentence', () => {
+    const text = SOURCES.find((s) => s.file.replace(/\\/g, '/').endsWith('src/i18n/sayiEki.ts'))!.text
+    const code = text.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '')
+    const literals = [...code.matchAll(/'([^'\n]*)'|`([^`]*)`/g)].map((m) => m[1] ?? m[2] ?? '').filter((l) => /[çğıöşüÇĞİÖŞÜ]/.test(l))
+    expect(literals.length).toBeGreaterThan(20)
+    expect(literals.filter((l) => !/^[A-Za-zçğıöşüÇĞİÖŞÜ-]{1,32}$/.test(l))).toEqual([])
   })
 })
