@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MINT_ON_SERVER } from '../../api/config'
 import { useTranslation } from '../../i18n'
 import { msg } from '../../i18n/msg'
 import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
@@ -19,6 +20,7 @@ import { useGame, type LfaItem } from '../../store/store'
 import { currentLang } from '../../i18n/lang'
 
 const SOL = ['SOLUSDT']
+const NONE: string[] = []
 
 export function itemName(it: Pick<LfaItem, 'baseId' | 'plus'>): string {
   return `${LFA_BASE_BY_ID[it.baseId].name}${it.plus > 0 ? ` +${it.plus}` : ''}`
@@ -42,7 +44,8 @@ export function LfaItems() {
   const items = useGame((s) => s.lfa.items)
   const loadout = useGame((s) => s.lfa.loadout)
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  useWatchSymbols(SOL)
+  // The SOL price only prices a mint (KARAR 76: none while the server mints nothing).
+  useWatchSymbols(MINT_ON_SERVER ? SOL : NONE)
   const sol = useQuote('SOLUSDT')
   const mintH2O = mintCostH2O(DEMO.nft.mintSol, sol?.price ?? DEMO.nft.solUsdFallback, DEMO.nft.h2oUsd, DEMO.nft.marginPct)
   const selected = items.find((i) => i.id === selectedId) ?? items[0] ?? null
@@ -147,7 +150,7 @@ export function LfaItems() {
                   <span className="block truncate text-amber">{itemName(it)}</span>
                   <span className="block text-[10px]" style={{ color: RARITY_COLOR[it.rarity] }}>
                     {t('items.meta', { rarity: RARITY_LABEL[it.rarity], serial: fmtInt(it.serial, currentLang()) })}
-                    {it.nft ? ` · ${t('items.coreNft')}` : ''}
+                    {MINT_ON_SERVER && it.nft ? ` · ${t('items.coreNft')}` : ''}
                   </span>
                 </span>
                 {loadout.includes(it.id) && <span className="text-[9px] tracking-[0.15em] text-data">{t('items.equipped')}</span>}
@@ -191,7 +194,7 @@ export function LfaItems() {
             </div>
             <div className="flex justify-between gap-3">
               <dt className="text-amber-dim">{t('detail.form')}</dt>
-              <dd className="text-right">{selected.nft ? <span className="text-data">{t('detail.coreNftMint', { mint: shortAddress(selected.nft.mint) })}</span> : t('detail.inGame')}</dd>
+              <dd className="text-right">{MINT_ON_SERVER && selected.nft ? <span className="text-data">{t('detail.coreNftMint', { mint: shortAddress(selected.nft.mint) })}</span> : t('detail.inGame')}</dd>
             </div>
           </dl>
           <div className="mt-2 grid grid-cols-2 gap-1.5">
@@ -206,15 +209,17 @@ export function LfaItems() {
             >
               {selected.plus >= LFA_MAX_PLUS ? t('detail.atMax') : t('detail.plus', { next: selected.plus + 1, gold: fmtInt(plusCostGold(selected.plus), currentLang()), pct: plusChanceBps(selected.plus) / 100 })}
             </button>
-            <button type="button" onPointerDown={(e) => reforge(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber">
+            <button type="button" onPointerDown={(e) => reforge(selected, e.currentTarget)} className={`pressable rounded-sm border border-line px-2 py-1.5 text-amber ${MINT_ON_SERVER ? '' : 'col-span-2'}`}>
               {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}
             </button>
-            <button type="button" disabled={selected.nft != null} onPointerDown={(e) => convert(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40">
-              {selected.nft ? t('items.coreNft') : t('detail.toNft', { h2o: fmtAmount(mintH2O, currentLang(), 1) })}
-            </button>
+            {MINT_ON_SERVER && (
+              <button type="button" disabled={selected.nft != null} onPointerDown={(e) => convert(selected, e.currentTarget)} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber disabled:opacity-40">
+                {selected.nft ? t('items.coreNft') : t('detail.toNft', { h2o: fmtAmount(mintH2O, currentLang(), 1) })}
+              </button>
+            )}
           </div>
           <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-dim">
-            {t('detail.dice')} <Info id="lfa.plus" /> <Info id="lfa.reforge" /> <Info id="inventory.nft" />
+            {t('detail.dice')} <Info id="lfa.plus" /> <Info id="lfa.reforge" /> {MINT_ON_SERVER && <Info id="inventory.nft" />}
           </p>
         </div>
       )}

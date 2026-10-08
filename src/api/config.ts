@@ -11,3 +11,8 @@ export const CROWD_SERVER: boolean = import.meta.env?.VITE_SK_CROWD === 'server'
 
 // W8: one performance record per visit to the server's existing log endpoint (api/telemetry.ts). Closed by default.
 export const TELEMETRY: boolean = import.meta.env?.VITE_SK_TELEMETRY === 'on'
+
+// KARAR 76 (M2 §9 D8): the game server mints nothing, so nothing here offers or shows a mint (the LFK item shelf's
+// "To NFT" button, its sheet, a Core NFT mark). The code stays; this opens only when a real server mint exists and the
+// button is wired to it.
+export const MINT_ON_SERVER: boolean = import.meta.env?.VITE_SK_MINT === 'server'

@@ -273,13 +273,20 @@ describe('(2) no wallet address in the sheets: the game server keeps none (KARAR
 describe('(3) no mint button while the game server mints nothing (KARAR 76)', () => {
   const src = readFileSync(join(ROOT, 'src/screens/lfa/LfaItems.tsx'), 'utf8')
   const sf = ts.createSourceFile('LfaItems.tsx', src, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX)
-  // Every node whose text names `needle`, and whether a `MINT_ON_SERVER && …` guard encloses it.
+  // Every literal that names `needle`, and whether a `MINT_ON_SERVER && …` guard encloses it (`MINT_ON_SERVER && x`,
+  // or the true branch of `MINT_ON_SERVER && c ? x : y`).
+  const isGate = (n: ts.Node) => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken && n.left.getText(sf) === 'MINT_ON_SERVER'
   const gated = (needle: string): boolean[] => {
     const out: boolean[] = []
     const visit = (n: ts.Node, guard: boolean) => {
-      const g = guard || (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken && n.left.getText(sf) === 'MINT_ON_SERVER')
-      if (ts.isStringLiteral(n) && n.text === needle) out.push(g)
-      if (ts.isJsxAttribute(n) && n.initializer && ts.isStringLiteral(n.initializer) && n.initializer.text === needle) out.push(g)
+      if (ts.isStringLiteral(n) && n.text === needle) out.push(guard)
+      if (ts.isConditionalExpression(n) && isGate(n.condition)) {
+        visit(n.condition, guard)
+        visit(n.whenTrue, true)
+        visit(n.whenFalse, guard)
+        return
+      }
+      const g = guard || isGate(n)
       n.forEachChild((c) => visit(c, g))
     }
     visit(sf, false)
@@ -294,7 +301,7 @@ describe('(3) no mint button while the game server mints nothing (KARAR 76)', ()
 
   it('the mint button and its inventory.nft sheet are drawn only behind MINT_ON_SERVER', () => {
     expect(src).toMatch(/import \{[^}]*\bMINT_ON_SERVER\b[^}]*\} from '\.\.\/\.\.\/api\/config'/)
-    for (const needle of ['detail.toNft', 'items.coreNft', 'inventory.nft']) {
+    for (const needle of ['detail.toNft', 'items.coreNft', 'detail.coreNftMint', 'inventory.nft']) {
       const g = gated(needle)
       expect(g.length, needle).toBeGreaterThan(0)
       expect(g.every(Boolean), needle).toBe(true)
@@ -302,7 +309,7 @@ describe('(3) no mint button while the game server mints nothing (KARAR 76)', ()
   })
 
   it('nothing else hides behind it: equip, + and reforge stay ungated', () => {
-    for (const needle of ['detail.equip', 'detail.reforge', 'lfa.plus', 'lfa.reforge']) {
+    for (const needle of ['detail.equip', 'detail.reforge', 'detail.inGame', 'lfa.plus', 'lfa.reforge']) {
       const g = gated(needle)
       expect(g.length, needle).toBeGreaterThan(0)
       expect(g.some(Boolean), needle).toBe(false)
