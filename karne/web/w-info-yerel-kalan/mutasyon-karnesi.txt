@@ -1,0 +1,13 @@
+M0   base                                                 expect=GREEN result=GREEN  Tests  50 passed (50)
+M1   wallet.keys token account from firstKeysPaid         expect=RED   result=RED    HELD  tsc ok  Tests  4 failed | 46 passed (50)
+M2   wallet.rent branch on firstKeysPaid                  expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 48 passed (50)
+M3   craft.cutoff unanswered reads keys later             expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 48 passed (50)
+M4   older pages behind: read as not open                 expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 49 passed (50)
+M5   a record with gold only counts as KEYS               expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 48 passed (50)
+M6   signed records count unsigned rows                   expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 49 passed (50)
+M7   signed records from game.history                     expect=RED   result=RED    HELD  tsc ok  Tests  3 failed | 47 passed (50)
+M8   serverProgress never carries the trades              expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 49 passed (50)
+M9   serverProgress never says the account                expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 48 passed (50)
+K1   control: comment reworded                            expect=GREEN result=GREEN  HELD  tsc ok  Tests  50 passed (50)
+M0'  restored                                             expect=GREEN result=GREEN  Tests  50 passed (50)
+HELD 10/10 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
