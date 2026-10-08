@@ -2,7 +2,7 @@
 """W-kaynak-2 guards (`tests/w-kaynak-2.test.ts` + neighbours) mutation run.
 Each mutation puts back a number the page does not show: an LFK sheet that reads this browser's game while the page
 draws the game server's answer (or the wrong server field, or a row the server does not say), the source pick drifting
-from the page's (`own && me`, board with the server crowd), or the wallet address row the server keeps no source for, or a mint offered while the server mints nothing (KARAR 76).
+from the page's (`own && me`, board with the server crowd), or the wallet address row the server keeps no source for, or a mint offered while the server mints nothing (KARAR 76), or the trial sheet\nmissing the manipulation positions the trial closes (KARAR 75 b).
 The guards must go RED. Controls must stay GREEN. Every mutated tree is type-checked first (`tsc --noEmit`): NO COMPILE
 fails the run. An edit that does not match exactly once is NOT APPLIED and fails the run. Backups go to disk first.
 Usage: python3 karne/web/w-kaynak-2/mutasyon.py
@@ -20,7 +20,10 @@ M = "src/store/sunucu/m4.ts"
 L = "src/screens/Lfa.tsx"
 IT = "src/screens/lfa/LfaItems.tsx"
 C = "src/api/config.ts"
-TESTS = ["tests/w-kaynak-2.test.ts", "tests/w-info-mint-gizle.test.ts", "tests/w-sunucu-deger.test.ts", "tests/w-info-tr.test.ts", "tests/info.test.ts", "tests/demo-zincir.test.ts"]
+G = "src/content/info/live/growth.ts"
+MA = "src/api/manip.ts"
+T = "src/store/sunucu/terminal.ts"
+TESTS = ["tests/w-kaynak-2.test.ts", "tests/w-info-cutoff-klavye.test.ts", "tests/w-info-mint-gizle.test.ts", "tests/w-sunucu-deger.test.ts", "tests/w-info-tr.test.ts", "tests/info.test.ts", "tests/demo-zincir.test.ts"]
 
 # (name, expect, rule, [(file, old, new), ...])
 MUTATIONS = [
@@ -102,6 +105,34 @@ MUTATIONS = [
     ]),
     ("M26", "RED", "KARAR 76: reforge hidden too (more than the mint goes)", [
         (IT, "              {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}", "              {MINT_ON_SERVER && t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}"),
+    ]),
+    ("M27", "RED", "KARAR 75 b: the trial sheet counts the terminal only", [
+        (G, " + server.manipPositions.filter((p) => p.status === 'OPEN' && onTrial(p.keyboard)).length", ""),
+    ]),
+    ("M28", "RED", "KARAR 75 b: closed manipulation positions counted as closing", [
+        (G, "server.manipPositions.filter((p) => p.status === 'OPEN' && onTrial(p.keyboard))", "server.manipPositions.filter((p) => p.status !== 'LIQUIDATED' && onTrial(p.keyboard))"),
+    ]),
+    ("M29", "RED", "KARAR 75 b: manipulation positions counted without the trial keyboard check", [
+        (G, "p.status === 'OPEN' && onTrial(p.keyboard)", "p.status === 'OPEN' && p.keyboard != null"),
+    ]),
+    ("M30", "RED", "KARAR 75 b: a count while the manipulation answer is missing", [
+        (G, "      server.positions && server.manipPositions\n", "      server.positions\n"),
+        (G, " + server.manipPositions.filter(", " + (server.manipPositions ?? []).filter("),
+    ]),
+    ("M31", "RED", "parser: a malformed keyboard becomes no keyboard (a stand-in)", [
+        (MA, "if (!id || !instrument || !status || (p?.keyboard != null && !keyboard) || closeReason === undefined) return null", "if (!id || !instrument || !status || closeReason === undefined) return null"),
+    ]),
+    ("M32", "RED", "parser: an unknown close reason passes", [
+        (MA, "(MANIP_CLOSE_REASONS.find((r) => r === p.closeReason) ?? undefined)", "(MANIP_CLOSE_REASONS.find((r) => r === p.closeReason) ?? null)"),
+    ]),
+    ("M33", "RED", "the manipulation positions are never asked for", [
+        (T, "  const stopManip = holdPoll('sk/manip/positions', POSITIONS_MS, fetchManipPositions, (r) => useServerTerminal.setState({ manipPositions: said(r) }), true)\n", "  const stopManip = () => {}\n"),
+    ]),
+    ("M34", "RED", "another player's manipulation rows carry over", [
+        (T, "useServerTerminal.setState({ positions: undefined, manipPositions: undefined, trades: undefined,", "useServerTerminal.setState({ positions: undefined, trades: undefined,"),
+    ]),
+    ("M35", "RED", "serverProgress forgets the manipulation answer", [
+        (I, "    manipPositions: useServerTerminal.getState().manipPositions?.data ?? null,", "    manipPositions: null,"),
     ]),
     ("K1", "GREEN", "control: comment reworded", [
         (P, "// Reforges the server counted on each item; an older server sends none (null): no row.", "// Reforges the server counted on each item. An older server sends none (null): no row."),
