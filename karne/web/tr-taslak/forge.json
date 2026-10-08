@@ -1,8 +1,4 @@
 {
-  "strike.refused.NO_FUNDS": {
-    "en": "Not enough virtual dollars for this step.",
-    "tr": "Bu adım için sanal dolar yetmiyor."
-  },
   "fairness.override": {
     "en": "· {{n}} presenter override",
     "tr": "· {{n}} presenter override"
