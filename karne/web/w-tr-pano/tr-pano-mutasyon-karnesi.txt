@@ -1,4 +1,4 @@
-# w-tr-pano mutasyon karnesi — 8e2500e üstünde, 2026-10-08 16:05
+# w-tr-pano mutasyon karnesi — 21da59b üstünde, 2026-10-08 16:06
 M1 ARCADE TABLOSU → TAHTASI: want=RED got=RED HELD
 M2 boards Tablo yükleniyor → Tahta: want=RED got=RED HELD
 M3 terminal connect Tabloda → Tahtada: want=RED got=RED HELD
@@ -16,4 +16,4 @@ K2 CONTROL: comment with tahta: want=GREEN got=GREEN HELD
 K3 CONTROL: glued identifier tahtaCanli: want=GREEN got=GREEN HELD
 M0' restored, base: GREEN
 
-HELD 15/15 · git status: ?? karne/web/w-tr-pano/ | ?? tsconfig.tsbuildinfo
+HELD 15/15 · git status: clean
