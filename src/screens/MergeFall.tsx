@@ -9,7 +9,7 @@ import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { TIER_LOOK } from '../components/keyboard/tierPalette'
 import { AppBar } from '../components/layout/AppBar'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtDuration, fmtInt } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtDuration, fmtInt, fmtNum, fmtPercent } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
@@ -220,7 +220,7 @@ function TierLadder({ highest }: { highest: number }) {
             <KeyboardIcon tier={tn} size={26} />
             <span className="min-w-0 flex-1 truncate">{tierName(tn)}</span>
             <span className="w-14 text-right">{i === 0 ? '—' : `+${fmtInt(tierPoints(i), currentLang())}`}</span>
-            <span className="w-9 text-right text-[10px] text-amber-dim">{mfDropChance(i) > 0 ? `${Math.round(mfDropChance(i) * 100)}%` : ''}</span>
+            <span className="w-9 text-right text-[10px] text-amber-dim">{mfDropChance(i) > 0 ? fmtPercent(mfDropChance(i) * 100, currentLang()) : ''}</span>
           </li>
         ))}
       </ul>
@@ -584,12 +584,12 @@ export function MergeFall() {
 
             <div className="mx-auto mt-2 flex max-w-[520px] flex-wrap items-center justify-between gap-2 rounded-md border border-line px-2 py-1.5 text-[11px] tabular-nums">
               <span className="flex items-center gap-1.5">
-                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? 'LIVE' : fall.status === 'offline' ? 'OFFLINE' : '…'}</span>
-                BTC 1-min range <b className="text-amber">{fall.volPct.toFixed(3)}%</b>
+                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? t('terminal:feed.live') : fall.status === 'offline' ? t('terminal:feed.offline') : '…'}</span>
+                <Trans t={t} i18nKey="speed.range" values={{ pct: fmtPercent(fall.volPct, currentLang(), { min: 3, max: 3 }) }} components={{ b: <b className="text-amber" /> }} />
                 {fall.spike && <span className="rounded-sm bg-ember px-1 text-[9px] font-bold text-ink">SPIKE</span>}
               </span>
               <span className="flex items-center gap-1.5 text-amber-dim">
-                <Trans t={t} i18nKey="speed.rowEvery" values={{ s: (fall.fallMs / 1000).toFixed(2) }} components={{ b: <b className="text-amber" /> }} /> <Info id="mf.speed" />
+                <Trans t={t} i18nKey="speed.rowEvery" values={{ s: fmtNum(fall.fallMs / 1000, currentLang(), 2) }} components={{ b: <b className="text-amber" /> }} /> <Info id="mf.speed" />
               </span>
             </div>
 

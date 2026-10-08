@@ -8,7 +8,7 @@ import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAgo, fmtCompact, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -48,7 +48,7 @@ const LAUNCH_ERROR: Record<Exclude<LaunchResult['status'], 'ok'>, Msg> = {
   'no-funds': msg('launch:error.noFunds'),
 }
 
-const fmtFee = (bps: number) => `${(bps / 100).toFixed(bps % 100 === 0 ? 0 : 1)}%`
+const fmtFee = (bps: number) => fmtPercent(bps / 100, currentLang(), bps % 100 === 0 ? { min: 0, max: 0 } : { min: 1, max: 1 })
 
 function RocketGlyph({ size = 11 }: { size?: number }) {
   return (
@@ -155,7 +155,7 @@ function LaunchForm() {
       <div className="mt-1 grid grid-cols-5 gap-1">
         {DEMO.manipulation.vestPcts.map((v) => (
           <button key={v} type="button" onPointerDown={() => setVestPct(v)} className={`rounded-sm border px-1 py-1 tabular-nums ${vestPct === v ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
-            {v}%
+            {fmtPercent(v, currentLang())}
           </button>
         ))}
       </div>

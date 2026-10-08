@@ -4,8 +4,10 @@ import { rollLocalWindow } from './sunucu/ilerleme'
 import { ARCADE_MARKET_BY_ID, poolScale } from '@ch/sk-core/config/arcade-markets'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtOrdinal, fmtSignedUsd } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtOrdinal, fmtPct, fmtSignedUsd } from '@ch/sk-core/core/format'
 import { pushToast } from '../components/fx/toastStore'
+import { currentLang } from '../i18n/lang'
+import { msg } from '../i18n/msg'
 import { play } from '../fx/audio'
 import { crowdPools, jackpotPools, makeRound, settleRound, withStake } from '@ch/sk-core/rules/arcade'
 import { DEMO } from '@ch/sk-core/config/demo-params'
@@ -286,7 +288,7 @@ export function useGameEngine() {
         if (q || !duelNow.position) {
           const record = s.finishDuel(q?.price ?? 0, now)
           if (record && !appPath().startsWith('/arena')) {
-            pushToast({ tone: record.outcome === 1 ? 'good' : record.outcome === 0 ? 'risk' : 'info', title: `Duel ${record.outcome === 1 ? 'won' : record.outcome === 0 ? 'lost' : 'drawn'} · ELO ${record.eloAfter - record.eloBefore >= 0 ? '+' : ''}${record.eloAfter - record.eloBefore}`, body: `You ${record.youPct.toFixed(2)}% · ${record.opponent.handle} ${record.themPct.toFixed(2)}%` })
+            pushToast({ tone: record.outcome === 1 ? 'good' : record.outcome === 0 ? 'risk' : 'info', title: msg(`arena:duel.toast.${record.outcome === 1 ? 'won' : record.outcome === 0 ? 'lost' : 'drawn'}`, { delta: fmtNumber(record.eloAfter - record.eloBefore, currentLang(), {}, true) }), body: msg('arena:duel.toast.body', { you: fmtPct(record.youPct, currentLang()), them: record.opponent.handle, themPct: fmtPct(record.themPct, currentLang()) }) })
           }
         }
       }

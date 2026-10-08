@@ -21,6 +21,7 @@
   "hud.highest": "HIGHEST",
   "hud.next": "NEXT",
   "speed.rowEvery": "a row every <b>{{s}} s</b>",
+  "speed.range": "BTC 1-min range <b>{{pct}}</b>",
   "pal.title": "PRIMAL ANCIENT LEGENDARY",
   "pal.body": "A keycap is born. +{{points}} and more for the chain.",
   "idle.title": "Two of a tier touch, one of the next stays",

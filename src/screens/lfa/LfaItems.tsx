@@ -7,7 +7,7 @@ import { Info } from '../../components/info/Info'
 import { LfaGlyph } from '../../components/lfa/LfaGlyph'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../../core/clock'
-import { fmtAmount, fmtInt } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
@@ -27,13 +27,13 @@ export function itemName(it: Pick<LfaItem, 'baseId' | 'plus'>): string {
 export function passiveText(it: LfaItemStats): string {
   const p = LFA_BASE_BY_ID[it.baseId].passive
   const v = passiveValue(it)
-  return `${p.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${v}%`} ${p.label}`
+  return `${p.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${fmtPercent(v, currentLang(), { min: 0, max: 2 })}`} ${p.label}`
 }
 
 export function affixText(it: LfaItemStats): string {
   const a = LFA_AFFIXES[it.affix]
   const v = affixValue(it)
-  return `${a.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${v}%`} ${a.label}`
+  return `${a.unit === 'ms' ? `+${fmtInt(v, currentLang())} ms` : `+${fmtPercent(v, currentLang(), { min: 0, max: 2 })}`} ${a.label}`
 }
 
 // Loadout, the item shelf and what can be done to an item: equip, +, reforge, convert.

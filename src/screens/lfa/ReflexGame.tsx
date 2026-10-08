@@ -5,7 +5,7 @@ import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Info } from '../../components/info/Info'
 import { KeyboardArt, type KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { clock } from '../../core/clock'
-import { fmtInt, fmtMultiplier } from '@ch/sk-core/core/format'
+import { fmtInt, fmtMultiplier, fmtNum } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
@@ -456,7 +456,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <div>
           <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('reflex.time')}</p>
-          <p className={`text-2xl font-bold tabular-nums ${phase === 'live' && hud.left < 5_000 ? 'text-ember' : 'text-amber'}`}>{(Math.max(0, hud.left) / 1000).toFixed(1)}</p>
+          <p className={`text-2xl font-bold tabular-nums ${phase === 'live' && hud.left < 5_000 ? 'text-ember' : 'text-amber'}`}>{fmtNum(Math.max(0, hud.left) / 1000, currentLang(), 1)}</p>
         </div>
         <div>
           <p className="flex items-center gap-1 text-[10px] tracking-[0.2em] text-amber-dim">

@@ -21,6 +21,7 @@
   "hud.highest": "EN YÜKSEK",
   "hud.next": "SIRADAKİ",
   "speed.rowEvery": "her <b>{{s}} sn</b>'de bir sıra",
+  "speed.range": "BTC 1 dk aralığı <b>{{pct}}</b>",
   "pal.title": "PRIMAL ANCIENT LEGENDARY",
   "pal.body": "Bir tuş doğdu. +{{points}} ve zincir için fazlası.",
   "idle.title": "Aynı kademeden iki tuş değer, bir üst kademeden biri kalır",

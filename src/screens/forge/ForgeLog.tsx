@@ -1,5 +1,5 @@
 import { Info } from '../../components/info/Info'
-import { fmtAmount, fmtKeys } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtKeys } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../i18n'
 import { tierName } from '@ch/sk-core/rules/keyboard'
 import type { ForgeLogEntry } from '../../api/ekonomi'
@@ -43,7 +43,7 @@ export function ForgeLog({ log }: { log: Answer<ForgeLogEntry[]> | undefined }) 
                       : t('log.step.transform', { from: tierName(e.fromTier), to: tierName(e.toTier) })}
                     {e.boost && <span className="text-data"> {t('log.boost')}</span>}
                   </td>
-                  <td className="py-1.5 text-right">{t('log.odds', { chance: (e.chanceBps / 100).toFixed(0), roll: e.roll.bps })}</td>
+                  <td className="py-1.5 text-right">{t('log.odds', { chance: fmtInt(e.chanceBps / 100, currentLang()), roll: e.roll.bps })}</td>
                   <td className="py-1.5 text-right">
                     {e.cost.keys > 0 ? t('log.cost.goldKeys', { gold: fmtAmount(e.cost.gold, currentLang()), keys: fmtKeys(e.cost.keys, currentLang(), 3) }) : t('log.cost.gold', { gold: fmtAmount(e.cost.gold, currentLang()) })}
                   </td>

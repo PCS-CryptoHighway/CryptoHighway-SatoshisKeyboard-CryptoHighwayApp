@@ -5,7 +5,7 @@ import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { KEY_PER_KEYS, fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
 import { laneReward } from '@ch/sk-core/rules/rewards'
@@ -110,7 +110,7 @@ function formatValue(lane: Lane, v: number, t: TFunction) {
   if (lane === 'volume') return fmtUsd(v, currentLang())
   if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
   if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return t('points', { n: fmtInt(v, currentLang()) })
-  if (lane === 'winRate') return `${v.toFixed(0)}%`
+  if (lane === 'winRate') return fmtPercent(v, currentLang())
   return fmtPct(v, currentLang())
 }
 
@@ -220,7 +220,7 @@ export function Leaderboards() {
                         <li key={m.handle} className={`flex justify-between tabular-nums ${m.you ? 'text-amber' : 'text-amber-dim'}`}>
                           <span>{m.handle}</span>
                           <span>
-                            {t('team.share', { value: fmtPct(m.value, currentLang()), share: (m.share * 100).toFixed(0) })}
+                            {t('team.share', { value: fmtPct(m.value, currentLang()), share: fmtInt(m.share * 100, currentLang()) })}
                           </span>
                         </li>
                       ))}

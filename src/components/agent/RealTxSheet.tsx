@@ -2,7 +2,7 @@ import { Dialog } from 'radix-ui'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../../i18n'
 import { renderMsg } from '../../i18n/msg'
-import { fmtAmount, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { AGENT_SAYS, describeTx, quoteRealTx, type RealToken } from '@ch/sk-core/rules/agent'
 import { agentSay } from '../../store/agentRuntime'
@@ -145,7 +145,7 @@ export function RealTxSheet() {
                   <Row label={t('realTx.row.receive')} value={`${fmtAmount(quote.getAmount, currentLang(), 4)} ${quote.getToken}`} strong />
                   <Row label={t('realTx.row.minimum')} value={`${fmtAmount(quote.minReceived, currentLang(), 4)} ${quote.getToken}`} />
                   <Row label={t('realTx.row.route')} value={quote.route.join(' → ')} />
-                  <Row label={t('realTx.row.impact')} value={quote.priceImpactPct < 0.001 ? '<0.001%' : `${quote.priceImpactPct.toFixed(3)}%`} />
+                  <Row label={t('realTx.row.impact')} value={quote.priceImpactPct < 0.001 ? `<${fmtPercent(0.001, currentLang(), { min: 3, max: 3 })}` : fmtPercent(quote.priceImpactPct, currentLang(), { min: 3, max: 3 })} />
                   <Row label={t('realTx.row.fee')} value={`${quote.networkFeeSol} SOL`} />
                 </dl>
               ) : (

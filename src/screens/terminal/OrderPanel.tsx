@@ -5,7 +5,7 @@ import { Info } from '../../components/info/Info'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { decimalInputChars, toInputText, fmtAmount, fmtPrice, fmtUsd, parseDecimalInput } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtAmount, fmtPercent, fmtPrice, fmtUsd, parseDecimalInput, toInputText } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
@@ -245,7 +245,7 @@ function LocalOrderPanel() {
                 onPointerDown={() => patch({ margin: toInputText(Math.floor(usd * f * 100) / 100, currentLang()) })}
                 className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
               >
-                {f === 1 ? t('order.max') : `${f * 100}%`}
+                {f === 1 ? t('order.max') : fmtPercent(f * 100, currentLang())}
               </button>
             ))}
             <Info id="terminal.margin" className="self-center" />
@@ -476,7 +476,7 @@ function ServerOrderPanel() {
                   onPointerDown={() => patch({ margin: toInputText(Number(marginShare(balances.usdCents, f)), currentLang()) })}
                   className="flex-1 rounded-sm border border-line py-0.5 text-[10px] text-amber-dim hover:border-amber-dim hover:text-amber"
                 >
-                  {f === 1 ? t('order.max') : `${f * 100}%`}
+                  {f === 1 ? t('order.max') : fmtPercent(f * 100, currentLang())}
                 </button>
               ))}
             <Info id="terminal.margin" className="self-center" />

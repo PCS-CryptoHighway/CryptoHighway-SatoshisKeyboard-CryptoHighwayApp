@@ -3,6 +3,8 @@ import { StatusBadge } from '../../components/layout/StatusBadge'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { useTranslation } from '../../i18n'
 import { useTerminal } from './terminalStore'
+import { fmtInt, fmtPercent } from '@ch/sk-core/core/format'
+import { currentLang } from '../../i18n/lang'
 
 type Card = { mintOff: boolean; freezeOff: boolean; top10: number; organicBuyers: number; organicScore: number; verified: boolean }
 
@@ -21,8 +23,8 @@ export function TokenCard() {
     ? [
         [labels[0], card.mintOff ? t('token.off') : t('token.on'), card.mintOff],
         [labels[1], card.freezeOff ? t('token.off') : t('token.on'), card.freezeOff],
-        [labels[2], `${card.top10}%`, card.top10 < 30],
-        [labels[3], card.organicBuyers.toLocaleString('en-US'), true],
+        [labels[2], fmtPercent(card.top10, currentLang(), { min: 0, max: 2 }), card.top10 < 30],
+        [labels[3], fmtInt(card.organicBuyers, currentLang()), true],
         [labels[4], t('token.score', { score: card.organicScore }), card.organicScore >= 70],
         [labels[5], card.verified ? t('token.yes') : t('token.no'), card.verified],
       ]

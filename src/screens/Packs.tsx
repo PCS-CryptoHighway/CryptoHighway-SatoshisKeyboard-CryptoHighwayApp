@@ -6,7 +6,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { useClockNow } from '../core/useTicker'
-import { fmtAmount } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
@@ -90,7 +90,7 @@ function PackCard({ pack, busy, onOpen, onGift }: { pack: PackCatalogEntry; busy
                 <span className="h-2 w-2 rounded-full" style={{ background: RARITY_COLOR[row.rarity] }} />
                 {row.label}
               </span>
-              <span className="text-amber-dim">{(row.weightBps / 100).toFixed(row.weightBps % 100 ? 1 : 0)}%</span>
+              <span className="text-amber-dim">{fmtPercent(row.weightBps / 100, currentLang(), row.weightBps % 100 ? { min: 1, max: 1 } : { min: 0, max: 0 })}</span>
             </li>
           ))}
         </ul>
@@ -234,7 +234,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
           )}
           {cosmetic && (
             <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] text-amber-dim">
-              {t('crate.serial', { season: cosmetic.season, serial: cosmetic.serial.toLocaleString('en-US') })} <Info id="inventory.serial" />
+              {t('crate.serial', { season: cosmetic.season, serial: fmtInt(cosmetic.serial, currentLang()) })} <Info id="inventory.serial" />
             </div>
           )}
           <div className="mt-4 flex flex-col gap-2">

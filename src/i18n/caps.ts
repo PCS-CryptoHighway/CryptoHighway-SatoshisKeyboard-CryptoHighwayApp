@@ -1,7 +1,7 @@
-// Capitals follow the language a text is written in, not the page language (TR dotted İ).
-// `html lang=tr` makes CSS `uppercase` and `toLocaleUpperCase('tr')` turn every i into İ, so an English text on a
-// Turkish page ("Press any key to wake it", a key legend "shift") would read "WAKE İT", "SHİFT"; and a Turkish text
-// put through the language-free `toUpperCase()` loses its İ ("oyun içi" → "OYUN IÇI").
+// Capitals follow the language a text is written in, not the page language (the Turkish dotted capital I, U+0130).
+// `html lang=tr` makes CSS `uppercase` and `toLocaleUpperCase('tr')` turn every i into a dotted capital, so an English
+// text on a Turkish page ("Press any key to wake it", a key legend "shift") would read WAKE IT and SHIFT with dotted
+// capitals; and a Turkish text put through the language-free `toUpperCase()` loses its dotted capitals.
 // A catalog text is English on a Turkish page when its Turkish entry is the English one: a pending key that falls
 // back, or a line kept in English on purpose (KARAR 23 b). Any other text on a Turkish page is Turkish; game data that
 // is English by nature (key legends, market and item names) marks itself with `lang="en"` where it is drawn.

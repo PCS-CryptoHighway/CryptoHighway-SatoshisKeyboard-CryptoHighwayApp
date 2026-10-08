@@ -19,6 +19,7 @@ import { useForgeSelection } from './forge/forgeSelection'
 import { keyboardNote } from './forge/ItemPicker'
 import { ServerLine } from './forge/ServerLine'
 import { currentLang } from '../i18n/lang'
+import { fmtInt } from '@ch/sk-core/core/format'
 
 // W5: the shelf is the game server's (GET /sk/forge/items: keyboards, Masters, scrolls). Nothing on it is an NFT and
 // nothing converts into one (M2 D8). Cosmetics come from the player's own items list (CH GET /users/:uid/items,
@@ -53,7 +54,7 @@ function CosmeticShelfTab() {
             <span className="block w-full truncate text-[10px] text-amber-dim">
               {c.rarity && c.kind ? t('cosmetic.subtitle', { rarity: RARITY_LABEL[c.rarity], kind: KIND_LABEL[c.kind] }) : t('cosmetics.unknownKind')}
             </span>
-            <span className="mt-1 text-[10px] tabular-nums text-amber-faint">{t('cosmetics.serial', { serial: c.serial.toLocaleString('en-US') })}</span>
+            <span className="mt-1 text-[10px] tabular-nums text-amber-faint">{t('cosmetics.serial', { serial: fmtInt(c.serial, currentLang()) })}</span>
           </div>
         ))}
       </div>
@@ -181,7 +182,7 @@ export function Inventory() {
         }
         back={
           <div className="flex h-full flex-col gap-2">
-            <div className="text-center font-forge text-2xl font-bold">{t('serial.title', { season: kb.season, serial: kb.serial.toLocaleString('en-US') })}</div>
+            <div className="text-center font-forge text-2xl font-bold">{t('serial.title', { season: kb.season, serial: fmtInt(kb.serial, currentLang()) })}</div>
             <div className="flex justify-center">
               <Info id="inventory.serial" />
             </div>
@@ -211,7 +212,7 @@ export function Inventory() {
         }
         back={
           <div className="flex h-full flex-col gap-2">
-            <div className="text-center font-forge text-2xl font-bold">{t('serial.title', { season: master.season, serial: master.serial.toLocaleString('en-US') })}</div>
+            <div className="text-center font-forge text-2xl font-bold">{t('serial.title', { season: master.season, serial: fmtInt(master.serial, currentLang()) })}</div>
             <div className="mt-2 space-y-1.5">
               <Row label={t('nft.form')} value={t('nft.inGameItem')} />
             </div>

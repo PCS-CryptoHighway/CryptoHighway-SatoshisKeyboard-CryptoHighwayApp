@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Info } from '../../components/info/Info'
-import { fmtAmount, fmtKeys, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtKeys, fmtPercent, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { globalLevel } from '@ch/sk-core/rules/forge'
@@ -146,7 +146,7 @@ export function Recipe({ item, kind, preview, items, wallet }: { item: SkKeyboar
         <span className="flex items-center gap-1.5 text-amber-dim">
           {t('recipe.chance')} <Info id="forge.chance" />
         </span>
-        <span className={`font-forge text-2xl font-bold ${chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{(chance / 100).toFixed(chance % 100 ? 1 : 0)}%</span>
+        <span className={`font-forge text-2xl font-bold ${chance >= 10_000 ? 'text-data' : 'text-amber'}`}>{fmtPercent(chance / 100, currentLang(), chance % 100 ? { min: 1, max: 1 } : { min: 0, max: 0 })}</span>
       </div>
       <p className="mt-1 text-[10px] text-amber-faint">{failLine(pre, i18n.language, t('recipe.failNote'))}</p>
 

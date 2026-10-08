@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 import { Info } from '../../components/info/Info'
-import { fmtDuration, fmtInt, fmtKeys, fmtPct, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtKeys, fmtNum, fmtNumber, fmtPct, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
@@ -74,7 +74,7 @@ function LaneRow({ label, info, rank, value, reward, ghost, noBoard, asking }: {
           <span className="truncate text-amber-dim">
             {t('ranked.ahead', { handle: ghost.handle })} <Info id="craft.ghost" />
           </span>
-          <span className="shrink-0 tabular-nums text-amber">{t('ranked.points', { gap: gap < 0.005 ? '<0.01' : `+${gap.toFixed(2)}` })}</span>
+          <span className="shrink-0 tabular-nums text-amber">{t('ranked.points', { gap: gap < 0.005 ? `<${fmtNum(0.01, currentLang(), 2)}` : fmtNumber(gap, currentLang(), { min: 2, max: 2 }, true) })}</span>
         </div>
       )}
     </div>

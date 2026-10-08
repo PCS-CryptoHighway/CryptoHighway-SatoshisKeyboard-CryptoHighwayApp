@@ -90,6 +90,15 @@ export function fmtPct(n: number, lang: MoneyLang, digits = 2): string {
   return lang === 'tr' ? `${sign}%${body}` : `${sign}${body}%`
 }
 
+// An unsigned percent (a share, a chance, a rate — not a change; input in percent units: 45 = 45%): EN 45% · 12.5% ·
+// TR %45 · %12,5 (CLDR tr: % first, as in fmtPct). Digits as fmtNumber (default: whole percent). Not finite → "—".
+export function fmtPercent(n: number, lang: MoneyLang, digits: Digits = { min: 0, max: 0 }): string {
+  if (!Number.isFinite(n)) return NOT_A_NUMBER
+  const text = fmtNumber(n, lang, digits)
+  if (lang !== 'tr') return `${text}%`
+  return text.startsWith('-') ? `-%${text.slice(1)}` : `%${text}`
+}
+
 // fiyatBasamagi: ≥ 1000 → 2 · ≥ 1 → 3 · ≥ 0.01 → 5 · below 8.
 export function priceDigits(price: number): number {
   const p = Math.abs(price)

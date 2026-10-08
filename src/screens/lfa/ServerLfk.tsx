@@ -6,7 +6,7 @@ import { Ring } from '../../components/fx/Ring'
 import { Info } from '../../components/info/Info'
 import { LfaGlyph } from '../../components/lfa/LfaGlyph'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtClock, fmtDuration, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { RARITY_LABEL } from '@ch/sk-core/rules/cosmetics'
 import { fmtLeverage, tierName } from '@ch/sk-core/rules/keyboard'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
@@ -30,7 +30,7 @@ import { currentLang } from '../../i18n/lang'
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const knownBase = (id: string): id is LfaBaseId => id in LFA_BASE_BY_ID
 const label = (it: LfkItem) => `${it.name}${it.plus > 0 ? ` +${it.plus}` : ''}`
-const statText = (s: LfkItem['passive']) => `${s.unit === 'ms' ? `+${fmtInt(s.value, currentLang())} ms` : `+${s.value}%`} ${s.label}`
+const statText = (s: LfkItem['passive']) => `${s.unit === 'ms' ? `+${fmtInt(s.value, currentLang())} ms` : `+${fmtPercent(s.value, currentLang(), { min: 0, max: 2 })}`} ${s.label}`
 
 // Today's LFK board: real finished runs only (best run per player, LASER and LSA); nobody yet = the empty line.
 export function ServerLfkBoard({ me, now }: { me: LfkMe; now: number }) {

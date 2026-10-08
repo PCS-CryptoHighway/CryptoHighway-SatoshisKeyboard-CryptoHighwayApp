@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar, Flame } from '../components/layout/AppBar'
-import { fmtAmount, fmtInt, fmtKeys, fmtPct, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { shortAddress } from '@ch/sk-core/rules/handles'
@@ -138,7 +138,7 @@ export function Profile() {
   // [catalog key, value, note]; labels read `profile.tile.<key>`.
   const tiles: Array<[string, string, string?]> = [
     ['closed', fmtInt(stats.n, currentLang())],
-    ['winRate', `${stats.winRate.toFixed(0)}%`, t('profile.winsOf', { wins: stats.wins, n: stats.n })],
+    ['winRate', fmtPercent(stats.winRate, currentLang()), t('profile.winsOf', { wins: stats.wins, n: stats.n })],
     ['net', fmtSignedUsd(stats.net, currentLang()), t('profile.afterCosts')],
     ['average', fmtPct(stats.avgPct, currentLang())],
     ['volume', fmtUsd(stats.volume, currentLang())],
@@ -254,7 +254,7 @@ export function Profile() {
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.winRate')}</dt>
-                  <dd className="text-amber">{stats.winRate.toFixed(0)}%</dd>
+                  <dd className="text-amber">{fmtPercent(stats.winRate, currentLang())}</dd>
                 </div>
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.best')}</dt>
@@ -274,7 +274,7 @@ export function Profile() {
               </div>
               {verdict && (
                 <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`mt-2 text-xs ${verdict.ok === verdict.total ? 'text-data' : 'text-ember'}`}>
-                  {verdict.ok === verdict.total ? '✓' : '✕'} {t('card.verdict', { ok: verdict.ok, total: verdict.total, ms: verdict.ms.toFixed(1) })}
+                  {verdict.ok === verdict.total ? '✓' : '✕'} {t('card.verdict', { ok: verdict.ok, total: verdict.total, ms: fmtNum(verdict.ms, currentLang(), 1) })}
                 </motion.p>
               )}
               {tamper && (

@@ -16,6 +16,7 @@ import { useForgeSelection } from './forgeSelection'
 import { blockerLine } from './Recipe'
 import { alpha, palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
+import { fmtNum } from '@ch/sk-core/core/format'
 
 const HIT_TIMES = [0, 230, 460]
 const RESOLVE_MS = 720
@@ -207,7 +208,7 @@ export function Anvil({ item, kind, preview, log }: { item: SkKeyboard | null; k
       </motion.button>
       {chance != null && (
         <p className="relative mt-2 text-[11px] text-amber-dim">
-          {t('anvil.chance', { chance: (chance / 100).toFixed(chance % 100 ? 1 : 0), boost: boost ? t('anvil.boost.on') : t('anvil.boost.off') })}
+          {t('anvil.chance', { chance: fmtNum(chance / 100, currentLang(), chance % 100 ? 1 : 0), boost: boost ? t('anvil.boost.on') : t('anvil.boost.off') })}
         </p>
       )}
 

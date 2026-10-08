@@ -6,7 +6,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { KEY_PER_KEYS, decimalInputChars, toInputText, fmtInt, fmtKeys, parseDecimalInput } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtInt, fmtKeys, fmtPercent, KEY_PER_KEYS, parseDecimalInput, toInputText } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -38,7 +38,7 @@ function ResultRow({ r }: { r: VoteResult }) {
         </span>
         <span className="block text-amber-dim">{r.title}</span>
         <span className="text-amber">
-          {r.winner == null ? t('vote.noVotes') : r.tie ? t('vote.tie') : t('vote.won', { label: r.winner.label, share: (r.winner.share * 100).toFixed(0) })}
+          {r.winner == null ? t('vote.noVotes') : r.tie ? t('vote.tie') : t('vote.won', { label: r.winner.label, share: fmtInt(r.winner.share * 100, currentLang()) })}
         </span>
         <span className="block text-[10px] tabular-nums text-amber-dim">{t('vote.resultWeight', { voters: fmtInt(r.voters, currentLang()), weight: fmtKeys(r.totalWeightKeyUnits, currentLang(), 2) })}</span>
       </span>
@@ -180,7 +180,7 @@ export function Vote() {
                               {o.by && <span className="block text-[10px] text-amber-faint">{t('vote.optionBy', { by: o.by })}</span>}
                             </span>
                             <span className="shrink-0 text-right tabular-nums">
-                              <span className="block text-amber">{(share * 100).toFixed(1)}%</span>
+                              <span className="block text-amber">{fmtPercent(share * 100, currentLang(), { min: 1, max: 1 })}</span>
                               <span className="block text-[10px] text-amber-dim">{fmtKeys(o.weightKeyUnits, currentLang(), 0)}</span>
                               <span className="block text-[10px] text-amber-faint">{t('vote.voters', { count: o.voters })}</span>
                             </span>

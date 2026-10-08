@@ -5,7 +5,7 @@ import { ServerLine } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtAmount, fmtInt, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtNum, fmtPercent, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS, utcMidnight } from '@ch/sk-core/rules/competition'
@@ -233,7 +233,7 @@ function LedgerFigures({ d }: { d: LedgerDay }) {
     [t('ledger.minted'), fmtUsd(d.mintedUsd, currentLang())],
     [t('ledger.burned'), fmtUsd(d.burnedUsd, currentLang())],
     [t('ledger.arcade'), t('ledger.stakedPaid', { staked: fmtUsd(d.arcade.stakedUsd, currentLang()), paid: fmtUsd(d.arcade.paidUsd + d.arcade.refundedUsd, currentLang()) })],
-    [t('ledger.arcadePaidPct'), d.arcade.paidPct == null ? '—' : `${fmtAmount(d.arcade.paidPct, currentLang(), 2)}%`],
+    [t('ledger.arcadePaidPct'), d.arcade.paidPct == null ? '—' : fmtPercent(d.arcade.paidPct, currentLang(), { min: 0, max: 2 })],
     [t('ledger.positions'), t('ledger.marginPaid', { margin: fmtUsd(d.positions.marginUsd, currentLang()), paid: fmtUsd(d.positions.paidUsd, currentLang()) })],
     [t('ledger.events'), t('ledger.stakedPaid', { staked: fmtUsd(d.events.stakedUsd, currentLang()), paid: fmtUsd(d.events.paidUsd, currentLang()) })],
     [t('ledger.launch'), fmtUsd(d.launch.feesUsd, currentLang())],
@@ -449,7 +449,7 @@ export function Transparency() {
       h2oTreasuryOpen: Math.round(r.range(7_600_000, 8_900_000)),
       lockedOpen: Math.round(r.range(170_000, 210_000)),
       lockedDrift: r.range(-2_000, 3_500),
-      asks: [1.0, 1.0, 1.0, 1.01, 1.02].map((p) => ({ price: p.toFixed(2), size: `${fmtInt(Math.round(r.range(40, 900)), currentLang())} KEYS` })),
+      asks: [1.0, 1.0, 1.0, 1.01, 1.02].map((p) => ({ price: fmtNum(p, currentLang(), 2), size: `${fmtInt(Math.round(r.range(40, 900)), currentLang())} KEYS` })),
     }
   }, [seed, todayStart])
 

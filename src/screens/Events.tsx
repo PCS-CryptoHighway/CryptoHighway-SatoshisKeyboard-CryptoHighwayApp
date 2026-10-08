@@ -7,7 +7,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { clock } from '../core/clock'
-import { fmtDuration, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtNum, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { play } from '../fx/audio'
@@ -159,7 +159,7 @@ export function Events() {
                         </button>
                       ))}
                       <span className="tabular-nums text-amber-dim">
-                        {t('ticket.pays', { shares: shares.toFixed(2), amount: fmtUsd(shares, currentLang()), side: t(`side.${side}`) })}
+                        {t('ticket.pays', { shares: fmtNum(shares, currentLang(), 2), amount: fmtUsd(shares, currentLang()), side: t(`side.${side}`) })}
                         <Info id="events.contract" className="ml-1 align-middle" />
                       </span>
                       <button type="button" disabled={usd + 1e-9 < amount} onPointerDown={(e) => buy(m, side, e.currentTarget)} className="pressable ml-auto rounded-md bg-amber px-3 py-1.5 font-bold text-ink disabled:opacity-40">
@@ -190,7 +190,7 @@ export function Events() {
                         <p className="truncate text-amber">{m?.title ?? t('positions.closedMarket')}</p>
                         <p className="flex justify-between tabular-nums">
                           <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
-                            {t(`side.${p.side}`)} · {p.shares.toFixed(2)} @ {p.priceCents}¢
+                            {t(`side.${p.side}`)} · {fmtNum(p.shares, currentLang(), 2)} @ {p.priceCents}¢
                           </span>
                           <span className={p.payout == null ? 'text-amber-dim' : p.payout > 0 ? 'text-data' : 'text-ember'}>
                             {p.payout == null ? t('positions.now', { amount: fmtUsd(valueNow ?? 0, currentLang()) }) : `${fmtSignedUsd(p.payout - p.cost, currentLang())}`}

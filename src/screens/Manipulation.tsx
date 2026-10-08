@@ -10,7 +10,7 @@ import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -391,7 +391,7 @@ function BookCard({ inst, mid, book, side, preview }: { inst: ManipInstrument; m
       <ul>{asks.map((l, i) => row(l, i, true)).reverse()}</ul>
       <p className="my-0.5 flex justify-between border-y border-line px-1 py-0.5">
         <b className="text-amber">${fmtPrice(mid, currentLang())}</b>
-        <span className="text-amber-dim">{t('book.spread', { pct: (inst.tick * 100).toFixed(2) })}</span>
+        <span className="text-amber-dim">{t('book.spread', { pct: fmtNum(inst.tick * 100, currentLang(), 2) })}</span>
       </p>
       <ul>{bids.map((l, i) => row(l, i, false))}</ul>
       <p className="mt-1.5 text-amber-dim">
