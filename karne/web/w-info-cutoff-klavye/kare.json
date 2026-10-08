@@ -1,0 +1,292 @@
+{
+  "origin": "http://127.0.0.1:5205",
+  "at": "2026-10-08T12:08:14.442Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.activity",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.rent",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Cutoff",
+        "pairs": [
+          [
+            "Next cutoff in",
+            "11:52:47"
+          ],
+          [
+            "Last cutoff",
+            "—"
+          ],
+          [
+            "KEYS token account",
+            "opens with your first KEYS reward"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "boards.play",
+      "opened": true,
+      "sheet": {
+        "title": "Fun leaderboards",
+        "pairs": [
+          [
+            "Your Play trades today",
+            "0"
+          ],
+          [
+            "Last cutoff",
+            "—"
+          ],
+          [
+            "Cutoff in",
+            "11:52:45"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "boards.play-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "info": "boards.records",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "profile",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Cutoff",
+        "pairs": [
+          [
+            "Next cutoff in",
+            "11:52:36"
+          ],
+          [
+            "Last cutoff",
+            "—"
+          ],
+          [
+            "KEYS token account",
+            "opens with your first KEYS reward"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "",
+      "info": "strike.trial",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "",
+      "info": "trial.unlock",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "",
+      "info": "trial.end",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.activity",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.rent",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Kesim",
+        "pairs": [
+          [
+            "Sonraki kesime kalan",
+            "11:52:07"
+          ],
+          [
+            "Son kesim",
+            "—"
+          ],
+          [
+            "KEYS token hesabı",
+            "ilk KEYS ödülünle açılır"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "boards.play",
+      "opened": true,
+      "sheet": {
+        "title": "Fun liderlik tabloları",
+        "pairs": [
+          [
+            "Bugünkü Fun işlemlerin",
+            "0"
+          ],
+          [
+            "Son kesim",
+            "—"
+          ],
+          [
+            "Kesime kalan",
+            "11:52:05"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "boards.play-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "info": "boards.records",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "profile",
+      "info": "craft.cutoff",
+      "opened": true,
+      "sheet": {
+        "title": "Kesim",
+        "pairs": [
+          [
+            "Sonraki kesime kalan",
+            "11:51:57"
+          ],
+          [
+            "Son kesim",
+            "—"
+          ],
+          [
+            "KEYS token hesabı",
+            "ilk KEYS ödülünle açılır"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "craft.cutoff-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "",
+      "info": "strike.trial",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "",
+      "info": "trial.unlock",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "",
+      "info": "trial.end",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
