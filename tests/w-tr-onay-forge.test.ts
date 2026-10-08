@@ -83,8 +83,8 @@ describe('O1 · the 9 approved Forge lines are in the TR bundle', () => {
 
 describe('O2 · arcadeScreen:board.empty: written, not approved', () => {
   const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
-  // The arcadeScreen draft file kept its pre-Blok 114 name (`arcade.json`); its keys are arcadeScreen keys.
-  const draft = json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/arcade.json')
+  // Blok 131: the draft file carries its namespace's name (it was the pre-Blok 114 `arcade.json`).
+  const draft = json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/arcadeScreen.json')
 
   it('the draft holds the reader’s proposal beside the live English', () => {
     expect(draft['board.empty']?.en).toBe(resources.en.arcadeScreen?.['board.empty'])

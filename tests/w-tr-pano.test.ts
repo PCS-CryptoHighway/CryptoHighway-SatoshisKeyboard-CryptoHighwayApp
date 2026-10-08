@@ -71,7 +71,7 @@ export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/terminalScreen:board.followedOpened': TABLO,
   'tr/terminalScreen:board.empty': TABLO,
   'tr/terminalScreen:ranked.noBoard': TABLO,
-  'taslak/arcade:board.empty': TABLO,
+  'taslak/arcadeScreen:board.empty': TABLO,
   'taslak/m4:source.local': TABLO,
 }
 const OPPOSITE = { tablo: /\bpano/, pano: /\btablo/ }
