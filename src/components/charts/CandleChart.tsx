@@ -1,8 +1,8 @@
 import { CandlestickSeries, ColorType, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from '../../i18n'
-import { normalizeLang } from '../../i18n/lang'
-import { applyAxis, type AxisState } from './axis'
+import { currentLang, normalizeLang } from '../../i18n/lang'
+import { applyAxis, applyTimeAxis, type AxisState } from './axis'
 import type { Candle } from '@ch/sk-core/rules/candles'
 import { palette } from '../../theme/palette'
 
@@ -46,6 +46,7 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
       wickDownColor: palette.chart.wickDown,
       priceLineColor: palette.chart.priceLine,
     })
+    applyTimeAxis(chart, currentLang())
     chartRef.current = chart
     seriesRef.current = series
     return () => {

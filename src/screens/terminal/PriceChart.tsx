@@ -11,7 +11,7 @@ import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
 import { currentLang, normalizeLang } from '../../i18n/lang'
-import { applyAxis, type AxisState } from '../../components/charts/axis'
+import { applyAxis, applyTimeAxis, type AxisState } from '../../components/charts/axis'
 import { fmtAgoT } from '../../i18n/ago'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
@@ -53,6 +53,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       wickDownColor: palette.chart.wickDown,
       priceLineColor: palette.chart.priceLine,
     })
+    applyTimeAxis(chart, currentLang())
     chartRef.current = chart
     seriesRef.current = series
     return () => {

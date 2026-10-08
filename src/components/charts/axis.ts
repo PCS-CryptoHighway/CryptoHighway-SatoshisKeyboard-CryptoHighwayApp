@@ -1,4 +1,4 @@
-import type { IChartApi, ISeriesApi } from 'lightweight-charts'
+import { TickMarkType, type IChartApi, type ISeriesApi, type Time } from 'lightweight-charts'
 import { axisPriceFormatter, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
 
 // The price axis in the app's language (K6-TR-BICIM-MIMARI-NOTU §3.2): one formatter per chart, its digits fixed from the
@@ -9,10 +9,42 @@ const LOCALE: Record<MoneyLang, string> = { en: 'en-US', tr: 'tr-TR' }
 
 export type AxisState = { digits: number; lang: MoneyLang } | null
 
+// The time axis in the player's own clock (the iOS and RN chart rule: `toLocaleTimeString`, 24 h, HH:mm). The chart
+// library draws UTC unless told otherwise, so a player at UTC+3 read 10:15 at 13:15. Every chart takes its time labels
+// (axis ticks and the crosshair label) from here; there is no second time formatter.
+export function axisTime(seconds: number, lang: MoneyLang): string {
+  return new Date(seconds * 1000).toLocaleTimeString(LOCALE[lang], { hour: '2-digit', minute: '2-digit', hour12: false })
+}
+
+// A day, month or year boundary on the axis: the local date in the app language.
+export function axisDate(seconds: number, lang: MoneyLang, mark: TickMarkType): string {
+  const d = new Date(seconds * 1000)
+  if (mark === TickMarkType.Year) return String(d.getFullYear())
+  if (mark === TickMarkType.Month) return d.toLocaleDateString(LOCALE[lang], { month: 'short' })
+  return d.toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'short' })
+}
+
+// Charts here carry UTC timestamps (seconds); anything else keeps the library's own label.
+const seconds = (t: Time): number | null => (typeof t === 'number' ? t : null)
+
+export function applyTimeAxis(chart: IChartApi, lang: MoneyLang): void {
+  chart.applyOptions({
+    localization: { locale: LOCALE[lang], timeFormatter: (t: Time) => { const s = seconds(t); return s == null ? '' : axisTime(s, lang) } },
+    timeScale: {
+      tickMarkFormatter: (t: Time, mark: TickMarkType) => {
+        const s = seconds(t)
+        if (s == null) return null
+        return mark === TickMarkType.Time || mark === TickMarkType.TimeWithSeconds ? axisTime(s, lang) : axisDate(s, lang, mark)
+      },
+    },
+  })
+}
+
 export function applyAxis(chart: IChartApi, series: ISeriesApi<'Candlestick'>, lastClose: number, lang: MoneyLang, drawn: AxisState): AxisState {
   const digits = priceDigits(lastClose)
   if (drawn?.digits === digits && drawn.lang === lang) return drawn
   series.applyOptions({ priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } })
   chart.applyOptions({ localization: { locale: LOCALE[lang], priceFormatter: axisPriceFormatter(digits, lang) } })
+  if (drawn?.lang !== lang) applyTimeAxis(chart, lang)
   return { digits, lang }
 }
