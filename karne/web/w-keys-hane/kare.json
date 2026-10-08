@@ -1,0 +1,102 @@
+{
+  "origin": "http://127.0.0.1:5215",
+  "at": "2026-10-08T19:05:50.680Z",
+  "rows": [
+    {
+      "name": "boards",
+      "lang": "en",
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "keys": {
+        "all": [],
+        "off": []
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "boards",
+      "lang": "tr",
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "keys": {
+        "all": [],
+        "off": []
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency",
+      "lang": "en",
+      "path": "/fun/transparency",
+      "htmlLang": "en",
+      "overflow": 0,
+      "keys": {
+        "all": [
+          "625 KEYS"
+        ],
+        "off": [
+          "625 KEYS"
+        ]
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "transparency",
+      "lang": "tr",
+      "path": "/fun/transparency",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "keys": {
+        "all": [
+          "625 KEYS"
+        ],
+        "off": [
+          "625 KEYS"
+        ]
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "wallet",
+      "lang": "en",
+      "path": "/fun/wallet",
+      "htmlLang": "en",
+      "overflow": 0,
+      "keys": {
+        "all": [],
+        "off": []
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "wallet",
+      "lang": "tr",
+      "path": "/fun/wallet",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "keys": {
+        "all": [],
+        "off": []
+      },
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "ch-boards",
+      "opened": true,
+      "keys": []
+    },
+    {
+      "m0": "ch-wallet",
+      "opened": true,
+      "keys": []
+    }
+  ]
+}
