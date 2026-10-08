@@ -100,7 +100,7 @@ describe('info sheets: server catalog parity', () => {
     expect(Object.keys(en).length).toBe(source.keys.en)
     expect(Object.keys(tr).length).toBe(source.keys.tr)
     expect(pending.size).toBe(source.keys.pending)
-    expect(Object.values(source.pendingByReason).reduce((a, b) => a + b, 0)).toBe(pending.size)
+    expect(Object.values(source.pendingByReason as Record<string, number>).reduce((a, b) => a + b, 0)).toBe(pending.size)
   })
 
   it('a group the server has not approved in Turkish falls back to English, counted', () => {
@@ -112,13 +112,17 @@ describe('info sheets: server catalog parity', () => {
     }
   })
 
-  it('the web overrides (W3-fiyat price path) win in English and wait for Turkish', () => {
+  it('the web overrides (W3-fiyat price path) win in English; their Turkish counts only once reviewed (onayli)', () => {
     for (const [id, fields] of Object.entries(overrides.pages)) {
+      const trOv = (fields as { tr?: Record<string, unknown> & { durum?: string } }).tr
       for (const [field, value] of Object.entries(fields)) {
-        const lines = Array.isArray(value) ? value.map((v, i) => [`${id}.${field}.${i}`, v] as const) : [[`${id}.${field}`, value] as const]
-        for (const [key, text] of lines) {
+        if (field === 'tr') continue
+        const lines = Array.isArray(value) ? value.map((v, i) => [`${id}.${field}.${i}`, v, i] as const) : [[`${id}.${field}`, value, -1] as const]
+        for (const [key, text, i] of lines) {
           expect(en[key], key).toBe(text)
-          expect(pending.has(key), key).toBe(true)
+          const trv = trOv?.durum === 'onayli' ? trOv[field] : undefined
+          if (trv === undefined) expect(pending.has(key), key).toBe(true)
+          else expect(tr[key], key).toBe(i >= 0 ? (trv as string[])[i] : trv)
         }
       }
     }
