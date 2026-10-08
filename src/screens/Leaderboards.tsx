@@ -243,7 +243,7 @@ export function Leaderboards() {
                         {r.tier && <KeyboardIcon tier={r.tier} size={22} />}
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
                         <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value, t)}</span>
-                        <span className="hidden w-40 shrink-0 whitespace-nowrap text-right text-amber sm:inline">{r.reward}</span>
+                        <span className="hidden w-44 shrink-0 whitespace-nowrap text-right text-amber sm:inline">{r.reward}</span>
                       </span>
                     </li>
                   ))}
@@ -262,7 +262,7 @@ export function Leaderboards() {
                       <span className="w-14">#{fmtInt(board.you.rank, currentLang())}</span>
                       <span className="min-w-0 flex-1 truncate">{board.you.handle}</span>
                       <span>{formatValue(lane, board.you.value, t)}</span>
-                      <span className="hidden w-40 shrink-0 whitespace-nowrap text-right sm:inline">{board.you.reward}</span>
+                      <span className="hidden w-44 shrink-0 whitespace-nowrap text-right sm:inline">{board.you.reward}</span>
                     </div>
                   </div>
                 )}

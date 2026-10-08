@@ -20,7 +20,7 @@ import { LANE_POOL_KEYS, PAID_RANKS, laneReward } from '@ch/sk-core/rules/reward
 import { KEY_PER_KEYS, fmtAmount } from '@ch/sk-core/core/format'
 import { setLang } from '../src/i18n'
 import { BOARD_REWARDS, rankReward } from '../src/store/boardRewards'
-import { boardRewardText } from '../src/screens/boardRewardText'
+import { boardRewardLines, boardRewardText } from '../src/screens/boardRewardText'
 import type { ServerLane } from '../src/api/sk'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -138,6 +138,10 @@ describe('O4 · the drawn reward carries the gold', () => {
         expect(boardRewardText(r), `${lang} ${lane}`).toBe(`${fmtAmount(r.h2o, lang, 2)} H2O · ${fmtAmount(r.gold, lang, 2)} gold`)
       }
       expect(boardRewardText({ key: 0, h2o: 0, gold: 0 })).toBe('')
+      // Stacked for the Arcade board's narrow row: the same two amounts.
+      const r = rankReward('arcade', 1)
+      expect(boardRewardLines(r)).toEqual([`${fmtAmount(r.h2o, lang, 2)} H2O`, `${fmtAmount(r.gold, lang, 2)} gold`])
+      expect(boardRewardLines({ key: 0, h2o: 0, gold: 0 })).toEqual([])
     }
     setLang('en')
   })
@@ -146,7 +150,7 @@ describe('O4 · the drawn reward carries the gold', () => {
     for (const f of ['src/screens/Leaderboards.tsx', 'src/screens/Arcade.tsx']) {
       const src = readFileSync(resolve(ROOT, f), 'utf8')
       expect(src, f).not.toMatch(/\} H2O|H2O`|h2oPool\(/)
-      expect(src, f).toMatch(/boardRewardText\(/)
+      expect(src, f).toMatch(/boardReward(Text|Lines)\(/)
     }
   })
 })

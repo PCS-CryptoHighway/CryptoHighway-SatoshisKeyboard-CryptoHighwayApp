@@ -138,6 +138,8 @@
   "cutoffs.title": "KESİM ÖDÜLLERİ",
   "cutoffs.keys": "KAZANILAN KEYS",
   "cutoffs.h2o": "KAZANILAN H2O",
+  "cutoffs.gold": "KAZANILAN GOLD",
+  "cutoffs.goldValue": "{{n}} gold",
   "cutoffs.best": "EN İYİ SIRA",
   "cutoffs.none": "henüz kesim yok",
   "legal.title": "GİZLİLİK VE POLİTİKALAR",

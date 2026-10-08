@@ -149,6 +149,8 @@
   "cutoffs.title": "CUTOFF REWARDS",
   "cutoffs.keys": "KEYS EARNED",
   "cutoffs.h2o": "H2O EARNED",
+  "cutoffs.gold": "GOLD EARNED",
+  "cutoffs.goldValue": "{{n}} gold",
   "cutoffs.best": "BEST FINISH",
   "cutoffs.none": "no cutoff yet",
   "legal.title": "PRIVACY AND POLICIES",

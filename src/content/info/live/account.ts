@@ -267,7 +267,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   // carries when the server credited it (`paidAt`), not a chain confirmation time: the row says only when.
   // KARAR 75 (a): no item mints row (`activity.itemMints` stays in the catalog) until the server has a mint record.
   'wallet.activity': (c) => {
-    const rewards = c.server.cutoffs?.filter((r) => r.totalKeyUnits > 0 || r.h2o > 0) ?? null
+    const rewards = c.server.cutoffs?.filter((r) => r.totalKeyUnits > 0 || r.h2o > 0 || r.goldPaid > 0) ?? null
     const last = rewards?.[0]
     return [
       [L('activity.rewardTransfers'), rewards ? fmtInt(rewards.length, lang()) : UNKNOWN],

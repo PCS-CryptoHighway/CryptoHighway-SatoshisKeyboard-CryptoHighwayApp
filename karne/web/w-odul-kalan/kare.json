@@ -1,0 +1,1431 @@
+{
+  "origin": "http://127.0.0.1:5211",
+  "at": "2026-10-08T14:41:04.220Z",
+  "hunted": 37,
+  "rows": [
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        [
+          "play",
+          1,
+          "192.78 H2O · 96.39 gold"
+        ],
+        [
+          "play",
+          50,
+          "3.86 H2O · 1.93 gold"
+        ],
+        [
+          "play",
+          100,
+          "1.93 H2O · 0.96 gold"
+        ],
+        [
+          "arcade",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "arcade",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "arcade",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "manip",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "manip",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "manip",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "lfa",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "lfa",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "lfa",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "mergeFall",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "mergeFall",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "mergeFall",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "arena",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "arena",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "arena",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "tradeAvg",
+          1,
+          "120.48 KEYS"
+        ],
+        [
+          "tradeAvg",
+          50,
+          "2.41 KEYS"
+        ],
+        [
+          "tradeAvg",
+          100,
+          "1.20 KEYS"
+        ]
+      ],
+      "width": {
+        "cell": 176,
+        "line": [
+          [
+            "192.78 H2O · 96.39 gold",
+            166
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "page": "arcade",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        [
+          "play",
+          1,
+          "192.78 H2O · 96.39 gold"
+        ],
+        [
+          "play",
+          50,
+          "3.86 H2O · 1.93 gold"
+        ],
+        [
+          "play",
+          100,
+          "1.93 H2O · 0.96 gold"
+        ],
+        [
+          "arcade",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "arcade",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "arcade",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "manip",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "manip",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "manip",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "lfa",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "lfa",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "lfa",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "mergeFall",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "mergeFall",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "mergeFall",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "arena",
+          1,
+          "77.11 H2O · 48.19 gold"
+        ],
+        [
+          "arena",
+          50,
+          "1.54 H2O · 0.96 gold"
+        ],
+        [
+          "arena",
+          100,
+          "0.77 H2O · 0.48 gold"
+        ],
+        [
+          "tradeAvg",
+          1,
+          "120.48 KEYS"
+        ],
+        [
+          "tradeAvg",
+          50,
+          "2.41 KEYS"
+        ],
+        [
+          "tradeAvg",
+          100,
+          "1.20 KEYS"
+        ]
+      ],
+      "width": {
+        "line": [
+          [
+            "192.78 H2O · 96.39 gold",
+            166
+          ],
+          [
+            "77.11 H2O",
+            65
+          ],
+          [
+            "48.19 gold",
+            72
+          ],
+          [
+            "-$12,345.67",
+            80
+          ],
+          [
+            "#100 player_handle_15",
+            152
+          ]
+        ],
+        "boardList": [
+          [
+            "BITCOIN · 1 MIN",
+            369
+          ],
+          [
+            "YOUR ROUNDS",
+            369
+          ],
+          [
+            "ARCADE BOARD · TODAY",
+            369
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "page": "profile",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "lang": "en",
+      "page": "inventory",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "cosmetic": [
+        [
+          "caps-phosphor",
+          "Amber Phosphor",
+          "Common · Keycaps",
+          "Keycaps with a faint phosphor afterglow."
+        ],
+        [
+          "caps-cold-wallet",
+          "Cold Wallet",
+          "Rare · Keycaps",
+          "Frosted caps that never touch the internet."
+        ],
+        [
+          "caps-whitepaper",
+          "Whitepaper Ivory",
+          "Epic · Keycaps",
+          "Nine pages of ivory, typeset in amber."
+        ],
+        [
+          "caps-genesis",
+          "Genesis Block",
+          "Relic · Keycaps",
+          "Block zero, one cap at a time."
+        ],
+        [
+          "anim-cursor",
+          "Blinking Cursor",
+          "Common · Animation",
+          "A cursor that waits with you."
+        ],
+        [
+          "anim-hash-rain",
+          "Hash Rain",
+          "Rare · Animation",
+          "Hex drizzle on every keystroke."
+        ],
+        [
+          "anim-ember-trail",
+          "Ember Trail",
+          "Epic · Animation",
+          "Embers follow your fingers."
+        ],
+        [
+          "anim-block-reward",
+          "Block Reward Burst",
+          "Relic · Animation",
+          "A burst of light when a winning trade closes."
+        ],
+        [
+          "badge-night-shift",
+          "Night Shift",
+          "Common · Badge",
+          "Traded while the city slept."
+        ],
+        [
+          "badge-diamond-keys",
+          "Diamond Keys",
+          "Rare · Badge",
+          "Held through the shake."
+        ],
+        [
+          "badge-nonce-hunter",
+          "Nonce Hunter",
+          "Epic · Badge",
+          "Kept trying until the hash fit."
+        ],
+        [
+          "badge-first-light",
+          "First Light",
+          "Relic · Badge",
+          "Woke a keyboard that slept since 2009."
+        ],
+        [
+          "frame-scanline",
+          "Scanline",
+          "Common · Frame",
+          "A thin CRT border."
+        ],
+        [
+          "frame-forge-iron",
+          "Anvil Iron",
+          "Rare · Frame",
+          "Hammered at the anvil."
+        ],
+        [
+          "frame-merkle",
+          "Merkle Root",
+          "Epic · Frame",
+          "Every branch leads back to you."
+        ],
+        [
+          "frame-sealed-vault",
+          "Sealed Vault",
+          "Relic · Frame",
+          "Locked, audited, unchangeable."
+        ],
+        [
+          "pfp-keycap-skull",
+          "Keycap Skull",
+          "Common · Profile picture",
+          "Printed on a spare cap."
+        ],
+        [
+          "pfp-amber-owl",
+          "Amber Owl",
+          "Rare · Profile picture",
+          "Watches the tape all night."
+        ],
+        [
+          "pfp-cipher-mask",
+          "Cipher Mask",
+          "Epic · Profile picture",
+          "No name, only a key."
+        ],
+        [
+          "pfp-lost-keyboard",
+          "The Lost Keyboard",
+          "Relic · Profile picture",
+          "The one that went dark."
+        ],
+        [
+          "caps-pilot-light",
+          "Pilot Light",
+          "Rare · Keycaps",
+          "Seven days lit. A small flame under every cap."
+        ],
+        [
+          "badge-streak-7",
+          "Seven Sunrises",
+          "Rare · Badge",
+          "A week without a missed day."
+        ],
+        [
+          "anim-steady-flame",
+          "Steady Flame",
+          "Epic · Animation",
+          "Thirty days in, the flame stops flickering."
+        ],
+        [
+          "badge-streak-30",
+          "Thirty Candles",
+          "Epic · Badge",
+          "A month of opening the terminal."
+        ],
+        [
+          "frame-eternal-flame",
+          "Hundred-Day Flame",
+          "Relic · Frame",
+          "A frame that has burned for a hundred days."
+        ],
+        [
+          "badge-streak-100",
+          "Hundred Days",
+          "Relic · Badge",
+          "Every single day for a hundred days."
+        ]
+      ],
+      "width": {
+        "card": 162,
+        "subtitle": [
+          [
+            "Common · Keycaps",
+            96
+          ],
+          [
+            "Rare · Keycaps",
+            84
+          ],
+          [
+            "Epic · Keycaps",
+            84
+          ],
+          [
+            "Relic · Keycaps",
+            90
+          ],
+          [
+            "Common · Animation",
+            108
+          ],
+          [
+            "Rare · Animation",
+            96
+          ],
+          [
+            "Epic · Animation",
+            96
+          ],
+          [
+            "Relic · Animation",
+            102
+          ],
+          [
+            "Common · Badge",
+            84
+          ],
+          [
+            "Rare · Badge",
+            72
+          ],
+          [
+            "Epic · Badge",
+            72
+          ],
+          [
+            "Relic · Badge",
+            78
+          ],
+          [
+            "Common · Frame",
+            84
+          ],
+          [
+            "Rare · Frame",
+            72
+          ],
+          [
+            "Epic · Frame",
+            72
+          ],
+          [
+            "Relic · Frame",
+            78
+          ],
+          [
+            "Common · Profile picture",
+            144
+          ],
+          [
+            "Rare · Profile picture",
+            132
+          ],
+          [
+            "Epic · Profile picture",
+            132
+          ],
+          [
+            "Relic · Profile picture",
+            138
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "en",
+      "page": "packs",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "cosmetic": [
+        [
+          "caps-phosphor",
+          "Amber Phosphor",
+          "Common · Keycaps",
+          "Keycaps with a faint phosphor afterglow."
+        ],
+        [
+          "caps-cold-wallet",
+          "Cold Wallet",
+          "Rare · Keycaps",
+          "Frosted caps that never touch the internet."
+        ],
+        [
+          "caps-whitepaper",
+          "Whitepaper Ivory",
+          "Epic · Keycaps",
+          "Nine pages of ivory, typeset in amber."
+        ],
+        [
+          "caps-genesis",
+          "Genesis Block",
+          "Relic · Keycaps",
+          "Block zero, one cap at a time."
+        ],
+        [
+          "anim-cursor",
+          "Blinking Cursor",
+          "Common · Animation",
+          "A cursor that waits with you."
+        ],
+        [
+          "anim-hash-rain",
+          "Hash Rain",
+          "Rare · Animation",
+          "Hex drizzle on every keystroke."
+        ],
+        [
+          "anim-ember-trail",
+          "Ember Trail",
+          "Epic · Animation",
+          "Embers follow your fingers."
+        ],
+        [
+          "anim-block-reward",
+          "Block Reward Burst",
+          "Relic · Animation",
+          "A burst of light when a winning trade closes."
+        ],
+        [
+          "badge-night-shift",
+          "Night Shift",
+          "Common · Badge",
+          "Traded while the city slept."
+        ],
+        [
+          "badge-diamond-keys",
+          "Diamond Keys",
+          "Rare · Badge",
+          "Held through the shake."
+        ],
+        [
+          "badge-nonce-hunter",
+          "Nonce Hunter",
+          "Epic · Badge",
+          "Kept trying until the hash fit."
+        ],
+        [
+          "badge-first-light",
+          "First Light",
+          "Relic · Badge",
+          "Woke a keyboard that slept since 2009."
+        ],
+        [
+          "frame-scanline",
+          "Scanline",
+          "Common · Frame",
+          "A thin CRT border."
+        ],
+        [
+          "frame-forge-iron",
+          "Anvil Iron",
+          "Rare · Frame",
+          "Hammered at the anvil."
+        ],
+        [
+          "frame-merkle",
+          "Merkle Root",
+          "Epic · Frame",
+          "Every branch leads back to you."
+        ],
+        [
+          "frame-sealed-vault",
+          "Sealed Vault",
+          "Relic · Frame",
+          "Locked, audited, unchangeable."
+        ],
+        [
+          "pfp-keycap-skull",
+          "Keycap Skull",
+          "Common · Profile picture",
+          "Printed on a spare cap."
+        ],
+        [
+          "pfp-amber-owl",
+          "Amber Owl",
+          "Rare · Profile picture",
+          "Watches the tape all night."
+        ],
+        [
+          "pfp-cipher-mask",
+          "Cipher Mask",
+          "Epic · Profile picture",
+          "No name, only a key."
+        ],
+        [
+          "pfp-lost-keyboard",
+          "The Lost Keyboard",
+          "Relic · Profile picture",
+          "The one that went dark."
+        ],
+        [
+          "caps-pilot-light",
+          "Pilot Light",
+          "Rare · Keycaps",
+          "Seven days lit. A small flame under every cap."
+        ],
+        [
+          "badge-streak-7",
+          "Seven Sunrises",
+          "Rare · Badge",
+          "A week without a missed day."
+        ],
+        [
+          "anim-steady-flame",
+          "Steady Flame",
+          "Epic · Animation",
+          "Thirty days in, the flame stops flickering."
+        ],
+        [
+          "badge-streak-30",
+          "Thirty Candles",
+          "Epic · Badge",
+          "A month of opening the terminal."
+        ],
+        [
+          "frame-eternal-flame",
+          "Hundred-Day Flame",
+          "Relic · Frame",
+          "A frame that has burned for a hundred days."
+        ],
+        [
+          "badge-streak-100",
+          "Hundred Days",
+          "Relic · Badge",
+          "Every single day for a hundred days."
+        ]
+      ]
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        [
+          "play",
+          1,
+          "192,78 H2O · 96,39 gold"
+        ],
+        [
+          "play",
+          50,
+          "3,86 H2O · 1,93 gold"
+        ],
+        [
+          "play",
+          100,
+          "1,93 H2O · 0,96 gold"
+        ],
+        [
+          "arcade",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "arcade",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "arcade",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "manip",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "manip",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "manip",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "lfa",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "lfa",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "lfa",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "mergeFall",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "mergeFall",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "mergeFall",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "arena",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "arena",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "arena",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "tradeAvg",
+          1,
+          "120,48 KEYS"
+        ],
+        [
+          "tradeAvg",
+          50,
+          "2,41 KEYS"
+        ],
+        [
+          "tradeAvg",
+          100,
+          "1,20 KEYS"
+        ]
+      ],
+      "width": {
+        "cell": 176,
+        "line": [
+          [
+            "192,78 H2O · 96,39 gold",
+            166
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "lines": [
+        [
+          "play",
+          1,
+          "192,78 H2O · 96,39 gold"
+        ],
+        [
+          "play",
+          50,
+          "3,86 H2O · 1,93 gold"
+        ],
+        [
+          "play",
+          100,
+          "1,93 H2O · 0,96 gold"
+        ],
+        [
+          "arcade",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "arcade",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "arcade",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "manip",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "manip",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "manip",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "lfa",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "lfa",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "lfa",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "mergeFall",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "mergeFall",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "mergeFall",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "arena",
+          1,
+          "77,11 H2O · 48,19 gold"
+        ],
+        [
+          "arena",
+          50,
+          "1,54 H2O · 0,96 gold"
+        ],
+        [
+          "arena",
+          100,
+          "0,77 H2O · 0,48 gold"
+        ],
+        [
+          "tradeAvg",
+          1,
+          "120,48 KEYS"
+        ],
+        [
+          "tradeAvg",
+          50,
+          "2,41 KEYS"
+        ],
+        [
+          "tradeAvg",
+          100,
+          "1,20 KEYS"
+        ]
+      ],
+      "width": {
+        "line": [
+          [
+            "192,78 H2O · 96,39 gold",
+            166
+          ],
+          [
+            "77,11 H2O",
+            65
+          ],
+          [
+            "48,19 gold",
+            72
+          ],
+          [
+            "-$12,345.67",
+            80
+          ],
+          [
+            "#100 player_handle_15",
+            152
+          ]
+        ],
+        "boardList": [
+          [
+            "BITCOIN · 1 DK",
+            369
+          ],
+          [
+            "TURLARIN",
+            369
+          ],
+          [
+            "ARCADE TABLOSU · BUGÜN",
+            369
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "tr",
+      "page": "profile",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "lang": "tr",
+      "page": "inventory",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "cosmetic": [
+        [
+          "caps-phosphor",
+          "Amber Phosphor",
+          "Sıradan · Klavye görünümü",
+          "Ardında hafif bir fosfor ışıltısı kalan tuş kapakları."
+        ],
+        [
+          "caps-cold-wallet",
+          "Cold Wallet",
+          "Nadir · Klavye görünümü",
+          "İnternete hiç dokunmayan buzlu tuş kapakları."
+        ],
+        [
+          "caps-whitepaper",
+          "Whitepaper Ivory",
+          "Destansı · Klavye görünümü",
+          "Dokuz sayfa fildişi, kehribar rengiyle dizilmiş."
+        ],
+        [
+          "caps-genesis",
+          "Genesis Block",
+          "Kalıntı · Klavye görünümü",
+          "Sıfırıncı blok, kapak kapak."
+        ],
+        [
+          "anim-cursor",
+          "Blinking Cursor",
+          "Sıradan · Animasyon",
+          "Seninle birlikte bekleyen bir imleç."
+        ],
+        [
+          "anim-hash-rain",
+          "Hash Rain",
+          "Nadir · Animasyon",
+          "Her tuş vuruşunda hex çiselemesi."
+        ],
+        [
+          "anim-ember-trail",
+          "Ember Trail",
+          "Destansı · Animasyon",
+          "Közler parmaklarının peşinden gelir."
+        ],
+        [
+          "anim-block-reward",
+          "Block Reward Burst",
+          "Kalıntı · Animasyon",
+          "Kazanan bir işlem kapanınca bir ışık patlaması."
+        ],
+        [
+          "badge-night-shift",
+          "Night Shift",
+          "Sıradan · Rozet",
+          "Şehir uyurken işlem yaptı."
+        ],
+        [
+          "badge-diamond-keys",
+          "Diamond Keys",
+          "Nadir · Rozet",
+          "Sarsıntıda bile bırakmadı."
+        ],
+        [
+          "badge-nonce-hunter",
+          "Nonce Hunter",
+          "Destansı · Rozet",
+          "Hash tutana kadar denemeyi bırakmadı."
+        ],
+        [
+          "badge-first-light",
+          "First Light",
+          "Kalıntı · Rozet",
+          "2009'dan beri uyuyan bir klavyeyi uyandırdı."
+        ],
+        [
+          "frame-scanline",
+          "Scanline",
+          "Sıradan · Çerçeve",
+          "İnce bir CRT kenarlığı."
+        ],
+        [
+          "frame-forge-iron",
+          "Anvil Iron",
+          "Nadir · Çerçeve",
+          "Örste dövüldü."
+        ],
+        [
+          "frame-merkle",
+          "Merkle Root",
+          "Destansı · Çerçeve",
+          "Her dal sana çıkar."
+        ],
+        [
+          "frame-sealed-vault",
+          "Sealed Vault",
+          "Kalıntı · Çerçeve",
+          "Kilitli, denetlenmiş, değiştirilemez."
+        ],
+        [
+          "pfp-keycap-skull",
+          "Keycap Skull",
+          "Sıradan · Profil resmi",
+          "Yedek bir tuş kapağına basıldı."
+        ],
+        [
+          "pfp-amber-owl",
+          "Amber Owl",
+          "Nadir · Profil resmi",
+          "Bütün gece şeridi izler."
+        ],
+        [
+          "pfp-cipher-mask",
+          "Cipher Mask",
+          "Destansı · Profil resmi",
+          "Ad yok, yalnız bir anahtar."
+        ],
+        [
+          "pfp-lost-keyboard",
+          "The Lost Keyboard",
+          "Kalıntı · Profil resmi",
+          "Işığı sönen o klavye."
+        ],
+        [
+          "caps-pilot-light",
+          "Pilot Light",
+          "Nadir · Klavye görünümü",
+          "Yedi gün yandı. Her kapağın altında küçük bir alev."
+        ],
+        [
+          "badge-streak-7",
+          "Seven Sunrises",
+          "Nadir · Rozet",
+          "Tek gün kaçırmadan bir hafta."
+        ],
+        [
+          "anim-steady-flame",
+          "Steady Flame",
+          "Destansı · Animasyon",
+          "Otuzuncu günde alev titremeyi bırakır."
+        ],
+        [
+          "badge-streak-30",
+          "Thirty Candles",
+          "Destansı · Rozet",
+          "Terminali açmakla geçen bir ay."
+        ],
+        [
+          "frame-eternal-flame",
+          "Hundred-Day Flame",
+          "Kalıntı · Çerçeve",
+          "Yüz gündür yanan bir çerçeve."
+        ],
+        [
+          "badge-streak-100",
+          "Hundred Days",
+          "Kalıntı · Rozet",
+          "Yüz gün boyunca her gün."
+        ]
+      ],
+      "width": {
+        "card": 162,
+        "subtitle": [
+          [
+            "Sıradan · Klavye görünümü",
+            150
+          ],
+          [
+            "Nadir · Klavye görünümü",
+            138
+          ],
+          [
+            "Destansı · Klavye görünümü",
+            156
+          ],
+          [
+            "Kalıntı · Klavye görünümü",
+            150
+          ],
+          [
+            "Sıradan · Animasyon",
+            114
+          ],
+          [
+            "Nadir · Animasyon",
+            102
+          ],
+          [
+            "Destansı · Animasyon",
+            120
+          ],
+          [
+            "Kalıntı · Animasyon",
+            114
+          ],
+          [
+            "Sıradan · Rozet",
+            90
+          ],
+          [
+            "Nadir · Rozet",
+            78
+          ],
+          [
+            "Destansı · Rozet",
+            96
+          ],
+          [
+            "Kalıntı · Rozet",
+            90
+          ],
+          [
+            "Sıradan · Çerçeve",
+            102
+          ],
+          [
+            "Nadir · Çerçeve",
+            90
+          ],
+          [
+            "Destansı · Çerçeve",
+            108
+          ],
+          [
+            "Kalıntı · Çerçeve",
+            102
+          ],
+          [
+            "Sıradan · Profil resmi",
+            132
+          ],
+          [
+            "Nadir · Profil resmi",
+            120
+          ],
+          [
+            "Destansı · Profil resmi",
+            138
+          ],
+          [
+            "Kalıntı · Profil resmi",
+            132
+          ]
+        ]
+      }
+    },
+    {
+      "lang": "tr",
+      "page": "packs",
+      "overflow": 0,
+      "englishLeft": [],
+      "errors": [],
+      "allErrors": 0,
+      "cosmetic": [
+        [
+          "caps-phosphor",
+          "Amber Phosphor",
+          "Sıradan · Klavye görünümü",
+          "Ardında hafif bir fosfor ışıltısı kalan tuş kapakları."
+        ],
+        [
+          "caps-cold-wallet",
+          "Cold Wallet",
+          "Nadir · Klavye görünümü",
+          "İnternete hiç dokunmayan buzlu tuş kapakları."
+        ],
+        [
+          "caps-whitepaper",
+          "Whitepaper Ivory",
+          "Destansı · Klavye görünümü",
+          "Dokuz sayfa fildişi, kehribar rengiyle dizilmiş."
+        ],
+        [
+          "caps-genesis",
+          "Genesis Block",
+          "Kalıntı · Klavye görünümü",
+          "Sıfırıncı blok, kapak kapak."
+        ],
+        [
+          "anim-cursor",
+          "Blinking Cursor",
+          "Sıradan · Animasyon",
+          "Seninle birlikte bekleyen bir imleç."
+        ],
+        [
+          "anim-hash-rain",
+          "Hash Rain",
+          "Nadir · Animasyon",
+          "Her tuş vuruşunda hex çiselemesi."
+        ],
+        [
+          "anim-ember-trail",
+          "Ember Trail",
+          "Destansı · Animasyon",
+          "Közler parmaklarının peşinden gelir."
+        ],
+        [
+          "anim-block-reward",
+          "Block Reward Burst",
+          "Kalıntı · Animasyon",
+          "Kazanan bir işlem kapanınca bir ışık patlaması."
+        ],
+        [
+          "badge-night-shift",
+          "Night Shift",
+          "Sıradan · Rozet",
+          "Şehir uyurken işlem yaptı."
+        ],
+        [
+          "badge-diamond-keys",
+          "Diamond Keys",
+          "Nadir · Rozet",
+          "Sarsıntıda bile bırakmadı."
+        ],
+        [
+          "badge-nonce-hunter",
+          "Nonce Hunter",
+          "Destansı · Rozet",
+          "Hash tutana kadar denemeyi bırakmadı."
+        ],
+        [
+          "badge-first-light",
+          "First Light",
+          "Kalıntı · Rozet",
+          "2009'dan beri uyuyan bir klavyeyi uyandırdı."
+        ],
+        [
+          "frame-scanline",
+          "Scanline",
+          "Sıradan · Çerçeve",
+          "İnce bir CRT kenarlığı."
+        ],
+        [
+          "frame-forge-iron",
+          "Anvil Iron",
+          "Nadir · Çerçeve",
+          "Örste dövüldü."
+        ],
+        [
+          "frame-merkle",
+          "Merkle Root",
+          "Destansı · Çerçeve",
+          "Her dal sana çıkar."
+        ],
+        [
+          "frame-sealed-vault",
+          "Sealed Vault",
+          "Kalıntı · Çerçeve",
+          "Kilitli, denetlenmiş, değiştirilemez."
+        ],
+        [
+          "pfp-keycap-skull",
+          "Keycap Skull",
+          "Sıradan · Profil resmi",
+          "Yedek bir tuş kapağına basıldı."
+        ],
+        [
+          "pfp-amber-owl",
+          "Amber Owl",
+          "Nadir · Profil resmi",
+          "Bütün gece şeridi izler."
+        ],
+        [
+          "pfp-cipher-mask",
+          "Cipher Mask",
+          "Destansı · Profil resmi",
+          "Ad yok, yalnız bir anahtar."
+        ],
+        [
+          "pfp-lost-keyboard",
+          "The Lost Keyboard",
+          "Kalıntı · Profil resmi",
+          "Işığı sönen o klavye."
+        ],
+        [
+          "caps-pilot-light",
+          "Pilot Light",
+          "Nadir · Klavye görünümü",
+          "Yedi gün yandı. Her kapağın altında küçük bir alev."
+        ],
+        [
+          "badge-streak-7",
+          "Seven Sunrises",
+          "Nadir · Rozet",
+          "Tek gün kaçırmadan bir hafta."
+        ],
+        [
+          "anim-steady-flame",
+          "Steady Flame",
+          "Destansı · Animasyon",
+          "Otuzuncu günde alev titremeyi bırakır."
+        ],
+        [
+          "badge-streak-30",
+          "Thirty Candles",
+          "Destansı · Rozet",
+          "Terminali açmakla geçen bir ay."
+        ],
+        [
+          "frame-eternal-flame",
+          "Hundred-Day Flame",
+          "Kalıntı · Çerçeve",
+          "Yüz gündür yanan bir çerçeve."
+        ],
+        [
+          "badge-streak-100",
+          "Hundred Days",
+          "Kalıntı · Rozet",
+          "Yüz gün boyunca her gün."
+        ]
+      ]
+    },
+    {
+      "m0": "ch-boards",
+      "opened": true,
+      "text": "9:41 ●●● ▲ ▮ ≡ GUIDE ✓ $10,038 40,000 gold 40 H2O Day 1 11 BTC ETH SOL i PRO ACTIVITY ITEM TERMINAL QUANTUM REFORGE INVENTORY LEADERBOARDS WALLET STREAK DAILY CHALLENGE ACHIEVEMENTS HIGHWAY PASS LIVE EVENTS VIP ORDERS CLASH FIGHT ARENA MINERIFT BTC FALL SEFER HUNT TME HONEST PART GAMES TUTORIALS SETTINGS NOTIFICATIONS LFA Rank › Leaderboard standings. ▤ 🏆 HALL OF FAME This board cannot be bought. Rank is raw taps inside the 3.7 s phase. Items, VIP and subscriptions move nothing here. Daily ▾ La"
+    },
+    {
+      "m0": "arcade",
+      "opened": true,
+      "text": "9:41 ●●● ▲ ▮ ≡ GUIDE ✓ $10,038 40,000 gold 40 H2O Day 1 11 FUN RANKED i TERMINAL ARCADE MANIPULATION EVENTS ARCADE · 22 POOLS · FUN MODULE i Up or down. The crowd pays. US EXCHANGE OPEN · closes in 49:01 i ALL 22 1 MIN 5 MIN 15 MIN EVENT MARKETS → BITCOIN · 1 MIN LIVE $81,087.99 locks 0:01 ▲ ×1.47 $12,167.18 ▼ ×3.12 ▼ ▼ ▲ ▼ ▼ ▲ SOLANA · 1 MIN … $112.730 locks 0:01 ▲ ×2.89 $20,284.19 ▼ ×1.53 ▲ ▼ ▼ ▼ ▼ ▲ BITCOIN · 5 MIN LIVE $81,087.99 locks 4:01 ▲ ×1.40 $17,500.80 ▼ ×3.48 ▼ ▼ ▼ ▲ ▲ ▼ BITCOIN · 15"
+    },
+    {
+      "m0": "ch-inventory",
+      "opened": true,
+      "text": "9:41 ●●● ▲ ▮ ≡ GUIDE ✓ $10,038 40,000 gold 40 H2O Day 1 11 WORKSHOP LEGEND i KEYBOARD LASER FORGE QUANTUM REFORGE PACKS INVENTORY COLLECTION 3 relics · 14 items held WON IN LFA · OR TRADED AT TERMINAL · What do tiers mean?i STANDARD KEYBOARD +1 BOOST ×3 COPY ×1 SHIELD APS PARAGON ARASHI KEYS TRIAL KB 29:12 NOT YET ANCIENT TETSU ANVIL NOT YET PRIMAL ANCIENT FUDŌ EMBER NOT YET IDENTITY CIRCUIT ◯ BUSHIDŌ 3/5 ⚡ TEMPEST 4/5 ● TETSU 1/5 Three relics of one line open that line's world. · Switch filter "
+    },
+    {
+      "m0": "ch-me",
+      "opened": true,
+      "text": "9:41 ●●● ▲ ▮ ≡ GUIDE ✓ $10,038 40,000 gold 40 H2O Day 1 11 BTC ETH SOL i PRO ACTIVITY ITEM TERMINAL QUANTUM REFORGE INVENTORY LEADERBOARDS WALLET STREAK DAILY CHALLENGE ACHIEVEMENTS HIGHWAY PASS LIVE EVENTS VIP ORDERS CLASH FIGHT ARENA MINERIFT BTC FALL SEFER HUNT TME HONEST PART GAMES TUTORIALS SETTINGS NOTIFICATIONS 95 decision ⚙ ● 1 GOLD 350 │ $ 10,038 GOLD · BOUGHT · $ · EARNED IN PLAY IDENTITY — THE DŌJŌ STILL HAND STORMBORN UNBROKEN ◯ BUSHIDŌ 5/5 ⚡ TEMPEST 5/5 ● TETSU 5/5 MANTRAS EARNED TO"
+    }
+  ]
+}

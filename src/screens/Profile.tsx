@@ -108,6 +108,7 @@ export function Profile() {
   // The newest page of records (up to 20 cutoffs): sums and the best finish over those, as the server paid them.
   const keysEarned = cutoffs.reduce((n, c) => n + c.totalKeyUnits, 0)
   const h2oEarned = cutoffs.reduce((n, c) => n + c.h2o, 0)
+  const goldEarned = cutoffs.reduce((n, c) => n + c.goldPaid, 0)
   const bestLine = cutoffs
     .flatMap((c) => c.lines)
     .filter((l) => l.rank != null)
@@ -291,7 +292,7 @@ export function Profile() {
               {!cutoffHistory?.data ? (
                 <ServerLine answer={cutoffHistory} className="mt-2 text-amber-dim" />
               ) : (
-              <dl className="mt-2 grid grid-cols-2 gap-2 tabular-nums">
+              <dl className="mt-2 grid grid-cols-3 gap-2 tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.keys')}</dt>
                   <dd className="text-amber">{fmtKeys(keysEarned, currentLang(), 2)}</dd>
@@ -300,7 +301,11 @@ export function Profile() {
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.h2o')}</dt>
                   <dd className="text-amber">{fmtAmount(h2oEarned, currentLang(), 2)} H2O</dd>
                 </div>
-                <div className="col-span-2">
+                <div>
+                  <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.gold')}</dt>
+                  <dd className="text-amber">{t('cutoffs.goldValue', { n: fmtAmount(goldEarned, currentLang(), 2) })}</dd>
+                </div>
+                <div className="col-span-3">
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('cutoffs.best')}</dt>
                   <dd className="text-amber">
                     {bestLine?.rank != null ? `#${fmtInt(bestLine.rank, currentLang())} · ${t(`fx:cutoff.lane.${bestLine.lane}`, { defaultValue: bestLine.label })}` : t('cutoffs.none')}

@@ -60,6 +60,13 @@ describe('I1 · a cosmetic’s kind and line come from the catalog', () => {
     setLang('en')
   })
 
+  it('the Inventory card’s "<rarity> · <kind>" line wraps, never cut ("Destansı · Klavye görünümü" is 184 px, the card 162)', () => {
+    const src = readFileSync(resolve(SRC, 'screens/Inventory.tsx'), 'utf8')
+    const line = src.split('\n').findIndex((l) => l.includes("t('cosmetic.subtitle'"))
+    expect(line).toBeGreaterThan(0)
+    expect(src.split('\n')[line - 1]).not.toMatch(/\btruncate\b/)
+  })
+
   it('an id this build does not know has no line (the server’s name still shows)', () => {
     expect(cosmeticBlurb('not-a-cosmetic')).toBeUndefined()
   })

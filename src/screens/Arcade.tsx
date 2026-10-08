@@ -24,7 +24,7 @@ import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type ArcadeEntry } from '../store/store'
 import { rankReward } from '../store/boardRewards'
-import { boardRewardText } from './boardRewardText'
+import { boardRewardLines } from './boardRewardText'
 import { currentLang } from '../i18n/lang'
 
 type Filter = 'all' | 60_000 | 300_000 | 900_000
@@ -540,7 +540,11 @@ export function Arcade() {
                     </span>
                     <span className="flex gap-3">
                       <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit, currentLang())}</span>
-                      <span className="shrink-0 whitespace-nowrap text-right text-amber-dim">{boardRewardText(rankReward('arcade', r.rank))}</span>
+                      <span className="flex shrink-0 flex-col whitespace-nowrap text-right leading-tight text-amber-dim">
+                        {boardRewardLines(rankReward('arcade', r.rank)).map((line) => (
+                          <span key={line}>{line}</span>
+                        ))}
+                      </span>
                     </span>
                   </li>
                 ))}

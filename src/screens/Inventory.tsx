@@ -52,7 +52,7 @@ function CosmeticShelfTab() {
             <span className="mt-2 block w-full truncate text-xs font-bold" style={c.rarity ? { color: RARITY_COLOR[c.rarity] } : undefined}>
               {c.name}
             </span>
-            <span className="block w-full truncate text-[10px] text-amber-dim">
+            <span className="block w-full text-[10px] leading-tight text-amber-dim">
               {c.rarity && c.kind ? t('cosmetic.subtitle', { rarity: rarityLabel(c.rarity), kind: cosmeticKindLabel(c.kind) }) : t('cosmetics.unknownKind')}
             </span>
             <span className="mt-1 text-[10px] tabular-nums text-amber-faint">{t('cosmetics.serial', { serial: fmtInt(c.serial, currentLang()) })}</span>
