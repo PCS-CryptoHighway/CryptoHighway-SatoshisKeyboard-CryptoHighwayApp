@@ -1,0 +1,77 @@
+{
+  "origin": "http://localhost:5208",
+  "at": "2026-10-08T13:15:01.002Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "leaderboards",
+      "lines": [
+        "BOARDS",
+        "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet."
+      ],
+      "overflow": 0,
+      "png": "leaderboards-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "arcade",
+      "lines": [
+        "BOARDS",
+        "ARCADE BOARD · TODAY",
+        "Nobody ranked yet. The board comes from the game server."
+      ],
+      "overflow": 0,
+      "png": "arcade-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "lines": [
+        "BOARDS",
+        "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet."
+      ],
+      "overflow": 0,
+      "png": "terminal-en-393.png"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "leaderboards",
+      "lines": [
+        "TABLOLAR",
+        "LİDERLİK TABLOLARI",
+        "Bu tabloda henüz gerçek oyuncu yok. Tablo oyun sunucusundan dolar; bu web sürümü onu henüz okumuyor."
+      ],
+      "overflow": 0,
+      "png": "leaderboards-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "lines": [
+        "TABLOLAR",
+        "ARCADE TABLOSU · BUGÜN",
+        "Nobody ranked yet. The board comes from the game server."
+      ],
+      "overflow": 0,
+      "png": "arcade-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "lines": [
+        "TABLOLAR",
+        "Bu tabloda henüz gerçek oyuncu yok. Tablo oyun sunucusundan dolar; bu web sürümü onu henüz okumuyor."
+      ],
+      "overflow": 0,
+      "png": "terminal-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
