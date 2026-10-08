@@ -26,6 +26,8 @@ import { i18n, resources } from '../src/i18n'
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const SHA = '4636f503'
+// The ⓘ mirror moved on to Server 105 (sk-keys-hane 67f42daf ⊇ 104; boards/kesimKayit unchanged there, ⓘ KEYS places).
+const MIRROR = '67f42daf'
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -77,11 +79,12 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server 4636f503 and info-tr-al --check against it is clean', () => {
-    expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(SHA)).toBe(true)
+  it('source.json names Server 67f42daf (⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+    expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {
       try {
-        execFileSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
+        execFileSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: MIRROR }, encoding: 'utf8', stdio: 'pipe' })
         return 0
       } catch (e) {
         return (e as { status: number }).status

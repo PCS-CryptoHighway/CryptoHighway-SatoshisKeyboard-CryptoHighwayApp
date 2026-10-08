@@ -377,12 +377,12 @@ describe('(4) the trial closes manipulation positions too: the sheet counts them
     expect(value('trial.end', label)).toBe('—')
   })
 
-  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 4636f503): leverage from the equipped keyboard', () => {
+  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 67f42daf): leverage from the equipped keyboard', () => {
     const en = JSON.parse(readFileSync(join(ROOT, 'src/i18n/en/info.json'), 'utf8')) as Record<string, string>
     const tr = JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr/info.json'), 'utf8')) as Record<string, string>
     expect(en['manip.position.how.0']).toContain('The leverage comes from the keyboard you have equipped')
     expect(en['manip.position.how.0']).not.toContain('until keyboards arrive')
     expect(tr['manip.position.how.0']).toContain('Kaldıraç kuşandığın klavyeden gelir')
-    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('4636f503')
+    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('67f42daf')
   })
 })

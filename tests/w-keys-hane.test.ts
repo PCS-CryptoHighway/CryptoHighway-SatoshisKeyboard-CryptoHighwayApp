@@ -96,12 +96,7 @@ function visit(f: ts.SourceFile, fn: (n: ts.Node) => void) {
   }
   go(f)
 }
-// The one open exception (H3): the local cutoff record's `summary`, the Server's text byte for byte.
-const isServerCopy = (p: string, n: ts.Node) => {
-  let up: ts.Node | undefined = n
-  while (up && !(ts.isVariableDeclaration(up) && ts.isIdentifier(up.name))) up = up.parent
-  return p === 'src/store/cutoff.ts' && !!up && ((up as ts.VariableDeclaration).name as ts.Identifier).text === 'serverSummaryKeys'
-}
+// No exception left (Blok 112): the local cutoff record's two-place Server copy closed with Server Blok 105.
 const at = (p: string, f: ts.SourceFile, n: ts.Node) => `${p}:${f.getLineAndCharacterOfPosition(n.getStart()).line + 1}`
 
 describe('H2 · KEYS amounts come only from the one formatter (role rule: table, wallet, pack, craft, forge, ⓘ)', () => {
@@ -119,7 +114,7 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
     for (const { p, f } of parsed) {
       if (resolve(ROOT, p) === FORMAT) continue
       visit(f, (n) => {
-        if (ts.isTemplateSpan(n) && /^\s*KEYS\b/.test(n.literal.text) && !isServerCopy(p, n)) bad.push(at(p, f, n))
+        if (ts.isTemplateSpan(n) && /^\s*KEYS\b/.test(n.literal.text)) bad.push(at(p, f, n))
         if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken && ts.isStringLiteralLike(n.right) && /^\s*KEYS\b/.test(n.right.text)) bad.push(at(p, f, n))
       })
     }
@@ -178,9 +173,9 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
   })
 })
 
-// The cutoff record's `summary` is the Server's English line with KEYS at two decimals (Server `kesim.rules` fmtKeys,
-// digits = 2). The screens draw the reward in the app language from the record's numbers; the local record keeps the
-// Server's text (w-odul-kalan C1) through one named copy, which must go the day the Server writes four.
+// The cutoff record's `summary` is the Server's English line (Server `kesim.rules` kesimOzetMetni(…, 'en'), KEYS at
+// four places since Blok 105). The screens draw the reward in the app language from the record's numbers; the local
+// record keeps the Server's text (w-odul-kalan C1) with the one formatter — the two-place copy closed in Blok 112.
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const serverKesim = (() => {
@@ -205,11 +200,13 @@ describe('H3 · the cutoff reward line: the app language on screen, the Server c
       expect(readFileSync(join(ROOT, file), 'utf8'), file).toMatch(/rewardSummary\(\{ totalKey: [^,]+totalKeyUnits, h2o: [^,]+\.h2o, gold: [^}]+goldPaid \}\)/)
   })
 
-  it.skipIf(serverKesim == null)(`the record copy lives exactly while the Server's summary writes two decimals (${REF})`, () => {
-    const serverTwo = /export function fmtKeys\(keyUnits: number, digits = 2\)/.test(serverKesim!) && /`\+\$\{fmtKeys\(totalKey, 2\)\}`/.test(serverKesim!)
+  it.skipIf(serverKesim == null)(`the local record writes KEYS the way the Server's summary does (${REF})`, () => {
+    // Server Blok 105 (KARAR 79 b): the stored `summary` is kesimOzetMetni(…, 'en'), KEYS from keysMetni (4 fixed
+    // places, iOS rounding) = the web's fmtKeys. The two-decimal copy (Blok 103 exception) closed with it (Blok 112).
+    const serverFour = /summary: kesimOzetMetni\(\{ keyUnits: totalKey, h2o, gold \}, 'en'\)/.test(serverKesim!) && /`\+\$\{keysMetni\(t\.keyUnits, dil\)\}`/.test(serverKesim!)
     const cutoff = readFileSync(join(ROOT, 'src/store/cutoff.ts'), 'utf8')
-    const copy = /const serverSummaryKeys = \(key: number\) => `\$\{fmtNum\(key \/ KEY_PER_KEYS, 'en', 2\)\} KEYS`/.test(cutoff)
-    expect({ serverTwo, copy }).toEqual({ serverTwo, copy: serverTwo })
-    expect(cutoff.match(/serverSummaryKeys\(/g)).toHaveLength(1)
+    expect(serverFour, 'the Server summary is four places (Blok 105); a two-place Server needs the old copy back').toBe(true)
+    expect(cutoff).not.toMatch(/serverSummaryKeys/)
+    expect(cutoff).toMatch(/totalKey > 0 \? `\+\$\{fmtKeys\(totalKey, 'en'\)\}`/)
   })
 })
