@@ -1,0 +1,210 @@
+{
+  "origin": "http://127.0.0.1:5216",
+  "at": "2026-10-08T20:46:05.507Z",
+  "rows": [
+    {
+      "name": "leaderboards",
+      "lang": "en",
+      "path": "/fun/leaderboards",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS",
+        "LEADERBOARDS",
+        "RANKED · KEYS",
+        "FUN",
+        "NO REWARD",
+        "DAILY"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "leaderboards",
+      "lang": "tr",
+      "path": "/fun/leaderboards",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU",
+        "LİDERLİK TABLOLARI",
+        "RANKED · KEYS",
+        "FUN",
+        "ÖDÜLSÜZ",
+        "GÜNLÜK"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "hall",
+      "lang": "en",
+      "path": "/fun/hall",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS",
+        "HALL OF CHAMPIONS"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "hall",
+      "lang": "tr",
+      "path": "/fun/hall",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU",
+        "ŞAMPİYONLAR SALONU"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge",
+      "lang": "en",
+      "path": "/fun/forge",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS",
+        "Faded plastic, no light.",
+        "A metal edge and a faint amber glow between the keys.",
+        "Worn dark metal with a steady light.",
+        "Lines of code engraved in the metal; the light reads out of the lines.",
+        "The same lines set into dark metal, with steady, strong light from the grooves."
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge",
+      "lang": "tr",
+      "path": "/fun/forge",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU",
+        "Faded plastic, no light.",
+        "A metal edge and a faint amber glow between the keys.",
+        "Worn dark metal with a steady light.",
+        "Lines of code engraved in the metal; the light reads out of the lines.",
+        "The same lines set into dark metal, with steady, strong light from the grooves."
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "inventory",
+      "lang": "en",
+      "path": "/fun/inventory",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "inventory",
+      "lang": "tr",
+      "path": "/fun/inventory",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "profile",
+      "lang": "en",
+      "path": "/fun/profile",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS",
+        "FUN",
+        "RANKED",
+        "CUTOFF REWARDS"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "profile",
+      "lang": "tr",
+      "path": "/fun/profile",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU",
+        "FUN",
+        "RANKED",
+        "KESİM ÖDÜLLERİ"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "lfk",
+      "lang": "en",
+      "path": "/fun/lfk",
+      "htmlLang": "en",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "HALL OF CHAMPIONS",
+        "LFK · FUN"
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "lfk",
+      "lang": "tr",
+      "path": "/fun/lfk",
+      "htmlLang": "tr",
+      "overflow": 0,
+      "rawKeys": [],
+      "lines": [
+        "ŞAMPİYONLAR SALONU",
+        "LFK · FUN",
+        "Yanan tuşa bas ya da dokun. Üst üste isabet kombo penceresini genişletir; bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır. 1, 2 ve 3 tuşları eşya güçlerini ateşler.",
+        "Henüz eşya yok. Kombo kur: bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır; ilk refleks atışın kesin eşyadır."
+      ],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "ch-boards",
+      "opened": true
+    },
+    {
+      "m0": "ch-me",
+      "opened": true
+    },
+    {
+      "m0": "lfa",
+      "opened": true
+    },
+    {
+      "m0": "ch-inventory",
+      "opened": true
+    }
+  ]
+}
