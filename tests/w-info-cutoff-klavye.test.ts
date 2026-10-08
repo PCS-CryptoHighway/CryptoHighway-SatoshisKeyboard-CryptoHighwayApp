@@ -119,11 +119,11 @@ const withServer = () => {
 }
 
 const CUTOFF_ROWS: Array<[string, number]> = [
-  ['bar.h2o', 2],
+  ['bar.h2o', 1],
   ['wallet.keys', 2],
   ['wallet.rent', 1],
   ['wallet.activity', 0],
-  ['wallet.activity', 2],
+  ['wallet.activity', 1],
   ['craft.cutoff', 1],
   ['boards.play', 1],
   ['boards.records', 1],
@@ -133,11 +133,11 @@ const TRIAL_IDS = ['strike.trial', 'trial.unlock', 'trial.end']
 describe('the cutoff rows say what the Profile screen says: the server’s records', () => {
   it('won at cutoffs, rent paid, reward transfers: sums of the server’s records', () => {
     withServer()
-    expect(value('bar.h2o', 2)).toBe(`${fmtAmount(3.5, lang(), 2)} H2O`)
+    expect(value('bar.h2o', 1)).toBe(`${fmtAmount(3.5, lang(), 2)} H2O`)
     expect(value('wallet.keys', 2)).toBe(fmtKeys(2_500_000, lang(), 2))
     expect(value('wallet.rent', 1)).toBe(fmtKeys(1300, lang(), 4))
     expect(value('wallet.activity', 0)).toBe('1')
-    expect(value('wallet.activity', 2)).toContain(fmtAgoT(12 * 60 * MIN))
+    expect(value('wallet.activity', 1)).toContain(fmtAgoT(12 * 60 * MIN))
   })
 
   it('the last cutoff: the server’s newest record, its summary and its gold', () => {
@@ -151,7 +151,7 @@ describe('the cutoff rows say what the Profile screen says: the server’s recor
   it('an answered empty history is "none yet", not "—"', () => {
     store.useIlerleme.setState({ history: { data: { records: [], nextCursor: null }, reason: null } })
     expect(value('craft.cutoff', 1)).not.toBe('—')
-    expect(value('bar.h2o', 2)).toBe(`${fmtAmount(0, lang(), 2)} H2O`)
+    expect(value('bar.h2o', 1)).toBe(`${fmtAmount(0, lang(), 2)} H2O`)
   })
 })
 
