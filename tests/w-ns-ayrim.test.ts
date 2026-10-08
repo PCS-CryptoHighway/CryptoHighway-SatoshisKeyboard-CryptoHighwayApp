@@ -194,6 +194,19 @@ describe.skipIf(!PRESENT)('L1 · the screens draw the Server lines', () => {
     expect(read('src/screens/terminal/PositionPanel.tsx')).toContain('closeReasonKey(')
   })
 
+  // Found in the frames (10-09): the crypto card's header was two web lines (`category.crypto` · `category.crypto.note`)
+  // drawn as the Server's one `events:kategori` line ("CRYPTO · RESOLVES WITH THE BINANCE PRICE"). The question line
+  // (`events:soru`) is the same role too, but its TR places swap the price and the hour (iOS `sk.events.soru` uses
+  // unordered %@): wiring it would draw a wrong sentence, so it stays the Server's to fix (reported).
+  it('the crypto card header is events:kategori, not two web lines', () => {
+    const src = read('src/screens/Events.tsx')
+    expect(src).toContain("'events:kategori'")
+    for (const lang of LANGS) {
+      expect(resources[lang].eventsScreen?.['category.crypto'], lang).toBeUndefined()
+      expect(resources[lang].eventsScreen?.['category.crypto.note'], lang).toBeUndefined()
+    }
+  })
+
   it.each(LANGS)('%s: the terminal order rows are the Server cost rows', async (lang) => {
     const s = serverGroup(lang, 'terminal')
     await i18n.changeLanguage(lang)
