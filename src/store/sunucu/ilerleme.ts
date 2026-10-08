@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
-import type { QuestSnapshot } from '@ch/sk-core/rules/growth'
 import type { ApiFailure, ApiResult } from '../../api/client'
 import {
   fetchCutoffHistory,
@@ -122,46 +121,6 @@ export function useMyBoards(): Answer<MyBoards> | undefined {
 export function cutoffMoment(now: number, next: NextCutoff | null | undefined): number {
   const said = next ? Date.parse(next.nextCutoffAt) : NaN
   return Number.isFinite(said) && said > now ? said : nextCutoffAt(utcMidnight(now))
-}
-
-// ── the first week, from what the server counts ─────────────────────────────
-
-// Which counter each SK quest reads (sk-core growth QUESTS; the server's gorev.service skAnlik counts the same).
-const QUEST_FIELD: Record<string, keyof QuestSnapshot> = {
-  'close-10': 'closedTrades',
-  'three-green-days': 'profitableDayRun',
-  'first-forge': 'forges',
-  'first-pack': 'packs',
-  'craft-taste': 'craftTrades',
-  'streak-3': 'streakDays',
-}
-
-// The counters the server has told this player about. A quest's progress is its counter capped at the goal, which is
-// enough to tell zero from not zero; a counter no answer carries (its module closed on this server) stays unknown.
-export function serverCounts(quests: readonly ServerQuest[] | null, streak: ServerStreak | null, history: CutoffHistory | null): Partial<QuestSnapshot> {
-  const out: Partial<QuestSnapshot> = {}
-  for (const q of quests ?? []) {
-    const field = QUEST_FIELD[q.code.slice(SK_QUEST_PREFIX.length)]
-    if (field) out[field] = q.progress
-  }
-  if (streak) out.streakDays = streak.currentStreak
-  if (history) out.rewards = history.records.filter((r) => r.totalKeyUnits > 0 || r.h2o > 0 || r.goldPaid > 0).length
-  return out
-}
-
-// Done, not done, or null when the answer depends on a counter the server has not given.
-export function doneFromServer(done: (s: QuestSnapshot) => boolean, counts: Partial<QuestSnapshot>): boolean | null {
-  const fill = (v: number): QuestSnapshot => ({
-    closedTrades: counts.closedTrades ?? v,
-    profitableDayRun: counts.profitableDayRun ?? v,
-    forges: counts.forges ?? v,
-    packs: counts.packs ?? v,
-    craftTrades: counts.craftTrades ?? v,
-    streakDays: counts.streakDays ?? v,
-    rewards: counts.rewards ?? v,
-  })
-  const low = done(fill(0))
-  return low === done(fill(Number.MAX_SAFE_INTEGER)) ? low : null
 }
 
 // ── writes: each one waits for the server; nothing is added here when it refuses ───────────────────────────────

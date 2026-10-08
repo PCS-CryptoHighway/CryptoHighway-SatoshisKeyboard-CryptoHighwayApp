@@ -39,6 +39,19 @@ const parseMilestone = (v: unknown): StreakMilestone | null => {
   return day != null && cosmeticId && badgeId && reachedAt !== undefined ? { day, cosmeticId, badgeId, reachedAt } : null
 }
 
+// One UTC day of LAST 28 DAYS · features/sk-ilerleme/gunler.rules.ts GunKaydi (Server sk-streak-gunler 9b4c0bcb).
+// `kept` true = the server counted play that day (its day ledger, or the live counter's window) · false = the ledger
+// covered the day and holds no row · null = not measured (the ledger did not exist yet): drawn as "—", never as missed.
+export type StreakDay = { day: string; kept: boolean | null }
+export const STREAK_DAYS = 28
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/
+const parseDay = (v: unknown): StreakDay | null => {
+  const d = obj(v)
+  const day = str(d?.day)
+  const kept = d?.kept === null ? null : bool(d?.kept)
+  return day && DAY_KEY.test(day) && (d?.kept === null || kept != null) ? { day, kept } : null
+}
+
 // GET /sk/streak → SeriDurumu · seri.service.ts seriDurumu. Behind SK_STREAK_ENABLED.
 // One counter (CH's currentStreak, UTC days, a broken streak reads 0). `goldToday` is what a claim pays once today
 // counts; the gold is not added by playing, the player claims it (D3).
@@ -51,6 +64,11 @@ export type ServerStreak = {
   claimDay: string
   milestones: StreakMilestone[]
   next: { day: number; cosmeticId: string; badgeId: string; daysLeft: number } | null
+  // LAST 28 DAYS, oldest first, the last one `claimDay`. null: this server does not send them yet (before
+  // sk-streak-gunler); the screen then draws no box.
+  days: StreakDay[] | null
+  // The UTC day the server's day ledger starts; null when it could not be measured.
+  daysSince: string | null
   serverNow: string
 }
 export const parseStreak: Parse<ServerStreak> = (body) => {
@@ -66,6 +84,11 @@ export const parseStreak: Parse<ServerStreak> = (body) => {
   const next = n ? { day: num(n.day), cosmeticId: str(n.cosmeticId), badgeId: str(n.badgeId), daysLeft: num(n.daysLeft) } : null
   if (currentStreak == null || todayCounted == null || goldToday == null || claimedToday == null || !claimDay || !milestones || !serverNow) return null
   if (b?.next !== null && (next == null || next.day == null || !next.cosmeticId || !next.badgeId || next.daysLeft == null)) return null
+  // Absent = an older server (null, no box drawn); present but not 28 well-formed days ending today = malformed.
+  const days = b?.days === undefined ? null : list(b.days, parseDay)
+  if (b?.days !== undefined && (days == null || days.length !== STREAK_DAYS || days[STREAK_DAYS - 1]!.day !== claimDay)) return null
+  const daysSince = b?.daysSince === undefined ? null : strOrNull(b.daysSince)
+  if (daysSince === undefined || (daysSince != null && !DAY_KEY.test(daysSince))) return null
   return {
     currentStreak,
     todayCounted,
@@ -74,6 +97,8 @@ export const parseStreak: Parse<ServerStreak> = (body) => {
     claimDay,
     milestones,
     next: next ? { day: next.day!, cosmeticId: next.cosmeticId!, badgeId: next.badgeId!, daysLeft: next.daysLeft! } : null,
+    days,
+    daysSince,
     serverNow,
   }
 }
@@ -172,13 +197,36 @@ const parseStep = (v: unknown): GuideStep | null => {
   return id && title != null && body != null && route !== undefined && current != null && replay !== undefined ? { id, title, body, route, current, replay } : null
 }
 
+// A row of the full list: every step this server shows, in path order, done as the server counts it.
+export type PathRow = GuideStep & { done: boolean }
+const parsePathRow = (v: unknown): PathRow | null => {
+  const step = parseStep(v)
+  const done = bool(obj(v)?.done)
+  return step && done != null ? { ...step, done } : null
+}
+
+// THE FIRST WEEK · gunler.rules.ts HaftaSatiri: the title in the request's language, `done` from the server's quest
+// counters; null = a system this server keeps no counter for (Ranked, D8), drawn as "not counted".
+export type WeekRow = { day: number; id: string; title: string; done: boolean | null }
+const parseWeekRow = (v: unknown): WeekRow | null => {
+  const w = obj(v)
+  const day = num(w?.day)
+  const id = str(w?.id)
+  const title = str(w?.title)
+  const done = w?.done === null ? null : bool(w?.done)
+  return day != null && id && title && (w?.done === null || done != null) ? { day, id, title, done } : null
+}
+
 // GET /sk/path → YolDurumu · yol.service.ts yolDurumu. Behind SK_GUIDE_ENABLED.
 // `steps`: at most three unfinished steps of the modules this server has open, the first one `current`;
 // `progress` counts all of them (GUIDE n/N). `trial` is null until the trial started (or while SK_TRIAL_ENABLED is off).
+// `all` and `week` (sk-streak-gunler): null while this server does not send them yet.
 export type ServerGuide = {
   trial: ServerTrial | null
   steps: GuideStep[]
+  all: PathRow[] | null
   progress: { done: number; total: number }
+  week: WeekRow[] | null
   tutorials: string[]
   serverNow: string
 }
@@ -192,7 +240,12 @@ export const parseGuide: Parse<ServerGuide> = (body) => {
   const tutorials = list(b?.tutorials, (x) => str(obj(x)?.id))
   const serverNow = str(b?.serverNow)
   if ((b?.trial !== null && trial == null) || !steps || done == null || total == null || !tutorials || !serverNow) return null
-  return { trial, steps, progress: { done, total }, tutorials, serverNow }
+  // Absent = an older server; present but broken (or a full list that disagrees with the count) = malformed.
+  const all = b?.all === undefined ? null : list(b.all, parsePathRow)
+  if (b?.all !== undefined && (all == null || all.length !== total)) return null
+  const week = b?.week === undefined ? null : list(b.week, parseWeekRow)
+  if (b?.week !== undefined && week == null) return null
+  return { trial, steps, all, progress: { done, total }, week, tutorials, serverNow }
 }
 export const fetchGuide = (signal?: AbortSignal) => apiGet('/sk/path', parseGuide, { auth: true, signal })
 

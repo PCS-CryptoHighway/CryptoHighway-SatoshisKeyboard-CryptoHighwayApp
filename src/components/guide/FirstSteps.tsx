@@ -11,7 +11,8 @@ import { Info } from '../info/Info'
 import { ServerLine } from './ServerLine'
 
 // The guide is the game server's (GET /sk/path): at most three open steps of the modules this server has, the first
-// one marked next, every step counted (GUIDE n/N), and the trial on the server clock. Nothing is ticked off in the browser.
+// one marked next, every step counted (GUIDE n/N), and the trial on the server clock. The Streak screen draws the
+// server's full list (`all`, every step with its done mark) where it has one. Nothing is ticked off in the browser.
 
 // A step's title and body: the web's own catalog line when this language has one, else the server's, which the
 // server already wrote in the request's language.
@@ -40,8 +41,11 @@ export function useFirstSteps() {
   return guideView(guide, now)
 }
 
-export function FirstSteps({ onGo }: { onGo?: () => void }) {
+export function FirstSteps({ onGo, full = false }: { onGo?: () => void; full?: boolean }) {
   const { guide, steps, progress, live, remaining, trial } = useFirstSteps()
+  // The full list only as the server sent it; an older server without `all` keeps the window.
+  const all = full ? (guide?.data?.all ?? null) : null
+  const rows: Array<GuideStep & { done?: boolean }> = all ?? steps
   const [asking, setAsking] = useState<string | null>(null)
   const { t } = useTranslation()
   const replay = trial?.replay ?? null
@@ -73,7 +77,7 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
         <ServerLine answer={guide} />
       ) : (
         <ol className="space-y-1">
-          {steps.map((step, i) => {
+          {rows.map((step, i) => {
             const tier = step.replay
             const canTry = tier != null && replay?.allowedToday === true && asking == null
             return (
@@ -81,9 +85,9 @@ export function FirstSteps({ onGo }: { onGo?: () => void }) {
                 key={step.id}
                 className={`grid grid-cols-[3.2rem_1fr_auto] items-center gap-2 rounded-sm px-1.5 py-1 ${step.current ? 'border border-amber bg-amber/10' : ''}`}
               >
-                <span className="tabular-nums text-amber-dim">{`${(progress?.done ?? 0) + i + 1}.`}</span>
+                <span className={`tabular-nums ${step.done ? 'text-data' : 'text-amber-dim'}`}>{step.done ? '✓' : `${all ? i + 1 : (progress?.done ?? 0) + i + 1}.`}</span>
                 <span className="min-w-0">
-                  <span className="block truncate font-bold text-amber">{stepText(step, 'title')}</span>
+                  <span className={`block truncate font-bold ${step.done ? 'text-data' : 'text-amber'}`}>{stepText(step, 'title')}</span>
                   <span className="block truncate text-[10px] text-amber-dim">{stepText(step, 'body')}</span>
                 </span>
                 <span className="flex items-center gap-1">

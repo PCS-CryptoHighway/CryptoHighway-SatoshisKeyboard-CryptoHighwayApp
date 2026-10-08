@@ -29,7 +29,7 @@ const store = await import('../src/store/sunucu/ilerleme')
 const { clock } = await import('../src/core/clock')
 const { KEY_PER_KEYS } = await import('@ch/sk-core/core/format')
 const { DAY_MS, nextCutoffAt, utcMidnight } = await import('@ch/sk-core/rules/competition')
-const { FIRST_WEEK, QUESTS, streakGold } = await import('@ch/sk-core/rules/growth')
+const { QUESTS, streakGold } = await import('@ch/sk-core/rules/growth')
 const { laneReward } = await import('@ch/sk-core/rules/rewards')
 const { DEMO } = await import('@ch/sk-core/config/demo-params')
 
@@ -334,20 +334,7 @@ describe('gold lands only when the server pays it', () => {
   })
 })
 
-describe('the first week reads the server’s counters; one it does not give stays unknown', () => {
-  it('done, not done, unknown', () => {
-    const counts = store.serverCounts(
-      [
-        { code: 'sk.close-10', title: '', line: null, target: 10, progress: 3, completed: false, claimed: false, rewardGold: 60, cadence: 'ONCE', route: null },
-        { code: 'sk.first-forge', title: '', line: null, target: 1, progress: 0, completed: false, claimed: false, rewardGold: 40, cadence: 'ONCE', route: null },
-      ],
-      null,
-      null,
-    )
-    const done = FIRST_WEEK.map((d) => store.doneFromServer(d.done, counts))
-    expect(done).toEqual([true, false, null, null])
-  })
-})
+// The first week is the server's own list now (GET /sk/path `week`, sk-streak-gunler): tests/w-streak-gunler.test.ts.
 
 describe('parsers keep only the contract', () => {
   it('a record missing a signature field is not a record', () => {

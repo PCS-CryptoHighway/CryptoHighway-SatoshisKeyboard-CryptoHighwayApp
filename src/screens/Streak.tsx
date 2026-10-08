@@ -13,27 +13,20 @@ import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { DAY_MS, utcMidnight } from '@ch/sk-core/rules/competition'
 import { COSMETIC_BY_ID } from '@ch/sk-core/rules/cosmetics'
-import { FIRST_WEEK, STREAK_MILESTONES, streakGold } from '@ch/sk-core/rules/growth'
-import {
-  claimServerQuest,
-  claimStreakGold,
-  doneFromServer,
-  serverCounts,
-  useCutoffHistory,
-  useServerQuests,
-  useServerStreak,
-} from '../store/sunucu/ilerleme'
-import { utcDayKey } from '../store/store'
+import { STREAK_MILESTONES, streakGold } from '@ch/sk-core/rules/growth'
+import { claimServerQuest, claimStreakGold, useServerGuide, useServerQuests, useServerStreak } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
+import { calendarCells, weekRows } from './streakView'
 
 // Everything on this screen is the game server's: the streak (GET /sk/streak), its gold (claimed, POST /sk/streak/claim),
-// the quests and their gold (GET /quests/home, POST /quests/claim) and the guide (GET /sk/path). Without an answer each
+// the quests and their gold (GET /quests/home, POST /quests/claim) and the guide with the first week (GET /sk/path).
+// LAST 28 DAYS is the server's day list (`days`), not worked out from this browser's clock. Without an answer each
 // card shows its one honest line; nothing is counted or paid in this browser.
 export function Streak() {
   const { t } = useTranslation('growth')
   const streakAnswer = useServerStreak()
   const questsAnswer = useServerQuests()
-  const history = useCutoffHistory()
+  const guideAnswer = useServerGuide()
   const now = useClockNow(1_000)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -41,13 +34,10 @@ export function Streak() {
   const quests = questsAnswer?.data ?? null
   const days = streak?.currentStreak ?? 0
   const kept = streak?.todayCounted ?? false
-  // A streak the server still counts but today has not kept yet ends yesterday (seri.service.ts etkinSeri).
-  const lastKept = streak && days > 0 ? utcMidnight(now) - (kept ? 0 : DAY_MS) : null
+  const calendar = calendarCells(streak)
+  const week = weekRows(guideAnswer?.data ?? null)
   const reached = new Set(streak?.milestones.filter((m) => m.reachedAt != null).map((m) => m.day))
   const next = streak?.next ?? null
-  const counts = serverCounts(quests, streak, history?.data ?? null)
-  // No counter from the server at all (no session, no answer): one honest line instead of a mark on every day.
-  const counted = Object.keys(counts).length > 0
   const flameScale = 1 + Math.min(1.6, Math.log10(1 + days) * 0.9)
 
   const refused = (code: string | undefined) => t(`claim.code.${code ?? 'other'}`, { defaultValue: t('claim.code.other') })
@@ -114,7 +104,7 @@ export function Streak() {
         </section>
 
         <section className="mt-6 rounded-lg border border-line bg-panel p-3">
-          <FirstSteps />
+          <FirstSteps full />
         </section>
 
         <section className="mt-6 grid gap-4 md:grid-cols-2">
@@ -154,14 +144,26 @@ export function Streak() {
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('calendar.title')} <Info id="streak.page" />
             </p>
-            <div className="mt-2 grid grid-cols-7 gap-1">
-              {Array.from({ length: 28 }, (_, i) => {
-                const dayStart = utcMidnight(now) - (27 - i) * DAY_MS
-                const lit = lastKept != null && dayStart <= lastKept && dayStart > lastKept - days * DAY_MS
-                const isToday = i === 27
-                return <div key={dayStart} title={utcDayKey(dayStart)} className={`h-6 rounded-sm border ${lit ? 'border-amber bg-amber/60' : isToday ? 'border-amber-dim' : 'border-line'}`} />
-              })}
-            </div>
+            {calendar.state === 'answer' ? (
+              <ServerLine answer={streakAnswer} className="mt-2 text-amber-dim" />
+            ) : calendar.state === 'notCounted' ? (
+              <p className="mt-2 text-[11px] text-amber-dim">{t('calendar.notCounted')}</p>
+            ) : (
+              <>
+                <div className="mt-2 grid grid-cols-7 gap-1">
+                  {calendar.cells.map((c) => (
+                    <div
+                      key={c.day}
+                      title={`${c.day} · ${t(`calendar.${c.kept === null ? 'unknownDay' : c.kept ? 'kept' : 'notKept'}`)}`}
+                      className={`grid h-6 place-items-center rounded-sm border text-[10px] ${c.kept === true ? 'border-amber bg-amber/60' : c.today ? 'border-amber-dim' : 'border-line'} ${c.kept === null ? 'border-dashed text-amber-faint' : ''}`}
+                    >
+                      {c.kept === null ? '—' : null}
+                    </div>
+                  ))}
+                </div>
+                {calendar.unknown && <p className="mt-2 text-[10px] text-amber-faint">{t('calendar.unknown')}</p>}
+              </>
+            )}
           </div>
         </section>
 
@@ -236,22 +238,24 @@ export function Streak() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('week.title')} <Info id="week.page" />
               </p>
-              <ol className="mt-2 space-y-1.5">
-                {FIRST_WEEK.map((d) => {
-                  const done = doneFromServer(d.done, counts)
-                  return (
-                    <li key={d.day} className="flex items-center gap-2">
-                      <span className={`grid h-6 w-12 place-items-center rounded-sm border text-[10px] tracking-[0.15em] ${done ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{t('gold.day', { n: d.day })}</span>
-                      <span className={done ? 'text-data' : done == null ? 'text-amber-dim' : 'text-amber'}>
-                        {done ? '✓ ' : ''}
+              {week.state === 'answer' ? (
+                <ServerLine answer={guideAnswer} className="mt-2 text-amber-dim" />
+              ) : week.state === 'notCounted' ? (
+                <p className="mt-2 text-[11px] text-amber-dim">{t('week.notCounted')}</p>
+              ) : (
+                <ol className="mt-2 space-y-1.5">
+                  {week.rows.map((d) => (
+                    <li key={d.id} className="flex items-center gap-2">
+                      <span className={`grid h-6 w-12 place-items-center rounded-sm border text-[10px] tracking-[0.15em] ${d.done ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{t('gold.day', { n: d.day })}</span>
+                      <span className={d.done ? 'text-data' : d.done == null ? 'text-amber-dim' : 'text-amber'}>
+                        {d.done ? '✓ ' : ''}
                         {d.title}
                       </span>
-                      {done == null && counted && <span className="text-[10px] text-amber-faint">{t('week.notCounted')}</span>}
+                      {d.done == null && <span className="text-[10px] text-amber-faint">{t('week.notCounted')}</span>}
                     </li>
-                  )
-                })}
-              </ol>
-              {!counted && <ServerLine answer={questsAnswer} className="mt-2 text-amber-dim" />}
+                  ))}
+                </ol>
+              )}
             </div>
 
             <div className="rounded-lg border border-line bg-panel p-3 text-xs">
