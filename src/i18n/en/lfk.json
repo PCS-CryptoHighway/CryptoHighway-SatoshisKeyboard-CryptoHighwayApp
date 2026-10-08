@@ -120,5 +120,12 @@
   "reflex.again": "RUN AGAIN",
   "reflex.toFocus": "FOCUS SESSION →",
   "reflex.powers": "ITEM POWERS · ONCE PER RUN",
-  "reflex.itemsDrop": "Items drop from combos"
+  "reflex.itemsDrop": "Items drop from combos",
+  "focus.banner.timeUp": "TIME IS UP",
+  "focus.banner.comboBroken": "{{pnl}} · COMBO BROKEN",
+  "focus.banner.comboKept": "{{pnl}} · {{item}} KEPT THE COMBO",
+  "focus.banner.reflexOnly": "{{item}} WORKS IN REFLEX RUNS",
+  "reflex.banner.focusOnly": "{{item}} WORKS IN FOCUS SESSIONS",
+  "reflex.banner.comboSaved": "{{item}} · COMBO SAVED",
+  "reflex.banner.comboBroken": "COMBO {{n}} BROKEN"
 }

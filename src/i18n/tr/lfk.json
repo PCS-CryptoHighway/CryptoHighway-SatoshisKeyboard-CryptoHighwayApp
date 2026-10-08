@@ -117,5 +117,12 @@
   "reflex.again": "YENİDEN KOŞ",
   "reflex.toFocus": "ODAK SEANSI →",
   "reflex.powers": "EŞYA GÜÇLERİ · KOŞU BAŞINA BİR KEZ",
-  "reflex.itemsDrop": "Eşyalar kombolardan düşer"
+  "reflex.itemsDrop": "Eşyalar kombolardan düşer",
+  "focus.banner.timeUp": "SÜRE DOLDU",
+  "focus.banner.comboBroken": "{{pnl}} · KOMBO KIRILDI",
+  "focus.banner.comboKept": "{{pnl}} · {{item}} KOMBOYU KORUDU",
+  "focus.banner.reflexOnly": "{{item}} REFLEKS KOŞULARINDA ÇALIŞIR",
+  "reflex.banner.focusOnly": "{{item}} ODAK SEANSLARINDA ÇALIŞIR",
+  "reflex.banner.comboSaved": "{{item}} · KOMBO KURTARILDI",
+  "reflex.banner.comboBroken": "KOMBO {{n}} KIRILDI"
 }

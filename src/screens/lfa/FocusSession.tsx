@@ -95,7 +95,7 @@ export function FocusSession() {
     if (action === 'close' && !f.position) return
     const r = useGame.getState().focusTrade({ action, price: q.price, now: clock.now() })
     if (r.status !== 'ok') {
-      if (r.status === 'ended') say('TIME IS UP', palette.ember)
+      if (r.status === 'ended') say(t('focus.banner.timeUp'), palette.ember)
       return
     }
     const target = actionRef.current
@@ -107,10 +107,10 @@ export function FocusSession() {
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
-        say(`${fmtSignedUsd(r.closed.pnlNet, currentLang())} · COMBO BROKEN`, palette.ember)
+        say(t('focus.banner.comboBroken', { pnl: fmtSignedUsd(r.closed.pnlNet, currentLang()) }), palette.ember)
       } else {
         play('stamp', { gain: 0.5 })
-        say(`${fmtSignedUsd(r.closed.pnlNet, currentLang())} · STEADY SCOPE KEPT THE COMBO`, palette.data)
+        say(t('focus.banner.comboKept', { pnl: fmtSignedUsd(r.closed.pnlNet, currentLang()), item: 'STEADY SCOPE' }), palette.data)
       }
     }
     if (r.grant?.item) {
@@ -130,7 +130,7 @@ export function FocusSession() {
     if (!it) return
     const active = LFA_BASE_BY_ID[it.baseId].active
     if (active.id !== 'lock-on' && active.id !== 'lucky-strike') {
-      say(`${active.name.toUpperCase()} WORKS IN REFLEX RUNS`, palette.accentDim)
+      say(t('focus.banner.reflexOnly', { item: active.name.toUpperCase() }), palette.accentDim)
       return
     }
     if (useGame.getState().triggerFocusActive(it.id, clock.now())) {

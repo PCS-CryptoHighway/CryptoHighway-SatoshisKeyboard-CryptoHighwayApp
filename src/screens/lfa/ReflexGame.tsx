@@ -221,7 +221,7 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
     if (!live || !it) return
     const r = live.run.power(it.id, performance.now() - live.t0)
     if (r === 'focus-only') {
-      say('LOCK-ON WORKS IN FOCUS SESSIONS', palette.accentDim)
+      say(t('reflex.banner.focusOnly', { item: 'LOCK-ON' }), palette.accentDim)
       return
     }
     if (r !== 'fired') return
@@ -306,13 +306,13 @@ export function ReflexGame({ onFocus }: { onFocus: () => void }) {
         },
         comboBreak: (lost, saved) => {
           if (saved) {
-            say('COOL HEAD · COMBO SAVED', palette.data)
+            say(t('reflex.banner.comboSaved', { item: 'COOL HEAD' }), palette.data)
             play('stamp', { gain: 0.5 })
             return
           }
           kbRef.current?.setHeat(0)
           if (lost >= 5) {
-            say(`COMBO ${lost} BROKEN`, palette.ember)
+            say(t('reflex.banner.comboBroken', { n: fmtInt(lost, currentLang()) }), palette.ember)
             play('hiss', { gain: 0.35 })
           }
         },
