@@ -16,6 +16,7 @@ import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
 import { useTranslation } from '../../i18n'
+import { flameAnchor } from './flameAnchor'
 import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type Round } from '@ch/sk-core/rules/arcade'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
@@ -210,17 +211,21 @@ function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
     }
   }, [kbRef])
   if (!rect) return null
+  const at = flameAnchor(rect)
+  // The outer box is placed (its bottom on the key's top, centred); the inner one springs in from the key.
   return createPortal(
-    <motion.div
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 16 }}
-      className="pointer-events-none fixed z-40 flex flex-col items-center justify-center font-mono text-[10px] font-bold text-amber"
-      style={{ left: rect.left, top: rect.top - rect.height * 0.9, width: rect.width, height: rect.height * 1.6 }}
-    >
-      <Flame className="h-7 w-6" />
-      <span className="glow">{t('appbar:day', { days })}</span>
-    </motion.div>,
+    <div className="pointer-events-none fixed z-40 -translate-x-1/2 -translate-y-full" style={{ left: at.x, top: at.bottom }}>
+      <motion.div
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+        style={{ transformOrigin: '50% 100%' }}
+        className="flex flex-col items-center font-mono text-[10px] leading-none font-bold text-amber"
+      >
+        <Flame className="h-7 w-6" />
+        <span className="glow whitespace-nowrap">{t('appbar:day', { days })}</span>
+      </motion.div>
+    </div>,
     document.body,
   )
 }
