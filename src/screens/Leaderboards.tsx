@@ -4,7 +4,6 @@ import { ServerLine } from '../components/guide/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
-import { DEMO } from '@ch/sk-core/config/demo-params'
 import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
@@ -12,6 +11,7 @@ import { laneReward } from '@ch/sk-core/rules/rewards'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import type { MyLane } from '../api/ilerleme'
 import type { ServerLane } from '../api/sk'
+import { BOARD_REWARDS, keysPool } from '../store/boardRewards'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
@@ -66,21 +66,16 @@ function serverLaneOf(lane: Lane, period: Period): ServerLane | null {
   return lane === 'volume' || lane === 'winRate' || lane === 'team' ? null : lane
 }
 
-// The same pools the generated boards were paid from: the reward is the lane's rule, read off the server's rank.
-const FUN_H2O_POOL: Partial<Record<Lane, number>> = {
-  play: DEMO.rewards.playH2OPool,
-  arcade: DEMO.rewards.arcadeH2OPool,
-  manip: DEMO.rewards.manipH2OPool,
-  lfa: DEMO.rewards.lfaH2OPool,
-  mergeFall: DEMO.rewards.mergeH2OPool,
-  arena: DEMO.rewards.arenaH2OPool,
-}
+const TEAM_POOL = keysPool('team')
 
+// The server's pools (store/boardRewards.ts, kept equal to the Server's lane table): the reward is the lane's rule,
+// read off the server's rank.
 function rewardText(lane: Lane, period: Period, rank: number): string {
-  const h2o = FUN_H2O_POOL[lane]
-  if (h2o != null) return rank <= 100 ? `${fmtAmount(laneReward(rank, h2o), currentLang(), 1)} H2O` : ''
-  if (lane !== 'tradeAvg' && lane !== 'account') return ''
-  const r = laneReward(rank, period === 'weekly' ? DEMO.rewards.weeklyPool : period === 'monthly' ? DEMO.rewards.monthlyPool : 625)
+  const id = serverLaneOf(lane, period)
+  if (!id) return ''
+  const pool = BOARD_REWARDS[id]
+  if (pool.tip === 'h2o-gold') return rank <= 100 ? `${fmtAmount(laneReward(rank, pool.h2oPool), currentLang(), 1)} H2O` : ''
+  const r = laneReward(rank, pool.pool)
   return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), currentLang(), 2) : ''
 }
 
@@ -206,7 +201,7 @@ export function Leaderboards() {
                       <span className="min-w-0 flex-1 truncate font-bold">{tm.name}</span>
                       <span className="text-amber-dim">{t('team.active', { n: tm.members })}</span>
                       <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score, currentLang())}</span>
-                      <span className="w-24 text-right text-amber">{laneReward(tm.rank) > 0 ? fmtKeys(Math.round(laneReward(tm.rank) * KEY_PER_KEYS), currentLang(), 1) : ''}</span>
+                      <span className="w-24 text-right text-amber">{laneReward(tm.rank, TEAM_POOL) > 0 ? fmtKeys(Math.round(laneReward(tm.rank, TEAM_POOL) * KEY_PER_KEYS), currentLang(), 1) : ''}</span>
                     </li>
                   ))}
                 </ol>
