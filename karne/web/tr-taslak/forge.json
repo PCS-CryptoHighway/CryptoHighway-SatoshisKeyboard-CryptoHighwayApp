@@ -6,41 +6,5 @@
   "fairness.override": {
     "en": "· {{n}} presenter override",
     "tr": "· {{n}} presenter override"
-  },
-  "log.kind.keyboard": {
-    "en": "Keyboard",
-    "tr": "Klavye"
-  },
-  "tier.look.standard": {
-    "en": "Faded plastic, no light.",
-    "tr": "Solmuş plastik, ışık yok."
-  },
-  "tier.look.paragon": {
-    "en": "A metal edge and a faint amber glow between the keys.",
-    "tr": "Metal bir kenar ve tuşların arasında soluk bir amber ışıltı."
-  },
-  "tier.look.ancient": {
-    "en": "Worn dark metal with a steady light.",
-    "tr": "Yıpranmış koyu metal, sabit bir ışık."
-  },
-  "tier.look.legendary": {
-    "en": "Lines of code engraved in the metal; the light reads out of the lines.",
-    "tr": "Metale kazınmış kod satırları; ışık satırların içinden okunur."
-  },
-  "tier.look.ancient-legendary": {
-    "en": "The same lines set into dark metal, with steady, strong light from the grooves.",
-    "tr": "Aynı satırlar koyu metale işlenmiş; oyuklardan sabit, güçlü bir ışık gelir."
-  },
-  "tier.look.primal": {
-    "en": "Light pulsing like a heartbeat through the cracks.",
-    "tr": "Çatlaklardan kalp atışı gibi atan bir ışık."
-  },
-  "tier.look.pal": {
-    "en": "It can barely hold what is inside; embers leak from every seam.",
-    "tr": "İçindekini zor tutuyor; her ek yerinden kor sızıyor."
-  },
-  "tier.look.legend": {
-    "en": "Whole again: gold light under every key, and a slow beam crossing the case.",
-    "tr": "Yeniden bütün: her tuşun altında altın ışık ve gövdeyi ağır ağır geçen bir ışın."
   }
 }

@@ -4,8 +4,10 @@
 // the trial-unlock ceremony and the keyboard art's accessible name. On a TR page they stayed English.
 //   T1 the lines live in the catalog (`forge:tier.look.<tier>`, `forge:tier.look.legend`); EN is the old text to the
 //      byte (nothing lost); tierPalette keeps colours and light only
-//   T2 TR follows the language gate (KARAR 23: the writer does not approve): every new key is pending, its Turkish
-//      waits in karne/web/tr-taslak/forge.json for an independent review; until then the TR page falls back to EN
+//   T2 TR follows the language gate (KARAR 23: the writer does not approve): every new key was pending, its Turkish
+//      waited in karne/web/tr-taslak/forge.json for an independent review. Web Blok 129: Blok 124 (a reader, not the
+//      writer; DENETIM-TR-ONAY-2026-10-09 §E) approved all eight → they live in tr/forge.json, out of pending and
+//      the draft (tests/w-tr-onay-forge O1 holds the exact words)
 //   T3 the four surfaces draw the line through one function; the art's accessible name stays English with the SVG's
 //      own lang="en" (a US-layout keyboard), from the same catalog line
 import { readFileSync } from 'node:fs'
@@ -42,46 +44,43 @@ describe('T1 · the tier lines are catalog lines', () => {
   })
 })
 
-describe('T2 · TR waits for review (KARAR 23)', () => {
+describe('T2 · TR reviewed and approved (KARAR 23 → Blok 124, web Blok 129)', () => {
   const pending = JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
   const draft = JSON.parse(read('karne/web/tr-taslak/forge.json')) as Record<string, { en: string; tr: string }>
 
-  it('every new key is pending and has no TR line in the bundle', () => {
-    for (const id of Object.keys(EN)) {
-      expect(pending.forge, id).toContain(`tier.look.${id}`)
-      expect(resources.tr.forge?.[`tier.look.${id}`], id).toBeUndefined()
-    }
-  })
-
-  it('the Turkish draft waits in tr-taslak with the same English beside it', () => {
+  it('every key is out of pending and out of the draft, with a Turkish line in the bundle', () => {
     for (const [id, en] of Object.entries(EN)) {
-      const d = draft[`tier.look.${id}`]
-      expect(d?.en, id).toBe(en)
-      expect(d?.tr?.trim(), id).toBeTruthy()
-      expect(d?.tr, id).not.toBe(en)
+      expect(pending.forge ?? [], id).not.toContain(`tier.look.${id}`)
+      expect(draft[`tier.look.${id}`], id).toBeUndefined()
+      expect(resources.tr.forge?.[`tier.look.${id}`]?.trim(), id).toBeTruthy()
+      expect(resources.tr.forge?.[`tier.look.${id}`], id).not.toBe(en)
     }
     // The Server's approved info line already says Standard's look in Turkish (info-tr bar: "solmuş plastik, ışık yok").
-    expect(draft['tier.look.standard']?.tr).toBe('Solmuş plastik, ışık yok.')
+    expect(resources.tr.forge?.['tier.look.standard']).toBe('Solmuş plastik, ışık yok.')
   })
 })
 
 describe('T3 · one function, four surfaces', () => {
   const load = () => import('../src/components/keyboard/tierPalette')
 
-  it.each(['en', 'tr'] as const)('%s: tierLookLine reads the catalog (TR falls back to EN while pending)', async (lang) => {
+  it.each(['en', 'tr'] as const)('%s: tierLookLine reads the catalog', async (lang) => {
     const { tierLookLine } = await load()
     await i18n.changeLanguage(lang)
-    for (const [id, en] of Object.entries(EN)) expect(tierLookLine(id as never), id).toBe(i18n.t(`forge:tier.look.${id}`) || en)
-    expect(tierLookLine('primal')).toBe(EN.primal) // pending: the TR page shows the EN line, never a key
+    for (const [id, en] of Object.entries(EN)) expect(tierLookLine(id as never), id).toBe(lang === 'en' ? en : resources.tr.forge?.[`tier.look.${id}`])
+    expect(tierLookLine('primal')).toBe(lang === 'en' ? EN.primal : 'Çatlaklardan kalp atışı gibi atan bir ışık.')
   })
 
-  it('an approved Turkish line reaches the surfaces without code', async () => {
+  it('a catalog line reaches the surfaces without code; a missing TR line falls back to EN, never a key', async () => {
     const { tierLookLine } = await load()
+    const bundle = i18n.getResourceBundle('tr', 'forge') as Record<string, string>
+    const approved = bundle['tier.look.paragon']!
     i18n.addResource('tr', 'forge', 'tier.look.paragon', 'TEST-TR')
     await i18n.changeLanguage('tr')
     expect(tierLookLine('paragon')).toBe('TEST-TR')
-    delete (i18n.getResourceBundle('tr', 'forge') as Record<string, string>)['tier.look.paragon']
+    delete bundle['tier.look.paragon']
     expect(tierLookLine('paragon')).toBe(EN.paragon)
+    i18n.addResource('tr', 'forge', 'tier.look.paragon', approved)
+    expect(tierLookLine('paragon')).toBe(approved)
   })
 
   it('Forge ladder, Inventory, the trial ceremony and the art draw it through tierLookLine', () => {
