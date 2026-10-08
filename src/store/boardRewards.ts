@@ -3,7 +3,8 @@
 // tests/w-tahta-odul.test.ts compares it with the Server's source (a difference is red). Next step (Server slice):
 // the board row carries its own `reward` and this copy goes.
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { LANE_POOL_KEYS } from '@ch/sk-core/rules/rewards'
+import { KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { LANE_POOL_KEYS, laneReward } from '@ch/sk-core/rules/rewards'
 import type { ServerLane } from '../api/sk'
 
 export type LaneReward = { tip: 'keys'; pool: number } | { tip: 'h2o-gold'; h2oPool: number; goldPool: number }
@@ -33,4 +34,12 @@ export const keysPool = (lane: ServerLane): number => {
 export const h2oPool = (lane: ServerLane): number => {
   const r = BOARD_REWARDS[lane]
   return r.tip === 'h2o-gold' ? r.h2oPool : 0
+}
+
+// What a rank on a lane pays: KEYS in key units, H2O and gold rounded to cents.
+export type RankReward = { key: number; h2o: number; gold: number }
+export const rankReward = (lane: ServerLane, rank: number): RankReward => {
+  const r = BOARD_REWARDS[lane]
+  if (r.tip === 'keys') return { key: Math.round(laneReward(rank, r.pool) * KEY_PER_KEYS), h2o: 0, gold: 0 }
+  return { key: 0, h2o: Math.round(laneReward(rank, r.h2oPool) * 100) / 100, gold: 0 }
 }

@@ -5,6 +5,9 @@
 //   O2 the pools behind it: web `DEMO.rewards` = Server `sk.config.ts` `DEMO.rewards`; `LANE_POOL_KEYS`, `PAID_RANKS`
 //      and the curve (`laneReward`, every rank 0…101 for every pool in the table) are the same numbers.
 //   O3 the screens that draw a board reward (Leaderboards, Arcade) read the table, not their own pool.
+//   O4 (W-odul-kalan, Blok 88) a rank's reward is what the Server pays for it: every Fun lane pays H2O AND gold
+//      (`buildCutoffRecord` line, rank 1…101), every KEYS lane the curve in key units; the drawn text carries both
+//      Fun amounts (the column showed H2O only), in EN and TR, and no board screen formats H2O alone.
 // The Server source is read from git (`SK_SERVER_DIR`, default ../Server; `SK_SERVER_REF`, default origin/sk), so a
 // local Server working tree in any state cannot make it green. No Server checkout (CI) = ⚪ not measured (skipped).
 import { execFileSync } from 'node:child_process'
@@ -14,7 +17,11 @@ import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { LANE_POOL_KEYS, PAID_RANKS, laneReward } from '@ch/sk-core/rules/rewards'
-import { BOARD_REWARDS } from '../src/store/boardRewards'
+import { KEY_PER_KEYS, fmtAmount } from '@ch/sk-core/core/format'
+import { setLang } from '../src/i18n'
+import { BOARD_REWARDS, rankReward } from '../src/store/boardRewards'
+import { boardRewardText } from '../src/screens/boardRewardText'
+import type { ServerLane } from '../src/api/sk'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
@@ -28,6 +35,7 @@ type ServerSide = {
   LANE_POOL_KEYS: number
   PAID_RANKS: number
   laneReward: (rank: number, pool?: number, paid?: number) => number
+  buildCutoffRecord: (a: Record<string, unknown>) => { lines: { lane: string; key: number; h2o: number; gold: number }[] }
 }
 
 let tmp = ''
@@ -39,7 +47,7 @@ beforeAll(async () => {
   // The pure rule files only (sk_saf_kural_guard: no prisma, no express), at the ref, outside any working tree.
   const tar = execFileSync('git', ['-C', SERVER, 'archive', REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
-  const kesim = (await import(join(tmp, 'src/features/sk-kesim/kesim.rules.ts'))) as Pick<ServerSide, 'KULVARLAR'>
+  const kesim = (await import(join(tmp, 'src/features/sk-kesim/kesim.rules.ts'))) as Pick<ServerSide, 'KULVARLAR' | 'buildCutoffRecord'>
   const config = (await import(join(tmp, 'src/features/sk-cekirdek/sk.config.ts'))) as Pick<ServerSide, 'DEMO'>
   const rules = (await import(join(tmp, 'src/features/sk-ilerleme/rewards.rules.ts'))) as Pick<ServerSide, 'LANE_POOL_KEYS' | 'PAID_RANKS' | 'laneReward'>
   server = { ...kesim, ...config, ...rules }
@@ -91,5 +99,54 @@ describe('O3 · the screens read the table', () => {
     )
     expect(bad).toEqual([])
     for (const f of SCREENS) expect(readFileSync(resolve(ROOT, f), 'utf8'), f).toMatch(/boardRewards/)
+  })
+})
+
+const FUN_LANES = ['play', 'arcade', 'manip', 'lfa', 'mergeFall', 'arena'] as const satisfies readonly ServerLane[]
+
+describe.skipIf(!PRESENT)('O4 · a rank pays what the Server pays: H2O and gold', () => {
+  it('every Fun lane, rank 1…101: the H2O and the gold of the Server’s cutoff line', () => {
+    for (const lane of FUN_LANES) {
+      for (let rank = 1; rank <= 101; rank++) {
+        const record = server!.buildCutoffRecord({
+          id: 'o4', cutoffAt: 0, windowStart: 0, scheduled: true, craft: null, weekly: null, monthly: null,
+          play: { rank: lane === 'play' ? rank : null, value: null }, [lane]: { rank }, firstKeysPaid: true, solUsd: 150, craftTrades: 0,
+        })
+        const line = record.lines.find((l) => l.lane === lane)!
+        const mine = rankReward(lane, rank)
+        expect(mine, `${lane} #${rank}`).toEqual({ key: 0, h2o: line.h2o, gold: line.gold })
+        if (rank <= 100) expect(mine.gold, `${lane} #${rank} gold`).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('every KEYS lane: the curve on its pool, in key units', () => {
+    for (const [lane, r] of Object.entries(BOARD_REWARDS) as [ServerLane, (typeof BOARD_REWARDS)[ServerLane]][]) {
+      if (r.tip !== 'keys') continue
+      for (let rank = 1; rank <= 101; rank++) expect(rankReward(lane, rank), `${lane} #${rank}`).toEqual({ key: Math.round(server!.laneReward(rank, r.pool) * KEY_PER_KEYS), h2o: 0, gold: 0 })
+    }
+  })
+})
+
+describe('O4 · the drawn reward carries the gold', () => {
+  it('a Fun rank reads "<h2o> H2O · <gold> gold" in EN and TR', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      setLang(lang)
+      for (const lane of FUN_LANES) {
+        const r = rankReward(lane, 1)
+        expect(r.gold).toBeGreaterThan(0)
+        expect(boardRewardText(r), `${lang} ${lane}`).toBe(`${fmtAmount(r.h2o, lang, 2)} H2O · ${fmtAmount(r.gold, lang, 2)} gold`)
+      }
+      expect(boardRewardText({ key: 0, h2o: 0, gold: 0 })).toBe('')
+    }
+    setLang('en')
+  })
+
+  it('no board screen formats H2O alone', () => {
+    for (const f of ['src/screens/Leaderboards.tsx', 'src/screens/Arcade.tsx']) {
+      const src = readFileSync(resolve(ROOT, f), 'utf8')
+      expect(src, f).not.toMatch(/\} H2O|H2O`|h2oPool\(/)
+      expect(src, f).toMatch(/boardRewardText\(/)
+    }
   })
 })
