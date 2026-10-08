@@ -131,12 +131,15 @@ function LaunchForm() {
       <p className="mt-3 flex items-center gap-1.5 text-amber-dim">
         {t('form.devBuy')} <Info id="launch.rug" />
       </p>
-      <div className="mt-1 grid grid-cols-4 gap-1">
-        {DEMO.manipulation.devBuys.map((a) => (
-          <button key={a} type="button" onPointerDown={() => setDevBuy(a)} className={`rounded-sm border px-1 py-1 tabular-nums ${devBuy === a ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
-            {a === 0 ? t('form.devBuyNone') : fmtUsd(a, currentLang())}
-          </button>
-        ))}
+      {/* KARAR 52: the amount is exact ($5,000.00 / $5.000,00), never shortened; a narrow column takes two rows of two. */}
+      <div className="@container mt-1">
+        <div className="grid grid-cols-2 gap-1 @xs:grid-cols-4">
+          {DEMO.manipulation.devBuys.map((a) => (
+            <button key={a} type="button" onPointerDown={() => setDevBuy(a)} className={`whitespace-nowrap rounded-sm border px-1 py-1 tabular-nums ${devBuy === a ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>
+              {a === 0 ? t('form.devBuyNone') : fmtUsd(a, currentLang())}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-amber-dim">

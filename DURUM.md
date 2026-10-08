@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · W-dev-dugme — Lansman "Dev alımı" düğmeleri tutarı kısaltmadan sığar, dal `web-dev-dugme` ← `web-birlesim` e32e5b8, worktree `CryptoHighwayApp-web-dev-dugme` (orkestra local_640730ca; Opus 5.5 · High)
+
+**Ne yapıldı:** `$1,000.00`/`$5,000.00` (TR `$1.000,00`/`$5.000,00`) 1024/1280'de dar form sütununda düğmeden taşıyordu (EN+TR). Orkestra kararı: tutar kısaltılmaz (KARAR 52 kesin değer) → yerleşim sığdırır. `Launch.tsx` dev alımı satırı container query: sütun 20rem altındaysa 2×2, üstündeyse 1×4; düğme içi `whitespace-nowrap`; yazı rolü ve boyutu aynı. Aynı roldeki öteki tutar düğmeleri tarandı: Arcade/ilk adım stake satırı otomatik genişlikli flex (taşmıyor), Lansman detay alım satırı `fmtUsdShort` (kısa biçim) — taramada 0.
+**Kanıt:** `tsc` 0 · eslint `Launch.tsx` 0 hata (1 uyarı satır 565, önceden var) · `vitest run` **71 · 735/735** · 22 ekran × 4 genişlik × EN/TR tarama (feragat kabul edilmiş, `tarama-sonra.jsonl`): self-overflow **0**; kalanlar orkestranın "kalır" dediği gruplar · kareler `karne/web/web-dev-dugme/launch-{en,tr}-{1280,1024,768,390}.png` (1280/1024: 2×2, 768/390: 1×4).
+**Ölçülemedi:** Lansman detay alım satırı ve sahip paneli karesi (oyun içi token gerekir, giriş yok).
+
 ## 2026-10-08 · `web-birlesim` ← `origin/w-tr2` 2fe8cf0 + `origin/web-feragat` b9b7982 (feragat + Şartlar/Gizlilik + KARAR 62 W10), worktree `CryptoHighwayApp-web-birlesim` (orkestra local_640730ca; Opus 5.5 · High) — main push YOK
 
 **Ne yapıldı:** `git merge origin/web-feragat`; 3 çakışma (DURUM, `tr-pending.json`, TR `account.json`), iki taraf korunarak çözüldü (TR çeviri w-tr2'den, yasal etiketler web-feragat'tan, pending üç yönlü küme). Üretilen dosyalar elle seçilmedi: `yasal-ayna --check` Server 2676bc5e ile eşit · `info-tr-al --check` (70f0a1b0) 0 stale. W10 EN çarpanları `Nx` yaptı → w-tr2'nin eski EN'e göre yazılmış **22 TR satırı** KARAR 62'ye çekildi (Nx, kaldıraçta ondalık virgül; EN'de kalkan `dock.server.defaultLeverage` TR'den de kalktı); `karar62-statik` iki satırı ("0.1x", "250.0x") yakaladı, düzeltildi. TR-ONAY'a "Ek 2": feragat/gizlilik TR metinleri (⚖ sunucu metni, dokunulmadı, Reader) + 22 KARAR 62 satırı.
