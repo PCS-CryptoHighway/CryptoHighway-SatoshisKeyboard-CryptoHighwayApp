@@ -1,0 +1,276 @@
+{
+  "origin": "http://127.0.0.1:5207",
+  "at": "2026-10-08T12:55:26.802Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.page",
+      "opened": true,
+      "sheet": {
+        "title": "Your wallet",
+        "pairs": [
+          [
+            "KEYS",
+            "—"
+          ],
+          [
+            "H2O",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.usd",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.gold",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.wallet",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.connect",
+      "opened": true,
+      "sheet": {
+        "title": "Connect your account",
+        "pairs": [
+          [
+            "gold waiting",
+            "—"
+          ],
+          [
+            "Starter pack",
+            "$10,000.00 · 300 gold · 40 H2O"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.connect-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "packs",
+      "info": "packs.currency",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "forge",
+      "info": "forge.recipe",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "forge",
+      "info": "forge.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "ranked/terminal",
+      "terminal": {
+        "networkFeeRow": false,
+        "orderPanel": true
+      },
+      "png": "terminal-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "ranked/terminal",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "ranked/terminal",
+      "info": "craft.battery",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.page",
+      "opened": true,
+      "sheet": {
+        "title": "Cüzdanın",
+        "pairs": [
+          [
+            "KEYS",
+            "—"
+          ],
+          [
+            "H2O",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.usd",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.gold",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.wallet",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.connect",
+      "opened": true,
+      "sheet": {
+        "title": "Hesabını bağla",
+        "pairs": [
+          [
+            "Bekleyen gold",
+            "—"
+          ],
+          [
+            "Başlangıç paketi",
+            "$10.000,00 · 300 gold · 40 H2O"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.connect-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "packs",
+      "info": "packs.currency",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "forge",
+      "info": "forge.recipe",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "forge",
+      "info": "forge.keys",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "ranked/terminal",
+      "terminal": {
+        "networkFeeRow": false,
+        "orderPanel": true
+      },
+      "png": "terminal-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "ranked/terminal",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "ranked/terminal",
+      "info": "craft.battery",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}

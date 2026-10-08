@@ -2,6 +2,31 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-sunucu-deger` ← `origin/w-info-mint-gizle` ff75fda: sunucunun söylemediği iki sayı — emir panelinin ağ ücreti ve ⓘ bakiyeleri sunucudan (Kural 3, KARAR 75 a), worktree `CryptoHighwayApp-w-sunucu-deger`, Vite 5207 (orkestra local_f482ec38, Blok 76; Opus 5.5 · High) — main push YOK
+
+**Ölçüm (Server-birlesim-6 c87231b6):** (i) `OrderPanel.tsx` yerel motoru Ranked "Ağ ücreti"ni `networkFeeInH2O(… DEMO.nft …)` ile tasarım sabitlerinden hesaplıyor, bataryaya ekleyip yerel H2O'dan düşüyordu. Sunucu her teklifte `battery.networkFeeH2o` gönderiyor (`terminal.rules.ts:42` → 0, zincir adımı yok); sunucu paneli bu satırı hiç çizmiyordu. (ii) Ekonomi ekranları ve üst çubuğun açtığı ⓘ'lerden **11**'i bakiyeyi yerel `game.balances`tan okuyordu (ekranlar `GET /sk/wallet`ten): `wallet.page` · `bar.wallet` · `bar.h2o` (orkestranın üçü) + aynı rol `bar.usd` · `bar.gold` · `wallet.keys` · `wallet.connect` · `wallet.starter` · `forge.recipe` · `forge.keys` · `packs.currency`.
+**(1) ✅ kırmızı → kod** (`7972759` → `7bb27db`): `tests/w-sunucu-deger.test.ts` önce 🔴 10/10; `demo-zincir` + iki blok (ekonomi ekranlarının açtığı ⓘ'de `game.balances` okuması 0 · emir panelinde `DEMO.nft`/`rules/nft` 0) önce 🔴. Kod: `serverNetworkFee(battery)` — satır yalnız sunucu ücret alırsa (> 0); yerel motor ücret hesaplamaz ve kesmez. `serverProgress().balances` = ekranın tuttuğu cüzdan cevabı; yardımcılar `content/info/live/balances.ts` (cevap yok → "—"; sunucu KEYS söylemiyorsa `keyUnits null` → KEYS satırı yok, cüzdan ekranı gibi).
+**(2) ✅ mutasyon** (`44e7c97`, `karne/web/w-sunucu-deger/mutasyon.py`): 14 mutasyon + 2 kontrol → **16/16 HELD**, NO COMPILE 0, NOT APPLIED 0.
+**Kanıt:** tsc 0 · `vitest run` **88 dosya · 843/843** (taban 829 + 14) · build ✓ crowd-guard 0 · eslint 0 hata (256 uyarı, taban).
+**(3) kareler** `karne/web/w-sunucu-deger/` (393, kendi PID'li Vite 5207 + başsız Chrome 9387, ikisi de PID ile kapatıldı; konsol hatası 0, taşma 0): `wallet.page` EN+TR "KEYS —" / "H2O —" (oturumsuz ekran "hiçbir şey gösterilmiyor" der; önceden ⓘ yerel 40 H2O basıyordu) · `wallet.connect` EN+TR "gold waiting —" / "Bekleyen gold —" · `/ranked/terminal` EN+TR: ağ ücreti satırı yok. `bar.*` · `wallet.keys` · `packs.currency` · `forge.recipe` · `forge.keys` oturumsuz çizilmiyor; emir panelinin maliyet satırları klavyesiz çizilmiyor → karede **ölçülemedi** (nöbet + mutasyonla sabit). Sunucu cevaplı hâl: **ölçülemedi (oturum yok)**.
+**Deneyim kabulü:** (1) animasyon/efekt dokunulmadı, hitch ölçülemedi · (2) ses/haptik: emir paneli sesleri aynı, ölçülmedi · (3) anatomi: CANLI DEĞERLER aynı rol ve yer; emir panelinde bir satır azaldı (M0'da ağ ücreti satırı yok) · (4) akış: aç / Escape / TAMAM, EN+TR; Ranked terminal açılıyor.
+**Aynı rol taraması (`DEMO.*` / yerel değerden oyuncuya sayı):**
+
+| Yer | Ne basıyor | Durum |
+|---|---|---|
+| `OrderPanel.tsx` Ranked ağ ücreti | `DEMO.nft` fiyatı | ✅ bu dilim (sunucu `battery.networkFeeH2o`) |
+| 11 ⓘ bakiye satırı | yerel `game.balances` | ✅ bu dilim (sunucu cüzdanı) |
+| `lfa/LfaItems.tsx:47` "NFT'ye çevir" basım H2O | `DEMO.nft` | ⏸ LFK yerel motor ekranı; Server'da basım yok (D8) → düğmenin kaderi KARAR ister (eksiltme yasağı) |
+| `Transparency.tsx:484` H2O hazinesi | `DEMO.nft.h2oUsd` + tohumlu model | ⏸ ayrı dilim (sayfa yerel model + `ServerLedger`) |
+| `Leaderboards.tsx:71-83` · `store/cutoff.ts:73-107` ödül havuzları, kira KEYS | `DEMO.rewards.*` | ⏸ yerel kesim; Server havuzlarıyla eşitliği **ölçülmedi** |
+| `BoardPanel.tsx:111` · onboarding `playersLive` | `DEMO.field.playersLive` (3 000 bot alanı) | ⏸ yerel tahta simülasyonu, ayrı dilim |
+| `ConnectStage.tsx:94` + ⓘ `wallet.connect` başlangıç paketi | `DEMO.starterPack` | ✔ Server aynı sabiti okur (`cuzdan.service.ts:132`), fark yok |
+| Arcade / Launch / Manipulation bahis, ücret, süreler | `DEMO.arcade/manipulation` | ✔ yerel motor ekranı ve kuralı aynı kaynak |
+| ⓘ `terminal.*` · `craft.*` · `manip.page` · `launch.page` · `lfa.*` · `vote.*` · `legend.handoff` · `gift.page` · `inventory.nft` bakiyeleri | yerel `game.balances` | ⏸ ekranları da yerel motordan okur (tek sayaç orada da); ekranla birlikte taşınır. `lfa.*` hem yerel hem `ServerLfk` açıyor → ⓘ kaynağı bilmeli, ayrı dilim |
+| ⓘ `bar.usd` "pozisyonlarda" + "gün başı" · `bar.gold` batarya satırları · `bar.wallet` adres | yerel pozisyon / yarışma / klavye / cüzdan | ⏸ bakiye rolü değil; ayrı dilim (adres Server'da yok → KARAR 75 a adayı) |
+
+i18n metni değişmedi (iOS ayna gerekmez; `order.costWithFee` anahtarı katalogda kaldı).
+
 ## 2026-10-08 · `w-info-mint-gizle` ← `origin/w-info-yerel-kalan` bad72e4: KARAR 75 (a) — kaynağı sunucuda olmayan ⓘ canlı satırları gizlenir, worktree `CryptoHighwayApp-w-info-mint-gizle`, Vite 5206 (orkestra local_e98061bc, Blok 74; Opus 5.5 · High) — main push YOK
 
 **Ölçüm:** karar notu üç kapılı ⓘ saydı (`bar.wallet` NFTs · `wallet.page` NFTs + sabit fiyatlı $ · `wallet.activity` Item mints). Genişleyen `demo-zincir` nöbeti (kapısı olan **her** ⓘ, yardımcılar dahil) **11** buldu; ek sekizi aynı rol: `bar.h2o` H2O'nun tasarım fiyatıyla $ değeri · `bar.standard` + `forge.recipe` parşömen sayısına NFT'ye çevrilmiş parşömen eklenir · `inventory.cosmetics` NFT sayısı · `lfa.items` Core NFT sayısı · `inventory.nft` (LFK eşya sayfası açar) basım SOL fiyatı + basım maliyeti · `gift.page` + `craft.fee` H2O ağ ücreti. Server (`Server-birlesim-6` c87231b6): basım yolu 0, ağ ücreti `networkFeeH2o: 0` ve ⓘ'si "no on-chain step… sends the fee as 0 H2O", `h2oUsd` yalnız `sk.config` tasarım sabiti → hepsi KARAR 75 (a). Anahtarlar katalogda kaldı; kapısız `wallet.nfts/sol/rent/value` ve `forge.nft` satırları yerinde (silinmedi).
