@@ -2,7 +2,7 @@
 """W-kaynak-2 guards (`tests/w-kaynak-2.test.ts` + neighbours) mutation run.
 Each mutation puts back a number the page does not show: an LFK sheet that reads this browser's game while the page
 draws the game server's answer (or the wrong server field, or a row the server does not say), the source pick drifting
-from the page's (`own && me`, board with the server crowd), or the wallet address row the server keeps no source for.
+from the page's (`own && me`, board with the server crowd), or the wallet address row the server keeps no source for, or a mint offered while the server mints nothing (KARAR 76).
 The guards must go RED. Controls must stay GREEN. Every mutated tree is type-checked first (`tsc --noEmit`): NO COMPILE
 fails the run. An edit that does not match exactly once is NOT APPLIED and fails the run. Backups go to disk first.
 Usage: python3 karne/web/w-kaynak-2/mutasyon.py
@@ -18,6 +18,8 @@ A = "src/content/info/live/account.ts"
 I = "src/store/sunucu/ilerleme.ts"
 M = "src/store/sunucu/m4.ts"
 L = "src/screens/Lfa.tsx"
+IT = "src/screens/lfa/LfaItems.tsx"
+C = "src/api/config.ts"
 TESTS = ["tests/w-kaynak-2.test.ts", "tests/w-info-mint-gizle.test.ts", "tests/w-sunucu-deger.test.ts", "tests/w-info-tr.test.ts", "tests/info.test.ts", "tests/demo-zincir.test.ts"]
 
 # (name, expect, rule, [(file, old, new), ...])
@@ -79,6 +81,27 @@ MUTATIONS = [
     ]),
     ("M19", "RED", "wallet.handle address row back (same role)", [
         (A, "(c.game.wallet ? [[L('handle'), c.game.wallet.handle]] :", "(c.game.wallet ? [[L('handle'), c.game.wallet.handle], [L('address'), c.game.wallet.address.slice(0, 4)]] :"),
+    ]),
+    ("M20", "RED", "KARAR 76: the mint button drawn again without the switch", [
+        (IT, "            {MINT_ON_SERVER && (\n              <button type=\"button\" disabled={selected.nft != null}", "            {(MINT_ON_SERVER || true) && (\n              <button type=\"button\" disabled={selected.nft != null}"),
+    ]),
+    ("M21", "RED", "KARAR 76: the inventory.nft sheet back without the switch", [
+        (IT, "{MINT_ON_SERVER && <Info id=\"inventory.nft\" />}", "<Info id=\"inventory.nft\" />"),
+    ]),
+    ("M22", "RED", "KARAR 76: a Core NFT mark on the shelf without the switch", [
+        (IT, "{MINT_ON_SERVER && it.nft ? ` · ${t('items.coreNft')}` : ''}", "{it.nft ? ` · ${t('items.coreNft')}` : ''}"),
+    ]),
+    ("M23", "RED", "KARAR 76: the mint address row without the switch", [
+        (IT, "{MINT_ON_SERVER && selected.nft ? <span", "{selected.nft ? <span"),
+    ]),
+    ("M24", "RED", "KARAR 76: the switch born open", [
+        (C, "export const MINT_ON_SERVER: boolean = import.meta.env?.VITE_SK_MINT === 'server'", "export const MINT_ON_SERVER: boolean = import.meta.env?.VITE_SK_MINT !== 'off'"),
+    ]),
+    ("M25", "RED", "KARAR 76: the SOL feed watched for a mint that is not offered", [
+        (IT, "useWatchSymbols(MINT_ON_SERVER ? SOL : NONE)", "useWatchSymbols(SOL)"),
+    ]),
+    ("M26", "RED", "KARAR 76: reforge hidden too (more than the mint goes)", [
+        (IT, "              {t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}", "              {MINT_ON_SERVER && t('detail.reforge', { gold: fmtInt(reforgeCostGold(selected.rarity), currentLang()) })}"),
     ]),
     ("K1", "GREEN", "control: comment reworded", [
         (P, "// Reforges the server counted on each item; an older server sends none (null): no row.", "// Reforges the server counted on each item. An older server sends none (null): no row."),
