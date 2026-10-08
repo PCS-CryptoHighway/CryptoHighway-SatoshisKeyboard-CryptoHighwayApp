@@ -219,10 +219,10 @@ describe('C1 · the cutoff record: Server English kept apart, every lane label f
     for (const id of lanes) for (const lang of LANGS) expect(resources[lang].kesimKayit?.[`kulvar.${id}`], `${lang} ${id}`).toBeTruthy()
   })
 
-  it("the only 'en' in cutoff.ts is the Server summary copy (Blok 105 owns its language)", () => {
+  it("the only 'en' in cutoff.ts is the record's English summary, as the Server stores it (Blok 105; copy closed Blok 112)", () => {
     const src = read('src/store/cutoff.ts')
     const lines = src.split('\n').filter((l) => /'en'/.test(l))
-    expect(lines.every((l) => /serverSummaryKeys|const parts = /.test(l)), lines.join('\n')).toBe(true)
+    expect(lines.every((l) => /const parts = /.test(l)), lines.join('\n')).toBe(true)
   })
 })
 
