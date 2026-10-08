@@ -36,7 +36,8 @@ describe('M1 · the engine builds no English sentence', () => {
         for (const m of code.matchAll(/(['"`])((?:\\.|(?!\1).)*)\1/g)) {
           const s = m[2]!.replace(/\$\{[^}]*\}/g, '')
           if (/^[a-zA-Z]+:[\w.-]+/.test(s)) continue // a catalog key (ns:key), not text
-          if (/[A-Za-z]{2,}[ ,.:;][A-Za-z]{2,}/.test(s)) hits.push(`${i + 1}: ${s}`)
+          // text = a space next to a word ("${n} points" too); code ids ('risk', 'whale-buy', `close-${id}`) have none
+          if (/\s/.test(s) && /[A-Za-z]{2,}/.test(s)) hits.push(`${i + 1}: ${s}`)
         }
       })
     expect(hits).toEqual([])
