@@ -84,7 +84,7 @@ export function buildCutoffRecord(a: {
   }
   if (a.lfa?.rank) {
     const rank = a.lfa.rank
-    lines.push({ lane: 'lfa', label: 'Play · LFK', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.lfaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.lfaGoldPool) * 100) / 100, share: null })
+    lines.push({ lane: 'lfa', label: 'Play · LFA', rank, value: null, key: 0, h2o: Math.round(laneReward(rank, DEMO.rewards.lfaH2OPool) * 100) / 100, gold: Math.round(laneReward(rank, DEMO.rewards.lfaGoldPool) * 100) / 100, share: null })
   }
   if (a.mergeFall?.rank) {
     const rank = a.mergeFall.rank

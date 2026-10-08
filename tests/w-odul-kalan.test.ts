@@ -94,7 +94,7 @@ describe('I3 · no screen draws sk-core’s English cosmetic tables', () => {
 
 // ── Server source ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-type Rec = Record<string, unknown> & { lines: unknown[]; digest?: string; totalKey: number; h2o: number; gold: number; id: string }
+type Rec = Record<string, unknown> & { lines: { lane: string }[]; digest?: string; totalKey: number; h2o: number; gold: number; id: string }
 type ServerSide = {
   COSMETICS: typeof COSMETICS
   STREAK_COSMETICS: typeof STREAK_COSMETICS

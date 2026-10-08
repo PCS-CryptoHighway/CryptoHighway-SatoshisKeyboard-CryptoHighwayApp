@@ -10,7 +10,7 @@ import { fmtAmount, fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { t, useTranslation } from '../i18n'
 import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
-import { COSMETIC_BY_ID, KIND_LABEL } from '@ch/sk-core/rules/cosmetics'
+import { cosmeticBlurb, cosmeticKindLabel } from './cosmeticText'
 import { PACK_CURRENCIES, isPackCurrency, packAmount, type OpeningCurrency, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
 import type { ApiResult } from '../api/client'
 import { openGiftPack, openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
@@ -188,7 +188,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
 
   const reward = opening.reward
   const cosmetic = reward.type === 'cosmetic' ? reward : null
-  const blurb = cosmetic ? COSMETIC_BY_ID[cosmetic.cosmeticId]?.blurb : undefined
+  const blurb = cosmetic ? cosmeticBlurb(cosmetic.cosmeticId) : undefined
   const scrollParts =
     reward.type === 'scrolls'
       ? [
@@ -230,7 +230,7 @@ function Crate({ opening, pack, onClose }: { opening: PackOpening; pack: PackCat
           <div className="mt-3 font-forge text-xl font-bold">{cosmetic ? cosmetic.name : scrollLabel}</div>
           {cosmetic && (
             <div className="mt-1 text-xs text-amber-dim">
-              {KIND_LABEL[cosmetic.kind]}
+              {cosmeticKindLabel(cosmetic.kind)}
               {blurb ? ` · ${blurb}` : ''}
             </div>
           )}

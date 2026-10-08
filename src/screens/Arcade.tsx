@@ -11,7 +11,7 @@ import { AppBar, Flame } from '../components/layout/AppBar'
 import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, poolIdOf, poolScale, type ArcadePool } from '@ch/sk-core/config/arcade-markets'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -20,17 +20,16 @@ import { arcadeBoard, crowdPools, nextRound, payoutMultiple, runningRound, strea
 import { fetchRoundResults } from '../sim/candles'
 import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { makeHandle } from '@ch/sk-core/rules/handles'
-import { laneReward } from '@ch/sk-core/rules/rewards'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useGame, utcDayKey, type ArcadeEntry } from '../store/store'
-import { h2oPool } from '../store/boardRewards'
+import { rankReward } from '../store/boardRewards'
+import { boardRewardText } from './boardRewardText'
 import { currentLang } from '../i18n/lang'
 
 type Filter = 'all' | 60_000 | 300_000 | 900_000
 
 const WATCH = ARCADE_MARKETS.map((m) => m.symbol)
-const ARCADE_H2O_POOL = h2oPool('arcade')
 const minutes = (t: TFunction, ms: number) => t('arcade:unit.minutes', { n: Math.round(ms / 60_000) })
 
 // A stock round needs the US exchange open from its lock to its close.
@@ -541,7 +540,7 @@ export function Arcade() {
                     </span>
                     <span className="flex gap-3">
                       <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit, currentLang())}</span>
-                      <span className="w-20 text-right text-amber-dim">{fmtAmount(laneReward(r.rank, ARCADE_H2O_POOL), currentLang(), 1)} H2O</span>
+                      <span className="shrink-0 whitespace-nowrap text-right text-amber-dim">{boardRewardText(rankReward('arcade', r.rank))}</span>
                     </span>
                   </li>
                 ))}

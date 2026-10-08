@@ -36,10 +36,12 @@ export const h2oPool = (lane: ServerLane): number => {
   return r.tip === 'h2o-gold' ? r.h2oPool : 0
 }
 
-// What a rank on a lane pays: KEYS in key units, H2O and gold rounded to cents.
+// What a rank on a lane pays, as the Server's cutoff line pays it (kesim.rules buildCutoffRecord): KEYS in key units;
+// a Fun lane pays H2O AND gold, each rounded to cents (tests/w-tahta-odul.test.ts O4).
 export type RankReward = { key: number; h2o: number; gold: number }
+const cents = (n: number) => Math.round(n * 100) / 100
 export const rankReward = (lane: ServerLane, rank: number): RankReward => {
   const r = BOARD_REWARDS[lane]
   if (r.tip === 'keys') return { key: Math.round(laneReward(rank, r.pool) * KEY_PER_KEYS), h2o: 0, gold: 0 }
-  return { key: 0, h2o: Math.round(laneReward(rank, r.h2oPool) * 100) / 100, gold: 0 }
+  return { key: 0, h2o: cents(laneReward(rank, r.h2oPool)), gold: cents(laneReward(rank, r.goldPool)) }
 }

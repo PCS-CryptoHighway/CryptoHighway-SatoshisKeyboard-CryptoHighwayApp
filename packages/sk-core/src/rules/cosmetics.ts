@@ -20,7 +20,7 @@ export const COSMETICS: readonly CosmeticDef[] = [
   { id: 'badge-nonce-hunter', kind: 'badge', name: 'Nonce Hunter', rarity: 'epic', blurb: 'Kept trying until the hash fit.' },
   { id: 'badge-first-light', kind: 'badge', name: 'First Light', rarity: 'relic', blurb: 'Woke a keyboard that slept since 2009.' },
   { id: 'frame-scanline', kind: 'frame', name: 'Scanline', rarity: 'common', blurb: 'A thin CRT border.' },
-  { id: 'frame-forge-iron', kind: 'frame', name: 'Forge Iron', rarity: 'rare', blurb: 'Hammered at the anvil.' },
+  { id: 'frame-forge-iron', kind: 'frame', name: 'Anvil Iron', rarity: 'rare', blurb: 'Hammered at the anvil.' },
   { id: 'frame-merkle', kind: 'frame', name: 'Merkle Root', rarity: 'epic', blurb: 'Every branch leads back to you.' },
   { id: 'frame-sealed-vault', kind: 'frame', name: 'Sealed Vault', rarity: 'relic', blurb: 'Locked, audited, unchangeable.' },
   { id: 'pfp-keycap-skull', kind: 'pfp', name: 'Keycap Skull', rarity: 'common', blurb: 'Printed on a spare cap.' },

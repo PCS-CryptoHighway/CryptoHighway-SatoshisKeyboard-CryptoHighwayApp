@@ -4,14 +4,15 @@ import { ServerLine } from '../components/guide/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
-import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
 import { laneReward } from '@ch/sk-core/rules/rewards'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import type { MyLane } from '../api/ilerleme'
 import type { ServerLane } from '../api/sk'
-import { BOARD_REWARDS, keysPool } from '../store/boardRewards'
+import { keysPool, rankReward } from '../store/boardRewards'
+import { boardRewardText } from './boardRewardText'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
@@ -69,14 +70,10 @@ function serverLaneOf(lane: Lane, period: Period): ServerLane | null {
 const TEAM_POOL = keysPool('team')
 
 // The server's pools (store/boardRewards.ts, kept equal to the Server's lane table): the reward is the lane's rule,
-// read off the server's rank.
+// read off the server's rank; a Fun lane shows its H2O and its gold.
 function rewardText(lane: Lane, period: Period, rank: number): string {
   const id = serverLaneOf(lane, period)
-  if (!id) return ''
-  const pool = BOARD_REWARDS[id]
-  if (pool.tip === 'h2o-gold') return rank <= 100 ? `${fmtAmount(laneReward(rank, pool.h2oPool), currentLang(), 1)} H2O` : ''
-  const r = laneReward(rank, pool.pool)
-  return r > 0 ? fmtKeys(Math.round(r * KEY_PER_KEYS), currentLang(), 2) : ''
+  return id ? boardRewardText(rankReward(id, rank)) : ''
 }
 
 function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
@@ -87,10 +84,7 @@ function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]
 type View = { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null }
 
 // What today's cutoff would pay the player's place, as the server computed it (`preview`, KEYS in key units).
-function previewText(p: MyLane['preview']): string {
-  if (p.key > 0) return fmtKeys(p.key, currentLang(), 2)
-  return p.h2o > 0 ? `${fmtAmount(p.h2o, currentLang(), 1)} H2O` : ''
-}
+const previewText = (p: MyLane['preview']): string => boardRewardText(p)
 
 // The player's own row: the crowd board's `me` when the server sent rows, else the player's place on that lane from
 // GET /sk/boards/me (no other player is drawn for it, and no count unless the crowd board gave one).
@@ -249,7 +243,7 @@ export function Leaderboards() {
                         {r.tier && <KeyboardIcon tier={r.tier} size={22} />}
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
                         <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value, t)}</span>
-                        <span className="hidden w-24 text-right text-amber sm:inline">{r.reward}</span>
+                        <span className="hidden w-40 shrink-0 whitespace-nowrap text-right text-amber sm:inline">{r.reward}</span>
                       </span>
                     </li>
                   ))}
@@ -268,7 +262,7 @@ export function Leaderboards() {
                       <span className="w-14">#{fmtInt(board.you.rank, currentLang())}</span>
                       <span className="min-w-0 flex-1 truncate">{board.you.handle}</span>
                       <span>{formatValue(lane, board.you.value, t)}</span>
-                      <span className="hidden w-24 text-right sm:inline">{board.you.reward}</span>
+                      <span className="hidden w-40 shrink-0 whitespace-nowrap text-right sm:inline">{board.you.reward}</span>
                     </div>
                   </div>
                 )}
