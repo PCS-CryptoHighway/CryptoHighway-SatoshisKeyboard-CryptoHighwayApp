@@ -85,9 +85,12 @@ export function FirstSteps({ onGo, full = false }: { onGo?: () => void; full?: b
                 key={step.id}
                 className={`grid grid-cols-[3.2rem_1fr_auto] items-center gap-2 rounded-sm px-1.5 py-1 ${step.current ? 'border border-amber bg-amber/10' : ''}`}
               >
-                <span className={`tabular-nums ${step.done ? 'text-data' : 'text-amber-dim'}`}>{step.done ? '✓' : `${all ? i + 1 : (progress?.done ?? 0) + i + 1}.`}</span>
+                <span className="tabular-nums text-amber-dim">{`${all ? i + 1 : (progress?.done ?? 0) + i + 1}.`}</span>
                 <span className="min-w-0">
-                  <span className={`block truncate font-bold ${step.done ? 'text-data' : 'text-amber'}`}>{stepText(step, 'title')}</span>
+                  <span className={`block truncate font-bold ${step.done ? 'text-data' : 'text-amber'}`}>
+                    {step.done ? '✓ ' : ''}
+                    {stepText(step, 'title')}
+                  </span>
                   <span className="block truncate text-[10px] text-amber-dim">{stepText(step, 'body')}</span>
                 </span>
                 <span className="flex items-center gap-1">

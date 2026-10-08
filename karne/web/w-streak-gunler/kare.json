@@ -1,0 +1,100 @@
+{
+  "origin": "http://localhost:5207",
+  "at": "2026-10-08T11:11:53.746Z",
+  "rows": [
+    {
+      "lang": "en",
+      "blocks": [
+        "STREAK & QUESTS",
+        "DAILY STREAK",
+        "YOUR FIRST STEPS",
+        "DAILY GOLD",
+        "LAST 28 DAYS",
+        "MILESTONES",
+        "QUESTS",
+        "THE FIRST WEEK",
+        "NOTIFICATIONS"
+      ],
+      "calendar": [
+        "LAST 28 DAYS",
+        "i",
+        "The game server keeps this for a signed-in player. Nothing is counted in this browser."
+      ],
+      "week": [
+        "THE FIRST WEEK",
+        "i",
+        "The game server keeps this for a signed-in player. Nothing is counted in this browser."
+      ],
+      "steps": [
+        "YOUR FIRST STEPS",
+        "i",
+        "The game server keeps this for a signed-in player. Nothing is counted in this browser."
+      ],
+      "overflow": 0,
+      "height": 1459,
+      "png": "streak-en-393.png",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "blocks": [
+        "STREAK & GÖREVLER",
+        "DAILY STREAK",
+        "İLK ADIMLARIN",
+        "GÜNLÜK GOLD",
+        "SON 28 GÜN",
+        "KİLOMETRE TAŞLARI",
+        "GÖREVLER",
+        "İLK HAFTA",
+        "BİLDİRİMLER"
+      ],
+      "calendar": [
+        "SON 28 GÜN",
+        "i",
+        "Oyun sunucusu bunu giriş yapmış bir oyuncu için tutar. Bu tarayıcıda hiçbir şey sayılmaz."
+      ],
+      "week": [
+        "İLK HAFTA",
+        "i",
+        "Oyun sunucusu bunu giriş yapmış bir oyuncu için tutar. Bu tarayıcıda hiçbir şey sayılmaz."
+      ],
+      "steps": [
+        "İLK ADIMLARIN",
+        "i",
+        "Oyun sunucusu bunu giriş yapmış bir oyuncu için tutar. Bu tarayıcıda hiçbir şey sayılmaz."
+      ],
+      "overflow": 0,
+      "height": 1443,
+      "png": "streak-tr-393.png",
+      "errors": []
+    },
+    {
+      "m0": true,
+      "opened": true,
+      "phone": {
+        "x": 25,
+        "y": 620.015625,
+        "w": 393,
+        "h": 796,
+        "full": 2527
+      },
+      "blocks": [
+        "DAILY STREAK",
+        "YOUR FIRST STEPS",
+        "DAILY GOLD",
+        "LAST 28 DAYS",
+        "MILESTONES",
+        "QUESTS",
+        "THE FIRST WEEK",
+        "NOTIFICATIONS"
+      ],
+      "pngs": [
+        "m0-streak-1.png",
+        "m0-streak-2.png",
+        "m0-streak-3.png",
+        "m0-streak-4.png"
+      ],
+      "errors": []
+    }
+  ]
+}
