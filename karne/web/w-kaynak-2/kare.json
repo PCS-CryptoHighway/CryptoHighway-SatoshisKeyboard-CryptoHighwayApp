@@ -1,0 +1,404 @@
+{
+  "origin": "http://127.0.0.1:5209",
+  "at": "2026-10-08T13:20:03.652Z",
+  "rows": [
+    {
+      "lang": "en",
+      "wallet": true
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": true,
+      "sheet": {
+        "title": "LFK",
+        "pairs": [
+          [
+            "Runs today",
+            "0"
+          ],
+          [
+            "Best today",
+            "—"
+          ],
+          [
+            "LFK items",
+            "0"
+          ],
+          [
+            "Focus session",
+            "none running"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.board",
+      "opened": true,
+      "sheet": {
+        "title": "LFK board",
+        "pairs": [
+          [
+            "Your best today",
+            "no run yet"
+          ],
+          [
+            "Runs today",
+            "0"
+          ],
+          [
+            "Cutoff in",
+            "10:40:56"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.board-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": true,
+      "sheet": {
+        "title": "LFK items",
+        "pairs": [
+          [
+            "Items",
+            "0"
+          ],
+          [
+            "Equipped",
+            "0 of 3"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.items-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.drops",
+      "opened": true,
+      "sheet": {
+        "title": "Drops",
+        "pairs": [
+          [
+            "Drop bonus from items",
+            "+0.0%"
+          ],
+          [
+            "Chance at combo 10 · 40",
+            "20% · 50%"
+          ],
+          [
+            "Sure first item",
+            "next reflex roll"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.drops-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.combo",
+      "opened": true,
+      "sheet": {
+        "title": "Combo window",
+        "pairs": [
+          [
+            "Window at combo 0",
+            "1.70 s"
+          ],
+          [
+            "Longest window",
+            "2.80 s"
+          ],
+          [
+            "Slower drain from items",
+            "0.0%"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.combo-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.powers",
+      "opened": true,
+      "sheet": {
+        "title": "Active powers",
+        "pairs": [
+          [
+            "Slot 1",
+            "empty"
+          ],
+          [
+            "Slot 2",
+            "empty"
+          ],
+          [
+            "Slot 3",
+            "empty"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.powers-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.grade",
+      "opened": true,
+      "sheet": {
+        "title": "Run grade",
+        "pairs": [],
+        "overflow": 0
+      },
+      "png": "lfa.grade-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "bar.wallet",
+      "opened": true,
+      "sheet": {
+        "title": "Your wallet",
+        "pairs": [
+          [
+            "KEYS",
+            "—"
+          ],
+          [
+            "H2O",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "bar.wallet-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "",
+      "info": "wallet.handle",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "wallet": true
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.page",
+      "opened": true,
+      "sheet": {
+        "title": "LFK",
+        "pairs": [
+          [
+            "Bugünkü koşular",
+            "0"
+          ],
+          [
+            "Bugünün en iyisi",
+            "—"
+          ],
+          [
+            "LFK eşyaları",
+            "0"
+          ],
+          [
+            "Odak seansı",
+            "süren seans yok"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.board",
+      "opened": true,
+      "sheet": {
+        "title": "LFK tablosu",
+        "pairs": [
+          [
+            "Bugünkü en iyin",
+            "henüz koşu yok"
+          ],
+          [
+            "Bugünkü koşular",
+            "0"
+          ],
+          [
+            "Kesime kalan",
+            "10:40:21"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.board-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": true,
+      "sheet": {
+        "title": "LFK eşyaları",
+        "pairs": [
+          [
+            "Eşyalar",
+            "0"
+          ],
+          [
+            "Kuşanılı",
+            "0 / 3"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.items-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.drops",
+      "opened": true,
+      "sheet": {
+        "title": "Düşüşler",
+        "pairs": [
+          [
+            "Eşyalardan düşüş bonusu",
+            "+%0,0"
+          ],
+          [
+            "Kombo 10 · 40 şansı",
+            "%20 · %50"
+          ],
+          [
+            "Garantili ilk eşya",
+            "sonraki refleks zarı"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.drops-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.combo",
+      "opened": true,
+      "sheet": {
+        "title": "Kombo penceresi",
+        "pairs": [
+          [
+            "Kombo 0 iken pencere",
+            "1,70 sn"
+          ],
+          [
+            "En uzun pencere",
+            "2,80 sn"
+          ],
+          [
+            "Eşyalardan daha yavaş boşalma",
+            "%0,0"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.combo-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.powers",
+      "opened": true,
+      "sheet": {
+        "title": "Aktif güçler",
+        "pairs": [
+          [
+            "Yuva 1",
+            "boş"
+          ],
+          [
+            "Yuva 2",
+            "boş"
+          ],
+          [
+            "Yuva 3",
+            "boş"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.powers-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.grade",
+      "opened": true,
+      "sheet": {
+        "title": "Koşu notu",
+        "pairs": [],
+        "overflow": 0
+      },
+      "png": "lfa.grade-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "bar.wallet",
+      "opened": true,
+      "sheet": {
+        "title": "Cüzdanın",
+        "pairs": [
+          [
+            "KEYS",
+            "—"
+          ],
+          [
+            "H2O",
+            "—"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "bar.wallet-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "",
+      "info": "wallet.handle",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
