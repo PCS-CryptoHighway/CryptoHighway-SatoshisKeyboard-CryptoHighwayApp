@@ -1,0 +1,260 @@
+{
+  "origin": "http://127.0.0.1:5206",
+  "at": "2026-10-08T12:38:47.623Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.wallet",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.page",
+      "opened": true,
+      "sheet": {
+        "title": "Your wallet",
+        "pairs": [
+          [
+            "KEYS",
+            "0.00 KEYS"
+          ],
+          [
+            "H2O",
+            "0 H2O"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "wallet",
+      "info": "wallet.activity",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "forge",
+      "info": "forge.recipe",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "inventory",
+      "info": "inventory.cosmetics",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "invite",
+      "info": "gift.page",
+      "opened": true,
+      "sheet": {
+        "title": "Gift H2O",
+        "pairs": [
+          [
+            "Your H2O",
+            "0 H2O"
+          ],
+          [
+            "Waiting to be claimed",
+            "0 · 0 H2O"
+          ],
+          [
+            "Next return in",
+            "Nothing waiting"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "gift.page-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": true,
+      "sheet": {
+        "title": "LFK items",
+        "pairs": [
+          [
+            "Items",
+            "0"
+          ],
+          [
+            "Equipped",
+            "0 of 3"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.items-en-393.png"
+    },
+    {
+      "lang": "en",
+      "page": "lfk",
+      "info": "inventory.nft",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.wallet",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "bar.h2o",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.page",
+      "opened": true,
+      "sheet": {
+        "title": "Cüzdanın",
+        "pairs": [
+          [
+            "KEYS",
+            "0,00 KEYS"
+          ],
+          [
+            "H2O",
+            "0 H2O"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "wallet.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "wallet",
+      "info": "wallet.activity",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "forge",
+      "info": "forge.recipe",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "inventory",
+      "info": "inventory.cosmetics",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "invite",
+      "info": "gift.page",
+      "opened": true,
+      "sheet": {
+        "title": "H2O hediye et",
+        "pairs": [
+          [
+            "H2O'n",
+            "0 H2O"
+          ],
+          [
+            "Alınmayı bekleyen",
+            "0 · 0 H2O"
+          ],
+          [
+            "Sıradaki iadeye",
+            "Bekleyen yok"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "gift.page-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "lfa.items",
+      "opened": true,
+      "sheet": {
+        "title": "LFK eşyaları",
+        "pairs": [
+          [
+            "Eşyalar",
+            "0"
+          ],
+          [
+            "Kuşanılı",
+            "0 / 3"
+          ]
+        ],
+        "overflow": 0
+      },
+      "png": "lfa.items-tr-393.png"
+    },
+    {
+      "lang": "tr",
+      "page": "lfk",
+      "info": "inventory.nft",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "craft.fee",
+      "opened": false,
+      "sheet": null,
+      "png": null
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}
