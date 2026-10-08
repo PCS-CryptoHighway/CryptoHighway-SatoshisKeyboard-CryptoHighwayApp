@@ -2,9 +2,9 @@
 """W-paket-113 guards (`tests/w-paket-113.test.ts` P1-P3 F1-F2 L1 A1 K1 + w-tr-yatirilan, w-info-101, w-odul-kalan,
 i18n-parite, tr-buyuk-harf) mutation run (Blok 119: the Server 113 mirror, the Arcade round copies, the streak flame).
 M1 breaks the paket copy, M8 the TR number suffix (iOS 117: decimals, -ki), M2 the pack name/odds/capitals, M3 the forge NO_* single source, M4 the Legend reason and the
-handoff price places, M5 the cutoff gold given, M6 one key per Arcade role, M7 the flame over Escape.
+handoff price places, M5 the cutoff gold given, M6 one key per Arcade role, M7 the flame over Escape, M9 the crypto event question (Server 118).
 Controls (a comment in Packs, a comment in Legend) must stay GREEN.
-Runs against SK_SERVER_DIR/SK_SERVER_REF (default ../Server-tr-paket-forge @ b59befa4, Server Blok 113).
+Runs against SK_SERVER_DIR/SK_SERVER_REF (default ../Server-tr-tek-cumle @ a527bcc7, Server Blok 118 ⊇ 113).
 Every mutated tree is type-checked first (`tsc --noEmit`): NO COMPILE fails the run. An edit that does not match
 exactly once is NOT APPLIED and fails the run. Backups go to disk first.
 Usage: python3 karne/web/w-paket-113/mutasyon.py
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-ENV = {**os.environ, "SK_SERVER_DIR": os.environ.get("SK_SERVER_DIR", "../Server-tr-paket-forge"), "SK_SERVER_REF": os.environ.get("SK_SERVER_REF", "b59befa4")}
+ENV = {**os.environ, "SK_SERVER_DIR": os.environ.get("SK_SERVER_DIR", "../Server-tr-tek-cumle"), "SK_SERVER_REF": os.environ.get("SK_SERVER_REF", "a527bcc7")}
 PKT = "src/i18n/tr/paket.json"
 PK = "src/screens/Packs.tsx"
 FEN = "src/i18n/en/forge.json"
@@ -35,7 +35,10 @@ ST = "src/screens/onboarding/ArcadeStage.tsx"
 ART = "src/i18n/tr/arcadeScreen.json"
 FA = "src/screens/onboarding/flameAnchor.ts"
 SE = "src/i18n/sayiEki.ts"
-TESTS = ["tests/w-sayi-eki.test.ts", "tests/w-paket-113.test.ts", "tests/w-tr-yatirilan.test.ts", "tests/w-info-101.test.ts", "tests/w-odul-kalan.test.ts", "tests/i18n-parite.test.ts", "tests/tr-buyuk-harf.test.ts"]
+EV = "src/screens/Events.tsx"
+EQ = "src/screens/eventQuestion.ts"
+ETR = "src/i18n/tr/events.json"
+TESTS = ["tests/w-events-strike.test.ts", "tests/w-ns-ayrim.test.ts", "tests/w-sayi-eki.test.ts", "tests/w-paket-113.test.ts", "tests/w-tr-yatirilan.test.ts", "tests/w-info-101.test.ts", "tests/w-odul-kalan.test.ts", "tests/i18n-parite.test.ts", "tests/tr-buyuk-harf.test.ts"]
 
 # (name, expect, rule, [(file, old, new), ...])
 MUTATIONS = [
@@ -69,6 +72,10 @@ MUTATIONS = [
     ("M8c", "RED", "-ki back in vowel harmony", [(SE, "    if (kiYeri && (h === 'i' || h === 'ı')) {", "    if (kiYeri && h === 'x') {")]),
     ("M8d", "RED", "genitive + ki read as possessive", [(SE, " || (kalan[0] === 'n' && kalan[1] === 'k')) return ['ilgi', kalan]", ") return ['ilgi', kalan]")]),
     ("M8e", "RED", "probe pinned back to the 64-claim table", [("tests/w-sayi-eki.test.ts", "const IOS_SHA = '1c68141c'", "const IOS_SHA = 'a97b2142'")]),
+    ("M9a", "RED", "event card back on the sk-core title", [(EV, '<h2 className="mt-1 text-sm font-bold text-amber">{eventQuestion(m, currentLang())}</h2>', '<h2 className="mt-1 text-sm font-bold text-amber">{m.title}</h2>')]),
+    ("M9b", "RED", "open position row back on the sk-core title", [(EV, "{m ? eventQuestion(m, currentLang()) : t('positions.closedMarket')}", "{m?.title ?? t('positions.closedMarket')}")]),
+    ("M9c", "RED", "price and hour swapped in the question", [(EQ, "p2: `$${fmtPrice(m.line.price, lang)}`, p3: hour", "p2: hour, p3: `$${fmtPrice(m.line.price, lang)}`")]),
+    ("M9d", "RED", "TR question back to the old order", [(ETR, '"soru": "{{p1}}, {{p3}} UTC\'de {{p2}} üstünde mi?"', '"soru": "{{p1}}, {{p2}} UTC\'de {{p3}} üstünde mi?"')]),
     ("C1", "GREEN", "control: a comment in Packs", [(PK, "function PackCard(", "// control\nfunction PackCard(")]),
     ("C2", "GREEN", "control: a comment in Legend", [(LG, "export function Legend() {", "// control\nexport function Legend() {")]),
 ]

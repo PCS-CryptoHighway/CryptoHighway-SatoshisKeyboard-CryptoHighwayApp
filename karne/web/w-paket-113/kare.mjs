@@ -3,7 +3,8 @@
 // pool sides of the round) at 393 and 1280, reached through the presenter's "Jump to beat" (dev build, ?presenter=1),
 // then the panel is closed (Option+Shift+D). Packs, Forge and Legend as a visitor sees them (no session: the game
 // server answers 401 there, so the pack cards, the anvil's refusal and the Legend reason are not reachable here).
-// M0 beside: arcade, packs, forge, legend.
+// Events (8b: the crypto question is the Server's events:soru; TR reads the hour before the price).
+// M0 beside: arcade, packs, forge, legend, events.
 // Usage: node kare.mjs <cdp-port> <origin> <out> <m0-html>
 import { writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -92,6 +93,7 @@ const FRAMES = [
   ['packs', '/fun/packs', null, 0],
   ['forge', '/fun/forge', null, 0],
   ['legend', '/fun/legend', null, 0],
+  ['events', '/fun/events', null, 0],
 ]
 for (const [name, path, beat, wait] of FRAMES) {
   for (const width of name === 'strike-locked' ? [393, 1280] : [393]) {
@@ -120,7 +122,7 @@ for (const [name, path, beat, wait] of FRAMES) {
     }
   }
 }
-for (const scr of ['arcade', 'packs', 'forge', 'legend']) {
+for (const scr of ['arcade', 'packs', 'forge', 'legend', 'events']) {
   const s = await session()
   await s.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1100, deviceScaleFactor: 2, mobile: false })
   await s.send('Page.navigate', { url: `file://${resolve(m0)}` })
