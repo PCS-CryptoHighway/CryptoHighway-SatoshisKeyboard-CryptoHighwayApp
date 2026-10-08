@@ -5,15 +5,18 @@ import { tierName } from '@ch/sk-core/rules/keyboard'
 import { flowTotals } from '@ch/sk-core/rules/perps-flow'
 import { useChat } from '../../../store/chatRuntime'
 import { usePerpsFeed } from '../../../store/perpsFlow'
+import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap } from './types'
 
 // Live values for the AI agent, Perps flow and social sheets.
+
+const L = liveT('liveAgent')
 
 const equippedTier = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)?.tier ?? null
 
 const priceOf = (ctx: LiveCtx, symbol: string) => {
   const q = ctx.quote(symbol)
-  return q ? `$${fmtPrice(q.price, 'en')}` : '…'
+  return q ? `$${fmtPrice(q.price, lang())}` : '…'
 }
 
 export const AGENT_LIVE: LiveMap = {
@@ -21,28 +24,28 @@ export const AGENT_LIVE: LiveMap = {
     const tier = equippedTier(ctx)
     const scope = scopeOf(tier)
     return [
-      ['Scope', tierName(tier ?? 'standard')],
-      ['Watching', `${ctx.game.agent.watches.length} of ${scope.watches}`],
-      ['Conditions', `${ctx.game.agent.conditions.length} of ${scope.conditions}`],
-      ['Readings', scope.deep ? 'deep' : 'brief'],
+      [L('panel.scope'), tierName(tier ?? 'standard')],
+      [L('panel.watching'), L('nOfMax', { n: fmtInt(ctx.game.agent.watches.length, lang()), max: fmtInt(scope.watches, lang()) })],
+      [L('panel.conditions'), L('nOfMax', { n: fmtInt(ctx.game.agent.conditions.length, lang()), max: fmtInt(scope.conditions, lang()) })],
+      [L('panel.readings'), scope.deep ? L('panel.deep') : L('panel.brief')],
     ]
   },
   'agent.scope': (ctx) => {
     const tier = equippedTier(ctx)
     const scope = scopeOf(tier)
     return [
-      ['Your keyboard', tierName(tier ?? 'standard')],
-      ['Markets at once', fmtInt(scope.watches, 'en')],
-      ['Conditions at once', fmtInt(scope.conditions, 'en')],
-      ['Deep readings', scope.deep ? 'yes' : 'from Ancient'],
+      [L('scope.keyboard'), tierName(tier ?? 'standard')],
+      [L('scope.markets'), fmtInt(scope.watches, lang())],
+      [L('scope.conditions'), fmtInt(scope.conditions, lang())],
+      [L('scope.deep'), scope.deep ? L('yes') : L('scope.fromAncient')],
     ]
   },
   'agent.watch': (ctx) =>
-    ctx.game.agent.watches.length > 0 ? ctx.game.agent.watches.map((m): [string, string] => [m, priceOf(ctx, MARKET_BY_ID[m].symbol)]) : [['Watching', 'nothing yet']],
+    ctx.game.agent.watches.length > 0 ? ctx.game.agent.watches.map((m): [string, string] => [m, priceOf(ctx, MARKET_BY_ID[m].symbol)]) : [[L('panel.watching'), L('watch.none')]],
   'agent.conditions': (ctx) =>
     ctx.game.agent.conditions.length > 0
-      ? ctx.game.agent.conditions.map((c): [string, string] => [`${c.market} ${c.op} $${fmtPrice(c.price, 'en')}`, `now ${priceOf(ctx, MARKET_BY_ID[c.market].symbol)}${c.then ? ` · then ${c.then}` : ''}`])
-      : [['Conditions', 'none waiting']],
+      ? ctx.game.agent.conditions.map((c): [string, string] => [`${c.market} ${c.op} $${fmtPrice(c.price, lang())}`, L(c.then ? 'cond.nowThen' : 'cond.now', { price: priceOf(ctx, MARKET_BY_ID[c.market].symbol), then: c.then })])
+      : [[L('panel.conditions'), L('cond.none')]],
   'agent.realtx': (ctx) => [
     ['SOL', priceOf(ctx, 'SOLUSDT')],
     ['JUP', priceOf(ctx, 'JUPUSDT')],
@@ -51,23 +54,23 @@ export const AGENT_LIVE: LiveMap = {
   ],
   'perps.flow': (ctx) => {
     const events = usePerpsFeed.getState().events
-    if (events.length === 0) return [['Flow', 'OFFLINE']]
+    if (events.length === 0) return [[L('flow.title'), L('flow.offline')]]
     const totals = flowTotals(events, ctx.now, 10 * 60_000)
     return [
-      ['Longs liquidated, 10 min', fmtUsdShort(totals.longsUsd, 'en')],
-      ['Shorts liquidated, 10 min', fmtUsdShort(totals.shortsUsd, 'en')],
-      ['Big opens, 10 min', fmtInt(totals.opens, 'en')],
+      [L('flow.longs'), fmtUsdShort(totals.longsUsd, lang())],
+      [L('flow.shorts'), fmtUsdShort(totals.shortsUsd, lang())],
+      [L('flow.opens'), fmtInt(totals.opens, lang())],
     ]
   },
   'social.chat': () => {
     const chat = useChat.getState()
     return [
-      ['Messages in the room', fmtInt(chat.messages.length, 'en')],
-      ['Mentions of you', fmtInt(chat.mentions, 'en')],
+      [L('chat.messages'), fmtInt(chat.messages.length, lang())],
+      [L('chat.mentions'), fmtInt(chat.mentions, lang())],
     ]
   },
   'social.board': (ctx) => [
-    ['Following', `${fmtInt(ctx.game.social.following.length, 'en')} of 20`],
-    ['Latest follows', ctx.game.social.following.slice(0, 3).map((f) => f.handle).join(', ') || 'nobody yet'],
+    [L('board.following'), L('nOfMax', { n: fmtInt(ctx.game.social.following.length, lang()), max: fmtInt(20, lang()) })],
+    [L('board.latest'), ctx.game.social.following.slice(0, 3).map((f) => f.handle).join(', ') || L('board.nobody')],
   ],
 }
