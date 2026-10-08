@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W-paket-113 guards (`tests/w-paket-113.test.ts` P1-P3 F1-F2 L1 A1 K1 + w-tr-yatirilan, w-info-101, w-odul-kalan,
 i18n-parite, tr-buyuk-harf) mutation run (Blok 119: the Server 113 mirror, the Arcade round copies, the streak flame).
-M1 breaks the paket copy, M2 the pack name/odds/capitals, M3 the forge NO_* single source, M4 the Legend reason and the
+M1 breaks the paket copy, M8 the TR number suffix (iOS 117: decimals, -ki), M2 the pack name/odds/capitals, M3 the forge NO_* single source, M4 the Legend reason and the
 handoff price places, M5 the cutoff gold given, M6 one key per Arcade role, M7 the flame over Escape.
 Controls (a comment in Packs, a comment in Legend) must stay GREEN.
 Runs against SK_SERVER_DIR/SK_SERVER_REF (default ../Server-tr-paket-forge @ b59befa4, Server Blok 113).
@@ -34,7 +34,8 @@ SEN = "src/i18n/en/strike.json"
 ST = "src/screens/onboarding/ArcadeStage.tsx"
 ART = "src/i18n/tr/arcadeScreen.json"
 FA = "src/screens/onboarding/flameAnchor.ts"
-TESTS = ["tests/w-paket-113.test.ts", "tests/w-tr-yatirilan.test.ts", "tests/w-info-101.test.ts", "tests/w-odul-kalan.test.ts", "tests/i18n-parite.test.ts", "tests/tr-buyuk-harf.test.ts"]
+SE = "src/i18n/sayiEki.ts"
+TESTS = ["tests/w-sayi-eki.test.ts", "tests/w-paket-113.test.ts", "tests/w-tr-yatirilan.test.ts", "tests/w-info-101.test.ts", "tests/w-odul-kalan.test.ts", "tests/i18n-parite.test.ts", "tests/tr-buyuk-harf.test.ts"]
 
 # (name, expect, rule, [(file, old, new), ...])
 MUTATIONS = [
@@ -63,6 +64,11 @@ MUTATIONS = [
     ("M6d", "RED", "TR keys hint back to -de", [(ART, '"↑ ve ↓ da çalışır."', '"↑ ve ↓ de çalışır."')]),
     ("M7a", "RED", "flame box overlaps the key again", [(FA, "bottom: key.top }", "bottom: key.top + key.height * 0.7 }")]),
     ("M7b", "RED", "day line may wrap again", [(ST, '<span className="glow whitespace-nowrap">', '<span className="glow">')]),
+    ("M8a", "RED", "decimal comma dropped again (1,00 read yüz)", [(SE, "basamak = v >= 0 && v + 1 < govde.length ? govde.slice(v + 1).filter(c => c !== '.') : govde.filter(c => c !== '.' && c !== ',')", "basamak = govde.filter(c => c !== '.' && c !== ',')")]),
+    ("M8b", "RED", "the comma read as a thousands separator", [(SE, "const v = govde.lastIndexOf(',')", "const v = govde.lastIndexOf('.')")]),
+    ("M8c", "RED", "-ki back in vowel harmony", [(SE, "    if (kiYeri && (h === 'i' || h === 'ı')) {", "    if (kiYeri && h === 'x') {")]),
+    ("M8d", "RED", "genitive + ki read as possessive", [(SE, " || (kalan[0] === 'n' && kalan[1] === 'k')) return ['ilgi', kalan]", ") return ['ilgi', kalan]")]),
+    ("M8e", "RED", "probe pinned back to the 64-claim table", [("tests/w-sayi-eki.test.ts", "const IOS_SHA = '1c68141c'", "const IOS_SHA = 'a97b2142'")]),
     ("C1", "GREEN", "control: a comment in Packs", [(PK, "function PackCard(", "// control\nfunction PackCard(")]),
     ("C2", "GREEN", "control: a comment in Legend", [(LG, "export function Legend() {", "// control\nexport function Legend() {")]),
 ]
