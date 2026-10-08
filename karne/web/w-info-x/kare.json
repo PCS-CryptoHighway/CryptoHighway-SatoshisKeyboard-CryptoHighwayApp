@@ -1,0 +1,88 @@
+{
+  "origin": "http://localhost:5208",
+  "at": "2026-10-08T05:19:50.872Z",
+  "rows": [
+    {
+      "lang": "en",
+      "page": "arcade",
+      "info": "arcade.streak",
+      "opened": "arcade.streak",
+      "sheet": [
+        "▲ 0.00x",
+        "▼ 0.00x",
+        "UP 3x",
+        "▲ 0.00x"
+      ],
+      "live": null
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "terminal.side",
+      "opened": false,
+      "sheet": [],
+      "live": null
+    },
+    {
+      "lang": "en",
+      "page": "terminal",
+      "info": "terminal.leverage",
+      "opened": false,
+      "sheet": [],
+      "live": null
+    },
+    {
+      "lang": "en",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": "streak.page",
+      "sheet": [],
+      "live": "LIVE VALUES | Streak | 0 days | Kept today | Not yet | Day ends in | 18:40:35 | Next milestone | Day 7"
+    },
+    {
+      "lang": "en",
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "page": "arcade",
+      "info": "arcade.streak",
+      "opened": "arcade.streak",
+      "sheet": [
+        "▲ 0,00x",
+        "▼ 0,00x",
+        "YUKARI 3x",
+        "▲ 0,00x"
+      ],
+      "live": null
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "terminal.side",
+      "opened": false,
+      "sheet": [],
+      "live": null
+    },
+    {
+      "lang": "tr",
+      "page": "terminal",
+      "info": "terminal.leverage",
+      "opened": false,
+      "sheet": [],
+      "live": null
+    },
+    {
+      "lang": "tr",
+      "page": "streak",
+      "info": "streak.page",
+      "opened": "streak.page",
+      "sheet": [],
+      "live": "CANLI DEĞERLER | Daily Streak | 0 gün | Bugün korundu | Henüz değil | Günün bitişine | 18:40:10 | Sıradaki kilometre taşı | 7. gün"
+    },
+    {
+      "lang": "tr",
+      "errors": []
+    }
+  ]
+}

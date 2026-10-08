@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-08 · `w-info-x` ← `origin/w-info-tr` 6dbedf7: KARAR 62 çarpan glifi + TR "ne zaman önce" + ÇEVRİMDIŞI rolü, worktree `CryptoHighwayApp-w-info-x`, Vite 5208 (orkestra local_518f9c8c; Opus 5.5 · High) — main push YOK
+
+**(1) ✅ 35a101a:** ⓘ aynası (`info-tr-al.ts`) Server `sk-k6-ek` 35b1ec0f'tan yeniden üretildi (70f0a1b0'ın torunu, ⓘ'de 40 dosya): "UP x3" → "UP 3x", "×3'ten" → "3x'ten", TR "1.0x" → "1,0x". Aynanın Server commit'ini sabitleyen iki test (`canli-dil`, `web6-tr`) 35b1ec0f'a çekildi. Yeni nöbet `tests/carpan-glifi.test.ts`: bütün web katalogları EN+TR, Server desenleri (yapışık ×, önde x, glif adı, TR noktalı / EN virgüllü çarpan) + öz-sınav + açık istisna listesi (boş). Kırmızı 30 satır → yeşil.
+**(2)+(3) ✅ aad9903:** `fmtAgoT` (`src/i18n/ago.ts`, `common:ago.*`): EN `42s · 7m · 3h 05m` aynı, TR `42 sn · 7 dk · 3 sa 05 dk`; 26 ekran çağrısı geçti, İngilizce `fmtAgo` ekranda 0 (nöbet). `terminal:feed.offline` TR zaten "ÇEVRİMDIŞI" (pending değil); W-info-tr'nin 4 canlı satırı TR'de "OFFLINE" kalmıştı → ÇEVRİMDIŞI (nöbet: EN'i OFFLINE olan her TR satırı ÇEVRİMDIŞI; web/iOS/Server ⓘ ile aynı söz).
+**Kanıt:** `tsc` 0 · eslint 0 hata / 257 uyarı · `vitest run` **78 dosya · 760/760** · kareler `karne/web/w-info-x/` (arcade.streak, streak.page ⓘ EN+TR 393; TR "UP 3x", "▲ 0,00x"; konsol hatası 0) · ad taraması 0.
+**Deneyim kabulü:** (1) animasyon dokunulmadı, hitch ölçülemedi · (2) ses/haptik dokunulmadı · (3) anatomi değişmedi; M0 yan yana ölçülemedi · (4) akış: ⓘ açılıyor; terminal.side/leverage ⓘ'leri 393 genişlikte sayfada bulunamadı → ölçülemedi.
+**Bulgular (dokunulmadı):** ⓘ TR "UP 3x" ↔ düğme "YUKARI" (Server TR metni, rol) · Arcade "next round locks in" TR'de İngilizce (pending `arcade:desk.nextLocksIn`) · ⓘ "BU OYUNDA" gövdesi bazı sayfalarda İngilizce (web override pending).
+
 ## 2026-10-08 · `w-info-tr` ← `origin/w-lang` 789c13c: ⓘ canlı satırları TR + RC2 web (KARAR 59 kombo), worktree `CryptoHighwayApp-w-info-tr`, Vite 5207 (orkestra local_518f9c8c; Opus 5.5 · High) — main push YOK
 
 **W-info-tr ✅ a097073 + b207144:** `src/content/info/live/*` (6 dosya, ~430 satır) baştan sona İngilizceydi (etiket + `'en'` sayı). Satırlar istemcinin kendi sabitleri (Server metni değil) → altı namespace `liveAgent…liveTerminal` (559 anahtar, EN metni birebir aynı; 5 dosya paralel ajanla, sözlük web TR kataloglarından), sayılar `lang()` (TR `%0,0`, `1,70 sn`), sıra `ordinal()` (TR `7. gün`). `common:days` TR'si eklendi ("{{n}} gün", pending'den çıktı) → bütün gün sayıları TR. Kanıt: `tests/w-info-tr.test.ts` önce 3 kırmızı (444 yer · 318 satır · 16 yüzde) → 3/3 · KARAR 59/60/52 yasak sözcük taraması 0.
