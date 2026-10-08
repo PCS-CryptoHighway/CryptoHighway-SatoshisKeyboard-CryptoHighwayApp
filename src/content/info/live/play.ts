@@ -1,107 +1,115 @@
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtMultiplier, fmtNum, fmtOrdinal, fmtPct, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtUsd } from '@ch/sk-core/core/format'
 import { ARENA, LEAGUES, botPnlPct, leagueOf, royaleSchedule } from '@ch/sk-core/rules/arena'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { LFA_BASE_BY_ID, comboWindowMs, dropChance, loadoutEffects } from '@ch/sk-core/rules/lfa'
 import { MF } from '@ch/sk-core/rules/merge-fall'
 import { markPosition } from '@ch/sk-core/rules/perps'
 import { lfaLoadout } from '../../../store/store'
+import { lang, liveT, ordinal } from './lt'
 import type { LiveCtx, LiveMap } from './types'
 
 // Live values for the LFA, Merge Fall and PvP Arena sheets.
 
+const L = liveT('livePlay')
+
 // Entries since the last cutoff: what today's boards count.
 const today = <T extends { at: number }>(ctx: LiveCtx, list: readonly T[]): T[] => list.filter((x) => x.at > ctx.game.competition.windowStart)
 const cutoffIn = (ctx: LiveCtx) => fmtDuration(nextCutoffAt(ctx.game.competition.windowStart) - ctx.now)
-const best = (scores: readonly number[], none: string) => (scores.length > 0 ? fmtInt(Math.max(...scores), 'en') : none)
+const best = (scores: readonly number[], none: string) => (scores.length > 0 ? fmtInt(Math.max(...scores), lang()) : none)
 const arenaToday = (ctx: LiveCtx) => today(ctx, [...ctx.game.arena.duels, ...ctx.game.arena.royales])
-const feed = (status: string) => (status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : 'connecting')
+const feed = (status: string) => (status === 'live' ? L('feed.live') : status === 'offline' ? L('feed.offline') : L('feed.connecting'))
+const nOfMax = (n: number, max: number) => L('nOfMax', { n: fmtInt(n, lang()), max: fmtInt(max, lang()) })
+const gold = (n: number, maxDigits?: number) => L('gold', { n: fmtAmount(n, lang(), maxDigits) })
+const timeLeft = (name: string, ms: number) => L('timeLeft', { name, time: fmtClock(ms) })
+const seconds = (ms: number) => L('seconds', { n: fmtNum(ms / 1000, lang()) })
 
 export const PLAY_LIVE: LiveMap = {
   'lfa.page': (ctx) => {
     const { lfa } = ctx.game
     const runs = today(ctx, lfa.runs)
     return [
-      ['Runs today', fmtInt(runs.length, 'en')],
-      ['Best today', best(runs.map((r) => r.score), '—')],
-      ['LFK items', fmtInt(lfa.items.length, 'en')],
-      ['Focus session', lfa.focus ? `${lfa.focus.coin} · ${fmtClock(lfa.focus.endsAt - ctx.now)} left` : 'none running'],
+      [L('lfa.runsToday'), fmtInt(runs.length, lang())],
+      [L('bestToday'), best(runs.map((r) => r.score), '—')],
+      [L('lfa.lfkItems'), fmtInt(lfa.items.length, lang())],
+      [L('lfa.focusSession'), lfa.focus ? timeLeft(lfa.focus.coin, lfa.focus.endsAt - ctx.now) : L('lfa.noneRunning')],
     ]
   },
   'lfa.combo': (ctx) => {
     const effects = loadoutEffects(lfaLoadout(ctx.game.lfa))
     return [
-      ['Window at combo 0', `${fmtNum(comboWindowMs(0, effects.windowMs) / 1000, 'en')} s`],
-      ['Longest window', `${fmtNum(comboWindowMs(40, effects.windowMs) / 1000, 'en')} s`],
-      ['Slower drain from items', `${fmtNum(effects.drainPct, 'en', 1)}%`],
+      [L('combo.windowAt0'), seconds(comboWindowMs(0, effects.windowMs))],
+      [L('combo.longest'), seconds(comboWindowMs(40, effects.windowMs))],
+      [L('combo.slowerDrain'), fmtPercent(effects.drainPct, lang(), { min: 1, max: 1 })],
     ]
   },
   'lfa.drops': (ctx) => {
     const effects = loadoutEffects(lfaLoadout(ctx.game.lfa))
-    const chance = (combo: number) => `${fmtNum(dropChance(combo, effects.dropPct) * 100, 'en', 0)}%`
+    const chance = (combo: number) => fmtPercent(dropChance(combo, effects.dropPct) * 100, lang())
     return [
-      ['Drop bonus from items', `+${fmtNum(effects.dropPct, 'en', 1)}%`],
-      ['Chance at combo 10 · 40', `${chance(10)} · ${chance(40)}`],
-      ['Sure first item', ctx.game.lfa.firstDropDone ? 'used' : 'next reflex roll'],
+      [L('drops.bonus'), L('drops.bonusValue', { pct: fmtPercent(effects.dropPct, lang(), { min: 1, max: 1 }) })],
+      [L('drops.chanceAt'), `${chance(10)} · ${chance(40)}`],
+      [L('drops.sureFirst'), ctx.game.lfa.firstDropDone ? L('used') : L('drops.nextReflexRoll')],
     ]
   },
   'lfa.grade': (ctx) => {
     const run = ctx.game.lfa.runs[0]
     if (!run) return []
     return [
-      ['Last grade', `${run.grade} · ${run.kind === 'reflex' ? 'reflex run' : 'focus session'}`],
-      ['Score', fmtInt(run.score, 'en')],
-      ['Gold paid', `${fmtAmount(run.gold, 'en', 1)} gold`],
+      [L('grade.last'), L(run.kind === 'reflex' ? 'grade.reflex' : 'grade.focus', { grade: run.grade })],
+      [L('score'), fmtInt(run.score, lang())],
+      [L('goldPaid'), gold(run.gold, 1)],
     ]
   },
   'lfa.focus': (ctx) => {
     const f = ctx.game.lfa.focus
-    if (!f) return [['Session', 'none running'], ['Shared balance', fmtUsd(ctx.game.balances.usd, 'en')]]
+    if (!f) return [[L('focus.session'), L('lfa.noneRunning')], [L('focus.sharedBalance'), fmtUsd(ctx.game.balances.usd, lang())]]
     const q = ctx.quote(MARKET_BY_ID[f.coin].symbol)
     const balance = f.position && q ? markPosition(f.position, q.price, ctx.now).equity : f.balance
     return [
-      ['Locked on', `${f.coin} · ${fmtClock(f.endsAt - ctx.now)} left`],
-      ['Session balance', fmtUsd(balance, 'en')],
-      ['Focus combo', fmtMultiplier(f.combo, 'en')],
-      ['Points', fmtInt(f.points, 'en')],
+      [L('focus.lockedOn'), timeLeft(f.coin, f.endsAt - ctx.now)],
+      [L('focus.sessionBalance'), fmtUsd(balance, lang())],
+      [L('focus.combo'), fmtMultiplier(f.combo, lang())],
+      [L('points'), fmtInt(f.points, lang())],
     ]
   },
   'lfa.items': (ctx) => {
     const { items, loadout } = ctx.game.lfa
     return [
-      ['Items', fmtInt(items.length, 'en')],
-      ['Equipped', `${fmtInt(loadout.filter((id) => id != null).length, 'en')} of ${fmtInt(loadout.length, 'en')}`],
-      ['Core NFTs', fmtInt(items.filter((i) => i.nft != null).length, 'en')],
+      [L('items.items'), fmtInt(items.length, lang())],
+      [L('items.equipped'), nOfMax(loadout.filter((id) => id != null).length, loadout.length)],
+      [L('items.coreNfts'), fmtInt(items.filter((i) => i.nft != null).length, lang())],
     ]
   },
   'lfa.powers': (ctx) => {
     const { items, loadout, focus } = ctx.game.lfa
     return loadout.map((id, slot): [string, string] => {
       const item = items.find((i) => i.id === id)
-      if (!item) return [`Slot ${slot + 1}`, 'empty']
-      const used = focus?.usedActives.includes(item.id) ? ' · used this session' : ''
-      return [`Slot ${slot + 1}`, `${LFA_BASE_BY_ID[item.baseId].active.name}${used}`]
+      const label = L('powers.slot', { n: fmtInt(slot + 1, lang()) })
+      if (!item) return [label, L('powers.empty')]
+      const name = LFA_BASE_BY_ID[item.baseId].active.name
+      return [label, focus?.usedActives.includes(item.id) ? L('powers.usedThisSession', { name }) : name]
     })
   },
   'lfa.reforge': (ctx) => [
-    ['Your gold', `${fmtAmount(ctx.game.balances.gold, 'en')} gold`],
-    ['Reforges done', fmtInt(ctx.game.lfa.items.reduce((n, i) => n + i.reforges, 0), 'en')],
-    ['Dice nonce', fmtInt(ctx.game.dice.nonce, 'en')],
+    [L('yourGold'), gold(ctx.game.balances.gold)],
+    [L('reforge.done'), fmtInt(ctx.game.lfa.items.reduce((n, i) => n + i.reforges, 0), lang())],
+    [L('diceNonce'), fmtInt(ctx.game.dice.nonce, lang())],
   ],
   'lfa.plus': (ctx) => {
     const { items } = ctx.game.lfa
     return [
-      ['Your gold', `${fmtAmount(ctx.game.balances.gold, 'en')} gold`],
-      ['Highest item', items.length > 0 ? `+${fmtInt(Math.max(...items.map((i) => i.plus)), 'en')}` : '—'],
-      ['Dice nonce', fmtInt(ctx.game.dice.nonce, 'en')],
+      [L('yourGold'), gold(ctx.game.balances.gold)],
+      [L('plus.highest'), items.length > 0 ? `+${fmtInt(Math.max(...items.map((i) => i.plus)), lang())}` : '—'],
+      [L('diceNonce'), fmtInt(ctx.game.dice.nonce, lang())],
     ]
   },
   'lfa.board': (ctx) => {
     const runs = today(ctx, ctx.game.lfa.runs)
     return [
-      ['Your best today', best(runs.map((r) => r.score), 'no run yet')],
-      ['Runs today', fmtInt(runs.length, 'en')],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('yourBestToday'), best(runs.map((r) => r.score), L('lfa.noRunYet'))],
+      [L('lfa.runsToday'), fmtInt(runs.length, lang())],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
 
@@ -109,49 +117,54 @@ export const PLAY_LIVE: LiveMap = {
     const games = today(ctx, ctx.game.mergeFall.games)
     const btc = ctx.quote('BTCUSDT')
     return [
-      ['Games today', fmtInt(games.length, 'en')],
-      ['Best today', best(games.map((g) => g.score), '—')],
-      ['BTC', btc ? `$${fmtPrice(btc.price, 'en')} · ${feed(btc.status)}` : '…'],
+      [L('mf.gamesToday'), fmtInt(games.length, lang())],
+      [L('bestToday'), best(games.map((g) => g.score), '—')],
+      ['BTC', btc ? `$${fmtPrice(btc.price, lang())} · ${feed(btc.status)}` : '…'],
     ]
   },
   'mf.speed': (ctx) => {
     const btc = ctx.quote('BTCUSDT')
     const spikeUntil = ctx.game.mergeVolSpikeUntil
     return [
-      ['BTC feed', btc ? feed(btc.status) : '…'],
-      ['Volatility spike', spikeUntil > ctx.now ? `+${fmtNum(MF.spikePct, 'en')} points · ${fmtClock(spikeUntil - ctx.now)} left` : 'off'],
+      [L('mf.btcFeed'), btc ? feed(btc.status) : '…'],
+      [L('mf.spike'), spikeUntil > ctx.now ? L('mf.spikeOn', { n: fmtNum(MF.spikePct, lang()), time: fmtClock(spikeUntil - ctx.now) }) : L('mf.spikeOff')],
     ]
   },
   'mf.score': (ctx) => {
     const last = ctx.game.mergeFall.games[0]
     if (!last) return []
     return [
-      ['Last score', fmtInt(last.score, 'en')],
-      ['Gold paid', `${fmtInt(last.gold, 'en')} of ${fmtInt(MF.goldCap, 'en')}`],
-      ['Best chain', fmtMultiplier(last.maxChain, 'en')],
+      [L('mf.lastScore'), fmtInt(last.score, lang())],
+      [L('goldPaid'), nOfMax(last.gold, MF.goldCap)],
+      [L('mf.bestChain'), fmtMultiplier(last.maxChain, lang())],
     ]
   },
   'mf.drops': (ctx) => [
-    ['Sure first drop', ctx.game.mergeFall.firstDropDone ? 'used' : 'next merge that makes Ancient or higher'],
-    ['Merge Fall cosmetics', fmtInt(ctx.game.cosmetics.filter((c) => c.source === 'merge-fall').length, 'en')],
+    [L('mf.sureFirstDrop'), ctx.game.mergeFall.firstDropDone ? L('used') : L('mf.nextAncientMerge')],
+    [L('mf.cosmetics'), fmtInt(ctx.game.cosmetics.filter((c) => c.source === 'merge-fall').length, lang())],
   ],
-  'mf.pal': (ctx) => [['Made in your games', fmtInt(ctx.game.mergeFall.games.reduce((n, g) => n + g.pals, 0), 'en')]],
+  'mf.pal': (ctx) => [[L('mf.madeInGames'), fmtInt(ctx.game.mergeFall.games.reduce((n, g) => n + g.pals, 0), lang())]],
   'mf.board': (ctx) => {
     const games = today(ctx, ctx.game.mergeFall.games)
     return [
-      ['Your best today', best(games.map((g) => g.score), 'no game yet')],
-      ['Games today', fmtInt(games.length, 'en')],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('yourBestToday'), best(games.map((g) => g.score), L('mf.noGameYet'))],
+      [L('mf.gamesToday'), fmtInt(games.length, lang())],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
 
   'arena.page': (ctx) => {
     const { elo, duel, royale } = ctx.game.arena
-    const seat = royale && !royale.finished ? `${royale.market} · ${ctx.now < royale.startsAt ? `starts in ${fmtDuration(royale.startsAt - ctx.now)}` : 'live'}` : 'none'
+    const seat =
+      royale && !royale.finished
+        ? ctx.now < royale.startsAt
+          ? L('arena.seatStartsIn', { market: royale.market, time: fmtDuration(royale.startsAt - ctx.now) })
+          : L('arena.seatLive', { market: royale.market })
+        : L('none')
     return [
-      ['Rating', `${fmtInt(elo, 'en')} · ${leagueOf(elo).name}`],
-      ['Duel', duel ? `${duel.market} · ${fmtClock(duel.endsAt - ctx.now)} left` : 'none'],
-      ['Royale seat', seat],
+      [L('arena.rating'), `${fmtInt(elo, lang())} · ${leagueOf(elo).name}`],
+      [L('arena.duel'), duel ? timeLeft(duel.market, duel.endsAt - ctx.now) : L('none')],
+      [L('arena.royaleSeat'), seat],
     ]
   },
   'arena.duel': (ctx) => {
@@ -160,15 +173,15 @@ export const PLAY_LIVE: LiveMap = {
       const last = ctx.game.arena.duels[0]
       if (!last) return []
       const result = last.forfeit ? 'forfeit' : last.outcome === 1 ? 'win' : last.outcome === 0.5 ? 'draw' : 'loss'
-      return [['Last duel', `${result} · ${fmtPct(last.youPct, 'en')} vs ${fmtPct(last.themPct, 'en')}`]]
+      return [[L('arena.lastDuel'), L('arena.lastDuelValue', { result: L(`result.${result}`), you: fmtPct(last.youPct, lang()), them: fmtPct(last.themPct, lang()) })]]
     }
     const q = ctx.quote(MARKET_BY_ID[d.market].symbol)
-    if (!q) return [['Time left', fmtClock(d.endsAt - ctx.now)]]
+    if (!q) return [[L('arena.timeLeft'), fmtClock(d.endsAt - ctx.now)]]
     const equity = d.position ? markPosition(d.position, q.price, ctx.now).equity : d.balance
     return [
-      ['Time left', fmtClock(d.endsAt - ctx.now)],
-      ['Your PnL', fmtPct((equity / ARENA.balance - 1) * 100, 'en')],
-      ['Opponent PnL', fmtPct(botPnlPct(d.opponent, ctx.now - d.startedAt, q.price / d.startPrice - 1), 'en')],
+      [L('arena.timeLeft'), fmtClock(d.endsAt - ctx.now)],
+      [L('arena.yourPnl'), fmtPct((equity / ARENA.balance - 1) * 100, lang())],
+      [L('arena.opponentPnl'), fmtPct(botPnlPct(d.opponent, ctx.now - d.startedAt, q.price / d.startPrice - 1), lang())],
     ]
   },
   'arena.elo': (ctx) => {
@@ -176,27 +189,27 @@ export const PLAY_LIVE: LiveMap = {
     const next = LEAGUES.find((l) => l.from > elo)
     const last = duels[0]
     return [
-      ['Rating', fmtInt(elo, 'en')],
-      ['League', leagueOf(elo).name],
-      ['Next league', next ? `${next.name} at ${fmtInt(next.from, 'en')}` : 'top league'],
-      ['Last duel', last ? `${last.eloAfter >= last.eloBefore ? '+' : ''}${fmtInt(last.eloAfter - last.eloBefore, 'en')}` : '—'],
+      [L('arena.rating'), fmtInt(elo, lang())],
+      [L('arena.league'), leagueOf(elo).name],
+      [L('arena.nextLeague'), next ? L('arena.nextLeagueAt', { league: next.name, elo: fmtInt(next.from, lang()) }) : L('arena.topLeague')],
+      [L('arena.lastDuel'), last ? `${last.eloAfter >= last.eloBefore ? '+' : ''}${fmtInt(last.eloAfter - last.eloBefore, lang())}` : '—'],
     ]
   },
   'arena.royale': (ctx) => {
     const next = royaleSchedule(ctx.now)
     const r = ctx.game.arena.royale
     const seat = !r
-      ? 'none'
+      ? L('none')
       : r.finished
         ? r.yourPlace != null
-          ? `finished ${fmtOrdinal(r.yourPlace)}`
-          : 'finished'
+          ? L('royale.finishedAt', { place: ordinal(r.yourPlace) })
+          : L('royale.finished')
         : ctx.now < r.startsAt
-          ? `starts in ${fmtDuration(r.startsAt - ctx.now)}`
-          : `${fmtInt(ARENA.royalePlayers - r.outs.length, 'en')} standing`
+          ? L('royale.startsIn', { time: fmtDuration(r.startsAt - ctx.now) })
+          : L('royale.standingN', { n: fmtInt(ARENA.royalePlayers - r.outs.length, lang()) })
     return [
-      ['Next royale', `${next.market} · in ${fmtDuration(next.startsAt - ctx.now)}`],
-      ['Your seat', seat],
+      [L('royale.next'), L('royale.nextValue', { market: next.market, time: fmtDuration(next.startsAt - ctx.now) })],
+      [L('royale.yourSeat'), seat],
     ]
   },
   'arena.elimination': (ctx) => {
@@ -204,26 +217,26 @@ export const PLAY_LIVE: LiveMap = {
     if (!r || ctx.now < r.startsAt) return []
     const last = r.outs[r.outs.length - 1]
     return [
-      ['Standing', fmtInt(ARENA.royalePlayers - r.outs.length, 'en')],
-      ['Next elimination', r.finished ? '—' : `in ${fmtClock(r.nextOutAt - ctx.now)}`],
-      ['Your place', r.yourPlace != null ? fmtOrdinal(r.yourPlace) : 'still standing'],
-      ['Last out', last ? `${fmtOrdinal(last.place)} at ${fmtPct(last.pnlPct, 'en')}` : '—'],
+      [L('elim.standing'), fmtInt(ARENA.royalePlayers - r.outs.length, lang())],
+      [L('elim.next'), r.finished ? '—' : L('elim.inTime', { time: fmtClock(r.nextOutAt - ctx.now) })],
+      [L('elim.yourPlace'), r.yourPlace != null ? ordinal(r.yourPlace) : L('elim.stillStanding')],
+      [L('elim.lastOut'), last ? L('elim.lastOutValue', { place: ordinal(last.place), pnl: fmtPct(last.pnlPct, lang()) }) : '—'],
     ]
   },
   'arena.rewards': (ctx) => {
     const matches = arenaToday(ctx)
     return [
-      ['Arena gold today', `${fmtAmount(matches.reduce((n, m) => n + m.gold, 0), 'en')} gold`],
-      ['Arena points today', fmtInt(matches.reduce((n, m) => n + m.points, 0), 'en')],
-      ['Arena cosmetics', fmtInt(ctx.game.cosmetics.filter((c) => c.source === 'arena').length, 'en')],
+      [L('rewards.goldToday'), gold(matches.reduce((n, m) => n + m.gold, 0))],
+      [L('rewards.pointsToday'), fmtInt(matches.reduce((n, m) => n + m.points, 0), lang())],
+      [L('rewards.cosmetics'), fmtInt(ctx.game.cosmetics.filter((c) => c.source === 'arena').length, lang())],
     ]
   },
   'arena.board': (ctx) => {
     const matches = arenaToday(ctx)
     return [
-      ['Points today', fmtInt(matches.reduce((n, m) => n + m.points, 0), 'en')],
-      ['Matches today', fmtInt(matches.length, 'en')],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('board.pointsToday'), fmtInt(matches.reduce((n, m) => n + m.points, 0), lang())],
+      [L('board.matchesToday'), fmtInt(matches.length, lang())],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
 }

@@ -1,6 +1,7 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { WALLET_ROLE, brand } from '../../../i18n/brands'
-import { fmtAgo, fmtAmount, fmtClock, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtDaysT } from '../../../i18n/days'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { nextMilestone, streakGold } from '@ch/sk-core/rules/growth'
 import { shortAddress } from '@ch/sk-core/rules/handles'
@@ -9,28 +10,35 @@ import { mintCostH2O, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
 import { trialPhase } from '@ch/sk-core/rules/trial'
 import { TRIAL_PARAGON_ID, utcDayKey, type NftInfo, type WalletKind } from '../../../store/store'
+import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
 
 // Live values for the landing, First Strike, wallet, top bar and account sheets.
 
 type Game = LiveCtx['game']
 
+const L = liveT('liveAccount')
+
+// Sign-in kinds by catalog key (`liveAccount:signIn.<id>`).
 const SIGN_IN_LABEL: Partial<Record<WalletKind, string>> = {
-  passkey: 'Passkey',
-  'social-google': 'Google sign-in',
-  'social-x': 'X sign-in',
-  'social-apple': 'Apple sign-in',
+  passkey: 'passkey',
+  'social-google': 'google',
+  'social-x': 'x',
+  'social-apple': 'apple',
 }
 
 // Wallet apps by role, never by brand (KARAR 22).
 const walletLabel = (kind: WalletKind): string => {
   const role = WALLET_ROLE[kind]
-  return role ? brand(role, true) : (SIGN_IN_LABEL[kind] ?? kind)
+  const signIn = SIGN_IN_LABEL[kind]
+  return role ? brand(role, true) : signIn ? L(`signIn.${signIn}`) : kind
 }
 
-const lev = (tier: Tier, plus: number) => fmtLeverageText(leverageOf(tier, plus), 'en')
+const lev = (tier: Tier, plus: number) => fmtLeverageText(leverageOf(tier, plus), lang())
 
 // The SOL price the prototype converts with: the last one seen, or the demo fallback.
+const gold = (n: string) => L('unit.gold', { n })
+
 const solUsd = (c: LiveCtx) => c.quote('SOLUSDT')?.price ?? DEMO.nft.solUsdFallback
 
 // Items that became NFTs and carry a mint record.
@@ -60,27 +68,27 @@ function tradeStats(g: Game) {
 
 export const ACCOUNT_LIVE: LiveMap = {
   'landing.prototype': (c) => [
-    ['BTC feed', (c.quote('BTCUSDT')?.status ?? 'connecting').toUpperCase()],
-    ['Saved trades', fmtInt(c.game.history.length, 'en')],
-    ['Wallet', c.game.wallet ? 'in this browser' : 'not connected'],
+    [L('landing.btcFeed'), L(`feed.${c.quote('BTCUSDT')?.status ?? 'connecting'}`)],
+    [L('landing.savedTrades'), fmtInt(c.game.history.length, lang())],
+    [L('wallet'), c.game.wallet ? L('landing.inThisBrowser') : L('notConnected')],
   ],
   'landing.keyboard': (c) => {
     const k = c.game.keyboards.find((x) => x.id === c.game.equippedId)
-    if (!k) return [['Equipped', 'none yet']]
+    if (!k) return [[L('equipped'), L('noneYet')]]
     return [
-      ['Equipped', displayName(k)],
-      ['Leverage', lev(k.tier, k.plus)],
-      ['Keyboards', fmtInt(c.game.keyboards.length, 'en')],
+      [L('equipped'), displayName(k)],
+      [L('leverage'), lev(k.tier, k.plus)],
+      [L('landing.keyboards'), fmtInt(c.game.keyboards.length, lang())],
     ]
   },
   'landing.price': (c) => {
     const q = c.quote('BTCUSDT')
-    if (!q) return [['Status', 'CONNECTING'], ['Stream', 'btcusdt@aggTrade']]
+    if (!q) return [[L('status'), L('feed.connecting')], [L('price.stream'), 'btcusdt@aggTrade']]
     return [
-      ['Price', `$${fmtPrice(q.price, 'en')}`],
-      ['Last tick', q.prev > 0 ? fmtPct((q.price / q.prev - 1) * 100, 'en', 4) : '—'],
-      ['Status', q.status.toUpperCase()],
-      ['Stream', 'btcusdt@aggTrade'],
+      [L('price.price'), `$${fmtPrice(q.price, lang())}`],
+      [L('price.lastTick'), q.prev > 0 ? fmtPct((q.price / q.prev - 1) * 100, lang(), 4) : '—'],
+      [L('status'), L(`feed.${q.status}`)],
+      [L('price.stream'), 'btcusdt@aggTrade'],
     ]
   },
 
@@ -88,74 +96,75 @@ export const ACCOUNT_LIVE: LiveMap = {
     const q = c.quote('BTCUSDT')
     const { margin, trial, rewardGold } = DEMO.firstStrike
     return [
-      ['BTC', q ? `$${fmtPrice(q.price, 'en')}` : '—'],
-      ['Position size', fmtUsd(margin * leverageOf(trial.tier, trial.plus), 'en')],
-      ['Strike gold', c.game.firstStrikeRewarded ? 'already paid' : `+${fmtInt(rewardGold.win, 'en')} win · +${fmtInt(rewardGold.loss, 'en')} otherwise`],
+      ['BTC', q ? `$${fmtPrice(q.price, lang())}` : '—'],
+      [L('strike.positionSize'), fmtUsd(margin * leverageOf(trial.tier, trial.plus), lang())],
+      [L('strike.gold'), c.game.firstStrikeRewarded ? L('strike.alreadyPaid') : L('strike.goldOffer', { win: fmtInt(rewardGold.win, lang()), loss: fmtInt(rewardGold.loss, lang()) })],
     ]
   },
   'strike.trial': (c) => {
     const k = c.game.keyboards.find((x) => x.id === TRIAL_PARAGON_ID)
-    if (!k || k.trialEndsAt == null) return [['Status', c.game.trialEndedAt != null ? 'ended' : 'starts with the First Strike']]
+    if (!k || k.trialEndsAt == null) return [[L('status'), c.game.trialEndedAt != null ? L('trial.ended') : L('trial.startsWithStrike')]]
     return [
-      ['Remaining', fmtClock(k.trialEndsAt - c.now)],
-      ['Leverage', lev(k.tier, k.plus)],
+      [L('trial.remaining'), fmtClock(k.trialEndsAt - c.now)],
+      [L('leverage'), lev(k.tier, k.plus)],
     ]
   },
 
   'wallet.connect': (c) => {
     const w = c.game.wallet
-    if (w) return [['Connected with', walletLabel(w.kind)], ['Handle', w.handle]]
-    const { usd, gold, h2o } = DEMO.starterPack
+    if (w) return [[L('connect.connectedWith'), walletLabel(w.kind)], [L('handle'), w.handle]]
+    const { usd, gold: starterGold, h2o } = DEMO.starterPack
     return [
-      ['gold waiting', `${fmtAmount(c.game.balances.gold, 'en')} gold`],
-      ['Starter pack', `${fmtUsd(usd, 'en')} · ${fmtInt(gold, 'en')} gold · ${fmtInt(h2o, 'en')} H2O`],
+      [L('connect.goldWaiting'), gold(fmtAmount(c.game.balances.gold, lang()))],
+      [L('connect.starterPack'), L('connect.starterValue', { usd: fmtUsd(usd, lang()), gold: fmtInt(starterGold, lang()), h2o: fmtInt(h2o, lang()) })],
     ]
   },
-  'wallet.passkey': (c) => (c.game.wallet ? [['Signed in with', walletLabel(c.game.wallet.kind)]] : []),
+  'wallet.passkey': (c) => (c.game.wallet ? [[L('passkey.signedInWith'), walletLabel(c.game.wallet.kind)]] : []),
   'wallet.session': (c) => {
     const w = c.game.wallet
-    if (!w) return [['Session', 'none until you connect']]
+    if (!w) return [[L('session.session'), L('noneUntilConnect')]]
     const last = c.game.history[0]
     return [
-      ['Scope', 'trading only'],
-      ['Time left', w.sessionExpiresAt > c.now ? fmtDuration(w.sessionExpiresAt - c.now) : 'passed, not enforced here'],
-      ['Signed trades', fmtInt(c.game.history.length, 'en')],
-      ['Session key', last ? last.sessionKeyId.slice(0, 12) : '—'],
+      [L('session.scope'), L('session.tradingOnly')],
+      [L('session.timeLeft'), w.sessionExpiresAt > c.now ? fmtDuration(w.sessionExpiresAt - c.now) : L('session.passed')],
+      [L('signedTrades'), fmtInt(c.game.history.length, lang())],
+      [L('sessionKey'), last ? last.sessionKeyId.slice(0, 12) : '—'],
     ]
   },
-  'wallet.handle': (c) => (c.game.wallet ? [['Handle', c.game.wallet.handle], ['Address', shortAddress(c.game.wallet.address)]] : [['Handle', 'none until you connect']]),
+  'wallet.handle': (c) => (c.game.wallet ? [[L('handle'), c.game.wallet.handle], [L('address'), shortAddress(c.game.wallet.address)]] : [[L('handle'), L('noneUntilConnect')]]),
   'wallet.starter': (c) => [
-    ['Status', c.game.wallet ? 'received' : 'waiting for a wallet'],
-    ['Virtual dollars now', fmtUsd(c.game.balances.usd, 'en')],
+    [L('status'), c.game.wallet ? L('starter.received') : L('starter.waiting')],
+    [L('starter.virtualNow'), fmtUsd(c.game.balances.usd, lang())],
   ],
 
   'bar.usd': (c) => [
-    ['Free', fmtUsd(c.game.balances.usd, 'en')],
-    ['In open positions', fmtUsd(c.game.positions.reduce((n, p) => n + p.margin, 0), 'en')],
-    ['At the day’s start', fmtUsd(c.game.competition.startBalance, 'en')],
+    [L('usd.free'), fmtUsd(c.game.balances.usd, lang())],
+    [L('usd.inPositions'), fmtUsd(c.game.positions.reduce((n, p) => n + p.margin, 0), lang())],
+    [L('usd.dayStart'), fmtUsd(c.game.competition.startBalance, lang())],
   ],
   'bar.gold': (c) => {
-    const rows: LiveRows = [['Balance', `${fmtAmount(c.game.balances.gold, 'en', 1)} gold`]]
+    const rows: LiveRows = [[L('balance'), gold(fmtAmount(c.game.balances.gold, lang(), 1))]]
     const k = c.game.keyboards.find((x) => x.id === c.game.equippedId)
     if (k) {
       const x = leverageOf(k.tier, k.plus)
-      rows.push(['Play battery', `${fmtAmount(x, 'en', 1)} gold`], ['Craft battery', `${fmtAmount(x, 'en', 1)} gold + ${fmtAmount(x, 'en', 1)} H2O`])
+      const n = fmtAmount(x, lang(), 1)
+      rows.push([L('gold.playBattery'), gold(n)], [L('gold.craftBattery'), L('gold.craftValue', { gold: n, h2o: n })])
     }
     return rows
   },
   'bar.h2o': (c) => [
-    ['Balance', `${fmtAmount(c.game.balances.h2o, 'en', 2)} H2O`],
-    [`Value at $${fmtNum(DEMO.nft.h2oUsd, 'en', 2)} (fixed in-game price)`, fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, 'en')],
-    ['Won at cutoffs', `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), 'en', 2)} H2O`],
+    [L('balance'), `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
+    [L('h2o.valueAt', { price: fmtNum(DEMO.nft.h2oUsd, lang(), 2) }), fmtUsd(c.game.balances.h2o * DEMO.nft.h2oUsd, lang())],
+    [L('wonAtCutoffs'), `${fmtAmount(c.game.cutoffs.reduce((n, r) => n + r.h2o, 0), lang(), 2)} H2O`],
   ],
   'bar.trial': (c) => {
     const p = trialPhase(c.game.trialStartedAt, c.now)
-    if (!p) return [['Status', 'starts with the First Strike']]
-    if (p.ended || c.game.trialEndedAt != null) return [['Status', 'ended: back to the forge']]
+    if (!p) return [[L('status'), L('trial.startsWithStrike')]]
+    if (p.ended || c.game.trialEndedAt != null) return [[L('status'), L('trial.backToForge')]]
     return [
-      ['Remaining', fmtClock(p.remaining)],
-      ['Unlocked', p.unlocked.map((u) => tierName(u.tier)).join(', ')],
-      ['Next', p.next ? `${tierName(p.next.tier)} in ${fmtClock(p.next.atMs - p.elapsed)}` : 'none'],
+      [L('trial.remaining'), fmtClock(p.remaining)],
+      [L('trial.unlocked'), p.unlocked.map((u) => tierName(u.tier)).join(', ')],
+      [L('trial.next'), p.next ? L('trial.nextIn', { tier: tierName(p.next.tier), time: fmtClock(p.next.atMs - p.elapsed) }) : L('none')],
     ]
   },
   'bar.streak': (c) => {
@@ -165,114 +174,114 @@ export const ACCOUNT_LIVE: LiveMap = {
     const days = alive ? s.days : 0
     const milestone = nextMilestone(days)
     return [
-      ['Streak', fmtDays(days)],
-      ['Kept today', kept ? 'yes' : `not yet · ${fmtDuration(DAY_MS - (c.now % DAY_MS))} left`],
-      [kept ? 'Tomorrow pays' : 'Today pays', `${fmtInt(streakGold(days + 1), 'en')} gold`],
-      ['Next milestone', milestone ? `day ${fmtInt(milestone.day, 'en')}` : 'all reached'],
+      [L('streak.streak'), fmtDaysT(days)],
+      [L('streak.keptToday'), kept ? L('yes') : L('streak.notYet', { left: fmtDuration(DAY_MS - (c.now % DAY_MS)) })],
+      [kept ? L('streak.tomorrowPays') : L('streak.todayPays'), gold(fmtInt(streakGold(days + 1), lang()))],
+      [L('streak.nextMilestone'), milestone ? L('streak.day', { day: fmtInt(milestone.day, lang()) }) : L('streak.allReached')],
     ]
   },
   'bar.wallet': (c) => {
     const w = c.game.wallet
-    if (!w) return [['Wallet', 'not connected']]
+    if (!w) return [[L('wallet'), L('notConnected')]]
     return [
-      ['Address', shortAddress(w.address)],
-      ['KEYS', fmtKeys(c.game.balances.key, 'en', 2)],
-      ['H2O', `${fmtAmount(c.game.balances.h2o, 'en', 2)} H2O`],
-      ['NFTs', fmtInt(nftCount(c.game), 'en')],
+      [L('address'), shortAddress(w.address)],
+      ['KEYS', fmtKeys(c.game.balances.key, lang(), 2)],
+      ['H2O', `${fmtAmount(c.game.balances.h2o, lang(), 2)} H2O`],
+      ['NFTs', fmtInt(nftCount(c.game), lang())],
     ]
   },
   'bar.standard': (c) => {
     const own = c.game.keyboards.filter((x) => x.trialEndsAt == null)
     const k = own.find((x) => x.id === c.game.equippedId) ?? own[0]
-    if (!k) return [['Your keyboard', 'arrives when you connect']]
+    if (!k) return [[L('standard.yourKeyboard'), L('standard.arrives')]]
     const m = c.game.masters[0]
     const { copy, copyNft, boost, boostNft } = c.game.scrolls
     return [
-      ['Your keyboard', displayName(k)],
-      ['Leverage', lev(k.tier, k.plus)],
-      ['Master', m ? `${tierName(m.tier)} +${m.plus}` : 'none'],
-      ['Copy · Boost Scrolls', `${fmtInt(copy + copyNft, 'en')} · ${fmtInt(boost + boostNft, 'en')}`],
+      [L('standard.yourKeyboard'), displayName(k)],
+      [L('leverage'), lev(k.tier, k.plus)],
+      [L('standard.master'), m ? `${tierName(m.tier)} +${fmtInt(m.plus, lang())}` : L('none')],
+      [L('standard.scrolls'), `${fmtInt(copy + copyNft, lang())} · ${fmtInt(boost + boostNft, lang())}`],
     ]
   },
 
   'wallet.page': (c) => {
     const { key, h2o } = c.game.balances
     return [
-      ['KEYS', fmtKeys(key, 'en', 2)],
-      ['H2O', `${fmtAmount(h2o, 'en', 2)} H2O`],
-      ['NFTs', fmtInt(nftCount(c.game), 'en')],
-      ['At fixed in-game prices', fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd, 'en')],
+      ['KEYS', fmtKeys(key, lang(), 2)],
+      ['H2O', `${fmtAmount(h2o, lang(), 2)} H2O`],
+      ['NFTs', fmtInt(nftCount(c.game), lang())],
+      [L('page.atFixedPrices'), fmtUsd((key / KEY_PER_KEYS) * DEMO.rewards.keysUsd + h2o * DEMO.nft.h2oUsd, lang())],
     ]
   },
   'wallet.value': (c) => {
     const keys = (c.game.balances.key / KEY_PER_KEYS) * DEMO.rewards.keysUsd
     const h2o = c.game.balances.h2o * DEMO.nft.h2oUsd
     return [
-      [`KEYS at $${fmtNum(DEMO.rewards.keysUsd, 'en', 2)}`, fmtUsd(keys, 'en')],
-      [`H2O at $${fmtNum(DEMO.nft.h2oUsd, 'en', 2)}`, fmtUsd(h2o, 'en')],
-      ['Total', fmtUsd(keys + h2o, 'en')],
+      [L('value.keysAt', { price: fmtNum(DEMO.rewards.keysUsd, lang(), 2) }), fmtUsd(keys, lang())],
+      [L('value.h2oAt', { price: fmtNum(DEMO.nft.h2oUsd, lang(), 2) }), fmtUsd(h2o, lang())],
+      [L('value.total'), fmtUsd(keys + h2o, lang())],
     ]
   },
   'wallet.keys': (c) => [
-    ['Balance', fmtKeys(c.game.balances.key, 'en', 2)],
-    ['In key', fmtInt(c.game.balances.key, 'en')],
-    ['Won at cutoffs', fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.totalKey, 0), 'en', 2)],
-    ['Token account', c.game.competition.firstKeysPaid ? 'open' : 'opens with your first reward'],
+    [L('balance'), fmtKeys(c.game.balances.key, lang(), 2)],
+    [L('keys.inKey'), fmtInt(c.game.balances.key, lang())],
+    [L('wonAtCutoffs'), fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.totalKey, 0), lang(), 2)],
+    [L('tokenAccount.label'), c.game.competition.firstKeysPaid ? L('tokenAccount.open') : L('tokenAccount.opensWithReward')],
   ],
   'wallet.sol': (c) => {
     const sol = solUsd(c)
     return [
-      ['SOL balance', '0'],
-      ['SOL price', c.quote('SOLUSDT') ? `$${fmtPrice(sol, 'en')}` : `$${fmtPrice(sol, 'en')} (fallback)`],
-      ['Craft battery fee', `${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 'en', 2)} H2O`],
+      [L('sol.balance'), fmtInt(0, lang())],
+      [L('sol.price'), c.quote('SOLUSDT') ? `$${fmtPrice(sol, lang())}` : L('sol.priceFallback', { price: fmtPrice(sol, lang()) })],
+      [L('sol.craftFee'), `${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang(), 2)} H2O`],
     ]
   },
   'wallet.rent': (c) => {
     if (c.game.competition.firstKeysPaid) {
       return [
-        ['Token account', 'open'],
-        ['Rent paid', fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.rentKey, 0), 'en', 4)],
+        [L('tokenAccount.label'), L('tokenAccount.open')],
+        [L('rent.paid'), fmtKeys(c.game.cutoffs.reduce((n, r) => n + r.rentKey, 0), lang(), 4)],
       ]
     }
     return [
-      ['Token account', 'not open yet'],
-      ['Rent', `${TOKEN_ACCOUNT_RENT_SOL} SOL`],
-      ['In KEYS now', `${fmtNum(rentInKeys(solUsd(c), DEMO.rewards.keysUsd), 'en', 4)} KEYS`],
+      [L('tokenAccount.label'), L('tokenAccount.notOpenYet')],
+      [L('rent.rent'), `${fmtNumber(TOKEN_ACCOUNT_RENT_SOL, lang(), { min: 0, max: 8 })} SOL`],
+      [L('rent.inKeysNow'), `${fmtNum(rentInKeys(solUsd(c), DEMO.rewards.keysUsd), lang(), 4)} KEYS`],
     ]
   },
   'wallet.nfts': (c) => {
     const minted = mintedItems(c.game)
     return [
-      ['NFTs', fmtInt(nftCount(c.game), 'en')],
-      ['H2O paid for item mints', `${fmtAmount(minted.reduce((n, x) => n + x.h2oPaid, 0), 'en', 2)} H2O`],
-      ['Mint cost now', `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd(c), DEMO.nft.h2oUsd, DEMO.nft.marginPct), 'en', 1)} H2O`],
+      ['NFTs', fmtInt(nftCount(c.game), lang())],
+      [L('nfts.h2oPaid'), `${fmtAmount(minted.reduce((n, x) => n + x.h2oPaid, 0), lang(), 2)} H2O`],
+      [L('nfts.mintCostNow'), `${fmtAmount(mintCostH2O(DEMO.nft.mintSol, solUsd(c), DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang(), 1)} H2O`],
     ]
   },
   'wallet.activity': (c) => {
     const rewards = c.game.cutoffs.filter((r) => r.totalKey > 0 || r.h2o > 0)
     const last = rewards[0]
     return [
-      ['Reward transfers', fmtInt(rewards.length, 'en')],
-      ['Item mints', fmtInt(mintedItems(c.game).length, 'en')],
-      ['Last reward', last ? `${fmtAgo(c.now - last.cutoffAt)} ago · confirmed in ${fmtNum(last.confirmMs / 1000, 'en', 1)} s` : 'none yet'],
+      [L('activity.rewardTransfers'), fmtInt(rewards.length, lang())],
+      [L('activity.itemMints'), fmtInt(mintedItems(c.game).length, lang())],
+      [L('activity.lastReward'), last ? L('activity.lastRewardValue', { ago: fmtAgo(c.now - last.cutoffAt), s: fmtNum(last.confirmMs / 1000, lang(), 1) }) : L('noneYet')],
     ]
   },
 
   'profile.page': (c) => {
     const s = tradeStats(c.game)
     return [
-      ['Closed trades', fmtInt(s.n, 'en')],
-      ['Win rate', s.n ? `${fmtInt((s.wins / s.n) * 100, 'en')}%` : '—'],
-      ['Open positions, not shown', fmtInt(c.game.positions.length, 'en')],
+      [L('profile.closedTrades'), fmtInt(s.n, lang())],
+      [L('profile.winRate'), s.n ? fmtPercent((s.wins / s.n) * 100, lang()) : '—'],
+      [L('profile.openNotShown'), fmtInt(c.game.positions.length, lang())],
     ]
   },
   'profile.stats': (c) => {
     const s = tradeStats(c.game)
     return [
-      ['Net PnL', fmtSignedUsd(s.net, 'en')],
-      ['Average trade', s.n ? fmtPct(s.avgPct, 'en') : '—'],
-      ['Volume', fmtUsd(s.volume, 'en')],
-      ['Liquidations', fmtInt(s.liquidations, 'en')],
+      [L('profile.netPnl'), fmtSignedUsd(s.net, lang())],
+      [L('profile.averageTrade'), s.n ? fmtPct(s.avgPct, lang()) : '—'],
+      [L('profile.volume'), fmtUsd(s.volume, lang())],
+      [L('profile.liquidations'), fmtInt(s.liquidations, lang())],
     ]
   },
   'profile.chart': (c) => {
@@ -285,19 +294,19 @@ export const ACCOUNT_LIVE: LiveMap = {
       low = Math.min(low, sum)
     }
     return [
-      ['Cumulative net', fmtSignedUsd(sum, 'en')],
-      ['Peak', fmtSignedUsd(peak, 'en')],
-      ['Lowest', fmtSignedUsd(low, 'en')],
-      ['Steps', fmtInt(c.game.history.length, 'en')],
+      [L('chart.cumulative'), fmtSignedUsd(sum, lang())],
+      [L('chart.peak'), fmtSignedUsd(peak, lang())],
+      [L('chart.lowest'), fmtSignedUsd(low, lang())],
+      [L('chart.steps'), fmtInt(c.game.history.length, lang())],
     ]
   },
   'profile.card': (c) => {
     const s = tradeStats(c.game)
     const last = c.game.history[0]
     return [
-      ['Signed trades', fmtInt(s.n, 'en')],
-      ['Session key', last ? last.sessionKeyId.slice(0, 12) : '—'],
-      ['Best trade', s.best != null ? fmtPct(s.best, 'en') : '—'],
+      [L('signedTrades'), fmtInt(s.n, lang())],
+      [L('sessionKey'), last ? last.sessionKeyId.slice(0, 12) : '—'],
+      [L('profile.bestTrade'), s.best != null ? fmtPct(s.best, lang()) : '—'],
     ]
   },
 }

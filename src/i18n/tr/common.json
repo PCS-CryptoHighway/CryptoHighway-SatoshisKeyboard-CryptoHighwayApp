@@ -13,5 +13,7 @@
   "error": "Hata",
   "language": "Dil",
   "language.en": "English",
-  "language.tr": "Türkçe"
+  "language.tr": "Türkçe",
+  "days_one": "{{n}} gün",
+  "days_other": "{{n}} gün"
 }

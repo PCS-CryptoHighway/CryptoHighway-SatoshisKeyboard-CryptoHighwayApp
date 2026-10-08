@@ -2,24 +2,31 @@ import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arc
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAgo, fmtAmount, fmtDays, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAgo, fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { NETWORK_FEE_SOL, networkFeeInH2O } from '@ch/sk-core/rules/nft'
 import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rules/perps'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
+import { fmtDaysT } from '../../../i18n/days'
 import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
+import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
 
 // Live values for the terminal, Craft, leaderboards, Arcade and event market sheets.
+
+const L = liveT('liveTerminal')
 
 const DAY = 86_400_000
 const THIN: ArcadeMarketId[] = ['KEYS', 'H2O', 'SPCX']
 
 // 2 days 4:05:09 past a day, h:mm:ss under it.
-const span = (ms: number) => (ms >= DAY ? `${fmtDays(Math.floor(ms / DAY))} ${fmtDuration(ms % DAY)}` : fmtDuration(ms))
-const onOff = (on: boolean) => (on ? 'on' : 'off')
-const feedLabel = (status: string) => (status === 'live' ? 'LIVE' : status === 'offline' ? 'OFFLINE' : 'connecting')
+const span = (ms: number) => (ms >= DAY ? `${fmtDaysT(Math.floor(ms / DAY))} ${fmtDuration(ms % DAY)}` : fmtDuration(ms))
+const onOff = (on: boolean) => L(on ? 'on' : 'off')
+const feedLabel = (status: string) => L(status === 'live' ? 'feed.live' : status === 'offline' ? 'feed.offline' : 'feed.connecting')
+const modeName = (ranked: boolean) => L(ranked ? 'mode.craft' : 'mode.play')
+const ago = (ms: number) => L('ago', { time: fmtAgo(ms) })
+const usd = (price: number) => `$${fmtPrice(price, lang())}`
 
 const equipped = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)
 
@@ -36,7 +43,7 @@ const cutoffIn = (ctx: LiveCtx) => span(nextCutoffAt(ctx.game.competition.window
 const sinceCutoff = (ctx: LiveCtx, mode: Mode) =>
   ctx.game.history.filter((t) => (t.mode ?? 'fun') === mode && !t.waived && t.closedAt >= ctx.game.competition.windowStart)
 
-const dayPct = (ctx: LiveCtx, pnl: number) => fmtPct((pnl / Math.max(1, ctx.game.competition.startBalance)) * 100, 'en')
+const dayPct = (ctx: LiveCtx, pnl: number) => fmtPct((pnl / Math.max(1, ctx.game.competition.startBalance)) * 100, lang())
 
 function monthCosts(ctx: LiveCtx): number {
   const d = new Date(ctx.now)
@@ -47,7 +54,7 @@ function monthCosts(ctx: LiveCtx): number {
 const feedRows: LiveFn = (ctx) =>
   MARKETS.map((m): [string, string] => {
     const q = ctx.quote(m.symbol)
-    return [m.id, q ? `$${fmtPrice(q.price, 'en')} · ${feedLabel(q.status)}` : '—']
+    return [m.id, q ? `${usd(q.price)} · ${feedLabel(q.status)}` : '—']
   })
 
 const batteryRows: LiveFn = (ctx) => {
@@ -58,19 +65,19 @@ const batteryRows: LiveFn = (ctx) => {
   const craft = batteryCost('ranked', leverage)
   const { gold, h2o } = ctx.game.balances
   return [
-    ['Loaded', `${fmtInt(kb.batteries, 'en')} Play · ${fmtInt(kb.craftBatteries ?? 0, 'en')} Craft`],
-    ['Play battery', `${fmtAmount(play.gold, 'en', 1)} gold`],
-    ['Craft battery', `${fmtAmount(craft.gold, 'en', 1)} gold + ${fmtAmount(craft.h2o, 'en', 1)} H2O`],
-    ['You hold', `${fmtAmount(gold, 'en')} gold · ${fmtAmount(h2o, 'en')} H2O`],
+    [L('battery.loaded'), L('battery.loadedValue', { play: fmtInt(kb.batteries, lang()), craft: fmtInt(kb.craftBatteries ?? 0, lang()) })],
+    [L('battery.play'), L('gold', { gold: fmtAmount(play.gold, lang(), 1) })],
+    [L('battery.craft'), L('goldPlusH2o', { gold: fmtAmount(craft.gold, lang(), 1), h2o: fmtAmount(craft.h2o, lang(), 1) })],
+    [L('battery.hold'), L('goldDotH2o', { gold: fmtAmount(gold, lang()), h2o: fmtAmount(h2o, lang()) })],
   ]
 }
 
 const arcadeDay: LiveFn = (ctx) => {
   const day = ctx.game.arcade.filter((e) => e.settlement && e.closeAt > ctx.game.competition.windowStart)
   return [
-    ['Arcade profit today', fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), 'en')],
-    ['Rounds today', fmtInt(day.length, 'en')],
-    ['Cutoff in', cutoffIn(ctx)],
+    [L('arcade.profitToday'), fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), lang())],
+    [L('arcade.roundsToday'), fmtInt(day.length, lang())],
+    [L('cutoffIn'), cutoffIn(ctx)],
   ]
 }
 
@@ -79,14 +86,14 @@ export const TERMINAL_LIVE: LiveMap = {
   'terminal.feed': feedRows,
   'terminal.leverage': (ctx) => {
     const kb = equipped(ctx)
-    return kb ? [['Keyboard', displayName(kb)], ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus), 'en')]] : []
+    return kb ? [[L('keyboard'), displayName(kb)], [L('leverage'), fmtLeverage(leverageOf(kb.tier, kb.plus), lang())]] : []
   },
   'terminal.equip': (ctx) => {
     const kb = equipped(ctx)
     return [
-      ['Keyboards', fmtInt(ctx.game.keyboards.length, 'en')],
-      ['Equipped', kb ? displayName(kb) : 'none'],
-      ['Open positions', fmtInt(ctx.game.positions.length, 'en')],
+      [L('keyboards'), fmtInt(ctx.game.keyboards.length, lang())],
+      [L('equipped'), kb ? displayName(kb) : L('none')],
+      [L('openPositions'), fmtInt(ctx.game.positions.length, lang())],
     ]
   },
   'terminal.side': (ctx) => {
@@ -94,37 +101,37 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!kb) return []
     const craft = ctx.game.terminalMode === 'ranked'
     return [
-      ['Mode', craft ? 'Craft' : 'Play'],
-      ['Leverage', fmtLeverage(leverageOf(kb.tier, kb.plus), 'en')],
-      ['Batteries loaded', fmtInt(craft ? (kb.craftBatteries ?? 0) : kb.batteries, 'en')],
+      [L('mode'), modeName(craft)],
+      [L('leverage'), fmtLeverage(leverageOf(kb.tier, kb.plus), lang())],
+      [L('batteriesLoaded'), fmtInt(craft ? (kb.craftBatteries ?? 0) : kb.batteries, lang())],
     ]
   },
   'terminal.battery': batteryRows,
   'terminal.margin': (ctx) => [
-    ['Virtual balance', fmtUsd(ctx.game.balances.usd, 'en')],
-    ['In open positions', fmtUsd(ctx.game.positions.reduce((n, p) => n + p.margin, 0), 'en')],
+    [L('virtualBalance'), fmtUsd(ctx.game.balances.usd, lang())],
+    [L('inOpenPositions'), fmtUsd(ctx.game.positions.reduce((n, p) => n + p.margin, 0), lang())],
   ],
   'terminal.costs': (ctx) => {
     const x = marked(ctx)
     const rows: LiveRows = x
       ? x.pos.waived
-        ? [['This position', 'costs gifted']]
+        ? [[L('costs.thisPosition'), L('costs.gifted')]]
         : [
-            ['Paid at open', fmtUsd(x.pos.openFee + x.pos.impactFee + x.pos.entrySlippageUsd, 'en')],
-            ['Borrow so far', fmtUsd(x.m.borrow, 'en')],
-            ['Close fee now', fmtUsd(x.m.closeFee, 'en')],
+            [L('costs.paidAtOpen'), fmtUsd(x.pos.openFee + x.pos.impactFee + x.pos.entrySlippageUsd, lang())],
+            [L('costs.borrow'), fmtUsd(x.m.borrow, lang())],
+            [L('costs.closeFeeNow'), fmtUsd(x.m.closeFee, lang())],
           ]
       : []
-    return [...rows, ['Costs this month', fmtUsd(monthCosts(ctx), 'en')]]
+    return [...rows, [L('costsThisMonth'), fmtUsd(monthCosts(ctx), lang())]]
   },
   'terminal.liquidation': (ctx) => {
     const x = marked(ctx)
     return x
       ? [
-          ['Mark', `$${fmtPrice(x.m.price, 'en')}`],
-          ['Liquidation', `$${fmtPrice(x.m.liqPrice, 'en')}`],
-          ['Equity', fmtUsd(x.m.equity, 'en')],
-          ['Liquidates at equity', fmtUsd(x.pos.size * MAINTENANCE_RATE, 'en')],
+          [L('liq.mark'), usd(x.m.price)],
+          [L('liq.price'), usd(x.m.liqPrice)],
+          [L('liq.equity'), fmtUsd(x.m.equity, lang())],
+          [L('liq.atEquity'), fmtUsd(x.pos.size * MAINTENANCE_RATE, lang())],
         ]
       : []
   },
@@ -133,18 +140,18 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!pos) return []
     const trail = trailStopPrice(pos)
     return [
-      ['Stop-loss', pos.sl != null ? `$${fmtPrice(pos.sl, 'en')}` : 'off'],
-      ['Take-profit', pos.tp != null ? `$${fmtPrice(pos.tp, 'en')}` : 'off'],
-      ['Trailing stop', trail != null ? `$${fmtPrice(trail, 'en')} · ${fmtNum(pos.trailPct ?? 0, 'en', 2)}%` : 'off'],
+      [L('orders.sl'), pos.sl != null ? usd(pos.sl) : L('off')],
+      [L('orders.tp'), pos.tp != null ? usd(pos.tp) : L('off')],
+      [L('orders.trail'), trail != null ? `${usd(trail)} · ${fmtPercent(pos.trailPct ?? 0, lang(), { min: 2, max: 2 })}` : L('off')],
     ]
   },
   'terminal.position': (ctx) => {
     const x = marked(ctx)
     return x
       ? [
-          ['Net PnL', `${fmtSignedUsd(x.m.pnlNet, 'en')} · ${fmtPct(x.m.pnlPct, 'en')}`],
-          ['Held', fmtAgo(x.m.heldMs)],
-          ['Open positions', fmtInt(ctx.game.positions.length, 'en')],
+          [L('netPnl'), `${fmtSignedUsd(x.m.pnlNet, lang())} · ${fmtPct(x.m.pnlPct, lang())}`],
+          [L('held'), fmtAgo(x.m.heldMs)],
+          [L('openPositions'), fmtInt(ctx.game.positions.length, lang())],
         ]
       : []
   },
@@ -152,15 +159,15 @@ export const TERMINAL_LIVE: LiveMap = {
     const x = marked(ctx)
     return x
       ? [
-          ['Back to your balance now', fmtUsd(Math.max(0, x.m.equity), 'en')],
-          ['Net PnL', fmtSignedUsd(x.m.pnlNet, 'en')],
-          ['Close fee', fmtUsd(x.m.closeFee, 'en')],
+          [L('close.back'), fmtUsd(Math.max(0, x.m.equity), lang())],
+          [L('netPnl'), fmtSignedUsd(x.m.pnlNet, lang())],
+          [L('close.fee'), fmtUsd(x.m.closeFee, lang())],
         ]
       : []
   },
   'terminal.heat': (ctx) => {
     const x = marked(ctx, true)
-    return x ? [['Net PnL %', fmtPct(x.m.pnlPct, 'en')], ['Heat', fmtNum(Math.max(-1, Math.min(1, x.m.pnlPct / 5)), 'en', 2)]] : []
+    return x ? [[L('heat.pnlPct'), fmtPct(x.m.pnlPct, lang())], [L('heat.heat'), fmtNum(Math.max(-1, Math.min(1, x.m.pnlPct / 5)), lang(), 2)]] : []
   },
   'terminal.history': (ctx) => {
     // The game server's record, Ed25519-signed (store/sunucu/terminal.ts); without it only this browser's records,
@@ -170,36 +177,36 @@ export const TERMINAL_LIVE: LiveMap = {
       const last = page?.items[0]
       return page
         ? [
-            ['Records shown', fmtInt(page.items.length, 'en')],
-            ['Costs this month', fmtUsd(page.monthCostsUsd, 'en')],
-            ['Last close', last ? `${fmtAgo(ctx.now - Date.parse(last.closedAt))} ago` : 'none yet'],
-            ['Signing key', last?.signatureKeyId ?? '—'],
+            [L('history.shown'), fmtInt(page.items.length, lang())],
+            [L('costsThisMonth'), fmtUsd(page.monthCostsUsd, lang())],
+            [L('history.lastClose'), last ? ago(ctx.now - Date.parse(last.closedAt)) : L('noneYet')],
+            [L('history.signingKey'), last?.signatureKeyId ?? '—'],
           ]
         : []
     }
     const last = ctx.game.history[0]
     return [
-      ['Records in this browser', fmtInt(ctx.game.history.length, 'en')],
-      ['Costs this month', fmtUsd(monthCosts(ctx), 'en')],
-      ['Last close', last ? `${fmtAgo(ctx.now - last.closedAt)} ago` : 'none yet'],
-      ['Server signature', 'none · kept in this browser'],
+      [L('history.browser'), fmtInt(ctx.game.history.length, lang())],
+      [L('costsThisMonth'), fmtUsd(monthCosts(ctx), lang())],
+      [L('history.lastClose'), last ? ago(ctx.now - last.closedAt) : L('noneYet')],
+      [L('history.serverSig'), L('history.noSig')],
     ]
   },
   'terminal.leaderboard': (ctx) => {
     const trades = sinceCutoff(ctx, 'fun')
     return [
-      ['Your day %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
-      ['Play trades closed', fmtInt(trades.length, 'en')],
-      ['Balance at the last cutoff', fmtUsd(ctx.game.competition.startBalance, 'en')],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('lb.dayPct'), dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
+      [L('lb.playClosed'), fmtInt(trades.length, lang())],
+      [L('lb.startBalance'), fmtUsd(ctx.game.competition.startBalance, lang())],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
 
   'craft.mode': (ctx) => {
     const { gold, h2o, key } = ctx.game.balances
     return [
-      ['Mode', ctx.game.terminalMode === 'ranked' ? 'Craft' : 'Play'],
-      ['Balances', `${fmtAmount(gold, 'en')} gold · ${fmtAmount(h2o, 'en')} H2O · ${fmtKeys(key, 'en')}`],
+      [L('mode'), modeName(ctx.game.terminalMode === 'ranked')],
+      [L('balances'), L('balances.value', { gold: fmtAmount(gold, lang()), h2o: fmtAmount(h2o, lang()), keys: fmtKeys(key, lang()) })],
     ]
   },
   'craft.battery': batteryRows,
@@ -207,35 +214,35 @@ export const TERMINAL_LIVE: LiveMap = {
     const quote = ctx.quote('SOLUSDT')
     const sol = quote?.price ?? DEMO.nft.solUsdFallback
     return [
-      ['SOL price', quote ? `$${fmtPrice(sol, 'en')}` : `$${fmtPrice(sol, 'en')} (fallback)`],
-      ['Network fee', `${NETWORK_FEE_SOL} SOL = ${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), 'en')} H2O`],
+      [L('fee.solPrice'), quote ? usd(sol) : L('fee.fallback', { price: usd(sol) })],
+      [L('fee.network'), `${fmtAmount(NETWORK_FEE_SOL, lang(), 9)} SOL = ${fmtAmount(networkFeeInH2O(sol, DEMO.nft.h2oUsd, DEMO.nft.marginPct), lang())} H2O`],
     ]
   },
   'craft.trial': (ctx) => {
     const kb = equipped(ctx)
-    return kb ? [['Equipped', displayName(kb)], ['Craft', kb.trialEndsAt == null ? 'allowed' : `blocked · trial ends in ${fmtDuration(kb.trialEndsAt - ctx.now)}`]] : []
+    return kb ? [[L('equipped'), displayName(kb)], [L('trial.craft'), kb.trialEndsAt == null ? L('trial.allowed') : L('trial.blocked', { time: fmtDuration(kb.trialEndsAt - ctx.now) })]] : []
   },
   'craft.lanes': (ctx) => {
     const trades = sinceCutoff(ctx, 'ranked')
     return [
-      ['Craft trades today', fmtInt(trades.length, 'en')],
-      ['Trade PnL average', trades.length ? fmtPct(trades.reduce((n, t) => n + t.pnlPct, 0) / trades.length, 'en') : '—'],
-      ['Account %', dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('lanes.trades'), fmtInt(trades.length, lang())],
+      [L('lanes.avg'), trades.length ? fmtPct(trades.reduce((n, t) => n + t.pnlPct, 0) / trades.length, lang()) : '—'],
+      [L('lanes.account'), dayPct(ctx, trades.reduce((n, t) => n + t.pnlNet, 0))],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
   'craft.team': (ctx) => [
-    ['Your account % today', dayPct(ctx, sinceCutoff(ctx, 'ranked').reduce((n, t) => n + t.pnlNet, 0))],
-    ['Cutoff in', cutoffIn(ctx)],
+    [L('team.account'), dayPct(ctx, sinceCutoff(ctx, 'ranked').reduce((n, t) => n + t.pnlNet, 0))],
+    [L('cutoffIn'), cutoffIn(ctx)],
   ],
   'craft.privacy': (ctx) => [
-    ['Hide live positions', onOff(ctx.game.craftPrivacy.hideLive)],
-    ['Block copying', onOff(ctx.game.craftPrivacy.blockCopy)],
+    [L('privacy.hide'), onOff(ctx.game.craftPrivacy.hideLive)],
+    [L('privacy.block'), onOff(ctx.game.craftPrivacy.blockCopy)],
   ],
   'craft.cutoff': (ctx) => [
-    ['Next cutoff in', cutoffIn(ctx)],
-    ['Last cutoff', ctx.game.cutoffs[0]?.summary ?? 'none yet'],
-    ['KEYS token account', ctx.game.competition.firstKeysPaid ? 'open' : 'opens with your first KEYS reward'],
+    [L('cutoff.next'), cutoffIn(ctx)],
+    [L('lastCutoff'), ctx.game.cutoffs[0]?.summary ?? L('noneYet')],
+    [L('cutoff.keys'), ctx.game.competition.firstKeysPaid ? L('open') : L('cutoff.keysLater')],
   ],
 
   'boards.periods': (ctx) => {
@@ -244,47 +251,47 @@ export const TERMINAL_LIVE: LiveMap = {
     const monday = midnight + ((8 - d.getUTCDay()) % 7 || 7) * DAY
     const firstOfMonth = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)
     return [
-      ['Daily cutoff in', cutoffIn(ctx)],
-      ['Weekly board closes in', span(monday - ctx.now)],
-      ['Monthly board closes in', span(firstOfMonth - ctx.now)],
+      [L('periods.daily'), cutoffIn(ctx)],
+      [L('periods.weekly'), span(monday - ctx.now)],
+      [L('periods.monthly'), span(firstOfMonth - ctx.now)],
     ]
   },
   'boards.unrewarded': (ctx) => {
     const trades = sinceCutoff(ctx, 'ranked')
     return [
-      ['Your volume', fmtUsd(trades.reduce((n, t) => n + t.size, 0), 'en')],
-      ['Your win rate', trades.length ? `${fmtNum((trades.filter((t) => t.pnlNet > 0).length / trades.length) * 100, 'en', 0)}%` : '—'],
-      ['Trades counted', fmtInt(trades.length, 'en')],
+      [L('unrewarded.volume'), fmtUsd(trades.reduce((n, t) => n + t.size, 0), lang())],
+      [L('unrewarded.winRate'), trades.length ? fmtPercent((trades.filter((t) => t.pnlNet > 0).length / trades.length) * 100, lang(), { min: 0, max: 0 }) : '—'],
+      [L('unrewarded.counted'), fmtInt(trades.length, lang())],
     ]
   },
   'boards.play': (ctx) => {
     const last = ctx.game.cutoffs[0]
     return [
-      ['Your Play trades today', fmtInt(sinceCutoff(ctx, 'fun').length, 'en')],
-      ['Last cutoff', last ? (last.h2o > 0 || last.gold > 0 ? `${fmtAmount(last.h2o, 'en')} H2O · ${fmtAmount(last.gold, 'en')} gold` : 'no Play reward') : 'none yet'],
-      ['Cutoff in', cutoffIn(ctx)],
+      [L('play.today'), fmtInt(sinceCutoff(ctx, 'fun').length, lang())],
+      [L('lastCutoff'), last ? (last.h2o > 0 || last.gold > 0 ? L('play.reward', { h2o: fmtAmount(last.h2o, lang()), gold: fmtAmount(last.gold, lang()) }) : L('play.noReward')) : L('noneYet')],
+      [L('cutoffIn'), cutoffIn(ctx)],
     ]
   },
   'boards.records': (ctx) => {
     const last = ctx.game.cutoffs[0]
     return [
-      ['Your signed records', fmtInt(ctx.game.history.length, 'en')],
-      ['Last cutoff', last ? `${fmtAgo(ctx.now - last.cutoffAt)} ago` : 'none yet'],
+      [L('records.signed'), fmtInt(ctx.game.history.length, lang())],
+      [L('lastCutoff'), last ? ago(ctx.now - last.cutoffAt) : L('noneYet')],
     ]
   },
 
   'arcade.page': (ctx) => {
     const open = usMarketOpen(ctx.now) || ctx.game.usMarketForced
-    return [...arcadeDay(ctx), ['Stock pools', open ? 'open' : 'paused, US exchange closed']]
+    return [...arcadeDay(ctx), [L('arcade.stockPools'), open ? L('open') : L('arcade.paused')]]
   },
   'arcade.board': arcadeDay,
   'arcade.round': (ctx) => {
     const e = ctx.game.arcade.find((x) => !x.settlement)
     if (!e) return []
     return [
-      ['Your round', `${ARCADE_MARKET_BY_ID[e.market].name} ${Math.round((e.closeAt - e.lockAt) / 60_000)} min · ${e.side.toUpperCase()} ${fmtUsd(e.stake, 'en')}`],
-      e.lockPrice == null ? ['Locks in', fmtDuration(e.lockAt - ctx.now)] : ['Lock price', `$${fmtPrice(e.lockPrice, 'en')}`],
-      ['Closes in', fmtDuration(e.closeAt - ctx.now)],
+      [L('round.yours'), L('round.line', { market: ARCADE_MARKET_BY_ID[e.market].name, min: fmtInt(Math.round((e.closeAt - e.lockAt) / 60_000), lang()), side: e.side.toUpperCase(), stake: fmtUsd(e.stake, lang()) })],
+      e.lockPrice == null ? [L('round.locksIn'), fmtDuration(e.lockAt - ctx.now)] : [L('lockPrice'), usd(e.lockPrice)],
+      [L('closesIn'), fmtDuration(e.closeAt - ctx.now)],
     ]
   },
   'arcade.running': (ctx) => {
@@ -292,10 +299,10 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!e || e.lockPrice == null) return []
     const price = ctx.quote(ARCADE_MARKET_BY_ID[e.market].symbol)?.price
     return [
-      ['Your running round', `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake, 'en')}`],
-      ['Lock price', `$${fmtPrice(e.lockPrice, 'en')}`],
-      ['Price now', price != null ? `$${fmtPrice(price, 'en')}` : '—'],
-      ['Ahead', price == null || price === e.lockPrice ? 'level' : price > e.lockPrice ? 'UP' : 'DOWN'],
+      [L('running.yours'), `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake, lang())}`],
+      [L('lockPrice'), usd(e.lockPrice)],
+      [L('running.priceNow'), price != null ? usd(price) : '—'],
+      [L('running.ahead'), price == null || price === e.lockPrice ? L('running.level') : price > e.lockPrice ? 'UP' : 'DOWN'],
     ]
   },
   'arcade.pool': (ctx) => {
@@ -304,24 +311,24 @@ export const TERMINAL_LIVE: LiveMap = {
     if (!e || !pools) return []
     const side = e.side === 'up' ? pools.up : pools.down
     return [
-      ['Last locked pool', fmtUsd(pools.up + pools.down, 'en')],
-      [`Your side, ${e.side.toUpperCase()}`, fmtUsd(side, 'en')],
-      ['Multiple if it wins', side > 0 ? fmtMultiplier((pools.up + pools.down) / side, 'en', { min: 2, max: 2 }) : '—'],
+      [L('pool.last'), fmtUsd(pools.up + pools.down, lang())],
+      [L('pool.yourSide', { side: e.side.toUpperCase() }), fmtUsd(side, lang())],
+      [L('pool.multiple'), side > 0 ? fmtMultiplier((pools.up + pools.down) / side, lang(), { min: 2, max: 2 }) : '—'],
     ]
   },
   'arcade.stocks': (ctx) => {
     const open = usMarketOpen(ctx.now)
     const next = nextUsMarketChange(ctx.now)
     return [
-      ['US exchange', open ? 'open' : ctx.game.usMarketForced ? 'closed · opened by the presenter' : 'closed'],
-      [next.opens ? 'Opens in' : 'Closes in', span(next.at - ctx.now)],
+      [L('stocks.us'), open ? L('open') : ctx.game.usMarketForced ? L('stocks.presenter') : L('closed')],
+      [L(next.opens ? 'opensIn' : 'closesIn'), span(next.at - ctx.now)],
     ]
   },
   'arcade.thin': (ctx) =>
     THIN.map((id): [string, string] => {
       const market = ARCADE_MARKET_BY_ID[id]
       const q = ctx.quote(market.symbol)
-      return [market.name, q ? `$${fmtPrice(q.price, 'en')} · ${feedLabel(q.status)}` : '—']
+      return [market.name, q ? `${usd(q.price)} · ${feedLabel(q.status)}` : '—']
     }),
   'arcade.history': (ctx) => {
     let streak = 0
@@ -332,28 +339,28 @@ export const TERMINAL_LIVE: LiveMap = {
     }
     const settled = ctx.game.arcade.filter((e) => e.settlement)
     return [
-      ['Entries kept', fmtInt(ctx.game.arcade.length, 'en')],
-      ['Wins in a row', fmtInt(streak, 'en')],
-      ['Profit on those rounds', fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), 'en')],
+      [L('history.entries'), fmtInt(ctx.game.arcade.length, lang())],
+      [L('history.streak'), fmtInt(streak, lang())],
+      [L('history.profit'), fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), lang())],
     ]
   },
   'events.page': (ctx) => {
     const open = ctx.game.eventPositions.filter((p) => p.payout == null)
     const settled = ctx.game.eventPositions.filter((p) => p.payout != null)
     return [
-      ['Open positions', fmtInt(open.length, 'en')],
-      ['Virtual dollars in', fmtUsd(open.reduce((n, p) => n + p.cost, 0), 'en')],
-      ['Settled PnL', fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0), 'en')],
+      [L('openPositions'), fmtInt(open.length, lang())],
+      [L('events.dollarsIn'), fmtUsd(open.reduce((n, p) => n + p.cost, 0), lang())],
+      [L('events.settled'), fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0), lang())],
     ]
   },
   'events.contract': (ctx) => {
     const p = ctx.game.eventPositions[0]
     if (!p) return []
     return [
-      ['Last buy', `${p.side.toUpperCase()} ${fmtNum(p.shares, 'en', 2)} @ ${p.priceCents}¢`],
-      ['Cost', fmtUsd(p.cost, 'en')],
-      ['Pays if right', fmtUsd(p.shares, 'en')],
-      ['Result', p.payout == null ? 'open' : fmtSignedUsd(p.payout - p.cost, 'en')],
+      [L('contract.last'), `${L(`side.${p.side}`)} ${fmtNum(p.shares, lang(), 2)} @ ${fmtInt(p.priceCents, lang())}¢`],
+      [L('contract.cost'), fmtUsd(p.cost, lang())],
+      [L('contract.pays'), fmtUsd(p.shares, lang())],
+      [L('contract.result'), p.payout == null ? L('open') : fmtSignedUsd(p.payout - p.cost, lang())],
     ]
   },
 }

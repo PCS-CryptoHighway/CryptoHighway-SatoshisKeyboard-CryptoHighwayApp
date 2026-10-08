@@ -103,10 +103,6 @@
     "record.paid",
     "record.received"
   ],
-  "common": [
-    "days_one",
-    "days_other"
-  ],
   "community": [
     "council.outScope.def",
     "vote.lead",

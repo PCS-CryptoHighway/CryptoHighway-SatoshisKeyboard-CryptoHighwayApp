@@ -7,6 +7,7 @@ import { INFO_LIVE, type LiveCtx } from '../src/content/info/live'
 import { useGame } from '../src/store/store'
 
 const DIR = 'src/content/info/live/'
+const KEPT = new Set(['gold', 'long', 'short'])
 const FILES = readdirSync(DIR).filter((f) => !['index.ts', 'types.ts', 'lt.ts'].includes(f))
 
 afterEach(() => setLang('en'))
@@ -16,7 +17,8 @@ describe('live rows: no English written into code', () => {
     const bad: string[] = []
     for (const f of FILES) {
       readFileSync(DIR + f, 'utf8').split('\n').forEach((l, i) => {
-        if (/,\s*'en'\s*[,)]|\[\s*'[^']*[a-z]{3,}[^']*',|\[\s*`[^`]*[a-z]{3,}/.test(l) && !l.trim().startsWith('//')) bad.push(`${f}:${i + 1}: ${l.trim().slice(0, 90)}`)
+        const text = l.replace(/\$\{[^}]*\}/g, '')
+        if (/,\s*'en'\s*[,)]|\[\s*'[^']*[a-z]{3,}[^']*',|\[\s*`[^`]*[a-z]{3,}/.test(text) && !l.trim().startsWith('//')) bad.push(`${f}:${i + 1}: ${l.trim().slice(0, 90)}`)
       })
     }
     expect(bad).toEqual([])
@@ -37,7 +39,12 @@ describe('live rows: a Turkish page reads Turkish', () => {
     expect(en.length).toBeGreaterThan(100)
     const same = en.flatMap((r, i) => {
       const out: string[] = []
-      for (const part of ['k', 'v'] as const) if (/\b[a-z]{3,}\b/.test(r[part]) && r[part] === tr[i]![part]) out.push(`${r.id} ${part}: ${r[part]}`)
+      for (const part of ['k', 'v'] as const) {
+        // Words the Turkish catalogs keep in English (the gold currency, the long/short side) and stream ids
+        // (btcusdt@aggTrade) are not a miss.
+        const words = (r[part].replace(/\S+@\S+/g, '').match(/\b[a-z]{3,}\b/g) ?? []).filter((w) => !KEPT.has(w))
+        if (words.length > 0 && r[part] === tr[i]![part]) out.push(`${r.id} ${part}: ${r[part]}`)
+      }
       return out
     })
     expect(same).toEqual([])
