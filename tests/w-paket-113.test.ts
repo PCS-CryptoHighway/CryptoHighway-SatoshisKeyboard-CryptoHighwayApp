@@ -324,7 +324,8 @@ describe('K1 · the streak flame sits above the Escape key, on one line', () => 
       expect(a.bottom).toBe(key.top)
     }
     const src = read('src/screens/onboarding/ArcadeStage.tsx')
-    expect(src).toMatch(/whitespace-nowrap/)
+    // The day line itself (another nowrap in the file is the side button's).
+    expect(src).toMatch(/className="[^"]*\bwhitespace-nowrap\b[^"]*">\{t\('appbar:day'/)
     expect(src).toMatch(/flameAnchor\(/)
   })
 })
