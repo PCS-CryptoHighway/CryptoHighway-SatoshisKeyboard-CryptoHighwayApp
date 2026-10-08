@@ -36,8 +36,9 @@ export type PositionMode = TerminalMode | 'classic'
 const positionMode = (v: unknown): PositionMode | null => (v === 'fun' || v === 'ranked' || v === 'classic' ? v : null)
 
 // SK_1 close reasons the server writes (terminal.adapter.ts TerminalKapanisSebebi), plus the two the S2-b' branch adds
-// (trial end, First Strike; same canonical record). Anything else is not the contract.
-export const CLOSE_REASONS = ['manual', 'take-profit', 'stop-loss', 'trailing-stop', 'liquidation', 'trial-ended', 'strike-timer'] as const
+// (trial end, First Strike; same canonical record) and the Keeper's loss (`legend-lost`, efsane #8: a position on the lost
+// Satoshi's Keyboard is sold). Anything else is not the contract.
+export const CLOSE_REASONS = ['manual', 'take-profit', 'stop-loss', 'trailing-stop', 'liquidation', 'trial-ended', 'legend-lost', 'strike-timer'] as const
 export type TerminalCloseReason = (typeof CLOSE_REASONS)[number]
 const closeReason = (v: unknown): TerminalCloseReason | null => CLOSE_REASONS.find((r) => r === v) ?? null
 

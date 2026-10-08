@@ -11,7 +11,7 @@ import { laneReward } from '@ch/sk-core/rules/rewards'
 import type { Tier } from '@ch/sk-core/rules/keyboard'
 import type { MyLane } from '../api/ilerleme'
 import type { ServerLane } from '../api/sk'
-import { keysPool, rankReward } from '../store/boardRewards'
+import { keysPool } from '../store/boardRewards'
 import { boardRewardText } from './boardRewardText'
 import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
@@ -69,15 +69,12 @@ function serverLaneOf(lane: Lane, period: Period): ServerLane | null {
 
 const TEAM_POOL = keysPool('team')
 
-// The server's pools (store/boardRewards.ts, kept equal to the Server's lane table): the reward is the lane's rule,
-// read off the server's rank; a Fun lane shows its H2O and its gold.
-function rewardText(lane: Lane, period: Period, rank: number): string {
-  const id = serverLaneOf(lane, period)
-  return id ? boardRewardText(rankReward(id, rank)) : ''
-}
+// The row's own reward, as the server sent it (GET /sk/boards `reward`, Server Blok 87; a Fun lane shows its H2O and its
+// gold). A row without one draws none: never a reward the web worked out itself.
+const rewardText = (r: CrowdBoard['rows'][number]): string => (r.reward ? boardRewardText(r.reward) : '')
 
-function fromServer(view: CrowdBoard, lane: Lane, period: Period): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
-  const row = (r: CrowdBoard['rows'][number]): Row => ({ rank: r.rank, handle: r.handle, value: r.value, you: r.you, reward: rewardText(lane, period, r.rank) })
+function fromServer(view: CrowdBoard): { rows: Row[]; you: Row | null; ranked: number | null; ghost: Row | null } {
+  const row = (r: CrowdBoard['rows'][number]): Row => ({ rank: r.rank, handle: r.handle, value: r.value, you: r.you, reward: rewardText(r) })
   return { rows: view.rows.map(row), you: view.you && row(view.you), ranked: view.total, ghost: null }
 }
 
@@ -118,7 +115,7 @@ export function Leaderboards() {
   const next = useNextCutoff()
   const lastCutoff = useCutoffHistory()?.data?.records[0] ?? null
   const myLane = serverLane ? (mine?.data?.lanes.find((l) => l.lane === serverLane) ?? null) : null
-  const board = CROWD_SOURCE === 'server' && server === undefined ? null : withMine(fromServer(laneBoardView(server ?? null), lane, period), myLane, lane, t)
+  const board = CROWD_SOURCE === 'server' && server === undefined ? null : withMine(fromServer(laneBoardView(server ?? null)), myLane, lane, t)
   const team = NO_TEAMS
 
   const max = board ? Math.max(0.0001, ...board.rows.map((r) => Math.abs(r.value))) : 1

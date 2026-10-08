@@ -10,7 +10,8 @@ export type Side = 'long' | 'short'
 export const MAINTENANCE_RATE = 0.002
 
 export type TriggerReason = 'liquidation' | 'stop-loss' | 'take-profit' | 'trailing-stop'
-export type CloseReason = TriggerReason | 'manual' | 'strike-timer' | 'trial-ended'
+// `legend-lost` (Server perps.rules, efsane #8): a position on the lost Satoshi's Keyboard is sold; the server signs it.
+export type CloseReason = TriggerReason | 'manual' | 'strike-timer' | 'trial-ended' | 'legend-lost'
 
 export type Position = {
   id: string

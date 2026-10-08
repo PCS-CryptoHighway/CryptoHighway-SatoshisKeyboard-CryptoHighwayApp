@@ -4,9 +4,10 @@ import { parseKeyboardSummary, type KeyboardSummary } from './terminal'
 // ── GET /sk/manip/positions → { positions: PozisyonDto[] } · sk-piyasa/manip.service.ts pozisyonlarim ──────────────
 // Server Blok 73 (KARAR 75 b): a manipulation position is opened on the equipped keyboard, the terminal's rule, and
 // carries it (`keyboard`: the terminal's KlavyeOzeti, `id` null = the default slot; null on a row from before the rule);
-// the trial's end closes the ones on a trial keyboard (`closeReason: 'trial-ended'`). Behind SK_MANIP_ENABLED on the
+// the trial's end closes the ones on a trial keyboard (`closeReason: 'trial-ended'`) and losing Satoshi's Keyboard the ones
+// on it (`'legend-lost'`, Server Blok 87: manip-market.rules MANIP_KAPANIS_SEBEPLERI). Behind SK_MANIP_ENABLED on the
 // server (404 while off). Only what the web reads is kept: the row, its status, its keyboard and why it closed.
-export const MANIP_CLOSE_REASONS = ['manual', 'liquidation', 'trial-ended'] as const
+export const MANIP_CLOSE_REASONS = ['manual', 'liquidation', 'trial-ended', 'legend-lost'] as const
 export type ManipCloseReason = (typeof MANIP_CLOSE_REASONS)[number]
 export type ManipStatus = 'OPEN' | 'CLOSED' | 'LIQUIDATED'
 export type ServerManipPosition = { id: string; instrument: string; status: ManipStatus; keyboard: KeyboardSummary | null; closeReason: ManipCloseReason | null }

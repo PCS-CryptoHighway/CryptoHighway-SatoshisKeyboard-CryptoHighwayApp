@@ -251,7 +251,7 @@ export type GiftEntry = {
 export type StreakPing = { days: number; gold: number; milestone: number | null; at: number }
 
 // no-market: the copy it was on has no market any more (KARAR 29), so it came back whole.
-export type ManipCloseReason = 'manual' | 'liquidation' | 'trial-ended' | 'no-market'
+export type ManipCloseReason = 'manual' | 'liquidation' | 'trial-ended' | 'legend-lost' | 'no-market'
 
 // Every order in the simulated market, kept for the records that open after the cutoff.
 export type ManipOrderRecord = {
@@ -1283,13 +1283,17 @@ export const useGame = create<GameState>()(
         if (!current?.you) return false
         if (s.legend.playerProtectedUntil != null && s.legend.playerProtectedUntil > now) return false
         const kb = s.keyboards.find((k) => k.legend)
+        // The manipulation positions on the lost keyboard are sold on the curve as `legend-lost` (the Server's rule,
+        // manip.service pozisyonuEfsaneKaybiIleKapat), before the keyboard goes; the engine would otherwise call it a trial's end.
+        if (kb) for (const p of s.manip.positions.filter((x) => x.keyboardId === kb.id)) get().closeManip(p.id, now, 'legend-lost')
+        const after = get()
         const refund = kb ? s.positions.filter((p) => p.keyboardId === kb.id).reduce((n, p) => n + p.margin, 0) : 0
         const keyboards = s.keyboards.filter((k) => !k.legend)
         const record: KeeperRecord = { no: current.no + 1, handle: rival, since: now, until: null, how: `Claimed from Keeper No. ${current.no} on a vulnerable day`, palSerial, you: false }
         set({
           keyboards,
           positions: kb ? s.positions.filter((p) => p.keyboardId !== kb.id) : s.positions,
-          balances: { ...s.balances, usd: cents(s.balances.usd + refund) },
+          balances: { ...after.balances, usd: cents(after.balances.usd + refund) },
           equippedId: keyboards.some((k) => k.id === s.equippedId) ? s.equippedId : (keyboards[0]?.id ?? null),
           legend: { chain: [record, { ...current, until: now }, ...s.legend.chain.slice(1)], botProtected: false, playerProtectedUntil: null },
           throneShow: { kind: 'lost', keeperNo: record.no, from: current.handle, to: rival, at: now },

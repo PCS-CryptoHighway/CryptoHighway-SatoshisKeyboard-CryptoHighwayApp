@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { CROWD_SERVER } from '../api/config'
 import { holdPoll } from '../api/poll'
 import { subscribeSession } from '../api/session'
-import { fetchFunBoard, fetchLaneBoard, parseOnlineCount, type FunBoard, type LaneBoard, type ServerLane } from '../api/sk'
+import { fetchFunBoard, fetchLaneBoard, parseOnlineCount, type BoardReward, type FunBoard, type LaneBoard, type ServerLane } from '../api/sk'
 import { onFrame, useSocket, wantTopic } from '../api/ws'
 
 // KARAR 21: the one crowd source for the whole game. Every other player a screen shows (how many are here, who is
@@ -92,7 +92,8 @@ export function useServerLaneBoard(lane: ServerLane | null): LaneBoard | null | 
 // A board in the shape the screens draw. The server knows each player's name, rank and score, not their keyboard:
 // no tier is given, so none is drawn. A board with no player is no board (total null → the card's empty line).
 // `id` is the server's player id: two players without a name are still two rows.
-export type CrowdRow = { id: string; rank: number; handle: string; value: number; you: boolean }
+// `reward`: the server's own for that row (GET /sk/boards); absent on a board that does not carry one.
+export type CrowdRow = { id: string; rank: number; handle: string; value: number; you: boolean; reward?: BoardReward | null }
 export type CrowdBoard = { rows: CrowdRow[]; you: CrowdRow | null; total: number | null }
 
 export function funBoardView(board: FunBoard | null, uid: string | null): CrowdBoard {
@@ -103,6 +104,6 @@ export function funBoardView(board: FunBoard | null, uid: string | null): CrowdB
 
 export function laneBoardView(board: LaneBoard | null): CrowdBoard {
   if (!board || board.players === 0) return { rows: [], you: null, total: null }
-  const row = (r: LaneBoard['rows'][number]): CrowdRow => ({ id: r.userId, rank: r.rank, handle: r.handle, value: r.score, you: r.you })
+  const row = (r: LaneBoard['rows'][number]): CrowdRow => ({ id: r.userId, rank: r.rank, handle: r.handle, value: r.score, you: r.you, reward: r.reward })
   return { rows: board.rows.map(row), you: board.me ? row(board.me) : null, total: board.players }
 }

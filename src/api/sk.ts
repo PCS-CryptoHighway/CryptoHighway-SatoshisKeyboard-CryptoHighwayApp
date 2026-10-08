@@ -237,7 +237,10 @@ export const fetchFunBoard = (signal?: AbortSignal) => apiGet('/sk/terminal/boar
 
 // GET /sk/boards?lane&window → BoardDto · features/sk-kesim/kesim.service.ts board (first 100 rows + me)
 // Behind SK_CUTOFF_ENABLED (404 while off); a lane with no source yet is 404 LANE_NOT_INSTALLED.
-export type LaneBoardRow = { rank: number; userId: string; handle: string; score: number; you: boolean }
+// `reward` (Server Blok 87, KARAR 76 b): what that rank pays on the lane, from the same rule as `boards/me`'s preview
+// and the cutoff's payment (KEYS in key units). A server before it sends none: null, and no reward is drawn for the row.
+export type BoardReward = { key: number; h2o: number; gold: number }
+export type LaneBoardRow = { rank: number; userId: string; handle: string; score: number; you: boolean; reward: BoardReward | null }
 export type LaneBoard = {
   lane: string
   lanes: string[]
@@ -256,7 +259,17 @@ const parseLaneRow = (v: unknown): LaneBoardRow | null => {
   const userId = str(r?.userId)
   const handle = str(r?.handle)
   const score = num(r?.score)
-  return rank != null && userId != null && handle != null && score != null && typeof r?.you === 'boolean' ? { rank, userId, handle, score, you: r.you } : null
+  const reward = r?.reward === undefined ? null : parseBoardReward(r.reward)
+  if (reward === undefined) return null
+  return rank != null && userId != null && handle != null && score != null && typeof r?.you === 'boolean' ? { rank, userId, handle, score, you: r.you, reward } : null
+}
+// Present means whole: three numbers, or the row is not the contract (undefined).
+const parseBoardReward = (v: unknown): BoardReward | undefined => {
+  const w = obj(v)
+  const key = num(w?.key)
+  const h2o = num(w?.h2o)
+  const gold = num(w?.gold)
+  return key != null && h2o != null && gold != null ? { key, h2o, gold } : undefined
 }
 export const parseLaneBoard: Parse<LaneBoard> = (body) => {
   const b = obj(body)

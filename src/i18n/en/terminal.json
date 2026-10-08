@@ -226,6 +226,7 @@
   "history.reason.trailing-stop": "trailing stop",
   "history.reason.strike-timer": "First Strike",
   "history.reason.trial-ended": "trial ended",
+  "history.reason.legend-lost": "keyboard lost",
   "board.empty": "No real players on this board yet. It fills from the game server, which this web build doesn’t read yet.",
   "ranked.teamFromServer": "Team scores come from the game server.",
   "server.signedOut": "Trades here run on the game server: it quotes, opens, closes and signs them. They need a signed-in account, so nothing is asked and nothing is opened in this browser.",
@@ -277,6 +278,7 @@
   "toast.close.manual": "Position closed · {{market}} {{side}}",
   "toast.close.strike-timer": "First Strike closed · {{market}} {{side}}",
   "toast.close.trial-ended": "Trial ended, position closed · {{market}} {{side}}",
+  "toast.close.legend-lost": "Keyboard lost, position closed · {{market}} {{side}}",
   "toast.close.liquidatedBody": "Margin lost, battery burned. The loss counts on the leaderboard.",
   "toast.close.pnl": "{{pnl}} after costs"
 }

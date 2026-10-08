@@ -8,7 +8,7 @@
 //      denemeBitti · klavyeKaybedildi`, stored upper case), EN and TR byte for byte, one helper for the four; the
 //      terminal's history word for `legend-lost` is the server's `sebep.legendLost`.
 //   K3 the local engine: losing the Keeper's keyboard closes its manipulation positions as `legend-lost` (the server's
-//      rule, manip.service legendKaybiKapat), never as a trial's end.
+//      rule, manip.service pozisyonuEfsaneKaybiIleKapat), never as a trial's end.
 //   T1 a board row (GET /sk/boards) carries the server's own `reward` {key,h2o,gold} (kesim.service BoardSatiri);
 //      the Leaderboards row draws that, not a local table; a row without it draws no reward (no local stand-in).
 //      Arcade's board (/sk/arcade/board) has no reward on the server yet: its table stays, held by w-tahta-odul O1.
@@ -37,9 +37,7 @@ const { parseLaneBoard } = await import('../src/api/sk')
 const { laneBoardView } = await import('../src/store/crowd')
 const { useGame } = await import('../src/store/store')
 // The one helper the Manipulation screen draws a closed row's word from (missing before this slice = red, not a crash).
-const manipCloseLabel: (r: string) => string = await import('../src/screens/manipCloseText')
-  .then((m: { manipCloseLabel: (r: string) => string }) => m.manipCloseLabel)
-  .catch(() => () => '')
+const manipCloseLabel = (await import('../src/screens/manipCloseText').catch(() => null))?.manipCloseLabel ?? ((_: string) => '')
 const { boardRewardText } = await import('../src/screens/boardRewardText')
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -108,7 +106,7 @@ describe.skipIf(!PRESENT)('K2 · the closed row says why with the server’s wor
       for (const r of manipReasons) {
         expect(M3[r], r).toBeDefined()
         expect(m3[M3[r]!], `${lang} ${M3[r]}`).toBeTruthy()
-        expect(manipCloseLabel(r), `${lang} ${r}`).toBe(m3[M3[r]!])
+        expect(manipCloseLabel(r as Parameters<typeof manipCloseLabel>[0]), `${lang} ${r}`).toBe(m3[M3[r]!])
       }
     })
 

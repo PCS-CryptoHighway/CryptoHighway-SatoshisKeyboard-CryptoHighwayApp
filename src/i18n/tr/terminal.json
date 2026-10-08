@@ -219,6 +219,7 @@
   "history.reason.trailing-stop": "izleyen stop",
   "history.reason.strike-timer": "First Strike",
   "history.reason.trial-ended": "deneme bitti",
+  "history.reason.legend-lost": "klavye kaybedildi",
   "board.empty": "Bu tabloda henüz gerçek oyuncu yok. Tablo oyun sunucusundan dolar; bu web sürümü onu henüz okumuyor.",
   "ranked.teamFromServer": "Takım puanları oyun sunucusundan gelir.",
   "server.signedOut": "Buradaki işlemler oyun sunucusunda döner: fiyatı o verir, o açar, kapatır ve imzalar. Giriş yapılmış bir hesap gerekir; bu yüzden bu tarayıcıda hiçbir şey sorulmaz, hiçbir şey açılmaz.",
@@ -268,6 +269,7 @@
   "toast.close.manual": "Pozisyon kapatıldı · {{market}} {{side}}",
   "toast.close.strike-timer": "First Strike kapandı · {{market}} {{side}}",
   "toast.close.trial-ended": "Deneme bitti, pozisyon kapatıldı · {{market}} {{side}}",
+  "toast.close.legend-lost": "Klavye kaybedildi, pozisyon kapatıldı · {{market}} {{side}}",
   "toast.close.liquidatedBody": "Teminat gitti, batarya yandı. Zarar liderlik tablosuna sayılır.",
   "toast.close.pnl": "{{pnl}} · maliyetler düşülmüş"
 }

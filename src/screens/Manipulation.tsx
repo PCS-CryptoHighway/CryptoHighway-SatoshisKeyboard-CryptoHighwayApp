@@ -40,6 +40,7 @@ import {
   type ManipPosition,
 } from '@ch/sk-core/rules/manip-market'
 import { closeManipWithFeedback } from '../store/engine'
+import { manipCloseLabel } from './manipCloseText'
 import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
@@ -488,7 +489,7 @@ function PositionsCard({ seed, now, player }: { seed: string; now: number; playe
           {closed.slice(0, 4).map((c) => (
             <li key={`${c.id}-${c.closedAt}`} className="flex justify-between gap-2 text-amber-dim">
               <span className="truncate">
-                {c.reason === 'liquidation' ? t('positions.liquidated') : c.reason === 'trial-ended' ? t('positions.trialEnded') : t('positions.closed')} · {t(`side.${c.side}`)} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage, currentLang())}
+                {manipCloseLabel(c.reason)} · {t(`side.${c.side}`)} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage, currentLang())}
               </span>
               <span className={c.pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(c.pnl, currentLang())}</span>
             </li>
