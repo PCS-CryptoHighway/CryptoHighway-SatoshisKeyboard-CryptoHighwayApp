@@ -47,12 +47,24 @@ describe('w-taban-160 · the base reds say why, and a missing Server is not a si
   it('S3 the mirror tests carry the note and fail loudly on a missing given path', async () => {
     const h = await helper()
     expect(typeof h.serverPresent).toBe('function')
-    expect(() => h.serverPresent(resolve(ROOT, '../no-such-server'))).not.toThrow()
+    // Not asked for (CI): not measured, skipped. Asked for and missing: thrown, never a quiet skip.
+    const bad = resolve(ROOT, '../no-such-server')
+    const before = process.env.SK_SERVER_DIR
+    try {
+      delete process.env.SK_SERVER_DIR
+      expect(h.serverPresent(bad)).toBe(false)
+      process.env.SK_SERVER_DIR = bad
+      expect(() => h.serverPresent(bad)).toThrow(/not a Server checkout/)
+    } finally {
+      if (before === undefined) delete process.env.SK_SERVER_DIR
+      else process.env.SK_SERVER_DIR = before
+    }
     for (const f of MIRRORS) {
       const src = read(f)
       expect(src, f).toMatch(/from '\.\/helpers\/server'/)
-      expect(src, f).toMatch(/serverPresent\(/)
-      expect(src, f).toMatch(/\bNOTE\b/)
+      expect(src, f).toMatch(/serverPresent\(SERVER(?:_DIR)?\)/)
+      expect(src, f).toMatch(/const NOTE = [^\n]*serverNote\(SERVER(?:_DIR)?, /)
+      expect((src.match(/\bNOTE\b/g) ?? []).length, f).toBeGreaterThan(1)
     }
   })
 
