@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Ring } from '../../components/fx/Ring'
 import { Info } from '../../components/info/Info'
@@ -7,74 +7,63 @@ import type { KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emit, emitAt } from '../../fx/particles'
 import { Trans } from 'react-i18next'
 import { useTranslation } from '../../i18n'
-import { callSim } from '../../sim/bridge'
 import { STRIKE_WINDOW_HOURS } from '@ch/sk-core/rules/field'
 import { fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
-import { closePosition, markPosition, openPosition, type Side } from '@ch/sk-core/rules/perps'
+import { subscribeSession } from '../../api/session'
+import { STRIKE_NOTE_KEY, type StrikeOpen, type StrikeResult, type StrikeSide } from '../../api/strike'
 import { crowdCount } from '../../store/crowd'
-import { getQuote, useQuote } from '../../store/prices'
-import { TRIAL_PARAGON_ID, useGame } from '../../store/store'
+import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { closeStrike, loadStrikeGate, startStrike, stopStrikeFlow, strikeFlowActive } from './strikeFlow'
+import { jumpToBeat } from './jump'
 import { currentLang } from '../../i18n/lang'
 
+// First Strike on the game server (api/strike.ts, strikeFlow.ts): the keys open only with a session and the module
+// open for this account; the card draws the server's opening and its 1/s marks; the result card draws the server's
+// result with the KARAR 10 breakdown (what the market gave → costs → net · BTC's move · the move needed to break even).
+// No fee is forgiven (KARAR 3) and no number is made here.
+
 const MARKET = MARKET_BY_ID.BTC
-const LEVERAGE = leverageOf(DEMO.firstStrike.trial.tier, DEMO.firstStrike.trial.plus)
-const TRANSFORM_MS = 900
+// The trial keyboard's leverage before the server's opening names it (the same DEMO row the Server's strike.rules reads).
+const TRIAL_LEVERAGE = leverageOf(DEMO.firstStrike.trial.tier, DEMO.firstStrike.trial.plus)
 const COMBO_MILESTONES = [3, 5, 8, 13, 21]
-// Under half a cent the strike counts as flat.
+// Under half a cent the strike counts as flat (Server strike.rules DUZ_USD).
 const FLAT_USD = 0.005
 
 type KbRef = RefObject<KeyboardApi | null>
 
-function beginStrike(side: Side, kbRef: KbRef) {
-  useGame.getState().grantTrial(clock.now())
-  useOnboarding.getState().patch({ beat: 'strike-live', strike: null, outcome: null })
-  kbRef.current?.pulse()
-  play('clang', { gain: 0.35, rate: 1.5 })
-  play('chime', { gain: 0.5 })
-  emitAt(kbRef.current?.element() ?? null, 'spark', 40, 1.3)
-
-  const open = () => {
-    const q = getQuote(MARKET.symbol)
-    if (!q) {
-      window.setTimeout(open, 200)
-      return
-    }
-    const now = clock.now()
-    const position = openPosition({
-      id: `strike-${now}`,
-      market: MARKET,
-      side,
-      margin: DEMO.firstStrike.margin,
-      leverage: LEVERAGE,
-      markPrice: q.price,
-      now,
-      keyboardId: TRIAL_PARAGON_ID,
-      waived: true,
-    })
-    useOnboarding.getState().patch({ strike: { position, startedAt: now, endsAt: now + DEMO.firstStrike.durationMs, startPrice: q.price } })
-  }
-  window.setTimeout(open, TRANSFORM_MS)
+const lang = () => currentLang()
+// The colour of a money or percent value, from the value as written (a "$0.00" is never red).
+const tone = (n: number | null, digits = 2) => {
+  if (n == null) return 'text-amber-dim'
+  const r = Math.round(n * 10 ** digits)
+  return r > 0 ? 'text-data' : r < 0 ? 'text-ember' : 'text-amber'
 }
+const spanMs = (a: StrikeOpen) => {
+  const s = Date.parse(a.endsAt) - Date.parse(a.openedAt)
+  return Number.isFinite(s) && s > 0 ? s : DEMO.firstStrike.durationMs
+}
+const feeRate = (a: StrikeOpen) => fmtPercent(a.feeBps / 100, lang(), { min: 2, max: 2 })
 
-function StrikeKey({ side, onPick, delay }: { side: Side; onPick: (side: Side) => void; delay: number }) {
+function StrikeKey({ side, onPick, delay, disabled }: { side: StrikeSide; onPick: (side: StrikeSide) => void; delay: number; disabled: boolean }) {
   const long = side === 'long'
   const { t } = useTranslation()
   return (
     <motion.button
       type="button"
+      disabled={disabled}
       initial={{ y: 70, opacity: 0, scale: 0.85 }}
-      animate={{ y: 0, opacity: 1, scale: 1 }}
-      whileTap={{ y: 6 }}
+      animate={{ y: 0, opacity: disabled ? 0.45 : 1, scale: 1 }}
+      whileTap={disabled ? undefined : { y: 6 }}
       transition={{ type: 'spring', stiffness: 380, damping: 17, delay }}
       onPointerDown={() => onPick(side)}
-      className={`flex h-24 w-36 flex-col items-center justify-center rounded-xl border-2 bg-panel-2 font-bold shadow-[0_8px_0_var(--color-key-shadow)] sm:h-28 sm:w-52 ${
+      className={`flex h-24 w-36 flex-col items-center justify-center rounded-xl border-2 bg-panel-2 font-bold shadow-[0_8px_0_var(--color-key-shadow)] disabled:cursor-not-allowed sm:h-28 sm:w-52 ${
         long ? 'border-data text-data' : 'border-ember text-ember'
       }`}
     >
@@ -85,27 +74,39 @@ function StrikeKey({ side, onPick, delay }: { side: Side; onPick: (side: Side) =
   )
 }
 
-function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
+export function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
   const [ringStart, setRingStart] = useState(() => clock.now())
   const now = useClockNow(50)
-  const picked = useRef(false)
+  const gate = useOnboarding((s) => s.gate)
+  const note = useOnboarding((s) => s.strikeNote)
   const elapsed = now - ringStart
+  const open = gate === 'open'
   const { t } = useTranslation()
+
+  // The keys open only when the server says the module is open for this player; a new session asks again.
+  useEffect(() => {
+    void loadStrikeGate()
+    return subscribeSession(() => void loadStrikeGate())
+  }, [])
 
   useEffect(() => {
     if (elapsed < DEMO.firstStrike.offerRingMs) return
     setRingStart(clock.now())
-    play('tick', { gain: 0.3 })
-  }, [elapsed])
+    if (open) play('tick', { gain: 0.3 })
+  }, [elapsed, open])
 
   const pick = useCallback(
-    (side: Side) => {
-      if (picked.current) return
-      picked.current = true
+    (side: StrikeSide) => {
+      if (useOnboarding.getState().gate !== 'open' || strikeFlowActive()) return
       kbRef.current?.flash('Space')
       play('click')
       play('thock', { gain: 0.8 })
-      beginStrike(side, kbRef)
+      useGame.getState().grantTrial(clock.now())
+      startStrike(side)
+      kbRef.current?.pulse()
+      play('clang', { gain: 0.35, rate: 1.5 })
+      play('chime', { gain: 0.5 })
+      emitAt(kbRef.current?.element() ?? null, 'spark', 40, 1.3)
     },
     [kbRef],
   )
@@ -125,13 +126,21 @@ function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [pick])
 
+  // Why the keys are closed, or why the last strike did not open — the server's reason, never a made-up one.
+  const reason = note ? t(STRIKE_NOTE_KEY[note]) : gate === 'closed' ? t('strike:offer.closed') : null
+
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="flex items-center gap-3 sm:gap-8">
-        <StrikeKey side="long" onPick={pick} delay={0} />
-        <Ring progress={1 - elapsed / DEMO.firstStrike.offerRingMs} size={52} />
-        <StrikeKey side="short" onPick={pick} delay={0.08} />
+        <StrikeKey side="long" onPick={pick} delay={0} disabled={!open} />
+        <Ring progress={open ? 1 - elapsed / DEMO.firstStrike.offerRingMs : 0} size={52} />
+        <StrikeKey side="short" onPick={pick} delay={0.08} disabled={!open} />
       </div>
+      {reason && (
+        <p role="status" className="max-w-[420px] text-center text-xs text-ember sm:text-sm">
+          {reason}
+        </p>
+      )}
       <p className="flex items-center gap-2 text-center text-xs text-amber-dim sm:text-sm">
         {t('strike:offer.note')} <Info id="strike.offer" />
       </p>
@@ -139,85 +148,46 @@ function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
   )
 }
 
-function StrikeLive({ kbRef }: { kbRef: KbRef }) {
+export function StrikeLive({ kbRef }: { kbRef: KbRef }) {
   const strike = useOnboarding((s) => s.strike)
-  const quote = useQuote(MARKET.symbol)
+  const note = useOnboarding((s) => s.strikeNote)
+  const closing = useOnboarding((s) => s.closing)
+  const replay = useOnboarding((s) => s.replay)
   const now = useClockNow(100)
   const [combo, setCombo] = useState(0)
   const comboRef = useRef(0)
   const lastPrice = useRef<number | null>(null)
-  const lastTick = useRef(0)
   const lastBeat = useRef(-1)
-  const finished = useRef(false)
   const { t } = useTranslation()
 
-  const finish = useCallback(
-    (reason: 'manual' | 'strike-timer') => {
-      const run = useOnboarding.getState().strike
-      const q = getQuote(MARKET.symbol)
-      if (!run || !q || finished.current) return
-      finished.current = true
-      const t = clock.now()
-      const trade = closePosition(run.position, q.price, t, reason)
-      const won = trade.pnlNet >= FLAT_USD
-      const gold = useGame.getState().finishFirstStrike(trade.pnlNet, won)
-      const movePct = ((q.price - run.startPrice) / run.startPrice) * 100
-      const o = useOnboarding.getState()
-      o.patch({ beat: 'strike-result', strike: null, strikes: o.strikes + 1, outcome: { trade, gold, won, movePct, field: null } })
+  const open = strike?.open ?? null
+  const live = strike?.live ?? null
+  const marked = live != null && live.live && live.pnlNet != null && live.pnlPct != null
 
-      const el = kbRef.current?.element() ?? null
-      if (won) {
-        play('chime', { gain: 0.8 })
-        emitAt(el, 'keycap', 70, 1.2)
-        emitAt(el, 'spark', 40, 1.4)
-      } else {
-        play('hiss', { gain: 0.7 })
-        emitAt(el, 'steam', 26, 1)
-      }
-      window.setTimeout(() => kbRef.current?.setHeat(0), 1_600)
-
-      void callSim('strikeField', {
-        seed: useGame.getState().worldSeed,
-        minuteKey: Math.floor(t / 60_000),
-        marketMovePct: movePct,
-        playerPnlPct: trade.pnlPct,
-        playersLive: DEMO.field.playersLive,
-      }).then((field) => {
-        const current = useOnboarding.getState().outcome
-        if (current && current.trade.id === trade.id) useOnboarding.getState().patch({ outcome: { ...current, field } })
-      })
-    },
-    [kbRef],
-  )
-
-  const price = quote?.price
+  // The server's mark, once a second: heat, combo and ticks follow it (no local mark between).
+  const price = live?.live ? live.price : null
   useEffect(() => {
-    if (!strike || price == null) return
-    const m = markPosition(strike.position, price, clock.now())
-    kbRef.current?.setHeat(m.pnlPct / 0.8)
-
+    if (!open || price == null || live?.pnlPct == null) return
+    kbRef.current?.setHeat(live.pnlPct / 0.8)
     const prev = lastPrice.current
     lastPrice.current = price
     if (prev == null || prev === price) return
-    const favorable = strike.position.side === 'long' ? price > prev : price < prev
+    const favorable = open.side === 'long' ? price > prev : price < prev
     comboRef.current = favorable ? comboRef.current + 1 : 0
     setCombo(comboRef.current)
     if (favorable && COMBO_MILESTONES.includes(comboRef.current)) {
       emitAt(kbRef.current?.element() ?? null, 'spark', 12 + comboRef.current, 1)
       play('tick', { gain: 0.3, rate: 1 + comboRef.current / 20 })
     }
-    const t = performance.now()
-    if (t - lastTick.current > 220) {
-      lastTick.current = t
-      play('tick', { gain: 0.06, rate: favorable ? 1.15 : 0.85 })
-    }
-    if (m.pnlPct < -0.15) {
+    play('tick', { gain: 0.06, rate: favorable ? 1.15 : 0.85 })
+    if (live.pnlPct < -0.15) {
       const r = kbRef.current?.element()?.getBoundingClientRect()
       if (r) emit('steam', r.left + Math.random() * r.width, r.top + r.height * 0.35, 1, 1)
     }
-  }, [strike, price, kbRef])
+  }, [open, price, live?.pnlPct, kbRef])
 
-  const remaining = strike ? Math.max(0, strike.endsAt - now) : DEMO.firstStrike.durationMs
+  const total = open ? spanMs(open) : DEMO.firstStrike.durationMs
+  const remaining = strike ? Math.max(0, strike.endsAtMs - now) : total
   const seconds = Math.ceil(remaining / 1000)
 
   useEffect(() => {
@@ -226,36 +196,42 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
     play('heartbeat', { gain: 0.6, rate: 1 + (5 - seconds) * 0.05 })
   }, [strike, seconds])
 
+  // The presenter's still card (no strike on the server) goes on to its own result when its timer ends.
   useEffect(() => {
-    if (strike && remaining <= 0) finish('strike-timer')
-  }, [strike, remaining, finish])
+    if (replay && strike && remaining <= 0 && !strikeFlowActive()) jumpToBeat('strike-result')
+  }, [replay, strike, remaining])
 
-  const mark = strike && price != null ? markPosition(strike.position, price, now) : null
+  const close = () => {
+    play('click')
+    if (strikeFlowActive()) void closeStrike()
+    else if (replay && strike) jumpToBeat('strike-result')
+  }
+
+  const leverage = open?.leverage ?? TRIAL_LEVERAGE
+  const below = note ? t(note === 'fiyatYok' ? 'strike:live.noClose' : STRIKE_NOTE_KEY[note]) : live && !live.live ? t('strike:live.offline') : null
 
   return (
     <div className="flex w-full max-w-[760px] flex-col items-center gap-3">
       <div className="flex items-center gap-2 text-[11px] tracking-[0.2em]">
-        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">{t('strike:trial.badge', { leverage: fmtLeverage(LEVERAGE, currentLang()) })}</span>
+        <span className="glow rounded-sm border border-amber px-2 py-0.5 text-amber">{t('strike:trial.badge', { leverage: fmtLeverage(leverage, lang()) })}</span>
         <Info id="strike.trial" />
       </div>
-      {!strike || !mark ? (
+      {!open ? (
         <p className="animate-pulse-amber py-6 text-sm tracking-[0.3em]">{t('strike:transforming')}</p>
       ) : (
         <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-md border border-line bg-panel/90 px-3 py-3 sm:px-5">
           <div className="text-[11px] leading-relaxed sm:text-xs">
-            <div className={`font-bold ${strike.position.side === 'long' ? 'text-data' : 'text-ember'}`}>
-              {t(strike.position.side === 'long' ? 'strike:live.long' : 'strike:live.short', { market: MARKET.id })}
-            </div>
-            <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(strike.position.entryPrice, currentLang()) })}</div>
-            <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(strike.position.size, currentLang()) })}</div>
+            <div className={`font-bold ${open.side === 'long' ? 'text-data' : 'text-ember'}`}>{t(open.side === 'long' ? 'strike:live.long' : 'strike:live.short', { market: MARKET.id })}</div>
+            <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(open.entryPrice, lang()) })}</div>
+            <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(open.size, lang()) })}</div>
           </div>
           <div className="text-center">
-            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${mark.pnlNet >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(mark.pnlNet, currentLang())}</div>
+            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${marked ? tone(live.pnlNet) : 'text-amber-dim'}`}>{marked ? fmtSignedUsd(live.pnlNet!, lang()) : '—'}</div>
             <div className="flex items-center justify-center gap-2 text-sm tabular-nums">
-              {fmtPct(mark.pnlPct, currentLang())} <Info id="strike.pnl" />
+              {marked ? fmtPct(live.pnlPct!, lang()) : '—'} <Info id="strike.pnl" />
             </div>
             <div className="h-5">
-              {combo >= 3 && (
+              {combo >= 3 && marked && (
                 <motion.div key={combo} initial={{ scale: 1.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="glow text-xs font-bold tracking-[0.3em] text-amber">
                   {t('strike:live.combo', { n: combo })}
                 </motion.div>
@@ -264,18 +240,32 @@ function StrikeLive({ kbRef }: { kbRef: KbRef }) {
           </div>
           <div className="flex flex-col items-end gap-1">
             <div className="relative">
-              <Ring progress={remaining / DEMO.firstStrike.durationMs} size={56} barClass={remaining < 5_000 ? 'stroke-ember' : 'stroke-amber'} />
+              <Ring progress={remaining / total} size={56} barClass={remaining < 5_000 ? 'stroke-ember' : 'stroke-amber'} />
               <span className="absolute inset-0 flex items-center justify-center text-sm tabular-nums">{seconds}</span>
             </div>
-            <button type="button" onPointerDown={() => finish('manual')} className="text-[10px] tracking-wider text-amber-dim hover:text-amber">
-              {t('strike:live.closeNow')}
+            <button type="button" disabled={closing} onPointerDown={close} className="min-h-[44px] text-[10px] tracking-wider text-amber-dim hover:text-amber disabled:opacity-60">
+              {t(closing ? 'strike:live.closing' : 'strike:live.closeNow')}
             </button>
           </div>
         </div>
       )}
-      <p className="flex items-center gap-2 text-[11px] text-amber-dim">
-        {t('strike:live.costs')} <Info id="strike.costs" />
-      </p>
+      {below && (
+        <p role="status" className={`text-center text-[11px] ${note ? 'text-ember' : 'text-amber-dim'}`}>
+          {below}
+        </p>
+      )}
+      {open && (
+        <p className="flex items-center gap-2 text-center text-[11px] text-amber-dim">
+          {t('strike:live.fee', { bps: feeRate(open), fee: fmtUsd(open.openFee, lang()) })}{' '}
+          <Info
+            id="strike.costs"
+            live={() => [
+              [t('strike:costs.feeRate'), feeRate(open)],
+              [t('strike:costs.openPaid'), fmtUsd(open.openFee, lang())],
+            ]}
+          />
+        </p>
+      )}
     </div>
   )
 }
@@ -313,47 +303,93 @@ function FlyingGold({ amount }: { amount: number }) {
   )
 }
 
-function ResultCard() {
+function BreakdownRow({ label, value, valueClass, info }: { label: string; value: string; valueClass: string; info?: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="flex items-center gap-1 text-amber-dim">
+        {label} {info}
+      </span>
+      <span className={`tabular-nums ${valueClass}`}>{value}</span>
+    </div>
+  )
+}
+
+// KARAR 10: the player's own numbers, as the server wrote them — what the market gave, the costs, the net, how far BTC
+// moved and how far it had to move to cover the costs. Nothing is summed here.
+function Breakdown({ r }: { r: StrikeResult }) {
+  const { t } = useTranslation()
+  const costs = r.costs
+  return (
+    <div className="mx-auto mt-3 flex w-full max-w-[320px] flex-col gap-1 text-[11px]">
+      {r.gross != null && <BreakdownRow label={t('strike:result.gross')} value={fmtSignedUsd(r.gross, lang())} valueClass={tone(r.gross)} />}
+      {costs && (
+        <BreakdownRow
+          label={t('strike:result.costs')}
+          value={fmtSignedUsd(-costs.total, lang())}
+          valueClass="text-ember"
+          info={<Info id="strike.costs" live={() => [[t('strike:result.costs'), fmtUsd(costs.total, lang())]]} />}
+        />
+      )}
+      {r.pnlNet != null && <BreakdownRow label={t('strike:result.net')} value={fmtSignedUsd(r.pnlNet, lang())} valueClass={tone(r.pnlNet)} />}
+      {r.movePct != null && <BreakdownRow label={t('strike:result.moved')} value={fmtPct(r.movePct, lang(), 3)} valueClass="text-amber" />}
+      {r.breakEvenMovePct != null && <BreakdownRow label={t('strike:result.breakEven')} value={fmtPct(r.breakEvenMovePct, lang(), 3).replace(/^\+/, '')} valueClass="text-amber" />}
+    </div>
+  )
+}
+
+export function ResultCard() {
   const outcome = useOnboarding((s) => s.outcome)
+  const leverage = useOnboarding((s) => s.strike?.open.leverage ?? TRIAL_LEVERAGE)
   const { t } = useTranslation()
   if (!outcome) return null
-  const { trade, gold, won, field } = outcome
-  const flat = Math.abs(trade.pnlNet) < FLAT_USD
+  const { gold, field } = outcome
+  const settled = outcome.status === 'SETTLED' && outcome.pnlNet != null && outcome.pnlPct != null
+  const won = settled && outcome.won === true
+  const flat = settled && Math.abs(outcome.pnlNet!) < FLAT_USD
 
   const revenge = () => {
     play('click')
     play('thock', { gain: 0.7 })
-    useOnboarding.getState().patch({ beat: 'strike-offer', outcome: null })
+    stopStrikeFlow()
+    useOnboarding.getState().patch({ beat: 'strike-offer', outcome: null, strike: null, strikeNote: null })
+  }
+
+  const standing = () => {
+    if (!won) return <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>
+    if (!field) return <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS })}</span>
+    if (field.percentile == null) return <span>{t('strike:result.first', { h: field.windowHours })}</span>
+    return (
+      <span>
+        <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile, h: field.windowHours }} components={{ b: <b className="text-amber" /> }} />
+      </span>
+    )
   }
 
   return (
     <motion.div
-      key={trade.id}
+      key={outcome.strikeId}
       initial={{ scale: 1.35, opacity: 0, y: -30 }}
       animate={{ scale: 1, opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 520, damping: 20 }}
-      className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${won ? 'border-data' : flat ? 'border-amber' : 'border-ember'}`}
+      className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${!settled ? 'border-line' : won ? 'border-data' : flat ? 'border-amber' : 'border-ember'}`}
     >
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">
-        {t('strike:result.title', { side: t(trade.side === 'long' ? 'strike:key.long' : 'strike:key.short'), market: MARKET.id, leverage: fmtLeverage(trade.leverage, currentLang()) })}
+        {t('strike:result.title', { side: t(outcome.side === 'long' ? 'strike:key.long' : 'strike:key.short'), market: MARKET.id, leverage: fmtLeverage(leverage, lang()) })}
       </div>
-      <div className={`mt-2 text-4xl font-bold tabular-nums sm:text-5xl ${won ? 'glow text-data' : flat ? 'text-amber' : 'text-ember'}`}>
-        {fmtSignedUsd(trade.pnlNet, currentLang())} <span className="text-2xl sm:text-3xl">({fmtPct(trade.pnlPct, currentLang())})</span>
-      </div>
-      <p className="mt-2 flex items-center justify-center gap-2 text-sm">
-        {won ? (
-          field ? (
-            <span>
-              <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile, h: field.windowHours }} components={{ b: <b className="text-amber" /> }} />
-            </span>
-          ) : (
-            <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS })}</span>
-          )
-        ) : (
-          <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>
-        )}
-        <Info id="strike.result" />
-      </p>
+      {settled ? (
+        <>
+          <div className={`mt-2 text-4xl font-bold tabular-nums sm:text-5xl ${won ? 'glow text-data' : flat ? 'text-amber' : 'text-ember'}`}>
+            {fmtSignedUsd(outcome.pnlNet!, lang())} <span className="text-2xl sm:text-3xl">({fmtPct(outcome.pnlPct!, lang())})</span>
+          </div>
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm">
+            {standing()}
+            <Info id="strike.result" />
+          </p>
+          <Breakdown r={outcome} />
+        </>
+      ) : (
+        <p className="mt-3 text-sm text-amber">{t('strike:result.void')}</p>
+      )}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         {gold > 0 && (
           <span data-reward-gold className="rounded-sm border border-amber px-2 py-1 text-sm font-bold text-amber">
@@ -361,14 +397,11 @@ function ResultCard() {
           </span>
         )}
         {!won && (
-          <button type="button" onPointerDown={revenge} className="animate-pulse-amber rounded-sm border border-ember px-3 py-1 text-sm font-bold text-ember">
-            {flat ? t('strike:result.again') : t('strike:result.revenge')}
+          <button type="button" onPointerDown={revenge} className="animate-pulse-amber min-h-[44px] rounded-sm border border-ember px-3 py-1 text-sm font-bold text-ember">
+            {flat || !settled ? t('strike:result.again') : t('strike:result.revenge')}
           </button>
         )}
       </div>
-      <p className="mt-3 flex items-center justify-center gap-2 text-[11px] text-amber-dim">
-        {t('strike:result.costs', { cost: fmtUsd(trade.giftedCosts, currentLang()) })} <Info id="strike.costs" />
-      </p>
       {gold > 0 && <FlyingGold amount={gold} />}
     </motion.div>
   )
@@ -376,6 +409,29 @@ function ResultCard() {
 
 export function StrikeStage({ kbRef }: { kbRef: KbRef }) {
   const beat = useOnboarding((s) => s.beat)
+  const outcome = useOnboarding((s) => s.outcome)
+  const seen = useRef<string | null>(null)
+
+  // Leaving the landing ends the follow; the strike closes itself on the server.
+  useEffect(() => stopStrikeFlow, [])
+
+  // The server's result lands: the keyboard answers it once.
+  useEffect(() => {
+    if (beat !== 'strike-result' || !outcome || seen.current === outcome.strikeId) return
+    seen.current = outcome.strikeId
+    const el = kbRef.current?.element() ?? null
+    if (outcome.won === true) {
+      play('chime', { gain: 0.8 })
+      emitAt(el, 'keycap', 70, 1.2)
+      emitAt(el, 'spark', 40, 1.4)
+    } else {
+      play('hiss', { gain: 0.7 })
+      emitAt(el, 'steam', 26, 1)
+    }
+    const t = window.setTimeout(() => kbRef.current?.setHeat(0), 1_600)
+    return () => window.clearTimeout(t)
+  }, [beat, outcome, kbRef])
+
   if (beat === 'strike-offer') return <StrikeOffer kbRef={kbRef} />
   if (beat === 'strike-live') return <StrikeLive kbRef={kbRef} />
   if (beat === 'strike-result' || beat === 'leaderboard') return <ResultCard />

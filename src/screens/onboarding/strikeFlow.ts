@@ -17,6 +17,8 @@ export const TRANSFORM_MS = 900
 let run = 0
 let timer: ReturnType<typeof setTimeout> | null = null
 let following: string | null = null
+// The POST is on its way (between the transform and the server's answer).
+let opening = false
 
 const o = () => useOnboarding.getState()
 
@@ -29,11 +31,12 @@ export function stopStrikeFlow(): void {
   run++
   clearTimer()
   following = null
+  opening = false
 }
 
 // A strike is on its way to, or followed on, the server (the presenter's jumps are not).
 export function strikeFlowActive(): boolean {
-  return following != null || timer != null
+  return following != null || timer != null || opening
 }
 
 export async function loadStrikeGate(): Promise<void> {
@@ -58,8 +61,10 @@ export function startStrike(side: StrikeSide): void {
 
 async function open(mine: number, side: StrikeSide) {
   timer = null
+  opening = true
   const r = await postStrike(side)
   if (mine !== run) return
+  opening = false
   if (!r.ok) {
     const note = strikeFailure(r)
     o().patch({ beat: 'strike-offer', strike: null, strikeNote: note, ...(note === 'modulKapali' ? { gate: 'closed' as const } : {}) })
