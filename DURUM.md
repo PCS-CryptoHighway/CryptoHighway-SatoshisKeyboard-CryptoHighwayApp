@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-details-125` ← `w-saat-test` fefc4fe: Server 125/136 aynası (KARAR 85 `details`) + TR onay okuması 2 (§E/§K web) + KARAR 88 (b)(c), worktree `CryptoHighwayApp-w-details-125`, Vite 5223 · başsız Chrome 9403 (orkestra local_1ba99a12, Blok 141; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Server `Server-136` @ 9a2ed6a2 (Blok 136 ⊇ 125 details-acik + 127 + 128; `src/content` + `engel.rules.ts` 8ec9b5c8 ile bayt bayt aynı) · `DENETIM-TR-ONAY-2-2026-10-09.md` §E, §G, §K · DERSLER KARAR 23, 81, 85, 88. Taban: `vitest run` (SK_SERVER_DIR=../Server-136 SK_SERVER_REF=9a2ed6a2) **1171 geçti · 1 atlandı · 0 kırmızı**.
+- **(0) pin ✓** 🔴 `fee0038` (4 kırmızı: w-boards-104 · w-kaynak-2 · w-tr-klavye-128 K3 · web6-tr `--check`) → `b246a1a` `info-tr-al` ← 9a2ed6a2: yalnız `source.json` pini değişti (ⓘ/ors/boards içeriği aynı). Pinler: w-boards-104 MIRROR · web6-tr · w-kaynak-2 · w-paket-113 ors kopyası + ENGEL_REF · w-info-101 ENGEL_REF · w-tr-klavye-128. Arşiv karneleri (`karne/web/*/mutasyon.py`, `saat-noktalari.sh`) kendi pinlerinde kaldı; bu dilimin koşuları env ile.
+
 ## 2026-10-09 · `w-saat-test` ← `w-tr-klavye-128` 3ef5660: saat bağımlı web testi taraması, worktree `CryptoHighwayApp-w-saat-test` (Vite/Chrome yok; orkestra local_1ba99a12, Blok 135; Opus 5.5 · High) — main push YOK, **ürün kodu değişmedi**
 
 **Emsal:** Blok 134 `bc92fa9` (w-kaynak-2 LFK fikstürü 10-08 gününde, mağaza günü gerçek UTC'de döner → 00:00 UTC'den beri kırmızı). Server kökü `Server-tr-keyboard` @ 8ec9b5c8.
