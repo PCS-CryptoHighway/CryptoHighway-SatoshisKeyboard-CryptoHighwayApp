@@ -74,7 +74,17 @@ export function ItemPicker({ items }: { items: ForgeItems }) {
         ))}
       </div>
       <div>
-        <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('ors:secici.klavyeler')}</h2>
+        {/* ⓘ forge.nft: the list is the game server's rows; ⓘ forge.trial joins it when a trial keyboard is listed. */}
+        <h2 className="mb-1.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
+          <span className="flex items-center gap-1.5">
+            {t('ors:secici.klavyeler')} <Info id="forge.nft" />
+          </span>
+          {items.keyboards.some((k) => k.trialEndsAt != null) && (
+            <span className="flex items-center gap-1.5">
+              {t('picker.badge.trial')} <Info id="forge.trial" />
+            </span>
+          )}
+        </h2>
         <div className="flex flex-col gap-1.5">
           {items.keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('ors:secici.klavyeyok')}</p>}
           {items.keyboards.map((k) => {
