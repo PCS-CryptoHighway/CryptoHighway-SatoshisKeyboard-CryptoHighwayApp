@@ -227,6 +227,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
     setFailure(null)
     setStep('confirm')
   }
+  const pickTilePasskey = () => pickWithConfirm('passkey', true)
 
   useEffect(() => {
     if (step !== 'qr') return
@@ -286,7 +287,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                   ))}
                   {WALLET_TILES && (
                     <>
-                      <Option title={t('wallet:sheet.passkey')} note={t('wallet:sheet.passkey.note')} onPick={() => pickWithConfirm('passkey', true)} />
+                      <Option title={t('wallet:sheet.passkey')} note={t('wallet:sheet.passkey.note')} onPick={pickTilePasskey} />
                       <div className="grid grid-cols-3 gap-2">
                         {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
                           <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
