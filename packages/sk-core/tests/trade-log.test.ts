@@ -1,19 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { Market } from '../src/config/markets'
+import { MARKET_BY_ID } from '../src/config/markets'
 import { applyTick } from '../src/rules/candles'
 import { closePosition, openPosition } from '../src/rules/perps'
 import { sessionSecret, signTrade, verifyTrade } from '../src/rules/trade-log'
 
-const SOL: Market = {
-  id: 'SOL',
-  symbol: 'SOLUSDT',
-  name: 'Solana',
-  openFeeBps: 6,
-  closeFeeBps: 6,
-  impactUsdPerBps: 1_000_000,
-  borrowPctPerHour: 0.0018,
-  slippageBps: 2,
-}
+// The game's own row (KARAR 3: 0.1 % per fill, SK_FEE_BPS) — no fee number written here.
+const SOL = MARKET_BY_ID.SOL
 
 describe('signed trade record', () => {
   it('verifies an untouched record and rejects a changed one', () => {

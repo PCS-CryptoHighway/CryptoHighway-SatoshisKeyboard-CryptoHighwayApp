@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { Market } from '../src/config/markets'
+import { MARKET_BY_ID } from '../src/config/markets'
 import { MAINTENANCE_RATE, checkTriggers, closePosition, markPosition, nextTrailAnchor, openPosition, quote } from '../src/rules/perps'
 
-const BTC: Market = {
-  id: 'BTC',
-  symbol: 'BTCUSDT',
-  name: 'Bitcoin',
-  openFeeBps: 6,
-  closeFeeBps: 6,
-  impactUsdPerBps: 2_500_000,
-  borrowPctPerHour: 0.0012,
-  slippageBps: 1,
-}
+// The game's own row (KARAR 3: 0.1 % per fill, SK_FEE_BPS) — no fee number written here.
+const BTC = MARKET_BY_ID.BTC
 
 const base = { id: 'p1', market: BTC, margin: 1_000, markPrice: 100, now: 0, keyboardId: 'kb' }
 
@@ -26,7 +18,7 @@ describe('perps engine', () => {
   it('charges open, impact, slippage, borrow and close costs', () => {
     const pos = openPosition({ ...base, side: 'long', leverage: 10 })
     const q = quote(BTC, 'long', 1_000, 10, 100)
-    expect(q.openFee).toBeCloseTo(6, 9)
+    expect(q.openFee).toBeCloseTo(10, 9) // 10 000 notional × 10 bps
     const closed = closePosition(pos, 100, 3_600_000, 'manual')
     expect(closed.costs.borrow).toBeCloseTo(0.12, 9)
     const sum = closed.costs.open + closed.costs.impact + closed.costs.slippage + closed.costs.borrow + closed.costs.close
