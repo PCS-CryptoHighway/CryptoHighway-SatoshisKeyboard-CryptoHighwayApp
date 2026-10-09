@@ -37,6 +37,7 @@ import { useEconomy } from './ekonomi'
 import { useServerTerminal } from './terminal'
 import { m4Crowd, lfkSource, useM4 } from './m4'
 import type { LfkMe } from '../../api/m4'
+import { useOnboarding } from '../../screens/onboarding/onboarding'
 
 // The player's progress, only as the game server keeps it: streak and its gold, quests, the guide and its trial
 // replay, the daily cutoff records and the player's own place on today's boards (api/ilerleme.ts).
@@ -125,6 +126,20 @@ export type ServerProgress = {
   balances: SkBalances | null
   lfk: LfkMe | null
   lfkBoard: boolean
+  firstStrike: FirstStrikeGold
+}
+// The First Strike's gold (ⓘ strike.offer): the server pays it once, on the account's first SETTLED strike (Server
+// sk-onboarding/strike.service.ts, idempotency `sk-first-strike:<uid>`). 'paid' only when the server said so — the result
+// it answered here, or a `first-strike` row in the account's record (/sk/terminal/trades); 'open' when there is no
+// account yet (no session: nothing was struck; the press makes the guest) or the whole record holds none; null = the web
+// cannot tell. A VOID strike pays nothing and proves nothing.
+export type FirstStrikeGold = 'paid' | 'open' | null
+function firstStrikeGold(uid: string | null): FirstStrikeGold {
+  if (!uid) return 'open'
+  if (useOnboarding.getState().outcome?.status === 'SETTLED') return 'paid'
+  const page = useServerTerminal.getState().trades?.data
+  if (page?.items.some((t) => t.source === 'first-strike')) return 'paid'
+  return page && page.next == null ? 'open' : null
 }
 function keysAccountOpen(h: CutoffHistory | null): boolean | null {
   if (!h) return null
@@ -148,6 +163,7 @@ export function serverProgress(): ServerProgress {
     balances: useEconomy.getState().wallet?.data?.balances ?? null,
     lfk,
     lfkBoard: lfk != null && m4Crowd(uid),
+    firstStrike: firstStrikeGold(uid),
   }
 }
 

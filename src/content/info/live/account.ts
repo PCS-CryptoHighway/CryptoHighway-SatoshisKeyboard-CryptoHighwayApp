@@ -99,7 +99,8 @@ export const ACCOUNT_LIVE: LiveMap = {
     return [
       ['BTC', q ? `$${fmtPrice(q.price, lang())}` : '—'],
       [L('strike.positionSize'), fmtUsd(margin * leverageOf(trial.tier, trial.plus), lang())],
-      [L('strike.gold'), c.game.firstStrikeRewarded ? L('strike.alreadyPaid') : L('strike.goldOffer', { win: fmtInt(rewardGold.win, lang()), loss: fmtInt(rewardGold.loss, lang()) })],
+      // The server's word only (ServerProgress.firstStrike): paid · the rule still stands · not known.
+      [L('strike.gold'), c.server.firstStrike === 'paid' ? L('strike.alreadyPaid') : c.server.firstStrike === 'open' ? L('strike.goldOffer', { win: fmtInt(rewardGold.win, lang()), loss: fmtInt(rewardGold.loss, lang()) }) : UNKNOWN],
     ]
   },
   // The Paragon on loan: the server's trial keyboard (GET /sk/path `trial.keyboards`), the one the guide draws.
