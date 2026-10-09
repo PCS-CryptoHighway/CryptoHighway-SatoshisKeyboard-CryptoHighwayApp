@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-09 · `w-kucuk-161` ← `w-taban-160` 7a343c0 (152+151+160): dört küçük düzeltme (ücret 10 bps · strike gold satırı sunucudan · "Reforge" · KARAR 22 kaynak katalogları) + "FKEZ4MKK" teşhisi, worktree `CryptoHighwayApp-w161`, Vite 5227 · başsız Chrome 9407 (orkestra local_bd1189df, Web Blok 161; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Server `Server-136` @ 9a2ed6a2 + `../Server` origin/sk 2676bc5e (salt okunur; `sk.config.ts` SK_UCRET_BPS 10, `coin-kasa.ts` KASA_UCRET_BPS 10, `strike.service.ts` gold) · iOS `IOS-sozluk-155` 7eba4f03 `uyanis.kimlik.ai` · M0 `DEGISIKLIK-159.md` · DERSLER KARAR 3, 10, 22, 57 (f), 81, 88 · plan §0.3 KAYNAK İZİ + Canlı dil + rol kuralları.
+- 🔴 nöbet `tests/w-kucuk-161.test.ts` F1–F4 · G1–G6 · R1–R2 · B1–B4: 17 test, **15 kırmızı** (G1 ve F4 kasa aynası zaten doğru).
+
 ## 2026-10-09 · `w-taban-160` ← `w-strike-sunucu` 2a3f556 (151 ⊇ 152): (A) 7 taban kırmızısının teşhisi + sessiz atlama kapandı · (B) D1 bağlama metni "account", worktree `CryptoHighwayApp-taban-160`, Vite 5226 · başsız Chrome 9406 (orkestra local_bd1189df, Web Blok 160; Opus 5.5 · High) — main push YOK
 
 **Kaynak:** Server `Server-136` @ 9a2ed6a2 (salt okunur) · iOS 72a330b9 `SKUyanis.strings` (`uyanis.cuzdan.baslik`, `uyanis.baglanti.bagla`) · ⓘ `info:wallet.connect.title` · DERSLER KARAR 22 (d), 57, 81, 88 · plan §0.3 Uyanış + Canlı dil + rol kuralları.
