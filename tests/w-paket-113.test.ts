@@ -176,7 +176,10 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
   it('`ors` is a Server copy: info-tr-al copies it, the parity test checks it, the files are the Server’s', () => {
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
     expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
-    for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'ors')))
+    // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d).
+    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `8ec9b5c8:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
+    for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(at128(lang)))
+    expect(Object.keys(at128('en'))).toEqual(Object.keys(serverGroup('en', 'ors')))
   })
 
   it('the code → key table is the iOS one, and every NO_* code has a line in both languages', async () => {

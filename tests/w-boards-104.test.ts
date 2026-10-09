@@ -28,17 +28,20 @@ const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const SHA = '4636f503'
 // The ⓘ mirror moved on to Server 105 (sk-keys-hane 67f42daf ⊇ 104; boards/kesimKayit unchanged there, ⓘ KEYS places),
 // then to Server 113 (sk-tr-paket-forge b59befa4 ⊇ 105; Blok 119: paket names/odds, the `ors` copy; ⓘ unchanged) and
-// Server 118 (sk-tr-tek-cumle a527bcc7 ⊇ 113; Blok 119 (8): events:soru TR order).
-const MIRROR = 'a527bcc7'
+// Server 118 (sk-tr-tek-cumle a527bcc7 ⊇ 113; Blok 119 (8): events:soru TR order), then Server 128 (sk-tr-keyboard
+// 8ec9b5c8 ⊇ 127 da66ca27; web Blok 134: boards kulvar.play/sirada TR, ors + ⓘ item "klavye"). The copies are compared
+// with the mirror commit (4636f503 ⊂ MIRROR is checked); the Blok 104 pin stays the origin of the two groups.
+const MIRROR = '8ec9b5c8'
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${MIRROR}^{commit}`])
     return true
   } catch {
     return false
   }
 })()
-const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
+const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${MIRROR}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
 const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const LANGS = ['en', 'tr'] as const
@@ -81,7 +84,7 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server a527bcc7 (⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+  it('source.json names Server 8ec9b5c8 (⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
     expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
     expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {
