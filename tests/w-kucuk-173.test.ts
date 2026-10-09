@@ -48,7 +48,7 @@ describe('T · ⓘ forge.trial has a button in the Forge', () => {
   it('T1 a list holding a trial keyboard carries ⓘ forge.trial', async () => {
     for (const lang of ['en', 'tr']) {
       await i18n.changeLanguage(lang)
-      expect(picker([keyboard({ trialEndsAt: 1_000 })]), lang).toContain('data-info-id="forge.trial"')
+      expect(picker([keyboard({ trialEndsAt: '2026-10-10T00:00:00Z' })]), lang).toContain('data-info-id="forge.trial"')
     }
   })
 
@@ -58,7 +58,7 @@ describe('T · ⓘ forge.trial has a button in the Forge', () => {
   })
 
   it('T3 the ⓘ is not nested in the row button (one button per control)', () => {
-    const html = picker([keyboard({ trialEndsAt: 1_000 })])
+    const html = picker([keyboard({ trialEndsAt: '2026-10-10T00:00:00Z' })])
     expect(html).not.toMatch(/<button[^>]*>(?:(?!<\/button>).)*<button/s)
   })
 
