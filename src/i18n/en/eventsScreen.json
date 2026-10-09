@@ -10,7 +10,7 @@
   "header.intro": "YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1.",
   "header.backToArcade": "Back to the Arcade",
   "list.loading": "No line open: each one opens with a live price from the game server.",
-  "list.connect": "Connect a wallet to buy.",
+  "list.connect": "Connect your account to buy.",
   "market.now": " Now ${{price}}.",
   "market.cryptoDetail": "Resolves with the Binance price at the close.",
   "ticket.pays": "{{shares}} shares · pays {{amount}} if {{side}}",

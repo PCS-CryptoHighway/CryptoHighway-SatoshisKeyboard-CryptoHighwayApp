@@ -51,7 +51,7 @@
   "session.timeLeft": "Time left",
   "session.passed": "passed, not enforced here",
   "starter.received": "received",
-  "starter.waiting": "waiting for a wallet",
+  "starter.waiting": "waiting for a connected account",
   "starter.virtualNow": "Virtual dollars now",
   "usd.free": "Free",
   "usd.inPositions": "In open positions",

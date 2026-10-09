@@ -250,6 +250,8 @@ const WRITTEN_LATER: Record<string, string[]> = {
     'board.empty', 'board.empty.why', 'board.how',
     'guest.closed', 'guest.signedOut', 'guest.refused', 'guest.malformed',
   ],
+  // Web Blok 160 (w-d1-baglama B6): the forge gate lines now say "your account".
+  forge: ['noWallet', 'picker.master.noWallet'],
 }
 
 describe('T · TR approval reading 2 (DENETIM-TR-ONAY-2 §E, §K web)', () => {

@@ -62,7 +62,7 @@
   "vote.fromChampions": "Two options come from last season’s champions.",
   "vote.hallLink": "Hall of Champions",
   "vote.yourWeight": "Your weight {{weight}} · {{locked}} locked until Monday 00:00 UTC",
-  "vote.connect": "Connect a wallet to vote.",
+  "vote.connect": "Connect your account to vote.",
   "vote.results": "LAST WEEK’S RESULTS",
   "vote.nextSet": "Next week’s Ranked set: {{markets}}",
   "vote.won": "{{label}} won with {{share}}%",

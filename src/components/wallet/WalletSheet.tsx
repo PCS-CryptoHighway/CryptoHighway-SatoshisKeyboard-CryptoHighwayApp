@@ -30,6 +30,23 @@ const ACCOUNT_TITLE: Record<LinkKind, string> = { passkey: 'wallet:sheet.apple',
 const isLinkKind = (k: WalletKind): k is LinkKind => k === 'passkey' || k === 'social-google' || k === 'social-apple'
 // The provider's plain name for sentences ("Yes, use Apple"): the same words the wallet page uses.
 const providerWord = (k: LinkKind) => t(k === 'social-google' ? 'account:wallet.provider.google' : 'account:wallet.provider.apple')
+
+// Web Blok 160 (D1): the sheet links an account, so its own words say so; the wallet words (title, description, the
+// "New to crypto" group) are the in-game tiles' and come back only with them. In account mode the title is the ⓘ's
+// title ("Connect your account", iOS uyanis.cuzdan.baslik) and the group header names the ⓘ it opens.
+export function sheetCopy(tiles: boolean): { title: string; description: string; group: string } {
+  return tiles
+    ? { title: 'wallet:sheet.title', description: 'wallet:sheet.description', group: 'wallet:sheet.newToCrypto' }
+    : { title: 'wallet:sheet.title.account', description: 'wallet:sheet.description.account', group: 'info:wallet.passkey.title' }
+}
+
+// The confirmation's lines and its yes. The passkey words belong to the in-game Passkey tile (WALLET_TILES only); the
+// account options (Passkey → Apple, Google) always read the account line.
+export function confirmCopy(kind: WalletKind, tile: boolean): { lines: string[]; yes: string } {
+  if (tile && kind === 'passkey') return { lines: ['wallet:confirm.passkey.body', 'wallet:confirm.passkey.note'], yes: 'wallet:confirm.yesPasskey' }
+  if (isLinkKind(kind)) return { lines: ['wallet:confirm.account.body'], yes: 'wallet:confirm.yesUse' }
+  return { lines: ['wallet:confirm.social.body', 'wallet:confirm.social.note'], yes: 'wallet:confirm.yesUse' }
+}
 // One honest line per refusal, iOS wording (SKUyanis.strings uyanis.cuzdan.*).
 const FAILURE_LINE: Record<LinkFailure, string> = {
   unconfigured: 'wallet:closed.build',
@@ -92,6 +109,8 @@ function adoptLocalWallet(kind: WalletKind) {
 export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean; onOpenChange: (open: boolean) => void; onConnected?: () => void }) {
   const [step, setStep] = useState<Step>('choose')
   const [kind, setKind] = useState<WalletKind>('passkey')
+  // The in-game Passkey tile (WALLET_TILES): the same kind as the Apple option, a different path (approve, not connect).
+  const [tilePasskey, setTilePasskey] = useState(false)
   const [lines, setLines] = useState<string[]>([])
   const [qrSvg, setQrSvg] = useState('')
   // W3-kimlik: the last refusal (one line), and the birth date the server asked for (S-web-1: a web guest links
@@ -122,6 +141,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
     setStep('choose')
     setLines([])
     setFailure(null)
+    setTilePasskey(false)
     return clearTimers
   }, [open])
 
@@ -200,9 +220,10 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
     onConnected?.()
   }
 
-  const pickWithConfirm = (k: WalletKind) => {
+  const pickWithConfirm = (k: WalletKind, tile = false) => {
     play('click', { gain: 0.5 })
     setKind(k)
+    setTilePasskey(tile)
     setFailure(null)
     setStep('confirm')
   }
@@ -225,7 +246,9 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
   }, [step, worldSeed])
 
   const isSocial = kind.startsWith('social')
-  const account = isLinkKind(kind)
+  const account = isLinkKind(kind) && !tilePasskey
+  const copy = sheetCopy(WALLET_TILES)
+  const said = confirmCopy(kind, tilePasskey)
   const closedLine = status === 'unconfigured' ? t('wallet:closed.build') : failure ? t(FAILURE_LINE[failure]) : null
 
   return (
@@ -234,13 +257,13 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
         <Dialog.Overlay className="fixed inset-0 z-[58] bg-black/70" />
         <Dialog.Content className="fixed inset-x-0 bottom-0 z-[59] max-h-[90vh] overflow-y-auto rounded-t-lg border-t border-line bg-panel p-5 font-mono text-amber shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[460px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-lg sm:border">
           <div className="mb-1 flex items-center justify-between gap-3">
-            <Dialog.Title className="text-base font-bold tracking-wide">{t('wallet:sheet.title')}</Dialog.Title>
+            <Dialog.Title className="text-base font-bold tracking-wide">{t(copy.title)}</Dialog.Title>
             <Dialog.Close aria-label={t('common:close')} className="px-1 text-amber-dim hover:text-amber">
               ✕
             </Dialog.Close>
           </div>
           <Dialog.Description className="mb-4 flex items-center gap-2 text-[11px] text-amber-dim">
-            {WALLET_TILES ? t('wallet:sheet.description') : t('wallet:sheet.description.account')}
+            {t(copy.description)}
             <Info id="wallet.connect" />
           </Dialog.Description>
 
@@ -253,8 +276,8 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
               )}
               {status !== 'unconfigured' && (
                 <section className="space-y-2">
-                  <h3 lang={capsLang(t('wallet:sheet.newToCrypto'))} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
-                    {t('wallet:sheet.newToCrypto')} <Info id="wallet.passkey" />
+                  <h3 lang={capsLang(t(copy.group))} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                    {t(copy.group)} <Info id="wallet.passkey" />
                   </h3>
                   {ACCOUNT_OPTIONS.map((k) => (
                     <Option key={k} title={t(ACCOUNT_TITLE[k])} note={t('wallet:sheet.account.note')} onPick={() => pickWithConfirm(k)}>
@@ -262,11 +285,14 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                     </Option>
                   ))}
                   {WALLET_TILES && (
-                    <div className="grid grid-cols-3 gap-2">
-                      {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
-                        <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
-                      ))}
-                    </div>
+                    <>
+                      <Option title={t('wallet:sheet.passkey')} note={t('wallet:sheet.passkey.note')} onPick={() => pickWithConfirm('passkey', true)} />
+                      <div className="grid grid-cols-3 gap-2">
+                        {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
+                          <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
+                        ))}
+                      </div>
+                    </>
                   )}
                 </section>
               )}
@@ -293,7 +319,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
               <p className="text-lg font-bold">{t('wallet:confirm.title')}</p>
               {account ? (
                 <>
-                  <p>{t('wallet:confirm.account.body', { provider: providerWord(kind) })}</p>
+                  <p>{t(said.lines[0]!, { provider: providerWord(kind) })}</p>
                   {failure && (
                     <p role="status" className="text-amber-dim">
                       {t(FAILURE_LINE[failure])}
@@ -317,8 +343,11 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                 </>
               ) : (
                 <>
-                  <p>{t('wallet:confirm.social.body', { provider: label(kind) })}</p>
-                  <p className="text-amber-dim">{t('wallet:confirm.social.note')}</p>
+                  {said.lines.map((key, i) => (
+                    <p key={key} className={i > 0 ? 'text-amber-dim' : undefined}>
+                      {t(key, { provider: label(kind) })}
+                    </p>
+                  ))}
                 </>
               )}
               <div className="flex gap-2 pt-2">
@@ -328,7 +357,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                   onPointerDown={() => (account ? void connect(kind) : approve(kind))}
                   className="pressable flex-1 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-50"
                 >
-                  {t('wallet:confirm.yesUse', { provider: account ? providerWord(kind) : label(kind) })}
+                  {t(said.yes, { provider: account ? providerWord(kind) : label(kind) })}
                 </button>
                 <button type="button" onPointerDown={() => setStep('choose')} className="rounded-md border border-line px-3 py-2 text-amber-dim hover:text-amber">
                   {t('wallet:confirm.back')}

@@ -33,7 +33,7 @@
   "header.title": "Open a crate",
   "header.blurb": "Public odds, verifiable rolls, and 85% back at the moment of opening if you don’t want what you got.",
   "header.blurbServer": "Public odds, a roll the game server commits to before you open, and 85% back within 60 seconds if you don’t want what you got.",
-  "noWallet": "Connect a wallet to open packs.",
+  "noWallet": "Connect your account to open packs.",
   "recent.title": "RECENT OPENINGS",
   "recent.empty": "Your openings appear here with their roll and nonce.",
   "recent.scrolls": "{{copy}} Copy · {{boost}} Boost",

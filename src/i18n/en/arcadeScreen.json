@@ -13,7 +13,7 @@
   "desk.poolUp": "UP {{amount}}",
   "desk.poolDown": "DOWN {{amount}}",
   "desk.entry": "entry {{gold}} gold · no cancel after entry",
-  "desk.connect": "Connect a wallet to play.",
+  "desk.connect": "Connect your account to play.",
   "desk.keysHint": "↑ and ↓ work too.",
   "desk.liveEntries": "LIVE ENTRIES",
   "desk.liveEntriesAria": "Live entries",

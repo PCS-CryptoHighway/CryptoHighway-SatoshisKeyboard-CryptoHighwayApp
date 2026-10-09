@@ -32,7 +32,7 @@
   "header.title": "Bir sandık aç",
   "header.blurb": "Açık oranlar, doğrulanabilir zar ve çıkanı istemezsen açılış anında %85 geri.",
   "header.blurbServer": "Açık oranlar, oyun sunucusunun sen açmadan önce taahhüt ettiği bir zar ve çıkanı istemezsen 60 saniye içinde %85 geri.",
-  "noWallet": "Paket açmak için bir cüzdan bağla.",
+  "noWallet": "Paket açmak için hesabını bağla.",
   "recent.title": "SON AÇILIŞLAR",
   "recent.empty": "Açılışların zarı ve nonce'uyla burada görünür.",
   "recent.scrolls": "{{copy}} Copy · {{boost}} Boost",

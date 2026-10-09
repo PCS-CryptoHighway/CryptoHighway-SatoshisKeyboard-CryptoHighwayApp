@@ -46,7 +46,7 @@
   "ticket.liquidation": "Likidasyon",
   "ticket.cost": "Maliyet",
   "ticket.costValue": "{{gold}} gold · H2O yok",
-  "ticket.connect": "İşlem için bir cüzdan bağla",
+  "ticket.connect": "İşlem için hesabını bağla",
   "ticket.tooBig": "Emir defteri bu büyüklüğü kaldıramaz",
   "ticket.openLong": "LONG aç · {{amount}}",
   "ticket.openShort": "SHORT aç · {{amount}}",

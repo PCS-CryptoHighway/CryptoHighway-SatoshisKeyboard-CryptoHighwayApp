@@ -16,8 +16,8 @@
     "tr": "oturum anahtarı {{time}} UTC'ye kadar"
   },
   "wallet.connectHint": {
-    "en": "Use Connect in the top bar. It takes three seconds.",
-    "tr": "Üst çubuktaki Bağla'yı kullan. Üç saniye sürer."
+    "en": "Use Connect account in the top bar. It takes three seconds.",
+    "tr": "Üst çubuktaki Hesabı bağla düğmesine bas. Üç saniye sürer."
   },
   "nfts.empty": {
     "en": "None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.",

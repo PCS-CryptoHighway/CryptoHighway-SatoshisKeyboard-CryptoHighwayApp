@@ -34,7 +34,7 @@
   "h2o": "{{amount}} H2O",
   "balances.offline": "BALANCES OFFLINE",
   "day": "Day {{days}}",
-  "connect": "Connect",
+  "connect": "Connect account",
   "chat.aria": "Fun chat",
   "chat.aria.mentions": "Fun chat, {{n}} mentions",
   "guide.title.live": "YOUR FIRST 30 MINUTES",

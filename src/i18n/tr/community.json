@@ -57,7 +57,7 @@
   "vote.fromChampions": "İki seçenek geçen sezonun şampiyonlarından gelir.",
   "vote.hallLink": "Şampiyonlar Salonu",
   "vote.yourWeight": "Ağırlığın {{weight}} · {{locked}} Pazartesi 00:00 UTC'ye kadar kilitli",
-  "vote.connect": "Oy vermek için bir cüzdan bağla.",
+  "vote.connect": "Oy vermek için hesabını bağla.",
   "vote.results": "GEÇEN HAFTANIN SONUÇLARI",
   "vote.won": "{{label}} %{{share}} ile kazandı",
   "vote.dialogTitle": "Oy: {{label}}",

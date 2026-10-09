@@ -2,7 +2,9 @@
   "forge": [
     "strike.refused.MASTER_TIER",
     "picker.keyboard.trial",
-    "picker.keyboard.trialEnded"
+    "picker.keyboard.trialEnded",
+    "noWallet",
+    "picker.master.noWallet"
   ],
   "strike": [
     "offer.closed",
@@ -54,6 +56,61 @@
     "error.underage",
     "error.unreachable",
     "linked.switched",
-    "linked.continue"
+    "linked.continue",
+    "offer.connect",
+    "sheet.title.account"
+  ],
+  "arcadeScreen": [
+    "desk.connect"
+  ],
+  "arena": [
+    "duel.error.noWallet",
+    "royale.error.noWallet"
+  ],
+  "community": [
+    "vote.connect"
+  ],
+  "eventsScreen": [
+    "list.connect"
+  ],
+  "inventory": [
+    "noWallet"
+  ],
+  "launch": [
+    "error.noWallet",
+    "form.connect",
+    "buy.connect"
+  ],
+  "lfk": [
+    "focus.error.noWallet",
+    "focus.connectToStart"
+  ],
+  "manipulation": [
+    "ticket.connect"
+  ],
+  "packs": [
+    "noWallet"
+  ],
+  "social": [
+    "chat.connect"
+  ],
+  "terminalScreen": [
+    "board.connect",
+    "ranked.connect",
+    "order.noKeyboard",
+    "dock.noKeyboard"
+  ],
+  "agent": [
+    "balance.noWallet",
+    "quests.noWallet"
+  ],
+  "account": [
+    "wallet.none"
+  ],
+  "liveAccount": [
+    "starter.waiting"
+  ],
+  "appbar": [
+    "connect"
   ]
 }

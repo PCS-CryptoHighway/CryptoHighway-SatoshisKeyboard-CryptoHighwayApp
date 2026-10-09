@@ -5,7 +5,7 @@
   "chat.addReaction": "Tepki ekle",
   "chat.react": "Tepki ver: {{reaction}}",
   "chat.placeholder": "gm de",
-  "chat.connect": "Sohbet için bir cüzdan bağla",
+  "chat.connect": "Sohbet için hesabını bağla",
   "chat.message": "Sohbet mesajı",
   "chat.send": "Gönder",
   "chat.slowMode": "yavaş mod 2 sn",

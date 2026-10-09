@@ -13,7 +13,7 @@
   "desk.poolUp": "YUKARI {{amount}}",
   "desk.poolDown": "AŞAĞI {{amount}}",
   "desk.entry": "giriş {{gold}} gold · girişten sonra iptal yok",
-  "desk.connect": "Oynamak için bir cüzdan bağla.",
+  "desk.connect": "Oynamak için hesabını bağla.",
   "desk.keysHint": "↑ ve ↓ da çalışır.",
   "desk.liveEntries": "CANLI GİRİŞLER",
   "desk.liveEntriesAria": "Canlı girişler",

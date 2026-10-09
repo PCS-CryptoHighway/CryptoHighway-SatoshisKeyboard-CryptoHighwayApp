@@ -12,7 +12,7 @@
   "scroll.copy": "Copy Scroll",
   "scroll.boost": "Boost Scroll",
   "wallet.eyebrow": "CÜZDAN · VIRTUAL $",
-  "wallet.none": "Bağlı cüzdan yok",
+  "wallet.none": "Bağlı hesap yok",
   "wallet.title": "Cüzdanın",
   "wallet.account.linked": "{{provider}} ile bağlı",
   "wallet.account.guest": "Misafir hesap · bağlı değil",

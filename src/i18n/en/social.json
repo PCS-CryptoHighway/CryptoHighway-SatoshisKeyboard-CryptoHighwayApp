@@ -5,7 +5,7 @@
   "chat.addReaction": "Add a reaction",
   "chat.react": "React {{reaction}}",
   "chat.placeholder": "Say gm",
-  "chat.connect": "Connect a wallet to chat",
+  "chat.connect": "Connect your account to chat",
   "chat.message": "Chat message",
   "chat.send": "Send",
   "chat.slowMode": "slow mode 2 s",

@@ -37,7 +37,7 @@
   "header.title": "Raf",
   "header.note": "Standard ve dönüştürülmemiş eşyalar oyunda kalır: cüzdanında görünmez ve satılamaz.",
   "header.noteServer": "Klavyelerin, Master'ların ve scroll'ların hesabınla birlikte oyun sunucusunda tutulur.",
-  "noWallet": "Eşyalarını görmek için bir cüzdan bağla.",
+  "noWallet": "Eşyalarını görmek için hesabını bağla.",
   "shelf.itemTitle": "{{tier}} +{{plus}}",
   "shelf.equippedSuffix": " · kuşanılı",
   "shelf.level": "seviye {{level}}",

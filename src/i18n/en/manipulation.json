@@ -47,7 +47,7 @@
   "ticket.liquidation": "Liquidation",
   "ticket.cost": "Cost",
   "ticket.costValue": "{{gold}} gold · no H2O",
-  "ticket.connect": "Connect a wallet to trade",
+  "ticket.connect": "Connect your account to trade",
   "ticket.tooBig": "The book can’t take this size",
   "ticket.openLong": "Open LONG · {{amount}}",
   "ticket.openShort": "Open SHORT · {{amount}}",

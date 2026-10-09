@@ -32,7 +32,7 @@
   "h2o": "{{amount}} H2O",
   "balances.offline": "BAKİYELER ÇEVRİMDIŞI",
   "day": "Gün {{days}}",
-  "connect": "Bağla",
+  "connect": "Hesabı bağla",
   "chat.aria": "Fun sohbeti",
   "chat.aria.mentions": "Fun sohbeti, {{n}} bahsetme",
   "guide.title.live": "İLK 30 DAKİKAN",
