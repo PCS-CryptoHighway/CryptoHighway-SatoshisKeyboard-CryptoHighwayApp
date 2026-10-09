@@ -148,6 +148,15 @@ const args: ForgeArgs = { kind: 'keyboard', id: 'k1', boost: false, material: 'c
 const preview = (w: World, a: Partial<ForgeArgs>, lang: 'en' | 'tr') => previewForge(w as never, { ...args, ...a }, lang).problem
 const cat = (lang: 'en' | 'tr', key: string, params: Record<string, unknown> = {}) => String(i18n.t(key, { lng: lang, ...params }))
 
+// Web Blok 141 (Blok 140 SOR-2, KARAR 57 d): the web's TR MASTER_TIER line says "<Tier> klavye" one step before the
+// Server (engel.rules:220, its SOR-2 slice). Narrow, reasoned, self-closing: the Server text at the pin must still say
+// "Keyboard" — the day the pin moves to a Server that says "klavye", this turns red and the exception is deleted.
+const aheadOfServer = (code: string, lang: string, server: string): string => {
+  if (code !== 'MASTER_TIER' || lang !== 'tr') return server
+  expect(server, 'the Server took SOR-2: delete this exception').toMatch(/ Keyboard için /)
+  return server.replace(/ Keyboard için /, ' klavye için ')
+}
+
 describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it is asked for', () => {
   // The Server's rule codes: the same sentence as engel.rules › engelMetni, in each language.
   const SERVER_CASES: Array<[string, World, Partial<ForgeArgs>, Engel]> = [
@@ -161,7 +170,7 @@ describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it 
     for (const [name, w, a, e] of SERVER_CASES) {
       it(`${lang} · ${name} = Server engelMetni`, () => {
         expect(engelMetni(e)[lang]).toBeTruthy()
-        expect(preview(w, a, lang)).toBe(engelMetni(e)[lang])
+        expect(preview(w, a, lang)).toBe(aheadOfServer(name, lang, engelMetni(e)[lang]))
       })
     }
   }

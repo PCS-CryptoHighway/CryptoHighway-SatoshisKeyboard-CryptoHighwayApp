@@ -225,6 +225,15 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
   })
 })
 
+// Web Blok 141 (Blok 140 SOR-2, KARAR 57 d): the web's TR MASTER_TIER line says "<Tier> klavye" one step before the
+// Server (engel.rules:220, its SOR-2 slice). Narrow, reasoned, self-closing: the Server text at the pin must still say
+// "Keyboard" — the day the pin moves to a Server that says "klavye", this turns red and the exception is deleted.
+const aheadOfServer = (code: string, lang: string, server: string): string => {
+  if (code !== 'MASTER_TIER' || lang !== 'tr') return server
+  expect(server, 'the Server took SOR-2: delete this exception').toMatch(/ Keyboard için /)
+  return server.replace(/ Keyboard için /, ' klavye için ')
+}
+
 describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni byte for byte', () => {
   const CASES: Array<[string, Engel, Record<string, unknown>]> = [
     ['TRIAL', { kod: 'TRIAL' }, {}],
@@ -239,7 +248,7 @@ describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni
   ]
   for (const lang of LANGS)
     for (const [code, e, params] of CASES)
-      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(engelMetni(e)[lang]))
+      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(aheadOfServer(code, lang, engelMetni(e)[lang])))
 })
 
 // ── L · Legend ────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -3,8 +3,10 @@
 //   K1 no web Turkish (bundle src/i18n/tr + drafts karne/web/tr-taslak) says "Keyboard" for the item: every hit is
 //      "Satoshi's Keyboard", a `{{keyboard}}` placeholder, or a named exception. The exceptions are the Server's own
 //      (tests/sk/tr-klavye-esya.test.ts K1/K4): world/section/chip/drawer/tab names (the web Turkish has none) and the
-//      rarity-named item in MASTER_TIER ("<Tier> Keyboard için önce <Tier> Master gerekir.", RC-I9).
-//   K2 the exceptions are alive: the key exists, still says Keyboard, equals the Server's template at 8ec9b5c8.
+//      rarity-named item in MASTER_TIER ("<Tier> Keyboard için önce <Tier> Master gerekir.", RC-I9). Web Blok 141
+//      (Blok 140 SOR-2): the web line says "<Tier> klavye" → the web has no exception left.
+//   K2 the exceptions are alive: the key exists, still says Keyboard, equals the Server's template at 8ec9b5c8. Blok 141:
+//      none left; the Server template at the pin still says Keyboard until the Server SOR-2 slice (engel.rules:220).
 //   K3 the Server copies are 128's: ⓘ ch/forge, `ors`, `boards` (kulvar.play "Kripto piyasası", sirada "{{p1}}
 //      SIRALANDI" — the web `boards` namespace IS the Server's verbatim copy, scripts/info-tr-al.ts UI_COPIES; the
 //      Leaderboards screen draws it through leaderboardLabels.ts, same role as iOS sk.boards.*).
@@ -42,10 +44,8 @@ export const itemKeyboard = (s: string): string[] =>
     .filter((m) => !/Satoshi[’']s $/i.test(s.replace(/\{\{\s*keyboard\s*\}\}/gi, '').slice(Math.max(0, (m.index ?? 0) - 10), m.index)))
     .map((m) => m[0])
 
-// The Server's exceptions, named (its K1 list has no web twin; K4's rarity-named item does).
-export const EXCEPTIONS: Record<string, string> = {
-  'tr/forge:strike.refused.MASTER_TIER': '{{tier}} Keyboard için önce {{tier}} Master gerekir.',
-}
+// The Server's exceptions, named (its K1 list has no web twin; K4's rarity-named item had one until Blok 141 SOR-2).
+export const EXCEPTIONS: Record<string, string> = {}
 
 function flatten(o: unknown, path: string, out: Map<string, string>) {
   if (typeof o === 'string') out.set(path, o)
@@ -73,17 +73,14 @@ describe('K · the item is "klavye" in every web Turkish line (KARAR 57 d, Serve
     expect(bad).toEqual([])
   })
 
-  it('K2 every exception is alive and still says Keyboard', () => {
-    for (const [id, v] of Object.entries(EXCEPTIONS)) {
-      expect(tr.get(id), id).toBe(v)
-      expect(itemKeyboard(v).length, id).toBeGreaterThan(0)
-    }
+  it('K2 no web exception is left (Blok 141, Blok 140 SOR-2): MASTER_TIER says klavye', () => {
+    expect(EXCEPTIONS).toEqual({})
+    expect(tr.get('tr/forge:strike.refused.MASTER_TIER')).toBe('{{tier}} klavye için önce {{tier}} Master gerekir.')
   })
 
-  it.skipIf(!PRESENT)(`K2 the exception is the Server's rarity-named template (${SHA})`, () => {
+  it.skipIf(!PRESENT)(`K2 the Server's rarity-named template at ${SHA} still says Keyboard (its SOR-2 slice is the Server's)`, () => {
     const t = show('tests/sk/tr-klavye-esya.test.ts')
     expect(t).toContain('export const ISTISNA_KADEME = (ad: string) => `${ad} Keyboard için önce ${ad} Master gerekir.`')
-    expect(EXCEPTIONS['tr/forge:strike.refused.MASTER_TIER']).toBe('{{tier}} Keyboard için önce {{tier}} Master gerekir.')
   })
 
   it.skipIf(!PRESENT)(`K3 the Server copies are ${SHA}'s (ⓘ, ors, boards)`, () => {

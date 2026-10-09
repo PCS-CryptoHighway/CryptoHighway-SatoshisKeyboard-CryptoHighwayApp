@@ -1,0 +1,8 @@
+{
+  "_": "KARAR 81: Turkish written to src/i18n/tr and shown, not yet approved. The writer does not approve; a reader who did not write it takes the key off this list, with its evidence (web twin of the Server's index.json › i18n.onaysiz.tr). Pending keys (no Turkish yet) stay in tr-pending.json.",
+  "forge": [
+    "strike.refused.MASTER_TIER",
+    "picker.keyboard.trial",
+    "picker.keyboard.trialEnded"
+  ]
+}
