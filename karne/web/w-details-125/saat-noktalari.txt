@@ -1,0 +1,8 @@
+gercek                 passed 1197 · skipped 1 · failed 0 / 1198
+2026-10-09T23:59:30Z   passed 1196 · skipped 2 · failed 0 / 1198
+2026-10-10T00:00:30Z   passed 1196 · skipped 2 · failed 0 / 1198
+2026-10-31T23:59:30Z   passed 1196 · skipped 2 · failed 0 / 1198
+2026-12-31T23:59:30Z   passed 1195 · skipped 2 · failed 1 / 1198
+    ✕ without the server’s answer: "—", never the browser’s counter every one of these rows
+2026-10-19T12:00:00Z   passed 1196 · skipped 2 · failed 0 / 1198
+2026-12-31T23:59:30Z   yeniden (aynı an, tam süit): passed 1196 · skipped 2 · failed 0 / 1198 — ilk koşudaki tek ✕ (w-info-sunucu-sayac) tek başına 3/3 yeşil; bu dilim o teste ve çizdiği satırlara dokunmadı

@@ -1,0 +1,171 @@
+{
+  "origin": "http://127.0.0.1:5223",
+  "server": "../Server-136@9a2ed6a2",
+  "at": "2026-10-09T16:01:42.658Z",
+  "rows": [
+    {
+      "name": "strike-result",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "overflow": 0,
+      "windowLine": "No ranking for the last 24 h yet: other strikers come from the game server.",
+      "thisMinute": false,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge-refusal",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/forge",
+      "overflow": 0,
+      "line": "A Paragon keyboard needs a Paragon Master first.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "packs-refusal",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/packs",
+      "overflow": 0,
+      "line": "KEYS can’t open packs yet. Craft ranking doesn’t pay KEYS yet; KEYS can’t be bought.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "legend-refusal",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/legend",
+      "overflow": 0,
+      "line": "The keeper is shielded until the next cutoff.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "terminal-refusal",
+      "lang": "en",
+      "width": 393,
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "line": "This match is played on ETH.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "strike-result",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "overflow": 0,
+      "windowLine": "Son 24 saatin sıralaması henüz yok: diğer vuruşlar oyun sunucusundan gelir.",
+      "thisMinute": false,
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "forge-refusal",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/forge",
+      "overflow": 0,
+      "line": "Paragon Keyboard için önce Paragon Master gerekir.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "packs-refusal",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/packs",
+      "overflow": 0,
+      "line": "KEYS ile henüz paket açılamaz. Craft sıralaması henüz KEYS ödemiyor; KEYS satın alınamaz.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "legend-refusal",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/legend",
+      "overflow": 0,
+      "line": "Koruyucu sonraki kesime dek kalkanlı.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "terminal-refusal",
+      "lang": "tr",
+      "width": 393,
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "line": "Bu maç ETH üzerinde oynanıyor.",
+      "serverWords": true,
+      "onScreen": true,
+      "dash": false,
+      "measured": "toast drawn on the real screen from a Server 9a2ed6a2-shaped refusal (no session: end to end not measured)",
+      "rawKeys": [],
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "landing",
+      "opened": "landing"
+    },
+    {
+      "m0": "forge",
+      "opened": true
+    },
+    {
+      "m0": "packs",
+      "opened": true
+    },
+    {
+      "m0": "legend",
+      "opened": true
+    },
+    {
+      "m0": "fun-terminal",
+      "opened": true
+    }
+  ]
+}
