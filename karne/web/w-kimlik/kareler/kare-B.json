@@ -1,0 +1,93 @@
+{
+  "origin": "http://127.0.0.1:5190",
+  "run": "B",
+  "at": "2026-10-09T17:01:52.393Z",
+  "rows": [
+    {
+      "run": "B",
+      "name": "signed-out",
+      "lang": "en",
+      "status": "signed-out",
+      "pressed": "pressed",
+      "sheet": "Connect in 3 seconds\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nNEW TO CRYPTO\ni\nSign in with Apple\nYour gold, keyboard and results stay on this account — on every device.\none tap\nContinue with Google\nYour gold, keyboard and results stay on this account — on every device.\none tap",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "confirm",
+      "lang": "en",
+      "pressed": "pressed",
+      "buttons": [
+        "✕",
+        "i",
+        "Yes, use Apple",
+        "Back"
+      ],
+      "sheet": "Connect in 3 seconds\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nAre you sure?\n\nSigning in with Apple links this account. Your gold, keyboard and results stay on it — on every device.\n\nYes, use Apple\nBack",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "guest (injected)",
+      "lang": "en",
+      "status": "guest",
+      "sheet": "Connect in 3 seconds\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nNEW TO CRYPTO\ni\nSign in with Apple\nYour gold, keyboard and results stay on this account — on every device.\none tap\nContinue with Google\nYour gold, keyboard and results stay on this account — on every device.\none tap",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "account (injected)",
+      "lang": "en",
+      "handleShown": true,
+      "head": "GUIDE\ni\nember_line\ni\nTERMINAL\nARCADE\nMANIPULATION\nLFK\nFORGE\nPACKS\nBOARDS\nLEGEND\nINVENTORY\nEVENT MARKETS\nTOKEN LAUNCH\nMERGE FALL\nBTC FALL\nCOINS\nPVP ARENA\nCOUNCIL\nVOTE\nHALL OF CHAMPIONS\nSTREAK & QUESTS\nINVITE & GIFT\nPROFILE\nTRANSPARENCY\n\nWALL",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "signed-out",
+      "lang": "tr",
+      "status": "signed-out",
+      "pressed": "pressed",
+      "sheet": "3 saniyede bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nKRİPTODA YENİYİM\ni\nApple ile giriş yap\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş\nGoogle ile devam et\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "confirm",
+      "lang": "tr",
+      "pressed": "pressed",
+      "buttons": [
+        "✕",
+        "i",
+        "Evet, Apple kullan",
+        "Geri"
+      ],
+      "sheet": "3 saniyede bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nEmin misin?\n\nApple ile giriş bu hesabı bağlar. Gold'un, klavyen ve sonuçların onda kalır — her cihazda.\n\nEvet, Apple kullan\nGeri",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "guest (injected)",
+      "lang": "tr",
+      "status": "guest",
+      "sheet": "3 saniyede bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nKRİPTODA YENİYİM\ni\nApple ile giriş yap\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş\nGoogle ile devam et\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "B",
+      "name": "account (injected)",
+      "lang": "tr",
+      "handleShown": true,
+      "head": "REHBER\ni\nember_line\ni\nTERMINAL\nARCADE\nMANİPÜLASYON\nLFK\nFORGE\nPAKETLER\nTABLOLAR\nLEGEND\nENVANTER\nOLAY PİYASALARI\nTOKEN LANSMANI\nMERGE FALL\nBTC FALL\nCOINS\nPVP ARENA\nKONSEY\nOYLAMA\nŞAMPİYONLAR SALONU\nSTREAK & GÖREVLER\nDAVET & HEDİYE\nPROFİL\nŞEFFA",
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}

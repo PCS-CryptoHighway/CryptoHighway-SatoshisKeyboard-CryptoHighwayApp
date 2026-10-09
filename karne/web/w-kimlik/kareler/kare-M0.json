@@ -1,0 +1,13 @@
+{
+  "origin": "http://127.0.0.1:5190",
+  "run": "M0",
+  "at": "2026-10-09T17:01:04.413Z",
+  "rows": [
+    {
+      "m0": "wallet sheet",
+      "step": "11. 33 s · Connect a wallet",
+      "opened": "Connect wallet",
+      "sheet": "i"
+    }
+  ]
+}

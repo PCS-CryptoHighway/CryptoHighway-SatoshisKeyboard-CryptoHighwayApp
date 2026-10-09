@@ -1,0 +1,31 @@
+{
+  "origin": "http://127.0.0.1:5190",
+  "run": "A",
+  "at": "2026-10-09T16:55:54.164Z",
+  "rows": [
+    {
+      "run": "A",
+      "name": "closed",
+      "lang": "en",
+      "status": "unconfigured",
+      "pressed": "pressed",
+      "sheet": "Connect in 3 seconds\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nSign-in isn't set up on this build.\n\nNot now",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "run": "A",
+      "name": "closed",
+      "lang": "tr",
+      "status": "unconfigured",
+      "pressed": "pressed",
+      "sheet": "3 saniyede bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nGiriş bu derlemede kurulu değil.\n\nŞimdi değil",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "m0": "wallet sheet",
+      "opened": "11. 33 s · Connect a wallet"
+    }
+  ]
+}
