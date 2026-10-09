@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-09 · `w-ayna-146` ← `w-kucuk-161` 6e84d2d: info-tr-al / ors aynası + Server pin ← Server Blok 146 (6e300d8a), worktree `CryptoHighwayApp-w-ayna-146` (orkestra local_af16d957, Web Blok 169; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Server `Server-146` @ 6e300d8a (salt okunur; ⊇ 136 9a2ed6a2) — Blok 140 TR onay okuması 2 (SOR-2 MASTER_TIER "klavye için" · SOR-3 `ors:secici.trial` "edilemez" · Not-3 engel EN "can't" + ⓘ forge.trial prototip). Ölçüm ortamı her komutta açık: `SK_SERVER_DIR=../Server-146 SK_SERVER_REF=6e300d8a`.
+- **Taban** (6e84d2d, Server-146 @ 6e300d8a): 116 dosya · 1285 test · **1 kırmızı** · 1 atlandı. Kırmızı = `i18n-parite` "server group names are used only as verbatim copies": web `tr/ors` `secici.trial` hâlâ "reforge edilmez", Server 146 "edilemez" (aynanın açığı; işin kendisi).
+- 🔴 nöbet `tests/w-ayna-146.test.ts` A1–A5: 13 test, **10 kırmızı** (MASTER_TIER TR web'de zaten "klavye için" · Server 146 şablonu "klavye" · edilemez taban sayısı yeşil).
+
 ## 2026-10-09 · `w-kucuk-161` ← `w-taban-160` 7a343c0 (152+151+160): dört küçük düzeltme (ücret 10 bps · strike gold satırı sunucudan · "Reforge" · KARAR 22 kaynak katalogları) + "FKEZ4MKK" teşhisi, worktree `CryptoHighwayApp-w161`, Vite 5227 · başsız Chrome 9407 (orkestra local_bd1189df, Web Blok 161; Opus 5.5 · High) — main push YOK
 
 **Kaynak:** Server `Server-136` @ 9a2ed6a2 + `../Server` origin/sk 2676bc5e (salt okunur; `sk.config.ts` SK_UCRET_BPS 10, `coin-kasa.ts` KASA_UCRET_BPS 10, `strike.service.ts` gold) · iOS `IOS-sozluk-155` 7eba4f03 `uyanis.kimlik.ai` · M0 `DEGISIKLIK-159.md` · DERSLER KARAR 3, 10, 22, 57 (f), 81, 88 · plan §0.3 KAYNAK İZİ + Canlı dil + rol kuralları.
