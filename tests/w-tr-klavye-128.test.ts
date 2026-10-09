@@ -1,0 +1,141 @@
+// Web Blok 134 (w-tr-klavye-128): the item's Turkish name is "klavye" (KARAR 57 d), mirrored from Server Blok 127 + 128
+// (Server-tr-keyboard 8ec9b5c8 ⊇ da66ca27).
+//   K1 no web Turkish (bundle src/i18n/tr + drafts karne/web/tr-taslak) says "Keyboard" for the item: every hit is
+//      "Satoshi's Keyboard", a `{{keyboard}}` placeholder, or a named exception. The exceptions are the Server's own
+//      (tests/sk/tr-klavye-esya.test.ts K1/K4): world/section/chip/drawer/tab names (the web Turkish has none) and the
+//      rarity-named item in MASTER_TIER ("<Tier> Keyboard için önce <Tier> Master gerekir.", RC-I9).
+//   K2 the exceptions are alive: the key exists, still says Keyboard, equals the Server's template at 8ec9b5c8.
+//   K3 the Server copies are 128's: ⓘ ch/forge, `ors`, `boards` (kulvar.play "Kripto piyasası", sirada "{{p1}}
+//      SIRALANDI" — the web `boards` namespace IS the Server's verbatim copy, scripts/info-tr-al.ts UI_COPIES; the
+//      Leaderboards screen draws it through leaderboardLabels.ts, same role as iOS sk.boards.*).
+//   K4 one role, one place: the Forge picker's list header and empty line are the Server's `ors:secici.klavyeler` /
+//      `ors:secici.klavyeyok` (same English, the same picker in iOS SKOrs); the web's own forge copy is gone, and the
+//      Inventory's empty shelf reads the same Server line.
+//   K5 KARAR 57 d's own forms: account NFT kind "Klavye", Inventory tab "KLAVYELER", the TRIAL / LEGEND_LOST refusals =
+//      the Server's `ors:engel.trial` / `ors:engel.kayip`.
+//   K6 vacuum floor + the detector bites.
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { resources } from '../src/i18n'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const json = <T>(rel: string) => JSON.parse(read(rel)) as T
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const SHA = '8ec9b5c8' // Server Blok 128 (sk-tr-keyboard) ⊇ 127 da66ca27
+const PRESENT = (() => {
+  try {
+    execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${SHA}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
+const serverGroup = (lang: string, g: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${g}.json`)) as Record<string, string>
+
+/** Every "keyboard" word that is not "Satoshi's Keyboard" and not a `{{keyboard}}` placeholder, with its suffix. */
+export const itemKeyboard = (s: string): string[] =>
+  [...s.replace(/\{\{\s*keyboard\s*\}\}/gi, '').matchAll(/keyboard[’']?[\p{L}]*/giu)]
+    .filter((m) => !/Satoshi[’']s $/i.test(s.replace(/\{\{\s*keyboard\s*\}\}/gi, '').slice(Math.max(0, (m.index ?? 0) - 10), m.index)))
+    .map((m) => m[0])
+
+// The Server's exceptions, named (its K1 list has no web twin; K4's rarity-named item does).
+export const EXCEPTIONS: Record<string, string> = {
+  'tr/forge:strike.refused.MASTER_TIER': '{{tier}} Keyboard için önce {{tier}} Master gerekir.',
+}
+
+function flatten(o: unknown, path: string, out: Map<string, string>) {
+  if (typeof o === 'string') out.set(path, o)
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) flatten(v, path ? `${path}.${k}` : k, out)
+}
+export function turkish(): Map<string, string> {
+  const out = new Map<string, string>()
+  for (const f of readdirSync(join(ROOT, 'src/i18n/tr')).filter((x) => x.endsWith('.json'))) {
+    const flat = new Map<string, string>()
+    flatten(json(`src/i18n/tr/${f}`), '', flat)
+    for (const [k, v] of flat) out.set(`tr/${f.slice(0, -5)}:${k}`, v)
+  }
+  for (const f of readdirSync(join(ROOT, 'karne/web/tr-taslak')).filter((x) => x.endsWith('.json'))) {
+    for (const [k, r] of Object.entries(json<Record<string, { tr?: unknown }>>(`karne/web/tr-taslak/${f}`)))
+      if (typeof r?.tr === 'string') out.set(`taslak/${f.slice(0, -5)}:${k}`, r.tr)
+  }
+  return out
+}
+
+describe('K · the item is "klavye" in every web Turkish line (KARAR 57 d, Server Blok 128)', () => {
+  const tr = turkish()
+
+  it('K1 no item "Keyboard" outside a named exception', () => {
+    const bad = [...tr].filter(([id, v]) => itemKeyboard(v).length > 0 && !(id in EXCEPTIONS)).map(([id, v]) => `${id} "${v}"`)
+    expect(bad).toEqual([])
+  })
+
+  it('K2 every exception is alive and still says Keyboard', () => {
+    for (const [id, v] of Object.entries(EXCEPTIONS)) {
+      expect(tr.get(id), id).toBe(v)
+      expect(itemKeyboard(v).length, id).toBeGreaterThan(0)
+    }
+  })
+
+  it.skipIf(!PRESENT)(`K2 the exception is the Server's rarity-named template (${SHA})`, () => {
+    const t = show('tests/sk/tr-klavye-esya.test.ts')
+    expect(t).toContain('export const ISTISNA_KADEME = (ad: string) => `${ad} Keyboard için önce ${ad} Master gerekir.`')
+    expect(EXCEPTIONS['tr/forge:strike.refused.MASTER_TIER']).toBe('{{tier}} Keyboard için önce {{tier}} Master gerekir.')
+  })
+
+  it.skipIf(!PRESENT)(`K3 the Server copies are ${SHA}'s (ⓘ, ors, boards)`, () => {
+    for (const lang of ['en', 'tr'] as const) {
+      for (const g of ['ors', 'boards']) expect(Object.entries(resources[lang][g as 'ors'] ?? {}), `${lang} ${g}`).toEqual(Object.entries(serverGroup(lang, g)))
+    }
+    expect(resources.tr.boards?.['kulvar.play']).toBe('Kripto piyasası')
+    expect(resources.tr.boards?.sirada).toBe('{{p1}} SIRALANDI')
+    expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SHA)).toBe(true)
+    const info = [...tr].filter(([id]) => id.startsWith('tr/info:'))
+    expect(info.length).toBeGreaterThan(1500)
+    expect(tr.get('tr/info:ch.pro.leverage.title')).toBe('Kaldıraç klavyeden')
+  })
+
+  it('K3 the Leaderboards labels read the Server boards copy', () => {
+    const src = read('src/screens/leaderboardLabels.ts')
+    expect(src).toMatch(/t\(`boards:kulvar\.\$\{lane\}`\)/)
+    expect(src).toMatch(/t\('boards:sirada', \{ p1: n \}\)/)
+  })
+
+  it.skipIf(!PRESENT)('K4 the Forge picker and the Inventory shelf read the Server picker lines', () => {
+    const picker = read('src/screens/forge/ItemPicker.tsx')
+    expect(picker).toMatch(/t\('ors:secici\.klavyeler'\)/)
+    expect(picker).toMatch(/t\('ors:secici\.klavyeyok'\)/)
+    expect(read('src/screens/Inventory.tsx')).toMatch(/\('ors:secici\.klavyeyok'\)/)
+    for (const lang of ['en', 'tr'] as const) {
+      expect(resources[lang].forge?.['picker.keyboards.title'], lang).toBeUndefined()
+      expect(resources[lang].forge?.['picker.keyboards.empty'], lang).toBeUndefined()
+    }
+    expect(serverGroup('en', 'ors')['secici.klavyeler']).toBe('KEYBOARDS')
+    expect(serverGroup('en', 'ors')['secici.klavyeyok']).toBe('No keyboards yet.')
+  })
+
+  it.skipIf(!PRESENT)('K5 KARAR 57 d forms: Klavye, KLAVYELER, the Server refusal sentences', () => {
+    expect(resources.tr.account?.['nftKind.keyboard']).toBe('Klavye')
+    expect(resources.tr.inventory?.['tabs.keyboards']).toBe('KLAVYELER')
+    const ors = serverGroup('tr', 'ors')
+    expect(resources.tr.forge?.['strike.refused.TRIAL']).toBe(ors['engel.trial'])
+    expect(resources.tr.forge?.['strike.refused.LEGEND_LOST']).toBe(ors['engel.kayip'])
+    expect(ors['engel.trial']).toBe('Deneme klavyeleri reforge edilemez.')
+  })
+
+  it('K6 vacuum floor (Blok 134: 4 000+ Turkish lines)', () => {
+    expect(tr.size).toBeGreaterThan(4000)
+  })
+
+  it('K6 the detector bites (suffix, case, apostrophes) and spares the two allowed forms', () => {
+    expect(itemKeyboard("Kaldıraç Keyboard'dan")).toEqual(["Keyboard'dan"])
+    expect(itemKeyboard('KEYBOARD’LAR')).toEqual(['KEYBOARD’LAR'])
+    expect(itemKeyboard('Henüz keyboard yok.')).toEqual(['keyboard'])
+    expect(itemKeyboard("Bu Satoshi's Keyboard kaybedildi.")).toEqual([])
+    expect(itemKeyboard('SATOSHI’S KEYBOARD · PnL KARTI')).toEqual([])
+    expect(itemKeyboard('{{keyboard}} üzerinde açıldı')).toEqual([])
+  })
+})
