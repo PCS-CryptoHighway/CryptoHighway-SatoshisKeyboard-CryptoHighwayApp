@@ -198,11 +198,16 @@ export const parseStrikeState: Parse<StrikeState> = (body) => {
   return b.status === 'OPEN' ? parseStrikeLive(b) : parseStrikeResult(b)
 }
 
-// GET /sk/onboarding → onboarding.service.ts onboardingDurumu (iOS reads only `completed`).
-export type OnboardingGate = { completed: boolean }
+// GET /sk/onboarding → onboarding.service.ts onboardingDurumu (iOS reads only `completed`). Since Server Blok 166 it
+// also answers whether the First Strike gold was paid (`firstStrikeRewarded`, `firstStrikeGold`: the economy ledger's
+// row, ilkStrike); a server without them gives null for both, and the web keeps its earlier proofs.
+export type OnboardingGate = { completed: boolean; firstStrikeRewarded: boolean | null; firstStrikeGold: number | null }
 export const parseOnboardingGate: Parse<OnboardingGate> = (body) => {
-  const completed = bool(obj(body)?.completed)
-  return completed == null ? null : { completed }
+  const b = obj(body)
+  const completed = bool(b?.completed)
+  if (completed == null) return null
+  const rewarded = bool(b?.firstStrikeRewarded)
+  return { completed, firstStrikeRewarded: rewarded, firstStrikeGold: rewarded ? num(b?.firstStrikeGold) : null }
 }
 
 export const fetchOnboardingGate = (signal?: AbortSignal): Promise<ApiResult<OnboardingGate>> => apiGet('/sk/onboarding', parseOnboardingGate, { auth: true, signal })

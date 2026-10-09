@@ -33,6 +33,9 @@ type Fields = {
   arcadeRound: Round | null
   // Set by the presenter so a finished player can watch the first minute again.
   replay: boolean
+  // The First Strike gold as GET /sk/onboarding answered it for this account (Server 166 ledger row); null = not
+  // asked, or a server that does not say.
+  firstStrikePaid: { uid: string; rewarded: boolean; gold: number | null } | null
 }
 
 type OnboardingState = Fields & {
@@ -46,6 +49,7 @@ const INITIAL: Fields = {
   gate: 'unknown',
   strike: null,
   outcome: null,
+  firstStrikePaid: null,
   strikeNote: null,
   guestNote: null,
   closing: false,

@@ -50,7 +50,8 @@ export async function loadStrikeGate(): Promise<void> {
   o().patch({ gate: 'asking' })
   const r = await fetchOnboardingGate()
   if (getSession()?.uid !== uid) return
-  o().patch({ gate: r.ok ? 'open' : 'closed' })
+  const rewarded = r.ok ? r.data.firstStrikeRewarded : null
+  o().patch({ gate: r.ok ? 'open' : 'closed', ...(rewarded != null && r.ok ? { firstStrikePaid: { uid, rewarded, gold: r.data.firstStrikeGold } } : {}) })
 }
 
 export function startStrike(side: StrikeSide): void {

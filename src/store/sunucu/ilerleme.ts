@@ -130,13 +130,16 @@ export type ServerProgress = {
 }
 // The First Strike's gold (ⓘ strike.offer): the server pays it once, on the account's first SETTLED strike (Server
 // sk-onboarding/strike.service.ts, idempotency `sk-first-strike:<uid>`). 'paid' only when the server said so — the result
-// it answered here, or a `first-strike` row in the account's record (/sk/terminal/trades); 'open' when there is no
+// it answered here, the ledger's answer on GET /sk/onboarding (Server 166, for this account), or a `first-strike` row in
+// the account's record (/sk/terminal/trades); 'open' when the ledger says unpaid, there is no
 // account yet (no session: nothing was struck; the press makes the guest) or the whole record holds none; null = the web
 // cannot tell. A VOID strike pays nothing and proves nothing.
 export type FirstStrikeGold = 'paid' | 'open' | null
 function firstStrikeGold(uid: string | null): FirstStrikeGold {
   if (!uid) return 'open'
-  if (useOnboarding.getState().outcome?.status === 'SETTLED') return 'paid'
+  const o = useOnboarding.getState()
+  if (o.outcome?.status === 'SETTLED') return 'paid'
+  if (o.firstStrikePaid?.uid === uid) return o.firstStrikePaid.rewarded ? 'paid' : 'open'
   const page = useServerTerminal.getState().trades?.data
   if (page?.items.some((t) => t.source === 'first-strike')) return 'paid'
   return page && page.next == null ? 'open' : null
