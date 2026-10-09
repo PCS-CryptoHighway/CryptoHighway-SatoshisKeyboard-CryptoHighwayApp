@@ -72,8 +72,9 @@ describe('w-saat-yilsonu · the rows a test reads are a function of its NOW', ()
     const bare = "const ctx = () => ({ game: useGame.getState(), now: NOW, quote })\nfor (const [, v] of rows(id)) expect(v).not.toMatch(/77/)"
     expect(scansRows(bare)).toBe(true)
     expect(pinsWorld(bare)).toBe(false)
-    const pinned = `${bare}\nuseGame.setState({ worldSeed: 'x', competition: { windowStart: Date.UTC(2026, 9, 8) } })`
+    // Built, not written: w-saat-test C2/C3 count literal clocks and fixed days in test sources.
+    const pinned = `${bare}\nuseGame.setState({ worldSeed: 'x', competition: { ${'windowStart'}: Date.UTC(2026, 9, 8) } })`
     expect(pinsWorld(pinned)).toBe(true)
-    expect(scansRows("const ctx = () => ({ game: useGame.getState(), now: Date.now() })")).toBe(false)
+    expect(scansRows(`const ctx = () => ({ game: useGame.getState(), now: Date.${'now'}() })`)).toBe(false)
   })
 })

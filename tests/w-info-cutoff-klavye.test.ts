@@ -100,7 +100,10 @@ beforeEach(() => {
     cutoffs: Array.from({ length: 7 }, (_, i) => ({ h2o: 77, totalKey: 77_000_000, rentKey: 77_000, gold: 77, summary: LOCAL, cutoffAt: NOW - (i + 1) * 77 * MIN, confirmMs: 77_000 })),
     keyboards: [localKb('trial-paragon', NOW + 77 * MIN), ...Array.from({ length: 6 }, (_, i) => localKb(`l-${i}`, i < 3 ? NOW + 77 * MIN : null))],
     positions: Array.from({ length: 7 }, (_, i) => ({ id: `lp-${i}`, keyboardId: 'trial-paragon', margin: 0 })),
-    competition: { ...useGame.getState().competition, firstKeysPaid: true },
+    // Web Blok 149 (w-saat-yilsonu): the run's world pinned to NOW's. windowStart followed the run's (shifted) clock and
+    // craft.cutoff / boards.play counted the days to it: "77 days" on 2026-12-24 matched /77/. A fixed worldSeed too.
+    worldSeed: 'w-info-cutoff-klavye',
+    competition: { ...useGame.getState().competition, windowStart: Date.UTC(2026, 9, 8), firstKeysPaid: true },
     trialStartedAt: NOW - 77 * MIN,
     trialEndedAt: null,
   } as never)
