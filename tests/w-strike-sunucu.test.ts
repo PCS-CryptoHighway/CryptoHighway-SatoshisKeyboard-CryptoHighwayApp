@@ -24,6 +24,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resources, setLang } from '../src/i18n'
 import { setSession } from '../src/api/session'
+import { API_BASE } from '../src/api/config'
 import {
   fetchOnboardingGate,
   fetchStrike,
@@ -41,9 +42,23 @@ import { useOnboarding } from '../src/screens/onboarding/onboarding'
 import { closeStrike, loadStrikeGate, startStrike, stopStrikeFlow, TRANSFORM_MS } from '../src/screens/onboarding/strikeFlow'
 import { ResultCard, StrikeLive, StrikeOffer } from '../src/screens/onboarding/StrikeStage'
 import { LeaderboardSlide } from '../src/screens/onboarding/LeaderboardSlide'
-import { jumpToBeat } from '../src/screens/onboarding/jump'
+import { jumpToBeat, PRESENTER_FEE_BPS } from '../src/screens/onboarding/jump'
 import { useGame } from '../src/store/store'
 import { usePrices } from '../src/store/prices'
+
+// The cards are rendered with react-dom/server, which reads a store through its server snapshot (zustand: the INITIAL
+// state). Here every store's server snapshot is its current state, so a render shows what the flow wrote.
+vi.mock('zustand', async (importOriginal) => {
+  const z = await importOriginal<typeof import('zustand')>()
+  const make = (init: Parameters<typeof z.createStore>[0]) => {
+    const api = z.createStore(init)
+    const live = { ...api, getInitialState: () => api.getState() }
+    const hook = (selector?: (s: unknown) => unknown) => z.useStore(live as never, selector as never)
+    return Object.assign(hook, live)
+  }
+  const create = ((init?: Parameters<typeof z.createStore>[0]) => (init ? make(init) : make)) as unknown as typeof z.create
+  return { ...z, create }
+})
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -140,7 +155,9 @@ function serve(routes: Record<string, Reply | Reply[]>): Call[] {
     'fetch',
     vi.fn(async (url: string, init?: RequestInit) => {
       const method = init?.method ?? 'GET'
-      const path = new URL(url, 'http://web.test').pathname
+      const full = new URL(url, 'http://web.test').pathname
+      // The client prefixes API_BASE (dev: the Vite proxy /sk-api); the route is the server's own path.
+      const path = full.startsWith(API_BASE) ? full.slice(API_BASE.length) : full
       const headers = (init?.headers ?? {}) as Record<string, string>
       calls.push({ method, path, body: init?.body ? JSON.parse(String(init.body)) : undefined, auth: headers.Authorization ?? null })
       const key = `${method} ${path}`
@@ -619,6 +636,9 @@ describe('D · the breakdown is the server’s numbers', () => {
       expect(tr[k], k).toBeTruthy()
       expect(ledger, k).toContain(k)
     }
+    // Exactly Blok 141's four (w-details-125 T5) and this slice's, in the EN order.
+    const blok141 = ['board.title', 'result.beat', 'result.ranking', 'result.noField']
+    expect(ledger).toEqual(Object.keys(en).filter((k) => blok141.includes(k) || NEW_KEYS.includes(k)))
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').strike ?? []).toEqual([])
   })
 })
@@ -690,5 +710,20 @@ describe('J · the presenter jump builds the Server shape (DEV only), with real 
     expect(useGame.getState().balances.gold).toBe(gold)
     expect(read('src/screens/onboarding/jump.ts')).not.toContain('finishFirstStrike')
     expect(text(createElement(ResultCard))).toContain('Market gave')
+    expect(o().strike?.open.feeBps).toBe(PRESENTER_FEE_BPS)
+    expect(o().strike?.open.waived).toBe(false)
+  })
+
+  it.skipIf(!SERVER_PRESENT)('the presenter’s fee is the Server’s KARAR 3 rate (sk.config SK_UCRET_BPS)', () => {
+    const config = server('src/features/sk-cekirdek/sk.config.ts')!
+    expect(Number(/export const SK_UCRET_BPS = (\d+)/.exec(config)?.[1])).toBe(PRESENTER_FEE_BPS)
+  })
+
+  it('strike-live: a still card in the Server shape, its numbers from the jump instant', () => {
+    usePrices.setState({ quotes: { BTCUSDT: { price: 62000, prev: 61990, ts: Date.now(), status: 'live' } as never } })
+    expect(jumpToBeat('strike-live')).toBe(true)
+    expect(o().strike?.live).toMatchObject({ status: 'OPEN', live: true, price: 62000 })
+    expect(o().strike!.live!.pnlNet!).toBeLessThan(0) // opened and marked at the same price: the costs alone
+    expect(text(createElement(StrikeLive, { kbRef: KB }))).toContain('Real costs: 0.10% per fill')
   })
 })

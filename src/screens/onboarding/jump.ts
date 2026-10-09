@@ -6,14 +6,68 @@ import { unlockAudio } from '../../fx/audio'
 import { crowdPools, makeRound, withStake } from '@ch/sk-core/rules/arcade'
 import { callSim } from '../../sim/bridge'
 import { leverageOf } from '@ch/sk-core/rules/keyboard'
-import { closePosition, openPosition } from '@ch/sk-core/rules/perps'
+import { closePosition, markPosition, openPosition, type Position, type Side } from '@ch/sk-core/rules/perps'
+import type { StrikeOpen, StrikeResult } from '../../api/strike'
 import { getQuote } from '../../store/prices'
 import { TRIAL_PARAGON_ID, useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { stopStrikeFlow } from './strikeFlow'
 
 const MARKET = MARKET_BY_ID.BTC
 const LEVERAGE = leverageOf(DEMO.firstStrike.trial.tier, DEMO.firstStrike.trial.plus)
 const STAKE = DEMO.arcade.defaultStake
+
+// The presenter's First Strike (`?presenter=1`, DEV only) is never the product path: the product asks the game server
+// (strikeFlow.ts). To show the beats without a server it builds the server's own shapes (api/strike.ts) from sk-core
+// with the server's rule: real costs at KARAR 3's 0.1% per fill (Server sk-cekirdek/sk.config.ts SK_UCRET_BPS; the
+// web's local market row still says 6 bps), no fee forgiven, no gold (nothing is credited), no field (KARAR 21).
+export const PRESENTER_FEE_BPS = 10
+const STRIKE_MARKET = { ...MARKET, openFeeBps: PRESENTER_FEE_BPS, closeFeeBps: PRESENTER_FEE_BPS }
+const DURATION = DEMO.firstStrike.durationMs
+
+function presenterOpen(side: Side, price: number, now: number): { position: Position; open: StrikeOpen } {
+  const position = openPosition({ id: `presenter-${now}`, market: STRIKE_MARKET, side, margin: DEMO.firstStrike.margin, leverage: LEVERAGE, markPrice: price, now, keyboardId: TRIAL_PARAGON_ID, waived: false })
+  const open: StrikeOpen = {
+    strikeId: position.id,
+    side,
+    marketId: MARKET.id,
+    openedAt: new Date(now).toISOString(),
+    endsAt: new Date(now + DURATION).toISOString(),
+    entryPrice: position.entryPrice,
+    markAtOpen: position.markAtOpen,
+    margin: position.margin,
+    leverage: position.leverage,
+    size: position.size,
+    openFee: position.openFee,
+    feeBps: PRESENTER_FEE_BPS,
+    waived: false,
+  }
+  return { position, open }
+}
+
+// Server strike.rules strikeKapat: gross = net + costs; the move from the opening mark; break-even = costs / size.
+function presenterResult(position: Position, open: StrikeOpen, price: number, now: number): StrikeResult {
+  const trade = closePosition(position, price, now, 'strike-timer')
+  return {
+    strikeId: open.strikeId,
+    status: 'SETTLED',
+    side: open.side,
+    openedAt: open.openedAt,
+    closedAt: new Date(now).toISOString(),
+    reason: 'strike-timer',
+    entryPrice: position.entryPrice,
+    exitPrice: trade.exitPrice,
+    pnlNet: trade.pnlNet,
+    pnlPct: trade.pnlPct,
+    won: trade.pnlNet >= 0.005,
+    gold: 0,
+    gross: trade.pnlNet + trade.costs.total,
+    costs: trade.costs,
+    movePct: ((price - position.markAtOpen) / position.markAtOpen) * 100,
+    breakEvenMovePct: (trade.costs.total / position.size) * 100,
+    field: null,
+  }
+}
 
 function ensureAccount(now: number) {
   const game = useGame.getState()
@@ -24,11 +78,13 @@ function ensureAccount(now: number) {
 // Presenter: put the first minute at any beat, preparing whatever that beat needs.
 export function jumpToBeat(beat: BeatId): boolean {
   unlockAudio()
+  // A strike followed on the server stops being followed; it closes itself there.
+  stopStrikeFlow()
   const o = useOnboarding.getState()
   const game = useGame.getState()
   const now = clock.now()
   const price = getQuote(MARKET.symbol)?.price
-  const base = { origin: 'Space', strike: null, replay: true }
+  const base = { origin: 'Space', strike: null, strikeNote: null, closing: false, replay: true }
 
   switch (beat) {
     case 'intro':
@@ -45,30 +101,29 @@ export function jumpToBeat(beat: BeatId): boolean {
     case 'strike-live': {
       if (price == null) return false
       game.grantTrial(now)
-      const position = openPosition({ id: `strike-${now}`, market: MARKET, side: 'long', margin: DEMO.firstStrike.margin, leverage: LEVERAGE, markPrice: price, now, keyboardId: TRIAL_PARAGON_ID, waived: true })
-      o.patch({ ...base, beat, outcome: null, strike: { position, startedAt: now, endsAt: now + DEMO.firstStrike.durationMs, startPrice: price } })
+      const { position, open } = presenterOpen('long', price, now)
+      const m = markPosition(position, price, now)
+      const live = { strikeId: open.strikeId, status: 'OPEN' as const, side: open.side, endsAt: open.endsAt, remainingMs: DURATION, live: true, price, pnlNet: m.pnlNet, pnlPct: m.pnlPct }
+      o.patch({ ...base, beat, outcome: null, strike: { open, live, endsAtMs: now + DURATION } })
       return true
     }
     case 'strike-result':
     case 'leaderboard': {
       if (price == null) return false
       game.grantTrial(now)
-      const start = price * 0.9994
-      const position = openPosition({ id: `strike-${now}`, market: MARKET, side: 'long', margin: DEMO.firstStrike.margin, leverage: LEVERAGE, markPrice: start, now: now - DEMO.firstStrike.durationMs, keyboardId: TRIAL_PARAGON_ID, waived: true })
-      const trade = closePosition(position, price, now, 'strike-timer')
-      const won = trade.pnlNet >= 0.005
-      const gold = game.finishFirstStrike(trade.pnlNet, won)
-      const movePct = ((price - start) / start) * 100
-      o.patch({ ...base, beat, strikes: o.strikes + 1, outcome: { trade, gold, won, movePct, field: null } })
+      const { position, open } = presenterOpen('long', price * 0.9994, now - DURATION)
+      const result = presenterResult(position, open, price, now)
+      o.patch({ ...base, beat, strikes: o.strikes + 1, strike: { open, live: null, endsAtMs: now }, outcome: result })
+      // SIM_CROWD developer branch only: the generator answers the server's field shape; a build gets null.
       void callSim('strikeField', {
         seed: game.worldSeed,
         minuteKey: Math.floor(now / 60_000),
-        marketMovePct: movePct,
-        playerPnlPct: trade.pnlPct,
+        marketMovePct: result.movePct ?? 0,
+        playerPnlPct: result.pnlPct ?? 0,
         playersLive: DEMO.field.playersLive,
       }).then((field) => {
         const current = useOnboarding.getState().outcome
-        if (current?.trade.id === trade.id) useOnboarding.getState().patch({ outcome: { ...current, field } })
+        if (field && current?.strikeId === result.strikeId) useOnboarding.getState().patch({ outcome: { ...current, field } })
       })
       return true
     }
