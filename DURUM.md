@@ -6,6 +6,7 @@
 
 **Taban** (538f836, Server-180 @ 220571a1): `info-tr-al --check` 3 bayat dosya (en/tr info.json + source.json). Server 180 SOR-J: 11 ⓘ `urun` satırı (web aynalamaz, yapımcı notu) + oyuncuya görünen tek satır `terminal.feed.tradeoffs.1` EN+TR.
 - 🔴 nöbet `tests/w-ayna-180.test.ts` A1–A2 · T1–T4 (6 kırmızı).
+- ✅ ayna (`info-tr-al.ts`, SK_SERVER_REF=220571a1): `terminal.feed.tradeoffs.1` EN "If Binance goes quiet for 5 seconds, the price shows OFFLINE and trading waits: there is no backup source." / TR "Binance 5 saniye sessiz kalırsa fiyat ÇEVRİMDIŞI görünür ve işlem bekler: yedek kaynak yoktur." · source.json → 220571a1. `--check` 0 bayat. Öbür 10 SOR-J satırı `urun` (aynalanmaz) → fark yok.
 
 ## 2026-10-09 · Blok 176 (dal `w-ayna-166` ← w-kucuk-173 82b92db): web ayna ← Server 166 (b8bba9fa) (orkestra local_cad5a3e8; Opus 5.5 · High) — main push YOK
 

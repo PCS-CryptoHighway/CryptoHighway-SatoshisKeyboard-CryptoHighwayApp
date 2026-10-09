@@ -1394,7 +1394,7 @@
   "terminal.feed.how.2": "ÇEVRİMDIŞI görünürken pozisyonlar, tetikler ve Arcade turları sonraki gerçek fiyatı bekler.",
   "terminal.feed.connects.here": "Tarayıcı yalnız oyun sunucusunu çağırır (her saniye GET /market/prices); borsaları sunucu okur. SpaceX, KEYS ve H2O'nun sunucuda henüz kaynağı yok, bu yüzden ÇEVRİMDIŞI görünürler.",
   "terminal.feed.tradeoffs.0": "Binance fiyatları zincirde doğrulanamaz ve Binance'in API'si ABD IP adreslerine kapalıdır.",
-  "terminal.feed.tradeoffs.1": "Jupiter fiyatları birkaç saniyede bir güncellenir ve trafik büyüdükçe ücretsiz plan yetişemeyebilir.",
+  "terminal.feed.tradeoffs.1": "Binance 5 saniye sessiz kalırsa fiyat ÇEVRİMDIŞI görünür ve işlem bekler: yedek kaynak yoktur.",
   "terminal.leverage.title": "Kaldıraç ekipmandır",
   "terminal.leverage.what": "Kaldıracını kuşandığın klavye sabitler. Kaydırıcı yok.",
   "terminal.leverage.how.0": "Standard 1x–2x · 10 seviye",
