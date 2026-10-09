@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
 import type { Round } from '@ch/sk-core/rules/arcade'
+import type { GuestFailure } from '../../api/auth'
 import type { StrikeFailure, StrikeLive, StrikeOpen, StrikeResult } from '../../api/strike'
 
 // The first minute's moment-to-moment state. Not persisted: a reload starts the minute again.
@@ -11,8 +12,9 @@ import type { StrikeFailure, StrikeLive, StrikeOpen, StrikeResult } from '../../
 export type StrikeRun = { open: StrikeOpen; live: StrikeLive | null; endsAtMs: number }
 
 // Whether the First Strike keys may be pressed (iOS SKStrikeServisi.acik): a session AND the module open for this
-// account (GET /sk/onboarding 200). 'unknown' before it was asked, 'asking' while it is.
-export type StrikeGate = 'unknown' | 'asking' | 'open' | 'closed'
+// account (GET /sk/onboarding 200). 'unknown' before it was asked, 'asking' while it is. 'guest': no session yet but
+// sign-in is set up on this build — the press makes the guest (api/auth.ts), then asks the gate.
+export type StrikeGate = 'unknown' | 'asking' | 'open' | 'closed' | 'guest'
 
 type Fields = {
   beat: BeatId
@@ -23,6 +25,8 @@ type Fields = {
   outcome: StrikeResult | null
   // Why the last strike action did not go through (a refused open, a close without a price, no answer).
   strikeNote: StrikeFailure | null
+  // Why the press could not make the guest (api/auth.ts ensureGuestSession).
+  guestNote: GuestFailure | null
   // A CLOSE NOW is on its way.
   closing: boolean
   strikes: number
@@ -43,6 +47,7 @@ const INITIAL: Fields = {
   strike: null,
   outcome: null,
   strikeNote: null,
+  guestNote: null,
   closing: false,
   strikes: 0,
   arcadeRound: null,

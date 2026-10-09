@@ -1,3 +1,4 @@
+import { authStatus, ensureGuestSession } from '../../api/auth'
 import { getSession } from '../../api/session'
 import { fetchOnboardingGate, fetchStrike, nextPollMs, postStrike, postStrikeClose, strikeFailure, type StrikeResult, type StrikeSide } from '../../api/strike'
 import { clock } from '../../core/clock'
@@ -5,7 +6,8 @@ import { refresh } from '../../store/sunucu/ekonomi'
 import { useOnboarding } from './onboarding'
 
 // The First Strike's flow, on the game server (the same steps as iOS SKUyanisAkisi and RN sk/uyanis/akis.ts):
-//   gate   — a session and GET /sk/onboarding 200; otherwise the keys are closed and say why.
+//   gate   — a session and GET /sk/onboarding 200; otherwise the keys are closed and say why. With sign-in set up on
+//            this build and no session yet, the keys open and the press makes the guest first (Blok 152).
 //   open   — after the keyboard's transform, POST the side; a refusal goes back to the offer with its reason.
 //   follow — one GET a second (the last one at the server's `remainingMs`) until the server answers a result.
 //   close  — CLOSE NOW asks the server; without a price (409 PRICE_OFFLINE) the strike stays open and closes itself.
@@ -42,7 +44,7 @@ export function strikeFlowActive(): boolean {
 export async function loadStrikeGate(): Promise<void> {
   const uid = getSession()?.uid
   if (!uid) {
-    o().patch({ gate: 'closed' })
+    o().patch({ gate: authStatus() === 'unconfigured' ? 'closed' : 'guest' })
     return
   }
   o().patch({ gate: 'asking' })
@@ -52,16 +54,36 @@ export async function loadStrikeGate(): Promise<void> {
 }
 
 export function startStrike(side: StrikeSide): void {
-  if (o().gate !== 'open' || strikeFlowActive()) return
+  const gate = o().gate
+  if ((gate !== 'open' && gate !== 'guest') || strikeFlowActive()) return
   stopStrikeFlow()
   const mine = run
-  o().patch({ beat: 'strike-live', strike: null, outcome: null, strikeNote: null, closing: false })
+  o().patch({ beat: 'strike-live', strike: null, outcome: null, strikeNote: null, guestNote: null, closing: false })
   timer = setTimeout(() => void open(mine, side), TRANSFORM_MS)
 }
 
 async function open(mine: number, side: StrikeSide) {
   timer = null
   opening = true
+  // No session yet: the press makes the guest (POST /users/guest), then asks the gate for that account.
+  if (!getSession()) {
+    const g = await ensureGuestSession()
+    if (mine !== run) return
+    if (!g.ok) {
+      opening = false
+      o().patch({ beat: 'strike-offer', strike: null, guestNote: g.reason, ...(g.reason === 'unconfigured' ? { gate: 'closed' as const } : {}) })
+      return
+    }
+  }
+  if (o().gate !== 'open') {
+    await loadStrikeGate()
+    if (mine !== run) return
+    if (o().gate !== 'open') {
+      opening = false
+      o().patch({ beat: 'strike-offer', strike: null, strikeNote: 'modulKapali' })
+      return
+    }
+  }
   const r = await postStrike(side)
   if (mine !== run) return
   opening = false

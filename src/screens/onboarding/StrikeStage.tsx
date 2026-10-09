@@ -15,8 +15,9 @@ import { Trans } from 'react-i18next'
 import { useTranslation } from '../../i18n'
 import { STRIKE_WINDOW_HOURS } from '@ch/sk-core/rules/field'
 import { fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
-import { subscribeSession } from '../../api/session'
-import { STRIKE_NOTE_KEY, type StrikeOpen, type StrikeResult, type StrikeSide } from '../../api/strike'
+import { getSession, subscribeSession } from '../../api/session'
+import { useAuth } from '../../api/auth'
+import { GUEST_NOTE_KEY, STRIKE_NOTE_KEY, type StrikeOpen, type StrikeResult, type StrikeSide } from '../../api/strike'
 import { crowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
@@ -81,14 +82,23 @@ export function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
   const now = useClockNow(50)
   const gate = useOnboarding((s) => s.gate)
   const note = useOnboarding((s) => s.strikeNote)
+  const guestNote = useOnboarding((s) => s.guestNote)
+  const unconfigured = useAuth((s) => s.status === 'unconfigured')
   const elapsed = now - ringStart
-  const open = gate === 'open'
+  // 'guest': no session yet, sign-in set up — the press makes the guest (strikeFlow.ts).
+  const open = gate === 'open' || gate === 'guest'
   const { t } = useTranslation()
 
-  // The keys open only when the server says the module is open for this player; a new session asks again.
+  // The keys open only when the server says the module is open for this player; a new session (or sign-in becoming
+  // ready on this build) asks again.
   useEffect(() => {
     void loadStrikeGate()
-    return subscribeSession(() => void loadStrikeGate())
+    const stopSession = subscribeSession(() => void loadStrikeGate())
+    const stopAuth = useAuth.subscribe(() => void loadStrikeGate())
+    return () => {
+      stopSession()
+      stopAuth()
+    }
   }, [])
 
   useEffect(() => {
@@ -99,7 +109,8 @@ export function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
 
   const pick = useCallback(
     (side: StrikeSide) => {
-      if (useOnboarding.getState().gate !== 'open' || strikeFlowActive()) return
+      const g = useOnboarding.getState().gate
+      if ((g !== 'open' && g !== 'guest') || strikeFlowActive()) return
       kbRef.current?.flash('Space')
       play('click')
       play('thock', { gain: 0.8 })
@@ -129,7 +140,13 @@ export function StrikeOffer({ kbRef }: { kbRef: KbRef }) {
   }, [pick])
 
   // Why the keys are closed, or why the last strike did not open — the server's reason, never a made-up one.
-  const reason = note ? t(STRIKE_NOTE_KEY[note]) : gate === 'closed' ? t('strike:offer.closed') : null
+  const reason = guestNote
+    ? t(GUEST_NOTE_KEY[guestNote])
+    : note
+      ? t(STRIKE_NOTE_KEY[note])
+      : gate === 'closed'
+        ? t(unconfigured && !getSession() ? GUEST_NOTE_KEY.unconfigured : 'strike:offer.closed')
+        : null
 
   return (
     <div className="flex flex-col items-center gap-3">

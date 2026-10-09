@@ -1,4 +1,5 @@
 import type { StrikeField, StrikeTopRow } from '@ch/sk-core/rules/field'
+import type { GuestFailure } from './auth'
 import { apiGet, apiPost, type ApiFailure, type ApiResult, type Parse } from './client'
 
 // The First Strike, on the game server (Server Blok 136 9a2ed6a2, features/sk-onboarding/strike.service.ts). The
@@ -228,6 +229,17 @@ export const STRIKE_NOTE_KEY: Record<StrikeFailure, string> = {
   acikStrikeVar: 'strike:error.open',
   modulKapali: 'strike:offer.closed',
   ulasilamadi: 'strike:error.net',
+}
+
+// The strike press makes the guest first (api/auth.ts ensureGuestSession, Blok 152). One player line per reason; a role
+// that already has its words keeps them: no sign-in on this build = the wallet's line, no answer = the strike's own.
+export const GUEST_NOTE_KEY: Record<GuestFailure, string> = {
+  unconfigured: 'wallet:closed.build',
+  offline: 'strike:error.net',
+  closed: 'strike:guest.closed',
+  'signed-out': 'strike:guest.signedOut',
+  refused: 'strike:guest.refused',
+  malformed: 'strike:guest.malformed',
 }
 
 // One poll a second; the last one wakes at the server's `remainingMs`, so the result never waits a whole interval.

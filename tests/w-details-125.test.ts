@@ -248,6 +248,7 @@ const WRITTEN_LATER: Record<string, string[]> = {
     'offer.closed', 'error.price', 'error.open', 'error.net', 'live.closing', 'live.fee', 'costs.feeRate', 'costs.openPaid', 'live.offline',
     'live.noClose', 'result.first', 'result.void', 'result.gross', 'result.costs', 'result.net', 'result.moved', 'result.breakEven',
     'board.empty', 'board.empty.why', 'board.how',
+    'guest.closed', 'guest.signedOut', 'guest.refused', 'guest.malformed',
   ],
 }
 

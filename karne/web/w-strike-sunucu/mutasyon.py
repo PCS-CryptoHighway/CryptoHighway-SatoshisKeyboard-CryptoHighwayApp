@@ -11,6 +11,8 @@ Controls (comments) must stay GREEN.
 Runs against SK_SERVER_DIR/SK_SERVER_REF (default ../Server-136 @ 9a2ed6a2) and SK_IOS_DIR (default ../IOS, b139eef4).
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED); old=None creates the file, new=None deletes
 it. Every mutated tree is type-checked first (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
+M25–M28 (Blok 152 contract): the press skips the guest, keys closed while sign-in is set up, a guest refusal shown as
+the module closed, the gate not asked after the guest. MUT_ONLY=M25,M26 runs a subset (controls by name too).
 Usage: python3 karne/web/w-strike-sunucu/mutasyon.py
 """
 import os
@@ -31,7 +33,7 @@ SLIDE = "src/screens/onboarding/LeaderboardSlide.tsx"
 JUMP = "src/screens/onboarding/jump.ts"
 FIELD = "packages/sk-core/src/rules/field.ts"
 LEDGER = "src/i18n/tr-onaysiz.json"
-TESTS = [T, "tests/w-details-125.test.ts", "tests/w-tr-taslak.test.ts", "tests/crowd-gate.test.ts"]
+TESTS = [T, "tests/w-details-125.test.ts", "tests/w-tr-taslak.test.ts", "tests/crowd-gate.test.ts", "tests/w-kimlik.test.ts"]
 
 MUTATIONS = [
     ("M1", "RED", "a local sk-core position on the product path (A7)", [(FLOW, "import { useOnboarding } from './onboarding'\n", "import { useOnboarding } from './onboarding'\nimport { openPosition } from '@ch/sk-core/rules/perps'\nexport const localOpen = openPosition\n")]),
@@ -58,6 +60,10 @@ MUTATIONS = [
     ("M22", "RED", "the presenter credits gold (J)", [(JUMP, "    gold: 0,\n", "    gold: 50,\n")]),
     ("M23", "RED", "the presenter's fee is the stale 6 bps (J)", [(JUMP, "export const PRESENTER_FEE_BPS = 10", "export const PRESENTER_FEE_BPS = 6")]),
     ("M24", "RED", "a CLOSE in flight sent twice (A4)", [(FLOW, "  if (!id || o().closing || o().beat !== 'strike-live') return\n", "  if (!id || o().beat !== 'strike-live') return\n")]),
+    ("M25", "RED", "the press skips the guest (G2)", [(FLOW, "  if (!getSession()) {\n    const g = await ensureGuestSession()", "  if (false as boolean) {\n    const g = await ensureGuestSession()")]),
+    ("M26", "RED", "keys stay closed while sign-in is set up (G1)", [(FLOW, "gate: authStatus() === 'unconfigured' ? 'closed' : 'guest'", "gate: 'closed'")]),
+    ("M27", "RED", "a guest refusal shown as the module closed (G3)", [(FLOW, "      o().patch({ beat: 'strike-offer', strike: null, guestNote: g.reason,", "      o().patch({ beat: 'strike-offer', strike: null, strikeNote: 'modulKapali', guestNote: null,")]),
+    ("M28", "RED", "the guest made, the gate not asked again (G4)", [(FLOW, "  if (o().gate !== 'open') {\n    await loadStrikeGate()", "  if (false as boolean) {\n    await loadStrikeGate()")]),
     ("C1", "GREEN", "control: a comment in strikeFlow", [(FLOW, "export const TRANSFORM_MS = 900", "// control\nexport const TRANSFORM_MS = 900")]),
     ("C2", "GREEN", "control: a comment in LeaderboardSlide", [(SLIDE, "export function LeaderboardSlide() {", "// control\nexport function LeaderboardSlide() {")]),
 ]
@@ -94,7 +100,9 @@ def main():
     if not ok or not compiles():
         print("\n".join(rows + ["base not green or not compiling"])); return 1
     held = missed = na = nc = 0
+    only = set(filter(None, os.environ.get("MUT_ONLY", "").split(",")))
     for name, expect, rule, edits in MUTATIONS:
+        if only and name not in only: continue
         new = plan(edits)
         if new is None:
             na += 1; rows.append(f"{name:4} {rule:62} expect={expect:5} result=NOT APPLIED"); print(rows[-1], flush=True); continue
@@ -128,7 +136,7 @@ def main():
     clean = subprocess.run(["git", "status", "--porcelain", "--", "src", "tests", "packages"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     rows.append(f"tree after run: {'clean' if not clean else 'DIRTY ' + clean}")
     if clean: missed += 1
-    rows.append(f"HELD {held}/{len(MUTATIONS)} · MISSED {missed} · NOT APPLIED {na} · NO COMPILE {nc}")
+    rows.append(f"HELD {held}/{len(MUTATIONS) if not only else len(only)} · MISSED {missed} · NOT APPLIED {na} · NO COMPILE {nc}")
     print("\n".join(rows))
     return 0 if missed == 0 and na == 0 and nc == 0 else 1
 
