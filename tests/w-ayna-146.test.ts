@@ -21,7 +21,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const SHA = '6e300d8a' // Server Blok 146 (sk-server-146) ⊇ 136 9a2ed6a2
+const SHA = 'b8bba9fa' // Server Blok 166 (sk-server-166) ⊇ 146 6e300d8a ⊇ 136 9a2ed6a2 (web Blok 176: pins follow the mirror; 146's lines hold at 166)
 const PRESENT = (() => {
   if (!serverPresent(SERVER)) return false
   try {
@@ -125,9 +125,9 @@ describe('A4 · role scan: "reforge edilmez" nowhere in the web Turkish', () => 
 })
 
 describe('A5 · the helper names the Server worktree that holds the pin', () => {
-  it('serverNote says Server-146', () => {
+  it('serverNote says the worktree that holds the pin (Server-166 since web Blok 176)', () => {
     const note = serverNote(ROOT, 'no-such-ref-169')
     expect(note).toMatch(/not found/)
-    expect(read('tests/helpers/server.ts')).toContain('SK_SERVER_DIR=../Server-146')
+    expect(read('tests/helpers/server.ts')).toContain('SK_SERVER_DIR=../Server-166')
   })
 })

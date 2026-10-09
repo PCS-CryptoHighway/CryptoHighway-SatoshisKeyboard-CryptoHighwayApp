@@ -181,10 +181,11 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
     expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
     // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d);
-    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged; Server 146 (6e300d8a, web Blok 169) TR secici.trial "edilemez".
-    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `6e300d8a:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
+    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged; Server 146 (6e300d8a, web Blok 169) TR secici.trial "edilemez"; Server 166 (b8bba9fa, web Blok 176) the _one/_other plurals.
+    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `b8bba9fa:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
     for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(at128(lang)))
-    expect(Object.keys(at128('en'))).toEqual(Object.keys(serverGroup('en', 'ors')))
+    // Same keys as 113's, a plural pair (Server 166 `_one/_other`) counting as its bare key.
+    expect([...new Set(Object.keys(at128('en')).map((k) => k.replace(/_(one|other)$/, '')))].sort()).toEqual(Object.keys(serverGroup('en', 'ors')).sort())
   })
 
   it('the code → key table is the iOS one, and every NO_* code has a line in both languages', async () => {

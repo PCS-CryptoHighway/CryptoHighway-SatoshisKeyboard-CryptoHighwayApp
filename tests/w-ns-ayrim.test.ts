@@ -23,7 +23,7 @@ import { i18n, resources } from '../src/i18n'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const SHA = '67f42daf'
+const SHA = 'b8bba9fa' // 67f42daf until web Blok 176; Server 166 (b8bba9fa) made arcade tahta.* i18next plurals
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
