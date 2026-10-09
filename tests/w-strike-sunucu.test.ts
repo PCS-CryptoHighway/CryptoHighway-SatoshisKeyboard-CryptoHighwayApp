@@ -22,6 +22,7 @@ import { join, resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { StateCreator } from 'zustand'
 import { resources, setLang } from '../src/i18n'
 import { setSession } from '../src/api/session'
 import { API_BASE } from '../src/api/config'
@@ -50,13 +51,13 @@ import { usePrices } from '../src/store/prices'
 // state). Here every store's server snapshot is its current state, so a render shows what the flow wrote.
 vi.mock('zustand', async (importOriginal) => {
   const z = await importOriginal<typeof import('zustand')>()
-  const make = (init: Parameters<typeof z.createStore>[0]) => {
+  const make = (init: StateCreator<unknown>) => {
     const api = z.createStore(init)
     const live = { ...api, getInitialState: () => api.getState() }
     const hook = (selector?: (s: unknown) => unknown) => z.useStore(live as never, selector as never)
     return Object.assign(hook, live)
   }
-  const create = ((init?: Parameters<typeof z.createStore>[0]) => (init ? make(init) : make)) as unknown as typeof z.create
+  const create = ((init?: StateCreator<unknown>) => (init ? make(init) : make)) as unknown as typeof z.create
   return { ...z, create }
 })
 

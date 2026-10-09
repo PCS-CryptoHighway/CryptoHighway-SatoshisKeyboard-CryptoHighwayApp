@@ -45,6 +45,8 @@ const tone = (n: number | null, digits = 2) => {
   const r = Math.round(n * 10 ** digits)
   return r > 0 ? 'text-data' : r < 0 ? 'text-ember' : 'text-amber'
 }
+const COST_TONE = 'text-ember'
+const MOVE_TONE = 'text-amber'
 const spanMs = (a: StrikeOpen) => {
   const s = Date.parse(a.endsAt) - Date.parse(a.openedAt)
   return Number.isFinite(s) && s > 0 ? s : DEMO.firstStrike.durationMs
@@ -303,13 +305,13 @@ function FlyingGold({ amount }: { amount: number }) {
   )
 }
 
-function BreakdownRow({ label, value, valueClass, info }: { label: string; value: string; valueClass: string; info?: ReactNode }) {
+function BreakdownRow({ label, value, valueClassName, info }: { label: string; value: string; valueClassName: string; info?: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="flex items-center gap-1 text-amber-dim">
         {label} {info}
       </span>
-      <span className={`tabular-nums ${valueClass}`}>{value}</span>
+      <span className={`tabular-nums ${valueClassName}`}>{value}</span>
     </div>
   )
 }
@@ -321,18 +323,18 @@ function Breakdown({ r }: { r: StrikeResult }) {
   const costs = r.costs
   return (
     <div className="mx-auto mt-3 flex w-full max-w-[320px] flex-col gap-1 text-[11px]">
-      {r.gross != null && <BreakdownRow label={t('strike:result.gross')} value={fmtSignedUsd(r.gross, lang())} valueClass={tone(r.gross)} />}
+      {r.gross != null && <BreakdownRow label={t('strike:result.gross')} value={fmtSignedUsd(r.gross, lang())} valueClassName={tone(r.gross)} />}
       {costs && (
         <BreakdownRow
           label={t('strike:result.costs')}
           value={fmtSignedUsd(-costs.total, lang())}
-          valueClass="text-ember"
+          valueClassName={COST_TONE}
           info={<Info id="strike.costs" live={() => [[t('strike:result.costs'), fmtUsd(costs.total, lang())]]} />}
         />
       )}
-      {r.pnlNet != null && <BreakdownRow label={t('strike:result.net')} value={fmtSignedUsd(r.pnlNet, lang())} valueClass={tone(r.pnlNet)} />}
-      {r.movePct != null && <BreakdownRow label={t('strike:result.moved')} value={fmtPct(r.movePct, lang(), 3)} valueClass="text-amber" />}
-      {r.breakEvenMovePct != null && <BreakdownRow label={t('strike:result.breakEven')} value={fmtPct(r.breakEvenMovePct, lang(), 3).replace(/^\+/, '')} valueClass="text-amber" />}
+      {r.pnlNet != null && <BreakdownRow label={t('strike:result.net')} value={fmtSignedUsd(r.pnlNet, lang())} valueClassName={tone(r.pnlNet)} />}
+      {r.movePct != null && <BreakdownRow label={t('strike:result.moved')} value={fmtPct(r.movePct, lang(), 3)} valueClassName={MOVE_TONE} />}
+      {r.breakEvenMovePct != null && <BreakdownRow label={t('strike:result.breakEven')} value={fmtPct(r.breakEvenMovePct, lang(), 3).replace(/^\+/, '')} valueClassName={MOVE_TONE} />}
     </div>
   )
 }
