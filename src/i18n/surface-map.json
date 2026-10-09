@@ -293,60 +293,6 @@
           "Jupiter prices"
         ]
       },
-      "info:events.page.what": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Predict’s"
-        ]
-      },
-      "info:token.card.how.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter verification"
-        ]
-      },
-      "info:vote.markets.how.0": {
-        "why": "dataSource",
-        "allow": [
-          "verified on Jupiter"
-        ]
-      },
-      "info:vote.markets.how.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter’s 0–100 score"
-        ]
-      },
-      "info:terminal.leverage.how.6": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter Perps’ cap"
-        ]
-      },
-      "info:arcade.pool.how.4": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter takes 1%"
-        ]
-      },
-      "info:transparency.referral.how.1": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter keeps 20%"
-        ]
-      },
-      "info:vote.company.how.0": {
-        "why": "sourceTrail",
-        "allow": [
-          "On Jupiter"
-        ]
-      },
-      "info:vote.weight.how.1": {
-        "why": "sourceTrail",
-        "allow": [
-          "JUP staked on Jupiter"
-        ]
-      },
       "info:arcade.page.tradeoffs.2": {
         "why": "legal",
         "allow": [
@@ -373,54 +319,6 @@
       }
     },
     "tr": {
-      "info:events.page.what": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter Predict'in"
-        ]
-      },
-      "info:token.card.how.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter doğrulaması"
-        ]
-      },
-      "info:vote.markets.how.0": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter'da doğrulanmış"
-        ]
-      },
-      "info:vote.markets.how.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter'ın bot ve kopya"
-        ]
-      },
-      "info:arcade.pool.how.4": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter %1 alır"
-        ]
-      },
-      "info:transparency.referral.how.1": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter bunun %20'sini"
-        ]
-      },
-      "info:vote.company.how.0": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter'da takım"
-        ]
-      },
-      "info:vote.weight.how.1": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter'da stake edilen JUP"
-        ]
-      },
       "info:arcade.page.tradeoffs.2": {
         "why": "legal",
         "allow": [
@@ -437,12 +335,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter fiyatları"
-        ]
-      },
-      "info:terminal.leverage.how.6": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter Perps'in tavanı"
         ]
       }
     }
