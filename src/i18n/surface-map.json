@@ -287,12 +287,6 @@
   },
   "keep": {
     "en": {
-      "info:terminal.feed.tradeoffs.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter prices"
-        ]
-      },
       "info:arcade.page.tradeoffs.2": {
         "why": "legal",
         "allow": [
@@ -329,12 +323,6 @@
         "why": "legal",
         "allow": [
           "Jupiter'dan sanal token lansmanı için yazılı onay"
-        ]
-      },
-      "info:terminal.feed.tradeoffs.1": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter fiyatları"
         ]
       }
     }
