@@ -31,8 +31,8 @@
   "result.ranking": "Son {{h}} saatin oyuncularıyla sıralanıyorsun…",
   "result.first": "Son {{h}} saatte senden başka strike yapan yok — ilk sensin.",
   "result.void": "Kapanışta fiyat yoktu — sonuç yok, gold yok. Bu strike geçersiz.",
-  "result.flat": "Başa baş: fiyat yerinde durdu. Hiçbir şey yanmadı, gerçek para yok.",
-  "result.lost": "hiçbir şey yanmadı, gerçek para yok",
+  "result.flat": "Düz: fiyat yerinde durdu.",
+  "result.lost": "Sanal para — gerçek para hareket etmedi.",
   "result.again": "Tekrar?",
   "result.revenge": "Rövanş?",
   "result.gross": "Piyasanın verdiği",
@@ -58,5 +58,5 @@
   "arcade.streakStarted": "Gün {{days}} · Daily Streak başladı",
   "arcade.openTerminal": "Terminali aç",
   "arcade.nextRound": "Sonraki tur 0:12 içinde",
-  "result.noField": "Son {{h}} saatin sıralaması henüz yok: diğer vuruşlar oyun sunucusundan gelir."
+  "result.noField": "Son {{h}} saatin sıralaması henüz yok: diğer oyuncuların strike'ları oyun sunucusundan gelir."
 }
