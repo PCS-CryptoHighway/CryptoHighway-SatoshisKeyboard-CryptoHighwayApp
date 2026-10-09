@@ -74,6 +74,7 @@
   "page.title": "Piyasayı oynat",
   "page.intro": "Oyuncuların piyasaya sürdüğü sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez.",
   "page.launchLink": "Bir token piyasaya sür →",
+  "chart.simBadge": "OYUN İÇİ",
   "chart.m5": "5dk",
   "show.graduated": "MEZUN",
   "show.movedToPool": "${{ticker}} havuza geçti",

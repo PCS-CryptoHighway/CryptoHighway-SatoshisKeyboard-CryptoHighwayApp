@@ -10,7 +10,7 @@
 //      the draft (tests/w-tr-onay-forge O1 holds the exact words)
 //   T3 the four surfaces draw the line through one function; the art's accessible name stays English with the SVG's
 //      own lang="en" (a US-layout keyboard), from the same catalog line
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { i18n, resources } from '../src/i18n'
@@ -46,7 +46,8 @@ describe('T1 · the tier lines are catalog lines', () => {
 
 describe('T2 · TR reviewed and approved (KARAR 23 → Blok 124, web Blok 129)', () => {
   const pending = JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
-  const draft = JSON.parse(read('karne/web/tr-taslak/forge.json')) as Record<string, { en: string; tr: string }>
+  // Blok 141: the forge draft emptied (fairness.override ÖLÜ, Blok 140 §E W1) and the file went with it.
+  const draft = (existsSync(join(ROOT, 'karne/web/tr-taslak/forge.json')) ? JSON.parse(read('karne/web/tr-taslak/forge.json')) : {}) as Record<string, { en: string; tr: string }>
 
   it('every key is out of pending and out of the draft, with a Turkish line in the bundle', () => {
     for (const [id, en] of Object.entries(EN)) {

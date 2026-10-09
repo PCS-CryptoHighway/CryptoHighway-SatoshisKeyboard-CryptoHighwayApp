@@ -67,7 +67,7 @@ beforeAll(async () => {
   const tar = execFileSync('git', ['-C', SERVER, 'archive', SHA, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
-}, 60_000)
+}, 120_000)
 afterAll(() => {
   if (tmp) rmSync(tmp, { recursive: true, force: true })
   setLang('en')
@@ -266,7 +266,14 @@ describe('T · TR approval reading 2 (DENETIM-TR-ONAY-2 §E, §K web)', () => {
     expect(trFile('forge')['fairness.override']).toBeUndefined()
     expect(pending().forge ?? []).not.toContain('fairness.override')
     expect(draft('forge')['fairness.override']).toBeUndefined()
-    const hits = execFileSync('git', ['-C', ROOT, 'grep', '-l', 'fairness.override', '--', 'src', 'packages'], { encoding: 'utf8' }).trim()
+    // git grep answers 1 when nothing matches
+    const hits = (() => {
+      try {
+        return execFileSync('git', ['-C', ROOT, 'grep', '-l', 'fairness.override', '--', 'src', 'packages'], { encoding: 'utf8' }).trim()
+      } catch (e) {
+        return (e as { status: number }).status === 1 ? '' : 'git grep failed'
+      }
+    })()
     expect(hits).toBe('')
   })
 

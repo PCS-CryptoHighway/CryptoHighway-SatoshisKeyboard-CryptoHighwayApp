@@ -3,16 +3,18 @@
 //   O1 Blok 124 (DENETIM-TR-ONAY-2026-10-09 §E, a session that did not write them) approved 9 Forge lines: the seven
 //      tier looks, the Satoshi's Keyboard look and the log's "Klavye". KARAR 81 c: approval is the reader's act → the
 //      lines leave the draft and the pending list and live in src/i18n/tr/forge.json, word for word as approved.
-//      `fairness.override` was asked about (SOR, TR = EN) → it stays pending and in the draft.
+//      `fairness.override` was asked about (SOR, TR = EN) → it stays pending and in the draft. Blok 141 (Blok 140
+//      DENETIM-TR-ONAY-2 §E W1, ÖLÜ: nothing draws it) → removed from EN, pending and the draft (the draft file emptied).
 //   O2 `arcadeScreen:board.empty` had no Turkish; 124 §G proposed one. This session wrote it, so it does not approve it
 //      (KARAR 23 / 81 c): the web's "awaits approval" ledger is the draft folder + tr-pending.json (the TR bundle may not
 //      hold a pending key — i18n-parite) → the proposal sits in the draft, the key stays pending, the page shows EN.
+//      Blok 141: Blok 140 (§E W2, a reader who did not write it) approved the proposal word for word → TR bundle.
 //   Y1 `strike:arcade.youreIn` is the First Strike entry line. iOS draws the same role from its own wake-up table
 //      (`uyanis.arcade.icindesin`, SKUyanisArcadeSahnesi) with the web's words; the Server's `arcade:icindesin` is the
 //      Arcade queue line for the NEXT round (iOS SKTurMasasi, web Arcade.tsx). Different roles → not bound; the web
 //      line stays equal to the iOS wake-up line in EN and TR (iOS read from git; no iOS = not measured, never green).
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { i18n, resources } from '../src/i18n'
@@ -35,14 +37,14 @@ const APPROVED: Record<string, string> = {
   'tier.look.legend': 'Yeniden bütün: her tuşun altında altın ışık ve gövdeyi ağır ağır geçen bir ışın.',
   'log.kind.keyboard': 'Klavye',
 }
-// §E F10: hüküm SOR (TR = EN, "presenter override") → stays pending.
+// §E F10: hüküm SOR (TR = EN, "presenter override") → stayed pending; Blok 140 §E W1: ÖLÜ → gone (Blok 141).
 const ASKED = 'fairness.override'
-// §G: the reader's proposal, written here by this session (not approved).
+// §G: the reader's proposal, written here by this session (not approved); Blok 140 §E W2: ONAY (Blok 141).
 const BOARD_EMPTY_TR = 'Henüz kimse sıralanmadı. Tablo oyun sunucusundan gelir.'
 
 describe('O1 · the 9 approved Forge lines are in the TR bundle', () => {
   const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
-  const draft = json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/forge.json')
+  const draft = existsSync(join(ROOT, 'karne/web/tr-taslak/forge.json')) ? json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/forge.json') : {}
   const trFile = json<Record<string, string>>('src/i18n/tr/forge.json')
 
   it('each line is the approved Turkish, word for word, and no longer pending', () => {
@@ -58,10 +60,10 @@ describe('O1 · the 9 approved Forge lines are in the TR bundle', () => {
     for (const k of Object.keys(APPROVED)) expect(draft[k], k).toBeUndefined()
   })
 
-  it('the asked line stays where it was: pending, in the draft with TR = EN, not in the bundle', () => {
-    expect(pending.forge).toEqual([ASKED])
-    expect(draft[ASKED]?.tr).toBe(draft[ASKED]?.en)
-    expect(draft[ASKED]?.en).toBe(resources.en.forge?.[ASKED])
+  it('the asked line is gone (Blok 140 §E W1 ÖLÜ, Blok 141): not in EN, TR, pending or the draft', () => {
+    expect(pending.forge ?? []).not.toContain(ASKED)
+    expect(draft[ASKED]).toBeUndefined()
+    expect(resources.en.forge?.[ASKED]).toBeUndefined()
     expect(trFile[ASKED]).toBeUndefined()
   })
 
@@ -81,19 +83,19 @@ describe('O1 · the 9 approved Forge lines are in the TR bundle', () => {
   })
 })
 
-describe('O2 · arcadeScreen:board.empty: written, not approved', () => {
+describe('O2 · arcadeScreen:board.empty: written here, approved by Blok 140 (§E W2), in the TR bundle since Blok 141', () => {
   const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
   // Blok 131: the draft file carries its namespace's name (it was the pre-Blok 114 `arcade.json`).
   const draft = json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/arcadeScreen.json')
 
-  it('the draft holds the reader’s proposal beside the live English', () => {
-    expect(draft['board.empty']?.en).toBe(resources.en.arcadeScreen?.['board.empty'])
-    expect(draft['board.empty']?.tr).toBe(BOARD_EMPTY_TR)
+  it('moved, not copied: the draft no longer holds the proposal', () => {
+    expect(draft['board.empty']).toBeUndefined()
+    expect(resources.en.arcadeScreen?.['board.empty']).toBeTruthy()
   })
 
-  it('the key stays pending and out of the TR bundle (the writer does not approve)', () => {
-    expect(pending.arcadeScreen).toContain('board.empty')
-    expect(json<Record<string, string>>('src/i18n/tr/arcadeScreen.json')['board.empty']).toBeUndefined()
+  it('the key left pending and the TR bundle holds the proposal word for word', () => {
+    expect(pending.arcadeScreen ?? []).not.toContain('board.empty')
+    expect(json<Record<string, string>>('src/i18n/tr/arcadeScreen.json')['board.empty']).toBe(BOARD_EMPTY_TR)
   })
 })
 

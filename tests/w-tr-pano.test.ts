@@ -71,7 +71,7 @@ export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/terminalScreen:board.followedOpened': TABLO,
   'tr/terminalScreen:board.empty': TABLO,
   'tr/terminalScreen:ranked.noBoard': TABLO,
-  'taslak/arcadeScreen:board.empty': TABLO,
+  'tr/arcadeScreen:board.empty': TABLO, // Blok 141: approved (Blok 140 §E W2), out of the draft
   'tr/m4:source.local': TABLO, // Blok 131: the draft row left (its Turkish ships)
 }
 const OPPOSITE = { tablo: /\bpano/, pano: /\btablo/ }

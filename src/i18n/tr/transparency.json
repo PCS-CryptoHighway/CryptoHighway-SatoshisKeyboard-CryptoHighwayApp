@@ -1,6 +1,8 @@
 {
+  "eyebrow": "TRANSPARENCY · DAY {{day}} · GENERATED DATA",
   "title": "Geri alım, açıkta",
   "lead": "Her gün açıklanan bütçeyle $1 fiyatla geri alırız. Zayıf günler dahil, herkes burada denetleyebilir.",
+  "addresses": "addresses are generated accounts",
   "vacuum.label": "1,00 USDC'den satış emirleri geri alım emrine akıyor",
   "vacuum.ask": "SATIŞ {{price}}",
   "vacuum.bid": "ALIŞ",

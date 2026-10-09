@@ -7,6 +7,7 @@
 //      src/i18n/tr/<ns>.json has nothing left to wait for, so its draft row is a leftover.
 //   D4 the draft's `en` is today's English (a Turkish written for an English that changed answers the old sentence).
 //   D5 the rows this slice must not touch stay as they were (fairness.override TR = EN, board.empty's proposal).
+//      Blok 141 (Blok 140 §E): fairness.override ÖLÜ → gone; board.empty ONAY → TR bundle; both out of the drafts.
 //   D6 vacuum floor + the detectors catch synthetic stale input.
 //   B1 `strike:board.you` is the First Strike board's own row (onboarding LeaderboardSlide: your handle, or YOU when the
 //      visitor has none — M0 `leaderboardSlide()` the same). iOS draws that role from its wake-up table
@@ -102,14 +103,12 @@ describe('D · the Turkish drafts wait only for what is pending, against today�
     expect(bad).toEqual([])
   })
 
-  it('D5 the rows this slice leaves for the new TR reading are as they were', () => {
-    expect(drafts.forge?.['fairness.override']).toEqual({ en: en.forge['fairness.override'], tr: en.forge['fairness.override'] })
-    expect(drafts.arcadeScreen?.['board.empty']).toEqual({
-      en: en.arcadeScreen['board.empty'],
-      tr: 'Henüz kimse sıralanmadı. Tablo oyun sunucusundan gelir.',
-    })
-    expect(pending.forge).toContain('fairness.override')
-    expect(pending.arcadeScreen).toContain('board.empty')
+  it('D5 the two rows left for the new TR reading were read (Blok 140 §E → Blok 141): out of the drafts and pending', () => {
+    expect(drafts.forge?.['fairness.override']).toBeUndefined()
+    expect(en.forge['fairness.override']).toBeUndefined()
+    expect(drafts.arcadeScreen?.['board.empty']).toBeUndefined()
+    expect(pending.forge ?? []).not.toContain('fairness.override')
+    expect(pending.arcadeScreen ?? []).not.toContain('board.empty')
   })
 
   it('D6 vacuum floor (Blok 131: 17 draft files, 70 rows waiting)', () => {

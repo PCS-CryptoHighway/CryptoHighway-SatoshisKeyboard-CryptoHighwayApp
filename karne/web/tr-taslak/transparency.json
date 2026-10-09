@@ -1,12 +1,4 @@
 {
-  "eyebrow": {
-    "en": "TRANSPARENCY · DAY {{day}} · GENERATED DATA",
-    "tr": "TRANSPARENCY · DAY {{day}} · GENERATED DATA"
-  },
-  "addresses": {
-    "en": "addresses are generated accounts",
-    "tr": "addresses are generated accounts"
-  },
   "figure.stockSub": {
     "en": "buyback, forge, packs, fees",
     "tr": "geri alım, Quantum Reforge, paketler, ücretler"

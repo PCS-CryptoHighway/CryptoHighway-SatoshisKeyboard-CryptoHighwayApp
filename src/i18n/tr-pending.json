@@ -31,8 +31,7 @@
   "arcadeScreen": [
     "toast.refund",
     "header.usOpenPresenter",
-    "history.winStreak",
-    "board.empty"
+    "history.winStreak"
   ],
   "btcfall": [
     "server.preview"
@@ -111,9 +110,7 @@
   "eventsScreen": [
     "list.loading"
   ],
-  "forge": [
-    "fairness.override"
-  ],
+  "forge": [],
   "fx": [
     "cutoff.kickerPresenter",
     "cutoff.rent",
@@ -144,8 +141,7 @@
     "book.walks",
     "book.eatsOne",
     "book.eatsMany",
-    "chart.h1",
-    "chart.simBadge"
+    "chart.h1"
   ],
   "packs": [
     "crate.forced"
@@ -162,8 +158,6 @@
     "token.verified"
   ],
   "transparency": [
-    "eyebrow",
-    "addresses",
     "figure.stockSub"
   ]
 }

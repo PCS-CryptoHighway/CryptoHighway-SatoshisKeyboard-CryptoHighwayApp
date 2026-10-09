@@ -47,7 +47,6 @@
   "fairness.recompute": "Recompute revealed rolls",
   "fairness.noRolls": "No revealed rolls yet",
   "fairness.match": "{{valid}} of {{checked}} match",
-  "fairness.override": "· {{n}} presenter override",
   "log.title": "QUANTUM REFORGE RECORD",
   "log.empty": "Every strike is recorded here with its odds, roll and costs.",
   "log.col.item": "ITEM",
