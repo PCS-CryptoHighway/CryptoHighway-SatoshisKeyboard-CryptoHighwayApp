@@ -416,17 +416,20 @@ describe('A · First Strike runs on the server', () => {
   })
 
   it('A3 live=false: the card says OFFLINE and draws no number; no answer is the same', async () => {
-    const calls = await opened({ 'GET /sk/onboarding/strike/s1': [ok(LIVE), ok(LIVE_OFF), 'network', ok(LIVE)] })
+    const calls = await opened({ 'GET /sk/onboarding/strike/s1': [ok(LIVE), 'network', ok(LIVE_OFF), ok(LIVE)] })
     await vi.advanceTimersByTimeAsync(1000)
     expect(text(createElement(StrikeLive, { kbRef: KB }))).not.toContain('Price offline')
+    // No answer: the last mark is not kept; the strike runs on at the server and the card draws no number.
     await vi.advanceTimersByTimeAsync(1000)
-    expect(o().strike?.live?.live).toBe(false)
+    expect(o().strike?.live).toMatchObject({ live: false, price: null, pnlNet: null, pnlPct: null })
     let live = text(createElement(StrikeLive, { kbRef: KB }))
     expect(live).toContain('Price offline — the strike keeps running on the server.')
     expect(live).not.toMatch(/[+-]\$\d/)
+    // The server says live=false itself.
     await vi.advanceTimersByTimeAsync(1000)
     expect(count(calls, 'GET /sk/onboarding/strike/s1')).toBe(3)
-    expect(o().strike?.live).toMatchObject({ live: false, price: null, pnlNet: null, pnlPct: null })
+    expect(o().strike?.live).toEqual(LIVE_OFF)
+    expect(text(createElement(StrikeLive, { kbRef: KB }))).not.toMatch(/[+-]\$\d/)
     expect(o().beat).toBe('strike-live')
     await vi.advanceTimersByTimeAsync(1000)
     expect(o().strike?.live).toEqual(LIVE)
@@ -572,6 +575,13 @@ describe('R · the card and the board draw the server’s field', () => {
     setLang('tr')
     expect(text(createElement(LeaderboardSlide))).toContain('SEN')
     useGame.setState({ wallet: null as never })
+  })
+
+  it('R7 the chat line stays behind SIM_CROWD (KARAR 21): a build never voices another player', () => {
+    const slide = read('src/screens/onboarding/LeaderboardSlide.tsx')
+    const gate = slide.indexOf('if (!SIM_CROWD) return () => window.clearTimeout(up)')
+    expect(gate).toBeGreaterThan(0)
+    expect(slide.indexOf('makeHandle(rng)')).toBeGreaterThan(gate)
   })
 
   it('R5 no fee forgiveness on the product path (KARAR 3): no "on us", no giftedCosts, no waived: true', () => {
