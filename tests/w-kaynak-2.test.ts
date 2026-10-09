@@ -105,6 +105,9 @@ beforeEach(() => {
     wallet: { ...(s.wallet ?? {}), address: 'So1anaLocalAddress1111111111111111111111111', kind: 'passkey', handle: 'local', connectedAt: NOW } as never,
     balances: { ...s.balances, gold: 777 },
     dice: { ...s.dice, nonce: 5 },
+    // "Today" is the fixture's day, not the machine's: the store rolls its window at the real UTC midnight, so without
+    // this the browser's run (NOW - 1 s) left "today" every night after 00:00 UTC (measured 2026-10-09 00:07 UTC).
+    competition: { ...s.competition, windowStart: Date.UTC(2026, 9, 8) },
     lfa: {
       ...s.lfa,
       items: [local as never],
@@ -377,12 +380,12 @@ describe('(4) the trial closes manipulation positions too: the sheet counts them
     expect(value('trial.end', label)).toBe('—')
   })
 
-  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 67f42daf, then b59befa4, then a527bcc7): leverage from the equipped keyboard', () => {
+  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 67f42daf, then b59befa4, then a527bcc7, then 8ec9b5c8): leverage from the equipped keyboard', () => {
     const en = JSON.parse(readFileSync(join(ROOT, 'src/i18n/en/info.json'), 'utf8')) as Record<string, string>
     const tr = JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr/info.json'), 'utf8')) as Record<string, string>
     expect(en['manip.position.how.0']).toContain('The leverage comes from the keyboard you have equipped')
     expect(en['manip.position.how.0']).not.toContain('until keyboards arrive')
     expect(tr['manip.position.how.0']).toContain('Kaldıraç kuşandığın klavyeden gelir')
-    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('a527bcc7')
+    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('8ec9b5c8')
   })
 })
