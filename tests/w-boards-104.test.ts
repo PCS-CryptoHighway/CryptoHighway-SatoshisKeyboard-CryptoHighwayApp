@@ -31,9 +31,10 @@ const SHA = '4636f503'
 // Server 118 (sk-tr-tek-cumle a527bcc7 ⊇ 113; Blok 119 (8): events:soru TR order), then Server 128 (sk-tr-keyboard
 // 8ec9b5c8 ⊇ 127 da66ca27; web Blok 134: boards kulvar.play/sirada TR, ors + ⓘ item "klavye"), then Server 136
 // (sk-server-136 9a2ed6a2 ⊇ 125 + 127 + 128; web Blok 141: content byte for byte 128's), then Server 146 (sk-server-146
-// 6e300d8a ⊇ 9a2ed6a2; web Blok 169: boards/kesimKayit unchanged). The copies are compared
+// 6e300d8a ⊇ 9a2ed6a2; web Blok 169: boards/kesimKayit unchanged), then Server 166 (sk-server-166 b8bba9fa ⊇ 6e300d8a;
+// web Blok 176: boards `puan` became the i18next plural puan_one/puan_other). The copies are compared
 // with the mirror commit (4636f503 ⊂ MIRROR is checked); the Blok 104 pin stays the origin of the two groups.
-const MIRROR = '6e300d8a'
+const MIRROR = 'b8bba9fa'
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -86,7 +87,7 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server 6e300d8a (⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+  it('source.json names Server b8bba9fa (⊇ 6e300d8a ⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
     expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
     expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {
@@ -198,7 +199,8 @@ describe.skipIf(!PRESENT)('L1 · Leaderboards draws the Server lines', () => {
     await i18n.changeLanguage(lang)
     const join: Record<string, string> = { play: 'play', arcade: 'arcade', manip: 'manip', lfa: 'lfa', mergeFall: 'mergeFall', arena: 'arena', tradeAvg: 'ranked', account: 'ranked', team: 'ranked', volume: 'ranked', winRate: 'ranked' }
     for (const l of LANES) expect(m.joinHint(l), l).toBe(s[`katil.${join[l]}`])
-    expect(m.pointsText('1,250')).toBe(s.puan!.replace('{{p1}}', '1,250'))
+    // Blok 176: puan is an i18next plural (Server 166 `cogul`); the many form, with the number in the player's language.
+    expect(m.pointsText(1250)).toBe(s.puan_other!.replace('{{p1}}', lang === 'tr' ? '1.250' : '1,250'))
     expect(m.rankedCountText('12')).toBe(s.sirada!.replace('{{p1}}', '12'))
     expect(m.recordsOpenText()).toBe(k.kayitlarAcik)
   })

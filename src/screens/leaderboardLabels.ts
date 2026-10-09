@@ -2,6 +2,8 @@
 // copies in src/i18n/{en,tr}/; DERSLER KARAR 81). One role, one place: the web keeps no line of its own for these.
 // The web's lane, group and period ids map to the Server's keys here, in one place.
 import { t } from '../i18n'
+import { currentLang } from '../i18n/lang'
+import { fmtInt } from '@ch/sk-core/core/format'
 
 export type Lane = 'tradeAvg' | 'account' | 'team' | 'play' | 'arcade' | 'manip' | 'lfa' | 'mergeFall' | 'arena' | 'volume' | 'winRate'
 export type Group = 'ranked' | 'fun' | 'unrewarded'
@@ -28,7 +30,8 @@ export const laneLabel = (lane: Lane): string => t(`boards:kulvar.${lane}`)
 export const groupLabel = (group: Group): string => t(`boards:grup.${GROUP[group]}`)
 export const periodLabel = (period: Period): string => t(`boards:donem.${PERIOD[period]}`)
 export const joinHint = (lane: Lane): string => t(`boards:katil.${JOIN[lane]}`)
-export const pointsText = (n: string): string => t('boards:puan', { p1: n })
+// i18next v4 plural (Server index.json i18n.cogul "boards:puan": "p1"): the number picks puan_one / puan_other.
+export const pointsText = (n: number): string => t('boards:puan', { p1: fmtInt(n, currentLang()), count: n })
 export const rankedCountText = (n: string): string => t('boards:sirada', { p1: n })
 export const recordsOpenText = (): string => t('kesimKayit:kayitlarAcik')
 

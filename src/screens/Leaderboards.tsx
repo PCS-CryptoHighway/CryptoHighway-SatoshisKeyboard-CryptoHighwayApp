@@ -79,7 +79,7 @@ const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yo
 function formatValue(lane: Lane, v: number) {
   if (lane === 'volume') return fmtUsd(v, currentLang())
   if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
-  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return pointsText(fmtInt(v, currentLang()))
+  if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return pointsText(v)
   if (lane === 'winRate') return fmtPercent(v, currentLang())
   return fmtPct(v, currentLang())
 }
