@@ -997,7 +997,7 @@ export const useGame = create<GameState>()(
       openPack: ({ packId, currency, gift, now }) => {
         const s = get()
         const pack = PACK_BY_ID[packId]
-        if (!s.wallet) return { status: 'blocked', reason: 'Connect a wallet to open packs.' }
+        if (!s.wallet) return { status: 'blocked', reason: 'Connect your account to open packs.' }
         if (gift && (s.giftPackOpened || packId !== 'cosmetic')) return { status: 'blocked', reason: 'The gift pack is already open.' }
         const price = gift ? 0 : pack.price[currency]
         const fee = gift ? 0 : pack.chainFee[currency]
