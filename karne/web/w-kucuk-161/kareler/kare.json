@@ -1,0 +1,160 @@
+{
+  "origin": "http://127.0.0.1:5227/game",
+  "at": "2026-10-09T18:10:53.597Z",
+  "rows": [
+    {
+      "name": "price card + trace code",
+      "lang": "en",
+      "trace": {
+        "tag": "BUTTON",
+        "w": 66,
+        "h": 38,
+        "aria": "Source trace F K E Z 4 M K K"
+      },
+      "tapped": "tapped",
+      "bubble": "OFFLINE · SOURCE TRACE WHEN CONNECTED",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "offer ⓘ strike.offer",
+      "lang": "en",
+      "opened": "opened",
+      "goldLine": "Strike gold = +50 win · +25 otherwise",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "identity line",
+      "lang": "en",
+      "reforge": true,
+      "bareForge": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "wallet sheet (tiles on)",
+      "lang": "en",
+      "pressed": "pressed",
+      "sheet": "Connect in 3 seconds\n✕\n\nIn-game wallet · nothing is created, nothing leaves your browser\ni\n\nNEW TO CRYPTO\ni\nSign in with Apple\nYour gold, keyboard and results stay on this account — on every device.\none tap\nContinue with Google\nYour gold, keyboard and results stay on this account — on every device.\none tap\nPasskey\nKey stays on this device\nGoogle\nSocial login\nX\nSocial login\nApple\nSocial login\nHAVE A WALLET\nBrowser extension wallet\nBrowser wallet\nMobile wallet\nScan a QR code",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "social confirm",
+      "lang": "en",
+      "pressed": "pressed",
+      "sheet": "Connect in 3 seconds\n✕\n\nIn-game wallet · nothing is created, nothing leaves your browser\ni\n\nAre you sure?\n\nYour key will live only on this device. No one can reach it, the company included.\n\nIf you lose the device, the recovery method you set is the only way back. Social login is easier, but its key is held by the wallet-connection provider’s infrastructure.\n\nYes, create passkey\nBack",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "QR step",
+      "lang": "en",
+      "pressed": "pressed",
+      "sheet": "Connect in 3 seconds\n✕\n\nIn-game wallet · nothing is created, nothing leaves your browser\ni\n\nScan with a mobile wallet\n\nIn-game code: scanning does nothing. It connects by itself in a moment.",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "/fun/launch",
+      "lang": "en",
+      "intro": "Bonding-curve launch rules, with virtual dollars. Buys push the pr",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "price card + trace code",
+      "lang": "tr",
+      "trace": {
+        "tag": "BUTTON",
+        "w": 66,
+        "h": 38,
+        "aria": "Kaynak izi F K E Z 4 M K K"
+      },
+      "tapped": "tapped",
+      "bubble": "ÇEVRİMDIŞI · KAYNAK İZİ BAĞLANTI GELİNCE",
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "offer ⓘ strike.offer",
+      "lang": "tr",
+      "opened": "opened",
+      "goldLine": "Strike gold'u = kazanırsan +50 · kazanmazsan +25",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "identity line",
+      "lang": "tr",
+      "reforge": true,
+      "bareForge": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "wallet sheet (tiles on)",
+      "lang": "tr",
+      "pressed": "pressed",
+      "sheet": "3 saniyede bağla\n✕\n\nOyun içi cüzdan · hiçbir şey oluşturulmaz, hiçbir şey tarayıcından çıkmaz\ni\n\nKRİPTODA YENİYİM\ni\nApple ile giriş yap\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş\nGoogle ile devam et\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş\nPasskey\nAnahtar bu cihazda kalır\nGoogle\nSosyal giriş\nX\nSosyal giriş\nApple\nSosyal giriş\nCÜZDANIM VAR\nTarayıcı eklentisi cüzdanı\nTarayıcı cüzdanı\nMobil cüzdan\nQR kodu tara",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "social confirm",
+      "lang": "tr",
+      "pressed": "pressed",
+      "sheet": "3 saniyede bağla\n✕\n\nOyun içi cüzdan · hiçbir şey oluşturulmaz, hiçbir şey tarayıcından çıkmaz\ni\n\nEmin misin?\n\nAnahtarın yalnız bu cihazda yaşar. Şirket dahil kimse ona ulaşamaz.\n\nCihazı kaybedersen, geri dönmenin tek yolu belirlediğin kurtarma yöntemidir. Sosyal giriş daha kolaydır, ama anahtarını cüzdan bağlantı sağlayıcısının altyapısı tutar.\n\nEvet, passkey oluştur\nGeri",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "QR step",
+      "lang": "tr",
+      "pressed": "pressed",
+      "sheet": "3 saniyede bağla\n✕\n\nOyun içi cüzdan · hiçbir şey oluşturulmaz, hiçbir şey tarayıcından çıkmaz\ni\n\nMobil cüzdanla tara\n\nOyun içi kod: taramak bir şey yapmaz. Birazdan kendiliğinden bağlanır.",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "/fun/launch",
+      "lang": "tr",
+      "intro": "Bağlanma eğrisiyle lansman kuralları, sanal dolarla. Alımlar fiyatı eğride y",
+      "brand": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "m0": "offer ⓘ",
+      "beat": "beat 3",
+      "info": "opened",
+      "goldLine": null
+    },
+    {
+      "m0": "identity line",
+      "says": "Paragon is mine for 30 minutes. Forge your own to keep it."
+    },
+    {
+      "m0": "wallet sheet",
+      "step": "11. 33 s · Connect a wallet",
+      "opened": "Connect wallet",
+      "brand": false
+    },
+    {
+      "m0": "launch",
+      "launch": "opened",
+      "intro": "Bonding-curve launch rules, with virtual dollars. Buys push the price up ",
+      "brand": false
+    }
+  ]
+}
