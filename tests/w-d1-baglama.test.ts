@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { resources } from '../src/i18n'
+import { ledgerAsWritten } from './helpers/tr-onay'
 
 // w-taban-160 (Web Blok 160) · (B) D1: the sheet the top bar and the offer card open links an ACCOUNT (Apple / Google
 // through the game server, Blok 152), not a wallet; the words say so — one role, one word, EN + TR.
@@ -100,7 +101,7 @@ describe('w-d1-baglama · the connect role says "account", EN + TR', () => {
   })
 
   it('B6 the rewritten TR lines are in the unapproved ledger, none pending; live language', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    const ledger = ledgerAsWritten()
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
     const ids = [...Object.keys(GATE), 'appbar:connect', 'wallet:offer.connect', 'wallet:sheet.title.account']
     for (const id of ids) {

@@ -31,6 +31,7 @@ import { useOnboarding } from '../src/screens/onboarding/onboarding'
 import { useGame } from '../src/store/store'
 import { PRESENTER_FEE_BPS } from '../src/screens/onboarding/jump'
 import { serverNote, serverPresent } from './helpers/server'
+import { ledgerAsWritten } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -155,7 +156,7 @@ describe('R · the wallet beat says "reforge" (KARAR 57 f)', () => {
     expect(tr).not.toMatch(/(^|\s)forge et/)
   })
   it('R2 the new TR line is listed unapproved (KARAR 81)', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').wallet).toContain('identity.ai')
+    expect(ledgerAsWritten().wallet).toContain('identity.ai')
   })
 })
 
@@ -206,7 +207,7 @@ describe('B · no third-party brand in the web’s own catalogs, as written (KAR
     const tr = raw('tr', 'account')
     for (const k of ['walletKind.phantom', 'walletKind.jupiter', 'walletKind.metamask']) expect(tr[k], k).toBe('Tarayıcı eklentisi cüzdanı')
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json').account ?? []
-    const unapproved = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').account ?? []
+    const unapproved = ledgerAsWritten().account ?? []
     for (const k of ['walletKind.phantom', 'walletKind.jupiter', 'walletKind.metamask']) {
       expect(pending, k).not.toContain(k)
       expect(unapproved, k).toContain(k)

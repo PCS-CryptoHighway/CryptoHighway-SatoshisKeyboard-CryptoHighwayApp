@@ -14,6 +14,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ledgerAsWritten } from './helpers/tr-onay'
 
 type FakeUser = { uid: string; isAnonymous: boolean; providerData: { providerId: string }[]; getIdToken: ReturnType<typeof vi.fn> }
 
@@ -459,7 +460,7 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
     const tr = json<Record<string, string>>('src/i18n/tr/wallet.json')
     const FRESH = ['error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'linked.continue', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body', 'sheet.description.account']
     const canon: Record<string, [string, string]> = {
-      'closed.build': ["Sign-in isn't set up on this build.", 'Giriş bu derlemede kurulu değil.'],
+      'closed.build': ["Sign-in isn't set up on this build.", 'Giriş bu sürümde kurulu değil.'],
       'closed.server': ["Account linking isn't open yet.", 'Hesap bağlama henüz açık değil.'],
       'sheet.apple': ['Sign in with Apple', 'Apple ile giriş yap'],
       'sheet.google': ['Continue with Google', 'Google ile devam et'],
@@ -478,7 +479,7 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
       expect(typeof en[key], `en ${key}`).toBe('string')
       expect(typeof tr[key], `tr ${key}`).toBe('string')
     }
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    const ledger = ledgerAsWritten()
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
     for (const key of [...Object.keys(canon), ...FRESH]) {
       expect(ledger.wallet, `ledger ${key}`).toContain(key)

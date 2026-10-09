@@ -27,6 +27,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { i18n, resources, setLang } from '../src/i18n'
+import { ledgerAsWritten } from './helpers/tr-onay'
 
 const refresh = vi.hoisted(() => ({ calls: 0, answer: null as unknown }))
 vi.mock('../src/store/sunucu/topluluk', async (importOriginal) => ({
@@ -239,7 +240,8 @@ const WRITTEN_HERE: Record<string, Record<string, string>> = {
     'board.title': 'İLK STRIKE · SON {{h}} SAAT',
     'result.beat': 'Oyuncuların <b>%{{pct}}</b> kadarını geçtin (son {{h}} saat)',
     'result.ranking': 'Son {{h}} saatin oyuncularıyla sıralanıyorsun…',
-    'result.noField': 'Son {{h}} saatin sıralaması henüz yok: diğer vuruşlar oyun sunucusundan gelir.',
+    // Blok 169 EK (Denetim 168 W33 DÜZELT): "vuruş" is the Fight/Reforge hit; the strike role says strike.
+    'result.noField': "Son {{h}} saatin sıralaması henüz yok: diğer oyuncuların strike'ları oyun sunucusundan gelir.",
   },
 }
 // Rows later slices listed in the same ledger (their own guards hold the words): Blok 151 w-strike-sunucu D2 + I.
@@ -319,7 +321,7 @@ describe('T · TR approval reading 2 (DENETIM-TR-ONAY-2 §E, §K web)', () => {
   })
 
   it('T5 the unapproved ledger lists exactly what this slice wrote (KARAR 81), each key live in EN and TR, none pending', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    const ledger = ledgerAsWritten()
     for (const [ns, rows] of Object.entries(WRITTEN_HERE)) expect([...(ledger[ns] ?? [])].sort(), ns).toEqual([...Object.keys(rows), ...(WRITTEN_LATER[ns] ?? [])].sort())
     for (const [ns, keys] of Object.entries(ledger)) {
       for (const k of keys) {

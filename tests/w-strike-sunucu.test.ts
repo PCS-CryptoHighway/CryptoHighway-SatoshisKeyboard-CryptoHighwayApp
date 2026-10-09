@@ -51,6 +51,7 @@ import { jumpToBeat, PRESENTER_FEE_BPS } from '../src/screens/onboarding/jump'
 import { useGame } from '../src/store/store'
 import { useAuth } from '../src/api/auth'
 import { usePrices } from '../src/store/prices'
+import { ledgerAsWritten } from './helpers/tr-onay'
 
 // The cards are rendered with react-dom/server, which reads a store through its server snapshot (zustand: the INITIAL
 // state). Here every store's server snapshot is its current state, so a render shows what the flow wrote.
@@ -372,7 +373,7 @@ describe('A · First Strike runs on the server', () => {
     expect(unescape(offer)).toContain("Sign-in isn't set up on this build.")
     expect(offer.match(/<button[^>]*disabled=""/g)?.length).toBe(2)
     setLang('tr')
-    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('Giriş bu derlemede kurulu değil.')
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('Giriş bu sürümde kurulu değil.')
   })
 
   it('A1 the gate is GET /sk/onboarding for this account: 200 opens it, 404 closes it', async () => {
@@ -661,7 +662,7 @@ describe('D · the breakdown is the server’s numbers', () => {
     const en = json<Record<string, string>>('src/i18n/en/strike.json')
     const tr = json<Record<string, string>>('src/i18n/tr/strike.json')
     expect(Object.keys(tr)).toEqual(Object.keys(en))
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').strike ?? []
+    const ledger = ledgerAsWritten().strike ?? []
     for (const k of NEW_KEYS) {
       expect(en[k], k).toBeTruthy()
       expect(tr[k], k).toBeTruthy()
@@ -762,7 +763,7 @@ describe('J · the presenter jump builds the Server shape (DEV only), with real 
 // ── G · the press makes the guest (Blok 152 contract) ──────────────────────────────────────────────────────────────
 
 const GUEST_LINES: Record<string, [string, string]> = {
-  unconfigured: ["Sign-in isn't set up on this build.", 'Giriş bu derlemede kurulu değil.'],
+  unconfigured: ["Sign-in isn't set up on this build.", 'Giriş bu sürümde kurulu değil.'],
   offline: ["Couldn't reach the game server.", 'Oyun sunucusuna ulaşılamadı.'],
   closed: ["Guest accounts aren't open on the game server yet.", 'Oyun sunucusunda misafir hesabı henüz açık değil.'],
   'signed-out': ["The game server didn't accept this sign-in. Try again.", 'Oyun sunucusu bu girişi kabul etmedi. Yeniden dene.'],
@@ -856,7 +857,7 @@ describe('G · with sign-in set up, the press makes the guest, then the gate, th
     expect(src).toContain("offline: 'strike:error.net'")
     const en = json<Record<string, string>>('src/i18n/en/strike.json')
     const tr = json<Record<string, string>>('src/i18n/tr/strike.json')
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').strike ?? []
+    const ledger = ledgerAsWritten().strike ?? []
     for (const k of GUEST_KEYS) {
       expect(ledger, k).toContain(k)
       expect(`${en[k]} ${tr[k]}`, k).not.toMatch(/offline|çevrimdışı|simulat|simüle|stale|bayat|demo\b/i)
