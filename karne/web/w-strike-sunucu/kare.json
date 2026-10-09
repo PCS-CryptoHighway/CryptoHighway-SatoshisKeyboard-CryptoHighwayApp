@@ -1,0 +1,283 @@
+{
+  "origin": "http://127.0.0.1:5225",
+  "at": "2026-10-09T17:04:38.117Z",
+  "rows": [
+    {
+      "name": "offer-closed",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": null,
+      "overflow": 0,
+      "disabledKeys": 2,
+      "strikeLines": [
+        "First strike isn't open yet."
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "result",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": null,
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "FIRST STRIKE · LONG BTC · 5.0x",
+        "Market gave",
+        "Costs",
+        "Net",
+        "BTC moved",
+        "Break-even move"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "board-pct",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "FIRST STRIKE · LONG BTC · 5.0x",
+        "You beat 75% of players (last 24 h)",
+        "Market gave",
+        "Costs",
+        "Net",
+        "BTC moved",
+        "Break-even move",
+        "+50 gold",
+        "FIRST STRIKE · LAST 24 H",
+        "3 players live",
+        "YOU"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "board-empty",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "FIRST STRIKE · LONG BTC · 5.0x",
+        "No one else has struck in the last 24 h — you're first.",
+        "Market gave",
+        "Costs",
+        "Net",
+        "BTC moved",
+        "Break-even move",
+        "+50 gold",
+        "FIRST STRIKE · LAST 24 H",
+        "No other strikes yet.",
+        "The board fills only with real players' strikes from the last 24 h.",
+        "How it works",
+        "YOU"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "void",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "FIRST STRIKE · LONG BTC · 5.0x",
+        "No price at the close — no result, no gold. This strike is void."
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "live-offline",
+      "lang": "en",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "Price offline — the strike keeps running on the server.",
+        "Real costs: 0.10% per fill · opening paid $5.00"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "offer-closed",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": null,
+      "overflow": 0,
+      "disabledKeys": 2,
+      "strikeLines": [
+        "İlk strike henüz açık değil."
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "result",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": null,
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "İLK STRIKE · LONG BTC · 5,0x",
+        "Piyasanın verdiği",
+        "Maliyetler",
+        "Net",
+        "BTC hareketi",
+        "Başa baş hareketi"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "board-pct",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "İLK STRIKE · LONG BTC · 5,0x",
+        "Oyuncuların %75 kadarını geçtin (son 24 saat)",
+        "Piyasanın verdiği",
+        "Maliyetler",
+        "Net",
+        "BTC hareketi",
+        "Başa baş hareketi",
+        "+50 gold",
+        "İLK STRIKE · SON 24 SAAT",
+        "3 oyuncu çevrimiçi",
+        "SEN"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "board-empty",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "İLK STRIKE · LONG BTC · 5,0x",
+        "Son 24 saatte senden başka strike yapan yok — ilk sensin.",
+        "Piyasanın verdiği",
+        "Maliyetler",
+        "Net",
+        "BTC hareketi",
+        "Başa baş hareketi",
+        "+50 gold",
+        "İLK STRIKE · SON 24 SAAT",
+        "Henüz başka strike yok.",
+        "Tablo yalnız gerçek oyuncuların son 24 saatteki strike'larıyla dolar.",
+        "Nasıl işler",
+        "SEN"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "void",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "İLK STRIKE · LONG BTC · 5,0x",
+        "Kapanışta fiyat yoktu — sonuç yok, gold yok. Bu strike geçersiz."
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "name": "live-offline",
+      "lang": "tr",
+      "width": 393,
+      "jumped": true,
+      "patched": "patched",
+      "overflow": 0,
+      "disabledKeys": 0,
+      "strikeLines": [
+        "Fiyat çevrimdışı — strike sunucuda sürüyor.",
+        "Gerçek maliyet: her dolumda %0,10 · açılışta ödenen $5,00"
+      ],
+      "rawKey": [],
+      "nullPct": false,
+      "costsOnUs": null,
+      "thisMinute": false,
+      "errors": [],
+      "allErrors": 0
+    },
+    {
+      "m0": "landing"
+    }
+  ]
+}
