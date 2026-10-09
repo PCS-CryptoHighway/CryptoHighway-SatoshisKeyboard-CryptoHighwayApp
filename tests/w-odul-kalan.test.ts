@@ -29,12 +29,14 @@ import { rentInKeys } from '@ch/sk-core/rules/rewards'
 import { protectionFor } from '@ch/sk-core/rules/legend'
 import { resources, setLang } from '../src/i18n'
 import { cosmeticBlurb, cosmeticKindLabel } from '../src/screens/cosmeticText'
+import { serverNote, serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SRC = resolve(ROOT, 'src')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
-const PRESENT = existsSync(resolve(SERVER, '.git'))
+const PRESENT = serverPresent(SERVER)
+const NOTE = PRESENT ? serverNote(SERVER, REF) : ''
 
 const KINDS = Object.keys(KIND_LABEL) as CosmeticKind[]
 const ALL = [...COSMETICS, ...STREAK_COSMETICS]
@@ -211,7 +213,7 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
       // So the web's signature must be the one made from the Server's digest.
       const { txSignature, confirmMs, ...rest } = mine as Rec & { txSignature: string; confirmMs: number }
       const { digest, ...theirRest } = theirs
-      expect(rest, input.id).toEqual(theirRest)
+      expect(rest, `${input.id} ${NOTE}`).toEqual(theirRest)
       expect(digest, input.id).toBe(sha256Hex(`${theirs.id}:${theirs.totalKey}:${theirs.h2o}:${theirs.gold}`))
       expect(txSignature, input.id).toBe(demoMintAddress(`${digest}:a`) + demoMintAddress(`${digest}:b`))
       expect(confirmMs, input.id).toBe(400 + (parseInt(digest!.slice(0, 4), 16) % 1_600))
@@ -221,15 +223,15 @@ describe.skipIf(!PRESENT)('C1 · the local cutoff record is the Server’s', () 
   it('the matrix reaches every lane, the rent, the shield and the empty summary', () => {
     const all = INPUTS.map((i) => server!.buildCutoffRecord(i) as Rec & { lines: { lane: string }[]; rentKey: number; protectionKey: number; summary: string })
     const lanes = new Set(all.flatMap((r) => r.lines.map((l) => l.lane)))
-    expect([...lanes].sort()).toEqual(['account', 'arcade', 'arena', 'lfa', 'manip', 'mergeFall', 'monthlyAccount', 'monthlyTradeAvg', 'play', 'team', 'tradeAvg', 'weeklyAccount', 'weeklyTradeAvg'])
-    expect(all.some((r) => r.rentKey > 0)).toBe(true)
-    expect(all.some((r) => r.protectionKey > 0)).toBe(true)
+    expect([...lanes].sort(), NOTE).toEqual(['account', 'arcade', 'arena', 'lfa', 'manip', 'mergeFall', 'monthlyAccount', 'monthlyTradeAvg', 'play', 'team', 'tradeAvg', 'weeklyAccount', 'weeklyTradeAvg'])
+    expect(all.some((r) => r.rentKey > 0), NOTE).toBe(true)
+    expect(all.some((r) => r.protectionKey > 0), NOTE).toBe(true)
     // A shield under the 1 KEYS cap, rent due: where after-rent and gross differ.
-    expect(all.some((r) => r.rentKey > 0 && r.protectionKey > 0 && r.protectionKey < 100_000_000)).toBe(true)
+    expect(all.some((r) => r.rentKey > 0 && r.protectionKey > 0 && r.protectionKey < 100_000_000), NOTE).toBe(true)
     // A gold under one half: kept in the record, not named in the line.
-    expect(all.some((r) => (r as Rec & { gold: number }).gold > 0 && (r as Rec & { gold: number }).gold < 0.5 && !/gold/.test(r.summary))).toBe(true)
+    expect(all.some((r) => (r as Rec & { gold: number }).gold > 0 && (r as Rec & { gold: number }).gold < 0.5 && !/gold/.test(r.summary)), NOTE).toBe(true)
     const none = server!.buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null })
-    expect(none.summary).toBe((buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null } as Parameters<typeof buildCutoffRecord>[0]) as unknown as Rec).summary)
+    expect(none.summary, NOTE).toBe((buildCutoffRecord({ ...INPUTS[0]!, craft: null, play: { rank: null, value: null }, arcade: undefined, manip: undefined, mergeFall: undefined, weekly: null, monthly: null } as Parameters<typeof buildCutoffRecord>[0]) as unknown as Rec).summary)
   })
 })
 

@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { NAMESPACES, PENDING, i18n, pendingCount, resources, setLang, t } from '../src/i18n'
 import { acceptLanguageHeader, normalizeLang } from '../src/i18n/lang'
+import { serverNote, serverPresent } from './helpers/server'
 
 // Keys still waiting for an approved Turkish text: `{ "<ns>": ["key", ...] }`.
 // They fall back to English and are counted here, never hidden. Same list the TR gate reads.
@@ -12,7 +13,10 @@ import { acceptLanguageHeader, normalizeLang } from '../src/i18n/lang'
 const SERVER_GROUPS = ['arcade', 'bar', 'bilgi', 'birim', 'boards', 'bolum', 'cekmece', 'cip', 'events', 'iz', 'kabuk', 'kesimKayit', 'ors', 'paket', 'pending', 'pil', 'rail', 'sekme', 'terminal']
 const SERVER_I18N = join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk/i18n')
 // CI'da kardeş Server deposu yok → ⚪ ölçülemedi (atlanır); Server kökü VARSA grup dosyası eksikliği kırmızıdır.
-const SERVER_ROOT_PRESENT = existsSync(join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk'))
+const SERVER_DIR = resolve(process.env.SK_SERVER_DIR ?? '../Server')
+const SERVER_ROOT_PRESENT = serverPresent(SERVER_DIR) && existsSync(join(SERVER_DIR, 'src/content/sk'))
+// This test reads the checkout's files (its branch), so the note asks about HEAD (Web Blok 160).
+const NOTE = SERVER_ROOT_PRESENT ? serverNote(SERVER_DIR, 'HEAD') : ''
 
 const placeholders = (s: string) => [...s.matchAll(/\{\{\s*([^}\s]+)\s*\}\}/g)].map((m) => m[1]).sort()
 
@@ -64,7 +68,7 @@ describe('i18n catalogs: EN and TR parity', () => {
       for (const lang of ['en', 'tr'] as const) {
         const file = join(SERVER_I18N, lang, `${ns}.json`)
         expect(existsSync(file), `${ns} is a server group; ${file} not found, so the copy cannot be checked`).toBe(true)
-        expect(resources[lang][ns], `${lang}/${ns} differs from the server`).toEqual(JSON.parse(readFileSync(file, 'utf8')))
+        expect(resources[lang][ns], `${lang}/${ns} differs from the server. ${NOTE}`).toEqual(JSON.parse(readFileSync(file, 'utf8')))
       }
     }
   })

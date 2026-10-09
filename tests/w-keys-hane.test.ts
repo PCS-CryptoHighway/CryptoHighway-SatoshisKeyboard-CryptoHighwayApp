@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import ts from 'typescript'
 import { fmtKeys, fmtKeysNumber, type MoneyLang } from '@ch/sk-core/core/format'
 import { resources } from '../src/i18n'
+import { serverNote, serverPresent } from './helpers/server'
 
 // Blok 103 (KARAR 52 i · SANAL-DOLAR-ISTEMCI-KURALI.md › SAYI BİÇİMİ "KEYS sabit hane"): a KEYS amount has one look
 // everywhere — four fixed decimals, the app's language, " KEYS" after it. iOS `SKKeysBicim` (IOS-k6-birlesim-6
@@ -178,6 +179,7 @@ describe('H2 · KEYS amounts come only from the one formatter (role rule: table,
 // record keeps the Server's text (w-odul-kalan C1) with the one formatter — the two-place copy closed in Blok 112.
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
+const NOTE = serverPresent(SERVER) ? serverNote(SERVER, REF) : ''
 const serverKesim = (() => {
   try {
     return execFileSync('git', ['-C', SERVER, 'show', `${REF}:src/features/sk-kesim/kesim.rules.ts`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
@@ -206,7 +208,7 @@ describe('H3 · the cutoff reward line: the app language on screen, the Server c
     // Server Blok 113 (KARAR 84 F-2) passes the gold given (goldTamSayi) into the same line; KEYS unchanged.
     const serverFour = /summary: kesimOzetMetni\(\{ keyUnits: totalKey, h2o, gold(?:: goldTamSayi\(gold\))? \}, 'en'\)/.test(serverKesim!) && /`\+\$\{keysMetni\(t\.keyUnits, dil\)\}`/.test(serverKesim!)
     const cutoff = readFileSync(join(ROOT, 'src/store/cutoff.ts'), 'utf8')
-    expect(serverFour, 'the Server summary is four places (Blok 105); a two-place Server needs the old copy back').toBe(true)
+    expect(serverFour, NOTE || 'the Server summary is four places (Blok 105); a two-place Server needs the old copy back').toBe(true)
     expect(cutoff).not.toMatch(/serverSummaryKeys/)
     expect(cutoff).toMatch(/totalKey > 0 \? `\+\$\{fmtKeys\(totalKey, 'en'\)\}`/)
   })

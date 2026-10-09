@@ -20,6 +20,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { closeReasonKey } from '../src/screens/serverLabels'
+import { serverNote, serverPresent } from './helpers/server'
 
 const memory = new Map<string, string>()
 vi.stubGlobal('localStorage', {
@@ -44,7 +45,8 @@ const { boardRewardText } = await import('../src/screens/boardRewardText')
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
-const PRESENT = existsSync(resolve(SERVER, '.git'))
+const PRESENT = serverPresent(SERVER)
+const NOTE = PRESENT ? serverNote(SERVER, REF) : ''
 const show = (path: string) => execFileSync('git', ['-C', SERVER, 'show', `${REF}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26 })
 const catalog = (lang: 'en' | 'tr', group: string) => JSON.parse(show(`src/content/sk/i18n/${lang}/${group}.json`)) as Record<string, string>
 
@@ -68,13 +70,15 @@ const manipRow = (closeReason: string | null) => ({ id: `m-${closeReason}`, inst
 
 describe.skipIf(!PRESENT)('K1 · every close reason the server writes is read', () => {
   it('manipulation: the web list is the server’s four', () => {
-    expect(manipReasons).toContain('legend-lost')
-    expect([...MANIP_CLOSE_REASONS].sort()).toEqual([...manipReasons].sort())
+    expect(manipReasons, NOTE || 'manip-market.rules.ts has no MANIP_KAPANIS_SEBEPLERI').toBeDefined()
+    expect(manipReasons, NOTE).toContain('legend-lost')
+    expect([...MANIP_CLOSE_REASONS].sort(), NOTE).toEqual([...manipReasons].sort())
   })
 
   it('manipulation: a legend-lost row no longer drops the list', () => {
+    expect(manipReasons, NOTE || 'manip-market.rules.ts has no MANIP_KAPANIS_SEBEPLERI').toBeDefined()
     const list = parseManipPositions({ positions: manipReasons.map(manipRow) })
-    expect(list?.map((p) => p.closeReason)).toEqual([...manipReasons])
+    expect(list?.map((p) => p.closeReason), NOTE).toEqual([...manipReasons])
   })
 
   it('terminal: every TerminalKapanisSebebi is a web close reason', () => {
@@ -104,9 +108,10 @@ describe.skipIf(!PRESENT)('K2 · the closed row says why with the server’s wor
     it(`manipulation, ${lang}: the four reasons = m3, byte for byte`, () => {
       const m3 = catalog(lang, 'm3')
       setLang(lang)
+      expect(manipReasons, NOTE || 'manip-market.rules.ts has no MANIP_KAPANIS_SEBEPLERI').toBeDefined()
       for (const r of manipReasons) {
-        expect(M3[r], r).toBeDefined()
-        expect(m3[M3[r]!], `${lang} ${M3[r]}`).toBeTruthy()
+        expect(M3[r], `${r} ${NOTE}`).toBeDefined()
+        expect(m3[M3[r]!], `${lang} ${M3[r]} ${NOTE}`).toBeTruthy()
         expect(manipCloseLabel(r as Parameters<typeof manipCloseLabel>[0]), `${lang} ${r}`).toBe(m3[M3[r]!])
       }
     })
