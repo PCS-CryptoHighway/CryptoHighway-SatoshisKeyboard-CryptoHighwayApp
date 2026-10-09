@@ -57,7 +57,7 @@ export function LeaderboardSlide() {
           className="fixed bottom-3 right-3 z-30 w-[min(340px,calc(100vw-24px))] rounded-lg border border-line bg-panel/95 p-3 text-xs shadow-2xl backdrop-blur sm:bottom-auto sm:top-20"
         >
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:board.title')}</span>
+            <span className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:board.title', { h: field.windowHours })}</span>
             <Info id="strike.leaderboard" />
           </div>
           {online != null && (

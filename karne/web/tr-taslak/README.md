@@ -36,6 +36,17 @@ taslağın `en`'i bugünkü EN. Bulunan ve düzeltilen:
   TR = EN (eski taslak da EN kopyasıydı; çeviri yeni okumanın, rol çatışması #7).
 - **Dokunulmadı:** `forge › fairness.override` (SOR) · `arcadeScreen › board.empty` (124 önerisi) — yeni TR onay okumasında.
 
+## Blok 140 okuması → web Blok 141 (2026-10-09) · onaysız defter
+`DENETIM-TR-ONAY-2-2026-10-09.md` (yazmayan oturum) §E: `arcadeScreen › board.empty` ve `manipulation › chart.simBadge` ONAY →
+`src/i18n/tr/`'ye taşındı, pending'den ve buradan çıktı · `forge › fairness.override` ÖLÜ (çizen yer 0) → EN'den, pending'den ve
+buradan silindi (`forge.json` taslağı boşaldı, dosya kalktı) · `transparency › eyebrow`, `addresses` → TR = EN, KARAR 23 (b)
+"bilerek EN" **adıyla** (`tests/w-details-125.test.ts › ON_PURPOSE_EN`: SIM_CROWD geliştirici dalı, her build'de kapalı).
+**Onaysız defter (KARAR 81):** `src/i18n/tr-onaysiz.json` = `{ "<ns>": ["key", …] }` — TR'si `src/i18n/tr/`'de yazılı ve
+gösterilen ama yazmayan bir okurun onaylamadığı satırlar (Server `index.json › i18n.onaysiz.tr`'nin web ikizi). Pending (TR yok)
+ile karışmaz; onay = okuyan oturumun anahtarı listeden çıkarması, kanıtıyla. İlk girenler (Blok 141 yazdı): `forge` 3 (SOR-2
+`strike.refused.MASTER_TIER` "klavye", SOR-3 `picker.keyboard.trial/trialEnded` "edilemez") · `strike` 4 (KARAR 88 b:
+`board.title`, `result.beat`, `result.ranking`, `result.noField` "son {{h}} saat").
+
 ## Onaylanan (393) — taslak değil, kaynaktan
 `scripts/tr-onay.ts` mantığıyla (Server `origin/sk` f7b4404f sk kataloğu + iOS 2.0 `origin/sk` + web'in onaylı namespace'leri):
 aynı EN metnin onaylı TR'si, tek aday, `tr-denetim` sayı/yapı/olumsuzluk denetimi geçti; rol ve bağlam elle denetlendi.

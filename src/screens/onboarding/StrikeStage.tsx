@@ -14,6 +14,7 @@ import { emit, emitAt } from '../../fx/particles'
 import { Trans } from 'react-i18next'
 import { useTranslation } from '../../i18n'
 import { callSim } from '../../sim/bridge'
+import { STRIKE_WINDOW_HOURS } from '@ch/sk-core/rules/field'
 import { fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { closePosition, markPosition, openPosition, type Side } from '@ch/sk-core/rules/perps'
 import { crowdCount } from '../../store/crowd'
@@ -343,10 +344,10 @@ function ResultCard() {
         {won ? (
           field ? (
             <span>
-              <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile }} components={{ b: <b className="text-amber" /> }} />
+              <Trans i18nKey="strike:result.beat" values={{ pct: field.percentile, h: field.windowHours }} components={{ b: <b className="text-amber" /> }} />
             </span>
           ) : (
-            <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField') : t('strike:result.ranking')}</span>
+            <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS })}</span>
           )
         ) : (
           <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>

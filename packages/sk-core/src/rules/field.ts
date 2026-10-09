@@ -30,10 +30,17 @@ export function sampleKeyboard(rng: Rng): { tier: Tier; plus: number; leverage: 
 
 export type StrikeTopRow = { handle: string; tier: Tier; plus: number; pnlPct: number }
 
-export type StrikeField = { strikers: number; percentile: number; rankAtZero: number; rankAfter: number; top: StrikeTopRow[] }
+// The First Strike field's window in hours, as the game server counts it (Server sk-onboarding/strike.rules.ts
+// `ALAN_PENCERE_MS` = 24 h; its field DTO says `windowHours`). The board and the result name this window (DERSLER
+// KARAR 88 b), never "this minute"; a field from the server carries its own `windowHours`, and this mirror is only the
+// words for the lines drawn before (or without) one. tests/w-details-125 S3 holds it to the Server source.
+export const STRIKE_WINDOW_HOURS = 24
+
+export type StrikeField = { strikers: number; windowHours: number; percentile: number; rankAtZero: number; rankAfter: number; top: StrikeTopRow[] }
 
 // Everyone who took a First Strike in the same minute: the same trial keyboard, costs gifted to all.
 // Results differ by direction, by which 15 seconds of the minute they caught and by the price path.
+// (SIM_CROWD developer branch only; the board it fills names the server's window.)
 export function strikeField(args: {
   seed: string
   minuteKey: number
@@ -67,7 +74,7 @@ export function strikeField(args: {
   const names = createRng(`${args.seed}:strike-names:${args.minuteKey}`)
   const taken = new Set<string>()
   for (const row of top) row.handle = makeHandle(names, taken)
-  return { strikers, percentile: Math.floor((below / strikers) * 100), rankAtZero: aboveZero + 1, rankAfter: above + 1, top }
+  return { strikers, windowHours: STRIKE_WINDOW_HOURS, percentile: Math.floor((below / strikers) * 100), rankAtZero: aboveZero + 1, rankAfter: above + 1, top }
 }
 
 export type BoardRow = { rank: number; handle: string; tier: Tier; plus: number; pnlPct: number; you: boolean }

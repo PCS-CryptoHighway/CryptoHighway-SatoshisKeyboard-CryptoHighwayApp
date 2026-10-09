@@ -14,15 +14,15 @@
   "live.closeNow": "ŞİMDİ KAPAT",
   "live.costs": "First Strike'ının maliyetleri bizden",
   "result.title": "İLK STRIKE · {{side}} {{market}} · {{leverage}}",
-  "result.beat": "Bu dakika oyuncuların <b>%{{pct}}</b> kadarını geçtin",
-  "result.ranking": "Bu dakikanın oyuncularıyla sıralanıyorsun…",
+  "result.beat": "Oyuncuların <b>%{{pct}}</b> kadarını geçtin (son {{h}} saat)",
+  "result.ranking": "Son {{h}} saatin oyuncularıyla sıralanıyorsun…",
   "result.flat": "Başa baş: fiyat yerinde durdu. Hiçbir şey yanmadı, gerçek para yok.",
   "result.lost": "hiçbir şey yanmadı, gerçek para yok",
   "result.again": "Tekrar?",
   "result.revenge": "Rövanş?",
   "result.costs": "Maliyetler bizden: bu strike {{cost}} tutardı",
   "gold.plus": "+{{amount}} gold",
-  "board.title": "İLK STRIKE · BU DAKİKA",
+  "board.title": "İLK STRIKE · SON {{h}} SAAT",
   "board.live": "{{players}} oyuncu çevrimiçi",
   "board.you": "SEN",
   "arcade.call.title": "ARCADE · {{market}} 1 DAKİKALIK TUR",
@@ -36,5 +36,5 @@
   "arcade.streakStarted": "Gün {{days}} · Daily Streak başladı",
   "arcade.openTerminal": "Terminali aç",
   "arcade.nextRound": "Sonraki tur 0:12 içinde",
-  "result.noField": "Bu dakika sıralama yok: diğer vuruşlar oyun sunucusundan gelir."
+  "result.noField": "Son {{h}} saatin sıralaması henüz yok: diğer vuruşlar oyun sunucusundan gelir."
 }

@@ -14,15 +14,15 @@
   "live.closeNow": "CLOSE NOW",
   "live.costs": "Costs are on us for your First Strike",
   "result.title": "FIRST STRIKE · {{side}} {{market}} · {{leverage}}",
-  "result.beat": "You beat <b>{{pct}}%</b> of players this minute",
-  "result.ranking": "Ranking you against this minute…",
+  "result.beat": "You beat <b>{{pct}}%</b> of players (last {{h}} h)",
+  "result.ranking": "Ranking you against the last {{h}} h…",
   "result.flat": "Flat: the price held still. Nothing burned, no real money.",
   "result.lost": "nothing burned, no real money",
   "result.again": "Again?",
   "result.revenge": "Revenge?",
   "result.costs": "Costs on us: this strike would have cost {{cost}}",
   "gold.plus": "+{{amount}} gold",
-  "board.title": "FIRST STRIKE · THIS MINUTE",
+  "board.title": "FIRST STRIKE · LAST {{h}} H",
   "board.live": "{{players}} players live",
   "board.you": "YOU",
   "arcade.call.title": "ARCADE · {{market}} 1-MIN ROUND",
@@ -36,5 +36,5 @@
   "arcade.streakStarted": "Day {{days}} · Daily Streak started",
   "arcade.openTerminal": "Open the terminal",
   "arcade.nextRound": "Next round in 0:12",
-  "result.noField": "No ranking this minute: other strikers come from the game server."
+  "result.noField": "No ranking for the last {{h}} h yet: other strikers come from the game server."
 }
