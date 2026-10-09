@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
+import { MARKET_BY_ID, SK_FEE_BPS } from '@ch/sk-core/config/markets'
 import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
 import { clock } from '../../core/clock'
 import { unlockAudio } from '../../fx/audio'
@@ -19,9 +19,9 @@ const STAKE = DEMO.arcade.defaultStake
 
 // The presenter's First Strike (`?presenter=1`, DEV only) is never the product path: the product asks the game server
 // (strikeFlow.ts). To show the beats without a server it builds the server's own shapes (api/strike.ts) from sk-core
-// with the server's rule: real costs at KARAR 3's 0.1% per fill (Server sk-cekirdek/sk.config.ts SK_UCRET_BPS; the
-// web's local market row still says 6 bps), no fee forgiven, no gold (nothing is credited), no field (KARAR 21).
-export const PRESENTER_FEE_BPS = 10
+// with the server's rule: real costs at KARAR 3's 0.1% per fill (sk-core SK_FEE_BPS = Server sk-cekirdek/sk.config.ts
+// SK_UCRET_BPS), no fee forgiven, no gold (nothing is credited), no field (KARAR 21).
+export const PRESENTER_FEE_BPS = SK_FEE_BPS
 const STRIKE_MARKET = { ...MARKET, openFeeBps: PRESENTER_FEE_BPS, closeFeeBps: PRESENTER_FEE_BPS }
 const DURATION = DEMO.firstStrike.durationMs
 
