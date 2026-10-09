@@ -7,6 +7,6 @@ export default defineConfig({
     name: 'sk-core',
     environment: 'node',
     include: ['tests/**/*.test.ts'],
-    setupFiles: ['tests/setup/i18n.ts'],
+    setupFiles: ['../../tests/setup/saat.ts', 'tests/setup/i18n.ts'],
   },
 })

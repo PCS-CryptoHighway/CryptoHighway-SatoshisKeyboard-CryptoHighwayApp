@@ -36,7 +36,9 @@ async function until(check: () => boolean, ms: number): Promise<boolean> {
 }
 
 describe.skipIf(!LIVE)('local server 3000: public answers', () => {
-  it('the server clock, measured with half the round trip, agrees with this machine', async () => {
+  // This one compares two real clocks; under the shifted test clock (tests/setup/saat.ts, SK_TEST_NOW) it measures
+  // nothing → skipped, counted as not measured (Blok 135).
+  it.skipIf(!!process.env.SK_TEST_NOW)('the server clock, measured with half the round trip, agrees with this machine', async () => {
     const sentAt = Date.now()
     const r = await fetchServerTime()
     expect(r.ok).toBe(true)

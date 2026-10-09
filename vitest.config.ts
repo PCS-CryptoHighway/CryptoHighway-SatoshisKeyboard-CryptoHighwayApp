@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: { alias: SK_CORE_ALIAS },
   test: {
     environment: 'node',
-    setupFiles: ['tests/setup/i18n.ts'],
+    setupFiles: ['tests/setup/saat.ts', 'tests/setup/i18n.ts'],
     projects: [
       {
         extends: true,
