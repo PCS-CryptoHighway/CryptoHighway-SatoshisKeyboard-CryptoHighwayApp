@@ -58,7 +58,8 @@
     "linked.switched",
     "linked.continue",
     "offer.connect",
-    "sheet.title.account"
+    "sheet.title.account",
+    "identity.ai"
   ],
   "arcadeScreen": [
     "desk.connect"
