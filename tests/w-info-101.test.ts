@@ -43,13 +43,14 @@ const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const LANGS = ['en', 'tr'] as const
 
 type Engel = { kod: string; seviye?: number; kademe?: string }
-const ENGEL_REF = '8ec9b5c8'
+const ENGEL_REF = '9a2ed6a2'
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
   if (!PRESENT) return
   tmp = mkdtempSync(join(tmpdir(), 'w-info-101-'))
-  // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d).
+  // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d);
+  // Server 136 (9a2ed6a2, web Blok 141) carries the same rules file.
   const tar = execFileSync('git', ['-C', SERVER, 'archive', ENGEL_REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni

@@ -24,7 +24,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const SHA = '8ec9b5c8' // Server Blok 128 (sk-tr-keyboard) ⊇ 127 da66ca27
+const SHA = '9a2ed6a2' // Server Blok 136 ⊇ 128 8ec9b5c8 (sk-tr-keyboard) ⊇ 127 da66ca27; content byte for byte 128's
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])

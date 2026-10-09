@@ -58,13 +58,14 @@ const srcFiles = (dir: string): string[] =>
   )
 
 type Engel = { kod: string; seviye?: number; kademe?: string; gold?: number; usd?: number; keys?: number; haveKeys?: number; keysEarnable?: boolean }
-const ENGEL_REF = '8ec9b5c8'
+const ENGEL_REF = '9a2ed6a2'
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
   if (!PRESENT) return
   tmp = mkdtempSync(join(tmpdir(), 'w-paket-113-'))
-  // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d).
+  // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d);
+  // Server 136 (9a2ed6a2, web Blok 141) carries the same rules file.
   const tar = execFileSync('git', ['-C', SERVER, 'archive', ENGEL_REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
@@ -178,8 +179,9 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
   it('`ors` is a Server copy: info-tr-al copies it, the parity test checks it, the files are the Server’s', () => {
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
     expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
-    // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d).
-    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `8ec9b5c8:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
+    // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d);
+    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged.
+    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `9a2ed6a2:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
     for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(at128(lang)))
     expect(Object.keys(at128('en'))).toEqual(Object.keys(serverGroup('en', 'ors')))
   })
