@@ -263,7 +263,7 @@ export function Inventory() {
               <section className="rounded-lg border border-line bg-panel p-3">
                 {tab === 'keyboards' &&
                   (keyboards.length === 0 ? (
-                    <p className="text-xs text-amber-dim">{tf('picker.keyboards.empty')}</p>
+                    <p className="text-xs text-amber-dim">{tf('ors:secici.klavyeyok')}</p>
                   ) : (
                     <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 xl:grid-cols-4">
                       {keyboards.map((k) => (

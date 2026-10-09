@@ -70,8 +70,6 @@
   "picker.master.none": "No Master yet.",
   "picker.master.name": "Quantum Reforge Master",
   "picker.master.sub": "{{tier}} +{{plus}} · level {{level}}",
-  "picker.keyboards.title": "KEYBOARDS",
-  "picker.keyboards.empty": "No keyboards yet.",
   "picker.keyboard.name": "{{tier}} +{{plus}}",
   "picker.keyboard.trial": "Trial · can’t be reforged",
   "picker.keyboard.trialEnded": "Trial ended · can’t be reforged",

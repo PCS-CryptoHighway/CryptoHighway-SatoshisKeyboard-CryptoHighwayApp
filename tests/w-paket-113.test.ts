@@ -58,12 +58,14 @@ const srcFiles = (dir: string): string[] =>
   )
 
 type Engel = { kod: string; seviye?: number; kademe?: string; gold?: number; usd?: number; keys?: number; haveKeys?: number; keysEarnable?: boolean }
+const ENGEL_REF = '8ec9b5c8'
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
   if (!PRESENT) return
   tmp = mkdtempSync(join(tmpdir(), 'w-paket-113-'))
-  const tar = execFileSync('git', ['-C', SERVER, 'archive', SHA, 'src/features'], { maxBuffer: 1 << 30 })
+  // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d).
+  const tar = execFileSync('git', ['-C', SERVER, 'archive', ENGEL_REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
 }, 60_000)

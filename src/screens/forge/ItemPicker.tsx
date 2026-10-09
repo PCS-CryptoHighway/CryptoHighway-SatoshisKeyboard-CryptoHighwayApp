@@ -74,9 +74,9 @@ export function ItemPicker({ items }: { items: ForgeItems }) {
         ))}
       </div>
       <div>
-        <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('picker.keyboards.title')}</h2>
+        <h2 className="mb-1.5 text-[10px] tracking-[0.22em] text-amber-dim">{t('ors:secici.klavyeler')}</h2>
         <div className="flex flex-col gap-1.5">
-          {items.keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('picker.keyboards.empty')}</p>}
+          {items.keyboards.length === 0 && <p className="text-xs text-amber-dim">{t('ors:secici.klavyeyok')}</p>}
           {items.keyboards.map((k) => {
             const note = keyboardNote(k, t)
             return (
