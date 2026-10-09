@@ -16,3 +16,8 @@ export const TELEMETRY: boolean = import.meta.env?.VITE_SK_TELEMETRY === 'on'
 // "To NFT" button, its sheet, a Core NFT mark). The code stays; this opens only when a real server mint exists and the
 // button is wired to it.
 export const MINT_ON_SERVER: boolean = import.meta.env?.VITE_SK_MINT === 'server'
+
+// W3-kimlik (MIMARI-NOT-WEB-KIMLIK §2): the wallet sheet's in-game tiles (browser extension wallet, mobile wallet QR,
+// X) connect to no real wallet on the web, so they are not drawn (KARAR 22 d, WEB §9 D3: a button that does nothing
+// is not drawn). The code stays; this opens when a real wallet connector exists and the tiles are wired to it.
+export const WALLET_TILES: boolean = import.meta.env?.VITE_SK_WALLET_TILES === 'on'

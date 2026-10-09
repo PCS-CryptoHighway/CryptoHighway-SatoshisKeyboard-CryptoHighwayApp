@@ -3,7 +3,7 @@ import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { fmtAmount, fmtKeys, fmtUsd } from '@ch/sk-core/core/format'
 import { centiToH2o, centsToUsd, type SkActivity } from '../api/ekonomi'
-import { getSession, useSession } from '../api/session'
+import { useSession } from '../api/session'
 import { useServerWallet } from '../store/sunucu/ekonomi'
 import { useTranslation } from '../i18n'
 import { ServerLine } from './forge/ServerLine'
@@ -74,9 +74,8 @@ function ActivityRow({ a }: { a: SkActivity }) {
 export function Wallet() {
   const { t } = useTranslation('account')
   const wallet = useServerWallet()
-  // The server's name for the player once signed in (W3); re-read when the session changes.
-  const uid = useSession((s) => s.uid)
-  const handle = uid ? getSession()?.handle : undefined
+  // The server's name for the player once signed in (W3, api/auth.ts readHandle); null until the server has said.
+  const handle = useSession((s) => s.handle) ?? undefined
   const w = wallet?.data ?? null
 
   return (

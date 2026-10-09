@@ -13,15 +13,23 @@ export type Session = {
 
 let current: Session | null = null
 
-export const useSession = create<{ uid: string | null }>()(() => ({ uid: null }))
+export const useSession = create<{ uid: string | null; handle: string | null }>()(() => ({ uid: null, handle: null }))
 
 const listeners = new Set<(session: Session | null) => void>()
 
 export function setSession(next: Session | null): void {
   if (next === current) return
   current = next
-  useSession.setState({ uid: next?.uid ?? null })
+  useSession.setState({ uid: next?.uid ?? null, handle: next?.handle ?? null })
   for (const l of [...listeners]) l(next)
+}
+
+// The server's name for the signed-in player, read after the session exists (api/auth.ts). The same session, so the
+// listeners are not woken: a woken listener resets the stores, and a name is not a new player.
+export function setSessionHandle(handle: string | null): void {
+  if (!current) return
+  current.handle = handle ?? undefined
+  useSession.setState({ handle })
 }
 
 export function getSession(): Session | null {

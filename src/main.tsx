@@ -11,6 +11,7 @@ import { modeFromPath } from './core/appPath'
 import { followMode, router, watchModeAddress } from './router'
 import { startInputLatencyObserver } from './core/input-latency'
 import { startSimWorker } from './sim/bridge'
+import { startAuth } from './api/auth'
 import { startServerSync } from './api/sync'
 import { startTelemetry } from './api/telemetry'
 import { legal } from './store/legal'
@@ -18,6 +19,8 @@ import { useGame } from './store/store'
 
 startInputLatencyObserver()
 startSimWorker(useGame.getState().worldSeed)
+// Who is signed in (W3): Firebase → session; without the build's Firebase values sign-in stays closed and says so.
+startAuth()
 // The server's clock, flags and source trail at once; the crowd and notifications once a player is signed in (H).
 startServerSync()
 startTelemetry()

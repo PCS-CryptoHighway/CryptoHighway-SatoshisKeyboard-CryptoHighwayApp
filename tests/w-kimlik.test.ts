@@ -10,7 +10,7 @@
 //
 // The Firebase SDK is faked here (no network, no console). The Server contract is read from the Server's own source
 // (SK_SERVER_DIR, default ../Server; ref pinned to 9a2ed6a2 = Server-136). No Server = not measured (skipped), never green.
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -109,6 +109,8 @@ function serve() {
     }),
   )
 }
+// Every sign-in is followed by GET /users/{uid} (the handle); `server()` is every other call.
+const server = () => calls.filter((c) => !/^\/users\/(?!guest)/.test(c.url))
 const GUEST_OK = { status: 201, body: { data: { id: 'anon-1', username: 'quiet_ledger', isGuest: true, platform: 'WEB' } } }
 const WALLET_OK = {
   status: 201,
@@ -116,8 +118,8 @@ const WALLET_OK = {
     connected: true,
     provider: 'GOOGLE',
     account: { guest: false, linked: true },
-    balances: { usdCents: 1_000_000, gold: 500, h2o: 10_000, keyUnits: 0 },
-    equipped: null,
+    balances: { usdCents: 1_000_000, gold: 500, h2oCenti: 10_000, keyUnits: 0 },
+    keyboard: { equipped: null },
     activity: [],
     connectPrompt: { canAsk: false, asksLeft: 0 },
     created: true,
@@ -226,10 +228,10 @@ describe('A · sign-in behaviour (Firebase faked)', () => {
     const r = await m.ensureGuestSession()
     expect(r).toEqual({ ok: true })
     expect(fb.signInAnonymously).toHaveBeenCalledTimes(1)
-    expect(calls).toHaveLength(1)
-    expect(calls[0]).toMatchObject({ url: '/users/guest', method: 'POST', body: { platform: 'WEB' } })
-    expect(Object.keys(calls[0]!.body as object)).toEqual(['platform'])
-    expect(calls[0]!.headers.Authorization).toBe('Bearer tok')
+    expect(server()).toHaveLength(1)
+    expect(server()[0]).toMatchObject({ url: '/users/guest', method: 'POST', body: { platform: 'WEB' } })
+    expect(Object.keys(server()[0]!.body as object)).toEqual(['platform'])
+    expect(server()[0]!.headers.Authorization).toBe('Bearer tok')
     const s = (await session()).getSession()
     expect(s?.uid).toBe('anon-1')
     expect(s?.handle).toBe('quiet_ledger')
@@ -244,7 +246,7 @@ describe('A · sign-in behaviour (Firebase faked)', () => {
     m.startAuth()
     expect(await m.ensureGuestSession()).toEqual({ ok: true })
     expect(fb.signInAnonymously).not.toHaveBeenCalled()
-    expect(calls.map((c) => c.url)).toEqual(['/users/guest'])
+    expect(server().map((c) => c.url)).toEqual(['/users/guest'])
   })
 
   it('A5 the server keeps the guest door shut (403 GUEST_DISABLED, or 404) → closed; no answer → offline; nothing is made up', async () => {
@@ -352,7 +354,7 @@ describe('A · sign-in behaviour (Firebase faked)', () => {
     fb.credentialFromError.mockReturnValue(null)
     expect(await m.linkProvider('social-google')).toEqual({ ok: false, reason: 'identityTaken' })
     expect(fb.signInWithCredential).not.toHaveBeenCalled()
-    expect(calls).toEqual([])
+    expect(server()).toEqual([])
   })
 
   it('A11 Firebase failures read as iOS reads them: closed pop-up → cancelled · blocked → popupBlocked · network → unreachable · provider off in the console → closed', async () => {
@@ -372,7 +374,7 @@ describe('A · sign-in behaviour (Firebase faked)', () => {
       fb.linkWithPopup.mockRejectedValueOnce({ code })
       expect(await m.linkProvider('social-google'), code).toEqual({ ok: false, reason })
     }
-    expect(calls).toEqual([])
+    expect(server()).toEqual([])
   })
 
   it('A12 server refusals, one reason each (SKCuzdanHatasi.sinifla): proof · emailTaken · birthDate · underage · closed · unreachable', async () => {
@@ -448,12 +450,14 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
     for (const name of ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID']) expect(env).toMatch(new RegExp(`^${name}=$`, 'm'))
     expect(env).not.toMatch(/^VITE_FIREBASE_\w+=\S/m)
     expect(read('.gitignore')).toMatch(/^!\.env\.example$/m)
-    expect(execFileSync('git', ['-C', ROOT, 'check-ignore', '-q', '.env.example'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).length === 0 || true).toBe(true)
+    // `git check-ignore -q` exits 1 when the path is NOT ignored.
+    expect(spawnSync('git', ['-C', ROOT, 'check-ignore', '-q', '.env.example']).status).toBe(1)
   })
 
   it('R4 catalogs: the new lines are the iOS canon in EN, TR is written (not pending) and in the unapproved ledger (KARAR 81); live language', () => {
     const en = json<Record<string, string>>('src/i18n/en/wallet.json')
     const tr = json<Record<string, string>>('src/i18n/tr/wallet.json')
+    const FRESH = ['error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'linked.continue', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body', 'sheet.description.account']
     const canon: Record<string, [string, string]> = {
       'closed.build': ["Sign-in isn't set up on this build.", 'Giriş bu derlemede kurulu değil.'],
       'closed.server': ["Account linking isn't open yet.", 'Hesap bağlama henüz açık değil.'],
@@ -470,18 +474,17 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
       expect(en[key], `en ${key}`).toBe(e)
       expect(tr[key], `tr ${key}`).toBe(t)
     }
-    for (const key of ['error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body']) {
+    for (const key of FRESH) {
       expect(typeof en[key], `en ${key}`).toBe('string')
       expect(typeof tr[key], `tr ${key}`).toBe('string')
     }
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
-    for (const key of [...Object.keys(canon), 'error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body']) {
+    for (const key of [...Object.keys(canon), ...FRESH]) {
       expect(ledger.wallet, `ledger ${key}`).toContain(key)
       expect(pending.wallet ?? [], `pending ${key}`).not.toContain(key)
     }
-    const fresh = Object.keys(canon).concat(['error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body'])
-    for (const key of fresh) expect(`${en[key]} ${tr[key]}`, key).not.toMatch(/offline|çevrimdışı|simulat|simüle|stale|bayat|demo\b/i)
+    for (const key of [...Object.keys(canon), ...FRESH]) expect(`${en[key]} ${tr[key]}`, key).not.toMatch(/offline|çevrimdışı|simulat|simüle|stale|bayat|demo\b/i)
   })
 
   it('R5 Blok 151 files are untouched on this branch (StrikeStage, LeaderboardSlide, api/strike, sk-core field)', () => {

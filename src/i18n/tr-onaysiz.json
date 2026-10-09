@@ -9,5 +9,27 @@
     "result.beat",
     "result.ranking",
     "result.noField"
+  ],
+  "wallet": [
+    "sheet.description.account",
+    "sheet.apple",
+    "sheet.google",
+    "sheet.account.note",
+    "confirm.account.body",
+    "confirm.birthDate",
+    "confirm.birthDate.note",
+    "script.server",
+    "closed.build",
+    "closed.server",
+    "error.cancelled",
+    "error.popup",
+    "error.identityTaken",
+    "error.proof",
+    "error.emailTaken",
+    "error.birthDate",
+    "error.underage",
+    "error.unreachable",
+    "linked.switched",
+    "linked.continue"
   ]
 }

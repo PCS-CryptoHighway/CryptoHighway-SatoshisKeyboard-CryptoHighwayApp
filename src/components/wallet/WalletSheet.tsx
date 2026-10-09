@@ -1,6 +1,9 @@
 import { toString as qrToString } from 'qrcode'
 import { Dialog } from 'radix-ui'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ensureGuestSession, linkProvider, useAuth, type LinkFailure, type LinkKind } from '../../api/auth'
+import { WALLET_TILES } from '../../api/config'
+import { getSession } from '../../api/session'
 import { clock } from '../../core/clock'
 import { play } from '../../fx/audio'
 import { t, useTranslation } from '../../i18n'
@@ -10,13 +13,36 @@ import { Info } from '../info/Info'
 import { palette } from '../../theme/palette'
 import { capsLang } from '../../i18n/caps'
 
-type Step = 'choose' | 'confirm' | 'approving' | 'qr'
+type Step = 'choose' | 'confirm' | 'approving' | 'qr' | 'switched'
 
 const SIGN_IN: Partial<Record<WalletKind, string>> = {
   passkey: 'Passkey',
   'social-google': 'Google',
   'social-x': 'X',
   'social-apple': 'Apple',
+}
+
+// W3-kimlik: the options that connect an account for real (api/auth.ts). Passkey → Sign in with Apple, Social →
+// Google (plan §0.3 Uyanis); X is not a server provider, and the in-game tiles (browser extension wallet, mobile
+// wallet QR) connect nothing on the web — both stay behind WALLET_TILES (api/config.ts), born closed.
+const ACCOUNT_OPTIONS: readonly LinkKind[] = ['passkey', 'social-google']
+const ACCOUNT_TITLE: Record<LinkKind, string> = { passkey: 'wallet:sheet.apple', 'social-apple': 'wallet:sheet.apple', 'social-google': 'wallet:sheet.google' }
+const isLinkKind = (k: WalletKind): k is LinkKind => k === 'passkey' || k === 'social-google' || k === 'social-apple'
+// The provider's plain name for sentences ("Yes, use Apple"): the same words the wallet page uses.
+const providerWord = (k: LinkKind) => t(k === 'social-google' ? 'account:wallet.provider.google' : 'account:wallet.provider.apple')
+// One honest line per refusal, iOS wording (SKUyanis.strings uyanis.cuzdan.*).
+const FAILURE_LINE: Record<LinkFailure, string> = {
+  unconfigured: 'wallet:closed.build',
+  'signed-out': 'wallet:closed.server',
+  closed: 'wallet:closed.server',
+  cancelled: 'wallet:error.cancelled',
+  popupBlocked: 'wallet:error.popup',
+  identityTaken: 'wallet:error.identityTaken',
+  proof: 'wallet:error.proof',
+  emailTaken: 'wallet:error.emailTaken',
+  birthDate: 'wallet:error.birthDate',
+  underage: 'wallet:error.underage',
+  unreachable: 'wallet:error.unreachable',
 }
 
 // Wallet apps are named by role, never by brand (KARAR 22).
@@ -55,13 +81,28 @@ function Option({ onPick, title, note, children }: { onPick: () => void; title: 
   )
 }
 
+// The local game's wallet record keeps every screen working (68 readers); its name becomes the server's name for the
+// player as soon as the server has said it (KARAR 88 c: the player's own row is the account handle).
+function adoptLocalWallet(kind: WalletKind) {
+  useGame.getState().connectWallet(kind, clock.now())
+  const handle = getSession()?.handle
+  if (handle) useGame.setState((s) => (s.wallet ? { wallet: { ...s.wallet, handle } } : {}))
+}
+
 export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean; onOpenChange: (open: boolean) => void; onConnected?: () => void }) {
   const [step, setStep] = useState<Step>('choose')
   const [kind, setKind] = useState<WalletKind>('passkey')
   const [lines, setLines] = useState<string[]>([])
   const [qrSvg, setQrSvg] = useState('')
+  // W3-kimlik: the last refusal (one line), and the birth date the server asked for (S-web-1: a web guest links
+  // through the 17+ gate; asked only after the server said BIRTH_DATE_REQUIRED).
+  const [failure, setFailure] = useState<LinkFailure | null>(null)
+  const [birthDate, setBirthDate] = useState('')
+  const [needBirthDate, setNeedBirthDate] = useState(false)
   const timers = useRef<number[]>([])
+  const alive = useRef(true)
   const worldSeed = useGame((s) => s.worldSeed)
+  const status = useAuth((s) => s.status)
   const { t } = useTranslation()
 
   const clearTimers = () => {
@@ -70,12 +111,21 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
   }
 
   useEffect(() => {
+    alive.current = true
+    return () => {
+      alive.current = false
+    }
+  }, [])
+
+  useEffect(() => {
     if (!open) return
     setStep('choose')
     setLines([])
+    setFailure(null)
     return clearTimers
   }, [open])
 
+  // The in-game approval (WALLET_TILES only): scripted lines, then the local wallet record.
   const approve = (k: WalletKind) => {
     clearTimers()
     setKind(k)
@@ -99,9 +149,61 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
     )
   }
 
+  // W3-kimlik: the real connection — the guest row first (the strike press may not have made it), then Apple or
+  // Google through Firebase and the server. Every line on screen is a step that happened.
+  const connect = async (k: LinkKind) => {
+    clearTimers()
+    setKind(k)
+    setFailure(null)
+    setStep('approving')
+    const said: string[] = [t('wallet:script.social', { provider: providerWord(k) })]
+    setLines([...said])
+    play('click', { gain: 0.35 })
+    const guest = await ensureGuestSession()
+    if (!alive.current) return
+    if (!guest.ok) {
+      setFailure(guest.reason === 'unconfigured' ? 'unconfigured' : guest.reason === 'offline' ? 'unreachable' : 'closed')
+      setStep('choose')
+      return
+    }
+    said.push(t('wallet:script.server'))
+    setLines([...said])
+    play('click', { gain: 0.35 })
+    const r = await linkProvider(k, needBirthDate && birthDate ? birthDate : undefined)
+    if (!alive.current) return
+    if (!r.ok) {
+      setFailure(r.reason)
+      if (r.reason === 'birthDate' || r.reason === 'underage') {
+        setNeedBirthDate(true)
+        setStep('confirm')
+      } else setStep('choose')
+      return
+    }
+    said.push(t('wallet:script.connected'))
+    setLines([...said])
+    adoptLocalWallet(k)
+    play('chime', { gain: 0.5 })
+    if (r.switched) {
+      setStep('switched')
+      return
+    }
+    timers.current.push(
+      window.setTimeout(() => {
+        onOpenChange(false)
+        onConnected?.()
+      }, 420),
+    )
+  }
+
+  const finishSwitched = () => {
+    onOpenChange(false)
+    onConnected?.()
+  }
+
   const pickWithConfirm = (k: WalletKind) => {
     play('click', { gain: 0.5 })
     setKind(k)
+    setFailure(null)
     setStep('confirm')
   }
 
@@ -123,6 +225,8 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
   }, [step, worldSeed])
 
   const isSocial = kind.startsWith('social')
+  const account = isLinkKind(kind)
+  const closedLine = status === 'unconfigured' ? t('wallet:closed.build') : failure ? t(FAILURE_LINE[failure]) : null
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -136,43 +240,80 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
             </Dialog.Close>
           </div>
           <Dialog.Description className="mb-4 flex items-center gap-2 text-[11px] text-amber-dim">
-            {t('wallet:sheet.description')}
+            {WALLET_TILES ? t('wallet:sheet.description') : t('wallet:sheet.description.account')}
             <Info id="wallet.connect" />
           </Dialog.Description>
 
           {step === 'choose' && (
             <div className="space-y-4">
-              <section className="space-y-2">
-                <h3 lang={capsLang(t('wallet:sheet.newToCrypto'))} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
-                  {t('wallet:sheet.newToCrypto')} <Info id="wallet.passkey" />
-                </h3>
-                <Option title={t('wallet:sheet.passkey')} note={t('wallet:sheet.passkey.note')} onPick={() => pickWithConfirm('passkey')}>
-                  <span className="text-xs text-data">{t('wallet:sheet.oneTap')}</span>
-                </Option>
-                <div className="grid grid-cols-3 gap-2">
-                  {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
-                    <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
+              {closedLine && (
+                <p role="status" className="rounded-md border border-line bg-panel-2 px-3 py-2 text-sm text-amber-dim">
+                  {closedLine}
+                </p>
+              )}
+              {status !== 'unconfigured' && (
+                <section className="space-y-2">
+                  <h3 lang={capsLang(t('wallet:sheet.newToCrypto'))} className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                    {t('wallet:sheet.newToCrypto')} <Info id="wallet.passkey" />
+                  </h3>
+                  {ACCOUNT_OPTIONS.map((k) => (
+                    <Option key={k} title={t(ACCOUNT_TITLE[k])} note={t('wallet:sheet.account.note')} onPick={() => pickWithConfirm(k)}>
+                      <span className="text-xs text-data">{t('wallet:sheet.oneTap')}</span>
+                    </Option>
                   ))}
-                </div>
-              </section>
-              <section className="space-y-2">
-                <h3 lang={capsLang(t('wallet:sheet.haveWallet'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">
-                  {t('wallet:sheet.haveWallet')}
-                </h3>
-                {/* One option per role: the three extension kinds share one name, so one button. */}
-                <Option title={label('phantom')} note={t('wallet:sheet.browser.note')} onPick={() => approve('phantom')} />
-                <Option title={label('jupiter-mobile')} note={t('wallet:sheet.qr.note')} onPick={() => setStep('qr')} />
-              </section>
+                  {WALLET_TILES && (
+                    <div className="grid grid-cols-3 gap-2">
+                      {(['social-google', 'social-x', 'social-apple'] as const).map((k) => (
+                        <Option key={k} title={label(k)} note={t('wallet:sheet.social.note')} onPick={() => pickWithConfirm(k)} />
+                      ))}
+                    </div>
+                  )}
+                </section>
+              )}
+              {status === 'unconfigured' && (
+                <button type="button" onPointerDown={() => onOpenChange(false)} className="rounded-md border border-line px-3 py-2 text-amber-dim hover:text-amber">
+                  {t('common:notNow')}
+                </button>
+              )}
+              {WALLET_TILES && (
+                <section className="space-y-2">
+                  <h3 lang={capsLang(t('wallet:sheet.haveWallet'))} className="text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                    {t('wallet:sheet.haveWallet')}
+                  </h3>
+                  {/* One option per role: the three extension kinds share one name, so one button. */}
+                  <Option title={label('phantom')} note={t('wallet:sheet.browser.note')} onPick={() => approve('phantom')} />
+                  <Option title={label('jupiter-mobile')} note={t('wallet:sheet.qr.note')} onPick={() => setStep('qr')} />
+                </section>
+              )}
             </div>
           )}
 
           {step === 'confirm' && (
             <div className="space-y-3 text-sm">
               <p className="text-lg font-bold">{t('wallet:confirm.title')}</p>
-              {kind === 'passkey' ? (
+              {account ? (
                 <>
-                  <p>{t('wallet:confirm.passkey.body')}</p>
-                  <p className="text-amber-dim">{t('wallet:confirm.passkey.note')}</p>
+                  <p>{t('wallet:confirm.account.body', { provider: providerWord(kind) })}</p>
+                  {failure && (
+                    <p role="status" className="text-amber-dim">
+                      {t(FAILURE_LINE[failure])}
+                    </p>
+                  )}
+                  {needBirthDate && (
+                    <label className="block space-y-1">
+                      <span lang={capsLang(t('wallet:confirm.birthDate'))} className="block text-[10px] uppercase tracking-[0.22em] text-amber-dim">
+                        {t('wallet:confirm.birthDate')}
+                      </span>
+                      <input
+                        type="date"
+                        value={birthDate}
+                        max={new Date(clock.now()).toISOString().slice(0, 10)}
+                        onChange={(e) => setBirthDate(e.target.value)}
+                        className="w-full rounded-md border border-line bg-panel-2 px-3 py-2 font-mono text-amber"
+                      />
+                      <span className="block text-[11px] text-amber-dim">{t('wallet:confirm.birthDate.note')}</span>
+                    </label>
+                  )}
                 </>
               ) : (
                 <>
@@ -181,14 +322,19 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                 </>
               )}
               <div className="flex gap-2 pt-2">
-                <button type="button" onPointerDown={() => approve(kind)} className="pressable flex-1 rounded-md bg-amber px-3 py-2 font-bold text-ink">
-                  {kind === 'passkey' ? t('wallet:confirm.yesPasskey') : t('wallet:confirm.yesUse', { provider: label(kind) })}
+                <button
+                  type="button"
+                  disabled={account && needBirthDate && !birthDate}
+                  onPointerDown={() => (account ? void connect(kind) : approve(kind))}
+                  className="pressable flex-1 rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-50"
+                >
+                  {t('wallet:confirm.yesUse', { provider: account ? providerWord(kind) : label(kind) })}
                 </button>
                 <button type="button" onPointerDown={() => setStep('choose')} className="rounded-md border border-line px-3 py-2 text-amber-dim hover:text-amber">
                   {t('wallet:confirm.back')}
                 </button>
               </div>
-              {isSocial && <p className="text-[11px] text-amber-faint">{t('wallet:confirm.socialAccounts')}</p>}
+              {!account && isSocial && <p className="text-[11px] text-amber-faint">{t('wallet:confirm.socialAccounts')}</p>}
             </div>
           )}
 
@@ -210,6 +356,22 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
               <p className="flex items-center gap-2 pt-2 text-[11px] text-amber-dim">
                 {t('wallet:approving.note')} <Info id="wallet.session" />
               </p>
+            </div>
+          )}
+
+          {step === 'switched' && (
+            <div className="space-y-3 py-2 text-sm">
+              {lines.map((line) => (
+                <p key={line} className={line === t('wallet:script.connected') ? 'text-data' : ''}>
+                  {line}
+                </p>
+              ))}
+              <p role="status" className="text-amber-dim">
+                {t('wallet:linked.switched')}
+              </p>
+              <button type="button" onPointerDown={finishSwitched} className="pressable rounded-md bg-amber px-3 py-2 font-bold text-ink">
+                {t('wallet:linked.continue')}
+              </button>
             </div>
           )}
         </Dialog.Content>
