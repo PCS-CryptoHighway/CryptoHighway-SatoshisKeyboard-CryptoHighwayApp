@@ -64,6 +64,6 @@
   "cosmetics.toPacks": "Open Packs",
   "action.equip": "Equip",
   "action.forgeIt": "Reforge it",
-  "keyboard.trialNote": "Trial keyboards can’t be reforged or traded.",
+  "keyboard.trialNote": "Trial keyboards can't be reforged or traded.",
   "cosmetic.convert": "Convert to Core NFT · {{cost}} H2O"
 }
