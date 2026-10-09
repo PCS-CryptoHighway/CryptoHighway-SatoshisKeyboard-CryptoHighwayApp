@@ -149,7 +149,8 @@ describe('B1 · strike:board.you is the First Strike board’s own row', () => {
   it('the web draws it in one place: the onboarding board, when the visitor has no handle', () => {
     const hits = execFileSync('git', ['grep', '-l', "strike:board.you", '--', 'src'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n')
     expect(hits).toEqual(['src/screens/onboarding/LeaderboardSlide.tsx'])
-    expect(read('src/screens/onboarding/LeaderboardSlide.tsx')).toMatch(/\{wallet\?\.handle \?\? t\('strike:board\.you'\)\}/)
+    // Blok 151: the handle is the game server session's (getSession().handle), else YOU / SEN.
+    expect(read('src/screens/onboarding/LeaderboardSlide.tsx')).toMatch(/\{handle \?\? t\('strike:board\.you'\)\}/)
   })
 
   it('M0 draws the same row the same way (handle, else YOU)', () => {

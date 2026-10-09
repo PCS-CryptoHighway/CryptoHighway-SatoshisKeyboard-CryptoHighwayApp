@@ -242,6 +242,14 @@ const WRITTEN_HERE: Record<string, Record<string, string>> = {
     'result.noField': 'Son {{h}} saatin sıralaması henüz yok: diğer vuruşlar oyun sunucusundan gelir.',
   },
 }
+// Rows later slices listed in the same ledger (their own guards hold the words): Blok 151 w-strike-sunucu D2 + I.
+const WRITTEN_LATER: Record<string, string[]> = {
+  strike: [
+    'offer.closed', 'error.price', 'error.open', 'error.net', 'live.closing', 'live.fee', 'costs.feeRate', 'costs.openPaid', 'live.offline',
+    'live.noClose', 'result.first', 'result.void', 'result.gross', 'result.costs', 'result.net', 'result.moved', 'result.breakEven',
+    'board.empty', 'board.empty.why', 'board.how',
+  ],
+}
 
 describe('T · TR approval reading 2 (DENETIM-TR-ONAY-2 §E, §K web)', () => {
   it('T1 ONAY: arcadeScreen:board.empty and manipulation:chart.simBadge are in the TR files, out of pending and the drafts', () => {
@@ -309,7 +317,7 @@ describe('T · TR approval reading 2 (DENETIM-TR-ONAY-2 §E, §K web)', () => {
 
   it('T5 the unapproved ledger lists exactly what this slice wrote (KARAR 81), each key live in EN and TR, none pending', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    for (const [ns, rows] of Object.entries(WRITTEN_HERE)) expect([...(ledger[ns] ?? [])].sort(), ns).toEqual(Object.keys(rows).sort())
+    for (const [ns, rows] of Object.entries(WRITTEN_HERE)) expect([...(ledger[ns] ?? [])].sort(), ns).toEqual([...Object.keys(rows), ...(WRITTEN_LATER[ns] ?? [])].sort())
     for (const [ns, keys] of Object.entries(ledger)) {
       for (const k of keys) {
         expect(enFile(ns)[k], `en ${ns}:${k}`).toBeTruthy()
@@ -360,7 +368,10 @@ describe('S · First Strike says the Server’s window, never "this minute" (KAR
   })
 
   it('S4 the own row: the account handle, else YOU / SEN', () => {
-    expect(read('src/screens/onboarding/LeaderboardSlide.tsx')).toMatch(/\{wallet\?\.handle \?\? t\('strike:board\.you'\)\}/)
+    // Blok 151: the account is the game server's session (`getSession().handle`, W3), not the locally made wallet name.
+    const slide = read('src/screens/onboarding/LeaderboardSlide.tsx')
+    expect(slide).toMatch(/const handle = getSession\(\)\?\.handle\?\.trim\(\) \|\| null/)
+    expect(slide).toMatch(/\{handle \?\? t\('strike:board\.you'\)\}/)
     expect(enFile('strike')['board.you']).toBe('YOU')
     expect(trFile('strike')['board.you']).toBe('SEN')
   })

@@ -2,28 +2,34 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { CountUp } from '../../components/fx/CountUp'
 import { Info } from '../../components/info/Info'
+import { useInfoSheet } from '../../components/info/infoStore'
 import { fmtInt, fmtPct } from '@ch/sk-core/core/format'
 import { createRng } from '@ch/sk-core/core/rng'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { CHAT_AFTER_LOSS, CHAT_AFTER_WIN, makeHandle } from '@ch/sk-core/rules/handles'
-import { useCrowdCount } from '../../store/crowd'
+import { getSession, useSession } from '../../api/session'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { currentLang } from '../../i18n/lang'
 
+// The First Strike board: the game server's field (Server strike.rules `Alan` + `playersLive`) — other real players'
+// best strikes in the last `windowHours`, a handle and a net percent each (no keyboard: the server sends none). Nobody
+// else → an honest empty board that says why and how it fills (iOS SKUyanisSiralama.emptyState). Players live is the
+// field's own count; unread (null) → no line. The own row is the signed-in player's name, else YOU / SEN (KARAR 88 c).
 export function LeaderboardSlide() {
   const beat = useOnboarding((s) => s.beat)
   const outcome = useOnboarding((s) => s.outcome)
-  const wallet = useGame((s) => s.wallet)
   const worldSeed = useGame((s) => s.worldSeed)
+  // Re-reads the session's handle when the session changes.
+  useSession((s) => s.uid)
+  const handle = getSession()?.handle?.trim() || null
   const field = outcome?.field ?? null
-  const online = useCrowdCount()
   const show = beat === 'leaderboard' && field != null
-  const [rank, setRank] = useState(0)
+  const [rank, setRank] = useState(() => field?.rankAtZero ?? 0)
   const [chat, setChat] = useState<{ handle: string; line: string } | null>(null)
-  const tradeId = outcome?.trade.id
+  const strikeId = outcome?.strikeId
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -34,16 +40,18 @@ export function LeaderboardSlide() {
     const up = window.setTimeout(() => setRank(field.rankAfter), 500)
     // KARAR 21: no crowd voice in a build; another player's words come from the game server.
     if (!SIM_CROWD) return () => window.clearTimeout(up)
-    const rng = createRng(`${worldSeed}:chat:${outcome.trade.id}`)
+    const rng = createRng(`${worldSeed}:chat:${outcome.strikeId}`)
     const talk = window.setTimeout(() => {
-      setChat({ handle: makeHandle(rng), line: rng.pick(outcome.won ? CHAT_AFTER_WIN : CHAT_AFTER_LOSS) })
+      setChat({ handle: makeHandle(rng), line: rng.pick(outcome.won === true ? CHAT_AFTER_WIN : CHAT_AFTER_LOSS) })
       play('click', { gain: 0.3 })
     }, 1_500)
     return () => {
       window.clearTimeout(up)
       window.clearTimeout(talk)
     }
-  }, [show, tradeId])
+  }, [show, strikeId])
+
+  const pnlPct = outcome?.pnlPct ?? null
 
   return (
     <AnimatePresence>
@@ -59,29 +67,45 @@ export function LeaderboardSlide() {
             <span className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:board.title', { h: field.windowHours })}</span>
             <Info id="strike.leaderboard" />
           </div>
-          {online != null && (
+          {field.playersLive != null && (
             <div className="mb-2 flex items-center gap-2 text-[11px] text-data">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-data" />
-              {t('strike:board.live', { players: fmtInt(online, currentLang()) })} <Info id="strike.result" />
+              {t('strike:board.live', { players: fmtInt(field.playersLive, currentLang()) })} <Info id="strike.result" />
             </div>
           )}
-          <ol className="space-y-1">
-            {field.top.map((row, i) => (
-              <li key={row.handle} className="flex items-center justify-between gap-2 tabular-nums">
-                <span className="w-8 text-amber-dim">#{i + 1}</span>
-                <span className="min-w-0 flex-1 truncate">{row.handle}</span>
-                <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct, currentLang())}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="my-1 text-center text-amber-faint">⋯</div>
+          {field.top.length === 0 ? (
+            <div className="mb-2 flex flex-col gap-1">
+              <p className="text-amber/90">{t('strike:board.empty')}</p>
+              <p className="text-[11px] text-amber-dim">{t('strike:board.empty.why', { h: field.windowHours })}</p>
+              <button
+                type="button"
+                onClick={() => useInfoSheet.getState().open('strike.leaderboard')}
+                className="min-h-[44px] self-start text-[11px] font-bold tracking-wider text-amber hover:text-amber"
+              >
+                {t('strike:board.how')}
+              </button>
+            </div>
+          ) : (
+            <>
+              <ol className="space-y-1">
+                {field.top.map((row, i) => (
+                  <li key={`${i}:${row.handle}`} className="flex items-center justify-between gap-2 tabular-nums">
+                    <span className="w-8 text-amber-dim">#{i + 1}</span>
+                    <span className="min-w-0 flex-1 truncate">{row.handle}</span>
+                    <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct, currentLang())}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="my-1 text-center text-amber-faint">⋯</div>
+            </>
+          )}
           <div className="flex items-center justify-between gap-2 rounded-sm border border-amber bg-amber/10 px-2 py-1.5 tabular-nums">
             <span className="flex items-center gap-1 font-bold text-amber">
               #<CountUp value={rank} format={(n) => fmtInt(n, currentLang())} durationMs={1_400} />
               {field.rankAfter < field.rankAtZero && <span className="text-data">▲</span>}
             </span>
-            <span className="min-w-0 flex-1 truncate font-bold">{wallet?.handle ?? t('strike:board.you')}</span>
-            <span className={outcome.trade.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(outcome.trade.pnlPct, currentLang())}</span>
+            <span className="min-w-0 flex-1 truncate font-bold">{handle ?? t('strike:board.you')}</span>
+            {pnlPct != null && <span className={pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pnlPct, currentLang())}</span>}
           </div>
           <AnimatePresence>
             {chat && (
