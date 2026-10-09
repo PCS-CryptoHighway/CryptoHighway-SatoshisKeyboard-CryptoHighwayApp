@@ -7,6 +7,7 @@
 //      (Blok 140 SOR-2): the web line says "<Tier> klavye" → the web has no exception left.
 //   K2 the exceptions are alive: the key exists, still says Keyboard, equals the Server's template at 8ec9b5c8. Blok 141:
 //      none left; the Server template at the pin still says Keyboard until the Server SOR-2 slice (engel.rules:220).
+//      Blok 169: that slice is in Server 146 (6e300d8a) — the Server template says "klavye" as well.
 //   K3 the Server copies are 128's: ⓘ ch/forge, `ors`, `boards` (kulvar.play "Kripto piyasası", sirada "{{p1}}
 //      SIRALANDI" — the web `boards` namespace IS the Server's verbatim copy, scripts/info-tr-al.ts UI_COPIES; the
 //      Leaderboards screen draws it through leaderboardLabels.ts, same role as iOS sk.boards.*).
@@ -26,7 +27,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const SHA = '9a2ed6a2' // Server Blok 136 ⊇ 128 8ec9b5c8 (sk-tr-keyboard) ⊇ 127 da66ca27; content byte for byte 128's
+const SHA = '6e300d8a' // Server Blok 146 ⊇ 136 9a2ed6a2 ⊇ 128 8ec9b5c8 (sk-tr-keyboard) ⊇ 127 da66ca27; ors secici.trial "edilemez" (web Blok 169)
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -78,9 +79,11 @@ describe('K · the item is "klavye" in every web Turkish line (KARAR 57 d, Serve
     expect(tr.get('tr/forge:strike.refused.MASTER_TIER')).toBe('{{tier}} klavye için önce {{tier}} Master gerekir.')
   })
 
-  it.skipIf(!PRESENT)(`K2 the Server's rarity-named template at ${SHA} still says Keyboard (its SOR-2 slice is the Server's)`, () => {
-    const t = show('tests/sk/tr-klavye-esya.test.ts')
-    expect(t).toContain('export const ISTISNA_KADEME = (ad: string) => `${ad} Keyboard için önce ${ad} Master gerekir.`')
+  // Blok 169: the Server's SOR-2 slice landed in 146 (ce06611b) — its template says "klavye" too, no exception left on
+  // either side.
+  it.skipIf(!PRESENT)(`K2 the Server's rarity-named template at ${SHA} says klavye (Server SOR-2, Blok 146)`, () => {
+    expect(show('tests/sk/tr-klavye-esya.test.ts')).not.toContain('ISTISNA_KADEME')
+    expect(show('src/features/sk-forge/engel.rules.ts')).toContain('tr: `${t} klavye için önce ${t} Master gerekir.`')
   })
 
   it.skipIf(!PRESENT)(`K3 the Server copies are ${SHA}'s (ⓘ, ors, boards)`, () => {

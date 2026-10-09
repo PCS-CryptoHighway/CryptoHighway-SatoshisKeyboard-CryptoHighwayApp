@@ -58,14 +58,15 @@ const srcFiles = (dir: string): string[] =>
   )
 
 type Engel = { kod: string; seviye?: number; kademe?: string; gold?: number; usd?: number; keys?: number; haveKeys?: number; keysEarnable?: boolean }
-const ENGEL_REF = '9a2ed6a2'
+const ENGEL_REF = '6e300d8a'
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
   if (!PRESENT) return
   tmp = mkdtempSync(join(tmpdir(), 'w-paket-113-'))
   // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d);
-  // Server 136 (9a2ed6a2, web Blok 141) carries the same rules file.
+  // Server 136 (9a2ed6a2, web Blok 141) carries the same rules file; Server 146 (6e300d8a, web Blok 169): MASTER_TIER TR
+  // "<Kademe> klavye" (SOR-2), TRIAL / LEGEND_LOST EN "can't" (Not-3).
   const tar = execFileSync('git', ['-C', SERVER, 'archive', ENGEL_REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
@@ -180,8 +181,8 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
     expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
     // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d);
-    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged.
-    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `9a2ed6a2:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
+    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged; Server 146 (6e300d8a, web Blok 169) TR secici.trial "edilemez".
+    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `6e300d8a:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
     for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(at128(lang)))
     expect(Object.keys(at128('en'))).toEqual(Object.keys(serverGroup('en', 'ors')))
   })
@@ -225,14 +226,9 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
   })
 })
 
-// Web Blok 141 (Blok 140 SOR-2, KARAR 57 d): the web's TR MASTER_TIER line says "<Tier> klavye" one step before the
-// Server (engel.rules:220, its SOR-2 slice). Narrow, reasoned, self-closing: the Server text at the pin must still say
-// "Keyboard" — the day the pin moves to a Server that says "klavye", this turns red and the exception is deleted.
-const aheadOfServer = (code: string, lang: string, server: string): string => {
-  if (code !== 'MASTER_TIER' || lang !== 'tr') return server
-  expect(server, 'the Server took SOR-2: delete this exception').toMatch(/ Keyboard için /)
-  return server.replace(/ Keyboard için /, ' klavye için ')
-}
+// Web Blok 141 (Blok 140 SOR-2, KARAR 57 d) had a narrow exception here: the web's TR MASTER_TIER said "<Tier> klavye"
+// one step before the Server. Web Blok 169: the pin moved to Server 146 (6e300d8a, its SOR-2 slice ce06611b), the
+// exception turned red as written and is gone — every refusal is engelMetni byte for byte again.
 
 describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni byte for byte', () => {
   const CASES: Array<[string, Engel, Record<string, unknown>]> = [
@@ -248,7 +244,7 @@ describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni
   ]
   for (const lang of LANGS)
     for (const [code, e, params] of CASES)
-      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(aheadOfServer(code, lang, engelMetni(e)[lang])))
+      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(engelMetni(e)[lang]))
 })
 
 // ── L · Legend ────────────────────────────────────────────────────────────────────────────────────────────────────

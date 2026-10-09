@@ -69,7 +69,7 @@ describe(`A · the web mirrors Server Blok 146 (${SHA})`, () => {
         stdio: ['ignore', 'pipe', 'pipe'],
       })
     expect(run).not.toThrow()
-  })
+  }, 60_000)
 
   it.skipIf(!PRESENT)('A2 ors EN+TR are 146 verbatim; secici.trial says "edilemez"', () => {
     for (const lang of ['en', 'tr'] as const)
@@ -78,8 +78,8 @@ describe(`A · the web mirrors Server Blok 146 (${SHA})`, () => {
   })
 
   it.skipIf(!PRESENT)('A2 ⓘ forge.trial EN quotes the screen line with "can\'t" (Not-3)', () => {
-    const page = JSON.parse(show('src/content/sk/info/forge.icerik.json')) as Record<string, { prototip?: string }>
-    const proto = Object.values(page).find((p) => p?.prototip?.includes('Trial keyboards'))?.prototip
+    const page = JSON.parse(show('src/content/sk/info/forge.icerik.json')) as { sayfalar: Record<string, { prototip?: string }> }
+    const proto = page.sayfalar['forge.trial']?.prototip
     expect(proto).toContain('“Trial keyboards can\'t be reforged.”')
     expect(en('info', 'forge.trial.connects.here')).toBe(proto)
     expect(en('info', 'forge.trial.connects.here')).toContain(en('ors', 'engel.trial'))

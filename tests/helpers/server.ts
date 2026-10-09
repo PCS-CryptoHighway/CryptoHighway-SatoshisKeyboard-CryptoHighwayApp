@@ -19,7 +19,7 @@ export function serverNote(dir: string, ref: string): string {
       git(dir, ['merge-base', '--is-ancestor', SERVER_PIN, ref])
       return ''
     } catch {
-      return `Server ${ref} (${sha}) does not hold ${SERVER_PIN.slice(0, 8)}, the commit the web mirrors: that Server line is not merged into ${ref} yet, so this red closes when it is. Measure the web now with SK_SERVER_DIR=../Server-136 SK_SERVER_REF=${SERVER_PIN.slice(0, 8)}.`
+      return `Server ${ref} (${sha}) does not hold ${SERVER_PIN.slice(0, 8)}, the commit the web mirrors: that Server line is not merged into ${ref} yet, so this red closes when it is. Measure the web now with SK_SERVER_DIR=../Server-146 SK_SERVER_REF=${SERVER_PIN.slice(0, 8)}.`
     }
   } catch {
     return `Server ref ${ref} not found in ${dir}.`
