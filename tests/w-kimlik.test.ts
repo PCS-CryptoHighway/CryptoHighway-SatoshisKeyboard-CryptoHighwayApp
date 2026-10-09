@@ -488,7 +488,8 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
   })
 
   it('R5 Blok 151 files are untouched on this branch (StrikeStage, LeaderboardSlide, api/strike, sk-core field)', () => {
-    const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', '5bff048', '--', 'src/screens/onboarding/StrikeStage.tsx', 'src/screens/onboarding/LeaderboardSlide.tsx', 'src/api/strike.ts', 'packages/sk-core/src/rules/field.ts'], { encoding: 'utf8' })
+    // Blok 151 landed on top (7c4596c → w-strike-sunucu): the claim is about this slice's own commits, its tip 7c4596c.
+    const changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', '5bff048', '7c4596c', '--', 'src/screens/onboarding/StrikeStage.tsx', 'src/screens/onboarding/LeaderboardSlide.tsx', 'src/api/strike.ts', 'packages/sk-core/src/rules/field.ts'], { encoding: 'utf8' })
     expect(changed.trim()).toBe('')
   })
 })

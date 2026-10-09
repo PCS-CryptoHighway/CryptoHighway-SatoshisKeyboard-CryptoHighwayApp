@@ -16,6 +16,10 @@
 //      D2 the new TR lines are listed unapproved (KARAR 81), EN key order.
 //   I  the words are the iOS canon (SKUyanis.strings en/tr, IOS-k88 b139eef4), byte for byte but the placeholder.
 //   J  the presenter jump builds the Server shape (real costs, no local gold), never the product path.
+//   G  Blok 152's contract (sk-w3-kimlik 7c4596c, src/api/auth.ts): with sign-in set up and no session the keys open,
+//      and the press makes the guest (`ensureGuestSession`) before the gate and the strike; each refusal reason is one
+//      player line (unconfigured = the wallet's own "not set up on this build" line, offline = "Couldn't reach the game
+//      server."); a build without sign-in keeps the keys closed and says so.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -45,6 +49,7 @@ import { ResultCard, StrikeLive, StrikeOffer } from '../src/screens/onboarding/S
 import { LeaderboardSlide } from '../src/screens/onboarding/LeaderboardSlide'
 import { jumpToBeat, PRESENTER_FEE_BPS } from '../src/screens/onboarding/jump'
 import { useGame } from '../src/store/store'
+import { useAuth } from '../src/api/auth'
 import { usePrices } from '../src/store/prices'
 
 // The cards are rendered with react-dom/server, which reads a store through its server snapshot (zustand: the INITIAL
@@ -60,6 +65,16 @@ vi.mock('zustand', async (importOriginal) => {
   const create = ((init?: StateCreator<unknown>) => (init ? make(init) : make)) as unknown as typeof z.create
   return { ...z, create }
 })
+
+// The press's guest (api/auth.ts ensureGuestSession): Firebase is not reached here; each test says what it answers.
+const guest = vi.hoisted(() => ({ calls: 0, answer: (): Promise<unknown> => Promise.resolve({ ok: false, reason: 'unconfigured' }) }))
+vi.mock('../src/api/auth', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  ensureGuestSession: () => {
+    guest.calls++
+    return guest.answer()
+  },
+}))
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -193,6 +208,9 @@ const KB = { current: null }
 
 beforeEach(() => {
   useOnboarding.getState().reset()
+  useAuth.setState({ status: 'unconfigured' })
+  guest.calls = 0
+  guest.answer = () => Promise.resolve({ ok: false, reason: 'unconfigured' })
 })
 afterEach(() => {
   stopStrikeFlow()
@@ -340,7 +358,7 @@ async function opened(routes: Record<string, Reply | Reply[]>, handle?: string):
 }
 
 describe('A · First Strike runs on the server', () => {
-  it('A0 no session: the keys are closed and say why; nothing is asked', async () => {
+  it('A0 no session and no sign-in on this build: the keys are closed and say why; nothing is asked', async () => {
     const calls = serve({})
     await loadStrikeGate()
     expect(o().gate).toBe('closed')
@@ -349,11 +367,12 @@ describe('A · First Strike runs on the server', () => {
     expect(o().beat).toBe('strike-offer')
     expect(await postStrike('long')).toEqual({ ok: false, reason: 'signed-out' })
     expect(calls).toHaveLength(0)
+    expect(guest.calls).toBe(0)
     const offer = html(createElement(StrikeOffer, { kbRef: KB }))
-    expect(unescape(offer)).toContain("First strike isn't open yet.")
+    expect(unescape(offer)).toContain("Sign-in isn't set up on this build.")
     expect(offer.match(/<button[^>]*disabled=""/g)?.length).toBe(2)
     setLang('tr')
-    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('İlk strike henüz açık değil.')
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('Giriş bu derlemede kurulu değil.')
   })
 
   it('A1 the gate is GET /sk/onboarding for this account: 200 opens it, 404 closes it', async () => {
@@ -361,6 +380,7 @@ describe('A · First Strike runs on the server', () => {
     serve({ 'GET /sk/onboarding': refusal(404, 'NOT_FOUND') })
     await loadStrikeGate()
     expect(o().gate).toBe('closed')
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain("First strike isn't open yet.")
     serve(GATE)
     await loadStrikeGate()
     expect(o().gate).toBe('open')
@@ -649,7 +669,7 @@ describe('D · the breakdown is the server’s numbers', () => {
     }
     // Exactly Blok 141's four (w-details-125 T5) and this slice's, in the EN order.
     const blok141 = ['board.title', 'result.beat', 'result.ranking', 'result.noField']
-    expect(ledger).toEqual(Object.keys(en).filter((k) => blok141.includes(k) || NEW_KEYS.includes(k)))
+    expect(ledger).toEqual(Object.keys(en).filter((k) => blok141.includes(k) || NEW_KEYS.includes(k) || GUEST_KEYS.includes(k)))
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').strike ?? []).toEqual([])
   })
 })
@@ -736,5 +756,110 @@ describe('J · the presenter jump builds the Server shape (DEV only), with real 
     expect(o().strike?.live).toMatchObject({ status: 'OPEN', live: true, price: 62000 })
     expect(o().strike!.live!.pnlNet!).toBeLessThan(0) // opened and marked at the same price: the costs alone
     expect(text(createElement(StrikeLive, { kbRef: KB }))).toContain('Real costs: 0.10% per fill')
+  })
+})
+
+// ── G · the press makes the guest (Blok 152 contract) ──────────────────────────────────────────────────────────────
+
+const GUEST_LINES: Record<string, [string, string]> = {
+  unconfigured: ["Sign-in isn't set up on this build.", 'Giriş bu derlemede kurulu değil.'],
+  offline: ["Couldn't reach the game server.", 'Oyun sunucusuna ulaşılamadı.'],
+  closed: ["Guest accounts aren't open on the game server yet.", 'Oyun sunucusunda misafir hesabı henüz açık değil.'],
+  'signed-out': ["The game server didn't accept this sign-in. Try again.", 'Oyun sunucusu bu girişi kabul etmedi. Yeniden dene.'],
+  refused: ["The game server didn't open a guest account.", 'Oyun sunucusu misafir hesabı açmadı.'],
+  malformed: ["The game server's answer couldn't be read.", 'Oyun sunucusunun cevabı okunamadı.'],
+}
+const GUEST_KEYS = ['guest.closed', 'guest.signedOut', 'guest.refused', 'guest.malformed']
+
+describe('G · with sign-in set up, the press makes the guest, then the gate, then the strike', () => {
+  it('G1 no session, sign-in set up: the keys open and nothing is asked before the press', async () => {
+    useAuth.setState({ status: 'signed-out' })
+    const calls = serve({})
+    await loadStrikeGate()
+    expect(o().gate).toBe('guest')
+    expect(calls).toHaveLength(0)
+    const offer = html(createElement(StrikeOffer, { kbRef: KB }))
+    expect(offer).not.toMatch(/disabled=""/)
+    expect(unescape(offer)).not.toMatch(/isn't open yet|isn't set up/)
+  })
+
+  it('G2 the press: one guest, then GET /sk/onboarding, then POST the strike', async () => {
+    useAuth.setState({ status: 'signed-out' })
+    guest.answer = async () => {
+      signIn()
+      return { ok: true }
+    }
+    const calls = serve({ ...GATE, 'POST /sk/onboarding/strike': ok(OPEN, 201) })
+    await loadStrikeGate()
+    o().patch({ beat: 'strike-offer' })
+    vi.useFakeTimers()
+    startStrike('short')
+    expect(o().beat).toBe('strike-live')
+    await vi.advanceTimersByTimeAsync(TRANSFORM_MS)
+    expect(guest.calls).toBe(1)
+    expect(calls.map((c) => `${c.method} ${c.path}`).slice(0, 2)).toEqual(['GET /sk/onboarding', 'POST /sk/onboarding/strike'])
+    expect(calls[1]!.body).toEqual({ side: 'short' })
+    expect(o().strike?.open).toEqual(OPEN)
+  })
+
+  it('G2 a session already there: no second guest', async () => {
+    const calls = await opened({})
+    expect(guest.calls).toBe(0)
+    expect(count(calls, 'POST /sk/onboarding/strike')).toBe(1)
+  })
+
+  it('G3 every refusal reason is one player line, EN and TR; nothing is opened', async () => {
+    for (const [reason, [en, tr]] of Object.entries(GUEST_LINES)) {
+      useOnboarding.getState().reset()
+      useAuth.setState({ status: 'signed-out' })
+      guest.answer = async () => ({ ok: false, reason })
+      const calls = serve({ ...GATE, 'POST /sk/onboarding/strike': ok(OPEN, 201) })
+      await loadStrikeGate()
+      o().patch({ beat: 'strike-offer' })
+      vi.useFakeTimers()
+      startStrike('long')
+      await vi.advanceTimersByTimeAsync(TRANSFORM_MS)
+      expect(o().beat, reason).toBe('strike-offer')
+      expect(o().guestNote, reason).toBe(reason)
+      expect(calls, reason).toHaveLength(0)
+      if (reason === 'unconfigured') expect(o().gate).toBe('closed')
+      expect(text(createElement(StrikeOffer, { kbRef: KB })), reason).toContain(en)
+      setLang('tr')
+      expect(text(createElement(StrikeOffer, { kbRef: KB })), reason).toContain(tr)
+      setLang('en')
+      stopStrikeFlow()
+      vi.useRealTimers()
+    }
+  })
+
+  it('G4 a guest made, the module closed for it: back to the offer, "isn’t open yet", no strike', async () => {
+    useAuth.setState({ status: 'signed-out' })
+    guest.answer = async () => {
+      signIn()
+      return { ok: true }
+    }
+    const calls = serve({ 'GET /sk/onboarding': refusal(404, 'NOT_FOUND') })
+    await loadStrikeGate()
+    o().patch({ beat: 'strike-offer' })
+    vi.useFakeTimers()
+    startStrike('long')
+    await vi.advanceTimersByTimeAsync(TRANSFORM_MS)
+    expect(o().beat).toBe('strike-offer')
+    expect(o().strikeNote).toBe('modulKapali')
+    expect(count(calls, 'POST /sk/onboarding/strike')).toBe(0)
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain("First strike isn't open yet.")
+  })
+
+  it('G5 one line per role: unconfigured is the wallet’s line, offline the strike’s; the new lines are listed unapproved, live words only', () => {
+    const src = read('src/api/strike.ts') + read('src/screens/onboarding/StrikeStage.tsx')
+    expect(src).toContain("unconfigured: 'wallet:closed.build'")
+    expect(src).toContain("offline: 'strike:error.net'")
+    const en = json<Record<string, string>>('src/i18n/en/strike.json')
+    const tr = json<Record<string, string>>('src/i18n/tr/strike.json')
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').strike ?? []
+    for (const k of GUEST_KEYS) {
+      expect(ledger, k).toContain(k)
+      expect(`${en[k]} ${tr[k]}`, k).not.toMatch(/offline|çevrimdışı|simulat|simüle|stale|bayat|demo\b/i)
+    }
   })
 })
