@@ -8,7 +8,6 @@ import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { CHAT_AFTER_LOSS, CHAT_AFTER_WIN, makeHandle } from '@ch/sk-core/rules/handles'
-import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useCrowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
@@ -71,9 +70,6 @@ export function LeaderboardSlide() {
               <li key={row.handle} className="flex items-center justify-between gap-2 tabular-nums">
                 <span className="w-8 text-amber-dim">#{i + 1}</span>
                 <span className="min-w-0 flex-1 truncate">{row.handle}</span>
-                <span className="hidden text-[10px] text-amber-faint sm:inline">
-                  {tierName(row.tier)} +{row.plus}
-                </span>
                 <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct, currentLang())}</span>
               </li>
             ))}

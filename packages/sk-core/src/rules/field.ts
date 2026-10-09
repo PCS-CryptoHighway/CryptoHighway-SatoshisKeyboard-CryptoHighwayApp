@@ -28,7 +28,11 @@ export function sampleKeyboard(rng: Rng): { tier: Tier; plus: number; leverage: 
   return { tier: 'standard', plus: 0, leverage: 1 }
 }
 
-export type StrikeTopRow = { handle: string; tier: Tier; plus: number; pnlPct: number }
+// The game server's First Strike field (Server sk-onboarding/strike.rules.ts `Alan` + `playersLive`, strike.service.ts
+// StrikeSonucu.field): a row is a handle and a net percent — the server sends no keyboard. `percentile` is null when
+// nobody else struck in the window; `playersLive` is null when the online set could not be read. The web parses it in
+// src/api/strike.ts; the generator below (SIM_CROWD developer branch) answers the same shape.
+export type StrikeTopRow = { handle: string; pnlPct: number }
 
 // The First Strike field's window in hours, as the game server counts it (Server sk-onboarding/strike.rules.ts
 // `ALAN_PENCERE_MS` = 24 h; its field DTO says `windowHours`). The board and the result name this window (DERSLER
@@ -36,9 +40,9 @@ export type StrikeTopRow = { handle: string; tier: Tier; plus: number; pnlPct: n
 // words for the lines drawn before (or without) one. tests/w-details-125 S3 holds it to the Server source.
 export const STRIKE_WINDOW_HOURS = 24
 
-export type StrikeField = { strikers: number; windowHours: number; percentile: number; rankAtZero: number; rankAfter: number; top: StrikeTopRow[] }
+export type StrikeField = { strikers: number; windowHours: number; percentile: number | null; rankAtZero: number; rankAfter: number; top: StrikeTopRow[]; playersLive: number | null }
 
-// Everyone who took a First Strike in the same minute: the same trial keyboard, costs gifted to all.
+// Everyone who took a First Strike in the same minute: the same trial keyboard, the same real costs (KARAR 3).
 // Results differ by direction, by which 15 seconds of the minute they caught and by the price path.
 // (SIM_CROWD developer branch only; the board it fills names the server's window.)
 export function strikeField(args: {
@@ -66,7 +70,7 @@ export function strikeField(args: {
     else if (pnl < args.playerPnlPct) below++
     if (pnl > 0) aboveZero++
     if (top.length < 3 || pnl > top[top.length - 1].pnlPct) {
-      top.push({ handle: '', tier, plus, pnlPct: pnl })
+      top.push({ handle: '', pnlPct: pnl })
       top.sort((a, b) => b.pnlPct - a.pnlPct)
       if (top.length > 3) top.pop()
     }
@@ -74,7 +78,15 @@ export function strikeField(args: {
   const names = createRng(`${args.seed}:strike-names:${args.minuteKey}`)
   const taken = new Set<string>()
   for (const row of top) row.handle = makeHandle(names, taken)
-  return { strikers, windowHours: STRIKE_WINDOW_HOURS, percentile: Math.floor((below / strikers) * 100), rankAtZero: aboveZero + 1, rankAfter: above + 1, top }
+  return {
+    strikers,
+    windowHours: STRIKE_WINDOW_HOURS,
+    percentile: strikers === 0 ? null : Math.floor((below / strikers) * 100),
+    rankAtZero: aboveZero + 1,
+    rankAfter: above + 1,
+    top,
+    playersLive: args.playersLive,
+  }
 }
 
 export type BoardRow = { rank: number; handle: string; tier: Tier; plus: number; pnlPct: number; you: boolean }
