@@ -74,11 +74,9 @@ export function ItemPicker({ items }: { items: ForgeItems }) {
         ))}
       </div>
       <div>
-        {/* ⓘ forge.nft: the list is the game server's rows; ⓘ forge.trial joins it when a trial keyboard is listed. */}
+        {/* ⓘ forge.trial joins the heading when the list holds a trial keyboard (the row itself is a button). */}
         <h2 className="mb-1.5 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
-          <span className="flex items-center gap-1.5">
-            {t('ors:secici.klavyeler')} <Info id="forge.nft" />
-          </span>
+          <span>{t('ors:secici.klavyeler')}</span>
           {items.keyboards.some((k) => k.trialEndsAt != null) && (
             <span className="flex items-center gap-1.5">
               {t('picker.badge.trial')} <Info id="forge.trial" />

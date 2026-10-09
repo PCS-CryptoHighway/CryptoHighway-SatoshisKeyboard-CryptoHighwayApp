@@ -6,9 +6,9 @@
 //   T  ⓘ forge.trial (both meanings of "trial" in the Quantum Reforge) had no ⓘ button anywhere on the web — the only
 //      Forge page with no caller. It now sits on the keyboard list's heading in the Forge picker whenever that list
 //      holds a trial keyboard (the row that carries the TRIAL badge and "can't be reforged"). The page reads the
-//      server's own line (ors:engel.trial); no local trial is started from it. The same sweep found ⓘ forge.nft
-//      ("Your items stay in the game") with no caller either (iOS has none for both); it now sits on the same heading,
-//      always: the list is the player's keyboards as the game server holds them.
+//      server's own line (ors:engel.trial); no local trial is started from it. The same sweep found ⓘ forge.nft with no
+//      caller either; it stays so on purpose: its live rows read the local NFT design prices and this browser's
+//      balances (tests/demo-zincir CHAIN_INFO_IDS, KARAR 75 a) — it opens when the server serves those rows.
 //   F  KARAR 3 — 0.1 % per fill (SK_FEE_BPS 10, Blok 161). sk-core's own tests still built a BTC market at the
 //      prototype's 6 bps; they now read the game's table (MARKET_BY_ID), so no fee number is written twice.
 import { readFileSync } from 'node:fs'
@@ -48,7 +48,7 @@ describe('T · ⓘ forge.trial has a button in the Forge', () => {
   it('T1 a list holding a trial keyboard carries ⓘ forge.trial', async () => {
     for (const lang of ['en', 'tr']) {
       await i18n.changeLanguage(lang)
-      expect(picker([keyboard({ trialEndsAt: '2026-10-10T00:00:00Z' })]), lang).toContain('data-info-id="forge.trial"')
+      expect(picker([keyboard({ trialEndsAt: 'ends' })]), lang).toContain('data-info-id="forge.trial"')
     }
   })
 
@@ -58,17 +58,16 @@ describe('T · ⓘ forge.trial has a button in the Forge', () => {
   })
 
   it('T3 the ⓘ is not nested in the row button (one button per control)', () => {
-    const html = picker([keyboard({ trialEndsAt: '2026-10-10T00:00:00Z' })])
+    const html = picker([keyboard({ trialEndsAt: 'ends' })])
     expect(html).not.toMatch(/<button[^>]*>(?:(?!<\/button>).)*<button/s)
   })
 
-  it('T5 the keyboard list heading always carries ⓘ forge.nft', () => {
-    expect(picker([])).toContain('data-info-id="forge.nft"')
-    expect(picker([keyboard({})])).toContain('data-info-id="forge.nft"')
+  it('T5 ⓘ forge.nft stays shut (local NFT rows; demo-zincir CHAIN_INFO_IDS)', () => {
+    expect(picker([keyboard({ trialEndsAt: 'ends' })])).not.toContain('data-info-id="forge.nft"')
   })
 
-  it('T4 every Forge ⓘ page has a caller in the web source', () => {
-    const pages = Object.keys(JSON.parse(read('src/content/info/structure.json')) as Record<string, unknown>).filter((p) => p.startsWith('forge.'))
+  it('T4 every Forge ⓘ page but the chain one has a caller in the web source', () => {
+    const pages = Object.keys(JSON.parse(read('src/content/info/structure.json')) as Record<string, unknown>).filter((p) => p.startsWith('forge.') && p !== 'forge.nft')
     const src = ['Forge.tsx', 'forge/ItemPicker.tsx', 'forge/Recipe.tsx', 'forge/Anvil.tsx', 'forge/Fairness.tsx', 'forge/ForgeLog.tsx', 'Inventory.tsx'].map((f) => read(`src/screens/${f}`)).join('\n')
     expect(pages.filter((p) => !src.includes(`"${p}"`))).toEqual([])
   })
