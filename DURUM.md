@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-10 · Blok 186 (dal `w-ayna-180` ← w-ayna-166 538f836): web ayna ← Server 180 (220571a1) (orkestra 0cfd5750; Opus 5.5 · High) — main push YOK
+
+**Taban** (538f836, Server-180 @ 220571a1): `info-tr-al --check` 3 bayat dosya (en/tr info.json + source.json). Server 180 SOR-J: 11 ⓘ `urun` satırı (web aynalamaz, yapımcı notu) + oyuncuya görünen tek satır `terminal.feed.tradeoffs.1` EN+TR.
+- 🔴 nöbet `tests/w-ayna-180.test.ts` A1–A2 · T1–T4 (6 kırmızı).
+
 ## 2026-10-09 · Blok 176 (dal `w-ayna-166` ← w-kucuk-173 82b92db): web ayna ← Server 166 (b8bba9fa) (orkestra local_cad5a3e8; Opus 5.5 · High) — main push YOK
 
 **Taban** (82b92db, Server-166 @ b8bba9fa): 1 kırmızı `i18n-parite` + `info-tr-al --check` 9 bayat dosya.

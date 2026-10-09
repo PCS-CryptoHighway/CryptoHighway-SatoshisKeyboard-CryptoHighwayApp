@@ -1,0 +1,52 @@
+// Web Blok 186 (w-ayna-180): the web mirrors Server Blok 180 (220571a1).
+//   A  the server catalog moved (SOR-J: terminal.feed's second tradeoff names the one price source the server reads,
+//      Binance, and says it goes OFFLINE with no fallback; the other ten SOR-J lines are `urun` builder notes, which the
+//      web never mirrors): scripts/info-tr-al.ts --check is clean against it, and source.json names that commit.
+//   T  the player-visible line, EN and TR, word for word; the old "Jupiter prices / free plan" line is gone, and so
+//      is its KARAR 22 kept-phrase exception (a stale exception fails tests/urun-yuzeyi.test.ts).
+//
+// The Server is read from git (SK_SERVER_DIR, SK_SERVER_REF); no Server = skipped.
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import map from '../src/i18n/surface-map.json'
+import { serverPresent } from './helpers/server'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
+const REF = process.env.SK_SERVER_REF ?? 'origin/sk'
+const PRESENT = serverPresent(SERVER)
+const KEY = 'terminal.feed.tradeoffs.1'
+const EN = 'If Binance goes quiet for 5 seconds, the price shows OFFLINE and trading waits: there is no backup source.'
+const TR = 'Binance 5 saniye sessiz kalırsa fiyat ÇEVRİMDIŞI görünür ve işlem bekler: yedek kaynak yoktur.'
+const info = (lang: 'en' | 'tr') => JSON.parse(read(`src/i18n/${lang}/info.json`)) as Record<string, string>
+
+describe('A · the mirror is the Server 180 catalog', () => {
+  it.skipIf(!PRESENT)('A1 info-tr-al --check is clean', () => {
+    const run = () => execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: REF }, encoding: 'utf8', stdio: 'pipe' })
+    expect(run).not.toThrow()
+  })
+
+  it('A2 source.json names Server 220571a1', () => {
+    const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
+    expect(source.server.commit.startsWith('220571a1')).toBe(true)
+  })
+})
+
+describe('T · terminal.feed says OFFLINE, no backup source', () => {
+  it('T1 EN line word for word', () => expect(info('en')[KEY]).toBe(EN))
+  it('T2 TR line word for word', () => expect(info('tr')[KEY]).toBe(TR))
+  it('T3 no catalog line keeps the old free-plan sentence', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const hits = Object.entries(info(lang)).filter(([, v]) => /free plan may not keep up|ücretsiz plan yetişemeyebilir/.test(v))
+      expect(hits, lang).toEqual([])
+    }
+  })
+  it('T4 the KARAR 22 kept phrase for that line is gone (EN and TR)', () => {
+    const keep = (map as { keep: Record<string, Record<string, unknown>> }).keep
+    expect(keep.en[`info:${KEY}`]).toBeUndefined()
+    expect(keep.tr[`info:${KEY}`]).toBeUndefined()
+  })
+})
