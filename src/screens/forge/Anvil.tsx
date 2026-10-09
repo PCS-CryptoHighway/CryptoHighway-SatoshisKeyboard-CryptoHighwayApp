@@ -9,7 +9,7 @@ import { play, unlockAudio } from '../../fx/audio'
 import { i18n as i18nGlobal, t as tGlobal, useTranslation } from '../../i18n'
 import { emit } from '../../fx/particles'
 import { fmtLeverage, keyboardName, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
-import type { ApiResult } from '../../api/client'
+import { saidByServer, type ApiResult } from '../../api/client'
 import type { ForgeLogEntry, ForgePreview, SkKeyboard } from '../../api/ekonomi'
 import { hotStreak, strikeForge, type Answer } from '../../store/sunucu/ekonomi'
 import { useForgeSelection } from './forgeSelection'
@@ -33,26 +33,26 @@ function HammerIcon() {
 }
 
 // The Server's rule codes whose line needs no number (engel.rules engelMetni, byte for byte in the forge catalog).
-// MASTER_LEVEL and MASTER_TIER carry a level or a tier: the refusal's own words say them (details.en / details.tr).
+// MASTER_LEVEL and MASTER_TIER carry a level or a tier: the refusal's own words say them (details.en / details.tr);
+// without them the Server catalog `ors` names the blocker without the number.
 const PLAIN_BLOCKERS = ['TRIAL', 'MAX', 'MASTER_MISSING', 'LEGEND_LOST'] as const
 const WORDED_BLOCKERS = ['MASTER_LEVEL', 'MASTER_TIER'] as const
 
-// A blocker refusal carries the Server's own sentence in both languages (forge.service engelHatasi: { blocker, en, tr }).
+// A blocker refusal carries the Server's own sentence in both languages (forge.service engelHatasi: { blocker, en, tr },
+// KARAR 85); the words count only for the code they name.
 export function serverWords(r: Extract<ApiResult<unknown>, { ok: false }>, lang: string): string | null {
-  const en = r.details?.en
-  const tr = r.details?.tr
-  if (typeof en !== 'string' || typeof tr !== 'string' || r.details?.blocker !== r.code) return null
-  return lang.startsWith('tr') ? tr : en
+  return r.details?.blocker === r.code ? saidByServer(r, lang) : null
 }
 
-// A refused strike, in one honest line: the server's own blocker text when it is one of its rule codes. A NO_* code
-// (KARAR 83) has no web copy: the preview's Server sentence when it is the same code, else the Server catalog `ors`.
+// A refused strike, in one honest line. The refusal's own Server words come first, for every code that carries them
+// (KARAR 85: fresher than the preview, which may have been read before the balances moved). Without them: the preview's
+// Server sentence when it is the same code, else the web's catalog copy of engelMetni, else the Server catalog `ors`
+// (a NO_* code has no web copy, KARAR 83). A raced strike ({ blocker } without words) lands here too.
 export function strikeRefusal(r: Extract<ApiResult<unknown>, { ok: false }>, pre: ForgePreview | null, lang: string): string {
+  const said = serverWords(r, lang)
+  if (said) return said
   if (pre && r.code && r.code === pre.blocker) return blockerLine(pre, lang) ?? r.code
-  if (r.code && (WORDED_BLOCKERS as readonly string[]).includes(r.code)) {
-    const said = serverWords(r, lang)
-    if (said) return said
-  }
+  if (r.code && (WORDED_BLOCKERS as readonly string[]).includes(r.code)) return String(i18nGlobal.t(orsEngelKey(r.code), { lng: lang }))
   if (r.code && (PLAIN_BLOCKERS as readonly string[]).includes(r.code)) return tGlobal(`forge:strike.refused.${r.code}`)
   if (r.code === 'NO_GOLD' || r.code === 'NO_FUNDS' || r.code === 'NO_COPY_SCROLL' || r.code === 'NO_BOOST_SCROLL' || r.code === 'NO_KEYS') return String(i18nGlobal.t(orsEngelKey(r.code), { lng: lang }))
   // S2-k: the server's own blocker codes for the identical-item material; a raced strike answers one of them with

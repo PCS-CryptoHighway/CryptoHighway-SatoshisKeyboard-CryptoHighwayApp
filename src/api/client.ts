@@ -16,6 +16,16 @@ export type ApiFailure = 'signed-out' | 'closed' | 'refused' | 'offline' | 'malf
 // `details`: the server's own detail object on a refusal it explains (e.g. TRIGGER_INVALID `{ field }`), as it sent it.
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; reason: ApiFailure; status?: number; code?: string; details?: Record<string, unknown> }
 
+// KARAR 85 (Server Blok 125): a refusal the server marks open to the client may carry the player's sentence in both
+// languages, flat in `details` ({ <context>, en, tr }; core/types/error.ts oyuncuHatasi). A screen reads it first, in
+// the page language; without both words it keeps its own catalog line (KARAR 83 d: the fallback is never deleted).
+export function saidByServer(r: { details?: Record<string, unknown> }, lang: string): string | null {
+  const en = r.details?.en
+  const tr = r.details?.tr
+  if (typeof en !== 'string' || typeof tr !== 'string' || en === '' || tr === '') return null
+  return lang.startsWith('tr') ? tr : en
+}
+
 // Reads a response body into its contract type, or null when the shape is not the contract.
 export type Parse<T> = (body: unknown) => T | null
 

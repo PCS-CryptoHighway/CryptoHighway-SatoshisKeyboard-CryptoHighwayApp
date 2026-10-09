@@ -326,7 +326,11 @@ export function serverRefusal(r: ServerRefusal, ctx: { market: string; side?: Si
     case 'EQUIP_BUSY':
       return tGlobal(`terminalScreen:server.code.${r.code}`)
     case 'MATCH_MARKET':
-      return tGlobal('terminalScreen:server.code.MATCH_MARKET', { market: typeof r.details?.marketId === 'string' ? r.details.marketId : '—' })
+      // Server 136 opens the match's market (terminal.service istemciHatasi { marketId }, KARAR 85); an answer without
+      // it keeps the generic line rather than "played on —".
+      return typeof r.details?.marketId === 'string' && r.details.marketId !== ''
+        ? tGlobal('terminalScreen:server.code.MATCH_MARKET', { market: r.details.marketId })
+        : tGlobal('terminalScreen:server.refused', { code: r.code })
     default:
       return tGlobal('terminalScreen:server.refused', { code: r.code ?? String(r.status ?? '') })
   }

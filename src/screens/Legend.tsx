@@ -4,7 +4,7 @@ import { Dialog } from 'radix-ui'
 import { useState } from 'react'
 import type { TFunction } from 'i18next'
 import { CLAIM_BLOCKS, type Legend as LegendData } from '../api/topluluk'
-import type { ApiResult } from '../api/client'
+import { saidByServer, type ApiResult } from '../api/client'
 import type { Msg } from '../i18n/msg'
 import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
@@ -70,10 +70,14 @@ export const reasonLine = (legend: LegendData, lang: string): string | null => {
 
 const ACCOUNT_REFUSAL: readonly string[] = ['ACCOUNT_REQUIRED']
 
-// A refused handoff names the reason the Server has now (the legend is asked again); a code it no longer holds, or
-// another refusal, keeps the screen's generic line.
-async function refusalText(result: Extract<ApiResult<unknown>, { ok: false }>): Promise<Msg> {
+// A refused handoff names the reason in the Server's own words: the refusal carries them (efsane.service devirReddi
+// { reason, requirements, protectedUntil, en, tr }, KARAR 85) and they are said as they came, for their own reason.
+// Without them the legend is asked again and its reason now is said; a code it no longer holds, or another refusal,
+// keeps the screen's generic line.
+export async function refusalText(result: Extract<ApiResult<unknown>, { ok: false }>): Promise<Msg> {
   if (result.code && (CLAIM_BLOCKS as readonly string[]).includes(result.code)) {
+    const own = result.details?.reason === result.code ? saidByServer(result, currentLang()) : null
+    if (own) return own
     const fresh = await refreshServerLegend()
     const said = fresh?.ok && fresh.data.claim.block === result.code ? reasonLine(fresh.data, currentLang()) : null
     if (said) return said

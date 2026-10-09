@@ -1,5 +1,6 @@
-// A forge refusal without the Server's own sentence (a strike error carries only its code and the English message;
-// core/middlewares/error.ts sends no `details`): the line comes from the Server catalog `ors` (a verbatim copy), by the
+// A forge refusal without the Server's own sentence: since Server Blok 125 (KARAR 85) a strike refusal carries
+// `details { blocker, en, tr }` and Anvil reads that first; a raced strike ({ blocker } only), an older server or a
+// preview without `blockerText` lands here. The line comes from the Server catalog `ors` (a verbatim copy), by the
 // same table iOS reads (SKOrsServisi.swift › SKOrsEngelMetni). The Server keeps `ors:engel.copyyok`/`boostyok` byte for
 // byte its engelMetni (DERSLER KARAR 83 d); `engel.goldyok` and `hata.yetersiz` are its "price not known" lines. A code
 // the table does not know reads the general line, never an invented reason.

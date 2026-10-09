@@ -12,7 +12,7 @@ import { play, unlockAudio } from '../fx/audio'
 import { emit } from '../fx/particles'
 import { cosmeticBlurb, cosmeticKindLabel } from './cosmeticText'
 import { PACK_CURRENCIES, isPackCurrency, packAmount, type OpeningCurrency, type PackCatalogEntry, type PackCurrency, type PackOpening } from '../api/ekonomi'
-import type { ApiResult } from '../api/client'
+import { saidByServer, type ApiResult } from '../api/client'
 import { openGiftPack, openPack, sellBackOpen, sellBackPack, usePackCatalog, usePackOpenings } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
 import { currentLang } from '../i18n/lang'
@@ -41,8 +41,13 @@ function openingPriceText(amount: number, currency: OpeningCurrency): string | n
 const packName = (id: string) => (i18n.exists(`paket:ad.${id}`) ? tGlobal(`paket:ad.${id}`) : id)
 const oddsLabel = (packId: string, rowId: string) => (i18n.exists(`paket:oran.${packId}.${rowId}`) ? tGlobal(`paket:oran.${packId}.${rowId}`) : rowId)
 
-// One honest toast for a refused open or sell-back.
-function refusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
+// One honest toast for a refused open or sell-back. KEYS closed for packs is said in the Server's words (paket.service
+// keysKapali { currency, en, tr }, KARAR 85); without them the generic refusal, never an invented reason.
+export function packRefusal(r: Extract<ApiResult<unknown>, { ok: false }>): string {
+  if (r.code === 'PACK_CURRENCY_CLOSED') {
+    const said = saidByServer(r, currentLang())
+    if (said) return said
+  }
   if (r.code === 'INSUFFICIENT_GOLD') return t('packs:toast.needGold')
   if (r.code === 'INSUFFICIENT_H2O') return t('packs:toast.needH2o')
   if (r.code === 'BUYBACK_CLOSED') return t('packs:toast.sellBackClosed')
@@ -188,7 +193,7 @@ function Crate({ opening, onClose }: { opening: PackOpening; onClose: () => void
       pushToast({ tone: 'info', title: t('toast.soldBack.title', { price: openingPriceText(r.data.refund, r.data.currency) ?? fmtAmount(r.data.refund, currentLang(), 2) }), body: t('toast.soldBack.body') })
       onClose()
     } else {
-      pushToast({ tone: 'risk', title: refusal(r) })
+      pushToast({ tone: 'risk', title: packRefusal(r) })
     }
   }
 
@@ -285,7 +290,7 @@ export function Packs() {
     const r = await openPack(pack.id, currency)
     setBusy(false)
     if (!r.ok) {
-      pushToast({ tone: 'risk', title: refusal(r) })
+      pushToast({ tone: 'risk', title: packRefusal(r) })
       play('tick', { gain: 0.4 })
       return
     }
@@ -299,7 +304,7 @@ export function Packs() {
     const r = await openGiftPack()
     setBusy(false)
     if (!r.ok) {
-      pushToast({ tone: 'risk', title: refusal(r) })
+      pushToast({ tone: 'risk', title: packRefusal(r) })
       play('tick', { gain: 0.4 })
       return
     }
