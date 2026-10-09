@@ -1,0 +1,93 @@
+{
+  "origin": "http://127.0.0.1:5226/game",
+  "at": "2026-10-09T17:35:51.098Z",
+  "rows": [
+    {
+      "name": "offer",
+      "lang": "en",
+      "cta": true,
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "sheet",
+      "lang": "en",
+      "pressed": "pressed",
+      "status": "signed-out",
+      "sheet": "Connect your account\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nAPPLE OR GOOGLE\ni\nSign in with Apple\nYour gold, keyboard and results stay on this account — on every device.\none tap\nContinue with Google\nYour gold, keyboard and results stay on this account — on every device.\none tap",
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "confirm",
+      "lang": "en",
+      "pressed": "pressed",
+      "sheet": "Connect your account\n✕\n\nSign in with Apple or Google · one account on every device\ni\n\nAre you sure?\n\nSigning in with Apple links this account. Your gold, keyboard and results stay on it — on every device.\n\nYes, use Apple\nBack",
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "gate /fun/forge",
+      "lang": "en",
+      "bar": {
+        "text": "Connect account",
+        "w": 119,
+        "right": 359,
+        "clipped": false
+      },
+      "gateLine": null,
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "offer",
+      "lang": "tr",
+      "cta": true,
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "sheet",
+      "lang": "tr",
+      "pressed": "pressed",
+      "status": "signed-out",
+      "sheet": "Hesabını bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nAPPLE YA DA GOOGLE\ni\nApple ile giriş yap\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş\nGoogle ile devam et\nGold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda.\ntek dokunuş",
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "confirm",
+      "lang": "tr",
+      "pressed": "pressed",
+      "sheet": "Hesabını bağla\n✕\n\nApple ya da Google ile giriş · her cihazda tek hesap\ni\n\nEmin misin?\n\nApple ile giriş bu hesabı bağlar. Gold'un, klavyen ve sonuçların onda kalır — her cihazda.\n\nEvet, Apple kullan\nGeri",
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "gate /fun/forge",
+      "lang": "tr",
+      "bar": {
+        "text": "Hesabı bağla",
+        "w": 99,
+        "right": 359,
+        "clipped": false
+      },
+      "gateLine": null,
+      "walletWords": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "m0": "top bar + wallet sheet",
+      "step": "11. 33 s · Connect a wallet",
+      "opened": "Connect wallet"
+    }
+  ]
+}
