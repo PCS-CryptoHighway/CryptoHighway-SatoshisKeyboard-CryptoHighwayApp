@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-09 · Blok 169 EK (aynı dal `w-ayna-146`): TR onay okuması 3 uygulaması — Denetim Blok 168 §L WEB (1)–(5), (7) + §D + §E, DERSLER KARAR 89 (orkestra local_af16d957; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** `DENETIM-TR-ONAY-3-2026-10-09.md` §A (82 satır: 79 ONAY · 3 DÜZELT W33/W42/W56) · §D (sonuç kartı tek kanon = iOS; "Başa baş" yalnız break-even) · §E (`identity.ai` = iOS `uyanis.kimlik.ai`) · iOS `IOS-i18n-163` 851cba42 `SKUyanis.strings` (salt okunur). (6) info.json J1–J9 / "düz dahil" / "Gold'u" → Server 166 sonrası ayrı dilim, bu turda yok.
+- Okuma kaydı `karne/web/tr-onay-168/okuma.json`: 82 satır, 6e84d2d defter sırası, W-numarası + hüküm (denetimin §A tablosundan çıkarıldı; defterle küme ve sıra birebir).
+- 🔴 nöbet `tests/w-tr-onay-168.test.ts` O1–O5: 15 test, **13 kırmızı** (O1 kayıt yeşil).
+
 ## 2026-10-09 · `w-ayna-146` ← `w-kucuk-161` 6e84d2d: info-tr-al / ors aynası + Server pin ← Server Blok 146 (6e300d8a), worktree `CryptoHighwayApp-w-ayna-146` (orkestra local_af16d957, Web Blok 169; Opus 5.5 · High) — main push YOK
 
 **Kaynak:** Server `Server-146` @ 6e300d8a (salt okunur; ⊇ 136 9a2ed6a2) — Blok 140 TR onay okuması 2 (SOR-2 MASTER_TIER "klavye için" · SOR-3 `ors:secici.trial` "edilemez" · Not-3 engel EN "can't" + ⓘ forge.trial prototip). Ölçüm ortamı her komutta açık: `SK_SERVER_DIR=../Server-146 SK_SERVER_REF=6e300d8a`.

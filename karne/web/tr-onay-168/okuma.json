@@ -1,0 +1,417 @@
+{
+ "note": "Independent TR reading of the web unapproved ledger (KARAR 81 c): Denetim Blok 168, DENETIM-TR-ONAY-3-2026-10-09.md §A. ONAY = leaves the ledger; DÜZELT = rewritten, stays listed (the writer does not approve). Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-3-2026-10-09.md §A",
+ "anlik": "6e84d2d",
+ "satirlar": [
+  {
+   "w": "W1",
+   "id": "forge:strike.refused.MASTER_TIER",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W2",
+   "id": "forge:picker.keyboard.trial",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W3",
+   "id": "forge:picker.keyboard.trialEnded",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W4",
+   "id": "forge:noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W5",
+   "id": "forge:picker.master.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W6",
+   "id": "strike:offer.closed",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W7",
+   "id": "strike:error.price",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W8",
+   "id": "strike:error.open",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W9",
+   "id": "strike:error.net",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W10",
+   "id": "strike:guest.closed",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W11",
+   "id": "strike:guest.signedOut",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W12",
+   "id": "strike:guest.refused",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W13",
+   "id": "strike:guest.malformed",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W14",
+   "id": "strike:live.closing",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W15",
+   "id": "strike:live.fee",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W16",
+   "id": "strike:costs.feeRate",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W17",
+   "id": "strike:costs.openPaid",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W18",
+   "id": "strike:live.offline",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W19",
+   "id": "strike:live.noClose",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W20",
+   "id": "strike:result.beat",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W21",
+   "id": "strike:result.ranking",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W22",
+   "id": "strike:result.first",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W23",
+   "id": "strike:result.void",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W24",
+   "id": "strike:result.gross",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W25",
+   "id": "strike:result.costs",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W26",
+   "id": "strike:result.net",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W27",
+   "id": "strike:result.moved",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W28",
+   "id": "strike:result.breakEven",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W29",
+   "id": "strike:board.title",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W30",
+   "id": "strike:board.empty",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W31",
+   "id": "strike:board.empty.why",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W32",
+   "id": "strike:board.how",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W33",
+   "id": "strike:result.noField",
+   "hukum": "DÜZELT"
+  },
+  {
+   "w": "W34",
+   "id": "wallet:sheet.description.account",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W35",
+   "id": "wallet:sheet.apple",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W36",
+   "id": "wallet:sheet.google",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W37",
+   "id": "wallet:sheet.account.note",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W38",
+   "id": "wallet:confirm.account.body",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W39",
+   "id": "wallet:confirm.birthDate",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W40",
+   "id": "wallet:confirm.birthDate.note",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W41",
+   "id": "wallet:script.server",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W42",
+   "id": "wallet:closed.build",
+   "hukum": "DÜZELT"
+  },
+  {
+   "w": "W43",
+   "id": "wallet:closed.server",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W44",
+   "id": "wallet:error.cancelled",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W45",
+   "id": "wallet:error.popup",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W46",
+   "id": "wallet:error.identityTaken",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W47",
+   "id": "wallet:error.proof",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W48",
+   "id": "wallet:error.emailTaken",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W49",
+   "id": "wallet:error.birthDate",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W50",
+   "id": "wallet:error.underage",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W51",
+   "id": "wallet:error.unreachable",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W52",
+   "id": "wallet:linked.switched",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W53",
+   "id": "wallet:linked.continue",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W54",
+   "id": "wallet:offer.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W55",
+   "id": "wallet:sheet.title.account",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W56",
+   "id": "wallet:identity.ai",
+   "hukum": "DÜZELT"
+  },
+  {
+   "w": "W57",
+   "id": "arcadeScreen:desk.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W58",
+   "id": "arena:duel.error.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W59",
+   "id": "arena:royale.error.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W60",
+   "id": "community:vote.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W61",
+   "id": "eventsScreen:list.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W62",
+   "id": "inventory:noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W63",
+   "id": "launch:error.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W64",
+   "id": "launch:form.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W65",
+   "id": "launch:buy.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W66",
+   "id": "lfk:focus.error.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W67",
+   "id": "lfk:focus.connectToStart",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W68",
+   "id": "manipulation:ticket.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W69",
+   "id": "packs:noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W70",
+   "id": "social:chat.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W71",
+   "id": "terminalScreen:board.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W72",
+   "id": "terminalScreen:ranked.connect",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W73",
+   "id": "terminalScreen:order.noKeyboard",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W74",
+   "id": "terminalScreen:dock.noKeyboard",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W75",
+   "id": "agent:balance.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W76",
+   "id": "agent:quests.noWallet",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W77",
+   "id": "account:wallet.none",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W78",
+   "id": "account:walletKind.phantom",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W79",
+   "id": "account:walletKind.jupiter",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W80",
+   "id": "account:walletKind.metamask",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W81",
+   "id": "liveAccount:starter.waiting",
+   "hukum": "ONAY"
+  },
+  {
+   "w": "W82",
+   "id": "appbar:connect",
+   "hukum": "ONAY"
+  }
+ ]
+}
