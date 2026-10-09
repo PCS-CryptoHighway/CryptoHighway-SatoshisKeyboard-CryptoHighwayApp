@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-strike-sunucu` ← `w-details-125` 5bff048: First Strike sunucuya (`POST/GET /sk/onboarding/strike`, close), worktree `CryptoHighwayApp-w-strike-sunucu`, Vite 5225 · başsız Chrome 9405 (orkestra local_e43779f3, Web Blok 151 = 148-kod; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** `MIMARI-NOT-WEB-FIRST-STRIKE-2026-10-09.md` §1 sözleşme + §4 plan · Server `Server-136` @ 9a2ed6a2 · iOS `IOS-k88` @ b139eef4 (SKUyanis.strings kanon) · RN `RN-activity-2` @ e5ce519 · DERSLER KARAR 3 · 10 · 81 · 85 · 88. Paralel: web Blok 152 (G · W3-kimlik) — `auth.ts`, `realTx.ts`, `WalletSheet.tsx`, Firebase'e dokunulmaz; oturum yalnız `session.ts` okuyucusundan. Taban: tsc 0 · `vitest run` (Server-136 9a2ed6a2) **1197 geçti · 1 atlandı · 0 kırmızı**.
+- 🔴 nöbet `tests/w-strike-sunucu.test.ts` (K1–K4 · A0–A7 · R1–R6 · D1–D2 · I · J): dosya kırmızı (modüller yok: `api/strike.ts`, `onboarding/strikeFlow.ts`).
+
 ## 2026-10-09 · `sk-w3-kimlik` ← `w-details-125` 5bff048: W3-kimlik — web oturumu (Firebase Web SDK, misafir + Apple/Google bağlama), worktree `CryptoHighwayApp-kimlik`, Vite 5190 · başsız Chrome 9407 (orkestra local_e43779f3, Web Blok 152; Fable 5.1 · High) — main push YOK
 
 **Kaynak:** Server `Server-136` @ 9a2ed6a2 (S-web-1 **yapılmış**: WEB misafirinde `birthDate` isteğe bağlı, WEB kapsamı GUEST_ENABLED + SK_BOOTSTRAP_ENABLED + SK_WEB_ENABLED) · `WEB-MIMARI-NOTU.md` §8 G · `MIMARI-NOT-WEB-FIRST-STRIKE-2026-10-09.md` · DERSLER KARAR 16 · 22 · 36 · 81 · 88 · plan §0.3 Uyanış + Canlı dil. **Ek mimari not:** `MIMARI-NOT-WEB-KIMLIK-2026-10-09.md` (kökte; 09-28 notuyla dört fark: S-web-1 bitmiş · bağlama ucu `POST /sk/wallet/link` zaten web'de (`/users/me/link` çağrılmaz) · oturum okuyucuları hazır · `firebase` 13.0.0 eklendi).
