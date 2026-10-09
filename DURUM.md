@@ -3,6 +3,11 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-09 · `w-tr-klavye-128` ← `w-tr-taslak-temiz` 6e965ab: Server 127/128 aynası — eşya "Keyboard" → klavye (KARAR 57 d) + `boards` TR, worktree `CryptoHighwayApp-w-tr-klavye-128`, Vite 5222 · başsız Chrome 9402 (orkestra local_1ba99a12, Blok 134; Opus 5.5 · High) — main push YOK
+
+**Kaynak:** Server `Server-tr-keyboard` @ 8ec9b5c8 (Blok 128 ⊇ 127 da66ca27 ⊇ 118 a527bcc7; SK_SERVER_DIR/SK_SERVER_REF).
+- 🔴 `3848c11` nöbet `tests/w-tr-klavye-128.test.ts` (K1–K6): **4 kırmızı** — K1 web TR'de eşya "Keyboard" **39** satır (ⓘ ch 18 + forge 6 · `ors` 9 · forge 4: TRIAL, LEGEND_LOST, picker ×2 · `account:nftKind.keyboard` · `inventory:tabs.keyboards`; taslak 0) · K3 kopyalar a527bcc7'de · K4 Forge seçici web kopyası · K5 57 d biçimleri. K2 (istisna MASTER_TIER canlı, Server şablonu) + K6 tabanda yeşil.
+
 ## 2026-10-09 · `w-tr-taslak-temiz` ← `w-tr-onay-forge` 8c8aab8: TR taslak temizliği (bayat anahtar · dosya adı = ad alanı · yayındaki satır · eski EN) + `strike:board.you` rol ölçümü, worktree `CryptoHighwayApp-w-tr-taslak-temiz`, Vite 5221 · başsız Chrome 9401 (orkestra local_1ba99a12, Blok 131; Opus 5.5 · High) — main push YOK
 
 **Kaynak:** Blok 129 "görüldü, yapılmadı" (b)(c) · Server `Server-tr-tek-cumle` @ a527bcc7 (vitest kökü) · iOS ac30b063 (salt okundu).
