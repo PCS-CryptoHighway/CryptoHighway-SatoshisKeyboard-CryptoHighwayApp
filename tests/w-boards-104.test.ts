@@ -32,9 +32,10 @@ const SHA = '4636f503'
 // 8ec9b5c8 ⊇ 127 da66ca27; web Blok 134: boards kulvar.play/sirada TR, ors + ⓘ item "klavye"), then Server 136
 // (sk-server-136 9a2ed6a2 ⊇ 125 + 127 + 128; web Blok 141: content byte for byte 128's), then Server 146 (sk-server-146
 // 6e300d8a ⊇ 9a2ed6a2; web Blok 169: boards/kesimKayit unchanged), then Server 166 (sk-server-166 b8bba9fa ⊇ 6e300d8a;
-// web Blok 176: boards `puan` became the i18next plural puan_one/puan_other). The copies are compared
+// web Blok 176: boards `puan` became the i18next plural puan_one/puan_other), then Server 180 (sk-server-180 220571a1
+// ⊇ b8bba9fa; web Blok 186: boards/kesimKayit unchanged, ⓘ terminal.feed). The copies are compared
 // with the mirror commit (4636f503 ⊂ MIRROR is checked); the Blok 104 pin stays the origin of the two groups.
-const MIRROR = 'b8bba9fa'
+const MIRROR = '220571a1'
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -87,7 +88,7 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server b8bba9fa (⊇ 6e300d8a ⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+  it('source.json names Server 220571a1 (⊇ b8bba9fa ⊇ 6e300d8a ⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
     expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
     expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {

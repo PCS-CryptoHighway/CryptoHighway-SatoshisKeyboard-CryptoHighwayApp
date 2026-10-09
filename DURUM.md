@@ -8,6 +8,7 @@
 - 🔴 nöbet `tests/w-ayna-180.test.ts` A1–A2 · T1–T4 (6 kırmızı).
 - ✅ ayna (`info-tr-al.ts`, SK_SERVER_REF=220571a1): `terminal.feed.tradeoffs.1` EN "If Binance goes quiet for 5 seconds, the price shows OFFLINE and trading waits: there is no backup source." / TR "Binance 5 saniye sessiz kalırsa fiyat ÇEVRİMDIŞI görünür ve işlem bekler: yedek kaynak yoktur." · source.json → 220571a1. `--check` 0 bayat. Öbür 10 SOR-J satırı `urun` (aynalanmaz) → fark yok.
 - ✅ KARAR 22: `info:terminal.feed.tradeoffs.1` "kept phrase" istisnası (EN "Jupiter prices" + TR "Jupiter fiyatları") bayatladı → silindi (urun-yuzeyi "stale exception fails"); Server 180 `marka/sozluk.json koru` aynı satırı EN+TR sildi (birebir). "Binance" KARAR 22 (c) canlı fiyat kaynağı, istisna gerekmez (urun-yuzeyi yeşil).
+- ✅ pinler aynayı izler (169 kuralı): w-ayna-146 · w-boards-104 · w-kaynak-2 · w-tr-klavye-128 · web6-tr (b8bba9fa → 220571a1) · helpers/server.ts "Server-180". w-ns-ayrim · w-paket-113 sabit commit okur (b8bba9fa, içerik 180'de aynı) → yeşil, dokunulmadı.
 
 ## 2026-10-09 · Blok 176 (dal `w-ayna-166` ← w-kucuk-173 82b92db): web ayna ← Server 166 (b8bba9fa) (orkestra local_cad5a3e8; Opus 5.5 · High) — main push YOK
 

@@ -380,12 +380,12 @@ describe('(4) the trial closes manipulation positions too: the sheet counts them
     expect(value('trial.end', label)).toBe('—')
   })
 
-  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 67f42daf, then b59befa4, then a527bcc7, then 8ec9b5c8, then 9a2ed6a2, then 6e300d8a, then b8bba9fa): leverage from the equipped keyboard', () => {
+  it('the manip.position sheet says what the server says (mirror of 79694fd9, then 75524aee, then 67f42daf, then b59befa4, then a527bcc7, then 8ec9b5c8, then 9a2ed6a2, then 6e300d8a, then b8bba9fa, then 220571a1): leverage from the equipped keyboard', () => {
     const en = JSON.parse(readFileSync(join(ROOT, 'src/i18n/en/info.json'), 'utf8')) as Record<string, string>
     const tr = JSON.parse(readFileSync(join(ROOT, 'src/i18n/tr/info.json'), 'utf8')) as Record<string, string>
     expect(en['manip.position.how.0']).toContain('The leverage comes from the keyboard you have equipped')
     expect(en['manip.position.how.0']).not.toContain('until keyboards arrive')
     expect(tr['manip.position.how.0']).toContain('Kaldıraç kuşandığın klavyeden gelir')
-    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('b8bba9fa')
+    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('220571a1')
   })
 })
