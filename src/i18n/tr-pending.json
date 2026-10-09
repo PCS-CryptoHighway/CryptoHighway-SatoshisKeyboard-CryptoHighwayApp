@@ -1,8 +1,5 @@
 {
   "account": [
-    "walletKind.phantom",
-    "walletKind.jupiter",
-    "walletKind.metamask",
     "wallet.sessionUntil",
     "wallet.connectHint",
     "nfts.empty",

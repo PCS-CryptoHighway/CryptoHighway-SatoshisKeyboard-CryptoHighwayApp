@@ -16,7 +16,7 @@
     "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: reforge bedeli savunmadır."
   },
   "help.realMoney": {
-    "en": "Real money · buy 10 H2O on Jupiter · your wallet signs",
+    "en": "Real money · buy 10 H2O on-chain · your wallet signs",
     "tr": "Gerçek para · buy 10 H2O on-chain · cüzdanın imzalar"
   },
   "trial.running": {
@@ -32,11 +32,11 @@
     "tr": "İzleyen stop %{{value}}"
   },
   "realTx.how": {
-    "en": "Tell me the amount and the tokens, like \"buy 10 H2O on Jupiter\" or \"swap 0.5 SOL to KEYS on Jupiter\".",
+    "en": "Tell me the amount and the tokens, like \"buy 10 H2O on-chain\" or \"swap 0.5 SOL to KEYS on-chain\".",
     "tr": "Miktarı ve token'ları söyle, \"buy 10 H2O on-chain\" ya da \"swap 0.5 SOL to KEYS on-chain\" gibi."
   },
   "realTx.gameOrReal": {
-    "en": "Game or real? In the game, gold loads batteries and opens packs. For a real swap from your own wallet say \"buy 10 H2O on Jupiter\".",
+    "en": "Game or real? In the game, gold loads batteries and opens packs. For a real swap from your own wallet say \"buy 10 H2O on-chain\".",
     "tr": "Oyun mu gerçek mi? Oyunda gold bataryayı doldurur ve paket açar. Kendi cüzdanından gerçek bir swap için \"buy 10 H2O on-chain\" de."
   },
   "order.ready": {

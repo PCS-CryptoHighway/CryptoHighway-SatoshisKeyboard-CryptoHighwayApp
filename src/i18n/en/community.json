@@ -72,7 +72,7 @@
   "vote.dlForge": "Forge KEYS",
   "vote.dlLocked": "Locked now",
   "vote.dlWeight": "Weight",
-  "vote.lockNote": "Locked in Jupiter Lock until Monday 00:00 UTC. No early exit. The lock’s network fee comes out of key. (On the web, nothing is on chain.)",
+  "vote.lockNote": "Locked in the token lock until Monday 00:00 UTC. No early exit. The lock’s network fee comes out of key. (On the web, nothing is on chain.)",
   "vote.noWeight": "No weight yet: your keyboards have no forge KEYS. Lock KEYS to vote.",
   "vote.youHave": "You have {{n}}.",
   "vote.confirm": "Lock and vote",

@@ -106,7 +106,10 @@
     "quests.noWallet"
   ],
   "account": [
-    "wallet.none"
+    "wallet.none",
+    "walletKind.phantom",
+    "walletKind.jupiter",
+    "walletKind.metamask"
   ],
   "liveAccount": [
     "starter.waiting"

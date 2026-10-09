@@ -1,16 +1,4 @@
 {
-  "walletKind.phantom": {
-    "en": "Phantom",
-    "tr": "Tarayıcı eklentisi cüzdanı"
-  },
-  "walletKind.jupiter": {
-    "en": "Jupiter Wallet",
-    "tr": "Tarayıcı eklentisi cüzdanı"
-  },
-  "walletKind.metamask": {
-    "en": "MetaMask",
-    "tr": "Tarayıcı eklentisi cüzdanı"
-  },
   "wallet.sessionUntil": {
     "en": "session key until {{time}} UTC",
     "tr": "oturum anahtarı {{time}} UTC'ye kadar"

@@ -115,8 +115,10 @@ describe('KARAR 22 · no third-party brand name on the product surface', () => {
   })
 
   it('the table changes the text, not the placeholders', () => {
-    // The mirrored Server sheets come already worded (sk-marka); the web catalogs still need the table in English.
-    expect(SURFACE_CHANGED.en).toBeGreaterThan(0)
+    // The mirrored Server sheets come already worded (sk-marka), and since Blok 161 the web's own catalogs are written in
+    // role names too (tests/w-kucuk-161.test.ts B1/B2): the table has nothing left to change in English. It stays as the
+    // net for a line that slips back; its rules are held on the literal strings below.
+    expect(SURFACE_CHANGED.en).toBe(0)
     const roles = resources.en.brands!
     expect(surfaceText('Scan with Jupiter Mobile', 'en', roles)).toBe('Scan with a mobile wallet')
     expect(surfaceText('JUPITER PERPS · FLOW', 'en', roles)).toBe('LEVERAGED FLOW')
