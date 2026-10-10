@@ -1,0 +1,111 @@
+{
+  "origin": "http://127.0.0.1:5241",
+  "rows": [
+    {
+      "name": "events-open",
+      "lang": "en",
+      "at": "2026-10-11T09:00:00Z",
+      "found": [
+        [
+          "closes in 2:59:",
+          true
+        ],
+        [
+          "at 00:00 UTC?",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "events-locked",
+      "lang": "en",
+      "at": "2026-10-11T15:00:00Z",
+      "found": [
+        [
+          "LOCKED",
+          true
+        ],
+        [
+          "at 00:00 UTC?",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "manip-empty",
+      "lang": "en",
+      "at": "2026-10-11T09:00:00Z",
+      "found": [
+        [
+          "EMPTY · NO TOKEN ON THE MARKET YET",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "events-open",
+      "lang": "tr",
+      "at": "2026-10-11T09:00:00Z",
+      "found": [
+        [
+          "kapanış 2:59:",
+          true
+        ],
+        [
+          "00:00 UTC'de",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "events-locked",
+      "lang": "tr",
+      "at": "2026-10-11T15:00:00Z",
+      "found": [
+        [
+          "KİLİTLİ",
+          true
+        ],
+        [
+          "00:00 UTC'de",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "manip-empty",
+      "lang": "tr",
+      "at": "2026-10-11T09:00:00Z",
+      "found": [
+        [
+          "BOŞ",
+          true
+        ]
+      ],
+      "oldBadge": false,
+      "bookTitle": false,
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}
