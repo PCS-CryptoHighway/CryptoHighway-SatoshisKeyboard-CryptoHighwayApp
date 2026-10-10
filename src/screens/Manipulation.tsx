@@ -15,6 +15,7 @@ import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
+import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { manipBoard } from '@ch/sk-core/rules/manip-board'
 import {
@@ -387,7 +388,9 @@ function BookCard({ inst, mid, book, side, preview }: { inst: ManipInstrument; m
   return (
     <section className="rounded-lg border border-line bg-panel p-3 text-[11px] tabular-nums">
       <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
-        {t('book.title')} <Info id="manip.book" />
+        {/* iOS SKManipDefterKarti: the book holds only real players' limit orders (KARAR 29); the presenter build's
+            generated book says IN-GAME. */}
+        {t(SIM_CROWD ? 'book.titleSim' : 'book.title')} <Info id="manip.book" />
       </p>
       <ul>{asks.map((l, i) => row(l, i, true)).reverse()}</ul>
       <p className="my-0.5 flex justify-between border-y border-line px-1 py-0.5">
