@@ -78,11 +78,12 @@ describe('event markets', () => {
     expect(lineYesCents(99, 100, 0, 0.01)).toBe(1)
   })
 
-  it('lists a crypto line just above the price, closing on a full hour', () => {
+  it('lists a crypto line just above the price, in the Server day (lock 12:00 UTC, resolve 00:00 UTC)', () => {
     const now = at('2026-09-15T14:07:31Z')
     const m = cryptoMarket('BTCUSDT', 76_123, now)
     expect(m.line?.price).toBe(76_250)
-    expect(m.closesAt).toBe(at('2026-09-15T16:00:00Z'))
+    expect(m.locksAt).toBe(at('2026-09-15T12:00:00Z'))
+    expect(m.closesAt).toBe(at('2026-09-16T00:00:00Z'))
     expect(cryptoMarket('BTCUSDT', 76_200, now + 60_000).id).toBe(m.id)
   })
 

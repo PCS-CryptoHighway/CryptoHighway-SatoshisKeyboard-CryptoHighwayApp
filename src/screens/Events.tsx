@@ -13,12 +13,14 @@ import { useClockNow } from '../core/useTicker'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
-import { CRYPTO_LINES, cryptoMarket, demoMarkets, demoYesCents, lineYesCents, type EventCategory, type EventMarket } from '@ch/sk-core/rules/events'
+import { CRYPTO_LINES, demoMarkets, demoYesCents, entryClosesAt, lineYesCents, type EventCategory, type EventMarket } from '@ch/sk-core/rules/events'
 import { getQuote, usePrices, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import { currentLang } from '../i18n/lang'
 import { eventQuestion } from './eventQuestion'
 import { upper } from '../i18n/caps'
+import { useServerEvents } from '../store/events'
+import { lineToList } from './eventLines'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
@@ -57,8 +59,10 @@ export function Events() {
   useWatchSymbols(WATCH)
   const haveQuotes = usePrices((s) => WATCH.filter((w) => s.quotes[w]).length)
   const minute = Math.floor(now / 60_000)
+  // The game server's markets, when this build reads them (CROWD_SOURCE 'server', signed in): their times are the lines'.
+  const serverMarkets = useServerEvents()?.markets
 
-  // One open line per coin, and the day's demo events.
+  // One open line per coin in the Server's day (Web Blok 200), and the day's demo events.
   useEffect(() => {
     const game = useGame.getState()
     const t = clock.now()
@@ -67,14 +71,13 @@ export function Events() {
     for (const c of CRYPTO_LINES) {
       const q = getQuote(c.symbol)
       if (!q || game.eventMarkets.some((m) => m.line?.symbol === c.symbol && !m.resolved)) continue
-      const line = cryptoMarket(c.symbol, q.price, t)
-      // An hour settled early from the presenter panel lists the next hour instead.
-      fresh.push(known.has(line.id) ? cryptoMarket(c.symbol, q.price, t, 1) : line)
+      const line = lineToList(c.symbol, q.price, t, new Set(known.keys()), serverMarkets)
+      if (line) fresh.push(line)
     }
     const today = demoMarkets(seed, t)
     fresh.push(...(today.every((m) => known.get(m.id)?.resolved) ? demoMarkets(seed, t + DAY_MS) : today))
     game.listEventMarkets(fresh)
-  }, [seed, minute, haveQuotes])
+  }, [seed, minute, haveQuotes, serverMarkets])
 
   const open = markets.filter((m) => !m.resolved).sort((a, b) => a.closesAt - b.closesAt)
   const resolved = markets.filter((m) => m.resolved).slice(0, 8)
@@ -117,6 +120,8 @@ export function Events() {
             {open.length === 0 && <p className="text-xs text-amber-dim">{t('list.loading')}</p>}
             {open.map((m) => {
               const yes = yesCents(m, now)
+              // iOS SKEventKarti: "closes in" counts to the entry close; once entries close the line is LOCKED until it resolves.
+              const locked = now >= entryClosesAt(m)
               const isPicked = picked?.id === m.id
               const side = picked?.side ?? 'yes'
               const price = side === 'yes' ? yes : 100 - yes
@@ -128,7 +133,11 @@ export function Events() {
                     <span className={m.category === 'crypto' ? 'text-data' : 'text-amber-dim'}>
                       {m.category === 'crypto' ? t('events:kategori') : `${t(CATEGORY[m.category].labelKey)} · ${upper(t(CATEGORY[m.category].noteKey))}`}
                     </span>
-                    <span className="tabular-nums text-amber-dim">{t('events:kapanis', { p1: fmtDuration(m.closesAt - now) })}</span>
+                    {locked ? (
+                      <span className="rounded-sm border border-amber px-1.5 py-0.5 text-amber">{t('events:kilitli')}</span>
+                    ) : (
+                      <span className="tabular-nums text-amber-dim">{t('events:kapanis', { p1: fmtDuration(entryClosesAt(m) - now) })}</span>
+                    )}
                   </div>
                   <h2 className="mt-1 text-sm font-bold text-amber">{eventQuestion(m, currentLang())}</h2>
                   <p className="text-amber-dim">
@@ -143,7 +152,7 @@ export function Events() {
                         <button
                           key={s}
                           type="button"
-                          disabled={!wallet}
+                          disabled={!wallet || locked}
                           onPointerDown={() => setPicked(chosen ? null : { id: m.id, side: s })}
                           className={`rounded-md border-2 px-3 py-2 font-bold tabular-nums disabled:opacity-40 ${s === 'yes' ? 'border-data text-data' : 'border-ember text-ember'} ${chosen ? 'bg-amber/15' : 'bg-panel-2'}`}
                         >
@@ -155,7 +164,7 @@ export function Events() {
                   <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-ember">
                     <motion.div className="absolute inset-y-0 left-0 w-full origin-left bg-data" initial={false} animate={{ scaleX: yes / 100 }} transition={{ duration: 0.6 }} />
                   </div>
-                  {isPicked && (
+                  {isPicked && !locked && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-2">
                       {AMOUNTS.map((a) => (
                         <button key={a} type="button" onPointerDown={() => setAmount(a)} className={`rounded-sm border px-2 py-1 tabular-nums ${amount === a ? 'border-amber bg-amber text-ink' : 'border-line text-amber'}`}>

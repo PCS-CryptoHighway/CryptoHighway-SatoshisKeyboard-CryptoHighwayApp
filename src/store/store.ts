@@ -7,7 +7,7 @@ import { createRng } from '@ch/sk-core/core/rng'
 import { sha256Hex } from '@ch/sk-core/core/sha256'
 import type { ArcadeSide, Pools, Settlement } from '@ch/sk-core/rules/arcade'
 import { randomSeedHex, rollBps, type SeedCommit } from '@ch/sk-core/rules/dice'
-import { eventPayout, type EventMarket } from '@ch/sk-core/rules/events'
+import { entryClosesAt, eventPayout, type EventMarket } from '@ch/sk-core/rules/events'
 import type { ForgeItemKind, Forgeable, StepCost } from '@ch/sk-core/rules/forge'
 import { demoAddress, makeHandle } from '@ch/sk-core/rules/handles'
 import { batteryCost, displayName, leverageOf, type Mode, type Tier } from '@ch/sk-core/rules/keyboard'
@@ -1384,7 +1384,7 @@ export const useGame = create<GameState>()(
       buyEvent: ({ marketId, side, usd, priceCents, now }) => {
         const s = get()
         const market = s.eventMarkets.find((m) => m.id === marketId)
-        if (!market || market.resolved || now >= market.closesAt) return 'closed'
+        if (!market || market.resolved || now >= entryClosesAt(market)) return 'closed'
         if (usd <= 0 || s.balances.usd + 1e-9 < usd) return 'no-funds'
         const paid = side === 'yes' ? priceCents : 100 - priceCents
         const position: EventPosition = { id: `event-${now}`, marketId, side, shares: Math.floor((usd / (paid / 100)) * 100) / 100, cost: usd, priceCents: paid, at: now, payout: null }

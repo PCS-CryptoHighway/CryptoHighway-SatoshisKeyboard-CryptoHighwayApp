@@ -318,10 +318,10 @@
       }
     },
     "events.page": {
-      "connects.here": "Crypto lines only: one per coin, one step above the live price, closing at the full hour after next, and resolved with the live Binance price at the close. In this web build the YES price is a chance computed from the live price; the game server’s pool split replaces it. No sports or economics event is listed until a real result source is connected.",
+      "connects.here": "Crypto lines only: one per coin, one step above the live price; entries close at 12:00 UTC and each line resolves at 00:00 UTC the next day. In this web build the YES price is a chance computed from the live price; the game server’s pool split replaces it. No sports or economics event is listed until a real result source is connected.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; sonraki saat başını izleyen saat başında kapanır ve kapanışta canlı Binance fiyatıyla sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir ihtimaldir; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez."
+        "connects.here": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; girişler 12:00 UTC'de kapanır, her çizgi ertesi gün 00:00 UTC'de sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir ihtimaldir; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez."
       }
     },
     "terminal.leaderboard": {

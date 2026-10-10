@@ -494,7 +494,7 @@
   "events.page.how.1": "There is no price: every stake joins one pool, and the winning side splits the whole pool in proportion to what each put in, the same rule as Arcade rounds.",
   "events.page.how.2": "Each line resolves with the live Binance price at its close, not with a trade.",
   "events.page.how.3": "If the winning side has no stakes, the price lands exactly on the line, or the price can’t be measured, every stake comes back.",
-  "events.page.connects.here": "Crypto lines only: one per coin, one step above the live price, closing at the full hour after next, and resolved with the live Binance price at the close. In this web build the YES price is a chance computed from the live price; the game server’s pool split replaces it. No sports or economics event is listed until a real result source is connected.",
+  "events.page.connects.here": "Crypto lines only: one per coin, one step above the live price; entries close at 12:00 UTC and each line resolves at 00:00 UTC the next day. In this web build the YES price is a chance computed from the live price; the game server’s pool split replaces it. No sports or economics event is listed until a real result source is connected.",
   "events.page.tradeoffs.0": "A side with few stakes pays many times the stake if it wins: $10 alone against $190 returns $200.",
   "events.page.tradeoffs.1": "The Prediction API is closed to US and South Korean IP addresses.",
   "events.contract.title": "YES and NO contracts",

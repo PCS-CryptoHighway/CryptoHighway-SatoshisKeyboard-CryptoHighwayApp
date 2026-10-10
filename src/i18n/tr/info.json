@@ -494,7 +494,7 @@
   "events.page.how.1": "Fiyat yok: yatırılan her tutar tek bir havuza girer, kazanan taraf bütün havuzu koyduğu oranda bölüşür; Arcade turlarıyla aynı kural.",
   "events.page.how.2": "Her çizgi bir işlemle değil, kapanıştaki canlı Binance fiyatıyla sonuçlanır.",
   "events.page.how.3": "Kazanan tarafta yatırılan yoksa, fiyat tam çizgiye denk gelirse ya da fiyat ölçülemezse yatırılan her tutar geri döner.",
-  "events.page.connects.here": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; sonraki saat başını izleyen saat başında kapanır ve kapanışta canlı Binance fiyatıyla sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir ihtimaldir; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez.",
+  "events.page.connects.here": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; girişler 12:00 UTC'de kapanır, her çizgi ertesi gün 00:00 UTC'de sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir ihtimaldir; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez.",
   "events.page.tradeoffs.0": "Yatırılanı az olan taraf kazanırsa koyduğunun katlarını öder: $190'a karşı tek başına $10 koyan $200 alır.",
   "events.page.tradeoffs.1": "Prediction API'si ABD ve Güney Kore IP adreslerine kapalı.",
   "events.contract.title": "EVET ve HAYIR sözleşmeleri",

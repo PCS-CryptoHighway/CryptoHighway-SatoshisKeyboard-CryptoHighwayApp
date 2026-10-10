@@ -13,7 +13,11 @@ export type EventMarket = {
   title: string
   detail: string
   createdAt: number
+  // When the market resolves (a crypto line: the Server's `resolvesAt`).
   closesAt: number
+  // When entries close (a crypto line: the Server's `lockAt`). Absent on generated events and on markets stored before
+  // Web Blok 200: their entries close with the market (entryClosesAt).
+  locksAt?: number
   // Crypto events resolve YES when the Binance price at the close is above the line.
   line: { symbol: string; price: number } | null
   // Demo events: the simulated result is drawn when the event is listed.
@@ -46,11 +50,26 @@ export function lineYesCents(price: number, line: number, msLeft: number, hourly
   return clamp(Math.round(normCdf(Math.log(price / line) / (hourlyVol * Math.sqrt(hours))) * 100), 1, 99)
 }
 
-// A line just above the price, closing at the full hour after next: close to a coin flip when listed.
-// laterHours pushes the close further out when that hour's line was already settled.
-export function cryptoMarket(symbol: (typeof CRYPTO_LINES)[number]['symbol'], price: number, now: number, laterHours = 0): EventMarket {
+// The Server's day for a crypto line (sk-etkinlik etkinlik.rules.ts `gununPiyasasi`, iOS SKEventKarti): it opens at
+// 00:00 UTC, entries close 12 hours later (12:00 UTC, `lockAt`) and it resolves 12 hours after that (00:00 UTC the next
+// day, `resolvesAt`). laterDays moves the whole window that many days on.
+export const EVENT_WINDOW_MS = 12 * HOUR
+export type EventWindow = { openAt: number; lockAt: number; resolvesAt: number }
+export function dayWindow(now: number, laterDays = 0): EventWindow {
+  const openAt = utcMidnight(now) + laterDays * DAY_MS
+  const lockAt = openAt + EVENT_WINDOW_MS
+  return { openAt, lockAt, resolvesAt: lockAt + EVENT_WINDOW_MS }
+}
+
+// When a market stops taking entries: its lock, or its close when it has none.
+export function entryClosesAt(m: Pick<EventMarket, 'closesAt' | 'locksAt'>): number {
+  return m.locksAt ?? m.closesAt
+}
+
+// A line just above the price, in the Server's day: entries close at the window's lock, the line resolves at its end.
+export function cryptoMarket(symbol: (typeof CRYPTO_LINES)[number]['symbol'], price: number, now: number, window: EventWindow = dayWindow(now)): EventMarket {
   const def = CRYPTO_LINES.find((c) => c.symbol === symbol)!
-  const closesAt = Math.ceil(now / HOUR) * HOUR + HOUR * (1 + laterHours)
+  const closesAt = window.resolvesAt
   const line = Math.ceil(price / def.step) * def.step
   const hour = new Date(closesAt).toISOString().slice(11, 16)
   return {
@@ -60,6 +79,7 @@ export function cryptoMarket(symbol: (typeof CRYPTO_LINES)[number]['symbol'], pr
     detail: 'Resolves with the Binance price at the close.',
     createdAt: now,
     closesAt,
+    locksAt: window.lockAt,
     line: { symbol, price: line },
     simulatedYes: null,
     resolved: null,
