@@ -118,8 +118,8 @@ describe('B/S · what the book card says', () => {
 
   it('the screen reads the Server in the real build and keeps ServerLine for the failures', () => {
     const src = read('src/screens/Manipulation.tsx')
-    expect(src).toMatch(/fetchManipInstruments/)
-    expect(src).toMatch(/fetchManipBook/)
+    expect(src).toMatch(/holdPoll\('manip:instruments', SERVER_POLL_MS, fetchManipInstruments, /)
+    expect(src).toMatch(/\(signal\) => fetchManipBook\(inst\.id, signal\)/)
     expect(src).toMatch(/<ServerLine /)
     expect(src).toMatch(/t\('book\.empty'\)/)
   })
