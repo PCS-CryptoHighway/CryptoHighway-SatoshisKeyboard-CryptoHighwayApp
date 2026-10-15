@@ -503,3 +503,50 @@ describe('D · D-2: the wallet balance label is the role term', () => {
     }
   })
 })
+
+// ── L · KARAR 114 (a) ───────────────────────────────────────────────────────────────────────────────────────────────
+
+// DENETIM-ROL-SOZU-4-2026-10-16.md §L L4, byte for byte: the SK LFK run on /lfk has one name, "LASER" (EN = TR, no TR
+// suffix: «LASER koşusu»); the second name "REFLEX / Reflex / REFLEKS / Refleks" is 0 in this role. CH "LFA Laser" and
+// its card (account:lfa.laser.*) keep their name; lower-case "reflex game" / «refleks oyunu» is a description and stays.
+const L4: Record<string, { en: string; tr: string }> = {
+  'tab.reflex': { en: 'LASER', tr: 'LASER' },
+  'runs.reflex': { en: 'LASER · combo {{combo}}', tr: 'LASER · kombo {{combo}}' },
+  'focus.reflexOnly': { en: 'LASER only', tr: 'yalnız LASER' },
+  'focus.banner.reflexOnly': { en: '{{item}} WORKS IN LASER RUNS', tr: '{{item}} LASER KOŞULARINDA ÇALIŞIR' },
+}
+// The ⓘ mirror (info.json) is the Server's (KARAR 114 L1, Server 352): untouched here, it still says the old name in
+// these four places. A named, temporary exception: it must still carry the old word (self-closing — the day
+// `info-tr-al` mirrors Server 352 the guard goes red and this list must be emptied).
+const INFO_UNTIL_SERVER_352: readonly string[] = ['lfa.reflex.title', 'lfa.page.how.0', 'lfa.drops.how.0', 'lfa.grade.how.0']
+const SECOND_NAME = /\bREFLEX\b|^Reflex\b|\bREFLEKS\b|^Refleks\b|Reflex run|Refleks koşu/u
+
+describe('L · KARAR 114 (a): the SK LFK run says LASER, one name', () => {
+  it('L1 lfk.json: the four L4 lines, EN and TR, byte for byte', () => {
+    for (const [k, v] of Object.entries(L4)) {
+      expect(cat('en', 'lfk')[k], `en ${k}`).toBe(v.en)
+      expect(cat('tr', 'lfk')[k], `tr ${k}`).toBe(v.tr)
+    }
+  })
+  it('L2 no web catalog names the run REFLEX / Reflex / REFLEKS / Refleks, but the named ⓘ mirror lines', () => {
+    const hits: string[] = []
+    for (const lang of ['en', 'tr'] as const)
+      for (const f of readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json')))
+        for (const [k, v] of Object.entries(cat(lang, f.replace(/\.json$/, '')))) if (SECOND_NAME.test(v)) hits.push(`${lang}/${f.replace(/\.json$/, '')}:${k}`)
+    const named = INFO_UNTIL_SERVER_352.flatMap((k) => [`en/info:${k}`, `tr/info:${k}`])
+    expect(hits.filter((h) => !named.includes(h))).toEqual([])
+    // self-closing: each named line still carries the old name (else the exception is stale)
+    expect(hits.filter((h) => named.includes(h)).sort()).toEqual([...named].sort())
+  })
+  it('L3 TR adds no suffix to LASER (KARAR 57 d / 94) and the new TR lines are listed unapproved', () => {
+    for (const v of Object.values(L4)) expect(v.tr).not.toMatch(/LASER['’]/u)
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect([...(ledger.lfk ?? [])].sort()).toEqual(Object.keys(L4).sort())
+    expect(BLOK_349_D2_ROWS.filter((id) => id.startsWith('lfk:')).sort()).toEqual(Object.keys(L4).map((k) => `lfk:${k}`).sort())
+  })
+  it('L4 the CH LFA Laser card keeps its name; lower-case description stays', () => {
+    expect(cat('en', 'account')['lfa.laser.yieldTitle']).toBe('Laser Yield')
+    expect(cat('en', 'info')['lfa.page.what']).toContain('a reflex game on the keycaps')
+    expect(cat('tr', 'info')['lfa.page.what']).toContain('refleks oyunu')
+  })
+})
