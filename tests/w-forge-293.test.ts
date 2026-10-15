@@ -7,6 +7,9 @@
 //      approve; the same line is in iOS `tools/i18n/deneme269_onaysiz_tr.txt`) · F3 no "Forge them" / "the forge" on
 //      the cinematic's lines, EN or TR · F4 the cinematic still draws the three keys · F5 the iOS canon at its pin,
 //      byte for byte, when the iOS repo is here.
+//   F6 TR read 27 (DENETIM-TR-ONAY-27 §A #1, DÜZELT): the unlock cinematic's VoiceOver line says "{{tier}} deneme
+//      klavyesi açıldı" (the qualifier first; "deneme klavyesi" as on the same cinematic and its ⓘ page), = iOS 945ee167
+//      `sk.deneme.acilim.aria` (`%@` = `{{tier}}`); EN unchanged; listed unapproved (KARAR 81: this block wrote it).
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -88,5 +91,30 @@ describe.skipIf(!IOS_PRESENT)(`F5 · the iOS canon at ${IOS_REF}`, () => {
         expect(fx(lang)[k], `${lang} fx:${k}`).toBe(ios[want.ios]!.replace('%d', '{{plus}}'))
       }
     }
+  })
+})
+
+const IOS_ARIA_REF = '945ee167' // sk-ios-deneme-269, TR read 27 #1
+const ariaPresent = (() => {
+  if (!existsSync(join(IOS, '.git'))) return false
+  try {
+    execFileSync('git', ['-C', IOS, 'cat-file', '-e', `${IOS_ARIA_REF}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+
+describe('F6 · the unlock VoiceOver line (TR read 27 #1)', () => {
+  it('TR says the tier first, then "deneme klavyesi açıldı"; EN unchanged; listed unapproved', () => {
+    expect(fx('tr')['trialUnlock.aria']).toBe('{{tier}} deneme klavyesi açıldı')
+    expect(fx('en')['trialUnlock.aria']).toBe('Trial {{tier}} unlocked')
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).toContain('trialUnlock.aria')
+    expect(read('src/components/fx/TrialUnlockCinematic.tsx')).toMatch(/t\('trialUnlock\.aria', \{ tier:/)
+  })
+  it.skipIf(!ariaPresent)(`= iOS ${IOS_ARIA_REF} byte for byte (%@ = {{tier}})`, () => {
+    const src = execFileSync('git', ['-C', IOS, 'show', `${IOS_ARIA_REF}:CryptoHighway/Localization/tr.lproj/Localizable.strings`], { encoding: 'utf8' })
+    const ios = /^"sk\.deneme\.acilim\.aria"\s*=\s*"([^"]*)";/m.exec(src)?.[1]
+    expect(ios?.replace('%@', '{{tier}}')).toBe(fx('tr')['trialUnlock.aria'])
   })
 })
