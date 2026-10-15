@@ -11,14 +11,17 @@
 //   R3 the three new TR lines are listed unapproved (KARAR 81: the writer does not approve) and nothing else is.
 //   R4 §F (c) (KARAR 91): the ⓘ mirror is re-run (scripts/info-tr-al.ts, never hand-edited) at Server origin/sk
 //      02904ccb ⊇ 220571a1, the Server commit that made the apostrophe straight in EN and TR (220fabf4): info.json
-//      carries no curly ’ in TR (the audit's 44 keys / 51 marks) nor in its Server EN (363 keys, the same rule; the 35
-//      EN keys the web overrides itself keep the web's own apostrophe, a later slice). The 44 TR keys
+//      carries no curly ’ in TR (the audit's 44 keys / 51 marks) nor in EN (363 Server keys, the same rule; the 35
+//      EN keys the web overrides itself follow with R5). The 44 TR keys
 //      changed by the apostrophe only and equal the Server's info-tr byte for byte: 02904ccb all 44; sk-server-241
 //      71bac92e 43, and `strike.trial.how.3` is the named one: 241 rewrote that whole page (EN too, ceee0b82), so it
 //      lands with the mirror of 241, not one line of it here. Self-closing: the day the web holds 241's line, R4c
 //      fails until the exception is removed. The same move brings two Server lines, EN + TR (arcade.pool.how.4,
 //      vote.markets.how.0), and re-pins the mirror tests (w-ayna-146/180, w-boards-104, web6-tr, w-tr-klavye-128,
 //      w-kaynak-2).
+//   R5 KARAR 91 on the web's own ⓘ English (src/content/info/web-overrides.json, orkestra 571a6c0f after Blok 322): no
+//      curly ’ in any override string, EN or TR; the 35 keys that carried it at 27873ab (50 marks, all EN) changed by
+//      the apostrophe only (the text is the same), and info.json EN, generated from it, carries none.
 //
 // The Server is read from git (SK_SERVER_DIR; both pins are commit ids, any Server worktree holds them); no Server =
 // the R4 Server checks are skipped (a SK_SERVER_DIR that is not a checkout throws, helpers/server.ts).
@@ -131,15 +134,8 @@ function serverTr(pin: string): Record<string, string> {
 }
 
 describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §F c)', () => {
-  // EN keys the web writes itself (src/content/info/web-overrides.json: the web's own English wins over the Server's)
-  // are not the Server's mirror; their apostrophe is the web's (35 keys at this block, named in DURUM, a later slice).
-  const webOwned = (k: string) =>
-    Object.entries(json<{ pages: Record<string, Record<string, unknown>> }>('src/content/info/web-overrides.json').pages).some(([id, fields]) =>
-      Object.keys(fields).some((f) => f !== 'tr' && (k === `${id}.${f}` || k.startsWith(`${id}.${f}.`))),
-    )
-  it('R4a no curly ’ in info.json TR; none in EN outside the web\'s own override lines', () => {
-    expect(Object.entries(cat('tr', 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k)).toEqual([])
-    expect(Object.entries(cat('en', 'info')).filter(([k, v]) => v.includes('’') && !webOwned(k)).map(([k]) => k)).toEqual([])
+  it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
+    for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
   it('R4d source.json names Server 02904ccb (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
@@ -162,5 +158,34 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
     expect(keys).toContain(REWRITTEN_241)
     expect(s241[REWRITTEN_241]).toBeTruthy()
     expect(now[REWRITTEN_241], 'web holds 241 now: remove the REWRITTEN_241 exception').not.toBe(s241[REWRITTEN_241])
+  })
+})
+
+// ---- R5 · the web's own ⓘ overrides (KARAR 91) ------------------------------------------------------------------
+
+const OVERRIDES = 'src/content/info/web-overrides.json'
+const BASE_OV = '27873ab'
+function strings(o: unknown, path = ''): Array<[string, string]> {
+  if (typeof o === 'string') return [[path, o]]
+  if (Array.isArray(o)) return o.flatMap((v, i) => strings(v, `${path}/${i}`))
+  if (o && typeof o === 'object') return Object.entries(o).flatMap(([k, v]) => strings(v, `${path}/${k}`))
+  return []
+}
+
+describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () => {
+  const now = () => new Map(strings(json<unknown>(OVERRIDES)))
+  const atBase = () => strings(JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${BASE_OV}:${OVERRIDES}`], { encoding: 'utf8' })) as unknown)
+  it('R5a no curly ’ in any override string, EN or TR', () => {
+    expect([...now()].filter(([, v]) => v.includes('’')).map(([p]) => p)).toEqual([])
+  })
+  it('R5b the 35 strings that carried it at 27873ab (50 marks, EN only) changed by the apostrophe only; nothing else moved', () => {
+    const base = atBase()
+    const curly = base.filter(([, v]) => v.includes('’'))
+    expect(curly).toHaveLength(35)
+    expect(curly.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(50)
+    expect(curly.filter(([p]) => p.includes('/tr/'))).toEqual([])
+    const cur = now()
+    expect([...cur.keys()]).toEqual(base.map(([p]) => p))
+    for (const [p, v] of base) expect(cur.get(p), p).toBe(v.replaceAll('’', "'"))
   })
 })
