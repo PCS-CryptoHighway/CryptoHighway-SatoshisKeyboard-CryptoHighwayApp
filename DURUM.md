@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-15 · Blok 239 (dal `w-hal-239` ← origin/w-defter-220 64b3039): KARAR 93 "bağlı değil" iki hâl — ServerLine (orkestra local_84ed88f2; Opus 5.5 · High) — main push YOK
+
+**Değişiklik (0f4fa6c):** `src/screens/forge/ServerLine.tsx` signed-out dalı → `server.accountRequired` ("Connect your account with Apple or Google first." / "Önce hesabını Apple ya da Google ile bağla."); `account:server.signedOut` anahtarı kalır, EN/TR metni accountRequired ile bayt bayt (Coins · Packs · Anvil bu anahtarı okur → aynı söz). `account:server.offline` EN/TR = Server `m3:durum.offline` "OFFLINE · NOT CONNECTED" / "ÇEVRİMDIŞI · BAĞLI DEĞİL" (uzun açıklama ⓘ `terminal.feed.how.1`'de). **Aynı rol (git grep):** BTC Fall başlık rozeti oturumdan bağımsız hep "OFFLINE" basıyordu, notu "Not connected to your account" → rozet yalnız oturumsuzken, metni hesap cümlesi (`btcfall:status.offline` anahtarı kalır). Taranıp temiz bulunan: AppBar `balances.offline` (yalnız offline/malformed) · community ServerLine (`server.signed-out` kendi cümlesi) · StatusBadge/feed (fiyat akışı, oturumsuz çağrı) · kaynak izi (oturumsuz çağrı; signed-out olamaz) · Terminal/OrderPanel `terminalScreen:server.signedOut` (OFFLINE yok).
+**Kanıt:** tsc 0 · eslint 0 · `tests/w-hal-239.test.ts` 4/4 (Server kataloğu `git show origin/sk:src/content/sk/i18n/{en,tr}/m3.json` ile okunur) · **mutasyon 7/7** (`karne/web/w-hal-239/mutasyon.py`) · ilgili süit (i18n-parite · canlı-dil · btcfall · w-defter-220) 82/82 · ad / ev yolu taraması 0.
+**Bekleyen:** tam vitest + kare `manip-live-signedout` EN+TR SONRA — load 5 dk 220 (04:02), API 3000 cevapsız; kapı "load 5 dk < 40". ÖNCE kareleri: `karne/web/w-defter-220/kareler/manip-live-signedout-{en,tr}-393.png`.
+
 ## 2026-10-15 · Blok 220 (dal `w-defter-220` ← main 8c6fb61): Manipulation Server'ın gerçek emir defterini okur (+ iOS EMPTY BOOK) (orkestra local_d359141b; Opus 5.5 · High) — main push YOK
 
 **Bulgu:** üretim build'inde yerel kopya listesi boş (SIM_CROWD kapalı) → ekran Server ne tutarsa tutsun "BOŞ · PİYASADA HENÜZ TOKEN YOK" diyordu; defter kartı hiç çizilmiyordu.
