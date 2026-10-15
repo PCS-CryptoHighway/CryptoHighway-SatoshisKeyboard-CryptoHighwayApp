@@ -47,6 +47,7 @@ const { useOnboarding } = await import('../src/screens/onboarding/onboarding')
 const { ResultCard } = await import('../src/screens/onboarding/StrikeStage')
 const { jumpToBeat } = await import('../src/screens/onboarding/jump')
 const { usePrices } = await import('../src/store/prices')
+const { clock } = await import('../src/core/clock')
 
 afterAll(() => {
   vi.unstubAllEnvs()
@@ -67,7 +68,8 @@ const unescape = (html: string) =>
     .replace(/\s+/g, ' ')
 const card = () => unescape(renderToStaticMarkup(createElement(ResultCard)))
 
-const OPEN = { strikeId: 's1', side: 'long', marketId: 'BTC', openedAt: '2026-10-09T12:00:00.000Z', endsAt: '2026-10-09T12:00:15.000Z', entryPrice: 62000.5, markAtOpen: 62000, margin: 1000, leverage: 5, size: 5000, openFee: 5, feeBps: 10, waived: false }
+const ENDS = '2026-10-09T12:00:15.000Z' // a fixture instant; the result card reads no clock
+const OPEN = { strikeId: 's1', side: 'long', marketId: 'BTC', openedAt: '2026-10-09T12:00:00.000Z', endsAt: ENDS, entryPrice: 62000.5, markAtOpen: 62000, margin: 1000, leverage: 5, size: 5000, openFee: 5, feeBps: 10, waived: false }
 // A won strike whose answer carries no field (the Server always sends one with SETTLED; this is the card's empty case).
 const WON_NO_FIELD = {
   strikeId: 's1',
@@ -141,7 +143,7 @@ describe('Blok 325 (a) · the online count does not choose "Ranking you…"', ()
   })
 
   it('C5 in a build the presenter jump waits for no field: nothing is pending, the card says there is no ranking', async () => {
-    usePrices.setState({ quotes: { BTCUSDT: { price: 62000, prev: 61990, ts: Date.now(), status: 'live' } as never } })
+    usePrices.setState({ quotes: { BTCUSDT: { price: 62000, prev: 61990, ts: clock.now(), status: 'live' } as never } })
     expect(jumpToBeat('strike-result')).toBe(true)
     expect(useOnboarding.getState().fieldPending).toBeNull()
     await new Promise((r) => setTimeout(r, 0))
