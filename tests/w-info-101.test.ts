@@ -153,6 +153,9 @@ const cat = (lang: 'en' | 'tr', key: string, params: Record<string, unknown> = {
 // one step before the Server. Web Blok 169: the pin moved to Server 146 (6e300d8a, its SOR-2 slice ce06611b), the
 // exception turned red as written and is gone — every refusal is engelMetni byte for byte again.
 
+// Web Blok 330 (KARAR 91): the Server's engel.rules.ts still writes the curly ’; the web's catalogs say ' — compared with
+// the apostrophe made straight (named exception, w-paket-113 F2 holds the debt check).
+const straight = (s: string) => s.replaceAll('’', "'")
 describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it is asked for', () => {
   // The Server's rule codes: the same sentence as engel.rules › engelMetni, in each language.
   const SERVER_CASES: Array<[string, World, Partial<ForgeArgs>, Engel]> = [
@@ -166,7 +169,7 @@ describe.skipIf(!PRESENT)('F1 · the local forge preview speaks the language it 
     for (const [name, w, a, e] of SERVER_CASES) {
       it(`${lang} · ${name} = Server engelMetni`, () => {
         expect(engelMetni(e)[lang]).toBeTruthy()
-        expect(preview(w, a, lang)).toBe(engelMetni(e)[lang])
+        expect(preview(w, a, lang)).toBe(straight(engelMetni(e)[lang]))
       })
     }
   }

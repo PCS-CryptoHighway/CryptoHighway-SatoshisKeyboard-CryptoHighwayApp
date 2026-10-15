@@ -185,7 +185,7 @@
   "server.code.MATCH_MARKET": "Bu maç {{market}} üzerinde oynanıyor.",
   "server.code.KEYBOARD_NOT_FOUND": "O klavye hesabında yok.",
   "server.code.MASTER_NOT_EQUIPPABLE": "Master kuşanılamaz; yalnız klavye kuşanılır.",
-  "server.code.LEGEND_LOST": "Bu Satoshi’s Keyboard bir sonraki koruyucuya geçti.",
+  "server.code.LEGEND_LOST": "Bu Satoshi's Keyboard bir sonraki koruyucuya geçti.",
   "server.code.EQUIP_BUSY": "Başka bir kuşanma sürüyordu. Yeniden dene.",
   "server.priceAt": "Sunucu fiyatı ${{price}} · {{age}} sn önce",
   "server.closedByServer": "Oyun sunucusunda kapandı · {{market}} {{side}}",

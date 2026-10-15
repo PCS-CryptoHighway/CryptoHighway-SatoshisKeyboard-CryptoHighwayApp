@@ -182,8 +182,8 @@ describe('M3 · TR toasts are Turkish', () => {
 describe('M4 · the Satoshi’s Keyboard claim row', () => {
   it('is Turkish, not pending; EN unchanged', () => {
     expect(isPending('account', 'activity.kind.SK_LEGEND_CLAIM')).toBe(false)
-    expect(resources.tr.account!['activity.kind.SK_LEGEND_CLAIM']).toBe('Satoshi’s Keyboard alındı')
-    expect(resources.en.account!['activity.kind.SK_LEGEND_CLAIM']).toBe('Satoshi’s Keyboard claim')
+    expect(resources.tr.account!['activity.kind.SK_LEGEND_CLAIM']).toBe("Satoshi's Keyboard alındı")
+    expect(resources.en.account!['activity.kind.SK_LEGEND_CLAIM']).toBe("Satoshi's Keyboard claim")
   })
 })
 

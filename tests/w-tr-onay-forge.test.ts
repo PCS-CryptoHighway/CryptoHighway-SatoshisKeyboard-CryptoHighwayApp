@@ -110,11 +110,11 @@ const iosShow = (path: string): string | null => {
 }
 const iosLine = (src: string | null, key: string): string | undefined =>
   src ? new RegExp(`^"${key.replace(/\./g, '\\.')}" = "((?:[^"\\\\]|\\\\.)*)";$`, 'm').exec(src)?.[1] : undefined
-// iOS `%@ %@` in order ↔ web `{{side}} {{stake}}`; the apostrophe is the web's typographic one.
+// iOS `%@ %@` in order ↔ web `{{side}} {{stake}}`; the apostrophe is the straight ' on both (KARAR 91, Blok 330).
 const asWeb = (ios: string) => {
   const names = ['side', 'stake']
   let i = 0
-  return ios.replace(/%@/g, () => `{{${names[i++]}}}`).replace(/'/g, '’')
+  return ios.replace(/%@/g, () => `{{${names[i++]}}}`)
 }
 const PRESENT = iosShow('CryptoHighway/Localization/en.lproj/SKUyanis.strings') !== null
 
