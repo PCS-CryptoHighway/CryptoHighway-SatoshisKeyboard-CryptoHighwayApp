@@ -46,7 +46,7 @@ export const GATE: Record<string, [string, string]> = {
   'terminalScreen:ranked.connect': ['Connect your account to compete for KEYS.', 'KEYS için yarışmak istiyorsan hesabını bağla.'],
   'terminalScreen:order.noKeyboard': ['No keyboard equipped. Connect your account to get your Standard keyboard, or play the first minute for a trial Paragon.', "Kuşanılı klavye yok. Standard klavyeni almak için hesabını bağla ya da deneme Paragon'u için ilk dakikayı oyna."],
   'terminalScreen:dock.noKeyboard': ['No keyboard yet. Connect your account to get your Standard keyboard.', 'Henüz klavye yok. Standard klavyeni almak için hesabını bağla.'],
-  'agent:balance.noWallet': ['Connect your account and I’ll count for you.', 'Hesabını bağla, senin için sayayım.'],
+  'agent:balance.noWallet': ["Connect your account and I'll count for you.", 'Hesabını bağla, senin için sayayım.'],
   'agent:quests.noWallet': ['Connect your account and your quests appear.', 'Hesabını bağla, görevlerin görünsün.'],
   'account:wallet.none': ['No account connected', 'Bağlı hesap yok'],
   'liveAccount:starter.waiting': ['waiting for a connected account', 'bağlı hesap bekleniyor'],

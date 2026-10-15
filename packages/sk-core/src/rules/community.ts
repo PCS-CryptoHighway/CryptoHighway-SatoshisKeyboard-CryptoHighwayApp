@@ -226,8 +226,8 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
         // KARAR 21: a champion's design is on the ballot only once a real champion exists.
         ...(SIM_CROWD
           ? [
-              { id: 'champion-a', label: champions.designs[0], detail: `Champion’s design. Concept, color, name and story by ${champions.tradeAvg}, drawn in amber phosphor.`, botKey: w(12_000, 38_000), by: champions.tradeAvg },
-              { id: 'champion-b', label: champions.designs[1], detail: `Champion’s design. Concept, color, name and story by ${champions.account}, drawn in amber phosphor.`, botKey: w(10_000, 34_000), by: champions.account },
+              { id: 'champion-a', label: champions.designs[0], detail: `Champion's design. Concept, color, name and story by ${champions.tradeAvg}, drawn in amber phosphor.`, botKey: w(12_000, 38_000), by: champions.tradeAvg },
+              { id: 'champion-b', label: champions.designs[1], detail: `Champion's design. Concept, color, name and story by ${champions.account}, drawn in amber phosphor.`, botKey: w(10_000, 34_000), by: champions.account },
             ]
           : []),
       ],
@@ -242,7 +242,7 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
       endsAt,
       options: [
         { id: 'lfa', label: 'LFK', detail: 'More item powers and a longer focus session.', botKey: w(10_000, 35_000), by: null },
-        { id: 'merge-fall', label: 'Merge Fall', detail: 'A weekly speed ladder tied to Bitcoin’s volatility.', botKey: w(10_000, 35_000), by: null },
+        { id: 'merge-fall', label: 'Merge Fall', detail: "A weekly speed ladder tied to Bitcoin's volatility.", botKey: w(10_000, 35_000), by: null },
         { id: 'arena', label: 'PvP Arena', detail: 'Team duels and a bigger battle royale.', botKey: w(10_000, 35_000), by: null },
       ],
     },

@@ -95,15 +95,15 @@
       ],
       [
         "Jupiter Perps['’] on-chain custody",
-        "the {perpsVenue}’s custody"
+        "the {perpsVenue}'s custody"
       ],
       [
         "the Jupiter Perps position accounts",
-        "the {perpsVenue}’s position accounts"
+        "the {perpsVenue}'s position accounts"
       ],
       [
         "Jupiter Perps['’]",
-        "the {perpsVenue}’s"
+        "the {perpsVenue}'s"
       ],
       [
         "\\bon Jupiter Perps\\b",
@@ -131,7 +131,7 @@
       ],
       [
         "Jupiter Swap['’]s",
-        "the {swapRouter}’s"
+        "the {swapRouter}'s"
       ],
       [
         "the Jupiter Plugin",
@@ -290,7 +290,7 @@
       "info:arcade.page.tradeoffs.2": {
         "why": "legal",
         "allow": [
-          "Jupiter’s license"
+          "Jupiter's license"
         ]
       },
       "info:launch.page.tradeoffs.1": {

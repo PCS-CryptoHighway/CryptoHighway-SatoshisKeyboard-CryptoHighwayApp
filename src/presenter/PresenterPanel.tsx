@@ -62,7 +62,7 @@ const TRIAL_JUMPS = [
   { id: 'm21', min: 21, label: '21:00 · Manipulation mode', to: '/launch' },
   { id: 'm24', min: 24, label: '24:00 · Countdown to the cutoff', to: '/leaderboards' },
   { id: 'm25', min: 25, label: '25:00 · Battle royale lobby', to: '/arena/royale' },
-  { id: 'm27', min: 27, label: '27:00 · Satoshi’s Keyboard', to: '/legend' },
+  { id: 'm27', min: 27, label: "27:00 · Satoshi's Keyboard", to: '/legend' },
   { id: 'm29', min: 29.5, label: '29:30 · Trial ends in 0:30', to: '/terminal' },
 ] as const
 
@@ -421,7 +421,7 @@ export function PresenterPanel() {
       </div>
 
       <div className="mb-3 space-y-1">
-        <div className="text-amber-dim">Satoshi’s Keyboard</div>
+        <div className="text-amber-dim">Satoshi's Keyboard</div>
         <div className="flex flex-wrap gap-1">
           <Btn onClick={() => useGame.getState().grantPalKeyboard(clock.now())}>+PAL keyboard</Btn>
           <Btn active={botProtected} onClick={() => useGame.getState().setBotProtected(!botProtected)}>

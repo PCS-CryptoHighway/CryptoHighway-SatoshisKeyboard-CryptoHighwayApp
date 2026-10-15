@@ -4,7 +4,7 @@
     "tr": "Ekonomi, yeni eşyalar ve kademeler, Ranked piyasa seti, yeni oyuncu deneyimi."
   },
   "vote.lead": {
-    "en": "Only topics that don’t touch the economy. The council prepares the options; the market set needs nobody.",
+    "en": "Only topics that don't touch the economy. The council prepares the options; the market set needs nobody.",
     "tr": "Yalnız ekonomiye dokunmayan konular. Seçenekleri konsey hazırlar; piyasa seti kimseye ihtiyaç duymaz."
   },
   "vote.forgeKeys": {
@@ -12,7 +12,7 @@
     "tr": "REFORGE KEYS"
   },
   "vote.forgeKeysSub": {
-    "en": "spent on your keyboards’ forge",
+    "en": "spent on your keyboards' forge",
     "tr": "klavyelerinin reforge'una harcanan"
   },
   "vote.topic.markets": {
@@ -20,7 +20,7 @@
     "tr": "RANKED PİYASA SETİ"
   },
   "vote.nextSet": {
-    "en": "Next week’s Ranked set: {{markets}}",
+    "en": "Next week's Ranked set: {{markets}}",
     "tr": "Gelecek haftanın Ranked seti: {{markets}}"
   },
   "vote.dlForge": {
@@ -32,7 +32,7 @@
     "tr": "Henüz ağırlık yok: klavyelerinin reforge KEYS'i yok. Oy vermek için KEYS kilitle."
   },
   "vote.refused.NO_WEIGHT": {
-    "en": "No weight yet: weight is a keyboard’s forge KEYS or KEYS locked here.",
+    "en": "No weight yet: weight is a keyboard's forge KEYS or KEYS locked here.",
     "tr": "Henüz ağırlık yok: ağırlık, bir klavyenin reforge KEYS'i ya da burada kilitlenen KEYS'tir."
   },
   "vote.noWeightNoKeys": {
@@ -40,7 +40,7 @@
     "tr": "Henüz ağırlık yok: klavyelerinin reforge KEYS'i yok ve kilitlenecek KEYS henüz oyunda yok."
   },
   "vote.lockClosed": {
-    "en": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards’ forge KEYS.",
+    "en": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards' forge KEYS.",
     "tr": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın klavyelerinin reforge KEYS'idir."
   }
 }

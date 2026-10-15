@@ -114,7 +114,7 @@ const iosLine = (src: string | null, key: string): string | undefined =>
 const asWeb = (ios: string) => {
   const names = ['side', 'stake']
   let i = 0
-  return ios.replace(/%@/g, () => `{{${names[i++]}}}`).replace(/'/g, '’')
+  return ios.replace(/%@/g, () => `{{${names[i++]}}}`)
 }
 const PRESENT = iosShow('CryptoHighway/Localization/en.lproj/SKUyanis.strings') !== null
 

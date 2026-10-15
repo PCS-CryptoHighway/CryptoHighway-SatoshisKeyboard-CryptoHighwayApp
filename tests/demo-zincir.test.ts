@@ -45,6 +45,10 @@ const CHAIN_PROOF_MODULES = [
 ]
 
 // The EN text of anything these files show must not claim a chain.
+// The forge ladder's real-world comparison names a real exchange by its role (KARAR 90, DENETIM-TR-ONAY-4 §G-5,
+// Server ⓘ terminal "an on-chain perps exchange's cap"): it says where a real cap lives, not that this demo is on a chain.
+// Exact text only; any other wording on that key is checked like every other line.
+const REAL_WORLD: Record<string, string> = { 'forge:ladder.real.pal': "An on-chain perps exchange's cap" }
 const CHAIN_WORDS = /\bmint(ed|ing|s)?\b|\bNFTs?\b|Metaplex|confirmed in|token account|\bSOL\b|\brent\b|Phantom|explorer|session key|on chain|on-chain|\bKora\b|signature/i
 
 // ⓘ pages about things that are not in the web game.
@@ -130,7 +134,13 @@ describe('demo chain proof 0 — wallet, packs, Quantum Reforge, inventory, top 
   })
 
   it('shows no text that claims a chain', () => {
-    for (const p of PARSED) for (const { key, text } of shownTexts(p)) expect(text, `${p.file} · ${key}`).not.toMatch(CHAIN_WORDS)
+    for (const p of PARSED)
+      for (const { key, text } of shownTexts(p)) if (REAL_WORLD[key] !== text) expect(text, `${p.file} · ${key}`).not.toMatch(CHAIN_WORDS)
+  })
+
+  it('the one real-world line names another venue, not this demo, word for word', () => {
+    const seen = PARSED.flatMap((p) => shownTexts(p)).filter(({ key }) => key in REAL_WORLD)
+    expect(seen.map(({ key, text }) => [key, text])).toEqual(Object.entries(REAL_WORLD))
   })
 
   it('opens no ⓘ page about something that is not in the web game', () => {

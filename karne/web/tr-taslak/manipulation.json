@@ -4,7 +4,7 @@
     "tr": "{{pct}} · {{n}} seviye"
   },
   "book.walks": {
-    "en": "Your {{side}} walks {{n}} levels past what’s shown.",
+    "en": "Your {{side}} walks {{n}} levels past what's shown.",
     "tr": "{{side}} emrin gösterilenin {{n}} seviye ötesine yürür."
   },
   "book.eatsOne": {

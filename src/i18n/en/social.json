@@ -10,5 +10,5 @@
   "chat.send": "Send",
   "chat.slowMode": "slow mode 2 s",
   "chat.toast.slow": "Slow mode: one message every 2 seconds",
-  "chat.empty": "No one else here yet. Other players’ messages come from the game server."
+  "chat.empty": "No one else here yet. Other players' messages come from the game server."
 }

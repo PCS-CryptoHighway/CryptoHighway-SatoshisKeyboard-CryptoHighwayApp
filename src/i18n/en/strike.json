@@ -51,7 +51,7 @@
   "arcade.locked.title": "LOCKED · {{market}} 1-MIN ROUND",
   "arcade.result.title": "ARCADE · {{market}} 1-MIN ROUND · RESULT",
   "arcade.entry": "entry {{gold}} gold · stake in virtual $",
-  "arcade.youreIn": "You’re in: {{side}} {{stake}}. No cancel after entry.",
+  "arcade.youreIn": "You're in: {{side}} {{stake}}. No cancel after entry.",
   "arcade.toast.lockedWithout": "Round locked without you",
   "arcade.toast.nextRound": "The next round starts in 0:12.",
   "arcade.locking": "locking…",

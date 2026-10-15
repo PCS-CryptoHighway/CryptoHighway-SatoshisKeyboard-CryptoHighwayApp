@@ -51,7 +51,7 @@ const EQUIP = word(
 )
 const LFK_SHEETS = ['lfa.page.', 'lfa.drops.', 'lfa.items.', 'lfa.board.']
 // The one sentence that names CH's own game (Server `tests/sk/lfk-ad.test.ts` ISTISNA, by name).
-const CH_GAME = { en: 'CryptoHighway’s own Laser Focus Again is a separate game.', tr: "CryptoHighway'in kendi Laser Focus Again'i ayrı bir oyundur." }
+const CH_GAME = { en: "CryptoHighway's own Laser Focus Again is a separate game.", tr: "CryptoHighway'in kendi Laser Focus Again'i ayrı bir oyundur." }
 
 function hits(test: (lower: string) => string | null): string[] {
   const out: string[] = []

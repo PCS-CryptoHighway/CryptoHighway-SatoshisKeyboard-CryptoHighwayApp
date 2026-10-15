@@ -8,11 +8,11 @@
     "tr": "Quantum Reforge gücümü geri getirir: 2.490 seviye boyunca her + 0.1x ekler. Eşya asla yanmaz; başarısız vuruş eşyayı korur."
   },
   "glossary.cutoff": {
-    "en": "Every day at {{hour}}:00 UTC the boards freeze and rewards land in winners’ wallets within seconds.",
+    "en": "Every day at {{hour}}:00 UTC the boards freeze and rewards land in winners' wallets within seconds.",
     "tr": "Her gün {{hour}}:00 UTC'de tablolar donar ve ödüller saniyeler içinde kazananların cüzdanına iner."
   },
   "glossary.craft": {
-    "en": "Ranked is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don’t count there: the forge cost is the defense.",
+    "en": "Ranked is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don't count there: the forge cost is the defense.",
     "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: reforge bedeli savunmadır."
   },
   "help.realMoney": {
@@ -44,7 +44,7 @@
     "tr": "Emir hazır: {{summary}}.{{note}} Açmak için {{key}} tuşuna bas. Tetiği ben çekmem."
   },
   "talk.who": {
-    "en": "I’m the AI inside this keyboard. Satoshi typed on me in 2009, then I went dark. The forge brings my power back, tier by tier.",
+    "en": "I'm the AI inside this keyboard. Satoshi typed on me in 2009, then I went dark. The forge brings my power back, tier by tier.",
     "tr": "Bu klavyenin içindeki AI'yım. Satoshi 2009'da benimle yazdı, sonra karardım. Quantum Reforge gücümü kademe kademe geri getirir."
   }
 }
