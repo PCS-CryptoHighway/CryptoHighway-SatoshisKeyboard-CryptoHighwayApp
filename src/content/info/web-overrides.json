@@ -1,5 +1,5 @@
 {
-  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys carry their own Turkish in `tr` (counted only when `durum` is `onayli`); without it they fall back to English and are counted as pending. Plus the crowd sentences written by K9 (sk-w4-k9, KARAR 21): with no generated crowd, these say what this web build shows until it reads other players from the game server. Plus K9b (sk-w5-k9b, KARAR 29): with no generated market, crowd or launch flow, these say what the manipulation, launch and event screens of this web build do until it reads them from the game server. Plus W-izi (sk-w6-iz): the BTC Fall page of this web build is not connected to the game server (its screen says OFFLINE), so the five BTC Fall sheets say what the web run does; they close when the web submits runs. Turkish (W-tr-ek, 2026-10-08): written by one agent, reviewed field by field by an independent agent against the English, the server Turkish and the web Turkish labels (KARAR 23: the writer does not approve); 46 kept, 10 corrected. Plus Web Blok 325 (KARAR 104 b, DERSLER): `ch.item.offers` TR `what` and `how.1` say the item bid «teklif» and the book side «alış» apart (the Server's \"alış teklifi\" fused the two roles); the English and the other Turkish lines are the Server's own, byte for byte. Its Turkish state is `onaysiz` (KARAR 81: written and shown, listed in src/i18n/tr-onaysiz.json › info until an independent reading takes it out, then `onayli`). It closes when the Server's ch.icerik.tr.json says the same (a Server ⓘ slice; iOS and RN mirror it).",
+  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys carry their own Turkish in `tr` (counted only when `durum` is `onayli`); without it they fall back to English and are counted as pending. Plus the crowd sentences written by K9 (sk-w4-k9, KARAR 21): with no generated crowd, these say what this web build shows until it reads other players from the game server. Plus K9b (sk-w5-k9b, KARAR 29): with no generated market, crowd or launch flow, these say what the manipulation, launch and event screens of this web build do until it reads them from the game server. Plus W-izi (sk-w6-iz): the BTC Fall page of this web build is not connected to the game server (its screen says OFFLINE), so the five BTC Fall sheets say what the web run does; they close when the web submits runs. Turkish (W-tr-ek, 2026-10-08): written by one agent, reviewed field by field by an independent agent against the English, the server Turkish and the web Turkish labels (KARAR 23: the writer does not approve); 46 kept, 10 corrected. Plus Web Blok 325 (KARAR 104 b, DERSLER): `ch.item.offers` TR `what` and `how.1` say the item bid «teklif» and the book side «alış» apart (the Server's \"alış teklifi\" fused the two roles). Approved by TR reading 45 (KARAR 81 c; Turkish state `onayli`). It is a narrowed override: every other line, EN and TR, is null = the Server's own, so a later Server line (Server 241's «İşlemler:», reading 45 D-4) is mirrored as it lands; it closes itself when the Server's ch.icerik.tr.json says the same (scripts/info-tr-al.ts stops on an override equal to the Server).",
   "source": "sk-w3-fiyat cc952f9 + a717dbe + sk-w4-k9 (KARAR 21) + sk-w5-k9b (KARAR 29) + sk-w6-iz (BTC Fall OFFLINE) + w-crowd-325 (KARAR 104 b)",
   "pages": {
     "landing.prototype": {
@@ -402,23 +402,23 @@
       }
     },
     "ch.item.offers": {
-      "what": "Where listings, bids, barter and the game's own shop meet.",
+      "what": null,
       "how": [
-        "Trades: every item on sale, with its cheapest ask and how many are listed.",
-        "A bid is a buy order on the book at your price; you can't bid on your own listing. Design, not in the game yet: offers sent to you on a listing.",
-        "Your orders: your open buys and sells, which you can cancel.",
-        "Barter: item-for-item offers between friends, with no money and 30 minutes to agree.",
-        "The game's own shop is CARAVAN · OFFICIAL, at fixed gold prices. Design, not in the game yet: Silkroad merchants' shops."
+        null,
+        null,
+        null,
+        null,
+        null
       ],
       "tr": {
-        "durum": "onaysiz",
+        "durum": "onayli",
         "what": "İlanlar, teklifler, takas ve oyunun kendi dükkânı bir arada.",
         "how": [
-          "Trades: satıştaki her eşya, en ucuz satış fiyatı ve kaç tane listelendiğiyle.",
+          null,
           "Teklif, defterde senin fiyatında bir alış emridir; kendi ilanına teklif veremezsin. Tasarım, henüz oyunda değil: bir ilan üzerinden sana gönderilen teklifler.",
-          "Emirlerin: açık alış ve satışların; iptal edebilirsin.",
-          "Takas: arkadaşlar arasında eşyaya eşya teklif; para yok, anlaşmak için 30 dakika.",
-          "Oyunun kendi dükkânı CARAVAN · OFFICIAL, sabit gold fiyatlarıyla. Tasarım, henüz oyunda değil: Silkroad tüccarlarının dükkânları."
+          null,
+          null,
+          null
         ]
       }
     }

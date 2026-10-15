@@ -3,11 +3,11 @@
 """W-crowd-325 guards (`tests/w-crowd-325.test.ts` K/S/J/B, `tests/crowd-strike-325.test.ts` C, plus info, web6-tr,
 w-rol-322, w-trial-221 I2, w-tr-onay-168 O2) mutation run (Web Blok 325: onay 29 E-2 + KARAR 104 b).
 M1 the online count chooses the line again. M2 the card ignores the pending field. M3 any pending field counts.
-M4-M6 the presenter jump: does not set / sets in a build / never clears. M7-M14 the role words and the ledger:
-TR "alış teklifi" back (override, mirror, transparency), the override self-approved or a draft, rows unlisted.
-M15-M17 info-tr-al.ts: onaysiz hidden, either ledger check gone. M18 the EN override drifts from the Server's.
-M19 the role guard's breadth: another web TR line says "alış teklifi". M20 a row loses its name (BLOK_325_ROWS).
-M21 another row slips into the ledger: the named exception must not swallow it. M22 a TR line of Blok 325 takes ’.
+M4-M6 the presenter jump: does not set / sets in a build / never clears. M7-M9 TR "alış teklifi" back (override,
+mirror, transparency). M10-M12 after TR read 45: the override hidden or unapproved again, a row back in the empty
+ledger. M13-M14 the narrowed override writes a Server line (D-4 freeze, EN what). M15-M18, M20-M21, M23 info-tr-al.ts:
+onaysiz hidden, a ledger check gone, a null not the Server's, the line-count or a self-closing check gone. M19 the role
+guard's breadth. M22 a Blok 325 TR line takes ’. M24 a reworded value beyond the named three (w-kesme-330 K3).
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -47,19 +47,21 @@ MUTATIONS = [
     ("M7", "RED", "override TR how.1 fused again (B2, --check)", [(OV, HOW1_NEW, HOW1_OLD)]),
     ("M8", "RED", "mirror TR how.1 fused again by hand (B1, --check)", [(TRI, HOW1_NEW, HOW1_OLD)]),
     ("M9", "RED", "transparency TR says alış teklifini again (B1)", [(TRT, "şirketin alış emrini", "şirketin alış teklifini")]),
-    ("M10", "RED", "the override self-approves (B2, B4)", [(OV, '"durum": "onaysiz"', '"durum": "onayli"')]),
-    ("M11", "RED", "the override is a hidden draft (B2, B4)", [(OV, '"durum": "onaysiz"', '"durum": "taslak"')]),
-    ("M12", "RED", "how.1 unlisted (B3, B4)", [(L, '    "ch.item.offers.how.1",\n', '')]),
-    ("M13", "RED", "today.queue unlisted (B3)", [(L, ',\n  "transparency": [\n    "today.queue"\n  ]', '')]),
-    ("M14", "RED", "an unchanged line listed (B3, B4)", [(L, '    "ch.item.offers.how.1",\n', '    "ch.item.offers.how.0",\n    "ch.item.offers.how.1",\n')]),
-    ("M15", "RED", "info-tr-al hides onaysiz Turkish (B4, info)", [(SCRIPT, "const shown = ov.tr?.durum === 'onayli' || ov.tr?.durum === 'onaysiz'", "const shown = ov.tr?.durum === 'onayli'")]),
+    ("M10", "RED", "the approved override becomes a hidden draft (B2, --check)", [(OV, '"durum": "onayli",\n        "what": "İlanlar, teklifler', '"durum": "taslak",\n        "what": "İlanlar, teklifler')]),
+    ("M11", "RED", "the approved override goes back to onaysiz with an empty ledger (B2, --check)", [(OV, '"durum": "onayli",\n        "what": "İlanlar, teklifler', '"durum": "onaysiz",\n        "what": "İlanlar, teklifler')]),
+    ("M12", "RED", "a row is back in the ledger (B3, 221 I2, 168 O2, 322 R3, 330)", [(L, "{}", '{\n  "info": [\n    "ch.item.offers.how.1"\n  ]\n}')]),
+    ("M13", "RED", "the D-4 freeze back: TR how.0 written as the 02904ccb line (B2, B4 D-4, --check)", [(OV, '"how": [\n          null,\n          "Teklif,', '"how": [\n          "Trades: satıştaki her eşya, en ucuz satış fiyatı ve kaç tane listelendiğiyle.",\n          "Teklif,')]),
+    ("M14", "RED", "the EN what written as the Server's own (B2, --check)", [(OV, '"ch.item.offers": {\n      "what": null,', '"ch.item.offers": {\n      "what": "Where listings, bids, barter and the game\'s own shop meet.",')]),
+    ("M15", "RED", "info-tr-al hides onaysiz Turkish (B4)", [(SCRIPT, "const shown = ov.tr?.durum === 'onayli' || ov.tr?.durum === 'onaysiz'", "const shown = ov.tr?.durum === 'onayli'")]),
     ("M16", "RED", "info-tr-al skips the unlisted check (B4)", [(SCRIPT, "for (const k of [...unread].sort()) if (!listed.has(k)) problems.push(", "for (const k of [...unread].sort()) if (!listed.has(k) && k === '') problems.push(")]),
     ("M17", "RED", "info-tr-al skips the stale-row check (B4)", [(SCRIPT, "for (const k of [...listed].sort()) if (!unread.has(k)) problems.push(", "for (const k of [...listed].sort()) if (!unread.has(k) && k === '') problems.push(")]),
-    ("M18", "RED", "the EN override drifts from the Server (B2, --check)", [(OV, "Design, not in the game yet: offers sent to you on a listing.", "Design, not in the game yet: bids sent to you on a listing.")]),
+    ("M18", "RED", "a null line is not the Server's (B4 D-4, --check)", [(SCRIPT, "return line === null ? server : line", "return line === null ? undefined : line")]),
     ("M19", "RED", "another web TR line fuses the roles (B1 breadth)", [("src/i18n/tr/terminalScreen.json", "yeni fiyat teklifine bak", "yeni alış teklifine bak")]),
-    ("M20", "RED", "a Blok 325 row loses its name (B3, 221 I2, 168 O2, 322 R3, 330 K3)", [(HELP, "'info:ch.item.offers.what', 'transparency:today.queue']", "'info:ch.item.offers.what']")]),
-    ("M21", "RED", "another row slips into the ledger (221 I2, 168 O2, 322 R3, 330 K3, B3)", [(L, '  "transparency": [\n', '  "wallet": [\n    "offer.connect"\n  ],\n  "transparency": [\n')]),
+    ("M20", "RED", "info-tr-al skips the line-count check (B4)", [(SCRIPT, "if (Array.isArray(srv) && srv.length !== ovv.length) problems.push(", "if (Array.isArray(srv) && srv.length !== ovv.length && where === '') problems.push(")]),
+    ("M21", "RED", "info-tr-al skips the self-closing line check (B4)", [(SCRIPT, "if (line !== null && line === server) problems.push(", "if (line !== null && line === server && where === '') problems.push(")]),
     ("M22", "RED", "a Blok 325 TR line takes the curly apostrophe (330 K1, B1)", [(TRT, "Oyuncuların 1,00'dan", "Oyuncuların 1,00’dan")]),
+    ("M23", "RED", "info-tr-al skips the self-closing string check (B4)", [(SCRIPT, "if (ovv === srv) problems.push(", "if (ovv === srv && where === '') problems.push(")]),
+    ("M24", "RED", "a key outside the named three is reworded (330 K3)", [("src/i18n/tr/terminalScreen.json", "yeni fiyat teklifine bak", "yeni fiyatı gör")]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-crowd-325.test.ts", "const FUSED = ", "// control\nconst FUSED = ")]),
     ("C2", "GREEN", "control: a comment in the jump", [(JUMP, "      void callSim('strikeField', {", "      // control\n      void callSim('strikeField', {")]),
 ]

@@ -50,8 +50,15 @@ type Field = 'title' | 'what' | 'how' | 'connects.here' | 'tradeoffs'
 // src/i18n/tr-onaysiz.json › info, and that list names no other info key; an independent reading takes the rows out
 // and sets `onayli`. The ledger is read here, never written (the reader edits it). Same fields, same line counts, same
 // placeholders.
-type WebTr = Partial<Record<Field, string | string[]>> & { durum: 'onayli' | 'onaysiz' | 'taslak' }
-type WebText = Partial<Record<Field, string | string[]>> & { tr?: WebTr }
+// A null (a whole field, or one line of a list) is the server's own text at that place, EN or TR (Web Blok 325, TR
+// reading 45 D-4): the override carries only what it changes, so every other line moves with the server mirror instead
+// of freezing the commit it was written at. A page that holds a null anywhere is a narrowed page: its lists keep the
+// server's line count, and a written value equal to the server's is an override with nothing left to say — both stop
+// the run (self-closing: the day the server says the same, the override must go). A page without a null is the older
+// whole-field replacement (the W3-fiyat, K9 and BTC Fall sentences, written to differ in length and wording): unchanged.
+type OvValue = string | null | (string | null)[]
+type WebTr = Partial<Record<Field, OvValue>> & { durum: 'onayli' | 'onaysiz' | 'taslak' }
+type WebText = Partial<Record<Field, OvValue>> & { tr?: WebTr }
 const FIELDS: readonly Field[] = ['title', 'what', 'how', 'connects.here', 'tradeoffs']
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -210,6 +217,26 @@ for (const [id, ov] of Object.entries(overrides)) {
 
 // ---- build -----------------------------------------------------------------------------------
 
+// An override value with its nulls filled from the server's text at the same place (see WebText above).
+function fill(where: string, ovv: OvValue | undefined, srv: string | string[] | undefined, narrowed: boolean): string | (string | undefined)[] | undefined {
+  if (ovv === undefined) return undefined
+  if (ovv === null) return srv
+  if (!narrowed) return ovv as string | string[]
+  if (Array.isArray(ovv)) {
+    if (Array.isArray(srv) && srv.length !== ovv.length) problems.push(`${where}: ${ovv.length} lines, the server has ${srv.length} (a null line is the server's own)`)
+    if (srv !== undefined && !Array.isArray(srv)) problems.push(`${where}: a list where the server has one line`)
+    return ovv.map((line, i) => {
+      const server = Array.isArray(srv) ? srv[i] : undefined
+      if (line !== null && line === server) problems.push(`${where}.${i}: the override says what the server says; write null`)
+      return line === null ? server : line
+    })
+  }
+  if (Array.isArray(srv)) problems.push(`${where}: one line where the server has a list`)
+  if (ovv === srv) problems.push(`${where}: the override says what the server says; write null`)
+  return ovv
+}
+const holdsNull = (v: unknown): boolean => v === null || (Array.isArray(v) ? v.some(holdsNull) : typeof v === 'object' && v !== null && Object.values(v).some(holdsNull))
+
 const en: Record<string, string> = {}
 const tr: Record<string, string> = {}
 const pending: Record<string, string[]> = {} // reason -> keys
@@ -257,19 +284,20 @@ for (const [id, { group, page }] of pages) {
 
   for (const field of ['title', 'what', 'how', 'connects.here', 'tradeoffs'] as const) {
     const overridden = field in ov
-    const value = overridden ? ov[field] : serverText[field]
+    const narrowed = holdsNull(ov)
+    const value = overridden ? fill(`web override ${id}.${field}`, ov[field], serverText[field], narrowed) : serverText[field]
     if (value === undefined) continue
     const shown = ov.tr?.durum === 'onayli' || ov.tr?.durum === 'onaysiz'
-    const ovTr = shown ? ov.tr?.[field] : undefined
+    const ovTr = shown ? fill(`web override ${id} tr.${field}`, ov.tr?.[field], trText[field], narrowed) : undefined
     const reason = overridden ? (ov.tr?.[field] !== undefined && ov.tr.durum === 'taslak' ? 'web override TR draft (awaiting review)' : 'web override (W3-fiyat price path · K9 crowd · BTC Fall OFFLINE)') : groupReason
     const trValue = overridden ? ovTr : trText[field]
     if (Array.isArray(value)) {
       const trList = Array.isArray(trValue) && trValue.length === value.length ? trValue : undefined
       if (!overridden && trPage && trValue !== undefined && !trList) problems.push(`${id}.${field}: TR has ${Array.isArray(trValue) ? trValue.length : 'no'} lines, EN ${value.length}`)
-      value.forEach((line, i) => put(`${id}.${field}.${i}`, line, trList?.[i], trPage && !trList && !overridden ? `tr line count differs (${id})` : reason))
+      value.forEach((line, i) => (line === undefined ? problems.push(`${id}.${field}.${i}: no English`) : put(`${id}.${field}.${i}`, line, trList?.[i], trPage && !trList && !overridden ? `tr line count differs (${id})` : reason)))
       if (overridden && ov.tr?.durum === 'onaysiz' && trList) {
         const server = groupApproved && Array.isArray(trText[field]) ? (trText[field] as string[]) : []
-        trList.forEach((line, i) => line !== server[i] && unread.add(`${id}.${field}.${i}`))
+        trList.forEach((line, i) => line !== undefined && line !== server[i] && unread.add(`${id}.${field}.${i}`))
       }
     } else {
       put(`${id}.${field}`, value, typeof trValue === 'string' ? trValue : undefined, reason)
