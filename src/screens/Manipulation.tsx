@@ -40,7 +40,12 @@ import {
   type ManipInstrumentId,
   type ManipPosition,
 } from '@ch/sk-core/rules/manip-market'
+import type { ApiResult } from '../api/client'
+import { fetchManipBook, fetchManipInstruments, type ServerBookLevel, type ServerManipBook, type ServerManipInstrument } from '../api/manip'
+import { holdPoll } from '../api/poll'
 import { closeManipWithFeedback } from '../store/engine'
+import { ServerLine } from './forge/ServerLine'
+import { bookView, marketView } from './manipBook'
 import { manipCloseLabel } from './manipCloseText'
 import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
 import { palette } from '../theme/palette'
@@ -594,8 +599,8 @@ function PageHeader({ now }: { now: number }) {
   )
 }
 
-// KARAR 29 (Server M3 §9 D4): instruments are tokens real players launched, read from the game server. Until one is
-// listed there is no price, book or tape to draw: the card says so, and the player's own records stay.
+// KARAR 29 (Server M3 §9 D4): instruments are tokens real players launched, read from the game server. While the server
+// lists none there is no price, book or tape to draw: the card says so, and the player's own records stay.
 function EmptyMarket() {
   const { t } = useTranslation('manipulation')
   return (
@@ -612,7 +617,114 @@ function EmptyMarket() {
   )
 }
 
-function EmptyManipulation() {
+// Blok 220 (iOS SKManipulationEkrani): the real build reads the game server's instruments and the selected one's real
+// order book (GET /sk/manip/instruments, /sk/manip/:inst/book). Asked every five seconds, iOS's fallback read.
+const SERVER_POLL_MS = 5_000
+const STATUS_KEY: Record<string, string> = { ACTIVE: 'launch:status.bonding', GRADUATED: 'launch:status.graduated', RUGGED: 'launch:status.rugged' }
+
+function ServerBookCard({ inst }: { inst: ServerManipInstrument }) {
+  const { t } = useTranslation('manipulation')
+  const [answer, setAnswer] = useState<ApiResult<ServerManipBook>>()
+  useEffect(() => {
+    setAnswer(undefined)
+    return holdPoll(`manip:book:${inst.id}`, SERVER_POLL_MS, (signal) => fetchManipBook(inst.id, signal), setAnswer, true)
+  }, [inst.id])
+  const v = bookView(answer)
+  const lang = currentLang()
+  const levels = v.state === 'levels' ? [...v.asks, ...v.bids] : []
+  const max = Math.max(1e-9, ...levels.map((l) => l.size))
+  const row = (l: ServerBookLevel, i: number, ask: boolean) => (
+    <li key={`${ask ? 'a' : 'b'}${i}`} className="relative flex justify-between px-1 leading-[18px]">
+      <span className={`absolute inset-y-px right-0 rounded-sm ${ask ? 'bg-ember/15' : 'bg-data/15'}`} style={{ width: `${(l.size / max) * 100}%` }} />
+      <span className={`relative ${ask ? 'text-ember' : 'text-data'}`}>{fmtPrice(l.price, lang)}</span>
+      <span className="relative text-amber-dim">{fmtAmount(l.size, lang)}</span>
+    </li>
+  )
+  return (
+    <section className="rounded-lg border border-line bg-panel p-3 text-[11px] tabular-nums">
+      <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+        {t('book.title')} <Info id="manip.book" />
+      </p>
+      {v.state === 'asking' || (v.state !== 'empty' && v.state !== 'levels') ? (
+        <ServerLine failure={v.state === 'asking' ? undefined : v.failure} className="border-0 bg-transparent p-0 text-xs" />
+      ) : (
+        <>
+          {v.state === 'empty' ? (
+            <p role="status" data-book-state="empty" className="px-1 py-1 font-bold tracking-[0.15em] text-amber-dim">
+              {t('book.empty')}
+            </p>
+          ) : (
+            <ul data-book-state="levels">{v.asks.map((l, i) => row(l, i, true)).reverse()}</ul>
+          )}
+          <p className="my-0.5 flex items-center justify-between gap-2 border-y border-line px-1 py-0.5">
+            <span>
+              <b className="text-amber">${fmtPrice(v.book.curvePriceUsd, lang)}</b> <span className="text-[10px] tracking-[0.15em] text-amber-dim">{t('book.curve')}</span>
+            </span>
+            {v.book.spread != null && (
+              <span className="text-amber-dim">
+                {t('book.spreadLabel')} ${fmtPrice(v.book.spread, lang)}
+              </span>
+            )}
+          </p>
+          {v.state === 'levels' && <ul>{v.bids.map((l, i) => row(l, i, false))}</ul>}
+        </>
+      )}
+    </section>
+  )
+}
+
+function ServerMarket() {
+  const { t } = useTranslation('manipulation')
+  const [answer, setAnswer] = useState<ApiResult<ServerManipInstrument[]>>()
+  const [picked, setPicked] = useState<string | null>(null)
+  useEffect(() => holdPoll('manip:instruments', SERVER_POLL_MS, fetchManipInstruments, setAnswer, true), [])
+  const v = marketView(answer)
+  if (v.state === 'empty') return <EmptyMarket />
+  if (v.state !== 'market') {
+    return (
+      <section className="rounded-lg border border-line bg-panel p-4 text-xs lg:self-start">
+        <p className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+          {t('list.title')} <Info id="manip.copies" />
+        </p>
+        <ServerLine failure={v.state === 'asking' ? undefined : v.failure} className="border-0 bg-transparent p-0 text-xs" />
+      </section>
+    )
+  }
+  const lang = currentLang()
+  const inst = v.instruments.find((i) => i.id === picked) ?? v.instruments[0]
+  return (
+    <div className="min-w-0 space-y-3 lg:self-start">
+      <section className="rounded-lg border border-line bg-panel p-3 text-xs">
+        <p className="mb-2 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
+          {t('list.title')} <Info id="manip.copies" />
+        </p>
+        <ul className="space-y-1">
+          {v.instruments.map((i) => (
+            <li key={i.id}>
+              <button
+                type="button"
+                aria-pressed={i.id === inst.id}
+                onClick={() => setPicked(i.id)}
+                className={`pressable flex w-full items-center justify-between gap-2 rounded-md border px-2 py-1.5 text-left tabular-nums ${i.id === inst.id ? 'border-amber bg-amber/10' : 'border-line'}`}
+              >
+                <span className="min-w-0 truncate">
+                  <b className="text-amber">{i.ticker}</b> <span className="text-amber-dim">{i.name}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className="rounded-sm border border-line px-1 text-[9px] tracking-[0.15em] text-amber-dim">{t(STATUS_KEY[i.status] ?? 'launch:status.bonding')}</span>
+                  <span className="text-amber">${fmtPrice(i.priceUsd, lang)}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <ServerBookCard inst={inst} />
+    </div>
+  )
+}
+
+function ServerManipulation() {
   const seed = useGame((s) => s.worldSeed)
   const player = useGame((s) => s.manip.impacts)
   const now = useClockNow(500)
@@ -622,7 +734,7 @@ function EmptyManipulation() {
       <main className="mx-auto max-w-[1320px] px-3 py-4">
         <PageHeader now={now} />
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <EmptyMarket />
+          <ServerMarket />
           <div className="min-w-0 space-y-3">
             <PositionsCard seed={seed} now={now} player={player} />
             <RecordsCard seed={seed} now={now} />
@@ -634,7 +746,7 @@ function EmptyManipulation() {
 }
 
 export function Manipulation() {
-  return MANIP_INSTRUMENTS.length > 0 ? <MarketManipulation /> : <EmptyManipulation />
+  return MANIP_INSTRUMENTS.length > 0 ? <MarketManipulation /> : <ServerManipulation />
 }
 
 function MarketManipulation() {

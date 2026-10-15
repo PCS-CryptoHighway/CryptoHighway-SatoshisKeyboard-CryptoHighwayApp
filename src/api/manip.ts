@@ -41,3 +41,90 @@ export const parseManipPositions: Parse<ServerManipPosition[]> = (body) => {
 }
 
 export const fetchManipPositions = (signal?: AbortSignal) => apiGet('/sk/manip/positions', parseManipPositions, { auth: true, signal })
+
+// ── GET /sk/manip/instruments → { instruments: EnstrumanDto[] } · sk-piyasa/manip.service.ts enstrumanlar ──────────
+// KARAR 29 (M3 §9 D4): an instrument is a token a player launched (SkTokenLaunch ACTIVE · GRADUATED · RUGGED), newest
+// trade first. iOS SKPiyasaServisi.enstrumanlar reads the same path. Only what the web draws is kept.
+export type ServerManipInstrument = { id: string; ticker: string; name: string; status: string; priceUsd: number; openOrders: number; emptyBook: boolean }
+
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+const str = (v: unknown): string | null => (typeof v === 'string' ? v : null)
+
+const parseManipInstrument = (v: unknown): ServerManipInstrument | null => {
+  const r = obj(v)
+  const id = str(r?.id)
+  const ticker = str(r?.ticker)
+  const name = str(r?.name)
+  const status = str(r?.status)
+  const priceUsd = num(r?.priceUsd)
+  const openOrders = num(r?.openOrders)
+  const emptyBook = typeof r?.emptyBook === 'boolean' ? r.emptyBook : null
+  if (id == null || ticker == null || name == null || status == null || priceUsd == null || openOrders == null || emptyBook == null) return null
+  return { id, ticker, name, status, priceUsd, openOrders, emptyBook }
+}
+
+export const parseManipInstruments: Parse<ServerManipInstrument[]> = (body) => {
+  const list = obj(body)?.instruments
+  if (!Array.isArray(list)) return null
+  const out: ServerManipInstrument[] = []
+  for (const x of list) {
+    const r = parseManipInstrument(x)
+    if (!r) return null
+    out.push(r)
+  }
+  return out
+}
+
+export const fetchManipInstruments = (signal?: AbortSignal) => apiGet('/sk/manip/instruments', parseManipInstruments, { auth: true, signal })
+
+// ── GET /sk/manip/:inst/book → DefterDto · sk-piyasa/manip.service.ts defter ─────────────────────────────────────────
+// Only real players' open limit orders: no level is invented, so with none both sides are empty and `empty` is true
+// (iOS SKManipDefterKarti "EMPTY BOOK"). Each level is the price, the total size in tokens and how many orders make it.
+export type ServerBookLevel = { price: number; size: number; orders: number }
+export type ServerManipBook = {
+  instrument: string
+  ticker: string
+  bids: ServerBookLevel[]
+  asks: ServerBookLevel[]
+  curvePriceUsd: number
+  bestBid: number | null
+  bestAsk: number | null
+  spread: number | null
+  empty: boolean
+  openOrders: number
+}
+
+const parseLevels = (v: unknown): ServerBookLevel[] | null => {
+  if (!Array.isArray(v)) return null
+  const out: ServerBookLevel[] = []
+  for (const x of v) {
+    const l = obj(x)
+    const price = num(l?.price)
+    const size = num(l?.size)
+    const orders = num(l?.orders)
+    if (price == null || size == null || orders == null) return null
+    out.push({ price, size, orders })
+  }
+  return out
+}
+
+const nullableNum = (v: unknown): number | null | undefined => (v === null ? null : (num(v) ?? undefined))
+
+export const parseManipBook: Parse<ServerManipBook> = (body) => {
+  const b = obj(body)
+  const instrument = str(b?.instrument)
+  const ticker = str(b?.ticker)
+  const bids = parseLevels(b?.bids)
+  const asks = parseLevels(b?.asks)
+  const curvePriceUsd = num(b?.curvePriceUsd)
+  const bestBid = nullableNum(b?.bestBid)
+  const bestAsk = nullableNum(b?.bestAsk)
+  const spread = nullableNum(b?.spread)
+  const empty = typeof b?.empty === 'boolean' ? b.empty : null
+  const openOrders = num(b?.openOrders)
+  if (instrument == null || ticker == null || !bids || !asks || curvePriceUsd == null || bestBid === undefined || bestAsk === undefined || spread === undefined || empty == null || openOrders == null) return null
+  return { instrument, ticker, bids, asks, curvePriceUsd, bestBid, bestAsk, spread, empty, openOrders }
+}
+
+export const fetchManipBook = (instrument: string, signal?: AbortSignal) =>
+  apiGet(`/sk/manip/${encodeURIComponent(instrument)}/book`, parseManipBook, { auth: true, signal })
