@@ -627,7 +627,7 @@ function ServerBookCard({ inst }: { inst: ServerManipInstrument }) {
   const [answer, setAnswer] = useState<ApiResult<ServerManipBook>>()
   useEffect(() => {
     setAnswer(undefined)
-    return holdPoll(`manip:book:${inst.id}`, SERVER_POLL_MS, (signal) => fetchManipBook(inst.id, signal), setAnswer, true)
+    return holdPoll(`manip-book/${inst.id}`, SERVER_POLL_MS, (signal) => fetchManipBook(inst.id, signal), setAnswer, true)
   }, [inst.id])
   const v = bookView(answer)
   const lang = currentLang()
