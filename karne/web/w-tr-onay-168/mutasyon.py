@@ -5,7 +5,9 @@ W33/W42/W56 rewritten, the result lines to the iOS canon, KARAR 89).
 M1–M3 + M14 the ledger (TR reads 28 + 29 emptied it, 2026-10-15): any read row back in it is red. M4–M10 the texts. M11 "Başa baş"
 in a role that is not break-even. M12 the reading record says W33 was approved. M13 the writers' claims read the
 current ledger (the historical tests must notice). Controls (comments) must stay GREEN. Runs against
-SK_SERVER_DIR/SK_SERVER_REF (default ../Server-146 @ 6e300d8a, where the base is green).
+SK_SERVER_DIR/SK_SERVER_REF (default ../Server-180 @ 220571a1 since 2026-10-15: the parity guard wants that commit; the
+old default ../Server-146 @ 6e300d8a went red at base). No root, or a root whose HEAD does not hold the ref → NOT
+MEASURED, exit 2 (never a silent green).
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
 Usage: python3 karne/web/w-tr-onay-168/mutasyon.py
@@ -17,7 +19,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-ENV = {**os.environ, "SK_SERVER_DIR": os.environ.get("SK_SERVER_DIR", "../Server-146"), "SK_SERVER_REF": os.environ.get("SK_SERVER_REF", "6e300d8a")}
+ENV = {**os.environ, "SK_SERVER_DIR": os.environ.get("SK_SERVER_DIR", "../Server-180"), "SK_SERVER_REF": os.environ.get("SK_SERVER_REF", "220571a1")}
+
+
+def server_root_problem():
+    """None when SK_SERVER_DIR is a git root whose HEAD holds SK_SERVER_REF; else why it cannot be measured."""
+    d = (ROOT / ENV["SK_SERVER_DIR"]).resolve()
+    if not (d / ".git").exists():
+        return f"no Server root at {ENV['SK_SERVER_DIR']}"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    ok = subprocess.run(["git", "-C", str(d), "merge-base", "--is-ancestor", ENV["SK_SERVER_REF"], "HEAD"],
+                        capture_output=True, env=env, stdin=subprocess.DEVNULL).returncode == 0
+    return None if ok else f"{ENV['SK_SERVER_DIR']} HEAD does not hold {ENV['SK_SERVER_REF']}"
 L = "src/i18n/tr-onaysiz.json"
 SEN, STR = "src/i18n/en/strike.json", "src/i18n/tr/strike.json"
 WEN, WTR = "src/i18n/en/wallet.json", "src/i18n/tr/wallet.json"
@@ -71,6 +84,9 @@ def plan(edits):
 
 
 def main():
+    why = server_root_problem()
+    if why:
+        print(f"NOT MEASURED — {why}; set SK_SERVER_DIR/SK_SERVER_REF"); return 2
     rows = []
     ok, line = tests()
     rows.append(f"M0   {'base':62} expect=GREEN result={'GREEN' if ok else 'RED'}  {line}")
