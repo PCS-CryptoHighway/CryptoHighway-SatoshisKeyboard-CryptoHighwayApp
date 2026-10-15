@@ -1,3 +1,4 @@
+import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
 import type { StrikeField, StrikeTopRow } from '@ch/sk-core/rules/field'
 import type { GuestFailure } from './auth'
 import { apiGet, apiPost, type ApiFailure, type ApiResult, type Parse } from './client'
@@ -214,6 +215,11 @@ export const fetchOnboardingGate = (signal?: AbortSignal): Promise<ApiResult<Onb
 // POST /sk/onboarding/complete {} → 201 first time · 200 already · onboarding.service.ts onboardingTamamla: "Open the
 // terminal" (iOS SKUyanisHesapKaydi.tamamlaYaz). On a connected account the server starts the trial here (Blok 221).
 export const postOnboardingComplete = (): Promise<ApiResult<OnboardingGate>> => apiPost('/sk/onboarding/complete', {}, parseOnboardingGate, { auth: true })
+// POST /sk/onboarding/beat { beat } → 200 onboardingDurumu + advanced · onboarding.service.ts beatKaydet (iOS vurusYaz, Blok 247).
+// Monotone on the server: a beat behind the furthest one reached is not written, so a repeat is harmless. The first beat
+// births the account's skOnboarding row, without which /complete is 409 ONBOARDING_NOT_STARTED. The web's beat ids ARE
+// the Server SK_BEATS names (onboarding.rules.ts; tests/w-beat-247.test.ts K2), so no map is needed.
+export const postOnboardingBeat = (beat: BeatId): Promise<ApiResult<OnboardingGate>> => apiPost('/sk/onboarding/beat', { beat }, parseOnboardingGate, { auth: true })
 export const postStrike = (s: StrikeSide): Promise<ApiResult<StrikeOpen>> => apiPost('/sk/onboarding/strike', { side: s }, parseStrikeOpen, { auth: true })
 export const fetchStrike = (id: string, signal?: AbortSignal): Promise<ApiResult<StrikeState>> =>
   apiGet(`/sk/onboarding/strike/${encodeURIComponent(id)}`, parseStrikeState, { auth: true, signal })

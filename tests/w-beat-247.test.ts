@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { BEATS } from '@ch/sk-core/config/onboarding-beats'
+import { BEATS, type BeatId } from '@ch/sk-core/config/onboarding-beats'
 import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { postOnboardingBeat, postOnboardingComplete } from '../src/api/strike'
@@ -43,7 +43,7 @@ const SERVICE = gitShow('src/features/sk-onboarding/onboarding.service.ts')
 const SERVER_PRESENT = ROUTES != null && RULES != null && CONTROLLER != null && SERVICE != null
 
 // The web's beat ids in the order the awakening walks them ('waking' sits between 'prompt' and 'awake', Landing.tsx).
-const WEB_BEATS = ['intro', 'prompt', 'waking', ...BEATS.map((b) => b.id).filter((id) => id !== 'intro' && id !== 'prompt')]
+const WEB_BEATS: BeatId[] = ['intro', 'prompt', 'waking', ...BEATS.map((b) => b.id).filter((id) => id !== 'intro' && id !== 'prompt')]
 
 // ── fetch stub ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -83,10 +83,10 @@ function onboardingServer(): Handler {
     const uid = 'u1'
     if (call.method === 'POST' && call.path === '/sk/onboarding/beat') {
       const beat = (call.body as { beat?: string } | undefined)?.beat
-      if (!beat || !WEB_BEATS.includes(beat)) return { status: 400, body: { status: 'error', message: 'unknown beat' } }
+      if (!beat || !(WEB_BEATS as string[]).includes(beat)) return { status: 400, body: { status: 'error', message: 'unknown beat' } }
       const row = rows.get(uid)
       if (!row) rows.set(uid, { lastBeat: beat, completed: false })
-      else if (WEB_BEATS.indexOf(beat) > WEB_BEATS.indexOf(row.lastBeat)) row.lastBeat = beat
+      else if ((WEB_BEATS as string[]).indexOf(beat) > (WEB_BEATS as string[]).indexOf(row.lastBeat)) row.lastBeat = beat
       const now = rows.get(uid)!
       return { status: 200, body: { ...GATE(now.completed, now.lastBeat), advanced: true } }
     }
