@@ -45,7 +45,7 @@
   "rent.notOpen": "Not open yet. Your first KEYS reward opens it and pays its {{sol}} SOL rent, once.",
   "game.title": "GAME BALANCES · NOT ON CHAIN",
   "game.titleServer": "GAME BALANCES",
-  "game.usd": "VIRTUAL DOLLARS",
+  "game.usd": "VIRTUAL $",
   "game.gold": "GOLD",
   "game.goldAmount": "{{n}} gold",
   "phantom.title": "IN YOUR WALLET",

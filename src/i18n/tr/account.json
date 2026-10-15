@@ -43,7 +43,7 @@
   "rent.notOpen": "Henüz açık değil. İlk KEYS ödülün onu açar ve {{sol}} SOL kirasını bir kez öder.",
   "game.title": "OYUN BAKİYELERİ · ZİNCİRDE DEĞİL",
   "game.titleServer": "OYUN BAKİYELERİ",
-  "game.usd": "SANAL DOLAR",
+  "game.usd": "SANAL $",
   "game.gold": "GOLD",
   "game.goldAmount": "{{n}} gold",
   "phantom.title": "CÜZDANINDA",
