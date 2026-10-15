@@ -1,11 +1,7 @@
 {
-  "strike": [
-    "result.flat",
-    "result.lost",
-    "result.noField"
-  ],
-  "wallet": [
-    "closed.build",
-    "identity.ai"
+  "forge": [
+    "ladder.real.ancientLegendary",
+    "ladder.real.pal",
+    "ladder.real.primal"
   ]
 }

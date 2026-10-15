@@ -255,12 +255,12 @@ export function proposals(seed: string, now: number, champions: { tradeAvg: stri
       opensAt,
       endsAt,
       options: [
-        { id: 'sol', label: 'SOL', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(20_000, 50_000), by: null },
-        { id: 'jup', label: 'JUP', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(15_000, 42_000), by: null },
-        { id: 'eth', label: 'ETH', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(15_000, 44_000), by: null },
-        { id: 'btc', label: 'BTC', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(18_000, 48_000), by: null },
-        { id: 'paxg', label: 'PAXG (gold)', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(4_000, 20_000), by: null },
-        { id: 'bonk', label: 'BONK', detail: 'Bar: Pyth price · Jupiter verified · organic score · pool depth. The web does not read these yet.', botKey: w(3_000, 18_000), by: null },
+        { id: 'sol', label: 'SOL', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(20_000, 50_000), by: null },
+        { id: 'jup', label: 'JUP', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(15_000, 42_000), by: null },
+        { id: 'eth', label: 'ETH', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(15_000, 44_000), by: null },
+        { id: 'btc', label: 'BTC', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(18_000, 48_000), by: null },
+        { id: 'paxg', label: 'PAXG (gold)', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(4_000, 20_000), by: null },
+        { id: 'bonk', label: 'BONK', detail: 'Bar: on-chain oracle price · verified on the swap router · organic score · pool depth. The web does not read these yet.', botKey: w(3_000, 18_000), by: null },
       ],
     },
   ]

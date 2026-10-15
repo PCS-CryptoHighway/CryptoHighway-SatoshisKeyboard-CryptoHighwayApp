@@ -211,5 +211,6 @@
   "toast.close.trial-ended": "Deneme bitti, pozisyon kapatıldı · {{market}} {{side}}",
   "toast.close.legend-lost": "Klavye kaybedildi, pozisyon kapatıldı · {{market}} {{side}}",
   "toast.close.liquidatedBody": "Teminat gitti, batarya yandı. Zarar liderlik tablosuna sayılır.",
-  "toast.close.pnl": "{{pnl}} · maliyetler düşülmüş"
+  "toast.close.pnl": "{{pnl}} · maliyetler düşülmüş",
+  "order.optional": "Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır"
 }

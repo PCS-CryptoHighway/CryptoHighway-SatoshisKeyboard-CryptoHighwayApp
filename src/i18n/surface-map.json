@@ -14,7 +14,7 @@
   "brandPattern": "\\b(Phantom|MetaMask|Jupiter|Reown|Kora|WalletConnect)\\b",
   "prototypePattern": "prototyp|prototip",
   "outside": {
-    "Binance, Pyth, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
+    "Binance, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
     "BTC, ETH, SOL, JUP and the asset name Jupiter": "asset codes and names as live price reference (KARAR 22 c)",
     "TradingView": "chart attribution required by the licence (KARAR 22 c, X10)",
     "Google, X, Apple": "sign-in methods named by plan 0.3 (Passkey -> Sign in with Apple, Social -> Google)"
@@ -303,12 +303,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter verified"
-        ]
-      },
-      "forge:ladder.real.pal": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter Perps’ cap"
         ]
       }
     },
