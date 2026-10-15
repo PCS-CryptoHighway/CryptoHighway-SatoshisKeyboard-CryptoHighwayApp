@@ -1,0 +1,23 @@
+# w-rol-322 mutation run · 2026-10-16 · SK_SERVER_DIR=../Server-180 · web 71a8df6
+M0   base                                                           expect=GREEN result=GREEN  Tests  110 passed (110)
+M1   EN capsule says last price again (R1a, price-feed)             expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M2   TR capsule says son fiyat again (R1a, R1c)                     expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M3   TR capsule says son bilinen (R1a)                              expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 109 passed (110)
+M4   settled TR back to Kapanmış PnL (R2a, R2c)                     expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M5   settled TR says Gerçekleşmiş PnL (R2a, R2c)                    expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M6   realizedToday TR back to Bugün gerçekleşen (R2a, R2c)          expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M7   settled row unlisted (R3)                                      expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 109 passed (110)
+M8   another row slips into the ledger (R3, 221 I2, 168 O2)         expect=RED   result=RED    HELD  tsc ok  Tests  4 failed | 106 passed (110)
+M9   TR mirror line takes the curly ’ back (R4a-c, --check pins)    expect=RED   result=RED    HELD  tsc ok  Tests  6 failed | 104 passed (110)
+M10  TR mirror line edited by hand (R4b, R4c, --check pins)         expect=RED   result=RED    HELD  tsc ok  Tests  5 failed | 105 passed (110)
+M11  EN mirror line takes the curly ’ back (R4a, --check pins)      expect=RED   result=RED    HELD  tsc ok  Tests  4 failed | 106 passed (110)
+M12  source.json back to 220571a1 (R4d, pins)                       expect=RED   result=RED    HELD  tsc ok  Tests  6 failed | 104 passed (110)
+M13  PriceChart stops drawing lastPrice (R1d, price-feed)           expect=RED   result=RED    HELD  tsc ok  Tests  2 failed | 108 passed (110)
+M14  the growth row stops reading realizedToday (R2b)               expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 109 passed (110)
+M15  the web holds 241's trial line: the exception is stale (R4c)   expect=RED   result=RED    HELD  tsc ok  Tests  5 failed | 105 passed (110)
+M16  a web-owned TR line says Gerçekleşmiş PnL (R2c)                expect=RED   result=RED    HELD  tsc ok  Tests  1 failed | 109 passed (110)
+C1   control: a comment in the guard                                expect=GREEN result=GREEN  HELD  tsc ok  Tests  110 passed (110)
+C2   control: a comment in the chart                                expect=GREEN result=GREEN  HELD  tsc ok  Tests  110 passed (110)
+M0'  restored                                                       expect=GREEN result=GREEN  Tests  110 passed (110)
+tree after run: clean
+HELD 18/18 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
