@@ -1,0 +1,138 @@
+// Web Blok 330 (KARAR 91; DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md §I (c), §L "ayrı dilim adayı"): the apostrophe is
+// one character in EN and TR, the straight ' (U+0027); the curly ’ (U+2019) is written as an apostrophe in no catalog.
+// Quotes “ ” and dashes are outside the rule (KARAR 91). Blok 322 swept info.json (R4) and web-overrides.json (R5); this
+// block sweeps the web's own catalogs, EN and TR.
+//   K1 no catalog value under src/i18n/{en,tr}/ carries ’ (info.json included, the Server's mirror), keys named.
+//   K2 the legal-text exception, by name (KARAR 90, 92: the Reader's legal text is not rewritten by a block): only a
+//      key the surface table keeps as `why: "legal"` may stay curly. None needs to today — the first-launch notice,
+//      Terms and Privacy are the Server's (src/api/legal.ts), and the two kept licence lines are already straight —
+//      so LEGAL is empty; an entry must be a legal keep and must still carry the mark (self-closing).
+//   K3 the strings that carried ’ at e8f98c3 changed by the apostrophe only: TR 13 marks in 11 keys / 7 files (the
+//      "Satoshi's Keyboard" brand 10 + forge «Master'ın / Master'ı / Master'a» 3), EN 149 marks in 135 keys / 24 files; every
+//      other key and value is the same, both languages. A mark-only change is not a new TR line (KARAR 91 is the
+//      approved rule; TR reading 41 counted "kıvrık kesme" as a criterion), so nothing joins the unapproved ledger.
+//   K4 the surface table (src/i18n/surface-map.json) writes no ’ either: its replacement texts and kept phrases are
+//      straight. Its match patterns may still accept ['’] — they read text, they do not write it (named, not swept).
+// Not catalogs, not swept, named: the presenter panel (src/presenter, an EN-only demo tool, not a product surface) and
+// the readers that accept either mark (src/i18n/sayiEki.ts, surface.ts sentence end).
+import { execFileSync } from 'node:child_process'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const json = <T>(rel: string) => JSON.parse(read(rel)) as T
+const LANGS = ['en', 'tr'] as const
+type Lang = (typeof LANGS)[number]
+const BASE = 'e8f98c3'
+const CURLY = '’'
+const marks = (v: string) => v.split(CURLY).length - 1
+
+const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json')).sort()
+const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
+const baseCat = (lang: Lang, f: string) =>
+  JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${BASE}:src/i18n/${lang}/${f}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })) as Record<string, string>
+const curlyNow = (lang: Lang) =>
+  files(lang).flatMap((f) => Object.entries(cat(lang, f)).filter(([, v]) => v.includes(CURLY)).map(([k]) => `${f.replace(/\.json$/, '')}:${k}`))
+
+type Keep = { why: string; allow: string[] }
+type SurfaceMap = { rules: Record<Lang, string[][]>; keep: Record<Lang, Record<string, Keep>> }
+const surface = () => json<SurfaceMap>('src/i18n/surface-map.json')
+
+/** The named exception (K2): `<lang>:<ns>:<key>` of a legal keep that may keep the curly mark. Empty today. */
+const LEGAL: readonly string[] = []
+
+describe('K1 · no web catalog writes the curly ’ (KARAR 91)', () => {
+  for (const lang of LANGS) {
+    it(`${lang}: every catalog under src/i18n/${lang}/, info.json included (legal exception K2 named)`, () => {
+      expect(curlyNow(lang).filter((id) => !LEGAL.includes(`${lang}:${id}`))).toEqual([])
+    })
+  }
+})
+
+describe('K2 · the legal-text exception, by name (KARAR 90, 92)', () => {
+  it('each entry is a surface-map legal keep and still carries the mark; none is needed today', () => {
+    const keep = surface().keep
+    for (const id of LEGAL) {
+      const [lang, ns, ...k] = id.split(':') as [Lang, string, ...string[]]
+      expect(keep[lang]?.[`${ns}:${k.join(':')}`]?.why, id).toBe('legal')
+      expect(cat(lang, `${ns}.json`)[k.join(':')], id).toContain(CURLY)
+    }
+    expect(LEGAL).toEqual([])
+  })
+  it('the legal keeps the surface table names are straight already', () => {
+    const legal = LANGS.flatMap((lang) => Object.entries(surface().keep[lang] ?? {}).filter(([, v]) => v.why === 'legal').flatMap(([, v]) => v.allow))
+    expect(legal.length).toBeGreaterThan(0)
+    expect(legal.filter((p) => p.includes(CURLY))).toEqual([])
+  })
+})
+
+describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostrophe only`, () => {
+  const tally = (lang: Lang) => {
+    let n = 0
+    let keys = 0
+    const touched = new Set<string>()
+    for (const f of files(lang)) {
+      for (const v of Object.values(baseCat(lang, f))) {
+        if (!v.includes(CURLY)) continue
+        n += marks(v)
+        keys++
+        touched.add(f)
+      }
+    }
+    return { n, keys, files: [...touched].sort() }
+  }
+  it('TR: 13 marks in 11 keys, 7 files (brand 10 + forge Master 3); EN: 149 marks in 135 keys, 24 files', () => {
+    const tr = tally('tr')
+    expect(tr).toEqual({
+      n: 13,
+      keys: 11,
+      files: ['account.json', 'agent.json', 'appbar.json', 'forge.json', 'fx.json', 'legend.json', 'terminalScreen.json'],
+    })
+    const en = tally('en')
+    expect([en.n, en.keys, en.files.length]).toEqual([149, 135, 24])
+  })
+  it('TR: the brand "Satoshi’s Keyboard" 10 + forge «Master’ın / Master’ı / Master’a» 3', () => {
+    let brand = 0
+    let master = 0
+    for (const f of files('tr')) {
+      for (const v of Object.values(baseCat('tr', f))) {
+        brand += (v.match(new RegExp(`Satoshi${CURLY}s Keyboard`, 'giu')) ?? []).length
+        master += (v.match(new RegExp(`Master${CURLY}(?:ın|ı|a)(?!\\p{L})`, 'gu')) ?? []).length
+      }
+    }
+    expect([brand, master]).toEqual([10, 3])
+  })
+  for (const lang of LANGS) {
+    it(`${lang}: same files, same keys, every value = the ${BASE} value with ’ → '`, () => {
+      expect(files(lang)).toEqual(
+        execFileSync('git', ['-C', ROOT, 'ls-tree', '--name-only', `${BASE}:src/i18n/${lang}/`], { encoding: 'utf8' })
+          .split('\n')
+          .filter((n) => n.endsWith('.json'))
+          .sort(),
+      )
+      for (const f of files(lang)) {
+        const was = baseCat(lang, f)
+        const now = cat(lang, f)
+        expect(Object.keys(now), `${lang}/${f}`).toEqual(Object.keys(was))
+        for (const [k, v] of Object.entries(was)) expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
+      }
+    })
+  }
+  it('no mark-only line joined the unapproved ledger', () => {
+    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+  })
+})
+
+describe('K4 · the surface table writes no ’ (KARAR 91)', () => {
+  it('replacement texts and kept phrases are straight, EN and TR', () => {
+    const m = surface()
+    const out: string[] = []
+    for (const lang of LANGS) {
+      for (const [p, to] of m.rules[lang]) if (to?.includes(CURLY)) out.push(`${lang} rule ${p} → ${to}`)
+      for (const [id, k] of Object.entries(m.keep[lang] ?? {})) for (const a of k.allow) if (a.includes(CURLY)) out.push(`${lang} keep ${id}: ${a}`)
+    }
+    expect(out).toEqual([])
+  })
+})
