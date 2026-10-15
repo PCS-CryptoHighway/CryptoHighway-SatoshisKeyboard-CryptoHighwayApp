@@ -10,7 +10,8 @@ constant written in the card. M13 a TR word off the iOS canon. M14 an EN line ta
 Laser row back in the ledger. M16 the card on the /lfk page too. M17 the wall says its own words, not KARAR 36 one text.
 M18 the claim goes without the token. M19 the preview path wrong. M20 a TR row outside the named rows in the ledger. M21-M23 D-2: the
 wallet label back to VIRTUAL DOLLARS / SANAL DOLAR, its TR row not listed. M24-M26 D-2 EK: a TR
-value writes VIRTUAL again (eyebrow, forge recipe), a new row not listed.
+value writes VIRTUAL again (eyebrow, forge recipe), a new row not listed. M27-M31 KARAR 114:
+REFLEX/REFLEKS back, the named ⓘ mirror exception stale, an lfk row not listed, LASER takes a TR suffix.
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -61,6 +62,11 @@ MUTATIONS = [
     ("M24", "RED", "D-2 EK: the TR wallet eyebrow writes the EN term again (D5, 330 K3)", [(TRA, '"wallet.eyebrow": "CÜZDAN · SANAL $"', '"wallet.eyebrow": "CÜZDAN · VIRTUAL $"')]),
     ("M25", "RED", "D-2 EK: the TR forge recipe line writes the EN term again (D5, 330 K3)", [("src/i18n/tr/liveForge.json", '"recipe.usd": "Sanal $"', '"recipe.usd": "Virtual $"')]),
     ("M26", "RED", "D-2 EK: a new TR line is not listed unapproved (D2)", [(L, '  "liveForge": [\n    "recipe.usd"\n  ]\n', '  "liveForge": []\n')]),
+    ("M27", "RED", "KARAR 114: the TR tab says REFLEKS again (L1, L2, 330 K3)", [("src/i18n/tr/lfk.json", '"tab.reflex": "LASER"', '"tab.reflex": "REFLEKS"')]),
+    ("M28", "RED", "KARAR 114: the EN banner says REFLEX RUNS again (L1, L2)", [("src/i18n/en/lfk.json", '"focus.banner.reflexOnly": "{{item}} WORKS IN LASER RUNS"', '"focus.banner.reflexOnly": "{{item}} WORKS IN REFLEX RUNS"')]),
+    ("M29", "RED", "KARAR 114: the named mirror exception goes stale (Server 352 mirrored, list not emptied) (L2)", [("src/i18n/en/info.json", '"lfa.reflex.title": "Reflex run"', '"lfa.reflex.title": "LASER run"')]),
+    ("M30", "RED", "KARAR 114: a new lfk TR line is not listed unapproved (L3)", [(L, '    "runs.reflex",\n', '')]),
+    ("M31", "RED", "KARAR 114: TR gives LASER a suffix (L1)", [("src/i18n/tr/lfk.json", '"runs.reflex": "LASER · kombo {{combo}}"', '"runs.reflex": "LASER\'ın kombosu {{combo}}"')]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
     ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),
 ]

@@ -475,9 +475,11 @@ describe('D · D-2: the wallet balance label is the role term', () => {
   })
   it('D2 the new TR lines are listed unapproved (KARAR 81), named BLOK_349_D2_ROWS; nothing else', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    // D-2 rows; the lfk rows are KARAR 114's (L3).
     const rows = ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(rows)
-    expect([...BLOK_349_D2_ROWS]).toEqual(rows)
+    const notLfk = (id: string) => !id.startsWith('lfk:')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter(notLfk)).toEqual(rows)
+    expect(BLOK_349_D2_ROWS.filter(notLfk)).toEqual(rows)
   })
   it('D3 no catalog label says "VIRTUAL DOLLARS" or «SANAL DOLAR» (case-sensitive: the label, not prose)', () => {
     const files = (lang: 'en' | 'tr') => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json'))

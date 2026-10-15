@@ -3,6 +3,12 @@
     "game.usd",
     "wallet.eyebrow"
   ],
+  "lfk": [
+    "focus.banner.reflexOnly",
+    "focus.reflexOnly",
+    "runs.reflex",
+    "tab.reflex"
+  ],
   "liveForge": [
     "recipe.usd"
   ]

@@ -50,4 +50,13 @@ export function listedOrRead(ns: string, k: string): boolean {
  *  name; any other row is still a leak. The next independent reading takes it out; then this list goes too. */
 // D-2 EK (orkestra, same rule): the TR values that still wrote the EN role term — the wallet eyebrow and the forge
 // recipe's virtual $ line.
-export const BLOK_349_D2_ROWS: readonly string[] = ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']
+// KARAR 114 (a) L4: the SK LFK run's one name "LASER" — the four lfk.json TR lines.
+export const BLOK_349_D2_ROWS: readonly string[] = [
+  'account:game.usd',
+  'account:wallet.eyebrow',
+  'lfk:focus.banner.reflexOnly',
+  'lfk:focus.reflexOnly',
+  'lfk:runs.reflex',
+  'lfk:tab.reflex',
+  'liveForge:recipe.usd',
+]
