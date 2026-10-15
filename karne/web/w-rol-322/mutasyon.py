@@ -7,7 +7,8 @@ back to "Kapanmış" / "Gerçekleşmiş" / "gerçekleşen". M7 a new row unliste
 ledger: the named exception (helpers/tr-onay.ts LATER_ROWS) must not swallow it. M9–M12 the ⓘ mirror: a curly ’ back in
 TR or EN, a word changed by hand, source.json back to 220571a1. M13–M14 the screens stop drawing the keys. M15 the
 241 exception goes stale (the web holds 241's line). M16 the role guard's breadth: a web-owned TR line says
-"Gerçekleşmiş PnL". Controls (comments) must stay GREEN.
+"Gerçekleşmiş PnL". M17–M19 KARAR 91 on the web's own ⓘ overrides (orkestra eki):
+a curly ’ back in EN or TR, an EN word changed by hand. Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
 Server: SK_SERVER_DIR (default ../Server-180, any worktree of the Server repo; the pins are commit ids).
@@ -28,6 +29,7 @@ ENS, TRS = "src/i18n/en/terminalScreen.json", "src/i18n/tr/terminalScreen.json"
 TRT, TRG, TRM = "src/i18n/tr/liveTerminal.json", "src/i18n/tr/liveGrowth.json", "src/i18n/tr/m4.json"
 ENI, TRI, SRC = "src/i18n/en/info.json", "src/i18n/tr/info.json", "src/content/info/source.json"
 L = "src/i18n/tr-onaysiz.json"
+OV = "src/content/info/web-overrides.json"
 CHART, GROWTH = "src/screens/terminal/PriceChart.tsx", "src/content/info/live/growth.ts"
 TESTS = ["tests/w-rol-322.test.ts", "tests/price-feed.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts",
          "tests/w-ayna-146.test.ts", "tests/w-boards-104.test.ts", "tests/web6-tr.test.ts", "tests/w-tr-klavye-128.test.ts"]
@@ -49,6 +51,9 @@ MUTATIONS = [
     ("M14", "RED", "the growth row stops reading realizedToday (R2b)", [(GROWTH, "[L('manip.realizedToday'), ", "[L('manip.virtualDollars'), ")]),
     ("M15", "RED", "the web holds 241's trial line: the exception is stale (R4c)", [(TRI, "Tasarım, henüz oyunda değil: 10. dakikada Ancient, 20. dakikada Legendary'li 30 dakikalık deneme.", "Uyanıştan sonra 30 dakikalık deneme ayrı deneme klavyeleriyle başlar: Paragon hemen, Ancient 10. dakikada, Legendary 20. dakikada.")]),
     ("M16", "RED", "a web-owned TR line says Gerçekleşmiş PnL (R2c)", [(TRM, '"İşlem gerçekleşmedi: {{why}}."', '"Gerçekleşmiş PnL: {{why}}."')]),
+    ("M17", "RED", "an EN override takes the curly ’ back (R5a, R5b, R4a, --check pins)", [(OV, "this web build doesn't read them yet, so the list stays empty", "this web build doesn’t read them yet, so the list stays empty")]),
+    ("M18", "RED", "an EN override's words change beyond the apostrophe (R5b, --check pins)", [(OV, "this web build doesn't read them yet, so the list stays empty", "this web build does not read them yet, so the list stays empty")]),
+    ("M19", "RED", "a TR override takes the curly ’ (R5a, R5b)", [(OV, "sunucu onları Binance'ten okur", "sunucu onları Binance’ten okur")]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-rol-322.test.ts", "const SK_PIN = ", "// control\nconst SK_PIN = ")]),
     ("C2", "GREEN", "control: a comment in the chart", [(CHART, "{quote ? t('chart.offline.lastPrice'", "{/* control */}{quote ? t('chart.offline.lastPrice'")]),
 ]
