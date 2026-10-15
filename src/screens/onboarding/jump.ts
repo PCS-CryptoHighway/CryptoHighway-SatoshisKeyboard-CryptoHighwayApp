@@ -4,6 +4,7 @@ import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
 import { clock } from '../../core/clock'
 import { unlockAudio } from '../../fx/audio'
 import { crowdPools, makeRound, withStake } from '@ch/sk-core/rules/arcade'
+import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { callSim } from '../../sim/bridge'
 import { leverageOf } from '@ch/sk-core/rules/keyboard'
 import { closePosition, markPosition, openPosition, type Position, type Side } from '@ch/sk-core/rules/perps'
@@ -113,8 +114,9 @@ export function jumpToBeat(beat: BeatId): boolean {
       game.grantTrial(now)
       const { position, open } = presenterOpen('long', price * 0.9994, now - DURATION)
       const result = presenterResult(position, open, price, now)
-      o.patch({ ...base, beat, strikes: o.strikes + 1, strike: { open, live: null, endsAtMs: now }, outcome: result })
-      // SIM_CROWD developer branch only: the generator answers the server's field shape; a build gets null.
+      // SIM_CROWD developer branch only: the generator answers the server's field shape, so the card waits for it
+      // ("Ranking you…"); a build gets null and waits for nothing.
+      o.patch({ ...base, beat, strikes: o.strikes + 1, strike: { open, live: null, endsAtMs: now }, outcome: result, fieldPending: SIM_CROWD ? result.strikeId : null })
       void callSim('strikeField', {
         seed: game.worldSeed,
         minuteKey: Math.floor(now / 60_000),
@@ -122,8 +124,10 @@ export function jumpToBeat(beat: BeatId): boolean {
         playerPnlPct: result.pnlPct ?? 0,
         playersLive: DEMO.field.playersLive,
       }).then((field) => {
-        const current = useOnboarding.getState().outcome
-        if (field && current?.strikeId === result.strikeId) useOnboarding.getState().patch({ outcome: { ...current, field } })
+        const s = useOnboarding.getState()
+        const current = s.outcome
+        if (current?.strikeId !== result.strikeId) return
+        s.patch({ ...(field ? { outcome: { ...current, field } } : {}), ...(s.fieldPending === result.strikeId ? { fieldPending: null } : {}) })
       })
       return true
     }

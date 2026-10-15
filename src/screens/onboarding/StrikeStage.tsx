@@ -18,7 +18,6 @@ import { fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { getSession, subscribeSession } from '../../api/session'
 import { useAuth } from '../../api/auth'
 import { GUEST_NOTE_KEY, STRIKE_NOTE_KEY, type StrikeOpen, type StrikeResult, type StrikeSide } from '../../api/strike'
-import { crowdCount } from '../../store/crowd'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { closeStrike, loadStrikeGate, startStrike, stopStrikeFlow, strikeFlowActive } from './strikeFlow'
@@ -359,6 +358,7 @@ function Breakdown({ r }: { r: StrikeResult }) {
 export function ResultCard() {
   const outcome = useOnboarding((s) => s.outcome)
   const leverage = useOnboarding((s) => s.strike?.open.leverage ?? TRIAL_LEVERAGE)
+  const fieldPending = useOnboarding((s) => s.fieldPending)
   const { t } = useTranslation()
   if (!outcome) return null
   const { gold, field } = outcome
@@ -375,7 +375,9 @@ export function ResultCard() {
 
   const standing = () => {
     if (!won) return <span className="text-amber/90">{flat ? t('strike:result.flat') : t('strike:result.lost')}</span>
-    if (!field) return <span className="text-amber-dim">{crowdCount() == null ? t('strike:result.noField', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS })}</span>
+    // No field: "Ranking you…" only while this strike's field is on its way (fieldPending); otherwise there is no
+    // ranking. How many players are online says nothing about a ranking (Blok 325).
+    if (!field) return <span className="text-amber-dim">{fieldPending === outcome.strikeId ? t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.noField', { h: STRIKE_WINDOW_HOURS })}</span>
     if (field.percentile == null) return <span>{t('strike:result.first', { h: field.windowHours })}</span>
     return (
       <span>

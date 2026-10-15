@@ -8,7 +8,7 @@
   "vacuum.bid": "ALIŞ",
   "today.title": "BUGÜNÜN GERİ ALIMI",
   "today.of": "/ {{target}} KEYS · 1,00 USDC'den geri alındı",
-  "today.queue": "Oyuncuların 1,00'dan satış emirleri şirketin alış teklifini veriliş sırasıyla doldurur. Şirket de aynı sırada bekler.",
+  "today.queue": "Oyuncuların 1,00'dan satış emirleri şirketin alış emrini veriliş sırasıyla doldurur. Şirket de aynı sırada bekler.",
   "today.weak": "Zayıf gün: dünün geliri {{need}} KEYS'in {{covered}} kadarını karşılıyor. {{left}} KEYS dolaşımda kalır.",
   "figure.reserve": "GERİ ALIM REZERVİ",
   "figure.reserveSub": "hiçbir yere yatırılmadı",

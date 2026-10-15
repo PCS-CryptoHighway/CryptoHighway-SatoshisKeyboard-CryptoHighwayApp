@@ -30,6 +30,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
+import { BLOK_325_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -97,7 +98,8 @@ describe('R3 · the three new TR lines are listed unapproved (KARAR 81)', () => 
   it('the ledger is exactly these three rows', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    expect(rows.sort()).toEqual(Object.keys(NEW_TR).sort())
+    // Named later rows: Web Blok 325's own (helpers/tr-onay.ts BLOK_325_ROWS, pinned by w-crowd-325 B3); any other is a leak.
+    expect(rows.filter((id) => !BLOK_325_ROWS.includes(id)).sort()).toEqual(Object.keys(NEW_TR).sort())
   })
   it('none is pending', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
@@ -184,8 +186,15 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
     expect(curly).toHaveLength(35)
     expect(curly.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(50)
     expect(curly.filter(([p]) => p.includes('/tr/'))).toEqual([])
+    // Named later change: Web Blok 325 adds the page `ch.item.offers` (w-crowd-325 B2) and one sentence at the end of
+    // `note` and `source`; every string that was here stays, the apostrophe aside, and nothing else is added.
+    const later = (p: string) => p.startsWith('/pages/ch.item.offers/')
+    const appended = new Set(['/note', '/source'])
     const cur = now()
-    expect([...cur.keys()]).toEqual(base.map(([p]) => p))
-    for (const [p, v] of base) expect(cur.get(p), p).toBe(v.replaceAll('’', "'"))
+    expect([...cur.keys()].filter((p) => !later(p))).toEqual(base.map(([p]) => p))
+    for (const [p, v] of base) {
+      if (appended.has(p)) expect(cur.get(p)!.startsWith(v.replaceAll('’', "'")), p).toBe(true)
+      else expect(cur.get(p), p).toBe(v.replaceAll('’', "'"))
+    }
   })
 })

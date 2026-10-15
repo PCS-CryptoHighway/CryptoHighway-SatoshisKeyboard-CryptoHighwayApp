@@ -25,11 +25,16 @@ const record29 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 /** Rows later blocks listed after TR reads 28 + 29 emptied the ledger, each named with its block (KARAR 81: the
  *  writer does not approve). Any other row is a leak (w-trial-221 I2, w-tr-onay-168 O2). The next independent
  *  reading takes them out of the ledger; then they leave this list too. */
+/** Web Blok 325 (KARAR 104 b): the item bid «teklif» and the book's «alış» no longer fused ("alış teklifi"). */
+export const BLOK_325_ROWS: readonly string[] = ['info:ch.item.offers.how.1', 'info:ch.item.offers.what', 'transparency:today.queue']
+
 export const LATER_ROWS: readonly string[] = [
   // Web Blok 322 (KARAR 110 L4)
   'liveGrowth:manip.realizedToday',
   'liveTerminal:events.settled',
   'terminalScreen:chart.offline.lastPrice',
+  // Web Blok 325
+  ...BLOK_325_ROWS,
 ]
 
 /** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29. */
