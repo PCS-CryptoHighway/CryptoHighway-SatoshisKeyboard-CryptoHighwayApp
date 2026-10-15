@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { callSim } from '../sim/bridge'
 import { rollLocalWindow } from './sunucu/ilerleme'
+import { localTrialShows } from './sunucu/deneme'
 import { ARCADE_MARKET_BY_ID, poolScale } from '@ch/sk-core/config/arcade-markets'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
@@ -185,6 +186,9 @@ export function useGameEngine() {
       const now = clock.now()
       const s = useGame.getState()
       const phase = trialPhase(s.trialStartedAt, now)
+      // Blok 221: with the server's trial answered (GET /sk/path `trial`), the chip and the cinematics are the
+      // server's; this browser's own phases still run, in silence (no second cinematic).
+      const shows = localTrialShows()
       if (phase && s.trialEndedAt == null) {
         if (phase.ended) {
           let waiting = false
@@ -197,9 +201,9 @@ export function useGameEngine() {
           }
           // A trial that ended while the page was closed goes back quietly.
           const stale = s.trialStartedAt != null && now - (s.trialStartedAt + DEMO.trial.durationMs) > 5 * 60_000
-          if (!waiting) useGame.getState().endTrial(now, !stale)
+          if (!waiting) useGame.getState().endTrial(now, !stale && shows)
         } else {
-          for (const u of phase.unlocked) useGame.getState().grantTrialUnlock(u.tier, u.plus, now, u.atMs > 0)
+          for (const u of phase.unlocked) useGame.getState().grantTrialUnlock(u.tier, u.plus, now, u.atMs > 0 && shows)
         }
       }
       // A replay from the guide: five minutes with one trial keyboard, ending the same way.

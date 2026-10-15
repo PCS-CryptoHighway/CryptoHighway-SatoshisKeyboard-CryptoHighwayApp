@@ -175,6 +175,16 @@ export function useServerGuide(): Answer<ServerGuide> | undefined {
   return useIlerleme((s) => s.guide)
 }
 
+// The guide read again now, outside the poll: after "Open the terminal", on the WS `trial` nudge and at the moments
+// the server's trial names (store/sunucu/deneme.ts). This session's answer only; nothing without a session.
+export async function refreshGuide(): Promise<void> {
+  const uid = getSession()?.uid
+  if (!uid) return
+  const r = await fetchGuide()
+  if (getSession()?.uid !== uid) return
+  applyGuide(r)
+}
+
 export function useServerQuests(): Answer<ServerQuest[]> | undefined {
   usePoll('quests/home', QUESTS_MS, fetchQuestHome, applyQuests)
   return useIlerleme((s) => s.quests)

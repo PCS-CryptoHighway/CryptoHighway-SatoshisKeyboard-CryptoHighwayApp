@@ -21,6 +21,7 @@ import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { completeOnboardingOnServer } from './complete'
 import { currentLang } from '../../i18n/lang'
 import { arcadeSideKey } from '../serverLabels'
 
@@ -327,6 +328,8 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
   const toTerminal = () => {
     play('click')
     useGame.getState().setOnboardingDone(true)
+    // The awakening's end goes to the game server: on a connected account the trial starts there (Blok 221).
+    void completeOnboardingOnServer()
     void navigate({ to: '/terminal' })
   }
   const nextRound = () => {

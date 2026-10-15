@@ -6,9 +6,11 @@ import { createPortal } from 'react-dom'
 import { useShallow } from 'zustand/react/shallow'
 import { play } from '../../fx/audio'
 import { QUESTS } from '@ch/sk-core/rules/growth'
-import { tierName } from '@ch/sk-core/rules/keyboard'
+import { tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { questSnapshot } from '../../store/progress'
 import { STANDARD_ID, useGame } from '../../store/store'
+import { dismissServerEnd, useDeneme } from '../../store/sunucu/deneme'
+import { useIlerleme } from '../../store/sunucu/ilerleme'
 import { Info } from '../info/Info'
 import { KeyboardIcon } from '../keyboard/KeyboardIcon'
 import { Flame } from '../layout/AppBar'
@@ -22,7 +24,12 @@ const NEXT_MS = 4_300
 // Minute 30: the trial keyboards turn to embers and flow back to the forge.
 export function TrialEndCinematic() {
   const { t } = useTranslation('fx')
-  const show = useGame((s) => s.trialEndShow)
+  // Blok 221: the server's end (store/sunucu/deneme.ts, `ended` or a replay keyboard gone) when the server has answered
+  // a trial; this browser's own only while it has not. The positions on the trial keyboards were closed by the server.
+  const serverShow = useDeneme((s) => s.endShow)
+  const serverAnswered = useIlerleme((s) => s.guide?.data?.trial != null)
+  const localShow = useGame((s) => s.trialEndShow)
+  const show = serverShow ? { tiers: serverShow.tiers as Tier[], at: serverShow.at, replay: serverShow.replay } : serverAnswered ? null : localShow
   const standardPlus = useGame((s) => s.keyboards.find((k) => k.id === STANDARD_ID)?.plus ?? 0)
   const streakDays = useGame((s) => s.streak.days)
   const notify = useGame((s) => s.notifyOptIn)
@@ -79,7 +86,7 @@ export function TrialEndCinematic() {
 
   if (!show) return null
   const quests = QUESTS.filter((q) => !claimed.includes(q.id)).slice(0, 3)
-  const done = () => useGame.getState().dismissTrialEnd()
+  const done = () => (serverShow ? dismissServerEnd() : useGame.getState().dismissTrialEnd())
 
   return createPortal(
     <motion.div

@@ -7,10 +7,11 @@ import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
-import { tierName } from '@ch/sk-core/rules/keyboard'
+import { tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { centiToH2o, centsToUsd } from '../../api/ekonomi'
 import { useGame } from '../../store/store'
 import { useServerBalances } from '../../store/sunucu/ekonomi'
+import { chipTrial, useServerTrial } from '../../store/sunucu/deneme'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { FirstSteps, useFirstSteps } from '../guide/FirstSteps'
@@ -105,11 +106,13 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const [pathOpen, setPathOpen] = useState(false)
   const guide = useFirstSteps()
   const { t } = useTranslation()
-  const trials = keyboards.filter((k) => k.trialEndsAt != null && k.trialEndsAt > now)
-  // The newest trial keyboard names the chip: Paragon, then Ancient, then Legendary.
-  const trial = trials[trials.length - 1]
-  const trialLeft = trial?.trialEndsAt != null ? trial.trialEndsAt - now : 0
-  const ending = trial != null && trialLeft <= DEMO.trial.endWarnMs
+  // Blok 221: the trial clock is the game server's (GET /sk/path `trial`, store/sunucu/deneme.ts) once it has answered
+  // one; this browser's own trial keyboard only while it has not. The newest trial keyboard names the chip: Paragon,
+  // then Ancient, then Legendary.
+  const server = useServerTrial()
+  const trial = chipTrial(server.guide, keyboards, now)
+  const trialLeft = trial?.remainingMs ?? 0
+  const ending = trial != null && trial.ending
   const secondsLeft = Math.ceil(trialLeft / 1000)
   const lastBeat = useRef(-1)
 
@@ -176,7 +179,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
               >
                 {trial ? (
                   <>
-                    <span className={ending ? '' : 'text-amber-dim'}>{ending ? t('appbar:trial.ends') : t('appbar:trial')}</span> {fmtClock(trialLeft)} · {tierName(trial.tier)}
+                    <span className={ending ? '' : 'text-amber-dim'}>{ending ? t('appbar:trial.ends') : t('appbar:trial')}</span> {fmtClock(trialLeft)} · {tierName(trial.tier as Tier)}
                   </>
                 ) : (
                   <>

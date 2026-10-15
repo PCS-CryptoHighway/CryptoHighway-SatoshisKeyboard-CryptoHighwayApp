@@ -211,6 +211,9 @@ export const parseOnboardingGate: Parse<OnboardingGate> = (body) => {
 }
 
 export const fetchOnboardingGate = (signal?: AbortSignal): Promise<ApiResult<OnboardingGate>> => apiGet('/sk/onboarding', parseOnboardingGate, { auth: true, signal })
+// POST /sk/onboarding/complete {} → 201 first time · 200 already · onboarding.service.ts onboardingTamamla: "Open the
+// terminal" (iOS SKUyanisHesapKaydi.tamamlaYaz). On a connected account the server starts the trial here (Blok 221).
+export const postOnboardingComplete = (): Promise<ApiResult<OnboardingGate>> => apiPost('/sk/onboarding/complete', {}, parseOnboardingGate, { auth: true })
 export const postStrike = (s: StrikeSide): Promise<ApiResult<StrikeOpen>> => apiPost('/sk/onboarding/strike', { side: s }, parseStrikeOpen, { auth: true })
 export const fetchStrike = (id: string, signal?: AbortSignal): Promise<ApiResult<StrikeState>> =>
   apiGet(`/sk/onboarding/strike/${encodeURIComponent(id)}`, parseStrikeState, { auth: true, signal })

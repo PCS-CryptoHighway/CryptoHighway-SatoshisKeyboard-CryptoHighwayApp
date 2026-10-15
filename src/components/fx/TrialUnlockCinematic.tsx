@@ -7,9 +7,14 @@ import { clock } from '../../core/clock'
 import { fmtClock } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
-import { fmtLeverage, keyboardName, leverageOf, tierName } from '@ch/sk-core/rules/keyboard'
+import { fmtLeverage, keyboardName, leverageOf, tierName, type Tier } from '@ch/sk-core/rules/keyboard'
 import { TRIAL_UNLOCKS, trialIdOf } from '@ch/sk-core/rules/trial'
 import { useGame } from '../../store/store'
+import { dismissServerUnlock, useDeneme } from '../../store/sunucu/deneme'
+import { useIlerleme } from '../../store/sunucu/ilerleme'
+import { equipKeyboard } from '../../store/sunucu/terminal'
+import { serverRefusal } from '../../screens/terminal/OrderPanel'
+import { pushToast } from './toastStore'
 import { Info } from '../info/Info'
 import { KeyboardArt, type KeyboardApi } from '../keyboard/KeyboardArt'
 import { tierLookLine } from '../keyboard/tierPalette'
@@ -18,7 +23,12 @@ import { currentLang } from '../../i18n/lang'
 // Minute 10 and minute 20: a stronger trial keyboard wakes up.
 export function TrialUnlockCinematic() {
   const { t } = useTranslation('fx')
-  const show = useGame((s) => s.trialUnlockShow)
+  // Blok 221: the server's unlock (store/sunucu/deneme.ts, a new `unlocked` row or a replay keyboard) when the server
+  // has answered a trial; this browser's own only while it has not.
+  const serverShow = useDeneme((s) => s.unlockShow)
+  const serverTrial = useIlerleme((s) => s.guide?.data?.trial ?? null)
+  const localShow = useGame((s) => s.trialUnlockShow)
+  const show = serverShow ? { tier: serverShow.tier as Tier, plus: serverShow.plus, replay: serverShow.replay } : serverTrial ? null : localShow
   const startedAt = useGame((s) => s.trialStartedAt)
   const keyboards = useGame((s) => s.keyboards)
   const kbRef = useRef<KeyboardApi>(null)
@@ -39,9 +49,22 @@ export function TrialUnlockCinematic() {
   if (!show) return null
   const minute = Math.round((TRIAL_UNLOCKS.find((u) => u.tier === show.tier)?.atMs ?? 0) / 60_000)
   // A replay has its own five minutes; the first 30 count down from their own start.
-  const endsAt = keyboards.find((k) => k.id === trialIdOf(show.tier))?.trialEndsAt ?? (startedAt != null ? startedAt + DEMO.trial.durationMs : null)
-  const remaining = endsAt != null ? endsAt - clock.now() : 0
+  const serverKb = serverShow && serverTrial ? (serverTrial.keyboards.find((k) => k.id === serverShow.keyboardId) ?? null) : null
+  const serverEndsAt = serverShow && serverTrial ? Date.parse(serverKb?.trialEndsAt ?? serverTrial.endsAt) : null
+  const endsAt = serverEndsAt ?? keyboards.find((k) => k.id === trialIdOf(show.tier))?.trialEndsAt ?? (startedAt != null ? startedAt + DEMO.trial.durationMs : null)
+  const remaining = endsAt != null && Number.isFinite(endsAt) ? endsAt - clock.now() : 0
   const close = (equip: boolean) => {
+    if (serverShow) {
+      // The server equips (POST /sk/keyboard/equip, S2-b'); a refusal is its own line, nothing changes here.
+      if (equip && serverShow.keyboardId) {
+        void equipKeyboard(serverShow.keyboardId).then((r) => {
+          if (r.ok) play('thock', { gain: 0.8 })
+          else pushToast({ tone: 'risk', title: serverRefusal(r, { market: '' }) })
+        })
+      }
+      dismissServerUnlock()
+      return
+    }
     const game = useGame.getState()
     if (equip) {
       game.equip(trialIdOf(show.tier))
