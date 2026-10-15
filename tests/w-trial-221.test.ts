@@ -255,6 +255,11 @@ describe('A · the flow: the server’s trial is what the chip and the cinematic
     expect(localTrialShows()).toBe(false)
     useIlerleme.setState({ guide: undefined })
     expect(localTrialShows()).toBe(true)
+    // engine.ts asks it on every tick and hands it to both local cues (the interval itself is not run here).
+    const engine = read('src/store/engine.ts')
+    expect(engine).toMatch(/const shows = localTrialShows\(\)/)
+    expect(engine).toMatch(/grantTrialUnlock\(u\.tier, u\.plus, now, u\.atMs > 0 && shows\)/)
+    expect(engine).toMatch(/endTrial\(now, !stale && shows\)/)
   })
 
   it('A8 a replay keyboard is a five-minute chip with its own cinematics', () => {
