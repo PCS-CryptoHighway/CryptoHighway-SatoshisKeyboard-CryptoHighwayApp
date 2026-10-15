@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""W-laser-349 guards (`tests/w-laser-349.test.ts` K/P/V/F/R/C/N/S, plus the empty-ledger pins w-kesme-330, w-rol-322,
+w-tr-onay-168, w-trial-221 I2, w-crowd-325 B3 and web7-sanal-dolar) mutation run (Web Blok 349: KARAR 112 D-3, the
+Laser Yield card on the wallet page).
+M1-M2 the parsers fill in: a non-digit amount, a missing canClaim. M3-M6 the states: OFFLINE draws a number, capped
+ignored, the wall dropped, claimed:false ignored. M7-M10 the flow: a paid claim does not read the wallet, 403 not the
+link path, a second CLAIM posted, another session sees the last player. M11 the rate line drops the cap. M12 a Server
+constant written in the card. M13 a TR word off the iOS canon. M14 an EN line takes the curly apostrophe. M15 a TR row
+missing from the ledger. M16 the card on the /lfk page too. M17 the wall says its own words, not KARAR 36 one text.
+M18 the claim goes without the token. M19 the preview path wrong. M20 a TR row outside the named rows in the ledger.
+Controls (comments) must stay GREEN.
+An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
+(`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
+Server: SK_SERVER_DIR (default ../Server, any worktree of the Server repo; the pins are commit ids).
+Usage: python3 karne/web/w-laser-349/mutasyon.py
+"""
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SERVER = os.environ.get("SK_SERVER_DIR", str((ROOT / ".." / "Server").resolve()))
+if not (Path(SERVER) / ".git").exists():
+    print(f"NOT MEASURED - no Server checkout at SK_SERVER_DIR ({SERVER})"); sys.exit(2)
+ENV = {**os.environ, "SK_SERVER_DIR": SERVER}
+API, STORE, CARD = "src/api/tycoon.ts", "src/store/sunucu/tycoon.ts", "src/components/wallet/LaserYieldCard.tsx"
+ENA, TRA, L = "src/i18n/en/account.json", "src/i18n/tr/account.json", "src/i18n/tr-onaysiz.json"
+TESTS = ["tests/w-laser-349.test.ts", "tests/w-kesme-330.test.ts", "tests/w-rol-322.test.ts", "tests/w-tr-onay-168.test.ts",
+         "tests/w-trial-221.test.ts", "tests/w-crowd-325.test.ts", "tests/web7-sanal-dolar.test.ts"]
+
+MUTATIONS = [
+    ("M1", "RED", "a non-digit amount reads (P1)", [(API, "if (!isP1x(pendingAmount) || !isNumber(offlineHours)", "if (!isString(pendingAmount) || !isNumber(offlineHours)")]),
+    ("M2", "RED", "a missing canClaim reads as true (P1)", [(API, "if (!isBool(canClaim) || !isP1x(ratePerHour)", "if ((canClaim != null && !isBool(canClaim)) || !isP1x(ratePerHour)"),
+                                                     (API, "calculatedAt, canClaim, ratePerHour, maxHours }\n})", "calculatedAt, canClaim: (canClaim ?? true) as boolean, ratePerHour, maxHours }\n})")]),
+    ("M3", "RED", "OFFLINE draws a number (V2, R3)", [(STORE, "if (preview.data === null) return { asking: false, offline: true, ...empty }", "if (preview.data === null) return { asking: false, offline: true, ...empty, pendingP1x: '0' }")]),
+    ("M4", "RED", "capped is ignored (V3, R5)", [(STORE, "p.capped ? { kind: 'capped', hours: p.maxHours } : ", "")]),
+    ("M5", "RED", "the wall is dropped: CLAIM drawn for canClaim:false (V3, R6)", [(STORE, "const button = !p.canClaim ? 'wall' : waiting", "const button = waiting")]),
+    ("M6", "RED", "claimed:false is ignored (V3)", [(STORE, "last && !last.claimed ? { kind: 'none' } : ", "")]),
+    ("M7", "RED", "a paid claim does not read the wallet (F2)", [(STORE, "...(r.data.claimed ? [refresh('wallet')] : [])", "...([] as Promise<void>[])")]),
+    ("M8", "RED", "403 ACCOUNT_LINK_REQUIRED is not the link path (F4)", [(STORE, "if (needsAccountLink(r)) return { kind: 'link' }", "if (needsAccountLink(r) && r.ok) return { kind: 'link' }")]),
+    ("M9", "RED", "a second CLAIM is posted (F5)", [(STORE, "if (useLaser.getState().busy) return { kind: 'busy' }", "if (useLaser.getState().busy && !uid) return { kind: 'busy' }")]),
+    ("M10", "RED", "another session sees the last player (F6)", [(STORE, "subscribeSession(() => useLaser.setState({ preview: undefined, last: null, busy: false }, true))", "subscribeSession(() => undefined)")]),
+    ("M11", "RED", "the rate line drops the cap (R1, R2)", [(CARD, "{` · ${hours(v.maxHours, 0)}`}", "{''}")]),
+    ("M12", "RED", "a Server constant written in the card (N1)", [(CARD, "hours(v.maxHours, 0)", "hours(12, 0)")]),
+    ("M13", "RED", "a TR word off the iOS canon (C1, C6, R2)", [(TRA, '"lfa.laser.claim": "LASER VERİMİNİ TOPLA"', '"lfa.laser.claim": "LASER VERİMİNİ AL"')]),
+    ("M14", "RED", "an EN line takes the curly apostrophe (C1, C2, 330 K1)", [(ENA, '"lfa.laser.status.none": "Nothing waiting. The laser fills while you are gone."', '"lfa.laser.status.none": "Nothing waiting. The laser fills while you\u2019re gone."')]),
+    ("M15", "RED", "a TR row missing from the ledger (C3)", [(L, '    "lfa.laser.claim",\n', "")]),
+    ("M16", "RED", "the card on the /lfk page too (S1)", [("src/screens/Lfa.tsx", "import { currentLang } from '../i18n/lang'\n", "import { currentLang } from '../i18n/lang'\nimport { LaserYieldCard } from '../components/wallet/LaserYieldCard'\nvoid LaserYieldCard\n")]),
+    ("M17", "RED", "the wall says its own words (C5, R6)", [(CARD, "{t('terminal:hata.hesapBagla')}", "{t('server.accountRequired')}")]),
+    ("M18", "RED", "the claim goes without the token (F2)", [(API, "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { auth: true, method: 'POST' })", "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { method: 'POST' })")]),
+    ("M19", "RED", "the preview path is wrong (F1, F2)", [(API, "apiGet('/v3/tycoon/overload/preview'", "apiGet('/v3/tycoon/preview'")]),
+    ("M20", "RED", "a TR row outside the named rows in the ledger (330, 322 R3, 168 O2, 221 I2, 325 B3, C3)", [(L, '    "lfa.laser.yieldTitle"\n', '    "lfa.laser.yieldTitle",\n    "wallet.title"\n')]),
+    ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
+    ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),
+]
+
+
+def tests():
+    r = subprocess.run(["npx", "vitest", "run", *TESTS], cwd=ROOT, env=ENV, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    line = next((l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith("Tests")), "Tests ?")
+    return r.returncode == 0, line
+
+
+def compiles():
+    return subprocess.run(["npx", "tsc", "--noEmit", "-p", "."], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL).returncode == 0
+
+
+def plan(edits):
+    """Return {file: new text} or None when an edit does not apply exactly once."""
+    out = {}
+    for f, old, rep in edits:
+        p = ROOT / f
+        cur = out[f] if f in out else (p.read_text(encoding="utf-8") if p.exists() else None)
+        if cur is None or cur.count(old) != 1: return None
+        out[f] = cur.replace(old, rep)
+    return out
+
+
+def main():
+    rows = []
+    ok, line = tests()
+    rows.append(f"M0   {'base':62} expect=GREEN result={'GREEN' if ok else 'RED'}  {line}")
+    if not ok or not compiles():
+        print("\n".join(rows + ["base not green or not compiling"])); return 1
+    held = missed = na = nc = 0
+    for name, expect, rule, edits in MUTATIONS:
+        new = plan(edits)
+        if new is None:
+            na += 1; rows.append(f"{name:4} {rule:62} expect={expect:5} result=NOT APPLIED"); print(rows[-1], flush=True); continue
+        baks = {}
+        try:
+            for f, text in new.items():
+                p = ROOT / f
+                baks[f] = p.with_name(p.name + ".MUTYEDEK"); shutil.copy2(p, baks[f])
+                p.write_text(text, encoding="utf-8")
+            built = compiles()
+            ok, line = tests() if built else (False, "—")
+        finally:
+            for f, b in baks.items():
+                shutil.move(str(b), str(ROOT / f))
+        if not built:
+            nc += 1; rows.append(f"{name:4} {rule:62} expect={expect:5} result=NO COMPILE"); print(rows[-1], flush=True); continue
+        res = "GREEN" if ok else "RED"
+        if res == expect: held += 1
+        else: missed += 1
+        rows.append(f"{name:4} {rule:62} expect={expect:5} result={res:5}  {'HELD' if res == expect else '!!! MISSED !!!'}  tsc ok  {line}")
+        print(rows[-1], flush=True)
+    ok, line = tests()
+    rows.append(f"M0'  {'restored':62} expect=GREEN result={'GREEN' if ok else 'RED'}  {line}")
+    if not ok: missed += 1
+    clean = subprocess.run(["git", "status", "--porcelain", "--", "src", "tests"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    rows.append(f"tree after run: {'clean' if not clean else 'DIRTY ' + clean}")
+    if clean: missed += 1
+    rows.append(f"HELD {held}/{len(MUTATIONS)} · MISSED {missed} · NOT APPLIED {na} · NO COMPILE {nc}")
+    print("\n".join(rows))
+    return 0 if missed == 0 and na == 0 and nc == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
