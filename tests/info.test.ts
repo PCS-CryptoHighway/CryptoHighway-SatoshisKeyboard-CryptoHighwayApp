@@ -112,7 +112,8 @@ describe('info sheets: server catalog parity', () => {
     }
   })
 
-  it('the web overrides (W3-fiyat price path) win in English; their Turkish counts only once reviewed (onayli)', () => {
+  // Web Blok 325: `onaysiz` (KARAR 81) is shown too, and listed unapproved (w-crowd-325 B3/B4); a draft stays pending.
+  it('the web overrides (W3-fiyat price path) win in English; their Turkish counts once reviewed (onayli) or written and listed (onaysiz)', () => {
     for (const [id, fields] of Object.entries(overrides.pages)) {
       const trOv = (fields as { tr?: Record<string, unknown> & { durum?: string } }).tr
       for (const [field, value] of Object.entries(fields)) {
@@ -120,7 +121,7 @@ describe('info sheets: server catalog parity', () => {
         const lines = Array.isArray(value) ? value.map((v, i) => [`${id}.${field}.${i}`, v, i] as const) : [[`${id}.${field}`, value, -1] as const]
         for (const [key, text, i] of lines) {
           expect(en[key], key).toBe(text)
-          const trv = trOv?.durum === 'onayli' ? trOv[field] : undefined
+          const trv = trOv?.durum === 'onayli' || trOv?.durum === 'onaysiz' ? trOv[field] : undefined
           if (trv === undefined) expect(pending.has(key), key).toBe(true)
           else expect(tr[key], key).toBe(i >= 0 ? (trv as string[])[i] : trv)
         }

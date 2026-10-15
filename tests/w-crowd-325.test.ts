@@ -24,7 +24,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { BLOK_325_ROWS, LATER_ROWS } from './helpers/tr-onay'
+import { BLOK_325_ROWS } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -106,7 +106,7 @@ const NEW_TR: Record<string, string> = {
 const EN: Record<string, string> = {
   'info:ch.item.offers.what': "Where listings, bids, barter and the game's own shop meet.",
   'info:ch.item.offers.how.1': "A bid is a buy order on the book at your price; you can't bid on your own listing. Design, not in the game yet: offers sent to you on a listing.",
-  'transparency:today.queue': 'Players’ sell orders at 1.00 fill the company’s bid in the order they were placed. The company waits in the same queue.',
+  'transparency:today.queue': "Players' sell orders at 1.00 fill the company's bid in the order they were placed. The company waits in the same queue.",
 }
 const value = (lang: 'en' | 'tr', id: string) => {
   const [ns, k] = id.split(':') as [string, string]
@@ -162,14 +162,11 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(trPage.nasil[1]).not.toBe(trHow[1])
   })
 
-  it('B3 the ledger lists exactly the changed TR keys, named in LATER_ROWS', () => {
+  it('B3 the ledger lists exactly the changed TR keys, named in BLOK_325_ROWS (the empty-ledger pins count them out)', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
     expect([...BLOK_325_ROWS].sort()).toEqual(Object.keys(NEW_TR).sort())
-    for (const id of BLOK_325_ROWS) {
-      expect(rows, id).toContain(id)
-      expect(LATER_ROWS, id).toContain(id)
-    }
+    expect(rows.sort()).toEqual([...BLOK_325_ROWS].sort())
     expect(rows.filter((id) => id.startsWith('info:')).sort()).toEqual(['info:ch.item.offers.how.1', 'info:ch.item.offers.what'])
   })
 })

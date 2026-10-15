@@ -44,9 +44,13 @@ type ServerPage = {
 type ServerPageTr = { baslik?: string; nedir?: string; nasil?: string[]; prototip?: string; dengeler?: string[] }
 type Field = 'title' | 'what' | 'how' | 'connects.here' | 'tradeoffs'
 // A web override page: the English that wins over the server for the web build, and optionally its Turkish. The
-// Turkish counts only when an independent review marked it approved (`durum: "onayli"`, KARAR 23: the writer does not
-// approve); a draft (`taslak`) stays pending with its own reason. Same fields, same line counts, same placeholders.
-type WebTr = Partial<Record<Field, string | string[]>> & { durum: 'onayli' | 'taslak' }
+// Turkish counts when an independent review marked it approved (`durum: "onayli"`, KARAR 23: the writer does not
+// approve); a draft (`taslak`) stays pending with its own reason. `onaysiz` (KARAR 81, Web Blok 325): written and shown,
+// but not approved — every Turkish line it changes from the server's approved Turkish is listed in
+// src/i18n/tr-onaysiz.json › info, and that list names no other info key; an independent reading takes the rows out
+// and sets `onayli`. The ledger is read here, never written (the reader edits it). Same fields, same line counts, same
+// placeholders.
+type WebTr = Partial<Record<Field, string | string[]>> & { durum: 'onayli' | 'onaysiz' | 'taslak' }
 type WebText = Partial<Record<Field, string | string[]>> & { tr?: WebTr }
 const FIELDS: readonly Field[] = ['title', 'what', 'how', 'connects.here', 'tradeoffs']
 
@@ -194,7 +198,7 @@ const labels = readJson<{ labels: Record<string, { en: string; server?: string }
 for (const id of Object.keys(overrides)) if (!pages.has(id)) problems.push(`web override for ${id}, which the server does not have`)
 for (const [id, ov] of Object.entries(overrides)) {
   if (!ov.tr) continue
-  if (ov.tr.durum !== 'onayli' && ov.tr.durum !== 'taslak') problems.push(`web override ${id}: tr durum must be onayli or taslak`)
+  if (ov.tr.durum !== 'onayli' && ov.tr.durum !== 'onaysiz' && ov.tr.durum !== 'taslak') problems.push(`web override ${id}: tr durum must be onayli, onaysiz or taslak`)
   for (const field of FIELDS) {
     const trv = ov.tr[field]
     if (trv === undefined) continue
@@ -210,6 +214,8 @@ const en: Record<string, string> = {}
 const tr: Record<string, string> = {}
 const pending: Record<string, string[]> = {} // reason -> keys
 const addPending = (reason: string, key: string) => (pending[reason] ??= []).push(key)
+// `onaysiz` override lines whose Turkish differs from the server's approved Turkish: each must be in the ledger.
+const unread = new Set<string>()
 
 function put(key: string, enValue: string, trValue: string | undefined, reasonIfMissing: string) {
   en[key] = enValue
@@ -253,15 +259,21 @@ for (const [id, { group, page }] of pages) {
     const overridden = field in ov
     const value = overridden ? ov[field] : serverText[field]
     if (value === undefined) continue
-    const ovTr = ov.tr?.durum === 'onayli' ? ov.tr[field] : undefined
+    const shown = ov.tr?.durum === 'onayli' || ov.tr?.durum === 'onaysiz'
+    const ovTr = shown ? ov.tr?.[field] : undefined
     const reason = overridden ? (ov.tr?.[field] !== undefined && ov.tr.durum === 'taslak' ? 'web override TR draft (awaiting review)' : 'web override (W3-fiyat price path · K9 crowd · BTC Fall OFFLINE)') : groupReason
     const trValue = overridden ? ovTr : trText[field]
     if (Array.isArray(value)) {
       const trList = Array.isArray(trValue) && trValue.length === value.length ? trValue : undefined
       if (!overridden && trPage && trValue !== undefined && !trList) problems.push(`${id}.${field}: TR has ${Array.isArray(trValue) ? trValue.length : 'no'} lines, EN ${value.length}`)
       value.forEach((line, i) => put(`${id}.${field}.${i}`, line, trList?.[i], trPage && !trList && !overridden ? `tr line count differs (${id})` : reason))
+      if (overridden && ov.tr?.durum === 'onaysiz' && trList) {
+        const server = groupApproved && Array.isArray(trText[field]) ? (trText[field] as string[]) : []
+        trList.forEach((line, i) => line !== server[i] && unread.add(`${id}.${field}.${i}`))
+      }
     } else {
       put(`${id}.${field}`, value, typeof trValue === 'string' ? trValue : undefined, reason)
+      if (overridden && ov.tr?.durum === 'onaysiz' && typeof trValue === 'string' && trValue !== (groupApproved ? trText[field] : undefined)) unread.add(`${id}.${field}`)
     }
   }
 }
@@ -325,6 +337,13 @@ for (const group of UI_COPIES) {
     else uiCopies[`src/i18n/${lang}/${group}.json`] = show<Record<string, string>>(path)
   }
 }
+
+// KARAR 81 for the web's own ⓘ Turkish: the unapproved ledger names exactly the `onaysiz` lines that differ from the
+// server's approved Turkish (src/i18n/tr-onaysiz.json › info; read, never written here).
+const ledgerPath = 'src/i18n/tr-onaysiz.json'
+const listed = new Set(existsSync(join(ROOT, ledgerPath)) ? (readJson<Record<string, string[]>>(ledgerPath).info ?? []) : [])
+for (const k of [...unread].sort()) if (!listed.has(k)) problems.push(`${k}: onaysiz override Turkish is not listed in ${ledgerPath} › info (KARAR 81)`)
+for (const k of [...listed].sort()) if (!unread.has(k)) problems.push(`${k}: listed in ${ledgerPath} › info, but no onaysiz override changes its Turkish`)
 
 // Placeholders must match (i18next {{x}}); a server text that happens to contain {{ would break interpolation.
 const holes = (s: string) => [...s.matchAll(/\{\{\s*([^}\s]+)\s*\}\}/g)].map((m) => m[1]).sort().join(',')

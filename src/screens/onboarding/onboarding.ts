@@ -23,6 +23,11 @@ type Fields = {
   strike: StrikeRun | null
   // The server's result (SETTLED or VOID), drawn as it came.
   outcome: StrikeResult | null
+  // The strike whose field is still on its way to this card, or null. The game server sends the field in the same answer
+  // as the result (Server strike.service.ts sonucGovdesi), so the product path never waits; only the presenter jump's
+  // generator branch (SIM_CROWD, jump.ts) does. While it is set the card says "Ranking you…" (Blok 325: the online
+  // count is not a ranking on its way).
+  fieldPending: string | null
   // Why the last strike action did not go through (a refused open, a close without a price, no answer).
   strikeNote: StrikeFailure | null
   // Why the press could not make the guest (api/auth.ts ensureGuestSession).
@@ -49,6 +54,7 @@ const INITIAL: Fields = {
   gate: 'unknown',
   strike: null,
   outcome: null,
+  fieldPending: null,
   firstStrikePaid: null,
   strikeNote: null,
   guestNote: null,

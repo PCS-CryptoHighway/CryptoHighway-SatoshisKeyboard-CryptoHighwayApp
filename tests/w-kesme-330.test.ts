@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BLOK_325_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -116,12 +117,19 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const was = baseCat(lang, f)
         const now = cat(lang, f)
         expect(Object.keys(now), `${lang}/${f}`).toEqual(Object.keys(was))
-        for (const [k, v] of Object.entries(was)) expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
+        // Named later change: Web Blok 325's three TR lines changed their role word (KARAR 104 b; w-crowd-325 B1 pins
+        // the new text); every other value is the base with ’ → ', as before.
+        for (const [k, v] of Object.entries(was)) {
+          if (BLOK_325_ROWS.includes(`${lang === 'tr' ? f.replace(/\.json$/, '') : '-'}:${k}`)) continue
+          expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
+        }
       }
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    // Web Blok 325's three role-word rows (helpers/tr-onay.ts BLOK_325_ROWS) are counted out by name; no other row.
+    const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    expect(rows.filter((id) => !BLOK_325_ROWS.includes(id))).toEqual([])
   })
 })
 

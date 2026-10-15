@@ -1,1 +1,9 @@
-{}
+{
+  "info": [
+    "ch.item.offers.how.1",
+    "ch.item.offers.what"
+  ],
+  "transparency": [
+    "today.queue"
+  ]
+}

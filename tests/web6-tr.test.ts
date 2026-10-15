@@ -33,6 +33,8 @@ function runIn(overrides: unknown): { status: number | null; stderr: string; tr:
   cpSync(join(ROOT, 'scripts/info-tr-al.ts'), join(TMP, 'scripts/info-tr-al.ts'))
   cpSync(join(ROOT, 'src/content/info/sheet-labels.json'), join(TMP, 'src/content/info/sheet-labels.json'))
   cpSync(join(ROOT, 'src/i18n/tr-pending.json'), join(TMP, 'src/i18n/tr-pending.json'))
+  // Web Blok 325: the script reads the unapproved ledger for `onaysiz` overrides (KARAR 81).
+  cpSync(join(ROOT, 'src/i18n/tr-onaysiz.json'), join(TMP, 'src/i18n/tr-onaysiz.json'))
   writeFileSync(join(TMP, 'src/content/info/web-overrides.json'), JSON.stringify(overrides, null, 2))
   const r = spawnSync(process.execPath, ['scripts/info-tr-al.ts'], { cwd: TMP, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8' })
   const read = (p: string) => (existsSync(join(TMP, p)) ? JSON.parse(readFileSync(join(TMP, p), 'utf8')) : null)

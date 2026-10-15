@@ -32,3 +32,8 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
+
+/** Web Blok 325 (KARAR 104 b; KARAR 81: the writer does not approve): the three TR lines it wrote, listed unapproved.
+ *  The empty-ledger pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3) count exactly these out, by name; any other
+ *  row is still a leak. The next independent reading takes them out of the ledger; then this list goes too. */
+export const BLOK_325_ROWS: readonly string[] = ['info:ch.item.offers.how.1', 'info:ch.item.offers.what', 'transparency:today.queue']
