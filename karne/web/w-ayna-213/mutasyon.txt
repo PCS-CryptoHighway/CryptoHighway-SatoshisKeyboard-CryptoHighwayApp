@@ -1,0 +1,14 @@
+CONTROL green
+M1 ledger keeps W1 RED
+M1b ledger keeps an approved forge line RED
+M2 order.optional pending again RED
+M3 ladder pal names Jupiter Perps RED
+M4 ladder TR says sınırı RED
+M5 Vote bar says Pyth RED
+M6 outside lists Pyth RED
+M7 a curly apostrophe back in en RED
+M8 curly back in web-overrides RED
+M9 Server copy straightened RED
+M10 other chain word on the ladder RED
+M11 curly back in a shown code string RED
+CONTROL after green

@@ -19,10 +19,6 @@
     "en": "Stop-loss must be above the price for a short.",
     "tr": "Short'ta zarar durdur fiyatın üstünde olmalı."
   },
-  "order.optional": {
-    "en": "Stop-loss, take-profit and trailing stop are optional",
-    "tr": "Kâr al, zarar durdur ve izleyen stop isteğe bağlı"
-  },
   "server.code.trailPct": {
     "en": "The trailing distance must be between 0 and 100%.",
     "tr": "İzleyen stop mesafesi %0 ile %100 arasında olmalı."

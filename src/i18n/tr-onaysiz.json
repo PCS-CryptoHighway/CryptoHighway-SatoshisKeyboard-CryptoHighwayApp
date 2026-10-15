@@ -1,11 +1,1 @@
-{
-  "strike": [
-    "result.flat",
-    "result.lost",
-    "result.noField"
-  ],
-  "wallet": [
-    "closed.build",
-    "identity.ai"
-  ]
-}
+{}

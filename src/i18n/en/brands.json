@@ -6,7 +6,7 @@
   "mobileWallet.loc": "in a mobile wallet",
   "walletConnector": "wallet connector",
   "walletProvider": "wallet-connection provider",
-  "walletProvider.gen": "the wallet-connection provider’s",
+  "walletProvider.gen": "the wallet-connection provider's",
   "feePayer": "network-fee payer",
   "tokenLock": "token lock",
   "tokenLock.loc": "in the token lock",

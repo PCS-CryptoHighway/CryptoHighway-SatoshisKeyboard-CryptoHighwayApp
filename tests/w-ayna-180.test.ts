@@ -29,9 +29,9 @@ describe('A · the mirror is the Server 180 catalog', () => {
     expect(run).not.toThrow()
   })
 
-  it('A2 source.json names Server 220571a1', () => {
+  it('A2 source.json names Server 02904ccb (Server 206 ⊇ 180 220571a1, web Blok 213)', () => {
     const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
-    expect(source.server.commit.startsWith('220571a1')).toBe(true)
+    expect(source.server.commit.startsWith('02904ccb')).toBe(true)
   })
 })
 

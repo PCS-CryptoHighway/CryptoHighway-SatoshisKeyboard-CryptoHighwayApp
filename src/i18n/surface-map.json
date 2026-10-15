@@ -14,7 +14,7 @@
   "brandPattern": "\\b(Phantom|MetaMask|Jupiter|Reown|Kora|WalletConnect)\\b",
   "prototypePattern": "prototyp|prototip",
   "outside": {
-    "Binance, Pyth, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
+    "Binance, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
     "BTC, ETH, SOL, JUP and the asset name Jupiter": "asset codes and names as live price reference (KARAR 22 c)",
     "TradingView": "chart attribution required by the licence (KARAR 22 c, X10)",
     "Google, X, Apple": "sign-in methods named by plan 0.3 (Passkey -> Sign in with Apple, Social -> Google)"
@@ -95,15 +95,15 @@
       ],
       [
         "Jupiter Perps['’] on-chain custody",
-        "the {perpsVenue}’s custody"
+        "the {perpsVenue}'s custody"
       ],
       [
         "the Jupiter Perps position accounts",
-        "the {perpsVenue}’s position accounts"
+        "the {perpsVenue}'s position accounts"
       ],
       [
         "Jupiter Perps['’]",
-        "the {perpsVenue}’s"
+        "the {perpsVenue}'s"
       ],
       [
         "\\bon Jupiter Perps\\b",
@@ -131,7 +131,7 @@
       ],
       [
         "Jupiter Swap['’]s",
-        "the {swapRouter}’s"
+        "the {swapRouter}'s"
       ],
       [
         "the Jupiter Plugin",
@@ -290,7 +290,7 @@
       "info:arcade.page.tradeoffs.2": {
         "why": "legal",
         "allow": [
-          "Jupiter’s license"
+          "Jupiter's license"
         ]
       },
       "info:launch.page.tradeoffs.1": {
@@ -303,12 +303,6 @@
         "why": "dataSource",
         "allow": [
           "Jupiter verified"
-        ]
-      },
-      "forge:ladder.real.pal": {
-        "why": "sourceTrail",
-        "allow": [
-          "Jupiter Perps’ cap"
         ]
       }
     },

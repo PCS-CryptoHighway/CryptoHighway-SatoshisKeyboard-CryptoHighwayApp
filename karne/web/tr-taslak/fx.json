@@ -8,8 +8,8 @@
     "tr": "Token hesabı kirası · ilk KEYS ödülünden -{{amount}}"
   },
   "cutoff.shielded": {
-    "en": "Satoshi’s Keyboard shield · -{{amount}} · safe until the next cutoff",
-    "tr": "Satoshi’s Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende"
+    "en": "Satoshi's Keyboard shield · -{{amount}} · safe until the next cutoff",
+    "tr": "Satoshi's Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende"
   },
   "cutoff.landed": {
     "en": "Landed in your wallet in {{secs}} s · tx {{tx}}",

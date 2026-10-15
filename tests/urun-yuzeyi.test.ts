@@ -51,7 +51,6 @@ const SOURCES = ['src', 'packages/sk-core/src'].flatMap(sourceFiles).map((file) 
 const SOURCE_KEEP: Record<string, { why: string; allow: string[] }> = {
   'packages/sk-core/src/config/arcade-markets.ts': { why: 'asset name + dataSource', allow: ["name: 'Jupiter'", "source: 'Jupiter · SPCX'", "source: 'Jupiter'"] },
   'packages/sk-core/src/config/markets.ts': { why: 'asset name', allow: ["name: 'Jupiter'"] },
-  'packages/sk-core/src/rules/community.ts': { why: 'dataSource', allow: ['Jupiter verified'] },
 }
 // KARAR 24: the presenter panel is a separate tool, not the product (its scene list, config/scenes.ts, is
 // imported by the presenter alone; checked below). `landing.prototype` is an info id owned by the Server

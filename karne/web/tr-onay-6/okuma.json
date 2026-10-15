@@ -1,0 +1,9 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-6-2026-10-15.md §C (Web 213 · tr-onaysiz.json (3)); KARAR 81 c: the writer (Blok 204 G-5) and the applier (213) are not the reader",
+  "anlik": "0048665",
+  "satirlar": [
+    { "w": "W1", "id": "forge:ladder.real.ancientLegendary", "en": "50x is Hyperliquid's cap", "tr": "50x, Hyperliquid'in tavanı", "hukum": "ONAY" },
+    { "w": "W2", "id": "forge:ladder.real.primal", "en": "125x is the Binance, OKX and Bitget cap", "tr": "125x, Binance, OKX ve Bitget'in tavanı", "hukum": "ONAY" },
+    { "w": "W3", "id": "forge:ladder.real.pal", "en": "An on-chain perps exchange's cap", "tr": "Zincir üstü kaldıraçlı borsanın tavanı", "hukum": "ONAY" }
+  ]
+}
