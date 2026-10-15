@@ -31,7 +31,7 @@
   "over.ledgerOk": "Defter tutuyor: {{merges}} birleşme, {{drops}} düşüş, her biri hesapta.",
   "over.ledgerBad": "Defter tutmuyor ({{reason}}). İnceleme için saklandı; sunucuda geçersiz sayılırdı.",
   "over.again": "YENİDEN OYNA",
-  "status.offline": "ÇEVRİMDIŞI",
+  "status.offline": "Önce hesabını Apple ya da Google ile bağla.",
   "status.offlineNote": "Hesabına bağlı değil. Koşular bu cihazda tutulur ve gönderilmez; hiçbir şey ödenmez.",
   "runs.title": "BU CİHAZDAKİ KOŞULAR",
   "runs.empty": "Henüz koşu yok.",
