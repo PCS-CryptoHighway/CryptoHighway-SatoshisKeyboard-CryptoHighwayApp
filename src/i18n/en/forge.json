@@ -24,7 +24,7 @@
   "anvil.boost.on": "Boost Scroll makes it certain",
   "anvil.boost.off": "no Boost Scroll",
   "strike.refused.MATERIAL_REQUIRED": "Every strike needs an identical item or a Copy Scroll.",
-  "strike.refused.MATERIAL_NOT_IDENTICAL": "That item isn’t an identical copy.",
+  "strike.refused.MATERIAL_NOT_IDENTICAL": "That item isn't an identical copy.",
   "strike.refused.MATERIAL_IN_USE": "That copy carries an open position.",
   "strike.refused.STRIKE_ID_REUSED": "The game server already has this strike with another choice. Nothing more was charged.",
   "strike.refused.TRIAL": "Trial keyboards can't be reforged.",

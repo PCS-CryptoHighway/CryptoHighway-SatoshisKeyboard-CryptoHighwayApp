@@ -26,11 +26,9 @@ const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src/i18n/${lang}/${ns}.json`)
 const ownCatalogs = (lang: 'en' | 'tr') => readdirSync(join(ROOT, 'src/i18n', lang)).filter((f) => f.endsWith('.json') && f !== 'info.json')
 
-// Server engel.rules.ts at 02904ccb still writes these with ’; the web line is that sentence byte for byte (w-paket-113 F2).
-const SERVER_CURLY: Record<string, string> = {
-  'en forge:strike.refused.MATERIAL_NOT_IDENTICAL': 'That item isn’t an identical copy.',
-  'tr forge:strike.refused.MASTER_LEVEL': 'Master’ın seviyesi {{level}}. Önce Master’ı reforge et: hiçbir eşya onun seviyesini geçemez; önce Master’a vur, sonra eşyaya.',
-}
+// Server engel.rules.ts at 02904ccb wrote these with ’; Server 216 (6f7d7cb9) swept them, and web Blok 252 followed
+// byte for byte (w-paket-113 F2 reads 6f7d7cb9). The exception is closed: no named Server copy keeps a ’.
+const SERVER_CURLY: Record<string, string> = {}
 
 describe(`A · the web mirrors Server Blok 206 (${SHA})`, () => {
   it('A1 source.json names 02904ccb', () => {

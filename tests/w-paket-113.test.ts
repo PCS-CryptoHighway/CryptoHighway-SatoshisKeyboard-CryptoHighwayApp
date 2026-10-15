@@ -58,7 +58,7 @@ const srcFiles = (dir: string): string[] =>
   )
 
 type Engel = { kod: string; seviye?: number; kademe?: string; gold?: number; usd?: number; keys?: number; haveKeys?: number; keysEarnable?: boolean }
-const ENGEL_REF = '6e300d8a'
+const ENGEL_REF = '6f7d7cb9'
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
@@ -66,7 +66,8 @@ beforeAll(async () => {
   tmp = mkdtempSync(join(tmpdir(), 'w-paket-113-'))
   // engelMetni follows the mirror: Server 128 (8ec9b5c8, web Blok 134) — TRIAL / LEGEND_LOST say "klavye" (KARAR 57 d);
   // Server 136 (9a2ed6a2, web Blok 141) carries the same rules file; Server 146 (6e300d8a, web Blok 169): MASTER_TIER TR
-  // "<Kademe> klavye" (SOR-2), TRIAL / LEGEND_LOST EN "can't" (Not-3).
+  // "<Kademe> klavye" (SOR-2), TRIAL / LEGEND_LOST EN "can't" (Not-3); Server 216 (6f7d7cb9, web Blok 252): KARAR 91
+  // straight apostrophe in MATERIAL_NOT_IDENTICAL EN and MASTER_LEVEL TR.
   const tar = execFileSync('git', ['-C', SERVER, 'archive', ENGEL_REF, 'src/features'], { maxBuffer: 1 << 30 })
   execFileSync('tar', ['-x', '-C', tmp], { input: tar })
   engelMetni = ((await import(join(tmp, 'src/features/sk-forge/engel.rules.ts'))) as { engelMetni: typeof engelMetni }).engelMetni
