@@ -2,7 +2,7 @@
 """W-tr-onay-168 guards (`tests/w-tr-onay-168.test.ts` O1–O5 + w-d1-baglama, w-details-125, w-kimlik, w-kucuk-161,
 w-strike-sunucu, i18n-parite, w-tr-taslak) mutation run (Web Blok 169 EK: the third TR reading applied — ledger 82 → 5,
 W33/W42/W56 rewritten, the result lines to the iOS canon, KARAR 89).
-M1–M3 the ledger: an approved row back, a rewritten row out, a KARAR 89 line unlisted. M4–M10 the texts. M11 "Başa baş"
+M1–M3 + M14 the ledger (TR reads 28 + 29 emptied it, 2026-10-15): any read row back in it is red. M4–M10 the texts. M11 "Başa baş"
 in a role that is not break-even. M12 the reading record says W33 was approved. M13 the writers' claims read the
 current ledger (the historical tests must notice). Controls (comments) must stay GREEN. Runs against
 SK_SERVER_DIR/SK_SERVER_REF (default ../Server-146 @ 6e300d8a, where the base is green).
@@ -26,9 +26,9 @@ TESTS = ["tests/w-tr-onay-168.test.ts", "tests/w-d1-baglama.test.ts", "tests/w-d
          "tests/w-kucuk-161.test.ts", "tests/w-strike-sunucu.test.ts", "tests/i18n-parite.test.ts", "tests/w-tr-taslak.test.ts"]
 
 MUTATIONS = [
-    ("M1", "RED", "an approved row back in the ledger (O2)", [(L, '  "strike": [\n    "result.flat",', '  "strike": [\n    "board.title",\n    "result.flat",')]),
-    ("M2", "RED", "a rewritten row out of the ledger (O2, kucuk-161 R2)", [(L, '    "closed.build",\n    "identity.ai"\n', '    "closed.build"\n')]),
-    ("M3", "RED", "a KARAR 89 line unlisted (O2)", [(L, '    "result.lost",\n', '')]),
+    ("M1", "RED", "a TR read 29 row back in the empty ledger: result.flat (O2)", [(L, '{}', '{\n  "strike": [\n    "result.flat"\n  ]\n}')]),
+    ("M2", "RED", "a TR read 29 row back: closed.build (O2)", [(L, '{}', '{\n  "wallet": [\n    "closed.build"\n  ]\n}')]),
+    ("M3", "RED", "a TR read 29 row back: result.lost (O2)", [(L, '{}', '{\n  "strike": [\n    "result.lost"\n  ]\n}')]),
     ("M4", "RED", "noField TR says vuruşlar again (O3)", [(STR, "diğer oyuncuların strike'ları oyun", "diğer vuruşlar oyun")]),
     ("M5", "RED", "closed.build TR says derleme again (O3, kimlik, strike-sunucu)", [(WTR, "Giriş bu sürümde kurulu değil.", "Giriş bu derlemede kurulu değil.")]),
     ("M6", "RED", "identity.ai EN promises 30 minutes (O3/O5)", [(WEN, "The Paragon was on loan for the strike.", "Paragon is mine for 30 minutes.")]),
@@ -39,6 +39,7 @@ MUTATIONS = [
     ("M11", "RED", "Başa baş in a role that is not break-even (O4)", [(STR, '"İLK STRIKE · SON {{h}} SAAT"', '"BAŞA BAŞ · SON {{h}} SAAT"')]),
     ("M12", "RED", "the record says W33 was approved (O1)", [("karne/web/tr-onay-168/okuma.json", '"w": "W33",\n   "id": "strike:result.noField",\n   "hukum": "DÜZELT"', '"w": "W33",\n   "id": "strike:result.noField",\n   "hukum": "ONAY"')]),
     ("M13", "RED", "the writers' claims read the current ledger (historical tests)", [(H, "  for (const { id } of record.satirlar) {", "  for (const id of Object.entries(current).flatMap(([n, ks]) => ks.map((k) => `${n}:${k}`))) {")]),
+    ("M14", "RED", "a TR read 29 row back: identity.ai (O2)", [(L, '{}', '{\n  "wallet": [\n    "identity.ai"\n  ]\n}')]),
     ("C1", "GREEN", "control: a comment in the ledger helper", [(H, "export function ledgerAsWritten", "// control\nexport function ledgerAsWritten")]),
     ("C2", "GREEN", "control: a comment in the strike stage", [("src/screens/onboarding/StrikeStage.tsx", "  const standing = () => {", "  // control\n  const standing = () => {")]),
 ]

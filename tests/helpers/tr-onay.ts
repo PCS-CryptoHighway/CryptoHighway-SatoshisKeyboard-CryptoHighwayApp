@@ -19,7 +19,11 @@ export function ledgerAsWritten(): Record<string, string[]> {
   return out
 }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading. */
+// TR reads 28 + 29 (2026-10-15) approved what was left: karne/web/tr-onay-29/okuma.json; the ledger is empty since.
+const record29 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-29/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29. */
 export function listedOrRead(ns: string, k: string): boolean {
-  return (current[ns] ?? []).includes(k) || record.satirlar.some((r) => r.id === `${ns}:${k}` && r.hukum === 'ONAY')
+  const id = `${ns}:${k}`
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }

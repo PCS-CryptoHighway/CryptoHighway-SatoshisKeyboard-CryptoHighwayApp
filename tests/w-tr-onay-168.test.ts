@@ -36,8 +36,6 @@ const TEXT: Record<string, { en: string; tr: string }> = {
   'strike:result.flat': { en: 'Flat: the price held still.', tr: 'Düz: fiyat yerinde durdu.' },
   'strike:result.lost': { en: 'Virtual money — no real money moved.', tr: 'Sanal para — gerçek para hareket etmedi.' },
 }
-// Rows later blocks listed in the same ledger (their own guards hold the words): Blok 293 w-forge-293 F2 + F6.
-const LISTED_LATER = ['fx:trialEnd.goToForge', 'fx:trialUnlock.aria']
 const text = (lang: 'en' | 'tr', id: string) => {
   const [ns, k] = id.split(':') as [string, string]
   return cat(lang, ns)[k]
@@ -64,8 +62,13 @@ describe('O2 · the ledger after the reading (KARAR 81)', () => {
     const now = new Set(ledger())
     expect(record().satirlar.filter((x) => x.hukum === 'ONAY' && now.has(x.id)).map((x) => x.id)).toEqual([])
   })
-  it('exactly the 3 DÜZELT rows + the 2 KARAR 89 result lines remain', () => {
-    expect(ledger().filter((id) => !LISTED_LATER.includes(id)).sort()).toEqual(Object.keys(TEXT).sort())
+  // TR read 29 (DENETIM-TR-ONAY-29-WEB-2026-10-15.md, karne/web/tr-onay-29/okuma.json) approved the five rows that
+  // remained; TR read 28 the two fx rows Blok 293 had listed → the ledger is empty. The five texts stay pinned (O3/O5).
+  it('the 3 DÜZELT rows + the 2 KARAR 89 result lines were read again (TR read 29): none remains, the ledger is empty', () => {
+    const read29 = json<{ satirlar: Row[] }>('karne/web/tr-onay-29/okuma.json').satirlar
+    for (const id of Object.keys(TEXT)) expect(read29.find((x) => x.id === id)?.hukum, id).toBe('ONAY')
+    expect(ledger().filter((id) => id in TEXT)).toEqual([])
+    expect(ledger()).toEqual([])
   })
   it('none of them is pending; each has EN and TR', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

@@ -319,8 +319,7 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
   })
   it('I2 no new TR line in this block: the unapproved ledger did not grow', () => {
     const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
-    // Rows later blocks listed (their own guards hold the words): Blok 293 w-forge-293 F2 + F6.
-    const later = new Set(['fx:trialEnd.goToForge', 'fx:trialUnlock.aria'])
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !later.has(id))).toHaveLength(5)
+    // TR reads 28 + 29 (karne/web/tr-onay-29/okuma.json) emptied the ledger: nothing this block left is listed.
+    expect(Object.values(ledger).flat()).toHaveLength(0)
   })
 })

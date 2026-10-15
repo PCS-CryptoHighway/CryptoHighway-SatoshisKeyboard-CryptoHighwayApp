@@ -3,7 +3,8 @@
 w-details-125) mutation run (Web Blok 293: the trial-end cinematic says Quantum Reforge, KARAR 57 f).
 M1–M4 the EN words back to the old name (or a wrong one). M5–M6, M9 the TR words. M7 the TR row unlisted (KARAR 81).
 M8 the draft row back. M10 the cinematic stops drawing the key. M11 another row slips into the ledger: the two archive
-guards' named exception must not swallow it. M12–M13 TR read 27 #1 (F6): the aria line's old words, unlisted. Controls (comments) must stay GREEN.
+guards' named exception must not swallow it. M12–M13 TR read 27 #1 (F6): the aria line's old words; back in the ledger after TR read 28 (approved). M7 the same for
+goToForge. Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
 Usage: python3 karne/web/w-forge-293/mutasyon.py
@@ -29,13 +30,13 @@ MUTATIONS = [
     ("M4", "RED", "goToForge EN says Quantum Forge (F1/F3/F5)", [(EN, '"Go to Quantum Reforge"', '"Go to Quantum Forge"')]),
     ("M5", "RED", "goToForge TR back to pending (F2/F5)", [(TR, '  "trialEnd.goToForge": "Quantum Reforge\'a git",\n', ''), (P, '    "throne.burned"\n', '    "throne.burned",\n    "trialEnd.goToForge"\n')]),
     ("M6", "RED", "goToForge TR says Forge'a git (F2/F3/F5)", [(TR, '"Quantum Reforge\'a git"', '"Forge\'a git"')]),
-    ("M7", "RED", "goToForge TR ships unlisted (F2)", [(L, '    "trialEnd.goToForge",\n', '')]),
+    ("M7", "RED", "goToForge back in the ledger after TR read 28 (F2)", [(L, '{}', '{\n  "fx": [\n    "trialEnd.goToForge"\n  ]\n}')]),
     ("M8", "RED", "the draft row is back (F2, tr-taslak D3)", [(D, '"tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,2100 KEYS)"\n  }\n}', '"tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,2100 KEYS)"\n  },\n  "trialEnd.goToForge": {\n    "en": "Go to Quantum Reforge",\n    "tr": "Quantum Reforge\'a git"\n  }\n}')]),
     ("M9", "RED", "aiPlus TR says Forge et (F2/F3/F5)", [(TR, "Geri mi istiyorsun? Reforge et. Standard'ın şimdiden", "Geri mi istiyorsun? Forge et. Standard'ın şimdiden")]),
     ("M10", "RED", "the cinematic no longer draws goToForge (F4)", [(C, "{t('trialEnd.goToForge')}", "{t('trialEnd.keepPlaying')}")]),
-    ("M11", "RED", "another row slips into the ledger (221 I2, 168 O2)", [(L, '    "trialUnlock.aria"\n  ],', '    "trialUnlock.aria",\n    "trialEnd.title"\n  ],')]),
+    ("M11", "RED", "another row slips into the ledger (221 I2, 168 O2)", [(L, '{}', '{\n  "wallet": [\n    "offer.connect"\n  ]\n}')]),
     ("M12", "RED", "aria TR says Deneme {{tier}} again (F6)", [(TR, '"{{tier}} deneme klavyesi açıldı"', '"Deneme {{tier}} açıldı"')]),
-    ("M13", "RED", "aria TR ships unlisted (F6)", [(L, '    "trialEnd.goToForge",\n    "trialUnlock.aria"\n', '    "trialEnd.goToForge"\n')]),
+    ("M13", "RED", "aria back in the ledger after TR read 28 (F6)", [(L, '{}', '{\n  "fx": [\n    "trialUnlock.aria"\n  ]\n}')]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-forge-293.test.ts", "const IOS_PRESENT = ", "// control\nconst IOS_PRESENT = ")]),
     ("C2", "GREEN", "control: a comment in the cinematic", [(C, "{t('trialEnd.goToForge')}", "{/* control */}{t('trialEnd.goToForge')}")]),
 ]

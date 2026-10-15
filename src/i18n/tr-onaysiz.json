@@ -1,15 +1,1 @@
-{
-  "fx": [
-    "trialEnd.goToForge",
-    "trialUnlock.aria"
-  ],
-  "strike": [
-    "result.flat",
-    "result.lost",
-    "result.noField"
-  ],
-  "wallet": [
-    "closed.build",
-    "identity.ai"
-  ]
-}
+{}

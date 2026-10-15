@@ -1,0 +1,49 @@
+{
+ "note": "Independent TR readings of the web unapproved ledger (KARAR 81 c) that emptied it: TR read 28 (fx, the trial cinematics) and TR read 29 (strike + wallet, the five rows Blok 168 left). ONAY = leaves the ledger. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md §A–§B · DENETIM-TR-ONAY-28-2026-10-15.md (fx)",
+ "anlik": "6ab3b7c",
+ "satirlar": [
+  {
+   "w": "28-1",
+   "id": "fx:trialEnd.goToForge",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-28-2026-10-15.md"
+  },
+  {
+   "w": "28-2",
+   "id": "fx:trialUnlock.aria",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-28-2026-10-15.md"
+  },
+  {
+   "w": "29-1",
+   "id": "strike:result.flat",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md"
+  },
+  {
+   "w": "29-2",
+   "id": "strike:result.lost",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md"
+  },
+  {
+   "w": "29-3",
+   "id": "strike:result.noField",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md"
+  },
+  {
+   "w": "29-4",
+   "id": "wallet:closed.build",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md"
+  },
+  {
+   "w": "29-5",
+   "id": "wallet:identity.ai",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-29-WEB-2026-10-15.md"
+  }
+ ]
+}
