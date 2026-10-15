@@ -31,7 +31,6 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_349_D2_ROWS } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -108,8 +107,7 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
   })
   it('the ledger is empty', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    // Named later row: Web Blok 349 D-2 (helpers/tr-onay.ts BLOK_349_D2_ROWS, pinned by w-laser-349 D2); any other is a leak.
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_349_D2_ROWS.includes(id))).toEqual([])
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

@@ -21,6 +21,9 @@
 //      balance label above the card says the role term — EN "VIRTUAL $", TR «SANAL $» (iOS currency.p1x.name /
 //      sk.rozet.sanal, RN sk.rozet.sanal / caravan.tab.usd say the same); no catalog label says "VIRTUAL DOLLARS" or
 //      «SANAL DOLAR» any more (prose "virtual dollars" / «sanal dolar» is a sentence, not the label, and stays).
+//   O  TR read 57 (DENETIM-TR-ONAY-57-2026-10-16.md §A.4 #14–#20, KARAR 81 c) approved the seven TR rows D-2, D-2 EK
+//      and KARAR 114 (a) listed: the record karne/web/tr-onay-57/okuma.json, the ledger empty, the named exception
+//      (BLOK_349_D2_ROWS with its KARAR 114 lfk rows) gone.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -31,7 +34,6 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_349_D2_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -473,13 +475,14 @@ describe('D · D-2: the wallet balance label is the role term', () => {
     expect(cat('en', 'account')['game.usd']).toBe('VIRTUAL $')
     expect(cat('tr', 'account')['game.usd']).toBe('SANAL $')
   })
-  it('D2 the new TR lines are listed unapproved (KARAR 81), named BLOK_349_D2_ROWS; nothing else', () => {
+  it('D2 TR read 57 approved the D-2 / D-2 EK rows (KARAR 81 c): read ONAY, no longer listed', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    // D-2 rows; the lfk rows are KARAR 114's (L3).
-    const rows = ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']
-    const notLfk = (id: string) => !id.startsWith('lfk:')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter(notLfk)).toEqual(rows)
-    expect(BLOK_349_D2_ROWS.filter(notLfk)).toEqual(rows)
+    const read57 = json<{ satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-57/okuma.json').satirlar
+    for (const id of ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']) {
+      const [ns, k] = id.split(':') as [string, string]
+      expect(read57.find((x) => x.id === id)?.hukum, id).toBe('ONAY')
+      expect(ledger[ns] ?? [], id).not.toContain(k)
+    }
   })
   it('D3 no catalog label says "VIRTUAL DOLLARS" or «SANAL DOLAR» (case-sensitive: the label, not prose)', () => {
     const files = (lang: 'en' | 'tr') => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json'))
@@ -540,15 +543,38 @@ describe('L · KARAR 114 (a): the SK LFK run says LASER, one name', () => {
     // self-closing: each named line still carries the old name (else the exception is stale)
     expect(hits.filter((h) => named.includes(h)).sort()).toEqual([...named].sort())
   })
-  it('L3 TR adds no suffix to LASER (KARAR 57 d / 94) and the new TR lines are listed unapproved', () => {
+  it('L3 TR adds no suffix to LASER (KARAR 57 d / 94); TR read 57 approved the four lines, no longer listed', () => {
     for (const v of Object.values(L4)) expect(v.tr).not.toMatch(/LASER['’]/u)
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect([...(ledger.lfk ?? [])].sort()).toEqual(Object.keys(L4).sort())
-    expect(BLOK_349_D2_ROWS.filter((id) => id.startsWith('lfk:')).sort()).toEqual(Object.keys(L4).map((k) => `lfk:${k}`).sort())
+    const read57 = json<{ satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-57/okuma.json').satirlar
+    for (const k of Object.keys(L4)) {
+      expect(read57.find((x) => x.id === `lfk:${k}`)?.hukum, k).toBe('ONAY')
+      expect(ledger.lfk ?? [], k).not.toContain(k)
+    }
   })
   it('L4 the CH LFA Laser card keeps its name; lower-case description stays', () => {
     expect(cat('en', 'account')['lfa.laser.yieldTitle']).toBe('Laser Yield')
     expect(cat('en', 'info')['lfa.page.what']).toContain('a reflex game on the keycaps')
     expect(cat('tr', 'info')['lfa.page.what']).toContain('refleks oyunu')
+  })
+})
+
+// ── O · TR read 57 ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is empty, the named exception is gone', () => {
+  it('O1 the record: snapshot 6e6f983, every row of that ledger in its order, all ONAY', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-57/okuma.json')
+    expect(r.anlik).toBe('6e6f983')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-57-2026-10-16\.md/)
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(
+      ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
+    )
+  })
+  it('O2 the ledger is empty and no named row set is left in the helper', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_)?ROWS/)
   })
 })

@@ -19,7 +19,6 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_349_D2_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -32,8 +31,8 @@ const marks = (v: string) => v.split(CURLY).length - 1
 // Web Blok 325 (KARAR 104 b; TR read 45 ONAY): three TR values changed their role word, not their apostrophe;
 // w-crowd-325 B1 pins the new text. Named here, by language, file and key; every other value keeps K3's rule.
 const REWORDED_325: readonly string[] = ['tr/info.json ch.item.offers.how.1', 'tr/info.json ch.item.offers.what', 'tr/transparency.json today.queue']
-// Web Blok 349 D-2 (orkestra KARAR; plan §0.3 VIRTUAL $, KARAR 52 g): the wallet balance label, EN and TR; w-laser-349
-// D1 pins the new text.
+// Web Blok 349 D-2 (orkestra KARAR; plan §0.3 VIRTUAL $, KARAR 52 g; TR read 57 ONAY): the wallet balance label, EN and
+// TR; w-laser-349 D1 pins the new text.
 const REWORDED_349: readonly string[] = [
   'en/account.json game.usd', 'tr/account.json game.usd', 'tr/account.json wallet.eyebrow', 'tr/liveForge.json recipe.usd',
   // KARAR 114 (a) L4 (w-laser-349 L1 pins the text): the SK LFK run's one name.
@@ -142,9 +141,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    // Web Blok 349 D-2's label row (helpers/tr-onay.ts BLOK_349_D2_ROWS) is a new word, not mark-only: named, counted out.
-    const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    expect(rows.filter((id) => !BLOK_349_D2_ROWS.includes(id))).toEqual([])
+    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
   })
 })
 

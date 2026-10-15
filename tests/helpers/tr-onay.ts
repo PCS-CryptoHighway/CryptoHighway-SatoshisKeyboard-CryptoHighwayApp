@@ -36,27 +36,14 @@ const record45 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // is gone.
 const record55 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-55/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55. */
+// TR read 57 (2026-10-16) approved the seven rows Web Blok 349 listed (D-2 the role term SANAL $, D-2 EK, KARAR 114 a
+// the SK LFK run says LASER): karne/web/tr-onay-57/okuma.json; the ledger is empty again and the named exception that
+// held them (BLOK_349_D2_ROWS, with its KARAR 114 lfk rows) is gone.
+const record57 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-57/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
-
-
-/** Web Blok 349 D-2 (orkestra KARAR; plan §0.3 Canlı dil "VIRTUAL $" + KARAR 52 g «sanal $»; KARAR 81: the writer
- *  does not approve): the wallet balance label `account:game.usd` TR «SANAL $», listed unapproved. The empty-ledger
- *  pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly this out, by
- *  name; any other row is still a leak. The next independent reading takes it out; then this list goes too. */
-// D-2 EK (orkestra, same rule): the TR values that still wrote the EN role term — the wallet eyebrow and the forge
-// recipe's virtual $ line.
-// KARAR 114 (a) L4: the SK LFK run's one name "LASER" — the four lfk.json TR lines.
-export const BLOK_349_D2_ROWS: readonly string[] = [
-  'account:game.usd',
-  'account:wallet.eyebrow',
-  'lfk:focus.banner.reflexOnly',
-  'lfk:focus.reflexOnly',
-  'lfk:runs.reflex',
-  'lfk:tab.reflex',
-  'liveForge:recipe.usd',
-]
