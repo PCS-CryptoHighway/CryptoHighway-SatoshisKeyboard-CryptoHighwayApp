@@ -14,7 +14,8 @@ import { serverNote, serverPresent } from './helpers/server'
 //   A  The server answers but there is no player (no session · 401) → the account sentence
 //      (account:server.accountRequired), never OFFLINE and never "isn't signed in"; server.signedOut keeps its key with
 //      the same words, so Coins, Packs and the Anvil (which read that key) say it too.
-//   B  BTC Fall's header badge is the account state: drawn only while signed out, with the account sentence.
+//   B  BTC Fall's header OFFLINE badge was the account state: now a status line under the title, only while signed out,
+//      with the account sentence.
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = (rel: string) => JSON.parse(read(rel)) as Record<string, string>
@@ -60,6 +61,6 @@ describe('Web Blok 239 · KARAR 93 two states of "not connected"', () => {
     for (const lang of LANGS) {
       expect(json(`src/i18n/${lang}/btcfall.json`)['status.offline'], lang).toBe(json(`src/i18n/${lang}/account.json`)['server.accountRequired'])
     }
-    expect(read('src/games/btcfall/BtcFall.tsx')).toMatch(/\{!signedIn && \(\s*\/\/[^\n]*\n\s*<span[^>]*title=\{t\('status\.offlineNote'\)\}>\s*\{t\('status\.offline'\)\}/)
+    expect(read('src/games/btcfall/BtcFall.tsx')).toMatch(/\{!signedIn && \(\s*\/\/[^\n]*\n\s*<p role="status"[^>]*title=\{t\('status\.offlineNote'\)\}>\s*\{t\('status\.offline'\)\}/)
   })
 })

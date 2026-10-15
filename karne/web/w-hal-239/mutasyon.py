@@ -4,6 +4,7 @@ M=[('src/screens/forge/ServerLine.tsx',"text = t('server.accountRequired')\n  el
 ('src/i18n/tr/account.json','"server.signedOut": "Önce hesabını Apple ya da Google ile bağla."','"server.signedOut": "Bu tarayıcı sunucuda oturum açmamış."'),
 ('src/i18n/en/account.json','"server.signedOut": "Connect your account with Apple or Google first."','"server.signedOut": "OFFLINE"'),
 ('src/games/btcfall/BtcFall.tsx','{!signedIn && (','{(true) && ('),
+('src/games/btcfall/BtcFall.tsx','<p role="status" className="mt-1','<p className="mt-1'),
 ('src/i18n/tr/btcfall.json','"status.offline": "Önce hesabını Apple ya da Google ile bağla."','"status.offline": "ÇEVRİMDIŞI"'),
 ('src/screens/forge/ServerLine.tsx',"else if (failure.reason === 'signed-out') text","else if (failure.reason === 'signed-outX') text")]
 red=0
