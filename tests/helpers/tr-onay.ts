@@ -22,18 +22,13 @@ export function ledgerAsWritten(): Record<string, string[]> {
 // TR reads 28 + 29 (2026-10-15) approved what was left: karne/web/tr-onay-29/okuma.json; the ledger is empty since.
 const record29 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-29/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Rows later blocks listed after TR reads 28 + 29 emptied the ledger, each named with its block (KARAR 81: the
- *  writer does not approve). Any other row is a leak (w-trial-221 I2, w-tr-onay-168 O2). The next independent
- *  reading takes them out of the ledger; then they leave this list too. */
-export const LATER_ROWS: readonly string[] = [
-  // Web Blok 322 (KARAR 110 L4)
-  'liveGrowth:manip.realizedToday',
-  'liveTerminal:events.settled',
-  'terminalScreen:chart.offline.lastPrice',
-]
+// TR read 41 (2026-10-15) approved the three rows Web Blok 322 listed (KARAR 110 L4): karne/web/tr-onay-41/okuma.json;
+// the ledger is empty again and the named exception that held them (LATER_ROWS) is gone. A block that lists a new row
+// names it in its own guard; any row in the ledger is a leak for w-trial-221 I2 and w-tr-onay-168 O2.
+const record41 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-41/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29. */
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }

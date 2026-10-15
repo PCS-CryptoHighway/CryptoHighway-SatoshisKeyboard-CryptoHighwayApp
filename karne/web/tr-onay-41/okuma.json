@@ -1,0 +1,25 @@
+{
+ "note": "Independent TR reading 41 (KARAR 81 c) of the three rows Web Blok 322 listed unapproved (KARAR 110 L4): all three ONAY, so they leave the ledger and it is empty again. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md §F #11–#13 · §L (web w-beat-247)",
+ "anlik": "e8f98c3",
+ "satirlar": [
+  {
+   "w": "41-13",
+   "id": "liveGrowth:manip.realizedToday",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md"
+  },
+  {
+   "w": "41-12",
+   "id": "liveTerminal:events.settled",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md"
+  },
+  {
+   "w": "41-11",
+   "id": "terminalScreen:chart.offline.lastPrice",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md"
+  }
+ ]
+}

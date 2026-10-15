@@ -8,7 +8,9 @@
 //      PnL", `liveGrowth:manip.realizedToday` TR "Bugün sonuçlanan"; EN unchanged; no web-owned TR catalog says
 //      "Kapanmış PnL", "Gerçekleşmiş/Gerçekleşmemiş PnL" or "gerçekleşen" (info.json is the Server's mirror: its
 //      manip.board lines change with Server L3, not here).
-//   R3 the three new TR lines are listed unapproved (KARAR 81: the writer does not approve) and nothing else is.
+//   R3 the three new TR lines were listed unapproved (KARAR 81: the writer does not approve); TR read 41
+//      (DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15.md §F #11–#13, karne/web/tr-onay-41/okuma.json) approved all three, so
+//      the ledger is empty again: each row is ONAY on record, none is listed, none is pending (their words stay R1/R2).
 //   R4 §F (c) (KARAR 91): the ⓘ mirror is re-run (scripts/info-tr-al.ts, never hand-edited) at Server origin/sk
 //      02904ccb ⊇ 220571a1, the Server commit that made the apostrophe straight in EN and TR (220fabf4): info.json
 //      carries no curly ’ in TR (the audit's 44 keys / 51 marks) nor in EN (363 Server keys, the same rule; the 35
@@ -93,11 +95,19 @@ describe('R2 · settled / realized PnL is "sonuçlanmış" (KARAR 101, 110 c)', 
   })
 })
 
-describe('R3 · the three new TR lines are listed unapproved (KARAR 81)', () => {
-  it('the ledger is exactly these three rows', () => {
+describe('R3 · the three new TR lines were read (TR read 41) and left the ledger (KARAR 81)', () => {
+  it('the reading record names each row ONAY, from the e8f98c3 ledger', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-41/okuma.json')
+    expect(r.anlik).toBe('e8f98c3')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-41-SERVER-WEB-2026-10-15\.md/)
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(NEW_TR).sort())
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+  })
+  it('the ledger is empty', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    expect(rows.sort()).toEqual(Object.keys(NEW_TR).sort())
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
@@ -105,6 +115,9 @@ describe('R3 · the three new TR lines are listed unapproved (KARAR 81)', () => 
       const [ns, k] = id.split(':') as [string, string]
       expect(pending[ns] ?? [], id).not.toContain(k)
     }
+  })
+  it('the named exception is gone: helpers/tr-onay.ts exports no LATER_ROWS', () => {
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const LATER_ROWS/)
   })
 })
 

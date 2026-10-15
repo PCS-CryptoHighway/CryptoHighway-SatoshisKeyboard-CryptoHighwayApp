@@ -3,8 +3,8 @@
 """W-rol-322 guards (`tests/w-rol-322.test.ts` R1–R4 + price-feed, w-trial-221 I2, w-tr-onay-168 O2 and the mirror pins
 w-ayna-146, w-boards-104, web6-tr, w-tr-klavye-128) mutation run (Web Blok 322, KARAR 110 L4).
 M1–M3 the offline capsule's words back (EN "last price", TR "son fiyat" / "son bilinen"). M4–M6 settled/realized PnL
-back to "Kapanmış" / "Gerçekleşmiş" / "gerçekleşen". M7 a new row unlisted (KARAR 81). M8 another row slips into the
-ledger: the named exception (helpers/tr-onay.ts LATER_ROWS) must not swallow it. M9–M12 the ⓘ mirror: a curly ’ back in
+back to "Kapanmış" / "Gerçekleşmiş" / "gerçekleşen". M7 a row TR read 41 approved goes back into the empty ledger.
+M8 another row slips into the ledger (no named exception is left to swallow it; LATER_ROWS is gone, TR read 41). M9–M12 the ⓘ mirror: a curly ’ back in
 TR or EN, a word changed by hand, source.json back to 220571a1. M13–M14 the screens stop drawing the keys. M15 the
 241 exception goes stale (the web holds 241's line). M16 the role guard's breadth: a web-owned TR line says
 "Gerçekleşmiş PnL". M17–M19 KARAR 91 on the web's own ⓘ overrides (orkestra eki):
@@ -41,8 +41,9 @@ MUTATIONS = [
     ("M4", "RED", "settled TR back to Kapanmış PnL (R2a, R2c)", [(TRT, '"Sonuçlanmış PnL"', '"Kapanmış PnL"')]),
     ("M5", "RED", "settled TR says Gerçekleşmiş PnL (R2a, R2c)", [(TRT, '"Sonuçlanmış PnL"', '"Gerçekleşmiş PnL"')]),
     ("M6", "RED", "realizedToday TR back to Bugün gerçekleşen (R2a, R2c)", [(TRG, '"Bugün sonuçlanan"', '"Bugün gerçekleşen"')]),
-    ("M7", "RED", "settled row unlisted (R3)", [(L, '  "liveTerminal": [\n    "events.settled"\n  ],\n', '')]),
-    ("M8", "RED", "another row slips into the ledger (R3, 221 I2, 168 O2)", [(L, '  "terminalScreen": [\n', '  "wallet": [\n    "offer.connect"\n  ],\n  "terminalScreen": [\n')]),
+    ("M7", "RED", "a TR read 41 row back in the empty ledger (R3, 221 I2, 168 O2)", [(L, '{}', '{\n  "liveTerminal": [\n    "events.settled"\n  ]\n}')]),
+    ("M8", "RED", "another row slips into the empty ledger (R3, 221 I2, 168 O2)", [(L, '{}', '{\n  "wallet": [\n    "offer.connect"\n  ]\n}')]),
+    ("M20", "RED", "the named exception comes back in the helper (R3)", [("tests/helpers/tr-onay.ts", "const record41 = ", "export const LATER_ROWS: readonly string[] = []\nconst record41 = ")]),
     ("M9", "RED", "TR mirror line takes the curly ’ back (R4a-c, --check pins)", [(TRI, "Satoshi's Keyboard Standard +0'ı, kuşanılmış", "Satoshi’s Keyboard Standard +0'ı, kuşanılmış")]),
     ("M10", "RED", "TR mirror line edited by hand (R4b, R4c, --check pins)", [(TRI, "Satoshi's Keyboard Standard +0'ı, kuşanılmış", "Satoshi's Keyboard Standard +0'ı, kuşanılı")]),
     ("M11", "RED", "EN mirror line takes the curly ’ back (R4a, --check pins)", [(ENI, "Satoshi's Keyboard follows the same rule", "Satoshi’s Keyboard follows the same rule")]),
