@@ -40,7 +40,7 @@ function tintedRgb(): string[] {
 const KNOWN_LEAKS = [
   'src/components/agent/RealTxSheet.tsx:131 rgba(255,90,31,0.25)',
   'src/components/fx/TransformCinematic.tsx:78 rgba(255,90,31,0.14)',
-  'src/components/fx/TrialEndCinematic.tsx:198 rgba(255,90,31,0.75)',
+  'src/components/fx/TrialEndCinematic.tsx:205 rgba(255,90,31,0.75)',
   'src/screens/Legend.tsx:139 rgba(255,194,51,0.28)',
   'src/screens/Profile.tsx:240 rgba(255,176,0,0.45)', // 239 until Blok 112 (one import line)
 ]
