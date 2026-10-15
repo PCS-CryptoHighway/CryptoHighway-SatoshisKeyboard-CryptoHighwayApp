@@ -1,1 +1,14 @@
-{}
+{
+  "account": [
+    "lfa.laser.claim",
+    "lfa.laser.hours",
+    "lfa.laser.offlineHours",
+    "lfa.laser.p1xEarned",
+    "lfa.laser.rate",
+    "lfa.laser.status.capped_one",
+    "lfa.laser.status.capped_other",
+    "lfa.laser.status.none",
+    "lfa.laser.status.ready",
+    "lfa.laser.yieldTitle"
+  ]
+}

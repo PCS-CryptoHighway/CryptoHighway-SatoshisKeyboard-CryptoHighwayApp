@@ -148,5 +148,15 @@
   "card.fails": "✕ signature fails. Nobody can alter this card.",
   "legal.title": "PRIVACY AND POLICIES",
   "legal.terms": "Terms of Use",
-  "legal.privacy": "Privacy Policy"
+  "legal.privacy": "Privacy Policy",
+  "lfa.laser.yieldTitle": "Laser Yield",
+  "lfa.laser.claim": "CLAIM LASER YIELD",
+  "lfa.laser.rate": "{{rate}} / HOUR",
+  "lfa.laser.status.ready": "Tap to harvest what the laser built while you were away.",
+  "lfa.laser.status.none": "Nothing waiting. The laser fills while you are gone.",
+  "lfa.laser.status.capped_one": "What the laser built while you were gone. It stops filling at {{count}} hour.",
+  "lfa.laser.status.capped_other": "What the laser built while you were gone. It stops filling at {{count}} hours.",
+  "lfa.laser.offlineHours": "OFFLINE HOURS",
+  "lfa.laser.p1xEarned": "$ EARNED",
+  "lfa.laser.hours": "{{n}}h"
 }

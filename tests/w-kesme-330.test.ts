@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BLOK_349_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -31,6 +32,8 @@ const marks = (v: string) => v.split(CURLY).length - 1
 // Web Blok 325 (KARAR 104 b; TR read 45 ONAY): three TR values changed their role word, not their apostrophe;
 // w-crowd-325 B1 pins the new text. Named here, by language, file and key; every other value keeps K3's rule.
 const REWORDED_325: readonly string[] = ['tr/info.json ch.item.offers.how.1', 'tr/info.json ch.item.offers.what', 'tr/transparency.json today.queue']
+// Web Blok 349 (KARAR 112 D-3): the keys it adds to account.json, EN and TR (the TR ones = BLOK_349_ROWS).
+const ADDED_349: readonly string[] = BLOK_349_ROWS.map((id) => id.replace(/^account:/, ''))
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json')).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
@@ -118,7 +121,8 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
       for (const f of files(lang)) {
         const was = baseCat(lang, f)
         const now = cat(lang, f)
-        expect(Object.keys(now), `${lang}/${f}`).toEqual(Object.keys(was))
+        // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them).
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && ADDED_349.includes(k))), `${lang}/${f}`).toEqual(Object.keys(was))
         for (const [k, v] of Object.entries(was)) {
           if (REWORDED_325.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
@@ -127,7 +131,9 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    // Web Blok 349's Laser Yield rows (helpers/tr-onay.ts BLOK_349_ROWS) are new lines, not mark-only: named, counted out.
+    const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    expect(rows.filter((id) => !BLOK_349_ROWS.includes(id))).toEqual([])
   })
 })
 

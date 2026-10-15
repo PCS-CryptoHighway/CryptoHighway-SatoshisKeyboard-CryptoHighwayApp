@@ -7,6 +7,7 @@ import { useSession } from '../api/session'
 import { useServerWallet } from '../store/sunucu/ekonomi'
 import { useTranslation } from '../i18n'
 import { ServerLine } from './forge/ServerLine'
+import { LaserYieldCard } from '../components/wallet/LaserYieldCard'
 import { currentLang } from '../i18n/lang'
 
 // W5: the wallet is the game server's (GET /sk/wallet). No address, no signature, no confirmation time, no NFT and
@@ -120,6 +121,9 @@ export function Wallet() {
                   </div>
                 </dl>
               </section>
+
+              {/* KARAR 112 D-3: LFA Laser's Server layer, paid into the virtual $ above (Web Blok 349). */}
+              <LaserYieldCard />
 
               <section className="rounded-lg border border-line bg-panel px-3 py-1">
                 {/* ⓘ ids are the server's: its `wallet.keys` page is the wallet's H2O page; KEYS come from the Ranked lanes. */}

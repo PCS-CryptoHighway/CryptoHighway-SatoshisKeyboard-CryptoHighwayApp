@@ -61,7 +61,9 @@ const PREVIEW = {
 }
 const CLAIM = { claimed: true, amount: '4500000', offlineHours: 3, ratePerHour: '1500000', maxHours: 12 }
 const WALLET = {
+  connected: true,
   account: { guest: false, linked: true },
+  keyboard: { equipped: null },
   provider: 'GOOGLE',
   balances: { usdCents: 1000000, gold: 300, h2oCenti: 0, keyUnits: 0 },
   activity: [],
@@ -277,10 +279,9 @@ const unescape = (html: string) =>
 describe('R · the card as drawn', () => {
   async function draw(preview: unknown, last: unknown = null, lang: 'en' | 'tr' = 'en') {
     setLang(lang)
-    const { useLaser } = await import('../src/store/sunucu/tycoon')
-    useLaser.setState({ preview: preview as never, last: last as never, busy: false })
-    const { LaserYieldCard } = await import('../src/components/wallet/LaserYieldCard')
-    const html = renderToStaticMarkup(createElement(LaserYieldCard, { hold: false }))
+    // The view drawn from a given answer (a server render reads a store's initial state, not one set here).
+    const { LaserYieldCardView } = await import('../src/components/wallet/LaserYieldCard')
+    const html = renderToStaticMarkup(createElement(LaserYieldCardView, { preview: preview as never, last: last as never, busy: false }))
     return { html, text: unescape(html) }
   }
   it('R1 EN ready: the Server numbers, rate + cap, the status, CLAIM open', async () => {

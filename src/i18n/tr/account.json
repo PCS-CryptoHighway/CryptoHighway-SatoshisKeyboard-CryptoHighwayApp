@@ -144,5 +144,15 @@
   "card.fails": "✕ imza tutmuyor. Bu kartı kimse değiştiremez.",
   "legal.title": "GİZLİLİK VE POLİTİKALAR",
   "legal.terms": "Kullanım Koşulları",
-  "legal.privacy": "Gizlilik Politikası"
+  "legal.privacy": "Gizlilik Politikası",
+  "lfa.laser.yieldTitle": "Laser Verimi",
+  "lfa.laser.claim": "LASER VERİMİNİ TOPLA",
+  "lfa.laser.rate": "SAATTE {{rate}}",
+  "lfa.laser.status.ready": "Sen yokken lazerin biriktirdiğini toplamak için dokun.",
+  "lfa.laser.status.none": "Bekleyen bir şey yok. Lazer sen yokken dolar.",
+  "lfa.laser.status.capped_one": "Sen yokken lazerin ürettiği. {{count}} saatte dolmayı bırakır.",
+  "lfa.laser.status.capped_other": "Sen yokken lazerin ürettiği. {{count}} saatte dolmayı bırakır.",
+  "lfa.laser.offlineHours": "ÇEVRİMDIŞI SAATLER",
+  "lfa.laser.p1xEarned": "$ KAZANILDI",
+  "lfa.laser.hours": "{{n}} sa"
 }
