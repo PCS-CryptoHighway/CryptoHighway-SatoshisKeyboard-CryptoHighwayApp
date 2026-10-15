@@ -1,7 +1,8 @@
 // Web Blok 213 (w-ayna-213): the web mirrors Server Blok 206 (sk 02904ccb) and applies the fourth TR reading
 // (DENETIM-TR-ONAY-4-2026-10-12.md §L WEB (1)–(6); DERSLER KARAR 90, 91).
 //   A1 the pin: src/content/info/source.json names 02904ccb, and info-tr-al --check against it is clean.
-//   L1 the TR ledger: the five approved lines (§D W1–W5) are out; only the three new forge ladder lines (§G-5) wait.
+//   L1 the TR ledger: the five approved lines (§D W1–W5) are out; the three forge ladder lines (§G-5) it then held were
+//      approved by DENETIM-TR-ONAY-6 §C (w-tr-onay-6), so it is empty.
 //   L2 terminalScreen order.optional ships the approved iOS E1 Turkish; it is not pending.
 //   L3 §G-5 the ladder names the real caps by role: EN pal "An on-chain perps exchange's cap", TR "tavanı" ×3; the
 //      surface-map sourceTrail keep for that line is gone.
@@ -47,8 +48,8 @@ describe(`A · the web mirrors Server Blok 206 (${SHA})`, () => {
 })
 
 describe('L · DENETIM-TR-ONAY-4 §L WEB', () => {
-  it('L1 the ledger holds only the three §G-5 forge lines', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({ forge: ['ladder.real.ancientLegendary', 'ladder.real.pal', 'ladder.real.primal'] })
+  it('L1 the ledger is empty (W1–W5 out here; the three §G-5 lines out after DENETIM-TR-ONAY-6 §C)', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
   })
   it('L2 order.optional is the iOS E1 Turkish, not pending', () => {
     expect(cat('tr', 'terminalScreen')['order.optional']).toBe('Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır')

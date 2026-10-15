@@ -2,9 +2,10 @@
 # Web Blok 213 mutation run: each mutant undoes one change of the block; the named tests must go red.
 # Run from the repo root: SK_SERVER_DIR=../Server python3 karne/web/w-ayna-213/mutasyon.py
 import subprocess, sys, os
-TESTS = ['tests/w-ayna-213.test.ts', 'tests/demo-zincir.test.ts', 'tests/urun-yuzeyi.test.ts', 'tests/w-paket-113.test.ts', 'tests/w-tr-taslak.test.ts']
+TESTS = ['tests/w-ayna-213.test.ts', 'tests/w-tr-onay-6.test.ts', 'tests/demo-zincir.test.ts', 'tests/urun-yuzeyi.test.ts', 'tests/w-paket-113.test.ts', 'tests/w-tr-taslak.test.ts']
 M = [
-  ('M1 ledger keeps W1', 'src/i18n/tr-onaysiz.json', '"forge": [', '"strike": ["result.flat"], "forge": ['),
+  ('M1 ledger keeps W1', 'src/i18n/tr-onaysiz.json', '{}', '{"strike": ["result.flat"]}'),
+  ('M1b ledger keeps an approved forge line', 'src/i18n/tr-onaysiz.json', '{}', '{"forge": ["ladder.real.pal"]}'),
   ('M2 order.optional pending again', 'src/i18n/tr-pending.json', '"order.problem.sl.short",', '"order.problem.sl.short",\n    "order.optional",'),
   ('M3 ladder pal names Jupiter Perps', 'src/i18n/en/forge.json', "An on-chain perps exchange's cap", 'Jupiter Perps cap'),
   ('M4 ladder TR says sınırı', 'src/i18n/tr/forge.json', "Hyperliquid'in tavanı", "Hyperliquid'in sınırı"),
