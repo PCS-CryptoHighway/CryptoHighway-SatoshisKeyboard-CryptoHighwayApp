@@ -1,0 +1,32 @@
+{
+  "live": "http://localhost:5322",
+  "offline": "http://localhost:5323",
+  "rows": [
+    {
+      "name": "manip-live-signedout",
+      "lang": "en",
+      "want": "signed-out",
+      "card": {
+        "state": "signed-out",
+        "text": "The game server keeps this. This browser isn’t signed in to it, so nothing is shown."
+      },
+      "saysNoToken": false,
+      "standInBook": false,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "manip-live-signedout",
+      "lang": "tr",
+      "want": "signed-out",
+      "card": {
+        "state": "signed-out",
+        "text": "Bunu oyun sunucusu tutar. Bu tarayıcı sunucuda oturum açmamış, bu yüzden hiçbir şey gösterilmiyor."
+      },
+      "saysNoToken": false,
+      "standInBook": false,
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}
