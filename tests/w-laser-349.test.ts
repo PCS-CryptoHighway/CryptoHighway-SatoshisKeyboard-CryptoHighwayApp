@@ -13,8 +13,8 @@
 //   F  the flow (fetch stubbed, a fake session): the preview read with the token; CLAIM posts once, a paid claim reads
 //      the wallet again and the preview again; 403 ACCOUNT_LINK_REQUIRED → the link path; no answer → OFFLINE line.
 //   R  the card as drawn, EN and TR: numbers only from the DTO, OFFLINE draws no number, the wall draws no CLAIM.
-//   C  the words: iOS `lfa.laser.*` byte for byte (a250a961), EN and TR; the TR lines are listed unapproved
-//      (KARAR 81); no curly ’ (KARAR 91); the reward wall is KARAR 36's one text (terminal:hata.hesapBagla).
+//   C  the words: iOS `lfa.laser.*` byte for byte (5b2a25ca), EN and TR; the TR lines were listed unapproved and
+//      TR read 55 approved them (KARAR 81); no curly ’ (KARAR 91); the reward wall is KARAR 36's one text (terminal:hata.hesapBagla).
 //   N  no rate, cap or threshold literal in the card's source (KARAR 112: the client prints no Server constant).
 //   S  the surface: the wallet page draws the card; the /lfk page does not.
 import { execFileSync } from 'node:child_process'
@@ -27,7 +27,6 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_349_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -39,7 +38,7 @@ const SERVER_HERE = serverPresent(SERVER)
 const SK = '02904ccb' // Server origin/sk
 const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS-kesme-317'))
 const IOS_HERE = existsSync(join(IOS, '.git'))
-const IOS_REF = 'a250a961' // iOS sk-ios-kesme-317 (Blok 348: the preview, the OFFLINE state, onay 51 §D «Laser Verimi»)
+const IOS_REF = '5b2a25ca' // iOS sk-ios-kesme-317 (Blok 348 preview + OFFLINE, onay 51 §D «Laser Verimi», onay 53 §L blurb)
 const show = (dir: string, sha: string, path: string): string | null => {
   try {
     return execFileSync('git', ['-C', dir, 'show', `${sha}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -384,10 +383,17 @@ describe('C · the words', () => {
     for (const v of [...Object.values(EN), ...Object.values(TR)]) expect(v).not.toContain('’')
     for (const lang of ['en', 'tr'] as const) for (const [k, v] of Object.entries(cat(lang, 'account'))) if (k.startsWith('lfa.laser.')) expect(v, k).not.toContain('’')
   })
-  it('C3 the TR lines are listed unapproved (KARAR 81), named in helpers/tr-onay.ts; nothing else of this block', () => {
+  it('C3 TR read 55 approved the ten rows (KARAR 81 c); they left the ledger, the named exception is gone', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-55/okuma.json')
+    expect(r.anlik).toBe('fa63b15')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-55-WEB-2026-10-15\.md/)
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(TR).map((k) => `account:${k}`).sort())
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect([...(ledger.account ?? [])].sort()).toEqual(Object.keys(TR).sort())
-    expect([...BLOK_349_ROWS].sort()).toEqual(Object.keys(TR).map((k) => `account:${k}`).sort())
+    for (const k of Object.keys(TR)) expect(ledger.account ?? [], k).not.toContain(k)
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_ROWS/)
   })
   it('C4 none is pending (each key has EN and TR)', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

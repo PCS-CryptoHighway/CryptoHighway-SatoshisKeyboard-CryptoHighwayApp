@@ -31,26 +31,15 @@ const record41 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // the ledger is empty again, with no named exception.
 const record45 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-45/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45. */
+// TR read 55 (2026-10-15) approved the ten rows Web Blok 349 listed (the Laser Yield card, KARAR 112 D-3):
+// karne/web/tr-onay-55/okuma.json; the ledger is empty again and the named exception that held them (BLOK_349_ROWS)
+// is gone.
+const record55 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-55/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
 
-/** Web Blok 349 (KARAR 112 D-3; KARAR 81: the writer does not approve): the Laser Yield card's TR lines, iOS
- *  `lfa.laser.*` words, listed unapproved. The empty-ledger pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3,
- *  w-kesme-330, w-crowd-325 B3) count exactly these out, by name; any other row is still a leak. The next
- *  independent reading takes them out of the ledger; then this list goes too. */
-export const BLOK_349_ROWS: readonly string[] = [
-  'account:lfa.laser.claim',
-  'account:lfa.laser.hours',
-  'account:lfa.laser.offlineHours',
-  'account:lfa.laser.p1xEarned',
-  'account:lfa.laser.rate',
-  'account:lfa.laser.status.capped_one',
-  'account:lfa.laser.status.capped_other',
-  'account:lfa.laser.status.none',
-  'account:lfa.laser.status.ready',
-  'account:lfa.laser.yieldTitle',
-]

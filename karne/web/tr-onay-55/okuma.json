@@ -1,0 +1,67 @@
+{
+ "note": "Independent TR reading 55 (KARAR 81 c) of the ten rows Web Blok 349 listed unapproved (the Laser Yield card, KARAR 112 D-3; iOS lfa.laser.* words): all ten ONAY, so they leave the ledger and it is empty again. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md §A #1–#10 · §L",
+ "anlik": "fa63b15",
+ "satirlar": [
+  {
+   "w": "55-2",
+   "id": "account:lfa.laser.claim",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-10",
+   "id": "account:lfa.laser.hours",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-8",
+   "id": "account:lfa.laser.offlineHours",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-9",
+   "id": "account:lfa.laser.p1xEarned",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-3",
+   "id": "account:lfa.laser.rate",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-6",
+   "id": "account:lfa.laser.status.capped_one",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-7",
+   "id": "account:lfa.laser.status.capped_other",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-5",
+   "id": "account:lfa.laser.status.none",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-4",
+   "id": "account:lfa.laser.status.ready",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  },
+  {
+   "w": "55-1",
+   "id": "account:lfa.laser.yieldTitle",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-55-WEB-2026-10-15.md"
+  }
+ ]
+}
