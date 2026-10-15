@@ -49,6 +49,7 @@
   "trialEnd.notifyOn": "Açık · yalnız üç an",
   "trialEnd.notifyOff": "Bildirimleri aç",
   "trialEnd.notifyHint": "Likidasyon yaklaştı, ödüller indi, ilk 100'den düştün.",
+  "trialEnd.goToForge": "Quantum Reforge'a git",
   "trialEnd.keepPlaying": "Oynamaya devam et",
   "trialEnd.ownStay": "Kendi klavyelerin olduğu gibi kalır.",
   "trialUnlock.aria": "Deneme {{tier}} açıldı",

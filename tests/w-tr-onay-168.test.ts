@@ -36,6 +36,8 @@ const TEXT: Record<string, { en: string; tr: string }> = {
   'strike:result.flat': { en: 'Flat: the price held still.', tr: 'Düz: fiyat yerinde durdu.' },
   'strike:result.lost': { en: 'Virtual money — no real money moved.', tr: 'Sanal para — gerçek para hareket etmedi.' },
 }
+// Rows later blocks listed in the same ledger (their own guards hold the words): Blok 293 w-forge-293 F2.
+const LISTED_LATER = ['fx:trialEnd.goToForge']
 const text = (lang: 'en' | 'tr', id: string) => {
   const [ns, k] = id.split(':') as [string, string]
   return cat(lang, ns)[k]
@@ -63,7 +65,7 @@ describe('O2 · the ledger after the reading (KARAR 81)', () => {
     expect(record().satirlar.filter((x) => x.hukum === 'ONAY' && now.has(x.id)).map((x) => x.id)).toEqual([])
   })
   it('exactly the 3 DÜZELT rows + the 2 KARAR 89 result lines remain', () => {
-    expect(ledger().sort()).toEqual(Object.keys(TEXT).sort())
+    expect(ledger().filter((id) => !LISTED_LATER.includes(id)).sort()).toEqual(Object.keys(TEXT).sort())
   })
   it('none of them is pending; each has EN and TR', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

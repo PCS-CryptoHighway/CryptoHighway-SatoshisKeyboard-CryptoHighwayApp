@@ -319,6 +319,8 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
   })
   it('I2 no new TR line in this block: the unapproved ledger did not grow', () => {
     const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
-    expect(Object.values(ledger).flat()).toHaveLength(5)
+    // Rows later blocks listed (their own guards hold the words): Blok 293 w-forge-293 F2.
+    const later = new Set(['fx:trialEnd.goToForge'])
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !later.has(id))).toHaveLength(5)
   })
 })

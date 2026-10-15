@@ -4,6 +4,7 @@
 
 ## 2026-10-15 · Blok 293 (dal `w-beat-247` ← 17a7a85): deneme bitiş sineması "Forge" → "Quantum Reforge" (KARAR 57 f; iOS c0b55249 EN+TR bayt bayt) (orkestra 571a6c0f; Opus 5.5) — main push YOK
 - 1. 🔴 nöbet `tests/w-forge-293.test.ts` F1–F5 (EN üç satır = iOS · TR üç satır = iOS, `goToForge` pending değil + onaysız defterde + taslak satırı yok · sinemada "Forge them"/"the forge" yok · bileşen üç anahtarı çiziyor · iOS c0b55249 kanonu): **4 kırmızı / 5** (F4 yeşil).
+- 2. 🟢 EN `fx:trialEnd.aiPlus/aiZero` "Forge them" → **"Reforge them"**, `trialEnd.goToForge` "Go to the forge" → **"Go to Quantum Reforge"** · TR `goToForge` **"Quantum Reforge'a git"** pending'den çıkıp `tr/fx.json`'a girdi (iOS `deneme269_onaysiz_tr.txt` ile aynı söz) + `tr-onaysiz.json › fx` (KARAR 81; yazan onaylamaz) + taslak satırı `karne/web/tr-taslak/fx.json`'dan kalktı (D3). aiPlus/aiZero TR zaten iOS ile aynıydı. Defteri sayıyla çivileyen iki arşiv nöbeti dar ve adlı istisnayla: `w-trial-221` I2 + `w-tr-onay-168` O2 "sonraki blokların satırı" (`fx:trialEnd.goToForge`) dışarıda sayar. Hedefli 6 dosya 87/87; tsc 0; i18n dokunan 59 dosya 757/761 — kalan 2 kırmızı `w-ayna-166/180 A1` (`info-tr-al --check`) **tabanda da kırmızı** (stash ile ölçüldü; 221'in bildirdiği Server 02904ccb ⓘ aynası).
 
 ## 2026-10-15 · Blok 247 (dal `w-beat-247` ← w-trial-221 d34b9c1): uyanış vuruşları (beat) sunucuya — web-only hesapta `complete` 409 `ONBOARDING_NOT_STARTED` kapanır (orkestra; Opus 5.5) — main push YOK
 

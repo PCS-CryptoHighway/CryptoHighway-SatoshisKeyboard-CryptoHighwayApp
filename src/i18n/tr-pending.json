@@ -114,8 +114,7 @@
     "cutoff.shielded",
     "cutoff.landed",
     "throne.backToForge",
-    "throne.burned",
-    "trialEnd.goToForge"
+    "throne.burned"
   ],
   "growth": [
     "notify.on"
