@@ -25,6 +25,7 @@ const SHIFT_OK = 'measured Blok 135: green at the 5 shifted instants'
 export const REAL_CLOCK: Record<string, [number, string]> = {
   'tests/api-live.test.ts': [4, 'live server: polling deadline + the two-real-clocks offset (skips under SK_TEST_NOW, C4)'],
   'tests/ilerleme-sunucu.test.ts': [3, `serverNow derived from the test's now, not a fixed day; ${SHIFT_OK}`],
+  'tests/w-beat-247.test.ts': [1, 'Blok 247 stub: GET /sk/path answers serverNow = the test\'s own now (offset 0, relative); trial is null'],
   'tests/w-info-101.test.ts': [1, `trialEndsAt = now + 1e6 ms (relative); ${SHIFT_OK}`],
   'tests/w-strike-sunucu.test.ts': [3, `First Strike under vi.useFakeTimers: endsAtMs − now and two quote stamps (relative); ${SHIFT_OK}`],
 }
