@@ -13,18 +13,21 @@
 //       matching (`git grep -i` does not fold Turkish letters): the ⓘ ch.item.offers `what` + `how.1` (the Server's
 //       text, mirrored) and transparency `today.queue` (the web's own, the company's buy order on the book).
 //       B1 the new TR lines; EN unchanged (the EN has one word per role: "bid" = the item bid, "buy order" = the book).
-//       B2 the ⓘ change is a web override (web-overrides.json) with TR state `onaysiz` (KARAR 81: written, shown, listed
-//          unapproved); its other TR lines equal the Server's approved TR byte for byte; EN equals the Server's EN.
-//       B3 the ledger lists exactly the changed TR keys (info: what, how.1 · transparency: today.queue).
-//       B4 scripts/info-tr-al.ts: an `onaysiz` override's TR is shown (not pending); a changed TR line missing from the
-//          ledger, or a ledger row no override changes, writes nothing (exit 1).
-//       Self-closing: when the Server's ch.icerik.tr.json says the same (Server ⓘ slice), B2 asks the override away.
+//       B2 the ⓘ change is a narrowed web override (web-overrides.json): it writes only TR `what` + `how.1`; every other
+//          line, EN and TR, is null = the Server's own (TR reading 45 D-4: a whole `how` array froze `how.0` «Trades:»
+//          at 02904ccb and would have hidden Server 241's «İşlemler:»). TR state `onayli`: TR reading 45 approved it.
+//       B3 TR reading 45 (DENETIM-TR-ONAY-45-RN-WEB-2026-10-15.md #5–#7): all three ONAY, recorded in
+//          karne/web/tr-onay-45/okuma.json from the d2ee428 ledger; the ledger is empty again, no named exception.
+//       B4 scripts/info-tr-al.ts: a null is the Server's line at that place — at Server 241 f3fd4ccc the page mirrors
+//          «İşlemler:» and keeps the two written lines; a narrowed page keeps the Server's line count, and a written
+//          value equal to the Server's stops the run (self-closing: the day the Server says the same, the override goes);
+//          the `onaysiz` state (KARAR 81: shown, the changed lines listed in tr-onaysiz.json › info) checks the ledger
+//          both ways.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { BLOK_325_ROWS } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -118,6 +121,11 @@ const FUSED = /al[ıi]ş\s+teklif/u
 
 type Override = Record<string, unknown> & { tr?: Record<string, unknown> & { durum: string } }
 const overrides = () => json<{ pages: Record<string, Override> }>('src/content/info/web-overrides.json').pages
+const NARROWED = {
+  what: null,
+  how: [null, null, null, null, null],
+  tr: { durum: 'onayli', what: NEW_TR['info:ch.item.offers.what'], how: [null, NEW_TR['info:ch.item.offers.how.1'], null, null, null] },
+}
 
 describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book side «alış» (KARAR 104 b)', () => {
   it('B1 the three TR lines say one role each; the EN is unchanged', () => {
@@ -136,48 +144,43 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(hits).toEqual([])
   })
 
-  it('B2 the ⓘ lines are a web override, TR state onaysiz (KARAR 81): never self-approved, never hidden', () => {
-    const ov = overrides()['ch.item.offers']
-    expect(ov).toBeDefined()
-    expect(ov!.tr?.durum).toBe('onaysiz')
-    expect(Object.keys(ov!).sort()).toEqual(['how', 'tr', 'what'])
-    expect((ov!.tr!.how as string[])[1]).toBe(NEW_TR['info:ch.item.offers.how.1'])
-    expect(ov!.tr!.what).toBe(NEW_TR['info:ch.item.offers.what'])
+  it('B2 the ⓘ override is narrowed to the two written TR lines; everything else is the Server’s (null); approved', () => {
+    expect(overrides()['ch.item.offers']).toEqual(NARROWED)
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json').info ?? []
     for (const k of ['what', 'how.0', 'how.1', 'how.2', 'how.3', 'how.4']) expect(pending, k).not.toContain(`ch.item.offers.${k}`)
   })
 
-  it.skipIf(!PRESENT || !has(SK))(`B2 the override changes nothing else: EN = Server ${SK} EN, the other TR lines = its approved TR`, () => {
-    const ov = overrides()['ch.item.offers']!
+  it.skipIf(!PRESENT || !has(SK))(`B2 the mirror at Server ${SK}: the null lines are its EN and approved TR, byte for byte`, () => {
     const enPage = (JSON.parse(show(SK, 'src/content/sk/info/ch.icerik.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
-    const trFile = JSON.parse(show(SK, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { durum: string; sayfalar: Record<string, { nedir: string; nasil: string[] }> }
-    expect(trFile.durum).toBe('onayli')
-    const trPage = trFile.sayfalar['ch.item.offers']!
-    expect(ov.what).toBe(enPage.nedir)
-    expect(ov.how).toEqual(enPage.nasil)
-    const trHow = ov.tr!.how as string[]
-    expect(trHow).toHaveLength(trPage.nasil.length)
-    trHow.forEach((line, i) => (i === 1 ? expect(line).not.toBe(trPage.nasil[i]) : expect(line, `how.${i}`).toBe(trPage.nasil[i])))
-    expect(ov.tr!.what).not.toBe(trPage.nedir)
-    // Self-closing: once the Server says the same, the web override has nothing left to say.
-    expect(trPage.nasil[1]).not.toBe(trHow[1])
+    const trPage = (JSON.parse(show(SK, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
+    const en = cat('en', 'info')
+    const tr = cat('tr', 'info')
+    expect(en['ch.item.offers.what']).toBe(enPage.nedir)
+    enPage.nasil.forEach((line, i) => expect(en[`ch.item.offers.how.${i}`], `en how.${i}`).toBe(line))
+    trPage.nasil.forEach((line, i) => (i === 1 ? expect(tr['ch.item.offers.how.1']).not.toBe(line) : expect(tr[`ch.item.offers.how.${i}`], `tr how.${i}`).toBe(line)))
+    expect(tr['ch.item.offers.what']).not.toBe(trPage.nedir)
   })
 
-  it('B3 the ledger lists exactly the changed TR keys, named in BLOK_325_ROWS (the empty-ledger pins count them out)', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    expect([...BLOK_325_ROWS].sort()).toEqual(Object.keys(NEW_TR).sort())
-    expect(rows.sort()).toEqual([...BLOK_325_ROWS].sort())
-    expect(rows.filter((id) => id.startsWith('info:')).sort()).toEqual(['info:ch.item.offers.how.1', 'info:ch.item.offers.what'])
+  it('B3 TR reading 45 approved the three rows; the ledger is empty, with no named exception', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-45/okuma.json')
+    expect(r.anlik).toBe('d2ee428')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-45-RN-WEB-2026-10-15\.md/)
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(NEW_TR).sort())
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })
 
-// ── B4 · the mirror script's `onaysiz` state ───────────────────────────────────────────────────────────────────────
+// ── B4 · the mirror script: null = the Server's line, self-closing, and the `onaysiz` ledger ───────────────────────
 
+const SK_241 = 'f3fd4ccc' // Server sk-server-241: ch.item.offers nasil[0] «İşlemler:» (TR reading 25), how.1/what still fused
 const TMP = mkdtempSync(join(tmpdir(), 'w-crowd-325-'))
 afterAll(() => rmSync(TMP, { recursive: true, force: true }))
 type Run = { status: number | null; stderr: string; tr: Record<string, string>; pending: string[] }
-function runIn(overrides: unknown, ledger: unknown): Run {
+function runIn(overrides: unknown, ledger: unknown, ref = SK): Run {
   rmSync(TMP, { recursive: true, force: true })
   for (const d of ['scripts', 'src/content/info', 'src/i18n/en', 'src/i18n/tr']) mkdirSync(join(TMP, d), { recursive: true })
   cpSync(join(ROOT, 'scripts/info-tr-al.ts'), join(TMP, 'scripts/info-tr-al.ts'))
@@ -185,14 +188,15 @@ function runIn(overrides: unknown, ledger: unknown): Run {
   cpSync(join(ROOT, 'src/i18n/tr-pending.json'), join(TMP, 'src/i18n/tr-pending.json'))
   writeFileSync(join(TMP, 'src/content/info/web-overrides.json'), JSON.stringify(overrides, null, 2))
   writeFileSync(join(TMP, 'src/i18n/tr-onaysiz.json'), JSON.stringify(ledger, null, 2))
-  const r = spawnSync(process.execPath, ['scripts/info-tr-al.ts'], { cwd: TMP, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SK }, encoding: 'utf8' })
+  const r = spawnSync(process.execPath, ['scripts/info-tr-al.ts'], { cwd: TMP, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: ref }, encoding: 'utf8' })
   const out = (p: string) => (existsSync(join(TMP, p)) ? JSON.parse(readFileSync(join(TMP, p), 'utf8')) : null)
   return { status: r.status, stderr: r.stderr, tr: out('src/i18n/tr/info.json') ?? {}, pending: out('src/i18n/tr-pending.json')?.info ?? [] }
 }
 
-describe.skipIf(!PRESENT || !has(SK))(`B4 info-tr-al: the onaysiz state (Server ${SK})`, { timeout: 60_000 }, () => {
+describe.skipIf(!PRESENT || !has(SK))(`B4 info-tr-al: null lines, self-closing, onaysiz (Server ${SK})`, { timeout: 90_000 }, () => {
   const real = json<{ pages: Record<string, Override> }>('src/content/info/web-overrides.json')
   const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+  const withOffers = (page: unknown) => ({ ...real, pages: { ...real.pages, 'ch.item.offers': page } })
 
   it('the repo’s own inputs: TR shown, not pending (--check clean)', () => {
     const r = runIn(real, ledger)
@@ -204,15 +208,42 @@ describe.skipIf(!PRESENT || !has(SK))(`B4 info-tr-al: the onaysiz state (Server 
     expect(c.status, c.stderr).toBe(0)
   })
 
-  it('a changed TR line missing from the ledger writes nothing', () => {
-    const r = runIn(real, { ...ledger, info: ['ch.item.offers.what'] })
-    expect(r.status).toBe(1)
-    expect(r.stderr).toContain('ch.item.offers.how.1')
+  it.skipIf(!has(SK_241))(`D-4 at Server ${SK_241} the null line is the Server's «İşlemler:»; the written lines stay`, () => {
+    const r = runIn(real, ledger, SK_241)
+    expect(r.status, r.stderr).toBe(0)
+    const trPage = (JSON.parse(show(SK_241, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nasil: string[] }> }).sayfalar['ch.item.offers']!
+    expect(trPage.nasil[0]).toMatch(/^İşlemler: /)
+    expect(r.tr['ch.item.offers.how.0']).toBe(trPage.nasil[0])
+    expect(r.tr['ch.item.offers.how.1']).toBe(NEW_TR['info:ch.item.offers.how.1'])
+    expect(r.tr['ch.item.offers.what']).toBe(NEW_TR['info:ch.item.offers.what'])
   })
 
-  it('a ledger row no onaysiz override changes writes nothing', () => {
-    const r = runIn(real, { ...ledger, info: [...(ledger.info ?? []), 'ch.item.offers.how.0'] })
+  it('a narrowed page that writes the Server’s own line stops the run (self-closing)', () => {
+    const trPage = (JSON.parse(show(SK, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
+    const same = runIn(withOffers({ ...NARROWED, tr: { ...NARROWED.tr, how: [trPage.nasil[0], NARROWED.tr.how[1], null, null, null] } }), ledger)
+    expect(same.status).toBe(1)
+    expect(same.stderr).toContain('ch.item.offers tr.how.0: the override says what the server says')
+    const sameWhat = runIn(withOffers({ ...NARROWED, tr: { ...NARROWED.tr, what: trPage.nedir } }), ledger)
+    expect(sameWhat.status).toBe(1)
+    expect(sameWhat.stderr).toContain('ch.item.offers tr.what: the override says what the server says')
+  })
+
+  it('a narrowed list keeps the Server’s line count', () => {
+    const r = runIn(withOffers({ ...NARROWED, how: [null, null, null, null], tr: { ...NARROWED.tr, how: [null, NARROWED.tr.how[1], null, null] } }), ledger)
     expect(r.status).toBe(1)
-    expect(r.stderr).toContain('ch.item.offers.how.0')
+    expect(r.stderr).toContain('4 lines, the server has 5')
+  })
+
+  it('onaysiz: shown when its changed lines are listed; unlisted or stale rows write nothing', () => {
+    const page = { ...NARROWED, tr: { ...NARROWED.tr, durum: 'onaysiz' } }
+    const listed = runIn(withOffers(page), { info: ['ch.item.offers.how.1', 'ch.item.offers.what'] })
+    expect(listed.status, listed.stderr).toBe(0)
+    expect(listed.tr['ch.item.offers.how.1']).toBe(NEW_TR['info:ch.item.offers.how.1'])
+    const unlisted = runIn(withOffers(page), { info: ['ch.item.offers.what'] })
+    expect(unlisted.status).toBe(1)
+    expect(unlisted.stderr).toContain('ch.item.offers.how.1')
+    const stale = runIn(withOffers(page), { info: ['ch.item.offers.how.0', 'ch.item.offers.how.1', 'ch.item.offers.what'] })
+    expect(stale.status).toBe(1)
+    expect(stale.stderr).toContain('ch.item.offers.how.0')
   })
 })

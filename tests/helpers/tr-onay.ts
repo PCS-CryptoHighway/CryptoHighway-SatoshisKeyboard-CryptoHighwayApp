@@ -27,13 +27,13 @@ const record29 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // names it in its own guard; any row in the ledger is a leak for w-trial-221 I2 and w-tr-onay-168 O2.
 const record41 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-41/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41. */
+// TR read 45 (2026-10-15) approved the three rows Web Blok 325 listed (KARAR 104 b): karne/web/tr-onay-45/okuma.json;
+// the ledger is empty again, with no named exception.
+const record45 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-45/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
-/** Web Blok 325 (KARAR 104 b; KARAR 81: the writer does not approve): the three TR lines it wrote, listed unapproved.
- *  The empty-ledger pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3) count exactly these out, by name; any other
- *  row is still a leak. The next independent reading takes them out of the ledger; then this list goes too. */
-export const BLOK_325_ROWS: readonly string[] = ['info:ch.item.offers.how.1', 'info:ch.item.offers.what', 'transparency:today.queue']

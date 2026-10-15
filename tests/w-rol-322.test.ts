@@ -32,7 +32,6 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
-import { BLOK_325_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -108,8 +107,7 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
   })
   it('the ledger is empty', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    // Named later rows: Web Blok 325's own (helpers/tr-onay.ts BLOK_325_ROWS, pinned by w-crowd-325 B3); any other is a leak.
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_325_ROWS.includes(id))).toEqual([])
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
@@ -199,7 +197,7 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
     expect(curly).toHaveLength(35)
     expect(curly.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(50)
     expect(curly.filter(([p]) => p.includes('/tr/'))).toEqual([])
-    // Named later change: Web Blok 325 adds the page `ch.item.offers` (w-crowd-325 B2) and one sentence at the end of
+    // Named later change: Web Blok 325 adds the narrowed page `ch.item.offers` (w-crowd-325 B2) and one sentence at the end of
     // `note` and `source`; every string that was here stays, the apostrophe aside, and nothing else is added.
     const later = (p: string) => p.startsWith('/pages/ch.item.offers/')
     const appended = new Set(['/note', '/source'])
