@@ -2,6 +2,10 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-15 · Blok 247 (dal `w-beat-247` ← w-trial-221 d34b9c1): uyanış vuruşları (beat) sunucuya — web-only hesapta `complete` 409 `ONBOARDING_NOT_STARTED` kapanır (orkestra; Opus 5.5) — main push YOK
+
+- 1. 🔴 nöbet `tests/w-beat-247.test.ts` (K1-K3 Server 02904ccb sözleşmesi · A1-A4 akış · E1 eksiltme yok): 9 testte 5 kırmızı (K1 A1 A3 A3b A4), 4 yeşil (K2 K3 A2 E1).
+
 ## 2026-10-15 · Blok 221 (dal `w-trial-221` ← main 8c6fb61): deneme (trial) saati sunucuya — `StrikeStage.pick → grantTrial` yerel KALIR, kaynak Server `guide.trial` (orkestra 60d975c2; Fable 5.1 · High) — main push YOK
 
 **Mimari notu:** `WEB-TRIAL-MIMARI-NOTU.md` (ilk tur, kodsuz; §4–§8 uygulandı). **Server değişikliği yok** (uçlar 02904ccb'de var).
