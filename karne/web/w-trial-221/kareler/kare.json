@@ -1,0 +1,243 @@
+{
+  "real": "http://localhost:5251",
+  "offline": "http://localhost:5252",
+  "notMeasured": "the server trial (GET /sk/path trial ≠ null): no session in this build and SK_TRIAL_ENABLED false on 3000",
+  "rows": [
+    {
+      "name": "guide-real",
+      "lang": "en",
+      "origin": "http://localhost:5251",
+      "note": "no session: the chip is GUIDE, the server is not asked",
+      "prepared": "ok",
+      "chip": "GUIDE",
+      "found": [
+        [
+          "GUIDE",
+          true
+        ]
+      ],
+      "absentOk": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "chip-local",
+      "lang": "en",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok",
+      "chip": "TRIAL 23:57 · Paragon",
+      "found": [
+        [
+          "TRIAL",
+          true
+        ],
+        [
+          "Paragon",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "chip-ending",
+      "lang": "en",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok",
+      "chip": "TRIAL ENDS 0:21 · Legendary",
+      "found": [
+        [
+          "TRIAL ENDS",
+          true
+        ],
+        [
+          "Legendary",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "unlock-cinema",
+      "lang": "en",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok · ok",
+      "chip": "TRIAL 19:57 · Ancient",
+      "found": [
+        [
+          "MINUTE 10 · TRIAL KEYBOARD UNLOCKED",
+          true
+        ],
+        [
+          "Equip it",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "end-cinema",
+      "lang": "en",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok · ok",
+      "chip": "GUIDE",
+      "found": [
+        [
+          "The trial ends",
+          true
+        ],
+        [
+          "MINUTE 30",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "offline",
+      "lang": "en",
+      "origin": "http://localhost:5252",
+      "note": "the game server unreachable (closed port): no session, the chip is GUIDE; nothing invented",
+      "prepared": "ok",
+      "chip": "GUIDE",
+      "found": [
+        [
+          "GUIDE",
+          true
+        ]
+      ],
+      "absentOk": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "guide-real",
+      "lang": "tr",
+      "origin": "http://localhost:5251",
+      "note": "no session: the chip is GUIDE, the server is not asked",
+      "prepared": "ok",
+      "chip": "REHBER",
+      "found": [
+        [
+          "REHBER",
+          true
+        ]
+      ],
+      "absentOk": true,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "chip-local",
+      "lang": "tr",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok",
+      "chip": "DENEME 23:57 · Paragon",
+      "found": [
+        [
+          "DENEME",
+          true
+        ],
+        [
+          "Paragon",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "chip-ending",
+      "lang": "tr",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok",
+      "chip": "DENEME BİTİYOR 0:21 · Legendary",
+      "found": [
+        [
+          "DENEME BİTİYOR",
+          true
+        ],
+        [
+          "Legendary",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "unlock-cinema",
+      "lang": "tr",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok · ok",
+      "chip": "DENEME 19:57 · Ancient",
+      "found": [
+        [
+          "10. DAKİKA · DENEME KLAVYESİ AÇILDI",
+          true
+        ],
+        [
+          "Kuşan",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "end-cinema",
+      "lang": "tr",
+      "origin": "http://localhost:5251",
+      "note": "local path through the store (presenter setters)",
+      "prepared": "ok · ok",
+      "chip": "REHBER",
+      "found": [
+        [
+          "Deneme biter",
+          true
+        ],
+        [
+          "30. DAKİKA",
+          true
+        ]
+      ],
+      "absentOk": null,
+      "overflow": 0,
+      "errors": []
+    },
+    {
+      "name": "offline",
+      "lang": "tr",
+      "origin": "http://localhost:5252",
+      "note": "the game server unreachable (closed port): no session, the chip is GUIDE; nothing invented",
+      "prepared": "ok",
+      "chip": "REHBER",
+      "found": [
+        [
+          "REHBER",
+          true
+        ]
+      ],
+      "absentOk": true,
+      "overflow": 0,
+      "errors": []
+    }
+  ]
+}
