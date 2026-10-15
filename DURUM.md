@@ -2,6 +2,9 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-15 · Blok 293 (dal `w-beat-247` ← 17a7a85): deneme bitiş sineması "Forge" → "Quantum Reforge" (KARAR 57 f; iOS c0b55249 EN+TR bayt bayt) (orkestra 571a6c0f; Opus 5.5) — main push YOK
+- 1. 🔴 nöbet `tests/w-forge-293.test.ts` F1–F5 (EN üç satır = iOS · TR üç satır = iOS, `goToForge` pending değil + onaysız defterde + taslak satırı yok · sinemada "Forge them"/"the forge" yok · bileşen üç anahtarı çiziyor · iOS c0b55249 kanonu): **4 kırmızı / 5** (F4 yeşil).
+
 ## 2026-10-15 · Blok 247 (dal `w-beat-247` ← w-trial-221 d34b9c1): uyanış vuruşları (beat) sunucuya — web-only hesapta `complete` 409 `ONBOARDING_NOT_STARTED` kapanır (orkestra; Opus 5.5) — main push YOK
 
 - 1. 🔴 nöbet `tests/w-beat-247.test.ts` (K1-K3 Server 02904ccb sözleşmesi · A1-A4 akış · E1 eksiltme yok): 9 testte 5 kırmızı (K1 A1 A3 A3b A4), 4 yeşil (K2 K3 A2 E1).

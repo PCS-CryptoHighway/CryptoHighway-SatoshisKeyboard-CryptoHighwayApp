@@ -1,0 +1,92 @@
+// Web Blok 293 (KARAR 57 f): the trial-end cinematic names the mechanic Quantum Reforge, as iOS and RN do.
+// Web 221 said "Forge them" / "Go to the forge" on three lines; iOS c0b55249 (`sk.deneme.bitis.*`) and RN 12362b7e
+// say "Reforge them" / "Go to Quantum Reforge" (the Server ⓘ mirror says the same), so the web takes the iOS words
+// byte for byte (iOS `%d` = web `{{plus}}`).
+//   F1 the three EN lines = the iOS EN canon · F2 the three TR lines = the iOS TR canon; `trialEnd.goToForge` ships in
+//      Turkish now (no longer pending, its draft row is gone) and is listed unapproved (KARAR 81: the writer does not
+//      approve; the same line is in iOS `tools/i18n/deneme269_onaysiz_tr.txt`) · F3 no "Forge them" / "the forge" on
+//      the cinematic's lines, EN or TR · F4 the cinematic still draws the three keys · F5 the iOS canon at its pin,
+//      byte for byte, when the iOS repo is here.
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
+const json = <T>(rel: string) => JSON.parse(read(rel)) as T
+const fx = (lang: 'en' | 'tr') => json<Record<string, string>>(`src/i18n/${lang}/fx.json`)
+
+// web key → iOS key and the words (iOS c0b55249, `%d` written as the web's `{{plus}}`)
+const LINES: Record<string, { ios: string; en: string; tr: string }> = {
+  'trialEnd.aiPlus': {
+    ios: 'sk.deneme.bitis.aiarti',
+    en: 'Want them back? Reforge them. Your Standard is +{{plus}} already.',
+    tr: "Geri mi istiyorsun? Reforge et. Standard'ın şimdiden +{{plus}}.",
+  },
+  'trialEnd.aiZero': {
+    ios: 'sk.deneme.bitis.aisifir',
+    en: 'Want them back? Reforge them. Your Standard is waiting at +0.',
+    tr: "Geri mi istiyorsun? Reforge et. Standard'ın +0'da bekliyor.",
+  },
+  'trialEnd.goToForge': { ios: 'sk.deneme.bitis.orsagit', en: 'Go to Quantum Reforge', tr: "Quantum Reforge'a git" },
+}
+
+describe('F · the trial-end cinematic says Quantum Reforge (KARAR 57 f)', () => {
+  it('F1 the three EN lines are the iOS words', () => {
+    for (const [k, want] of Object.entries(LINES)) expect(fx('en')[k], `en fx:${k}`).toBe(want.en)
+  })
+  it('F2 the three TR lines are the iOS words; goToForge ships in Turkish, listed unapproved (KARAR 81)', () => {
+    for (const [k, want] of Object.entries(LINES)) expect(fx('tr')[k], `tr fx:${k}`).toBe(want.tr)
+    const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
+    expect(pending.fx ?? []).not.toContain('trialEnd.goToForge')
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).toContain('trialEnd.goToForge')
+    const draft = join(ROOT, 'karne/web/tr-taslak/fx.json')
+    if (existsSync(draft)) expect(Object.keys(json<Record<string, unknown>>('karne/web/tr-taslak/fx.json'))).not.toContain('trialEnd.goToForge')
+  })
+  it('F3 no "Forge them" / "the forge" on the cinematic, EN or TR', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const cine = Object.entries(fx(lang)).filter(([k]) => k.startsWith('trialEnd.'))
+      expect(cine.length, lang).toBeGreaterThanOrEqual(3)
+      for (const [k, v] of cine) {
+        expect(v, `${lang} fx:${k}`).not.toMatch(/\bForge them\b/)
+        expect(v, `${lang} fx:${k}`).not.toMatch(/\bthe forge\b/i)
+        expect(v, `${lang} fx:${k}`).not.toMatch(/(^|[^Ee])[Ff]orge/u)
+      }
+    }
+  })
+  it('F4 the cinematic still draws the three keys', () => {
+    const src = read('src/components/fx/TrialEndCinematic.tsx')
+    expect(src).toMatch(/t\('trialEnd\.aiPlus'/)
+    expect(src).toMatch(/t\('trialEnd\.aiZero'\)/)
+    expect(src).toMatch(/t\('trialEnd\.goToForge'\)/)
+  })
+})
+
+const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS'))
+const IOS_REF = 'c0b55249' // sk-ios-deneme-269, the trial cinematics (Blok 269)
+const IOS_PRESENT = (() => {
+  if (!existsSync(join(IOS, '.git'))) return false
+  try {
+    execFileSync('git', ['-C', IOS, 'cat-file', '-e', `${IOS_REF}^{commit}`])
+    return true
+  } catch {
+    return false
+  }
+})()
+const iosStrings = (lang: string) => {
+  const src = execFileSync('git', ['-C', IOS, 'show', `${IOS_REF}:CryptoHighway/Localization/${lang}.lproj/Localizable.strings`], { encoding: 'utf8' })
+  return Object.fromEntries([...src.matchAll(/^"([^"]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map((m) => [m[1], m[2]!.replace(/\\"/g, '"')]))
+}
+
+describe.skipIf(!IOS_PRESENT)(`F5 · the iOS canon at ${IOS_REF}`, () => {
+  it('each line is the iOS line byte for byte (EN and TR; %d = {{plus}})', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const ios = iosStrings(lang)
+      for (const [k, want] of Object.entries(LINES)) {
+        expect(ios[want.ios]?.replace('%d', '{{plus}}'), `${lang} ${want.ios}`).toBe(want[lang])
+        expect(fx(lang)[k], `${lang} fx:${k}`).toBe(ios[want.ios]!.replace('%d', '{{plus}}'))
+      }
+    }
+  })
+})
