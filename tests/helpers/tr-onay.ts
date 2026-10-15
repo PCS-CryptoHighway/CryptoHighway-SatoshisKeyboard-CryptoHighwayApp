@@ -37,3 +37,20 @@ export function listedOrRead(ns: string, k: string): boolean {
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
+
+/** Web Blok 349 (KARAR 112 D-3; KARAR 81: the writer does not approve): the Laser Yield card's TR lines, iOS
+ *  `lfa.laser.*` words, listed unapproved. The empty-ledger pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3,
+ *  w-kesme-330, w-crowd-325 B3) count exactly these out, by name; any other row is still a leak. The next
+ *  independent reading takes them out of the ledger; then this list goes too. */
+export const BLOK_349_ROWS: readonly string[] = [
+  'account:lfa.laser.claim',
+  'account:lfa.laser.hours',
+  'account:lfa.laser.offlineHours',
+  'account:lfa.laser.p1xEarned',
+  'account:lfa.laser.rate',
+  'account:lfa.laser.status.capped_one',
+  'account:lfa.laser.status.capped_other',
+  'account:lfa.laser.status.none',
+  'account:lfa.laser.status.ready',
+  'account:lfa.laser.yieldTitle',
+]
