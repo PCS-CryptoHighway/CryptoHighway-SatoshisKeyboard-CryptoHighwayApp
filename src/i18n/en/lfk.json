@@ -19,7 +19,7 @@
   "items.unequip": "Unequip",
   "items.emptySlot": "Empty slot",
   "items.yours": "YOUR LFK ITEMS · {{count}}",
-  "items.empty": "No items yet. Build a combo: a drop rolls the first time a run's combo reaches 10, 20, 30 and 40, and your first reflex roll is a sure item.",
+  "items.empty": "No items yet. Build a combo: a drop rolls the first time a run's combo reaches 10, 20, 30 and 40, and your first LASER roll is a sure item.",
   "items.meta": "{{rarity}} · No. {{serial}}",
   "items.coreNft": "Core NFT",
   "items.equipped": "EQUIPPED",

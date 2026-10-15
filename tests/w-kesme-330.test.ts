@@ -38,6 +38,8 @@ const REWORDED_349: readonly string[] = [
   'en/account.json game.usd', 'tr/account.json game.usd', 'tr/account.json wallet.eyebrow', 'tr/liveForge.json recipe.usd',
   // KARAR 114 (a) L4 (w-laser-349 L1 pins the text): the SK LFK run's one name.
   ...['tab.reflex', 'runs.reflex', 'focus.reflexOnly', 'focus.banner.reflexOnly'].flatMap((k) => [`en/lfk.json ${k}`, `tr/lfk.json ${k}`]),
+  // TR read 57 §B-2 (w-laser-349 B1 pins the text): three more lines name the run LASER.
+  ...['lfk.json items.empty', 'livePlay.json drops.nextReflexRoll', 'livePlay.json grade.reflex'].flatMap((fk) => [`en/${fk}`, `tr/${fk}`]),
 ]
 // Web Blok 349 (KARAR 112 D-3; TR read 55 ONAY): the Laser Yield keys it adds to account.json, EN and TR; w-laser-349
 // C1 pins their text. Named here; every other file keeps K3's key list.

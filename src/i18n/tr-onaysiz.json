@@ -1,1 +1,9 @@
-{}
+{
+  "lfk": [
+    "items.empty"
+  ],
+  "livePlay": [
+    "drops.nextReflexRoll",
+    "grade.reflex"
+  ]
+}
