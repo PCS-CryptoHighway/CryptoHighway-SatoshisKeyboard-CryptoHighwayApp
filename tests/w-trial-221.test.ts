@@ -34,6 +34,7 @@ import { chipTrial, dismissServerUnlock, dismissServerEnd, holdTrialNudge, noteS
 import { refreshGuide, useIlerleme } from '../src/store/sunucu/ilerleme'
 import { useServerTerminal } from '../src/store/sunucu/terminal'
 import { useGame } from '../src/store/store'
+import { LATER_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -320,6 +321,8 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
   it('I2 no new TR line in this block: the unapproved ledger did not grow', () => {
     const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
     // TR reads 28 + 29 (karne/web/tr-onay-29/okuma.json) emptied the ledger: nothing this block left is listed.
-    expect(Object.values(ledger).flat()).toHaveLength(0)
+    // Later blocks' rows are named in helpers/tr-onay.ts LATER_ROWS; any other row is a leak.
+    const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    expect(rows.filter((id) => !LATER_ROWS.includes(id))).toHaveLength(0)
   })
 })

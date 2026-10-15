@@ -22,6 +22,16 @@ export function ledgerAsWritten(): Record<string, string[]> {
 // TR reads 28 + 29 (2026-10-15) approved what was left: karne/web/tr-onay-29/okuma.json; the ledger is empty since.
 const record29 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-29/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
+/** Rows later blocks listed after TR reads 28 + 29 emptied the ledger, each named with its block (KARAR 81: the
+ *  writer does not approve). Any other row is a leak (w-trial-221 I2, w-tr-onay-168 O2). The next independent
+ *  reading takes them out of the ledger; then they leave this list too. */
+export const LATER_ROWS: readonly string[] = [
+  // Web Blok 322 (KARAR 110 L4)
+  'liveGrowth:manip.realizedToday',
+  'liveTerminal:events.settled',
+  'terminalScreen:chart.offline.lastPrice',
+]
+
 /** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
