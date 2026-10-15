@@ -48,4 +48,6 @@ export function listedOrRead(ns: string, k: string): boolean {
  *  does not approve): the wallet balance label `account:game.usd` TR «SANAL $», listed unapproved. The empty-ledger
  *  pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly this out, by
  *  name; any other row is still a leak. The next independent reading takes it out; then this list goes too. */
-export const BLOK_349_D2_ROWS: readonly string[] = ['account:game.usd']
+// D-2 EK (orkestra, same rule): the TR values that still wrote the EN role term — the wallet eyebrow and the forge
+// recipe's virtual $ line.
+export const BLOK_349_D2_ROWS: readonly string[] = ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']

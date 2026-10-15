@@ -1,5 +1,9 @@
 {
   "account": [
-    "game.usd"
+    "game.usd",
+    "wallet.eyebrow"
+  ],
+  "liveForge": [
+    "recipe.usd"
   ]
 }

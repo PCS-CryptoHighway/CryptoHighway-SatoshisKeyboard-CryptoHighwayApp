@@ -9,7 +9,8 @@ link path, a second CLAIM posted, another session sees the last player. M11 the 
 constant written in the card. M13 a TR word off the iOS canon. M14 an EN line takes the curly apostrophe. M15 an approved
 Laser row back in the ledger. M16 the card on the /lfk page too. M17 the wall says its own words, not KARAR 36 one text.
 M18 the claim goes without the token. M19 the preview path wrong. M20 a TR row outside the named rows in the ledger. M21-M23 D-2: the
-wallet label back to VIRTUAL DOLLARS / SANAL DOLAR, its TR row not listed.
+wallet label back to VIRTUAL DOLLARS / SANAL DOLAR, its TR row not listed. M24-M26 D-2 EK: a TR
+value writes VIRTUAL again (eyebrow, forge recipe), a new row not listed.
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -48,15 +49,18 @@ MUTATIONS = [
     ("M12", "RED", "a Server constant written in the card (N1)", [(CARD, "hours(v.maxHours, 0)", "hours(12, 0)")]),
     ("M13", "RED", "a TR word off the iOS canon (C1, C6, R2)", [(TRA, '"lfa.laser.claim": "LASER VERİMİNİ TOPLA"', '"lfa.laser.claim": "LASER VERİMİNİ AL"')]),
     ("M14", "RED", "an EN line takes the curly apostrophe (C1, C2, 330 K1)", [(ENA, '"lfa.laser.status.none": "Nothing waiting. The laser fills while you are gone."', '"lfa.laser.status.none": "Nothing waiting. The laser fills while you\u2019re gone."')]),
-    ("M15", "RED", "an approved Laser row is back in the ledger (C3, D2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "game.usd"\n', '    "game.usd",\n    "lfa.laser.claim"\n')]),
+    ("M15", "RED", "an approved Laser row is back in the ledger (C3, D2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "game.usd",\n', '    "game.usd",\n    "lfa.laser.claim",\n')]),
     ("M16", "RED", "the card on the /lfk page too (S1)", [("src/screens/Lfa.tsx", "import { currentLang } from '../i18n/lang'\n", "import { currentLang } from '../i18n/lang'\nimport { LaserYieldCard } from '../components/wallet/LaserYieldCard'\nvoid LaserYieldCard\n")]),
     ("M17", "RED", "the wall says its own words (C5, R6)", [(CARD, "{t('terminal:hata.hesapBagla')}", "{t('server.accountRequired')}")]),
     ("M18", "RED", "the claim goes without the token (F2)", [(API, "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { auth: true, method: 'POST' })", "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { method: 'POST' })")]),
     ("M19", "RED", "the preview path is wrong (F1, F2)", [(API, "apiGet('/v3/tycoon/overload/preview'", "apiGet('/v3/tycoon/preview'")]),
-    ("M20", "RED", "another row leaks into the ledger (D2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "game.usd"\n', '    "game.usd",\n    "wallet.title"\n')]),
+    ("M20", "RED", "another row leaks into the ledger (D2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "recipe.usd"\n', '    "recipe.usd",\n    "recipe.gold"\n')]),
     ("M21", "RED", "D-2: the EN wallet label says VIRTUAL DOLLARS again (D1, D3, 330 K3)", [(ENA, '"game.usd": "VIRTUAL $"', '"game.usd": "VIRTUAL DOLLARS"')]),
     ("M22", "RED", "D-2: the TR wallet label says SANAL DOLAR again (D1, D3, 330 K3)", [(TRA, '"game.usd": "SANAL $"', '"game.usd": "SANAL DOLAR"')]),
-    ("M23", "RED", "D-2: the new TR label is not listed unapproved (D2)", [(L, '{\n  "account": [\n    "game.usd"\n  ]\n}', "{}")]),
+    ("M23", "RED", "D-2: the new TR label is not listed unapproved (D2)", [(L, '    "game.usd",\n', '')]),
+    ("M24", "RED", "D-2 EK: the TR wallet eyebrow writes the EN term again (D5, 330 K3)", [(TRA, '"wallet.eyebrow": "CÜZDAN · SANAL $"', '"wallet.eyebrow": "CÜZDAN · VIRTUAL $"')]),
+    ("M25", "RED", "D-2 EK: the TR forge recipe line writes the EN term again (D5, 330 K3)", [("src/i18n/tr/liveForge.json", '"recipe.usd": "Sanal $"', '"recipe.usd": "Virtual $"')]),
+    ("M26", "RED", "D-2 EK: a new TR line is not listed unapproved (D2)", [(L, '  "liveForge": [\n    "recipe.usd"\n  ]\n', '  "liveForge": []\n')]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
     ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),
 ]

@@ -34,7 +34,7 @@ const marks = (v: string) => v.split(CURLY).length - 1
 const REWORDED_325: readonly string[] = ['tr/info.json ch.item.offers.how.1', 'tr/info.json ch.item.offers.what', 'tr/transparency.json today.queue']
 // Web Blok 349 D-2 (orkestra KARAR; plan §0.3 VIRTUAL $, KARAR 52 g): the wallet balance label, EN and TR; w-laser-349
 // D1 pins the new text.
-const REWORDED_349: readonly string[] = ['en/account.json game.usd', 'tr/account.json game.usd']
+const REWORDED_349: readonly string[] = ['en/account.json game.usd', 'tr/account.json game.usd', 'tr/account.json wallet.eyebrow', 'tr/liveForge.json recipe.usd']
 // Web Blok 349 (KARAR 112 D-3; TR read 55 ONAY): the Laser Yield keys it adds to account.json, EN and TR; w-laser-349
 // C1 pins their text. Named here; every other file keeps K3's key list.
 const ADDED_349: readonly string[] = [

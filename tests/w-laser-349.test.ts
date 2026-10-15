@@ -473,10 +473,11 @@ describe('D · D-2: the wallet balance label is the role term', () => {
     expect(cat('en', 'account')['game.usd']).toBe('VIRTUAL $')
     expect(cat('tr', 'account')['game.usd']).toBe('SANAL $')
   })
-  it('D2 the new TR line is listed unapproved (KARAR 81), named BLOK_349_D2_ROWS; nothing else', () => {
+  it('D2 the new TR lines are listed unapproved (KARAR 81), named BLOK_349_D2_ROWS; nothing else', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(['account:game.usd'])
-    expect([...BLOK_349_D2_ROWS]).toEqual(['account:game.usd'])
+    const rows = ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd']
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(rows)
+    expect([...BLOK_349_D2_ROWS]).toEqual(rows)
   })
   it('D3 no catalog label says "VIRTUAL DOLLARS" or «SANAL DOLAR» (case-sensitive: the label, not prose)', () => {
     const files = (lang: 'en' | 'tr') => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json'))
@@ -484,6 +485,16 @@ describe('D · D-2: the wallet balance label is the role term', () => {
     for (const lang of ['en', 'tr'] as const)
       for (const f of files(lang)) for (const [k, v] of Object.entries(cat(lang, f.replace(/\.json$/, '')))) if (/VIRTUAL DOLLARS?|SANAL DOLAR/u.test(v)) hits.push(`${lang}/${f} ${k}`)
     expect(hits).toEqual([])
+  })
+  it('D5 the role term in TR is «SANAL $»: no TR catalog value writes "VIRTUAL" (the EN term stays EN only)', () => {
+    const hits: string[] = []
+    for (const f of readdirSync(join(ROOT, 'src/i18n/tr')).filter((n) => n.endsWith('.json')))
+      for (const [k, v] of Object.entries(cat('tr', f.replace(/\.json$/, '')))) if (/virtual/iu.test(v)) hits.push(`${f} ${k}`)
+    expect(hits).toEqual([])
+    expect(cat('tr', 'account')['wallet.eyebrow']).toBe('CÜZDAN · SANAL $')
+    expect(cat('en', 'account')['wallet.eyebrow']).toBe('WALLET · VIRTUAL $')
+    expect(cat('tr', 'liveForge')['recipe.usd']).toBe('Sanal $')
+    expect(cat('en', 'liveForge')['recipe.usd']).toBe('Virtual $')
   })
   it.skipIf(!IOS_HERE || show(IOS, IOS_REF, 'CryptoHighway/Localization/en.lproj/Localizable.strings') == null)(`D4 = iOS currency.p1x.name + sk.rozet.sanal at ${IOS_REF}`, () => {
     for (const [lang, want] of [['en', 'VIRTUAL $'], ['tr', 'SANAL $']] as const) {
