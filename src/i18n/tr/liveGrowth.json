@@ -76,7 +76,7 @@
   "notify.unread": "Zilde okunmamış",
   "notify.latestValue": "{{title}} · {{ago}} önce",
   "manip.virtualDollars": "Sanal dolar",
-  "manip.realizedToday": "Bugün gerçekleşen",
+  "manip.realizedToday": "Bugün sonuçlanan",
   "market.instruments": "Enstrümanlar",
   "market.none": "Piyasada henüz token yok",
   "manip.selected": "Seçili",

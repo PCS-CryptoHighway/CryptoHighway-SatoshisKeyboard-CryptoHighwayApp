@@ -29,9 +29,10 @@ describe('A · the mirror is the Server 180 catalog', () => {
     expect(run).not.toThrow()
   })
 
-  it('A2 source.json names Server 220571a1', () => {
+  // Web Blok 322 moved the mirror to Server origin/sk 02904ccb, which holds 220571a1 (the T lines below hold there).
+  it('A2 source.json names Server 02904ccb (⊇ 220571a1)', () => {
     const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
-    expect(source.server.commit.startsWith('220571a1')).toBe(true)
+    expect(source.server.commit.startsWith('02904ccb')).toBe(true)
   })
 })
 

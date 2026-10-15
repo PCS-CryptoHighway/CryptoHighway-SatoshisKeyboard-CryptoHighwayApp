@@ -11,7 +11,7 @@
   "chart.line.TP": "TP",
   "chart.line.SL": "SL",
   "chart.line.TRAIL": "TRAIL",
-  "chart.offline.lastPrice": "· son fiyat ${{price}} · {{age}} önce",
+  "chart.offline.lastPrice": "· son görülen ${{price}} · {{age}} önce",
   "chart.offline.noPrice": "· oyun sunucusundan henüz fiyat yok",
   "feed.live": "CANLI",
   "feed.offline": "ÇEVRİMDIŞI",

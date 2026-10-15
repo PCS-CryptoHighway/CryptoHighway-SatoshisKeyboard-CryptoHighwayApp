@@ -84,7 +84,7 @@ describe.skipIf(!PRESENT)(`I1 · the ⓘ mirror is Server Blok 101 (${SHA})`, ()
   })
 
   it('the manip position sheet says a legend-lost keyboard closes its position (KARAR 75 b)', () => {
-    expect(en['manip.position.how.0']).toMatch(/Satoshi’s Keyboard follows the same rule/)
+    expect(en['manip.position.how.0']).toMatch(/Satoshi's Keyboard follows the same rule/)
     expect(tr['manip.position.how.0']).toMatch(/sonraki koruyucu/)
   })
 })

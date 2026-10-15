@@ -11,7 +11,7 @@
   "chart.line.TP": "TP",
   "chart.line.SL": "SL",
   "chart.line.TRAIL": "TRAIL",
-  "chart.offline.lastPrice": "· last price ${{price}} · {{age}} ago",
+  "chart.offline.lastPrice": "· last seen ${{price}} · {{age}} ago",
   "chart.offline.noPrice": "· no price from the game server yet",
   "feed.live": "LIVE",
   "feed.offline": "OFFLINE",

@@ -1,1 +1,11 @@
-{}
+{
+  "liveGrowth": [
+    "manip.realizedToday"
+  ],
+  "liveTerminal": [
+    "events.settled"
+  ],
+  "terminalScreen": [
+    "chart.offline.lastPrice"
+  ]
+}

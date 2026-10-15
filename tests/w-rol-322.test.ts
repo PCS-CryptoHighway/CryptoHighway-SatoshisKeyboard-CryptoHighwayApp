@@ -9,11 +9,16 @@
 //      "Kapanmış PnL", "Gerçekleşmiş/Gerçekleşmemiş PnL" or "gerçekleşen" (info.json is the Server's mirror: its
 //      manip.board lines change with Server L3, not here).
 //   R3 the three new TR lines are listed unapproved (KARAR 81: the writer does not approve) and nothing else is.
-//   R4 §F (c) (KARAR 91): info.json TR carries no curly ’. The 44 keys that carried it at 5bffdf1 changed by the
-//      apostrophe only and equal the Server's info-tr byte for byte: Server origin/sk 02904ccb all 44; Server
-//      sk-server-241 71bac92e 43, and `strike.trial.how.3` is the named one: 241 rewrote that whole page (EN too,
-//      ceee0b82), so it lands with the next full mirror, not one line of it here. Self-closing: the day the web holds
-//      241's line, R4c fails until the exception is removed.
+//   R4 §F (c) (KARAR 91): the ⓘ mirror is re-run (scripts/info-tr-al.ts, never hand-edited) at Server origin/sk
+//      02904ccb ⊇ 220571a1, the Server commit that made the apostrophe straight in EN and TR (220fabf4): info.json
+//      carries no curly ’ in TR (the audit's 44 keys / 51 marks) nor in its Server EN (363 keys, the same rule; the 35
+//      EN keys the web overrides itself keep the web's own apostrophe, a later slice). The 44 TR keys
+//      changed by the apostrophe only and equal the Server's info-tr byte for byte: 02904ccb all 44; sk-server-241
+//      71bac92e 43, and `strike.trial.how.3` is the named one: 241 rewrote that whole page (EN too, ceee0b82), so it
+//      lands with the mirror of 241, not one line of it here. Self-closing: the day the web holds 241's line, R4c
+//      fails until the exception is removed. The same move brings two Server lines, EN + TR (arcade.pool.how.4,
+//      vote.markets.how.0), and re-pins the mirror tests (w-ayna-146/180, w-boards-104, web6-tr, w-tr-klavye-128,
+//      w-kaynak-2).
 //
 // The Server is read from git (SK_SERVER_DIR; both pins are commit ids, any Server worktree holds them); no Server =
 // the R4 Server checks are skipped (a SK_SERVER_DIR that is not a checkout throws, helpers/server.ts).
@@ -126,8 +131,18 @@ function serverTr(pin: string): Record<string, string> {
 }
 
 describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §F c)', () => {
-  it('R4a no curly ’ in info.json TR', () => {
-    expect(Object.entries(trInfo()).filter(([, v]) => v.includes('’')).map(([k]) => k)).toEqual([])
+  // EN keys the web writes itself (src/content/info/web-overrides.json: the web's own English wins over the Server's)
+  // are not the Server's mirror; their apostrophe is the web's (35 keys at this block, named in DURUM, a later slice).
+  const webOwned = (k: string) =>
+    Object.entries(json<{ pages: Record<string, Record<string, unknown>> }>('src/content/info/web-overrides.json').pages).some(([id, fields]) =>
+      Object.keys(fields).some((f) => f !== 'tr' && (k === `${id}.${f}` || k.startsWith(`${id}.${f}.`))),
+    )
+  it('R4a no curly ’ in info.json TR; none in EN outside the web\'s own override lines', () => {
+    expect(Object.entries(cat('tr', 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k)).toEqual([])
+    expect(Object.entries(cat('en', 'info')).filter(([k, v]) => v.includes('’') && !webOwned(k)).map(([k]) => k)).toEqual([])
+  })
+  it('R4d source.json names Server 02904ccb (the mirror is generated, not edited)', () => {
+    expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only', () => {
     const base = curlyAtBase()
