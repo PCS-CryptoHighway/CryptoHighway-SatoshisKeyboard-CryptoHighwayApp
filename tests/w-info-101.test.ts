@@ -43,7 +43,7 @@ const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const LANGS = ['en', 'tr'] as const
 
 type Engel = { kod: string; seviye?: number; kademe?: string }
-const ENGEL_REF = '6e300d8a'
+const ENGEL_REF = '6f7d7cb9' // Server 216 (web Blok 252): KARAR 91 straight apostrophe in MASTER_LEVEL TR · MATERIAL_NOT_IDENTICAL EN
 let engelMetni: (e: Engel) => { en: string; tr: string } = () => ({ en: '', tr: '' })
 let tmp = ''
 beforeAll(async () => {
