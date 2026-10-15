@@ -43,3 +43,9 @@ export function listedOrRead(ns: string, k: string): boolean {
 }
 
 
+
+/** Web Blok 349 D-2 (orkestra KARAR; plan §0.3 Canlı dil "VIRTUAL $" + KARAR 52 g «sanal $»; KARAR 81: the writer
+ *  does not approve): the wallet balance label `account:game.usd` TR «SANAL $», listed unapproved. The empty-ledger
+ *  pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly this out, by
+ *  name; any other row is still a leak. The next independent reading takes it out; then this list goes too. */
+export const BLOK_349_D2_ROWS: readonly string[] = ['account:game.usd']

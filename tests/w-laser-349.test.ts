@@ -17,8 +17,12 @@
 //      TR read 55 approved them (KARAR 81); no curly ’ (KARAR 91); the reward wall is KARAR 36's one text (terminal:hata.hesapBagla).
 //   N  no rate, cap or threshold literal in the card's source (KARAR 112: the client prints no Server constant).
 //   S  the surface: the wallet page draws the card; the /lfk page does not.
+//   D  D-2 (orkestra KARAR; plan §0.3 Canlı dil "LIVE DATA · VIRTUAL $", KARAR 52 g approved TR «SANAL $»): the wallet
+//      balance label above the card says the role term — EN "VIRTUAL $", TR «SANAL $» (iOS currency.p1x.name /
+//      sk.rozet.sanal, RN sk.rozet.sanal / caravan.tab.usd say the same); no catalog label says "VIRTUAL DOLLARS" or
+//      «SANAL DOLAR» any more (prose "virtual dollars" / «sanal dolar» is a sentence, not the label, and stays).
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -27,6 +31,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
+import { BLOK_349_D2_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -458,5 +463,32 @@ describe('S · the surface', () => {
   })
   it('S2 no new route or page', () => {
     expect(read('src/router.tsx')).not.toMatch(/laser|tycoon/i)
+  })
+})
+
+// ── D ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+describe('D · D-2: the wallet balance label is the role term', () => {
+  it('D1 account:game.usd EN "VIRTUAL $", TR «SANAL $»', () => {
+    expect(cat('en', 'account')['game.usd']).toBe('VIRTUAL $')
+    expect(cat('tr', 'account')['game.usd']).toBe('SANAL $')
+  })
+  it('D2 the new TR line is listed unapproved (KARAR 81), named BLOK_349_D2_ROWS; nothing else', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(['account:game.usd'])
+    expect([...BLOK_349_D2_ROWS]).toEqual(['account:game.usd'])
+  })
+  it('D3 no catalog label says "VIRTUAL DOLLARS" or «SANAL DOLAR» (case-sensitive: the label, not prose)', () => {
+    const files = (lang: 'en' | 'tr') => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json'))
+    const hits: string[] = []
+    for (const lang of ['en', 'tr'] as const)
+      for (const f of files(lang)) for (const [k, v] of Object.entries(cat(lang, f.replace(/\.json$/, '')))) if (/VIRTUAL DOLLARS?|SANAL DOLAR/u.test(v)) hits.push(`${lang}/${f} ${k}`)
+    expect(hits).toEqual([])
+  })
+  it.skipIf(!IOS_HERE || show(IOS, IOS_REF, 'CryptoHighway/Localization/en.lproj/Localizable.strings') == null)(`D4 = iOS currency.p1x.name + sk.rozet.sanal at ${IOS_REF}`, () => {
+    for (const [lang, want] of [['en', 'VIRTUAL $'], ['tr', 'SANAL $']] as const) {
+      const strings = show(IOS, IOS_REF, `CryptoHighway/Localization/${lang}.lproj/Localizable.strings`)!
+      for (const k of ['currency.p1x.name', 'sk.rozet.sanal']) expect(new RegExp(`^"${k.replace(/\./g, '\\.')}" = "(.*)";$`, 'm').exec(strings)?.[1], `${lang} ${k}`).toBe(want)
+    }
   })
 })
