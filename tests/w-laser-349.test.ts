@@ -24,6 +24,10 @@
 //   O  TR read 57 (DENETIM-TR-ONAY-57-2026-10-16.md §A.4 #14–#20, KARAR 81 c) approved the seven TR rows D-2, D-2 EK
 //      and KARAR 114 (a) listed: the record karne/web/tr-onay-57/okuma.json, the ledger empty, the named exception
 //      (BLOK_349_D2_ROWS with its KARAR 114 lfk rows) gone.
+//   B  TR read 57 §B-2 (KARAR 114 a + 57, one role one word): the three web lines left out of §L L4 that still named the
+//      run "reflex" / «refleks» — lfk:items.empty, livePlay:drops.nextReflexRoll, livePlay:grade.reflex — say LASER,
+//      §B bytes, EN and TR; outside the Server's ⓘ mirror (info.json, D-1) no catalog value says reflex/refleks but the
+//      named description (agent glossary "for your reflexes" / «reflekslerin için»); the three TR rows listed unapproved.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -34,6 +38,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
+import { BLOK_349_B2_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -573,8 +578,66 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
       ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
     )
   })
-  it('O2 the ledger is empty and no named row set is left in the helper', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+  it('O2 the ledger holds no row of read 57 (only the later §B-2 rows, named) and the helper has no D-2 set', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_349_B2_ROWS.includes(id))).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_)?ROWS/)
+  })
+})
+
+// ── B · TR read 57 §B-2 ─────────────────────────────────────────────────────────────────────────────────────────────
+
+// DENETIM-TR-ONAY-57-2026-10-16.md §B-2, byte for byte (EN and TR): the run's name in these three lines is LASER, the
+// same role as Server lfa.drops.how.3 / lfa.reflex.title and web m4:items.serverEmpty. Code names (`kind === 'reflex'`,
+// the keys) do not change (KARAR 114 c).
+const B2: Record<string, { en: string; tr: string }> = {
+  'lfk:items.empty': {
+    en: "No items yet. Build a combo: a drop rolls the first time a run's combo reaches 10, 20, 30 and 40, and your first LASER roll is a sure item.",
+    tr: "Henüz eşya yok. Kombo kur: bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
+  },
+  'livePlay:drops.nextReflexRoll': { en: 'next LASER roll', tr: 'sonraki LASER zarı' },
+  'livePlay:grade.reflex': { en: '{{grade}} · LASER run', tr: '{{grade}} · LASER koşusu' },
+}
+// The description that stays (KARAR 114 a: lower-case "reflex game" / human reflexes is not the run's name), by name.
+const REFLEX_DESCRIPTION: readonly string[] = ['en/agent:glossary.lfa', 'tr/agent:glossary.lfa']
+
+describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () => {
+  const val = (lang: 'en' | 'tr', id: string) => {
+    const [ns, k] = id.split(':') as [string, string]
+    return cat(lang, ns)[k]
+  }
+  it('B1 §B-2 bytes, EN and TR; TR adds no suffix to LASER', () => {
+    for (const [id, v] of Object.entries(B2)) {
+      expect(val('en', id), `en ${id}`).toBe(v.en)
+      expect(val('tr', id), `tr ${id}`).toBe(v.tr)
+      expect(v.tr).not.toMatch(/LASER['’]/u)
+    }
+    // grade.reflex TR = the Server ⓘ title byte (lfa.reflex.baslik «LASER koşusu», Server 352)
+    expect(B2['livePlay:grade.reflex']!.tr.replace('{{grade}} · ', '')).toBe('LASER koşusu')
+  })
+  it('B2 outside the ⓘ mirror no web catalog value says reflex / refleks, but the named description', () => {
+    const hits: string[] = []
+    for (const lang of ['en', 'tr'] as const)
+      for (const f of readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && n !== 'info.json'))
+        for (const [k, v] of Object.entries(cat(lang, f.replace(/\.json$/, '')))) if (/reflex|refleks/iu.test(v)) hits.push(`${lang}/${f.replace(/\.json$/, '')}:${k}`)
+    expect(hits.filter((h) => !REFLEX_DESCRIPTION.includes(h))).toEqual([])
+    // self-closing: the named description still carries the word (else the exception is stale)
+    expect(hits.filter((h) => REFLEX_DESCRIPTION.includes(h)).sort()).toEqual([...REFLEX_DESCRIPTION].sort())
+  })
+  it('B3 the three new TR lines are listed unapproved (KARAR 81), named BLOK_349_B2_ROWS; nothing else', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).sort()).toEqual(Object.keys(B2).sort())
+    expect([...BLOK_349_B2_ROWS].sort()).toEqual(Object.keys(B2).sort())
+  })
+  it('B4 none is pending; code names stay (KARAR 114 c)', () => {
+    const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
+    for (const id of Object.keys(B2)) {
+      const [ns, k] = id.split(':') as [string, string]
+      expect(pending[ns] ?? [], id).not.toContain(k)
+    }
+    const play = read('src/content/info/live/play.ts')
+    expect(play).toContain("L('drops.nextReflexRoll')")
+    expect(play.match(/'grade\.reflex'/g)).toHaveLength(2)
+    expect(read('src/screens/lfa/LfaItems.tsx')).toContain("t('items.empty')")
   })
 })
