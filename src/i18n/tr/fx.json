@@ -52,7 +52,7 @@
   "trialEnd.goToForge": "Quantum Reforge'a git",
   "trialEnd.keepPlaying": "Oynamaya devam et",
   "trialEnd.ownStay": "Kendi klavyelerin olduğu gibi kalır.",
-  "trialUnlock.aria": "Deneme {{tier}} açıldı",
+  "trialUnlock.aria": "{{tier}} deneme klavyesi açıldı",
   "trialUnlock.replay": "DENEME TEKRARI · BEŞ DAKİKA",
   "trialUnlock.minute": "{{minute}}. DAKİKA · DENEME KLAVYESİ AÇILDI",
   "trialUnlock.timeLeft": "Yalnız Fun modülleri · {{time}} kaldı",

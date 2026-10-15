@@ -36,8 +36,8 @@ const TEXT: Record<string, { en: string; tr: string }> = {
   'strike:result.flat': { en: 'Flat: the price held still.', tr: 'Düz: fiyat yerinde durdu.' },
   'strike:result.lost': { en: 'Virtual money — no real money moved.', tr: 'Sanal para — gerçek para hareket etmedi.' },
 }
-// Rows later blocks listed in the same ledger (their own guards hold the words): Blok 293 w-forge-293 F2.
-const LISTED_LATER = ['fx:trialEnd.goToForge']
+// Rows later blocks listed in the same ledger (their own guards hold the words): Blok 293 w-forge-293 F2 + F6.
+const LISTED_LATER = ['fx:trialEnd.goToForge', 'fx:trialUnlock.aria']
 const text = (lang: 'en' | 'tr', id: string) => {
   const [ns, k] = id.split(':') as [string, string]
   return cat(lang, ns)[k]

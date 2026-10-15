@@ -1,6 +1,7 @@
 {
   "fx": [
-    "trialEnd.goToForge"
+    "trialEnd.goToForge",
+    "trialUnlock.aria"
   ],
   "strike": [
     "result.flat",
