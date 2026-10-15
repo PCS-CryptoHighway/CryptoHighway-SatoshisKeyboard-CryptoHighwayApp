@@ -9,6 +9,7 @@
 - 4. 🔴 onay 27 eki (orkestra; `DENETIM-TR-ONAY-27-2026-10-15.md` §A #1 · §L web): nöbet F6 — TR `fx:trialUnlock.aria` «{{tier}} deneme klavyesi açıldı» (iOS 945ee167 ile bayt bayt, `%@` = `{{tier}}`), EN aynen, onaysız defterde: **2 kırmızı / 7**.
 - 5. 🟢 TR `fx:trialUnlock.aria` «Deneme {{tier}} açıldı» → **«{{tier}} deneme klavyesi açıldı»** (2a258de'nin onayı onay 27 ile yeniden açıldı) + `tr-onaysiz.json › fx` (KARAR 81); 221 I2 + 168 O2 adlı istisnasına bu satır da eklendi. Hedefli 6 dosya 89/89.
 - 6. Kanıt (onay 27 sonrası): mutasyon **15/15 HELD** (+M12 aria eski söz → F6 · M13 aria defterden çıkar → F6; M7/M11 çapası iki satırlı deftere taşındı), ağaç temiz · tsc 0 · tam süit `SK_SERVER_DIR=../Server-180` (5 dk load 33.6 < 40) **1377 geçti · 3 kırmızı · 1 atlandı / 1381** (3 = 221'in taban kırmızıları). VoiceOver'ın yeni satırı okuyuşu **ölçülemedi** (kare yok).
+- 7. 🔴 onay 28 (`DENETIM-TR-ONAY-28-2026-10-15.md`: ONAY 2 — aria · goToForge): F2/F6 ters kural (`not.toContain`; TR sözleri çivili kalır) → **2 kırmızı / 7** (defter henüz eski).
 
 ## 2026-10-15 · Blok 247 (dal `w-beat-247` ← w-trial-221 d34b9c1): uyanış vuruşları (beat) sunucuya — web-only hesapta `complete` 409 `ONBOARDING_NOT_STARTED` kapanır (orkestra; Opus 5.5) — main push YOK
 

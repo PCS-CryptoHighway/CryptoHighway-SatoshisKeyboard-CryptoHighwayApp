@@ -7,6 +7,8 @@
 //      approve; the same line is in iOS `tools/i18n/deneme269_onaysiz_tr.txt`) · F3 no "Forge them" / "the forge" on
 //      the cinematic's lines, EN or TR · F4 the cinematic still draws the three keys · F5 the iOS canon at its pin,
 //      byte for byte, when the iOS repo is here.
+//   Onay 28 (DENETIM-TR-ONAY-28-2026-10-15.md, another reader): goToForge and aria are approved → out of the
+//      unapproved ledger (in it again = red); their TR words stay pinned here.
 //   F6 TR read 27 (DENETIM-TR-ONAY-27 §A #1, DÜZELT): the unlock cinematic's VoiceOver line says "{{tier}} deneme
 //      klavyesi açıldı" (the qualifier first; "deneme klavyesi" as on the same cinematic and its ⓘ page), = iOS 945ee167
 //      `sk.deneme.acilim.aria` (`%@` = `{{tier}}`); EN unchanged; listed unapproved (KARAR 81: this block wrote it).
@@ -39,11 +41,11 @@ describe('F · the trial-end cinematic says Quantum Reforge (KARAR 57 f)', () =>
   it('F1 the three EN lines are the iOS words', () => {
     for (const [k, want] of Object.entries(LINES)) expect(fx('en')[k], `en fx:${k}`).toBe(want.en)
   })
-  it('F2 the three TR lines are the iOS words; goToForge ships in Turkish, listed unapproved (KARAR 81)', () => {
+  it('F2 the three TR lines are the iOS words; goToForge ships in Turkish, approved by TR read 28 (not in the ledger)', () => {
     for (const [k, want] of Object.entries(LINES)) expect(fx('tr')[k], `tr fx:${k}`).toBe(want.tr)
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
     expect(pending.fx ?? []).not.toContain('trialEnd.goToForge')
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).toContain('trialEnd.goToForge')
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).not.toContain('trialEnd.goToForge')
     const draft = join(ROOT, 'karne/web/tr-taslak/fx.json')
     if (existsSync(draft)) expect(Object.keys(json<Record<string, unknown>>('karne/web/tr-taslak/fx.json'))).not.toContain('trialEnd.goToForge')
   })
@@ -106,10 +108,10 @@ const ariaPresent = (() => {
 })()
 
 describe('F6 · the unlock VoiceOver line (TR read 27 #1)', () => {
-  it('TR says the tier first, then "deneme klavyesi açıldı"; EN unchanged; listed unapproved', () => {
+  it('TR says the tier first, then "deneme klavyesi açıldı"; EN unchanged; approved by TR read 28 (not in the ledger)', () => {
     expect(fx('tr')['trialUnlock.aria']).toBe('{{tier}} deneme klavyesi açıldı')
     expect(fx('en')['trialUnlock.aria']).toBe('Trial {{tier}} unlocked')
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).toContain('trialUnlock.aria')
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').fx ?? []).not.toContain('trialUnlock.aria')
     expect(read('src/components/fx/TrialUnlockCinematic.tsx')).toMatch(/t\('trialUnlock\.aria', \{ tier:/)
   })
   it.skipIf(!ariaPresent)(`= iOS ${IOS_ARIA_REF} byte for byte (%@ = {{tier}})`, () => {
