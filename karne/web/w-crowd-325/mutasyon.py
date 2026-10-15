@@ -6,7 +6,8 @@ M1 the online count chooses the line again. M2 the card ignores the pending fiel
 M4-M6 the presenter jump: does not set / sets in a build / never clears. M7-M14 the role words and the ledger:
 TR "alış teklifi" back (override, mirror, transparency), the override self-approved or a draft, rows unlisted.
 M15-M17 info-tr-al.ts: onaysiz hidden, either ledger check gone. M18 the EN override drifts from the Server's.
-M19 the role guard's breadth: another web TR line says "alış teklifi". M20 the named rows leave LATER_ROWS.
+M19 the role guard's breadth: another web TR line says "alış teklifi". M20 a row loses its name (BLOK_325_ROWS).
+M21 another row slips into the ledger: the named exception must not swallow it. M22 a TR line of Blok 325 takes ’.
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -28,7 +29,8 @@ STAGE, JUMP = "src/screens/onboarding/StrikeStage.tsx", "src/screens/onboarding/
 OV, TRI, TRT = "src/content/info/web-overrides.json", "src/i18n/tr/info.json", "src/i18n/tr/transparency.json"
 L, SCRIPT, HELP = "src/i18n/tr-onaysiz.json", "scripts/info-tr-al.ts", "tests/helpers/tr-onay.ts"
 TESTS = ["tests/w-crowd-325.test.ts", "tests/crowd-strike-325.test.ts", "tests/info.test.ts", "tests/web6-tr.test.ts",
-         "tests/w-rol-322.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts"]
+         "tests/w-rol-322.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts",
+         "tests/w-kesme-330.test.ts"]
 HOW1_NEW = "Teklif, defterde senin fiyatında bir alış emridir"
 HOW1_OLD = "Alış teklifi defterde senin fiyatında bir alış emridir"
 LINE = "fieldPending === outcome.strikeId ? t('strike:result.ranking', { h: STRIKE_WINDOW_HOURS }) : t('strike:result.noField', { h: STRIKE_WINDOW_HOURS })"
@@ -55,7 +57,9 @@ MUTATIONS = [
     ("M17", "RED", "info-tr-al skips the stale-row check (B4)", [(SCRIPT, "for (const k of [...listed].sort()) if (!unread.has(k)) problems.push(", "for (const k of [...listed].sort()) if (!unread.has(k) && k === '') problems.push(")]),
     ("M18", "RED", "the EN override drifts from the Server (B2, --check)", [(OV, "Design, not in the game yet: offers sent to you on a listing.", "Design, not in the game yet: bids sent to you on a listing.")]),
     ("M19", "RED", "another web TR line fuses the roles (B1 breadth)", [("src/i18n/tr/terminalScreen.json", "yeni fiyat teklifine bak", "yeni alış teklifine bak")]),
-    ("M20", "RED", "Blok 325 rows leave LATER_ROWS (B3, 221 I2, 168 O2)", [(HELP, "  // Web Blok 325\n  ...BLOK_325_ROWS,\n", "")]),
+    ("M20", "RED", "a Blok 325 row loses its name (B3, 221 I2, 168 O2, 322 R3, 330 K3)", [(HELP, "'info:ch.item.offers.what', 'transparency:today.queue']", "'info:ch.item.offers.what']")]),
+    ("M21", "RED", "another row slips into the ledger (221 I2, 168 O2, 322 R3, 330 K3, B3)", [(L, '  "transparency": [\n', '  "wallet": [\n    "offer.connect"\n  ],\n  "transparency": [\n')]),
+    ("M22", "RED", "a Blok 325 TR line takes the curly apostrophe (330 K1, B1)", [(TRT, "Oyuncuların 1,00'dan", "Oyuncuların 1,00’dan")]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-crowd-325.test.ts", "const FUSED = ", "// control\nconst FUSED = ")]),
     ("C2", "GREEN", "control: a comment in the jump", [(JUMP, "      void callSim('strikeField', {", "      // control\n      void callSim('strikeField', {")]),
 ]
