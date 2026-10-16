@@ -624,10 +624,22 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
     // self-closing: the named description still carries the word (else the exception is stale)
     expect(hits.filter((h) => REFLEX_DESCRIPTION.includes(h)).sort()).toEqual([...REFLEX_DESCRIPTION].sort())
   })
-  it('B3 the three new TR lines are listed unapproved (KARAR 81), named BLOK_349_B2_ROWS; nothing else', () => {
+  it('B3 TR read 58: items.empty + grade.reflex ONAY left the ledger; drops.nextReflexRoll DÜZELT stays, named BLOK_349_B2_ROWS', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-58/okuma.json')
+    expect(r.anlik).toBe('2e21ed1')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-58-2026-10-16\.md/)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(B2).sort())
+    expect(Object.fromEntries(r.satirlar.map((x) => [x.id, x.hukum]))).toEqual({
+      'lfk:items.empty': 'ONAY',
+      'livePlay:drops.nextReflexRoll': 'DÜZELT',
+      'livePlay:grade.reflex': 'ONAY',
+    })
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).sort()).toEqual(Object.keys(B2).sort())
-    expect([...BLOK_349_B2_ROWS].sort()).toEqual(Object.keys(B2).sort())
+    const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    for (const x of r.satirlar) expect(rows.includes(x.id), x.id).toBe(x.hukum !== 'ONAY')
+    expect([...BLOK_349_B2_ROWS]).toEqual(['livePlay:drops.nextReflexRoll'])
   })
   it('B4 none is pending; code names stay (KARAR 114 c)', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

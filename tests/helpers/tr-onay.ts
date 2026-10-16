@@ -41,14 +41,19 @@ const record55 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // held them (BLOK_349_D2_ROWS, with its KARAR 114 lfk rows) is gone.
 const record57 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-57/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57. */
+// TR read 58 (2026-10-16) read the three rows TR read 57 §B-2 listed: lfk:items.empty and livePlay:grade.reflex ONAY
+// (they left the ledger), livePlay:drops.nextReflexRoll DÜZELT (rewritten, still listed): karne/web/tr-onay-58/okuma.json.
+const record58 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-58/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
 /** TR read 57 §B-2 (KARAR 114 a + 57; DENETIM-TR-ONAY-57-2026-10-16.md §B-2; KARAR 81: the writer does not approve):
- *  the three web lines that still named the SK LFK run "reflex" / «refleks» say LASER, listed unapproved. The
- *  empty-ledger pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly
- *  these out, by name; any other row is still a leak. The next independent reading takes them out; then this list goes. */
-export const BLOK_349_B2_ROWS: readonly string[] = ['lfk:items.empty', 'livePlay:drops.nextReflexRoll', 'livePlay:grade.reflex']
+ *  the web lines that still named the SK LFK run "reflex" / «refleks» say LASER, listed unapproved. The empty-ledger
+ *  pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly these out, by
+ *  name; any other row is still a leak. TR read 58 approved items.empty and grade.reflex (gone from here) and rewrote
+ *  drops.nextReflexRoll (§B-2 «atış»): it stays until the next reading; then this list goes. */
+export const BLOK_349_B2_ROWS: readonly string[] = ['livePlay:drops.nextReflexRoll']
