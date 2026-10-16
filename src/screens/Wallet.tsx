@@ -13,9 +13,12 @@ import { currentLang } from '../i18n/lang'
 // W5: the wallet is the game server's (GET /sk/wallet). No address, no signature, no confirmation time, no NFT and
 // no SOL line: none of them exists in the game (M2 D8), so none is drawn.
 
-// Activity kinds the server writes (EconomyMutation `SK_*`, plus the kinds it lists beside them: Server Blok 359
-// ETKINLIK_EK_TURLERI, the LFA Laser passive harvest `LFA_HARVEST`, named as its card, KARAR 112 + 113 b); a kind not
-// listed here reads "Game activity".
+// Activity kinds the server writes. The list is every EconomyMutation row that moves money (Server Blok 361, KARAR 115:
+// `SK_*` plus the unprefixed ledger kinds; trace kinds stay out by name). Each label is the name of the screen the
+// change comes from (KARAR 115 §4.3): LFA_HARVEST is the Laser card's "Laser Yield" (KARAR 112 + 113 b, Web Blok 360),
+// DAILY_CHALLENGE_REWARD the Daily Op (KARAR 65)... GENERIC_REWARD (SEFER, WHAT REMAINS) and MINIGAME_REWARD (First
+// Strike, Fight Arena, Merge Fall) have several sources the row does not tell apart (§6 A-1), so their names are
+// general and true. A kind not listed here reads "Game activity".
 export const ACTIVITY_KINDS = [
   'SK_STARTER_PACK', 'SK_STARTER_KIT', 'SK_FORGE_COST', 'SK_PACK_OPEN', 'SK_PACK_BUYBACK', 'SK_CUTOFF_REWARD',
   'SK_STREAK_REWARD', 'SK_QUEST_REWARD', 'SK_TRIAL', 'SK_POSITION_OPEN', 'SK_POSITION_CLOSE', 'SK_ARCADE_STAKE',
@@ -23,7 +26,9 @@ export const ACTIVITY_KINDS = [
   'SK_EVENT_REFUND', 'SK_MANIP_OPEN', 'SK_MANIP_CLOSE', 'SK_TOKEN_TRADE', 'SK_LAUNCH_FEE', 'SK_CREATOR_FEES',
   'SK_LEGEND_CLAIM', 'SK_VOTE_LOCK', 'SK_VOTE_RETURN', 'SK_FOCUS_STAKE', 'SK_FOCUS_PAYOUT', 'SK_LFK_REWARD',
   'SK_MERGE_FALL_REWARD', 'SK_BTC_FALL_PAYOUT', 'SK_INVITE_REWARD', 'SK_GIFT_SEND', 'SK_GIFT_CLAIM', 'SK_GIFT_RETURN',
-  'LFA_HARVEST',
+  'LFA_HARVEST', 'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD',
+  'IAP_GRANT', 'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD',
+  'VIP_STIPEND', 'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',
 ] as const
 
 const ITEM_KEYS: Record<string, string> = {

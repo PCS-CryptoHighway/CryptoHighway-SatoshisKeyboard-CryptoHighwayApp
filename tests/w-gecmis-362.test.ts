@@ -39,7 +39,7 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   DAILY_CHALLENGE_REWARD: ['Daily Op reward', 'Günlük Operasyon ödülü'],
   DAILY_RETURN_REWARD: ['Daily Return reward', 'Günlük Dönüş ödülü'],
   STREAK_DAILY_REWARD: ['Daily Streak reward', 'Daily Streak ödülü'],
-  QUEST_REWARD: ['Daily Quest reward', 'Günlük Görev ödülü'],
+  QUEST_REWARD: ['Daily Quests reward', 'Günlük Görevler ödülü'],
   GENERIC_REWARD: ['Reward', 'Ödül'],
   IAP_GRANT: ['Store purchase', 'Store alımı'],
   LFA_HARVEST: ['Laser Yield', 'Laser Verimi'],
@@ -142,7 +142,11 @@ describe('G3 · one product, one name (the web\'s own words)', () => {
       expect(a['activity.kind.STREAK_DAILY_REWARD'], lang).toContain(cat(lang, 'info')['ch.activity.streak.title'])
     }
   })
-  it('G3-3 Laser Yield keeps the card title (KARAR 112, Web Blok 360)', () => {
+  it('G3-3 the daily quest reward names the quest strip, DAILY QUESTS / GÜNLÜK GÖREVLER (KARAR 65 c; "Günlük Görev" singular is the old Daily Op name, gone)', () => {
+    expect(cat('en', 'account')['activity.kind.QUEST_REWARD']).toMatch(/^Daily Quests /)
+    expect(cat('tr', 'account')['activity.kind.QUEST_REWARD']).toMatch(/^Günlük Görevler /)
+  })
+  it('G3-4 Laser Yield keeps the card title (KARAR 112, Web Blok 360)', () => {
     for (const lang of ['en', 'tr'] as const) expect(cat(lang, 'account')['activity.kind.LFA_HARVEST'], lang).toBe(cat(lang, 'account')['lfa.laser.yieldTitle'])
   })
 })
