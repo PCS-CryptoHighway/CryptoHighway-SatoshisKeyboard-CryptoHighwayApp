@@ -58,25 +58,13 @@ const record60 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // karne/web/tr-onay-61/okuma.json; it left the ledger and the named exception that held it (BLOK_360_ROWS) is gone.
 const record61 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-61/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61. */
+// TR read 65 (2026-10-16) approved the 27 rows Web Blok 362 listed (the wallet activity labels, iOS 363 words):
+// karne/web/tr-onay-65/okuma.json; the ledger is empty again and the named exceptions that held them (BLOK_362_ROWS,
+// NAMED_LATER_ROWS) are gone.
+const record65 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-65/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
-
-
-/** Web Blok 362 (KARAR 115 S2; Server Blok 361): the wallet activity rows of the eighteen unprefixed ledger kinds Server
- *  361 shows beside SK_* and of the nine SK_* kinds the web had not named (iOS 363 words, TR reads 61 D-2 + 63) (LFA_HARVEST was Web Blok 360's, approved by TR read 61), each named as its source (tests/w-gecmis-362.test.ts LABELS);
- *  listed unapproved (KARAR 81) for the next TR read. The empty-ledger pins count them out by name; then this list goes. */
-export const BLOK_362_ROWS: readonly string[] = [
-  'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD', 'IAP_GRANT',
-  'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD', 'VIP_STIPEND',
-  'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',
-  // the nine SK_* kinds the web had not named (TR read 61 D-2), in the iOS sheet's words
-  'SK_LEGEND_SHIELD', 'SK_EVENT_PAYOUT', 'SK_LFK_FORGE_COST', 'SK_M4_COSMETIC', 'SK_TRAIN_REWARD', 'SK_H2O_TOPUP', 'SK_AD_H2O',
-  'SK_COIN_KASA_BUY', 'SK_COIN_KASA_SELL',
-].map((k) => `account:activity.kind.${k}`)
-
-/** Rows a later block listed and named (counted out of the empty-ledger pins): Web Blok 362 (Web Blok 360's row left
- *  with TR read 61). */
-export const NAMED_LATER_ROWS: readonly string[] = [...BLOK_362_ROWS]

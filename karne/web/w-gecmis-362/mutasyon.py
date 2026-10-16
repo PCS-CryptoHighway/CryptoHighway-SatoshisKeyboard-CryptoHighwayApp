@@ -6,7 +6,7 @@ rows out) mutation run (Web Blok 362: KARAR 115 S2, every money row of the ledge
 M1 a kind not named (reads "Game activity"). M2 an EN label off its source (Highway Pass). M3 a TR label off the screen
 word (Canlı Etkinlik -> Live Events). M4 Daily Op's TR loses the KARAR 65 name. M5 the CH streak reads apart from the SK
 streak. M6 the quest row says the old singular «Günlük Görev». M7 an A-1 kind names one source (MINIGAME -> Merge Fall).
-M8 a label falls back to "Game activity". M9 a TR row not listed. M10 another row leaks into the ledger. M11 a row
+M8 a label falls back to "Game activity". M9 (since TR read 65) an approved row is back in the ledger. M10 another row leaks into the empty ledger. M11 a row
 marked pending. M12 a TR key missing (EN shown in TR). M13 two kinds share one name (MARKET_FILL = TRADE_SETTLEMENT).
 M14 a denial word in a label (ADMIN_ADJUSTMENT). M15 a kind named twice in ACTIVITY_KINDS. M16 a Convergence win
 reads as profit («kazancı», KARAR 59 m). M17 a nine-SK label off the iOS byte. M18 a TR read 63 §B row back on the old
@@ -32,7 +32,6 @@ W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i
 G = "tests/w-gecmis-362.test.ts"
 TESTS = [G, "tests/canli-dil.test.ts", "tests/w-hasat-360.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts",
          "tests/w-rol-322.test.ts", "tests/w-crowd-325.test.ts", "tests/w-kesme-330.test.ts", "tests/w-laser-349.test.ts"]
-LAST = '    "activity.kind.SK_COIN_KASA_SELL"\n'
 
 MUTATIONS = [
     ("M1", "RED", "VIP_STIPEND not named: the row reads Game activity (G1, G2-1)", [(W, "  'VIP_STIPEND', ", "  ")]),
@@ -43,8 +42,8 @@ MUTATIONS = [
     ("M6", "RED", "the quest row says the old singular «Günlük Görev» (G1-2, G3-3, canli-dil)", [(TRA, '"activity.kind.QUEST_REWARD": "Günlük Görevler ödülü"', '"activity.kind.QUEST_REWARD": "Günlük Görev ödülü"')]),
     ("M7", "RED", "an A-1 kind names one source: Merge Fall (G1-1, G5-2)", [(ENA, '"activity.kind.MINIGAME_REWARD": "Game reward"', '"activity.kind.MINIGAME_REWARD": "Merge Fall reward"')]),
     ("M8", "RED", "a label falls back to Game activity (G1-1, G2-2)", [(ENA, '"activity.kind.ORDER_REWARD": "Convergence win"', '"activity.kind.ORDER_REWARD": "Game activity"')]),
-    ("M9", "RED", "a TR row not listed (G4-1)", [(L, '    "activity.kind.IAP_GRANT",\n', "")]),
-    ("M10", "RED", "another row leaks beside the named ones (221, 168, 322, 325, 330, 349)", [(L, LAST, '    "activity.kind.SK_COIN_KASA_SELL",\n    "activity.kind.SK_GIFT_SEND"\n')]),
+    ("M9", "RED", "read 65: an approved row is back in the ledger (G4-1, 221, 168, 322, 325, 330, 349)", [(L, "{}\n", '{\n  "account": [\n    "activity.kind.IAP_GRANT"\n  ]\n}\n')]),
+    ("M10", "RED", "another row leaks into the empty ledger (221, 168, 322, 325, 330, 349)", [(L, "{}\n", '{\n  "account": [\n    "activity.kind.SK_GIFT_SEND"\n  ]\n}\n')]),
     ("M11", "RED", "a row marked pending (G4-1)", [(P, '{\n  "account": [\n', '{\n  "account": [\n    "activity.kind.AD_REWARD",\n')]),
     ("M12", "RED", "a TR key missing: EN shown in TR (G1-2)", [(TRA, '  "activity.kind.DAILY_RETURN_REWARD": "Günlük Dönüş ödülü",\n', "")]),
     ("M13", "RED", "two kinds share one name (G2-3)", [(ENA, '"activity.kind.TRADE_SETTLEMENT": "Trade settlement"', '"activity.kind.TRADE_SETTLEMENT": "Market fill"')]),

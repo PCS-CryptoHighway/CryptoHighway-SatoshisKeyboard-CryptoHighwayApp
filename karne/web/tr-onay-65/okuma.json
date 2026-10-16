@@ -1,0 +1,169 @@
+{
+ "note": "Independent TR reading 65 (KARAR 81 c) of the 27 web rows Web Blok 362 listed (the wallet activity labels of the eighteen unprefixed ledger kinds and the nine SK_* kinds, iOS 363 words): 27/27 ONAY, so they leave the ledger and it is empty again. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md §A · §L L1",
+ "anlik": "2bb5ac6",
+ "satirlar": [
+  {
+   "w": "65-1",
+   "id": "account:activity.kind.DAILY_CHALLENGE_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-2",
+   "id": "account:activity.kind.DAILY_RETURN_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-3",
+   "id": "account:activity.kind.STREAK_DAILY_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-4",
+   "id": "account:activity.kind.QUEST_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-5",
+   "id": "account:activity.kind.GENERIC_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-6",
+   "id": "account:activity.kind.IAP_GRANT",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-7",
+   "id": "account:activity.kind.LFA_ULTIMATE_GOLD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-8",
+   "id": "account:activity.kind.AD_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-9",
+   "id": "account:activity.kind.MINIGAME_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-10",
+   "id": "account:activity.kind.SEASON_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-11",
+   "id": "account:activity.kind.SEASON_PASS_GRANT",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-12",
+   "id": "account:activity.kind.EVENT_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-13",
+   "id": "account:activity.kind.VIP_STIPEND",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-14",
+   "id": "account:activity.kind.ORDER_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-15",
+   "id": "account:activity.kind.TRADE_SETTLEMENT",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-16",
+   "id": "account:activity.kind.MARKET_FILL",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-17",
+   "id": "account:activity.kind.SUBSCRIPTION_STIPEND",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-18",
+   "id": "account:activity.kind.ADMIN_ADJUSTMENT",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-19",
+   "id": "account:activity.kind.SK_LEGEND_SHIELD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-20",
+   "id": "account:activity.kind.SK_EVENT_PAYOUT",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-21",
+   "id": "account:activity.kind.SK_LFK_FORGE_COST",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-22",
+   "id": "account:activity.kind.SK_M4_COSMETIC",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-23",
+   "id": "account:activity.kind.SK_TRAIN_REWARD",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-24",
+   "id": "account:activity.kind.SK_H2O_TOPUP",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-25",
+   "id": "account:activity.kind.SK_AD_H2O",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-26",
+   "id": "account:activity.kind.SK_COIN_KASA_BUY",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  },
+  {
+   "w": "65-27",
+   "id": "account:activity.kind.SK_COIN_KASA_SELL",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-65-WEB-2026-10-16.md"
+  }
+ ]
+}

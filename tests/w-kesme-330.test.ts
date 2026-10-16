@@ -19,7 +19,6 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { NAMED_LATER_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -59,7 +58,7 @@ const ADDED_349: readonly string[] = [
 ]
 // Web Blok 360 (KARAR 112 + 113 b; Server 359): the wallet activity row of the harvest, named as the card; w-hasat-360 H2 pins it.
 const ADDED_360: readonly string[] = ['activity.kind.LFA_HARVEST']
-// Web Blok 362 (KARAR 115 S2): the eighteen unprefixed ledger kinds' activity rows (w-gecmis-362 G1-G4 pin them).
+// Web Blok 362 (KARAR 115 S2): the activity rows of the eighteen unprefixed ledger kinds and nine SK_* kinds (w-gecmis-362 pins them).
 const ADDED_362: readonly string[] = [
   'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD', 'IAP_GRANT',
   'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD', 'VIP_STIPEND',
@@ -155,7 +154,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const was = baseCat(lang, f)
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
-        // Web Blok 360 the harvest's activity row (w-gecmis-362 G4), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
+        // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
         expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k)))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (REWORDED_325.includes(`${lang}/${f} ${k}`) || REWORDED_349.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
@@ -165,9 +164,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    // Web Blok 362's rows (360's row left with TR read 61) (helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_362_ROWS) are new sentences, not mark-only: named, counted out.
-    const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    expect(rows.filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
+    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
   })
 })
 

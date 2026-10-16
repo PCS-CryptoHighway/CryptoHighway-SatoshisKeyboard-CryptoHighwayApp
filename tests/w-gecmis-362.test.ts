@@ -11,13 +11,13 @@
 //   G2 ACTIVITY_KINDS names each once; no label is the fallback; no two new kinds share a label (one name, one kind)
 //      except where the product is one (STREAK_DAILY_REWARD = SK_STREAK_REWARD, Daily Streak).
 //   G3 one product, one name: the label carries the name the web already uses for that product.
-//   G4 the TR rows are listed unapproved (KARAR 81), named BLOK_362_ROWS; not pending.
+//   G4 the TR rows were listed (KARAR 81) and TR read 65 approved all 27: out of the ledger, not pending, read ONAY.
 //   G5 the Server (cdd24ec6): every unprefixed kind the activity shows is one of the nineteen, and the two A-1 kinds
 //      really have several writers (the general label is measured, not assumed).
 //   G6 live language (KARAR 52): no negative or denial word in the new labels.
 //   G7 iOS parity (KARAR 57 + 103 a; iOS 363 `uyanis.cuzdan.hareket.*`, TR read 63): the web names the same 64 kinds as
-//      the iOS wallet sheet (Server enum 71 − 7 trace kinds), each with the same EN and TR bytes — iOS 293dcad6 with the
-//      four rows TR read 63 §B rewrote (B63). The nine SK_* kinds the web had not named (TR read 61 D-2) join here.
+//      the iOS wallet sheet (Server enum 71 − 7 trace kinds), each with the same EN and TR bytes — iOS 8041f2a3 (TR read
+//      63 §B landed; B63_OLD keeps the four pre-§B bytes). The nine SK_* kinds the web had not named (TR read 61 D-2) join here.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -26,7 +26,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_362_ROWS } from './helpers/tr-onay'
+import { listedOrRead } from './helpers/tr-onay'
 
 vi.mock('../src/components/layout/AppBar', () => ({ AppBar: () => null }))
 const answer = vi.hoisted(() => ({ wallet: undefined as unknown }))
@@ -176,12 +176,13 @@ describe('G3 · one product, one name (the web\'s own words)', () => {
 })
 
 describe('G4 · TR rows listed unapproved (KARAR 81)', () => {
-  it('G4-1 BLOK_362_ROWS names the twenty-seven new TR rows; each is in the ledger, none pending', () => {
-    expect([...BLOK_362_ROWS]).toEqual(NEW.map((k) => `account:activity.kind.${k}`))
+  it('G4-1 TR read 65 approved the twenty-seven new TR rows: none in the ledger, none pending, each read ONAY', () => {
+    expect(NEW).toHaveLength(27)
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').account ?? []
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json').account ?? []
     for (const k of NEW) {
-      expect(ledger, k).toContain(`activity.kind.${k}`)
+      expect(ledger, k).not.toContain(`activity.kind.${k}`)
+      expect(listedOrRead('account', `activity.kind.${k}`), k).toBe(true)
       expect(pending, k).not.toContain(`activity.kind.${k}`)
     }
   })
@@ -230,31 +231,26 @@ describe.skipIf(!SERVER_HERE || show(SERVER, S361, 'package.json') == null)(`G5'
 })
 
 const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS'))
-const IOS_REF = process.env.SK_IOS_GECMIS_REF ?? '293dcad6' // iOS origin/sk-ios-gecmis-363
+const IOS_REF = process.env.SK_IOS_GECMIS_REF ?? '8041f2a3' // iOS origin/sk-ios-gecmis-363 (TR read 63 §B landed)
 const iosSheet = (lang: 'en' | 'tr'): Record<string, string> | null => {
   const t = show(IOS, IOS_REF, `CryptoHighway/Localization/${lang}.lproj/SKUyanis.strings`)
   if (t == null) return null
   return Object.fromEntries([...t.matchAll(/^"uyanis\.cuzdan\.hareket\.([A-Za-z0-9_]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map((m) => [m[1]!, m[2]!.replace(/\\"/g, '"')]))
 }
 
-describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF} + TR read 63 §B)`, () => {
+describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF})`, () => {
   const KIND = /^[A-Z0-9_]+$/
   it('G7-1 the iOS sheet names the same 64 kinds as ACTIVITY_KINDS', async () => {
     const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
     expect(Object.keys(iosSheet('en')!).filter((k) => KIND.test(k)).sort()).toEqual([...ACTIVITY_KINDS].sort())
     expect(ACTIVITY_KINDS).toHaveLength(64)
   })
-  it('G7-2 every label = the iOS byte, EN and TR (the four §B rows: the new byte; iOS still holds the old one or the new)', () => {
+  it('G7-2 every label = the iOS byte, EN and TR (TR read 63 §B rows included); none is the pre-§B byte', () => {
     for (const [i, lang] of (['en', 'tr'] as const).entries()) {
       const ios = iosSheet(lang)!
       const web = cat(lang, 'account')
-      for (const k of Object.keys(ios).filter((x) => KIND.test(x))) {
-        const old = B63_OLD[k]
-        if (old) {
-          expect([old[i], LABELS[k]![i]], `${lang} ${k} iOS`).toContain(ios[k])
-          expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(LABELS[k]![i])
-        } else expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(ios[k])
-      }
+      for (const k of Object.keys(ios).filter((x) => KIND.test(x))) expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(ios[k])
+      for (const [k, old] of Object.entries(B63_OLD)) expect(web[`activity.kind.${k}`], `${lang} ${k}`).not.toBe(old[i])
       expect(web['activity.kind.other'], `${lang} fallback`).toBe(ios['diger'])
     }
   })
