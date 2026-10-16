@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BLOK_349_D1_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -153,7 +154,9 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    // TR read 59 D-1's row (helpers/tr-onay.ts BLOK_349_D1_ROWS) is a reworded sentence, not mark-only: named, counted out.
+    const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    expect(rows.filter((id) => !BLOK_349_D1_ROWS.includes(id))).toEqual([])
   })
 })
 

@@ -42,6 +42,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
+import { BLOK_349_D1_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -581,8 +582,9 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
       ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
     )
   })
-  it('O2 the ledger is empty (TR reads 57, 58, 59) and no named row set is left in the helper', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+  it('O2 the ledger holds no row TR reads 57, 58, 59 approved (only the later D-1 row, named); no older named set', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_349_D1_ROWS.includes(id))).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_)?ROWS/)
   })
 })
@@ -595,7 +597,8 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
 const B2: Record<string, { en: string; tr: string }> = {
   'lfk:items.empty': {
     en: "No items yet. Build a combo: a drop rolls the first time a run's combo reaches 10, 20, 30 and 40, and your first LASER roll is a sure item.",
-    tr: "Henüz eşya yok. Kombo kur: bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
+    // TR read 59 D-1 (orkestra KARAR, KARAR 57): after the web head «Henüz eşya yok. », the iOS sentence byte for byte (D1i).
+    tr: "Henüz eşya yok. Kombo kur: bir koşunun kombosu ilk kez 10, 20, 30 ve 40'a ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
   },
   // TR read 58 §B-2 (KARAR 57 + 58 b): the drop roll is «atış» (Server ⓘ lfa.drops.how.3 «sonraki LASER düşüş atışın»).
   'livePlay:drops.nextReflexRoll': { en: 'next LASER roll', tr: 'sonraki LASER atışı' },
@@ -711,5 +714,35 @@ describe('Z · TR read 58 §B-3: the drop roll is «atış», «zar» is the for
     expect(r.satirlar.map((x) => x.id).sort()).toEqual([...Object.keys(B3).map((k) => `lfk:${k}`), 'livePlay:drops.nextReflexRoll'].sort())
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     for (const k of Object.keys(B3)) expect(ledger.lfk ?? [], k).not.toContain(k)
+  })
+})
+
+// ── D1i · TR read 59 D-1 ────────────────────────────────────────────────────────────────────────────────────────────
+
+// One role, one sentence (KARAR 57; orkestra KARAR): the empty shelf line = the web head + the iOS lfk.items.empty bytes
+// at 1ab8b21b (iOS draws the head as its own title lfk.items.empty.title). EN already matched (B1).
+const IOS_D1 = '1ab8b21b' // iOS sk-ios-kesme-317, onay 58 §B-1 + §B-3
+const ITEMS_HEAD = { en: 'No items yet. ', tr: 'Henüz eşya yok. ' }
+
+describe('D1i · TR read 59 D-1: lfk:items.empty = web head + the iOS sentence', () => {
+  it('D1i-1 the web value is the head plus the iOS sentence, EN and TR (B1 pins the bytes)', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const v = cat(lang, 'lfk')['items.empty']!
+      expect(v.startsWith(ITEMS_HEAD[lang]), lang).toBe(true)
+      expect(v.slice(ITEMS_HEAD[lang].length), lang).toBe(B2['lfk:items.empty']![lang].slice(ITEMS_HEAD[lang].length))
+    }
+    expect(cat('tr', 'lfk')['items.empty']).toContain('kombosu ilk kez 10, 20, 30 ve 40\'a ulaştığında')
+  })
+  it.skipIf(!IOS_HERE || show(IOS, IOS_D1, 'CryptoHighway/Localization/tr.lproj/SKLfk.strings') == null)(`D1i-2 = iOS lfk.items.empty at ${IOS_D1}, EN and TR`, () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const strings = show(IOS, IOS_D1, `CryptoHighway/Localization/${lang}.lproj/SKLfk.strings`)!
+      const ios = /^"lfk\.items\.empty" = "(.*)";$/m.exec(strings)?.[1]
+      expect(ITEMS_HEAD[lang] + ios, lang).toBe(cat(lang, 'lfk')['items.empty'])
+    }
+  })
+  it('D1i-3 the TR row is listed unapproved for read 60 (KARAR 81), named BLOK_349_D1_ROWS; nothing else', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(['lfk:items.empty'])
+    expect([...BLOK_349_D1_ROWS]).toEqual(['lfk:items.empty'])
   })
 })

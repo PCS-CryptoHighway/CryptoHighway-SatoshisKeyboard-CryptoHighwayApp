@@ -55,3 +55,8 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
+
+/** TR read 59 D-1 (orkestra KARAR; KARAR 57: one role, one sentence, iOS byte for byte): the web shelf line
+ *  lfk:items.empty keeps its «Henüz eşya yok. » head and takes the iOS sentence (lfk.items.empty, iOS 1ab8b21b) for the
+ *  rest; listed unapproved (KARAR 81) for read 60. The empty-ledger pins count it out by name; then this list goes. */
+export const BLOK_349_D1_ROWS: readonly string[] = ['lfk:items.empty']
