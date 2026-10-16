@@ -57,3 +57,9 @@ export function listedOrRead(ns: string, k: string): boolean {
  *  name; any other row is still a leak. TR read 58 approved items.empty and grade.reflex (gone from here) and rewrote
  *  drops.nextReflexRoll (§B-2 «atış»): it stays until the next reading; then this list goes. */
 export const BLOK_349_B2_ROWS: readonly string[] = ['livePlay:drops.nextReflexRoll']
+
+/** TR read 58 §B-3 (orkestra KARAR; KARAR 57 + 58 b: the drop roll is «atış», «zar» is the forge's dice; the HUD label
+ *  sits beside ⓘ lfa.drops): the reflex HUD's two drop-roll lines, iOS laser.hud.nextDrop(.done) bytes, listed
+ *  unapproved (KARAR 81). The empty-ledger pins count them out by name with BLOK_349_B2_ROWS; the next reading takes
+ *  them out; then this list goes. */
+export const BLOK_349_B3_ROWS: readonly string[] = ['lfk:reflex.nextRoll', 'lfk:reflex.rollsDone']

@@ -28,6 +28,10 @@
 //      run "reflex" / «refleks» — lfk:items.empty, livePlay:drops.nextReflexRoll, livePlay:grade.reflex — say LASER,
 //      §B bytes, EN and TR; outside the Server's ⓘ mirror (info.json, D-1) no catalog value says reflex/refleks but the
 //      named description (agent glossary "for your reflexes" / «reflekslerin için»); the three TR rows listed unapproved.
+//   Z  TR read 58 §B-3 (orkestra KARAR; KARAR 57 + 58 b): the drop roll is «atış»; «zar» is the forge's dice (an object).
+//      The reflex HUD lines lfk:reflex.nextRoll / rollsDone (beside ⓘ lfa.drops) = iOS laser.hud.nextDrop(.done) §B-3
+//      bytes; outside the ⓘ mirror (info.json, D-1) no TR value in the drop-roll role says «zar»: «zar» only in the named
+//      forge / pack dice lines (self-closing); the two TR rows listed unapproved.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -38,7 +42,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_349_B2_ROWS } from './helpers/tr-onay'
+import { BLOK_349_B2_ROWS, BLOK_349_B3_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -580,7 +584,7 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
   })
   it('O2 the ledger holds no row of read 57 (only the later §B-2 rows, named) and the helper has no D-2 set', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_349_B2_ROWS.includes(id))).toEqual([])
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => ![...BLOK_349_B2_ROWS, ...BLOK_349_B3_ROWS].includes(id))).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_)?ROWS/)
   })
 })
@@ -652,5 +656,53 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
     expect(play).toContain("L('drops.nextReflexRoll')")
     expect(play.match(/'grade\.reflex'/g)).toHaveLength(2)
     expect(read('src/screens/lfa/LfaItems.tsx')).toContain("t('items.empty')")
+  })
+})
+
+// ── Z · TR read 58 §B-3 ─────────────────────────────────────────────────────────────────────────────────────────────
+
+// DENETIM-TR-ONAY-58-2026-10-16.md §B-3, byte for byte (TR; EN unchanged): iOS laser.hud.nextDrop / .done carry the same
+// bytes (§B-3: iOS = web). Code names stay (KARAR 114 c).
+const B3: Record<string, { en: string; tr: string }> = {
+  'reflex.nextRoll': { en: 'NEXT DROP ROLL', tr: 'SIRADAKİ DÜŞÜŞ ATIŞI' },
+  'reflex.rollsDone': { en: 'all 4 rolls done', tr: '4 atışın hepsi yapıldı' },
+}
+// The drop-roll role on the web catalogs (outside the ⓘ mirror): each says «atış», none «zar».
+const DROP_ROLL: readonly string[] = ['lfk:reflex.nextRoll', 'lfk:reflex.rollsDone', 'lfk:items.empty', 'livePlay:drops.nextReflexRoll', 'lfk:base.sigil.describe']
+// «zar» is free in the forge / pack dice role (KARAR 57: the word's other meaning; onay 58 §D-3), by name.
+const FORGE_DICE: readonly string[] = [
+  'forge:fairness.title', 'lfk:detail.dice', 'lfk:toast.plusOkBody', 'lfk:toast.plusFailBody', 'liveForge:dice.untilReveal',
+  'livePlay:diceNonce', 'm4:code.FORGE_NOT_OPEN', 'm4:items.log.plusOk', 'm4:items.log.plusFail', 'm4:items.log.checked',
+  'ors:adalet.taahhutyok', 'packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty', 'packs:recent.meta',
+  'packs:recent.meta.soldBack', 'paket:alt', 'paket:defterBos', 'paket:defterBosKapi',
+]
+// «zar» as a word stem, not «zarar» (loss): Turkish-aware, letters by Unicode class
+const ZAR = /(?<!\p{L})zar(?!ar)/iu
+
+describe('Z · TR read 58 §B-3: the drop roll is «atış», «zar» is the forge dice', () => {
+  it('Z1 the HUD lines, §B-3 bytes (TR), EN unchanged', () => {
+    for (const [k, v] of Object.entries(B3)) {
+      expect(cat('en', 'lfk')[k], `en ${k}`).toBe(v.en)
+      expect(cat('tr', 'lfk')[k], `tr ${k}`).toBe(v.tr)
+    }
+    expect(read('src/screens/lfa/ReflexGame.tsx')).toMatch(/t\('reflex\.nextRoll'\)/)
+  })
+  it('Z2 outside the ⓘ mirror «zar» is only the named forge / pack dice; the drop-roll lines say «atış»', () => {
+    const hits: string[] = []
+    for (const f of readdirSync(join(ROOT, 'src/i18n/tr')).filter((n) => n.endsWith('.json') && n !== 'info.json'))
+      for (const [k, v] of Object.entries(cat('tr', f.replace(/\.json$/, '')))) if (ZAR.test(v)) hits.push(`${f.replace(/\.json$/, '')}:${k}`)
+    expect(hits.filter((h) => !FORGE_DICE.includes(h))).toEqual([])
+    // self-closing: each named dice line still says «zar»
+    expect(hits.filter((h) => FORGE_DICE.includes(h)).sort()).toEqual([...FORGE_DICE].sort())
+    for (const id of DROP_ROLL) {
+      const [ns, k] = id.split(':') as [string, string]
+      expect(cat('tr', ns)[k], id).toMatch(/atış/iu)
+      expect(cat('tr', ns)[k], id).not.toMatch(ZAR)
+    }
+  })
+  it('Z3 the two TR rows are listed unapproved (KARAR 81), named BLOK_349_B3_ROWS', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    for (const k of Object.keys(B3)) expect(ledger.lfk ?? [], k).toContain(k)
+    expect([...BLOK_349_B3_ROWS].sort()).toEqual(Object.keys(B3).map((k) => `lfk:${k}`).sort())
   })
 })
