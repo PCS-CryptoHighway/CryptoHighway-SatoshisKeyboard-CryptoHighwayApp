@@ -64,3 +64,15 @@ export function listedOrRead(ns: string, k: string): boolean {
  *  account:activity.kind.LFA_HARVEST «Laser Verimi» (= lfa.laser.yieldTitle, approved by TR read 55); listed unapproved
  *  (KARAR 81) for the next TR read. The empty-ledger pins count it out by name; then this list goes. */
 export const BLOK_360_ROWS: readonly string[] = ['account:activity.kind.LFA_HARVEST']
+
+/** Web Blok 362 (KARAR 115 S2; Server Blok 361): the wallet activity rows of the eighteen unprefixed ledger kinds Server
+ *  361 shows beside SK_* (LFA_HARVEST is BLOK_360_ROWS), each named as its source (tests/w-gecmis-362.test.ts LABELS);
+ *  listed unapproved (KARAR 81) for the next TR read. The empty-ledger pins count them out by name; then this list goes. */
+export const BLOK_362_ROWS: readonly string[] = [
+  'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD', 'IAP_GRANT',
+  'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD', 'VIP_STIPEND',
+  'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',
+].map((k) => `account:activity.kind.${k}`)
+
+/** Rows a later block listed and named (counted out of the empty-ledger pins): Web Blok 360 + Web Blok 362. */
+export const NAMED_LATER_ROWS: readonly string[] = [...BLOK_360_ROWS, ...BLOK_362_ROWS]

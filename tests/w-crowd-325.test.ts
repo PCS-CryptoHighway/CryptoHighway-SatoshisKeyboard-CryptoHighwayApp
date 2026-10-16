@@ -28,7 +28,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { BLOK_360_ROWS } from './helpers/tr-onay'
+import { NAMED_LATER_ROWS } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -170,9 +170,9 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
-    // Web Blok 360's row (helpers/tr-onay.ts BLOK_360_ROWS, w-hasat-360 H2) is a later block's, named; none of 325's.
+    // Web Blok 360's row and Web Blok 362's rows (helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_360_ROWS + BLOK_362_ROWS, w-hasat-360 H2 + w-gecmis-362 G4) are later blocks', named; none of 325's.
     const now = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(now).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_360_ROWS.includes(id))).toEqual([])
+    expect(Object.entries(now).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })

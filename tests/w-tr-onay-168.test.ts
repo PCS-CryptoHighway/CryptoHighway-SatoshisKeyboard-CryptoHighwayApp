@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_360_ROWS } from './helpers/tr-onay'
+import { NAMED_LATER_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -70,8 +70,8 @@ describe('O2 · the ledger after the reading (KARAR 81)', () => {
     for (const id of Object.keys(TEXT)) expect(read29.find((x) => x.id === id)?.hukum, id).toBe('ONAY')
     expect(ledger().filter((id) => id in TEXT)).toEqual([])
     // TR read 41 (karne/web/tr-onay-41/okuma.json) approved Blok 322's three rows: the ledger is empty, no exception.
-    // Web Blok 360's row is named in helpers/tr-onay.ts BLOK_360_ROWS (w-hasat-360 H2); any other row is a leak.
-    expect(ledger().filter((id) => !BLOK_360_ROWS.includes(id))).toEqual([])
+    // Web Blok 360's row and Web Blok 362's rows are named in helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_360_ROWS + BLOK_362_ROWS (w-hasat-360 H2 + w-gecmis-362 G4); any other row is a leak.
+    expect(ledger().filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
   })
   it('none of them is pending; each has EN and TR', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
