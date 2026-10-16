@@ -16,7 +16,8 @@ the ledger mutations (M15/M20/M23/M26/M30/M35/M36/M44/M47) add to the ledger as 
 nextReflexRoll line says reflex/refleks again, a §B-2 TR row not listed, another row leaks beside them, LASER takes a TR
 suffix, the named description (agent glossary) goes stale. M42-M47 TR read 58 §B-3: a HUD drop-roll line says «zar» again,
 a §B-3 row not listed, «zar» in another drop-roll line, the named forge dice exception stale, another row leaks.
-M48-M50 TR read 59 D-1: the shelf sentence back to the web order, its row not listed, the web head lost. M39-M41 TR read 57 §D D-2 (tests/w-cift-anahtar.test.ts): the
+M48-M50 TR read 59 D-1: the shelf sentence back to the web order, (read 60) its approved row back in the ledger, the
+web head lost. M39-M41 TR read 57 §D D-2 (tests/w-cift-anahtar.test.ts): the
 dead «VIRTUAL $» first definition of tr/appbar badge.virtual back, a same-value duplicate key in another catalog, the TR
 badge value changes.
 Controls (comments) must stay GREEN.
@@ -106,7 +107,7 @@ MUTATIONS = [
     ("M46", "RED", "read 58 §B-3: the named forge dice exception goes stale (Z2)", [("src/i18n/tr/forge.json", '"fairness.title": "DOĞRULANABİLİR ZAR"', '"fairness.title": "DOĞRULANABİLİR ATIŞ"')]),
     ("M47", "RED", "another lfk row leaks into the ledger (O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [_ledger(add=[("lfk", "reflex.nextRollValue")])]),
     ("M48", "RED", "read 59 D-1: the TR shelf sentence goes back to the web word order (B1, D1i)", [("src/i18n/tr/lfk.json", "kombosu ilk kez 10, 20, 30 ve 40'a ulaştığında", "kombosu 10, 20, 30 ve 40'a ilk ulaştığında")]),
-    ("M49", "RED", "read 59 D-1: the reworded TR row is not listed for read 60 (D1i-3)", [_ledger(drop=[("lfk", "items.empty")])]),
+    ("M49", "RED", "read 60: the approved items.empty row is back in the ledger (D1i-3, O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [_ledger(add=[("lfk", "items.empty")])]),
     ("M50", "RED", "read 59 D-1: the web head is lost (B1, D1i)", [("src/i18n/tr/lfk.json", '"items.empty": "Henüz eşya yok. Kombo kur:', '"items.empty": "Kombo kur:')]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
     ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),

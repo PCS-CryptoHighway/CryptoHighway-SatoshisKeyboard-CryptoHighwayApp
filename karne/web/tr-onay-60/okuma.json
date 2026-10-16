@@ -1,0 +1,13 @@
+{
+ "note": "Independent TR reading 60 (KARAR 81 c) of the one row TR read 59 D-1 listed (lfk:items.empty, the iOS sentence after the web head): ONAY, so it leaves the ledger and it is empty again. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-60-WEB-2026-10-16.md §A #1 · §L",
+ "anlik": "ae2b8cd",
+ "satirlar": [
+  {
+   "w": "60-1",
+   "id": "lfk:items.empty",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-60-WEB-2026-10-16.md"
+  }
+ ]
+}

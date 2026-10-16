@@ -42,7 +42,6 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_349_D1_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -582,10 +581,9 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
       ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
     )
   })
-  it('O2 the ledger holds no row TR reads 57, 58, 59 approved (only the later D-1 row, named); no older named set', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_349_D1_ROWS.includes(id))).toEqual([])
-    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_)?ROWS/)
+  it('O2 the ledger is empty (TR reads 57-60) and no named row set is left in the helper', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_|D1_)?ROWS/)
   })
 })
 
@@ -647,8 +645,8 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
     expect(read59.find((x) => x.id === 'livePlay:drops.nextReflexRoll')?.hukum).toBe('ONAY')
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    // items.empty is listed again for read 60 as a reworded sentence (TR read 59 D-1, BLOK_349_D1_ROWS), not as read 58's row
-    for (const x of r.satirlar) if (!BLOK_349_D1_ROWS.includes(x.id)) expect(rows, x.id).not.toContain(x.id)
+    // items.empty was listed again as a reworded sentence (TR read 59 D-1) and TR read 60 approved it: none is listed
+    for (const x of r.satirlar) expect(rows, x.id).not.toContain(x.id)
   })
   it('B4 none is pending; code names stay (KARAR 114 c)', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
@@ -741,9 +739,14 @@ describe('D1i · TR read 59 D-1: lfk:items.empty = web head + the iOS sentence',
       expect(ITEMS_HEAD[lang] + ios, lang).toBe(cat(lang, 'lfk')['items.empty'])
     }
   })
-  it('D1i-3 the TR row is listed unapproved for read 60 (KARAR 81), named BLOK_349_D1_ROWS; nothing else', () => {
+  it('D1i-3 TR read 60 approved the row (KARAR 81 c): record at ae2b8cd, ONAY, the ledger empty', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-60/okuma.json')
+    expect(r.anlik).toBe('ae2b8cd')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-60-WEB-2026-10-16\.md/)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+    expect(r.satirlar).toEqual([expect.objectContaining({ id: 'lfk:items.empty', hukum: 'ONAY' })])
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual(['lfk:items.empty'])
-    expect([...BLOK_349_D1_ROWS]).toEqual(['lfk:items.empty'])
+    expect(ledger.lfk ?? []).not.toContain('items.empty')
   })
 })
