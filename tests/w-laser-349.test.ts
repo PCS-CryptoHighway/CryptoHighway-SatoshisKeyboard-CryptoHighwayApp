@@ -647,7 +647,8 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
     expect(read59.find((x) => x.id === 'livePlay:drops.nextReflexRoll')?.hukum).toBe('ONAY')
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    for (const x of r.satirlar) expect(rows, x.id).not.toContain(x.id)
+    // items.empty is listed again for read 60 as a reworded sentence (TR read 59 D-1, BLOK_349_D1_ROWS), not as read 58's row
+    for (const x of r.satirlar) if (!BLOK_349_D1_ROWS.includes(x.id)) expect(rows, x.id).not.toContain(x.id)
   })
   it('B4 none is pending; code names stay (KARAR 114 c)', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')

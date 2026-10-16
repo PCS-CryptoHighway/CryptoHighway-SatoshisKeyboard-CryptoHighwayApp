@@ -19,7 +19,7 @@
   "items.unequip": "Çıkar",
   "items.emptySlot": "Boş yuva",
   "items.yours": "LFK EŞYALARIN · {{count}}",
-  "items.empty": "Henüz eşya yok. Kombo kur: bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
+  "items.empty": "Henüz eşya yok. Kombo kur: bir koşunun kombosu ilk kez 10, 20, 30 ve 40'a ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
   "items.meta": "{{rarity}} · No. {{serial}}",
   "items.coreNft": "Zincirde basılı eşya",
   "items.equipped": "KUŞANILI",
