@@ -42,6 +42,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
+import { BLOK_360_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -581,8 +582,9 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
       ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
     )
   })
-  it('O2 the ledger is empty (TR reads 57-60) and no named row set is left in the helper', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+  it('O2 the ledger holds no row (TR reads 57-60) but Web Blok 360\'s, named; no 349 named row set is left in the helper', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_360_ROWS.includes(id))).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_|D1_)?ROWS/)
   })
 })

@@ -59,3 +59,8 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
+
+/** Web Blok 360 (KARAR 112 + 113 b; Server Blok 359): the wallet activity row LFA_HARVEST says the card's name,
+ *  account:activity.kind.LFA_HARVEST «Laser Verimi» (= lfa.laser.yieldTitle, approved by TR read 55); listed unapproved
+ *  (KARAR 81) for the next TR read. The empty-ledger pins count it out by name; then this list goes. */
+export const BLOK_360_ROWS: readonly string[] = ['account:activity.kind.LFA_HARVEST']

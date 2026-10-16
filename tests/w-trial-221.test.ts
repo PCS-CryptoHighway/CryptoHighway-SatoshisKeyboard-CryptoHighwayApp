@@ -22,6 +22,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { BLOK_360_ROWS } from './helpers/tr-onay'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { API_BASE } from '../src/api/config'
 import { parseGuide, type ServerTrial } from '../src/api/ilerleme'
@@ -321,6 +322,7 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
     const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
     // TR reads 28 + 29 (karne/web/tr-onay-29/okuma.json) emptied the ledger: nothing this block left is listed.
     // TR read 41 (karne/web/tr-onay-41/okuma.json) approved Blok 322's three rows: no exception, any row is a leak.
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
+    // Web Blok 360's row, named in helpers/tr-onay.ts BLOK_360_ROWS (w-hasat-360 H2), is counted out; any other is a leak.
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !BLOK_360_ROWS.includes(id))).toEqual([])
   })
 })
