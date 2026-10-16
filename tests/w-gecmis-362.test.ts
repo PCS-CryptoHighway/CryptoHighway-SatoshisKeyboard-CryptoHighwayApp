@@ -15,6 +15,9 @@
 //   G5 the Server (cdd24ec6): every unprefixed kind the activity shows is one of the nineteen, and the two A-1 kinds
 //      really have several writers (the general label is measured, not assumed).
 //   G6 live language (KARAR 52): no negative or denial word in the new labels.
+//   G7 iOS parity (KARAR 57 + 103 a; iOS 363 `uyanis.cuzdan.hareket.*`, TR read 63): the web names the same 64 kinds as
+//      the iOS wallet sheet (Server enum 71 − 7 trace kinds), each with the same EN and TR bytes — iOS 293dcad6 with the
+//      four rows TR read 63 §B rewrote (B63). The nine SK_* kinds the web had not named (TR read 61 D-2) join here.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -48,16 +51,33 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   MINIGAME_REWARD: ['Game reward', 'Oyun ödülü'],
   SEASON_REWARD: ['Highway Pass reward', 'Highway Pass ödülü'],
   SEASON_PASS_GRANT: ['Premium Pass', 'Premium Pass'],
-  EVENT_REWARD: ['Live Event reward', 'Canlı Etkinlik ödülü'],
+  EVENT_REWARD: ['Live Events reward', 'Canlı Etkinlikler ödülü'],
   VIP_STIPEND: ['VIP stipend', 'VIP ödeneği'],
   ORDER_REWARD: ['Convergence win', 'Convergence galibiyeti'],
-  TRADE_SETTLEMENT: ['Trade settlement', 'Trade kapanışı'],
+  TRADE_SETTLEMENT: ['Trade settlement', 'İşlem kapanışı'],
   MARKET_FILL: ['Market fill', 'Piyasa dolumu'],
   SUBSCRIPTION_STIPEND: ['Subscription stipend', 'Abonelik ödeneği'],
   ADMIN_ADJUSTMENT: ['Balance correction', 'Bakiye düzeltmesi'],
+  // the nine SK_* kinds the web had not named (TR read 61 D-2), in the iOS sheet's words (TR read 63 §B for three)
+  SK_LEGEND_SHIELD: ['Daily shield', 'Günlük kalkan'],
+  SK_EVENT_PAYOUT: ['Event market payout', 'Olay piyasası ödemesi'],
+  SK_LFK_FORGE_COST: ['LFK + and reforge strike', 'LFK + ve reforge vuruşu'],
+  SK_M4_COSMETIC: ['Cosmetic reward', 'Kozmetik ödülü'],
+  SK_TRAIN_REWARD: ['Train reward', 'Train ödülü'],
+  SK_H2O_TOPUP: ['H2O purchase', 'H2O alımı'],
+  SK_AD_H2O: ['Ad H2O reward', 'Reklam H2O ödülü'],
+  SK_COIN_KASA_BUY: ['Live price desk buy', 'Canlı fiyat masası alımı'],
+  SK_COIN_KASA_SELL: ['Live price desk sell', 'Canlı fiyat masası satışı'],
+}
+/** TR read 63 §B: the four iOS rows rewritten on top of 293dcad6 — [old EN, old TR] at 293dcad6; the new bytes are LABELS. */
+const B63_OLD: Readonly<Record<string, readonly [string, string]>> = {
+  SK_LFK_FORGE_COST: ['LFK reforge strike', 'LFK reforge vuruşu'],
+  SK_M4_COSMETIC: ['Royale cosmetic', 'Royale kozmetiği'],
+  EVENT_REWARD: ['Live Event reward', 'Canlı Etkinlik ödülü'],
+  SK_LEGEND_SHIELD: ["Satoshi's Keyboard shield", "Satoshi's Keyboard kalkanı"],
 }
 const KINDS = Object.keys(LABELS)
-/** Web Blok 360 named LFA_HARVEST (its TR row approved by TR read 61); the other eighteen are this block's. */
+/** Web Blok 360 named LFA_HARVEST (its TR row approved by TR read 61); the other twenty-seven are this block's. */
 const NEW = KINDS.filter((k) => k !== 'LFA_HARVEST')
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
@@ -92,7 +112,7 @@ async function drawn(lang: 'en' | 'tr', kinds: string[]): Promise<string[]> {
 
 afterEach(() => setLang('en'))
 
-describe('G1 · the nineteen rows as drawn on the wallet page', () => {
+describe('G1 · the twenty-eight rows as drawn on the wallet page', () => {
   it('G1-1 EN: each kind reads its source name', async () => {
     expect(await drawn('en', KINDS)).toEqual(KINDS.map((k) => LABELS[k]![0]))
   })
@@ -106,7 +126,7 @@ describe('G1 · the nineteen rows as drawn on the wallet page', () => {
 })
 
 describe('G2 · named once, never the fallback', () => {
-  it('G2-1 ACTIVITY_KINDS names each of the nineteen exactly once', async () => {
+  it('G2-1 ACTIVITY_KINDS names each of the twenty-eight exactly once', async () => {
     const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
     for (const k of KINDS) expect((ACTIVITY_KINDS as readonly string[]).filter((x) => x === k), k).toHaveLength(1)
   })
@@ -156,7 +176,7 @@ describe('G3 · one product, one name (the web\'s own words)', () => {
 })
 
 describe('G4 · TR rows listed unapproved (KARAR 81)', () => {
-  it('G4-1 BLOK_362_ROWS names the eighteen new TR rows; each is in the ledger, none pending', () => {
+  it('G4-1 BLOK_362_ROWS names the twenty-seven new TR rows; each is in the ledger, none pending', () => {
     expect([...BLOK_362_ROWS]).toEqual(NEW.map((k) => `account:activity.kind.${k}`))
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').account ?? []
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json').account ?? []
@@ -180,7 +200,7 @@ describe.skipIf(!SERVER_HERE || show(SERVER, S361, 'package.json') == null)(`G5 
     const outside = [...m![1]!.matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]!)
     expect(service).toMatch(/kind: \{ notIn: \[\.\.\.ETKINLIK_DISI_TURLERI\] \}/)
     const shown = enumKinds().filter((k) => !k.startsWith('SK_') && !outside.includes(k))
-    expect([...shown].sort()).toEqual([...KINDS].sort())
+    expect([...shown].sort()).toEqual(KINDS.filter((k) => !k.startsWith('SK_')).sort())
   })
   it('G5-2 A-1: GENERIC_REWARD and MINIGAME_REWARD each have more than one writer, so their label names no single source', () => {
     const writers = (kind: string) =>
@@ -192,6 +212,50 @@ describe.skipIf(!SERVER_HERE || show(SERVER, S361, 'package.json') == null)(`G5 
     expect(writers('MINIGAME_REWARD').length).toBeGreaterThan(1)
     for (const k of ['GENERIC_REWARD', 'MINIGAME_REWARD']) {
       for (const label of LABELS[k]!) expect(label, k).not.toMatch(/sefer|what remains|defter|strike|fight|arena|merge|fall/i)
+    }
+  })
+})
+
+describe.skipIf(!SERVER_HERE || show(SERVER, S361, 'package.json') == null)(`G5' · every shown kind is named (${S361})`, () => {
+  it("G5-3 enum 71 − 7 trace kinds = 64 = ACTIVITY_KINDS: no kind the activity shows reads Game activity", async () => {
+    let body = show(SERVER, S361, 'src/features/memoryCore/economy.service.ts')!.split('export type EconomyMutationKind =')[1]!
+    body = body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').split(';')[0]!
+    const all = [...body.matchAll(/\|\s*'([A-Z0-9_]+)'/g)].map((m) => m[1]!)
+    const service = show(SERVER, S361, 'src/features/sk-cuzdan/cuzdan.service.ts')!
+    const outside = [...service.match(/export const ETKINLIK_DISI_TURLERI[^=]*=\s*\[([^\]]*)\]/)![1]!.matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]!)
+    expect([all.length, outside.length]).toEqual([71, 7])
+    const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
+    expect([...ACTIVITY_KINDS].sort()).toEqual(all.filter((k) => !outside.includes(k)).sort())
+  })
+})
+
+const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS'))
+const IOS_REF = process.env.SK_IOS_GECMIS_REF ?? '293dcad6' // iOS origin/sk-ios-gecmis-363
+const iosSheet = (lang: 'en' | 'tr'): Record<string, string> | null => {
+  const t = show(IOS, IOS_REF, `CryptoHighway/Localization/${lang}.lproj/SKUyanis.strings`)
+  if (t == null) return null
+  return Object.fromEntries([...t.matchAll(/^"uyanis\.cuzdan\.hareket\.([A-Za-z0-9_]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map((m) => [m[1]!, m[2]!.replace(/\\"/g, '"')]))
+}
+
+describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF} + TR read 63 §B)`, () => {
+  const KIND = /^[A-Z0-9_]+$/
+  it('G7-1 the iOS sheet names the same 64 kinds as ACTIVITY_KINDS', async () => {
+    const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
+    expect(Object.keys(iosSheet('en')!).filter((k) => KIND.test(k)).sort()).toEqual([...ACTIVITY_KINDS].sort())
+    expect(ACTIVITY_KINDS).toHaveLength(64)
+  })
+  it('G7-2 every label = the iOS byte, EN and TR (the four §B rows: the new byte; iOS still holds the old one or the new)', () => {
+    for (const [i, lang] of (['en', 'tr'] as const).entries()) {
+      const ios = iosSheet(lang)!
+      const web = cat(lang, 'account')
+      for (const k of Object.keys(ios).filter((x) => KIND.test(x))) {
+        const old = B63_OLD[k]
+        if (old) {
+          expect([old[i], LABELS[k]![i]], `${lang} ${k} iOS`).toContain(ios[k])
+          expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(LABELS[k]![i])
+        } else expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(ios[k])
+      }
+      expect(web['activity.kind.other'], `${lang} fallback`).toBe(ios['diger'])
     }
   })
 })
