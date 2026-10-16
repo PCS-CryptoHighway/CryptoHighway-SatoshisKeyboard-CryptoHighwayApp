@@ -1,0 +1,25 @@
+{
+ "note": "Independent TR reading 59 (KARAR 81 c) of the three rows TR read 58 left listed (§B-2 the next drop roll «atış», §B-3 the reflex HUD drop roll «atış»): all three ONAY, so they leave the ledger and it is empty again. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-59-2026-10-16.md §A #4–#6 · §L",
+ "anlik": "cebc292",
+ "satirlar": [
+  {
+   "w": "59-4",
+   "id": "lfk:reflex.nextRoll",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-59-2026-10-16.md"
+  },
+  {
+   "w": "59-5",
+   "id": "lfk:reflex.rollsDone",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-59-2026-10-16.md"
+  },
+  {
+   "w": "59-6",
+   "id": "livePlay:drops.nextReflexRoll",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-59-2026-10-16.md"
+  }
+ ]
+}

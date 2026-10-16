@@ -28,7 +28,6 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { BLOK_349_B2_ROWS, BLOK_349_B3_ROWS } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -170,9 +169,7 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
-    // TR read 57 §B-2's rows (helpers/tr-onay.ts BLOK_349_B2_ROWS + B3_ROWS, w-laser-349 B3/Z3) are a later block's, named; none of 325's.
-    const now = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(now).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => ![...BLOK_349_B2_ROWS, ...BLOK_349_B3_ROWS].includes(id))).toEqual([])
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })

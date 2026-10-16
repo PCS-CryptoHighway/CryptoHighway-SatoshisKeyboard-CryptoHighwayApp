@@ -45,21 +45,13 @@ const record57 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // (they left the ledger), livePlay:drops.nextReflexRoll DÜZELT (rewritten, still listed): karne/web/tr-onay-58/okuma.json.
 const record58 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-58/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58. */
+// TR read 59 (2026-10-16) approved the three rows read 58 left listed (§B-2 livePlay:drops.nextReflexRoll, §B-3
+// lfk:reflex.nextRoll / rollsDone): karne/web/tr-onay-59/okuma.json; the ledger is empty again and the named
+// exceptions that held them (BLOK_349_B2_ROWS, BLOK_349_B3_ROWS) are gone.
+const record59 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-59/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
-
-/** TR read 57 §B-2 (KARAR 114 a + 57; DENETIM-TR-ONAY-57-2026-10-16.md §B-2; KARAR 81: the writer does not approve):
- *  the web lines that still named the SK LFK run "reflex" / «refleks» say LASER, listed unapproved. The empty-ledger
- *  pins (w-trial-221 I2, w-tr-onay-168 O2, w-rol-322 R3, w-kesme-330, w-crowd-325 B3) count exactly these out, by
- *  name; any other row is still a leak. TR read 58 approved items.empty and grade.reflex (gone from here) and rewrote
- *  drops.nextReflexRoll (§B-2 «atış»): it stays until the next reading; then this list goes. */
-export const BLOK_349_B2_ROWS: readonly string[] = ['livePlay:drops.nextReflexRoll']
-
-/** TR read 58 §B-3 (orkestra KARAR; KARAR 57 + 58 b: the drop roll is «atış», «zar» is the forge's dice; the HUD label
- *  sits beside ⓘ lfa.drops): the reflex HUD's two drop-roll lines, iOS laser.hud.nextDrop(.done) bytes, listed
- *  unapproved (KARAR 81). The empty-ledger pins count them out by name with BLOK_349_B2_ROWS; the next reading takes
- *  them out; then this list goes. */
-export const BLOK_349_B3_ROWS: readonly string[] = ['lfk:reflex.nextRoll', 'lfk:reflex.rollsDone']

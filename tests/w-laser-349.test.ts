@@ -31,7 +31,7 @@
 //   Z  TR read 58 §B-3 (orkestra KARAR; KARAR 57 + 58 b): the drop roll is «atış»; «zar» is the forge's dice (an object).
 //      The reflex HUD lines lfk:reflex.nextRoll / rollsDone (beside ⓘ lfa.drops) = iOS laser.hud.nextDrop(.done) §B-3
 //      bytes; outside the ⓘ mirror (info.json, D-1) no TR value in the drop-roll role says «zar»: «zar» only in the named
-//      forge / pack dice lines (self-closing); the two TR rows listed unapproved.
+//      forge / pack dice lines (self-closing); the two TR rows were listed and TR read 59 approved them.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -42,7 +42,6 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_349_B2_ROWS, BLOK_349_B3_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -582,10 +581,9 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
       ['account:game.usd', 'account:wallet.eyebrow', 'liveForge:recipe.usd', ...Object.keys(L4).map((k) => `lfk:${k}`)].sort(),
     )
   })
-  it('O2 the ledger holds no row of read 57 (only the later §B-2 rows, named) and the helper has no D-2 set', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => ![...BLOK_349_B2_ROWS, ...BLOK_349_B3_ROWS].includes(id))).toEqual([])
-    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_)?ROWS/)
+  it('O2 the ledger is empty (TR reads 57, 58, 59) and no named row set is left in the helper', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_)?ROWS/)
   })
 })
 
@@ -629,7 +627,7 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
     // self-closing: the named description still carries the word (else the exception is stale)
     expect(hits.filter((h) => REFLEX_DESCRIPTION.includes(h)).sort()).toEqual([...REFLEX_DESCRIPTION].sort())
   })
-  it('B3 TR read 58: items.empty + grade.reflex ONAY left the ledger; drops.nextReflexRoll DÜZELT stays, named BLOK_349_B2_ROWS', () => {
+  it('B3 TR read 58: items.empty + grade.reflex ONAY, drops.nextReflexRoll DÜZELT; TR read 59 approved it; none listed', () => {
     const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-58/okuma.json')
     expect(r.anlik).toBe('2e21ed1')
     expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-58-2026-10-16\.md/)
@@ -641,10 +639,12 @@ describe('B · TR read 57 §B-2: the three lines left out of L4 say LASER', () =
       'livePlay:drops.nextReflexRoll': 'DÜZELT',
       'livePlay:grade.reflex': 'ONAY',
     })
+    // TR read 59 approved the rewritten DÜZELT row: none of the three is listed any more
+    const read59 = json<{ satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-59/okuma.json').satirlar
+    expect(read59.find((x) => x.id === 'livePlay:drops.nextReflexRoll')?.hukum).toBe('ONAY')
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     const rows = Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
-    for (const x of r.satirlar) expect(rows.includes(x.id), x.id).toBe(x.hukum !== 'ONAY')
-    expect([...BLOK_349_B2_ROWS]).toEqual(['livePlay:drops.nextReflexRoll'])
+    for (const x of r.satirlar) expect(rows, x.id).not.toContain(x.id)
   })
   it('B4 none is pending; code names stay (KARAR 114 c)', () => {
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
@@ -701,9 +701,15 @@ describe('Z · TR read 58 §B-3: the drop roll is «atış», «zar» is the for
       expect(cat('tr', ns)[k], id).not.toMatch(ZAR)
     }
   })
-  it('Z3 the two TR rows are listed unapproved (KARAR 81), named BLOK_349_B3_ROWS', () => {
+  it('Z3 TR read 59 approved the ledger at cebc292 (KARAR 81 c): record in ledger order, all ONAY, none listed', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string }> }>('karne/web/tr-onay-59/okuma.json')
+    expect(r.anlik).toBe('cebc292')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-59-2026-10-16\.md/)
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
+    expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual([...Object.keys(B3).map((k) => `lfk:${k}`), 'livePlay:drops.nextReflexRoll'].sort())
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    for (const k of Object.keys(B3)) expect(ledger.lfk ?? [], k).toContain(k)
-    expect([...BLOK_349_B3_ROWS].sort()).toEqual(Object.keys(B3).map((k) => `lfk:${k}`).sort())
+    for (const k of Object.keys(B3)) expect(ledger.lfk ?? [], k).not.toContain(k)
   })
 })
