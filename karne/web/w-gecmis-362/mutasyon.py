@@ -9,7 +9,8 @@ streak. M6 the quest row says the old singular «Günlük Görev». M7 an A-1 ki
 M8 a label falls back to "Game activity". M9 a TR row not listed. M10 another row leaks into the ledger. M11 a row
 marked pending. M12 a TR key missing (EN shown in TR). M13 two kinds share one name (MARKET_FILL = TRADE_SETTLEMENT).
 M14 a denial word in a label (ADMIN_ADJUSTMENT). M15 a kind named twice in ACTIVITY_KINDS. M16 a Convergence win
-reads as profit («kazancı», KARAR 59 m).
+reads as profit («kazancı», KARAR 59 m). M17 a nine-SK label off the iOS byte. M18 a TR read 63 §B row back on the old
+iOS byte. M19 a nine-SK kind not named. M20 TRADE_SETTLEMENT back to «Trade kapanışı» (KARAR 103 a).
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SERVER = os.environ.get("SK_SERVER_DIR", str((ROOT / ".." / "Server").resolve()))
 if not (Path(SERVER) / ".git").exists():
     print(f"NOT MEASURED - no Server checkout at SK_SERVER_DIR ({SERVER})"); sys.exit(2)
-ENV = {**os.environ, "SK_SERVER_DIR": SERVER}
+ENV = {**os.environ, "SK_SERVER_DIR": SERVER}  # iOS: SK_IOS_DIR (default ../IOS), ref SK_IOS_GECMIS_REF (default 293dcad6)
 W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i18n/tr/account.json", "src/i18n/tr-onaysiz.json", "src/i18n/tr-pending.json"
 G = "tests/w-gecmis-362.test.ts"
 TESTS = [G, "tests/canli-dil.test.ts", "tests/w-hasat-360.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts",
@@ -36,7 +37,7 @@ LAST = '    "activity.kind.ADMIN_ADJUSTMENT"\n'
 MUTATIONS = [
     ("M1", "RED", "VIP_STIPEND not named: the row reads Game activity (G1, G2-1)", [(W, "  'VIP_STIPEND', ", "  ")]),
     ("M2", "RED", "an EN label off its source: Season reward (G1-1)", [(ENA, '"activity.kind.SEASON_REWARD": "Highway Pass reward"', '"activity.kind.SEASON_REWARD": "Season reward"')]),
-    ("M3", "RED", "a TR label off the screen word: Live Events (G1-2)", [(TRA, '"activity.kind.EVENT_REWARD": "Canlı Etkinlik ödülü"', '"activity.kind.EVENT_REWARD": "Live Events ödülü"')]),
+    ("M3", "RED", "a TR label off the screen word: Live Events (G1-2)", [(TRA, '"activity.kind.EVENT_REWARD": "Canlı Etkinlikler ödülü"', '"activity.kind.EVENT_REWARD": "Live Events ödülü"')]),
     ("M4", "RED", "Daily Op TR loses the KARAR 65 name (G1-2, G3-1, canli-dil)", [(TRA, '"activity.kind.DAILY_CHALLENGE_REWARD": "Günlük Operasyon ödülü"', '"activity.kind.DAILY_CHALLENGE_REWARD": "Günlük Meydan Okuma ödülü"')]),
     ("M5", "RED", "the CH streak reads apart from the SK streak (G1-1, G2-3, G3-2)", [(ENA, '"activity.kind.STREAK_DAILY_REWARD": "Daily Streak reward"', '"activity.kind.STREAK_DAILY_REWARD": "Streak reward"')]),
     ("M6", "RED", "the quest row says the old singular «Günlük Görev» (G1-2, G3-3, canli-dil)", [(TRA, '"activity.kind.QUEST_REWARD": "Günlük Görevler ödülü"', '"activity.kind.QUEST_REWARD": "Günlük Görev ödülü"')]),
@@ -50,6 +51,10 @@ MUTATIONS = [
     ("M14", "RED", "a denial word in a label (G6-1)", [(TRA, '"activity.kind.ADMIN_ADJUSTMENT": "Bakiye düzeltmesi"', '"activity.kind.ADMIN_ADJUSTMENT": "Sahte bakiye düzeltmesi"')]),
     ("M15", "RED", "a kind named twice in ACTIVITY_KINDS (G2-1)", [(W, "'ADMIN_ADJUSTMENT',\n] as const", "'ADMIN_ADJUSTMENT', 'IAP_GRANT',\n] as const")]),
     ("M16", "RED", "a Convergence win reads as profit, «kazancı» (G1-2, G3-4)", [(TRA, '"activity.kind.ORDER_REWARD": "Convergence galibiyeti"', '"activity.kind.ORDER_REWARD": "Convergence kazancı"')]),
+    ("M17", "RED", "a nine-SK label off the iOS byte: Vault buy (G1-1, G7-2)", [(ENA, '"activity.kind.SK_COIN_KASA_BUY": "Live price desk buy"', '"activity.kind.SK_COIN_KASA_BUY": "Vault buy"')]),
+    ("M18", "RED", "a §B row back on the old iOS byte: Royale kozmetiği (G1-2, G7-2)", [(TRA, '"activity.kind.SK_M4_COSMETIC": "Kozmetik ödülü"', '"activity.kind.SK_M4_COSMETIC": "Royale kozmetiği"')]),
+    ("M19", "RED", "a nine-SK kind not named: reads Game activity (G1, G2-1, G5-3, G7-1)", [(W, "'SK_TRAIN_REWARD', ", "")]),
+    ("M20", "RED", "TRADE_SETTLEMENT TR back to «Trade kapanışı» (G1-2, G7-2)", [(TRA, '"activity.kind.TRADE_SETTLEMENT": "İşlem kapanışı"', '"activity.kind.TRADE_SETTLEMENT": "Trade kapanışı"')]),
     ("C1", "GREEN", "control: a comment in the guard", [(G, "const S361 = ", "// control\nconst S361 = ")]),
     ("C2", "GREEN", "control: a comment in the wallet", [(W, "function ActivityRow(", "// control\nfunction ActivityRow(")]),
 ]

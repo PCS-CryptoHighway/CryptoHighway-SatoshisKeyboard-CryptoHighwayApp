@@ -18,7 +18,8 @@ import { currentLang } from '../i18n/lang'
 // change comes from (KARAR 115 §4.3): LFA_HARVEST is the Laser card's "Laser Yield" (KARAR 112 + 113 b, Web Blok 360),
 // DAILY_CHALLENGE_REWARD the Daily Op (KARAR 65)... GENERIC_REWARD (SEFER, WHAT REMAINS) and MINIGAME_REWARD (First
 // Strike, Fight Arena, Merge Fall) have several sources the row does not tell apart (§6 A-1), so their names are
-// general and true. A kind not listed here reads "Game activity".
+// general and true. Every label is the iOS wallet sheet's word for the same kind, byte for byte (uyanis.cuzdan.hareket.*,
+// iOS 363; KARAR 57 + 103 a). A kind not listed here reads "Game activity".
 export const ACTIVITY_KINDS = [
   'SK_STARTER_PACK', 'SK_STARTER_KIT', 'SK_FORGE_COST', 'SK_PACK_OPEN', 'SK_PACK_BUYBACK', 'SK_CUTOFF_REWARD',
   'SK_STREAK_REWARD', 'SK_QUEST_REWARD', 'SK_TRIAL', 'SK_POSITION_OPEN', 'SK_POSITION_CLOSE', 'SK_ARCADE_STAKE',
@@ -26,6 +27,8 @@ export const ACTIVITY_KINDS = [
   'SK_EVENT_REFUND', 'SK_MANIP_OPEN', 'SK_MANIP_CLOSE', 'SK_TOKEN_TRADE', 'SK_LAUNCH_FEE', 'SK_CREATOR_FEES',
   'SK_LEGEND_CLAIM', 'SK_VOTE_LOCK', 'SK_VOTE_RETURN', 'SK_FOCUS_STAKE', 'SK_FOCUS_PAYOUT', 'SK_LFK_REWARD',
   'SK_MERGE_FALL_REWARD', 'SK_BTC_FALL_PAYOUT', 'SK_INVITE_REWARD', 'SK_GIFT_SEND', 'SK_GIFT_CLAIM', 'SK_GIFT_RETURN',
+  'SK_LEGEND_SHIELD', 'SK_EVENT_PAYOUT', 'SK_LFK_FORGE_COST', 'SK_M4_COSMETIC', 'SK_TRAIN_REWARD', 'SK_H2O_TOPUP',
+  'SK_AD_H2O', 'SK_COIN_KASA_BUY', 'SK_COIN_KASA_SELL',
   'LFA_HARVEST', 'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD',
   'IAP_GRANT', 'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD',
   'VIP_STIPEND', 'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',

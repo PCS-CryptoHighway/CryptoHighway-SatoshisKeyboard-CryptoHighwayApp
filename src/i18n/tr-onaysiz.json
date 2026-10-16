@@ -17,6 +17,15 @@
     "activity.kind.TRADE_SETTLEMENT",
     "activity.kind.MARKET_FILL",
     "activity.kind.SUBSCRIPTION_STIPEND",
-    "activity.kind.ADMIN_ADJUSTMENT"
+    "activity.kind.ADMIN_ADJUSTMENT",
+    "activity.kind.SK_LEGEND_SHIELD",
+    "activity.kind.SK_EVENT_PAYOUT",
+    "activity.kind.SK_LFK_FORGE_COST",
+    "activity.kind.SK_M4_COSMETIC",
+    "activity.kind.SK_TRAIN_REWARD",
+    "activity.kind.SK_H2O_TOPUP",
+    "activity.kind.SK_AD_H2O",
+    "activity.kind.SK_COIN_KASA_BUY",
+    "activity.kind.SK_COIN_KASA_SELL"
   ]
 }

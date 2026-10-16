@@ -31,7 +31,7 @@ ROW = '    "activity.kind.LFA_HARVEST"'
 LAST = '    "activity.kind.ADMIN_ADJUSTMENT"\n'  # Web Blok 362's last ledger row
 
 MUTATIONS = [
-    ("M1", "RED", "LFA_HARVEST not named: the row reads Game activity (H1-1, H1-3, H3)", [(W, "  'LFA_HARVEST',\n", "")]),
+    ("M1", "RED", "LFA_HARVEST not named: the row reads Game activity (H1-1, H1-3, H3)", [(W, "'LFA_HARVEST', 'DAILY_CHALLENGE_REWARD'", "'DAILY_CHALLENGE_REWARD'")]),
     ("M2", "RED", "the EN label off the card's word (H1-1, H2-1)", [(ENA, '"activity.kind.LFA_HARVEST": "Laser Yield"', '"activity.kind.LFA_HARVEST": "Laser Harvest"')]),
     ("M3", "RED", "the TR label off the card's word (H1-1, H2-1)", [(TRA, '"activity.kind.LFA_HARVEST": "Laser Verimi"', '"activity.kind.LFA_HARVEST": "Lazer Hasadı"')]),
     ("M4", "RED", "read 61: the approved row is back in the ledger (H2-2, 221, 168, 322, 325, 330, 349)", [(L, '{\n  "account": [\n', '{\n  "account": [\n' + ROW + ',\n')]),
