@@ -50,7 +50,7 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   SEASON_PASS_GRANT: ['Premium Pass', 'Premium Pass'],
   EVENT_REWARD: ['Live Event reward', 'Canlı Etkinlik ödülü'],
   VIP_STIPEND: ['VIP stipend', 'VIP ödeneği'],
-  ORDER_REWARD: ['Convergence win', 'Convergence kazancı'],
+  ORDER_REWARD: ['Convergence win', 'Convergence galibiyeti'],
   TRADE_SETTLEMENT: ['Trade settlement', 'Trade kapanışı'],
   MARKET_FILL: ['Market fill', 'Piyasa dolumu'],
   SUBSCRIPTION_STIPEND: ['Subscription stipend', 'Abonelik ödeneği'],
@@ -146,7 +146,11 @@ describe('G3 · one product, one name (the web\'s own words)', () => {
     expect(cat('en', 'account')['activity.kind.QUEST_REWARD']).toMatch(/^Daily Quests /)
     expect(cat('tr', 'account')['activity.kind.QUEST_REWARD']).toMatch(/^Günlük Görevler /)
   })
-  it('G3-4 Laser Yield keeps the card title (KARAR 112, Web Blok 360)', () => {
+  it('G3-4 KARAR 59 m: «kazanç» is profit only; a Convergence win is a «galibiyet» (TR read 61 §B-2 ii)', () => {
+    expect(cat('tr', 'account')['activity.kind.ORDER_REWARD']).toBe('Convergence galibiyeti')
+    for (const k of NEW) expect(cat('tr', 'account')[`activity.kind.${k}`], k).not.toMatch(/kazanç/iu)
+  })
+  it('G3-5 Laser Yield keeps the card title (KARAR 112, Web Blok 360)', () => {
     for (const lang of ['en', 'tr'] as const) expect(cat(lang, 'account')['activity.kind.LFA_HARVEST'], lang).toBe(cat(lang, 'account')['lfa.laser.yieldTitle'])
   })
 })
