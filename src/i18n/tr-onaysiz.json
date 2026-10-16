@@ -1,4 +1,8 @@
 {
+  "lfk": [
+    "reflex.nextRoll",
+    "reflex.rollsDone"
+  ],
   "livePlay": [
     "drops.nextReflexRoll"
   ]

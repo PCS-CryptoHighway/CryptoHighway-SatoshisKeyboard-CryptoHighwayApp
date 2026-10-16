@@ -40,6 +40,8 @@ const REWORDED_349: readonly string[] = [
   ...['tab.reflex', 'runs.reflex', 'focus.reflexOnly', 'focus.banner.reflexOnly'].flatMap((k) => [`en/lfk.json ${k}`, `tr/lfk.json ${k}`]),
   // TR read 57 §B-2 (w-laser-349 B1 pins the text): three more lines name the run LASER.
   ...['lfk.json items.empty', 'livePlay.json drops.nextReflexRoll', 'livePlay.json grade.reflex'].flatMap((fk) => [`en/${fk}`, `tr/${fk}`]),
+  // TR read 58 §B-3 (w-laser-349 Z1 pins the text): the HUD drop roll says «atış».
+  'tr/lfk.json reflex.nextRoll', 'tr/lfk.json reflex.rollsDone',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,

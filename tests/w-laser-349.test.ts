@@ -696,7 +696,8 @@ describe('Z · TR read 58 §B-3: the drop roll is «atış», «zar» is the for
     expect(hits.filter((h) => FORGE_DICE.includes(h)).sort()).toEqual([...FORGE_DICE].sort())
     for (const id of DROP_ROLL) {
       const [ns, k] = id.split(':') as [string, string]
-      expect(cat('tr', ns)[k], id).toMatch(/atış/iu)
+      // JS case folding maps I to i, not ı (the TR sayım tuzağı): both cases spelled out
+      expect(cat('tr', ns)[k], id).toMatch(/atış|ATIŞ/u)
       expect(cat('tr', ns)[k], id).not.toMatch(ZAR)
     }
   })
