@@ -57,7 +57,7 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   ADMIN_ADJUSTMENT: ['Balance correction', 'Bakiye düzeltmesi'],
 }
 const KINDS = Object.keys(LABELS)
-/** Web Blok 360 named LFA_HARVEST (its row is BLOK_360_ROWS); the other eighteen are this block's. */
+/** Web Blok 360 named LFA_HARVEST (its TR row approved by TR read 61); the other eighteen are this block's. */
 const NEW = KINDS.filter((k) => k !== 'LFA_HARVEST')
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))

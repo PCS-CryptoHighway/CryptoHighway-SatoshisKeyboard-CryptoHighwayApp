@@ -1,6 +1,5 @@
 {
   "account": [
-    "activity.kind.LFA_HARVEST",
     "activity.kind.DAILY_CHALLENGE_REWARD",
     "activity.kind.DAILY_RETURN_REWARD",
     "activity.kind.STREAK_DAILY_REWARD",

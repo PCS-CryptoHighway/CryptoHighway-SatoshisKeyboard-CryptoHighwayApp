@@ -54,19 +54,19 @@ const record59 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // the ledger is empty again and the named exception that held it (BLOK_349_D1_ROWS) is gone.
 const record60 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-60/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60. */
+// TR read 61 (2026-10-16) approved the one web row Web Blok 360 listed (account:activity.kind.LFA_HARVEST «Laser Verimi»):
+// karne/web/tr-onay-61/okuma.json; it left the ledger and the named exception that held it (BLOK_360_ROWS) is gone.
+const record61 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/tr-onay-61/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61. */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
-/** Web Blok 360 (KARAR 112 + 113 b; Server Blok 359): the wallet activity row LFA_HARVEST says the card's name,
- *  account:activity.kind.LFA_HARVEST «Laser Verimi» (= lfa.laser.yieldTitle, approved by TR read 55); listed unapproved
- *  (KARAR 81) for the next TR read. The empty-ledger pins count it out by name; then this list goes. */
-export const BLOK_360_ROWS: readonly string[] = ['account:activity.kind.LFA_HARVEST']
 
 /** Web Blok 362 (KARAR 115 S2; Server Blok 361): the wallet activity rows of the eighteen unprefixed ledger kinds Server
- *  361 shows beside SK_* (LFA_HARVEST is BLOK_360_ROWS), each named as its source (tests/w-gecmis-362.test.ts LABELS);
+ *  361 shows beside SK_* (LFA_HARVEST was Web Blok 360's, approved by TR read 61), each named as its source (tests/w-gecmis-362.test.ts LABELS);
  *  listed unapproved (KARAR 81) for the next TR read. The empty-ledger pins count them out by name; then this list goes. */
 export const BLOK_362_ROWS: readonly string[] = [
   'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD', 'IAP_GRANT',
@@ -74,5 +74,6 @@ export const BLOK_362_ROWS: readonly string[] = [
   'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',
 ].map((k) => `account:activity.kind.${k}`)
 
-/** Rows a later block listed and named (counted out of the empty-ledger pins): Web Blok 360 + Web Blok 362. */
-export const NAMED_LATER_ROWS: readonly string[] = [...BLOK_360_ROWS, ...BLOK_362_ROWS]
+/** Rows a later block listed and named (counted out of the empty-ledger pins): Web Blok 362 (Web Blok 360's row left
+ *  with TR read 61). */
+export const NAMED_LATER_ROWS: readonly string[] = [...BLOK_362_ROWS]

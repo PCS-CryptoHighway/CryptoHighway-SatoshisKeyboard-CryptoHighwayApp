@@ -322,7 +322,7 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
     const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
     // TR reads 28 + 29 (karne/web/tr-onay-29/okuma.json) emptied the ledger: nothing this block left is listed.
     // TR read 41 (karne/web/tr-onay-41/okuma.json) approved Blok 322's three rows: no exception, any row is a leak.
-    // Web Blok 360's row and Web Blok 362's rows, named in helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_360_ROWS + BLOK_362_ROWS (w-hasat-360 H2 + w-gecmis-362 G4), are counted out; any other is a leak.
+    // Web Blok 362's rows (360's row left with TR read 61), named in helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_362_ROWS (w-gecmis-362 G4), are counted out; any other is a leak.
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
   })
 })

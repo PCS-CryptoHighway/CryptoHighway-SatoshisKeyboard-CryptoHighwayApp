@@ -6,7 +6,7 @@
 // so the label is harmless; an unknown kind still reads "Game activity" / «Oyun hareketi».
 //   H1 the row as drawn on the wallet page, EN and TR; an unknown kind keeps the fallback.
 //   H2 one name: activity.kind.LFA_HARVEST = lfa.laser.yieldTitle, EN and TR; the TR line listed unapproved (KARAR 81),
-//      named BLOK_360_ROWS; not pending.
+//      TR read 61 approved it (karne/web/tr-onay-61): out of the ledger, not pending.
 //   H3 the Server (78a644fd): every kind it adds beside SK_* is one the web names.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -16,7 +16,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { BLOK_360_ROWS } from './helpers/tr-onay'
+import { listedOrRead } from './helpers/tr-onay'
 
 vi.mock('../src/components/layout/AppBar', () => ({ AppBar: () => null }))
 // SSR reads a zustand store's initial state (useSyncExternalStore server snapshot): the wallet answer is handed in here.
@@ -85,9 +85,9 @@ describe('H2 · one name (KARAR 112, 113 b)', () => {
     expect(cat('en', 'account')['activity.kind.LFA_HARVEST']).toBe('Laser Yield')
     expect(cat('tr', 'account')['activity.kind.LFA_HARVEST']).toBe('Laser Verimi')
   })
-  it('H2-2 the TR row is listed unapproved (KARAR 81), named BLOK_360_ROWS; not pending', () => {
-    expect([...BLOK_360_ROWS]).toEqual(['account:activity.kind.LFA_HARVEST'])
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').account ?? []).toContain('activity.kind.LFA_HARVEST')
+  it('H2-2 the TR row was listed (KARAR 81) and TR read 61 approved it: out of the ledger, not pending, read ONAY', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').account ?? []).not.toContain('activity.kind.LFA_HARVEST')
+    expect(listedOrRead('account', 'activity.kind.LFA_HARVEST')).toBe(true)
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').account ?? []).not.toContain('activity.kind.LFA_HARVEST')
   })
 })

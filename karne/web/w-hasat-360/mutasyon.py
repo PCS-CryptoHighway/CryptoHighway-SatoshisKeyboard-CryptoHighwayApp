@@ -4,7 +4,8 @@
 w-rol-322 R3, w-crowd-325 B3, w-kesme-330 and w-laser-349 O2 that count the named row out) mutation run (Web Blok 360:
 KARAR 112 + 113 b, the LFA_HARVEST wallet activity row says the card's name).
 M1 the kind not named (reads "Game activity"). M2 the EN label off the card's word. M3 the TR label off the card's word.
-M4 the TR row not listed. M5 another row leaks into the ledger beside the named one. M6 the fallback lost: an unknown
+M4 (since TR read 61) the approved row is back in the ledger. M5 another row leaks into the ledger beside the named
+ones. M6 the fallback lost: an unknown
 kind reads its raw key. M7 the row marked pending. M8 the TR key missing (EN shown in TR).
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
@@ -27,13 +28,14 @@ W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i
 TESTS = ["tests/w-hasat-360.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts", "tests/w-rol-322.test.ts",
          "tests/w-crowd-325.test.ts", "tests/w-kesme-330.test.ts", "tests/w-laser-349.test.ts"]
 ROW = '    "activity.kind.LFA_HARVEST"'
+LAST = '    "activity.kind.ADMIN_ADJUSTMENT"\n'  # Web Blok 362's last ledger row
 
 MUTATIONS = [
     ("M1", "RED", "LFA_HARVEST not named: the row reads Game activity (H1-1, H1-3, H3)", [(W, "  'LFA_HARVEST',\n", "")]),
     ("M2", "RED", "the EN label off the card's word (H1-1, H2-1)", [(ENA, '"activity.kind.LFA_HARVEST": "Laser Yield"', '"activity.kind.LFA_HARVEST": "Laser Harvest"')]),
     ("M3", "RED", "the TR label off the card's word (H1-1, H2-1)", [(TRA, '"activity.kind.LFA_HARVEST": "Laser Verimi"', '"activity.kind.LFA_HARVEST": "Lazer Hasadı"')]),
-    ("M4", "RED", "the TR row not listed (H2-2)", [(L, '{\n  "account": [\n' + ROW + '\n  ]\n}\n', "{}\n")]),
-    ("M5", "RED", "another row leaks beside the named one (221, 168, 322, 325, 330, 349)", [(L, ROW + "\n", ROW + ',\n    "activity.kind.SK_GIFT_SEND"\n')]),
+    ("M4", "RED", "read 61: the approved row is back in the ledger (H2-2, 221, 168, 322, 325, 330, 349)", [(L, '{\n  "account": [\n', '{\n  "account": [\n' + ROW + ',\n')]),
+    ("M5", "RED", "another row leaks beside the named ones (221, 168, 322, 325, 330, 349)", [(L, LAST, LAST.rstrip("\n") + ',\n    "activity.kind.SK_GIFT_SEND"\n')]),
     ("M6", "RED", "the fallback lost: an unknown kind reads its raw key (H1-2)", [(W, "{known ? t(`activity.kind.${a.kind}`) : t('activity.kind.other')}", "{t(`activity.kind.${a.kind}`)}")]),
     ("M7", "RED", "the row marked pending (H2-2)", [(P, '{\n  "account": [\n', '{\n  "account": [\n    "activity.kind.LFA_HARVEST",\n')]),
     ("M8", "RED", "the TR key missing: EN shown in TR (H1-1, H2-1)", [(TRA, '  "activity.kind.LFA_HARVEST": "Laser Verimi",\n', "")]),

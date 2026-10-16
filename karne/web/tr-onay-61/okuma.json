@@ -1,0 +1,13 @@
+{
+ "note": "Independent TR reading 61 (KARAR 81 c) of the one web row Web Blok 360 listed (account:activity.kind.LFA_HARVEST, the Laser card's name «Laser Verimi»): ONAY, so it leaves the ledger. The Server rows of the same reading (wallet.activity nedir, nasil[0]) are the Server's ledger. Rows in the ledger order at the snapshot.",
+ "kaynak": "DENETIM-TR-ONAY-61-2026-10-16.md §A #3 · §L",
+ "anlik": "8f16e60",
+ "satirlar": [
+  {
+   "w": "61-1",
+   "id": "account:activity.kind.LFA_HARVEST",
+   "hukum": "ONAY",
+   "kaynak": "DENETIM-TR-ONAY-61-2026-10-16.md"
+  }
+ ]
+}

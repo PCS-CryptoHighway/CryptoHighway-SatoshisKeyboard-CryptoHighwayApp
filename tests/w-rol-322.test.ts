@@ -108,7 +108,7 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
   })
   it('the ledger is empty', () => {
     const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    // Named later rows: Web Blok 360 + 362 (helpers/tr-onay.ts NAMED_LATER_ROWS, pinned by w-hasat-360 H2 + w-gecmis-362 G4); any other is a leak.
+    // Named later rows: Web Blok 362 (helpers/tr-onay.ts NAMED_LATER_ROWS, pinned by w-gecmis-362 G4; 360's row left with TR read 61); any other is a leak.
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
   })
   it('none is pending', () => {

@@ -70,7 +70,7 @@ describe('O2 · the ledger after the reading (KARAR 81)', () => {
     for (const id of Object.keys(TEXT)) expect(read29.find((x) => x.id === id)?.hukum, id).toBe('ONAY')
     expect(ledger().filter((id) => id in TEXT)).toEqual([])
     // TR read 41 (karne/web/tr-onay-41/okuma.json) approved Blok 322's three rows: the ledger is empty, no exception.
-    // Web Blok 360's row and Web Blok 362's rows are named in helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_360_ROWS + BLOK_362_ROWS (w-hasat-360 H2 + w-gecmis-362 G4); any other row is a leak.
+    // Web Blok 362's rows (360's row left with TR read 61) are named in helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_362_ROWS (w-gecmis-362 G4); any other row is a leak.
     expect(ledger().filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
   })
   it('none of them is pending; each has EN and TR', () => {

@@ -153,7 +153,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const was = baseCat(lang, f)
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
-        // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
+        // Web Blok 360 the harvest's activity row (w-gecmis-362 G4), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
         expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k)))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (REWORDED_325.includes(`${lang}/${f} ${k}`) || REWORDED_349.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
@@ -163,7 +163,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    // Web Blok 360's row and Web Blok 362's rows (helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_360_ROWS + BLOK_362_ROWS) are new sentences, not mark-only: named, counted out.
+    // Web Blok 362's rows (360's row left with TR read 61) (helpers/tr-onay.ts NAMED_LATER_ROWS = BLOK_362_ROWS) are new sentences, not mark-only: named, counted out.
     const rows = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
     expect(rows.filter((id) => !NAMED_LATER_ROWS.includes(id))).toEqual([])
   })
