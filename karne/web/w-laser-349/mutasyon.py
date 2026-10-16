@@ -14,7 +14,9 @@ a TR value writes VIRTUAL again (eyebrow, forge recipe), an approved row back. M
 the named ⓘ mirror exception stale, an approved lfk row back, LASER takes a TR suffix. (TR read 57 emptied the ledger:
 M15/M20/M23/M26/M30 write beside the §B-2 rows.) M32-M38 TR read 57 §B-2: an items.empty / grade.reflex /
 nextReflexRoll line says reflex/refleks again, a §B-2 TR row not listed, another row leaks beside them, LASER takes a TR
-suffix, the named description (agent glossary) goes stale.
+suffix, the named description (agent glossary) goes stale. M39-M41 TR read 57 §D D-2 (tests/w-cift-anahtar.test.ts): the
+dead «VIRTUAL $» first definition of tr/appbar badge.virtual back, a same-value duplicate key in another catalog, the TR
+badge value changes.
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -35,7 +37,7 @@ ENV = {**os.environ, "SK_SERVER_DIR": SERVER}
 API, STORE, CARD = "src/api/tycoon.ts", "src/store/sunucu/tycoon.ts", "src/components/wallet/LaserYieldCard.tsx"
 ENA, TRA, L = "src/i18n/en/account.json", "src/i18n/tr/account.json", "src/i18n/tr-onaysiz.json"
 TESTS = ["tests/w-laser-349.test.ts", "tests/w-kesme-330.test.ts", "tests/w-rol-322.test.ts", "tests/w-tr-onay-168.test.ts",
-         "tests/w-trial-221.test.ts", "tests/w-crowd-325.test.ts", "tests/web7-sanal-dolar.test.ts"]
+         "tests/w-trial-221.test.ts", "tests/w-crowd-325.test.ts", "tests/web7-sanal-dolar.test.ts", "tests/w-cift-anahtar.test.ts"]
 
 MUTATIONS = [
     ("M1", "RED", "a non-digit amount reads (P1)", [(API, "if (!isP1x(pendingAmount) || !isNumber(offlineHours)", "if (!isString(pendingAmount) || !isNumber(offlineHours)")]),
@@ -77,6 +79,9 @@ MUTATIONS = [
     ("M36", "RED", "§B-2: another row leaks beside the named rows (B3, O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "items.empty"\n', '    "items.empty",\n    "items.emptySlot"\n')]),
     ("M37", "RED", "§B-2: TR gives LASER a suffix (B1)", [("src/i18n/tr/livePlay.json", '"grade.reflex": "{{grade}} · LASER koşusu"', '"grade.reflex": "{{grade}} · LASER\'ın koşusu"')]),
     ("M38", "RED", "§B-2: the named description exception goes stale (B2)", [("src/i18n/en/agent.json", "for your reflexes", "for your hands")]),
+    ("M39", "RED", "D-2: the dead first definition of badge.virtual is back (A1, A2, 330 K3)", [("src/i18n/tr/appbar.json", '  "nav.aria": "Ana",\n', '  "nav.aria": "Ana",\n  "badge.virtual": "VIRTUAL $",\n')]),
+    ("M40", "RED", "D-2: a same-value duplicate key in another catalog (A1)", [("src/i18n/en/lfk.json", '  "tab.reflex": "LASER",\n', '  "tab.reflex": "LASER",\n  "tab.reflex": "LASER",\n')]),
+    ("M41", "RED", "D-2: the TR badge value changes (A2)", [("src/i18n/tr/appbar.json", '"badge.virtual": "CANLI VERİ · SANAL $"', '"badge.virtual": "CANLI VERİ · VIRTUAL $"')]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
     ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),
 ]

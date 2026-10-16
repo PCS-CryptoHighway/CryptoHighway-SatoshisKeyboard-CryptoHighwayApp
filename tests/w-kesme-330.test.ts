@@ -41,6 +41,14 @@ const REWORDED_349: readonly string[] = [
   // TR read 57 §B-2 (w-laser-349 B1 pins the text): three more lines name the run LASER.
   ...['lfk.json items.empty', 'livePlay.json drops.nextReflexRoll', 'livePlay.json grade.reflex'].flatMap((fk) => [`en/${fk}`, `tr/${fk}`]),
 ]
+// TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
+// definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
+// so its order moves to the end; same keys, same values. Named here; every other file keeps K3's key order.
+const DEDUPED_349: Readonly<Record<string, string>> = { 'tr/appbar.json': 'badge.virtual' }
+const baseOrder = (lang: string, f: string, keys: string[]): string[] => {
+  const k = DEDUPED_349[`${lang}/${f}`]
+  return k ? [...keys.filter((x) => x !== k), k] : keys
+}
 // Web Blok 349 (KARAR 112 D-3; TR read 55 ONAY): the Laser Yield keys it adds to account.json, EN and TR; w-laser-349
 // C1 pins their text. Named here; every other file keeps K3's key list.
 const ADDED_349: readonly string[] = [
@@ -135,7 +143,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const was = baseCat(lang, f)
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them).
-        expect(Object.keys(now).filter((k) => !(f === 'account.json' && ADDED_349.includes(k))), `${lang}/${f}`).toEqual(Object.keys(was))
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && ADDED_349.includes(k))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (REWORDED_325.includes(`${lang}/${f} ${k}`) || REWORDED_349.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
