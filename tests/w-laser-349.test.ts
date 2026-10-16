@@ -595,7 +595,8 @@ const B2: Record<string, { en: string; tr: string }> = {
     en: "No items yet. Build a combo: a drop rolls the first time a run's combo reaches 10, 20, 30 and 40, and your first LASER roll is a sure item.",
     tr: "Henüz eşya yok. Kombo kur: bir koşunun kombosu 10, 20, 30 ve 40'a ilk ulaştığında bir düşüş atılır; ilk LASER atışın kesin eşyadır.",
   },
-  'livePlay:drops.nextReflexRoll': { en: 'next LASER roll', tr: 'sonraki LASER zarı' },
+  // TR read 58 §B-2 (KARAR 57 + 58 b): the drop roll is «atış» (Server ⓘ lfa.drops.how.3 «sonraki LASER düşüş atışın»).
+  'livePlay:drops.nextReflexRoll': { en: 'next LASER roll', tr: 'sonraki LASER atışı' },
   'livePlay:grade.reflex': { en: '{{grade}} · LASER run', tr: '{{grade}} · LASER koşusu' },
 }
 // The description that stays (KARAR 114 a: lower-case "reflex game" / human reflexes is not the run's name), by name.
