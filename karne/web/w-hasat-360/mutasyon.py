@@ -28,7 +28,7 @@ W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i
 TESTS = ["tests/w-hasat-360.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts", "tests/w-rol-322.test.ts",
          "tests/w-crowd-325.test.ts", "tests/w-kesme-330.test.ts", "tests/w-laser-349.test.ts"]
 ROW = '    "activity.kind.LFA_HARVEST"'
-LAST = '    "activity.kind.ADMIN_ADJUSTMENT"\n'  # Web Blok 362's last ledger row
+LAST = '    "activity.kind.SK_COIN_KASA_SELL"\n'  # Web Blok 362's last ledger row
 
 MUTATIONS = [
     ("M1", "RED", "LFA_HARVEST not named: the row reads Game activity (H1-1, H1-3, H3)", [(W, "'LFA_HARVEST', 'DAILY_CHALLENGE_REWARD'", "'DAILY_CHALLENGE_REWARD'")]),

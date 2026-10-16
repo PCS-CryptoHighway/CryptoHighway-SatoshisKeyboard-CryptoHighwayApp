@@ -32,7 +32,7 @@ W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i
 G = "tests/w-gecmis-362.test.ts"
 TESTS = [G, "tests/canli-dil.test.ts", "tests/w-hasat-360.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts",
          "tests/w-rol-322.test.ts", "tests/w-crowd-325.test.ts", "tests/w-kesme-330.test.ts", "tests/w-laser-349.test.ts"]
-LAST = '    "activity.kind.ADMIN_ADJUSTMENT"\n'
+LAST = '    "activity.kind.SK_COIN_KASA_SELL"\n'
 
 MUTATIONS = [
     ("M1", "RED", "VIP_STIPEND not named: the row reads Game activity (G1, G2-1)", [(W, "  'VIP_STIPEND', ", "  ")]),
@@ -44,7 +44,7 @@ MUTATIONS = [
     ("M7", "RED", "an A-1 kind names one source: Merge Fall (G1-1, G5-2)", [(ENA, '"activity.kind.MINIGAME_REWARD": "Game reward"', '"activity.kind.MINIGAME_REWARD": "Merge Fall reward"')]),
     ("M8", "RED", "a label falls back to Game activity (G1-1, G2-2)", [(ENA, '"activity.kind.ORDER_REWARD": "Convergence win"', '"activity.kind.ORDER_REWARD": "Game activity"')]),
     ("M9", "RED", "a TR row not listed (G4-1)", [(L, '    "activity.kind.IAP_GRANT",\n', "")]),
-    ("M10", "RED", "another row leaks beside the named ones (221, 168, 322, 325, 330, 349)", [(L, LAST, '    "activity.kind.ADMIN_ADJUSTMENT",\n    "activity.kind.SK_GIFT_SEND"\n')]),
+    ("M10", "RED", "another row leaks beside the named ones (221, 168, 322, 325, 330, 349)", [(L, LAST, '    "activity.kind.SK_COIN_KASA_SELL",\n    "activity.kind.SK_GIFT_SEND"\n')]),
     ("M11", "RED", "a row marked pending (G4-1)", [(P, '{\n  "account": [\n', '{\n  "account": [\n    "activity.kind.AD_REWARD",\n')]),
     ("M12", "RED", "a TR key missing: EN shown in TR (G1-2)", [(TRA, '  "activity.kind.DAILY_RETURN_REWARD": "Günlük Dönüş ödülü",\n', "")]),
     ("M13", "RED", "two kinds share one name (G2-3)", [(ENA, '"activity.kind.TRADE_SETTLEMENT": "Trade settlement"', '"activity.kind.TRADE_SETTLEMENT": "Market fill"')]),
