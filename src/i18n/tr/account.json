@@ -98,6 +98,7 @@
   "activity.kind.SK_GIFT_SEND": "Hediye gönderildi",
   "activity.kind.SK_GIFT_CLAIM": "Hediye alındı",
   "activity.kind.SK_GIFT_RETURN": "Hediye geri döndü",
+  "activity.kind.LFA_HARVEST": "Laser Verimi",
   "activity.kind.other": "Oyun hareketi",
   "activity.cutoff": "Kesim ödülü",
   "activity.cutoffRent": "Kesim ödülü · token hesabı açıldı",

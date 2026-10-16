@@ -101,6 +101,7 @@
   "activity.kind.SK_GIFT_SEND": "Gift sent",
   "activity.kind.SK_GIFT_CLAIM": "Gift claimed",
   "activity.kind.SK_GIFT_RETURN": "Gift returned",
+  "activity.kind.LFA_HARVEST": "Laser Yield",
   "activity.kind.other": "Game activity",
   "activity.cutoff": "Cutoff reward",
   "activity.cutoffRent": "Cutoff reward · token account opened",

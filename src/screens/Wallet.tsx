@@ -13,7 +13,9 @@ import { currentLang } from '../i18n/lang'
 // W5: the wallet is the game server's (GET /sk/wallet). No address, no signature, no confirmation time, no NFT and
 // no SOL line: none of them exists in the game (M2 D8), so none is drawn.
 
-// Activity kinds the server writes (EconomyMutation `SK_*`); a kind not listed here reads "Game activity".
+// Activity kinds the server writes (EconomyMutation `SK_*`, plus the kinds it lists beside them: Server Blok 359
+// ETKINLIK_EK_TURLERI, the LFA Laser passive harvest `LFA_HARVEST`, named as its card, KARAR 112 + 113 b); a kind not
+// listed here reads "Game activity".
 export const ACTIVITY_KINDS = [
   'SK_STARTER_PACK', 'SK_STARTER_KIT', 'SK_FORGE_COST', 'SK_PACK_OPEN', 'SK_PACK_BUYBACK', 'SK_CUTOFF_REWARD',
   'SK_STREAK_REWARD', 'SK_QUEST_REWARD', 'SK_TRIAL', 'SK_POSITION_OPEN', 'SK_POSITION_CLOSE', 'SK_ARCADE_STAKE',
@@ -21,6 +23,7 @@ export const ACTIVITY_KINDS = [
   'SK_EVENT_REFUND', 'SK_MANIP_OPEN', 'SK_MANIP_CLOSE', 'SK_TOKEN_TRADE', 'SK_LAUNCH_FEE', 'SK_CREATOR_FEES',
   'SK_LEGEND_CLAIM', 'SK_VOTE_LOCK', 'SK_VOTE_RETURN', 'SK_FOCUS_STAKE', 'SK_FOCUS_PAYOUT', 'SK_LFK_REWARD',
   'SK_MERGE_FALL_REWARD', 'SK_BTC_FALL_PAYOUT', 'SK_INVITE_REWARD', 'SK_GIFT_SEND', 'SK_GIFT_CLAIM', 'SK_GIFT_RETURN',
+  'LFA_HARVEST',
 ] as const
 
 const ITEM_KEYS: Record<string, string> = {

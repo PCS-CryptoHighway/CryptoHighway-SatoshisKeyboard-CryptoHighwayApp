@@ -57,6 +57,8 @@ const ADDED_349: readonly string[] = [
   'lfa.laser.yieldTitle', 'lfa.laser.claim', 'lfa.laser.rate', 'lfa.laser.status.ready', 'lfa.laser.status.none',
   'lfa.laser.status.capped_one', 'lfa.laser.status.capped_other', 'lfa.laser.offlineHours', 'lfa.laser.p1xEarned', 'lfa.laser.hours',
 ]
+// Web Blok 360 (KARAR 112 + 113 b; Server 359): the wallet activity row of the harvest, named as the card; w-hasat-360 H2 pins it.
+const ADDED_360: readonly string[] = ['activity.kind.LFA_HARVEST']
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json')).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
@@ -144,8 +146,9 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
       for (const f of files(lang)) {
         const was = baseCat(lang, f)
         const now = cat(lang, f)
-        // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them).
-        expect(Object.keys(now).filter((k) => !(f === 'account.json' && ADDED_349.includes(k))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
+        // Web Blok 360 the harvest's activity row (w-hasat-360 H2).
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k)))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (REWORDED_325.includes(`${lang}/${f} ${k}`) || REWORDED_349.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))

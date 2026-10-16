@@ -1,1 +1,5 @@
-{}
+{
+  "account": [
+    "activity.kind.LFA_HARVEST"
+  ]
+}
