@@ -12,7 +12,7 @@ M18 the claim goes without the token. M19 the preview path wrong. M20 a TR row o
 wallet label back to VIRTUAL DOLLARS / SANAL DOLAR, its approved TR row back in the ledger (TR read 57). M24-M26 D-2 EK:
 a TR value writes VIRTUAL again (eyebrow, forge recipe), an approved row back. M27-M31 KARAR 114: REFLEX/REFLEKS back,
 the named ⓘ mirror exception stale, an approved lfk row back, LASER takes a TR suffix. (TR read 57 emptied the ledger:
-M15/M20/M23/M26/M30 write beside the named later rows.) M32-M38 TR read 57 §B-2: an items.empty / grade.reflex /
+the ledger mutations (M15/M20/M23/M26/M30/M35/M36/M44/M47) add to the ledger as it stands.) M32-M38 TR read 57 §B-2: an items.empty / grade.reflex /
 nextReflexRoll line says reflex/refleks again, a §B-2 TR row not listed, another row leaks beside them, LASER takes a TR
 suffix, the named description (agent glossary) goes stale. M42-M47 TR read 58 §B-3: a HUD drop-roll line says «zar» again,
 a §B-3 row not listed, «zar» in another drop-roll line, the named forge dice exception stale, another row leaks. M39-M41 TR read 57 §D D-2 (tests/w-cift-anahtar.test.ts): the
@@ -40,6 +40,20 @@ ENA, TRA, L = "src/i18n/en/account.json", "src/i18n/tr/account.json", "src/i18n/
 TESTS = ["tests/w-laser-349.test.ts", "tests/w-kesme-330.test.ts", "tests/w-rol-322.test.ts", "tests/w-tr-onay-168.test.ts",
          "tests/w-trial-221.test.ts", "tests/w-crowd-325.test.ts", "tests/web7-sanal-dolar.test.ts", "tests/w-cift-anahtar.test.ts"]
 
+import json as _json
+
+
+def _ledger(add=(), drop=()):
+    """(L, current text, new text): rows added to / dropped from the ledger as it stands, so a ledger mutation follows
+    whatever the later readings left listed (TR reads 57-59 emptied it; onay 59 D-1 lists one row)."""
+    cur = (ROOT / L).read_text(encoding="utf-8")
+    d = _json.loads(cur)
+    for ns, k in add: d.setdefault(ns, []).append(k)
+    for ns, k in drop: d[ns] = [x for x in d.get(ns, []) if x != k]; d = {n: ks for n, ks in d.items() if ks}
+    new = (_json.dumps(d, ensure_ascii=False, indent=2) + "\n") if d else "{}\n"
+    return (L, cur, new)
+
+
 MUTATIONS = [
     ("M1", "RED", "a non-digit amount reads (P1)", [(API, "if (!isP1x(pendingAmount) || !isNumber(offlineHours)", "if (!isString(pendingAmount) || !isNumber(offlineHours)")]),
     ("M2", "RED", "a missing canClaim reads as true (P1)", [(API, "if (!isBool(canClaim) || !isP1x(ratePerHour)", "if ((canClaim != null && !isBool(canClaim)) || !isP1x(ratePerHour)"),
@@ -56,29 +70,29 @@ MUTATIONS = [
     ("M12", "RED", "a Server constant written in the card (N1)", [(CARD, "hours(v.maxHours, 0)", "hours(12, 0)")]),
     ("M13", "RED", "a TR word off the iOS canon (C1, C6, R2)", [(TRA, '"lfa.laser.claim": "LASER VERİMİNİ TOPLA"', '"lfa.laser.claim": "LASER VERİMİNİ AL"')]),
     ("M14", "RED", "an EN line takes the curly apostrophe (C1, C2, 330 K1)", [(ENA, '"lfa.laser.status.none": "Nothing waiting. The laser fills while you are gone."', '"lfa.laser.status.none": "Nothing waiting. The laser fills while you\u2019re gone."')]),
-    ("M15", "RED", "an approved Laser row is back in the ledger (C3, D2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '{\n  "lfk": [', '{\n  "account": [\n    "lfa.laser.claim"\n  ],\n  "lfk": [')]),
+    ("M15", "RED", "an approved Laser row is back in the ledger (C3, 330, 322 R3, 168 O2, 221 I2, 325 B3, O2)", [_ledger(add=[("account", "lfa.laser.claim")])]),
     ("M16", "RED", "the card on the /lfk page too (S1)", [("src/screens/Lfa.tsx", "import { currentLang } from '../i18n/lang'\n", "import { currentLang } from '../i18n/lang'\nimport { LaserYieldCard } from '../components/wallet/LaserYieldCard'\nvoid LaserYieldCard\n")]),
     ("M17", "RED", "the wall says its own words (C5, R6)", [(CARD, "{t('terminal:hata.hesapBagla')}", "{t('server.accountRequired')}")]),
     ("M18", "RED", "the claim goes without the token (F2)", [(API, "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { auth: true, method: 'POST' })", "apiRequest('/v3/tycoon/overload', parseTycoonClaim, { method: 'POST' })")]),
     ("M19", "RED", "the preview path is wrong (F1, F2)", [(API, "apiGet('/v3/tycoon/overload/preview'", "apiGet('/v3/tycoon/preview'")]),
-    ("M20", "RED", "another row leaks beside the §B-2 rows (O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "drops.nextReflexRoll"\n  ]\n}', '    "drops.nextReflexRoll"\n  ],\n  "liveForge": [\n    "recipe.gold"\n  ]\n}')]),
+    ("M20", "RED", "another row leaks into the ledger (O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [_ledger(add=[("liveForge", "recipe.gold")])]),
     ("M21", "RED", "D-2: the EN wallet label says VIRTUAL DOLLARS again (D1, D3, 330 K3)", [(ENA, '"game.usd": "VIRTUAL $"', '"game.usd": "VIRTUAL DOLLARS"')]),
     ("M22", "RED", "D-2: the TR wallet label says SANAL DOLAR again (D1, D3, 330 K3)", [(TRA, '"game.usd": "SANAL $"', '"game.usd": "SANAL DOLAR"')]),
-    ("M23", "RED", "D-2: the approved TR label is back in the ledger (D2, O2)", [(L, '{\n  "lfk": [', '{\n  "account": [\n    "game.usd"\n  ],\n  "lfk": [')]),
+    ("M23", "RED", "D-2: the approved TR label is back in the ledger (D2, O2)", [_ledger(add=[("account", "game.usd")])]),
     ("M24", "RED", "D-2 EK: the TR wallet eyebrow writes the EN term again (D5, 330 K3)", [(TRA, '"wallet.eyebrow": "CÜZDAN · SANAL $"', '"wallet.eyebrow": "CÜZDAN · VIRTUAL $"')]),
     ("M25", "RED", "D-2 EK: the TR forge recipe line writes the EN term again (D5, 330 K3)", [("src/i18n/tr/liveForge.json", '"recipe.usd": "Sanal $"', '"recipe.usd": "Virtual $"')]),
-    ("M26", "RED", "D-2 EK: the approved forge recipe row is back in the ledger (D2, O2)", [(L, '    "drops.nextReflexRoll"\n  ]\n}', '    "drops.nextReflexRoll"\n  ],\n  "liveForge": [\n    "recipe.usd"\n  ]\n}')]),
+    ("M26", "RED", "D-2 EK: the approved forge recipe row is back in the ledger (D2, O2)", [_ledger(add=[("liveForge", "recipe.usd")])]),
     ("M27", "RED", "KARAR 114: the TR tab says REFLEKS again (L1, L2, 330 K3)", [("src/i18n/tr/lfk.json", '"tab.reflex": "LASER"', '"tab.reflex": "REFLEKS"')]),
     ("M28", "RED", "KARAR 114: the EN banner says REFLEX RUNS again (L1, L2)", [("src/i18n/en/lfk.json", '"focus.banner.reflexOnly": "{{item}} WORKS IN LASER RUNS"', '"focus.banner.reflexOnly": "{{item}} WORKS IN REFLEX RUNS"')]),
     ("M29", "RED", "KARAR 114: the named mirror exception goes stale (Server 352 mirrored, list not emptied) (L2)", [("src/i18n/en/info.json", '"lfa.reflex.title": "Reflex run"', '"lfa.reflex.title": "LASER run"')]),
-    ("M30", "RED", "KARAR 114: an approved lfk row is back in the ledger (L3, O2)", [(L, '    "reflex.rollsDone"\n', '    "reflex.rollsDone",\n    "runs.reflex"\n')]),
+    ("M30", "RED", "KARAR 114: an approved lfk row is back in the ledger (L3, O2)", [_ledger(add=[("lfk", "runs.reflex")])]),
     ("M31", "RED", "KARAR 114: TR gives LASER a suffix (L1)", [("src/i18n/tr/lfk.json", '"runs.reflex": "LASER · kombo {{combo}}"', '"runs.reflex": "LASER\'ın kombosu {{combo}}"')]),
     ("M32", "RED", "§B-2: the TR shelf line says «ilk refleks atışın» again (B1, B2, 330 K3)", [("src/i18n/tr/lfk.json", "ilk LASER atışın kesin eşyadır.", "ilk refleks atışın kesin eşyadır.")]),
     ("M33", "RED", "§B-2: the EN grade line says reflex run again (B1, B2, 330 K3)", [("src/i18n/en/livePlay.json", '"grade.reflex": "{{grade}} · LASER run"', '"grade.reflex": "{{grade}} · reflex run"')]),
     ("M34", "RED", "§B-2: the TR drop line says «sonraki refleks zarı» again (B1, B2, 330 K3)", [("src/i18n/tr/livePlay.json", '"drops.nextReflexRoll": "sonraki LASER atışı"', '"drops.nextReflexRoll": "sonraki refleks zarı"')]),
     ("M34b", "RED", "read 58 §B-2: the TR drop line says «zar» again (B1)", [("src/i18n/tr/livePlay.json", '"drops.nextReflexRoll": "sonraki LASER atışı"', '"drops.nextReflexRoll": "sonraki LASER zarı"')]),
-    ("M35", "RED", "§B-2: the DÜZELT row (read 58) is not listed any more (B3)", [(L, ',\n  "livePlay": [\n    "drops.nextReflexRoll"\n  ]\n}', '\n}')]),
-    ("M36", "RED", "§B-2: an approved read-58 row is back beside the named rows (B3, O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "drops.nextReflexRoll"\n', '    "drops.nextReflexRoll",\n    "grade.reflex"\n')]),
+    ("M35", "RED", "read 59: the approved nextReflexRoll row is back in the ledger (B3, O2)", [_ledger(add=[("livePlay", "drops.nextReflexRoll")])]),
+    ("M36", "RED", "read 58: an approved grade.reflex row is back in the ledger (B3, O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [_ledger(add=[("livePlay", "grade.reflex")])]),
     ("M37", "RED", "§B-2: TR gives LASER a suffix (B1)", [("src/i18n/tr/livePlay.json", '"grade.reflex": "{{grade}} · LASER koşusu"', '"grade.reflex": "{{grade}} · LASER\'ın koşusu"')]),
     ("M38", "RED", "§B-2: the named description exception goes stale (B2)", [("src/i18n/en/agent.json", "for your reflexes", "for your hands")]),
     ("M39", "RED", "D-2: the dead first definition of badge.virtual is back (A1, A2, 330 K3)", [("src/i18n/tr/appbar.json", '  "nav.aria": "Ana",\n', '  "nav.aria": "Ana",\n  "badge.virtual": "VIRTUAL $",\n')]),
@@ -86,10 +100,10 @@ MUTATIONS = [
     ("M41", "RED", "D-2: the TR badge value changes (A2)", [("src/i18n/tr/appbar.json", '"badge.virtual": "CANLI VERİ · SANAL $"', '"badge.virtual": "CANLI VERİ · VIRTUAL $"')]),
     ("M42", "RED", "read 58 §B-3: the TR HUD label says «DÜŞÜŞ ZARI» again (Z1, Z2, 330 K3)", [("src/i18n/tr/lfk.json", '"reflex.nextRoll": "SIRADAKİ DÜŞÜŞ ATIŞI"', '"reflex.nextRoll": "SIRADAKİ DÜŞÜŞ ZARI"')]),
     ("M43", "RED", "read 58 §B-3: the TR HUD done line says «zarın» again (Z1, Z2, 330 K3)", [("src/i18n/tr/lfk.json", '"reflex.rollsDone": "4 atışın hepsi yapıldı"', '"reflex.rollsDone": "4 zarın hepsi atıldı"')]),
-    ("M44", "RED", "read 58 §B-3: a new TR row is not listed unapproved (Z3)", [(L, '    "reflex.nextRoll",\n    "reflex.rollsDone"\n', '    "reflex.nextRoll"\n')]),
+    ("M44", "RED", "read 59: an approved HUD row is back in the ledger (Z3, O2)", [_ledger(add=[("lfk", "reflex.nextRoll")])]),
     ("M45", "RED", "read 58 §B-3: «zar» in another drop-roll line (Z2)", [("src/i18n/tr/lfk.json", '"base.sigil.describe": "Sonraki düşüş atışının', '"base.sigil.describe": "Sonraki düşüş zarının')]),
     ("M46", "RED", "read 58 §B-3: the named forge dice exception goes stale (Z2)", [("src/i18n/tr/forge.json", '"fairness.title": "DOĞRULANABİLİR ZAR"', '"fairness.title": "DOĞRULANABİLİR ATIŞ"')]),
-    ("M47", "RED", "read 58 §B-3: another row leaks beside the named rows (O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [(L, '    "reflex.nextRoll",\n', '    "reflex.nextRoll",\n    "reflex.nextRollValue",\n')]),
+    ("M47", "RED", "another lfk row leaks into the ledger (O2, 330, 322 R3, 168 O2, 221 I2, 325 B3)", [_ledger(add=[("lfk", "reflex.nextRollValue")])]),
     ("C1", "GREEN", "control: a comment in the guard", [("tests/w-laser-349.test.ts", "const PREVIEW_PATH = ", "// control\nconst PREVIEW_PATH = ")]),
     ("C2", "GREEN", "control: a comment in the card", [(CARD, "  const open = v.button === 'open' && !busy", "  // control\n  const open = v.button === 'open' && !busy")]),
 ]
