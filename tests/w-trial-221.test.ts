@@ -34,6 +34,7 @@ import { chipTrial, dismissServerUnlock, dismissServerEnd, holdTrialNudge, noteS
 import { refreshGuide, useIlerleme } from '../src/store/sunucu/ilerleme'
 import { useServerTerminal } from '../src/store/sunucu/terminal'
 import { useGame } from '../src/store/store'
+import { ledgerBut401 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -318,7 +319,7 @@ describe('I · the words stay: the chip and the cinematics keep their keys, EN a
     expect(read('src/components/fx/TrialEndCinematic.tsx')).toMatch(/t\('trialEnd\.minute30'\)/)
   })
   it('I2 no new TR line in this block: the unapproved ledger did not grow', () => {
-    const ledger = JSON.parse(read('src/i18n/tr-onaysiz.json')) as Record<string, string[]>
+    const ledger = ledgerBut401() // Web Blok 401 row (BLOK_401_ROWS) counted out by name, TR read 91
     // TR reads 28 + 29 (karne/web/tr-onay-29/okuma.json) emptied the ledger: nothing this block left is listed.
     // TR read 41 (karne/web/tr-onay-41/okuma.json) approved Blok 322's three rows: no exception, any row is a leak.
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])

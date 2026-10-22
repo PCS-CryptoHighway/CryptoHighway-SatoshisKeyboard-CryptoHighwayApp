@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerBut401 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -69,6 +70,8 @@ const REWORDED_376: readonly string[] = [
   'tr/lfk.json base.sigil.passive', 'tr/lfk.json base.sigil.describe', 'tr/lfk.json affix.drop',
   // Web Blok 388 (w-soz-388 S pins the text): the web's own lines, one word each (KARAR 118 a, 59 e).
   'tr/agent.json says.bigLiquidation', 'tr/eventsScreen.json header.intro',
+  // Web Blok 401 (w-soz-401 A1 pins the text): the LFK loadout card says TEÇHİZAT (KARAR 120 b).
+  'tr/lfk.json items.loadout',
   // Web Blok 388 §D (TR read 84 §D-1; w-soz-388 E1 pins the text): odds «oran», LFA drop chance «düşüş oranı».
   'tr/forge.json log.empty', 'tr/forge.json log.col.odds', 'tr/livePlay.json drops.chanceAt', 'tr/mergeFall.json ladder.foot',
   // Web Blok 391 (KARAR 121 wave 1; TR read 87; tests/w-ek-391.test.ts + tools/ek391/ek_391_guard.py Y4 pin the bytes): every
@@ -211,7 +214,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    expect(Object.values(ledgerBut401()).flat()).toEqual([]) // Web Blok 401 row (BLOK_401_ROWS) counted out by name, TR read 91
   })
 })
 

@@ -15,7 +15,7 @@
   "tab.reflex": "LASER",
   "tab.focus": "ODAK SEANSI",
   "tab.running": "koşuyor",
-  "items.loadout": "DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+  "items.loadout": "TEÇHİZAT · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
   "items.unequip": "Çıkar",
   "items.emptySlot": "Boş yuva",
   "items.yours": "LFK EŞYALARIN · {{count}}",
