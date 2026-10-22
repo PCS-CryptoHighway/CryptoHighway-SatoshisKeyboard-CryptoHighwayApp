@@ -19,7 +19,7 @@ import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const SHA = 'a79230ba' // Server origin/sk since Web Blok 386 (16c91987 since Web Blok 376) (was 02904ccb = Server Blok 206; the A2 line holds there too)
+const SHA = 'b0455aec' // Server origin/sk since Web Blok 393 (a79230ba since Web Blok 386 (16c91987 since Web Blok 376) (was 02904ccb = Server Blok 206; the A2 line holds there too)
 const PRESENT = serverPresent(SERVER)
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T

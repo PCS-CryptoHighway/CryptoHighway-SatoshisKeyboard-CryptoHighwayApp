@@ -1,5 +1,4 @@
 # ONAYSIZ TR — web Blok 391 (DERSLER KARAR 121 dalga 1 + 59 c · 59 i · 60 b · 57 f · 91; nöbet ek_391_guard.py Y5)
 # Yazan satırı ÇIKARMAZ (KARAR 81 c) — onay 87 başka göz; onay satırı buradan ek391_onayli.txt'ye AYNI commit'te taşır.
 # Biçim: dosya<TAB>anahtar   (eski → yeni bayt ek391_capa.json'da)
-# onay 87 (DENETIM-TR-ONAY-87-EK-2026-10-22.md, 10-22): 58 ONAY + §B-4 #107 (bayt eşit) ek391_onayli.txt'ye taşındı; #33 btcfall.page.how.0 Server aynasıyla gelir (info-tr-al), sonra taşınır.
-src/i18n/tr/info.json	btcfall.page.how.0
+# onay 87 (DENETIM-TR-ONAY-87-EK-2026-10-22.md, 10-22): 58 ONAY + §B-4 #107 (bayt eşit) ek391_onayli.txt'ye taşındı; #33 btcfall.page.how.0 Server 3db04970 aynasıyla geldi (bayt eşit), o da taşındı. Defter boş.

@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-22 · Web Blok 393 — dal `w-ayna-393` (taban `origin/main` 49d4eb2) · Server 387 aynası · orkestra local_571a6c0f · **main'e orkestra alır**
+
+- 1. Ölçüm: Server a79230ba..b0455aec üç söz: ⓘ `ch.activity.loadout.baslik` «Kuşanım» → «Teçhizat» · Sefer `kirilimTabanTr` «TEMEL ORAN» → «TABAN ORAN» · yemin penceresi «kuşanım değişti» → «teçhizat değişti». Web'de Sefer kırılımı ve yemin penceresi yüzeyi **yok** (src'de eski/yeni söz 0; «sefer» geçen satırlar Train ⓘ aynası) → yalnız ⓘ satırı gelir.
+- 2. 🔴 `ff449ec` `tests/w-ayna-393.test.ts` A/L — 4 kırmızı / 6.
+- 3. 🟢 `4ec3bb1`: `info-tr-al` b0455aec → `tr/info.json ch.activity.loadout.title` «Teçhizat» (Server onay 83). Pinler a79230ba → b0455aec (9 test); w-ayna-386 A1 "a79230ba ya da sonrası".
+- 4. Yeni yerel TR satırı 0, defter `{}`. Kanıt: taban 49d4eb2 yeni test dışında 0 kırmızı → dal **0 kırmızı · 1573 geçti · 8 atlandı** · mutasyon `karne/web/w-ayna-393/mutasyon.py` **4/4 KILLED** · tsc 0 · build OK, crowd-guard 0 · ad / ev yolu 0. Kare ölçülemedi (tek ⓘ başlığı).
+
 ## 2026-10-22 · Web Blok 388 — dal `w-soz-388` (taban `origin/main` 4f0b306) · web'in kendi 3 TR satırı · orkestra local_571a6c0f · **main'e orkestra alır**
 
 - 1. 🔴 `719c738` `tests/w-soz-388.test.ts` S/D — 6 kırmızı / 7 · `tests/helpers/tr-onay.ts` `BLOK_388_ROWS`.

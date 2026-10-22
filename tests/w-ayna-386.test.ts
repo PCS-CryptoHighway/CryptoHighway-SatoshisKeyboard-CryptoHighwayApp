@@ -1,6 +1,7 @@
 // Web Blok 386 (w-ayna-386; orkestra 571a6c0f 10-22): the web mirrors Server origin/sk a79230ba (⊇ 372 · 374 · 377).
 // Every Turkish line it brings is approved on the Server (TR readings 72 … 79); the web writes no Turkish of its own.
-//   A1 the pin: src/content/info/source.json names a79230ba, and info-tr-al --check against it is clean.
+//   A1 the pin: src/content/info/source.json names a79230ba (since Web Blok 393 a later commit that holds it), and
+//      info-tr-al --check against the mirrored commit is clean.
 //   A2 the lines the orkestra named arrive as the Server writes them: `wallet.activity.how.0` «Quantum Reforge
 //      vuruşları» (KARAR 58 b), «teçhizat» (KARAR 118 a), doctrine «hat» (onay 73 D-1), drop «oran» and packs «Açık
 //      oranlar» (KARAR 59 e); the UI copies `ors:defter.bos` (oran) and `terminal:sonGorulenOnce` / `grafik.sonGorulen`.
@@ -29,12 +30,15 @@ const show = (ref: string, path: string) => execFileSync('git', ['-C', SERVER, '
 const serverUi = (ref: string, lang: 'en' | 'tr', group: string) => JSON.parse(show(ref, `src/content/sk/i18n/${lang}/${group}.json`)) as Record<string, string>
 
 describe(`A · the web mirrors Server origin/sk ${SHA}`, () => {
-  it(`A1 source.json names ${SHA}`, () => {
-    expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SHA)).toBe(true)
+  // Web Blok 393 moved the mirror on (b0455aec ⊇ a79230ba): the pin is the mirrored commit or a Server commit after it.
+  const pin = () => json<{ server: { commit: string; ref: string } }>('src/content/info/source.json').server
+  it(`A1 source.json names ${SHA} or a later Server commit`, () => {
+    if (!PRESENT) return void expect(pin().commit.startsWith(SHA)).toBe(true)
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, pin().commit])).not.toThrow()
   })
-  it.skipIf(!PRESENT)(`A1 info-tr-al --check against ${SHA} is clean`, () => {
+  it.skipIf(!PRESENT)('A1 info-tr-al --check against the mirrored commit is clean', () => {
     const run = () =>
-      execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
+      execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: pin().ref }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()
   }, 60_000)
   it('A2 the named ⓘ lines say what the Server says', () => {

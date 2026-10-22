@@ -42,7 +42,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
 const SK = '02904ccb' // Server origin/sk when 325 was written (the narrowed page's Server; B4 measures the mechanism there)
-const SK_NOW = 'a79230ba' // Server origin/sk, the commit the ⓘ mirror holds (since Web Blok 386; 16c91987 since 376) (src/content/info/source.json)
+const SK_NOW = 'b0455aec' // Server origin/sk, the commit the ⓘ mirror holds (since Web Blok 393; a79230ba since 386; 16c91987 since 376) (src/content/info/source.json)
 const KUNYE_313 = '7e0b755d' // Server-kunye-ucu-313
 const show = (sha: string, path: string): string | null => {
   try {

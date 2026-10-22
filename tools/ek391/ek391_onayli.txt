@@ -59,3 +59,5 @@ src/content/info/web-overrides.json	pages.launch.page.tr.connects.here
 src/content/info/web-overrides.json	pages.launch.rug.tr.connects.here
 src/content/info/web-overrides.json	pages.launch.status.tr.connects.here
 src/content/info/web-overrides.json	pages.btcfall.tiers.tr.connects.here
+# onay 87 · §B-2 #33 DÜZELT (Server 3db04970 baytı, info-tr-al, eşit)
+src/i18n/tr/info.json	btcfall.page.how.0
