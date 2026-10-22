@@ -2,8 +2,11 @@
 // The equipment / gear / loadout role says «teçhizat» in TR; «DONANIM», «kuşam», «Kuşanım», «kurulum» and a fixed EN
 // «LOADOUT»/«EQUIPMENT» on a TR screen are 0 in that role.
 //   A1 `lfk:items.loadout` «DONANIM · GÜÇLER YALNIZ LFK'DA ÇALIŞIR» → «TEÇHİZAT · GÜÇLER YALNIZ LFK'DA ÇALIŞIR» (the
-//      orkestra's bytes, NFC): one word, the rest byte for byte; EN unchanged. Listed unapproved for TR read 91
-//      (BLOK_401_ROWS); the empty-ledger pins count it out by name.
+//      orkestra's bytes, NFC): one word, the rest byte for byte; EN unchanged.
+//   D1 no TR read 91: the same bytes are iOS `SKLfk.strings:134` `lfk.loadout`, read ONAY by an independent reader in
+//      TR read 88 (DENETIM-TR-ONAY-88-IOS-2026-10-23.md T09; iOS origin/sk f3821ffa, sha256 bbf992245896, equal), so
+//      the row leaves the ledger (KARAR 81 c, orkestra rule 10-22): karne/web/w-soz-401/okuma.json records it, the
+//      ledger is {} and the named exception (BLOK_401_ROWS, ledgerBut401) is gone.
 //   A3 the web mirror of ⓘ `ch.activity.loadout.title` already says «Teçhizat» (no «Kuşanım»): pinned, not rewritten.
 //   R  role sweep, Turkish-aware: no web TR line says «donanım», «kuşam», «kuşanım» or «kurulum»; every TR line whose EN
 //      says equipment/gear/loadout says «teçhizat»; no TS/TSX source outside i18n prints a bare LOADOUT/EQUIPMENT string.
@@ -11,7 +14,8 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_401_ROWS } from './helpers/tr-onay'
+import { createHash } from 'node:crypto'
+import { listedOrRead } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -37,9 +41,14 @@ describe('A · the LFK loadout card says TEÇHİZAT', () => {
   it('A3 ⓘ ch.activity.loadout.title already says «Teçhizat»', () => {
     expect(cat('tr', 'info')['ch.activity.loadout.title']).toBe('Teçhizat')
   })
-  it('A1 is listed unapproved for TR read 91 (BLOK_401_ROWS)', () => {
-    expect(BLOK_401_ROWS).toEqual(['lfk:items.loadout'])
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json').lfk).toContain('items.loadout')
+  it('D1 approved through its iOS twin (TR read 88 T09, byte-equal): the record is what ships, the ledger is empty', () => {
+    const r = json<{ kaynak: string; satirlar: Array<{ id: string; hukum: string; en: string; tr: string; sha256: string }> }>('karne/web/w-soz-401/okuma.json')
+    expect(r.kaynak).toMatch(/onay 88 T09 iOS ikizi, bayt-eşit/)
+    expect(r.satirlar).toEqual([{ id: 'lfk:items.loadout', hukum: 'ONAY', en: A1.en, tr: A1.tr, sha256: 'bbf992245896' }])
+    expect(createHash('sha256').update(A1.tr).digest('hex').slice(0, 12)).toBe('bbf992245896')
+    expect(listedOrRead('lfk', 'items.loadout')).toBe(true)
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_401_ROWS|ledgerBut401|ledgerOf401/)
   })
 })
 
