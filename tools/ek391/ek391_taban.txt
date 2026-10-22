@@ -19,7 +19,6 @@ src/i18n/tr/info.json	arena.board.what	royale
 src/i18n/tr/info.json	arena.elimination.how.2	royale
 src/i18n/tr/info.json	arena.rewards.how.2	royale
 src/i18n/tr/info.json	bar.standard.connects.here	reforge
-src/i18n/tr/info.json	ch.activity.dojo.how.1	Dash
 src/i18n/tr/info.json	ch.activity.truemind.how.3	roll
 src/i18n/tr/info.json	craft.fee.how.1	swap
 src/i18n/tr/info.json	forge.boost.connects.here	reforge
@@ -50,8 +49,6 @@ src/i18n/tr/info.json	manip.position.how.3	transaction
 src/i18n/tr/info.json	manip.position.tradeoffs.0	long
 src/i18n/tr/info.json	manip.records.how.2	pump
 src/i18n/tr/info.json	manip.records.how.2	rug
-src/i18n/tr/info.json	overlay.onegetsu.how.0	Dash
-src/i18n/tr/info.json	overlay.tier.how.0	COMBO
 src/i18n/tr/info.json	overlay.tokendetail.how.3	Rug
 src/i18n/tr/info.json	overlay.tokendetail.how.3	rug
 src/i18n/tr/info.json	packs.odds.connects.here	reforge
