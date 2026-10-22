@@ -528,10 +528,11 @@ const L4: Record<string, { en: string; tr: string }> = {
   'focus.reflexOnly': { en: 'LASER only', tr: 'yalnız LASER' },
   'focus.banner.reflexOnly': { en: '{{item}} WORKS IN LASER RUNS', tr: '{{item}} LASER KOŞULARINDA ÇALIŞIR' },
 }
-// The ⓘ mirror (info.json) is the Server's (KARAR 114 L1, Server 352): untouched here, it still says the old name in
-// these four places. A named, temporary exception: it must still carry the old word (self-closing — the day
-// `info-tr-al` mirrors Server 352 the guard goes red and this list must be emptied).
-const INFO_UNTIL_SERVER_352: readonly string[] = ['lfa.reflex.title', 'lfa.page.how.0', 'lfa.drops.how.0', 'lfa.grade.how.0']
+// The ⓘ mirror (info.json) is the Server's (KARAR 114 L1, Server 352). Until it mirrored Server 352 it said the old
+// name in four places (lfa.reflex.title, lfa.page.how.0, lfa.drops.how.0, lfa.grade.how.0), named here as a temporary
+// exception. Web Blok 376 mirrors Server origin/sk 16c91987 (⊇ 352): the four say LASER, so the exception closed and
+// the list is empty (w-ayna-376 A2 pins lfa.reflex.title).
+const INFO_UNTIL_SERVER_352: readonly string[] = []
 const SECOND_NAME = /\bREFLEX\b|^Reflex\b|\bREFLEKS\b|^Refleks\b|Reflex run|Refleks koşu/u
 
 describe('L · KARAR 114 (a): the SK LFK run says LASER, one name', () => {

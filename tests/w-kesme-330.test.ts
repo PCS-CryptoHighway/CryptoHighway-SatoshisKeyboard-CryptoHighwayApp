@@ -49,6 +49,19 @@ const REWORDED_252: readonly string[] = [
   ...['account.json server.signedOut', 'account.json server.offline', 'btcfall.json status.offline', 'forge.json ladder.real.pal'].flatMap((fk) => [`en/${fk}`, `tr/${fk}`]),
   'tr/forge.json ladder.real.ancientLegendary', 'tr/forge.json ladder.real.primal',
 ]
+// Web Blok 376 (w-ayna-376 A1/G1 pin the text): the ⓘ mirror moved to Server origin/sk 16c91987, whose approved lines
+// rewrote info.json keys (EN 30, TR 54: LASER, «Sanal $», wallet.activity, «koruyucu», trial clock …), and the agent
+// glossary's keeper line followed Server ajan:sozluk.keeper. Named by the mirror they replaced (003f14b, the last
+// 02904ccb mirror on main): exactly the info.json keys whose value moved from it, plus the one glossary line.
+const MIRROR_BEFORE_376 = '003f14b'
+const REWORDED_376: readonly string[] = [
+  ...LANGS.flatMap((lang) => {
+    const was = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${MIRROR_BEFORE_376}:src/i18n/${lang}/info.json`], { encoding: 'utf8', maxBuffer: 1 << 26 })) as Record<string, string>
+    const now = json<Record<string, string>>(`src/i18n/${lang}/info.json`)
+    return Object.keys(was).filter((k) => was[k] !== now[k]).map((k) => `${lang}/info.json ${k}`)
+  }),
+  'tr/agent.json glossary.keeper',
+]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
 // so its order moves to the end; same keys, same values. Named here; every other file keeps K3's key order.
@@ -171,7 +184,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
         expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
-          if ([REWORDED_325, REWORDED_349, REWORDED_252].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }

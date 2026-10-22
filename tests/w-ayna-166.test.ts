@@ -21,7 +21,7 @@ import { setSession } from '../src/api/session'
 import { pointsText } from '../src/screens/leaderboardLabels'
 import { useOnboarding } from '../src/screens/onboarding/onboarding'
 import { serverProgress } from '../src/store/sunucu/ilerleme'
-import { serverPresent } from './helpers/server'
+import { serverNote, serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -34,9 +34,14 @@ const cogulMap = (): Record<string, string> | null => (JSON.parse(show('src/cont
 afterAll(() => void i18n.changeLanguage('en'))
 
 describe('A · the mirror is the Server 166 catalog', () => {
-  it.skipIf(!PRESENT)('A1 info-tr-al --check is clean', () => {
-    const run = () => execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: REF }, encoding: 'utf8', stdio: 'pipe' })
+  // Web Blok 376: the mirror is written against a commit id (source.json server.ref, e.g. 16c91987), so --check runs
+  // against that label (with REF the label "origin/sk" itself made source.json stale, a red that was never the web's);
+  // that REF holds the mirrored commit is its own claim (serverNote '' = merged).
+  it.skipIf(!PRESENT)('A1 info-tr-al --check is clean, and REF holds the mirrored commit', () => {
+    const pin = (JSON.parse(read('src/content/info/source.json')) as { server: { ref: string } }).server.ref
+    const run = () => execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: pin }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()
+    expect(serverNote(SERVER, REF)).toBe('')
   })
 
   it.skipIf(!PRESENT)('A2 the Server has the plural map, and the web mirrors no bare plural key', () => {

@@ -40,10 +40,14 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = '02904ccb'
-const PIN_241 = '71bac92e'
+const SK_PIN = '16c91987' // Server origin/sk, the ⓘ mirror since Web Blok 376 (was 02904ccb, R4 as written)
+const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
-const REWRITTEN_241 = 'strike.trial.how.3'
+// Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
+// strike.trial.how.3 (Server 241's rewritten page, the exception R4c named until the web mirrored 241),
+// ch.activity.modules.how.1 (KARAR 114 LASER) and overlay.throne.what (Blok 366 «koruyucu»). Named; each must differ
+// from its 5bffdf1 line and equal the Server's.
+const REWRITTEN_376: readonly string[] = ['ch.activity.modules.how.1', 'overlay.throne.what', 'strike.trial.how.3']
 
 const NEW_TR: Record<string, { en: string; tr: string }> = {
   'terminalScreen:chart.offline.lastPrice': { en: '· last seen ${{price}} · {{age}} ago', tr: '· son görülen ${{price}} · {{age}} önce' },
@@ -150,27 +154,27 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server 02904ccb (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server 16c91987 (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
-  it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only', () => {
+  it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {
     const base = curlyAtBase()
     expect(base).toHaveLength(44)
     expect(base.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(51)
     const now = trInfo()
-    for (const [k, v] of base) expect(now[k], k).toBe(v.replaceAll('’', "'"))
+    for (const [k, v] of base) {
+      if (REWRITTEN_376.includes(k)) expect(now[k], k).not.toBe(v.replaceAll('’', "'"))
+      else expect(now[k], k).toBe(v.replaceAll('’', "'"))
+    }
   })
-  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk 02904ccb all; sk-server-241 71bac92e all but its rewritten page', () => {
+  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk 16c91987 all; 02904ccb all but the three named rewrites', () => {
     const now = trInfo()
     const sk = serverTr(SK_PIN)
-    const s241 = serverTr(PIN_241)
+    const s322 = serverTr(PIN_322)
     const keys = curlyAtBase().map(([k]) => k)
     for (const k of keys) expect(now[k], `${k} @ ${SK_PIN}`).toBe(sk[k])
-    for (const k of keys.filter((x) => x !== REWRITTEN_241)) expect(now[k], `${k} @ ${PIN_241}`).toBe(s241[k])
-    // The named exception: 241's line is a new sentence on a rewritten page (EN too). When the web mirrors it, remove this.
-    expect(keys).toContain(REWRITTEN_241)
-    expect(s241[REWRITTEN_241]).toBeTruthy()
-    expect(now[REWRITTEN_241], 'web holds 241 now: remove the REWRITTEN_241 exception').not.toBe(s241[REWRITTEN_241])
+    for (const k of keys.filter((x) => !REWRITTEN_376.includes(x))) expect(now[k], `${k} @ ${PIN_322}`).toBe(s322[k])
+    for (const k of REWRITTEN_376) expect(keys, k).toContain(k)
   })
 })
 

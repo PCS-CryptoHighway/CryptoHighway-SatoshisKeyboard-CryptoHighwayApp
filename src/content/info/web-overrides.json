@@ -1,6 +1,6 @@
 {
-  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys carry their own Turkish in `tr` (counted only when `durum` is `onayli`); without it they fall back to English and are counted as pending. Plus the crowd sentences written by K9 (sk-w4-k9, KARAR 21): with no generated crowd, these say what this web build shows until it reads other players from the game server. Plus K9b (sk-w5-k9b, KARAR 29): with no generated market, crowd or launch flow, these say what the manipulation, launch and event screens of this web build do until it reads them from the game server. Plus W-izi (sk-w6-iz): the BTC Fall page of this web build is not connected to the game server (its screen says OFFLINE), so the five BTC Fall sheets say what the web run does; they close when the web submits runs. Turkish (W-tr-ek, 2026-10-08): written by one agent, reviewed field by field by an independent agent against the English, the server Turkish and the web Turkish labels (KARAR 23: the writer does not approve); 46 kept, 10 corrected. Plus Web Blok 325 (KARAR 104 b, DERSLER): `ch.item.offers` TR `what` and `how.1` say the item bid «teklif» and the book side «alış» apart (the Server's \"alış teklifi\" fused the two roles). Approved by TR reading 45 (KARAR 81 c; Turkish state `onayli`). It is a narrowed override: every other line, EN and TR, is null = the Server's own, so a later Server line (Server 241's «İşlemler:», reading 45 D-4) is mirrored as it lands; it closes itself when the Server's ch.icerik.tr.json says the same (scripts/info-tr-al.ts stops on an override equal to the Server).",
-  "source": "sk-w3-fiyat cc952f9 + a717dbe + sk-w4-k9 (KARAR 21) + sk-w5-k9b (KARAR 29) + sk-w6-iz (BTC Fall OFFLINE) + w-crowd-325 (KARAR 104 b)",
+  "note": "Web-only text that wins over the server catalog for the web build, field by field. Only the price-path sentences written by W3-fiyat (sk-w3-fiyat cc952f9, plus the K10 OFFLINE lines from a717dbe): they describe what this web build does (prices only from the game server, OFFLINE when it is silent), which differs from the server text. Overridden keys carry their own Turkish in `tr` (counted only when `durum` is `onayli`); without it they fall back to English and are counted as pending. Plus the crowd sentences written by K9 (sk-w4-k9, KARAR 21): with no generated crowd, these say what this web build shows until it reads other players from the game server. Plus K9b (sk-w5-k9b, KARAR 29): with no generated market, crowd or launch flow, these say what the manipulation, launch and event screens of this web build do until it reads them from the game server. Plus W-izi (sk-w6-iz): the BTC Fall page of this web build is not connected to the game server (its screen says OFFLINE), so the five BTC Fall sheets say what the web run does; they close when the web submits runs. Turkish (W-tr-ek, 2026-10-08): written by one agent, reviewed field by field by an independent agent against the English, the server Turkish and the web Turkish labels (KARAR 23: the writer does not approve); 46 kept, 10 corrected. Web Blok 325's narrowed `ch.item.offers` page (KARAR 104 b, TR reading 45) closed itself in Web Blok 376: Server origin/sk 16c91987 (⊇ 241) says the same, so the page is gone and the Server's page is mirrored whole.",
+  "source": "sk-w3-fiyat cc952f9 + a717dbe + sk-w4-k9 (KARAR 21) + sk-w5-k9b (KARAR 29) + sk-w6-iz (BTC Fall OFFLINE)",
   "pages": {
     "landing.prototype": {
       "how": [
@@ -399,27 +399,6 @@
       "tr": {
         "durum": "onayli",
         "connects.here": "Bu tarayıcı hamle listeni sunucunun kurallarıyla denetler ve geçerli olup olmadığını söyler. Koşu gönderilmez, bu yüzden ödeme almaz ve liderlik tablosuna girmez."
-      }
-    },
-    "ch.item.offers": {
-      "what": null,
-      "how": [
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "tr": {
-        "durum": "onayli",
-        "what": "İlanlar, teklifler, takas ve oyunun kendi dükkânı bir arada.",
-        "how": [
-          null,
-          "Teklif, defterde senin fiyatında bir alış emridir; kendi ilanına teklif veremezsin. Tasarım, henüz oyunda değil: bir ilan üzerinden sana gönderilen teklifler.",
-          null,
-          null,
-          null
-        ]
       }
     }
   }

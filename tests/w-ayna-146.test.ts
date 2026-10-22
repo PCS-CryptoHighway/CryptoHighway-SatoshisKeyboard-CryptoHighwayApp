@@ -21,7 +21,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const SHA = '02904ccb' // Server origin/sk 02904ccb ⊇ 180 220571a1 (web Blok 322: KARAR 91 straight apostrophe, EN + TR, and two Server lines) · Server Blok 180 (sk-server-180) ⊇ 166 b8bba9fa (web Blok 186) · Server Blok 166 (sk-server-166) ⊇ 146 6e300d8a ⊇ 136 9a2ed6a2 (web Blok 176: pins follow the mirror; 146's lines hold at 166 and 180)
+const SHA = '16c91987' // 16c91987 since Web Blok 376 (Server origin/sk, Blok 1022-S ⊇ 241 · 251 · 276 · 318 · 359 · 361 · 366) · Server origin/sk 02904ccb ⊇ 180 220571a1 (web Blok 322: KARAR 91 straight apostrophe, EN + TR, and two Server lines) · Server Blok 180 (sk-server-180) ⊇ 166 b8bba9fa (web Blok 186) · Server Blok 166 (sk-server-166) ⊇ 146 6e300d8a ⊇ 136 9a2ed6a2 (web Blok 176: pins follow the mirror; 146's lines hold at 166 and 180)
 const PRESENT = (() => {
   if (!serverPresent(SERVER)) return false
   try {

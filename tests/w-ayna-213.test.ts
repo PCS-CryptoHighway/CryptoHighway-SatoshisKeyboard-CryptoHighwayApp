@@ -19,7 +19,7 @@ import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const SHA = '02904ccb'
+const SHA = '16c91987' // Server origin/sk since Web Blok 376 (was 02904ccb = Server Blok 206; the A2 line holds there too)
 const PRESENT = serverPresent(SERVER)
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
@@ -31,10 +31,10 @@ const ownCatalogs = (lang: 'en' | 'tr') => readdirSync(join(ROOT, 'src/i18n', la
 const SERVER_CURLY: Record<string, string> = {}
 
 describe(`A · the web mirrors Server Blok 206 (${SHA})`, () => {
-  it('A1 source.json names 02904ccb', () => {
+  it(`A1 source.json names ${SHA}`, () => {
     expect(json<{ server: { commit: string; ref: string } }>('src/content/info/source.json').server.commit.startsWith(SHA)).toBe(true)
   })
-  it.skipIf(!PRESENT)('A1 info-tr-al --check against 02904ccb is clean', () => {
+  it.skipIf(!PRESENT)(`A1 info-tr-al --check against ${SHA} is clean`, () => {
     const run = () =>
       execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()

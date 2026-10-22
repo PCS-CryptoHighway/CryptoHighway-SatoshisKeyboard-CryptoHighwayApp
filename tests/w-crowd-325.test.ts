@@ -23,6 +23,10 @@
 //          value equal to the Server's stops the run (self-closing: the day the Server says the same, the override goes);
 //          the `onaysiz` state (KARAR 81: shown, the changed lines listed in tr-onaysiz.json › info) checks the ledger
 //          both ways.
+//       B5 Web Blok 376 (orkestra 571a6c0f 10-22): the override closed itself. Server origin/sk 16c91987 (⊇ 241 + its TR
+//          readings) writes the two lines byte for byte, so info-tr-al stopped on it ("write null") and the page left
+//          web-overrides.json: the mirror is the Server's page whole, EN and TR. B4 keeps the mechanism measured at the
+//          Server it was written against (02904ccb, f3fd4ccc), with the narrowed page as its input.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -37,7 +41,8 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK = '02904ccb' // Server origin/sk, the commit the ⓘ mirror holds (src/content/info/source.json)
+const SK = '02904ccb' // Server origin/sk when 325 was written (the narrowed page's Server; B4 measures the mechanism there)
+const SK_NOW = '16c91987' // Server origin/sk, the commit the ⓘ mirror holds since Web Blok 376 (src/content/info/source.json)
 const KUNYE_313 = '7e0b755d' // Server-kunye-ucu-313
 const show = (sha: string, path: string): string | null => {
   try {
@@ -144,21 +149,23 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(hits).toEqual([])
   })
 
-  it('B2 the ⓘ override is narrowed to the two written TR lines; everything else is the Server’s (null); approved', () => {
-    expect(overrides()['ch.item.offers']).toEqual(NARROWED)
+  it('B2/B5 the ⓘ override closed itself (Web Blok 376): no ch.item.offers page; nothing pending', () => {
+    expect(overrides()['ch.item.offers']).toBeUndefined()
     const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json').info ?? []
     for (const k of ['what', 'how.0', 'how.1', 'how.2', 'how.3', 'how.4']) expect(pending, k).not.toContain(`ch.item.offers.${k}`)
   })
 
-  it.skipIf(!PRESENT || !has(SK))(`B2 the mirror at Server ${SK}: the null lines are its EN and approved TR, byte for byte`, () => {
-    const enPage = (JSON.parse(show(SK, 'src/content/sk/info/ch.icerik.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
-    const trPage = (JSON.parse(show(SK, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
+  it.skipIf(!PRESENT || !has(SK_NOW))(`B5 the mirror at Server ${SK_NOW}: the whole page is its EN and approved TR, byte for byte (the two lines included)`, () => {
+    const enPage = (JSON.parse(show(SK_NOW, 'src/content/sk/info/ch.icerik.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
+    const trPage = (JSON.parse(show(SK_NOW, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nedir: string; nasil: string[] }> }).sayfalar['ch.item.offers']!
     const en = cat('en', 'info')
     const tr = cat('tr', 'info')
     expect(en['ch.item.offers.what']).toBe(enPage.nedir)
     enPage.nasil.forEach((line, i) => expect(en[`ch.item.offers.how.${i}`], `en how.${i}`).toBe(line))
-    trPage.nasil.forEach((line, i) => (i === 1 ? expect(tr['ch.item.offers.how.1']).not.toBe(line) : expect(tr[`ch.item.offers.how.${i}`], `tr how.${i}`).toBe(line)))
-    expect(tr['ch.item.offers.what']).not.toBe(trPage.nedir)
+    trPage.nasil.forEach((line, i) => expect(tr[`ch.item.offers.how.${i}`], `tr how.${i}`).toBe(line))
+    expect(tr['ch.item.offers.what']).toBe(trPage.nedir)
+    expect(trPage.nasil[1]).toBe(NEW_TR['info:ch.item.offers.how.1'])
+    expect(trPage.nedir).toBe(NEW_TR['info:ch.item.offers.what'])
   })
 
   it('B3 TR reading 45 approved the three rows; the ledger is empty, with no named exception', () => {
@@ -198,18 +205,18 @@ describe.skipIf(!PRESENT || !has(SK))(`B4 info-tr-al: null lines, self-closing, 
   const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
   const withOffers = (page: unknown) => ({ ...real, pages: { ...real.pages, 'ch.item.offers': page } })
 
-  it('the repo’s own inputs: TR shown, not pending (--check clean)', () => {
-    const r = runIn(real, ledger)
+  it('the narrowed page at the Server it was written against: TR shown, not pending; the repo’s own inputs --check clean at the mirror', () => {
+    const r = runIn(withOffers(NARROWED), ledger)
     expect(r.status, r.stderr).toBe(0)
     expect(r.tr['ch.item.offers.how.1']).toBe(NEW_TR['info:ch.item.offers.how.1'])
     expect(r.tr['ch.item.offers.what']).toBe(NEW_TR['info:ch.item.offers.what'])
     expect(r.pending).not.toContain('ch.item.offers.how.1')
-    const c = spawnSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SK }, encoding: 'utf8' })
+    const c = spawnSync(process.execPath, ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SK_NOW }, encoding: 'utf8' })
     expect(c.status, c.stderr).toBe(0)
   })
 
   it.skipIf(!has(SK_241))(`D-4 at Server ${SK_241} the null line is the Server's «İşlemler:»; the written lines stay`, () => {
-    const r = runIn(real, ledger, SK_241)
+    const r = runIn(withOffers(NARROWED), ledger, SK_241)
     expect(r.status, r.stderr).toBe(0)
     const trPage = (JSON.parse(show(SK_241, 'src/content/sk/info-tr/ch.icerik.tr.json')!) as { sayfalar: Record<string, { nasil: string[] }> }).sayfalar['ch.item.offers']!
     expect(trPage.nasil[0]).toMatch(/^İşlemler: /)
