@@ -71,6 +71,11 @@ const REWORDED_376: readonly string[] = [
   'tr/agent.json says.bigLiquidation', 'tr/eventsScreen.json header.intro',
   // Web Blok 388 §D (TR read 84 §D-1; w-soz-388 E1 pins the text): odds «oran», LFA drop chance «düşüş oranı».
   'tr/forge.json log.empty', 'tr/forge.json log.col.odds', 'tr/livePlay.json drops.chanceAt', 'tr/mergeFall.json ladder.foot',
+  // Web Blok 391 (KARAR 121 wave 1; TR read 87; tests/w-ek-391.test.ts + tools/ek391/ek_391_guard.py Y4 pin the bytes): every
+  // web TR catalog line the wave rewrote, named by its anchor file (the Server's ⓘ and terminal copy lines are mirrored).
+  ...(JSON.parse(readFileSync(join(ROOT, 'tools/ek391/ek391_capa.json'), 'utf8')) as Array<{ dosya: string; anahtar: string }>)
+    .filter((c) => c.dosya.startsWith('src/i18n/'))
+    .map((c) => `${c.dosya.slice('src/i18n/'.length)} ${c.anahtar}`),
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,

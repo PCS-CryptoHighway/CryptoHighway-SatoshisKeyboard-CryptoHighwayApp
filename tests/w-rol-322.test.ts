@@ -40,7 +40,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = 'b0455aec' // Server origin/sk, the ⓘ mirror since Web Blok 393 (a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
+const SK_PIN = '3db04970' // Server sk-server-ek-391, the ⓘ mirror since Web Blok 391 (b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
@@ -155,7 +155,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server b0455aec (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server 3db04970 (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {
@@ -168,7 +168,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
       else expect(now[k], k).toBe(v.replaceAll('’', "'"))
     }
   })
-  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk b0455aec all; 02904ccb all but the three named rewrites', () => {
+  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: Server 3db04970 all; 02904ccb all but the three named rewrites', () => {
     const now = trInfo()
     const sk = serverTr(SK_PIN)
     const s322 = serverTr(PIN_322)
@@ -207,7 +207,11 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
     const later = (p: string) => p.startsWith('/pages/ch.item.offers/')
     const appended = new Set(['/note', '/source'])
     // Web Blok 388 (w-soz-388 S2 pins it; TR read 84 ONAY): events.page TR says «şanstır» (KARAR 59 e).
-    const changed388 = new Set(['/pages/events.page/tr/connects.here'])
+    // Web Blok 391 (KARAR 121 wave 1; TR read 87; tools/ek391/ek391_capa.json pins the bytes): four override TR lines.
+    const changed391 = (JSON.parse(readFileSync(join(ROOT, 'tools/ek391/ek391_capa.json'), 'utf8')) as Array<{ dosya: string; anahtar: string }>)
+      .filter((c) => c.dosya === 'src/content/info/web-overrides.json')
+      .map((c) => `/pages/${c.anahtar.replace(/^pages\./, '').replace(/\.tr\.connects\.here$/, '')}/tr/connects.here`)
+    const changed388 = new Set(['/pages/events.page/tr/connects.here', ...changed391])
     const cur = now()
     expect([...cur.keys()].filter((p) => !later(p))).toEqual(base.map(([p]) => p))
     for (const [p, v] of base) {

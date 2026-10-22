@@ -1,6 +1,7 @@
 // Web Blok 393 (w-ayna-393; orkestra 571a6c0f 10-22): the web mirrors Server origin/sk b0455aec (Blok 387, KARAR 120;
 // TR read 83 3/3 ONAY on the Server, its info TR ledger 0).
-//   A1 the pin: src/content/info/source.json names b0455aec, and info-tr-al --check against it is clean.
+//   A1 the pin: src/content/info/source.json names b0455aec (since Web Blok 391 a later commit that holds it), and
+//      info-tr-al --check against the mirrored commit is clean.
 //   A2 ⓘ `ch.activity.loadout.title` «Kuşanım» → «Teçhizat» (the loadout role, KARAR 118 a / 120), the Server's line.
 //   A3 Server 387's two other lines have no web surface (measured): Sefer `kirilimTabanTr` «TABAN ORAN» and the oath
 //      window «teçhizat değişti» live in Server code the web neither reads nor copies; no web line holds their old words
@@ -21,12 +22,15 @@ const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 const show = (ref: string, path: string) => execFileSync('git', ['-C', SERVER, 'show', `${ref}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
 
 describe(`A · the web mirrors Server origin/sk ${SHA}`, () => {
-  it(`A1 source.json names ${SHA}`, () => {
-    expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SHA)).toBe(true)
+  // Web Blok 391 moved the mirror on (3db04970 ⊇ b0455aec): the pin is the mirrored commit or a Server commit after it.
+  const pin = () => json<{ server: { commit: string; ref: string } }>('src/content/info/source.json').server
+  it(`A1 source.json names ${SHA} or a later Server commit`, () => {
+    if (!PRESENT) return void expect(pin().commit.startsWith(SHA)).toBe(true)
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, pin().commit])).not.toThrow()
   })
-  it.skipIf(!PRESENT)(`A1 info-tr-al --check against ${SHA} is clean`, () => {
+  it.skipIf(!PRESENT)('A1 info-tr-al --check against the mirrored commit is clean', () => {
     const run = () =>
-      execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: SHA }, encoding: 'utf8', stdio: 'pipe' })
+      execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: pin().ref }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()
   }, 60_000)
   it('A2 ch.activity.loadout.title says «Teçhizat»', () => {
