@@ -13,6 +13,10 @@
 - 3. Defter: `tr-onaysiz.json` = tam bu 3 satır (KARAR 81), override TR durumu `onaysiz` → **onay 84** okur. Boş defter isteyen 11 test `ledgerBut388()` ile bu 3 satırı adıyla dışarıda sayar (başka satır sızıntıdır). w-kesme-330 K3 + w-rol-322 R5b'de adlı değişiklik.
 - 4. Kanıt: taban 4f0b306 yeni test dışında 0 kırmızı → dal **0 kırmızı · 1560 geçti · 8 atlandı** · mutasyon `karne/web/w-soz-388/mutasyon.py` **9/9 KILLED** (M3: «orandır» da kırmızı) · tsc 0 (uygulama + sk-core) · build OK, crowd-guard 0 · ad / ev yolu 0. Kare ölçülemedi (metin; yüzey aynı).
 
+- 5. **onay 84: 2 ONAY · 1 DÜZELT** (`DENETIM-TR-ONAY-84-WEB-2026-10-22.md`; kayıt `karne/web/tr-onay-84/okuma.json`). «şans» kararı doğrulandı. `6479852`: `eventsScreen:header.intro` = okuyanın baytı «… Fiyat, kazanma şansıdır ve doğru çıkan bir pay $1 öder.» (122 bayt, sha256 `bb0f132a108a`, Python ile eşit). Orkestra kuralı 10-22: okuyanın baytı eşitse satır çıkar → üç satır da çıktı, defter `{}`, override `onayli`; `BLOK_388_ROWS` + yardımcıları silindi. Tam süit 1561/0 · mutasyon 9/9.
+- 6. **§D-1** `b75ebe6`, her satırda tek söz: `forge:log.empty` «şansı» → «oranı» · `forge:log.col.odds` «ŞANS» → «ORAN» (KARAR 59 e odds) · `livePlay:drops.chanceAt` «şansı» → «düşüş oranı» (KARAR 118 d; iOS ikizi yok) · `mergeFall:ladder.foot` = iOS `mf.ladder.foot` baytı («kozmetik düşüş oranı», onay 82 #42). Defter = bu 4 satır (`BLOK_388D_ROWS`) → **onay 86**. Kırmızı commit'siz ölçüldü (6/14), sonra yeşil. Tam süit **1567 geçti · 0 kırmızı** · mutasyon **14/14** · tsc 0 · build OK · ad / ev yolu 0.
+- Ders (bu oturum): mutasyon betiği `git checkout -- src` ile geri yükler → koşmadan önce commit şart (bir kez commit'siz koşuldu, src geri gitti, yeniden uygulandı).
+
 ## 2026-10-22 · Web Blok 386 — dal `w-ayna-386` (taban `origin/main` 82d1ff3) · Server 372/374/377 ayna dalgası · orkestra local_571a6c0f · **main'e orkestra alır**
 
 **İş:** ⓘ + UI kopyası + sözlük + yasal yedek aynası Server `origin/sk` **a79230ba** (⊇ 372 · 374 · 377) köküne (ana `Server/`, yalnız `git show`).
