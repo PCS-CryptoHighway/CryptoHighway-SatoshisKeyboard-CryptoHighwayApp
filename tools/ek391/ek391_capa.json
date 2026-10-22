@@ -1,0 +1,422 @@
+[
+ {
+  "dosya": "src/i18n/tr/agent.json",
+  "anahtar": "glossary.lfa",
+  "eski": "LFK: reflekslerin için tuşlarımda yanan hedefler, sonra tek coin'de odak seansı.",
+  "yeni": "LFK: reflekslerin için tuşlarımda yanan hedefler, sonra tek coin üzerinde odak seansı.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/launch.json",
+  "anahtar": "bags.title",
+  "eski": "TOKENLERİN",
+  "yeni": "ÇANTANDAKİ TOKEN",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/launch.json",
+  "anahtar": "page.badge",
+  "eski": "SANAL TOKENLER",
+  "yeni": "SANAL TOKEN",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/terminal.json",
+  "anahtar": "pil.coins",
+  "eski": "COIN'LER",
+  "yeni": "COIN",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "agent.realtx.what",
+  "eski": "Tasarım, henüz oyunda değil: kendi cüzdanından gerçek tokenlarla bir swap; AI hazırlar, yalnız sen imzalarsın.",
+  "yeni": "Tasarım, henüz oyunda değil: kendi cüzdanından gerçek token ile bir swap; AI hazırlar, yalnız sen imzalarsın.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "arcade.stocks.what",
+  "eski": "Oyunda yok: Arcade'de hisse havuzu yok; yalnız oyunun canlı fiyat referansı olarak gösterdiği coin'ler listelenir.",
+  "yeni": "Oyunda yok: Arcade'de hisse havuzu yok; yalnız oyunun canlı fiyat referansı olarak gösterdiği coin listelenir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "arcade.stocks.how.0",
+  "eski": "Listedeki coin'ler BTC, ETH, SOL, JUP ve PAXG.",
+  "yeni": "Listede beş coin var: BTC, ETH, SOL, JUP ve PAXG.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "bar.h2o.connects.here",
+  "eski": "Oyun sunucusunda yüzde birlerle tutulan, iki ondalıkla gösterilen oyun içi bir bakiye, örneğin 1,25 H2O: başlangıç paketi 40 H2O ekler; günlük kesim, ödüllü reklam ve App Store satın almaları ekler; Scroll ve kozmetik paketleri harcar, H2O ile açılan paket H2O ile geri satılır. Hesabında kalır: öteki oyunculara ya da Item Terminal'de satılamaz. Solana token'ı henüz oyunda değil.",
+  "yeni": "Oyun sunucusunda yüzde birlerle tutulan, iki ondalıkla gösterilen oyun içi bir bakiye, örneğin 1,25 H2O: başlangıç paketi 40 H2O ekler; günlük kesim, ödüllü reklam ve App Store satın almaları ekler; Scroll ve kozmetik paketleri harcar, H2O ile açılan paket H2O ile geri satılır. Hesabında kalır: öteki oyunculara ya da Item Terminal'de satılamaz. Solana token sürümü henüz oyunda değil.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.page.how.0",
+  "eski": "Sıradaki coinin düşeceği yere dokun. Yeni coin sonuncudan 0,65 sn sonra hazır.",
+  "yeni": "Sıradaki coin için düşme yerine dokun. Yeni coin sonuncudan 0,65 sn sonra hazır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.page.how.1",
+  "eski": "Kutu içinde 12 coinle başlar.",
+  "yeni": "Kutu içinde 12 coin ile başlar.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.powers.how.0",
+  "eski": "Token Burn bir coini siler, üst kademenin puanını yazar.",
+  "yeni": "Token Burn ile bir coin silinir; üst kademenin puanı yazılır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.powers.how.1",
+  "eski": "Pump It bir coini bir kademe yükseltir, yeni kademenin puanını yazar.",
+  "yeni": "Pump It ile bir coin bir kademe yükselir; yeni kademenin puanı yazılır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.powers.how.2",
+  "eski": "P2P Swap iki coinin yerini değiştirir. Puan yazmaz.",
+  "yeni": "P2P Swap ile iki coin yer değiştirir. Puan yazmaz.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.powers.how.3",
+  "eski": "Dust Sweep kutudaki en alt kademenin bütün coinlerini siler; her biri üst kademenin puanını yazar.",
+  "yeni": "Dust Sweep ile kutudaki en alt kademede ne kadar coin varsa silinir; her biri üst kademenin puanını yazar.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.score.how.1",
+  "eski": "Olamayacak bir hamle listesi geçersizdir: yetersiz coinle birleşme, yanlış kademe coin, fazla sık düşürme, erken ya da stok dışı güç, sunucudan hızlı saat.",
+  "yeni": "Olamayacak bir hamle listesi geçersizdir: yetersiz coin ile birleşme, yanlış kademe coin, fazla sık düşürme, erken ya da stok dışı güç, sunucudan hızlı saat.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.page.how.4",
+  "eski": "Lansman ücreti: 20 gold (oyun içi değer). Gerçek tokenların ve oyunun tokenlarının ticker'ları alınmıştır.",
+  "yeni": "Lansman ücreti: 20 gold (oyun içi değer). Gerçek token ve oyun token ticker'ları alınmıştır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.feed.what",
+  "eski": "Son 90 dakikada piyasaya sürülen sanal tokenlar, en yenisi başta. Kendi lansmanların listede kalır.",
+  "yeni": "Son 90 dakikada piyasaya sürülen her sanal token, en yenisi başta. Kendi lansmanların listede kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.bags.title",
+  "eski": "Tokenların",
+  "yeni": "Çantandaki token",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.bags.what",
+  "eski": "Piyasaya sürdüğün ya da aldığın sanal tokenlar ve şimdi satsan ne getirecekleri.",
+  "yeni": "Piyasaya sürdüğün ya da aldığın her sanal token ve şimdi satsan ne getireceği.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.bags.how.2",
+  "eski": "Dev alımınla aldığın lansman çantan, sonradan aldığın tokenlardan ayrı tutulur.",
+  "yeni": "Dev alımınla aldığın lansman çantan, sonradan aldığın token miktarından ayrı tutulur.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.curve.tradeoffs.0",
+  "eski": "İlk alıcılar en ucuz tokenları alır; sniper'lar tam bunun içindir.",
+  "yeni": "İlk alıcılar en ucuz fiyattan token alır; sniper'lar tam bunun içindir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.fees.what",
+  "eski": "Her işlem ücretinin yarısı tokenın yaratıcısına gider.",
+  "yeni": "Her işlem ücretinin yarısı token yaratıcısına gider.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "lfa.page.what",
+  "eski": "İki parçalı bir Fun modülü: tuşlarda bir refleks oyunu ve tek bir coin'de odak seansı.",
+  "yeni": "İki parçalı bir Fun modülü: tuşlarda bir refleks oyunu ve tek bir coin üzerinde odak seansı.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "lfa.page.how.1",
+  "eski": "Odak: tek bir coin'e kilitli, süreli ve yoğun bir işlem seansı.",
+  "yeni": "Odak: tek bir coin için kilitli, süreli ve yoğun bir işlem seansı.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "lfa.focus.what",
+  "eski": "Tek bir coin'e kilitli süreli seans.",
+  "yeni": "Tek bir coin için kilitli süreli seans.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.page.what",
+  "eski": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal tokenları alıp sattığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+  "yeni": "Gerçek oyuncuların, başka gerçek oyuncuların piyasaya sürdüğü sanal token ile işlem yaptığı bir Fun modülü: gerçek bir limit emir defteri ve bir bonding curve; fiyatı yalnız gerçek emirler oynatır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.page.how.0",
+  "eski": "Enstrümanlar bu oyunda gerçek oyuncuların piyasaya sürdüğü sanal tokenlardır; burada başka hiçbir şey işlem görmez.",
+  "yeni": "Bu oyunda enstrüman, gerçek oyuncuların piyasaya sürdüğü sanal token demektir; burada başka hiçbir şey işlem görmez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.copies.what",
+  "eski": "Manipülasyon modunda işlem gören şey: gerçek oyuncuların piyasaya sürdüğü sanal tokenlar. gold, H2O, KEYS ya da klavyelerin sanal kopyası yok.",
+  "yeni": "Manipülasyon modunda işlem gören şey: gerçek oyuncuların piyasaya sürdüğü sanal token. gold, H2O, KEYS ya da klavyelerin sanal kopyası yok.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.copies.how.1",
+  "eski": "Lansman tokenı almak KEYS'ine, gold'una, H2O'na ya da klavyelerine dokunmaz.",
+  "yeni": "Lansman token alımı KEYS'ine, gold'una, H2O'na ya da klavyelerine dokunmaz.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.copies.how.2",
+  "eski": "Bir tokenın fiyatı bonding curve'ünden ve gerçek oyuncuların limit emirlerinden gelir, başka hiçbir şeyden değil.",
+  "yeni": "Token fiyatı bonding curve'ünden ve gerçek oyuncuların limit emirlerinden gelir, başka hiçbir şeyden değil.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.copies.how.3",
+  "eski": "Süresi dolan tokenlar (6 saat işlemsiz) enstrüman listesinden çıkar; rug'lanan ve mezun olanlar kalır.",
+  "yeni": "Süresi dolan token (6 saat işlemsiz) enstrüman listesinden çıkar; rug'lanan ve mezun olan kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.copies.tradeoffs.0",
+  "eski": "Sığ bir tokenın fiyatı tek gerçek emirle çok oynayabilir.",
+  "yeni": "Sığ bir token fiyatı tek gerçek emirle çok oynayabilir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.market.how.0",
+  "eski": "Günlük yeniden açılış ve sıfırlama yok: bir tokenın eğrisi ve defteri son gerçek işlemden devam eder.",
+  "yeni": "Günlük yeniden açılış ve sıfırlama yok: token eğrisi ve defteri son gerçek işlemden devam eder.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.book.how.0",
+  "eski": "AL emri fiyat × büyüklük sanal doları rezerve eder; SAT emri tokenları çantandan ayırır.",
+  "yeni": "AL emri fiyat × büyüklük sanal doları rezerve eder; SAT emri token miktarını çantandan ayırır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.book.how.2",
+  "eski": "Dolmayan kısım iptal edene dek defterde bekler; iptal rezervi ya da tokenları geri verir.",
+  "yeni": "Dolmayan kısım iptal edene dek defterde bekler; iptal rezervi ya da token miktarını geri verir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.position.what",
+  "eski": "Bir lansman tokenında long pozisyon: teminatın eğriden token alır, kapatana dek çantandan ayrı tutulur.",
+  "yeni": "Lansman token üzerinde long pozisyon: teminatın eğriden token alır, kapatana dek çantandan ayrı tutulur.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.whale.what",
+  "eski": "Bir tokendaki son 30 dakikanın en büyük gerçek işlemleri.",
+  "yeni": "Bir token üzerinde son 30 dakikanın en büyük gerçek işlemleri.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "manip.board.how.0",
+  "eski": "Kapanan pozisyonları, likidasyonları, eğride ya da defterde satılan tokenları ve alınan yaratıcı ücretlerini sayar.",
+  "yeni": "Kapanan pozisyonları, likidasyonları, eğride ya da defterde satılan token miktarını ve alınan yaratıcı ücretlerini sayar.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "overlay.tokendetail.what",
+  "eski": "Piyasaya sürülmüş bir token'ın kartı, seçtiğin token'ın altında açılır: eğri, sahipler, ücretler, rug ya da mezuniyet.",
+  "yeni": "Piyasaya sürülmüş token kartı, seçtiğin token satırının altında açılır: eğri, sahipler, ücretler, rug ya da mezuniyet.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "terminal.markets.how.0",
+  "eski": "Fun'da likidite tabanı var: belli hacim ve havuz derinliğinin altındaki tokenlar işlem göremez.",
+  "yeni": "Fun'da likidite tabanı var: belli hacim ve havuz derinliğinin altında kalan token işlem göremez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "token.card.how.2",
+  "eski": "Yalnızca bilgi: piyasaları süzmez. Oynarken dolandırıcı tokenları tanımayı öğrenirsin.",
+  "yeni": "Yalnızca bilgi: piyasaları süzmez. Oynarken dolandırıcı token tanımayı öğrenirsin.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "train.ders.p07.how.3",
+  "eski": "Tutarın orta fiyattan coin'e çevrilir ve kademe kademe satılır.",
+  "yeni": "Tutarın orta fiyattan coin karşılığına çevrilir ve kademe kademe satılır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "vote.markets.how.1",
+  "eski": "Organik skor, swap yönlendiricisinin bot ve kopya işlemlerini süzen 0–100 skorudur; botla şişirilmiş tokenları dışarıda tutar.",
+  "yeni": "Organik skor, swap yönlendiricisinin bot ve kopya işlemlerini süzen 0–100 skorudur; botla şişirilmiş token dışarıda kalır.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/btcfall.json",
+  "anahtar": "powers.TOKEN_BURN.what",
+  "eski": "bir coin'i kaldırır",
+  "yeni": "bir coin silinir",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/btcfall.json",
+  "anahtar": "powers.DUST_SWEEP.what",
+  "eski": "en düşük kademedeki her coin'i temizler",
+  "yeni": "en düşük kademedeki her coin temizlenir",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "btcfall.tiers.connects.here",
+  "eski": "Düşen coinlerin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir.",
+  "yeni": "Düşen coin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.page.connects.here",
+  "eski": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi tokenında fiyatı yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez.",
+  "yeni": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi token fiyatını yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.status.connects.here",
+  "eski": "Durum tokenın kendi mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun.",
+  "yeni": "Durum token mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/info.json",
+  "anahtar": "launch.rug.connects.here",
+  "eski": "Rug, tokenın işlem listesinde RUG olarak görünür. Bir tokenda rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin.",
+  "yeni": "Rug, token işlem listesinde RUG olarak görünür. Bir token üzerinde rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/lfk.json",
+  "anahtar": "page.intro",
+  "eski": "Lazer hedefleri tuşlarda yanar: sönmeden vur ve komboyu canlı tut. Sonra odak seansı için tek bir coin'e kilitlen. Daha iyi kombo, daha iyi düşüş.",
+  "yeni": "Lazer hedefleri tuşlarda yanar: sönmeden vur ve komboyu canlı tut. Sonra odak seansı için tek bir coin seç ve kilitlen. Daha iyi kombo, daha iyi düşüş.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/liveAccount.json",
+  "anahtar": "trial.backToForge",
+  "eski": "bitti: forge'a geri döndü",
+  "yeni": "bitti: Quantum Reforge'a geri döndü",
+  "kaynak": "k57f"
+ },
+ {
+  "dosya": "src/i18n/tr/m4.json",
+  "anahtar": "code.MATCH_MARKET",
+  "eski": "bu maç başka bir coin'de oynanıyor",
+  "yeni": "bu maç başka bir coin üzerinde oynanıyor",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/manipulation.json",
+  "anahtar": "page.intro",
+  "eski": "Oyuncuların piyasaya sürdüğü sanal tokenlar için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez.",
+  "yeni": "Oyuncuların piyasaya sürdüğü sanal token için oyun içi tek ortak piyasa. Fiyatı yalnız gerçek oyuncuların emirleri oynatır, seninkiler de dahil. Gerçek hiçbir şey el değiştirmez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/manipulation.json",
+  "anahtar": "show.ruggerSold",
+  "eski": "Lansman çantanı sattın. Tokenın işlem listesinde RUG olarak görünür.",
+  "yeni": "Lansman çantanı sattın. Token işlem listesinde RUG olarak görünür.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/manipulation.json",
+  "anahtar": "show.ruggerSoldFor",
+  "eski": "Lansman çantanı sattın: {{proceeds}}. Tokenın işlem listesinde RUG olarak görünür.",
+  "yeni": "Lansman çantanı sattın: {{proceeds}}. Token işlem listesinde RUG olarak görünür.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/i18n/tr/manipulation.json",
+  "anahtar": "market.emptyBody",
+  "eski": "Enstrümanlar oyuncuların piyasaya sürdüğü sanal tokenlardır ve gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
+  "yeni": "Burada enstrüman, oyuncuların piyasaya sürdüğü sanal token demektir; gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/content/info/web-overrides.json",
+  "anahtar": "pages.launch.page.tr.connects.here",
+  "eski": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi tokenında fiyatı yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez.",
+  "yeni": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi token fiyatını yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/content/info/web-overrides.json",
+  "anahtar": "pages.launch.rug.tr.connects.here",
+  "eski": "Rug, tokenın işlem listesinde RUG olarak görünür. Bir tokenda rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin.",
+  "yeni": "Rug, token işlem listesinde RUG olarak görünür. Bir token üzerinde rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/content/info/web-overrides.json",
+  "anahtar": "pages.launch.status.tr.connects.here",
+  "eski": "Durum tokenın kendi mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun.",
+  "yeni": "Durum token mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun.",
+  "kaynak": "tc"
+ },
+ {
+  "dosya": "src/content/info/web-overrides.json",
+  "anahtar": "pages.btcfall.tiers.tr.connects.here",
+  "eski": "Düşen coinlerin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir.",
+  "yeni": "Düşen coin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir.",
+  "kaynak": "tc"
+ }
+]
