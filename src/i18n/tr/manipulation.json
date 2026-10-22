@@ -94,7 +94,7 @@
   "show.creatorSoldFellHolder": "Yaratıcı lansman çantasını sattı. Fiyat %{{pct}} düştü, çantan da onunla.",
   "records.noPushes": "Henüz adlı itiş yok: bunlar oyun sunucusunun yayımladığı gerçek oyuncu emirleridir.",
   "market.empty": "BOŞ · PİYASADA HENÜZ TOKEN YOK",
-  "market.emptyBody": "Burada enstrüman, oyuncuların piyasaya sürdüğü sanal token demektir; gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
+  "market.emptyBody": "Bu oyunda enstrüman, oyuncuların piyasaya sürdüğü sanal token demektir; gerçek emirlerle işlem görür. Burada henüz listelenen yok ve yerine hiçbir fiyat çizilmez. Kendi lansmanların lansman ekranında işlem görür.",
   "market.launch": "BİR TOKEN PİYASAYA SÜR",
   "toast.close.manual": "Pozisyon kapatıldı · {{instrument}} {{side}}",
   "toast.close.liquidation": "Likide edildi · {{instrument}} {{side}}",

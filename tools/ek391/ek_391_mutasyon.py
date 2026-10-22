@@ -89,15 +89,22 @@ def main() -> int:
         t = p.read_text(encoding="utf-8")
         p.write_text(t.replace('"' + ham(c0["dosya"], c0["yeni"]) + '"', '"' + ham(c0["dosya"], c0["eski"]) + '"', 1), encoding="utf-8")
 
+    # After onay 87 the row may sit in either ledger: remove it from both (Y5 "not in the ledger"), and add it to the one
+    # that lacks it (Y5 "in both" — the reverse rule).
     def defter_sil(k):
-        p = defter / "ek391_onaysiz_tr.txt"
-        sat = [l for l in p.read_text(encoding="utf-8").split("\n")]
         hedef_sat = f"{c0['dosya']}\t{c0['anahtar']}"
-        p.write_text("\n".join(l for l in sat if l != hedef_sat), encoding="utf-8")
+        for ad in ("ek391_onaysiz_tr.txt", "ek391_onayli.txt"):
+            p = defter / ad
+            sat = [l for l in p.read_text(encoding="utf-8").split("\n")]
+            p.write_text("\n".join(l for l in sat if l != hedef_sat), encoding="utf-8")
 
     def iki_defter(k):
-        with open(defter / "ek391_onayli.txt", "a", encoding="utf-8") as h:
-            h.write(f"{c0['dosya']}\t{c0['anahtar']}\n")
+        hedef_sat = f"{c0['dosya']}\t{c0['anahtar']}"
+        for ad in ("ek391_onaysiz_tr.txt", "ek391_onayli.txt"):
+            p = defter / ad
+            if hedef_sat not in p.read_text(encoding="utf-8").split("\n"):
+                with open(p, "a", encoding="utf-8") as h:
+                    h.write(hedef_sat + "\n")
 
     MUT = [
         ("M1 çapa eski bayta döner (Y1+Y4)", capa_geri, True, ("Y1", "Y4")),
