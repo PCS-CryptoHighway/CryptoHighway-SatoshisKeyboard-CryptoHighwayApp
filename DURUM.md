@@ -2,6 +2,16 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-22 · Web Blok 386 — dal `w-ayna-386` (taban `origin/main` 82d1ff3) · Server 372/374/377 ayna dalgası · orkestra local_571a6c0f · **main'e orkestra alır**
+
+**İş:** ⓘ + UI kopyası + sözlük + yasal yedek aynası Server `origin/sk` **a79230ba** (⊇ 372 · 374 · 377) köküne (ana `Server/`, yalnız `git show`).
+- 1. 🔴 `a073f2c` `tests/w-ayna-386.test.ts` A/G/L — 6 kırmızı / 7 (L1 boş defter baştan yeşil).
+- 2. 🟢 `d263a1d`: `info-tr-al` a79230ba → info.json TR 40 · EN 1 satır («Quantum Reforge vuruşları» · «teçhizat» · doktrin «hat» · düşüş «oranı» · packs «Açık oranlar»); UI kopyası `terminal` EN+TR 2 yeni anahtar (`grafik.sonGorulen`, `sonGorulenOnce`) · `ors:defter.bos` «oranı»; ajan sözlüğü `glossary.leverage` = Server `sozluk.leverage` + web `{{now}}` («teçhizattır») · `glossary.packs` = Server `sozluk.packs`; `yasal-ayna` → `disclaimer.mirror.json` Server 377 baytı («teçhizat», «aynı seviye feda»); LFK `base.sigil.passive`/`describe` + `affix.drop` = iOS `origin/sk` SKLfk «düşüş oranı» (KARAR 118 d).
+- 3. Pinler 16c91987 → a79230ba (w-ayna-146/180/213 · w-boards-104 · w-tr-klavye-128 · web6-tr · w-kaynak-2 · w-rol-322 · w-crowd-325; w-ayna-376 A1 artık "16c91987 ya da sonrası"). Anahtar kümesini donmuş commit'ten okuyan iki test (w-ns-ayrim N1, w-paket-113 F1) artık aynalanan commit'i okur. Adlı yeniden yazımlar: w-rol-322 +`landing.keyboard.how.2` · w-kesme-330 K3 `REWORDED_376` + 6 satır, `ADDED_386` 2 anahtar. w-tr-lfk-odul «düşüş oranı». w-ayna-166/180 A1'e 60 sn süre (yük altında 5 sn aşıldı).
+- 4. **Yeni yerel TR satırı 0** — `tr-onaysiz.json` `{}`. Gelen satırlar Server'da onaylı (onay 72–79); LFK üç satırı iOS `sk` baytı.
+- 5. **Dokunulmayan, aynı rolde web'in kendi satırları (yeni yerel TR doğardı → ayrı dilim adayı):** `agent:says.bigLiquidation` «Kaldıraç ekipmandır» (KARAR 118 a) · `eventsScreen:header.intro` «Fiyat ihtimaldir» ve web override `events.page.connects.here` «ihtimaldir» (KARAR 59 e kapsamı ölçülmeli: olasılık rolü).
+- 6. Kanıt: taban `origin/main` 82d1ff3 (Server a79230ba'da) vitest yeni test dışında **3 kırmızı** (i18n-parite ors · legal yasal-ayna · w-tr-lfk-odul L3) → dal **0 kırmızı · 1553 geçti · 8 atlandı** · mutasyon `karne/web/w-ayna-386/mutasyon.py` **9/9 KILLED** · tsc 0 (uygulama + sk-core) · build OK, crowd-guard 0 · ad / ev yolu 0. `node_modules` kendi `npm ci`'ımdan (komşu kilit dosyaları farklıydı). Kare ölçülemedi (metin aynası, yeni yüzey yok).
+
 ## 2026-10-22 · Web Blok 376 — dal `w-ayna-376` (taban `origin/main` 003f14b) · Server `sk` ayna dalgası · orkestra local_571a6c0f
 
 **İş:** ⓘ + sözlük aynası Server `origin/sk` **16c91987** (Blok 1022-S ⊇ 241 · 251 · 276 · 318 · 359 · 361 · 366) köküne (ana `Server/`, yalnız `git show`). 372/374 ⓘ'si `sk`'de değil → bu dalgada yok.
