@@ -42,6 +42,13 @@ const REWORDED_349: readonly string[] = [
   // TR read 58 §B-3 (w-laser-349 Z1 pins the text): the HUD drop roll says «atış».
   'tr/lfk.json reflex.nextRoll', 'tr/lfk.json reflex.rollsDone',
 ]
+// Web birlesim 1022: w-kesme-252 came in beside 330 and carries two blocks that reworded lines after e8f98c3. Blok 239
+// (w-hal-239 pins the text): the signed-out and offline lines. Blok 213 G-5 (w-ayna-213 / w-tr-onay-6 pin the text): the
+// forge ladder lines name the exchange by role and TR says «tavanı».
+const REWORDED_252: readonly string[] = [
+  ...['account.json server.signedOut', 'account.json server.offline', 'btcfall.json status.offline', 'forge.json ladder.real.pal'].flatMap((fk) => [`en/${fk}`, `tr/${fk}`]),
+  'tr/forge.json ladder.real.ancientLegendary', 'tr/forge.json ladder.real.primal',
+]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
 // so its order moves to the end; same keys, same values. Named here; every other file keeps K3's key order.
@@ -56,6 +63,13 @@ const ADDED_349: readonly string[] = [
   'lfa.laser.yieldTitle', 'lfa.laser.claim', 'lfa.laser.rate', 'lfa.laser.status.ready', 'lfa.laser.status.none',
   'lfa.laser.status.capped_one', 'lfa.laser.status.capped_other', 'lfa.laser.offlineHours', 'lfa.laser.p1xEarned', 'lfa.laser.hours',
 ]
+// Web birlesim 1022: w-kesme-252 adds keys too. Blok 220 the order book's three lines to manipulation.json, EN and TR
+// (w-defter-220 pins them); Blok 213 TR terminalScreen order.optional (the approved iOS E1 line; w-ayna-213 pins it).
+const ADDED_252: Readonly<Record<string, readonly string[]>> = {
+  'en/manipulation.json': ['book.empty', 'book.curve', 'book.spreadLabel'],
+  'tr/manipulation.json': ['book.empty', 'book.curve', 'book.spreadLabel'],
+  'tr/terminalScreen.json': ['order.optional'],
+}
 // Web Blok 360 (KARAR 112 + 113 b; Server 359): the wallet activity row of the harvest, named as the card; w-hasat-360 H2 pins it.
 const ADDED_360: readonly string[] = ['activity.kind.LFA_HARVEST']
 // Web Blok 362 (KARAR 115 S2): the activity rows of the eighteen unprefixed ledger kinds and nine SK_* kinds (w-gecmis-362 pins them).
@@ -155,9 +169,9 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
-        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k)))), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
-          if (REWORDED_325.includes(`${lang}/${f} ${k}`) || REWORDED_349.includes(`${lang}/${f} ${k}`)) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }

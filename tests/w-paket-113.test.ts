@@ -232,12 +232,10 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
 // one step before the Server. Web Blok 169: the pin moved to Server 146 (6e300d8a, its SOR-2 slice ce06611b), the
 // exception turned red as written and is gone — every refusal is engelMetni byte for byte again.
 
-// Web Blok 330 (KARAR 91), named exception: the Server's engel.rules.ts still writes the curly ’ in its sentences (7 marks at
-// 6e300d8a and at every Server tip measured 2026-10-15: 02904ccb, sk-server-241 c3c6ef87, kunye-ucu-313 7e0b755d — a .ts
-// file, outside the Server's catalog sweep 220fabf4). The web's catalogs say the straight ' (tests/w-kesme-330.test.ts),
-// so the comparison is word for word with the apostrophe made straight; every other byte is still the Server's. The day
-// the pin moves to a Server whose engel.rules says ', the F2 "debt" check below turns red: remove it and `straight`.
-const straight = (s: string) => s.replaceAll('’', "'")
+// Web Blok 330 (KARAR 91) had a named exception here: the pinned Server's engel.rules.ts still wrote the curly ’, so F2
+// compared with the apostrophe made straight and a "debt" check named it. Web birlesim 1022: w-kesme-252 moved the pin to
+// Server 216 (6f7d7cb9), whose engel.rules says ', the debt check turned red as written and is gone with `straight` —
+// every refusal is engelMetni byte for byte again.
 describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni byte for byte', () => {
   const CASES: Array<[string, Engel, Record<string, unknown>]> = [
     ['TRIAL', { kod: 'TRIAL' }, {}],
@@ -252,12 +250,7 @@ describe.skipIf(!PRESENT)('F2 · the refusals the web still words are engelMetni
   ]
   for (const lang of LANGS)
     for (const [code, e, params] of CASES)
-      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(straight(engelMetni(e)[lang])))
-  it('KARAR 91 debt, named: the pinned Server still writes ’ (MASTER_LEVEL tr, MATERIAL_NOT_IDENTICAL en); the web does not', () => {
-    expect(engelMetni({ kod: 'MASTER_LEVEL', seviye: 7 }).tr).toContain('’')
-    expect(engelMetni({ kod: 'MATERIAL_NOT_IDENTICAL' }).en).toContain('’')
-    for (const [code, , params] of CASES) for (const lang of LANGS) expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params })), `${lang} ${code}`).not.toContain('’')
-  })
+      it(`${lang} · ${code}`, () => expect(String(i18n.t(`forge:strike.refused.${code}`, { lng: lang, ...params }))).toBe(engelMetni(e)[lang]))
 })
 
 // ── L · Legend ────────────────────────────────────────────────────────────────────────────────────────────────────
