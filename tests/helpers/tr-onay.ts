@@ -68,3 +68,9 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
+
+/** Web Blok 388 (KARAR 118 a «teçhizat», KARAR 59 e EN chance → «şans», "ihtimal" 0; KARAR 81: the writer does not
+ *  approve): the web's own three TR lines that still said the old word, listed unapproved for TR read 84. The
+ *  empty-ledger pins count exactly these out, by name; any other row is still a leak. The reading takes them out of
+ *  the ledger; then this list goes too. */
+export const BLOK_388_ROWS: readonly string[] = ['agent:says.bigLiquidation', 'eventsScreen:header.intro', 'info:events.page.connects.here']
