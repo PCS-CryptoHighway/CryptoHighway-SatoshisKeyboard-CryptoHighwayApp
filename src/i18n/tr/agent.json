@@ -132,7 +132,7 @@
   "reading.footer": "Bir okuma, söz değil. Tuş senin.",
   "says.liquidationClose": "{{market}} {{side}} pozisyonun likidasyona yakın: ${{price}}, likidasyon ${{liq}}. \"close\" de, tuşu kurayım.",
   "says.rankDropped": "{{label}} tablosunda ilk 100'ün dışına düştük: #{{before}} → #{{after}}. İyi bir işlem geri çıkarır.",
-  "says.bigLiquidation": "{{market}} üzerinde {{leverage}}x bir {{side}} az önce likide edildi: {{size}}. Kaldıraç ekipmandır. Sabır da.",
+  "says.bigLiquidation": "{{market}} üzerinde {{leverage}}x bir {{side}} az önce likide edildi: {{size}}. Kaldıraç teçhizattır. Sabır da.",
   "says.watchMove": "{{market}} beş dakikada {{pct}} oynadı. Okuma için \"brief {{brief}}\" de.",
   "says.conditionHit": "{{market}} ${{price}} {{op}}, şu an ${{now}}.{{filled}}",
   "says.conditionFilled": " {{market}} için bir {{side}} doldurdum. Hâlâ istiyorsan tuşa bas.",

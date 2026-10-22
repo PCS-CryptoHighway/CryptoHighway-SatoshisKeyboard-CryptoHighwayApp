@@ -1,1 +1,11 @@
-{}
+{
+  "agent": [
+    "says.bigLiquidation"
+  ],
+  "eventsScreen": [
+    "header.intro"
+  ],
+  "info": [
+    "events.page.connects.here"
+  ]
+}

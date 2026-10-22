@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerBut388 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -67,6 +68,8 @@ const REWORDED_376: readonly string[] = [
   // computed list above (003f14b → now).
   'tr/agent.json glossary.leverage', 'tr/agent.json glossary.packs', 'tr/ors.json defter.bos',
   'tr/lfk.json base.sigil.passive', 'tr/lfk.json base.sigil.describe', 'tr/lfk.json affix.drop',
+  // Web Blok 388 (w-soz-388 S pins the text): the web's own lines, one word each (KARAR 118 a, 59 e).
+  'tr/agent.json says.bigLiquidation', 'tr/eventsScreen.json header.intro',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
@@ -202,7 +205,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    expect(Object.values(ledgerBut388()).flat()).toEqual([]) // Web Blok 388 rows counted out by name
   })
 })
 

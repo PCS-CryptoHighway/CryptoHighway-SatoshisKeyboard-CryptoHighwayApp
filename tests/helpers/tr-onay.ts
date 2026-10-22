@@ -74,3 +74,22 @@ export function listedOrRead(ns: string, k: string): boolean {
  *  empty-ledger pins count exactly these out, by name; any other row is still a leak. The reading takes them out of
  *  the ledger; then this list goes too. */
 export const BLOK_388_ROWS: readonly string[] = ['agent:says.bigLiquidation', 'eventsScreen:header.intro', 'info:events.page.connects.here']
+
+/** The ledger with BLOK_388_ROWS counted out (namespaces left empty dropped): what the empty-ledger pins compare. */
+export function ledgerBut388(): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  for (const [ns, ks] of Object.entries(current)) {
+    const left = ks.filter((k) => !BLOK_388_ROWS.includes(`${ns}:${k}`))
+    if (left.length) out[ns] = left
+  }
+  return out
+}
+/** BLOK_388_ROWS as a ledger, for a test that writes its own ledger beside the repo's overrides. */
+export function ledgerOf388(): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  for (const id of BLOK_388_ROWS) {
+    const [ns, k] = id.split(':') as [string, string]
+    ;(out[ns] ??= []).push(k)
+  }
+  return out
+}
