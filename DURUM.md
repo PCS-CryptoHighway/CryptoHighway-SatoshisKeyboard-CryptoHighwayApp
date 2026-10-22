@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-22 · Web Blok 376 — dal `w-ayna-376` (taban `origin/main` 003f14b) · Server `sk` ayna dalgası · orkestra local_571a6c0f
+
+**İş:** ⓘ + sözlük aynası Server `origin/sk` **16c91987** (Blok 1022-S ⊇ 241 · 251 · 276 · 318 · 359 · 361 · 366) köküne (ana `Server/`, yalnız `git show`). 372/374 ⓘ'si `sk`'de değil → bu dalgada yok.
+- 1. 🔴 `a0add71` `tests/w-ayna-376.test.ts` A/O/G/L — 7 kırmızı / 8 (L1 boş defter baştan yeşil).
+- 2. 🟢 `60fc232`: `info-tr-al` 16c91987 → info.json EN 30 · TR 54 satır Server'ın onaylı metni (LASER · «Sanal $» · `wallet.activity` · «koruyucu» · deneme saati …); **web 325 override'ı `ch.item.offers` kendini kapattı** (Server aynı iki satırı yazıyor; araç "write null" ile durdu) → web-overrides.json'dan çıktı; `tr/agent.json glossary.keeper` = Server `ajan:sozluk.keeper` («koruyucunun», onay 66/68). Kasa adı ve «Günlük Görevler» web'de aynalanmıyor (Server çalışma anında yollar) — değişiklik yok.
+- 3. Pinler 02904ccb → 16c91987: w-ayna-146/180/213 · w-boards-104 · w-tr-klavye-128 · web6-tr · w-kaynak-2 · w-rol-322 R4d. Kapanan istisnalar silindi: w-laser-349 `INFO_UNTIL_SERVER_352` → `[]` · w-rol-322 `REWRITTEN_241` (yerine adlı 3 Server yeniden yazımı) · w-crowd-325 B2 (override yok; B4 mekanizması 02904ccb/f3fd4ccc'de dar sayfayla ölçülür). w-kesme-330 K3: `REWORDED_376` = 003f14b aynasından değişen info anahtarları + glossary.keeper. w-ayna-166/180 A1: `--check` source.json etiketine (16c91987) karşı + `origin/sk` aynalanan commit'i taşıyor (serverNote '') → **taban kırmızısı kapandı**.
+- 4. **Yeni yerel TR satırı 0** — `tr-onaysiz.json` `{}` (L1). Server'dan gelen her satır Server'da onaylı.
+- 5. Kanıt: taban `origin/main` 003f14b vitest **2 kırmızı** (w-ayna-166 A1 · w-ayna-180 A1) · 1538 geçti · 6 atlandı → dal **0 kırmızı · 1548 geçti · 6 atlandı** · mutasyon `karne/web/w-ayna-376/mutasyon.py` **6/6 KILLED** · tsc 0 (uygulama + sk-core) · `npm run build` OK, crowd-guard 0 · ad / ev yolu 0. Kare ölçülemedi (yalnız metin aynası; yeni yüzey yok). iOS/RN ⓘ aynaları bu bloğun dışında.
+
 ## 2026-10-22 · Birleşim 1022-W — dal `w-birlesim-1022` (taban `origin/main` 8c6fb61) · orkestra local_571a6c0f · **`main`e birleşmedi (Reader komutu BIRLESIM-BETIGI-2 › Blok 1022-W)**
 
 **Alınan:** `w-laser-349` **642364c** ff (⊇ 221 · 247 · 325-r2) → `w-kesme-252` **15a2de2** `--no-ff` (⊇ 213 · 220 · 239) = `63b99ae`. Dışarıda: `w-crowd-325` 13c2d40 (r2 onu yeniden tabanladı). **Ek (orkestra 10-22):** `w-saat-yilsonu` **c96ad37** (Web Blok 149, yalnız test/karne/DURUM) `--no-ff` = `dea1e38`; çakışma yalnız DURUM.md, iki bölüm kaldı.
