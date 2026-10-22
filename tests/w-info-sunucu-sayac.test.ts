@@ -77,8 +77,12 @@ const rows = (id: string) => INFO_LIVE[id as keyof typeof INFO_LIVE]!(ctx())
 const value = (id: string, i: number) => rows(id)[i]![1]
 
 // This browser's own counters, set to values the server never says: none of them may reach a row.
+// Web Blok 149 (w-saat-yilsonu): the run's world is pinned to NOW's. A random worldSeed put 77 or 100 on council.seats'
+// seat-21 line in 0.91 % of runs (the year-end red); windowStart follows NOW's day, not the run's (shifted) clock.
 beforeEach(() => {
   useGame.setState({
+    worldSeed: 'w-info-sunucu-sayac',
+    competition: { ...useGame.getState().competition, windowStart: Date.UTC(2026, 9, 8) },
     streak: { days: 77, lastDay: '2026-10-08' },
     streakMilestones: [7, 30, 100],
     questsClaimed: [],
