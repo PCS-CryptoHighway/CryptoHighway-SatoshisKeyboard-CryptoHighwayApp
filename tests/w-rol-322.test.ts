@@ -32,7 +32,6 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
-import { ledgerBut388 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -111,8 +110,8 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
   })
-  it('the ledger is empty (Web Blok 388 rows counted out by name)', () => {
-    const ledger = ledgerBut388()
+  it('the ledger is empty', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
@@ -207,8 +206,8 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
     // `note` and `source`; every string that was here stays, the apostrophe aside, and nothing else is added.
     const later = (p: string) => p.startsWith('/pages/ch.item.offers/')
     const appended = new Set(['/note', '/source'])
-    // Web Blok 388 (w-soz-388 S2/D1 pin it): events.page TR says «şanstır» (KARAR 59 e) and is listed `onaysiz`.
-    const changed388 = new Set(['/pages/events.page/tr/connects.here', '/pages/events.page/tr/durum'])
+    // Web Blok 388 (w-soz-388 S2 pins it; TR read 84 ONAY): events.page TR says «şanstır» (KARAR 59 e).
+    const changed388 = new Set(['/pages/events.page/tr/connects.here'])
     const cur = now()
     expect([...cur.keys()].filter((p) => !later(p))).toEqual(base.map(([p]) => p))
     for (const [p, v] of base) {

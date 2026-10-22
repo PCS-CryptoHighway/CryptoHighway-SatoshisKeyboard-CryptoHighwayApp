@@ -7,7 +7,7 @@
   "header.nextUpdate": "SONRAKİ GÜNCELLEME",
   "header.demoEvents": "OYUN İÇİ OLAYLAR",
   "header.title": "Olmadan önce bil",
-  "header.intro": "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat şanstır ve doğru çıkan bir pay $1 öder.",
+  "header.intro": "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat, kazanma şansıdır ve doğru çıkan bir pay $1 öder.",
   "header.backToArcade": "Arcade'e dön",
   "list.connect": "Almak için hesabını bağla.",
   "market.now": " Şimdi ${{price}}.",

@@ -33,7 +33,6 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
-import { ledgerBut388, ledgerOf388 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -177,7 +176,7 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
-    expect(ledgerBut388()).toEqual({}) // Web Blok 388 rows (BLOK_388_ROWS) counted out by name, TR read 84
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })
@@ -243,16 +242,14 @@ describe.skipIf(!PRESENT || !has(SK))(`B4 info-tr-al: null lines, self-closing, 
   })
 
   it('onaysiz: shown when its changed lines are listed; unlisted or stale rows write nothing', () => {
-    // The repo's own overrides hold Web Blok 388's onaysiz events.page line: its rows ride along in every written ledger.
-    const L388 = ledgerOf388()
     const page = { ...NARROWED, tr: { ...NARROWED.tr, durum: 'onaysiz' } }
-    const listed = runIn(withOffers(page), { ...L388, info: [...L388.info!, 'ch.item.offers.how.1', 'ch.item.offers.what'] })
+    const listed = runIn(withOffers(page), { info: ['ch.item.offers.how.1', 'ch.item.offers.what'] })
     expect(listed.status, listed.stderr).toBe(0)
     expect(listed.tr['ch.item.offers.how.1']).toBe(NEW_TR['info:ch.item.offers.how.1'])
-    const unlisted = runIn(withOffers(page), { ...L388, info: [...L388.info!, 'ch.item.offers.what'] })
+    const unlisted = runIn(withOffers(page), { info: ['ch.item.offers.what'] })
     expect(unlisted.status).toBe(1)
     expect(unlisted.stderr).toContain('ch.item.offers.how.1')
-    const stale = runIn(withOffers(page), { ...L388, info: [...L388.info!, 'ch.item.offers.how.0', 'ch.item.offers.how.1', 'ch.item.offers.what'] })
+    const stale = runIn(withOffers(page), { info: ['ch.item.offers.how.0', 'ch.item.offers.how.1', 'ch.item.offers.what'] })
     expect(stale.status).toBe(1)
     expect(stale.stderr).toContain('ch.item.offers.how.0')
   })

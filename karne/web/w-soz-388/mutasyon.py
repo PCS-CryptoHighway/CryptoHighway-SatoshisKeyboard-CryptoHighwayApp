@@ -12,13 +12,13 @@ def ov(f):
 
 MUTATIONS = [
   ('M1 says.bigLiquidation back to «ekipmandır»', lambda: sub('src/i18n/tr/agent.json', 'says.bigLiquidation', 'teçhizattır', 'ekipmandır')),
-  ('M2 header.intro back to «ihtimaldir»', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'şanstır', 'ihtimaldir')),
-  ('M3 header.intro takes «orandır» (odds role, not chance)', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'şanstır', 'orandır')),
+  ('M2 header.intro back to «ihtimaldir»', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'kazanma şansıdır', 'ihtimaldir')),
+  ('M3 header.intro takes «oranıdır» (odds role, not chance)', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'kazanma şansıdır', 'kazanma oranıdır')),
   ('M4 another word of the sentence moves', lambda: sub('src/i18n/tr/agent.json', 'says.bigLiquidation', 'Sabır da.', 'Sabır da öyle.')),
   ('M5 info.json events.page back to «ihtimaldir»', lambda: sub('src/i18n/tr/info.json', 'events.page.connects.here', 'şanstır', 'ihtimaldir')),
-  ('M6 override TR state back to onayli', lambda: ov(lambda pg: pg['tr'].__setitem__('durum', 'onayli'))),
-  ('M7 one row left out of the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('agent', ['says.bigLiquidation']), ('info', ['events.page.connects.here'])]))),
-  ('M8 an extra row in the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('agent', ['says.bigLiquidation', 'glossary.keeper']), ('eventsScreen', ['header.intro']), ('info', ['events.page.connects.here'])]))),
+  ('M6 override TR state back to onaysiz', lambda: ov(lambda pg: pg['tr'].__setitem__('durum', 'onaysiz'))),
+  ('M7 a read row left in the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('eventsScreen', ['header.intro'])]))),
+  ('M8 the DÜZELT line one byte off the reader\'s (no comma)', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'Fiyat, kazanma', 'Fiyat kazanma')),
   ('M9 EN moves', lambda: sub('src/i18n/en/eventsScreen.json', 'header.intro', 'the chance', 'the odds')),
 ]
 

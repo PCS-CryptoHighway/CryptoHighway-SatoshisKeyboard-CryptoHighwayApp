@@ -3,15 +3,17 @@
 //   S1 KARAR 118 (a): equipment is «teçhizat». `agent:says.bigLiquidation` «Kaldıraç ekipmandır.» → «Kaldıraç
 //      teçhizattır.», the pattern of Server `ajan:sozluk.leverage` («… değil teçhizattır: …»).
 //   S2 KARAR 59 (e): odds «oran», EN chance «şans», "ihtimal" 0 in both roles. Both lines say "chance" in EN ("The price
-//      is the chance", "a chance computed from the live price"), so «ihtimaldir» → «şanstır»: `eventsScreen:header.intro`
-//      and the web override `events.page.connects.here` (web-overrides.json TR, mirrored into info.json).
+//      is the chance", "a chance computed from the live price"): the web override `events.page.connects.here`
+//      «ihtimaldir» → «şanstır» (web-overrides.json TR, mirrored into info.json); `eventsScreen:header.intro` takes TR read
+//      84 §B's bytes «Fiyat, kazanma şansıdır» (a bare «X şanstır» reads as luck; the compound keeps the chance role).
 //   S3 no web TR line says «ekipman» or «ihtimal» (Turkish-aware, Python-equivalent matching; info.json included).
-//   D1 the three are listed unapproved (KARAR 81) in src/i18n/tr-onaysiz.json, exactly BLOK_388_ROWS, and the override
-//      TR state is `onaysiz` (shown, listed); TR read 84 takes them out. EN is unchanged.
+//   D1 TR read 84 (DENETIM-TR-ONAY-84-WEB-2026-10-22.md; karne/web/tr-onay-84/okuma.json): 2 ONAY, 1 DÜZELT whose bytes
+//      are written equal (sha256 bb0f132a108a), so all three left the ledger (orkestra rule 10-22): the ledger is {}, the
+//      override TR state is `onayli`, and the record's TR is the shipped TR. EN is unchanged.
+import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_388_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -30,7 +32,7 @@ const LINES = {
   'eventsScreen:header.intro': {
     old: "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat ihtimaldir ve doğru çıkan bir pay $1 öder.",
     from: 'Fiyat ihtimaldir',
-    to: 'Fiyat şanstır',
+    to: 'Fiyat, kazanma şansıdır', // TR read 84 §B (DÜZELT): 122 bytes, sha256 bb0f132a108a
     en: 'YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1.',
   },
   'info:events.page.connects.here': {
@@ -68,13 +70,27 @@ describe('S · one word each, the rest byte for byte', () => {
   })
 })
 
-describe('D · listed unapproved (KARAR 81), for TR read 84', () => {
-  it('D1 the ledger is exactly the three rows', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).sort()).toEqual([...BLOK_388_ROWS].sort())
-    expect(Object.keys(LINES).sort()).toEqual([...BLOK_388_ROWS].sort())
+describe('D · TR read 84 (KARAR 81 c)', () => {
+  type Row = { id: string; hukum: string; en: string; tr: string }
+  const record = () => json<{ kaynak: string; anlik: string; satirlar: Row[] }>('karne/web/tr-onay-84/okuma.json')
+  it('D1 2 ONAY, 1 DÜZELT at 7daa1ff; the record is what ships, EN and TR', () => {
+    const r = record()
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-84-WEB-2026-10-22\.md/)
+    expect(r.anlik).toBe('7daa1ff')
+    expect(r.satirlar.map((x) => `${x.id} ${x.hukum}`)).toEqual(['agent:says.bigLiquidation ONAY', 'eventsScreen:header.intro DÜZELT', 'info:events.page.connects.here ONAY'])
+    for (const x of r.satirlar) {
+      expect(value('tr', x.id), x.id).toBe(x.tr)
+      expect(value('en', x.id), x.id).toBe(x.en)
+    }
   })
-  it('D1 the override TR state is onaysiz (shown, listed)', () => {
-    expect(override().tr.durum).toBe('onaysiz')
+  it('D1 the DÜZELT line is the reader\'s bytes: 122 bytes, sha256 bb0f132a108a', () => {
+    const v = value('tr', 'eventsScreen:header.intro')!
+    expect(Buffer.byteLength(v, 'utf8')).toBe(122)
+    expect(createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)).toBe('bb0f132a108a')
+  })
+  it('D1 the ledger is empty and the override is approved', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(override().tr.durum).toBe('onayli')
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_388_ROWS|ledgerBut388/)
   })
 })

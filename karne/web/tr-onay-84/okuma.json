@@ -1,0 +1,25 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-84-WEB-2026-10-22.md §A, §B, §L",
+  "anlik": "7daa1ff",
+  "not": "DÜZELT §B baytı (sha256 bb0f132a108a) yazıldı ve eşit; orkestra kuralı 10-22: okuyanın baytı eşitse satır defterden çıkar. Defter {}.",
+  "satirlar": [
+    {
+      "id": "agent:says.bigLiquidation",
+      "hukum": "ONAY",
+      "en": "A {{leverage}}x {{side}} on {{market}} just got liquidated: {{size}}. Leverage is equipment. So is patience.",
+      "tr": "{{market}} üzerinde {{leverage}}x bir {{side}} az önce likide edildi: {{size}}. Kaldıraç teçhizattır. Sabır da."
+    },
+    {
+      "id": "eventsScreen:header.intro",
+      "hukum": "DÜZELT",
+      "en": "YES or NO on where BTC, ETH and SOL close. The price is the chance, and a right share pays $1.",
+      "tr": "BTC, ETH ve SOL'ün nerede kapanacağına EVET ya da HAYIR. Fiyat, kazanma şansıdır ve doğru çıkan bir pay $1 öder."
+    },
+    {
+      "id": "info:events.page.connects.here",
+      "hukum": "ONAY",
+      "en": "Crypto lines only: one per coin, one step above the live price; entries close at 12:00 UTC and each line resolves at 00:00 UTC the next day. In this web build the YES price is a chance computed from the live price; the game server's pool split replaces it. No sports or economics event is listed until a real result source is connected.",
+      "tr": "Yalnız kripto çizgileri: coin başına bir çizgi, canlı fiyatın bir adım üstünde; girişler 12:00 UTC'de kapanır, her çizgi ertesi gün 00:00 UTC'de sonuçlanır. Bu web sürümünde EVET fiyatı canlı fiyattan hesaplanan bir şanstır; yerini oyun sunucusunun havuz dağılımı alır. Gerçek bir sonuç kaynağı bağlanana kadar spor ya da ekonomi olayı listelenmez."
+    }
+  ]
+}
