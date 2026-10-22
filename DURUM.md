@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-23 · Web Blok 391 — dal `w-ek-391` (taban `origin/main` 49d4eb2 + ed129a4 `--no-ff`) · KARAR 121 dalga 1 · orkestra local_571a6c0f · **main'e orkestra alır, Server 391'den SONRA**
+
+- 1. `b3541d7` 🔴 nöbet `tools/ek391/ek_391_guard.py` + `tests/w-ek-391.test.ts` → `9f11b0e` metin (web'in kendi satırları + ⓘ aynası) — Blok 391 oturumu; devir `DEVIR-WEB-391-2026-10-22.md` (bu oturum devraldı).
+- 2. **onay 87** (`DENETIM-TR-ONAY-87-EK-2026-10-22.md`; D-8 orkestra kararıyla kapandı, DERSLER 121 eki): `0913eb1` #107 `manipulation:market.emptyBody` = okuyanın baytı (230 B · sha256 `0eccecaed3ed`, `==`); 58 ONAY + #107 `ek391_onaysiz_tr.txt` → `ek391_onayli.txt`; mutasyon defter çapaları ters kurala göre.
+- 3. `5b6a04d` merge `origin/main` ed129a4 `--no-ff` (çakışma yalnız üretilen `source.json` → yeniden üretildi); ⓘ aynası Server `sk-server-ek-391` **3db04970** (⊇ b0455aec: 387'nin «Teçhizat»ı korundu); #33 `btcfall.page.how.0` Server baytıyla geldi (89 B · `04c22a846dd6`, `==`) → onaylı deftere; **ek391 defteri 0**, `tr-onaysiz.json` `{}`.
+- 4. `18e7e03` pinler b0455aec → 3db04970 (9 test; w-ayna-393 A1 "b0455aec ya da sonrası"); w-kesme-330 K3 + w-rol-322 R5b 391 satırlarını `ek391_capa.json`'dan adıyla okur.
+- 5. Kanıt: `SK_SERVER_DIR=../Server-ek-391` tam süit **1575 geçti · 2 kırmızı** (w-ayna-166/180 A1: `origin/sk` 3db04970'i taşımıyor) · varsayılan `../Server` **1571 · 3 kırmızı** (+ i18n-parite: Server HEAD b0455aec) — üçü de **iniş sırası kırmızısı**, Server 391 `sk`ye inince kapanır (Server-ek-391 köküyle üç dosya 24/24) · ek391 nöbet ✅ (çapa 60/60, defter 0) · mutasyon 15/15 · tsc 0 · build OK, crowd-guard 0 · ad / ev yolu 0.
+
 ## 2026-10-22 · Web Blok 393 — dal `w-ayna-393` (taban `origin/main` 49d4eb2) · Server 387 aynası · orkestra local_571a6c0f · **main'e orkestra alır**
 
 - 1. Ölçüm: Server a79230ba..b0455aec üç söz: ⓘ `ch.activity.loadout.baslik` «Kuşanım» → «Teçhizat» · Sefer `kirilimTabanTr` «TEMEL ORAN» → «TABAN ORAN» · yemin penceresi «kuşanım değişti» → «teçhizat değişti». Web'de Sefer kırılımı ve yemin penceresi yüzeyi **yok** (src'de eski/yeni söz 0; «sefer» geçen satırlar Train ⓘ aynası) → yalnız ⓘ satırı gelir.
