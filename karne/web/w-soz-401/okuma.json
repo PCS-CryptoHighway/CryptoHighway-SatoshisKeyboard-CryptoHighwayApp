@@ -1,0 +1,14 @@
+{
+  "kaynak": "onay 88 T09 iOS ikizi, bayt-eşit (DENETIM-TR-ONAY-88-IOS-2026-10-23.md T09; iOS origin/sk f3821ffa tr.lproj/SKLfk.strings lfk.loadout)",
+  "anlik": "87e6584",
+  "not": "Aynı bayt iOS'ta bağımsız okuyucudan ONAY aldı (KARAR 81 c; orkestra kuralı 10-22); satır defterden çıktı ({}). Onay 91 gerekmedi (orkestra 10-23).",
+  "satirlar": [
+    {
+      "id": "lfk:items.loadout",
+      "hukum": "ONAY",
+      "en": "LOADOUT · POWERS WORK ONLY IN LFK",
+      "tr": "TEÇHİZAT · GÜÇLER YALNIZ LFK'DA ÇALIŞIR",
+      "sha256": "bbf992245896"
+    }
+  ]
+}

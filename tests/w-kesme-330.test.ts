@@ -19,7 +19,6 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ledgerBut401 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -214,7 +213,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(ledgerBut401()).flat()).toEqual([]) // Web Blok 401 row (BLOK_401_ROWS) counted out by name, TR read 91
+    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
   })
 })
 

@@ -21,7 +21,6 @@ import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_401_ROWS, ledgerBut401 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -97,7 +96,7 @@ describe('D · TR read 84 (KARAR 81 c)', () => {
     expect(createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)).toBe('bb0f132a108a')
   })
   it('D1 the ledger is empty and the override is approved', () => {
-    expect(ledgerBut401()).toEqual({}) // Web Blok 401 row (BLOK_401_ROWS) counted out by name, TR read 91
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(override().tr.durum).toBe('onayli')
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_388D?_ROWS|ledgerBut388|ledgerBesides388D|ledgerOf388/)
   })
@@ -133,6 +132,6 @@ describe('E · TR read 84 §D-1: odds «oran», LFA drop chance «düşüş oran
     }
     const listed = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
     expect(listed.filter((id) => id in E_LINES)).toEqual([])
-    expect(listed.filter((id) => !BLOK_401_ROWS.includes(id))).toEqual([]) // Web Blok 401 row counted out by name, TR read 91
+    expect(listed).toEqual([])
   })
 })

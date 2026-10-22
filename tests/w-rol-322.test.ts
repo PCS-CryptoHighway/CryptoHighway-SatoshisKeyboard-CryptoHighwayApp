@@ -32,7 +32,6 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
-import { ledgerBut401 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -111,8 +110,8 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
   })
-  it('the ledger is empty (Web Blok 401 row counted out by name)', () => {
-    const ledger = ledgerBut401() // Web Blok 401 row (BLOK_401_ROWS) counted out by name, TR read 91
+  it('the ledger is empty', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
