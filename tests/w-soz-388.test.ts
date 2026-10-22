@@ -10,10 +10,17 @@
 //   D1 TR read 84 (DENETIM-TR-ONAY-84-WEB-2026-10-22.md; karne/web/tr-onay-84/okuma.json): 2 ONAY, 1 DÜZELT whose bytes
 //      are written equal (sha256 bb0f132a108a), so all three left the ledger (orkestra rule 10-22): the ledger is {}, the
 //      override TR state is `onayli`, and the record's TR is the shipped TR. EN is unchanged.
+//   E1 TR read 84 §D-1: four more web lines the 388 sweep left. KARAR 59 (e) EN odds → «oran»: `forge:log.empty` «Her vuruş
+//      şansı, …» → «Her vuruş oranı, …» and `forge:log.col.odds` «ŞANS · ATIŞ» → «ORAN · ATIŞ» (the web's `ors:defter.bos`
+//      and Server onay 79 say «oranı» in the same role). KARAR 118 (d) LFA drop chance → «düşüş oranı»:
+//      `livePlay:drops.chanceAt` «Kombo 10 · 40 şansı» → «Kombo 10 · 40 düşüş oranı» (no iOS twin: word only) and
+//      `mergeFall:ladder.foot` = iOS `origin/sk` SKMergeFall `mf.ladder.foot` byte for byte (onay 82 #42). EN unchanged.
+//   E2 the four are listed unapproved (KARAR 81), exactly BLOK_388D_ROWS, for TR read 86.
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BLOK_388D_ROWS, ledgerBesides388D } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -88,9 +95,34 @@ describe('D · TR read 84 (KARAR 81 c)', () => {
     expect(Buffer.byteLength(v, 'utf8')).toBe(122)
     expect(createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)).toBe('bb0f132a108a')
   })
-  it('D1 the ledger is empty and the override is approved', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+  it('D1 the ledger holds none of the three (only §E\'s rows, by name) and the override is approved', () => {
+    expect(ledgerBesides388D()).toEqual({})
     expect(override().tr.durum).toBe('onayli')
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_388_ROWS|ledgerBut388/)
+  })
+})
+
+const E_LINES = {
+  'forge:log.empty': { old: 'Her vuruş şansı, atışı ve bedeliyle buraya kaydedilir.', from: 'şansı', to: 'oranı', en: 'Every strike is recorded here with its odds, roll and costs.' },
+  'forge:log.col.odds': { old: 'ŞANS · ATIŞ', from: 'ŞANS', to: 'ORAN', en: 'ODDS · ROLL' },
+  'livePlay:drops.chanceAt': { old: 'Kombo 10 · 40 şansı', from: 'şansı', to: 'düşüş oranı', en: 'Chance at combo 10 · 40' },
+  'mergeFall:ladder.foot': { old: 'kademeyi yapmanın puanı · kozmetik düşüş şansı', from: 'şansı', to: 'oranı', en: 'points for making the tier · cosmetic drop chance' },
+} as const
+
+describe('E · TR read 84 §D-1: odds «oran», LFA drop chance «düşüş oranı»', () => {
+  for (const [id, l] of Object.entries(E_LINES)) {
+    it(`E1 ${id}: «${l.from}» → «${l.to}»; EN unchanged`, () => {
+      expect(l.old.split(l.from).length - 1, 'the old word stands once').toBe(1)
+      expect(value('tr', id)).toBe(l.old.replace(l.from, l.to))
+      expect(value('en', id)).toBe(l.en)
+    })
+  }
+  it('E1 mergeFall:ladder.foot = iOS SKMergeFall mf.ladder.foot (onay 82 #42)', () => {
+    expect(value('tr', 'mergeFall:ladder.foot')).toBe('kademeyi yapmanın puanı · kozmetik düşüş oranı')
+  })
+  it('E2 the ledger is exactly the four rows', () => {
+    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).sort()).toEqual([...BLOK_388D_ROWS].sort())
+    expect(Object.keys(E_LINES).sort()).toEqual([...BLOK_388D_ROWS].sort())
   })
 })

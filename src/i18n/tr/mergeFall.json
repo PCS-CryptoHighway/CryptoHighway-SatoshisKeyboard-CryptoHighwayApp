@@ -6,7 +6,7 @@
   "board.best": "en iyi",
   "board.leaderCutoff": "lider {{leader}} · kesime {{cutoff}}",
   "ladder.title": "MERDİVEN",
-  "ladder.foot": "kademeyi yapmanın puanı · kozmetik düşüş şansı",
+  "ladder.foot": "kademeyi yapmanın puanı · kozmetik düşüş oranı",
   "games.title": "OYUNLARIN",
   "games.empty": "Henüz oyun yok.",
   "games.gold": "+{{gold}}g",

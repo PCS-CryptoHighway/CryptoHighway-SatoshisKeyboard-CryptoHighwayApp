@@ -1,4 +1,4 @@
-# Web Blok 388 mutation: each mutation must turn tests/w-soz-388.test.ts red; the tree is restored after each.
+# Web Blok 388 mutation (+ §D after TR read 84): each mutation must turn tests/w-soz-388.test.ts red; the tree is restored after each.
 # Run from the repo root: python3 karne/web/w-soz-388/mutasyon.py  (exit 0 = all killed)
 import collections, json, subprocess, sys
 
@@ -20,6 +20,12 @@ MUTATIONS = [
   ('M7 a read row left in the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('eventsScreen', ['header.intro'])]))),
   ('M8 the DÜZELT line one byte off the reader\'s (no comma)', lambda: sub('src/i18n/tr/eventsScreen.json', 'header.intro', 'Fiyat, kazanma', 'Fiyat kazanma')),
   ('M9 EN moves', lambda: sub('src/i18n/en/eventsScreen.json', 'header.intro', 'the chance', 'the odds')),
+  # §D (TR read 84 §D-1), rows listed for TR read 86
+  ('M10 forge log.empty back to «şansı»', lambda: sub('src/i18n/tr/forge.json', 'log.empty', 'oranı', 'şansı')),
+  ('M11 forge log.col.odds back to «ŞANS»', lambda: sub('src/i18n/tr/forge.json', 'log.col.odds', 'ORAN', 'ŞANS')),
+  ('M12 drops.chanceAt says «oranı» without «düşüş»', lambda: sub('src/i18n/tr/livePlay.json', 'drops.chanceAt', 'düşüş oranı', 'oranı')),
+  ('M13 ladder.foot off the iOS bytes', lambda: sub('src/i18n/tr/mergeFall.json', 'ladder.foot', 'kozmetik düşüş oranı', 'kozmetik düşüş şansı')),
+  ('M14 a §D row left out of the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('forge', ['log.empty']), ('livePlay', ['drops.chanceAt']), ('mergeFall', ['ladder.foot'])]))),
 ]
 
 if __name__ == '__main__':
