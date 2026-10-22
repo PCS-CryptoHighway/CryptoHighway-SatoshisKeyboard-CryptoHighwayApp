@@ -1,12 +1,1 @@
-{
-  "forge": [
-    "log.empty",
-    "log.col.odds"
-  ],
-  "livePlay": [
-    "drops.chanceAt"
-  ],
-  "mergeFall": [
-    "ladder.foot"
-  ]
-}
+{}

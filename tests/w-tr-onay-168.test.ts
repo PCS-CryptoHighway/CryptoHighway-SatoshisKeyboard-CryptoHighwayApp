@@ -14,7 +14,6 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ledgerBesides388D } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -23,8 +22,7 @@ const cat = (lang: string, ns: string) => json<Record<string, string>>(`src/i18n
 type Row = { w: string; id: string; hukum: 'ONAY' | 'DÜZELT' }
 const RECORD = 'karne/web/tr-onay-168/okuma.json'
 const record = () => json<{ anlik: string; kaynak: string; satirlar: Row[] }>(RECORD)
-// Web Blok 388 §D rows (BLOK_388D_ROWS, TR read 86) counted out by name.
-const ledger = () => Object.entries(ledgerBesides388D()).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+const ledger = () => Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
 
 const TEXT: Record<string, { en: string; tr: string }> = {
   'strike:result.noField': {

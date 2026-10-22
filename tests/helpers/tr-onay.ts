@@ -68,27 +68,3 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
-
-/** Web Blok 388 §D (TR read 84 §D-1; KARAR 59 e odds «oran», KARAR 118 d LFA drop chance «düşüş oranı»; KARAR 81: the
- *  writer does not approve): four web lines the 388 sweep left, listed unapproved for TR read 86. The empty-ledger pins
- *  count exactly these out, by name; any other row is still a leak. The reading takes them out; then this list goes. */
-export const BLOK_388D_ROWS: readonly string[] = ['forge:log.empty', 'forge:log.col.odds', 'livePlay:drops.chanceAt', 'mergeFall:ladder.foot']
-
-/** The ledger with BLOK_388D_ROWS counted out (namespaces left empty dropped): what the empty-ledger pins compare. */
-export function ledgerBesides388D(): Record<string, string[]> {
-  const out: Record<string, string[]> = {}
-  for (const [ns, ks] of Object.entries(current)) {
-    const left = ks.filter((k) => !BLOK_388D_ROWS.includes(`${ns}:${k}`))
-    if (left.length) out[ns] = left
-  }
-  return out
-}
-/** BLOK_388D_ROWS as a ledger, for a test that writes its own ledger. */
-export function ledgerOf388D(): Record<string, string[]> {
-  const out: Record<string, string[]> = {}
-  for (const id of BLOK_388D_ROWS) {
-    const [ns, k] = id.split(':') as [string, string]
-    ;(out[ns] ??= []).push(k)
-  }
-  return out
-}

@@ -15,12 +15,12 @@
 //      and Server onay 79 say «oranı» in the same role). KARAR 118 (d) LFA drop chance → «düşüş oranı»:
 //      `livePlay:drops.chanceAt` «Kombo 10 · 40 şansı» → «Kombo 10 · 40 düşüş oranı» (no iOS twin: word only) and
 //      `mergeFall:ladder.foot` = iOS `origin/sk` SKMergeFall `mf.ladder.foot` byte for byte (onay 82 #42). EN unchanged.
-//   E2 the four are listed unapproved (KARAR 81), exactly BLOK_388D_ROWS, for TR read 86.
+//   E2 TR read 86 (DENETIM-TR-ONAY-86-WEB-2026-10-22.md; karne/web/tr-onay-86/okuma.json): 4/4 ONAY at 648dca7, the
+//      text unchanged; the four left the ledger, which is {} (an approved row still listed is red).
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_388D_ROWS, ledgerBesides388D } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -95,10 +95,10 @@ describe('D · TR read 84 (KARAR 81 c)', () => {
     expect(Buffer.byteLength(v, 'utf8')).toBe(122)
     expect(createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)).toBe('bb0f132a108a')
   })
-  it('D1 the ledger holds none of the three (only §E\'s rows, by name) and the override is approved', () => {
-    expect(ledgerBesides388D()).toEqual({})
+  it('D1 the ledger is empty and the override is approved', () => {
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(override().tr.durum).toBe('onayli')
-    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_388_ROWS|ledgerBut388/)
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_388D?_ROWS|ledgerBut388|ledgerBesides388D|ledgerOf388/)
   })
 })
 
@@ -120,9 +120,18 @@ describe('E · TR read 84 §D-1: odds «oran», LFA drop chance «düşüş oran
   it('E1 mergeFall:ladder.foot = iOS SKMergeFall mf.ladder.foot (onay 82 #42)', () => {
     expect(value('tr', 'mergeFall:ladder.foot')).toBe('kademeyi yapmanın puanı · kozmetik düşüş oranı')
   })
-  it('E2 the ledger is exactly the four rows', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)).sort()).toEqual([...BLOK_388D_ROWS].sort())
-    expect(Object.keys(E_LINES).sort()).toEqual([...BLOK_388D_ROWS].sort())
+  it('E2 TR read 86: 4/4 ONAY at 648dca7; the record is what ships; none is still listed', () => {
+    const r = json<{ kaynak: string; anlik: string; satirlar: Array<{ id: string; hukum: string; en: string; tr: string }> }>('karne/web/tr-onay-86/okuma.json')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-86-WEB-2026-10-22\.md/)
+    expect(r.anlik).toBe('648dca7')
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(E_LINES).sort())
+    expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
+    for (const x of r.satirlar) {
+      expect(value('tr', x.id), x.id).toBe(x.tr)
+      expect(value('en', x.id), x.id).toBe(x.en)
+    }
+    const listed = Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+    expect(listed.filter((id) => id in E_LINES)).toEqual([])
+    expect(listed).toEqual([])
   })
 })

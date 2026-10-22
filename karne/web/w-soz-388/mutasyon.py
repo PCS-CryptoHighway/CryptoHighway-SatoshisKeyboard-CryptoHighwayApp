@@ -25,7 +25,10 @@ MUTATIONS = [
   ('M11 forge log.col.odds back to «ŞANS»', lambda: sub('src/i18n/tr/forge.json', 'log.col.odds', 'ORAN', 'ŞANS')),
   ('M12 drops.chanceAt says «oranı» without «düşüş»', lambda: sub('src/i18n/tr/livePlay.json', 'drops.chanceAt', 'düşüş oranı', 'oranı')),
   ('M13 ladder.foot off the iOS bytes', lambda: sub('src/i18n/tr/mergeFall.json', 'ladder.foot', 'kozmetik düşüş oranı', 'kozmetik düşüş şansı')),
-  ('M14 a §D row left out of the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('forge', ['log.empty']), ('livePlay', ['drops.chanceAt']), ('mergeFall', ['ladder.foot'])]))),
+  # the inverse rule after TR read 86: an approved row still listed is red
+  ('M14 the four approved §D rows back in the ledger', lambda: sv('src/i18n/tr-onaysiz.json', O([('forge', ['log.empty', 'log.col.odds']), ('livePlay', ['drops.chanceAt']), ('mergeFall', ['ladder.foot'])]))),
+  ('M15 one approved §D row still listed', lambda: sv('src/i18n/tr-onaysiz.json', O([('mergeFall', ['ladder.foot'])]))),
+  ('M16 a §D record row says DÜZELT', lambda: (lambda p: (lambda d: (d['satirlar'][0].__setitem__('hukum', 'DÜZELT'), sv(p, d)))(ld(p)))('karne/web/tr-onay-86/okuma.json')),
 ]
 
 if __name__ == '__main__':
@@ -33,7 +36,7 @@ if __name__ == '__main__':
   for name, mutate in MUTATIONS:
     mutate()
     r = subprocess.run(['npx', 'vitest', 'run', 'tests/w-soz-388.test.ts'], capture_output=True, text=True)
-    subprocess.run(['git', 'checkout', '-q', '--', 'src'], check=True)
+    subprocess.run(['git', 'checkout', '-q', '--', 'src', 'karne/web/tr-onay-84', 'karne/web/tr-onay-86'], check=True)
     ok = r.returncode != 0
     killed += ok
     print(name, 'KILLED' if ok else 'SURVIVED')

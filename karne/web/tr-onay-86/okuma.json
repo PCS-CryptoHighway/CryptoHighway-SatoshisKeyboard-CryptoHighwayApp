@@ -1,0 +1,31 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-86-WEB-2026-10-22.md §A, §L",
+  "anlik": "648dca7",
+  "not": "4/4 ONAY; metin değişmedi, satırlar defterden çıktı ({}).",
+  "satirlar": [
+    {
+      "id": "forge:log.empty",
+      "hukum": "ONAY",
+      "en": "Every strike is recorded here with its odds, roll and costs.",
+      "tr": "Her vuruş oranı, atışı ve bedeliyle buraya kaydedilir."
+    },
+    {
+      "id": "forge:log.col.odds",
+      "hukum": "ONAY",
+      "en": "ODDS · ROLL",
+      "tr": "ORAN · ATIŞ"
+    },
+    {
+      "id": "livePlay:drops.chanceAt",
+      "hukum": "ONAY",
+      "en": "Chance at combo 10 · 40",
+      "tr": "Kombo 10 · 40 düşüş oranı"
+    },
+    {
+      "id": "mergeFall:ladder.foot",
+      "hukum": "ONAY",
+      "en": "points for making the tier · cosmetic drop chance",
+      "tr": "kademeyi yapmanın puanı · kozmetik düşüş oranı"
+    }
+  ]
+}
