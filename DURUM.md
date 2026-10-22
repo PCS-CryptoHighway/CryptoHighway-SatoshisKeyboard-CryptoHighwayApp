@@ -2,6 +2,17 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-22 · Web Blok 388 — dal `w-soz-388` (taban `origin/main` 4f0b306) · web'in kendi 3 TR satırı · orkestra local_571a6c0f · **main'e orkestra alır**
+
+- 1. 🔴 `719c738` `tests/w-soz-388.test.ts` S/D — 6 kırmızı / 7 · `tests/helpers/tr-onay.ts` `BLOK_388_ROWS`.
+- 2. 🟢 `480e5f5`, her satırda tek söz, cümlenin kalanı bayt bayt aynı:
+  - `agent:says.bigLiquidation` «Kaldıraç ekipmandır.» → «Kaldıraç teçhizattır.» (KARAR 118 a; Server `sozluk.leverage` kalıbı).
+  - `eventsScreen:header.intro` «Fiyat ihtimaldir» → «Fiyat şanstır».
+  - override `events.page.connects.here` (+ info.json aynası) «hesaplanan bir ihtimaldir» → «hesaplanan bir şanstır».
+  - **Söz seçimi:** orkestra «oran» dedi. KARAR 59 (e) "odds **oran** / EN chance **şans**; bu iki rolde ihtimal 0" diyor. İki satırın EN'i "chance" → «şans». Orkestra/onay 84 «oran» derse iki satırlık değişiklik.
+- 3. Defter: `tr-onaysiz.json` = tam bu 3 satır (KARAR 81), override TR durumu `onaysiz` → **onay 84** okur. Boş defter isteyen 11 test `ledgerBut388()` ile bu 3 satırı adıyla dışarıda sayar (başka satır sızıntıdır). w-kesme-330 K3 + w-rol-322 R5b'de adlı değişiklik.
+- 4. Kanıt: taban 4f0b306 yeni test dışında 0 kırmızı → dal **0 kırmızı · 1560 geçti · 8 atlandı** · mutasyon `karne/web/w-soz-388/mutasyon.py` **9/9 KILLED** (M3: «orandır» da kırmızı) · tsc 0 (uygulama + sk-core) · build OK, crowd-guard 0 · ad / ev yolu 0. Kare ölçülemedi (metin; yüzey aynı).
+
 ## 2026-10-22 · Web Blok 386 — dal `w-ayna-386` (taban `origin/main` 82d1ff3) · Server 372/374/377 ayna dalgası · orkestra local_571a6c0f · **main'e orkestra alır**
 
 **İş:** ⓘ + UI kopyası + sözlük + yasal yedek aynası Server `origin/sk` **a79230ba** (⊇ 372 · 374 · 377) köküne (ana `Server/`, yalnız `git show`).
