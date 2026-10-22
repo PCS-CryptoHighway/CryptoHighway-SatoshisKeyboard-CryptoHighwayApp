@@ -40,7 +40,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = 'a79230ba' // Server origin/sk, the ⓘ mirror since Web Blok 386 (16c91987 since 376; 02904ccb, R4 as written)
+const SK_PIN = 'b0455aec' // Server origin/sk, the ⓘ mirror since Web Blok 393 (a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
@@ -155,7 +155,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server a79230ba (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server b0455aec (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {
@@ -168,7 +168,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
       else expect(now[k], k).toBe(v.replaceAll('’', "'"))
     }
   })
-  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk a79230ba all; 02904ccb all but the three named rewrites', () => {
+  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk b0455aec all; 02904ccb all but the three named rewrites', () => {
     const now = trInfo()
     const sk = serverTr(SK_PIN)
     const s322 = serverTr(PIN_322)
