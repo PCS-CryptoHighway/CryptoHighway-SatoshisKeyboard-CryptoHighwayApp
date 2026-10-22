@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-22 · Birleşim 1022-W — dal `w-birlesim-1022` (taban `origin/main` 8c6fb61) · orkestra local_571a6c0f · **`main`e birleşmedi (Reader komutu BIRLESIM-BETIGI-2 › Blok 1022-W)**
+
+**Alınan:** `w-laser-349` **642364c** ff (⊇ 221 · 247 · 325-r2) → `w-kesme-252` **15a2de2** `--no-ff` (⊇ 213 · 220 · 239) = `63b99ae`. Dışarıda: `w-crowd-325` 13c2d40 (r2 onu yeniden tabanladı) · `w-saat-yilsonu` c96ad37 (betikte bloğu yok).
+**Çakışma (11 dosya, hepsi bir tarafı yalnız KARAR 91 kesme ’→' olan ya da notlu):** DURUM.md iki bölüm · `en/account.json` server.signedOut/offline → 239 (blok notu) · `en/forge.json` ladder.real.pal + surface-map Jupiter izni → 213 G-5 · `en/lfk.json` items.empty → 349 LASER · 6 test yorum/pin satırı (aynı SHA 02904ccb) → 349.
+**fix(birlesim) `f43fe71`:** w-kesme-330 K3 252'nin 10 yeniden yazılmış + 7 eklenmiş anahtarını adıyla tanır · w-paket-113 F2 borcu kapandı (pin Server 216 6f7d7cb9 düz kesme; test kendi yorumundaki gibi kırmızıya döndü).
+**Kanıt:** tsc 0 (uygulama + sk-core) · `npm run build` OK, crowd-guard 0 · vitest **138 süit · 1538 geçti · 3 kırmızı · 1 atlandı**; 3 kırmızı tabanda da var (origin/main ölçümü 7: api-live klines [API 3000 kapalı] · w-ayna-166/180 A1 · btcfall server-parity ×2 · w-details-125 D2 · w-paket-113 L1 — son dördü birleşimde yeşil). Kare/deneyim ölçülemedi (birleşim işi, yeni yüzey yok).
+
 ## 2026-10-15 · Web Blok 349 (dal `w-laser-349` ← w-crowd-325-r2 **2c823c7**; iniş 247 → 325 → 349): LFA Laser Server katmanı — Laser Verimi kartı cüzdan sayfasında (KARAR 112 D-3) (orkestra 571a6c0f; Opus 5.5) — main push YOK
 - 1. Ölçüm (kodsuz): 2b7ffe7 ve 2c823c7'de `git grep -i "tycoon|overload"` src+tests = **0** — web `/v3/tycoon/overload` ve `/preview` çağırmıyordu; LFA Laser yüzeyi yok. Web'deki "LASER" = SK LFK refleks koşusu (`api/m4.ts:395-396` `/sk/lfk/laser/*`, `/lfk` sayfası `screens/Lfa.tsx`) — ayrı ürün. Kimlik: `api/session.ts` (Firebase token) + `api/client.ts:101-115` (`auth:true` → Bearer, 401'de bir tazeleme) + `api/poll.ts holdPoll`; cüzdan `store/sunucu/ekonomi.ts` `refresh('wallet')` (30 sn yoklama + WS `sk:wallet` dürtüsü); bağlama `components/wallet/WalletSheet.tsx` (Apple/Google); KARAR 36 tek metni `terminal:hata.hesapBagla` (Server kataloğu aynası). Server `sk-cuzdan/cuzdan.service.ts:308` `usdCents = MemoryCore.p1xBalance` = hasadın yazdığı MAIN havuzu.
 - 2. Yüzey: **cüzdan sayfası** (`screens/Wallet.tsx`, sanal $ bakiyesinin hemen altı). Gerekçe: hasat bu bakiyeye öder (kart ve etkisi aynı ekranda); sayfa zaten oturumlu ve Server cüzdanını okur; bağlama sayfası aynı bileşen; `/lfk`'ye koymak aynı sözü iki ürüne verirdi (KARAR 113 D9/D10); yeni sayfa/rota yok.
