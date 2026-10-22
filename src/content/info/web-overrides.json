@@ -237,7 +237,7 @@
       "connects.here": "Other players' launches come from the game server; this web build doesn't read them yet, so only your own launches show. On your own token only your own trades move the price: no sniper, crowd or whale is generated.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi tokenında fiyatı yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez."
+        "connects.here": "Öteki oyuncuların lansmanları oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden yalnız kendi lansmanların görünür. Kendi token fiyatını yalnız senin işlemlerin oynatır: sniper, kalabalık ya da balina üretilmez."
       }
     },
     "launch.feed": {
@@ -251,7 +251,7 @@
       "connects.here": "A rug shows as RUG on the token's trade list. Only a token's creator can rug it; on your own launch, that is you.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Rug, tokenın işlem listesinde RUG olarak görünür. Bir tokenda rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin."
+        "connects.here": "Rug, token işlem listesinde RUG olarak görünür. Bir token üzerinde rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin."
       }
     },
     "manip.records": {
@@ -307,7 +307,7 @@
       "connects.here": "Status comes from the token's own candles. Holders are accounts with tokens in their bag; on your own launch here, that is at most you.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Durum tokenın kendi mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun."
+        "connects.here": "Durum token mumlarından gelir. Sahipler çantasında token olan hesaplardır; burada kendi lansmanında bu en fazla sen olursun."
       }
     },
     "launch.sniper": {
@@ -377,7 +377,7 @@
       "connects.here": "The order of falling coins comes from the run's seed, made in this browser: the same seed always gives the same order.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Düşen coinlerin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir."
+        "connects.here": "Düşen coin sırası, bu tarayıcıda üretilen koşu tohumundan gelir: aynı tohum her zaman aynı sırayı verir."
       }
     },
     "btcfall.powers": {

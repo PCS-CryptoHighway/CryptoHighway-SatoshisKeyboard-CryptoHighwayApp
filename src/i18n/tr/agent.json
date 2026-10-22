@@ -46,7 +46,7 @@
   "glossary.royale": "Yirmi oyuncu, tek piyasa. Her dakika en düşük PnL elenir; ayakta kalan son kişi kazanır.",
   "glossary.duel": "Düello aynı piyasa ve aynı yatırılanla 1, 3 ya da 5 dakikadır; her taraf kendi klavyesinin kaldıracıyla. ELO 1.200'den başlar.",
   "glossary.arcade": "Sonraki tur için yukarı ya da aşağı, giriş {{gold}} gold. Kazananlar havuzu bölüşür; küçük taraf kazanırsa jackpot.",
-  "glossary.lfa": "LFK: reflekslerin için tuşlarımda yanan hedefler, sonra tek coin'de odak seansı.",
+  "glossary.lfa": "LFK: reflekslerin için tuşlarımda yanan hedefler, sonra tek coin üzerinde odak seansı.",
   "glossary.mergeFall": "Düşen tuşlar bir üst kademeye birleşir. Düşme hızı BTC'nin canlı bir dakikalık oynaklığını izler.",
   "glossary.manipulation": "Manipülasyon modu emirlerinin fiyatı gerçekten oynattığı oyun içi bir piyasadır; sanal token lansmanları, pump'lar ve rug'lar.",
   "glossary.keeper": "Tek bir Satoshi's Keyboard vardır. Bir Primal Ancient Legendary ve 21.000.000 key karşılığında, koruyucunun kalkanının indiği bir gün el değiştirir.",

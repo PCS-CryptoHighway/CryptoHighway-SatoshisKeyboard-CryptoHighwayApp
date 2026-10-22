@@ -19,7 +19,7 @@
   "code.FORGE_NOT_OPEN": "bunun için Quantum Reforge'un doğrulanabilir zarı gerekir",
   "code.POSITION_OPEN": "bu maçta zaten açık pozisyonun var",
   "code.MATCH_OVER": "maç bitti",
-  "code.MATCH_MARKET": "bu maç başka bir coin'de oynanıyor",
+  "code.MATCH_MARKET": "bu maç başka bir coin üzerinde oynanıyor",
   "code.SESSION_ENDED": "seans bitti",
   "code.POWER_USED": "bu güç bu seansta zaten kullanıldı",
   "code.DUEL_OVER": "düello bitti",
