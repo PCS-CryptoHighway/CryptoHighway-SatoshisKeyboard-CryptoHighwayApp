@@ -779,7 +779,7 @@ function MarketManipulation() {
     .filter((p) => p.instrumentId === inst.id)
     .flatMap((p) => [
       { price: p.entry, color: palette.chart.priceLine, title: `${p.side.toUpperCase()} ENTRY` },
-      { price: p.liq, color: palette.chart.down, title: 'LIQ', dashed: true },
+      { price: p.liq, color: palette.chart.down, title: t('terminalScreen:chart.line.LIQ'), dashed: true },
     ])
 
   // Each new push sounds once: a whale clangs, a pump crackles, a dump hisses.
