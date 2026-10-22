@@ -17,6 +17,10 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
   Y3 TABAN — «söz + ' + TR ek» kalıbının her eşleşmesi sınıflanır: özel ad / marka / kısaltma / sayı-biçim /
      Türkçe söz / EN iyelik serbest; cins isim (dalga 2) yalnız `ek391_taban.txt`deki satırda. Yeni cins isim
      satırı 🔴 · listede olmayan söz 🔴 («sınıflandır»: OZEL'e ya da CINS'e adıyla eklenir).
+     Ters kural (onay 87 D-2): bir söz iki kümede birden olamaz ve tabanda kökü OZEL olan satır donmaz — COMBO kombo
+     kademesinin ADIDIR (LEGENDARY · PRIMAL · ABSOLUTE ailesi), cins isim değil; tabana geri yazılırsa 🔴.
+  Y6 KÜME KARARI (KARAR 123 d, Blok 406) — `KUME_KARARI`'ndaki her söz kendi kümesinde, öbüründe değil: COMBO ·
+     Dash → OZEL; Restore · küçük master → CINS. Söz yanlış kümeye dönerse ya da kümesiz kalırsa 🔴.
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`).
   Y5 DEFTER — `ek391_onaysiz_tr.txt` çapa satırlarının hepsini taşır (yazan çıkaramaz — KARAR 81 c; onay 87).
   V1 VAKUM — TR değer sayısı ≥ depo tabanı · serbest sınıf eşleşmesi ≥ 150 (tarayıcı kalıbı görüyor).
@@ -123,7 +127,7 @@ def kume(s: str) -> set[str]:
 
 OZEL = kume("""
 Standard Paragon Legendary Ancient Primal Ultimate Premium Basic Pro ABSOLUTE PRIMAL GENESIS WANTING WITNESS MIND
-VANGUARD Vanguard Founder FOUNDER ETERNITY LEGENDARY
+VANGUARD Vanguard Founder FOUNDER ETERNITY LEGENDARY COMBO
 Master Omegatsu Scroll SCROLL Keyboard KEYBOARD CREST Onegetsu Mugetsu master
 Streak STREAK Ranked Fun Reforge REFORGE Terminal TERMINAL Arcade Arena Strike Pass PASS Train Wallet Order ORDER Royale
 ROYALE OFFICIAL Dōjō dōjō DŌJŌ Barbell Strategy Signal Activity Showcase Market MARKET HIGHWAY Again AGAIN Classic
@@ -138,9 +142,17 @@ LFA LFK NFT AI API UTC PnL PNL SL TP HXP RP EN TR T1 T9 M0 APS USDT XP ATR JSON
 CINS = kume("""
 tier relic coin token strike reforge rug royale swap scroll sniper long short stop pump hash curve key nonce pop
 roll ticker launchpad transaction oracle websocket render grant streak vesting Vesting VESTING Tutorial tutorial
-Operator Dash COMBO combo arcade jackpot forge Claim Pump Avatar Rug Stop Sniper Pop Token Coin COIN TOKEN Tier TIER
+Operator Dash combo arcade jackpot forge Claim Pump Avatar Rug Stop Sniper Pop Token Coin COIN TOKEN Tier TIER
 drop buff bonus boost tick spot slot perpetual
 """)
+# Y6 · KARAR 123 d: tartışılan sözler kümeye çivilenir; gerekçe tek satır (D11 Set Scope Boundaries).
+KUME_KARARI = {
+    "COMBO": ("OZEL", "merdiven kademesinin adı (LEGENDARY · PRIMAL · ABSOLUTE ailesi); mekanik söz «KOMBO», KARAR 122 c"),
+    "Dash": ("OZEL", "Dōjō hamlesinin adı, büyük harfle (Onegetsu / Omegatsu ailesi); cins isim değil"),
+    "Restore": ("CINS", "satın alımı geri yükleme düğmesinin EN adı, ürün adı değil; TR ikizi «geri yükleme» (123 a)"),
+    "master": ("CINS", "küçük harfli kullanım cins isimdir (121 c); özel ad yalnız büyük harfli Master"),
+}
+
 BIRIM = kume("sn dk ms Hz pt SA DK SN sa ⓘ A R")
 TR_SOZ = kume("Ayarlar HAYIR Salonu Ekim Mart Mod Emirler Abonelikler Bildirimler Rehberler Maksimum Merkez Gönder "
               "Başla Yükle Pazartesi Vadeli KAPAT SAKLA Operasyon Koruyucu KATIL BUL CANLI Cüzdan Çık Aç TEKLİFLER Şirket Boşluk")
@@ -210,6 +222,17 @@ def main() -> int:
             else:
                 serbest += 1
     eski_taban = sorted(taban - gorulen_taban)
+    for soz, (hedef, neden) in KUME_KARARI.items():
+        ic = {"OZEL": soz in OZEL, "CINS": soz in CINS}
+        if not ic[hedef] or ic["CINS" if hedef == "OZEL" else "OZEL"]:
+            yer = " + ".join(k for k, v in ic.items() if v) or "kümesiz"
+            bulgu.append(f"Y6 küme kararı: «{soz}» {yer}, olması gereken {hedef} — {neden}")
+    for kesisen in sorted(OZEL & CINS):
+        bulgu.append(f"Y3 ters kural: «{kesisen}» hem OZEL hem CINS")
+    for t in sorted(taban):
+        kok = t.split("\t")[-1]
+        if kok in OZEL:
+            bulgu.append(f"Y3 ters kural: tabanda özel ad «{kok}» donuyor ({t.replace(chr(9), ' ')}) — özel ad tabana girmez")
     # Y4 · Y5
     capa_f = DEFTER_DIZIN / "ek391_capa.json"
     capa = json.loads(capa_f.read_text(encoding="utf-8")) if capa_f.exists() else []
