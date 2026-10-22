@@ -182,8 +182,11 @@ describe.skipIf(!PRESENT)('F1 · the NO_* refusal is the Server’s (KARAR 83)',
     expect(/const UI_COPIES = \[([^\]]*)\]/.exec(read('scripts/info-tr-al.ts'))?.[1]).toContain(`'ors'`)
     expect(/const SERVER_GROUPS = \[([^\]]*)\]/.exec(read('tests/i18n-parite.test.ts'))?.[1]).toContain(`'ors'`)
     // The copy follows the mirror: Server 128 (8ec9b5c8, web Blok 134) rewrote 9 TR lines (item "klavye", KARAR 57 d);
-    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged; Server 146 (6e300d8a, web Blok 169) TR secici.trial "edilemez"; Server 166 (b8bba9fa, web Blok 176) the _one/_other plurals.
-    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `b8bba9fa:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
+    // Server 136 (9a2ed6a2, web Blok 141) carries them unchanged; Server 146 (6e300d8a, web Blok 169) TR secici.trial "edilemez"; Server 166 (b8bba9fa, web Blok 176) the _one/_other plurals;
+    // Server 374 (a79230ba, web Blok 386) TR defter.bos «oranı» (KARAR 59 e). Read at the mirrored commit (source.json).
+    const mirror = JSON.parse(read('src/content/info/source.json')).server.commit as string
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', 'b8bba9fa', mirror])).not.toThrow()
+    const at128 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${mirror}:src/content/sk/i18n/${lang}/ors.json`], { encoding: 'utf8' })) as Record<string, string>
     for (const lang of LANGS) expect(Object.entries(resources[lang].ors ?? {}), lang).toEqual(Object.entries(at128(lang)))
     // Same keys as 113's, a plural pair (Server 166 `_one/_other`) counting as its bare key.
     expect([...new Set(Object.keys(at128('en')).map((k) => k.replace(/_(one|other)$/, '')))].sort()).toEqual(Object.keys(serverGroup('en', 'ors')).sort())

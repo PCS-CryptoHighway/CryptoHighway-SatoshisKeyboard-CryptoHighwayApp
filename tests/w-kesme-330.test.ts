@@ -61,6 +61,12 @@ const REWORDED_376: readonly string[] = [
     return Object.keys(was).filter((k) => was[k] !== now[k]).map((k) => `${lang}/info.json ${k}`)
   }),
   'tr/agent.json glossary.keeper',
+  // Web Blok 386 (w-ayna-386 A2/G1 and w-tr-lfk-odul L3 pin the text): the glossary's leverage and packs lines follow
+  // Server ajan:sozluk.* (KARAR 118 a «teçhizat», KARAR 59 e «oran»); the ors copy's defter.bos (Server a79230ba); the LFK
+  // sigil base and drop affix follow iOS SKLfk «düşüş oranı» (KARAR 118 d). The mirror's info.json lines are in the
+  // computed list above (003f14b → now).
+  'tr/agent.json glossary.leverage', 'tr/agent.json glossary.packs', 'tr/ors.json defter.bos',
+  'tr/lfk.json base.sigil.passive', 'tr/lfk.json base.sigil.describe', 'tr/lfk.json affix.drop',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
@@ -82,6 +88,11 @@ const ADDED_252: Readonly<Record<string, readonly string[]>> = {
   'en/manipulation.json': ['book.empty', 'book.curve', 'book.spreadLabel'],
   'tr/manipulation.json': ['book.empty', 'book.curve', 'book.spreadLabel'],
   'tr/terminalScreen.json': ['order.optional'],
+}
+// Web Blok 386 (Server a79230ba; w-ayna-386 A2 pins them): the Server's terminal copy adds the chart's last-seen lines.
+const ADDED_386: Readonly<Record<string, readonly string[]>> = {
+  'en/terminal.json': ['grafik.sonGorulen', 'sonGorulenOnce'],
+  'tr/terminal.json': ['grafik.sonGorulen', 'sonGorulenOnce'],
 }
 // Web Blok 360 (KARAR 112 + 113 b; Server 359): the wallet activity row of the harvest, named as the card; w-hasat-360 H2 pins it.
 const ADDED_360: readonly string[] = ['activity.kind.LFA_HARVEST']
@@ -182,7 +193,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
-        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))

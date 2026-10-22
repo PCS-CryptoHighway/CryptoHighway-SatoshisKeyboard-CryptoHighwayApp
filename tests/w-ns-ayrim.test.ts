@@ -117,7 +117,11 @@ describe.skipIf(!PRESENT)(`N1 · arcade, events and terminal are Server copies (
     expect(resources.en.arcadeScreen?.['header.title']).toBeDefined()
     expect(resources.en.terminalScreen?.['order.optional']).toBeDefined()
     expect(resources.en.eventsScreen?.['ticket.buy']).toBeDefined()
-    for (const g of COPIES) expect(Object.keys(resources.en[g] ?? {}).sort(), g).toEqual(Object.keys(serverGroup('en', g)).sort())
+    // The key set is the mirrored commit's (source.json): Web Blok 386 (Server a79230ba) brought terminal
+    // grafik.sonGorulen + sonGorulenOnce; a key set frozen at b8bba9fa would read a newer Server copy as a web line.
+    const commit = JSON.parse(read('src/content/info/source.json')).server.commit as string
+    const atCopy = (g: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${commit}:src/content/sk/i18n/en/${g}.json`], { encoding: 'utf8' })) as Record<string, string>
+    for (const g of COPIES) expect(Object.keys(resources.en[g] ?? {}).sort(), g).toEqual(Object.keys(atCopy(g)).sort())
   })
 
   it('every screen reads its own lines from the screen namespace', () => {

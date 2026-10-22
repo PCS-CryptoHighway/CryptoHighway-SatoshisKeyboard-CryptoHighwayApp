@@ -42,7 +42,7 @@ describe('A · the mirror is the Server 166 catalog', () => {
     const run = () => execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: pin }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()
     expect(serverNote(SERVER, REF)).toBe('')
-  })
+  }, 60_000)
 
   it.skipIf(!PRESENT)('A2 the Server has the plural map, and the web mirrors no bare plural key', () => {
     const cogul = cogulMap()

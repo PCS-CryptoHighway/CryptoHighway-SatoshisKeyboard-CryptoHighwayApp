@@ -136,14 +136,14 @@
   "base.lens.describe": "6 saniye boyunca yeni hedefler iki kat uzun yanar.",
   "base.diode.passive": "kombo penceresi",
   "base.diode.describe": "Sonraki 8 isabet komboya 2 ekler.",
-  "base.sigil.passive": "düşüş şansı",
-  "base.sigil.describe": "Sonraki düşüş atışının şansı iki katıdır.",
+  "base.sigil.passive": "düşüş oranı",
+  "base.sigil.describe": "Sonraki düşüş atışında düşüş oranı iki katıdır.",
   "base.heatsink.passive": "kombo daha yavaş erir",
   "base.heatsink.describe": "Kırılan sonraki kombo kurtarılır.",
   "base.scope.passive": "bu kadar küçük zararlı kapanış odak kombosunu korur",
   "base.scope.describe": "30 saniye boyunca kârlı kapanışlar komboya 2 ekler.",
   "affix.gold": "koşu gold'u",
   "affix.points": "puan",
-  "affix.drop": "düşüş şansı",
+  "affix.drop": "düşüş oranı",
   "affix.window": "kombo penceresi"
 }

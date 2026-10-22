@@ -154,7 +154,7 @@ describe('L3 · item text from the catalog, Turkish on a Turkish page', () => {
   it("a server item's English label is shown in the page language; an unknown id keeps the server's text", () => {
     setLang('tr')
     const server = { baseId: 'sigil', affix: 'gold', passive: { label: 'drop chance', unit: '%', value: 6 }, secondary: { label: 'run gold', unit: '%', value: 9 } }
-    expect(serverPassiveText(server)).toContain('düşüş şansı')
+    expect(serverPassiveText(server)).toContain('düşüş oranı') // iOS SKLfk «oran» since KARAR 118 d (web Blok 386)
     expect(serverPassiveText(server)).not.toContain('drop chance')
     expect(serverSecondaryText(server)).toContain("koşu gold'u")
     expect(serverSecondaryText(server)).not.toContain('run gold')

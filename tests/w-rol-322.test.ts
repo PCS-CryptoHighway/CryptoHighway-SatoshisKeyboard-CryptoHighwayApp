@@ -40,14 +40,15 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = '16c91987' // Server origin/sk, the ⓘ mirror since Web Blok 376 (was 02904ccb, R4 as written)
+const SK_PIN = 'a79230ba' // Server origin/sk, the ⓘ mirror since Web Blok 386 (16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
 // strike.trial.how.3 (Server 241's rewritten page, the exception R4c named until the web mirrored 241),
 // ch.activity.modules.how.1 (KARAR 114 LASER) and overlay.throne.what (Blok 366 «koruyucu»). Named; each must differ
-// from its 5bffdf1 line and equal the Server's.
-const REWRITTEN_376: readonly string[] = ['ch.activity.modules.how.1', 'overlay.throne.what', 'strike.trial.how.3']
+// from its 5bffdf1 line and equal the Server's. Web Blok 386 (Server a79230ba) adds landing.keyboard.how.2 (KARAR 118 a
+// «teçhizat», Server 374).
+const REWRITTEN_376: readonly string[] = ['ch.activity.modules.how.1', 'landing.keyboard.how.2', 'overlay.throne.what', 'strike.trial.how.3']
 
 const NEW_TR: Record<string, { en: string; tr: string }> = {
   'terminalScreen:chart.offline.lastPrice': { en: '· last seen ${{price}} · {{age}} ago', tr: '· son görülen ${{price}} · {{age}} önce' },
@@ -154,7 +155,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server 16c91987 (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server a79230ba (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {
@@ -167,7 +168,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
       else expect(now[k], k).toBe(v.replaceAll('’', "'"))
     }
   })
-  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk 16c91987 all; 02904ccb all but the three named rewrites', () => {
+  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: origin/sk a79230ba all; 02904ccb all but the three named rewrites', () => {
     const now = trInfo()
     const sk = serverTr(SK_PIN)
     const s322 = serverTr(PIN_322)

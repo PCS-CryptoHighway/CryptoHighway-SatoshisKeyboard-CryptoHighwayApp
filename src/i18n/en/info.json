@@ -1849,7 +1849,7 @@
   "wallet.nfts.connects.here": "Amounts and prices are the ones in the App Store listing; the game server credits them in hundredths of H2O.",
   "wallet.activity.title": "Activity",
   "wallet.activity.what": "Every change the game ledger records to your balances, newest first.",
-  "wallet.activity.how.0": "The starter pack, reforge costs, pack openings and sell-backs, H2O purchases, cutoff rewards, Daily Streak, Daily Op, Highway Pass, Live Events, VIP, Convergence wins and Laser Yield each get a line.",
+  "wallet.activity.how.0": "The starter pack, Quantum Reforge strikes, pack openings and sell-backs, H2O purchases, cutoff rewards, Daily Streak, Daily Op, Highway Pass, Live Events, VIP, Convergence wins and Laser Yield each get a line.",
   "wallet.activity.how.1": "Each line shows what changed and when.",
   "wallet.activity.how.2": "Lines come from the game's single ledger, so the same change is never counted twice.",
   "wallet.activity.connects.here": "The last 30 changes, read from the game server.",

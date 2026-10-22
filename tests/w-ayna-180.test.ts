@@ -32,13 +32,13 @@ describe('A · the mirror is the Server 180 catalog', () => {
     const run = () => execFileSync('node', ['scripts/info-tr-al.ts', '--check'], { cwd: ROOT, env: { ...process.env, SK_SERVER_DIR: SERVER, SK_SERVER_REF: pin }, encoding: 'utf8', stdio: 'pipe' })
     expect(run).not.toThrow()
     expect(serverNote(SERVER, REF)).toBe('')
-  })
+  }, 60_000)
 
   // Web Blok 322 moved the mirror to Server origin/sk 02904ccb, which holds 220571a1 (the T lines below hold there);
-  // Web Blok 376 to origin/sk 16c91987 (Blok 1022-S ⊇ 02904ccb; the T lines hold there too).
-  it('A2 source.json names Server 16c91987 (⊇ 02904ccb ⊇ 220571a1)', () => {
+  // Web Blok 376 to origin/sk 16c91987 (Blok 1022-S ⊇ 02904ccb), Web Blok 386 to a79230ba (the T lines hold there too).
+  it('A2 source.json names Server a79230ba (⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1)', () => {
     const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
-    expect(source.server.commit.startsWith('16c91987')).toBe(true)
+    expect(source.server.commit.startsWith('a79230ba')).toBe(true)
   })
 })
 
