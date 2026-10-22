@@ -3,7 +3,8 @@
 //   O1 the reading is on record (karne/web/tr-onay-168/okuma.json): the 82 rows of the ledger at 6e84d2d, each with its
 //      verdict — 79 ONAY, 3 DÜZELT (W33, W42, W56).
 //   O2 the ledger after the reading: every ONAY row is out; the 3 DÜZELT rows stay with their new text, and the two
-//      result lines KARAR 89 rewrote join them (KARAR 81: the writer does not approve) → exactly 5.
+//      result lines KARAR 89 rewrote join them (KARAR 81: the writer does not approve) → exactly 5; the fourth reading
+//      (DENETIM-TR-ONAY-4 §D, web Blok 213) approved all five, so none of them is in the ledger any more.
 //   O3 the five texts: noField "diğer oyuncuların strike'ları" · closed.build "bu sürümde" · identity.ai = iOS
 //      `uyanis.kimlik.ai` · result.flat = iOS `uyanis.sonuc.duz` · result.lost = iOS `uyanis.sonuc.sanal` (EN + TR).
 //   O4 KARAR 89: "Nothing burned" / "yanmadı" on no result line; the TR "price held still" role says "Düz"; "Başa baş"

@@ -125,9 +125,9 @@ describe('A4 · role scan: "reforge edilmez" nowhere in the web Turkish', () => 
 })
 
 describe('A5 · the helper names the Server worktree that holds the pin', () => {
-  it('serverNote says the worktree that holds the pin (Server-166 since web Blok 176, Server-180 since web Blok 186)', () => {
+  it('serverNote says the worktree that holds the pin (Server-166 since web Blok 176, Server-180 since web Blok 186, the main Server since web Blok 213)', () => {
     const note = serverNote(ROOT, 'no-such-ref-169')
     expect(note).toMatch(/not found/)
-    expect(read('tests/helpers/server.ts')).toContain('SK_SERVER_DIR=../Server-180')
+    expect(read('tests/helpers/server.ts')).toContain('SK_SERVER_DIR=../Server SK_SERVER_REF')
   })
 })

@@ -1,0 +1,152 @@
+[
+  {
+    "frame": "forge",
+    "lang": "en",
+    "view": "393",
+    "file": "forge-en-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "An on-chain perps exchange's cap": true,
+      "50x is Hyperliquid's cap": true
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "forge",
+    "lang": "tr",
+    "view": "393",
+    "file": "forge-tr-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Zincir üstü kaldıraçlı borsanın tavanı": true,
+      "50x, Hyperliquid'in tavanı": true,
+      "125x, Binance, OKX ve Bitget'in tavanı": true
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "forge",
+    "lang": "en",
+    "view": "desktop",
+    "file": "forge-en-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "An on-chain perps exchange's cap": true,
+      "50x is Hyperliquid's cap": true
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "forge",
+    "lang": "tr",
+    "view": "desktop",
+    "file": "forge-tr-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Zincir üstü kaldıraçlı borsanın tavanı": true,
+      "50x, Hyperliquid'in tavanı": true,
+      "125x, Binance, OKX ve Bitget'in tavanı": true
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "vote",
+    "lang": "en",
+    "view": "393",
+    "file": "vote-en-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Bar: on-chain oracle price · verified on the swap router": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "vote",
+    "lang": "tr",
+    "view": "393",
+    "file": "vote-tr-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Bar: on-chain oracle price · verified on the swap router": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "vote",
+    "lang": "en",
+    "view": "desktop",
+    "file": "vote-en-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Bar: on-chain oracle price · verified on the swap router": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "vote",
+    "lang": "tr",
+    "view": "desktop",
+    "file": "vote-tr-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Bar: on-chain oracle price · verified on the swap router": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "terminal",
+    "lang": "en",
+    "view": "393",
+    "file": "terminal-en-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Stop-loss, take-profit and trailing stop are optional": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "terminal",
+    "lang": "tr",
+    "view": "393",
+    "file": "terminal-tr-393.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "terminal",
+    "lang": "en",
+    "view": "desktop",
+    "file": "terminal-en-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Stop-loss, take-profit and trailing stop are optional": false
+    },
+    "curlyApostrophes": 0
+  },
+  {
+    "frame": "terminal",
+    "lang": "tr",
+    "view": "desktop",
+    "file": "terminal-tr-desktop.png",
+    "overflow": false,
+    "consoleErrors": [],
+    "drawn": {
+      "Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır": false
+    },
+    "curlyApostrophes": 0
+  }
+]

@@ -13,7 +13,9 @@ export function ServerLine({ failure, className = '', accountMissing = false }: 
   if (failure === undefined) text = t('server.asking')
   else if (failure === null) return null
   else if (failure.code === 'ACCOUNT_REQUIRED') text = t(accountMissing ? 'server.accountMissing' : 'server.accountRequired')
-  else if (failure.reason === 'signed-out') text = t('server.signedOut')
+  // No session (or a 401) while the server answers is not OFFLINE: the one thing that fixes it is the Apple/Google
+  // account, so it says the account sentence (DERSLER KARAR 93; `server.signedOut` keeps the key with the same words).
+  else if (failure.reason === 'signed-out') text = t('server.accountRequired')
   else if (failure.reason === 'closed') text = t('server.closed')
   else if (failure.reason === 'offline') {
     text = t('server.offline')

@@ -31,7 +31,7 @@
   "over.ledgerOk": "Ledger holds: {{merges}} merges, {{drops}} drops, every one accounted for.",
   "over.ledgerBad": "Ledger does not hold ({{reason}}). Kept for inspection, would be void on the server.",
   "over.again": "PLAY AGAIN",
-  "status.offline": "OFFLINE",
+  "status.offline": "Connect your account with Apple or Google first.",
   "status.offlineNote": "Not connected to your account. Runs are kept on this device and are not submitted; nothing is paid out.",
   "runs.title": "RUNS ON THIS DEVICE",
   "runs.empty": "No runs yet.",

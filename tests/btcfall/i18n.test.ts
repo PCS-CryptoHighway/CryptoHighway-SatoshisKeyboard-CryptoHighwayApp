@@ -28,7 +28,8 @@ describe('btcfall catalog (i18next)', () => {
   it('reads approved Turkish and falls back to English for pending keys', () => {
     void i18n.changeLanguage('tr')
     expect(t('btcfall:start.button')).toBe('BAŞLA')
-    expect(t('btcfall:status.offline')).toBe('ÇEVRİMDIŞI')
+    // Not signed in is the account sentence, not OFFLINE (Web Blok 239, DERSLER KARAR 93).
+    expect(t('btcfall:status.offline')).toBe('Önce hesabını Apple ya da Google ile bağla.')
     // Any key still pending falls back to English (the list shrinks as Turkish is approved).
     for (const key of PENDING) expect(t(`btcfall:${key}`), key).toBe(EN[key])
     expect(t('btcfall:over.title')).toBe(TR['over.title'] ?? EN['over.title'])

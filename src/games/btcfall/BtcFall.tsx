@@ -295,14 +295,17 @@ export function BtcFall() {
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[10px] tracking-[0.35em] text-amber-dim">
               {t('kicker')}
-              <span className="rounded-sm border border-line px-1 text-[9px] font-bold tracking-[0.15em] text-amber-dim" title={t('status.offlineNote')}>
-                {t('status.offline')}
-              </span>
             </p>
             <h1 className="flex items-center gap-2 font-forge text-3xl font-bold text-amber sm:text-4xl">
               {t('title')}
               <Info id="btcfall.page" />
             </h1>
+            {!signedIn && (
+              // Not signed in is the account state, never OFFLINE (DERSLER KARAR 93): a sentence, so a line, not a tag.
+              <p role="status" className="mt-1 text-xs text-amber-dim" title={t('status.offlineNote')}>
+                {t('status.offline')}
+              </p>
+            )}
           </div>
         </header>
 
