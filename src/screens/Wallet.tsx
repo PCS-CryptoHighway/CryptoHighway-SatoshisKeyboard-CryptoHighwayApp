@@ -19,7 +19,8 @@ import { currentLang } from '../i18n/lang'
 // DAILY_CHALLENGE_REWARD the Daily Op (KARAR 65)... GENERIC_REWARD (SEFER, WHAT REMAINS) and MINIGAME_REWARD (First
 // Strike, Fight Arena, Merge Fall) have several sources the row does not tell apart (§6 A-1), so their names are
 // general and true. Every label is the iOS wallet sheet's word for the same kind, byte for byte (uyanis.cuzdan.hareket.*,
-// iOS 363; KARAR 57 + 103 a). A kind not listed here reads "Game activity".
+// iOS 363; KARAR 57 + 103 a). SEFER_KALIBRASYON is the Sefer calibration fee (Server 421, KARAR 128), in the iOS 433 bytes
+// (TR read 97; Web Blok 435-W). A kind not listed here reads "Game activity".
 export const ACTIVITY_KINDS = [
   'SK_STARTER_PACK', 'SK_STARTER_KIT', 'SK_FORGE_COST', 'SK_PACK_OPEN', 'SK_PACK_BUYBACK', 'SK_CUTOFF_REWARD',
   'SK_STREAK_REWARD', 'SK_QUEST_REWARD', 'SK_TRIAL', 'SK_POSITION_OPEN', 'SK_POSITION_CLOSE', 'SK_ARCADE_STAKE',
@@ -32,6 +33,7 @@ export const ACTIVITY_KINDS = [
   'LFA_HARVEST', 'DAILY_CHALLENGE_REWARD', 'DAILY_RETURN_REWARD', 'STREAK_DAILY_REWARD', 'QUEST_REWARD', 'GENERIC_REWARD',
   'IAP_GRANT', 'LFA_ULTIMATE_GOLD', 'AD_REWARD', 'MINIGAME_REWARD', 'SEASON_REWARD', 'SEASON_PASS_GRANT', 'EVENT_REWARD',
   'VIP_STIPEND', 'ORDER_REWARD', 'TRADE_SETTLEMENT', 'MARKET_FILL', 'SUBSCRIPTION_STIPEND', 'ADMIN_ADJUSTMENT',
+  'SEFER_KALIBRASYON',
 ] as const
 
 const ITEM_KEYS: Record<string, string> = {

@@ -77,6 +77,8 @@ const B63_OLD: Readonly<Record<string, readonly [string, string]>> = {
   SK_LEGEND_SHIELD: ["Satoshi's Keyboard shield", "Satoshi's Keyboard kalkanı"],
 }
 const KINDS = Object.keys(LABELS)
+/** Kinds the Server and iOS gained after the commits this guard pins (Server cdd24ec6, iOS 8041f2a3); w-kalib-435 pins them. */
+const LATER_KINDS: readonly string[] = ['SEFER_KALIBRASYON'] // Server 421 + iOS 433, Web Blok 435-W
 /** Web Blok 360 named LFA_HARVEST (its TR row approved by TR read 61); the other twenty-seven are this block's. */
 const NEW = KINDS.filter((k) => k !== 'LFA_HARVEST')
 
@@ -226,7 +228,7 @@ describe.skipIf(!SERVER_HERE || show(SERVER, S361, 'package.json') == null)(`G5'
     const outside = [...service.match(/export const ETKINLIK_DISI_TURLERI[^=]*=\s*\[([^\]]*)\]/)![1]!.matchAll(/'([A-Z_]+)'/g)].map((x) => x[1]!)
     expect([all.length, outside.length]).toEqual([71, 7])
     const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
-    expect([...ACTIVITY_KINDS].sort()).toEqual(all.filter((k) => !outside.includes(k)).sort())
+    expect([...ACTIVITY_KINDS].filter((k) => !LATER_KINDS.includes(k)).sort()).toEqual(all.filter((k) => !outside.includes(k)).sort())
   })
 })
 
@@ -242,8 +244,8 @@ describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF})`, () => {
   const KIND = /^[A-Z0-9_]+$/
   it('G7-1 the iOS sheet names the same 64 kinds as ACTIVITY_KINDS', async () => {
     const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')
-    expect(Object.keys(iosSheet('en')!).filter((k) => KIND.test(k)).sort()).toEqual([...ACTIVITY_KINDS].sort())
-    expect(ACTIVITY_KINDS).toHaveLength(64)
+    expect(Object.keys(iosSheet('en')!).filter((k) => KIND.test(k)).sort()).toEqual([...ACTIVITY_KINDS].filter((k) => !LATER_KINDS.includes(k)).sort())
+    expect(ACTIVITY_KINDS.length - LATER_KINDS.length).toBe(64)
   })
   it('G7-2 every label = the iOS byte, EN and TR (TR read 63 §B rows included); none is the pre-§B byte', () => {
     for (const [i, lang] of (['en', 'tr'] as const).entries()) {

@@ -67,9 +67,13 @@ const record65 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/
 // approved (an independent reader; KARAR 81 c): karne/web/w-soz-401/okuma.json; it never waited in the ledger for a read.
 const record401 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-soz-401/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS twin's read (Blok 401). */
+// Web Blok 435-W (2026-10-23): account:activity.kind.SEFER_KALIBRASYON «Sefer kalibrasyonu» is byte-equal to iOS 433
+// uyanis.cuzdan.hareket.SEFER_KALIBRASYON, which TR read 97 approved: karne/web/w-kalib-435/okuma.json (Blok 401 pattern).
+const record435 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-kalib-435/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS twin's read (Blok 401, 435-W). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 

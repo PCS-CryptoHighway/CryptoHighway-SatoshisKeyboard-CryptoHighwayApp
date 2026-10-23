@@ -129,6 +129,7 @@
   "activity.kind.SK_AD_H2O": "Ad H2O reward",
   "activity.kind.SK_COIN_KASA_BUY": "Live price desk buy",
   "activity.kind.SK_COIN_KASA_SELL": "Live price desk sell",
+  "activity.kind.SEFER_KALIBRASYON": "Outbound calibration",
   "activity.kind.other": "Game activity",
   "activity.cutoff": "Cutoff reward",
   "activity.cutoffRent": "Cutoff reward · token account opened",

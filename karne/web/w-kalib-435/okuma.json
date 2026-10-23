@@ -1,0 +1,14 @@
+{
+  "kaynak": "onay 97 iOS ikizi, bayt-eşit (DENETIM-TR-ONAY-97-KALIB-2026-10-23.md; iOS origin/sk-ios-kalib-433 d15911bd tr.lproj/SKUyanis.strings uyanis.cuzdan.hareket.SEFER_KALIBRASYON)",
+  "anlik": "5852448",
+  "not": "Aynı bayt iOS'ta bağımsız okuyucudan ONAY aldı (KARAR 81 c; onay 97 §L 3: RN/web aynası kopyalar, yeniden yazmaz); satır deftere girmedi (Blok 401 kalıbı).",
+  "satirlar": [
+    {
+      "id": "account:activity.kind.SEFER_KALIBRASYON",
+      "hukum": "ONAY",
+      "en": "Outbound calibration",
+      "tr": "Sefer kalibrasyonu",
+      "sha256": "f83249979990"
+    }
+  ]
+}
