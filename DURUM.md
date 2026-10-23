@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-23 · Web Blok 435-W — dal `w-kalib-435` (taban `origin/main` c8b4646) · DERSLER KARAR 115 + 128 · orkestra local_3b2e4438 · **main'e orkestra alır**
+
+- Server 421 (sk 33ee0e40) yeni para satırı `SEFER_KALIBRASYON` yazıyor (kalibrasyon bedeli, `deltaP1x`); iz türü değil → `/sk/wallet` etkinliğinde görünür, web «Game activity» okuyordu.
+- 🔴 `5852448` `tests/w-kalib-435.test.ts` K1 satır EN/TR · K2 bir kez adlı, fallback değil, ad paylaşılmaz · K3 iOS 433 baytı (onay 97 sha `6bca84a2f82e` / `f83249979990`) + iOS sayfası 65 tür aynı bayt · K4 Server 33ee0e40 para satırı + gösterilen her tür adlı · K5 TR iOS ikizi okumasıyla ONAY · K6 canlı dil — 8/10 kırmızı.
+- 🟢 `ed6f010` `ACTIVITY_KINDS` + `SEFER_KALIBRASYON` (65) · `account.json` EN «Outbound calibration» / TR «Sefer kalibrasyonu» iOS'tan bayt bayt (yeniden yazılmadı) · `karne/web/w-kalib-435/okuma.json` (onay 97 iOS ikizi, Blok 401 kalıbı; defter 0) · `w-gecmis-362` G5-3/G7-1 sabit uçlarından sonra gelen türü `LATER_KINDS` adıyla sayar · `w-kesme-330` `ADDED_435`.
+- Mutasyon `karne/web/w-kalib-435/mutasyon.py` **14/14 HELD** (12 RED + 2 kontrol).
+- Kanıt: vitest **148 süit · 1603 geçti · 2 atlandı · 0 kırmızı** (`SK_SERVER_DIR=../Server`, `SK_IOS_DIR=../IOS`) · `npm run build` 0 (tsc + vite + crowd-guard 0) · sk-core tsc 0 · ad taraması 0. Kare: ölçülemedi (oturum yok: `VITE_FIREBASE_*` yok); Server bayrağı kapalıyken satır gelmez, zararsız.
+- RN 432-R aynı baytı ekliyor: üç istemci aynı söz.
+
 ## 2026-10-23 · Web Blok 430 — dal `w-pazar-430` (taban `origin/main` 48cb655) · DERSLER KARAR 130 (a) istemci aynası · orkestra local_571a6c0f · **main'e orkestra alır**
 
 - Ölçüm: web'de pazara giden yol **yok** — `POST /store/items` (ilan), `POST /marketplace/deployments` (eşya emri), `/market/sell|buy|quote` çağrısı 0; envanter "Sat" menüsü ve toplu satış da yok. Coin kasası (`/marketplace/coins/vault/trade`) ev masasıdır, pazar değil. `Packs` sell-back paket açılışının geri alımıdır.
