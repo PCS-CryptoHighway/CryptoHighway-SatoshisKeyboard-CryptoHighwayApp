@@ -1,7 +1,7 @@
 {
-  "kaynak": "onay 100 Server ikizi, bayt-eşit (DENETIM-TR-ONAY-100-SERVER-2026-10-23.md; Server origin/sk-server-soz-436 1fc47b3d)",
+  "kaynak": "onay 100 Server ikizi, bayt-eşit (DENETIM-TR-ONAY-100-SERVER-2026-10-23.md; Server origin/sk-server-soz-436 1fc47b3d baytı yazdı, ebdff89a defter commit'i, bayt aynı)",
   "anlik": "08e9339",
-  "not": "Aynı baytlar Server'da bağımsız okuyucudan ONAY aldı (KARAR 81 c; KARAR 131); web kopyalar, yeniden yazmaz. ⓘ satırları scripts/info-tr-al.ts ile 1fc47b3d'den üretildi. Satırlar deftere girmedi (Blok 401 kalıbı).",
+  "not": "Aynı baytlar Server'da bağımsız okuyucudan ONAY aldı (KARAR 81 c; KARAR 131); web kopyalar, yeniden yazmaz. ⓘ satırları scripts/info-tr-al.ts ile ebdff89a'dan üretildi (1fc47b3d ile aynı bayt). Satırlar deftere girmedi (Blok 401 kalıbı).",
   "satirlar": [
     {
       "id": "forge:recipe.failNote",

@@ -38,7 +38,7 @@ MUTATIONS = [
     ("M3", "RED", "the TR fail note one verb (H1, H3)", [(FT, TR_FAIL, '"recipe.failNote": "Başarısızlıkta eşya asla yanmaz. Malzemeler ve maliyetler harcanır."')]),
     ("M4", "RED", "an EN ⓘ line edited by hand: consumed (H2, H3, mirror)", [(IE, EN_INFO, '"forge.recipe.how.1": "On failure the item never burns. Only the materials are consumed and the costs spent."')]),
     ("M5", "RED", "a TR ⓘ line says «tükenir» (H2, H3, mirror)", [(IT, TR_INFO, '"ch.pro.edge.how.3": "Başarısız denemede klavye seviyesini korur; harcanan gold ve sanal $ ile malzeme tükenir."')]),
-    ("M6", "RED", "source.json back to 3db04970 (H2-2, mirror pins)", [(SRC, '"ref": "1fc47b3d"', '"ref": "3db04970"'), (SRC, '"commit": "1fc47b3d2f55ebabc0e30be63387436c97d2e244"', '"commit": "3db049703dad34aa6b689f6560dbac7e46813b30"')]),
+    ("M6", "RED", "source.json back to 3db04970 (H2-2, mirror pins)", [(SRC, '"ref": "ebdff89a"', '"ref": "3db04970"'), (SRC, '"commit": "ebdff89ab692e5af16e84e81ac3762250b71dfc0"', '"commit": "3db049703dad34aa6b689f6560dbac7e46813b30"')]),
     ("M7", "RED", "the Server twin's read is not ONAY (H4)", [(OK, '"id": "forge:recipe.failNote",\n      "hukum": "ONAY"', '"id": "forge:recipe.failNote",\n      "hukum": "DÜZELT"')]),
     ("M8", "RED", "the fail note waits in the ledger (H4, 168)", [(L, "{}\n", '{\n  "forge": [\n    "recipe.failNote"\n  ]\n}\n')]),
     ("M9", "RED", "the contract test expects the old EN byte at 436", [(EC, "toContain(\"en: 'On failure the item never burns. Materials are used up, costs are spent.',\")", "toContain(\"en: 'On failure the item never burns. Materials and costs are spent.',\")")]),

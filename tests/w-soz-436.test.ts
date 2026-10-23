@@ -19,7 +19,7 @@ const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'
 const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src/i18n/${lang}/${ns}.json`)
 const sha12 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex').slice(0, 12)
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
-const S436 = process.env.SK_SOZ_436_REF ?? '1fc47b3d' // Server origin/sk-server-soz-436 (TR read 100)
+const S436 = process.env.SK_SOZ_436_REF ?? 'ebdff89a' // Server origin/sk-server-soz-436 (1fc47b3d wrote the bytes; ebdff89a = its ledger commit, same bytes)
 const show = (path: string): string | null => {
   try {
     return execFileSync('git', ['-C', SERVER, 'show', `${S436}:${path}`], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] })
