@@ -40,7 +40,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = '3db04970' // Server sk-server-ek-391, the ⓘ mirror since Web Blok 391 (b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
+const SK_PIN = '1fc47b3d' // Server sk-server-soz-436, the ⓘ mirror since Web Blok 436-W (3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
@@ -155,7 +155,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server 3db04970 (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server 1fc47b3d (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {

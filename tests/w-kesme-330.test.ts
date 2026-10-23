@@ -78,6 +78,9 @@ const REWORDED_376: readonly string[] = [
   ...(JSON.parse(readFileSync(join(ROOT, 'tools/ek391/ek391_capa.json'), 'utf8')) as Array<{ dosya: string; anahtar: string }>)
     .filter((c) => c.dosya.startsWith('src/i18n/'))
     .map((c) => `${c.dosya.slice('src/i18n/'.length)} ${c.anahtar}`),
+  // Web Blok 436-W (KARAR 131; TR read 100; w-soz-436 H1 pins the bytes): the Reforge fail note says used up + spent.
+  // The three ⓘ lines it brings are in the computed mirror list above (003f14b → now).
+  'en/forge.json recipe.failNote', 'tr/forge.json recipe.failNote',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,

@@ -1,0 +1,39 @@
+{
+  "kaynak": "onay 100 Server ikizi, bayt-eşit (DENETIM-TR-ONAY-100-SERVER-2026-10-23.md; Server origin/sk-server-soz-436 1fc47b3d)",
+  "anlik": "08e9339",
+  "not": "Aynı baytlar Server'da bağımsız okuyucudan ONAY aldı (KARAR 81 c; KARAR 131); web kopyalar, yeniden yazmaz. ⓘ satırları scripts/info-tr-al.ts ile 1fc47b3d'den üretildi. Satırlar deftere girmedi (Blok 401 kalıbı).",
+  "satirlar": [
+    {
+      "id": "forge:recipe.failNote",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Materials are used up, costs are spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Malzemeler tüketilir, maliyetler harcanır.",
+      "sha256": "6b5fe845b145",
+      "server": "engel.rules.ts KAYIP_BEYANI (onay 100 #6-7)"
+    },
+    {
+      "id": "info:forge.recipe.how.1",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Only the materials are used up and the costs spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Yalnız malzemeler tüketilir, maliyetler harcanır.",
+      "sha256": "3175fd5e3062",
+      "server": "forge:forge.recipe.nasil[1] (onay 100 #1, #4)"
+    },
+    {
+      "id": "info:forge.chance.how.3",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Only the materials are used up and the costs spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Yalnız malzemeler tüketilir, maliyetler harcanır.",
+      "sha256": "3175fd5e3062",
+      "server": "forge:forge.chance.nasil[3] (onay 100 #2, #4)"
+    },
+    {
+      "id": "info:ch.pro.edge.how.3",
+      "hukum": "ONAY",
+      "en": "A miss keeps the Keyboard's level; the gold and virtual $ spent and the materials used up are gone.",
+      "tr": "Başarısız denemede klavye seviyesini korur; harcanan gold ve sanal $ ile tüketilen malzeme gider.",
+      "sha256": "f82e9df3bf02",
+      "server": "ch:ch.pro.edge.nasil[3] (onay 100 #3, #5)"
+    }
+  ]
+}

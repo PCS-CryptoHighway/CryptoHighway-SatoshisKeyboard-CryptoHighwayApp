@@ -97,7 +97,7 @@
   "recipe.copyOpenPosition": "açık pozisyon",
   "recipe.noCopies": "Rafında bu klavyenin özdeş bir kopyası yok.",
   "recipe.chance": "Başarı şansı",
-  "recipe.failNote": "Başarısızlıkta eşya asla yanmaz. Malzemeler ve bedeller harcanır.",
+  "recipe.failNote": "Başarısızlıkta eşya asla yanmaz. Malzemeler tüketilir, maliyetler harcanır.",
   "recipe.masterCap": "Master {{tier}} +{{plus}} eşyaları {{level}}. seviyede sınırlar",
   "ladder.title": "MERDİVEN · 1x'TEN 250x'E 2.490 SEVİYE",
   "ladder.pal": "250,0x · + seviyesi yok",

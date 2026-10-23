@@ -116,6 +116,8 @@ describe('balances: a missing field is not a zero', () => {
 export const ECONOMY_SHA = 'f7b4404f'
 // S2-e' (sk-cuzdan-paket): keyUnits in the balances, add-only. Read when the commit is in this clone.
 export const S2E_SHA = 'ff264cff'
+// Server 436-S (KARAR 131): KAYIP_BEYANI says the two verbs. Read when the commit is in this clone.
+export const SOZ_436_SHA = '1fc47b3d'
 const SERVER = join(import.meta.dirname, '..', '..', 'Server')
 const serverAvailable = existsSync(join(SERVER, '.git')) || existsSync(join(SERVER, 'src'))
 const hasCommit = (sha: string) => {
@@ -222,7 +224,8 @@ describe.skipIf(!serverAvailable)(`the server's source at ${ECONOMY_SHA} still p
     // Identical = same tier and +, active, not a trial, not the legend (the server's own query).
     expectFields(block(src, /async function kopyalar\(/), ["kind: 'KEYBOARD'", 'tier: k.tier', 'plus: k.plus', "status: 'ACTIVE'", 'trialEndsAt: null', 'legend: false'], 'kopyalar')
     expect(block(src, /export interface DefterDTO /)).toMatch(/\bmaterialKeyboardId: string \| null/)
-    expect(serverFile('src/features/sk-forge/engel.rules.ts')).toContain("en: 'On failure the item never burns. Materials and costs are spent.',")
+    // KARAR 131 (Server 436 1fc47b3d, TR read 100): the material is used up, the cost is spent; the web failNote is this byte.
+    if (hasCommit(SOZ_436_SHA)) expect(serverFile('src/features/sk-forge/engel.rules.ts', SOZ_436_SHA)).toContain("en: 'On failure the item never burns. Materials are used up, costs are spent.',")
     expectFields(block(src, /export type BedelDTO = /), ['gold', 'usd', 'keys'], 'BedelDTO')
     expectFields(block(src, /export interface DefterDTO /), ['id', 'keyboardId', 'kind', 'fromTier', 'fromPlus', 'toTier', 'toPlus', 'boost', 'cost', 'chanceBps', 'success', 'createdAt', 'roll'], 'DefterDTO')
     expectFields(block(src, /export interface VurusDTO /), ['success', 'roll', 'item', 'log', 'seed', 'hash', 'rotated'], 'VurusDTO')

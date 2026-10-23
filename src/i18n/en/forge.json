@@ -97,7 +97,7 @@
   "recipe.copyOpenPosition": "open position",
   "recipe.noCopies": "No identical copy of this keyboard on your shelf.",
   "recipe.chance": "Chance of success",
-  "recipe.failNote": "On failure the item never burns. Materials and costs are spent.",
+  "recipe.failNote": "On failure the item never burns. Materials are used up, costs are spent.",
   "recipe.masterCap": "Master {{tier}} +{{plus}} caps items at level {{level}}",
   "ladder.title": "THE LADDER · 2,490 LEVELS FROM 1x TO 250x",
   "ladder.pal": "250.0x · no + levels",
