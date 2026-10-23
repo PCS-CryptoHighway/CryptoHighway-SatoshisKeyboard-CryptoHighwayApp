@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-23 · Web Blok 436-W — dal `w-soz-436` (taban `origin/main` b6f254c) · DERSLER KARAR 131 aynası · orkestra local_3b2e4438 · **main'e orkestra alır, Server 436 ile aynı dalgada**
+
+- Server 436 (`origin/sk-server-soz-436` 1fc47b3d, onay 100: 7 ONAY) dört oyuncu cümlesini iki fiile ayırdı: malzeme tüketilir / used up, bedel harcanır / spent. Web baytları kopyaladı, yeniden yazmadı.
+- 🔴 `08e9339` `tests/w-soz-436.test.ts` H1 `recipe.failNote` = Server `KAYIP_BEYANI` (sha 0dba066155dd / 6b5fe845b145) · H2 üç ⓘ satırı = Server katalogu 1fc47b3d (sha f764512977f6 · 8ab15f1f1dae / 3175fd5e3062 · f82e9df3bf02) · H3 iki rol iki fiil, consumed/tükenir/bedeller yok · H4 TR Server ikizi okumasıyla ONAY — 7/7 kırmızı.
+- 🟢 `16dbfdc` `forge.json` failNote EN/TR elle kopya («bedeller» → «maliyetler») · ⓘ satırları `scripts/info-tr-al.ts` ile 1fc47b3d'den üretildi (`source.json` 3db04970 → 1fc47b3d; yalnız 3 satır EN+TR, pending 0) · `karne/web/w-soz-436/okuma.json` (onay 100 Server ikizi, Blok 401 kalıbı; defter 0) · ayna sabitleri 1fc47b3d'ye taşındı (146 · 180 · 213 · 104 · 325 · kaynak-2 · 322 · 128 · web6; ⊇ zinciri uzadı) · `w-kesme-330` failNote'u adıyla sayar · `ekonomi-contract` KARAR 131 EN baytını `SOZ_436_SHA` ucunda okur.
+- Mutasyon `karne/web/w-soz-436/mutasyon.py` **11/11 HELD** (9 RED + 2 kontrol).
+- Kanıt: vitest `SK_SERVER_DIR=../Server-soz-436` **149 süit · 1605 geçti · 5 atlandı · 2 kırmızı** = `w-ayna-166`/`w-ayna-180` A1 «Server origin/sk (1f720110) 1fc47b3d'yi tutmuyor»: tasarım gereği iniş kırmızısı, Server 436 `origin/sk`'ye inince kapanır. `SK_SERVER_REF=1fc47b3d` ile bu ikisi yeşil; o koşuda tek kırmızı `w-trial-221` K4, main b6f254c'de de var (ayrıntı aşağıda; bu dilimin değil) · `npm run build` 0 · sk-core tsc 0 · ad taraması 0. Kare: uygulanmaz (metin baytı; ekran yerleşimi değişmedi).
+- Yan bulgu: `w-trial-221` kendi sabitini (02904ccb) `SK_SERVER_REF`'ten alıyor. Ortak değişken yeni bir Server'a ayarlanınca K4 «deneme yeniden başlatma ret kodu ≥ 4» kırmızı oluyor (Server'da 3 kod). Ayrı dilim.
+
 ## 2026-10-23 · Web Blok 435-W — dal `w-kalib-435` (taban `origin/main` c8b4646) · DERSLER KARAR 115 + 128 · orkestra local_3b2e4438 · **main'e orkestra alır**
 
 - Server 421 (sk 33ee0e40) yeni para satırı `SEFER_KALIBRASYON` yazıyor (kalibrasyon bedeli, `deltaP1x`); iz türü değil → `/sk/wallet` etkinliğinde görünür, web «Game activity» okuyordu.
