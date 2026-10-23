@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-23 · Web Blok 430 — dal `w-pazar-430` (taban `origin/main` 48cb655) · DERSLER KARAR 130 (a) istemci aynası · orkestra local_571a6c0f · **main'e orkestra alır**
+
+- Ölçüm: web'de pazara giden yol **yok** — `POST /store/items` (ilan), `POST /marketplace/deployments` (eşya emri), `/market/sell|buy|quote` çağrısı 0; envanter "Sat" menüsü ve toplu satış da yok. Coin kasası (`/marketplace/coins/vault/trade`) ev masasıdır, pazar değil. `Packs` sell-back paket açılışının geri alımıdır.
+- Bu yüzden `isSellable` eklenecek yer yok; uydurma süzgeç yazılmadı. Yerine **tuzak** `tests/w-pazar-430.test.ts`: `src` + `sk-core` içinde pazar yolu açan her dosya `level == 0` süzgecini taşımalı (iOS/RN aynası). Mutasyon: `coins.ts`'e `apiPost('/store/items', …)` → 🔴 (`src/api/coins.ts`), geri alındı.
+- Hata metni: yeni bayt yok (Server 425a `LEVELED_ITEM_NOT_TRADABLE` beklenir; web'de gösterecek yüzey yok).
+- Kanıt: `npm run build` 0 (tsc + vite + crowd-guard 0) · sk-core tsc 0 · vitest **147 süit · 1587 geçti · 8 atlandı** (+1 süit, 3 test). Kare: uygulanmaz (pazar ekranı yok).
+
 ## 2026-10-23 · Web Blok 391 — dal `w-ek-391` (taban `origin/main` 49d4eb2 + ed129a4 `--no-ff`) · KARAR 121 dalga 1 · orkestra local_571a6c0f · **main'e orkestra alır, Server 391'den SONRA**
 
 - 1. `b3541d7` 🔴 nöbet `tools/ek391/ek_391_guard.py` + `tests/w-ek-391.test.ts` → `9f11b0e` metin (web'in kendi satırları + ⓘ aynası) — Blok 391 oturumu; devir `DEVIR-WEB-391-2026-10-22.md` (bu oturum devraldı).
