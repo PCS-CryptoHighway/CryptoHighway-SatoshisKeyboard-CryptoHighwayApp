@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-24 · Web Blok 448-W — feragat aynası (onay 103 D-1 + D-2) · dal `w-hukuk-448` (taban `origin/main` f69cd9f) · Server ikizi `sk-server-hukuk-448` 0646111e · orkestra local_a8e036a3 · **main'e orkestra alır; SOR-1 kararı gelene dek iniş YOK**
+
+- `node scripts/yasal-ayna.mjs ../Server-hukuk-448 HEAD` → `src/content/legal/disclaimer.mirror.json` yeniden üretildi (elle yazılmadı): TR firstLaunch OFFLINE → ÇEVRİMDIŞI (KARAR 58 a) · abonelik maddesi EN+TR Android eşi (EN sha12 25fe9116c48d · TR a81a1915e312) · `source` a79230ba → 0646111e. `--check` aynı köke karşı «equal».
+- `tests/legal.test.ts` TR beklentisi «…dönene dek ÇEVRİMDIŞI gösterir».
+- Kanıt: vitest tam **9 🔴 / 1659 ✓**; taban f69cd9f aynı yükte 3 🔴 (btcfall parity · w-crowd-325 J1 · w-rol-322 R4c). Fark 6'dan 5'i (btcfall «with powers» · kaynak-izi · w-details-125 ×2 · w-kalib-435 K3-3) ayrık koşuda dalda da tabanda da 58/58 ✓ → yük dalgalanması. Dalın kendi kırmızısı 1: `legal` «equals the Server source» `../Server` `sk`yi okur (5453afec, OFFLINE) → Server 448 `sk`ye inince yeşil.
+
 ## 2026-10-24 · Web Blok 464 — dal `w-akis-464` (taban `origin/main` b9669b8) · W-2 akış paneli gerçek uçtan (KARAR 135 a) · orkestra local_4dec1af2 · **main'e orkestra alır**
 
 - `PerpsFlowPanel` artık Server `GET /sk/flow`'dan besleniyor (`store/perpsFlow.ts` `startFlowWatch` · `useServerFlow` · `flowView` · `flowBadge`): 10 sn yoklama + WS `sk` konusu, `sk:update` `tur: 'sk:flow'` gelince hemen yeniden okur; büyük likidasyon karesinde satır sarsılır, Fun'da clang çalar (dünya sohbet satırı Server'ın). 404 → «kapalı» (`account:server.closed`), cevap yok → OFFLINE rozet + satır, oturum yok → hesap satırı. Satır anonim, boyut **bant** (kesin tutar ve sahip adresi yok). Başlık M0 `sig-flow` ile aynı: `terminal:akis.baslik` «PERPS · LIVE FLOW»; kullanılmayan 4 `akis.*` anahtarı artık kullanılıyor. «Jupiter Perps» yorumu ve sabit OFFLINE rozeti düştü. Info canlı sayfası (`perps.flow`) da Server deposunu okur.
