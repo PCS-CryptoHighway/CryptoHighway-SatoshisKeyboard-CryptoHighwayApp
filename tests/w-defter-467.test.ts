@@ -67,4 +67,10 @@ describe('W-3 · the top bar chip is the server streak', () => {
     expect(bar).toMatch(/useServerStreak\(\)/)
     expect(bar).not.toMatch(/useGame\(\(s\) => s\.streak\)/)
   })
+
+  it('D6 · the trial-end card draws the server streak, never the browser counter', () => {
+    const fx = src('src/components/fx/TrialEndCinematic.tsx')
+    expect(fx).toMatch(/s\.streak\?\.data\?\.currentStreak/)
+    expect(fx).not.toMatch(/s\.streak\.days/)
+  })
 })

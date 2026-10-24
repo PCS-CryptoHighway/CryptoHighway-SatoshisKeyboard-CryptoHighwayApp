@@ -17,7 +17,6 @@ import { closePosition, markPosition, openPosition, type ClosedTrade, type Close
 import { sessionSecret, signTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
 import { nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { PLAYER_TEAM_ID } from '@ch/sk-core/rules/craft-field'
-import { STREAK_MILESTONES, streakGold } from '@ch/sk-core/rules/growth'
 import { LEGEND_PRICE_KEY, type KeeperRecord } from '@ch/sk-core/rules/legend'
 import { TRIAL_UNLOCKS, trialIdOf } from '@ch/sk-core/rules/trial'
 import { RESERVED_TICKERS, STEP_MS, applyPlayerTrade, initialToken, playerLaunch, stepOf, type ForcedFlow, type PlayerTokenTrade, type TokenDef } from '@ch/sk-core/rules/launchpad'
@@ -823,20 +822,9 @@ export const useGame = create<GameState>()(
         const today = utcDayKey(now)
         if (s.streak.lastDay === today) return s.streak.days
         const days = s.streak.lastDay === utcDayKey(now - 86_400_000) ? s.streak.days + 1 : 1
-        const gold = streakGold(days)
-        // Milestones (day 7, 30, 100) add a streak cosmetic and a badge.
-        const milestone = STREAK_MILESTONES.find((m) => m.day === days && !s.streakMilestones.includes(m.day)) ?? null
-        const earned: OwnedCosmetic[] = milestone
-          ? [milestone.cosmeticId, milestone.badgeId].map((defId, i) => ({ id: `streak-${milestone.day}-${i}-${now}`, defId, season: 1, serial: 1_000 + s.serialCounter + i + 1, nft: null, acquiredAt: now, source: 'streak' as const }))
-          : []
-        set({
-          streak: { days, lastDay: today },
-          balances: { ...s.balances, gold: cents(s.balances.gold + gold) },
-          streakMilestones: milestone ? [...s.streakMilestones, milestone.day] : s.streakMilestones,
-          cosmetics: earned.length > 0 ? [...earned, ...s.cosmetics] : s.cosmetics,
-          serialCounter: s.serialCounter + earned.length,
-          streakPing: { days, gold, milestone: milestone?.day ?? null, at: now },
-        })
+        // KARAR 135 b: the web's only ledger is the game server. The streak's gold and its day 7/30/100 cosmetics are
+        // paid by POST /sk/streak/claim (store/sunucu/ilerleme.ts); this browser counts the day and mints nothing.
+        set({ streak: { days, lastDay: today } })
         return days
       },
 

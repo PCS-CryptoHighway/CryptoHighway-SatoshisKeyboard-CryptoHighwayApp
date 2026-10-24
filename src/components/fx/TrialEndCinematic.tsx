@@ -31,7 +31,8 @@ export function TrialEndCinematic() {
   const localShow = useGame((s) => s.trialEndShow)
   const show = serverShow ? { tiers: serverShow.tiers as Tier[], at: serverShow.at, replay: serverShow.replay } : serverAnswered ? null : localShow
   const standardPlus = useGame((s) => s.keyboards.find((k) => k.id === STANDARD_ID)?.plus ?? 0)
-  const streakDays = useGame((s) => s.streak.days)
+  // KARAR 135 b: the streak is the game server's (GET /sk/streak); not answered, the day line is not drawn.
+  const streakDays = useIlerleme((s) => s.streak?.data?.currentStreak ?? null)
   const notify = useGame((s) => s.notifyOptIn)
   const claimed = useGame((s) => s.questsClaimed)
   const snapshot = useGame(useShallow(questSnapshot))
@@ -153,9 +154,11 @@ export function TrialEndCinematic() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('trialEnd.streak')} <Info id="streak.page" />
               </p>
-              <p className="mt-2 flex items-center gap-2 text-lg font-bold">
-                <Flame className="h-6 w-5" /> {t('trialEnd.day', { n: Math.max(1, streakDays) })}
-              </p>
+              {streakDays != null && (
+                <p className="mt-2 flex items-center gap-2 text-lg font-bold">
+                  <Flame className="h-6 w-5" /> {t('trialEnd.day', { n: Math.max(1, streakDays) })}
+                </p>
+              )}
               <p className="text-[11px] text-amber-dim">{t('trialEnd.streakHint')}</p>
             </section>
             <section className="rounded-md border border-line bg-panel p-3">

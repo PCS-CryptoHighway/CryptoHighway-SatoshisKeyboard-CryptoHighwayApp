@@ -21,7 +21,7 @@ beforeEach(() => {
   useGame.setState(useGame.getInitialState(), true)
   useGame.setState({ worldSeed: 'royale-test' })
   useGame.getState().connectWallet('passkey', T0)
-  // The Daily Streak pays once a day; count it here so a seat or a duel doesn't move the gold these checks compare.
+  // The day is counted here once; the Daily Streak's gold is the server's claim (KARAR 135 b), never this store's.
   useGame.getState().markStreak(T0)
 })
 

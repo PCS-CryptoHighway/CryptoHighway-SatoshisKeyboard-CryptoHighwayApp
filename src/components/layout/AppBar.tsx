@@ -12,6 +12,7 @@ import { centiToH2o, centsToUsd } from '../../api/ekonomi'
 import { useGame } from '../../store/store'
 import { useServerBalances } from '../../store/sunucu/ekonomi'
 import { chipTrial, useServerTrial } from '../../store/sunucu/deneme'
+import { useServerStreak } from '../../store/sunucu/ilerleme'
 import { CountUp } from '../fx/CountUp'
 import { Info } from '../info/Info'
 import { FirstSteps, useFirstSteps } from '../guide/FirstSteps'
@@ -99,7 +100,8 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const { balances, failure } = useServerBalances()
   const balancesOffline = balances == null && (failure?.reason === 'offline' || failure?.reason === 'malformed')
   const keyboards = useGame((s) => s.keyboards)
-  const streak = useGame((s) => s.streak)
+  // KARAR 135 b: the streak chip is the game server's counter (GET /sk/streak), the one its ⓘ bar.streak reads.
+  const streak = useServerStreak()?.data ?? null
   const windowStart = useGame((s) => s.competition.windowStart)
   const now = useClockNow(500)
   const [walletOpen, setWalletOpen] = useState(false)
@@ -216,11 +218,11 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
               <span className="text-ember">{t('appbar:balances.offline')}</span>
             </Stat>
           )}
-          {streak.days > 0 && (
+          {streak != null && streak.currentStreak > 0 && (
             <Stat>
               <Link to="/streak" className="flex items-center gap-1.5 hover:text-amber">
                 <Flame />
-                <span>{t('appbar:day', { days: streak.days })}</span>
+                <span>{t('appbar:day', { days: streak.currentStreak })}</span>
               </Link>
               <Info id="bar.streak" />
             </Stat>
