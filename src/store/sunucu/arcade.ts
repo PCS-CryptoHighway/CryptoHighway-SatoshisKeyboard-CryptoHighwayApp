@@ -153,8 +153,8 @@ export async function enterArcade(body: ArcadeEntryRequest): Promise<EnterOutcom
   }
 }
 
-// The toast line for a refusal: only lines already in the catalogs. ROUND_LOCKED has no approved web line yet (its
-// RN twin uyanis.arcade.hata.kilit is listed for a TR read), so it says the server's refusal with its code.
+// The toast line for a refusal: only approved catalog lines. ROUND_LOCKED says toast.roundLocked, the bytes of its
+// RN/iOS twin uyanis.arcade.hata.kilit (TR onay 115); a code this build does not know says the server's refusal.
 export type RefusalLine = { key: string; vars?: Record<string, string> }
 export function refusalLine(code: string): RefusalLine {
   switch (code) {
@@ -164,6 +164,8 @@ export function refusalLine(code: string): RefusalLine {
       return { key: 'events:hata.bakiye' }
     case 'ALREADY_IN':
       return { key: 'arcadeScreen:toast.alreadyIn' }
+    case 'ROUND_LOCKED':
+      return { key: 'arcadeScreen:toast.roundLocked' }
     case 'PRICE_OFFLINE':
       return { key: 'arcade:fiyatYok' }
     case 'ACCOUNT_REQUIRED':

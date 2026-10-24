@@ -19,6 +19,7 @@
   "desk.liveEntriesAria": "Live entries",
   "toast.noGold": "Not enough gold for the entry",
   "toast.alreadyIn": "Already in this round",
+  "toast.roundLocked": "The round is already locked.",
   "toast.refund": "{{market}} {{n}} MIN: level, stake back",
   "toast.won": "{{market}} {{n}} MIN: won {{amount}}",
   "toast.lost": "{{market}} {{n}} MIN: lost {{amount}}",

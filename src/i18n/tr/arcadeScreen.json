@@ -19,6 +19,7 @@
   "desk.liveEntriesAria": "Canlı girişler",
   "toast.noGold": "Giriş için yeterli gold yok",
   "toast.alreadyIn": "Bu turda zaten varsın",
+  "toast.roundLocked": "Tur çoktan kilitlendi.",
   "toast.won": "{{market}} {{n}} DK: {{amount}} kazandın",
   "toast.lost": "{{market}} {{n}} DK: {{amount}} kaybettin",
   "toast.wentUp": "Fiyat yukarı gitti.",
