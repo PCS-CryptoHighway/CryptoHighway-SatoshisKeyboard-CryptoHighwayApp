@@ -193,3 +193,26 @@ describe('A4 · panel and info sheet read the server', () => {
     expect(src).not.toMatch(/usePerpsFeed/)
   })
 })
+
+// Onay 112 SOR-1 (KARAR 93 b): the Perps flow info sheet says OFFLINE only when there was no answer; closed, signed out
+// and still asking say the same approved lines the panel's ServerLine says.
+describe('A5 · the info sheet names each server state', () => {
+  it('asking · closed · signed out · offline each get their own line; OFFLINE only for offline', async () => {
+    const { flow } = await fresh()
+    const { AGENT_LIVE } = await import('../src/content/info/live/agent')
+    const { t } = await import('../src/i18n')
+    const sheet = (answer: Parameters<typeof flow.flowView>[0]) => {
+      flow.useServerFlow.setState({ answer })
+      return AGENT_LIVE['perps.flow']!({} as never)
+    }
+    const offline = String(t('liveAgent:flow.offline'))
+    expect(sheet(undefined)).toEqual([[String(t('liveAgent:flow.title')), String(t('terminal:akis.bekliyor'))]])
+    expect(sheet({ ok: false, reason: 'closed', status: 404 })).toEqual([[String(t('liveAgent:flow.title')), String(t('account:server.closed'))]])
+    expect(sheet({ ok: false, reason: 'signed-out' })).toEqual([[String(t('liveAgent:flow.title')), String(t('account:server.accountRequired'))]])
+    expect(sheet({ ok: false, reason: 'offline' })).toEqual([[String(t('liveAgent:flow.title')), offline]])
+    for (const answer of [undefined, { ok: false as const, reason: 'closed' as const }, { ok: false as const, reason: 'signed-out' as const }])
+      expect(JSON.stringify(sheet(answer))).not.toContain(offline)
+    const rows = sheet({ ok: true, data: FLOW as never })
+    expect(rows).toHaveLength(3)
+  })
+})
