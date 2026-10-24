@@ -226,11 +226,12 @@ describe('chart history after OFFLINE', () => {
 describe('terminal side panels without a server source', () => {
   const read = (name: string) => readFileSync(join('src/screens/terminal', name), 'utf8')
 
+  // Blok 464 (KARAR 135 a): the panel has a server source now, GET /sk/flow; its badge is that answer's (w-akis-464).
   it('the Perps flow panel does not start the generated book and never says DEMO', () => {
     const src = read('PerpsFlowPanel.tsx')
     expect(src).not.toMatch(/usePerpsFlow\(/)
     expect(src).not.toMatch(/DEMO/)
-    expect(src).toMatch(/<StatusBadge status="offline" \/>/)
+    expect(src).toMatch(/<StatusBadge status=\{flowBadge\(answer\)\} \/>/)
   })
 
   it('the token report card makes up no numbers and never says DEMO', () => {
