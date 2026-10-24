@@ -168,7 +168,7 @@
   "card.trades": "TRADES",
   "card.winRate": "WIN RATE",
   "card.best": "BEST",
-  "card.signed": "signed · session key {{key}}",
+  "card.signed": "signed · server key {{key}}",
   "card.verify": "Verify signatures",
   "card.tamper": "Change one number",
   "card.verdict": "{{ok}} of {{total}} signatures check out · {{ms}} ms",

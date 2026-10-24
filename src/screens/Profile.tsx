@@ -8,7 +8,9 @@ import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { shortAddress } from '@ch/sk-core/rules/handles'
 import { displayName, fmtLeverage, type Mode } from '@ch/sk-core/rules/keyboard'
-import { sessionKeyId, sessionSecret, verifyTrade, type SignedTrade } from '@ch/sk-core/rules/trade-log'
+import { TERMINAL_SOURCE, signingKeyFor, verifyServerRecord } from '../store/sunucu/terminal'
+import { cardSignatureLine, checkAll, fromLocal, fromServer, tamperCheck, useServerRecord, type ProfileTrade } from '../store/sunucu/profil'
+import { serverRefusal } from './terminal/OrderPanel'
 import { ServerLine } from '../components/guide/ServerLine'
 import { useCutoffHistory, useServerStreak } from '../store/sunucu/ilerleme'
 import { rewardSummary } from '../store/noticeText'
@@ -21,14 +23,14 @@ import { legal, useLegal } from '../store/legal'
 
 type Filter = 'all' | Mode
 
-function summarize(trades: readonly SignedTrade[]) {
+function summarize(trades: readonly ProfileTrade[]) {
   let wins = 0
   let net = 0
   let pct = 0
   let volume = 0
   let liquidations = 0
-  let best: SignedTrade | null = null
-  let worst: SignedTrade | null = null
+  let best: ProfileTrade | null = null
+  let worst: ProfileTrade | null = null
   for (const t of trades) {
     if (t.pnlNet > 0) wins++
     net += t.pnlNet
@@ -42,7 +44,7 @@ function summarize(trades: readonly SignedTrade[]) {
   return { n, wins, winRate: n ? (wins / n) * 100 : 0, net, avgPct: n ? pct / n : 0, volume, liquidations, best, worst }
 }
 
-function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
+function EquityCurve({ trades }: { trades: readonly ProfileTrade[] }) {
   const { t } = useTranslation('account')
   const points = useMemo(() => {
     let sum = 0
@@ -81,8 +83,10 @@ function EquityCurve({ trades }: { trades: readonly SignedTrade[] }) {
 export function Profile() {
   const { t } = useTranslation('account')
   const wallet = useGame((s) => s.wallet)
-  const worldSeed = useGame((s) => s.worldSeed)
   const history = useGame((s) => s.history)
+  // The record: the game server's signed record when the terminal is the server's (GET /sk/terminal/trades, every
+  // page); otherwise this browser's own engine, whose records are never called signed (store/sunucu/profil.ts).
+  const serverRecord = useServerRecord()
   const keyboards = useGame((s) => s.keyboards)
   const equippedId = useGame((s) => s.equippedId)
   // The streak and the cutoff rewards are the game server's (GET /sk/streak, GET /sk/cutoff/history), never this browser's.
@@ -94,18 +98,16 @@ export function Profile() {
   const [tamper, setTamper] = useState<{ from: number; to: number; ok: boolean } | null>(null)
   const cardRef = useRef<HTMLDivElement>(null)
 
-  const trades = useMemo(() => history.filter((h) => filter === 'all' || (h.mode ?? 'fun') === filter), [history, filter])
+  const record = useMemo(
+    () => (TERMINAL_SOURCE === 'server' ? (serverRecord?.data ?? []).map(fromServer) : history.map(fromLocal)),
+    [serverRecord, history],
+  )
+  const trades = useMemo(() => record.filter((h) => filter === 'all' || h.mode === filter), [record, filter])
   const stats = useMemo(() => summarize(trades), [trades])
   const keyboard = keyboards.find((k) => k.id === equippedId) ?? keyboards[0] ?? null
-  const secrets = useMemo(() => {
-    const list = [sessionSecret(worldSeed, 'guest')]
-    if (wallet) list.push(sessionSecret(worldSeed, wallet.address))
-    return new Map(list.map((secret) => [sessionKeyId(secret), secret]))
-  }, [worldSeed, wallet])
-  const check = (trade: SignedTrade) => {
-    const secret = secrets.get(trade.sessionKeyId)
-    return secret != null && verifyTrade(trade, secret)
-  }
+  const signatureLine = cardSignatureLine(trades, TERMINAL_SOURCE)
+  const hasServerCard = trades.some((tr) => tr.server != null)
+  const tamperTarget = stats.best?.server?.signature != null ? stats.best.server : null
 
   // The newest page of records (up to 20 cutoffs): sums and the best finish over those, as the server paid them.
   const keysEarned = cutoffs.reduce((n, c) => n + c.totalKeyUnits, 0)
@@ -116,10 +118,12 @@ export function Profile() {
     .filter((l) => l.rank != null)
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))[0]
 
-  const verifyAll = () => {
+  // Each server card checked here against the server's public key (core/imza.ts Ed25519); the Terminal's record shows
+  // the same verdicts. A browser record is not checked: it is not signed by anyone.
+  const verifyAll = async () => {
     const t0 = performance.now()
-    const ok = trades.filter(check).length
-    setVerdict({ ok, total: trades.length, ms: performance.now() - t0 })
+    const { ok, total } = await checkAll(trades, verifyServerRecord)
+    setVerdict({ ok, total, ms: performance.now() - t0 })
     setTamper(null)
     if (trades.length > 0 && ok === trades.length) {
       play('stamp', { gain: 0.6 })
@@ -129,11 +133,12 @@ export function Profile() {
     }
   }
 
-  const tamperTest = () => {
-    const target = stats.best
+  // The best trade's net PnL moved by $1 and checked against the server's key: its signature must fail.
+  const tamperTest = async () => {
+    const target = tamperTarget
     if (!target) return
-    const forged: SignedTrade = { ...target, pnlNet: Math.round((target.pnlNet + 1) * 100) / 100 }
-    setTamper({ from: target.pnlNet, to: forged.pnlNet, ok: check(forged) })
+    const r = await tamperCheck(target, await signingKeyFor(target.signatureKeyId))
+    setTamper({ from: r.from, to: r.to, ok: r.verdict === 'valid' })
     setVerdict(null)
     play('hiss', { gain: 0.5 })
   }
@@ -215,7 +220,11 @@ export function Profile() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
                 {t('profile.closedTrades')} <Info id="terminal.history" />
               </p>
-              {trades.length === 0 ? (
+              {TERMINAL_SOURCE === 'server' && !serverRecord?.data ? (
+                <p className="py-4 text-xs text-amber-dim">
+                  {serverRecord === undefined ? t('terminalScreen:server.asking') : serverRefusal(serverRecord.failure, { market: '' })}
+                </p>
+              ) : trades.length === 0 ? (
                 <p className="py-4 text-xs text-amber-dim">{t('profile.noTrades')}</p>
               ) : (
                 <ul className="mt-1 text-xs">
@@ -223,7 +232,7 @@ export function Profile() {
                     <li key={tr.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-line/60 py-1.5 tabular-nums last:border-b-0">
                       <span className="text-amber-faint">{new Date(tr.closedAt).toISOString().slice(5, 16).replace('T', ' ')}</span>
                       <span className="min-w-0 truncate">
-                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode ?? 'fun'}`)}</span>
+                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode}`)}</span>
                         {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
                       <span className={tr.pnlNet >= 0 ? 'text-data' : 'text-ember'}>
@@ -265,13 +274,13 @@ export function Profile() {
                 </div>
               </dl>
               <p className="mt-3 font-mono text-[10px] text-amber-faint">
-                {t('card.signed', { key: trades[0] ? trades[0].sessionKeyId.slice(0, 12) : '—' })}
+                {t(signatureLine.key, { key: signatureLine.keyId })}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" disabled={trades.length === 0} onPointerDown={verifyAll} className="pressable rounded-md bg-amber px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-40">
+                <button type="button" disabled={!hasServerCard} onPointerDown={() => void verifyAll()} className="pressable rounded-md bg-amber px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-40">
                   {t('card.verify')}
                 </button>
-                <button type="button" disabled={!stats.best} onPointerDown={tamperTest} className="pressable rounded-md border border-line px-3 py-1.5 text-xs text-amber disabled:opacity-40">
+                <button type="button" disabled={!tamperTarget} onPointerDown={() => void tamperTest()} className="pressable rounded-md border border-line px-3 py-1.5 text-xs text-amber disabled:opacity-40">
                   {t('card.tamper')}
                 </button>
               </div>
