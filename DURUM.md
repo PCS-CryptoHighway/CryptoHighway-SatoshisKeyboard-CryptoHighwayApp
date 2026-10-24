@@ -3,6 +3,14 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-24 · Web Blok 467f — dal `w-defter-467` · W-5 onboarding Arcade → `/sk/onboarding/arcade/*` + dilim 5 kareleri · orkestra local_a86fa814 · **main'e orkestra alır**
+
+- Karar 467f-1 (KARAR 16, dayanak `../DEVIR-WEB-467-ARCADE.md` §467f): Server'ın almadığı ziyaretçi (oturum yok · 401 · 409 ACCOUNT_REQUIRED → hesap cümlesi; 404 → kapalı; cevap yok → ÇEVRİMDIŞI) yerel tur görmez; forge `ServerLine` + «Terminali aç». iOS `SKArcadeHatasi.sinifla`/`SKArcadeKapaliKarti` emsali. Yeni bayt 0.
+- 🔴 `24f47a2` → 🟢 `df95b5e`: `arcadeFlow.ts` + `ArcadeStage.tsx` yalnız Server turu/girişi/durumu; beat Server durumuyla ilerler; `jump.ts` sunucu atlaması Server biçimi; `makeRound/crowdPools/enterArcade` sahneden kalktı (KARAR 135 b; store/engine dokunulmadı).
+- Kareler: 12 EN+TR (Arcade + uyanış × kapalı/ÇEVRİMDIŞI/oturumsuz) + M0 Arcade · `karne/web/w-arcade-467/`. «Açık» kare ölçülemedi (yerel Server + bayrak + test hesabı).
+- Bulgu: deneme adımı «Arcade result» (`progress.ts:22` → sk-core `trial.ts:65`) yerel defterden okuyor → gerçek oyuncuda tamamlanmaz (ayrı dilim). Anatomi farkı: M0 ÇEVRİMDIŞI masası tuşları çizer, web çizmez (467d).
+- Kanıt: vitest tam **159 süit · 1733 geçti · 5 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · build 0 + crowd-guard ok · mutasyon **32/32 HELD** · ad taraması 0.
+
 ## 2026-10-24 · Web Blok 467e — dal `w-defter-467` · W-5 dilim 4 (Arcade ⓘ + VOID + kesim kararı + onboarding ölçümü) · orkestra local_a86fa814 · **main'e orkestra alır**
 
 - ⓘ: 🔴 `ffc799b` → 🟢 `bb0db72` `content/info/live/terminal.ts` Arcade sayfaları (`page/board/round/running/pool/history`) yalnız `useArcade` (Server board `me`, girişlerim, izlenen giriş durumu, sonuç satırı); cevap yok/kapalı/oturumsuz/ÇEVRİMDIŞI → ServerLine satırları; `game.arcade` 0. Rol bulgusu: onboarding ArcadeStage aynı ⓘ'leri açıyordu → 🔴 `489c773` → 🟢 `9b2c738` sahne kendi turunu `Info live` ile söyler (`onboarding/arcadeStageInfo.ts`). Nöbet `tests/w-arcade-info-467.test.ts` I1–I6.

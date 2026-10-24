@@ -16,7 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 AR, VW, ST = "src/screens/Arcade.tsx", "src/screens/arcadeView.ts", "src/store/sunucu/arcade.ts"
 LT, SG = "src/content/info/live/terminal.ts", "src/screens/onboarding/ArcadeStage.tsx"
-TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts", "tests/w-arcade-info-467.test.ts"]
+FL, API, JP = "src/screens/onboarding/arcadeFlow.ts", "src/api/arcade.ts", "src/screens/onboarding/jump.ts"
+TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts", "tests/w-arcade-info-467.test.ts", "tests/w-arcade-onboarding-467f.test.ts"]
 
 MUTATIONS = [
     ("M-A", "RED", "the running round is one round off (V1)", [(VW, "Math.ceil((calledLockAt - now) / roundMs)", "Math.floor((calledLockAt - now) / roundMs)")]),
@@ -43,6 +44,15 @@ MUTATIONS = [
     ("M-T", "RED", "history streak counted in the browser (I2)", [(LT, "[L('history.streak'), fmtInt(winsInARow, lang())]", "[L('history.streak'), fmtInt(entries.filter((e) => e.outcome === 'win').length, lang())]")]),
     ("M-U", "RED", "a VOID result says nothing again (V4)", [(VW, "  if (s.status === 'VOID') return { effect: null, tone: 'good', title: msg('arcade:void.metin'), body: undefined, profit: 0 }\n", "")]),
     ("M-V", "RED", "the onboarding pool sheet loses its own rows (I6)", [(SG, '<Info id="arcade.pool" live={poolSheet} />', '<Info id="arcade.pool" />')]),
+    # Blok 467f: the onboarding beat on /sk/onboarding/arcade.
+    ("M-W", "RED", "the beat posts the pool, not the round on the card (F2)", [(FL, "postOnboardingArcadeEntry({ roundId: round.id, side, stake })", "postOnboardingArcadeEntry({ roundId: round.poolId, side, stake })")]),
+    ("M-X", "RED", "no session says OFFLINE (G1)", [(FL, "arcadeRound: { data: null, failure: { reason: 'signed-out' } }", "arcadeRound: { data: null, failure: { reason: 'offline' } }")]),
+    ("M-Y", "RED", "the beat asks /sk/arcade, not the onboarding route (F1, S2)", [(API, "apiGet('/sk/onboarding/arcade/round', parseArcadeRound", "apiGet('/sk/arcade/round', parseArcadeRound")]),
+    ("M-Z", "RED", "a 409 loses the server's code (F3)", [(FL, "    if (r.reason === 'refused' && r.status === 409 && r.code) return { kind: 'refused', code: r.code }\n", "")]),
+    ("M-AA", "RED", "the next round keeps the old entry (F6)", [(FL, "o().patch({ arcadeRound: null, arcadeEntry: null, arcadeStatus: null })", "o().patch({ arcadeRound: null, arcadeStatus: null })")]),
+    ("M-AB", "RED", "the presenter's locked beat has no server status (P1)", [(JP, "arcadeEntry: entry, arcadeStatus: locked", "arcadeEntry: entry, arcadeStatus: null")]),
+    ("M-AC", "RED", "the stage's round sheet loses its own rows (I6)", [(SG, '{t(\'strike:arcade.call.title\', { market: round.market })} <Info id="arcade.round" live={roundSheet} />', '{t(\'strike:arcade.call.title\', { market: round.market })} <Info id="arcade.round" />')]),
+    ("C3", "GREEN", "control: a comment in the beat's flow", [(FL, "export function stopArcadeFlow", "// control\nexport function stopArcadeFlow")]),
     ("C1", "GREEN", "control: a comment in the screen", [(AR, "export function Arcade()", "// control\nexport function Arcade()")]),
     ("C2", "GREEN", "control: a comment in the view helpers", [(VW, "export function runningRound", "// control\nexport function runningRound")]),
 ]

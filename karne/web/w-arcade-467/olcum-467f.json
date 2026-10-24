@@ -1,0 +1,810 @@
+[
+  {
+    "surface": "arcade",
+    "state": "kapali",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "kapali",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "offline",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "offline",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "oturumsuz",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "oturumsuz",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "terminalKeyGoesTo": null,
+    "calls": [],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "kapali",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      }
+    ],
+    "beat": "ARCADE · BTC 1-MIN ROUND",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [
+      "/sk/onboarding/arcade/round"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "kapali",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      }
+    ],
+    "beat": "ARCADE · BTC 1 DAKİKALIK TUR",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [
+      "/sk/onboarding/arcade/round"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "offline",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      }
+    ],
+    "beat": "ARCADE · BTC 1-MIN ROUND",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [
+      "/sk/onboarding/arcade/round"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "offline",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      }
+    ],
+    "beat": "ARCADE · BTC 1 DAKİKALIK TUR",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [
+      "/sk/onboarding/arcade/round"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "oturumsuz",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      }
+    ],
+    "beat": "ARCADE · BTC 1-MIN ROUND",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [],
+    "errors": []
+  },
+  {
+    "surface": "uyanis",
+    "state": "oturumsuz",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      }
+    ],
+    "beat": "ARCADE · BTC 1 DAKİKALIK TUR",
+    "overflow": false,
+    "terminalKey": true,
+    "terminalKeyGoesTo": "/fun/terminal",
+    "calls": [],
+    "errors": []
+  },
+  {
+    "m0": "arcade",
+    "opened": true
+  }
+]
