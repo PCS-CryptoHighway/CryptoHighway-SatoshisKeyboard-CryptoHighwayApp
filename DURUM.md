@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+
+## 2026-10-24 · Web Blok 467b — dal `w-defter-467` (taban `origin/main` f69cd9f) · W-5 Arcade → Server `/sk/arcade` · dilim 1/5 · orkestra local_1038696d · **main'e orkestra alır**
+
+- Karar: DERSLER KARAR 135 (b) «Web'de tek defter Server'dır» + Legacy Systems Transfer [00:03:13–00:03:38] (önce Server yolu yeşil, yerel yol sonra kalkar) · KARAR 93 (b) ÇEVRİMDIŞI.
+- 🔴 `f52e24c` `tests/w-arcade-467.test.ts`: A 7 uç (token, sorgu, 201, 409 kodu, 404 closed, ağ yok offline, oturumsuz 0 istek) · B parser sözleşmesi (eksik/yanlış alan → null) · C Server kaynağı `b8b76c6f` (`origin/sk` atası): 7 route + mount `skModulKapisi(SK_ARCADE_BAYRAGI)` + DTO alanları + ret kodları + taraf/miktar kuralı. Kırmızı: modül yok.
+- 🟢 `89bb62b` `src/api/arcade.ts`: 7 çağrı + parser (`ilerleme.ts` deseni). `SK_SERVER_DIR=../Server` → 9/9 · tsc 0 · eslint 0.
+- Kalan: dilim 2 `store/sunucu/arcade.ts` · 3 `Arcade.tsx` Server'a · 4 yerel yol · 5 kareler — `../DEVIR-WEB-467-ARCADE.md` §467b.
+
 ## 2026-10-24 · Web Blok 464 — dal `w-akis-464` (taban `origin/main` b9669b8) · W-2 akış paneli gerçek uçtan (KARAR 135 a) · orkestra local_4dec1af2 · **main'e orkestra alır**
 
 - `PerpsFlowPanel` artık Server `GET /sk/flow`'dan besleniyor (`store/perpsFlow.ts` `startFlowWatch` · `useServerFlow` · `flowView` · `flowBadge`): 10 sn yoklama + WS `sk` konusu, `sk:update` `tur: 'sk:flow'` gelince hemen yeniden okur; büyük likidasyon karesinde satır sarsılır, Fun'da clang çalar (dünya sohbet satırı Server'ın). 404 → «kapalı» (`account:server.closed`), cevap yok → OFFLINE rozet + satır, oturum yok → hesap satırı. Satır anonim, boyut **bant** (kesin tutar ve sahip adresi yok). Başlık M0 `sig-flow` ile aynı: `terminal:akis.baslik` «PERPS · LIVE FLOW»; kullanılmayan 4 `akis.*` anahtarı artık kullanılıyor. «Jupiter Perps» yorumu ve sabit OFFLINE rozeti düştü. Info canlı sayfası (`perps.flow`) da Server deposunu okur.
