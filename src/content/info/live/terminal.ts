@@ -9,6 +9,11 @@ import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import { fmtDaysT } from '../../../i18n/days'
 import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
 import { rewardSummary } from '../../../store/noticeText'
+import { useArcade } from '../../../store/sunucu/arcade'
+import type { Answer } from '../../../store/sunucu/ekonomi'
+import type { ArcadeEntrySummary, ArcadePools, ArcadeSide } from '../../../api/arcade'
+import { payoutMultiple } from '@ch/sk-core/rules/arcade'
+import { t } from '../../../i18n'
 import { UNKNOWN } from './growth'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveFn, LiveMap, LiveRows } from './types'
@@ -73,11 +78,58 @@ const batteryRows: LiveFn = (ctx) => {
   ]
 }
 
+// W-5 (DERSLER KARAR 135 b): the Arcade sheets say what /sk/arcade answered, as the Arcade screen holds it
+// (store/sunucu/arcade.ts); the browser's own Arcade ledger is not read. While there is no answer, each sheet says the
+// screen's ServerLine sentence for that state, in the same order (OFFLINE only when there was no answer, KARAR 93 b).
+function stateLine(answer: Answer<unknown> | undefined): string | null {
+  if (!answer) return String(t('account:server.asking'))
+  const f = answer.failure
+  if (!f) return null
+  if (f.code === 'ACCOUNT_REQUIRED' || f.reason === 'signed-out') return String(t('account:server.accountRequired'))
+  if (f.reason === 'closed') return String(t('account:server.closed'))
+  if (f.reason === 'offline') return String(t('account:server.offline'))
+  if (f.reason === 'malformed') return String(t('account:server.malformed'))
+  return String(t('account:server.refused', { code: f.code ?? String(f.reason) }))
+}
+
+const arcadeName = (market: string) => ARCADE_MARKET_BY_ID[market as ArcadeMarketId]?.name ?? market
+const arcadeSymbol = (market: string) => ARCADE_MARKET_BY_ID[market as ArcadeMarketId]?.symbol
+const followed = (id: string) => useArcade.getState().followed[id]?.data ?? null
+// The server's lock price for my entry, once it has told this page (GET /sk/arcade/entry/:id).
+const serverLock = (e: ArcadeEntrySummary) => {
+  const s = followed(e.id)
+  return s && s.status !== 'OPEN' ? s.lockPrice : null
+}
+
+// My server entries (newest first); a sheet with no answer says the state's line under its own label.
+function withEntries(label: string, rows: (entries: ArcadeEntrySummary[], winsInARow: number) => LiveRows): LiveRows {
+  const answer = useArcade.getState().entries
+  const line = stateLine(answer)
+  return line != null || !answer?.data ? [[label, line ?? UNKNOWN]] : rows(answer.data.entries, answer.data.winsInARow)
+}
+
+// The last locked pool of mine the server has told: the followed entry's final pools, else its round's result row.
+function lastPool(entries: ArcadeEntrySummary[]): { e: ArcadeEntrySummary; pools: ArcadePools; multiple: number | null } | null {
+  const { results } = useArcade.getState()
+  for (const e of entries) {
+    if (e.status !== 'SETTLED' && e.status !== 'VOID') continue
+    const s = followed(e.id)
+    if (s && (s.status === 'SETTLED' || s.status === 'VOID')) return { e, pools: s.finalPools, multiple: s.multiple }
+    const row = results[e.poolId]?.data?.results.find((r) => r.roundId === e.roundId)
+    if (row) return { e, pools: row.pools, multiple: null }
+  }
+  return null
+}
+const sideOf = (side: ArcadeSide) => side.toUpperCase()
+
+// Today's Arcade on the server board (GET /sk/arcade/board?window=today): my row, or nothing yet.
 const arcadeDay: LiveFn = (ctx) => {
-  const day = ctx.game.arcade.filter((e) => e.settlement && e.closeAt > ctx.game.competition.windowStart)
+  const board = useArcade.getState().board
+  const line = stateLine(board)
+  const me = board?.data?.me ?? null
   return [
-    [L('arcade.profitToday'), fmtSignedUsd(day.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), lang())],
-    [L('arcade.roundsToday'), fmtInt(day.length, lang())],
+    [L('arcade.profitToday'), line ?? fmtSignedUsd(me?.profit ?? 0, lang())],
+    [L('arcade.roundsToday'), line ?? fmtInt(me?.rounds ?? 0, lang())],
     [L('cutoffIn'), cutoffIn(ctx)],
   ]
 }
@@ -289,37 +341,47 @@ export const TERMINAL_LIVE: LiveMap = {
     return [...arcadeDay(ctx), [L('arcade.stockPools'), open ? L('open') : L('arcade.paused')]]
   },
   'arcade.board': arcadeDay,
-  'arcade.round': (ctx) => {
-    const e = ctx.game.arcade.find((x) => !x.settlement)
-    if (!e) return []
-    return [
-      [L('round.yours'), L('round.line', { market: ARCADE_MARKET_BY_ID[e.market].name, min: fmtInt(Math.round((e.closeAt - e.lockAt) / 60_000), lang()), side: e.side.toUpperCase(), stake: fmtUsd(e.stake, lang()) })],
-      e.lockPrice == null ? [L('round.locksIn'), fmtDuration(e.lockAt - ctx.now)] : [L('lockPrice'), usd(e.lockPrice)],
-      [L('closesIn'), fmtDuration(e.closeAt - ctx.now)],
-    ]
-  },
-  'arcade.running': (ctx) => {
-    const e = ctx.game.arcade.find((x) => !x.settlement && x.lockPrice != null)
-    if (!e || e.lockPrice == null) return []
-    const price = ctx.quote(ARCADE_MARKET_BY_ID[e.market].symbol)?.price
-    return [
-      [L('running.yours'), `${ARCADE_MARKET_BY_ID[e.market].name} · ${e.side.toUpperCase()} ${fmtUsd(e.stake, lang())}`],
-      [L('lockPrice'), usd(e.lockPrice)],
-      [L('running.priceNow'), price != null ? usd(price) : '—'],
-      [L('running.ahead'), price == null || price === e.lockPrice ? L('running.level') : price > e.lockPrice ? 'UP' : 'DOWN'],
-    ]
-  },
-  'arcade.pool': (ctx) => {
-    const e = ctx.game.arcade.find((x) => x.finalPools != null)
-    const pools = e?.finalPools
-    if (!e || !pools) return []
-    const side = e.side === 'up' ? pools.up : pools.down
-    return [
-      [L('pool.last'), fmtUsd(pools.up + pools.down, lang())],
-      [L('pool.yourSide', { side: e.side.toUpperCase() }), fmtUsd(side, lang())],
-      [L('pool.multiple'), side > 0 ? fmtMultiplier((pools.up + pools.down) / side, lang(), { min: 2, max: 2 }) : '—'],
-    ]
-  },
+  'arcade.round': (ctx) =>
+    withEntries(L('round.yours'), (entries) => {
+      const e = entries.find((x) => x.status === 'OPEN' || x.status === 'LOCKED')
+      if (!e) return []
+      const lockAt = Date.parse(e.lockAt)
+      const closeAt = Date.parse(e.closeAt)
+      const lock = serverLock(e)
+      return [
+        [L('round.yours'), L('round.line', { market: arcadeName(e.market), min: fmtInt(Math.round((closeAt - lockAt) / 60_000), lang()), side: sideOf(e.side), stake: fmtUsd(e.stake, lang()) })],
+        e.status === 'OPEN' ? [L('round.locksIn'), fmtDuration(Math.max(0, lockAt - ctx.now))] : [L('lockPrice'), lock != null ? usd(lock) : UNKNOWN],
+        [L('closesIn'), fmtDuration(Math.max(0, closeAt - ctx.now))],
+      ]
+    }),
+  'arcade.running': (ctx) =>
+    withEntries(L('running.yours'), (entries) => {
+      const e = entries.find((x) => x.status === 'LOCKED')
+      if (!e) return []
+      const lock = serverLock(e)
+      const symbol = arcadeSymbol(e.market)
+      const price = symbol ? ctx.quote(symbol)?.price : undefined
+      return [
+        [L('running.yours'), `${arcadeName(e.market)} · ${sideOf(e.side)} ${fmtUsd(e.stake, lang())}`],
+        [L('lockPrice'), lock != null ? usd(lock) : UNKNOWN],
+        [L('running.priceNow'), price != null ? usd(price) : '—'],
+        [L('running.ahead'), lock == null || price == null ? UNKNOWN : price === lock ? L('running.level') : price > lock ? 'UP' : 'DOWN'],
+      ]
+    }),
+  'arcade.pool': () =>
+    withEntries(L('pool.last'), (entries) => {
+      const last = lastPool(entries)
+      if (!last) return []
+      const { e, pools } = last
+      const side = e.side === 'up' ? pools.up : pools.down
+      // The server's multiple for that entry; from a result row, the server's own formula (sk-core rules/arcade).
+      const multiple = last.multiple ?? (side > 0 ? payoutMultiple(pools, e.side) : null)
+      return [
+        [L('pool.last'), fmtUsd(pools.up + pools.down, lang())],
+        [L('pool.yourSide', { side: sideOf(e.side) }), fmtUsd(side, lang())],
+        [L('pool.multiple'), multiple != null ? fmtMultiplier(multiple, lang(), { min: 2, max: 2 }) : '—'],
+      ]
+    }),
   'arcade.stocks': (ctx) => {
     const open = usMarketOpen(ctx.now)
     const next = nextUsMarketChange(ctx.now)
@@ -334,20 +396,13 @@ export const TERMINAL_LIVE: LiveMap = {
       const q = ctx.quote(market.symbol)
       return [market.name, q ? `${usd(q.price)} · ${feedLabel(q.status)}` : '—']
     }),
-  'arcade.history': (ctx) => {
-    let streak = 0
-    for (const e of ctx.game.arcade) {
-      if (!e.settlement) continue
-      if (e.settlement.outcome !== 'win') break
-      streak++
-    }
-    const settled = ctx.game.arcade.filter((e) => e.settlement)
-    return [
-      [L('history.entries'), fmtInt(ctx.game.arcade.length, lang())],
-      [L('history.streak'), fmtInt(streak, lang())],
-      [L('history.profit'), fmtSignedUsd(settled.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), lang())],
-    ]
-  },
+  // The entries the server keeps for me (the page the history shows), its wins in a row, their profit.
+  'arcade.history': () =>
+    withEntries(L('history.entries'), (entries, winsInARow) => [
+      [L('history.entries'), fmtInt(entries.length, lang())],
+      [L('history.streak'), fmtInt(winsInARow, lang())],
+      [L('history.profit'), fmtSignedUsd(entries.reduce((n, e) => n + (e.status === 'SETTLED' ? (e.profit ?? 0) : 0), 0), lang())],
+    ]),
   'events.page': (ctx) => {
     const open = ctx.game.eventPositions.filter((p) => p.payout == null)
     const settled = ctx.game.eventPositions.filter((p) => p.payout != null)
