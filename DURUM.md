@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-24 · Web Blok 449-W — dal `w-soz-449` (taban `w-trial-440` a486fb1; `origin/main` d4f87a8'den ilerlemedi) · Server 426 TR aynası (KARAR 123 S2, onay 94-S) · orkestra local_e4b8f147 · **main'e orkestra alır, 440-W'den SONRA (ff)**
+
+- Tam liste: Server grup katalogları (19 grup, EN+TR) web ↔ 5453afec tek fark `tr/ors:durum.kapali`; ⓘ aynası ebdff89a'daydı ve Server 426 (bf4a04bb) ondan sonra → 21 TR ⓘ satırı daha. Toplam **22 satır**, hepsi Server'ın onaylı baytı (`scripts/info-tr-al.ts` yalnız `onayli` TR'yi yazar; pending 0). Server 426'nın 23. alanı `arena.page.connects.here`: web'in kendi onaylı override'ı kazanır, değişmedi.
+- 🔴 `35d972e` 9 ayna nöbetinin sabiti ebdff89a → 5453afec: 10 süitte 14 kırmızı.
+- 🟢 `db58c1b` betik 5453afec'te: `source.json` + `tr/info.json` 21 satır + `tr/ors.json` 1 satır; `w-rol-322` R4 adlı yeniden yazımlara 3 anahtar (44'ün içinden: bar.standard.connects.here, landing.keyboard.connects.here, transparency.stock.how.0); `w-soz-436` H2-2 «ayna 436'nın kendisi» yerine «ayna 436'yı kapsar». `1ef0526` `w-kesme-330` K3 `tr/ors.json durum.kapali`'yı adlandırır (info satırları 376'nın hesaplanan listesinde).
+- Yazılmadı (Server'da karşılığı yok, web'in kendi baytı; aynı KARAR 123 S2 ailesi): `appbar:guide.step.forge.title` «İlk reforge'un» · `strike:board.empty.why` «strike'larıyla» · `strike:result.noField` «strike'ları» · `arena:header.lead` «battle royale'de» · `arena:royale.banner.winner` «Royale'i» · `arena:royale.yourStartsIn` «royale'in» · `arena:royale.outClosed`/`toast.out` «Royale'den» · `arena:royale.toast.won` «Battle royale'i» · `arena:royale.error.noPlayers` «royale'de» · override `arena.page`/`arena.royale` connects.here «royale başlamaz». Orkestraya liste olarak gitti.
+- Mutasyon `karne/web/w-soz-449/mutasyon.py` **6/6 HELD** (5 RED + 1 kontrol; her biri varsayılan ve 5453afec'te).
+- Kanıt: vitest `SK_SERVER_DIR=../Server` varsayılan ve `SK_SERVER_REF=5453afec`: ikisinde de **149 süit · 1607 geçti · 5 atlandı · 0 kırmızı** · `npm run build` 0 · ad taraması 0. (İlk koşuda `w-kalib-435` K3-3 yük 50'de 5 sn zaman aşımı verdi; tek başına ve ikinci tam koşuda yeşil.)
+
 ## 2026-10-24 · Web Blok 440-W — dal `w-trial-440` (taban `origin/main` d4f87a8) · test altyapısı, ürün kodu yok · orkestra local_3b2e4438 · **main'e orkestra alır, önkoşul yok**
 
 - Kök neden (436-W yan bulgusu düzeltildi): K4'ün kırmızısı REF'ten değil, testin regex'inden. Server 5453afec'te de **4** tekrar ret kodu var (UNKNOWN_TIER · TRIAL_NOT_STARTED · TRIAL_BUSY · REPLAY_USED). KARAR 91 commit'i f93d06c5 `REPLAY_USED` mesajını çift tırnağa aldı («Today's replay is used»); `'[^']*'` kalıbı o satırı göremedi → 3 sayıldı.
