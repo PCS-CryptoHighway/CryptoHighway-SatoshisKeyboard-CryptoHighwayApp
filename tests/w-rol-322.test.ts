@@ -47,8 +47,9 @@ const BASE = '5bffdf1'
 // strike.trial.how.3 (Server 241's rewritten page, the exception R4c named until the web mirrored 241),
 // ch.activity.modules.how.1 (KARAR 114 LASER) and overlay.throne.what (Blok 366 «koruyucu»). Named; each must differ
 // from its 5bffdf1 line and equal the Server's. Web Blok 386 (Server a79230ba) adds landing.keyboard.how.2 (KARAR 118 a
-// «teçhizat», Server 374).
-const REWRITTEN_376: readonly string[] = ['ch.activity.modules.how.1', 'landing.keyboard.how.2', 'overlay.throne.what', 'strike.trial.how.3']
+// «teçhizat», Server 374). Web Blok 449-W (Server 426 bf4a04bb, KARAR 123 S2 «reforge işlemi», approval 94-S) adds
+// bar.standard.connects.here, landing.keyboard.connects.here and transparency.stock.how.0.
+const REWRITTEN_376: readonly string[] = ['bar.standard.connects.here', 'ch.activity.modules.how.1', 'landing.keyboard.connects.here', 'landing.keyboard.how.2', 'overlay.throne.what', 'strike.trial.how.3', 'transparency.stock.how.0']
 
 const NEW_TR: Record<string, { en: string; tr: string }> = {
   'terminalScreen:chart.offline.lastPrice': { en: '· last seen ${{price}} · {{age}} ago', tr: '· son görülen ${{price}} · {{age}} önce' },
@@ -158,7 +159,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4d source.json names Server 5453afec (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
-  it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the three named Server rewrites)', () => {
+  it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the named Server rewrites)', () => {
     const base = curlyAtBase()
     expect(base).toHaveLength(44)
     expect(base.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(51)
@@ -168,7 +169,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
       else expect(now[k], k).toBe(v.replaceAll('’', "'"))
     }
   })
-  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: Server 3db04970 all; 02904ccb all but the three named rewrites', () => {
+  it.skipIf(!PRESENT)('R4c the 44 = Server info-tr byte for byte: Server 3db04970 all; 02904ccb all but the named rewrites', () => {
     const now = trInfo()
     const sk = serverTr(SK_PIN)
     const s322 = serverTr(PIN_322)

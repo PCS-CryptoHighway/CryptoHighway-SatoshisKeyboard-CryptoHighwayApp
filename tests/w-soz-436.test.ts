@@ -63,10 +63,11 @@ describe('H2 · the three ⓘ lines', () => {
   it('H2-1 each web line is the TR read 100 byte, EN and TR (sha pinned)', () => {
     for (const r of INFO) for (const lang of ['en', 'tr'] as const) expect(sha12(cat(lang, 'info')[r.web] ?? ''), `${lang} ${r.web}`).toBe(r[lang])
   })
-  it.skipIf(show('package.json') == null)(`H2-2 = the Server catalog at ${S436}; the mirror is generated there`, () => {
+  // Web Blok 449-W: the mirror moved on to Server origin/sk 5453afec (Blok 426); it must still hold 436 (⊇ ebdff89a).
+  it.skipIf(show('package.json') == null)(`H2-2 = the Server catalog at ${S436}; the mirror is generated at a Server that holds it`, () => {
     for (const r of INFO) for (const lang of ['en', 'tr'] as const) expect(cat(lang, 'info')[r.web], `${lang} ${r.web}`).toBe(serverLine(lang, r.grup, r.sayfa, r.i))
     const pin = json<{ server: { commit: string } }>('src/content/info/source.json').server.commit
-    expect(execFileSync('git', ['-C', SERVER, 'rev-parse', `${S436}^{commit}`], { encoding: 'utf8' }).trim()).toBe(pin)
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', S436, pin], { stdio: 'ignore' }), `mirror ${pin.slice(0, 8)} holds ${S436}`).not.toThrow()
   })
 })
 
