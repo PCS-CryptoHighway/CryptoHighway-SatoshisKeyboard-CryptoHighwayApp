@@ -10,6 +10,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 //   I3  no answer, closed, signed out, OFFLINE each say ServerLine's own approved line; OFFLINE only for offline.
 //   I4  the browser's own Arcade ledger (game.arcade) is not read by any of these pages.
 //   I5  arcade.stocks and arcade.thin keep reading the live price and the clock.
+//   I6  the onboarding Arcade beat still plays its own round in this browser (its server binding is a later slice):
+//       its ⓘ sheets say that round (Info `live`, the StrikeStage way), not the Arcade screen's server entries.
 
 const memory = new Map<string, string>()
 vi.stubGlobal('localStorage', {
@@ -191,5 +193,24 @@ describe('I5 · live price and clock pages stay', () => {
   it('arcade.stocks and arcade.thin', () => {
     expect(page('arcade.stocks')).toHaveLength(2)
     expect(page('arcade.thin', 2).map((r) => r[1]).every((v) => v.includes('2'))).toBe(true)
+  })
+})
+
+describe('I6 · the onboarding beat says its own round', () => {
+  it('every Arcade ⓘ in ArcadeStage carries its own live rows', () => {
+    const src = readFileSync(join(import.meta.dirname, '..', 'src', 'screens', 'onboarding', 'ArcadeStage.tsx'), 'utf8')
+    const infos = src.match(/<Info\s+id="arcade\.[^"]+"[^>]*>/g) ?? []
+    expect(infos.length).toBeGreaterThanOrEqual(3)
+    for (const tag of infos) expect(tag, tag).toMatch(/live=\{/)
+  })
+  it('the stage rows: its entry`s round line, lock and close; its locked pool', async () => {
+    const { stageRoundRows, stagePoolRows } = await import('../src/screens/onboarding/arcadeStageInfo')
+    const e = { id: 's1', roundId: 'r', market: 'BTC', side: 'up', stake: 50, lockAt: NOW - 1_000, closeAt: NOW + 59_000, lockPrice: 100, finalPools: { up: 30, down: 10 } } as never
+    const rows = stageRoundRows(e, NOW)
+    expect(rows[0]![0]).toBe(L('round.yours'))
+    expect(rows[1]).toEqual([L('lockPrice'), expect.stringContaining('100')])
+    expect(stagePoolRows(e)[2]![1]).toContain('1.33')
+    expect(stageRoundRows(undefined, NOW)).toEqual([])
+    expect(stagePoolRows(undefined)).toEqual([])
   })
 })
