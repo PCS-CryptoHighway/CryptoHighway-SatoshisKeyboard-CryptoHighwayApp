@@ -132,8 +132,9 @@ const ADDED_362: readonly string[] = [
 // Web Blok 435-W (KARAR 115 + 128; Server 421): the Sefer calibration fee row, in the iOS 433 bytes (w-kalib-435 pins it).
 const ADDED_435: readonly string[] = ['activity.kind.SEFER_KALIBRASYON']
 // Web Blok 467 (TR onay 115): the Arcade's ROUND_LOCKED refusal line; w-arcade-store-467 R2 pins its bytes.
+// Blok 467e: the VOID result line (iOS SK desk twin, EN only; TR pending), w-arcade-screen-467 V4b pins it.
 const ADDED_467: Readonly<Record<string, readonly string[]>> = {
-  'en/arcadeScreen.json': ['toast.roundLocked'],
+  'en/arcadeScreen.json': ['toast.roundLocked', 'toast.void'],
   'tr/arcadeScreen.json': ['toast.roundLocked'],
 }
 

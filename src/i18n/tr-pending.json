@@ -28,7 +28,8 @@
   "arcadeScreen": [
     "toast.refund",
     "header.usOpenPresenter",
-    "history.winStreak"
+    "history.winStreak",
+    "toast.void"
   ],
   "btcfall": [
     "server.preview"

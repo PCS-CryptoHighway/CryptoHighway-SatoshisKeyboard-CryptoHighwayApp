@@ -10,5 +10,9 @@
   "history.winStreak": {
     "en": "{{n}} wins in a row",
     "tr": "üst üste {{n}} kazanç"
+  },
+  "toast.void": {
+    "en": "Price could not be measured: stake and gold returned.",
+    "tr": "Fiyat ölçülemedi: yatırılan ve gold iade edildi."
   }
 }
