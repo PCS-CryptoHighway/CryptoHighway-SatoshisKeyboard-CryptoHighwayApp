@@ -55,7 +55,7 @@
   "items.serverEmpty": "No items on your game account yet. Your first LASER drop is a sure item.",
   "items.equip": "Equip",
   "items.forgeLocked": "+ and reforge: {{why}}.",
-  "items.log.title": "FORGE RECORD",
+  "items.log.title": "QUANTUM REFORGE RECORD",
   "items.log.plusOk": "+{{plus}} · roll {{roll}} under {{chance}} · {{gold}} gold",
   "items.log.plusFail": "+ missed · roll {{roll}}, needed under {{chance}} · {{gold}} gold",
   "items.log.reforge": "Reforged · {{affix}} · {{gold}} gold",
