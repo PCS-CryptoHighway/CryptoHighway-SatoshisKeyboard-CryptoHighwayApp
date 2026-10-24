@@ -3,6 +3,14 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-24 · Web Blok 467e — dal `w-defter-467` · W-5 dilim 4 (Arcade ⓘ + VOID + kesim kararı + onboarding ölçümü) · orkestra local_a86fa814 · **main'e orkestra alır**
+
+- ⓘ: 🔴 `ffc799b` → 🟢 `bb0db72` `content/info/live/terminal.ts` Arcade sayfaları (`page/board/round/running/pool/history`) yalnız `useArcade` (Server board `me`, girişlerim, izlenen giriş durumu, sonuç satırı); cevap yok/kapalı/oturumsuz/ÇEVRİMDIŞI → ServerLine satırları; `game.arcade` 0. Rol bulgusu: onboarding ArcadeStage aynı ⓘ'leri açıyordu → 🔴 `489c773` → 🟢 `9b2c738` sahne kendi turunu `Info live` ile söyler (`onboarding/arcadeStageInfo.ts`). Nöbet `tests/w-arcade-info-467.test.ts` I1–I6.
+- VOID: 🟢 `34993d2` `settledEffect` VOID → `arcade:void.metin` (Server arcade grubu satırı = iOS SK masası `sk.arcade.void.metin` baytları, EN+TR yayında; yeni bayt 0).
+- Karar (KARAR 16, dayanak DEVIR §467e): `board.footer` kalır (Server kesimi Arcade kulvarını board'la aynı ölçüyle H2O+gold öder) · `cutoff.ts:226` değişmez (tohumlu sıra üründe `__SK_SIM_CROWD__` kapısıyla boş).
+- Onboarding ↔ `/sk/onboarding/arcade/*`: sözleşme `/sk/arcade` ile aynı handler (uyumlu); sahne yerel — bağlanmadı (ayrı dilim, ziyaretçi 401/409 kararı gerek).
+- Kanıt: vitest tam **158 süit · 1720 geçti · 5 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · build 0 + crowd-guard ok · mutasyon **24/24 HELD** · ad taraması 0. Kareler (dilim 5): koşulmadı. Devir: `../DEVIR-WEB-467-ARCADE.md` §467e.
+
 ## 2026-10-24 · Web Blok 467d — dal `w-defter-467` · W-5 dilim 3 (`Arcade.tsx` → Server) + ROUND_LOCKED satırı · orkestra local_a8e036a3 · **main'e orkestra alır**
 
 - ROUND_LOCKED: 🔴 `70c35d9` → 🟢 `f5aab76` `arcadeScreen:toast.roundLocked` (onay 115; EN e1875eba6358 · TR 2152ef3175b2; tr-pending'de yok) · `4612d65` w-kesme-330 K3 adlandırır.
