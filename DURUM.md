@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-24 · Web Blok 448-W — feragat aynası (onay 103 D-1 + D-2) · dal `w-hukuk-448` (taban `origin/main` f69cd9f) · Server ikizi `sk-server-hukuk-448` 0646111e · orkestra local_a8e036a3 · **main'e orkestra alır; SOR-1 kararı gelene dek iniş YOK**
+
+- `node scripts/yasal-ayna.mjs ../Server-hukuk-448 HEAD` → `src/content/legal/disclaimer.mirror.json` yeniden üretildi (elle yazılmadı): TR firstLaunch OFFLINE → ÇEVRİMDIŞI (KARAR 58 a) · abonelik maddesi EN+TR Android eşi (EN sha12 25fe9116c48d · TR a81a1915e312) · `source` a79230ba → 0646111e. `--check` aynı köke karşı «equal».
+- `tests/legal.test.ts` TR beklentisi «…dönene dek ÇEVRİMDIŞI gösterir».
+- Kanıt: vitest tam **9 🔴 / 1659 ✓**; taban f69cd9f aynı yükte 3 🔴 (btcfall parity · w-crowd-325 J1 · w-rol-322 R4c). Fark 6'dan 5'i (btcfall «with powers» · kaynak-izi · w-details-125 ×2 · w-kalib-435 K3-3) ayrık koşuda dalda da tabanda da 58/58 ✓ → yük dalgalanması. Dalın kendi kırmızısı 1: `legal` «equals the Server source» `../Server` `sk`yi okur (5453afec, OFFLINE) → Server 448 `sk`ye inince yeşil.
+- **Feragat platform seçimi (Server 378fc10e):** Server statik varsayılanı Apple-only abonelik maddesine döndü; `yasal-ayna.mjs ../Server-hukuk-448 HEAD` → mirror Google Play 0, ÇEVRİMDIŞI kalır (`--check` equal). Web bir mağaza platformu değil; Android cümlesi yalnız `platform=android` isteyene gider.
 
 ## 2026-10-24 · Web Blok 467e — dal `w-defter-467` · W-5 dilim 4 (Arcade ⓘ + VOID + kesim kararı + onboarding ölçümü) · orkestra local_a86fa814 · **main'e orkestra alır**
 

@@ -68,7 +68,7 @@ describe('parse GET /app-disclaimer', () => {
 describe('the fallback is the server text byte for byte', () => {
   it('both languages, with the OFFLINE sentence (Reader 10-06 R4), no denial words', () => {
     expect(FALLBACK.en.firstLaunch.body).toContain('the app shows OFFLINE until the live price returns')
-    expect(FALLBACK.tr.firstLaunch.body).toContain('canlı fiyat dönene dek OFFLINE gösterir')
+    expect(FALLBACK.tr.firstLaunch.body).toContain('canlı fiyat dönene dek ÇEVRİMDIŞI gösterir')
     for (const lang of ['en', 'tr'] as const) {
       expect(FALLBACK[lang].firstLaunch.body).not.toMatch(/stale|simulated|bayat|simüle/i)
     }
