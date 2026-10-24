@@ -4,12 +4,16 @@ import { scopeOf } from '@ch/sk-core/rules/agent'
 import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useChat } from '../../../store/chatRuntime'
 import { useServerFlow } from '../../../store/perpsFlow'
+import { t } from '../../../i18n'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap } from './types'
 
 // Live values for the AI agent, Perps flow and social sheets.
 
 const L = liveT('liveAgent')
+
+// The flow's server states in the words ServerLine shows on the panel (screens/forge/ServerLine.tsx).
+const SERVER_LINE: Partial<Record<string, string>> = { closed: 'account:server.closed', 'signed-out': 'account:server.accountRequired', malformed: 'account:server.malformed' }
 
 const equippedTier = (ctx: LiveCtx) => ctx.game.keyboards.find((k) => k.id === ctx.game.equippedId)?.tier ?? null
 
@@ -55,7 +59,9 @@ export const AGENT_LIVE: LiveMap = {
   // opened inside that window and still open (a big open already closed is no longer listed).
   'perps.flow': () => {
     const answer = useServerFlow.getState().answer
-    if (!answer?.ok) return [[L('flow.title'), L('flow.offline')]]
+    // OFFLINE only when there was no answer (KARAR 93 b); the other states say the panel's own approved lines.
+    if (!answer) return [[L('flow.title'), String(t('terminal:akis.bekliyor'))]]
+    if (!answer.ok) return [[L('flow.title'), answer.reason === 'offline' ? L('flow.offline') : String(t(SERVER_LINE[answer.reason] ?? 'account:server.refused', { code: answer.code ?? answer.reason }))]]
     const flow = answer.data
     const since = Date.parse(flow.at) - flow.windowMs
     const opens = flow.items.filter((i) => i.kind === 'open' && Date.parse(i.at) >= since).length
