@@ -3,20 +3,26 @@ import { MARKET_BY_ID, SK_FEE_BPS } from '@ch/sk-core/config/markets'
 import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
 import { clock } from '../../core/clock'
 import { unlockAudio } from '../../fx/audio'
-import { crowdPools, makeRound, withStake } from '@ch/sk-core/rules/arcade'
+import { payoutMultiple, settleRound } from '@ch/sk-core/rules/arcade'
 import { SIM_CROWD } from '@ch/sk-core/rules/crowd'
 import { callSim } from '../../sim/bridge'
 import { leverageOf } from '@ch/sk-core/rules/keyboard'
 import { closePosition, markPosition, openPosition, type Position, type Side } from '@ch/sk-core/rules/perps'
+import type { ArcadeEntry, ArcadeLocked, ArcadeSettled } from '../../api/arcade'
 import type { StrikeOpen, StrikeResult } from '../../api/strike'
 import { getQuote } from '../../store/prices'
 import { TRIAL_PARAGON_ID, useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
+import { clearStageRound, stopArcadeFlow } from './arcadeFlow'
 import { stopStrikeFlow } from './strikeFlow'
 
 const MARKET = MARKET_BY_ID.BTC
 const LEVERAGE = leverageOf(DEMO.firstStrike.trial.tier, DEMO.firstStrike.trial.plus)
+// The Arcade beat's presenter entry: the server's default stake on its default pool, BTC-1m (Server sk-arcade
+// arcade-tur.rules.ts ARCADE_VARSAYILAN_MIKTAR / VARSAYILAN_HAVUZ read the same sk-core DEMO.arcade), the pool holding
+// only this entry (KARAR 21: no crowd).
 const STAKE = DEMO.arcade.defaultStake
+const ROUND_MS = DEMO.arcade.roundMs
 
 // The presenter's First Strike (`?presenter=1`, DEV only) is never the product path: the product asks the game server
 // (strikeFlow.ts). To show the beats without a server it builds the server's own shapes (api/strike.ts) from sk-core
@@ -70,6 +76,37 @@ function presenterResult(position: Position, open: StrikeOpen, price: number, no
   }
 }
 
+// The presenter's Arcade entry in the server's shapes (api/arcade.ts): locked at `lockPrice`, its status now and, at
+// `price`, the server's settlement (sk-core settleRound = Server arcade-tur.rules.ts uzlas). Nothing in the local ledger.
+function arcadeOfPresenter(lockPrice: number, price: number, lockAt: number): { entry: ArcadeEntry; locked: ArcadeLocked; settled: ArcadeSettled } {
+  const id = `presenter-${lockAt}`
+  const closeAt = lockAt + ROUND_MS
+  const iso = (t: number) => new Date(t).toISOString()
+  const entry: ArcadeEntry = { id, round: id, poolId: 'BTC-1m', side: 'up', stake: STAKE, lockAt: iso(lockAt), closeAt: iso(closeAt) }
+  const pools = { up: STAKE, down: 0 }
+  const days = useGame.getState().streak.days
+  const common = { poolId: entry.poolId, market: 'BTC', side: entry.side, stake: STAKE, lockAt: entry.lockAt, closeAt: entry.closeAt, live: true }
+  const locked: ArcadeLocked = { ...common, status: 'LOCKED', remainingMs: Math.max(0, closeAt - clock.now()), lockPrice, price, multiple: payoutMultiple(pools, 'up'), streakDays: days }
+  const s = settleRound(pools, 'up', STAKE, lockPrice, price)
+  const settled: ArcadeSettled = {
+    ...common,
+    status: 'SETTLED',
+    remainingMs: 0,
+    lockPrice,
+    finalPools: pools,
+    multiple: payoutMultiple(pools, 'up'),
+    outcome: s.outcome,
+    winningSide: s.winningSide,
+    payout: s.payout,
+    profit: s.profit,
+    jackpot: s.jackpot,
+    closePrice: price,
+    refundedGold: false,
+    streakDays: days,
+  }
+  return { entry, locked, settled }
+}
+
 function ensureAccount(now: number) {
   const game = useGame.getState()
   game.grantTrial(now)
@@ -81,6 +118,7 @@ export function jumpToBeat(beat: BeatId): boolean {
   unlockAudio()
   // A strike followed on the server stops being followed; it closes itself there.
   stopStrikeFlow()
+  stopArcadeFlow()
   const o = useOnboarding.getState()
   const game = useGame.getState()
   const now = clock.now()
@@ -136,33 +174,23 @@ export function jumpToBeat(beat: BeatId): boolean {
       o.patch({ ...base, beat })
       return true
     case 'arcade-call':
-      o.patch({ ...base, beat, arcadeRound: null })
+      clearStageRound()
+      o.patch({ ...base, beat })
       return true
     case 'arcade-locked': {
+      if (price == null) return false
       ensureAccount(now)
-      const round = makeRound('BTC', now + 400, DEMO.arcade.roundMs)
-      useGame.getState().enterArcade({ roundId: round.id, market: 'BTC', side: 'up', stake: STAKE, lockAt: round.lockAt, closeAt: round.closeAt, lockPrice: null, closePrice: null, finalPools: null, settlement: null })
-      o.patch({ ...base, beat: 'arcade-call', arcadeRound: round })
+      useGame.getState().markStreak(now)
+      const { entry, locked } = arcadeOfPresenter(price * 0.9996, price, now - 400)
+      o.patch({ ...base, beat, arcadeRound: null, arcadeEntry: entry, arcadeStatus: locked })
       return true
     }
     case 'arcade-result': {
       if (price == null) return false
       ensureAccount(now)
-      const round = makeRound('BTC', now - DEMO.arcade.roundMs + 600, DEMO.arcade.roundMs)
-      useGame.getState().enterArcade({
-        roundId: round.id,
-        market: 'BTC',
-        side: 'up',
-        stake: STAKE,
-        lockAt: round.lockAt,
-        closeAt: round.closeAt,
-        lockPrice: price * 0.9996,
-        closePrice: null,
-        finalPools: withStake(crowdPools(game.worldSeed, round, round.lockAt), 'up', STAKE),
-        settlement: null,
-      })
       useGame.getState().markStreak(now)
-      o.patch({ ...base, beat: 'arcade-locked', arcadeRound: round })
+      const { entry, settled } = arcadeOfPresenter(price * 0.9996, price, now - ROUND_MS)
+      o.patch({ ...base, beat, arcadeRound: null, arcadeEntry: entry, arcadeStatus: settled })
       return true
     }
   }

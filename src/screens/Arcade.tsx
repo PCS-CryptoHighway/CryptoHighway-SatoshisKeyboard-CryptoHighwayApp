@@ -36,7 +36,7 @@ import {
 } from '../store/sunucu/arcade'
 import type { Answer } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
-import { historyCell, keysOpen, marketName, poolMinutes, runningRound, settledEffect, streakOfAnswer, stripOf } from './arcadeView'
+import { failedKey, historyCell, keysOpen, marketName, poolMinutes, runningRound, settledEffect, streakOfAnswer, stripOf } from './arcadeView'
 import { currentLang } from '../i18n/lang'
 
 // W-5 (DERSLER KARAR 135 b): the Arcade as the game server keeps it (store/sunucu/arcade.ts). Pools, rounds, entries,
@@ -48,15 +48,6 @@ type Filter = 'all' | 60_000 | 300_000 | 900_000
 
 const WATCH = ARCADE_MARKETS.map((m) => m.symbol)
 const minutes = (t: TFunction, ms: number) => t('arcade:filtre.dk', { p1: Math.round(ms / 60_000) })
-
-// A failed POST that is not a 409: the account sentence, closed or OFFLINE, like the surface's ServerLine.
-function failedKey(reason: ApiFailure, code?: string): string {
-  if (code) return refusalLine(code).key
-  if (reason === 'signed-out') return 'account:server.accountRequired'
-  if (reason === 'closed') return 'account:server.closed'
-  if (reason === 'offline') return 'account:server.offline'
-  return 'account:server.malformed'
-}
 
 function ResultStrip({ results, streak }: { results: readonly ArcadeRoundResult[]; streak: ArcadeResults['streak'] }) {
   const { t } = useTranslation('arcadeScreen')

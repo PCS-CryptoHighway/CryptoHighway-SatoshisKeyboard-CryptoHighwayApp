@@ -151,6 +151,9 @@ describe('G · a visitor the server does not take sees the server’s reason', (
 describe('P · the presenter jump builds the Server’s shapes', () => {
   it('P1 · arcade-locked: a LOCKED status on the beat, nothing in the local ledger', async () => {
     const { jumpToBeat } = await import('../src/screens/onboarding/jump')
+    const { usePrices } = await import('../src/store/prices')
+    const { MARKET_BY_ID } = await import('@ch/sk-core/config/markets')
+    usePrices.setState({ quotes: { [MARKET_BY_ID.BTC.symbol]: { price: 100, prev: 100, ts: Date.parse(T), status: 'live' } as never } })
     const before = useGame.getState().arcade.length
     expect(jumpToBeat('arcade-locked')).toBe(true)
     const s = useOnboarding.getState()
@@ -160,7 +163,7 @@ describe('P · the presenter jump builds the Server’s shapes', () => {
   })
   it('P2 · arcade-call clears the beat for the server’s round', async () => {
     const { jumpToBeat } = await import('../src/screens/onboarding/jump')
-    jumpToBeat('arcade-locked')
+    expect(jumpToBeat('arcade-locked')).toBe(true)
     expect(jumpToBeat('arcade-call')).toBe(true)
     const s = useOnboarding.getState()
     expect([s.beat, s.arcadeRound, s.arcadeEntry, s.arcadeStatus]).toEqual(['arcade-call', null, null, null])
@@ -171,8 +174,11 @@ describe('S · no local round, crowd or entry on the beat', () => {
   it('S1 · ArcadeStage and jump.ts make no round, crowd or local entry', () => {
     for (const f of ['src/screens/onboarding/ArcadeStage.tsx', 'src/screens/onboarding/jump.ts']) {
       const src = read(f)
-      for (const banned of ['makeRound', 'crowdPools', 'enterArcade', '.arcade.find', 'DEMO.arcade']) expect(src, `${f}: ${banned}`).not.toContain(banned)
+      for (const banned of ['makeRound', 'crowdPools', 'enterArcade', '.arcade.find']) expect(src, `${f}: ${banned}`).not.toContain(banned)
     }
+    // The stage's stakes, entry gold and clock are the server round's, not the design constants (the presenter's jump
+    // reads DEMO.arcade's default stake and round, the values the Server reads too).
+    expect(read('src/screens/onboarding/ArcadeStage.tsx')).not.toContain('DEMO.arcade')
   })
   it('S2 · the flow asks only the onboarding routes', () => {
     const src = read('src/api/arcade.ts')

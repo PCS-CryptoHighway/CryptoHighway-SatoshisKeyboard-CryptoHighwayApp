@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { motion } from 'motion/react'
-import { useEffect, useLayoutEffect, useState, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { CountUp } from '../../components/fx/CountUp'
 import { Sparkline } from '../../components/fx/Sparkline'
@@ -8,39 +8,47 @@ import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import type { KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { Flame } from '../../components/layout/AppBar'
-import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtClock, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
 import { useTranslation } from '../../i18n'
 import { flameAnchor } from './flameAnchor'
-import { crowdPools, makeRound, payoutMultiple, withStake, type ArcadeSide, type Round } from '@ch/sk-core/rules/arcade'
+import { payoutMultiple, withStake } from '@ch/sk-core/rules/arcade'
+import type { ArcadeSide, ArcadeStatus } from '../../api/arcade'
 import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { completeOnboardingOnServer } from './complete'
 import { currentLang } from '../../i18n/lang'
-import { stagePoolRows, stageRoundRows } from './arcadeStageInfo'
+import { stagePoolRows, stageRoundRows, type StageEntry } from './arcadeStageInfo'
 import { arcadeSideKey } from '../serverLabels'
+import { ServerLine } from '../forge/ServerLine'
+import { failedKey, keysOpen } from '../arcadeView'
+import { ENTRY_MS, ROUND_MS, refusalLine } from '../../store/sunucu/arcade'
+import { askStageEntry, askStageRound, clearStageRound, enterStage } from './arcadeFlow'
 
 type KbRef = RefObject<KeyboardApi | null>
 const SYMBOL = MARKET_BY_ID.BTC.symbol
 
-function newRound(): Round {
-  return makeRound('BTC', clock.now() + DEMO.arcade.callLeadMs, DEMO.arcade.roundMs)
-}
-
-function useEntry(round: Round | null) {
-  return useGame((s) => (round ? s.arcade.find((e) => e.roundId === round.id) : undefined))
-}
+// The beat's entry as the game server holds it (arcadeFlow.ts): the POST's answer and GET entry/:id's status.
+const isFinal = (st: ArcadeStatus | null) => st?.status === 'SETTLED' || st?.status === 'VOID'
 
 // This beat's entry, read when its ⓘ sheet asks (every 250 ms while open).
-const stageEntry = () => {
-  const round = useOnboarding.getState().arcadeRound
-  return round ? useGame.getState().arcade.find((e) => e.roundId === round.id) : undefined
+function stageEntry(): StageEntry | undefined {
+  const { arcadeEntry: e, arcadeStatus: st } = useOnboarding.getState()
+  if (!e) return undefined
+  return {
+    market: st?.market ?? e.poolId.split('-')[0]!,
+    side: e.side,
+    stake: e.stake,
+    lockAt: Date.parse(e.lockAt),
+    closeAt: Date.parse(e.closeAt),
+    lockPrice: st && st.status !== 'OPEN' ? st.lockPrice : null,
+    finalPools: st && isFinal(st) && 'finalPools' in st ? st.finalPools : null,
+  }
 }
 const roundSheet = () => stageRoundRows(stageEntry(), clock.now())
 const poolSheet = () => stagePoolRows(stageEntry())
@@ -102,109 +110,139 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
 }
 
 function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
-  const round = useOnboarding((s) => s.arcadeRound)
-  const entry = useEntry(round)
-  const seed = useGame((s) => s.worldSeed)
+  const answer = useOnboarding((s) => s.arcadeRound)
+  const entry = useOnboarding((s) => s.arcadeEntry)
+  const status = useOnboarding((s) => s.arcadeStatus)
+  const round = answer?.data ?? null
   const now = useClockNow(100)
-  const [stake, setStake] = useState<number>(DEMO.arcade.defaultStake)
-  const locked = round != null && now >= round.lockAt
+  const [chosen, setChosen] = useState<number | null>(null)
+  const [busy, setBusy] = useState(false)
+  const seen = useRef<{ id: string; lockAt: number } | null>(null)
   const { t } = useTranslation()
+  const stake = chosen != null && round?.stakes.includes(chosen) ? chosen : (round?.defaultStake ?? null)
 
+  // A round that locked without the player: the server's next round is the card's (iOS/RN arcade-call).
   useEffect(() => {
-    if (!round) useOnboarding.getState().patch({ arcadeRound: newRound() })
-  }, [round])
+    if (!round) return
+    const last = seen.current
+    if (last && last.id !== round.id && !entry && clock.now() >= last.lockAt) {
+      pushToast({ tone: 'info', title: t('strike:arcade.toast.lockedWithout'), body: t('strike:arcade.toast.nextRound') })
+    }
+    seen.current = { id: round.id, lockAt: Date.parse(round.lockAt) }
+  }, [round?.id])
 
+  // The server locked the entry: the beat moves on its status, never on this device's clock.
   useEffect(() => {
-    if (!locked) return
-    if (entry) {
+    if (status?.status === 'LOCKED') {
       useGame.getState().markStreak(clock.now())
       play('heartbeat', { gain: 0.8 })
       play('clang', { gain: 0.3, rate: 1.6 })
       useOnboarding.getState().patch({ beat: 'arcade-locked' })
-    } else {
-      pushToast({ tone: 'info', title: t('strike:arcade.toast.lockedWithout'), body: t('strike:arcade.toast.nextRound') })
-      useOnboarding.getState().patch({ arcadeRound: newRound() })
-    }
-  }, [locked])
+    } else if (isFinal(status)) useOnboarding.getState().patch({ beat: 'arcade-result' })
+  }, [status?.status])
 
-  const pick = (side: ArcadeSide) => {
-    if (!round || entry || clock.now() >= round.lockAt) return
-    const result = useGame.getState().enterArcade({
-      roundId: round.id,
-      market: 'BTC',
-      side,
-      stake,
-      lockAt: round.lockAt,
-      closeAt: round.closeAt,
-      lockPrice: null,
-      closePrice: null,
-      finalPools: null,
-      settlement: null,
-    })
-    if (result === 'ok') {
+  const pick = async (side: ArcadeSide) => {
+    if (!round || entry || stake == null || !keysOpen(round, busy, clock.now())) return
+    setBusy(true)
+    const r = await enterStage(side, stake)
+    setBusy(false)
+    if (r.kind === 'entered') {
       play('click')
       play('thock', { gain: 0.7 })
       kbRef.current?.flash(side === 'up' ? 'ArrowRight' : 'ArrowLeft')
-    } else {
-      pushToast({ tone: 'risk', title: result === 'no-gold' ? t('arcadeScreen:toast.noGold') : result === 'no-funds' ? t('events:hata.bakiye') : t('arcadeScreen:toast.alreadyIn') })
+      void askStageRound()
+      void askStageEntry()
+    } else if (r.kind === 'refused') {
+      const line = refusalLine(r.code)
+      pushToast({ tone: 'risk', title: t(line.key, line.vars) })
+    } else if (r.kind === 'failed') {
+      pushToast({ tone: 'risk', title: t(failedKey(r.reason, r.code), r.code ? refusalLine(r.code).vars : undefined) })
     }
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowUp') pick('up')
-      else if (e.key === 'ArrowDown') pick('down')
+      if (e.key === 'ArrowUp') void pick('up')
+      else if (e.key === 'ArrowDown') void pick('down')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  if (!round) return null
-  const crowd = crowdPools(seed, round, now)
-  const pools = entry ? withStake(crowd, entry.side, entry.stake) : crowd
+  // No round to draw: the server's reason (the account sentence, closed, OFFLINE, or still asking) and the way on.
+  if (!round) return <StageClosed failure={answer ? answer.failure : undefined} />
+  const open = keysOpen(round, busy, now) && !entry
+  const pools = round.pools
+  const lockAt = Date.parse(round.lockAt)
 
   return (
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-[640px] rounded-lg border border-line bg-panel/95 p-4 shadow-2xl sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber-dim">
-          {t('strike:arcade.call.title', { market: 'BTC' })} <Info id="arcade.round" live={roundSheet} />
+          {t('strike:arcade.call.title', { market: round.market })} <Info id="arcade.round" live={roundSheet} />
         </span>
         <span className="text-sm tabular-nums">
-          <BoldValue line={t('arcade:kilit', { p1: VALUE })} value={fmtClock(round.lockAt - now)} />
+          <BoldValue line={t('arcade:kilit', { p1: VALUE })} value={fmtClock(Math.max(0, lockAt - now))} />
         </span>
       </div>
       <PoolBar up={pools.up} down={pools.down} />
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <SideButton side="up" multiple={payoutMultiple(entry ? pools : withStake(crowd, 'up', stake), 'up')} onPick={pick} chosen={entry?.side === 'up'} disabled={!!entry} />
-        <SideButton side="down" multiple={payoutMultiple(entry ? pools : withStake(crowd, 'down', stake), 'down')} onPick={pick} chosen={entry?.side === 'down'} disabled={!!entry} />
+        <SideButton side="up" multiple={payoutMultiple(entry || stake == null ? pools : withStake(pools, 'up', stake), 'up')} onPick={(s) => void pick(s)} chosen={entry?.side === 'up'} disabled={!open} />
+        <SideButton side="down" multiple={payoutMultiple(entry || stake == null ? pools : withStake(pools, 'down', stake), 'down')} onPick={(s) => void pick(s)} chosen={entry?.side === 'down'} disabled={!open} />
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-1">
-          {DEMO.arcade.stakes.map((s) => (
+          {round.stakes.map((s) => (
             <button
               key={s}
               type="button"
               disabled={!!entry}
-              onPointerDown={() => setStake(s)}
+              onPointerDown={() => setChosen(s)}
               className={`rounded-sm border px-2 py-1 tabular-nums ${stake === s ? 'border-amber bg-amber text-ink' : 'border-line text-amber hover:border-amber-dim'} disabled:opacity-40`}
             >
               {fmtUsdShort(s, currentLang())}
             </button>
           ))}
         </div>
-        <span className="text-amber-dim">{t('strike:arcade.entry', { gold: DEMO.arcade.entryGold })}</span>
+        <span className="text-amber-dim">{t('strike:arcade.entry', { gold: round.entryGold })}</span>
       </div>
       <p className="mt-2 min-h-[1.25rem] text-center text-sm">
         {entry ? (
           <span className="text-data">
             {t('strike:arcade.youreIn', { side: t(arcadeSideKey(entry.side)), stake: fmtUsd(entry.stake, currentLang()) })}
           </span>
+        ) : !round.live ? (
+          <span className="text-ember">{t('arcade:fiyatYok')}</span>
         ) : (
           <span className="text-amber-dim">{`${t('arcade:sec')} ${t('arcadeScreen:desk.keysHint')}`}</span>
         )}
       </p>
     </motion.div>
   )
+}
+
+// The beat has no round from the server: its line, and the terminal (iOS SKArcadeKapaliKarti: the account sentence,
+// closed, or OFFLINE, with the terminal key; nothing made up in its place).
+function StageClosed({ failure }: { failure: Parameters<typeof ServerLine>[0]['failure'] }) {
+  const navigate = useNavigate()
+  const { t } = useTranslation()
+  return (
+    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-[560px] rounded-lg border border-line bg-panel/95 p-4 text-center shadow-2xl sm:p-5">
+      <div className="text-[10px] tracking-[0.25em] text-amber-dim">{t('strike:arcade.call.title', { market: 'BTC' })}</div>
+      <ServerLine failure={failure} className="mt-3" />
+      <button type="button" onPointerDown={() => toTerminal(navigate)} className="pressable mt-4 rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
+        {t('strike:arcade.openTerminal')}
+      </button>
+    </motion.div>
+  )
+}
+
+function toTerminal(navigate: ReturnType<typeof useNavigate>) {
+  play('click')
+  useGame.getState().setOnboardingDone(true)
+  // The awakening's end goes to the game server: on a connected account the trial starts there (Blok 221).
+  void completeOnboardingOnServer()
+  void navigate({ to: '/terminal' })
 }
 
 function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
@@ -241,41 +279,43 @@ function FlameOnKey({ kbRef, days }: { kbRef: KbRef; days: number }) {
 }
 
 function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
-  const round = useOnboarding((s) => s.arcadeRound)
-  const entry = useEntry(round)
-  const days = useGame((s) => s.streak.days)
+  const entry = useOnboarding((s) => s.arcadeEntry)
+  const status = useOnboarding((s) => s.arcadeStatus)
+  const localDays = useGame((s) => s.streak.days)
   const quote = useQuote(SYMBOL)
   const now = useClockNow(250)
   const [points, setPoints] = useState<number[]>([])
   const { t } = useTranslation()
-  const price = quote?.price
+  // The live feed's price, else the server's own reading of it.
+  const price = quote?.price ?? (status?.status === 'LOCKED' ? status.price : null) ?? undefined
 
   useEffect(() => {
     if (price != null) setPoints((p) => [...p.slice(-239), price])
   }, [now])
 
   useEffect(() => {
-    if (entry?.settlement) useOnboarding.getState().patch({ beat: 'arcade-result' })
-  }, [entry?.settlement])
+    if (isFinal(status)) useOnboarding.getState().patch({ beat: 'arcade-result' })
+  }, [status?.status])
 
-  const remaining = round ? Math.max(0, round.closeAt - now) : 0
+  const remaining = entry ? Math.max(0, Date.parse(entry.closeAt) - now) : 0
   const seconds = Math.ceil(remaining / 1000)
   useEffect(() => {
     if (seconds > 0 && seconds <= 5) play('heartbeat', { gain: 0.5, rate: 1 + (5 - seconds) * 0.05 })
   }, [seconds])
 
-  if (!round || !entry) return null
-  const lock = entry.lockPrice
-  const shown = price ?? lock ?? 0
-  const winning = lock == null || shown === lock ? null : shown > lock ? 'up' : 'down'
-  const multiple = entry.finalPools ? payoutMultiple(entry.finalPools, entry.side) : null
+  if (!entry || status?.status !== 'LOCKED') return null
+  const lock = status.lockPrice
+  const shown = price ?? lock
+  const winning = shown === lock ? null : shown > lock ? 'up' : 'down'
+  const multiple = status.multiple
+  const days = status.streakDays ?? localDays
 
   return (
     <div className="w-full max-w-[640px] rounded-lg border border-amber bg-panel/95 p-4 shadow-2xl sm:p-5">
       <FlameOnKey kbRef={kbRef} days={days} />
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber">
-          {t('strike:arcade.locked.title', { market: 'BTC' })} <Info id="arcade.round" live={roundSheet} />
+          {t('strike:arcade.locked.title', { market: status.market })} <Info id="arcade.round" live={roundSheet} />
         </span>
         <span className="text-sm tabular-nums">
           <BoldValue line={t('arcade:kapanis', { p1: VALUE })} value={fmtClock(remaining)} />
@@ -284,7 +324,7 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
       <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] tabular-nums">
         <div>
           <div className="text-amber-dim">{t('arcade:kilitFiyati')}</div>
-          <div>{lock != null ? `$${fmtPrice(lock, currentLang())}` : t('strike:arcade.locking')}</div>
+          <div>{`$${fmtPrice(lock, currentLang())}`}</div>
         </div>
         <div className="text-center">
           <div className="text-amber-dim">{t('arcade:simdi')}</div>
@@ -310,14 +350,14 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
 }
 
 function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
-  const round = useOnboarding((s) => s.arcadeRound)
-  const entry = useEntry(round)
+  const entry = useOnboarding((s) => s.arcadeEntry)
+  const status = useOnboarding((s) => s.arcadeStatus)
   const navigate = useNavigate()
-  const s = entry?.settlement ?? null
+  const s = status && isFinal(status) && 'finalPools' in status ? status : null
   const { t } = useTranslation()
 
   useEffect(() => {
-    if (!s) return
+    if (!s || s.status !== 'SETTLED') return
     const el = kbRef.current?.element() ?? null
     if (s.outcome === 'win' && s.jackpot) {
       play('clang', { gain: 0.6 })
@@ -330,44 +370,46 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
     } else if (s.outcome === 'loss') {
       play('hiss', { gain: 0.5 })
     }
-  }, [entry?.roundId])
+  }, [entry?.id, s?.status])
 
   if (!entry || !s) return null
 
-  const toTerminal = () => {
-    play('click')
-    useGame.getState().setOnboardingDone(true)
-    // The awakening's end goes to the game server: on a connected account the trial starts there (Blok 221).
-    void completeOnboardingOnServer()
-    void navigate({ to: '/terminal' })
-  }
   const nextRound = () => {
     play('click')
-    useOnboarding.getState().patch({ beat: 'arcade-call', arcadeRound: newRound() })
+    clearStageRound()
+    useOnboarding.getState().patch({ beat: 'arcade-call' })
   }
+  const profit = s.profit ?? 0
+  // VOID (no price to measure): stake and gold came back, the Server line says so (iOS SK desk sk.arcade.void.metin).
+  const line =
+    s.status === 'VOID'
+      ? t('arcade:void.metin')
+      : s.outcome === 'refund'
+        ? t(s.winningSide ? 'arcade:iade.tekTaraf' : 'arcade:iade.duz')
+        : s.winningSide
+          ? t(s.outcome === 'win' && s.jackpot ? 'arcade:gitti.kucuk' : 'arcade:gitti', { p1: t(arcadeSideKey(s.winningSide)) })
+          : null
 
   return (
     <motion.div
       initial={{ scale: 1.25, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 480, damping: 22 }}
-      className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${s.outcome === 'win' ? 'border-data' : s.outcome === 'loss' ? 'border-ember' : 'border-amber'}`}
+      className={`w-full max-w-[560px] rounded-lg border-2 bg-panel/95 p-4 text-center shadow-2xl sm:p-5 ${s.status === 'VOID' ? 'border-line' : s.outcome === 'win' ? 'border-data' : s.outcome === 'loss' ? 'border-ember' : 'border-amber'}`}
     >
-      <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: 'BTC' })}</div>
+      <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: s.market })}</div>
       {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('arcade:jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
-        {s.outcome === 'win' ? <CountUp value={s.profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(s.profit, currentLang())}
+        {s.outcome === 'win' ? <CountUp value={profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(profit, currentLang())}
       </div>
-      <p className="mt-2 text-sm text-amber/90">
-        {s.outcome === 'refund'
-          ? t('arcade:iade.duz')
-          : t(s.outcome === 'win' && s.jackpot ? 'arcade:gitti.kucuk' : 'arcade:gitti', { p1: t(arcadeSideKey(s.winningSide === 'up' ? 'up' : 'down')) })}
-      </p>
-      <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
-        {t('arcade:kilitten', { p1: `$${fmtPrice(entry.lockPrice ?? 0, currentLang())}`, p2: `$${fmtPrice(entry.closePrice ?? 0, currentLang())}` })}
-      </p>
+      {line && <p className="mt-2 text-sm text-amber/90">{line}</p>}
+      {s.lockPrice != null && s.closePrice != null && (
+        <p className="mt-1 text-[11px] tabular-nums text-amber-dim">
+          {t('arcade:kilitten', { p1: `$${fmtPrice(s.lockPrice, currentLang())}`, p2: `$${fmtPrice(s.closePrice, currentLang())}` })}
+        </p>
+      )}
       <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
-        <button type="button" onPointerDown={toTerminal} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
+        <button type="button" onPointerDown={() => toTerminal(navigate)} className="pressable rounded-md bg-amber px-5 py-2.5 font-bold text-ink">
           {t('strike:arcade.openTerminal')}
         </button>
         <button type="button" onPointerDown={nextRound} className="rounded-md border border-line px-4 py-2 text-sm text-amber hover:border-amber-dim">
@@ -378,8 +420,25 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
   )
 }
 
+// The beat asks the server while it is on screen: the round until the player is in, then the entry until it is settled
+// (asking is what locks and settles it there).
+function useStageAsks(beat: string) {
+  const entryId = useOnboarding((s) => s.arcadeEntry?.id ?? null)
+  const final = useOnboarding((s) => isFinal(s.arcadeStatus))
+  const onBeat = beat === 'arcade-call' || beat === 'arcade-locked' || beat === 'arcade-result'
+  useEffect(() => {
+    // The presenter's entry (jump.ts, DEV only) is not on the server: nothing to ask.
+    if (!onBeat || final || entryId?.startsWith('presenter-')) return
+    const ask = entryId ? askStageEntry : askStageRound
+    void ask()
+    const id = setInterval(() => void ask(), entryId ? ENTRY_MS : ROUND_MS)
+    return () => clearInterval(id)
+  }, [onBeat, entryId, final])
+}
+
 export function ArcadeStage({ kbRef }: { kbRef: KbRef }) {
   const beat = useOnboarding((s) => s.beat)
+  useStageAsks(beat)
   if (beat === 'arcade-call') return <ArcadeCall kbRef={kbRef} />
   if (beat === 'arcade-locked') return <ArcadeLocked kbRef={kbRef} />
   if (beat === 'arcade-result') return <ArcadeResult kbRef={kbRef} />

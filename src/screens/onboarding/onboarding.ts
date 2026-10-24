@@ -1,8 +1,9 @@
 import { create } from 'zustand'
 import type { BeatId } from '@ch/sk-core/config/onboarding-beats'
-import type { Round } from '@ch/sk-core/rules/arcade'
+import type { ArcadeEntry, ArcadeRound, ArcadeStatus } from '../../api/arcade'
 import type { GuestFailure } from '../../api/auth'
 import type { StrikeFailure, StrikeLive, StrikeOpen, StrikeResult } from '../../api/strike'
+import type { Answer } from '../../store/sunucu/ekonomi'
 
 // The first minute's moment-to-moment state. Not persisted: a reload starts the minute again.
 
@@ -35,7 +36,11 @@ type Fields = {
   // A CLOSE NOW is on its way.
   closing: boolean
   strikes: number
-  arcadeRound: Round | null
+  // The Arcade beat as /sk/onboarding/arcade answered it (arcadeFlow.ts): the round on the card (null = not asked yet),
+  // the player's entry in it (the POST's answer) and that entry's status (GET entry/:id, as it came).
+  arcadeRound: Answer<ArcadeRound> | null
+  arcadeEntry: ArcadeEntry | null
+  arcadeStatus: ArcadeStatus | null
   // Set by the presenter so a finished player can watch the first minute again.
   replay: boolean
   // The First Strike gold as GET /sk/onboarding answered it for this account (Server 166 ledger row); null = not
@@ -61,6 +66,8 @@ const INITIAL: Fields = {
   closing: false,
   strikes: 0,
   arcadeRound: null,
+  arcadeEntry: null,
+  arcadeStatus: null,
   replay: false,
 }
 

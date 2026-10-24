@@ -4,6 +4,8 @@ import { fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { msg, type Msg } from '../i18n/msg'
 import type { Answer } from '../store/sunucu/ekonomi'
+import type { ApiFailure } from '../api/client'
+import { refusalLine } from '../store/sunucu/arcade'
 
 // W-5 (DERSLER KARAR 135 b): what the Arcade screen draws from a /sk/arcade answer, and nothing it makes up.
 
@@ -56,4 +58,13 @@ export function settledEffect(s: ArcadeStatus): SettledEffect | null {
 // The keys take an entry only for an answered round with a live price, before its lock, once, one at a time.
 export function keysOpen(round: Pick<ArcadeRound, 'lockAt' | 'live' | 'myEntryId'> | null | undefined, busy: boolean, now: number): boolean {
   return !!round && round.live && !round.myEntryId && !busy && now < Date.parse(round.lockAt)
+}
+
+// A failed POST that is not a 409: the account sentence, closed or OFFLINE, like the surface's ServerLine.
+export function failedKey(reason: ApiFailure, code?: string): string {
+  if (code) return refusalLine(code).key
+  if (reason === 'signed-out') return 'account:server.accountRequired'
+  if (reason === 'closed') return 'account:server.closed'
+  if (reason === 'offline') return 'account:server.offline'
+  return 'account:server.malformed'
 }

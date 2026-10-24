@@ -350,3 +350,11 @@ export const fetchArcadeEntry = (id: string, signal?: AbortSignal) => apiGet(`/s
 export const fetchArcadeResults = (pool: string, limit?: number, signal?: AbortSignal) =>
   apiGet(`/sk/arcade/results${query({ pool, limit })}`, parseArcadeResults, { auth: true, signal })
 export const fetchArcadeBoard = (signal?: AbortSignal) => apiGet('/sk/arcade/board?window=today', parseArcadeBoard, { auth: true, signal })
+
+// The awakening's Arcade beat (Server sk.kimlikli.route.ts /sk/onboarding/arcade/*): the same handlers and bodies as
+// /sk/arcade, behind the same flag and account gate; the round is the server's default pool (iOS SKUyanisArcadeServisi,
+// RN sk/uyanis/servis/istemci.ts).
+export const fetchOnboardingArcadeRound = (signal?: AbortSignal) => apiGet('/sk/onboarding/arcade/round', parseArcadeRound, { auth: true, signal })
+export const postOnboardingArcadeEntry = (body: { roundId: string; side: ArcadeSide; stake: number }) => apiPost('/sk/onboarding/arcade/entry', body, parseArcadeEntry, { auth: true })
+export const fetchOnboardingArcadeEntry = (id: string, signal?: AbortSignal) =>
+  apiGet(`/sk/onboarding/arcade/entry/${encodeURIComponent(id)}`, parseArcadeStatus, { auth: true, signal })
