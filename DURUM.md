@@ -2,6 +2,16 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-24 · Web Blok 440-W — dal `w-trial-440` (taban `origin/main` d4f87a8) · test altyapısı, ürün kodu yok · orkestra local_3b2e4438 · **main'e orkestra alır, önkoşul yok**
+
+- Kök neden (436-W yan bulgusu düzeltildi): K4'ün kırmızısı REF'ten değil, testin regex'inden. Server 5453afec'te de **4** tekrar ret kodu var (UNKNOWN_TIER · TRIAL_NOT_STARTED · TRIAL_BUSY · REPLAY_USED). KARAR 91 commit'i f93d06c5 `REPLAY_USED` mesajını çift tırnağa aldı («Today's replay is used»); `'[^']*'` kalıbı o satırı göremedi → 3 sayıldı.
+- 🔴 d4f87a8 üstünde: varsayılan 18/18 · `SK_SERVER_DIR=../Server SK_SERVER_REF=5453afec` → K4 «expected 3 to be greater than or equal to 4».
+- 🟢 `a3a5297` K4 mesajı her tırnakta okur (`'…'` · `"…"` · `` `…` ``) ve servisteki her `new HttpError(` bir kod vermek zorunda (sessiz düşme kırmızı); taban ≥ 4 kaldı. Pin 02904ccb · 5453afec · origin/sk üçünde 18/18.
+- Seçim gerekçesi: ayrı env adı (sabit pin) testi hep 02904ccb'ye kilitler, Server bir kodu gerçekten düşürse ya da web satırı eksilse görmezdi. Kodları ölçülen Server'dan sayıp her birinin EN/TR satırını istemek gerçek sözleşmeyi ölçer; global REF'i okumak burada doğru davranış.
+- Tarama (`git grep "SK_SERVER_REF ??"`): kendi sabitini global REF'ten alan iki nöbet daha var — `w-beat-247` (02904ccb) ve `w-strike-sunucu` (9a2ed6a2). İkisi 5453afec'te yeşil; kırılgan tırnak kalıbı (`'[^']*'`) başka testte yok. Öteki 12 nöbetin varsayılanı `origin/sk` (ayna nöbeti, `serverNote` ile); 9 test REF'i kendisi verir (kendi pini).
+- Mutasyon `karne/web/w-trial-440/mutasyon.py` **6/6 HELD** (5 RED + 1 kontrol; her biri pin ve 5453afec'te koşar; M1 eski kalıp yalnız 5453afec'te kırmızı = bulgunun kendisi).
+- Kanıt: vitest `SK_SERVER_DIR=../Server` varsayılan ve `SK_SERVER_REF=5453afec`: ikisinde de **149 süit · 1606 geçti · 5 atlandı · 1 kırmızı** = `i18n-parite` «tr/ors differs from the server» `durum.kapali` (web «reforge'u» · Server bf4a04bb Blok 426 «reforge işlemi»). Bu dilimin değil: test REF'i değil Server çalışma ağacını okur; Server 426'nın TR aynası web'e inmemiş. `npm run build` 0 · ad taraması 0.
+
 ## 2026-10-23 · Web Blok 436-W — dal `w-soz-436` (taban `origin/main` b6f254c) · DERSLER KARAR 131 aynası · orkestra local_3b2e4438 · **main'e orkestra alır, Server 436 ile aynı dalgada**
 
 - Server 436 (`origin/sk-server-soz-436` 1fc47b3d → defter commit'i ebdff89a, bayt aynı; onay 100: 7 ONAY) dört oyuncu cümlesini iki fiile ayırdı: malzeme tüketilir / used up, bedel harcanır / spent. Web baytları kopyaladı, yeniden yazmadı.

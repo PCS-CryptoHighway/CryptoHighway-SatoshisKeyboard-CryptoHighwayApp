@@ -1,0 +1,16 @@
+M1   the single-quote-only message pattern back (K4 count)          expect=RED   result=RED    HELD  tsc ok  pin: Tests  18 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M2   the EN REPLAY_USED line gone (K4 per code)                     expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M3   the TR REPLAY_USED line gone (K4 per code)                     expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M4   the floor at 5 codes (K4 floor)                                expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M5   the pattern reads no underscore code (K4 completeness)         expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+C1   control: a comment in the guard                                expect=GREEN result=GREEN  HELD  tsc ok  pin: Tests  18 passed (18) · 5453afec: Tests  18 passed (18)
+M0   base                                                           expect=GREEN result=GREEN  pin: Tests  18 passed (18) · 5453afec: Tests  18 passed (18)
+M1   the single-quote-only message pattern back (K4 count)          expect=RED   result=RED    HELD  tsc ok  pin: Tests  18 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M2   the EN REPLAY_USED line gone (K4 per code)                     expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M3   the TR REPLAY_USED line gone (K4 per code)                     expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M4   the floor at 5 codes (K4 floor)                                expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+M5   the pattern reads no underscore code (K4 completeness)         expect=RED   result=RED    HELD  tsc ok  pin: Tests  1 failed | 17 passed (18) · 5453afec: Tests  1 failed | 17 passed (18)
+C1   control: a comment in the guard                                expect=GREEN result=GREEN  HELD  tsc ok  pin: Tests  18 passed (18) · 5453afec: Tests  18 passed (18)
+M0'  restored                                                       expect=GREEN result=GREEN  pin: Tests  18 passed (18) · 5453afec: Tests  18 passed (18)
+tree after run: clean
+HELD 6/6 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
