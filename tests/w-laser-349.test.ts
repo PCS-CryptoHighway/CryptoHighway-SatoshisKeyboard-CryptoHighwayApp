@@ -671,11 +671,15 @@ const B3: Record<string, { en: string; tr: string }> = {
   'reflex.rollsDone': { en: 'all 4 rolls done', tr: '4 atışın hepsi yapıldı' },
 }
 // The drop-roll role on the web catalogs (outside the ⓘ mirror): each says «atış», none «zar».
-const DROP_ROLL: readonly string[] = ['lfk:reflex.nextRoll', 'lfk:reflex.rollsDone', 'lfk:items.empty', 'livePlay:drops.nextReflexRoll', 'lfk:base.sigil.describe']
+const DROP_ROLL: readonly string[] = [
+  'lfk:reflex.nextRoll', 'lfk:reflex.rollsDone', 'lfk:items.empty', 'livePlay:drops.nextReflexRoll', 'lfk:base.sigil.describe',
+  // Web Blok 471 (TR read 118 §B, iOS 469 twins): the + roll number is «atış» too (EN "Roll {{roll}}"), not the dice.
+  'lfk:toast.plusOkBody', 'lfk:toast.plusFailBody', 'm4:items.log.plusOk', 'm4:items.log.plusFail',
+]
 // «zar» is free in the forge / pack dice role (KARAR 57: the word's other meaning; onay 58 §D-3), by name.
 const FORGE_DICE: readonly string[] = [
-  'forge:fairness.title', 'lfk:detail.dice', 'lfk:toast.plusOkBody', 'lfk:toast.plusFailBody', 'liveForge:dice.untilReveal',
-  'livePlay:diceNonce', 'm4:code.FORGE_NOT_OPEN', 'm4:items.log.plusOk', 'm4:items.log.plusFail', 'm4:items.log.checked',
+  'forge:fairness.title', 'lfk:detail.dice', 'liveForge:dice.untilReveal',
+  'livePlay:diceNonce', 'm4:code.FORGE_NOT_OPEN', 'm4:items.log.checked',
   'ors:adalet.taahhutyok', 'packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty', 'packs:recent.meta',
   'packs:recent.meta.soldBack', 'paket:alt', 'paket:defterBos', 'paket:defterBosKapi',
 ]
@@ -700,7 +704,7 @@ describe('Z · TR read 58 §B-3: the drop roll is «atış», «zar» is the for
     for (const id of DROP_ROLL) {
       const [ns, k] = id.split(':') as [string, string]
       // JS case folding maps I to i, not ı (the TR sayım tuzağı): both cases spelled out
-      expect(cat('tr', ns)[k], id).toMatch(/atış|ATIŞ/u)
+      expect(cat('tr', ns)[k], id).toMatch(/atış|Atış|ATIŞ/u)
       expect(cat('tr', ns)[k], id).not.toMatch(ZAR)
     }
   })

@@ -75,9 +75,13 @@ const record435 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne
 // TR read 100 approved: karne/web/w-soz-436/okuma.json (Blok 401 pattern).
 const record436 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-soz-436/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W). */
+// Web Blok 471 (2026-10-24): the Server 466 + 438-S ⓘ mirror, forge:recipe.failNote (KARAR 133 S1) and four lfk/m4 rows
+// (iOS 469) are byte-equal to twins TR reads 116, 113/106 and 118 approved: karne/web/w-ayna-471/okuma.json (Blok 401 pattern).
+const record471 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-ayna-471/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 

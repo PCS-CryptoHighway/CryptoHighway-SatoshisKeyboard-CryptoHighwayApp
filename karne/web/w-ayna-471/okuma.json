@@ -1,0 +1,247 @@
+{
+  "kaynak": "Web Blok 471 — onaylı ikiz kopyası, bayt-eşit (onay 116 Server 466 · onay 113 iOS 462 / 106 Server 438-S · onay 118 iOS 469; iOS satırlarında yer tutucu {{x}} ↔ %n$@ eşlenir)",
+  "anlik": "w-ayna-471",
+  "not": "Baytlar ikizde bağımsız okuyucudan ONAY aldı (KARAR 81 c); web kopyalar, yeniden yazmaz. Satırlar deftere girmedi (Blok 401 kalıbı).",
+  "satirlar": [
+    {
+      "id": "info:arena.page.how.4",
+      "hukum": "ONAY",
+      "en": "Rewards today: gold for every match and cosmetics for the royale podium. Design, not in the game yet: the daily board's H2O and gold.",
+      "tr": "Bugünkü ödül: her maça gold, Royale kürsüsüne kozmetik. Tasarım, henüz oyunda değil: günlük tablonun H2O ve gold'u.",
+      "sha256": "e2712baa47ec",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.page.what",
+      "hukum": "ONAY",
+      "en": "Head-to-head trading in two formats: a one-on-one duel and a 20-player battle royale. A Fun module.",
+      "tr": "İki biçimde karşılıklı işlem: birebir düello ve 20 oyunculu Royale maçı. Bir Fun modülü.",
+      "sha256": "4904b5681fd0",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.rewards.connects.here",
+      "hukum": "ONAY",
+      "en": "On the game server: gold is credited the moment your match ends or you are out, and podium cosmetics when the royale ends. The daily board's H2O and gold aren't paid yet.",
+      "tr": "Oyun sunucusunda: maçın bitince ya da elenince gold anında, kürsü kozmetikleri Royale maçı bitince işlenir. Günlük tablonun H2O ve gold'u henüz ödenmez.",
+      "sha256": "5d87c1d81133",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.rewards.how.1",
+      "hukum": "ONAY",
+      "en": "The winner gets an epic cosmetic, 2nd and 3rd a rare one, added to the inventory when the royale ends.",
+      "tr": "Kazanan destansı, 2. ve 3. nadir bir kozmetik alır; Royale maçı bitince envantere eklenir.",
+      "sha256": "aca9966ff1bb",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.rewards.what",
+      "hukum": "ONAY",
+      "en": "Gold for every match and cosmetics for the royale podium. Design, not in the game yet: H2O and gold from the daily board.",
+      "tr": "Her maça gold, Royale kürsüsüne kozmetik. Tasarım, henüz oyunda değil: günlük tablodan H2O ve gold.",
+      "sha256": "b2c7634f7447",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.royale.how.0",
+      "hukum": "ONAY",
+      "en": "A royale starts every 10 minutes on the clock; you can take a seat in the next one any time before it starts.",
+      "tr": "Saate hizalı olarak her 10 dakikada bir Royale maçı başlar; bir sonrakine başlamadan önce istediğin an oturabilirsin.",
+      "sha256": "a64598670ac4",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.royale.how.2",
+      "hukum": "ONAY",
+      "en": "Every minute the lowest PnL still standing is out, so a full royale takes 19 minutes.",
+      "tr": "Her dakika ayakta kalanlardan PnL'i en düşük olan elenir; tam bir Royale maçı 19 dakika sürer.",
+      "sha256": "96ee7dd63bb7",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:arena.royale.title",
+      "hukum": "ONAY",
+      "en": "Battle royale",
+      "tr": "Battle Royale",
+      "sha256": "c80e69ba9f25",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:bar.streak.connects.here",
+      "hukum": "ONAY",
+      "en": "Kept on the game server by CryptoHighway's Daily Streak; an Arcade entry keeps it when its round locks, and a terminal position, a manipulation fill, an LFA run or focus session, a finished duel or royale and a finished Merge Fall or BTC Fall game keep it too.",
+      "tr": "Oyun sunucusunda CryptoHighway'in Daily Streak'i tutar. Bir Arcade girişi turu kilitlenince sürdürür; bir terminal pozisyonu, bir manipülasyon dolumu, bir LFA koşusu ya da odak seansı, biten bir düello ya da Royale maçı ve biten bir Merge Fall ya da BTC Fall oyunu da sürdürür.",
+      "sha256": "c75776943a0e",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:bar.trial.connects.here",
+      "hukum": "ONAY",
+      "en": "First Strike lends Paragon +30 for that strike alone. The 30-minute trial runs on the game server's clock: it starts when a connected account finishes the awakening, or connects after it, and only once the game server has switched the trial on for you.",
+      "tr": "First Strike, Paragon +30'u yalnız o vuruş için ödünç verir. 30 dakikalık deneme oyun sunucusunun saatiyle işler: bağlı bir hesap uyanışı bitirince ya da uyanıştan sonra bağlanınca başlar; yalnız oyun sunucusu denemeyi senin için açtıysa.",
+      "sha256": "b4eff5771673",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:bar.trial.how.2",
+      "hukum": "ONAY",
+      "en": "They don't count in Ranked's KEYS lanes, because the reforge cost is the sybil defense.",
+      "tr": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge bedelidir.",
+      "sha256": "d6101e9ebeba",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:ch.activity.streak.how.1",
+      "hukum": "ONAY",
+      "en": "In Satoshi's Keyboard a terminal position you open, an Arcade round, a Quantum Reforge strike, a pack opening, the trial's start, a launch trade, a manipulation fill, an event position, a finished LASER run, a focus session's start, a finished duel or royale and a finished Merge Fall or BTC Fall game count. A position inside a match doesn't count again.",
+      "tr": "Satoshi's Keyboard'da açtığın bir terminal pozisyonu, bir Arcade turu, bir Quantum Reforge vuruşu, paket açmak, denemenin başlaması, bir launch işlemi, bir manipülasyon dolumu, bir etkinlik pozisyonu, biten bir LASER koşusu, bir odak seansının başlaması, biten bir düello ya da Royale maçı ve biten bir Merge Fall ya da BTC Fall oyunu sayılır. Maç içindeki pozisyon ayrıca sayılmaz.",
+      "sha256": "fc67b180d67c",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:craft.trial.how.0",
+      "hukum": "ONAY",
+      "en": "The reforge cost is the sybil defense: a new account opens at most 2x with a Standard keyboard.",
+      "tr": "Sybil savunması reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+      "sha256": "f9a749e912d3",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:forge.chance.how.3",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Only the materials are used up and the costs spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Yalnız malzemeler tüketilir, bedeller harcanır.",
+      "sha256": "e22af2891266",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:forge.recipe.how.1",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Only the materials are used up and the costs spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Yalnız malzemeler tüketilir, bedeller harcanır.",
+      "sha256": "e22af2891266",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:lfa.focus.what",
+      "hukum": "ONAY",
+      "en": "LSA: a timed session locked onto one coin.",
+      "tr": "LSA: tek bir coin için kilitli süreli seans.",
+      "sha256": "7918553bf540",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:lfa.plus.how.1",
+      "hukum": "ONAY",
+      "en": "Cost: 15 gold, times 1.5 for each level already reached: 15 at +0, 23 at +1, 577 at +9 (in-game).",
+      "tr": "Bedel: 15 gold, ulaşılan her seviye için 1,5 kat: +0'da 15, +1'de 23, +9'da 577 (oyun içi).",
+      "sha256": "01eda94b397b",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:lfa.powers.connects.here",
+      "hukum": "ONAY",
+      "en": "The slot buttons.",
+      "tr": "Yuva düğmeleri.",
+      "sha256": "e285a99a0895",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:lfa.reflex.how.4",
+      "hukum": "ONAY",
+      "en": "A slot's button fires the active power of the item in it, once per run.",
+      "tr": "Yuva düğmesi, o yuvadaki eşyanın aktif gücünü koşuda bir kez ateşler.",
+      "sha256": "61d4efc4a0bb",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:overlay.purchase.how.0",
+      "hukum": "ONAY",
+      "en": "Four tiers: Basic, Premium, Ultimate and Founder; Ultimate and Founder get the stronger version.",
+      "tr": "Dört kademe: Basic, Premium, Ultimate ve Founder; Ultimate ve Founder güçlü sürümü alır.",
+      "sha256": "23b468ff4044",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:overlay.purchase.what",
+      "hukum": "ONAY",
+      "en": "After a purchase: the ascension for the tier you bought into.",
+      "tr": "Satın almadan sonra: girdiğin kademenin yükseliş anı.",
+      "sha256": "6cf66c93cdac",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "info:strike.trial.how.2",
+      "hukum": "ONAY",
+      "en": "On loan for this strike only: not yours to keep, trade or reforge.",
+      "tr": "Yalnız bu vuruş için ödünç: senin değil; satılamaz, reforge edilemez.",
+      "sha256": "6334987b78b2",
+      "ikiz": "Server fee80f77 ⓘ aynası (info-tr-al.ts) · onay 116 (466) / onay 113+106 (438-S)"
+    },
+    {
+      "id": "boards:katil.arena",
+      "hukum": "ONAY",
+      "en": "Finish a duel or a battle royale to appear here.",
+      "tr": "Burada görünmek için bir düello ya da Royale maçı bitir.",
+      "sha256": "afa0c3069dc8",
+      "ikiz": "Server fee80f77 boards kopyası · onay 113 #(katil.arena)"
+    },
+    {
+      "id": "forge:recipe.failNote",
+      "hukum": "ONAY",
+      "en": "On failure the item never burns. Materials are used up, costs are spent.",
+      "tr": "Başarısızlıkta eşya asla yanmaz. Malzemeler tüketilir, bedeller harcanır.",
+      "sha256": "9e60021b6d83",
+      "ikiz": "Server fee80f77 engel.rules.ts KAYIP_BEYANI.tr · onay 116 #6"
+    },
+    {
+      "id": "lfk:detail.dice",
+      "hukum": "ONAY",
+      "en": "+ and reforge roll Quantum Reforge's verifiable dice; nothing burns.",
+      "tr": "+ ve reforge, Quantum Reforge'un doğrulanabilir zarını atar; hiçbir şey yanmaz.",
+      "sha256": "4756941a877e",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    },
+    {
+      "id": "lfk:toast.plusFailBody",
+      "hukum": "ONAY",
+      "en": "Roll {{roll}}, needed under {{chance}}. It stays at +{{plus}}.",
+      "tr": "Atış {{roll}}, {{chance}} altı gerekiyordu. +{{plus}} olarak kalır.",
+      "sha256": "ea6d7238f1a9",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    },
+    {
+      "id": "lfk:toast.plusOkBody",
+      "hukum": "ONAY",
+      "en": "Roll {{roll}} under {{chance}}: passive and secondary powers 4% stronger.",
+      "tr": "Atış {{roll}}, {{chance}} altında: pasif ve ikincil güçler %4 daha güçlü.",
+      "sha256": "989b4ab023f2",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    },
+    {
+      "id": "m4:items.log.plusFail",
+      "hukum": "ONAY",
+      "en": "+ missed · roll {{roll}}, needed under {{chance}} · {{gold}} gold",
+      "tr": "+ tutmadı · atış {{roll}}, {{chance}} altı gerekiyordu · {{gold}} gold",
+      "sha256": "f7f194fa9d98",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    },
+    {
+      "id": "m4:items.log.plusOk",
+      "hukum": "ONAY",
+      "en": "+{{plus}} · roll {{roll}} under {{chance}} · {{gold}} gold",
+      "tr": "+{{plus}} · atış {{roll}}, {{chance}} altında · {{gold}} gold",
+      "sha256": "27a7f8eddd69",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    },
+    {
+      "id": "m4:items.log.title",
+      "hukum": "ONAY",
+      "en": "QUANTUM REFORGE RECORD",
+      "tr": "QUANTUM REFORGE KAYDI",
+      "sha256": "a6dacfd2f018",
+      "ikiz": "iOS c75b3d3d SKLfk.strings · onay 118"
+    }
+  ]
+}

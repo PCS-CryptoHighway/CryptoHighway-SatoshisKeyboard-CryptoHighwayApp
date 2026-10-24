@@ -23,6 +23,7 @@ src/i18n/tr/info.json	launch.curve.tradeoffs.0
 src/i18n/tr/info.json	launch.fees.what
 src/i18n/tr/info.json	lfa.page.what
 src/i18n/tr/info.json	lfa.page.how.1
+# Web Blok 471 (Server 466 aynası, KARAR 134 d): lfa.focus.what «LSA:» bağıyla yeniden yazıldı; çapa iki halka (tc → soz-466), onay 116 #7 yeni baytı ONAY'ladı:
 src/i18n/tr/info.json	lfa.focus.what
 src/i18n/tr/info.json	manip.page.what
 src/i18n/tr/info.json	manip.page.how.0
@@ -61,3 +62,14 @@ src/content/info/web-overrides.json	pages.launch.status.tr.connects.here
 src/content/info/web-overrides.json	pages.btcfall.tiers.tr.connects.here
 # onay 87 · §B-2 #33 DÜZELT (Server 3db04970 baytı, info-tr-al, eşit)
 src/i18n/tr/info.json	btcfall.page.how.0
+
+# Web Blok 471 — Server 466 ⓘ aynası (onay 116, `DENETIM-TR-ONAY-116-SERVER-466-SOZ-2026-10-24.md`; onaylı ikiz, Server fee80f77 ile bayt-eşit):
+src/i18n/tr/info.json	forge.chance.how.3
+src/i18n/tr/info.json	forge.recipe.how.1
+src/i18n/tr/info.json	bar.trial.how.2
+src/i18n/tr/info.json	craft.trial.how.0
+src/i18n/tr/info.json	lfa.plus.how.1
+src/i18n/tr/info.json	lfa.powers.connects.here
+src/i18n/tr/info.json	lfa.reflex.how.4
+src/i18n/tr/info.json	overlay.purchase.what
+src/i18n/tr/info.json	overlay.purchase.how.0

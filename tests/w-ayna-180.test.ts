@@ -35,10 +35,10 @@ describe('A · the mirror is the Server 180 catalog', () => {
   }, 60_000)
 
   // Web Blok 322 moved the mirror to Server origin/sk 02904ccb, which holds 220571a1 (the T lines below hold there);
-  // Web Blok 376 to origin/sk 16c91987 (Blok 1022-S ⊇ 02904ccb), Web Blok 386 to a79230ba, Web Blok 393 to b0455aec, Web Blok 391 to 3db04970, Web Blok 436-W to ebdff89a (⊇ 1fc47b3d), Web Blok 449-W to 5453afec (⊇ ebdff89a, Blok 426) (the T lines hold there too).
-  it('A2 source.json names Server 5453afec (⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1)', () => {
+  // Web Blok 376 to origin/sk 16c91987 (Blok 1022-S ⊇ 02904ccb), Web Blok 386 to a79230ba, Web Blok 393 to b0455aec, Web Blok 391 to 3db04970, Web Blok 436-W to ebdff89a (⊇ 1fc47b3d), Web Blok 449-W to 5453afec (⊇ ebdff89a, Blok 426), Web Blok 471 to fee80f77 (⊇ 5453afec, Blok 466) (the T lines hold there too).
+  it('A2 source.json names Server fee80f77 (⊇ 5453afec ⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1)', () => {
     const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
-    expect(source.server.commit.startsWith('5453afec')).toBe(true)
+    expect(source.server.commit.startsWith('fee80f77')).toBe(true)
   })
 })
 
