@@ -40,7 +40,7 @@
   "transform.powerReturns": "POWER RETURNS",
   "transform.masterName": "Quantum Reforge Master {{tier}} +0",
   "transform.subtitle": "{{name}} · leverage stays at {{leverage}}, the counter resets",
-  "transform.minted": "Minted as a Metaplex Core NFT · {{mint}} · {{h2o}} H2O",
+  "transform.minted": "Minted as a Core NFT · {{mint}} · {{h2o}} H2O",
   "trialEnd.aiPlus": "Want them back? Reforge them. Your Standard is +{{plus}} already.",
   "trialEnd.aiZero": "Want them back? Reforge them. Your Standard is waiting at +0.",
   "trialEnd.title": "The trial ends",

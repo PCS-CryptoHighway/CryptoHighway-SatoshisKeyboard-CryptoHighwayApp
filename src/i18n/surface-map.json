@@ -11,7 +11,7 @@
     "outside: names KARAR 22 (c) places outside the brand set; they are not matched at all.",
     "Source catalogs stay as written: info.json is a verbatim mirror of the Server (scripts/info-tr-al.ts)."
   ],
-  "brandPattern": "\\b(Phantom|MetaMask|Jupiter|Reown|Kora|WalletConnect)\\b",
+  "brandPattern": "\\b(Phantom|MetaMask|Jupiter|Reown|Kora|WalletConnect|Metaplex)\\b",
   "prototypePattern": "prototyp|prototip",
   "outside": {
     "Binance, OKX, Bitget, Hyperliquid": "live price source and real-world numbers (KARAR 22 c)",
@@ -297,12 +297,6 @@
         "why": "legal",
         "allow": [
           "Jupiter is asked for written approval"
-        ]
-      },
-      "terminalScreen:token.verified": {
-        "why": "dataSource",
-        "allow": [
-          "Jupiter verified"
         ]
       }
     },

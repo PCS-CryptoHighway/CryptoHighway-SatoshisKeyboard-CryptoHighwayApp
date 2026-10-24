@@ -45,7 +45,7 @@
   "toast.reforged": "Reforged",
   "toast.reforgedBody": "Secondary power: {{affix}}",
   "toast.convertNoH2O": "Converting needs {{h2o}} H2O",
-  "toast.minted": "Minted as a Metaplex Core NFT",
+  "toast.minted": "Minted as a Core NFT",
   "toast.mintedBody": "{{h2o}} H2O paid for the mint",
   "banner.drop": "DROP · {{item}} · {{rarity}}",
   "banner.dropGold": "DROP · {{gold}} GOLD",

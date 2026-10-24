@@ -4,7 +4,7 @@
 import { t } from './index'
 
 export function fmtAgoT(ms: number): string {
-  const s = Math.max(0, Math.floor(ms / 1000))
+  const s = Number.isFinite(ms) ? Math.max(0, Math.floor(ms / 1000)) : 0
   if (s < 60) return t('common:ago.s', { s })
   const m = Math.floor(s / 60)
   if (m < 60) return t('common:ago.m', { m })

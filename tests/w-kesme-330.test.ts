@@ -61,6 +61,11 @@ const REWORDED_376: readonly string[] = [
     return Object.keys(was).filter((k) => was[k] !== now[k]).map((k) => `${lang}/info.json ${k}`)
   }),
   'tr/agent.json glossary.keeper',
+  // Web Blok 452 (tests/w-marka-452.test.ts M1/M2/B1 pin the text): EN says the role, not Metaplex / Jupiter, and the
+  // battery by its mode (Fun/Ranked), as TR and the Server already do.
+  'en/fx.json transform.minted', 'en/inventory.json toast.cosmeticMinted', 'en/lfk.json toast.minted', 'en/terminalScreen.json token.verified',
+  'en/agent.json count.playBattery', 'en/agent.json count.playBatteries', 'en/liveAccount.json gold.playBattery',
+  'en/liveAccount.json gold.craftBattery', 'en/liveAccount.json sol.craftFee', 'en/liveTerminal.json battery.play', 'en/liveTerminal.json battery.craft',
   // Web Blok 386 (w-ayna-386 A2/G1 and w-tr-lfk-odul L3 pin the text): the glossary's leverage and packs lines follow
   // Server ajan:sozluk.* (KARAR 118 a «teçhizat», KARAR 59 e «oran»); the ors copy's defter.bos (Server a79230ba); the LFK
   // sigil base and drop affix follow iOS SKLfk «düşüş oranı» (KARAR 118 d). The mirror's info.json lines are in the
