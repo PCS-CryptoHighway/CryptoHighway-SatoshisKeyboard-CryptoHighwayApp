@@ -55,7 +55,7 @@
   "toast.convertNeeds": "Converting needs {{cost}} H2O",
   "toast.scrollMinted": "{{name}} minted as a Core NFT",
   "toast.mintPaid": "{{cost}} H2O paid for the mint",
-  "toast.cosmeticMinted": "Minted as a Metaplex Core NFT",
+  "toast.cosmeticMinted": "Minted as a Core NFT",
   "cosmetics.empty": "No cosmetics yet. Open a pack, keep a Daily Streak, or win them in Merge Fall and PvP Arena.",
   "cosmetics.unknownKind": "Not in this build's catalogue",
   "cosmetics.serial": "No. {{serial}}",
