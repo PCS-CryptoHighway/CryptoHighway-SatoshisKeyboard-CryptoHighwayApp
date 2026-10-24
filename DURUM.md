@@ -3,6 +3,12 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-24 · Web Blok 467d — dal `w-defter-467` · W-5 dilim 3 (`Arcade.tsx` → Server) + ROUND_LOCKED satırı · orkestra local_a8e036a3 · **main'e orkestra alır**
+
+- ROUND_LOCKED: 🔴 `70c35d9` → 🟢 `f5aab76` `arcadeScreen:toast.roundLocked` (onay 115; EN e1875eba6358 · TR 2152ef3175b2; tr-pending'de yok) · `4612d65` w-kesme-330 K3 adlandırır.
+- Dilim 3: 🔴 `ea3ad80` `tests/w-arcade-screen-467.test.ts` V/M/S → 🟢 `5220644` `screens/arcadeView.ts` + `Arcade.tsx`: kart/masa/geçmiş/tablo yalnız `/sk/arcade`; giriş görülen turun `roundId`'si; kapalı havuz kartı kalır («kapalı»), cevap yok → ÇEVRİMDIŞI; tohumlu kalabalık, uydurma tablo, üretilmiş akış ve yerel ödül sütunu yok (karar 467d). ×N = Server formülü (M1, bayt-eş).
+- Kanıt: vitest tam **157 süit · 1704 geçti · 5 atlandı · 0 kırmızı** (`SK_SERVER_DIR=../Server`, yük 5 dk 38.9) · tsc 0 · eslint 0 hata (248 uyarı) · `npm run build` 0 + crowd-guard ok · mutasyon `karne/web/w-arcade-467/mutasyon.py` **14/14 HELD** · ad taraması 0.
+- Kalan: dilim 4 (⓵ Arcade ⓘ canlı sayfaları hâlâ yerel defter — aynı rol; yerel giriş/uzlaşma/kesim/onboarding) · dilim 5 kareler + deneyim kabulü (koşulmadı). Devir: `../DEVIR-WEB-467-ARCADE.md` §467d.
 ## 2026-10-24 · Web Blok 467c — dal `w-defter-467` · W-5 dilim 2 (`store/sunucu/arcade.ts`) · orkestra local_1038696d
 
 - 🔴 `f355295` → 🟢 `b94d510`: `useArcade` + 6 poll hook + `enterArcade` (tek POST, yerelde ekleme yok) + `refusalLine` (yeni bayt yok; ROUND_LOCKED → `account:server.refused`, RN ikizi `uyanis.arcade.hata.kilit` onaysız aday) + `serverPool` (listede olmayan web havuzu → 'closed'). Nöbet `tests/w-arcade-store-467.test.ts` 9/9 · tsc 0 · mutasyon 8/8 HELD. Tam süit/build/kare koşulmadı (yük 68). Devir: `../DEVIR-WEB-467-ARCADE.md` §467c → dilim 3.
