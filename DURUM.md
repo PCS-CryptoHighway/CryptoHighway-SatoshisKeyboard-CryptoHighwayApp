@@ -3,6 +3,16 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-24 · Web Blok 471 — dal `w-ayna-471` (taban `origin/main` a09c8e9) · Server 466 söz dalgasının web aynası + onay 118 kuyruğu · orkestra local_a86fa814 · Opus 5.5 · High · **main'e orkestra alır**
+
+- **ⓘ aynası** (`a1c3b7e`): `scripts/info-tr-al.ts` Server fee80f77'den → `en/info.json` 5 · `tr/info.json` 22 · `tr/boards.json` 1 · `source.json`. 466 (onay 116: bedel · LSA: · rank→tier / rütbe→kademe · yuva düğmeleri) + KUYRUK'taki 3 bayat dosya (438-S Royale maçı / vuruş, onay 113+106) kapandı. `info:check` (`SK_SERVER_REF=fee80f77`) **0 bayat**. 28/28 değişen baytın sha256[:12]'si onay 116/113 tablolarında.
+- **KAYIP_BEYANI aynı rol** (`9899a01`): `forge:recipe.failNote` TR «…maliyetler harcanır.» → «…bedeller harcanır.» = Server 466 `engel.rules.ts` (onay 116 #6, `9e60021b6d83`).
+- **Onay 118 kuyruğu** (`7091471`): TR «zar»→«atış» `lfk:toast.plusOkBody` · `toast.plusFailBody` · `m4:items.log.plusOk` · `items.log.plusFail`; EN «forge»→«Quantum Reforge» `lfk:detail.dice` · `m4:items.log.title` — iOS c75b3d3d `SKLfk.strings` ikiziyle bayt eş (yer tutucu eşlenerek; iOS sha'ları onay 118 #3 #4 #11 #12 #17 #25). **Yazılmadı (iOS ikizi yok):** `m4:code.FORGE_NOT_OPEN` · `mf.dropsPending` (EN çıplak forge) · `m4:items.log.checked` («Açılan zarlar», EN "Revealed rolls" = atış rolü, ölçüldü). Aynı rol, ikizsiz: `packs:recent.meta` / `recent.meta.soldBack` «zar {{roll}}».
+- **Nöbet/test:** ayna çivileri 5453afec → fee80f77 (10 süit) · `w-soz-436` 466 baytlarına + «maliyet» yasağı (KARAR 133 a) · `w-kesme-330` / `w-rol-322` / `w-laser-349` 471 yeniden yazımlarını adıyla taşır (Z2: dört + satırı zar listesinden atış listesine) · `tools/ek391` Y4 zincir (Server 466 emsali; çapa +10 soz-466, onaylı defter) mutasyon **27/27** · yeni `tests/w-ayna-471.test.ts` (okuma `karne/web/w-ayna-471/okuma.json` 30 satır, `helpers/tr-onay` record471) mutasyon 3/3 öldü.
+- **Kanıt:** vitest tam **158 süit · 1708 geçti · 5 atlandı · 0 kırmızı** (`SK_SERVER_DIR=../Server-soz-466` · `SK_SERVER_REF=fee80f77`; ana `../Server` HEAD 5453afec'te `i18n-parite` boards notu kendi diliyle kırmızı kalır — Server checkout ileri sarılmadı) · tsc 0 · eslint 0 hata (248 uyarı) · `npm run build` 0 + crowd-guard ok · ad taraması 0. Kare: koşulmadı (yalnız metin baytı).
+- **Açık bulgu:** onay 116 «web override tuşu korur» dedi; `web-overrides.json`'da `lfa.powers` yok → web ⓘ artık «Yuva düğmeleri.» diyor, web'de 1/2/3 tuşları çalışıyor (`lfk:reflex.idle.body`). Override = yeni bayt → onaya. `ek391_taban.txt`'de 22 bayat taban satırı notu (kırmızı değil).
+- **Dokunulmadı:** 467e'nin dosyaları (`Arcade.tsx`, `arcadeView.ts`, `info/live/terminal.ts`).
+
 ## 2026-10-24 · Web Blok 467d — dal `w-defter-467` · W-5 dilim 3 (`Arcade.tsx` → Server) + ROUND_LOCKED satırı · orkestra local_a8e036a3 · **main'e orkestra alır**
 
 - ROUND_LOCKED: 🔴 `70c35d9` → 🟢 `f5aab76` `arcadeScreen:toast.roundLocked` (onay 115; EN e1875eba6358 · TR 2152ef3175b2; tr-pending'de yok) · `4612d65` w-kesme-330 K3 adlandırır.
