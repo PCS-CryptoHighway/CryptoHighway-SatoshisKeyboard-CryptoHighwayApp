@@ -3,6 +3,9 @@
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
 
+## 2026-10-24 · Web Blok 467c — dal `w-defter-467` · W-5 dilim 2 (`store/sunucu/arcade.ts`) · orkestra local_1038696d
+
+- 🔴 `f355295` → 🟢 `b94d510`: `useArcade` + 6 poll hook + `enterArcade` (tek POST, yerelde ekleme yok) + `refusalLine` (yeni bayt yok; ROUND_LOCKED → `account:server.refused`, RN ikizi `uyanis.arcade.hata.kilit` onaysız aday) + `serverPool` (listede olmayan web havuzu → 'closed'). Nöbet `tests/w-arcade-store-467.test.ts` 9/9 · tsc 0 · mutasyon 8/8 HELD. Tam süit/build/kare koşulmadı (yük 68). Devir: `../DEVIR-WEB-467-ARCADE.md` §467c → dilim 3.
 ## 2026-10-24 · Web Blok 467b — dal `w-defter-467` (taban `origin/main` f69cd9f) · W-5 Arcade → Server `/sk/arcade` · dilim 1/5 · orkestra local_1038696d · **main'e orkestra alır**
 
 - Karar: DERSLER KARAR 135 (b) «Web'de tek defter Server'dır» + Legacy Systems Transfer [00:03:13–00:03:38] (önce Server yolu yeşil, yerel yol sonra kalkar) · KARAR 93 (b) ÇEVRİMDIŞI.
