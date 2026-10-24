@@ -6,7 +6,7 @@
 //      followed and the pools, round and my entries are read again; a 409 keeps the server's code; one entry at a time.
 //   R  the refusal lines: every ENTRY_REFUSALS code has a line, and each is an existing catalog line (no new byte):
 //      NO_GOLD · NO_FUNDS · ALREADY_IN the old toasts, PRICE_OFFLINE `arcade:fiyatYok`, ACCOUNT_REQUIRED the account
-//      sentence; ROUND_LOCKED has no approved web line yet → the server's refusal line with its code.
+//      sentence; ROUND_LOCKED its own line `toast.roundLocked` (TR onay 115: the RN/iOS twin's bytes, not pending).
 //   L  the open markets: a web pool is open only when the server lists it; the rest are closed, never filled in.
 //   X  another player's session sees none of these answers.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -155,9 +155,25 @@ describe('R · every refusal has an existing line', () => {
     expect(store.refusalLine('ALREADY_IN')).toEqual({ key: 'arcadeScreen:toast.alreadyIn' })
     expect(store.refusalLine('PRICE_OFFLINE')).toEqual({ key: 'arcade:fiyatYok' })
     expect(store.refusalLine('ACCOUNT_REQUIRED')).toEqual({ key: 'account:server.accountRequired' })
-    expect(store.refusalLine('ROUND_LOCKED')).toEqual({ key: 'account:server.refused', vars: { code: 'ROUND_LOCKED' } })
+    expect(store.refusalLine('ROUND_LOCKED')).toEqual({ key: 'arcadeScreen:toast.roundLocked' })
     expect(store.refusalLine('SOMETHING_NEW')).toEqual({ key: 'account:server.refused', vars: { code: 'SOMETHING_NEW' } })
     expect(en['toast.noGold']).toBeTruthy()
+  })
+
+  it('R2 · toast.roundLocked: the approved bytes (onay 115), right under toast.alreadyIn, not pending', async () => {
+    const { createHash } = await import('node:crypto')
+    const { readFileSync } = await import('node:fs')
+    const sha12 = (v: string) => createHash('sha256').update(Buffer.from(v, 'utf8')).digest('hex').slice(0, 12)
+    const file = (lang: string) => readFileSync(new URL(`../src/i18n/${lang}/arcadeScreen.json`, import.meta.url), 'utf8')
+    for (const [lang, bytes, sha] of [['en', 'The round is already locked.', 'e1875eba6358'], ['tr', 'Tur çoktan kilitlendi.', '2152ef3175b2']] as const) {
+      const cat = JSON.parse(file(lang)) as Record<string, string>
+      expect(cat['toast.roundLocked'], lang).toBe(bytes)
+      expect(sha12(cat['toast.roundLocked']!), lang).toBe(sha)
+      const keys = Object.keys(cat)
+      expect(keys.indexOf('toast.roundLocked'), lang).toBe(keys.indexOf('toast.alreadyIn') + 1)
+    }
+    const pending = JSON.parse(readFileSync(new URL('../src/i18n/tr-pending.json', import.meta.url), 'utf8')) as Record<string, string[]>
+    expect(pending.arcadeScreen ?? []).not.toContain('toast.roundLocked')
   })
 })
 
