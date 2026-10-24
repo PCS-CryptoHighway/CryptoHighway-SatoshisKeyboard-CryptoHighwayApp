@@ -53,6 +53,7 @@ describe('W-3 · markStreak mints no gold and no cosmetic', () => {
     useGame.getState().markStreak(T0)
     expect(useGame.getState().markStreak(T0 + 1000)).toBe(1)
     expect(useGame.getState().markStreak(T0 + DAY)).toBe(2)
+    expect(useGame.getState().markStreak(T0 + DAY + 1000)).toBe(2)
     expect(useGame.getState().markStreak(T0 + 3 * DAY)).toBe(1)
   })
 
