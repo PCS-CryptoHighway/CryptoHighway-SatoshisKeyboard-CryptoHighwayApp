@@ -135,7 +135,7 @@ describe('E · entering is one POST to the server', () => {
     const gate = new Promise<void>((r) => (release = r))
     const seen = serve({ 'POST /sk/arcade/entry': { status: 201, body: ENTRY } })
     const fetchMock = globalThis.fetch as ReturnType<typeof vi.fn>
-    const original = fetchMock.getMockImplementation()!
+    const original = fetchMock.getMockImplementation() as (url: string, init?: RequestInit) => Promise<Response>
     fetchMock.mockImplementationOnce(async (...a: unknown[]) => { await gate; return original(...(a as [string, RequestInit])) })
     const first = store.enterArcade({ poolId: 'BTC-1m', side: 'up', stake: 50 })
     expect(await store.enterArcade({ poolId: 'BTC-1m', side: 'up', stake: 50 })).toEqual({ kind: 'busy' })
@@ -164,7 +164,7 @@ describe('R · every refusal has an existing line', () => {
 describe('L · a web pool is open only when the server lists it', () => {
   it('L1 · listed → its card; unlisted → closed; no list → unknown (null)', () => {
     const list = { data: POOLS, failure: null } as const
-    expect(store.serverPool(list, 'BTC-1m')?.id).toBe('BTC-1m')
+    expect(store.serverPool(list, 'BTC-1m')).toMatchObject({ id: 'BTC-1m' })
     expect(store.serverPool(list, 'AAPL-5m')).toBe('closed')
     expect(store.serverPool(list, 'KEYS-15m')).toBe('closed')
     expect(store.serverPool(undefined, 'BTC-1m')).toBeNull()
