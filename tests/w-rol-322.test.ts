@@ -213,11 +213,17 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
       .filter((c) => c.dosya === 'src/content/info/web-overrides.json')
       .map((c) => `/pages/${c.anahtar.replace(/^pages\./, '').replace(/\.tr\.connects\.here$/, '')}/tr/connects.here`)
     const changed388 = new Set(['/pages/events.page/tr/connects.here', ...changed391])
+    // Web Blok 464 (KARAR 135 a; TR read 112 ONAY): the Perps flow panel reads GET /sk/flow, so its sentence is pinned new.
+    const changed464 = new Map([
+      ['/pages/perps.flow/connects.here', "Live from the game server's flow. Closed while the server keeps it off; OFFLINE when there is no connection."],
+      ['/pages/perps.flow/tr/connects.here', 'Oyun sunucusunun akışından canlı. Sunucu kapalı tuttuğunda kapalı; bağlantı yoksa ÇEVRİMDIŞI.'],
+    ])
     const cur = now()
     expect([...cur.keys()].filter((p) => !later(p))).toEqual(base.map(([p]) => p))
     for (const [p, v] of base) {
       if (appended.has(p)) expect(cur.get(p)!.startsWith(v.replaceAll('’', "'")), p).toBe(true)
       else if (changed388.has(p)) expect(cur.get(p), p).not.toBe(v)
+      else if (changed464.has(p)) expect(cur.get(p), p).toBe(changed464.get(p))
       else expect(cur.get(p), p).toBe(v.replaceAll('’', "'"))
     }
   })
