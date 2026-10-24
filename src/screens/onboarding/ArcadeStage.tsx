@@ -23,6 +23,7 @@ import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { completeOnboardingOnServer } from './complete'
 import { currentLang } from '../../i18n/lang'
+import { stagePoolRows, stageRoundRows } from './arcadeStageInfo'
 import { arcadeSideKey } from '../serverLabels'
 
 type KbRef = RefObject<KeyboardApi | null>
@@ -35,6 +36,14 @@ function newRound(): Round {
 function useEntry(round: Round | null) {
   return useGame((s) => (round ? s.arcade.find((e) => e.roundId === round.id) : undefined))
 }
+
+// This beat's entry, read when its ⓘ sheet asks (every 250 ms while open).
+const stageEntry = () => {
+  const round = useOnboarding.getState().arcadeRound
+  return round ? useGame.getState().arcade.find((e) => e.roundId === round.id) : undefined
+}
+const roundSheet = () => stageRoundRows(stageEntry(), clock.now())
+const poolSheet = () => stagePoolRows(stageEntry())
 
 // The round's lines that the Server `arcade` group owns are drawn from it (Blok 116, tests/w-events-strike.test.ts S1),
 // the way iOS draws them (SKTurMasasi): one role, one place. The Server text carries no markup, so the countdown's value
@@ -61,7 +70,7 @@ function PoolBar({ up, down }: { up: number; down: number }) {
       <div className="flex items-center justify-between text-[11px] tabular-nums">
         <span className="text-data">{t('arcadeScreen:desk.poolUp', { amount: fmtUsd(up, currentLang()) })}</span>
         <span className="flex items-center gap-1 text-amber-dim">
-          {t('arcade:havuz', { p1: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" />
+          {t('arcade:havuz', { p1: fmtUsd(total, currentLang()) })} <Info id="arcade.pool" live={poolSheet} />
         </span>
         <span className="text-ember">{t('arcadeScreen:desk.poolDown', { amount: fmtUsd(down, currentLang()) })}</span>
       </div>
@@ -158,7 +167,7 @@ function ArcadeCall({ kbRef }: { kbRef: KbRef }) {
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-[640px] rounded-lg border border-line bg-panel/95 p-4 shadow-2xl sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber-dim">
-          {t('strike:arcade.call.title', { market: 'BTC' })} <Info id="arcade.round" />
+          {t('strike:arcade.call.title', { market: 'BTC' })} <Info id="arcade.round" live={roundSheet} />
         </span>
         <span className="text-sm tabular-nums">
           <BoldValue line={t('arcade:kilit', { p1: VALUE })} value={fmtClock(round.lockAt - now)} />
@@ -266,7 +275,7 @@ function ArcadeLocked({ kbRef }: { kbRef: KbRef }) {
       <FlameOnKey kbRef={kbRef} days={days} />
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-amber">
-          {t('strike:arcade.locked.title', { market: 'BTC' })} <Info id="arcade.round" />
+          {t('strike:arcade.locked.title', { market: 'BTC' })} <Info id="arcade.round" live={roundSheet} />
         </span>
         <span className="text-sm tabular-nums">
           <BoldValue line={t('arcade:kapanis', { p1: VALUE })} value={fmtClock(remaining)} />
