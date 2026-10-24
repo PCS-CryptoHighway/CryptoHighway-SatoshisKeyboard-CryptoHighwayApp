@@ -40,9 +40,10 @@ export const marketName = (market: string): string => ARCADE_MARKET_BY_ID[market
 
 export type SettledEffect = { effect: 'jackpot' | 'win' | 'loss' | null; tone: 'good' | 'risk'; title: Msg; body: Msg | undefined; profit: number }
 
-// What a settled entry plays and says, once, when the server has settled it. A VOID round says nothing here (no line
-// for it yet; the history row shows the stake back).
+// What a settled entry plays and says, once, when the server has settled it. A VOID round (no price to measure; the
+// stake and the gold come back) says the Server arcade group's line (arcade:void.metin, the iOS SK desk's bytes) and plays nothing.
 export function settledEffect(s: ArcadeStatus): SettledEffect | null {
+  if (s.status === 'VOID') return { effect: null, tone: 'good', title: msg('arcade:void.metin'), body: undefined, profit: 0 }
   if (s.status !== 'SETTLED' || !s.outcome) return null
   const label = { market: marketName(s.market), n: Math.round((Date.parse(s.closeAt) - Date.parse(s.lockAt)) / 60_000) }
   const profit = s.profit ?? 0

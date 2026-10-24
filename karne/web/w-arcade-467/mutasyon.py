@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 AR, VW, ST = "src/screens/Arcade.tsx", "src/screens/arcadeView.ts", "src/store/sunucu/arcade.ts"
-TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts"]
+LT, SG = "src/content/info/live/terminal.ts", "src/screens/onboarding/ArcadeStage.tsx"
+TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts", "tests/w-arcade-info-467.test.ts"]
 
 MUTATIONS = [
     ("M-A", "RED", "the running round is one round off (V1)", [(VW, "Math.ceil((calledLockAt - now) / roundMs)", "Math.floor((calledLockAt - now) / roundMs)")]),
@@ -31,6 +32,17 @@ MUTATIONS = [
     ("M-J", "RED", "ROUND_LOCKED says the code again (R1)", [(ST, "    case 'ROUND_LOCKED':\n      return { key: 'arcadeScreen:toast.roundLocked' }\n", "")]),
     ("M-K", "RED", "an unlisted web pool is not closed (L1)", [(ST, "return list.data.pools.find((p) => p.id === poolId) ?? 'closed'", "return list.data.pools.find((p) => p.id === poolId) ?? null")]),
     ("M-L", "RED", "the board draws no server players count (S6)", [(AR, "t('board.footer', { n: fmtInt(day.players, currentLang()) })", "t('board.footer', { n: fmtInt(day.rows.length, currentLang()) })")]),
+    # Blok 467e (slice 4): the Arcade info sheets, the VOID line, the onboarding sheets.
+    ("M-M", "RED", "today's profit read from the browser ledger again (I1, I4)", [(LT, "line ?? fmtSignedUsd(me?.profit ?? 0, lang())", "line ?? fmtSignedUsd(ctx.game.arcade.reduce((n, e) => n + (e.settlement?.profit ?? 0), 0), lang())")]),
+    ("M-N", "RED", "board rounds count the board's rows (I1)", [(LT, "line ?? fmtInt(me?.rounds ?? 0, lang())", "line ?? fmtInt(board?.data?.rows.length ?? 0, lang())")]),
+    ("M-O", "RED", "no answer says OFFLINE (I3)", [(LT, "if (!answer) return String(t('account:server.asking'))", "if (!answer) return String(t('account:server.offline'))")]),
+    ("M-P", "RED", "signed out says OFFLINE (I3)", [(LT, "if (f.code === 'ACCOUNT_REQUIRED' || f.reason === 'signed-out') return String(t('account:server.accountRequired'))", "if (f.code === 'ACCOUNT_REQUIRED') return String(t('account:server.accountRequired'))\n  if (f.reason === 'signed-out') return String(t('account:server.offline'))")]),
+    ("M-Q", "RED", "my round skips the locked entry (I2)", [(LT, "const e = entries.find((x) => x.status === 'OPEN' || x.status === 'LOCKED')", "const e = entries.find((x) => x.status === 'OPEN')")]),
+    ("M-R", "RED", "running ahead is flipped (I2)", [(LT, "price > lock ? 'UP' : 'DOWN'", "price > lock ? 'DOWN' : 'UP'")]),
+    ("M-S", "RED", "last pool ignores the result row (I2)", [(LT, "    if (row) return { e, pools: row.pools, multiple: null }", "    if (row && row.entries < 0) return { e, pools: row.pools, multiple: null }")]),
+    ("M-T", "RED", "history streak counted in the browser (I2)", [(LT, "[L('history.streak'), fmtInt(winsInARow, lang())]", "[L('history.streak'), fmtInt(entries.filter((e) => e.outcome === 'win').length, lang())]")]),
+    ("M-U", "RED", "a VOID result says nothing again (V4)", [(VW, "  if (s.status === 'VOID') return { effect: null, tone: 'good', title: msg('arcade:void.metin'), body: undefined, profit: 0 }\n", "")]),
+    ("M-V", "RED", "the onboarding pool sheet loses its own rows (I6)", [(SG, '<Info id="arcade.pool" live={poolSheet} />', '<Info id="arcade.pool" />')]),
     ("C1", "GREEN", "control: a comment in the screen", [(AR, "export function Arcade()", "// control\nexport function Arcade()")]),
     ("C2", "GREEN", "control: a comment in the view helpers", [(VW, "export function runningRound", "// control\nexport function runningRound")]),
 ]
