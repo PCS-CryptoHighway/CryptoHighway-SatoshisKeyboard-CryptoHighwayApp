@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-24 · Web Blok 452 — dal `w-en-marka-452` (taban `origin/main` d4f87a8) · KARAR 22 / 90 marka adları + pilin mod adı + KARAR 97 yaş paritesi · orkestra local_187f4a64 · **main'e orkestra alır**
+
+- (a) **Marka:** Metaplex üç mint toast'unda (fx `transform.minted`, inventory `toast.cosmeticMinted`, lfk `toast.minted`) → «Core NFT» (kardeşi `toast.scrollMinted` zaten öyle); Metaplex marka desenine girdi. Jupiter: `info:arcade.page.tradeoffs.2` + `launch.page.tradeoffs.1` lisans cümlesi (KARAR 22 c feragat · KARAR 90 «lisans satırları kararın dışında») → `legal` istisnası kalır. `terminalScreen:token.verified` "Jupiter verified" `dataSource` istisnasıydı, ama kart hiçbir kaynak okumuyor (`TokenCard.tokenFacts` → null, OFFLINE); KARAR 90 istisnayı yalnız okunan kaynağa verir → "Swap-router verified" (Server vote ⓘ rol adı), istisna silindi.
+- (b) **Pil:** EN 7 satır "Play/Craft battery" → "Fun/Ranked battery" (agent `count.playBattery(ies)`, liveAccount `gold.playBattery · gold.craftBattery · sol.craftFee`, liveTerminal `battery.play · battery.craft`). TR (Fun/Ranked bataryası) ve Server `ajan.json` zaten öyle; iOS/RN'de pil sözü yok (0 satır, ölçüldü). TR baytı değişmedi.
+- (c) **Yaş:** 🔴 `924a644` `tests/w-yas-parite-452.test.ts` Y1 sınır tablosu · Y2 NaN/±∞ → 0 · Y3 gün yok · Y4 = iOS 9fb04b7c guard `SINIR` · Y5 = RN 87ffedd8 `SINIR`. Kırmızı: Y2 (`fmtAgoT(NaN)` = «NaNh NaNm», ∞ = «Infinityh NaNm»). 🟢 `58b5c36` `ago.ts` sonlu olmayan girdi 0.
+- TR taslak (onaysız, gönderilmez): `karne/web/tr-taslak/terminalScreen.json token.verified` tr «Swap yönlendiricisinde doğrulandı» — onay okumasına; `inventory toast.cosmeticMinted` taslağının `en`i yeni İngilizceye taşındı (tr «Zincirde basıldı» aynı).
+- Mutasyon `karne/web/w-marka-452/mutasyon.py` **14/14 HELD** (12 RED + 2 kontrol).
+- Kanıt: vitest **151 süit · 1640 geçti · 8 atlandı · 1 kırmızı** = `i18n-parite` «tr/ors differs from the server» (`durum.kapali`: Server sk bf4a04bb Blok 426 «reforge işlemi», web aynası yok); main d4f87a8'de de aynı kırmızı (w-soz-436 ağacında ölçüldü) — bu dilimin değil. `npm run build` 0 · ad taraması 0. Kare: uygulanmaz (metin baytı; yerleşim değişmedi).
+
 ## 2026-10-23 · Web Blok 436-W — dal `w-soz-436` (taban `origin/main` b6f254c) · DERSLER KARAR 131 aynası · orkestra local_3b2e4438 · **main'e orkestra alır, Server 436 ile aynı dalgada**
 
 - Server 436 (`origin/sk-server-soz-436` 1fc47b3d → defter commit'i ebdff89a, bayt aynı; onay 100: 7 ONAY) dört oyuncu cümlesini iki fiile ayırdı: malzeme tüketilir / used up, bedel harcanır / spent. Web baytları kopyaladı, yeniden yazmadı.
