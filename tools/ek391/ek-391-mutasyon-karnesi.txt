@@ -19,10 +19,12 @@ K0 bozulmamış kopya: ✅
 ✓ M17 küme kararı: küçük master OZEL'e de girer (Y3 + Y6) → 🔴
 ✓ M18 ters kural: tabana özel ad «Dash» satırı (Y3) → 🔴
 ✓ M19 cins «Restore'u» yeni satır (Y3) → 🔴
+✓ M20 çapa zinciri koptu (Y4, web 471) → 🔴
+✓ M21 canlı bayt ara halkaya döner (Y4, web 471) → 🔴
 ✓ C1 özel ad «Standard'a» ✅ → ✅
 ✓ C2 özel ad «Daily Streak'in» ✅ → ✅
 ✓ C3 sayı «+9'a» · kısaltma «LFA'ya» · marka «Binance'ten» ✅ → ✅
 ✓ C4 eksiz «token fiyatı» ✅ → ✅
 ✓ C5 kademe adı «COMBO'dan» özel ad ✅ (onay 87 D-2) → ✅
 ✓ C6 hamle adı «Dash'tir» özel ad ✅ (KARAR 123 d) → ✅
-SONUÇ 25/25 · K0 ✅
+SONUÇ 27/27 · K0 ✅

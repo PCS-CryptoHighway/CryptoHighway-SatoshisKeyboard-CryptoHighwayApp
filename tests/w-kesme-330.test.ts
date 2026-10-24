@@ -92,6 +92,12 @@ const REWORDED_376: readonly string[] = [
   // Web Blok 449-W (Server 426 bf4a04bb, KARAR 123 S2, approval 94-S; i18n-parite + w-ayna-146 A2 pin the bytes): the ors
   // copy says «reforge işlemi». Its 21 ⓘ lines are in the computed mirror list above (003f14b → now).
   'tr/ors.json durum.kapali',
+  // Web Blok 471 (Server 466 fee80f77 + iOS 469; TR reads 116 / 113 / 118; tests/w-ayna-471.test.ts pins the bytes): the LFK
+  // dice line and the forge record name Quantum Reforge (KARAR 57 f) and the boards join hint says «Royale maçı» (KARAR 123 S2, Server boards copy).
+  // Its ⓘ lines are in the computed mirror list above (003f14b → now).
+  'en/lfk.json detail.dice', 'en/m4.json items.log.title', 'tr/boards.json katil.arena',
+  // TR read 118 §B: the + roll number says «atış» (w-ayna-471 A2/A3 + w-laser-349 Z2 pin the text).
+  'tr/lfk.json toast.plusOkBody', 'tr/lfk.json toast.plusFailBody', 'tr/m4.json items.log.plusOk', 'tr/m4.json items.log.plusFail',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,

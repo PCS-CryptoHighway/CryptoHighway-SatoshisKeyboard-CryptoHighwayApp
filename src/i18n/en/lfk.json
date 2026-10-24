@@ -36,7 +36,7 @@
   "detail.plus": "+{{next}} · {{gold}} gold · {{pct}}%",
   "detail.reforge": "Reforge · {{gold}} gold",
   "detail.toNft": "To NFT · {{h2o}} H2O",
-  "detail.dice": "+ and reforge roll the forge's verifiable dice; nothing burns.",
+  "detail.dice": "+ and reforge roll Quantum Reforge's verifiable dice; nothing burns.",
   "toast.plusNoGold": "A + attempt costs {{gold}} gold",
   "toast.plusOkBody": "Roll {{roll}} under {{chance}}: passive and secondary powers 4% stronger.",
   "toast.plusFail": "Phew, item intact",

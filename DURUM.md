@@ -2,7 +2,6 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
-
 ## 2026-10-24 · Web Blok 467f — dal `w-defter-467` · W-5 onboarding Arcade → `/sk/onboarding/arcade/*` + dilim 5 kareleri · orkestra local_a86fa814 · **main'e orkestra alır**
 
 - Karar 467f-1 (KARAR 16, dayanak `../DEVIR-WEB-467-ARCADE.md` §467f): Server'ın almadığı ziyaretçi (oturum yok · 401 · 409 ACCOUNT_REQUIRED → hesap cümlesi; 404 → kapalı; cevap yok → ÇEVRİMDIŞI) yerel tur görmez; forge `ServerLine` + «Terminali aç». iOS `SKArcadeHatasi.sinifla`/`SKArcadeKapaliKarti` emsali. Yeni bayt 0.
@@ -11,6 +10,23 @@
 - Bulgu: deneme adımı «Arcade result» (`progress.ts:22` → sk-core `trial.ts:65`) yerel defterden okuyor → gerçek oyuncuda tamamlanmaz (ayrı dilim). Anatomi farkı: M0 ÇEVRİMDIŞI masası tuşları çizer, web çizmez (467d).
 - Kanıt: vitest tam **159 süit · 1733 geçti · 5 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · build 0 + crowd-guard ok · mutasyon **32/32 HELD** · ad taraması 0.
 
+## 2026-10-24 · Web Blok 448-W — feragat aynası (onay 103 D-1 + D-2) · dal `w-hukuk-448` (taban `origin/main` f69cd9f) · Server ikizi `sk-server-hukuk-448` 0646111e · orkestra local_a8e036a3 · **main'e orkestra alır; SOR-1 kararı gelene dek iniş YOK**
+
+- `node scripts/yasal-ayna.mjs ../Server-hukuk-448 HEAD` → `src/content/legal/disclaimer.mirror.json` yeniden üretildi (elle yazılmadı): TR firstLaunch OFFLINE → ÇEVRİMDIŞI (KARAR 58 a) · abonelik maddesi EN+TR Android eşi (EN sha12 25fe9116c48d · TR a81a1915e312) · `source` a79230ba → 0646111e. `--check` aynı köke karşı «equal».
+- `tests/legal.test.ts` TR beklentisi «…dönene dek ÇEVRİMDIŞI gösterir».
+- Kanıt: vitest tam **9 🔴 / 1659 ✓**; taban f69cd9f aynı yükte 3 🔴 (btcfall parity · w-crowd-325 J1 · w-rol-322 R4c). Fark 6'dan 5'i (btcfall «with powers» · kaynak-izi · w-details-125 ×2 · w-kalib-435 K3-3) ayrık koşuda dalda da tabanda da 58/58 ✓ → yük dalgalanması. Dalın kendi kırmızısı 1: `legal` «equals the Server source» `../Server` `sk`yi okur (5453afec, OFFLINE) → Server 448 `sk`ye inince yeşil.
+- **Feragat platform seçimi (Server 378fc10e):** Server statik varsayılanı Apple-only abonelik maddesine döndü; `yasal-ayna.mjs ../Server-hukuk-448 HEAD` → mirror Google Play 0, ÇEVRİMDIŞI kalır (`--check` equal). Web bir mağaza platformu değil; Android cümlesi yalnız `platform=android` isteyene gider.
+
+## 2026-10-24 · Web Blok 471 — dal `w-ayna-471` (taban `origin/main` a09c8e9) · Server 466 söz dalgasının web aynası + onay 118 kuyruğu · orkestra local_a86fa814 · Opus 5.5 · High · **main'e orkestra alır**
+
+- **ⓘ aynası** (`a1c3b7e`): `scripts/info-tr-al.ts` Server fee80f77'den → `en/info.json` 5 · `tr/info.json` 22 · `tr/boards.json` 1 · `source.json`. 466 (onay 116: bedel · LSA: · rank→tier / rütbe→kademe · yuva düğmeleri) + KUYRUK'taki 3 bayat dosya (438-S Royale maçı / vuruş, onay 113+106) kapandı. `info:check` (`SK_SERVER_REF=fee80f77`) **0 bayat**. 28/28 değişen baytın sha256[:12]'si onay 116/113 tablolarında.
+- **KAYIP_BEYANI aynı rol** (`9899a01`): `forge:recipe.failNote` TR «…maliyetler harcanır.» → «…bedeller harcanır.» = Server 466 `engel.rules.ts` (onay 116 #6, `9e60021b6d83`).
+- **Onay 118 kuyruğu** (`7091471`): TR «zar»→«atış» `lfk:toast.plusOkBody` · `toast.plusFailBody` · `m4:items.log.plusOk` · `items.log.plusFail`; EN «forge»→«Quantum Reforge» `lfk:detail.dice` · `m4:items.log.title` — iOS c75b3d3d `SKLfk.strings` ikiziyle bayt eş (yer tutucu eşlenerek; iOS sha'ları onay 118 #3 #4 #11 #12 #17 #25). **Yazılmadı (iOS ikizi yok):** `m4:code.FORGE_NOT_OPEN` · `mf.dropsPending` (EN çıplak forge) · `m4:items.log.checked` («Açılan zarlar», EN "Revealed rolls" = atış rolü, ölçüldü). Aynı rol, ikizsiz: `packs:recent.meta` / `recent.meta.soldBack` «zar {{roll}}».
+- **Nöbet/test:** ayna çivileri 5453afec → fee80f77 (10 süit) · `w-soz-436` 466 baytlarına + «maliyet» yasağı (KARAR 133 a) · `w-kesme-330` / `w-rol-322` / `w-laser-349` 471 yeniden yazımlarını adıyla taşır (Z2: dört + satırı zar listesinden atış listesine) · `tools/ek391` Y4 zincir (Server 466 emsali; çapa +10 soz-466, onaylı defter) mutasyon **27/27** · yeni `tests/w-ayna-471.test.ts` (okuma `karne/web/w-ayna-471/okuma.json` 30 satır, `helpers/tr-onay` record471) mutasyon 3/3 öldü.
+- **Kanıt:** vitest tam **158 süit · 1708 geçti · 5 atlandı · 0 kırmızı** (`SK_SERVER_DIR=../Server-soz-466` · `SK_SERVER_REF=fee80f77`; ana `../Server` HEAD 5453afec'te `i18n-parite` boards notu kendi diliyle kırmızı kalır — Server checkout ileri sarılmadı) · tsc 0 · eslint 0 hata (248 uyarı) · `npm run build` 0 + crowd-guard ok · ad taraması 0. Kare: koşulmadı (yalnız metin baytı).
+- **Açık bulgu:** onay 116 «web override tuşu korur» dedi; `web-overrides.json`'da `lfa.powers` yok → web ⓘ artık «Yuva düğmeleri.» diyor, web'de 1/2/3 tuşları çalışıyor (`lfk:reflex.idle.body`). Override = yeni bayt → onaya. `ek391_taban.txt`'de 22 bayat taban satırı notu (kırmızı değil).
+- **Dokunulmadı:** 467e'nin dosyaları (`Arcade.tsx`, `arcadeView.ts`, `info/live/terminal.ts`).
+- **origin/main 9a5ae1f (467e) birleşti** (yalnız DURUM çakıştı, iki taraf korundu): vitest tam **159 süit · 1724 geçti · 5 atlandı · 0 kırmızı** · `info:check` 0 bayat · tsc 0 · eslint 0 hata · build 0 + crowd-guard ok · ek_391 ✅ çapa 70/70.
 ## 2026-10-24 · Web Blok 467e — dal `w-defter-467` · W-5 dilim 4 (Arcade ⓘ + VOID + kesim kararı + onboarding ölçümü) · orkestra local_a86fa814 · **main'e orkestra alır**
 
 - ⓘ: 🔴 `ffc799b` → 🟢 `bb0db72` `content/info/live/terminal.ts` Arcade sayfaları (`page/board/round/running/pool/history`) yalnız `useArcade` (Server board `me`, girişlerim, izlenen giriş durumu, sonuç satırı); cevap yok/kapalı/oturumsuz/ÇEVRİMDIŞI → ServerLine satırları; `game.arcade` 0. Rol bulgusu: onboarding ArcadeStage aynı ⓘ'leri açıyordu → 🔴 `489c773` → 🟢 `9b2c738` sahne kendi turunu `Info live` ile söyler (`onboarding/arcadeStageInfo.ts`). Nöbet `tests/w-arcade-info-467.test.ts` I1–I6.

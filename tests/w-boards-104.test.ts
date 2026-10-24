@@ -36,7 +36,7 @@ const SHA = '4636f503'
 // ⊇ b8bba9fa; web Blok 186: boards/kesimKayit unchanged, ⓘ terminal.feed), then Server origin/sk (02904ccb ⊇ 220571a1;
 // web Blok 322: ⓘ KARAR 91 straight apostrophe EN + TR and two Server lines, boards/kesimKayit unchanged). The copies are compared
 // with the mirror commit (4636f503 ⊂ MIRROR is checked); the Blok 104 pin stays the origin of the two groups.
-const MIRROR = '5453afec' // Server origin/sk (Blok 426) since Web Blok 449-W (⊇ ebdff89a, Server sk-server-soz-436 since Web Blok 436-W, ⊇ 3db04970, Web Blok 391 ⊇ b0455aec, Web Blok 393 ⊇ a79230ba, Web Blok 386 ⊇ 16c91987, Web Blok 376 ⊇ 02904ccb; boards/kesimKayit unchanged)
+const MIRROR = 'fee80f77' // Server origin/sk (Blok 466) since Web Blok 471 (⊇ 5453afec) · 5453afec: Server origin/sk (Blok 426) since Web Blok 449-W (⊇ ebdff89a, Server sk-server-soz-436 since Web Blok 436-W, ⊇ 3db04970, Web Blok 391 ⊇ b0455aec, Web Blok 393 ⊇ a79230ba, Web Blok 386 ⊇ 16c91987, Web Blok 376 ⊇ 02904ccb; boards/kesimKayit unchanged)
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -89,7 +89,7 @@ describe.skipIf(!PRESENT)(`N1 · boards and kesimKayit are Server Blok 104 copie
     }
   })
 
-  it('source.json names Server 5453afec (⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1 ⊇ b8bba9fa ⊇ 6e300d8a ⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
+  it('source.json names Server fee80f77 (⊇ 5453afec ⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1 ⊇ b8bba9fa ⊇ 6e300d8a ⊇ 9a2ed6a2 ⊇ 8ec9b5c8 ⊇ da66ca27 ⊇ a527bcc7 ⊇ b59befa4 ⊇ 67f42daf ⊇ 4636f503) and info-tr-al --check against it is clean', () => {
     expect(JSON.parse(read('src/content/info/source.json')).server.commit.startsWith(MIRROR)).toBe(true)
     expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA, MIRROR])).not.toThrow()
     const r = (() => {
