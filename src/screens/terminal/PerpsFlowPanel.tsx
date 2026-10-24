@@ -54,15 +54,15 @@ export function PerpsFlowPanel() {
                   layout={!craft}
                   initial={craft ? false : { opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  className={`flex items-center gap-1.5 rounded-sm px-1.5 py-1 ${liquidation ? 'bg-ember/10' : ''} ${liquidation && !craft && e.id === flashId ? 'animate-shake' : ''}`}
+                  className={`flex items-center gap-1 rounded-sm px-1.5 py-1 ${liquidation ? 'bg-ember/10' : ''} ${liquidation && !craft && e.id === flashId ? 'animate-shake' : ''}`}
                 >
-                  <span className={`w-8 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>
+                  <span className={`w-7 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>
                   <span className="w-8 shrink-0 font-bold">{e.marketId}</span>
-                  <span className={`w-14 shrink-0 ${e.side === 'long' ? 'text-data' : 'text-ember'}`}>
+                  <span className={`w-10 shrink-0 ${e.side === 'long' ? 'text-data' : 'text-ember'}`}>
                     {e.side === 'long' ? '↑' : '↓'} {e.leverage}x
                   </span>
-                  <span className="min-w-0 flex-1 text-right font-bold text-amber">{band(e.band, lang)}</span>
-                  <span className="w-8 shrink-0 text-right text-[10px] text-amber-faint">{fmtAgoT(now - Date.parse(e.at))}</span>
+                  <span className="min-w-0 flex-1 whitespace-nowrap text-right text-[10px] font-bold text-amber">{band(e.band, lang)}</span>
+                  <span className="w-9 shrink-0 whitespace-nowrap text-right text-[10px] text-amber-faint">{fmtAgoT(now - Date.parse(e.at))}</span>
                 </motion.li>
               )
             })}

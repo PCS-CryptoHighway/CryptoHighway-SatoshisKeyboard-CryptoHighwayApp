@@ -1,0 +1,104 @@
+[
+  {
+    "state": "acik",
+    "lang": "en",
+    "found": true,
+    "text": "PERPS · LIVE FLOW\nLIVE\ni\n\nLiquidated in 10 min · longs $7.5K · shorts $1.2K\n\nLIQ\nSOL\n↑ 50x\n$5K–$10K\n48s\nOPEN\nBTC\n↓ 10x\n$1K–$5K\n1m\nOPEN\nETH\n↑ 25x\n$10K+\n4m",
+    "rows": 3,
+    "serverState": null,
+    "flowState": "flow",
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "state": "acik",
+    "lang": "tr",
+    "found": true,
+    "text": "PERPS · CANLI AKIŞ\nCANLI\ni\n\n10 dk'da likide olan · long $7,5 B · short $1,2 B\n\nLİK\nSOL\n↑ 50x\n$5 B–$10 B\n58 sn\nAÇIK\nBTC\n↓ 10x\n$1 B–$5 B\n1 dk\nAÇIK\nETH\n↑ 25x\n$10 B+\n4 dk",
+    "rows": 3,
+    "serverState": null,
+    "flowState": "flow",
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "state": "kapali",
+    "lang": "en",
+    "found": true,
+    "text": "PERPS · LIVE FLOW\n…\ni\n\nThe game server has this closed right now.",
+    "rows": 0,
+    "serverState": "closed",
+    "flowState": null,
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "state": "kapali",
+    "lang": "tr",
+    "found": true,
+    "text": "PERPS · CANLI AKIŞ\n…\ni\n\nOyun sunucusu bunu şu an kapalı tutuyor.",
+    "rows": 0,
+    "serverState": "closed",
+    "flowState": null,
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "state": "offline",
+    "lang": "en",
+    "found": true,
+    "text": "PERPS · LIVE FLOW\nOFFLINE\ni\n\nOFFLINE · NOT CONNECTED",
+    "rows": 0,
+    "serverState": "offline",
+    "flowState": null,
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  },
+  {
+    "state": "offline",
+    "lang": "tr",
+    "found": true,
+    "text": "PERPS · CANLI AKIŞ\nÇEVRİMDIŞI\ni\n\nÇEVRİMDIŞI · BAĞLI DEĞİL",
+    "rows": 0,
+    "serverState": "offline",
+    "flowState": null,
+    "jupiter": [
+      "Jupiter"
+    ],
+    "overflow": false,
+    "flowCalls": [
+      "/sk/flow"
+    ],
+    "consoleErrors": []
+  }
+]
