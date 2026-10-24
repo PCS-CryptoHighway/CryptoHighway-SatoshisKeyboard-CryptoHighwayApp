@@ -140,7 +140,11 @@ describe.skipIf(!SERVER_PRESENT)('K · the contract, read from the Server source
     expect(read('src/store/sunucu/deneme.ts')).toMatch(/'trial'/)
   })
   it('K4 every replay refusal code of the service has a player line, EN and TR', () => {
-    const codes = [...DENEME!.matchAll(/HttpError\(\d+, '[^']*', undefined, '([A-Z_]+)'\)/g)].map((x) => x[1]!).filter((c) => c !== 'TRIAL_ALREADY_STARTED')
+    // Web Blok 440: the message may be in any quote (Server KARAR 91, f93d06c5, put "Today's replay is used" in double
+    // quotes and a single-quote-only pattern lost REPLAY_USED); every `new HttpError(` of the service must yield its code.
+    const all = [...DENEME!.matchAll(/new HttpError\(\d+, (?:'[^']*'|"[^"]*"|`[^`]*`), undefined, '([A-Z_]+)'\)/g)].map((x) => x[1]!)
+    expect(all.length).toBe(DENEME!.split('new HttpError(').length - 1)
+    const codes = all.filter((c) => c !== 'TRIAL_ALREADY_STARTED')
     expect(codes.length).toBeGreaterThanOrEqual(4)
     for (const code of codes) for (const lang of ['en', 'tr'] as const) expect(resources[lang]?.appbar?.[`guide.replay.code.${code}`], `${lang} ${code}`).toBeTypeOf('string')
   })
