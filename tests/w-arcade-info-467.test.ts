@@ -139,13 +139,14 @@ describe('I2 · my entries from the server', () => {
     useArcade.setState({
       entries: ok({
         entries: [summary({}), summary({ id: 'e0', status: 'SETTLED', outcome: 'win', profit: 28, payout: 38, jackpot: false }), summary({ id: 'e-1', status: 'VOID', outcome: 'refund', profit: null })],
-        nextCursor: null,
-        winsInARow: 1,
+        nextCursor: 'c2',
+        // The server counts back past this page: its number, not the page's.
+        winsInARow: 4,
       }) as never,
     })
     const rows = page('arcade.history')
     expect(rows[0]).toEqual([L('history.entries'), '3'])
-    expect(rows[1]).toEqual([L('history.streak'), '1'])
+    expect(rows[1]).toEqual([L('history.streak'), '4'])
     expect(rows[2]![1]).toContain('28')
   })
 })
