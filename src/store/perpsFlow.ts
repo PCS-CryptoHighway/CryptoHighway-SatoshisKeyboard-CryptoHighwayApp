@@ -11,8 +11,66 @@ import { chatReact } from './chatRuntime'
 import { getQuote, useWatchSymbols } from './prices'
 import { useGame } from './store'
 import { currentLang } from '../i18n/lang'
+import type { ApiFailure, ApiResult } from '../api/client'
+import { holdPoll } from '../api/poll'
+import { fetchFlow, type Flow } from '../api/sk'
+import { onFrame, wantTopic } from '../api/ws'
+import type { FeedStatus } from '../sim/prices'
 
-// The Jupiter Perps flow at runtime: one book for the whole app, stepped every second while the panel is on screen.
+// ── the game server's flow (DERSLER KARAR 135 a) ────────────────────────────────────────────────────────────────
+// The panel's one source: GET /sk/flow, this game's own big positions and liquidations (anonymous, size as a band),
+// asked while the panel is on screen and at once when the server says the flow moved (WS `sk` topic, `sk:update`
+// with `tur: 'sk:flow'`). 404 is the server's SK_FLOW_ENABLED off ('closed'); no answer is OFFLINE. Nothing is filled
+// in: an empty flow is empty.
+
+export const FLOW_POLL_MS = 10_000
+
+export const useServerFlow = create<{ answer: ApiResult<Flow> | undefined; flashId: string | null }>()(() => ({ answer: undefined, flashId: null }))
+
+export type FlowView =
+  | { state: 'asking' }
+  | { state: 'failed'; failure: { reason: ApiFailure; code?: string } }
+  | { state: 'empty'; flow: Flow }
+  | { state: 'flow'; flow: Flow }
+
+export function flowView(answer: ApiResult<Flow> | undefined): FlowView {
+  if (answer === undefined) return { state: 'asking' }
+  if (!answer.ok) return { state: 'failed', failure: { reason: answer.reason, ...(answer.code ? { code: answer.code } : {}) } }
+  return answer.data.items.length === 0 ? { state: 'empty', flow: answer.data } : { state: 'flow', flow: answer.data }
+}
+
+// LIVE only on the server's answer, OFFLINE only when there was none; closed, signed out or still asking say neither.
+export function flowBadge(answer: ApiResult<Flow> | undefined): FeedStatus {
+  if (answer?.ok) return 'live'
+  return answer && answer.reason === 'offline' ? 'offline' : 'connecting'
+}
+
+const applyFlow = (answer: ApiResult<Flow>) => useServerFlow.setState({ answer })
+
+// A big liquidation on the socket: the row shakes and, in Fun, the clang plays. The world chat line is the server's.
+function onFlowFrame(payload: unknown) {
+  const f = payload as { tur?: unknown; kind?: unknown; large?: unknown; id?: unknown } | null
+  if (f?.tur !== 'sk:flow') return
+  if (f.kind === 'liquidation' && f.large === true && typeof f.id === 'string') {
+    useServerFlow.setState({ flashId: f.id })
+    if (useGame.getState().terminalMode !== 'ranked') play('clang', { gain: 0.25, rate: 1.3 })
+  }
+  void fetchFlow().then(applyFlow)
+}
+
+export function startFlowWatch(): () => void {
+  const stopPoll = holdPoll('sk/flow', FLOW_POLL_MS, fetchFlow, applyFlow, true)
+  const stopTopic = wantTopic('sk')
+  const stopFrames = onFrame('sk:update', onFlowFrame)
+  return () => {
+    stopPoll()
+    stopTopic()
+    stopFrames()
+  }
+}
+
+// ── the browser's generated book (rules/perps-flow) ─────────────────────────────────────────────────────────────
+// Kept for the presenter's whale (PresenterPanel); no screen starts it and the panel never draws it.
 
 export const usePerpsFeed = create<{ events: FlowEvent[]; flashId: string | null }>()(() => ({ events: [], flashId: null }))
 

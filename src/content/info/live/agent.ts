@@ -2,9 +2,8 @@ import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { fmtInt, fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
 import { scopeOf } from '@ch/sk-core/rules/agent'
 import { tierName } from '@ch/sk-core/rules/keyboard'
-import { flowTotals } from '@ch/sk-core/rules/perps-flow'
 import { useChat } from '../../../store/chatRuntime'
-import { usePerpsFeed } from '../../../store/perpsFlow'
+import { useServerFlow } from '../../../store/perpsFlow'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap } from './types'
 
@@ -52,14 +51,18 @@ export const AGENT_LIVE: LiveMap = {
     ['H2O', priceOf(ctx, 'SIM:H2OUSD')],
     ['KEYS', priceOf(ctx, 'SIM:KEYSUSD')],
   ],
-  'perps.flow': (ctx) => {
-    const events = usePerpsFeed.getState().events
-    if (events.length === 0) return [[L('flow.title'), L('flow.offline')]]
-    const totals = flowTotals(events, ctx.now, 10 * 60_000)
+  // The server's flow (GET /sk/flow, KARAR 135 a): its 10-minute liquidation sums, and the big positions it lists as
+  // opened inside that window and still open (a big open already closed is no longer listed).
+  'perps.flow': () => {
+    const answer = useServerFlow.getState().answer
+    if (!answer?.ok) return [[L('flow.title'), L('flow.offline')]]
+    const flow = answer.data
+    const since = Date.parse(flow.at) - flow.windowMs
+    const opens = flow.items.filter((i) => i.kind === 'open' && Date.parse(i.at) >= since).length
     return [
-      [L('flow.longs'), fmtUsdShort(totals.longsUsd, lang())],
-      [L('flow.shorts'), fmtUsdShort(totals.shortsUsd, lang())],
-      [L('flow.opens'), fmtInt(totals.opens, lang())],
+      [L('flow.longs'), fmtUsdShort(flow.liq10m.longs, lang())],
+      [L('flow.shorts'), fmtUsdShort(flow.liq10m.shorts, lang())],
+      [L('flow.opens'), fmtInt(opens, lang())],
     ]
   },
   'social.chat': () => {
