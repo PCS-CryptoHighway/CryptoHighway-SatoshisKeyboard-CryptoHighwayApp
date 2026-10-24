@@ -12,7 +12,7 @@
     "tr": "Henüz yok. Quantum Reforge'da bir klavyeyi Paragon'a dönüştür ya da envanterindeki bir kozmetiği çevir."
   },
   "card.signed": {
-    "en": "signed · session key {{key}}",
-    "tr": "imzalı · oturum anahtarı {{key}}"
+    "en": "signed · server key {{key}}",
+    "tr": "imzalı · sunucu anahtarı {{key}}"
   }
 }

@@ -5,7 +5,8 @@
 F-A the panel no longer starts the watch. F-B the poll goes back to a local feed. F-C the endpoint path moves to the old
 /sk/terminal/flow. F-D closed reads as OFFLINE. F-E LIVE before any answer. F-F the sk:flow frame is not heard. F-G every
 sk:update tur asks again. F-H the sk topic is not subscribed. F-I the panel hard-codes the OFFLINE badge. F-J the info
-sheet reads the local book. F-K the panel calls itself Jupiter again.
+sheet reads the local book. F-K the panel calls itself Jupiter again. F-L the info sheet says OFFLINE without being
+offline (onay 112 SOR-1).
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
@@ -36,6 +37,7 @@ MUTATIONS = [
     ("F-J", "RED", "the info sheet reads the local book (A4)", [(AG, "import { useServerFlow } from '../../../store/perpsFlow'", "import { usePerpsFeed, useServerFlow } from '../../../store/perpsFlow'"),
                                                               (AG, "const answer = useServerFlow.getState().answer", "const answer = usePerpsFeed.getState().events.length > 0 ? useServerFlow.getState().answer : undefined")]),
     ("F-K", "RED", "the panel calls itself Jupiter again (A4)", [(PN, "// Big positions and liquidations among", "// Big positions on Jupiter Perps.\n// Big positions and liquidations among")]),
+    ("F-L", "RED", "the info sheet says OFFLINE for closed/signed out (A5, onay 112)", [(AG, "answer.reason === 'offline' ? L('flow.offline')", "answer.reason !== 'refused' ? L('flow.offline')")]),
     ("C1", "GREEN", "control: a comment in the flow store", [(ST, "export function startFlowWatch", "// control\nexport function startFlowWatch")]),
     ("C2", "GREEN", "control: a comment in the panel", [(PN, "export function PerpsFlowPanel", "// control\nexport function PerpsFlowPanel")]),
 ]

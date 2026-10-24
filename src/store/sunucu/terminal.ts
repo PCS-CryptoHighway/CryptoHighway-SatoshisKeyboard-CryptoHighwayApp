@@ -184,7 +184,7 @@ export async function updateServerTriggers(id: string, patch: TriggerPatch) {
 }
 
 // The server's public key, asked once per session and kept; asked again only when a record names another key.
-async function signingKeyFor(keyId: string | null): Promise<SigningKey | null> {
+export async function signingKeyFor(keyId: string | null): Promise<SigningKey | null> {
   const known = useServerTerminal.getState().signingKey?.data
   if (known && (keyId == null || known.keyId === keyId)) return known
   const r = await fetchSigningKey()
