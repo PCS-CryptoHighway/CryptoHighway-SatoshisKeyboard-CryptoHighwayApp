@@ -81,6 +81,9 @@ const REWORDED_376: readonly string[] = [
   // Web Blok 436-W (KARAR 131; TR read 100; w-soz-436 H1 pins the bytes): the Reforge fail note says used up + spent.
   // The three ⓘ lines it brings are in the computed mirror list above (003f14b → now).
   'en/forge.json recipe.failNote', 'tr/forge.json recipe.failNote',
+  // Web Blok 449-W (Server 426 bf4a04bb, KARAR 123 S2, approval 94-S; i18n-parite + w-ayna-146 A2 pin the bytes): the ors
+  // copy says «reforge işlemi». Its 21 ⓘ lines are in the computed mirror list above (003f14b → now).
+  'tr/ors.json durum.kapali',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
