@@ -61,7 +61,7 @@ describe('V · view helpers', () => {
     expect(view.historyCell({ ...e, status: 'OPEN' })).toEqual({ kind: 'waiting' })
   })
 
-  it('V4 · a settled entry: win/jackpot/loss/refund each play and say their line; VOID says toast.void (the iOS SK desk twin); not settled → null', () => {
+  it('V4 · a settled entry: win/jackpot/loss/refund each play and say their line; VOID says arcade:void.metin (the Server arcade group line, the iOS SK desk bytes); not settled → null', () => {
     const base = { poolId: 'BTC-1m', market: 'BTC', side: 'up', stake: 50, lockAt: new Date(L).toISOString(), closeAt: new Date(L + 5 * MIN).toISOString(), remainingMs: 0, live: true, lockPrice: 1, finalPools: { up: 50, down: 50 }, multiple: 2, payout: null, profit: null, jackpot: null, closePrice: 2, refundedGold: false, streakDays: null } as const
     const win = view.settledEffect({ ...base, status: 'SETTLED', outcome: 'win', winningSide: 'up', profit: 50, payout: 100, jackpot: false })
     expect(win).toMatchObject({ effect: 'win', tone: 'good', title: { key: 'arcadeScreen:toast.won' }, body: { key: 'arcadeScreen:toast.wentUp' } })
@@ -69,22 +69,19 @@ describe('V · view helpers', () => {
     expect(view.settledEffect({ ...base, status: 'SETTLED', outcome: 'win', winningSide: 'down', profit: 900, payout: 950, jackpot: true })).toMatchObject({ effect: 'jackpot', profit: 900, body: { key: 'arcadeScreen:toast.wentDown' } })
     expect(view.settledEffect({ ...base, status: 'SETTLED', outcome: 'loss', winningSide: 'down', profit: -50, payout: 0, jackpot: false })).toMatchObject({ effect: 'loss', tone: 'risk', title: { key: 'arcadeScreen:toast.lost' } })
     expect(view.settledEffect({ ...base, status: 'SETTLED', outcome: 'refund', winningSide: null, profit: 0, payout: 50, jackpot: false })).toMatchObject({ effect: null, tone: 'good', title: { key: 'arcadeScreen:toast.refund' }, body: undefined })
-    expect(view.settledEffect({ ...base, status: 'VOID', outcome: null, winningSide: null, refundedGold: true })).toEqual({ effect: null, tone: 'good', title: { key: 'arcadeScreen:toast.void' }, body: undefined, profit: 0 })
+    expect(view.settledEffect({ ...base, status: 'VOID', outcome: null, winningSide: null, refundedGold: true })).toEqual({ effect: null, tone: 'good', title: { key: 'arcade:void.metin' }, body: undefined, profit: 0 })
     expect(view.settledEffect({ ...base, status: 'LOCKED', lockPrice: 1, price: 2, multiple: 2, streakDays: null } as never)).toBeNull()
   })
 
-  // Blok 467e (orkestra karar 2): the VOID line is the iOS SK desk's twin (SKTurMasasi `sk.arcade.void.metin`, iOS
-  // origin/sk), byte for byte: the Server's VOID gives back the stake and the gold. Its Turkish waits for an approval
-  // reading (tr-pending + the draft row; nothing is written to tr/arcadeScreen.json).
-  it('V4b · toast.void: the iOS twin`s bytes; TR pending, drafted with the twin`s Turkish', async () => {
-    const en = (await import('../src/i18n/en/arcadeScreen.json')).default as Record<string, string>
-    const tr = (await import('../src/i18n/tr/arcadeScreen.json')).default as Record<string, string>
-    const pending = (await import('../src/i18n/tr-pending.json')).default as Record<string, string[]>
-    const draft = (await import('../karne/web/tr-taslak/arcadeScreen.json')).default as Record<string, { en: string; tr: string }>
-    expect(en['toast.void']).toBe('Price could not be measured: stake and gold returned.')
-    expect(tr['toast.void']).toBeUndefined()
-    expect(pending.arcadeScreen).toContain('toast.void')
-    expect(draft['toast.void']).toEqual({ en: 'Price could not be measured: stake and gold returned.', tr: 'Fiyat ölçülemedi: yatırılan ve gold iade edildi.' })
+  // Blok 467e (orkestra karar 2): the VOID line already lives in the Server `arcade` group (web copy src/i18n/*/arcade.json,
+  // w-ns-ayrim R2: one role, one place), the iOS SK desk's bytes (SKTurMasasi `sk.arcade.void.metin`): no new screen line.
+  it('V4b · a VOID result says the Server arcade line, EN and TR shipped; no arcadeScreen copy', async () => {
+    const en = (await import('../src/i18n/en/arcade.json')).default as Record<string, string>
+    const tr = (await import('../src/i18n/tr/arcade.json')).default as Record<string, string>
+    const screen = (await import('../src/i18n/en/arcadeScreen.json')).default as Record<string, string>
+    expect(en['void.metin']).toBe('Price could not be measured: stake and gold returned.')
+    expect(tr['void.metin']).toBe('Fiyat ölçülemedi: yatırılan ve gold iade edildi.')
+    expect(screen['toast.void']).toBeUndefined()
   })
 
   it('V5 · the keys take an entry only for an answered, live round before its lock, not in it yet, not busy', () => {
