@@ -1266,7 +1266,7 @@
   "perps.flow.how.1": "Fiyat likidasyon fiyatını geçince pozisyon likide edilir: long için giriş × (1 - (1 ÷ kaldıraç - %0,2)), short için giriş × (1 + (1 ÷ kaldıraç - %0,2)).",
   "perps.flow.how.2": "Başlık, son 10 dakikada her iki tarafta likide edilen her pozisyonun büyüklüğünü toplar, büyük ya da küçük.",
   "perps.flow.how.3": "Akışı herkes aynı görür; bu yüzden bir bilgidir, bir üstünlük değil. Büyük bir likidasyon dünya sohbetinde de sistem satırı olarak görünür.",
-  "perps.flow.connects.here": "ÇEVRİMDIŞI: oyun sunucusu Perps akışını henüz taşımıyor, bu yüzden panel üretilmiş pozisyon göstermez, boş kalır.",
+  "perps.flow.connects.here": "Oyun sunucusunun akışından canlı. Sunucu kapalı tuttuğunda kapalı; bağlantı yoksa ÇEVRİMDIŞI.",
   "perps.flow.tradeoffs.0": "Sürekli zincir okuması her gün para götürür.",
   "perps.flow.tradeoffs.1": "Bir likidasyon akışı, oyuncuları hareketin peşinden koşmaya kışkırtabilir.",
   "profile.page.title": "Profil",

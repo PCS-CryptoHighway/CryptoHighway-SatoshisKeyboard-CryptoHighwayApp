@@ -143,10 +143,10 @@
       }
     },
     "perps.flow": {
-      "connects.here": "OFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions.",
+      "connects.here": "Live from the game server's flow. Closed while the server keeps it off; OFFLINE when there is no connection.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "ÇEVRİMDIŞI: oyun sunucusu Perps akışını henüz taşımıyor, bu yüzden panel üretilmiş pozisyon göstermez, boş kalır."
+        "connects.here": "Oyun sunucusunun akışından canlı. Sunucu kapalı tuttuğunda kapalı; bağlantı yoksa ÇEVRİMDIŞI."
       }
     },
     "arcade.board": {

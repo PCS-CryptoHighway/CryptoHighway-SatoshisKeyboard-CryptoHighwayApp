@@ -1266,7 +1266,7 @@
   "perps.flow.how.1": "A position is liquidated when the price crosses its liquidation price: entry × (1 - (1 ÷ leverage - 0.2%)) for a long, entry × (1 + (1 ÷ leverage - 0.2%)) for a short.",
   "perps.flow.how.2": "The header adds up the size of every position liquidated on each side over the last 10 minutes, big or small.",
   "perps.flow.how.3": "Everyone sees the same flow, so it is information, not an edge. A big liquidation also appears in world chat as a system line.",
-  "perps.flow.connects.here": "OFFLINE: the game server does not carry the Perps flow yet, so the panel shows nothing rather than generated positions.",
+  "perps.flow.connects.here": "Live from the game server's flow. Closed while the server keeps it off; OFFLINE when there is no connection.",
   "perps.flow.tradeoffs.0": "Continuous on-chain reads cost money every day.",
   "perps.flow.tradeoffs.1": "A liquidation feed can tempt players into chasing moves.",
   "profile.page.title": "Profile",
