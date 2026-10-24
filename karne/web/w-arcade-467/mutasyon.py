@@ -41,7 +41,7 @@ MUTATIONS = [
     ("M-R", "RED", "running ahead is flipped (I2)", [(LT, "price > lock ? 'UP' : 'DOWN'", "price > lock ? 'DOWN' : 'UP'")]),
     ("M-S", "RED", "last pool ignores the result row (I2)", [(LT, "    if (row) return { e, pools: row.pools, multiple: null }", "    if (row && row.entries < 0) return { e, pools: row.pools, multiple: null }")]),
     ("M-T", "RED", "history streak counted in the browser (I2)", [(LT, "[L('history.streak'), fmtInt(winsInARow, lang())]", "[L('history.streak'), fmtInt(entries.filter((e) => e.outcome === 'win').length, lang())]")]),
-    ("M-U", "RED", "a VOID result says nothing again (V4)", [(VW, "  if (s.status === 'VOID') return { effect: null, tone: 'good', title: msg('arcadeScreen:toast.void'), body: undefined, profit: 0 }\n", "")]),
+    ("M-U", "RED", "a VOID result says nothing again (V4)", [(VW, "  if (s.status === 'VOID') return { effect: null, tone: 'good', title: msg('arcade:void.metin'), body: undefined, profit: 0 }\n", "")]),
     ("M-V", "RED", "the onboarding pool sheet loses its own rows (I6)", [(SG, '<Info id="arcade.pool" live={poolSheet} />', '<Info id="arcade.pool" />')]),
     ("C1", "GREEN", "control: a comment in the screen", [(AR, "export function Arcade()", "// control\nexport function Arcade()")]),
     ("C2", "GREEN", "control: a comment in the view helpers", [(VW, "export function runningRound", "// control\nexport function runningRound")]),
