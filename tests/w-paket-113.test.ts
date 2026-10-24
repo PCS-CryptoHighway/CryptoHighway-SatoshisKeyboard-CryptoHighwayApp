@@ -306,7 +306,8 @@ describe('L1 · the Legend reason is the Server’s claim.reasonText (KARAR 84)'
 
 describe('A1 · First Strike’s round and the Arcade desk share their lines (Blok 116 c)', () => {
   const STAGE = read('src/screens/onboarding/ArcadeStage.tsx')
-  const ARCADE = read('src/screens/Arcade.tsx')
+  // Since W-5 (Blok 467) the Arcade's refusal toasts are the store's refusalLine (store/sunucu/arcade.ts).
+  const ARCADE = read('src/screens/Arcade.tsx') + read('src/store/sunucu/arcade.ts')
 
   it('the strike copies are gone (EN, TR, pending)', () => {
     for (const k of ['arcade.pick', 'arcade.toast.already', 'arcade.toast.noFunds', 'arcade.toast.noGold', 'arcade.pool.up', 'arcade.pool.down']) {

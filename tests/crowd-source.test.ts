@@ -150,7 +150,7 @@ const GENERATORS: Array<[string, string]> = [
   ['@ch/sk-core/rules/perps-flow.ts', 'seedBook'],
   ['@ch/sk-core/rules/perps-flow.ts', 'slotOpen'],
   ['@ch/sk-core/rules/perps-flow.ts', 'whaleLiquidation'],
-  ['screens/Arcade.tsx', 'feedLines'],
+  // screens/Arcade.tsx feedLines is gone (W-5, Blok 467): the live-entries box reads the server, which has no feed.
 ]
 
 describe('KARAR 21 source guard: no ungated path to a generated player', () => {

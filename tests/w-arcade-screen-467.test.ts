@@ -129,7 +129,7 @@ describe('S · Arcade.tsx draws the server, nothing of its own', () => {
   const SRC = code('src/screens/Arcade.tsx')
 
   it('S1 · no seeded crowd, made-up board, generated feed, local result fetch or local reward column', () => {
-    for (const bad of [/crowdPools/, /arcadeBoard/, /SIM_CROWD/, /createRng/, /makeHandle/, /fetchRoundResults/, /streakOf/, /nextRound|runningRound\(pool\.market/, /rankReward/, /boardRewardLines/, /worldSeed/, /feedLines/, /poolScale/]) {
+    for (const bad of [/crowdPools/, /arcadeBoard/, /SIM_CROWD/, /createRng/, /makeHandle/, /fetchRoundResults/, /\bstreakOf\(/, /nextRound|runningRound\(pool\.market/, /rankReward/, /boardRewardLines/, /worldSeed/, /feedLines/, /poolScale/]) {
       expect(SRC, String(bad)).not.toMatch(bad)
     }
   })

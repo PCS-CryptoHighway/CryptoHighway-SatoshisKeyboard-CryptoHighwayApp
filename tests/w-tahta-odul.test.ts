@@ -98,7 +98,9 @@ describe('O3 · the screens read the table', () => {
         .map(([at]) => at),
     )
     expect(bad).toEqual([])
-    for (const f of SCREENS) expect(readFileSync(resolve(ROOT, f), 'utf8'), f).toMatch(/boardRewards/)
+    expect(readFileSync(resolve(ROOT, SCREENS[0]), 'utf8')).toMatch(/boardRewards/)
+    // W-5 (Blok 467, orkestra 467d): the Arcade board is the server's, which pays nothing on it → no reward column.
+    expect(readFileSync(resolve(ROOT, SCREENS[1]), 'utf8')).not.toMatch(/boardRewards|rankReward\(/)
   })
 })
 
@@ -150,7 +152,8 @@ describe('O4 · the drawn reward carries the gold', () => {
     for (const f of ['src/screens/Leaderboards.tsx', 'src/screens/Arcade.tsx']) {
       const src = readFileSync(resolve(ROOT, f), 'utf8')
       expect(src, f).not.toMatch(/\} H2O|H2O`|h2oPool\(/)
-      expect(src, f).toMatch(/boardReward(Text|Lines)\(/)
+      // The Arcade board draws no reward (W-5, Blok 467): only Leaderboards formats one.
+      if (f.endsWith('Leaderboards.tsx')) expect(src, f).toMatch(/boardReward(Text|Lines)\(/)
     }
   })
 })
