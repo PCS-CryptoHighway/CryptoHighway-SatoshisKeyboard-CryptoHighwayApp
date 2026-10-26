@@ -5,7 +5,10 @@
 Controls (comments) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first.
-Usage: python3 karne/web/w-arcade-467/mutasyon.py
+Blok 472 adds: the trial step «Arcade result» from the server (`tests/w-arcade-472.test.ts`), the closed desk's M0 rows
+(`tests/w-arcade-masa-472.test.ts`, w-arcade-467 C3) and legal.test's Server arguments (`tests/legal.test.ts`).
+Usage: SK_SERVER_DIR=../Server-sk-448n SK_SERVER_REF=72e1835b python3 karne/web/w-arcade-467/mutasyon.py
+       (SK_SERVER_DIR defaults to ../Server; SK_SERVER_REF is passed on when set)
 """
 import os
 import shutil
@@ -17,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[3]
 AR, VW, ST = "src/screens/Arcade.tsx", "src/screens/arcadeView.ts", "src/store/sunucu/arcade.ts"
 LT, SG = "src/content/info/live/terminal.ts", "src/screens/onboarding/ArcadeStage.tsx"
 FL, API, JP = "src/screens/onboarding/arcadeFlow.ts", "src/api/arcade.ts", "src/screens/onboarding/jump.ts"
-TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts", "tests/w-arcade-info-467.test.ts", "tests/w-arcade-onboarding-467f.test.ts"]
+PG, LG = "src/store/progress.ts", "tests/legal.test.ts"
+TESTS = ["tests/w-arcade-screen-467.test.ts", "tests/w-arcade-store-467.test.ts", "tests/w-tahta-odul.test.ts", "tests/crowd-source.test.ts", "tests/w-paket-113.test.ts", "tests/w-arcade-info-467.test.ts", "tests/w-arcade-onboarding-467f.test.ts",
+         "tests/w-arcade-472.test.ts", "tests/w-arcade-masa-472.test.ts", "tests/w-arcade-467.test.ts", "tests/legal.test.ts"]
 
 MUTATIONS = [
     ("M-A", "RED", "the running round is one round off (V1)", [(VW, "Math.ceil((calledLockAt - now) / roundMs)", "Math.floor((calledLockAt - now) / roundMs)")]),
@@ -52,6 +57,20 @@ MUTATIONS = [
     ("M-AA", "RED", "the next round keeps the old entry (F6)", [(FL, "o().patch({ arcadeRound: null, arcadeEntry: null, arcadeStatus: null })", "o().patch({ arcadeRound: null, arcadeStatus: null })")]),
     ("M-AB", "RED", "the presenter's locked beat has no server status (P1)", [(JP, "arcadeEntry: entry, arcadeStatus: locked", "arcadeEntry: entry, arcadeStatus: null")]),
     ("M-AC", "RED", "the stage's round sheet loses its own rows (I6)", [(SG, '{t(\'strike:arcade.call.title\', { market: round.market })} <Info id="arcade.round" live={roundSheet} />', '{t(\'strike:arcade.call.title\', { market: round.market })} <Info id="arcade.round" />')]),
+    # Blok 472: the trial step from the server, the closed desk, legal.test's Server.
+    ("M-AD", "RED", "a VOID entry does not finish the step (472)", [(PG, "e.status === 'SETTLED' || e.status === 'VOID'", "e.status === 'SETTLED'")]),
+    ("M-AE", "RED", "a locked entry finishes the step (472)", [(PG, "e.status === 'SETTLED' || e.status === 'VOID'", "e.status !== 'OPEN'")]),
+    ("M-AF", "RED", "a followed entry is not read (472)", [(PG, "  if (Object.values(a.followed).some((f) => isFinal(f.data))) return true\n", "")]),
+    ("M-AG", "RED", "the beat's entry counts before its result (472)", [(PG, "return isFinal(useOnboarding.getState().arcadeStatus)", "return useOnboarding.getState().arcadeStatus != null")]),
+    ("M-AH", "RED", "the local ledger is read again (472)", [(PG, "arcadeSettled: arcadeSettled(),", "arcadeSettled: arcadeSettled() || s.arcade.some((e) => e.settlement != null),")]),
+    ("M-AI", "RED", "the closed desk's keys open (472)", [(AR, "chosen={false} disabled />", "chosen={false} disabled={false} />")]),
+    ("M-AJ", "RED", "the closed desk's stakes open (472)", [(AR, '<button key={s} type="button" disabled className=', '<button key={s} type="button" className=')]),
+    ("M-AK", "RED", "the closed desk makes up a countdown (472)", [(AR, ': <b className="text-lg text-amber-dim">—</b>}', ': <b className="text-lg text-amber-dim">{fmtDuration(60_000)}</b>}')]),
+    ("M-AL", "RED", "the closed desk drops the running row (472)", [(AR, "{t('desk.runningCloses', { time: '—' })} ", "")]),
+    ("M-AM", "RED", "the closed desk makes up a ×N (472)", [(AR, "multiple={null}", "multiple={2}")]),
+    ("M-AN", "RED", "the closed desk's entry gold is not the server's (472)", [(VW, "entryGold: DEMO.arcade.entryGold }", "entryGold: 2 }")]),
+    ("M-AO", "RED", "legal.test drops the run's Server ref (472)", [(LG, "  if (env.SK_SERVER_REF) args.push(env.SK_SERVER_REF)\n", "")]),
+    ("C4", "GREEN", "control: a comment in progress", [(PG, "export function pathCheck", "// control\nexport function pathCheck")]),
     ("C3", "GREEN", "control: a comment in the beat's flow", [(FL, "export function stopArcadeFlow", "// control\nexport function stopArcadeFlow")]),
     ("C1", "GREEN", "control: a comment in the screen", [(AR, "export function Arcade()", "// control\nexport function Arcade()")]),
     ("C2", "GREEN", "control: a comment in the view helpers", [(VW, "export function runningRound", "// control\nexport function runningRound")]),
@@ -59,7 +78,7 @@ MUTATIONS = [
 
 
 def tests():
-    r = subprocess.run(["npx", "vitest", "run", *TESTS], cwd=ROOT, env={**os.environ, "SK_SERVER_DIR": str(ROOT.parent / "Server")}, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["npx", "vitest", "run", *TESTS], cwd=ROOT, env={**os.environ, "SK_SERVER_DIR": os.environ.get("SK_SERVER_DIR", str(ROOT.parent / "Server"))}, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     line = next((l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith("Tests")), "Tests ?")
     return r.returncode == 0, line
 

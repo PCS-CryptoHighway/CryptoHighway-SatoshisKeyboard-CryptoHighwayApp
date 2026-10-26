@@ -2,6 +2,16 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-26 · Web Blok 472 — dal `w-arcade-472` (taban `origin/main` 96e18c7) · 467f kuyruğu: deneme adımı «Arcade result» Server'dan + kapalı masa M0 anatomisi + legal.test Server argümanı · orkestra local_0aa15dd8 · Opus 5.5 · High · **main'e orkestra alır**
+
+- (1) legal.test: 🔴 env'li koşu (`SK_SERVER_DIR=../Server-sk-448n SK_SERVER_REF=72e1835b`) 1 kırmızı = ana `../Server` bayat · 🟢 `38caf8f` `mirrorCheckArgs` env'i `yasal-ayna.mjs --check [serverRoot] [rev]` olarak geçirir (REF yalnızsa varsayılan yol açık yazılır); env'siz çağrı bugünkü hâliyle aynı.
+- (2) Deneme adımı: 🔴 `6ca148a` `tests/w-arcade-472.test.ts` 4 kırmızı (yerel defter dolu → true idi) · 🟢 `35c0376` `progress.ts arcadeSettled` = `useArcade` entries SETTLED/VOID · followed final · uyanış `arcadeStatus` final; yerel `game.arcade` okunmaz; cevap yok → false; oturum değişince sıfır.
+- (3) Masa: 🔴 `1490e77` `tests/w-arcade-masa-472.test.ts` (render, EN+TR) · 🟢 `c80ac95` round cevabı yokken masa M0 satırlarını kapalı çizer: «next round locks in —», «running round · closes in —», ServerLine, ▲/▼ disabled («— if it wins»), $10/$50/$100/$500 disabled, «entry 1 gold · no cancel after entry». Değerler `arcadeView.CLOSED_DESK` = sk-core DEMO.arcade = Server `ARCADE_MIKTARLAR`/`ARCADE_GIRIS_GOLD` (w-arcade-467 C3 artık ikisini de sabitler). 467 S2 nöbeti (`Arcade.tsx`'te DEMO.arcade yok) korundu. Seçim cümlesi («Pick a side…») kapalıyken çizilmez: tuşlar kapalıyken eyleme çağırmaz.
+- Yeni TR baytı: **0** (mevcut anahtarlar `{{time}}`/`{{p1}}` = «—»).
+- Mutasyon `karne/web/w-arcade-467/mutasyon.py` **45/45 HELD** (12 yeni RED + 1 kontrol; `karne/web/w-arcade-472/mutasyon-472.log`); betik artık `SK_SERVER_DIR`/`SK_SERVER_REF` env'ini geçirir.
+- Kareler `karne/web/w-arcade-472/` (kare.mjs, kapali/offline/oturumsuz × EN/TR, ekran + masa kırpması, olcum-472.json: taşma 0, hata 0, tuş+miktar disabled).
+- Kanıt: vitest tam `SK_SERVER_DIR=../Server-sk-448n SK_SERVER_REF=72e1835b` **162 süit · 1743 geçti · 10 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata (250 uyarı; +2 aynı türden `['up','down']`) · `npm run build` 0 · crowd-guard ok 0 hit · ad taraması 0.
+
 ## 2026-10-24 · Web Blok 467f — dal `w-defter-467` · W-5 onboarding Arcade → `/sk/onboarding/arcade/*` + dilim 5 kareleri · orkestra local_a86fa814 · **main'e orkestra alır**
 
 - Karar 467f-1 (KARAR 16, dayanak `../DEVIR-WEB-467-ARCADE.md` §467f): Server'ın almadığı ziyaretçi (oturum yok · 401 · 409 ACCOUNT_REQUIRED → hesap cümlesi; 404 → kapalı; cevap yok → ÇEVRİMDIŞI) yerel tur görmez; forge `ServerLine` + «Terminali aç». iOS `SKArcadeHatasi.sinifla`/`SKArcadeKapaliKarti` emsali. Yeni bayt 0.

@@ -1,0 +1,994 @@
+[
+  {
+    "surface": "arcade",
+    "state": "kapali",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      },
+      {
+        "state": "closed",
+        "text": "The game server has this closed right now."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ UP— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "▼ DOWN— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 MIN\ni\n\nBinance · OFFLINE\n—\nnext round locks in —\n\nrunning round · closes in —\ni\n\nThe game server has this closed right now.\n\n▲ UP\n— if it wins\n▼ DOWN\n— if it wins\n$10\n$50\n$100\n$500\nentry 1 gold · no cancel after entry\ni\n\nLIVE ENTRIES\ni\n\nNo other entries yet. They come from the game server.\n\nLAST ROUNDS\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "kapali",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      },
+      {
+        "state": "closed",
+        "text": "Oyun sunucusu bunu şu an kapalı tutuyor."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ YUKARIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "▼ AŞAĞIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 DK\ni\n\nBinance · ÇEVRİMDIŞI\n—\nsonraki tur kilitlenir —\n\nsüren tur · kapanış —\ni\n\nOyun sunucusu bunu şu an kapalı tutuyor.\n\n▲ YUKARI\nkazanırsa —\n▼ AŞAĞI\nkazanırsa —\n$10\n$50\n$100\n$500\ngiriş 1 gold · girişten sonra iptal yok\ni\n\nCANLI GİRİŞLER\ni\n\nHenüz başka giriş yok. Girişler oyun sunucusundan gelir.\n\nSON TURLAR\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "offline",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      },
+      {
+        "state": "offline",
+        "text": "OFFLINE · NOT CONNECTED"
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ UP— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "▼ DOWN— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 MIN\ni\n\nBinance · OFFLINE\n—\nnext round locks in —\n\nrunning round · closes in —\ni\n\nOFFLINE · NOT CONNECTED\n\n▲ UP\n— if it wins\n▼ DOWN\n— if it wins\n$10\n$50\n$100\n$500\nentry 1 gold · no cancel after entry\ni\n\nLIVE ENTRIES\ni\n\nNo other entries yet. They come from the game server.\n\nLAST ROUNDS\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "offline",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      },
+      {
+        "state": "offline",
+        "text": "ÇEVRİMDIŞI · BAĞLI DEĞİL"
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ YUKARIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "▼ AŞAĞIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 DK\ni\n\nBinance · ÇEVRİMDIŞI\n—\nsonraki tur kilitlenir —\n\nsüren tur · kapanış —\ni\n\nÇEVRİMDIŞI · BAĞLI DEĞİL\n\n▲ YUKARI\nkazanırsa —\n▼ AŞAĞI\nkazanırsa —\n$10\n$50\n$100\n$500\ngiriş 1 gold · girişten sonra iptal yok\ni\n\nCANLI GİRİŞLER\ni\n\nHenüz başka giriş yok. Girişler oyun sunucusundan gelir.\n\nSON TURLAR\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [
+      "/sk/arcade/pools",
+      "/sk/arcade/entries",
+      "/sk/arcade/board"
+    ],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "oturumsuz",
+    "lang": "en",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      },
+      {
+        "state": "signed-out",
+        "text": "Connect your account with Apple or Google first."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ UP— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "▼ DOWN— if it wins",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 MIN\ni\n\nBinance · OFFLINE\n—\nnext round locks in —\n\nrunning round · closes in —\ni\n\nConnect your account with Apple or Google first.\n\n▲ UP\n— if it wins\n▼ DOWN\n— if it wins\n$10\n$50\n$100\n$500\nentry 1 gold · no cancel after entry\ni\n\nLIVE ENTRIES\ni\n\nNo other entries yet. They come from the game server.\n\nLAST ROUNDS\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [],
+    "errors": []
+  },
+  {
+    "surface": "arcade",
+    "state": "oturumsuz",
+    "lang": "tr",
+    "serverLines": [
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      },
+      {
+        "state": "signed-out",
+        "text": "Önce hesabını Apple ya da Google ile bağla."
+      }
+    ],
+    "beat": null,
+    "overflow": false,
+    "terminalKey": false,
+    "desk": {
+      "buttons": [
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "▲ YUKARIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "▼ AŞAĞIkazanırsa —",
+          "disabled": true
+        },
+        {
+          "text": "$10",
+          "disabled": true
+        },
+        {
+          "text": "$50",
+          "disabled": true
+        },
+        {
+          "text": "$100",
+          "disabled": true
+        },
+        {
+          "text": "$500",
+          "disabled": true
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        },
+        {
+          "text": "i",
+          "disabled": false
+        }
+      ],
+      "text": "BITCOIN · 1 DK\ni\n\nBinance · ÇEVRİMDIŞI\n—\nsonraki tur kilitlenir —\n\nsüren tur · kapanış —\ni\n\nÖnce hesabını Apple ya da Google ile bağla.\n\n▲ YUKARI\nkazanırsa —\n▼ AŞAĞI\nkazanırsa —\n$10\n$50\n$100\n$500\ngiriş 1 gold · girişten sonra iptal yok\ni\n\nCANLI GİRİŞLER\ni\n\nHenüz başka giriş yok. Girişler oyun sunucusundan gelir.\n\nSON TURLAR\ni"
+    },
+    "terminalKeyGoesTo": null,
+    "calls": [],
+    "errors": []
+  },
+  {
+    "m0": "arcade",
+    "opened": true
+  }
+]
