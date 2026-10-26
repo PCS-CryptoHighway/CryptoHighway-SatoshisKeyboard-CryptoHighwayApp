@@ -7,14 +7,12 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ledgerBut475 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T
 type Row = { w: string; id: string; en: string; tr: string; hukum: 'ONAY' | 'DÜZELT' }
 const record = json<{ kaynak: string; anlik: string; satirlar: Row[] }>('karne/web/tr-onay-6/okuma.json')
-// Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name.
-const ledger = () => Object.entries(ledgerBut475()).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
+const ledger = () => Object.entries(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))
 const line = (lang: 'en' | 'tr', id: string) => {
   const [ns, k] = id.split(':') as [string, string]
   return json<Record<string, string>>(`src/i18n/${lang}/${ns}.json`)[k]

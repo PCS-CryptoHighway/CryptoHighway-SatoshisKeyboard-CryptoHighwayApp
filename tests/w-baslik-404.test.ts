@@ -11,7 +11,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ledgerBut475 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -31,7 +30,7 @@ describe('B · Manipulation chart lines', () => {
     expect(read(MANIP)).toContain("title: `${p.side.toUpperCase()} ENTRY`")
   })
   it('L no new TR line: the ledger is empty', () => {
-    expect(ledgerBut475()).toEqual({}) // Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
   })
 })
 

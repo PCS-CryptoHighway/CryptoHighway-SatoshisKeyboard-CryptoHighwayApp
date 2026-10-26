@@ -79,23 +79,15 @@ const record436 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne
 // (iOS 469) are byte-equal to twins TR reads 116, 113/106 and 118 approved: karne/web/w-ayna-471/okuma.json (Blok 401 pattern).
 const record471 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-ayna-471/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471). */
+// Web Blok 475 (2026-10-26, TR read 118 §B/§E): four roll rows say «atış» and two m4 EN rows name Quantum Reforge; TR
+// read 120 approved all six (an independent reader; KARAR 81 c): karne/web/w-zar-475/okuma.json; the ledger is empty again
+// and the named exception that held the four TR rows is gone.
+const record475 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-zar-475/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
 
-// Web Blok 475 (2026-10-26, TR read 118 §B/§E): four roll rows with no iOS / RN twin say «atış». New TR bytes, listed
-// unapproved for the independent read (onay 120); the empty-ledger pins count them out by name.
-export const BLOK_475_ROWS: readonly string[] = ['m4:items.log.checked', 'packs:recent.meta', 'packs:recent.meta.soldBack', 'liveForge:dice.untilReveal']
-
-/** The unapproved ledger without the Blok 475 rows. */
-export function ledgerBut475(): Record<string, string[]> {
-  const out: Record<string, string[]> = {}
-  for (const [ns, ks] of Object.entries(current)) {
-    const rest = ks.filter((k) => !BLOK_475_ROWS.includes(`${ns}:${k}`))
-    if (rest.length) out[ns] = rest
-  }
-  return out
-}

@@ -4,11 +4,12 @@
 //   Z1 the seven rows, byte for byte (EN + TR)
 //   Z2 m4 EN has no bare «forge»
 //   Z3 the roll rows say «atış», none «zar»; the dice rows still say «zar»
-//   Z4 the four new TR rows wait in the unapproved ledger (BLOK_475_ROWS) for the independent read
+//   Z4 TR read 120 approved the six rows (KARAR 81 c): the record is what ships; the ledger is empty, the exception gone
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_475_ROWS } from './helpers/tr-onay'
+import { listedOrRead } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T
@@ -62,12 +63,20 @@ describe('Z · Web Blok 475: roll is «atış», EN says Quantum Reforge', () =>
     }
     for (const id of DICE) expect(value('tr', id), id).toMatch(ZAR)
   })
-  it('Z4 the new TR rows wait in the unapproved ledger', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    expect([...BLOK_475_ROWS].sort()).toEqual([...ROLL].sort())
-    for (const id of BLOK_475_ROWS) {
-      const [ns, k] = id.split(':') as [string, string]
-      expect(ledger[ns] ?? [], id).toContain(k)
+  it('Z4 TR read 120 approved the six rows: the record is what ships; the ledger is empty, the exception gone', () => {
+    const r = json<{ anlik: string; kaynak: string; satirlar: Array<{ id: string; hukum: string; en: string; tr: string; sha256: string }> }>('karne/web/w-zar-475/okuma.json')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-120-WEB-475-ZAR-2026-10-26\.md/)
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(ROWS).sort())
+    const sha12 = (v: string) => createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)
+    for (const x of r.satirlar) {
+      expect(x.hukum, x.id).toBe('ONAY')
+      expect(value('en', x.id), x.id).toBe(x.en)
+      expect(value('tr', x.id), x.id).toBe(x.tr)
+      expect(sha12(value('tr', x.id) ?? ''), x.id).toBe(x.sha256)
+      const [ns, k] = x.id.split(':') as [string, string]
+      expect(listedOrRead(ns, k), x.id).toBe(true)
     }
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(readFileSync(join(ROOT, 'tests/helpers/tr-onay.ts'), 'utf8')).not.toMatch(/BLOK_475_ROWS|ledgerBut475/)
   })
 })

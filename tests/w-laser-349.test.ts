@@ -42,7 +42,6 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
-import { ledgerBut475 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -584,7 +583,7 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
     )
   })
   it('O2 the ledger is empty (TR reads 57-60) and no named row set is left in the helper', () => {
-    expect(ledgerBut475()).toEqual({}) // Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_|D1_)?ROWS/)
   })
 })

@@ -1,0 +1,55 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-120-WEB-475-ZAR-2026-10-26.md (proje kökü; bağımsız okur, KARAR 81 c)",
+  "anlik": "a162614",
+  "not": "Onay 120: 6 ONAY · 0 DÜZELT. Dört TR satırı defterden çıktı ({}); BLOK_475_ROWS / ledgerBut475 istisnası kaldırıldı.",
+  "satirlar": [
+    {
+      "id": "m4:code.FORGE_NOT_OPEN",
+      "hukum": "ONAY",
+      "en": "this needs Quantum Reforge's verifiable dice",
+      "tr": "bunun için Quantum Reforge'un doğrulanabilir zarı gerekir",
+      "sha256": "54df4b22013f",
+      "sha256_en": "1b2fa41220ed"
+    },
+    {
+      "id": "m4:mf.dropsPending",
+      "hukum": "ONAY",
+      "en": "Cosmetic drops recorded: {{n}}. They reach your inventory when the Quantum Reforge opens.",
+      "tr": "Kaydedilen kozmetik düşüşler: {{n}}. Quantum Reforge açılınca envanterine ulaşırlar.",
+      "sha256": "d327fb8d2ae8",
+      "sha256_en": "8c7bbd309eb2"
+    },
+    {
+      "id": "m4:items.log.checked",
+      "hukum": "ONAY",
+      "en": "Revealed rolls recomputed in this browser: {{valid}}/{{checked}} valid",
+      "tr": "Açıklanan atışlar bu tarayıcıda yeniden hesaplandı: {{valid}}/{{checked}} geçerli",
+      "sha256": "e8bee1471902",
+      "sha256_en": "0fc97d7ae022"
+    },
+    {
+      "id": "packs:recent.meta",
+      "hukum": "ONAY",
+      "en": "roll {{roll}} · nonce {{nonce}}",
+      "tr": "atış {{roll}} · nonce {{nonce}}",
+      "sha256": "e1b3d2dcc934",
+      "sha256_en": "0c9a8c3fee04"
+    },
+    {
+      "id": "packs:recent.meta.soldBack",
+      "hukum": "ONAY",
+      "en": "roll {{roll}} · nonce {{nonce}} · sold back",
+      "tr": "atış {{roll}} · nonce {{nonce}} · geri satıldı",
+      "sha256": "fec4aea36204",
+      "sha256_en": "bd5cbaa30c40"
+    },
+    {
+      "id": "liveForge:dice.untilReveal",
+      "hukum": "ONAY",
+      "en": "Rolls until the seed is revealed",
+      "tr": "Tohum açıklanana dek kalan atış",
+      "sha256": "062dc73820f4",
+      "sha256_en": "7ce07bc1f531"
+    }
+  ]
+}
