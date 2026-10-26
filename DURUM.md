@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-26 · Web Blok 481 — dal `w-zar-481` (taban `origin/main` 41552d9) · Packs roll = «atış» (onay 120 Y-1, KARAR 57 eki) · Server ikizi `sk-server-zar-481` fa9206fc · orkestra local_8eeff0df · Opus 5.5 · High · **main'e orkestra alır; TR onay okuması bekliyor**
+
+- 🔴 `8b32823` `tests/w-zar-481.test.ts` 3/3 kırmızı → 🟢 `9f5cd55`: TR `packs:header.blurb` «doğrulanabilir atışlar» · `header.blurbServer` «bir atış» · `recent.empty` «Açılışların atışı ve nonce'uyla burada görünür.»; `paket.json` + `source.json` `info-tr-al` ile Server fa9206fc'den (alt · defterBos · defterBosKapi; ⓘ metni aynı). EN değişmedi.
+- **Defter:** 6 yeni TR satırı `tr-onaysiz.json`ta (KARAR 81 c); boş-defter çivileri `BLOK_481_ROWS` / `ledgerBut481()` ile adla ayırır (475 emsali; onay inince kalkar). Ayna sha çivileri fee80f77 → fa9206fc; `w-paket-113` P1 üç sonraki Server satırını `SONRA_481` ile adlandırır; `w-laser-349` FORGE_DICE ve `w-kesme-330` K3 taşınan satırları adlar. Bayt tablosu `../TR-481-BAYTLAR.md`.
+- **Kanıt:** vitest tam `SK_SERVER_DIR=../Server-zar-481 SK_SERVER_REF=fa9206fc` **164 dosya · 1750 ✓ · 10 atlandı · 0 ✕** · tsc 0 · eslint 0 hata (250 uyarı, değişmedi) · `npm run build` 0 + crowd-guard 0 hit · mutasyon 4/4 kırmızı (zar geri ×2, defter satırı, başka satıra zar), K0/K1 yeşil · ad taraması 0.
+- **Kare** `karne/web/w-zar-481/` (kare.mjs, 393 EN+TR + M0 packs): başlık «…bir atış…» / «a roll…», taşma 0, hata 0. `recent.empty` / `paket:*` kartı oturum + yerel Server ister → **ölçülemedi**.
+
 ## 2026-10-26 · Web Blok 477 — dal `w-ayna-477` (taban `origin/main` 6ddf0bb) · Server 476 feragat aynası (onay 121 B12 · B13) · Server sk 6b5e1840 · orkestra local_0aa15dd8 · Opus 5.5 · High · **main'e orkestra alır**
 
 - `src/content/legal/disclaimer.mirror.json` `node scripts/yasal-ayna.mjs ../Server-sk-476n 6b5e1840` ile yeniden üretildi: TR «Gerçek işlem, transfer» (B12) · «gerçek dünya işlem sonucu» (B13). `--check` önce 🔴 «differs» → «equal to Server 6b5e1840». EN değişmedi.
