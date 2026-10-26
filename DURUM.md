@@ -6,6 +6,7 @@
 
 - `src/content/legal/disclaimer.mirror.json` `node scripts/yasal-ayna.mjs ../Server-sk-476n 6b5e1840` ile yeniden üretildi: TR «Gerçek işlem, transfer» (B12) · «gerçek dünya işlem sonucu» (B13). `--check` önce 🔴 «differs» → «equal to Server 6b5e1840». EN değişmedi.
 - `tests/fixtures/sk-api/app-disclaimer-tr.json` aynı iki söz (Server cevabı fikstürü).
+- **Kabul:** vitest tam `SK_SERVER_DIR=../Server-sk-476n SK_SERVER_REF=6b5e1840` → 163 dosya · 1747 ✓ · 0 ✕ (10 atlanan). Ad taraması 0. Arayüz kodu değişmedi (yalnız yedek metin + fikstür); tarayıcı karesi alınmadı.
 
 ## 2026-10-26 · Web Blok 472 — dal `w-arcade-472` (taban `origin/main` 96e18c7) · 467f kuyruğu: deneme adımı «Arcade result» Server'dan + kapalı masa M0 anatomisi + legal.test Server argümanı · orkestra local_0aa15dd8 · Opus 5.5 · High · **main'e orkestra alır**
 
