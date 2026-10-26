@@ -33,6 +33,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
+import { ledgerBut481 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -42,7 +43,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
 const SK = '02904ccb' // Server origin/sk when 325 was written (the narrowed page's Server; B4 measures the mechanism there)
-const SK_NOW = 'fee80f77' // Server origin/sk (Blok 466), the commit the ⓘ mirror holds (since Web Blok 471; 5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376) (src/content/info/source.json)
+const SK_NOW = 'fa9206fc' // fa9206fc since Web Blok 481 (Server sk-server-zar-481, Blok 481 ⊇ fee80f77) · fee80f77: Server origin/sk (Blok 466), the commit the ⓘ mirror holds (since Web Blok 471; 5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376) (src/content/info/source.json)
 const KUNYE_313 = '7e0b755d' // Server-kunye-ucu-313
 const show = (sha: string, path: string): string | null => {
   try {
@@ -176,7 +177,7 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerBut481()).toEqual({}) // Web Blok 481 rows (BLOK_481_ROWS, onay pending) counted out by name
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })

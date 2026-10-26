@@ -39,6 +39,11 @@ import { cryptoMarket, type EventMarket } from '@ch/sk-core/rules/events'
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const SHA = 'b59befa4'
+const SONRA_481: Record<string, string> = {
+  alt: 'Açık oranlar, doğrulanabilir atışlar, açılışta %85 geri.',
+  defterBos: "Açılışların atışı ve nonce'uyla burada görünür.",
+  defterBosKapi: 'Atışlar nasıl doğrulanır ›',
+}
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -81,7 +86,11 @@ afterAll(() => {
 
 describe.skipIf(!PRESENT)(`P1 · the paket group is Server Blok 113 (${SHA})`, () => {
   it('src/i18n/{en,tr}/paket.json are the Server files verbatim (keys, values, order)', () => {
-    for (const lang of LANGS) expect(Object.entries(resources[lang].paket ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'paket')))
+    // Server Blok 481 (fa9206fc; TR read 120 Y-1) moved three TR rows to «atış»: they are the later Server's, named here
+    // (w-info-101 P1 checks the whole group against source.json's commit); every other row is still b59befa4's.
+    const later: Record<string, Record<string, string>> = { en: {}, tr: SONRA_481 }
+    for (const lang of LANGS)
+      expect(Object.entries(resources[lang].paket ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'paket')).map(([k, v]) => [k, later[lang]?.[k] ?? v]))
   })
 
   it('the Cosmetic Pack line says tuş kapakları, and the Y4 open exception is gone', () => {

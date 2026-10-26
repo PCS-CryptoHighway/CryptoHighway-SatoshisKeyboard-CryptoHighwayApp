@@ -16,10 +16,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
+import { ledgerBut481 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const SHA = 'fee80f77' // Server origin/sk (Blok 466) since Web Blok 471 (5453afec = Server origin/sk (Blok 426) since Web Blok 449-W (ebdff89a = Server sk-server-soz-436 since Web Blok 436-W (3db04970 since Web Blok 391 (b0455aec since Web Blok 393 (a79230ba since Web Blok 386 (16c91987 since Web Blok 376) (was 02904ccb = Server Blok 206; the A2 line holds there too)
+const SHA = 'fa9206fc' // fa9206fc since Web Blok 481 (Server sk-server-zar-481, Blok 481 ⊇ fee80f77) · fee80f77: Server origin/sk (Blok 466) since Web Blok 471 (5453afec = Server origin/sk (Blok 426) since Web Blok 449-W (ebdff89a = Server sk-server-soz-436 since Web Blok 436-W (3db04970 since Web Blok 391 (b0455aec since Web Blok 393 (a79230ba since Web Blok 386 (16c91987 since Web Blok 376) (was 02904ccb = Server Blok 206; the A2 line holds there too)
 const PRESENT = serverPresent(SERVER)
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
@@ -47,7 +48,7 @@ describe(`A · the web mirrors Server Blok 206 (${SHA})`, () => {
 
 describe('L · DENETIM-TR-ONAY-4 §L WEB', () => {
   it('L1 the ledger is empty (W1–W5 out here; the three §G-5 lines out after DENETIM-TR-ONAY-6 §C)', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerBut481()).toEqual({}) // Web Blok 481 rows (BLOK_481_ROWS, onay pending) counted out by name
   })
   it('L2 order.optional is the iOS E1 Turkish, not pending', () => {
     expect(cat('tr', 'terminalScreen')['order.optional']).toBe('Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır')

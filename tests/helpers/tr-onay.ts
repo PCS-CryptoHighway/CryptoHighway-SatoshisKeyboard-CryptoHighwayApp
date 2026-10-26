@@ -91,3 +91,17 @@ export function listedOrRead(ns: string, k: string): boolean {
 }
 
 
+// Web Blok 481 (2026-10-26, TR read 120 Y-1): the Packs roll rows say «atış» — three web packs rows and the three Server
+// paket rows the web mirrors (Server Blok 481). New TR bytes, listed unapproved for the independent read; the
+// empty-ledger pins count them out by name.
+export const BLOK_481_ROWS: readonly string[] = ['packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty', 'paket:alt', 'paket:defterBos', 'paket:defterBosKapi']
+
+/** The unapproved ledger without the Blok 481 rows. */
+export function ledgerBut481(): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  for (const [ns, ks] of Object.entries(current)) {
+    const rest = ks.filter((k) => !BLOK_481_ROWS.includes(`${ns}:${k}`))
+    if (rest.length) out[ns] = rest
+  }
+  return out
+}

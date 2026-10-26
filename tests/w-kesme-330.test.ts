@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerBut481 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -101,6 +102,9 @@ const REWORDED_376: readonly string[] = [
   // Web Blok 475 (TR read 118 §B/§E, no iOS/RN twin; tests/w-zar-475.test.ts pins the bytes): EN names Quantum Reforge, the roll says «atış».
   'en/m4.json code.FORGE_NOT_OPEN', 'en/m4.json mf.dropsPending', 'tr/m4.json items.log.checked',
   'tr/packs.json recent.meta', 'tr/packs.json recent.meta.soldBack', 'tr/liveForge.json dice.untilReveal',
+  // Web Blok 481 (TR read 120 Y-1; tests/w-zar-481.test.ts pins the bytes): the Packs roll rows say «atış».
+  'tr/packs.json header.blurb', 'tr/packs.json header.blurbServer', 'tr/packs.json recent.empty',
+  'tr/paket.json alt', 'tr/paket.json defterBos', 'tr/paket.json defterBosKapi',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
@@ -243,7 +247,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     })
   }
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    expect(Object.values(ledgerBut481()).flat()).toEqual([]) // Web Blok 481 rows (onay pending) counted out by name
   })
 })
 

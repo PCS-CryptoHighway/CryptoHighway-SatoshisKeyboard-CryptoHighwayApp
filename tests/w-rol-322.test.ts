@@ -31,6 +31,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerBut481 } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -40,7 +41,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = 'fee80f77' // Server origin/sk (Blok 466), the ⓘ mirror since Web Blok 471 (5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
+const SK_PIN = 'fa9206fc' // fa9206fc since Web Blok 481 (Server sk-server-zar-481, Blok 481 ⊇ fee80f77) · fee80f77: Server origin/sk (Blok 466), the ⓘ mirror since Web Blok 471 (5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
@@ -113,7 +114,7 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
   })
   it('the ledger is empty', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    const ledger = ledgerBut481() // Web Blok 481 rows (BLOK_481_ROWS, onay pending) counted out by name
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {
@@ -157,7 +158,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server fee80f77 (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server fa9206fc (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the named Server rewrites)', () => {
