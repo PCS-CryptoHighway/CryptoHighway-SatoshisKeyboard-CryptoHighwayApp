@@ -36,6 +36,6 @@
   "recent.title": "SON AÇILIŞLAR",
   "recent.empty": "Açılışların zarı ve nonce'uyla burada görünür.",
   "recent.scrolls": "{{copy}} Copy · {{boost}} Boost",
-  "recent.meta": "zar {{roll}} · nonce {{nonce}}",
-  "recent.meta.soldBack": "zar {{roll}} · nonce {{nonce}} · geri satıldı"
+  "recent.meta": "atış {{roll}} · nonce {{nonce}}",
+  "recent.meta.soldBack": "atış {{roll}} · nonce {{nonce}} · geri satıldı"
 }

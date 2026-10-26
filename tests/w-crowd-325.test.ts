@@ -33,6 +33,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
+import { ledgerBut475 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -176,7 +177,7 @@ describe('Blok 325 (b) · one role, one word: the item bid «teklif», the book 
     expect(r.satirlar.every((x) => x.hukum === 'ONAY')).toBe(true)
     const snap = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${r.anlik}:src/i18n/tr-onaysiz.json`], { encoding: 'utf8' })) as Record<string, string[]>
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerBut475()).toEqual({}) // Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const (BLOK_325_ROWS|LATER_ROWS)/)
   })
 })

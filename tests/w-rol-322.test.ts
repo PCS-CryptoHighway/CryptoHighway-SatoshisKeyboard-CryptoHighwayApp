@@ -31,6 +31,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerBut475 } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -113,7 +114,7 @@ describe('R3 · the three new TR lines were read (TR read 41) and left the ledge
     expect(r.satirlar.map((x) => x.id)).toEqual(Object.entries(snap).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`)))
   })
   it('the ledger is empty', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
+    const ledger = ledgerBut475() // Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name
     expect(Object.entries(ledger).flatMap(([ns, ks]) => ks.map((k) => `${ns}:${k}`))).toEqual([])
   })
   it('none is pending', () => {

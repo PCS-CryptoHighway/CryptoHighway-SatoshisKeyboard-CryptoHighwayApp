@@ -42,6 +42,7 @@ import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
 import { serverPresent } from './helpers/server'
+import { ledgerBut475 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -583,7 +584,7 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
     )
   })
   it('O2 the ledger is empty (TR reads 57-60) and no named row set is left in the helper', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerBut475()).toEqual({}) // Web Blok 475 rows (BLOK_475_ROWS, onay 120) counted out by name
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_|D1_)?ROWS/)
   })
 })
@@ -678,10 +679,12 @@ const DROP_ROLL: readonly string[] = [
 ]
 // «zar» is free in the forge / pack dice role (KARAR 57: the word's other meaning; onay 58 §D-3), by name.
 const FORGE_DICE: readonly string[] = [
-  'forge:fairness.title', 'lfk:detail.dice', 'liveForge:dice.untilReveal',
-  'livePlay:diceNonce', 'm4:code.FORGE_NOT_OPEN', 'm4:items.log.checked',
-  'ors:adalet.taahhutyok', 'packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty', 'packs:recent.meta',
-  'packs:recent.meta.soldBack', 'paket:alt', 'paket:defterBos', 'paket:defterBosKapi',
+  'forge:fairness.title', 'lfk:detail.dice',
+  'livePlay:diceNonce', 'm4:code.FORGE_NOT_OPEN',
+  'ors:adalet.taahhutyok', 'packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty',
+  'paket:alt', 'paket:defterBos', 'paket:defterBosKapi',
+  // Web Blok 475 (TR read 118 §B/§E): liveForge:dice.untilReveal, m4:items.log.checked and packs:recent.meta(.soldBack)
+  // count or show the roll, not the dice: they say «atış» now (tests/w-zar-475.test.ts Z3).
 ]
 // «zar» as a word stem, not «zarar» (loss): Turkish-aware, letters by Unicode class
 const ZAR = /(?<!\p{L})zar(?!ar)/iu

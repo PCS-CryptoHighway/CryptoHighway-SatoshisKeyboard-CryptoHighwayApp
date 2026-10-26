@@ -59,7 +59,7 @@
   "items.log.plusOk": "+{{plus}} · atış {{roll}}, {{chance}} altında · {{gold}} gold",
   "items.log.plusFail": "+ tutmadı · atış {{roll}}, {{chance}} altı gerekiyordu · {{gold}} gold",
   "items.log.reforge": "Reforge oldu · {{affix}} · {{gold}} gold",
-  "items.log.checked": "Açılan zarlar bu tarayıcıda yeniden hesaplandı: {{valid}}/{{checked}} geçerli",
+  "items.log.checked": "Açıklanan atışlar bu tarayıcıda yeniden hesaplandı: {{valid}}/{{checked}} geçerli",
   "items.log.empty": "Bu eşyada henüz + ya da reforge yok.",
   "focus.serverNote": "Yatırılan $1.000 ve batarya oyun hesabından gelir; her işlem canlı fiyatla oyun sunucusunun terminalinden geçer.",
   "focus.notStarted": "Oyun sunucusu seans başlatmadı: {{why}}.",

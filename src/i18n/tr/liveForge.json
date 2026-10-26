@@ -8,7 +8,7 @@
   "dice.hash": "Taahhüt edilen tohum hash'i",
   "dice.seed": "Senin tohumun",
   "dice.nonce": "Sıradaki nonce",
-  "dice.untilReveal": "Tohum açıklanana dek kalan zar",
+  "dice.untilReveal": "Tohum açıklanana dek kalan atış",
   "weight.keyboards": "Klavyelerin forge KEYS'i",
   "weight.locked": "Oylar için kilitli",
   "weight.wallet": "Cüzdandaki KEYS",
