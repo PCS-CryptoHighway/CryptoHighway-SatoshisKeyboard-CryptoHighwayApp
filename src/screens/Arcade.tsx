@@ -36,7 +36,7 @@ import {
 } from '../store/sunucu/arcade'
 import type { Answer } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
-import { failedKey, historyCell, keysOpen, marketName, poolMinutes, runningRound, settledEffect, streakOfAnswer, stripOf } from './arcadeView'
+import { CLOSED_DESK, failedKey, historyCell, keysOpen, marketName, poolMinutes, runningRound, settledEffect, streakOfAnswer, stripOf } from './arcadeView'
 import { currentLang } from '../i18n/lang'
 
 // W-5 (DERSLER KARAR 135 b): the Arcade as the game server keeps it (store/sunucu/arcade.ts). Pools, rounds, entries,
@@ -132,7 +132,7 @@ function PoolCard({ pool, now, selected, list, mine, onSelect }: { pool: ArcadeP
   )
 }
 
-function SideButton({ side, multiple, onPick, chosen, disabled }: { side: ArcadeSide; multiple: number; onPick: (s: ArcadeSide) => void; chosen: boolean; disabled: boolean }) {
+function SideButton({ side, multiple, onPick, chosen, disabled }: { side: ArcadeSide; multiple: number | null; onPick: (s: ArcadeSide) => void; chosen: boolean; disabled: boolean }) {
   const up = side === 'up'
   const { t } = useTranslation('arcadeScreen')
   return (
@@ -144,7 +144,7 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
       className={`flex flex-col items-center rounded-lg border-2 px-3 py-3 font-bold shadow-[0_6px_0_var(--color-key-shadow)] ${up ? 'border-data text-data' : 'border-ember text-ember'} ${chosen ? 'bg-amber/15' : 'bg-panel-2'} ${disabled && !chosen ? 'opacity-35' : ''}`}
     >
       <span className="text-xl tracking-[0.25em]">{up ? `▲ ${t('arcade:up')}` : `▼ ${t('arcade:down')}`}</span>
-      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('arcade:kat', { p1: fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
+      <span className="mt-1 text-xs font-normal tabular-nums text-amber">{t('arcade:kat', { p1: multiple == null ? '—' : fmtMultiplier(multiple, currentLang(), { min: 2, max: 2 }) })}</span>
     </motion.button>
   )
 }
@@ -236,17 +236,41 @@ function RoundDesk({ pool, now, list, mine }: { pool: ArcadePool; now: number; l
 
       <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
         <span className="font-forge text-3xl font-bold tabular-nums text-amber">{price != null ? `$${fmtPrice(price, currentLang())}` : '—'}</span>
-        {round && (
-          <span className="text-right text-xs tabular-nums">
-            <span className="text-amber-dim">{t('desk.nextLocksIn')}</span>
-            <b className={`text-lg ${secondsToLock <= 5 ? 'text-ember' : 'text-amber'}`}>{fmtDuration(lockAt - now)}</b>
-          </span>
-        )}
+        <span className="text-right text-xs tabular-nums">
+          <span className="text-amber-dim">{t('desk.nextLocksIn')}</span>
+          {round ? <b className={`text-lg ${secondsToLock <= 5 ? 'text-ember' : 'text-amber'}`}>{fmtDuration(lockAt - now)}</b> : <b className="text-lg text-amber-dim">—</b>}
+        </span>
       </div>
 
       <Sparkline points={points} baseline={runningLock} height={64} className="mt-1" />
       {!round ? (
-        <ServerLine failure={card === 'closed' ? { reason: 'closed' } : !card ? list?.failure : roundAnswer?.failure} className="mt-2" />
+        // No round answered: the desk keeps every row (M0 anatomy, plan §0.3), closed. Times and ×N say «—»; the
+        // stakes and the entry gold are CLOSED_DESK (arcadeView.ts: the values the server reads), drawn disabled.
+        <>
+          <p className="flex items-center text-[11px] tabular-nums">
+            <span className="flex items-center gap-1 text-amber-dim">
+              {t('desk.runningCloses', { time: '—' })} <Info id="arcade.running" />
+            </span>
+          </p>
+          <ServerLine failure={card === 'closed' ? { reason: 'closed' } : !card ? list?.failure : roundAnswer?.failure} className="mt-2" />
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {(['up', 'down'] as const).map((side) => (
+              <SideButton key={side} side={side} multiple={null} onPick={() => undefined} chosen={false} disabled />
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1">
+              {CLOSED_DESK.stakes.map((s) => (
+                <button key={s} type="button" disabled className="rounded-sm border border-line px-2 py-1 tabular-nums text-amber disabled:opacity-40">
+                  {fmtUsdShort(s, currentLang())}
+                </button>
+              ))}
+            </div>
+            <span className="flex items-center gap-1.5 text-amber-dim">
+              {t('desk.entry', { gold: CLOSED_DESK.entryGold })} <Info id="arcade.round" />
+            </span>
+          </div>
+        </>
       ) : (
         <>
           <p className="flex items-center justify-between text-[11px] tabular-nums">

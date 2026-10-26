@@ -1,5 +1,6 @@
 import { ARCADE_MARKET_BY_ID, ARCADE_POOL_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
 import type { ArcadeEntrySummary, ArcadeOutcome, ArcadeResults, ArcadeRound, ArcadeRoundResult, ArcadeStatus } from '../api/arcade'
+import { DEMO } from '@ch/sk-core/config/demo-params'
 import { fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { msg, type Msg } from '../i18n/msg'
@@ -8,6 +9,11 @@ import type { ApiFailure } from '../api/client'
 import { refusalLine } from '../store/sunucu/arcade'
 
 // W-5 (DERSLER KARAR 135 b): what the Arcade screen draws from a /sk/arcade answer, and nothing it makes up.
+
+// Web Blok 472: what the desk draws, disabled, when no round is answered (M0 anatomy, plan §0.3). The stakes and the
+// entry gold are the sk-core values the server itself reads (arcade-tur.rules.ts ARCADE_MIKTARLAR = DEMO.arcade.stakes,
+// ARCADE_GIRIS_GOLD = DEMO.arcade.entryGold); an answered round's own stakes and entryGold always win.
+export const CLOSED_DESK: { stakes: readonly number[]; entryGold: number } = { stakes: DEMO.arcade.stakes, entryGold: DEMO.arcade.entryGold }
 
 // The server's rounds are clock-aligned (open = lock − roundMs, close = lock + roundMs, Server arcade-tur.rules.ts).
 // The running round is the newest one whose lock has passed; the called one may be the one after next (callLeadMs).

@@ -28,6 +28,7 @@ vi.stubGlobal('localStorage', {
 const { setLang } = await import('../src/i18n')
 const { Arcade } = await import('../src/screens/Arcade')
 const { DEMO } = await import('@ch/sk-core/config/demo-params')
+const { fmtUsdShort } = await import('@ch/sk-core/core/format')
 
 // The selected pool's desk: the one section that carries the live-entries list.
 function desk(lang: 'en' | 'tr'): string {
@@ -60,7 +61,7 @@ describe.each([
     expect(sides).toHaveLength(2)
     for (const x of sides) expect(x).toMatch(/<button[^>]* disabled=""/)
     const stakes = b.filter((x) => /\$\d/.test(x))
-    expect(stakes).toHaveLength(DEMO.arcade.stakes.length)
+    expect(stakes.map((x) => x.replace(/<[^>]*>/g, ''))).toEqual(DEMO.arcade.stakes.map((v) => fmtUsdShort(v, lang)))
     for (const x of stakes) expect(x).toMatch(/<button[^>]* disabled=""/)
   })
 })

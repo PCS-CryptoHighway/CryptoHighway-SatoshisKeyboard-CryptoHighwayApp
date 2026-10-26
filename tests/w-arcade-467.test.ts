@@ -203,5 +203,7 @@ describe.skipIf(!hasCommit)(`C · the server's source at ${ARCADE_CONTRACT_SHA} 
     const rules = serverFile('src/features/sk-arcade/arcade-tur.rules.ts')
     expect(rules).toMatch(/export const ARCADE_TARAFLARI = \['up', 'down'\] as const/)
     expect(rules).toMatch(/export const ARCADE_MIKTARLAR: readonly number\[\] = DEMO\.arcade\.stakes/)
+    // Web Blok 472: the closed desk draws these two (arcadeView CLOSED_DESK = DEMO.arcade.stakes / entryGold).
+    expect(rules).toMatch(/export const ARCADE_GIRIS_GOLD: number = DEMO\.arcade\.entryGold/)
   })
 })
