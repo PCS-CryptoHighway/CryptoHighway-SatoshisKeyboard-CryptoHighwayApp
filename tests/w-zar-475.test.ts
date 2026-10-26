@@ -23,7 +23,7 @@ const ROWS: Record<string, { en: string; tr: string }> = {
     tr: "bunun için Quantum Reforge'un doğrulanabilir zarı gerekir",
   },
   'm4:mf.dropsPending': {
-    en: 'Cosmetic drops recorded: {{n}}. They reach your inventory when Quantum Reforge opens.',
+    en: 'Cosmetic drops recorded: {{n}}. They reach your inventory when the Quantum Reforge opens.',
     tr: 'Kaydedilen kozmetik düşüşler: {{n}}. Quantum Reforge açılınca envanterine ulaşırlar.',
   },
   'm4:items.log.checked': {

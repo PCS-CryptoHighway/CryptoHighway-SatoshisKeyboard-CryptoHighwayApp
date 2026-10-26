@@ -72,7 +72,7 @@
   "mf.sending": "The game server is rebuilding your board…",
   "mf.counted": "Rebuilt and counted by the game server.",
   "mf.void": "The game server did not count this game ({{reason}}): nothing is paid.",
-  "mf.dropsPending": "Cosmetic drops recorded: {{n}}. They reach your inventory when Quantum Reforge opens.",
+  "mf.dropsPending": "Cosmetic drops recorded: {{n}}. They reach your inventory when the Quantum Reforge opens.",
   "mf.notSent": "Not counted yet: {{why}}.",
   "mf.gamesServer": "YOUR GAMES · GAME SERVER",
   "arena.market": "The game server picks the market every 10 minutes: now {{market}}.",
