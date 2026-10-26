@@ -17,7 +17,6 @@ import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { serverPresent } from './helpers/server'
-import { ledgerBut481 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
@@ -80,6 +79,6 @@ describe('G · the agent glossary', () => {
 
 describe('L · no new local Turkish', () => {
   it('L1 the web TR ledger is empty', () => {
-    expect(ledgerBut481()).toEqual({}) // Web Blok 481 rows (BLOK_481_ROWS, onay pending) counted out by name
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
   })
 })

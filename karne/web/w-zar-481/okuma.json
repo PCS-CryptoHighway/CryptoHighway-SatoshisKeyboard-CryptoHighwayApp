@@ -1,0 +1,55 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-124-SERVER-WEB-481-ZAR-2026-10-26.md (proje kökü; bağımsız okur, KARAR 81 c)",
+  "anlik": "8b37739",
+  "not": "Onay 124: 9 ONAY · 0 DÜZELT (Server 3 + web 6; paket satırları Server fa9206fc kopyası). Altı TR satırı defterden çıktı ({}); BLOK_481_ROWS / ledgerBut481 istisnası kaldırıldı.",
+  "satirlar": [
+    {
+      "id": "packs:header.blurb",
+      "hukum": "ONAY",
+      "en": "Public odds, verifiable rolls, and 85% back at the moment of opening if you don't want what you got.",
+      "tr": "Açık oranlar, doğrulanabilir atışlar ve çıkanı istemezsen açılış anında %85 geri.",
+      "sha256": "a27af33a60f1",
+      "sha256_en": "803112bae17b"
+    },
+    {
+      "id": "packs:header.blurbServer",
+      "hukum": "ONAY",
+      "en": "Public odds, a roll the game server commits to before you open, and 85% back within 60 seconds if you don't want what you got.",
+      "tr": "Açık oranlar, oyun sunucusunun sen açmadan önce taahhüt ettiği bir atış ve çıkanı istemezsen 60 saniye içinde %85 geri.",
+      "sha256": "c7d959c530f4",
+      "sha256_en": "2bc79ac2c567"
+    },
+    {
+      "id": "packs:recent.empty",
+      "hukum": "ONAY",
+      "en": "Your openings appear here with their roll and nonce.",
+      "tr": "Açılışların atışı ve nonce'uyla burada görünür.",
+      "sha256": "ccd2425ca9ec",
+      "sha256_en": "c2686e7e30d3"
+    },
+    {
+      "id": "paket:alt",
+      "hukum": "ONAY",
+      "en": "Public odds, verifiable rolls, 85% back at opening.",
+      "tr": "Açık oranlar, doğrulanabilir atışlar, açılışta %85 geri.",
+      "sha256": "1066cf9210ef",
+      "sha256_en": "b6134747a9ff"
+    },
+    {
+      "id": "paket:defterBos",
+      "hukum": "ONAY",
+      "en": "Your openings appear here with their roll and nonce.",
+      "tr": "Açılışların atışı ve nonce'uyla burada görünür.",
+      "sha256": "ccd2425ca9ec",
+      "sha256_en": "c2686e7e30d3"
+    },
+    {
+      "id": "paket:defterBosKapi",
+      "hukum": "ONAY",
+      "en": "How rolls are checked ›",
+      "tr": "Atışlar nasıl doğrulanır ›",
+      "sha256": "2551d672d4b3",
+      "sha256_en": "ce40cf6c192e"
+    }
+  ]
+}

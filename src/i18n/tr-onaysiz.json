@@ -1,12 +1,1 @@
-{
-  "packs": [
-    "header.blurb",
-    "header.blurbServer",
-    "recent.empty"
-  ],
-  "paket": [
-    "alt",
-    "defterBos",
-    "defterBosKapi"
-  ]
-}
+{}

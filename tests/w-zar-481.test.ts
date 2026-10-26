@@ -4,10 +4,12 @@
 // onay 118 §B). EN unchanged.
 //   Z1 the six rows, byte for byte (EN + TR)
 //   Z2 packs and paket TR say no «zar»: neither EN group names the dice
-//   Z3 the six new TR rows are listed unapproved (KARAR 81 c); the reader approves them, not the writer
+//   Z3 TR read 124 approved the six rows (KARAR 81 c): the record is what ships; the ledger is empty, the exception gone
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { listedOrRead } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T
@@ -52,11 +54,20 @@ describe('Web Blok 481 · Packs: the roll is «atış»', () => {
     }
   })
 
-  it('Z3 the six new TR rows are listed unapproved (KARAR 81 c)', () => {
-    const ledger = json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')
-    for (const id of Object.keys(ROWS_481)) {
-      const [ns, k] = id.split(':') as [string, string]
-      expect(ledger[ns] ?? [], id).toContain(k)
+  it('Z3 TR read 124 approved the six rows: the record is what ships; the ledger is empty, the exception gone', () => {
+    const r = json<{ kaynak: string; satirlar: Array<{ id: string; hukum: string; en: string; tr: string; sha256: string }> }>('karne/web/w-zar-481/okuma.json')
+    expect(r.kaynak).toMatch(/DENETIM-TR-ONAY-124-SERVER-WEB-481-ZAR-2026-10-26\.md/)
+    expect(r.satirlar.map((x) => x.id).sort()).toEqual(Object.keys(ROWS_481).sort())
+    const sha12 = (v: string) => createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)
+    for (const x of r.satirlar) {
+      expect(x.hukum, x.id).toBe('ONAY')
+      expect(value('en', x.id), x.id).toBe(x.en)
+      expect(value('tr', x.id), x.id).toBe(x.tr)
+      expect(sha12(value('tr', x.id) ?? ''), x.id).toBe(x.sha256)
+      const [ns, k] = x.id.split(':') as [string, string]
+      expect(listedOrRead(ns, k), x.id).toBe(true)
     }
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(readFileSync(join(ROOT, 'tests/helpers/tr-onay.ts'), 'utf8')).not.toMatch(/BLOK_481_ROWS|ledgerBut481/)
   })
 })

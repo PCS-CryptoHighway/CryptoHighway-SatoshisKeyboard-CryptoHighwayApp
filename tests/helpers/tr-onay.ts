@@ -84,24 +84,13 @@ const record471 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne
 // and the named exception that held the four TR rows is gone.
 const record475 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-zar-475/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475). */
+// Web Blok 481 (2026-10-26, TR read 120 Y-1): the Packs roll rows say «atış» — three packs rows and the three Server paket
+// rows the web mirrors; TR read 124 approved all (an independent reader; KARAR 81 c): karne/web/w-zar-481/okuma.json; the
+// ledger is empty again and the named exception that held the six rows is gone.
+const record481 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-zar-481/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475), or TR read 124 (Blok 481). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
-}
-
-
-// Web Blok 481 (2026-10-26, TR read 120 Y-1): the Packs roll rows say «atış» — three web packs rows and the three Server
-// paket rows the web mirrors (Server Blok 481). New TR bytes, listed unapproved for the independent read; the
-// empty-ledger pins count them out by name.
-export const BLOK_481_ROWS: readonly string[] = ['packs:header.blurb', 'packs:header.blurbServer', 'packs:recent.empty', 'paket:alt', 'paket:defterBos', 'paket:defterBosKapi']
-
-/** The unapproved ledger without the Blok 481 rows. */
-export function ledgerBut481(): Record<string, string[]> {
-  const out: Record<string, string[]> = {}
-  for (const [ns, ks] of Object.entries(current)) {
-    const rest = ks.filter((k) => !BLOK_481_ROWS.includes(`${ns}:${k}`))
-    if (rest.length) out[ns] = rest
-  }
-  return out
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
