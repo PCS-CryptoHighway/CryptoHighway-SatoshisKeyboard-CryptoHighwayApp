@@ -1,6 +1,8 @@
 import { profitableDayRun, type QuestSnapshot } from '@ch/sk-core/rules/growth'
 import type { PathCheck } from '@ch/sk-core/rules/trial'
+import { useOnboarding } from '../screens/onboarding/onboarding'
 import type { useGame } from './store'
+import { isFinal, useArcade } from './sunucu/arcade'
 
 type State = ReturnType<typeof useGame.getState>
 
@@ -17,9 +19,19 @@ export function questSnapshot(s: State): QuestSnapshot {
   }
 }
 
+// Web Blok 472 (DERSLER KARAR 135 b): the Arcade result is the game server's. Done once the server settled or voided
+// one of the player's entries: the entries list, an entry being followed, or the onboarding beat's entry. The browser's
+// old local ledger (game.arcade) is not read; no answer is not done.
+function arcadeSettled(): boolean {
+  const a = useArcade.getState()
+  if (a.entries?.data?.entries.some((e) => e.status === 'SETTLED' || e.status === 'VOID')) return true
+  if (Object.values(a.followed).some((f) => isFinal(f.data))) return true
+  return isFinal(useOnboarding.getState().arcadeStatus)
+}
+
 export function pathCheck(s: State): PathCheck {
   return {
-    arcadeSettled: s.arcade.some((e) => e.settlement != null),
+    arcadeSettled: arcadeSettled(),
     forged: s.forgeLog.length > 0,
     packOpened: s.packOpenings.length > 0,
     traded: s.history.some((t) => !t.waived),
