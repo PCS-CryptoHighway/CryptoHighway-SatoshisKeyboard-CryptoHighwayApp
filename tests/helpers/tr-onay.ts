@@ -85,3 +85,17 @@ export function listedOrRead(ns: string, k: string): boolean {
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
 
+
+// Web Blok 475 (2026-10-26, TR read 118 §B/§E): four roll rows with no iOS / RN twin say «atış». New TR bytes, listed
+// unapproved for the independent read (onay 120); the empty-ledger pins count them out by name.
+export const BLOK_475_ROWS: readonly string[] = ['m4:items.log.checked', 'packs:recent.meta', 'packs:recent.meta.soldBack', 'liveForge:dice.untilReveal']
+
+/** The unapproved ledger without the Blok 475 rows. */
+export function ledgerBut475(): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  for (const [ns, ks] of Object.entries(current)) {
+    const rest = ks.filter((k) => !BLOK_475_ROWS.includes(`${ns}:${k}`))
+    if (rest.length) out[ns] = rest
+  }
+  return out
+}
