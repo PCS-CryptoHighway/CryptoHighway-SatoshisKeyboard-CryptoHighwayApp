@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-26 · Web Blok 477 — dal `w-ayna-477` (taban `origin/main` 6ddf0bb) · Server 476 feragat aynası (onay 121 B12 · B13) · Server sk 6b5e1840 · orkestra local_0aa15dd8 · Opus 5.5 · High · **main'e orkestra alır**
+
+- `src/content/legal/disclaimer.mirror.json` `node scripts/yasal-ayna.mjs ../Server-sk-476n 6b5e1840` ile yeniden üretildi: TR «Gerçek işlem, transfer» (B12) · «gerçek dünya işlem sonucu» (B13). `--check` önce 🔴 «differs» → «equal to Server 6b5e1840». EN değişmedi.
+- `tests/fixtures/sk-api/app-disclaimer-tr.json` aynı iki söz (Server cevabı fikstürü).
+
 ## 2026-10-26 · Web Blok 472 — dal `w-arcade-472` (taban `origin/main` 96e18c7) · 467f kuyruğu: deneme adımı «Arcade result» Server'dan + kapalı masa M0 anatomisi + legal.test Server argümanı · orkestra local_0aa15dd8 · Opus 5.5 · High · **main'e orkestra alır**
 
 - (1) legal.test: 🔴 env'li koşu (`SK_SERVER_DIR=../Server-sk-448n SK_SERVER_REF=72e1835b`) 1 kırmızı = ana `../Server` bayat · 🟢 `38caf8f` `mirrorCheckArgs` env'i `yasal-ayna.mjs --check [serverRoot] [rev]` olarak geçirir (REF yalnızsa varsayılan yol açık yazılır); env'siz çağrı bugünkü hâliyle aynı.
