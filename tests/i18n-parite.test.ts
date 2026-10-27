@@ -10,7 +10,7 @@ import { serverNote, serverPresent } from './helpers/server'
 
 // Group names owned by the server SK catalog (`Server/src/content/sk/i18n/{en,tr}/<group>.json`,
 // seeded from the iOS `sk.*` keys). A web namespace may use one only as a verbatim copy.
-const SERVER_GROUPS = ['arcade', 'bar', 'bilgi', 'birim', 'boards', 'bolum', 'cekmece', 'cip', 'events', 'iz', 'kabuk', 'kesimKayit', 'ors', 'paket', 'pending', 'pil', 'rail', 'sekme', 'terminal']
+const SERVER_GROUPS = ['arcade', 'bar', 'bilgi', 'birim', 'boards', 'bolum', 'cekmece', 'cip', 'events', 'iz', 'kabuk', 'kesimKayit', 'ors', 'paket', 'pending', 'pil', 'rail', 'sekme', 'terminal', 'train', 'm3']
 const SERVER_I18N = join(resolve(process.env.SK_SERVER_DIR ?? '../Server'), 'src/content/sk/i18n')
 // CI'da kardeş Server deposu yok → ⚪ ölçülemedi (atlanır); Server kökü VARSA grup dosyası eksikliği kırmızıdır.
 const SERVER_DIR = resolve(process.env.SK_SERVER_DIR ?? '../Server')

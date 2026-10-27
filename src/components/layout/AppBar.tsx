@@ -30,6 +30,7 @@ const NAV = [
   { to: '/arcade', labelKey: 'appbar:nav.arcade' },
   { to: '/manipulation', labelKey: 'appbar:nav.manipulation' },
   { to: '/lfk', labelKey: 'appbar:nav.lfk' },
+  { to: '/train', labelKey: 'cip:train' },
   { to: '/forge', labelKey: 'appbar:nav.forge' },
   { to: '/packs', labelKey: 'appbar:nav.packs' },
   { to: '/leaderboards', labelKey: 'appbar:nav.boards' },

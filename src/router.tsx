@@ -2,6 +2,8 @@ import { createRootRoute, createRoute, createRouter, lazyRouteComponent } from '
 import { RootLayout } from './components/layout/RootLayout'
 import { baseFromPath, MODE_BASE, modeFromPath, withBase } from './core/appPath'
 import { Landing } from './screens/Landing'
+import { LessonList } from './screens/train/LessonList'
+import { LessonPlayer } from './screens/train/LessonPlayer'
 
 const rootRoute = createRootRoute({ component: RootLayout })
 
@@ -157,6 +159,32 @@ const arenaRoyaleRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/ArenaRoyale'), 'ArenaRoyale'),
 })
 
+// TRAIN (Blok 518): the Lessons root, the lesson list (`?yol=` the server's path filter) and the player.
+const trainRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/train',
+  component: lazyRouteComponent(() => import('./screens/Train'), 'Train'),
+})
+
+const trainLessonsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/train/lessons',
+  validateSearch: (s: Record<string, unknown>): { yol?: string } => (typeof s.yol === 'string' && /^[a-z][a-z0-9-]{1,31}$/.test(s.yol) ? { yol: s.yol } : {}),
+  component: function TrainLessons() {
+    const { yol } = trainLessonsRoute.useSearch()
+    return <LessonList path={yol ?? null} />
+  },
+})
+
+const trainLessonRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/train/lessons/$id',
+  component: function TrainLesson() {
+    const { id } = trainLessonRoute.useParams()
+    return <LessonPlayer id={id} />
+  },
+})
+
 const routeTree = rootRoute.addChildren([
   landingRoute,
   terminalRoute,
@@ -183,6 +211,9 @@ const routeTree = rootRoute.addChildren([
   arenaRoyaleRoute,
   btcFallRoute,
   coinsRoute,
+  trainRoute,
+  trainLessonsRoute,
+  trainLessonRoute,
 ])
 
 // The address the player came in on picks the prefix: /ranked/… opens Ranked, everything else Fun.

@@ -243,6 +243,9 @@
     "arcade",
     "events",
     "terminal",
-    "ors"
+    "ors",
+    "train",
+    "cip",
+    "m3"
   ]
 }

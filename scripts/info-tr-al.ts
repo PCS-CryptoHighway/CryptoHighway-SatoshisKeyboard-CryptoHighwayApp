@@ -74,7 +74,7 @@ const REGISTER = 'src/content/sk/kaynak-izi/kayit.json'
 // (iOS tools/sk-bilgi/ayna.py), so the same line is read in the server's own file.
 const REGISTER_INFO_PREFIX = 'IOS/CryptoHighway/SK/Bilgi/icerik/'
 // Server UI groups the web ships as verbatim copies (tests/i18n-parite.test.ts checks them against the server).
-const UI_COPIES = ['iz', 'paket', 'boards', 'kesimKayit', 'arcade', 'events', 'terminal', 'ors']
+const UI_COPIES = ['iz', 'paket', 'boards', 'kesimKayit', 'arcade', 'events', 'terminal', 'ors', 'train', 'cip', 'm3']
 
 function notMeasured(message: string): never {
   console.error(`info-tr-al: NOT MEASURED - ${message}`)
