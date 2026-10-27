@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { fmtLeverageText, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtDecimalString } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../i18n'
 import { fmtAgoT } from '../../../i18n/ago'
+import { upper } from '../../../i18n/caps'
 import type { OpenSignal, P02Preview, Round, TrainFailure } from '../../../api/train'
 import { Info } from '../../../components/info/Info'
 import type { InfoId } from '../../../content/info'
@@ -140,7 +141,7 @@ function OpenTradeStrip({ round }: { round: Round }) {
       {entry && (
         <>
           <Row label={t('trainScreen:entry')} value={Number.isFinite(price) ? fmtPrice(price, lang()) : entry.price} />
-          <Row label={t('trainScreen:size')} value={fmtDecimalString(entry.amount, lang())} />
+          <Row label={upper(t('trainScreen:size'))} value={fmtDecimalString(entry.amount, lang())} />
           <Row label={t('etiket.ucret', { p1: usdOf(entry.feeP1x) })} />
         </>
       )}
@@ -226,7 +227,7 @@ function DecisionCard({ offer, info, open, busy, decide, reload }: { offer: Open
             <Row label={t('trainScreen:sl')} value={`${fmtPrice(chosen.sl, l)} · ${pnlOf(chosen.stopNetP1x)}`} valueClass={pnlClass(chosen.stopNetP1x)} />
             <Row label={t('trainScreen:tp')} value={`${fmtPrice(chosen.tp, l)} · ${pnlOf(chosen.targetNetP1x)}`} valueClass={pnlClass(chosen.targetNetP1x)} />
             <Row label={t('etiket.ucret', { p1: usdOf(chosen.stopFeeP1x) })} />
-            <Row label={t('trainScreen:size')} value={`${fmtNumber(chosen.amount, l, { min: 0, max: 5 })} · ${fmtLeverageText(chosen.leverage, l)}`} />
+            <Row label={upper(t('trainScreen:size'))} value={`${fmtNumber(chosen.amount, l, { min: 0, max: 5 })} · ${fmtLeverageText(chosen.leverage, l)}`} />
           </div>
         ) : (
           <Line tone="loss">{t('hata.MARKET_OFFLINE')}</Line>

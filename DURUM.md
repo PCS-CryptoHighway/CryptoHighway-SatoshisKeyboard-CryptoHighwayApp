@@ -2,6 +2,8 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-27 · Web Blok 525 — dal `sk-525-web` (taban `origin/main` 39ff8d7) · P02 sinyal kartı «Size/Büyüklük» etiketi `upper()` ile büyük harf (KARAR-NOTU-525; `Row` ve katalog baytı değişmedi) · nöbet `tests/w-sinyal-etiket-525.test.ts` E1–E3 · **main'e orkestra alır**
+
 ## 2026-10-27 · Web Blok 518 — dal `sk-518-train` (taban `origin/main` 9e0f015) · H-web Train kökü · orkestra local_77fe0be9 · **main'e orkestra alır**
 
 - Yeni: `/train` kök (TODAY'S LESSON · PATHS · üç sayaç · PRACTICE · MASTERCLASS), `/train/lessons` (?yol= sunucu süzgeci + ders kartları), `/train/lessons/$id` oynatıcı (ders kartı · tur şeridi · kalıp yuvası · karne · defter); P02 `sinyal-seferi` iOS `SKKalipSinyal` eşi; öteki 6 kalıp iOS'un dürüst iskeleti (tek satır `kok.kapali`). Nav'a TRAIN (LFK'dan sonra). iOS referans `IOS` origin/sk 541e291f `SK/Train/*`.
