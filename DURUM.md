@@ -2,7 +2,7 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
-## 2026-10-27 · Web Blok 493 — dal `web-reforge-493` (taban `origin/main` 2927e61) · KARAR 57 (f) EN çıplak «forge» → Quantum Reforge / reforge · orkestra local_3220ed26 · **main'e orkestra alır, Onay 146'dan sonra (push yok)**
+## 2026-10-27 · Web Blok 493 — dal `web-reforge-493` (taban `origin/main` 2927e61) · KARAR 57 (f) EN çıplak «forge» → Quantum Reforge / reforge · orkestra local_3220ed26 · **onay 146 ✅ (44/44, DÜZELT 0) · main.e ff indi 50fa1f2**
 
 - Ölçüm (2927e61): EN katalog **25** satır + TR **4** (liveForge «forge KEYS'i» ×2, liveGrowth «Forge», ajan help «open forge») + kod içi oyuncu metni **11** (sk-core growth/trial/packs/forge/chat, store, presenter). ⓘ içeriği 0 (yalnız grup kimliği `forge`, kod adı). iOS 725f2379 / RN 4f550b52 bu rolde 0 (yalnız CH 1.3 «IN FORGING» / «FORGING YOUR RECORD», başka rol). Server e4628115 ⓘ zaten «reforge KEYS».
 - Yazılan: nav `QUANTUM REFORGE` · «the forge» → «the Quantum Reforge» · «forge KEYS» → «reforge KEYS» · «Your first forge» → «Your first reforge» · ajan komutu/sözlüğü `(?:re)?forge` (forge KALIR). 19 TR taslağının `en`'i yeni İngilizceye taşındı; TR taslakları zaten Reforge. K3 (`w-kesme-330`) 29 satırı adıyla anar. Tam liste `kareler/493/493-yeni.txt`.
