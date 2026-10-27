@@ -1,0 +1,5 @@
+Blok 518-d1 · «görüldü» sözleşmesi mutasyonları (tests/w-train-518-seen.test.ts, src/store/sunucu/train.ts sha 18c50235 öncesi/sonrası aynı)
+M1 visibilitychange dinleyicisi silindi  → KIRMIZI: S2 (görünür olunca 1 okuma), S5 (gizliyken bekleme iptal)   · 2 failed / 5
+M2 signalOutcome 'stop' → 'retry'        → KIRMIZI: S3 (kapalı modülde ikinci okuma yok)                        · 1 failed / 5
+M3 halt() içindeki clearTimeout silindi  → KIRMIZI: S4 (unmount sonrası zamanlayıcı 0), S5                      · 2 failed / 5
+Her mutasyondan sonra dosya kopyadan geri yüklendi; sha 18c50235 üç kez doğrulandı. Mutasyonsuz: 5/5 yeşil.

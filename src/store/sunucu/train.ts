@@ -42,7 +42,11 @@ export function useTrainRead<T>(run: (signal: AbortSignal) => Promise<ApiResult<
   }, [...deps, tick])
   useEffect(() => {
     const front = () => document.visibilityState === 'visible' && reload()
-    const stop = subscribeSession(reload)
+    // Another session (or none) must not see the last player's answer: forgotten at once, then asked again.
+    const stop = subscribeSession(() => {
+      setAnswer(undefined)
+      reload()
+    })
     document.addEventListener('visibilitychange', front)
     return () => {
       stop()
@@ -102,6 +106,27 @@ export function useLessonPlayer(lessonId: string): Player {
   ref.current = campaign
   // A round opening that never reached the server keeps its key: the retry sends the same one (one round, once).
   const pendingKey = useRef<string | null>(null)
+  const resumed = useRef(false)
+  // Every answer carries the generation it was asked in; a reset (session or lesson change) bumps it and a late
+  // answer of the old one is dropped (it would draw the last player's ledger and balance for the new one).
+  const gen = useRef(0)
+  const reset = useCallback(() => {
+    gen.current += 1
+    ref.current = null
+    pendingKey.current = null
+    resumed.current = false
+    setCampaign(null)
+    setFailure(null)
+    setLocked(null)
+    setBusy(false)
+  }, [])
+  useEffect(() => subscribeSession(reset), [reset])
+  const firstLesson = useRef(lessonId)
+  useEffect(() => {
+    if (firstLesson.current === lessonId) return
+    firstLesson.current = lessonId
+    reset()
+  }, [lessonId, reset])
 
   const show = useCallback((next: Campaign) => {
     const s = endedSound(ref.current, next)
@@ -113,7 +138,9 @@ export function useLessonPlayer(lessonId: string): Player {
   const refresh = useCallback(async () => {
     const c = ref.current
     if (!c) return false
+    const g = gen.current
     const r = await fetchCampaign(c.id)
+    if (g !== gen.current) return false
     if (!r.ok) {
       setFailure(trainFailure(r))
       return false
@@ -127,7 +154,9 @@ export function useLessonPlayer(lessonId: string): Player {
     setBusy(true)
     setFailure(null)
     setLocked(null)
+    const g = gen.current
     const r = await postCampaign(lessonId)
+    if (g !== gen.current) return
     setBusy(false)
     if (r.ok) return void show(r.data)
     setFailure(trainFailure(r))
@@ -135,7 +164,6 @@ export function useLessonPlayer(lessonId: string): Player {
   }, [busy, lessonId, show])
 
   // A campaign already running (the card says `devam`): the same idempotent POST brings it back without writing.
-  const resumed = useRef(false)
   useEffect(() => {
     if (resumed.current || lesson?.data?.playerState !== 'devam' || ref.current) return
     resumed.current = true
@@ -151,7 +179,9 @@ export function useLessonPlayer(lessonId: string): Player {
       playTrain('action')
       const key = pendingKey.current ?? newRoundKey()
       pendingKey.current = key
+      const g = gen.current
       const r = await postRound(c.id, pattern, decision, key)
+      if (g !== gen.current) return 'notFound' as const
       setBusy(false)
       if (r.ok) {
         pendingKey.current = null
@@ -174,7 +204,9 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(true)
       setFailure(null)
       playTrain('action')
+      const g = gen.current
       const r = await postDecision(roundId, decision)
+      if (g !== gen.current) return 'notFound' as const
       setBusy(false)
       const f = r.ok ? null : trainFailure(r)
       setFailure(f)
@@ -226,65 +258,88 @@ export function useLessonPlayer(lessonId: string): Player {
 // `GET /sinyaller` stamps an offer "seen": it is asked ONLY while the signal view is on screen and the tab is in front.
 // With an offer: every 15 s (or when its window ends); without: at the next candle close; failures back off to 30 s;
 // account missing or the module closed → it stops (waiting does not fix them).
+// One read of the open signals; the answer goes to `apply`. Account missing or the module closed → 'stop' (waiting does
+// not fix them); any other failure → 'retry' (backed off).
+export type SignalAnswer = { ok: true; signals: OpenSignal[] } | { ok: false; failure: TrainFailure }
+export type SignalOutcome = 'ok' | 'stop' | 'retry'
+export const signalOutcome = (f: TrainFailure): SignalOutcome => (f === 'closed' || f === 'account' ? 'stop' : 'retry')
+export async function readOpenSignals(apply: (a: SignalAnswer) => void): Promise<SignalOutcome> {
+  if (!getSession()) {
+    apply({ ok: false, failure: 'account' })
+    return 'stop'
+  }
+  const r = await fetchOpenSignals()
+  if (r.ok) {
+    apply({ ok: true, signals: r.data })
+    return 'ok'
+  }
+  const f = trainFailure(r)
+  apply({ ok: false, failure: f })
+  return signalOutcome(f)
+}
+
+type VisibleDoc = Pick<Document, 'visibilityState' | 'addEventListener' | 'removeEventListener'>
+// The loop while the view is up: asks only while the tab is visible (hidden → the pending wait is cancelled; back to
+// visible → one read at once, then the rhythm again). 'stop' ends the loop until the tab comes back; failures back off
+// to 30 s. The returned function (unmount) cancels the timer and the listener: no read after it.
+export function pollOpenSignals(doc: VisibleDoc, wait: () => number, apply: (a: SignalAnswer) => void): () => void {
+  let run = 0
+  let timer: ReturnType<typeof setTimeout> | null = null
+  let tries = 0
+  const halt = () => {
+    run += 1
+    if (timer) clearTimeout(timer)
+    timer = null
+  }
+  const loop = async (mine: number) => {
+    if (mine !== run) return
+    const r = await readOpenSignals((a) => mine === run && apply(a))
+    if (mine !== run || r === 'stop') return
+    tries = r === 'ok' ? 0 : tries + 1
+    const s = tries === 0 ? wait() : Math.max(wait(), Math.min(30, 2 ** tries))
+    timer = setTimeout(() => void loop(mine), s * 1000)
+  }
+  const begin = () => {
+    halt()
+    tries = 0
+    void loop(run)
+  }
+  const onVis = () => (doc.visibilityState === 'visible' ? begin() : halt())
+  doc.addEventListener('visibilitychange', onVis)
+  if (doc.visibilityState === 'visible') begin()
+  return () => {
+    halt()
+    doc.removeEventListener('visibilitychange', onVis)
+  }
+}
+
 export function useOpenSignals(nextRoundAt: string | null): { signals: OpenSignal[] | null; failure: TrainFailure | null; readAt: number; reload: () => Promise<void> } {
   const [signals, setSignals] = useState<OpenSignal[] | null>(null)
   const [failure, setFailure] = useState<TrainFailure | null>(null)
   const [readAt, setReadAt] = useState(() => Date.now())
-  const [visible, setVisible] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
   const nextRef = useRef(nextRoundAt)
   nextRef.current = nextRoundAt
   const signalsRef = useRef<OpenSignal[] | null>(null)
 
-  const read = useCallback(async (): Promise<'ok' | 'stop' | 'retry'> => {
-    if (!getSession()) {
-      setFailure('account')
-      return 'stop'
-    }
-    const r = await fetchOpenSignals()
-    if (r.ok) {
-      signalsRef.current = r.data
-      setSignals(r.data)
+  const apply = useCallback((a: SignalAnswer) => {
+    if (a.ok) {
+      signalsRef.current = a.signals
+      setSignals(a.signals)
       setReadAt(Date.now())
       setFailure(null)
-      return 'ok'
-    }
-    const f = trainFailure(r)
-    setFailure(f)
-    return f === 'closed' || f === 'account' ? 'stop' : 'retry'
+    } else setFailure(a.failure)
   }, [])
 
   useEffect(() => {
-    const onVis = () => setVisible(document.visibilityState === 'visible')
-    document.addEventListener('visibilitychange', onVis)
-    return () => document.removeEventListener('visibilitychange', onVis)
-  }, [])
-
-  useEffect(() => {
-    if (!visible) return
-    let stopped = false
-    let timer: ReturnType<typeof setTimeout> | null = null
-    let tries = 0
     const wait = () => {
       const offer = signalsRef.current?.[0]
       if (offer) return Math.min(15, Math.max(1, offer.remainingMs / 1000 + 1))
       const at = nextRef.current ? Date.parse(nextRef.current) : NaN
       return Number.isFinite(at) ? Math.min(60, Math.max(5, (at - Date.now()) / 1000 + 5)) : 60
     }
-    const loop = async () => {
-      if (stopped) return
-      const r = await read()
-      if (stopped || r === 'stop') return
-      tries = r === 'ok' ? 0 : tries + 1
-      const s = tries === 0 ? wait() : Math.max(wait(), Math.min(30, 2 ** tries))
-      timer = setTimeout(loop, s * 1000)
-    }
-    void loop()
-    return () => {
-      stopped = true
-      if (timer) clearTimeout(timer)
-    }
-  }, [visible, read])
+    return pollOpenSignals(document, wait, apply)
+  }, [apply])
 
-  const reload = useCallback(async () => void (await read()), [read])
+  const reload = useCallback(async () => void (await readOpenSignals(apply)), [apply])
   return { signals, failure, readAt, reload }
 }

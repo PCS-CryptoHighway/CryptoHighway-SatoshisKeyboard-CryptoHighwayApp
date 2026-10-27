@@ -168,6 +168,9 @@ describe('T2 failure classes (iOS SKTrainHatasi.sinifla)', () => {
     expect(trainFailure({ ok: false, reason: 'signed-out' })).toBe('account')
     expect(trainFailure({ ok: false, reason: 'refused', status: 409, code: 'ACCOUNT_REQUIRED' })).toBe('account')
     expect(trainFailure({ ok: false, reason: 'offline' })).toBe('offline')
+    expect(trainFailure({ ok: false, reason: 'refused', status: 409, code: 'LESSON_NOT_READY' })).toBe('notReady')
+    expect(trainFailure({ ok: false, reason: 'refused', status: 403, code: 'ACCOUNT_LINK_REQUIRED' })).toBe('account')
+    expect(trainFailure({ ok: false, reason: 'malformed', status: 200 })).toBe('offline')
   })
 })
 
@@ -213,15 +216,23 @@ describe('T4 wiring', () => {
   })
   it('the seven patterns are the server list (when a Server checkout is next to the web one)', () => {
     const f = join(SERVER, 'src/features/sk-train/kalip.arayuz.ts')
-    if (!existsSync(f)) return
+    if (!existsSync(f)) return void process.stderr.write(`w-train-518 T4: NOT MEASURED - no Server checkout at ${SERVER}\n`)
     const m = /TRAIN_KALIPLARI\s*=\s*\[([^\]]*)\]/.exec(readFileSync(f, 'utf8'))
     expect(m, 'TRAIN_KALIPLARI').not.toBeNull()
     expect([...m![1]!.matchAll(/'([^']+)'/g)].map((x) => x[1])).toEqual([...PATTERNS])
   })
-  it('signals are asked only while the view is up and the tab is in front ("seen" contract)', () => {
-    const s = read('src/store/sunucu/train.ts')
-    expect(s).toMatch(/if \(!visible\) return/)
+  // The "seen" contract's behaviour is measured in tests/w-train-518-seen.test.ts (fake timers, three mutations).
+  it('the signal view reads through the visibility-bound loop', () => {
+    expect(read('src/store/sunucu/train.ts')).toMatch(/return pollOpenSignals\(document, wait, apply\)/)
     expect(read('src/screens/train/patterns/SignalCampaign.tsx')).toMatch(/useOpenSignals\(/)
+  })
+  // 518-d1: a new session (or another lesson) must not see the last campaign: everything is reset and late answers dropped.
+  it('the player forgets its campaign on a session or lesson change', () => {
+    const s = read('src/store/sunucu/train.ts')
+    expect(s).toMatch(/useEffect\(\(\) => subscribeSession\(reset\), \[reset\]\)/)
+    for (const x of ['ref.current = null', 'pendingKey.current = null', 'resumed.current = false', 'setCampaign(null)', 'gen.current += 1']) expect(s).toContain(x)
+    expect(s.match(/if \(g !== gen\.current\)/g)?.length).toBe(4)
+    expect(s).toMatch(/subscribeSession\(\(\) => \{\n\s+setAnswer\(undefined\)/)
   })
 })
 
@@ -245,7 +256,10 @@ describe('T5 the texts are the server groups, verbatim', () => {
       expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
       for (const [k, [g, sk]] of Object.entries(FROM_SERVER)) {
         const f = join(SERVER, 'src/content/sk/i18n', lang, `${g}.json`)
-        if (!existsSync(f)) continue
+        if (!existsSync(f)) {
+          process.stderr.write(`w-train-518 T5: NOT MEASURED - ${f} missing\n`)
+          continue
+        }
         expect(screen[k], `${lang} ${k}`).toBe((JSON.parse(readFileSync(f, 'utf8')) as Record<string, string>)[sk])
       }
     }
