@@ -386,6 +386,6 @@ describe('(4) the trial closes manipulation positions too: the sheet counts them
     expect(en['manip.position.how.0']).toContain('The leverage comes from the keyboard you have equipped')
     expect(en['manip.position.how.0']).not.toContain('until keyboards arrive')
     expect(tr['manip.position.how.0']).toContain('Kaldıraç kuşandığın klavyeden gelir')
-    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('fa9206fc') // Web Blok 481 (Server 481 ⊇ fee80f77)
+    expect(JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')).server.ref).toBe('de3ae23c') // Web Blok 509 (Server 506 ⊇ fa9206fc, Web Blok 481 ⊇ fee80f77)
   })
 })

@@ -117,6 +117,11 @@ const REWORDED_376: readonly string[] = [
   'en/terminalScreen.json server.code.TRIAL_ENDED', 'en/transparency.json figure.stockSub',
   'tr/agent.json help.game', 'tr/liveForge.json weight.keyboards', 'tr/liveForge.json weight.master',
   'tr/liveGrowth.json week.task.2',
+  // Web Blok 509 (Server 506 de3ae23c, onay 152; tests/i18n-parite.test.ts pins the mirror): the ORS fairness rows say
+  // «açıklanan / açıklanmasına» for the revealed seed.
+  'tr/ors.json adalet.bekliyor', 'tr/ors.json adalet.donus', 'tr/ors.json adalet.hicyok',
+  'tr/ors.json adalet.tutmuyor_one', 'tr/ors.json adalet.tutmuyor_other',
+  'tr/ors.json adalet.tutuyor_one', 'tr/ors.json adalet.tutuyor_other',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
