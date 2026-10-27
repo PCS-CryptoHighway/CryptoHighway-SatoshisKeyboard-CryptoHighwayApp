@@ -1,0 +1,5 @@
+390 en market /terminal      cut    0 px · scrollY 120→120 · page overflow false · Main:TERMINAL:0 | div:JUPJupiter—:0
+390 tr market /terminal      cut    0 px · scrollY 120→120 · page overflow false · Ana:TERMINAL:0 | div:JUPJupiter—:0
+1440 en market /terminal      cut    0 px · scrollY 0→0 · page overflow false · 
+1440 tr market /terminal      cut    0 px · scrollY 0→0 · page overflow false · 
+4 measurements · cut > 0 in 0 · page overflow 0 · errors 0

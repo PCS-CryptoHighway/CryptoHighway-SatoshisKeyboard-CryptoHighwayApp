@@ -20,6 +20,7 @@ import { WalletSheet } from '../wallet/WalletSheet'
 import { useChat } from '../../store/chatRuntime'
 import { ChatPanel } from '../social/ChatPanel'
 import { LanguageItems } from './LanguageItems'
+import { useActiveInView } from './activeInView'
 import { NoticeBell } from './NoticeBell'
 import { palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
@@ -107,7 +108,9 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
   const [walletOpen, setWalletOpen] = useState(false)
   const [pathOpen, setPathOpen] = useState(false)
   const guide = useFirstSteps()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  // Blok 501: below xl the tab bar scrolls sideways; the active tab is brought into view on load, route and language.
+  const stripRef = useActiveInView<HTMLElement>(i18n.language)
   // Blok 221: the trial clock is the game server's (GET /sk/path `trial`, store/sunucu/deneme.ts) once it has answered
   // one; this browser's own trial keyboard only while it has not. The newest trial keyboard names the chip: Paragon,
   // then Ancient, then Legendary.
@@ -246,7 +249,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
         </div>
       </div>
-      <nav className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label={t('appbar:nav.aria')}>
+      <nav ref={stripRef} className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label={t('appbar:nav.aria')}>
         {[...NAV, ...MORE].map((n) => (
           <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
             {t(n.labelKey)}

@@ -1,0 +1,3374 @@
+[
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "load",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "BTCBitcoin—",
+        "a": [
+          12,
+          136
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/arcade",
+    "how": "load",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "ARCADE",
+        "a": [
+          96,
+          162
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/manipulation",
+    "how": "load",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "MANIPULATION",
+        "a": [
+          164,
+          279
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/lfk",
+    "how": "load",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "LFK",
+        "a": [
+          281,
+          321
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/forge",
+    "how": "load",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "QUANTUM REFORGE",
+        "a": [
+          124,
+          264
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 199
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/packs",
+    "how": "load",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PACKS",
+        "a": [
+          165,
+          222
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 300
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/leaderboards",
+    "how": "load",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "BOARDS",
+        "a": [
+          161,
+          227
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 363
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/legend",
+    "how": "load",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "LEGEND",
+        "a": [
+          161,
+          226
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 431
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/inventory",
+    "how": "load",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "INVENTORY",
+        "a": [
+          148,
+          239
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 511
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/events",
+    "how": "load",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "EVENT MARKETS",
+        "a": [
+          132,
+          255
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 620
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/launch",
+    "how": "load",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TOKEN LAUNCH",
+        "a": [
+          136,
+          251
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 741
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/merge-fall",
+    "how": "load",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "MERGE FALL",
+        "a": [
+          144,
+          242
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 850
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/btcfall",
+    "how": "load",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "BTC FALL",
+        "a": [
+          151,
+          233
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 943
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/coins",
+    "how": "load",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "COINS",
+        "a": [
+          163,
+          221
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1015
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/arena/duel",
+    "how": "load",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PVP ARENA",
+        "a": [
+          148,
+          238
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1090
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/council",
+    "how": "load",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "COUNCIL",
+        "a": [
+          155,
+          229
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1175
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/vote",
+    "how": "load",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "VOTE",
+        "a": [
+          168,
+          217
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1238
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/hall",
+    "how": "load",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "HALL OF CHAMPIONS",
+        "a": [
+          114,
+          270
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1343
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/streak",
+    "how": "load",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "STREAK & QUESTS",
+        "a": [
+          122,
+          262
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1493
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/invite",
+    "how": "load",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "INVITE & GIFT",
+        "a": [
+          130,
+          253
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1627
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/profile",
+    "how": "load",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PROFILE",
+        "a": [
+          187,
+          261
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1695
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/transparency",
+    "how": "load",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TRANSPARENCY",
+        "a": [
+          263,
+          378
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1695
+      },
+      {
+        "label": "div",
+        "active": null,
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-load-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "click",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "BTCBitcoin—OFFLINE",
+        "a": [
+          12,
+          136
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/arcade",
+    "how": "click",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "ARCADE",
+        "a": [
+          96,
+          162
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/manipulation",
+    "how": "click",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "MANIPULATION",
+        "a": [
+          164,
+          279
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/lfk",
+    "how": "click",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "LFK",
+        "a": [
+          281,
+          321
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/forge",
+    "how": "click",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "QUANTUM REFORGE",
+        "a": [
+          125,
+          265
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 198
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/packs",
+    "how": "click",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PACKS",
+        "a": [
+          166,
+          223
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 299
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/leaderboards",
+    "how": "click",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "BOARDS",
+        "a": [
+          162,
+          228
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 362
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/legend",
+    "how": "click",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "LEGEND",
+        "a": [
+          162,
+          227
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 430
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/inventory",
+    "how": "click",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "INVENTORY",
+        "a": [
+          150,
+          241
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 509
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/events",
+    "how": "click",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "EVENT MARKETS",
+        "a": [
+          134,
+          257
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 618
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/launch",
+    "how": "click",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TOKEN LAUNCH",
+        "a": [
+          138,
+          253
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 739
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/merge-fall",
+    "how": "click",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "MERGE FALL",
+        "a": [
+          146,
+          244
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 848
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/btcfall",
+    "how": "click",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "BTC FALL",
+        "a": [
+          154,
+          236
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 940
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/coins",
+    "how": "click",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "COINS",
+        "a": [
+          166,
+          224
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1012
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/arena/duel",
+    "how": "click",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PVP ARENA",
+        "a": [
+          150,
+          240
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1088
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/council",
+    "how": "click",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "COUNCIL",
+        "a": [
+          158,
+          232
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1172
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/vote",
+    "how": "click",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "VOTE",
+        "a": [
+          171,
+          220
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1235
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/hall",
+    "how": "click",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "HALL OF CHAMPIONS",
+        "a": [
+          117,
+          273
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1340
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/streak",
+    "how": "click",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "STREAK & QUESTS",
+        "a": [
+          125,
+          265
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1490
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/invite",
+    "how": "click",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "INVITE & GIFT",
+        "a": [
+          134,
+          257
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1623
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/profile",
+    "how": "click",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "PROFILE",
+        "a": [
+          187,
+          261
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1695
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/transparency",
+    "how": "click",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TRANSPARENCY",
+        "a": [
+          263,
+          378
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1695
+      },
+      {
+        "label": "div",
+        "active": null,
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-click-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "load",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "BTCBitcoin—",
+        "a": [
+          12,
+          136
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/arcade",
+    "how": "load",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ARCADE",
+        "a": [
+          96,
+          162
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/manipulation",
+    "how": "load",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "MANİPÜLASYON",
+        "a": [
+          164,
+          279
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/lfk",
+    "how": "load",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "LFK",
+        "a": [
+          281,
+          321
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/forge",
+    "how": "load",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "QUANTUM REFORGE",
+        "a": [
+          124,
+          264
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 199
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/packs",
+    "how": "load",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PAKETLER",
+        "a": [
+          153,
+          235
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 312
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/leaderboards",
+    "how": "load",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TABLOLAR",
+        "a": [
+          153,
+          235
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 396
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/legend",
+    "how": "load",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "LEGEND",
+        "a": [
+          161,
+          227
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 472
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/inventory",
+    "how": "load",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ENVANTER",
+        "a": [
+          153,
+          235
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 548
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/events",
+    "how": "load",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "OLAY PİYASALARI",
+        "a": [
+          124,
+          263
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 661
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/launch",
+    "how": "load",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TOKEN LANSMANI",
+        "a": [
+          127,
+          259
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 799
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/merge-fall",
+    "how": "load",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "MERGE FALL",
+        "a": [
+          143,
+          241
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 917
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/btcfall",
+    "how": "load",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "BTC FALL",
+        "a": [
+          151,
+          233
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1009
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/coins",
+    "how": "load",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "COINS",
+        "a": [
+          163,
+          221
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1081
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/arena/duel",
+    "how": "load",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PVP ARENA",
+        "a": [
+          147,
+          237
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1157
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/council",
+    "how": "load",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "KONSEY",
+        "a": [
+          159,
+          224
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1237
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/vote",
+    "how": "load",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "OYLAMA",
+        "a": [
+          159,
+          225
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1304
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/hall",
+    "how": "load",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ŞAMPİYONLAR SALONU",
+        "a": [
+          109,
+          273
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1422
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/streak",
+    "how": "load",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "STREAK & GÖREVLER",
+        "a": [
+          113,
+          270
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1584
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/invite",
+    "how": "load",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "DAVET & HEDİYE",
+        "a": [
+          125,
+          256
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1731
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/profile",
+    "how": "load",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PROFİL",
+        "a": [
+          220,
+          286
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1769
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/transparency",
+    "how": "load",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ŞEFFAFLIK",
+        "a": [
+          288,
+          378
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1769
+      },
+      {
+        "label": "div",
+        "active": null,
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-load-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "click",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "BTCBitcoin—ÇEVRİMDIŞI",
+        "a": [
+          12,
+          152
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/arcade",
+    "how": "click",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ARCADE",
+        "a": [
+          96,
+          162
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/manipulation",
+    "how": "click",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "MANİPÜLASYON",
+        "a": [
+          164,
+          279
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/lfk",
+    "how": "click",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "LFK",
+        "a": [
+          281,
+          321
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/forge",
+    "how": "click",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "QUANTUM REFORGE",
+        "a": [
+          125,
+          265
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 198
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/packs",
+    "how": "click",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PAKETLER",
+        "a": [
+          154,
+          236
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 311
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/leaderboards",
+    "how": "click",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TABLOLAR",
+        "a": [
+          154,
+          236
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 395
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/legend",
+    "how": "click",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "LEGEND",
+        "a": [
+          162,
+          228
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 471
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/inventory",
+    "how": "click",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ENVANTER",
+        "a": [
+          154,
+          236
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 547
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/events",
+    "how": "click",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "OLAY PİYASALARI",
+        "a": [
+          126,
+          265
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 659
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/launch",
+    "how": "click",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TOKEN LANSMANI",
+        "a": [
+          129,
+          261
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 797
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/merge-fall",
+    "how": "click",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "MERGE FALL",
+        "a": [
+          146,
+          244
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 914
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/btcfall",
+    "how": "click",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "BTC FALL",
+        "a": [
+          154,
+          236
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1006
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/coins",
+    "how": "click",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "COINS",
+        "a": [
+          166,
+          224
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1078
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/arena/duel",
+    "how": "click",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PVP ARENA",
+        "a": [
+          150,
+          240
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1154
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/council",
+    "how": "click",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "KONSEY",
+        "a": [
+          162,
+          227
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1234
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/vote",
+    "how": "click",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "OYLAMA",
+        "a": [
+          162,
+          228
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1301
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/hall",
+    "how": "click",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ŞAMPİYONLAR SALONU",
+        "a": [
+          113,
+          277
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1418
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/streak",
+    "how": "click",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "STREAK & GÖREVLER",
+        "a": [
+          117,
+          274
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1580
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/invite",
+    "how": "click",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "DAVET & HEDİYE",
+        "a": [
+          130,
+          261
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1726
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/profile",
+    "how": "click",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "PROFİL",
+        "a": [
+          220,
+          286
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1769
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-click-tr-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/transparency",
+    "how": "click",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "ŞEFFAFLIK",
+        "a": [
+          288,
+          378
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 1769
+      },
+      {
+        "label": "div",
+        "active": null,
+        "cut": 0,
+        "scrollLeft": 0
+      }
+    ],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-click-tr-390.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "load",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/arcade",
+    "how": "load",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/manipulation",
+    "how": "load",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/lfk",
+    "how": "load",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/forge",
+    "how": "load",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/packs",
+    "how": "load",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/leaderboards",
+    "how": "load",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/legend",
+    "how": "load",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/inventory",
+    "how": "load",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/events",
+    "how": "load",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/launch",
+    "how": "load",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/merge-fall",
+    "how": "load",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/btcfall",
+    "how": "load",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/coins",
+    "how": "load",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/arena/duel",
+    "how": "load",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/council",
+    "how": "load",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/vote",
+    "how": "load",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/hall",
+    "how": "load",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/streak",
+    "how": "load",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/invite",
+    "how": "load",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/profile",
+    "how": "load",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/transparency",
+    "how": "load",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-load-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "click",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/arcade",
+    "how": "click",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/manipulation",
+    "how": "click",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/lfk",
+    "how": "click",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/forge",
+    "how": "click",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/packs",
+    "how": "click",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/leaderboards",
+    "how": "click",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/legend",
+    "how": "click",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-click-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/inventory",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/events",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/launch",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/merge-fall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/btcfall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/coins",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/arena/duel",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/council",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/vote",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/hall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/streak",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/invite",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/profile",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/transparency",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "load",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/arcade",
+    "how": "load",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/manipulation",
+    "how": "load",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/lfk",
+    "how": "load",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/forge",
+    "how": "load",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/packs",
+    "how": "load",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/leaderboards",
+    "how": "load",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/legend",
+    "how": "load",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/inventory",
+    "how": "load",
+    "path": "/fun/inventory",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/inventory-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/events",
+    "how": "load",
+    "path": "/fun/events",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/events-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/launch",
+    "how": "load",
+    "path": "/fun/launch",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/launch-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/merge-fall",
+    "how": "load",
+    "path": "/fun/merge-fall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/merge-fall-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/btcfall",
+    "how": "load",
+    "path": "/fun/btcfall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/btcfall-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/coins",
+    "how": "load",
+    "path": "/fun/coins",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/coins-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/arena/duel",
+    "how": "load",
+    "path": "/fun/arena/duel",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arena-duel-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/council",
+    "how": "load",
+    "path": "/fun/council",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/council-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/vote",
+    "how": "load",
+    "path": "/fun/vote",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/vote-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/hall",
+    "how": "load",
+    "path": "/fun/hall",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/hall-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/streak",
+    "how": "load",
+    "path": "/fun/streak",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/streak-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/invite",
+    "how": "load",
+    "path": "/fun/invite",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/invite-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/profile",
+    "how": "load",
+    "path": "/fun/profile",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/profile-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/transparency",
+    "how": "load",
+    "path": "/fun/transparency",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/transparency-load-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "click",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/terminal-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/arcade",
+    "how": "click",
+    "path": "/fun/arcade",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/arcade-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/manipulation",
+    "how": "click",
+    "path": "/fun/manipulation",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/manipulation-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/lfk",
+    "how": "click",
+    "path": "/fun/lfk",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/lfk-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/forge",
+    "how": "click",
+    "path": "/fun/forge",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/forge-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/packs",
+    "how": "click",
+    "path": "/fun/packs",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/packs-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/leaderboards",
+    "how": "click",
+    "path": "/fun/leaderboards",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/leaderboards-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/legend",
+    "how": "click",
+    "path": "/fun/legend",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra/legend-click-tr-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/inventory",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/events",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/launch",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/merge-fall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/btcfall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/coins",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/arena/duel",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/council",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/vote",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/hall",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/streak",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/invite",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/profile",
+    "how": "click",
+    "missing": true
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/transparency",
+    "how": "click",
+    "missing": true
+  }
+]

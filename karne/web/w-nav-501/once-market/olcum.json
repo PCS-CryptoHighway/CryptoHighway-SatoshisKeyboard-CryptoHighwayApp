@@ -1,0 +1,86 @@
+[
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 120,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "JUPJupiter—",
+        "a": [
+          402,
+          526
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 148,
+        "scrollLeft": 0
+      }
+    ],
+    "scrollYBefore": 120,
+    "errors": [],
+    "file": "karne/web/w-nav-501/once-market/terminal-market-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 120,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "JUPJupiter—",
+        "a": [
+          450,
+          574
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 196,
+        "scrollLeft": 0
+      }
+    ],
+    "scrollYBefore": 120,
+    "errors": [],
+    "file": "karne/web/w-nav-501/once-market/terminal-market-tr-390.png"
+  }
+]

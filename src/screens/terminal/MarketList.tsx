@@ -5,6 +5,7 @@ import { useFeedStatus, usePrices, useQuote, useWatchSymbols } from '../../store
 import { useTerminal } from './terminalStore'
 import { useTranslation } from '../../i18n'
 import { currentLang } from '../../i18n/lang'
+import { useActiveInView } from '../../components/layout/activeInView'
 
 const SYMBOLS = MARKETS.map((m) => m.symbol)
 
@@ -16,6 +17,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
   return (
     <button
       type="button"
+      aria-pressed={active}
       onPointerDown={() => useTerminal.getState().setMarket(market.id)}
       className={`flex min-w-[124px] shrink-0 items-center justify-between gap-2 rounded-sm border px-2 py-1.5 text-left lg:min-w-0 ${
         active ? 'border-amber bg-amber/10' : 'border-line hover:border-amber-dim'
@@ -36,6 +38,8 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
 export function MarketList() {
   const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
+  // Blok 501: below lg the row scrolls sideways; the chosen market stays in view.
+  const rowRef = useActiveInView<HTMLDivElement>(marketId)
   useWatchSymbols(SYMBOLS)
   const live = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'live').length)
   const offline = usePrices((s) => SYMBOLS.filter((symbol) => s.status[symbol] === 'offline').length)
@@ -47,7 +51,7 @@ export function MarketList() {
           {offline > 0 ? t('feed.offlineCount', { n: offline }) : live === SYMBOLS.length ? t('feed.live') : t('feed.connecting')} <Info id="terminal.feed" />
         </span>
       </h2>
-      <div className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+      <div ref={rowRef} className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
         {MARKETS.map((m) => (
           <MarketRow key={m.id} market={m} active={m.id === marketId} />
         ))}

@@ -1,0 +1,177 @@
+390 en load  /terminal      cut    0 px · scrollY 0 · page overflow false · Main:TERMINAL:0 | div:BTCBitcoin—:0
+390 en load  /arcade        cut    0 px · scrollY 0 · page overflow false · Main:ARCADE:0
+390 en load  /manipulation  cut    0 px · scrollY 0 · page overflow false · Main:MANIPULATION:0
+390 en load  /lfk           cut    0 px · scrollY 0 · page overflow false · Main:LFK:0
+390 en load  /forge         cut   73 px · scrollY 0 · page overflow false · Main:QUANTUM REFORGE:73
+390 en load  /packs         cut  132 px · scrollY 0 · page overflow false · Main:PACKS:132
+390 en load  /leaderboards  cut  200 px · scrollY 0 · page overflow false · Main:BOARDS:200
+390 en load  /legend        cut  267 px · scrollY 0 · page overflow false · Main:LEGEND:267
+390 en load  /inventory     cut  360 px · scrollY 0 · page overflow false · Main:INVENTORY:360
+390 en load  /events        cut  485 px · scrollY 0 · page overflow false · Main:EVENT MARKETS:485
+390 en load  /launch        cut  602 px · scrollY 0 · page overflow false · Main:TOKEN LAUNCH:602
+390 en load  /merge-fall    cut  702 px · scrollY 0 · page overflow false · Main:MERGE FALL:702
+390 en load  /btcfall       cut  786 px · scrollY 0 · page overflow false · Main:BTC FALL:786
+390 en load  /coins         cut  846 px · scrollY 0 · page overflow false · Main:COINS:846
+390 en load  /arena/duel    cut  938 px · scrollY 0 · page overflow false · Main:PVP ARENA:938
+390 en load  /council       cut 1014 px · scrollY 0 · page overflow false · Main:COUNCIL:1014
+390 en load  /vote          cut 1065 px · scrollY 0 · page overflow false · Main:VOTE:1065
+390 en load  /hall          cut 1223 px · scrollY 0 · page overflow false · Main:HALL OF CHAMPIONS:1223
+390 en load  /streak        cut 1365 px · scrollY 0 · page overflow false · Main:STREAK & QUESTS:1365
+390 en load  /invite        cut 1490 px · scrollY 0 · page overflow false · Main:INVITE & GIFT:1490
+390 en load  /profile       cut 1566 px · scrollY 0 · page overflow false · Main:PROFILE:1566
+390 en load  /transparency  cut 1683 px · scrollY 0 · page overflow false · Main:TRANSPARENCY:1683 | div:-:0
+390 en click /terminal      cut    0 px · scrollY 0 · page overflow false · Main:TERMINAL:0 | div:BTCBitcoin—OFFLINE:0
+390 en click /arcade        cut    0 px · scrollY 0 · page overflow false · Main:ARCADE:0
+390 en click /manipulation  cut    0 px · scrollY 0 · page overflow false · Main:MANIPULATION:0
+390 en click /lfk           cut    0 px · scrollY 0 · page overflow false · Main:LFK:0
+390 en click /forge         cut   73 px · scrollY 0 · page overflow false · Main:QUANTUM REFORGE:73
+390 en click /packs         cut  132 px · scrollY 0 · page overflow false · Main:PACKS:132
+390 en click /leaderboards  cut  200 px · scrollY 0 · page overflow false · Main:BOARDS:200
+390 en click /legend        cut  267 px · scrollY 0 · page overflow false · Main:LEGEND:267
+390 en click /inventory     cut  360 px · scrollY 0 · page overflow false · Main:INVENTORY:360
+390 en click /events        cut  485 px · scrollY 0 · page overflow false · Main:EVENT MARKETS:485
+390 en click /launch        cut  602 px · scrollY 0 · page overflow false · Main:TOKEN LAUNCH:602
+390 en click /merge-fall    cut  702 px · scrollY 0 · page overflow false · Main:MERGE FALL:702
+390 en click /btcfall       cut  786 px · scrollY 0 · page overflow false · Main:BTC FALL:786
+390 en click /coins         cut  846 px · scrollY 0 · page overflow false · Main:COINS:846
+390 en click /arena/duel    cut  938 px · scrollY 0 · page overflow false · Main:PVP ARENA:938
+390 en click /council       cut 1014 px · scrollY 0 · page overflow false · Main:COUNCIL:1014
+390 en click /vote          cut 1065 px · scrollY 0 · page overflow false · Main:VOTE:1065
+390 en click /hall          cut 1223 px · scrollY 0 · page overflow false · Main:HALL OF CHAMPIONS:1223
+390 en click /streak        cut 1365 px · scrollY 0 · page overflow false · Main:STREAK & QUESTS:1365
+390 en click /invite        cut 1490 px · scrollY 0 · page overflow false · Main:INVITE & GIFT:1490
+390 en click /profile       cut 1566 px · scrollY 0 · page overflow false · Main:PROFILE:1566
+390 en click /transparency  cut 1683 px · scrollY 0 · page overflow false · Main:TRANSPARENCY:1683 | div:-:0
+390 tr load  /terminal      cut    0 px · scrollY 0 · page overflow false · Ana:TERMINAL:0 | div:BTCBitcoin—:0
+390 tr load  /arcade        cut    0 px · scrollY 0 · page overflow false · Ana:ARCADE:0
+390 tr load  /manipulation  cut    0 px · scrollY 0 · page overflow false · Ana:MANİPÜLASYON:0
+390 tr load  /lfk           cut    0 px · scrollY 0 · page overflow false · Ana:LFK:0
+390 tr load  /forge         cut   73 px · scrollY 0 · page overflow false · Ana:QUANTUM REFORGE:73
+390 tr load  /packs         cut  157 px · scrollY 0 · page overflow false · Ana:PAKETLER:157
+390 tr load  /leaderboards  cut  241 px · scrollY 0 · page overflow false · Ana:TABLOLAR:241
+390 tr load  /legend        cut  309 px · scrollY 0 · page overflow false · Ana:LEGEND:309
+390 tr load  /inventory     cut  393 px · scrollY 0 · page overflow false · Ana:ENVANTER:393
+390 tr load  /events        cut  534 px · scrollY 0 · page overflow false · Ana:OLAY PİYASALARI:534
+390 tr load  /launch        cut  668 px · scrollY 0 · page overflow false · Ana:TOKEN LANSMANI:668
+390 tr load  /merge-fall    cut  768 px · scrollY 0 · page overflow false · Ana:MERGE FALL:768
+390 tr load  /btcfall       cut  852 px · scrollY 0 · page overflow false · Ana:BTC FALL:852
+390 tr load  /coins         cut  912 px · scrollY 0 · page overflow false · Ana:COINS:912
+390 tr load  /arena/duel    cut 1004 px · scrollY 0 · page overflow false · Ana:PVP ARENA:1004
+390 tr load  /council       cut 1071 px · scrollY 0 · page overflow false · Ana:KONSEY:1071
+390 tr load  /vote          cut 1139 px · scrollY 0 · page overflow false · Ana:OYLAMA:1139
+390 tr load  /hall          cut 1305 px · scrollY 0 · page overflow false · Ana:ŞAMPİYONLAR SALONU:1305
+390 tr load  /streak        cut 1464 px · scrollY 0 · page overflow false · Ana:STREAK & GÖREVLER:1464
+390 tr load  /invite        cut 1597 px · scrollY 0 · page overflow false · Ana:DAVET & HEDİYE:1597
+390 tr load  /profile       cut 1665 px · scrollY 0 · page overflow false · Ana:PROFİL:1665
+390 tr load  /transparency  cut 1757 px · scrollY 0 · page overflow false · Ana:ŞEFFAFLIK:1757 | div:-:0
+390 tr click /terminal      cut    0 px · scrollY 0 · page overflow false · Ana:TERMINAL:0 | div:BTCBitcoin—ÇEVRİMDIŞI:0
+390 tr click /arcade        cut    0 px · scrollY 0 · page overflow false · Ana:ARCADE:0
+390 tr click /manipulation  cut    0 px · scrollY 0 · page overflow false · Ana:MANİPÜLASYON:0
+390 tr click /lfk           cut    0 px · scrollY 0 · page overflow false · Ana:LFK:0
+390 tr click /forge         cut   73 px · scrollY 0 · page overflow false · Ana:QUANTUM REFORGE:73
+390 tr click /packs         cut  157 px · scrollY 0 · page overflow false · Ana:PAKETLER:157
+390 tr click /leaderboards  cut  241 px · scrollY 0 · page overflow false · Ana:TABLOLAR:241
+390 tr click /legend        cut  309 px · scrollY 0 · page overflow false · Ana:LEGEND:309
+390 tr click /inventory     cut  393 px · scrollY 0 · page overflow false · Ana:ENVANTER:393
+390 tr click /events        cut  534 px · scrollY 0 · page overflow false · Ana:OLAY PİYASALARI:534
+390 tr click /launch        cut  668 px · scrollY 0 · page overflow false · Ana:TOKEN LANSMANI:668
+390 tr click /merge-fall    cut  768 px · scrollY 0 · page overflow false · Ana:MERGE FALL:768
+390 tr click /btcfall       cut  852 px · scrollY 0 · page overflow false · Ana:BTC FALL:852
+390 tr click /coins         cut  912 px · scrollY 0 · page overflow false · Ana:COINS:912
+390 tr click /arena/duel    cut 1004 px · scrollY 0 · page overflow false · Ana:PVP ARENA:1004
+390 tr click /council       cut 1071 px · scrollY 0 · page overflow false · Ana:KONSEY:1071
+390 tr click /vote          cut 1139 px · scrollY 0 · page overflow false · Ana:OYLAMA:1139
+390 tr click /hall          cut 1305 px · scrollY 0 · page overflow false · Ana:ŞAMPİYONLAR SALONU:1305
+390 tr click /streak        cut 1464 px · scrollY 0 · page overflow false · Ana:STREAK & GÖREVLER:1464
+390 tr click /invite        cut 1597 px · scrollY 0 · page overflow false · Ana:DAVET & HEDİYE:1597
+390 tr click /profile       cut 1665 px · scrollY 0 · page overflow false · Ana:PROFİL:1665
+390 tr click /transparency  cut 1757 px · scrollY 0 · page overflow false · Ana:ŞEFFAFLIK:1757 | div:-:0
+1440 en load  /terminal      cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /arcade        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /manipulation  cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /lfk           cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /forge         cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /packs         cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /leaderboards  cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /legend        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /inventory     cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /events        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /launch        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /merge-fall    cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /btcfall       cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /coins         cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /arena/duel    cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /council       cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /vote          cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /hall          cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /streak        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /invite        cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /profile       cut    0 px · scrollY 0 · page overflow false · 
+1440 en load  /transparency  cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /terminal      cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /arcade        cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /manipulation  cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /lfk           cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /forge         cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /packs         cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /leaderboards  cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /legend        cut    0 px · scrollY 0 · page overflow false · 
+1440 en click /inventory     NO TAB
+1440 en click /events        NO TAB
+1440 en click /launch        NO TAB
+1440 en click /merge-fall    NO TAB
+1440 en click /btcfall       NO TAB
+1440 en click /coins         NO TAB
+1440 en click /arena/duel    NO TAB
+1440 en click /council       NO TAB
+1440 en click /vote          NO TAB
+1440 en click /hall          NO TAB
+1440 en click /streak        NO TAB
+1440 en click /invite        NO TAB
+1440 en click /profile       NO TAB
+1440 en click /transparency  NO TAB
+1440 tr load  /terminal      cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /arcade        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /manipulation  cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /lfk           cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /forge         cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /packs         cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /leaderboards  cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /legend        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /inventory     cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /events        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /launch        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /merge-fall    cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /btcfall       cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /coins         cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /arena/duel    cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /council       cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /vote          cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /hall          cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /streak        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /invite        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /profile       cut    0 px · scrollY 0 · page overflow false · 
+1440 tr load  /transparency  cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /terminal      cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /arcade        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /manipulation  cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /lfk           cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /forge         cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /packs         cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /leaderboards  cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /legend        cut    0 px · scrollY 0 · page overflow false · 
+1440 tr click /inventory     NO TAB
+1440 tr click /events        NO TAB
+1440 tr click /launch        NO TAB
+1440 tr click /merge-fall    NO TAB
+1440 tr click /btcfall       NO TAB
+1440 tr click /coins         NO TAB
+1440 tr click /arena/duel    NO TAB
+1440 tr click /council       NO TAB
+1440 tr click /vote          NO TAB
+1440 tr click /hall          NO TAB
+1440 tr click /streak        NO TAB
+1440 tr click /invite        NO TAB
+1440 tr click /profile       NO TAB
+1440 tr click /transparency  NO TAB
+176 measurements · cut > 0 in 72 · page overflow 0 · errors 0

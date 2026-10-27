@@ -1,0 +1,112 @@
+[
+  {
+    "view": "390",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 120,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Main",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "JUPJupiter—",
+        "a": [
+          254,
+          378
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 148
+      }
+    ],
+    "scrollYBefore": 120,
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra-market/terminal-market-en-390.png"
+  },
+  {
+    "view": "390",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 120,
+    "pageOverflow": false,
+    "strips": [
+      {
+        "label": "Ana",
+        "active": "TERMINAL",
+        "a": [
+          12,
+          94
+        ],
+        "box": [
+          0,
+          390
+        ],
+        "cut": 0,
+        "scrollLeft": 0
+      },
+      {
+        "label": "div",
+        "active": "JUPJupiter—",
+        "a": [
+          254,
+          378
+        ],
+        "box": [
+          12,
+          378
+        ],
+        "cut": 0,
+        "scrollLeft": 196
+      }
+    ],
+    "scrollYBefore": 120,
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra-market/terminal-market-tr-390.png"
+  },
+  {
+    "view": "1440",
+    "lang": "en",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "scrollYBefore": 0,
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra-market/terminal-market-en-1440.png"
+  },
+  {
+    "view": "1440",
+    "lang": "tr",
+    "route": "/terminal",
+    "how": "market",
+    "path": "/fun/terminal",
+    "scrollY": 0,
+    "pageOverflow": false,
+    "strips": [],
+    "scrollYBefore": 0,
+    "errors": [],
+    "file": "karne/web/w-nav-501/sonra-market/terminal-market-tr-1440.png"
+  }
+]
