@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
-import { useTranslation } from '../../i18n'
+import { i18n, useTranslation } from '../../i18n'
 import { currentLang } from '../../i18n/lang'
 import type { CampaignState, LessonCard, LessonKind, PlayerState, RoundState, TrainFailure } from '../../api/train'
 
@@ -15,13 +15,12 @@ export const usdOf = (p1x: number) => fmtUsd(p1x / 100, lang())
 export const pnlOf = (p1x: number) => (p1x === 0 ? fmtUsd(0, lang()) : fmtSignedUsd(p1x / 100, lang()))
 export const pnlClass = (p1x: number) => (p1x > 0 ? 'text-data' : p1x < 0 ? 'text-ember' : 'text-amber')
 
-// The candle interval's label (KARAR 58 d): "15m" → EN 15M · TR 15DK; an unknown form stays as it is (no made-up words).
+// The candle interval's label (KARAR 58 d, iOS SKTrainZaman.aralik): "15m" → EN 15M, the unit word from the catalog
+// (trainScreen:unit.*); an unknown form stays as it is (no made-up words).
 export function intervalLabel(a: string, l: MoneyLang = lang()): string {
   const m = /^(\d+)([smhd])$/.exec(a)
   if (!m) return a
-  const tr = l === 'tr'
-  const unit = { s: tr ? 'SN' : 'S', m: tr ? 'DK' : 'M', h: tr ? 'SA' : 'H', d: tr ? 'GÜN' : 'D' }[m[2] as 's' | 'm' | 'h' | 'd']
-  return m[1] + unit
+  return i18n.t(`trainScreen:unit.${m[2]}`, { n: m[1], lng: l })
 }
 
 // ⓘ id of a lesson (Server page `train.ders.p01`); not in the catalog → no ⓘ is drawn.
@@ -46,8 +45,8 @@ export function Card({ label, info, badge, children, dense = false, className = 
   )
 }
 
-export function Badge({ children, tone = 'dim', dot = false }: { children: ReactNode; tone?: 'dim' | 'amber' | 'live' | 'loss' | 'data'; dot?: boolean }) {
-  const c = { dim: 'border-line text-amber-dim', amber: 'border-amber text-amber', live: 'border-amber text-amber', loss: 'border-ember text-ember', data: 'border-data text-data' }[tone]
+export function Badge({ children, tone = 'dim', dot = false }: { children: ReactNode; tone?: 'dim' | 'amber' | 'on' | 'loss' | 'up'; dot?: boolean }) {
+  const c = { dim: 'border-line text-amber-dim', amber: 'border-amber text-amber', on: 'border-amber text-amber', loss: 'border-ember text-ember', up: 'border-data text-data' }[tone]
   return (
     <span className={`inline-flex shrink-0 items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] ${c}`}>
       {dot && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />}
@@ -113,8 +112,8 @@ export function useTrainWords() {
 
 // Round and campaign badge tones: an open round live, a waiting one amber, an ended one dim; misses and VOID are not
 // the player's error (KARAR 9b) → dim, never red. A bust campaign is red.
-export const roundTone = (s: RoundState) => (s === 'ACIK' ? 'live' : s === 'BEKLIYOR' ? 'amber' : 'dim') as 'live' | 'amber' | 'dim'
-export const campaignTone = (s: CampaignState) => (s === 'ACIK' ? 'live' : s === 'IFLAS' ? 'loss' : 'dim') as 'live' | 'loss' | 'dim'
+export const roundTone = (s: RoundState) => (s === 'ACIK' ? 'on' : s === 'BEKLIYOR' ? 'amber' : 'dim') as 'on' | 'amber' | 'dim'
+export const campaignTone = (s: CampaignState) => (s === 'ACIK' ? 'on' : s === 'IFLAS' ? 'loss' : 'dim') as 'on' | 'loss' | 'dim'
 
 // The education line every Train page ends with (iOS: the same role on root, list and player).
 export function EducationLine() {

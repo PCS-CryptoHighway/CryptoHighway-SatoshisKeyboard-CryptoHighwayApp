@@ -26,7 +26,7 @@ export function Train() {
       <main className="mx-auto flex max-w-[960px] flex-col gap-3 px-3 py-4">
         <header>
           <div className="flex items-center gap-2">
-            <h1 className="text-[10px] tracking-[0.35em] text-amber-dim">{t('cip:train')}</h1>
+            <h1 className="text-[10px] tracking-[0.35em] text-amber-dim">{t('trainScreen:title')}</h1>
             <Info id="train.page" />
             <span className="ml-auto">
               <Badge>{t('account:game.usd')}</Badge>
@@ -65,7 +65,7 @@ function Today({ lesson }: { lesson: LessonCard }) {
       {lesson.condition && <Line>{lesson.condition}</Line>}
       {lesson.playerState !== 'kilitli' && (
         // M0 CONTINUE → `train-lessons`: the button opens the lesson list; the card's START opens the player.
-        <Link to="/train/lessons" className="mt-1 flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber uppercase hover:bg-amber/20">
+        <Link to="/train/lessons" className="mt-1 flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber hover:bg-amber/20">
           {lesson.playerState === 'devam' ? w.t('common:continue') : w.t('eylem.basla')}
         </Link>
       )}

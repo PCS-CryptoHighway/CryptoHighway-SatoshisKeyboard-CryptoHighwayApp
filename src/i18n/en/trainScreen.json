@@ -1,0 +1,19 @@
+{
+  "title": "TRAIN",
+  "signal": "SIGNAL",
+  "openLong": "OPEN LONG",
+  "openShort": "OPEN SHORT",
+  "entry": "ENTRY",
+  "buy": "BUY",
+  "sell": "SELL",
+  "ledgerEmpty": "EMPTY · NO ENTRIES YET",
+  "sl": "STOP-LOSS",
+  "tp": "TAKE-PROFIT",
+  "size": "Size",
+  "long": "LONG",
+  "short": "SHORT",
+  "unit.s": "{{n}}S",
+  "unit.m": "{{n}}M",
+  "unit.h": "{{n}}H",
+  "unit.d": "{{n}}D"
+}

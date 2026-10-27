@@ -39,10 +39,10 @@ export function LessonList({ path }: { path: string | null }) {
     <div className="min-h-dvh">
       <AppBar />
       <main className="mx-auto flex max-w-[960px] flex-col gap-3 px-3 py-4">
-        <Card label={t('cip:lessons')} info="train.lessons" badge={<Badge>{t('account:game.usd')}</Badge>}>
+        <Card label={t('bolum.dersler')} info="train.lessons" badge={<Badge>{t('account:game.usd')}</Badge>}>
           <div className="flex flex-col gap-2">
             <Link to="/train" className="text-[10px] tracking-[0.15em] text-amber-dim hover:text-amber">
-              ‹ {t('cip:train')}
+              ‹ {t('trainScreen:title')}
             </Link>
             {filters.length > 0 && (
               <div className="flex gap-1.5 overflow-x-auto pb-1">
@@ -76,7 +76,7 @@ export function LessonCardView({ lesson }: { lesson: LessonCard }) {
             {length && <span className="truncate text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">{length}</span>}
             {lesson.playerState === 'bitti' && <Badge>{w.t('durum.bitti')}</Badge>}
             {lesson.playerState === 'devam' && (
-              <Badge tone="live" dot>
+              <Badge tone="on" dot>
                 {w.t('durum.acik')}
               </Badge>
             )}

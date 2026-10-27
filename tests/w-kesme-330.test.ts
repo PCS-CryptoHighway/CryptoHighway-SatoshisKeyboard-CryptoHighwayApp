@@ -167,7 +167,11 @@ const ADDED_467: Readonly<Record<string, readonly string[]>> = {
   'tr/arcadeScreen.json': ['toast.roundLocked'],
 }
 
-const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json')).sort()
+// Web Blok 518 (Train): two catalogs born after the base — `train` the Server group verbatim (i18n-parite pins it),
+// `trainScreen` the Train screens' lines (w-train-518 T5 pins them to the Server bytes). Neither carried ’.
+const ADDED_FILES_518: readonly string[] = ['train.json', 'trainScreen.json']
+
+const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
 const baseCat = (lang: Lang, f: string) =>
   JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${BASE}:src/i18n/${lang}/${f}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })) as Record<string, string>

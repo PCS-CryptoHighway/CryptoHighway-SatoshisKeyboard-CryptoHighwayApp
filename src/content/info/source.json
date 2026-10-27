@@ -244,8 +244,6 @@
     "events",
     "terminal",
     "ors",
-    "train",
-    "cip",
-    "m3"
+    "train"
   ]
 }

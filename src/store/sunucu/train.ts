@@ -39,7 +39,6 @@ export function useTrainRead<T>(run: (signal: AbortSignal) => Promise<ApiResult<
       if (!c.signal.aborted) setAnswer(answerOf(r))
     })
     return () => c.abort()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, tick])
   useEffect(() => {
     const front = () => document.visibilityState === 'visible' && reload()

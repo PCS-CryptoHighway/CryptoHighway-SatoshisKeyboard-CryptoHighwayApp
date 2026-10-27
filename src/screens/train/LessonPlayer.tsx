@@ -23,7 +23,7 @@ export function LessonPlayer({ id }: { id: string }) {
       <AppBar />
       <main className="mx-auto flex max-w-[960px] flex-col gap-3 px-3 py-4">
         <Link to="/train/lessons" className="text-[10px] tracking-[0.15em] text-amber-dim hover:text-amber">
-          ‹ {t('cip:lessons')}
+          ‹ {t('bolum.dersler')}
         </Link>
         {lesson ? (
           <>
@@ -31,7 +31,7 @@ export function LessonPlayer({ id }: { id: string }) {
             {p.campaign ? <CampaignPart lesson={lesson} player={p} campaign={p.campaign} /> : <Start lesson={lesson} player={p} />}
           </>
         ) : (
-          <Card label={t('cip:lessons')} info="train.lesson">
+          <Card label={t('bolum.dersler')} info="train.lesson">
             {p.lesson?.failure?.reason === 'closed' && p.lesson.failure.code ? <Line>{t('kok.kapali')}</Line> : <ServerLine failure={p.lesson?.failure} />}
           </Card>
         )}
@@ -147,7 +147,6 @@ export function Countdown({ until, onDue, className = 'text-xs' }: { until: stri
   const due = left <= 0
   useEffect(() => {
     if (due) onDue?.()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [due])
   if (!Number.isFinite(end)) return null
   return <span className={`shrink-0 tabular-nums ${left > 0 ? 'text-amber' : 'text-amber-dim'} ${className}`}>{fmtLeft(left)}</span>
@@ -194,7 +193,7 @@ function Ledger({ rounds }: { rounds: Round[] }) {
   return (
     <Card label={w.t('etiket.defter')} info="train.lesson">
       {sorted.length === 0 ? (
-        <Line>{w.t('m3:durum.bos')}</Line>
+        <Line>{w.t('trainScreen:ledgerEmpty')}</Line>
       ) : (
         <ol className="flex flex-col divide-y divide-line" data-train-ledger>
           {sorted.map((r) => (
@@ -230,7 +229,7 @@ function FillLine({ fill }: { fill: Fill }) {
   const price = Number(fill.price)
   return (
     <div className="flex items-center gap-1.5 text-xs">
-      <span className={fill.side === 'BUY' ? 'text-data' : 'text-ember'}>{fill.side === 'BUY' ? t('m3:piyasa.emir.al') : t('m3:piyasa.emir.sat')}</span>
+      <span className={fill.side === 'BUY' ? 'text-data' : 'text-ember'}>{fill.side === 'BUY' ? t('trainScreen:buy') : t('trainScreen:sell')}</span>
       <span className="truncate tabular-nums text-amber">
         {Number.isFinite(price) ? fmtPrice(price, lang()) : fill.price} × {fmtDecimalString(fill.amount, lang())}
       </span>

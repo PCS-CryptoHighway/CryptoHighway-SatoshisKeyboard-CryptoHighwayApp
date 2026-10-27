@@ -41,13 +41,13 @@ export function SignalCampaign({ lesson, campaign, player }: PatternProps) {
     campaign.state === 'BITTI' ? <Badge>{t('durum.bitti')}</Badge>
     : campaign.state === 'IFLAS' ? <Badge tone="loss">{t('durum.iflas')}</Badge>
     : campaign.state === 'VOID' ? <Badge>{t('durum.void')}</Badge>
-    : openTrade ? <Badge tone="data" dot>{t('durum.acik')}</Badge>
+    : openTrade ? <Badge tone="up" dot>{t('durum.acik')}</Badge>
     : offer ? <Badge tone="amber" dot>{t('durum.bekliyor')}</Badge>
     : null
 
   return (
     <div className="flex flex-col gap-3" data-train-p02>
-      <Card label={t('cip:signal')} info={info} badge={badge}>
+      <Card label={t('trainScreen:signal')} info={info} badge={badge}>
         <div className="flex flex-col gap-2">
           {offer ? (
             <OfferStrip offer={offer} readAt={readAt} />
@@ -80,7 +80,7 @@ export function SignalCampaign({ lesson, campaign, player }: PatternProps) {
 const side = (r: Round): 'LONG' | 'SHORT' | null => (r.decision.yon === 'LONG' || r.decision.yon === 'SHORT' ? r.decision.yon : null)
 
 function SideBadge({ s }: { s: 'LONG' | 'SHORT' }) {
-  const { t } = useTranslation('terminal')
+  const { t } = useTranslation('trainScreen')
   return <span className={`rounded-sm px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-ink ${s === 'LONG' ? 'bg-data' : 'bg-ember'}`}>{s === 'LONG' ? t('long') : t('short')}</span>
 }
 
@@ -139,8 +139,8 @@ function OpenTradeStrip({ round }: { round: Round }) {
       </div>
       {entry && (
         <>
-          <Row label={t('m3:piyasa.grafik.giris')} value={Number.isFinite(price) ? fmtPrice(price, lang()) : entry.price} />
-          <Row label={t('terminal:k.size')} value={fmtDecimalString(entry.amount, lang())} />
+          <Row label={t('trainScreen:entry')} value={Number.isFinite(price) ? fmtPrice(price, lang()) : entry.price} />
+          <Row label={t('trainScreen:size')} value={fmtDecimalString(entry.amount, lang())} />
           <Row label={t('etiket.ucret', { p1: usdOf(entry.feeP1x) })} />
         </>
       )}
@@ -159,7 +159,7 @@ function MissLedger({ misses }: { misses: Round[] }) {
         return (
           <li key={r.id} className="flex items-center gap-2 text-xs">
             {r.state === 'KACIRILDI_HATA' ? <Badge tone="loss">{t('durum.kacirildiHata')}</Badge> : <Badge>{t('durum.kacirildiGecerli')}</Badge>}
-            {s && <span className="text-amber-dim">{s === 'LONG' ? t('terminal:long') : t('terminal:short')}</span>}
+            {s && <span className="text-amber-dim">{s === 'LONG' ? t('trainScreen:long') : t('trainScreen:short')}</span>}
             <span className="flex-1" />
             {Number.isFinite(at) && <span className="tabular-nums text-amber-dim">{fmtAgoT(Date.now() - at)}</span>}
           </li>
@@ -223,10 +223,10 @@ function DecisionCard({ offer, info, open, busy, decide, reload }: { offer: Open
         </div>
         {chosen ? (
           <div className="flex flex-col gap-1">
-            <Row label={t('terminal:sl')} value={`${fmtPrice(chosen.sl, l)} · ${pnlOf(chosen.stopNetP1x)}`} valueClass={pnlClass(chosen.stopNetP1x)} />
-            <Row label={t('terminal:tp')} value={`${fmtPrice(chosen.tp, l)} · ${pnlOf(chosen.targetNetP1x)}`} valueClass={pnlClass(chosen.targetNetP1x)} />
+            <Row label={t('trainScreen:sl')} value={`${fmtPrice(chosen.sl, l)} · ${pnlOf(chosen.stopNetP1x)}`} valueClass={pnlClass(chosen.stopNetP1x)} />
+            <Row label={t('trainScreen:tp')} value={`${fmtPrice(chosen.tp, l)} · ${pnlOf(chosen.targetNetP1x)}`} valueClass={pnlClass(chosen.targetNetP1x)} />
             <Row label={t('etiket.ucret', { p1: usdOf(chosen.stopFeeP1x) })} />
-            <Row label={t('terminal:k.size')} value={`${fmtNumber(chosen.amount, l, { min: 0, max: 5 })} · ${fmtLeverageText(chosen.leverage, l)}`} />
+            <Row label={t('trainScreen:size')} value={`${fmtNumber(chosen.amount, l, { min: 0, max: 5 })} · ${fmtLeverageText(chosen.leverage, l)}`} />
           </div>
         ) : (
           <Line tone="loss">{t('hata.MARKET_OFFLINE')}</Line>
@@ -269,7 +269,7 @@ function DecisionCard({ offer, info, open, busy, decide, reload }: { offer: Open
           className={`flex min-h-11 items-center justify-center gap-1.5 rounded-md border text-xs font-bold tracking-[0.2em] disabled:opacity-50 ${long ? 'border-data bg-data/10 text-data' : 'border-ember bg-ember/10 text-ember'}`}
         >
           <span aria-hidden>{long ? '↑' : '↓'}</span>
-          {long ? t('m3:piyasa.bilet.longAc') : t('m3:piyasa.bilet.shortAc')}
+          {long ? t('trainScreen:openLong') : t('trainScreen:openShort')}
         </button>
         {refusal && <Line tone="loss">{w.failure(refusal)}</Line>}
       </div>

@@ -1,0 +1,19 @@
+{
+  "title": "TRAIN",
+  "signal": "SIGNAL",
+  "openLong": "LONG AÇ",
+  "openShort": "SHORT AÇ",
+  "entry": "GİRİŞ",
+  "buy": "AL",
+  "sell": "SAT",
+  "ledgerEmpty": "BOŞ · HENÜZ KAYIT YOK",
+  "sl": "ZARAR DURDUR",
+  "tp": "KÂR AL",
+  "size": "Büyüklük",
+  "long": "LONG",
+  "short": "SHORT",
+  "unit.s": "{{n}}SN",
+  "unit.m": "{{n}}DK",
+  "unit.h": "{{n}}SA",
+  "unit.d": "{{n}}GÜN"
+}
