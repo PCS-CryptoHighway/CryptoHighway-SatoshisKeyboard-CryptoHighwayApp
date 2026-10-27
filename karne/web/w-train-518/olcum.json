@@ -1,0 +1,96 @@
+[
+  {
+    "name": "kok",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "text": "TRAIN | i | VIRTUAL $ | Education · VIRTUAL $ · not investment advice | TODAY'S LESSON | i | Connect your account with Apple or Google first. | PRACTICE | i | TERMINAL | ARCADE | LFK"
+  },
+  {
+    "name": "dersler",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "text": "LESSONS | i | VIRTUAL $ | ‹ TRAIN | Connect your account with Apple or Google first. | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "oynatici",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "text": "‹ LESSONS | LESSONS | i | Connect your account with Apple or Google first. | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "kok",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "text": "TRAIN | i | SANAL $ | Eğitim · SANAL $ · yatırım tavsiyesi değil | BUGÜNÜN DERSİ | i | Önce hesabını Apple ya da Google ile bağla. | PRATİK | i | TERMINAL | ARCADE | LFK"
+  },
+  {
+    "name": "dersler",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "text": "DERSLER | i | SANAL $ | ‹ TRAIN | Önce hesabını Apple ya da Google ile bağla. | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  },
+  {
+    "name": "oynatici",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "text": "‹ DERSLER | DERSLER | i | Önce hesabını Apple ya da Google ile bağla. | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  },
+  {
+    "name": "kok",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "TRAIN | i | VIRTUAL $ | Education · VIRTUAL $ · not investment advice | TODAY'S LESSON | i | Connect your account with Apple or Google first. | PRACTICE | i | TERMINAL | ARCADE | LFK"
+  },
+  {
+    "name": "dersler",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "LESSONS | i | VIRTUAL $ | ‹ TRAIN | Connect your account with Apple or Google first. | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "oynatici",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "‹ LESSONS | LESSONS | i | Connect your account with Apple or Google first. | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "kok",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "TRAIN | i | SANAL $ | Eğitim · SANAL $ · yatırım tavsiyesi değil | BUGÜNÜN DERSİ | i | Önce hesabını Apple ya da Google ile bağla. | PRATİK | i | TERMINAL | ARCADE | LFK"
+  },
+  {
+    "name": "dersler",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "DERSLER | i | SANAL $ | ‹ TRAIN | Önce hesabını Apple ya da Google ile bağla. | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  },
+  {
+    "name": "oynatici",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "text": "‹ DERSLER | DERSLER | i | Önce hesabını Apple ya da Google ile bağla. | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  },
+  {
+    "name": "m0",
+    "width": 375,
+    "clicked": true
+  },
+  {
+    "name": "m0",
+    "width": 1500,
+    "clicked": true
+  }
+]
