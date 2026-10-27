@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-10-27 · Web Blok 493 — dal `web-reforge-493` (taban `origin/main` 2927e61) · KARAR 57 (f) EN çıplak «forge» → Quantum Reforge / reforge · orkestra local_3220ed26 · **main'e orkestra alır, Onay 146'dan sonra (push yok)**
+
+- Ölçüm (2927e61): EN katalog **25** satır + TR **4** (liveForge «forge KEYS'i» ×2, liveGrowth «Forge», ajan help «open forge») + kod içi oyuncu metni **11** (sk-core growth/trial/packs/forge/chat, store, presenter). ⓘ içeriği 0 (yalnız grup kimliği `forge`, kod adı). iOS 725f2379 / RN 4f550b52 bu rolde 0 (yalnız CH 1.3 «IN FORGING» / «FORGING YOUR RECORD», başka rol). Server e4628115 ⓘ zaten «reforge KEYS».
+- Yazılan: nav `QUANTUM REFORGE` · «the forge» → «the Quantum Reforge» · «forge KEYS» → «reforge KEYS» · «Your first forge» → «Your first reforge» · ajan komutu/sözlüğü `(?:re)?forge` (forge KALIR). 19 TR taslağının `en`'i yeni İngilizceye taşındı; TR taslakları zaten Reforge. K3 (`w-kesme-330`) 29 satırı adıyla anar. Tam liste `kareler/493/493-yeni.txt`.
+- Nöbet `tests/w-reforge-493.test.ts` R1–R5 (10 test); 2927e61'de **7 kırmızı**. Mutasyon `karne/web/w-reforge-493/mutasyon.py` **12/12 HELD** (10 RED + 2 kontrol, temiz ağaç).
+- Kanıt: vitest `SK_SERVER_DIR=../Server-reforge-493` **165 süit · 1759 geçti · 10 atlandı · 1 kırmızı** = `legal.test` yasal-ayna (2927e61'de de kırmızı, bu dilimin değil) · `npm run build` 0 · ad taraması 0. Kare EN 1440 + 390 (vote, forge, transparency) `kareler/493/` — headless Chrome; nav 1440'ta tek satır.
+
 ## 2026-10-26 · Web Blok 481 — dal `w-zar-481` (taban `origin/main` 41552d9) · Packs roll = «atış» (onay 120 Y-1, KARAR 57 eki) · Server ikizi `sk-server-zar-481` fa9206fc · orkestra local_8eeff0df · Opus 5.5 · High · **main'e orkestra alır; onay 124 ✅**
 
 - 🔴 `8b32823` `tests/w-zar-481.test.ts` 3/3 kırmızı → 🟢 `9f5cd55`: TR `packs:header.blurb` «doğrulanabilir atışlar» · `header.blurbServer` «bir atış» · `recent.empty` «Açılışların atışı ve nonce'uyla burada görünür.»; `paket.json` + `source.json` `info-tr-al` ile Server fa9206fc'den (alt · defterBos · defterBosKapi; ⓘ metni aynı). EN değişmedi.
