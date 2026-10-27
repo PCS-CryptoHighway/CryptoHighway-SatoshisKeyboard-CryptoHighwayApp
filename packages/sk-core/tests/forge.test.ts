@@ -64,7 +64,7 @@ describe('forge ladder', () => {
 
   it('caps items by the Master: one to that, one to this', () => {
     const lvl = nextStep({ tier: 'standard', plus: 0 })
-    expect(capProblem('keyboard', lvl, { tier: 'standard', plus: 0 })).toContain('Forge the Master first')
+    expect(capProblem('keyboard', lvl, { tier: 'standard', plus: 0 })).toContain('Reforge the Master first')
     expect(capProblem('keyboard', lvl, { tier: 'standard', plus: 1 })).toBeNull()
     const transform = nextStep({ tier: 'standard', plus: 10 })
     expect(capProblem('keyboard', transform, { tier: 'standard', plus: 10 })).toContain('Paragon Master first')

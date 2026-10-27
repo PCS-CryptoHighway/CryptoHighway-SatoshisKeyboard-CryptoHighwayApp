@@ -1,6 +1,6 @@
 {
   "nav.forge": {
-    "en": "FORGE",
+    "en": "QUANTUM REFORGE",
     "tr": "QUANTUM REFORGE"
   },
   "guide.step.terminal.body": {
@@ -8,7 +8,7 @@
     "tr": "Kâr al, zarar durdur ve bir AI komutu: “long sol 250”."
   },
   "guide.step.end.body": {
-    "en": "Trial keyboards turn to embers and flow back to the forge.",
+    "en": "Trial keyboards turn to embers and flow back to the Quantum Reforge.",
     "tr": "Deneme klavyeleri kora döner ve Quantum Reforge'a geri akar."
   }
 }

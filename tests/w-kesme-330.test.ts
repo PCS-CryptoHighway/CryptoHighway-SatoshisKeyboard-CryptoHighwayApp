@@ -104,6 +104,19 @@ const REWORDED_376: readonly string[] = [
   // Web Blok 481 (TR read 120 Y-1; tests/w-zar-481.test.ts pins the bytes): the Packs roll rows say «atış».
   'tr/packs.json header.blurb', 'tr/packs.json header.blurbServer', 'tr/packs.json recent.empty',
   'tr/paket.json alt', 'tr/paket.json defterBos', 'tr/paket.json defterBosKapi',
+  // Web Blok 493 (KARAR 57 f; tests/w-reforge-493.test.ts pins the bytes): EN names the screen Quantum Reforge and the act
+  // reforge (nav, guide, trial end, vote weight, agent); TR's three live lines and the agent help follow (Server ⓘ «reforge KEYS'i»).
+  'en/account.json nfts.empty', 'en/agent.json route.forge', 'en/agent.json glossary.forge',
+  'en/agent.json glossary.craft', 'en/agent.json help.game', 'en/agent.json trial.running', 'en/agent.json talk.who',
+  'en/appbar.json nav.forge', 'en/appbar.json guide.step.forge.title', 'en/appbar.json guide.step.end.body',
+  'en/community.json vote.forgeKeys', 'en/community.json vote.forgeKeysSub', 'en/community.json vote.dlForge',
+  'en/community.json vote.noWeight', 'en/community.json vote.refused.NO_WEIGHT',
+  'en/community.json vote.noWeightNoKeys', 'en/community.json vote.lockClosed', 'en/fx.json throne.backToForge',
+  'en/legend.json claim.forgeLink', 'en/liveAccount.json trial.backToForge', 'en/liveForge.json weight.keyboards',
+  'en/liveForge.json weight.master', 'en/liveGrowth.json week.task.2',
+  'en/terminalScreen.json server.code.TRIAL_ENDED', 'en/transparency.json figure.stockSub',
+  'tr/agent.json help.game', 'tr/liveForge.json weight.keyboards', 'tr/liveForge.json weight.master',
+  'tr/liveGrowth.json week.task.2',
 ]
 // TR read 57 §D D-2 (orkestra KARAR; w-cift-anahtar A1/A2): tr/appbar.json defined badge.virtual twice; the dead first
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,

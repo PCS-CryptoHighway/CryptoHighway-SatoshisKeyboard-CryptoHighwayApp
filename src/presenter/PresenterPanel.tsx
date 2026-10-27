@@ -50,7 +50,7 @@ function Btn({ onClick, children, active = false }: { onClick: () => void; child
 // Rows of the first 30 minutes the presenter can jump to.
 const TRIAL_JUMPS = [
   { id: 'm0', min: 0, label: '0:00 · Trial Paragon', to: '/terminal' },
-  { id: 'm2', min: 2, label: '2:00 · First forge', to: '/forge' },
+  { id: 'm2', min: 2, label: '2:00 · First reforge', to: '/forge' },
   { id: 'm4', min: 4, label: '4:00 · Starter pack', to: '/packs' },
   { id: 'm6', min: 6, label: '6:00 · Terminal with trial Paragon', to: '/terminal' },
   { id: 'm9', min: 9, label: '9:00 · A quick Merge Fall', to: '/merge-fall' },

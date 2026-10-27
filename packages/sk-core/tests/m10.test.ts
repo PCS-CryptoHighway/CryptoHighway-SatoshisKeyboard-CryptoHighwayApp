@@ -36,6 +36,7 @@ describe('the keyboard AI', () => {
     expect(gold.suggest?.to).toBe('/wallet')
     expect(parseCommand('ranked', { ...base, mode: 'fun' }).action).toEqual({ type: 'mode', to: 'ranked' })
     expect(parseCommand('open forge', base).action).toEqual({ type: 'navigate', to: '/forge' })
+    expect(parseCommand('open reforge', base).action).toEqual({ type: 'navigate', to: '/forge' })
     const royale = parseCommand('join royale', base)
     expect(royale.action).toEqual({ type: 'navigate', to: '/arena/royale' })
     expect(royale.reply).toContain('JOIN is yours to press')

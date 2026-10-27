@@ -47,9 +47,9 @@ const AMBIENT = [
   'who else is long {m}',
   '{m} chart looking heavy',
   "arcade 1m round on BTC, I'm going up",
-  'forged Paragon +12 first try',
+  'reforged Paragon +12 first try',
   'phew, item intact',
-  'boost scroll saved my forge',
+  'boost scroll saved my reforge',
   'relic pack?? no way',
   'LFK combo 17x 🔥',
   'merge fall just gave me a Primal',
@@ -78,7 +78,7 @@ const AMBIENT = [
   'borrow on {m} adds up if you hold all day',
   "patience pays, overtrading doesn't",
   'which market goes in the craft set this week',
-  'forge is hot, one more strike',
+  'reforge is hot, one more strike',
   'the AI said it never pulls the trigger. fair',
 ]
 

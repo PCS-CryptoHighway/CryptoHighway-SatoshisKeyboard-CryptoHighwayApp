@@ -193,7 +193,7 @@
   "server.code.MATCH_MARKET": "This match is played on {{market}}.",
   "server.code.KEYBOARD_NOT_FOUND": "That keyboard isn't on your account.",
   "server.code.MASTER_NOT_EQUIPPABLE": "A Master can't be equipped; only a keyboard can.",
-  "server.code.TRIAL_ENDED": "This trial keyboard has gone back to the forge.",
+  "server.code.TRIAL_ENDED": "This trial keyboard has gone back to the Quantum Reforge.",
   "server.code.LEGEND_LOST": "This Satoshi's Keyboard was lost to the next keeper.",
   "server.code.EQUIP_BUSY": "Another equip was in progress. Try again.",
   "server.priceAt": "Server price ${{price}} · {{age}} s ago",

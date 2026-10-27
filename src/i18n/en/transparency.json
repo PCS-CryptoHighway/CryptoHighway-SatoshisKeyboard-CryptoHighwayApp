@@ -13,7 +13,7 @@
   "figure.reserve": "BUYBACK RESERVE",
   "figure.reserveSub": "not deposited anywhere",
   "figure.stock": "KEYS FOR SALE",
-  "figure.stockSub": "buyback, forge, packs, fees",
+  "figure.stockSub": "buyback, reforge, packs, fees",
   "figure.keysTreasury": "KEYS TREASURY",
   "figure.keysTreasurySub": "next payout {{n}} at 00:00 UTC",
   "figure.h2oTreasury": "H2O TREASURY",

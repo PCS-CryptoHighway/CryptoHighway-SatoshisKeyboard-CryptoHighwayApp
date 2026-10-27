@@ -63,7 +63,7 @@ export type PathStep = {
 // The first 30 minutes of the design, row by row. Steps for modules that aren't in this build stay hidden.
 export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'arcade', fromMin: 1, toMin: 2, title: 'Arcade result', body: 'If the smaller side wins, it takes the jackpot.', route: '/arcade', module: 'arcade', done: (c) => c.arcadeSettled },
-  { id: 'forge', fromMin: 2, toMin: 4, title: 'Your first forge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge', module: 'forge', done: (c) => c.forged },
+  { id: 'forge', fromMin: 2, toMin: 4, title: 'Your first reforge', body: 'The gift Boost Scroll makes Standard +0 → +1 certain.', route: '/forge', module: 'forge', done: (c) => c.forged },
   { id: 'pack', fromMin: 4, toMin: 6, title: 'Free starter pack', body: 'Shake the crate. Sell back at 85% the moment it opens.', route: '/packs', module: 'packs', done: (c) => c.packOpened },
   { id: 'terminal', fromMin: 6, toMin: 9, title: 'Trade with trial Paragon', body: 'Stop-loss, take-profit and an AI command: “long sol 250”.', route: '/terminal', module: 'terminal', replay: 'paragon', done: (c) => c.traded },
   { id: 'merge-fall', fromMin: 9, toMin: 10, title: 'A quick Merge Fall', body: 'Falling keycaps merge. First cosmetic drop.', route: '/merge-fall', module: 'mergeFall', done: (c) => c.mergePlayed },
@@ -76,7 +76,7 @@ export const TRIAL_PATH: readonly PathStep[] = [
   { id: 'royale', fromMin: 24, toMin: 27, title: 'Battle royale lobby', body: 'Twenty players, the lowest PnL out every minute.', route: '/arena/royale', module: 'royale', done: (c) => c.royaleJoined },
   { id: 'boards', fromMin: 24, toMin: 27, title: 'Countdown to the cutoff', body: 'Who is on top right now, and what they would earn.', route: '/leaderboards', module: 'boards', done: (c) => c.boardsSeen },
   { id: 'legend', fromMin: 27, toMin: 29.5, title: "Satoshi's Keyboard", body: 'Keeper No. 7 may be vulnerable today. Then the council and the hall.', route: '/legend', module: 'legend', done: (c) => c.legendSeen },
-  { id: 'end', fromMin: 29.5, toMin: 30, title: 'The trial ends', body: 'Trial keyboards turn to embers and flow back to the forge.', route: null, module: 'terminal', done: (_c, m) => m >= 30 },
+  { id: 'end', fromMin: 29.5, toMin: 30, title: 'The trial ends', body: 'Trial keyboards turn to embers and flow back to the Quantum Reforge.', route: null, module: 'terminal', done: (_c, m) => m >= 30 },
 ]
 
 export function visiblePath(): PathStep[] {

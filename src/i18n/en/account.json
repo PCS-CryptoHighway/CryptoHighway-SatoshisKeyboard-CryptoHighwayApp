@@ -51,7 +51,7 @@
   "phantom.title": "IN YOUR WALLET",
   "phantom.body": "In the product this address opens in any Solana wallet with the same KEYS, H2O and NFTs, and every signature below opens in an explorer. This wallet exists only in this browser.",
   "nfts.title": "NFTS · {{n}}",
-  "nfts.empty": "None yet. Transform a keyboard into Paragon in the forge, or convert a cosmetic in your inventory.",
+  "nfts.empty": "None yet. Transform a keyboard into Paragon in the Quantum Reforge, or convert a cosmetic in your inventory.",
   "nfts.mint": "{{kind}} · mint",
   "nfts.scrollKind": "Scroll · Core NFT",
   "activity.title": "ACTIVITY",

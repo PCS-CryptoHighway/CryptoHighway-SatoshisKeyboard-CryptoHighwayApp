@@ -18,7 +18,7 @@ export const PACKS: readonly PackDef[] = [
   {
     id: 'scroll',
     name: 'Scroll Pack',
-    blurb: 'Forge materials: Copy Scrolls and Boost Scrolls.',
+    blurb: 'Reforge materials: Copy Scrolls and Boost Scrolls.',
     price: { gold: 120, h2o: 30, keys: 1.5 },
     chainFee: { gold: 1, h2o: 0.2, keys: 0.01 },
     odds: [

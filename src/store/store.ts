@@ -930,7 +930,7 @@ export const useGame = create<GameState>()(
         const s = get()
         const pre = previewForge(s, { kind, id, boost, material, solUsd })
         const { item, step } = pre
-        if (pre.problem || !item || !step || step.type === 'max') return { status: 'blocked', reason: pre.problem ?? 'Nothing to forge.' }
+        if (pre.problem || !item || !step || step.type === 'max') return { status: 'blocked', reason: pre.problem ?? 'Nothing to reforge.' }
         const { cost, chance, minting, mintH2O, duplicate } = pre
         const roll = rollBps(s.dice.serverSeed, s.dice.clientSeed, s.dice.nonce)
         const success = roll < chance

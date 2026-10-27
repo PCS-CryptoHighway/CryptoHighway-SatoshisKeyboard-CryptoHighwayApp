@@ -3,7 +3,7 @@
   "nav.arcade": "ARCADE",
   "nav.manipulation": "MANIPULATION",
   "nav.lfk": "LFK",
-  "nav.forge": "FORGE",
+  "nav.forge": "QUANTUM REFORGE",
   "nav.packs": "PACKS",
   "nav.boards": "BOARDS",
   "nav.legend": "LEGEND",
@@ -58,7 +58,7 @@
   "guide.allDone": "All done. Your quests and your first week keep going from here.",
   "guide.step.arcade.title": "Arcade result",
   "guide.step.arcade.body": "If the smaller side wins, it takes the jackpot.",
-  "guide.step.forge.title": "Your first forge",
+  "guide.step.forge.title": "Your first reforge",
   "guide.step.forge.body": "The gift Boost Scroll makes Standard +0 → +1 certain.",
   "guide.step.pack.title": "Free starter pack",
   "guide.step.pack.body": "Shake the crate. Sell back at 85% the moment it opens.",
@@ -85,5 +85,5 @@
   "guide.step.legend.title": "Satoshi's Keyboard",
   "guide.step.legend.body": "Keeper No. 7 may be vulnerable today. Then the council and the hall.",
   "guide.step.end.title": "The trial ends",
-  "guide.step.end.body": "Trial keyboards turn to embers and flow back to the forge."
+  "guide.step.end.body": "Trial keyboards turn to embers and flow back to the Quantum Reforge."
 }

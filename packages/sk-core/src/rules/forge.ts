@@ -97,8 +97,8 @@ export function capBlocker(kind: ForgeItemKind, step: ForgeStep, master: Forgeab
 export function capProblem(kind: ForgeItemKind, step: ForgeStep, master: Forgeable | null): string | null {
   const b = capBlocker(kind, step, master)
   if (!b) return null
-  if (b.code === 'MASTER_MISSING') return 'You need a Quantum Reforge Master to forge.'
-  if (b.code === 'MASTER_LEVEL') return `Your Master is at level ${b.level}. Forge the Master first: no item goes above its level, so strike the Master, then the item.`
+  if (b.code === 'MASTER_MISSING') return 'You need a Quantum Reforge Master to reforge.'
+  if (b.code === 'MASTER_LEVEL') return `Your Master is at level ${b.level}. Reforge the Master first: no item goes above its level, so strike the Master, then the item.`
   return `A ${tierName(b.tier)} keyboard needs a ${tierName(b.tier)} Master first.`
 }
 

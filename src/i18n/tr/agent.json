@@ -55,7 +55,7 @@
   "glossary.notifications": "Üç bildirim: likidasyon yaklaşıyor, ödül indi, ilk 100'den düştün.",
   "help.intro": "Emir doldurur, soru yanıtlar, piyasa okur ve oyunu yürütürüm. Tetiği hiç çekmem.",
   "help.orders": "Emirler · long sol 250 · short btc · tp 210 · sl 180 · trail 1% · close",
-  "help.game": "Oyun · gold · quests · my position · trial · ranked · open forge",
+  "help.game": "Oyun · gold · quests · my position · trial · ranked · open reforge",
   "help.market": "Piyasa · brief sol · watch eth · {{tier}} kapsamım {{capacity}} izler",
   "help.conditions": "Koşullar · alert sol above 100 then long · aynı anda {{held}}",
   "help.conditionsLocked": "Koşullar · Paragon'da açılır",
