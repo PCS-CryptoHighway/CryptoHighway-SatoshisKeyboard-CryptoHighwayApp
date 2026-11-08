@@ -6,7 +6,7 @@ import { useTranslation } from '../../i18n'
 import type { Campaign, Fill, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords } from './parts'
+import { Badge, Card, EducationLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords, playablePattern } from './parts'
 import { PatternSlot } from './patterns'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
@@ -66,15 +66,16 @@ function failureTone(f: TrainFailure | null) {
 function Start({ lesson, player }: { lesson: LessonDetail; player: Player }) {
   const w = useTrainWords()
   const locked = lesson.playerState === 'kilitli'
+  const playable = playablePattern(lesson.pattern)
   return (
     <div className="flex flex-col gap-1.5">
       <button
         type="button"
-        disabled={locked || player.busy}
+        disabled={locked || player.busy || !playable}
         onClick={() => void player.start()}
         className="flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber enabled:hover:bg-amber/20 disabled:border-line disabled:bg-transparent disabled:text-amber-dim"
       >
-        {w.t('eylem.basla')}
+        {playable ? w.t('eylem.basla') : w.t('kart.guncelle')}
       </button>
       {locked && <Line>{lesson.condition ?? w.t('hata.LESSON_LOCKED')}</Line>}
       {player.failure && <Line tone={failureTone(player.failure)}>{w.failure(player.failure, player.lockedCondition)}</Line>}
@@ -95,11 +96,11 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
       {campaign.state !== 'ACIK' && (
         <button
           type="button"
-          disabled={player.busy}
+          disabled={player.busy || !playablePattern(lesson.pattern)}
           onClick={() => void player.start()}
           className="flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber enabled:hover:bg-amber/20 disabled:opacity-60"
         >
-          {w.t('eylem.yeniSefer')}
+          {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('kart.guncelle')}
         </button>
       )}
       <Ledger rounds={campaign.rounds} />

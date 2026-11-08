@@ -5,7 +5,7 @@ import { useTranslation } from '../../i18n'
 import { fetchLessons, fetchTrainPaths, type LessonCard } from '../../api/train'
 import { useTrainRead } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, Line, lessonInfoId, useTrainWords } from './parts'
+import { Badge, Card, EducationLine, Line, lessonInfoId, useTrainWords, playablePattern } from './parts'
 
 // TRAIN · LESSONS — the web twin of iOS `SKDersListesi` + `SKDersKarti` (TI-2). M0 `train-lessons` order: the header
 // card with the path filter → lesson cards. `GET /dersler?yol=` filters on the server (the client never filters the
@@ -81,13 +81,17 @@ export function LessonCardView({ lesson }: { lesson: LessonCard }) {
               </Badge>
             )}
             <span className="flex-1" />
-            <Link
-              to="/train/lessons/$id"
-              params={{ id: lesson.id }}
-              className="flex min-h-11 shrink-0 items-center rounded-md border border-amber bg-amber/10 px-4 text-xs font-bold tracking-[0.2em] text-amber hover:bg-amber/20"
-            >
-              {w.t('eylem.basla')}
-            </Link>
+            {playablePattern(lesson.pattern) ? (
+              <Link
+                to="/train/lessons/$id"
+                params={{ id: lesson.id }}
+                className="flex min-h-11 shrink-0 items-center rounded-md border border-amber bg-amber/10 px-4 text-xs font-bold tracking-[0.2em] text-amber hover:bg-amber/20"
+              >
+                {w.t('eylem.basla')}
+              </Link>
+            ) : (
+              <span className="shrink-0 text-[10px] tracking-[0.15em] text-amber-dim">{w.t('kart.guncelle')}</span>
+            )}
           </div>
         )}
       </div>

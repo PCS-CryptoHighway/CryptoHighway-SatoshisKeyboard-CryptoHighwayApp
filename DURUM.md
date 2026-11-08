@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X81 — dal `sk-x78b` (X78b abab8f6 üstünde, ayrı commit) · Train kalıp listesi 7 → 13 · RN X66 emsali · orkestra d33a3228 · **main'e orkestra alır**
+
+- **Ölçülen kusur:** web listesi 7 kalıp, Server 13. Tanınmayan kalıp, tür ya da durum bütün cevabı düşürüyordu: Server `SURESI_DOLDU` ya da yeni kalıbı gönderince Train sayfası bozuk cevap sayıyordu. `w-train-518` T4 tabanda bu yüzden kırmızıydı.
+- **Üretici:** `scripts/train-sozlesme-uret.mjs` → `src/api/train-sozlesme.ts` (kalıp 13 · ders türü · oyuncu durumu · tur + sefer durumu; Server `kalip.arayuz.ts` · `train.schema.ts` · `schema.prisma`; ref `source.json`). `--check` nöbette. Alan şekli `api/train.ts`'te elle kalır.
+- **Hoşgörü:** tanınmayan sayım cevabı düşürmez; kart kalır, söz «—». Metin olmayan değer hâlâ bozuk cevap. `SURESI_DOLDU` onaylı `durum.suresiDoldu` sözünü okur.
+- **Dürüst yedek:** görünümü olan tek kalıp `sinyal-seferi`. Öteki 12 ve tanınmayan kalıpta kart, kök ve oynatıcı START'ı + yeni sefer tuşu kapalı, söz var olan `train:kart.guncelle` (yeni TR 0); sunucuda oynanamayan sefer açılmaz. **Davranış farkı:** P02 dışındaki derslerde web artık START vermiyor. Not: söz «uygulamayı güncelle» diyor, web'de oyuncunun güncelleyeceği uygulama yok; RN/iOS baytı, ayrı TR kararı.
+- `w-keys-hane`: sabit `IOS-k6-birlesim-6` → `SK_IOS_DIR ?? ../IOS`; artık atlanmıyor (12 geçti).
+- Kanıt: vitest tam 1819 geçti, tek kırmızı yeni nöbetin kendi yanlış kalıbı (düzeltildi, odak koşusu yeşil), **T4 yeşil**, atlanan 5 → 4 · build 0 · eslint 0 hata. **Ölçülemedi:** oturumlu Train ekranı, kare yok (web Firebase config Reader'da).
+
 ## 2026-11-09 · Web X78b — dal `sk-x78b` (taban `sk-x78a` aeb4c97) · X76-W A3 · C4 · B4 · TR Onay 262 · orkestra d33a3228 · **main'e orkestra alır**
 
 - **Asıl ölçüm (Onay 262):** okuyan web ekranlarının çoğu `VITE_SK_CROWD=server` / `VITE_SK_TERMINAL=server` arkasında; `scripts/deploy.sh` ikisini de vermiyor. «Web okuyor» yalnız bayrak açıkken doğru. Bayrak açmak üretim kararı, bu dilimde yok.

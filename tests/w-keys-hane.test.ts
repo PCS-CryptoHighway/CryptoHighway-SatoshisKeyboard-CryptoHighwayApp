@@ -14,7 +14,8 @@ import { serverNote, serverPresent } from './helpers/server'
 // key units to 0.0001 KEYS, half away from zero, no float, a negative that rounds to zero carries no sign.
 
 const ROOT = resolve(import.meta.dirname, '..')
-const IOS = resolve(ROOT, '..', 'IOS-k6-birlesim-6')
+// X81: the commit is read from git, so any checkout of the iOS repo holds it; the old fixed folder is gone.
+const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '..', 'IOS'))
 const IOS_SHA = 'd51ecb3c'
 const IOS_FILE = 'CryptoHighway/SK/Paket/SKPaketServisi.swift'
 const LANGS: MoneyLang[] = ['en', 'tr']

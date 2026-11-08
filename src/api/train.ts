@@ -1,4 +1,5 @@
 import { apiGet, apiPost, inData, type ApiResult, type Parse } from './client'
+import { CAMPAIGN_STATES, LESSON_KINDS, PATTERNS, PLAYER_STATES, ROUND_STATES } from './train-sozlesme'
 
 // TRAIN on the web: the game server's lessons (iOS `IOS/CryptoHighway/SK/Train/SKTrainServisi.swift` +
 // `SKTrainModelleri.swift`). Types after the server's own contract (Server `sk` f3655b9d,
@@ -39,17 +40,17 @@ function list<T>(v: unknown, item: (x: unknown) => T | null): T[] | null {
 }
 const oneOf = <T extends string>(values: readonly T[]) => (v: unknown): T | null => (typeof v === 'string' && (values as readonly string[]).includes(v) ? (v as T) : null)
 
-// Server `TRAIN_KALIPLARI` (kalip.arayuz.ts) — the seven patterns.
-export const PATTERNS = ['tp-sl-tur', 'sinyal-seferi', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye'] as const
-export type Pattern = (typeof PATTERNS)[number]
-export const LESSON_KINDS = ['KARAR', 'ALGI', 'BILGI'] as const
-export type LessonKind = (typeof LESSON_KINDS)[number]
-export const PLAYER_STATES = ['bitti', 'devam', 'acik', 'kilitli'] as const
-export type PlayerState = (typeof PLAYER_STATES)[number]
-export const ROUND_STATES = ['BEKLIYOR', 'ACIK', 'KAPANDI', 'KACIRILDI_GECERLI', 'KACIRILDI_HATA', 'VOID'] as const
-export type RoundState = (typeof ROUND_STATES)[number]
-export const CAMPAIGN_STATES = ['ACIK', 'BITTI', 'IFLAS', 'VOID'] as const
-export type CampaignState = (typeof CAMPAIGN_STATES)[number]
+// The enums are the Server's, generated (scripts/train-sozlesme-uret.mjs). A value this build doesn't know yet doesn't
+// drop the answer (iOS SKHosgoruluSayim, RN X66): the card stays and says «—»; a value that isn't text is still malformed.
+export { CAMPAIGN_STATES, LESSON_KINDS, PATTERNS, PLAYER_STATES, ROUND_STATES } from './train-sozlesme'
+type Tolerant<T extends string> = T | (string & {})
+export type Pattern = Tolerant<(typeof PATTERNS)[number]>
+export type LessonKind = Tolerant<(typeof LESSON_KINDS)[number]>
+export type PlayerState = Tolerant<(typeof PLAYER_STATES)[number]>
+export type RoundState = Tolerant<(typeof ROUND_STATES)[number]>
+export type CampaignState = Tolerant<(typeof CAMPAIGN_STATES)[number]>
+const tolerant = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null)
+export const knownPattern = (p: string): boolean => (PATTERNS as readonly string[]).includes(p)
 // A round that has ended (Server `TERMINAL_TUR_DURUMLARI`): no way back out.
 export const roundEnded = (s: RoundState) => s !== 'ACIK' && s !== 'BEKLIYOR'
 
@@ -71,10 +72,10 @@ export const parseLessonCard = (v: unknown): LessonCard | null => {
   const id = str(d?.id)
   const title = str(d?.baslik)
   const promise = str(d?.vaat)
-  const pattern = oneOf(PATTERNS)(d?.kalip)
-  const kind = oneOf(LESSON_KINDS)(d?.tur)
+  const pattern = tolerant(d?.kalip)
+  const kind = tolerant(d?.tur)
   const path = nullable(d?.yol, str)
-  const playerState = oneOf(PLAYER_STATES)(d?.oyuncuDurumu)
+  const playerState = tolerant(d?.oyuncuDurumu)
   const condition = nullable(d?.kosul, str)
   const traces = list(d?.kaynakIzleri, str)
   const s = obj(d?.sure)
@@ -145,8 +146,8 @@ export const parseRound = (v: unknown): Round | null => {
   const o = obj(v)
   const id = str(o?.id)
   const seq = int(o?.sira)
-  const pattern = oneOf(PATTERNS)(o?.kalip)
-  const state = oneOf(ROUND_STATES)(o?.durum)
+  const pattern = tolerant(o?.kalip)
+  const state = tolerant(o?.durum)
   const symbol = str(o?.sembol)
   const interval = str(o?.aralik)
   const decision = obj(o?.karar)
@@ -179,7 +180,7 @@ export const parseCampaign = (v: unknown): Campaign | null => {
   const o = obj(v)
   const id = str(o?.id)
   const lessonId = str(o?.dersId)
-  const state = oneOf(CAMPAIGN_STATES)(o?.durum)
+  const state = tolerant(o?.durum)
   const startP1x = int(o?.baslangicP1x)
   const balanceP1x = int(o?.bakiyeP1x)
   const targetRounds = nullable(o?.hedefTur, int)
@@ -213,7 +214,7 @@ export const parsePath = (v: unknown): Path | null => {
   const lessons = list(o?.dersler, (x) => {
     const l = obj(x)
     const lid = str(l?.id)
-    const ps = oneOf(PLAYER_STATES)(l?.oyuncuDurumu)
+    const ps = tolerant(l?.oyuncuDurumu)
     return lid && ps ? { id: lid, playerState: ps } : null
   })
   const closing = str(o?.kapanis)

@@ -75,17 +75,24 @@ export function Row({ label, value, valueClass = 'text-amber', big = false }: { 
   )
 }
 
+// A value this build doesn't know: the card stays, the word is a dash (RN X66, iOS I-P09c).
+export const UNKNOWN_WORD = '—'
+// The patterns this build can play (patterns/index.tsx PATTERN_VIEWS; w-train-x81 holds them equal). Without a view every
+// START is closed: a campaign the player cannot play is not opened on the server.
+export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi']
+export const playablePattern = (p: string) => PLAYABLE_PATTERNS.includes(p)
+
 export function useTrainWords() {
   const { t } = useTranslation('train')
   return {
     t,
-    kind: (k: LessonKind) => t(`kart.tur.${k}`),
+    kind: (k: LessonKind) => (['KARAR', 'ALGI', 'BILGI'].includes(k) ? t(`kart.tur.${k}`) : UNKNOWN_WORD),
     length: (l: LessonCard['length']) => (l ? t('kart.sure', { p1: intervalLabel(l.interval), p2: l.rounds }) : null),
     // One word for the player's state; `devam` = an open campaign; `kilitli` speaks through its condition line.
     playerState: (s: PlayerState) => (s === 'acik' ? t('durum.acik') : s === 'bitti' ? t('durum.bitti') : s === 'devam' ? `${t('etiket.sefer')} · ${t('durum.acik')}` : null),
-    round: (s: RoundState) =>
-      ({ BEKLIYOR: t('durum.bekliyor'), ACIK: t('durum.acik'), KAPANDI: t('durum.bitti'), KACIRILDI_GECERLI: t('durum.kacirildiGecerli'), KACIRILDI_HATA: t('durum.kacirildiHata'), VOID: t('durum.void') })[s],
-    campaign: (s: CampaignState) => ({ ACIK: t('durum.acik'), BITTI: t('durum.bitti'), IFLAS: t('durum.iflas'), VOID: t('durum.void') })[s],
+    round: (s: RoundState): string =>
+      (({ BEKLIYOR: t('durum.bekliyor'), ACIK: t('durum.acik'), KAPANDI: t('durum.bitti'), KACIRILDI_GECERLI: t('durum.kacirildiGecerli'), KACIRILDI_HATA: t('durum.kacirildiHata'), VOID: t('durum.void') , SURESI_DOLDU: t('durum.suresiDoldu') } as Record<string, string>)[s] ?? UNKNOWN_WORD),
+    campaign: (s: CampaignState): string => ({ ACIK: t('durum.acik'), BITTI: t('durum.bitti'), IFLAS: t('durum.iflas'), VOID: t('durum.void'), SURESI_DOLDU: t('durum.suresiDoldu') } as Record<string, string>)[s] ?? UNKNOWN_WORD,
     failure: (f: TrainFailure, lockedCondition: string | null = null) => {
       switch (f) {
         case 'LESSON_LOCKED':

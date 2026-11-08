@@ -6,7 +6,7 @@ import { useTranslation } from '../i18n'
 import { fetchTrainHome, type LessonCard, type Masterclass, type Path, type TrainHome } from '../api/train'
 import { useTrainRead } from '../store/sunucu/train'
 import { ServerLine } from './forge/ServerLine'
-import { Badge, Card, EducationLine, Line, lang, useTrainWords } from './train/parts'
+import { Badge, Card, EducationLine, Line, lang, playablePattern, useTrainWords } from './train/parts'
 
 // TRAIN · the Lessons root — the web twin of iOS `SK/Train/SKTrainKoku.swift` (plan TI-1 §1). Sections in M0's order:
 // header · TODAY'S LESSON · PATHS · three counters · PRACTICE · MASTERCLASS. Every number from `GET /sk/train/home`;
@@ -63,7 +63,8 @@ function Today({ lesson }: { lesson: LessonCard }) {
         {state && <span className="shrink-0">{state}</span>}
       </div>
       {lesson.condition && <Line>{lesson.condition}</Line>}
-      {lesson.playerState !== 'kilitli' && (
+      {lesson.playerState !== 'kilitli' && !playablePattern(lesson.pattern) && <Line>{w.t('kart.guncelle')}</Line>}
+      {lesson.playerState !== 'kilitli' && playablePattern(lesson.pattern) && (
         // M0 CONTINUE → `train-lessons`: the button opens the lesson list; the card's START opens the player.
         <Link to="/train/lessons" className="mt-1 flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber hover:bg-amber/20">
           {lesson.playerState === 'devam' ? w.t('common:continue') : w.t('eylem.basla')}

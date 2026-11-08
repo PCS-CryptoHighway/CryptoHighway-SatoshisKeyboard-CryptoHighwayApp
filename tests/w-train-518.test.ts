@@ -2,7 +2,7 @@
 //   T1 the parsers read the server's DTOs (Server train.schema.ts · sinyal.service.ts) and refuse a broken answer
 //   T2 the failure classes are iOS SKTrainHatasi.sinifla's (codeless 404 = closed, never OFFLINE)
 //   T3 the shared words: interval label, PnL sign, ⓘ id only when the catalog has it, round-end sound
-//   T4 wiring: routes, the nav entry, the pattern registry (P02 written, the other six iOS's honest skeleton)
+//   T4 wiring: routes, the nav entry, the pattern registry (P02 written, the other twelve the honest fallback)
 //   T5 the texts: the server's `train` group verbatim; the screen's own lines (trainScreen) are Server bytes too
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -110,7 +110,9 @@ describe('T1 parsers read the server DTOs', () => {
     const base = { bugununDersi: null, yollar: [], sayaclar: { bitenDers: 0, karneOrtalamasi: null, dailyStreak: 0 }, ustalik: { acik: true, kosul: null, yayindakiDers: 0 }, nabiz: { bekleyenKarne: 0, acikSinyal: 0 } }
     expect(parseHome({ data: base })?.today).toBeNull()
     expect(parseHome({ data: { ...base, sayaclar: { ...base.sayaclar, karneOrtalamasi: '72' } } })).toBeNull()
-    expect(parseHome({ data: { ...base, bugununDersi: card({ kalip: 'yeni-kalip' }) } })).toBeNull()
+    // X81: a pattern this build doesn't know keeps the page (RN X66); a value that isn't text is still malformed.
+    expect(parseHome({ data: { ...base, bugununDersi: card({ kalip: 'yeni-kalip' }) } })?.today?.pattern).toBe('yeni-kalip')
+    expect(parseHome({ data: { ...base, bugununDersi: card({ kalip: 7 }) } })).toBeNull()
     expect(parseLessons({ data: [card({ sure: null })] })?.[0]?.length).toBeNull()
     expect(parsePaths({ data: { yollar: [path({ rozet: { id: 'b', kazanildi: true } })], ustalik: base.ustalik } })?.paths[0]?.badge).toEqual({ id: 'b', earned: true })
   })
@@ -125,7 +127,8 @@ describe('T1 parsers read the server DTOs', () => {
     expect(c?.reward?.gold).toBe(25)
     expect(c?.rounds[0]?.fills[0]?.amount).toBe('0.0123')
     expect(lastClosedRound(c!)?.id).toBe('r1')
-    expect(parseCampaign(campaign({ durum: 'DONE' }))).toBeNull()
+    expect(parseCampaign(campaign({ durum: 'DONE' }))?.state).toBe('DONE')
+    expect(parseCampaign(campaign({ durum: 7 }))).toBeNull()
   })
   it('P02 open signals: previews or null, risk or null, cutoff options, measure', () => {
     const offer = {
@@ -208,13 +211,13 @@ describe('T4 wiring', () => {
     for (const p of ["path: '/train'", "path: '/train/lessons'", "path: '/train/lessons/$id'"]) expect(r).toContain(p)
     expect(read('src/components/layout/AppBar.tsx')).toContain("{ to: '/train', labelKey: 'trainScreen:title' }")
   })
-  it('the registry names every pattern; only P02 is written, the rest is the skeleton', () => {
+  it('the registry names every pattern; only P02 is written, the rest is the fallback', () => {
     const reg = read('src/screens/train/patterns/index.tsx')
     for (const p of PATTERNS) expect(reg).toContain(p.includes('-') ? `'${p}':` : `${p}:`)
     expect(reg).toMatch(/'sinyal-seferi': SignalCampaign/)
-    expect(reg.match(/: null,/g)).toHaveLength(6)
+    expect(reg.match(/: null,/g)).toHaveLength(12)
   })
-  it('the seven patterns are the server list (when a Server checkout is next to the web one)', () => {
+  it('the patterns are the server list (when a Server checkout is next to the web one)', () => {
     const f = join(SERVER, 'src/features/sk-train/kalip.arayuz.ts')
     if (!existsSync(f)) return void process.stderr.write(`w-train-518 T4: NOT MEASURED - no Server checkout at ${SERVER}\n`)
     const m = /TRAIN_KALIPLARI\s*=\s*\[([^\]]*)\]/.exec(readFileSync(f, 'utf8'))
