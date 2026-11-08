@@ -89,6 +89,15 @@ describe('K2 · named once, never the fallback', () => {
 
 const IOS = resolve(process.env.SK_IOS_DIR ?? resolve(ROOT, '../IOS'))
 const IOS_REF = process.env.SK_IOS_KALIB_REF ?? 'd15911bd' // iOS origin/sk-ios-kalib-433 (TR read 97)
+/** TR Onay 256 (X69, KARAR 121 c): rows the iOS sheet rewrote after the commit this test pins — TR byte now; the pinned
+ *  iOS byte must differ from it by the capital R of the name only (iOS 45d34093). */
+const HARF_256: Readonly<Record<string, string>> = { SK_LFK_FORGE_COST: 'LFK + ve Reforge vuruşu' }
+const trAfter = (k: string, pinned: string): string => {
+  const now = HARF_256[k]
+  if (now == null) return pinned
+  expect(pinned.replace('reforge', 'Reforge'), `pinned ${k}`).toBe(now)
+  return now
+}
 const iosSheet = (lang: 'en' | 'tr'): Record<string, string> | null => {
   const t = show(IOS, IOS_REF, `CryptoHighway/Localization/${lang}.lproj/SKUyanis.strings`)
   if (t == null) return null
@@ -111,7 +120,13 @@ describe('K3 · the iOS 433 bytes', () => {
       const kinds = Object.keys(iosSheet('en')!).filter((k) => /^[A-Z0-9_]+$/.test(k))
       expect(kinds.sort()).toEqual([...ACTIVITY_KINDS].sort())
       expect(ACTIVITY_KINDS).toHaveLength(65)
-      for (const lang of ['en', 'tr'] as const) for (const k of kinds) expect(cat(lang, 'account')[`activity.kind.${k}`], `${lang} ${k}`).toBe(iosSheet(lang)![k])
+      for (const lang of ['en', 'tr'] as const) {
+        const sheet = iosSheet(lang)!
+        for (const k of kinds) {
+          const pinned = sheet[k]!
+          expect(cat(lang, 'account')[`activity.kind.${k}`], `${lang} ${k}`).toBe(lang === 'tr' ? trAfter(k, pinned) : pinned)
+        }
+      }
     })
   })
 })

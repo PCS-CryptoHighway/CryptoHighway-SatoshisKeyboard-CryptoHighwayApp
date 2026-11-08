@@ -61,7 +61,7 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   // the nine SK_* kinds the web had not named (TR read 61 D-2), in the iOS sheet's words (TR read 63 §B for three)
   SK_LEGEND_SHIELD: ['Daily shield', 'Günlük kalkan'],
   SK_EVENT_PAYOUT: ['Event market payout', 'Olay piyasası ödemesi'],
-  SK_LFK_FORGE_COST: ['LFK + and reforge strike', 'LFK + ve reforge vuruşu'],
+  SK_LFK_FORGE_COST: ['LFK + and reforge strike', 'LFK + ve Reforge vuruşu'], // TR Onay 256 (X69, KARAR 121 c: name capital)
   SK_M4_COSMETIC: ['Cosmetic reward', 'Kozmetik ödülü'],
   SK_TRAIN_REWARD: ['Train reward', 'Train ödülü'],
   SK_H2O_TOPUP: ['H2O purchase', 'H2O alımı'],
@@ -240,6 +240,15 @@ const iosSheet = (lang: 'en' | 'tr'): Record<string, string> | null => {
   return Object.fromEntries([...t.matchAll(/^"uyanis\.cuzdan\.hareket\.([A-Za-z0-9_]+)"\s*=\s*"((?:[^"\\]|\\.)*)";/gm)].map((m) => [m[1]!, m[2]!.replace(/\\"/g, '"')]))
 }
 
+/** TR Onay 256 (X69, KARAR 121 c): rows the iOS sheet rewrote after the commit this test pins — TR byte now; the pinned
+ *  iOS byte must differ from it by the capital R of the name only (iOS 45d34093). */
+const HARF_256: Readonly<Record<string, string>> = { SK_LFK_FORGE_COST: 'LFK + ve Reforge vuruşu' }
+const trAfter = (k: string, pinned: string): string => {
+  const now = HARF_256[k]
+  if (now == null) return pinned
+  expect(pinned.replace('reforge', 'Reforge'), `pinned ${k}`).toBe(now)
+  return now
+}
 describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF})`, () => {
   const KIND = /^[A-Z0-9_]+$/
   it('G7-1 the iOS sheet names the same 64 kinds as ACTIVITY_KINDS', async () => {
@@ -251,7 +260,8 @@ describe.skipIf(iosSheet('en') == null)(`G7 · iOS parity (${IOS_REF})`, () => {
     for (const [i, lang] of (['en', 'tr'] as const).entries()) {
       const ios = iosSheet(lang)!
       const web = cat(lang, 'account')
-      for (const k of Object.keys(ios).filter((x) => KIND.test(x))) expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(ios[k])
+      for (const k of Object.keys(ios).filter((x) => KIND.test(x)))
+        expect(web[`activity.kind.${k}`], `${lang} ${k}`).toBe(lang === 'tr' ? trAfter(k, ios[k]!) : ios[k])
       for (const [k, old] of Object.entries(B63_OLD)) expect(web[`activity.kind.${k}`], `${lang} ${k}`).not.toBe(old[i])
       expect(web['activity.kind.other'], `${lang} fallback`).toBe(ios['diger'])
     }
