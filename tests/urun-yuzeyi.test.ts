@@ -227,6 +227,9 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'terminalScreen:intro.trial.body': { why: 'threat', allow: ['fake accounts'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['no fake discounts'] },
     'info:train.ders.p03.title': { why: 'term', allow: ['real or fake?'] },
+    // Web X73-W: the mirror's Server `train` group (c0aa922c) — P09's tally label names the trading term fake-out
+    // (a breakout that fails), the lesson's subject; not fake data.
+    'train:p09.sahteKirilim': { why: 'term', allow: ['FAKE-OUTS'] },
     // Web canli-dil (2026-10-07, Reader 10-06 "Live Data · Virtual $"): the SIM badge reads IN-GAME, the Transparency
     // labels say GENERATED DATA / generated accounts (still behind SIM_CROWD, still honest), and every generated
     // source string below says in-game or generated — the kept list for the live language is down to its reasons.
@@ -239,6 +242,7 @@ const LIVE_KEEP: Record<'en' | 'tr', Record<string, LiveKeep>> = {
     'terminalScreen:intro.trial.body': { why: 'threat', allow: ['Sahte hesapları'] },
     'info:wallet.nfts.how.1': { why: 'negation', allow: ['sahte indirim'] },
     'info:train.ders.p03.title': { why: 'term', allow: ['gerçek mi, sahte mi?'] },
+    'train:p09.sahteKirilim': { why: 'term', allow: ['SAHTE KIRILIM'] },
   },
 }
 const LIVE_SOURCE_KEEP: Record<string, LiveKeep> = {}

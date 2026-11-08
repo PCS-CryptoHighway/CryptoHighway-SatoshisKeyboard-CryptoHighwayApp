@@ -490,5 +490,19 @@
     "eski": "Dört rütbe: Basic, Premium, Ultimate ve Founder; Ultimate ve Founder güçlü sürümü alır.",
     "yeni": "Dört kademe: Basic, Premium, Ultimate ve Founder; Ultimate ve Founder güçlü sürümü alır.",
     "kaynak": "soz-466"
+  },
+  {
+    "dosya": "src/i18n/tr/info.json",
+    "anahtar": "bar.trial.how.2",
+    "eski": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması reforge bedelidir.",
+    "yeni": "Ranked'in KEYS kulvarlarına sayılmazlar, çünkü sybil savunması Reforge bedelidir.",
+    "kaynak": "onay259"
+  },
+  {
+    "dosya": "src/i18n/tr/info.json",
+    "anahtar": "craft.trial.how.0",
+    "eski": "Sybil savunması reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+    "yeni": "Sybil savunması Reforge bedelidir: yeni bir hesap Standard klavyeyle en çok 2x açar.",
+    "kaynak": "onay259"
   }
 ]

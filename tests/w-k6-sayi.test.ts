@@ -98,9 +98,12 @@ describe('one formatter, the language required — the source keeps to it', () =
     expect(src).not.toMatch(/lang: MoneyLang = /)
   })
 
+  // Web X73-W: the Server `train` group (a verbatim copy, i18n-parite) labels P18's net row «BOUGHT − SOLD / ALINAN −
+  // SATILAN»: the operator between two words, no number's sign. Named; a minus on a number stays red.
+  const MINUS_OPERATOR: readonly string[] = ['train:p18.kart.buPencereEtiket']
   it('no U+2212 in a string the web writes, nor in its own catalogs (the info mirror is the Server\'s)', () => {
     const hits = SOURCES.flatMap(({ file, raw }) => literals(file, raw).filter((s) => s.includes('−')).map((s) => `${file} → ${s.slice(0, 60)}`))
-    for (const lang of ['en', 'tr'] as const) for (const [ns, cat] of Object.entries(resources[lang])) if (ns !== 'info') for (const [k, v] of Object.entries(cat)) if (v.includes('−')) hits.push(`${lang} ${ns}:${k}`)
+    for (const lang of ['en', 'tr'] as const) for (const [ns, cat] of Object.entries(resources[lang])) if (ns !== 'info') for (const [k, v] of Object.entries(cat)) if (v.includes('−') && !MINUS_OPERATOR.includes(`${ns}:${k}`)) hits.push(`${lang} ${ns}:${k}`)
     expect(hits).toEqual([])
   }, 60_000)
 

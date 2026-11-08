@@ -40,7 +40,7 @@ const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src
 
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '../Server'))
 const PRESENT = serverPresent(SERVER)
-const SK_PIN = 'de3ae23c' // de3ae23c since Web Blok 509 (Server origin/sk, Blok 506 ⊇ fa9206fc) · fa9206fc since Web Blok 481 (Server sk-server-zar-481, Blok 481 ⊇ fee80f77) · fee80f77: Server origin/sk (Blok 466), the ⓘ mirror since Web Blok 471 (5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
+const SK_PIN = 'c0aa922c' // c0aa922c since Web X73-W (Server origin/sk, X73-S + Onay 257/259 seals ⊇ de3ae23c) · de3ae23c since Web Blok 509 (Server origin/sk, Blok 506 ⊇ fa9206fc) · fa9206fc since Web Blok 481 (Server sk-server-zar-481, Blok 481 ⊇ fee80f77) · fee80f77: Server origin/sk (Blok 466), the ⓘ mirror since Web Blok 471 (5453afec since 449-W; ebdff89a since 436-W; 3db04970 since 391; b0455aec since 393; a79230ba since 386; 16c91987 since 376; 02904ccb, R4 as written)
 const PIN_322 = '02904ccb' // the Server the 44 were measured against when this block landed
 const BASE = '5bffdf1'
 // Web Blok 376: three of the 44 are new Server sentences at 16c91987 (approved there), not an apostrophe change:
@@ -51,6 +51,9 @@ const BASE = '5bffdf1'
 // bar.standard.connects.here, landing.keyboard.connects.here and transparency.stock.how.0. Web Blok 471 (Server 438-S in
 // fee80f77, KARAR 123 S2 «vuruş», approval 106) adds ch.activity.streak.how.1.
 const REWRITTEN_376: readonly string[] = ['bar.standard.connects.here', 'ch.activity.modules.how.1', 'ch.activity.streak.how.1', 'landing.keyboard.connects.here', 'landing.keyboard.how.2', 'overlay.throne.what', 'strike.trial.how.3', 'transparency.stock.how.0']
+// Web X73-W (mirror de3ae23c → c0aa922c): vote.weight.connects.here was rewritten by X73-S (Onay 257 #14, «reforge KEYS'i»
+// → «Reforge KEYS'i», the name). R4c still pins all 44 to SK_PIN byte for byte; this one is no longer the PIN_322 byte.
+const REWRITTEN: readonly string[] = [...REWRITTEN_376, 'vote.weight.connects.here']
 
 const NEW_TR: Record<string, { en: string; tr: string }> = {
   'terminalScreen:chart.offline.lastPrice': { en: '· last seen ${{price}} · {{age}} ago', tr: '· son görülen ${{price}} · {{age}} önce' },
@@ -157,7 +160,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
   it('R4a no curly ’ in info.json, TR or EN (the web\'s own EN overrides included, R5)', () => {
     for (const lang of ['tr', 'en'] as const) expect(Object.entries(cat(lang, 'info')).filter(([, v]) => v.includes('’')).map(([k]) => k), lang).toEqual([])
   })
-  it('R4d source.json names Server de3ae23c (the mirror is generated, not edited)', () => {
+  it('R4d source.json names Server c0aa922c (the mirror is generated, not edited)', () => {
     expect(json<{ server: { commit: string } }>('src/content/info/source.json').server.commit.startsWith(SK_PIN)).toBe(true)
   })
   it('R4b the 44 keys that carried it at 5bffdf1 changed by the apostrophe only (but the named Server rewrites)', () => {
@@ -166,7 +169,7 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
     expect(base.reduce((n, [, v]) => n + v.split('’').length - 1, 0)).toBe(51)
     const now = trInfo()
     for (const [k, v] of base) {
-      if (REWRITTEN_376.includes(k)) expect(now[k], k).not.toBe(v.replaceAll('’', "'"))
+      if (REWRITTEN.includes(k)) expect(now[k], k).not.toBe(v.replaceAll('’', "'"))
       else expect(now[k], k).toBe(v.replaceAll('’', "'"))
     }
   })
@@ -176,8 +179,8 @@ describe('R4 · info.json TR has the Server\'s straight apostrophe (KARAR 91, §
     const s322 = serverTr(PIN_322)
     const keys = curlyAtBase().map(([k]) => k)
     for (const k of keys) expect(now[k], `${k} @ ${SK_PIN}`).toBe(sk[k])
-    for (const k of keys.filter((x) => !REWRITTEN_376.includes(x))) expect(now[k], `${k} @ ${PIN_322}`).toBe(s322[k])
-    for (const k of REWRITTEN_376) expect(keys, k).toContain(k)
+    for (const k of keys.filter((x) => !REWRITTEN.includes(x))) expect(now[k], `${k} @ ${PIN_322}`).toBe(s322[k])
+    for (const k of REWRITTEN) expect(keys, k).toContain(k)
   })
 })
 

@@ -2,6 +2,19 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X73-W — dal `sk-x73w-r` (taban `origin/main` 9cd6c3e, Blok 525) · ⓘ aynası Server de3ae23c → **c0aa922c** (origin/sk: X73-S + Onay 257 / 259 mühürleri) · orkestra 938ef051 (A: tam ayna) · **main'e orkestra alır**
+
+- İlk dal `sk-x73w` (d79041f · c8f8453) eski tabandaydı (b9669b8, origin/main'in 80 commit gerisi); rebase 18 dosyada çakıştı, çünkü origin/main aynayı zaten de3ae23c'ye ilerletmişti. Dal origin/main'den yeniden kuruldu; yalnız bu tabanda hâlâ gereken iş taşındı. `sk-x73w` artık geçersiz, inmez.
+- Ayna: `scripts/info-tr-al.ts` c0aa922c'de (sha ile `--check` 0 stale) → 274 sayfa (yeni Train ders p09–p15), EN 1947 · TR 1947 · pending 0; `train` grubu yeni dersleri, `events` Blok 166 çoğul haritasını, `ors` / info satırları sonraki onaylı baytları getirdi. Onay 257'nin 18 «Reforge» alanı ve Onay 259'un iki «Reforge bedelidir» satırı Server baytı.
+- Elle kopyalanan üç ikiz iOS SKLfk baytına (Onay 254 #4–#6): `lfk:detail.dice`, `m4:items.forgeLocked`, `m4:items.log.empty` «+ ve Reforge / + ya da Reforge». `forge:recipe.failNote` ve `packs` «atış» satırları bu tabanda zaten doğruydu. `account.json` (550, X69) dokunulmadı. Defter (`tr-onaysiz.json`) boş.
+- `ors:defter.oldu` «reforge oldu» ↔ SKLfk «Reforge oldu» — **ölçüldü, hüküm: eylem (fiil ailesi), ad değil; değişmez.** ORS defterinde satır sonu durum rozeti, kardeşi «eşya sağlam» küçük, EN «reforged» küçük (`SKOrsDefteri.swift:77`); SKLfk'te satırın/toast'un ilk sözü, EN «Reforged» büyük: büyük harf cümle başından.
+- Nöbetler (taban origin/main: 3 kırmızı; ayna sonrası 25; her biri defterlendi):
+  - **pin güncellendi** (de3ae23c → c0aa922c, tarihçe yorumda): w-ayna-146 · 180 · 213 · w-boards-104 · w-crowd-325 · w-kaynak-2 · w-rol-322 R4d · w-tr-klavye-128 · web6-tr · info 267 → 274.
+  - **içerik nöbeti, gerekçe:** w-rol-322 R4b/c (`vote.weight.connects.here`, Onay 257 #14) · w-ayna-471 A1 (SONRA: Onay 259 iki satır + Onay 254 #5 `lfk:detail.dice`; okuma 116 sha'sı tarihçe) · w-paket-113 Q1 (events kopyası ayna commit'inde; 118 baytı `acikSayisi` dışında aynen, `_other` = 118'in satırı) · w-kesme-330 K3 (REWORDED_X73 9cd6c3e'ye göre, SPLIT_X73 events çoğul, ADDED_X73 yeni ders sayfaları) · ek_391 çapası `onay259` iki halka (zincir) → 72/72 ✅ · Train grubunun üç yeni baytı: w-sayi-eki S6 W_LIVE `train:p12.sonraVardi` (iOS sondası I-P12a-1'in üç iddiası, aynı bayt: «TP'ye · SL'ye · 76.425,79'a») · urun-yuzeyi K6 `train:p09.sahteKirilim` terim (fake-out = başarısız kırılım, sahte veri değil) · w-k6-sayi `train:p18.kart.buPencereEtiket` «ALINAN − SATILAN» işlemci (sayı işareti değil; adlı, başka − kırmızı kalır).
+  - Ayna tabandaki iki kırmızıyı kapattı: i18n-parite, w-ayna-166 A2.
+- Kanıt (`--testTimeout=30000`, makine yükü 550–800): vitest `SK_SERVER_DIR=../Server` (origin/sk = c0aa922c) **1801 geçti · 1 kırmızı** = `w-train-518` T4 (tabanda da kırmızı, bu dilimin değil) · `npm run build` 0 · `deploy-selftest.sh` 14/14 · ad taraması 0 · `info-tr-al --check` (c0aa922c) 0 stale.
+- Sıradaki (ayrı dilim, TR okuma ister): `appbar:guide.step.forge.title` «İlk reforge'un» (121 b kesmeli ek; EN "Your first forge").
+
 ## 2026-10-27 · Web Blok 525 — dal `sk-525-web` (taban `origin/main` 39ff8d7) · P02 sinyal kartı «Size/Büyüklük» etiketi `upper()` ile büyük harf (KARAR-NOTU-525; `Row` ve katalog baytı değişmedi) · nöbet `tests/w-sinyal-etiket-525.test.ts` E1–E3 · **main'e orkestra alır**
 
 ## 2026-10-27 · Web Blok 518 — dal `sk-518-train` (taban `origin/main` 9e0f015) · H-web Train kökü · orkestra local_77fe0be9 · **main'e orkestra alır**

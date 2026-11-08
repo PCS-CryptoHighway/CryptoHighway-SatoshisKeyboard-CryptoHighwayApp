@@ -384,7 +384,17 @@ describe.skipIf(!PRESENT118)(`Q1 · events:soru is the Server's question (${SHA1
   const group118 = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${SHA118}:src/content/sk/i18n/${lang}/events.json`], { encoding: 'utf8' })) as Record<string, string>
 
   it('the web events group is Server 118 byte for byte (TR: the hour before the price)', () => {
-    for (const lang of LANGS) expect(Object.entries(resources[lang].events ?? {}), lang).toEqual(Object.entries(group118(lang)))
+    // Web X73-W: the copy is the mirror's Server commit (source.json, info-tr-al), which holds 118; since Server Blok 166
+    // its plural map splits events:acikSayisi into _one / _other (w-ayna-166 A2). Every other key is still the 118 byte.
+    const mirror = (JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')) as { server: { commit: string } }).server.commit
+    expect(() => execFileSync('git', ['-C', SERVER, 'merge-base', '--is-ancestor', SHA118, mirror], { stdio: 'ignore' }), `mirror ${mirror.slice(0, 8)} holds ${SHA118}`).not.toThrow()
+    const atMirror = (lang: string) => JSON.parse(execFileSync('git', ['-C', SERVER, 'show', `${mirror}:src/content/sk/i18n/${lang}/events.json`], { encoding: 'utf8' })) as Record<string, string>
+    for (const lang of LANGS) {
+      expect(Object.entries(resources[lang].events ?? {}), lang).toEqual(Object.entries(atMirror(lang)))
+      const was = group118(lang)
+      for (const [k, v] of Object.entries(was)) if (k !== 'acikSayisi') expect(resources[lang].events?.[k], `${lang} ${k}`).toBe(v)
+      expect(resources[lang].events?.acikSayisi_other, lang).toBe(was.acikSayisi)
+    }
     expect(resources.tr.events!.soru).toBe("{{p1}}, {{p3}} UTC'de {{p2}} üstünde mi?")
   })
 

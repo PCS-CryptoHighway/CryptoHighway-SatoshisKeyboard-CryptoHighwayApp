@@ -127,9 +127,35 @@ const REWORDED_376: readonly string[] = [
 // definition (line 24) went, the last one (the file's last key) holds. JSON.parse placed the key where it first stood,
 // so its order moves to the end; same keys, same values. Named here; every other file keeps K3's key order.
 const DEDUPED_349: Readonly<Record<string, string>> = { 'tr/appbar.json': 'badge.virtual' }
+// Web X73-W (w-ayna-* pin the mirror): the ⓘ mirror moved de3ae23c → Server c0aa922c (origin/sk, X73-S + Onay 257/259).
+// The verbatim copies it writes moved with the Server: `events` took the Blok 166 plural map (acikSayisi → _one / _other,
+// same place in the order; w-ayna-166 A2), `ors` and info.json lines took later approved bytes, and info.json gained the
+// seven new Train lesson sheets (train.ders.p09–p15). Three hand-copied lfk / m4 lines follow iOS SKLfk «+ ve Reforge /
+// + ya da Reforge» (Onay 254 #4–#6). Named by the main commit they replaced (9cd6c3e).
+const MIRROR_BEFORE_X73 = '9cd6c3e'
+const atBeforeX73 = (lang: string, f: string) => JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${MIRROR_BEFORE_X73}:src/i18n/${lang}/${f}`], { encoding: 'utf8', maxBuffer: 1 << 26 })) as Record<string, string>
+const SPLIT_X73: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+  'en/events.json': { acikSayisi: ['acikSayisi_one', 'acikSayisi_other'] },
+  'tr/events.json': { acikSayisi: ['acikSayisi_one', 'acikSayisi_other'] },
+}
+const REWORDED_X73: readonly string[] = LANGS.flatMap((lang) =>
+  ['info.json', 'events.json', 'ors.json', 'lfk.json', 'm4.json'].flatMap((f) => {
+    const was = atBeforeX73(lang, f)
+    const now = json<Record<string, string>>(`src/i18n/${lang}/${f}`)
+    return Object.keys(was).filter((k) => k in now && was[k] !== now[k]).map((k) => `${lang}/${f} ${k}`)
+  }),
+)
+const ADDED_X73: Readonly<Record<string, readonly string[]>> = Object.fromEntries(
+  LANGS.map((lang) => {
+    const was = atBeforeX73(lang, 'info.json')
+    return [`${lang}/info.json`, Object.keys(json<Record<string, string>>(`src/i18n/${lang}/info.json`)).filter((k) => !(k in was))]
+  }),
+)
 const baseOrder = (lang: string, f: string, keys: string[]): string[] => {
   const k = DEDUPED_349[`${lang}/${f}`]
-  return k ? [...keys.filter((x) => x !== k), k] : keys
+  const out = k ? [...keys.filter((x) => x !== k), k] : keys
+  const split = SPLIT_X73[`${lang}/${f}`]
+  return split ? out.flatMap((x) => split[x] ?? [x]) : out
 }
 // Web Blok 349 (KARAR 112 D-3; TR read 55 ONAY): the Laser Yield keys it adds to account.json, EN and TR; w-laser-349
 // C1 pins their text. Named here; every other file keeps K3's key list.
@@ -259,14 +285,22 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
-        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        expect(Object.keys(now).filter((k) => !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }
     })
   }
+  it('X73-W: the info.json keys the mirror added are exactly the seven new Train lesson sheets (train.ders.p09–p15)', () => {
+    for (const lang of LANGS) {
+      const added = ADDED_X73[`${lang}/info.json`] ?? []
+      expect(added.length, lang).toBeGreaterThan(0)
+      expect(added.filter((k) => !/^train\.ders\.p(09|1[0-5])\./.test(k)), lang).toEqual([])
+    }
+  })
   it('no mark-only line joined the unapproved ledger', () => {
     expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
   })

@@ -243,7 +243,19 @@ function liveWeb(): Map<string, string> {
 // S6 table: a live web TR template with a suffix after a placeholder → the template to the byte + its claims
 // (values → the text the player reads). Measured 10-09: the web has none; a new one is red until it lands here.
 type LiveClaim = [values: Record<string, string | number>, want: string]
-export const W_LIVE: Record<string, { tmpl: string; claims: LiveClaim[] }> = {}
+export const W_LIVE: Record<string, { tmpl: string; claims: LiveClaim[] }> = {
+  // Web X73-W: the ⓘ/i18n mirror (Server c0aa922c) brought the Server `train` group's P12 loss-mirror line (Server
+  // S-P12-1, Onay 226 A-7). {{p3}} takes TP / SL or a price; the claims are iOS's (tr_sayi_eki_probe.swift I-P12a-1,
+  // iOS ae7af61e), same bytes: the helper keeps «TP'ye · SL'ye» and rebuilds the suffix after a number.
+  'train:p12.sonraVardi': {
+    tmpl: "Tur {{p1}}: {{p2}} fiyatından elle kapandı; fiyat {{p4}} sonra {{p3}}'ye vardı.",
+    claims: [
+      [{ p1: '3', p2: '76.006,11', p3: 'TP', p4: '12 dk' }, "Tur 3: 76.006,11 fiyatından elle kapandı; fiyat 12 dk sonra TP'ye vardı."],
+      [{ p1: '7', p2: '75.910,02', p3: 'SL', p4: '4 dk' }, "Tur 7: 75.910,02 fiyatından elle kapandı; fiyat 4 dk sonra SL'ye vardı."],
+      [{ p1: '3', p2: '76.006,11', p3: '76.425,79', p4: '12 dk' }, "Tur 3: 76.006,11 fiyatından elle kapandı; fiyat 12 dk sonra 76.425,79'a vardı."],
+    ],
+  },
+}
 
 const suffixForms = (s: string) => [...s.matchAll(/[\d)]['’](\p{L}+)/gu)].map((m) => m[1]!.toLocaleLowerCase('tr')).join('|')
 

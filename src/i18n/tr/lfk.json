@@ -36,7 +36,7 @@
   "detail.plus": "+{{next}} · {{gold}} gold · %{{pct}}",
   "detail.reforge": "Reforge · {{gold}} gold",
   "detail.toNft": "Zincirde bas · {{h2o}} H2O",
-  "detail.dice": "+ ve reforge, Quantum Reforge'un doğrulanabilir zarını atar; hiçbir şey yanmaz.",
+  "detail.dice": "+ ve Reforge, Quantum Reforge'un doğrulanabilir zarını atar; hiçbir şey yanmaz.",
   "toast.plusNoGold": "Bir + denemesi {{gold}} gold tutar",
   "toast.plusOkBody": "Atış {{roll}}, {{chance}} altında: pasif ve ikincil güçler %4 daha güçlü.",
   "toast.plusFail": "Oh be, eşya sağlam",

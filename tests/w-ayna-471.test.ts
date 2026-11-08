@@ -27,6 +27,14 @@ const strings = (lang: 'en' | 'tr'): Record<string, string> | null => {
 
 type Row = { id: string; hukum: string; tr: string | null; sha256: string }
 const READ = json<{ satirlar: Row[] }>('karne/web/w-ayna-471/okuma.json')
+// Web X73-W: three rows moved after read 116 by a later approved read. Onay 259 (Server c0aa922c, X73-S ek): «sybil
+// savunması Reforge bedelidir» (the name, Onay 254 #7). Onay 254 #5 (iOS SKLfk lfk.forge.dice): «+ ve Reforge, …» — the
+// web twin takes the iOS byte. The read's sha stays as history; today's byte is pinned.
+const SONRA_259: Readonly<Record<string, string>> = {
+  'info:bar.trial.how.2': 'bf82a7176d73',
+  'info:craft.trial.how.0': 'aca6f51c8168',
+  'lfk:detail.dice': '946fd43c2847',
+}
 
 /** web ns:key ← iOS key, with the iOS → web placeholder map (TR read 118 #3 #4 #11 #12 #17 #25). */
 const TWINS: ReadonlyArray<{ lang: 'en' | 'tr'; web: string; ios: string; map: Record<string, string> }> = [
@@ -47,8 +55,9 @@ describe('A · Web Blok 471 mirror rows', () => {
     expect(READ.satirlar.length).toBeGreaterThanOrEqual(30)
     for (const r of READ.satirlar) {
       expect(r.hukum, r.id).toBe('ONAY')
-      expect(sha12(value('tr', r.id) ?? ''), r.id).toBe(r.sha256)
+      expect(sha12(value('tr', r.id) ?? ''), r.id).toBe(SONRA_259[r.id] ?? r.sha256)
     }
+    for (const id of Object.keys(SONRA_259)) expect(READ.satirlar.find((r) => r.id === id)?.sha256, id).not.toBe(SONRA_259[id])
   })
   it.skipIf(strings('tr') == null)(`A2 the lfk/m4 twins = iOS SKLfk.strings at ${IOS_REF}, placeholders mapped`, () => {
     const ios = { en: strings('en')!, tr: strings('tr')! }
