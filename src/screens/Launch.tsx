@@ -568,7 +568,7 @@ export function Launch() {
             </Link>
           </p>
         </header>
-        <div className="grid gap-3 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)_390px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)_390px]">
           <div className="space-y-3">
             <LaunchForm />
             <YourTokens now={now} />
@@ -578,7 +578,7 @@ export function Launch() {
               {t('page.feed')} <Info id="launch.feed" />
             </p>
             {feed.length === 0 && <p className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">{t('feed.empty')}</p>}
-            <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
               {feed.map(({ def, state }) => (
                 <FeedCard key={def.id} def={def} state={state} now={now} selected={def.id === selected?.def.id} />
               ))}

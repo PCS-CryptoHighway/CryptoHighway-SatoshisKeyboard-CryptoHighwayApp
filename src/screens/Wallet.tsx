@@ -115,7 +115,7 @@ export function Wallet() {
         {!w ? (
           <ServerLine failure={wallet === undefined ? undefined : wallet.failure} accountMissing />
         ) : (
-          <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1fr_1fr]">
             <div className="space-y-4">
               <section className="rounded-lg border border-line bg-panel p-3 text-xs">
                 <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('game.titleServer')}</p>

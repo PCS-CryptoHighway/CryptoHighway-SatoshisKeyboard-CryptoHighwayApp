@@ -107,7 +107,7 @@ export function Vote() {
           </p>
         </header>
 
-        <section className="mb-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line text-xs sm:grid-cols-4">
+        <section className="mb-5 grid grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-lg border border-line bg-line text-xs sm:grid-cols-4">
           <div className="bg-panel px-3 py-2.5">
             <p className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
               {t('vote.forgeKeys')} <Info id="vote.weight" />
@@ -138,7 +138,7 @@ export function Vote() {
 
         {!vote && <ServerLine answer={answer} className="rounded-lg border border-line bg-panel p-3" />}
         {vote?.empty && <p className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{t('vote.noProposal')}</p>}
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           {vote?.proposals.map((p) => {
             const mine = p.myVote
             const total = p.options.reduce((n, o) => n + o.weightKeyUnits, 0)

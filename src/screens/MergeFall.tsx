@@ -554,7 +554,7 @@ export function MergeFall() {
           <BoardCard now={now} />
         </header>
 
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
           <section className="rounded-lg border border-line bg-panel p-3">
             <div className="mx-auto grid max-w-[520px] grid-cols-3 gap-2 text-xs">
               <div>

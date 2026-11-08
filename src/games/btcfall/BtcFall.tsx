@@ -309,7 +309,7 @@ export function BtcFall() {
           </div>
         </header>
 
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
           <section ref={colRef} className="rounded-lg border border-line bg-panel p-3">
             <div
               ref={wrapRef}

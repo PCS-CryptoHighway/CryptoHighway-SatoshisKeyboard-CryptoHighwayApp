@@ -115,7 +115,7 @@ export function Events() {
           </p>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1fr_340px]">
           <section className="space-y-2">
             {open.length === 0 && <p className="text-xs text-amber-dim">{t('list.loading')}</p>}
             {open.map((m) => {

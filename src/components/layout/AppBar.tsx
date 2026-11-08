@@ -165,7 +165,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           </DropdownMenu.Root>
         </nav>
 
-        <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 sm:gap-4">
+        <div className="ml-auto flex min-w-0 items-center gap-3 overflow-x-auto py-1 pointer-coarse:min-h-11 pointer-coarse:py-0 sm:gap-4">
           {nextCutoffAt(windowStart) - now <= 60_000 && (
             <Stat>
               <Link to="/leaderboards" className="shrink-0 animate-pulse rounded-sm border border-ember px-2 py-0.5 text-[11px] font-bold tabular-nums text-ember">
@@ -250,9 +250,9 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
         </div>
       </div>
-      <nav ref={stripRef} className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 xl:hidden" aria-label={t('appbar:nav.aria')}>
+      <nav ref={stripRef} className="flex gap-0.5 overflow-x-auto border-t border-line px-3 py-1 pointer-coarse:py-0 xl:hidden" aria-label={t('appbar:nav.aria')}>
         {[...NAV, ...MORE].map((n) => (
-          <Link key={n.to} to={n.to} className="shrink-0 rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim" activeProps={{ className: 'bg-amber/10 text-amber' }}>
+          <Link key={n.to} to={n.to} className="flex shrink-0 items-center rounded-sm px-2 py-1 text-[11px] tracking-[0.15em] text-amber-dim pointer-coarse:min-h-11" activeProps={{ className: 'bg-amber/10 text-amber' }}>
             {t(n.labelKey)}
           </Link>
         ))}

@@ -352,7 +352,7 @@ function ServerLedger() {
           </div>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1.25fr_1fr]">
           <section className="rounded-lg border border-line bg-panel p-3">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
               {t('ledger.today')} <Info id="transparency.history" />
@@ -405,7 +405,7 @@ function ServerLedger() {
                 <b className="text-amber">{fmtLedgerDay(shown.day)}</b>
                 <span className="text-amber-dim">{t('ledger.dayRows', { n: fmtInt(shown.rows, currentLang()) })}</span>
               </p>
-              <div className="mt-2 grid gap-4 md:grid-cols-2">
+              <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
                 <div>
                   <LedgerFigures d={shown} />
                   <div className="mt-2">
@@ -505,7 +505,7 @@ export function Transparency() {
           </p>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1.25fr_1fr]">
           <section className="rounded-lg border border-line bg-panel p-3">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
               {t('today.title')} <Info id="transparency.buyback" />
@@ -552,7 +552,7 @@ export function Transparency() {
             <p className="text-[10px] text-amber-faint">{t('history.tap')}</p>
           </div>
           <HistoryChart days={model.history} selected={selected} onSelect={setPicked} />
-          <div className="mt-1 grid gap-x-6 gap-y-1 text-xs tabular-nums sm:grid-cols-2">
+          <div className="mt-1 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 text-xs tabular-nums sm:grid-cols-2">
             <p>
               <b className="text-amber">{fmtDay(day.start)}</b>
               <span className="text-amber-dim">{t('history.budget')}</span>

@@ -227,7 +227,7 @@ function LocalArenaRoyale() {
         <AppBar />
         <main className="mx-auto max-w-[1180px] px-3 py-4">
           <ArenaHeader now={now} active="royale" />
-          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
             <section className="rounded-lg border border-line bg-panel p-4 text-center">
               <p className="flex items-center justify-center gap-1.5 text-[10px] tracking-[0.3em] text-amber-dim">
                 {t('royale.lobbyKicker', { market: market.id, players: ARENA.royalePlayers })} <Info id="arena.royale" />
@@ -319,7 +319,7 @@ function LocalArenaRoyale() {
       <AppBar />
       <main className="mx-auto max-w-[1180px] px-3 py-4">
         <ArenaHeader now={now} active="royale" />
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section ref={panelRef} className="relative rounded-lg border border-amber-dim bg-panel p-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">

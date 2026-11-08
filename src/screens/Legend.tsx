@@ -131,7 +131,7 @@ export function Legend() {
           <p className="mt-1 max-w-[64ch] text-sm text-amber/85">{t('lead')}</p>
         </header>
 
-        <section className="grid items-center gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 lg:grid-cols-[1.15fr_1fr]">
           <div className="relative pt-10">
             {!reduce && (
               <motion.div
@@ -243,7 +243,7 @@ export function Legend() {
           </div>
         </section>
 
-        <section className="mt-8 grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <section className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
           {[
             { id: 'handoff', info: <Info id="legend.handoff" /> },
             { id: 'shield', info: <Info id="legend.shield" /> },

@@ -6,11 +6,13 @@ import { useInfoSheet, type LiveValues } from './infoStore'
 
 type InfoProps = { id: InfoId; live?: LiveValues; className?: string }
 
-// Small "i" next to any value or control. Opens on press (not release) for instant response.
+// Small "i" next to any value or control. A mouse opens it on press for instant response. A finger opens it on
+// release: its touch area is 44 pt (styles/app.css), and on press a scroll that starts over it would open the sheet.
 export function Info({ id, live, className = '' }: InfoProps) {
   const infoMode = useGame((s) => s.infoMode)
   const open = useInfoSheet((s) => s.open)
   const { t } = useTranslation()
+  const pointer = useRef<string | null>(null)
 
   return (
     <button
@@ -19,7 +21,13 @@ export function Info({ id, live, className = '' }: InfoProps) {
       data-info-id={id}
       onPointerDown={(e) => {
         e.stopPropagation()
-        open(id, live)
+        pointer.current = e.pointerType
+        if (e.pointerType === 'mouse') open(id, live)
+      }}
+      onClick={(e) => {
+        e.stopPropagation()
+        // e.detail 0 is a click the keyboard made; onKeyDown already answered it.
+        if (e.detail !== 0 && pointer.current !== 'mouse') open(id, live)
       }}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -29,7 +37,7 @@ export function Info({ id, live, className = '' }: InfoProps) {
         }
       }}
       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-amber-dim font-mono text-[10px] leading-none text-amber transition-opacity ${
-        infoMode ? 'animate-pulse-amber opacity-100' : 'opacity-40 hover:opacity-100'
+        infoMode ? 'animate-pulse-amber opacity-100' : 'opacity-70 hover:opacity-100'
       } ${className}`}
     >
       i

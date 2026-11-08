@@ -10,7 +10,8 @@
   --color-fg: #dbe7ee;
   --color-amber: #2DD4A8;
   --color-amber-dim: #7d95a3;
-  --color-amber-faint: #175347;
+  --color-amber-faint: #4fa28d;
+  --color-amber-rule: #175347;
   --color-data: #53EAFD;
   --color-data-dim: #2a8fa0;
   --color-ember: #ff7a6b;
@@ -50,7 +51,8 @@
   --color-fg: #ffb000;
   --color-amber: #ffb000;
   --color-amber-dim: #b57a00;
-  --color-amber-faint: #5c3e00;
+  --color-amber-faint: #a07a1c;
+  --color-amber-rule: #5c3e00;
   --color-data: #8cc6d9;
   --color-data-dim: #4f7f8f;
   --color-ember: #ff5a1f;

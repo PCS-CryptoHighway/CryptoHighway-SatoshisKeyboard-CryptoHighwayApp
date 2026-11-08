@@ -195,7 +195,7 @@
   transition: none;
 }
 .kb .key.faded .keycap {
-  stroke: var(--color-amber-faint);
+  stroke: var(--color-amber-rule);
   transition: none;
 }
 @keyframes lfa-fade {

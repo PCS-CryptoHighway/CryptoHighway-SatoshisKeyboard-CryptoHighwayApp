@@ -314,7 +314,7 @@ export function Coins() {
         ) : pairs.length === 0 ? (
           <p className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{t('none')}</p>
         ) : (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
             {pairs.map((p) => (
               <CoinCard key={p.id} pair={p} deskOpen={desk?.coin === p.coinSymbol ? desk.side : null} onDesk={(side) => setDesk(side ? { coin: p.coinSymbol, side } : null)} />
             ))}

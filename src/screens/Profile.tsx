@@ -195,7 +195,7 @@ export function Profile() {
           </div>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1fr_360px]">
           <div className="min-w-0 space-y-4">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
               {tiles.map(([label, value, sub]) => (

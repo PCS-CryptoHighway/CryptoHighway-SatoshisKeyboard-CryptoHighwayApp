@@ -17,7 +17,7 @@ export function Ring({
   const p = Math.min(1, Math.max(0, progress))
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className={`-rotate-90 ${className}`} aria-hidden="true">
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-amber-faint" />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-amber-rule" />
       <circle
         cx={size / 2}
         cy={size / 2}

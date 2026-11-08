@@ -366,7 +366,7 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
       <button type="button" disabled={!wallet || !fits} onPointerDown={(e) => open(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40">
         {!wallet ? t('ticket.connect') : !fits ? t('ticket.tooBig') : t(side === 'long' ? 'ticket.openLong' : 'ticket.openShort', { amount: fmtUsd(margin, currentLang()) })}
       </button>
-      <Link to="/inventory" className="mt-2 block text-center text-[11px] text-amber-dim underline decoration-amber-faint underline-offset-2">
+      <Link to="/inventory" className="mt-2 block text-center text-[11px] text-amber-dim underline decoration-amber-rule underline-offset-2">
         {t('ticket.changeKeyboard')}
       </Link>
     </section>
@@ -544,7 +544,7 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
       <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
         {t('records.title')} <Info id="manip.records" />
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <div>
           <p className="text-amber">{t('records.today')}</p>
           <p className="text-[11px] tabular-nums text-amber-dim">{t('records.opensIn', { time: fmtDuration(nextCutoffAt(windowStart) - now) })}</p>
@@ -733,7 +733,7 @@ function ServerManipulation() {
       <AppBar />
       <main className="mx-auto max-w-[1320px] px-3 py-4">
         <PageHeader now={now} />
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <ServerMarket />
           <div className="min-w-0 space-y-3">
             <PositionsCard seed={seed} now={now} player={player} />
@@ -809,7 +809,7 @@ function MarketManipulation() {
 
         <AlarmStrip alarms={alarms} now={now} />
 
-        <div className="grid gap-3 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[230px_minmax(0,1fr)_300px]">
           <InstrumentList seed={seed} now={now} player={player} selected={selected} />
           <div className="min-w-0 space-y-3">
             <section className="relative overflow-hidden rounded-lg border border-line bg-panel p-3">
@@ -843,7 +843,7 @@ function MarketManipulation() {
             <PositionsCard seed={seed} now={now} player={player} />
             <RecordsCard seed={seed} now={now} />
           </div>
-          <div className="space-y-3 lg:col-span-2 lg:grid lg:grid-cols-3 lg:gap-3 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-3">
+          <div className="space-y-3 lg:col-span-2 lg:grid grid-cols-[minmax(0,1fr)] lg:grid-cols-3 lg:gap-3 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-3">
             <Ticket inst={inst} side={side} setSide={setSide} margin={margin} setMargin={setMargin} preview={preview} leverage={leverage} kbName={kb ? displayName(kb) : null} />
             <BookCard inst={inst} mid={mid} book={book} side={side} preview={preview} />
             <TapeCard seed={seed} inst={inst} now={now} impacts={impacts} />

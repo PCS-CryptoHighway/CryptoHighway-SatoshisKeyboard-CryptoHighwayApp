@@ -62,7 +62,7 @@ function Season({ season }: { season: HallSeason }) {
       {season.champions.length === 0 ? (
         <p className="rounded-lg border border-line bg-panel p-4 text-xs text-amber-dim">{season.note ? seasonNote(t, season.note) : t('hall.noChampion')}</p>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
           {season.champions.map((c) => (
             <Plaque key={`${c.lane}-${c.rank}`} season={season.no} c={c} />
           ))}

@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X78a — dal `sk-x78a` (taban `origin/main` 11d871e) · X76-W denetiminin A1 · A2 · B1 · B2'si · orkestra d33a3228 · **main'e orkestra alır**
+
+- **A1 (taşma):** Merge Fall 390 altında sağdan kesiliyordu; ızgaranın tek sütunu içerikle büyüyordu. Aynı rol: kırılma noktasında sütun kazanan her ızgara (49 yer, 27 dosya) tabanda `grid-cols-[minmax(0,1fr)]` aldı; girişli ekranlar da korunur. Nöbet tarıyor.
+- **A2 (Token Card):** kart ağa hiç çıkmıyor (`tokenFacts` → null; Server `tokenKarti` herkese 503 SOURCE_OFFLINE, iOS `SKJetonKarti` rozetsiz). Rozet koşulsuz OFFLINE'dı. Artık yalnız o pazarın fiyat akışı OFFLINE iken çıkar (KARAR 93). **Hesap cümlesi eklenmedi:** hesap bağlamak bu kartı doldurmaz; alttaki «henüz token bilgisi yok» satırı herkes için doğru. Denetim defterindeki «401» kanıtı bu karta ait değildi.
+- **B1 (44 pt):** `app.css` dokunmatikte (`pointer: coarse`) her `button`, `a[href]`, `[role=button]`a görünmez 44×44 alan veriyor; görünüş aynı, yalnız nav şeridi ve üst bar kapsayıcısı 44 yükseklik aldı. ⓘ parmakla bırakınca açılır (basınca açılsaydı büyüyen alan kaydırmayı yakalardı), fare basınca açmaya devam eder. Yatay şeritler dikey kaymaz.
+- **B2 (kontrast):** `--color-amber-faint` metin için 4,5:1 (`#4fa28d`, amber tema `#a07a1c`; dört zeminde ölçülü, 4,61–5,95). Süs kullanımları (kenar, alt çizgi, halka, 11 yer + `keyboard.css`) yeni `--color-amber-rule`a geçti, eski renkte kaldı: `ModeSwitch` RANKED zemini dahil. ⓘ opaklığı %40 → %70 (panelde 4,95:1). `palette.ts` `accentRule`.
+- Ölçüm (headless Chrome, dokunma emülasyonu, TR 24 rota): 320 / 360 / 375 / 390 taşma **0**. 375'te 357 kumanda: merkezde yanlış hedef 3, ikisi yeni değil (BTC Fall HUD ⓘ başlangıç örtüsünün altında) · biri inline linkin boş merkezi. 19 kumandada komşu alan 44'ü paylaşıyor. ⓘ'den başlayan kaydırma açmıyor, kenardan dokunuş açıyor.
+- Kanıt: vitest (`SK_SERVER_DIR=../Server`, ref c0aa922c) tek kırmızı `w-train-518` T4 (tabanda da kırmızı, bu dilimin değil) · `npm run build` 0 · tsc 0. Kare `../X78-kare/a/` (5 ekran × 320/375/390/1440 × EN/TR). **Ölçülemedi:** gerçek telefon; girişli ekranlar.
+
 ## 2026-11-09 · Web X73-W — dal `sk-x73w-r` (taban `origin/main` 9cd6c3e, Blok 525) · ⓘ aynası Server de3ae23c → **c0aa922c** (origin/sk: X73-S + Onay 257 / 259 mühürleri) · orkestra 938ef051 (A: tam ayna) · **main'e orkestra alır**
 
 - İlk dal `sk-x73w` (d79041f · c8f8453) eski tabandaydı (b9669b8, origin/main'in 80 commit gerisi); rebase 18 dosyada çakıştı, çünkü origin/main aynayı zaten de3ae23c'ye ilerletmişti. Dal origin/main'den yeniden kuruldu; yalnız bu tabanda hâlâ gereken iş taşındı. `sk-x73w` artık geçersiz, inmez.

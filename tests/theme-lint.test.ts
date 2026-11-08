@@ -60,6 +60,7 @@ const CSS_TO_PALETTE: Record<string, keyof Palette> = {
   '--color-amber': 'accent',
   '--color-amber-dim': 'accentDim',
   '--color-amber-faint': 'accentFaint',
+  '--color-amber-rule': 'accentRule',
   '--color-data': 'data',
   '--color-data-dim': 'dataDim',
   '--color-ember': 'ember',

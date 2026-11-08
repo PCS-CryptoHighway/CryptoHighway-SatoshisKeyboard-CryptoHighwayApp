@@ -125,14 +125,14 @@ function LiveDuel({ duel, now }: { duel: DuelView; now: number }) {
           </div>
         </div>
         <span className="flex items-center gap-1.5">
-          <button type="button" onPointerDown={() => void forfeit()} className={`text-[11px] tracking-wider underline underline-offset-2 ${armed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-faint hover:text-amber'}`}>
+          <button type="button" onPointerDown={() => void forfeit()} className={`text-[11px] tracking-wider underline underline-offset-2 ${armed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-rule hover:text-amber'}`}>
             {armed ? t('duel.forfeitArmed') : t('duel.forfeit')}
           </button>
           <Info id="arena.duel" />
         </span>
       </div>
       {!duel.live && <p className="mt-2 text-[11px] text-ember">{t('m4:duel.server.noPrice')}</p>}
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <PnlBar label={`${duel.you.handle || t('player.you')} · ${fmtInt(duel.you.elo, currentLang())}`} pct={youPct ?? 0} scale={scale} you leading={youPct != null && themPct != null && youPct > themPct + 0.01} />
         <PnlBar
           label={`${duel.them.handle} · ${fmtInt(duel.them.elo, currentLang())} · ${duel.them.hasPosition ? t('m4:duel.server.themPosition') : t('m4:duel.server.themFlat')}`}
@@ -235,7 +235,7 @@ export function ServerDuelPage() {
       <AppBar />
       <main className="mx-auto max-w-[1180px] px-3 py-4">
         {header}
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
           {live ? (
             <LiveDuel duel={duel} now={now} />
           ) : (
@@ -417,7 +417,7 @@ export function ServerRoyalePage() {
       <AppBar />
       <main className="mx-auto max-w-[1180px] px-3 py-4">
         <ArenaHeader now={now} active="royale" server={{ me, board }} />
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
           {running ? (
             <LiveRoyale royale={royale} now={now} />
           ) : (

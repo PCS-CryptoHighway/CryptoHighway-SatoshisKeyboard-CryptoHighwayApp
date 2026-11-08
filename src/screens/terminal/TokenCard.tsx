@@ -2,6 +2,7 @@ import { Info } from '../../components/info/Info'
 import { StatusBadge } from '../../components/layout/StatusBadge'
 import { MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { useTranslation } from '../../i18n'
+import { useFeedStatus } from '../../store/prices'
 import { useTerminal } from './terminalStore'
 import { fmtInt, fmtPercent } from '@ch/sk-core/core/format'
 import { currentLang } from '../../i18n/lang'
@@ -18,6 +19,10 @@ export function TokenCard() {
   const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const card = tokenFacts(marketId)
+  // OFFLINE is the connection's word (DERSLER KARAR 93), and an unconnected source is not a lost connection: the
+  // badge follows this market's price feed. Connecting an account brings no token facts either, so the line below
+  // says what is true for everyone (Server `tokenKarti` 503 SOURCE_OFFLINE; iOS SKJetonKarti draws no badge).
+  const feed = useFeedStatus(MARKET_BY_ID[marketId].symbol)
   const labels = [t('token.mint'), t('token.freeze'), t('token.top10'), t('token.organicBuyers'), t('token.organicScore'), t('token.verified')]
   const rows: Array<[string, string, boolean | null]> = card
     ? [
@@ -34,7 +39,7 @@ export function TokenCard() {
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:jeton.baslik', { p1: MARKET_BY_ID[marketId].id })}</span>
         <span className="flex items-center gap-1.5">
-          {!card && <StatusBadge status="offline" />}
+          {!card && feed === 'offline' && <StatusBadge status="offline" />}
           <Info id="token.card" />
         </span>
       </h2>

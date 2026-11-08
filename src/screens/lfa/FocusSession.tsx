@@ -330,13 +330,13 @@ export function FocusSession() {
         <span className="flex items-center gap-2">
           {lockOn && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lockOn')}</span>}
           {focus.lucky && <span className="rounded-sm border border-data px-1.5 text-[10px] font-bold tracking-[0.15em] text-data">{t('focus.badge.lucky')}</span>}
-          <button type="button" onPointerDown={end} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-faint underline-offset-2 hover:text-amber">
+          <button type="button" onPointerDown={end} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-rule underline-offset-2 hover:text-amber">
             {t('focus.end')}
           </button>
         </span>
       </div>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
         <div>
           <p className="mb-1 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-amber-dim">
             {t('focus.powers')} <Info id="lfa.powers" />

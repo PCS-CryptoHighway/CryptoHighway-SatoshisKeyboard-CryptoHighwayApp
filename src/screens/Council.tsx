@@ -53,7 +53,7 @@ export function Council() {
           <p className="mt-1 max-w-[64ch] text-sm text-amber/85">{t('council.lead')}</p>
         </header>
 
-        <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[1fr_1fr]">
           <section className="rounded-lg border border-line bg-panel p-3">
             <svg viewBox="0 0 420 420" className="mx-auto h-auto w-full max-w-[440px]" role="img" aria-label={t('council.tableLabel')}>
               <circle cx={C} cy={C} r={112} className="fill-panel-2 stroke-amber-dim" strokeWidth={2} />
@@ -186,7 +186,7 @@ export function Council() {
           </section>
         </div>
 
-        <section className="mt-5 grid gap-3 text-xs md:grid-cols-2">
+        <section className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 text-xs md:grid-cols-2">
           <div className="rounded-lg border border-line bg-panel p-3">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('council.does')} <Info id="council.power" />

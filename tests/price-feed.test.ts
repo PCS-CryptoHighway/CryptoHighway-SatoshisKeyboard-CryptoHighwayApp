@@ -237,7 +237,9 @@ describe('terminal side panels without a server source', () => {
   it('the token report card makes up no numbers and never says DEMO', () => {
     const src = read('TokenCard.tsx')
     expect(src).not.toMatch(/createRng|DEMO/)
-    expect(src).toMatch(/<StatusBadge status="offline" \/>/)
+    // X78a (KARAR 93): OFFLINE follows the price feed; an unconnected token source on a live feed is not OFFLINE.
+    expect(src).toMatch(/useFeedStatus\(MARKET_BY_ID\[marketId\]\.symbol\)/)
+    expect(src).toMatch(/\{!card && feed === 'offline' && <StatusBadge status="offline" \/>\}/)
   })
 
   it('the chart shows OFFLINE with the last real price and its age, nothing drawn in its place', () => {

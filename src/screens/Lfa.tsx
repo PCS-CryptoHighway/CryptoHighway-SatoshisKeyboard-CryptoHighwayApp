@@ -129,7 +129,7 @@ export function Lfa() {
           ))}
         </div>
 
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_330px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_330px]">
           <div className="min-w-0">{tab === 'reflex' ? <ReflexGame onFocus={() => setTab('focus')} /> : server ? <ServerFocusSession me={server} /> : <FocusSession />}</div>
           <aside className="space-y-3">
             {server ? <ServerLfaItems me={server} /> : <LfaItems />}

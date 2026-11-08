@@ -128,7 +128,7 @@ export function Invite() {
           <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('invite.title')}</h1>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
           <section className="rounded-lg border border-line bg-panel p-4 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('invite.section')} <Info id="invite.page" />

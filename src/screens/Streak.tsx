@@ -71,7 +71,7 @@ export function Streak() {
     <div className="min-h-dvh">
       <AppBar />
       <main className="mx-auto max-w-[1100px] px-3 py-4">
-        <section className="grid items-center gap-5 md:grid-cols-[auto_1fr]">
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-5 md:grid-cols-[auto_1fr]">
           <motion.div initial={{ scale: 0.8 }} animate={{ scale: flameScale }} transition={{ type: 'spring', stiffness: 200, damping: 14 }} className="mx-auto grid h-40 w-40 place-items-center">
             <Flame className="h-24 w-20" />
           </motion.div>
@@ -107,7 +107,7 @@ export function Streak() {
           <FirstSteps full />
         </section>
 
-        <section className="mt-6 grid gap-4 md:grid-cols-2">
+        <section className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           <div className="rounded-lg border border-line bg-panel p-3 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('gold.title')} <Info id="streak.gold" />
@@ -171,7 +171,7 @@ export function Streak() {
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
             {t('milestones.title')} <Info id="streak.milestones" />
           </p>
-          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-3">
             {STREAK_MILESTONES.map((m) => {
               const got = reached.has(m.day)
               const progress = Math.min(1, days / m.day)
@@ -191,7 +191,7 @@ export function Streak() {
           </div>
         </section>
 
-        <section className="mt-4 grid gap-4 md:grid-cols-[1.4fr_1fr]">
+        <section className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[1.4fr_1fr]">
           <div className="rounded-lg border border-line bg-panel p-3 text-xs">
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('quests.title')} <Info id="quests.page" />

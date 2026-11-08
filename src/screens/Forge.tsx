@@ -76,7 +76,7 @@ export function Forge() {
         {!data ? (
           <ServerLine failure={items === undefined ? undefined : items.failure} />
         ) : (
-          <div className="grid gap-4 lg:grid-cols-[250px_minmax(0,1fr)_320px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[250px_minmax(0,1fr)_320px]">
             <ItemPicker items={data} />
             <Anvil item={item} kind={kind} preview={preview} log={log?.data ?? null} />
             <Recipe item={item} kind={kind} preview={preview} items={data} wallet={wallet?.data ?? null} />
@@ -88,7 +88,7 @@ export function Forge() {
         </div>
 
         {data && (
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
             <Fairness items={data} log={log?.data ?? null} />
             <ForgeLog log={log} />
           </div>

@@ -326,7 +326,7 @@ export function Packs() {
           <ServerLine failure={catalog === undefined ? undefined : catalog.failure} />
         ) : (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
               {packs.map((pack) => (
                 <PackCard key={pack.id} pack={pack} busy={busy} onOpen={(p, c) => void open(p, c)} onGift={() => void openGift()} />
               ))}

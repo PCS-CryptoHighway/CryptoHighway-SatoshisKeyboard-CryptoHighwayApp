@@ -43,7 +43,7 @@ export function ModeSwitch() {
             aria-checked={mode === m}
             onPointerDown={() => switchTo(m)}
             className={`rounded-sm px-3 py-1 text-[11px] font-bold tracking-[0.25em] transition-colors ${
-              mode === m ? (m === 'ranked' ? 'bg-amber-faint text-amber' : 'bg-amber text-ink') : 'text-amber-dim hover:text-amber'
+              mode === m ? (m === 'ranked' ? 'bg-amber-rule text-amber' : 'bg-amber text-ink') : 'text-amber-dim hover:text-amber'
             }`}
           >
             {t(`mode.${m}`)}

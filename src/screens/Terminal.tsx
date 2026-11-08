@@ -53,7 +53,7 @@ export function Terminal() {
   return (
     <div className={`min-h-dvh transition-colors duration-700 ${craft ? 'bg-black' : ''}`}>
       <AppBar />
-      <main className="mx-auto grid max-w-[1600px] gap-3 px-3 py-3 lg:grid-cols-[230px_minmax(0,1fr)_300px] xl:grid-cols-[250px_minmax(0,1fr)_330px]">
+      <main className="mx-auto grid grid-cols-[minmax(0,1fr)] max-w-[1600px] gap-3 px-3 py-3 lg:grid-cols-[230px_minmax(0,1fr)_300px] xl:grid-cols-[250px_minmax(0,1fr)_330px]">
         <aside className="order-2 flex flex-col gap-3 lg:order-1">
           <div className="hidden lg:block">
             <MarketList />
@@ -75,7 +75,7 @@ export function Terminal() {
           <div className="h-[320px] rounded-md border border-line bg-panel p-1 sm:h-[420px]">
             <PriceChart marketId={marketId} />
           </div>
-          <div className="grid gap-3 xl:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">
             <OrderPanel />
             <PositionPanel />
           </div>

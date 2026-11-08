@@ -123,7 +123,7 @@ export function CraftPanel() {
   }, [thin, now])
 
   return (
-    <section className="flex flex-col gap-2.5 rounded-md border border-amber-faint bg-black/60 p-3">
+    <section className="flex flex-col gap-2.5 rounded-md border border-amber-rule bg-black/60 p-3">
       <h2 className="flex items-center justify-between text-[10px] tracking-[0.25em] text-amber-dim">
         <span>{t('terminal:kulvar.baslik')}</span>
         <span className="flex items-center gap-1.5 tabular-nums text-amber">

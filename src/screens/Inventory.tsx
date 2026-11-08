@@ -80,7 +80,7 @@ function ShelfCard({ active, onPick, art, title, sub, badge }: { active: boolean
       <span className="mt-2 block w-full truncate text-xs font-bold text-amber">{title}</span>
       <span className="block w-full truncate text-[10px] text-amber-dim">{sub}</span>
       <span className="mt-1 rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{badge}</span>
-      <span aria-hidden="true" className="mt-2 block h-1.5 w-[115%] rounded-sm bg-gradient-to-b from-amber-faint to-panel" />
+      <span aria-hidden="true" className="mt-2 block h-1.5 w-[115%] rounded-sm bg-gradient-to-b from-amber-rule to-panel" />
     </button>
   )
 }
@@ -259,7 +259,7 @@ export function Inventory() {
               </span>
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
               <section className="rounded-lg border border-line bg-panel p-3">
                 {tab === 'keyboards' &&
                   (keyboards.length === 0 ? (
@@ -302,7 +302,7 @@ export function Inventory() {
                     </div>
                   ))}
                 {tab === 'scrolls' && (
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
                     {(
                       [
                         ['copy', t('scroll.copy.name'), t('scroll.copy.blurb'), data.scrolls.copy],

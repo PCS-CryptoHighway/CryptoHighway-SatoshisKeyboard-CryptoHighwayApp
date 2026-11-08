@@ -15,6 +15,7 @@ export type Palette = {
   accent: string
   accentDim: string
   accentFaint: string
+  accentRule: string
   data: string
   dataDim: string
   ember: string
@@ -61,7 +62,8 @@ export const PALETTES: Record<ThemeId, Palette> = {
     fg: '#dbe7ee',
     accent: CH_ACCENT,
     accentDim: '#7d95a3',
-    accentFaint: '#175347',
+    accentFaint: '#4fa28d',
+    accentRule: '#175347',
     data: '#53EAFD',
     dataDim: '#2a8fa0',
     ember: '#ff7a6b',
@@ -98,7 +100,8 @@ export const PALETTES: Record<ThemeId, Palette> = {
     fg: AMBER_ACCENT,
     accent: AMBER_ACCENT,
     accentDim: '#b57a00',
-    accentFaint: '#5c3e00',
+    accentFaint: '#a07a1c',
+    accentRule: '#5c3e00',
     data: '#8cc6d9',
     dataDim: '#4f7f8f',
     ember: '#ff5a1f',

@@ -178,7 +178,7 @@ function LocalArenaDuel() {
         <AppBar />
         <main className="mx-auto max-w-[1180px] px-3 py-4">
           <ArenaHeader now={now} active="duel" />
-          <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">
               {result && (
                 <div ref={keysRef} className="mb-3 rounded-md border border-amber-dim p-3 text-center">
@@ -287,7 +287,7 @@ function LocalArenaDuel() {
       <AppBar />
       <main className="mx-auto max-w-[1180px] px-3 py-4">
         <ArenaHeader now={now} active="duel" />
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
           <section className="relative rounded-lg border border-amber-dim bg-panel p-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -303,14 +303,14 @@ function LocalArenaDuel() {
                 </div>
               </div>
               <span className="flex items-center gap-1.5">
-                <button type="button" onPointerDown={forfeit} className={`text-[11px] tracking-wider underline underline-offset-2 ${forfeitArmed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-faint hover:text-amber'}`}>
+                <button type="button" onPointerDown={forfeit} className={`text-[11px] tracking-wider underline underline-offset-2 ${forfeitArmed ? 'font-bold text-ember decoration-ember' : 'text-amber-dim decoration-amber-rule hover:text-amber'}`}>
                   {forfeitArmed ? t('duel.forfeitArmed') : t('duel.forfeit')}
                 </button>
                 <Info id="arena.duel" />
               </span>
             </div>
 
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
               <PnlBar label={wallet?.handle ?? t('player.you')} pct={youPct} scale={scale} you leading={youPct > themPct + ARENA.drawBandPct} tier={kb?.tier} />
               <PnlBar label={`${duel.opponent.handle} · ${fmtInt(duel.opponent.elo, currentLang())} · ${fmtLeverage(duel.opponent.leverage, currentLang())}`} pct={themPct} scale={scale} you={false} leading={themPct > youPct + ARENA.drawBandPct} tier={duel.opponent.tier} />
             </div>

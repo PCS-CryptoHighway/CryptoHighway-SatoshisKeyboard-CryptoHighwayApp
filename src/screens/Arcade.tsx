@@ -473,8 +473,8 @@ export function Arcade() {
           </Link>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_430px]">
-          <div className="order-2 grid content-start gap-2 sm:grid-cols-2 xl:grid-cols-3 lg:order-1">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1fr_430px]">
+          <div className="order-2 grid grid-cols-[minmax(0,1fr)] content-start gap-2 sm:grid-cols-2 xl:grid-cols-3 lg:order-1">
             {visible.map((p) => (
               <PoolCard key={p.id} pool={p} now={now} selected={p.id === pool.id} list={list} mine={mine} onSelect={() => setSelectedId(p.id)} />
             ))}

@@ -113,6 +113,33 @@
     outline: 1px solid var(--color-amber);
     outline-offset: 2px;
   }
+  /* Touch area (X76 B1, iOS RDLInfoButton 44 x 44): on a touch screen every control answers over at least 44 x 44,
+     centred on it, and looks the same. A control already larger keeps its size. In the base layer, so a control's own
+     `absolute` or `fixed` wins. An area may reach past a side-scrolling strip's edge: that strip never scrolls down. */
+  @media (pointer: coarse) {
+    button,
+    a[href],
+    [role='button'] {
+      position: relative;
+    }
+    button::after,
+    a[href]::after,
+    [role='button']::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+    [data-info-id] {
+      z-index: 1;
+    }
+    .overflow-x-auto {
+      overflow-y: hidden;
+    }
+  }
 }
 
 /* Faint CRT scanlines over the terminal layer. */

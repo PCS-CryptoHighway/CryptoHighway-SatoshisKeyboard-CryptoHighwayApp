@@ -559,7 +559,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
             ? t('m4:focus.position', { side: t(`focus.side.${position.side}`), size: fmtUsd(position.sizeUsd, currentLang()), entry: fmtPrice(position.entryPrice, currentLang()), liq: fmtPrice(position.liqPrice, currentLang()) })
             : t('m4:focus.flat', { cash: fmtUsd(cash, currentLang()) })}
         </span>
-        <button type="button" disabled={busy} onPointerDown={() => void end()} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-faint underline-offset-2 hover:text-amber disabled:opacity-40">
+        <button type="button" disabled={busy} onPointerDown={() => void end()} className="text-[11px] tracking-wider text-amber-dim underline decoration-amber-rule underline-offset-2 hover:text-amber disabled:opacity-40">
           {busy ? t('m4:focus.ending') : t('focus.end')}
         </button>
       </div>
