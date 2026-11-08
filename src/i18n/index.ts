@@ -11,6 +11,7 @@ import i18next from 'i18next'
 import { initReactI18next, useTranslation } from 'react-i18next'
 import { FALLBACK_LANG, LANGS, type Lang, detectLang, normalizeLang, setCurrentLang, storeLang } from './lang'
 import { applySurface } from './surface'
+import { applyServerLines, buildFlags } from './sunucuSatirlari'
 import pendingFile from './tr-pending.json'
 import { SAYI_EKI, sayiEkiPostProcessor } from './sayiEki'
 
@@ -23,6 +24,9 @@ for (const [path, catalog] of Object.entries(files)) {
   const m = /^\.\/(en|tr)\/([^/]+)\.json$/.exec(path)
   if (m) resources[m[1] as Lang][m[2]!] = { ...catalog }
 }
+
+// A line true only when this build's flag opens the server read follows the flag (X78b).
+applyServerLines(resources, buildFlags())
 
 // Brand names and "prototype" leave the product surface here, for every catalog (KARAR 22, 24).
 export const SURFACE_CHANGED = applySurface(resources)

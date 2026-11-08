@@ -42,6 +42,7 @@
   "vote.title": "Your KEYS, your say",
   "vote.lead": "Only topics that don't touch the economy. The council prepares the options; the market set needs nobody.",
   "vote.closesIn": "closes Monday 00:00 UTC in",
+  "span.dhm": "{{d}}d {{h}}h {{m}}m",
   "vote.forgeKeys": "REFORGE KEYS",
   "vote.forgeKeysSub": "spent on your keyboards' reforge",
   "vote.locked": "LOCKED",

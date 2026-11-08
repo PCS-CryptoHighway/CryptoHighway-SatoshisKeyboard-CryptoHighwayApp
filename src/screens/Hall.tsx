@@ -14,12 +14,12 @@ import { currentLang } from '../i18n/lang'
 
 const fmtDate = (ms: number) => new Date(ms).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
-function fmtSpan(ms: number): string {
+function fmtSpan(ms: number, t: (key: string, values: Record<string, string | number>) => string): string {
   const s = Math.max(0, Math.floor(ms / 1000))
   const d = Math.floor(s / 86_400)
   const h = Math.floor((s % 86_400) / 3_600)
   const m = Math.floor((s % 3_600) / 60)
-  return d > 0 ? `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m` : `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+  return d > 0 ? t('community:span.dhm', { d, h: String(h).padStart(2, '0'), m: String(m).padStart(2, '0') }) : `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 }
 
 // The server's words for a season closed without champions (efsane.service.ts KOSUL), in the screen's language.
@@ -102,7 +102,7 @@ export function Hall() {
               <ServerLine answer={answer} />
             ) : live ? (
               <>
-                <b className="text-amber">{t('hall.season', { season: live.no })}</b> <span className="text-amber-dim">{t('hall.seasonDay', { day: liveDay, length, left: fmtSpan(to - now) })}</span>
+                <b className="text-amber">{t('hall.season', { season: live.no })}</b> <span className="text-amber-dim">{t('hall.seasonDay', { day: liveDay, length, left: fmtSpan(to - now, t) })}</span>
               </>
             ) : (
               <span className="text-amber-dim">{t('hall.season1')}</span>

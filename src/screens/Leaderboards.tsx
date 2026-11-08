@@ -13,7 +13,7 @@ import type { MyLane } from '../api/ilerleme'
 import type { ServerLane } from '../api/sk'
 import { keysPool } from '../store/boardRewards'
 import { boardRewardText } from './boardRewardText'
-import { CROWD_SOURCE, laneBoardView, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
+import { CROWD_SOURCE, boardFailureKey, laneBoardView, useLaneBoardFailure, useServerLaneBoard, type CrowdBoard } from '../store/crowd'
 import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../store/sunucu/ilerleme'
 import { useTranslation } from '../i18n'
 import { groupLabel, joinHint, laneLabel, periodLabel, pointsText, rankedCountText, recordsOpenText, type Group, type Lane, type Period } from './leaderboardLabels'
@@ -93,6 +93,7 @@ export function Leaderboards() {
   const serverLane = serverLaneOf(lane, period)
   // The rows are the crowd's (KARAR 21: only the server's, only with the server as crowd source); undefined = not answered.
   const server = useServerLaneBoard(CROWD_SOURCE === 'server' ? serverLane : null)
+  const failure = useLaneBoardFailure(serverLane)
   // The player's own place, the next cutoff and the last record are the server's too (GET /sk/boards/me,
   // /sk/cutoff/next, /sk/cutoff/history), never the browser's local boards or window.
   const mine = useMyBoards()
@@ -248,7 +249,7 @@ export function Leaderboards() {
                   </div>
                 )}
                 {/* KARAR 21: with no real board, the join hint would promise a place that can't appear. */}
-                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t('empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{joinHint(lane)}</p>}
+                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t(boardFailureKey(failure) ?? 'empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{joinHint(lane)}</p>}
                 {/* The player's own place is the server's: without its answer, the one honest line instead of a row. */}
                 {serverLane && !mine?.data && <ServerLine answer={mine} className="mt-2 text-amber-faint" />}
               </>

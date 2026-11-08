@@ -20,7 +20,7 @@ import { useSession } from '../../api/session'
 import type { FunBoard, FunBoardRow } from '../../api/sk'
 import { copyFromBoard } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
-import { CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type CrowdBoard, type CrowdRow } from '../../store/crowd'
+import { boardFailureKey, CROWD_SOURCE, funBoardView, useCrowdCount, useServerFunBoard, type CrowdBoard, type CrowdRow, useFunBoardFailure } from '../../store/crowd'
 import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 import { currentLang } from '../../i18n/lang'
@@ -86,6 +86,7 @@ export function BoardPanel() {
   const [simBoard, setBoard] = useState<SimResults['playBoard'] | null>(null)
   // KARAR 21: with the game server as crowd source the rows are the server's; undefined = not answered yet.
   const server = useServerFunBoard()
+  const failure = useFunBoardFailure()
   const uid = useSession((s) => s.uid)
   const board: Board | null = CROWD_SOURCE === 'server' ? (server === undefined ? null : fromServer(funBoardView(server, uid), server)) : simBoard
   const [openHandle, setOpenHandle] = useState<string | null>(null)
@@ -267,7 +268,7 @@ export function BoardPanel() {
       {!board ? (
         <p className="text-xs text-amber-dim">{t('terminal:tahta.bekliyor')}</p>
       ) : board.total == null ? (
-        <p className="text-xs text-amber-dim">{t('board.empty')}</p>
+        <p className="text-xs text-amber-dim">{t(boardFailureKey(failure) ?? 'board.empty')}</p>
       ) : (
         <ol className="space-y-px">
           {board.rows.map((row) => {

@@ -222,9 +222,15 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
       ['/pages/perps.flow/connects.here', "Live from the game server's flow. Closed while the server keeps it off; OFFLINE when there is no connection."],
       ['/pages/perps.flow/tr/connects.here', 'Oyun sunucusunun akışından canlı. Sunucu kapalı tuttuğunda kapalı; bağlantı yoksa ÇEVRİMDIŞI.'],
     ])
+    // Web X78b (X76-W A3): pages whose override went stale in every build leave, and the Server's approved bytes show;
+    // landing.prototype loses its false `connects.here`; TR read 262 adds three «browser» lines to BTC Fall.
+    const goneX78 = new Set(['arcade.page', 'arcade.feed', 'arcade.board', 'craft.team', 'craft.ghost', 'manip.page', 'manip.copies', 'manip.market', 'manip.book', 'manip.whale', 'manip.records', 'manip.board'])
+    const gone = (p: string) => goneX78.has(p.split('/')[2] ?? '') || /^\/pages\/landing\.prototype\/(tr\/)?connects\.here$/.test(p)
+    const addedX78 = (p: string) => /^\/pages\/(btcfall\.page\/(tr\/)?tradeoffs|btcfall\.score\/(tr\/)?(what|how))(\/|$)/.test(p)
     const cur = now()
-    expect([...cur.keys()].filter((p) => !later(p))).toEqual(base.map(([p]) => p))
+    expect([...cur.keys()].filter((p) => !later(p) && !addedX78(p))).toEqual(base.map(([p]) => p).filter((p) => !gone(p)))
     for (const [p, v] of base) {
+      if (gone(p)) continue
       if (appended.has(p)) expect(cur.get(p)!.startsWith(v.replaceAll('’', "'")), p).toBe(true)
       else if (changed388.has(p)) expect(cur.get(p), p).not.toBe(v)
       else if (changed464.has(p)) expect(cur.get(p), p).toBe(changed464.get(p))

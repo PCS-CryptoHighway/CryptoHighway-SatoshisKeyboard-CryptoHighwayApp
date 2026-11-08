@@ -65,14 +65,10 @@
   "trWaitingGroups": [],
   "overridden": {
     "landing.prototype": [
-      "how",
-      "connects.here"
+      "how"
     ],
     "landing.price": [
       "how",
-      "connects.here"
-    ],
-    "arcade.page": [
       "connects.here"
     ],
     "arcade.round": [
@@ -114,12 +110,6 @@
     "perps.flow": [
       "connects.here"
     ],
-    "arcade.board": [
-      "connects.here"
-    ],
-    "arcade.feed": [
-      "connects.here"
-    ],
     "arena.page": [
       "connects.here"
     ],
@@ -135,19 +125,10 @@
     "mf.board": [
       "connects.here"
     ],
-    "manip.board": [
-      "connects.here"
-    ],
     "craft.lanes": [
       "connects.here"
     ],
-    "craft.team": [
-      "connects.here"
-    ],
     "craft.privacy": [
-      "connects.here"
-    ],
-    "craft.ghost": [
       "connects.here"
     ],
     "launch.page": [
@@ -159,25 +140,7 @@
     "launch.rug": [
       "connects.here"
     ],
-    "manip.records": [
-      "connects.here"
-    ],
-    "manip.page": [
-      "connects.here"
-    ],
-    "manip.copies": [
-      "connects.here"
-    ],
-    "manip.market": [
-      "connects.here"
-    ],
-    "manip.book": [
-      "connects.here"
-    ],
     "manip.position": [
-      "connects.here"
-    ],
-    "manip.whale": [
       "connects.here"
     ],
     "launch.status": [
@@ -208,7 +171,8 @@
       "connects.here"
     ],
     "btcfall.page": [
-      "connects.here"
+      "connects.here",
+      "tradeoffs"
     ],
     "btcfall.tiers": [
       "connects.here"
@@ -220,7 +184,9 @@
       "connects.here"
     ],
     "btcfall.score": [
-      "connects.here"
+      "connects.here",
+      "what",
+      "how"
     ]
   },
   "keys": {

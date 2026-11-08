@@ -44,7 +44,9 @@ afterAll(() => rmSync(TMP, { recursive: true, force: true }))
 
 const real = JSON.parse(readFileSync(join(ROOT, 'src/content/info/web-overrides.json'), 'utf8')) as { pages: Record<string, Record<string, unknown>> }
 const page = 'landing.prototype'
-const withTr = (tr: Record<string, unknown>) => ({ ...real, pages: { ...real.pages, [page]: { ...real.pages[page], tr } } })
+// A fixture of the script's rule, in full: since X78b the real page keeps only two of these lines.
+const fixture = { how: ['No blockchain and no real money in the web game.', 'Prices come from the game server, which reads them from Binance. Your balances are virtual $.', 'Your progress is stored only in this browser. Reset clears it.'], 'connects.here': 'Nothing leaves your browser except price requests to the game server.' }
+const withTr = (tr: Record<string, unknown>) => ({ ...real, pages: { ...real.pages, [page]: { ...fixture, tr } } })
 const trLines = { how: ['Web oyununda blokzincir ve gerçek para yok.', 'Fiyatlar oyun sunucusundan gelir.', 'İlerlemen yalnız bu tarayıcıda durur.'], 'connects.here': 'Tarayıcından yalnız oyun sunucusuna fiyat istekleri çıkar.' }
 
 // Each case runs the whole script once against the server's git (~2 s each).

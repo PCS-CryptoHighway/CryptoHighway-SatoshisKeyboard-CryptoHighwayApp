@@ -8,15 +8,13 @@
         "Prices come from the game server, which reads them from Binance. Your balances are virtual $. Where a mode still draws its own prices or results in the web build, its screen says so.",
         "Your progress is stored only in this browser. Reset clears it."
       ],
-      "connects.here": "Nothing leaves your browser except price requests to the game server.",
       "tr": {
         "durum": "onayli",
         "how": [
           "Web oyununda zincir ve gerçek para yok.",
           "Fiyatlar oyun sunucusundan gelir; sunucu onları Binance'ten okur. Bakiyelerin sanal $ cinsindendir. Web sürümünde bir mod fiyatlarını ya da sonuçlarını hâlâ kendisi üretiyorsa, o modun ekranı bunu söyler.",
           "İlerlemen yalnız bu tarayıcıda saklanır. Sıfırlamak onu siler."
-        ],
-        "connects.here": "Oyun sunucusuna giden fiyat istekleri dışında tarayıcından hiçbir şey çıkmaz."
+        ]
       }
     },
     "landing.price": {
@@ -34,13 +32,6 @@
           "5 sn taze fiyat gelmezse rozet ÇEVRİMDIŞI olur; son gerçek fiyat kalır ve hiçbir fiyat uydurulmaz. Sunucudan sonraki fiyat gelince rozet CANLI'ya döner."
         ],
         "connects.here": "Tarayıcın yalnız oyun sunucusuyla konuşur. API anahtarı yok."
-      }
-    },
-    "arcade.page": {
-      "connects.here": "Only your own stakes in this web build: other players' stakes and the day's board come from the game server, which this build doesn't read yet, so a pool nobody else joined shows 0 and the board stays empty. Live prices from the game server where it carries the market; SpaceX, KEYS and H2O show OFFLINE.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümünde yalnız senin yatırdıkların var: öteki oyuncuların yatırdıkları ve günün tablosu oyun sunucusundan gelir; bu sürüm onları henüz okumaz, bu yüzden başka kimsenin katılmadığı havuz 0 gösterir ve tablo boş kalır. Sunucunun piyasayı taşıdığı yerde canlı fiyatlar oyun sunucusundan gelir; SpaceX, KEYS ve H2O ÇEVRİMDIŞI görünür."
       }
     },
     "arcade.round": {
@@ -149,20 +140,6 @@
         "connects.here": "Oyun sunucusunun akışından canlı. Sunucu kapalı tuttuğunda kapalı; bağlantı yoksa ÇEVRİMDIŞI."
       }
     },
-    "arcade.board": {
-      "connects.here": "The board ranks real players from the game server; this web build doesn't read it yet, so it stays empty and nobody is ranked. Pools: 400 H2O and 250 gold a day to the top 100.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Tablo oyun sunucusundaki gerçek oyuncuları sıralar; bu web sürümü onu henüz okumaz, bu yüzden boş kalır ve kimse sıralanmaz. Havuzlar: ilk 100'e günde 400 H2O ve 250 gold."
-      }
-    },
-    "arcade.feed": {
-      "connects.here": "Real players' entries from the game server; this web build doesn't read them yet, so the list stays empty.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Gerçek oyuncuların girişleri oyun sunucusundan gelir; bu web sürümü onları henüz okumaz, bu yüzden liste boş kalır."
-      }
-    },
     "arena.page": {
       "connects.here": "Opponents are real players matched by the game server; this web build isn't connected to the match queue yet, so no duel or royale starts and no gold is taken. Prices from the game server.",
       "tr": {
@@ -198,13 +175,6 @@
         "connects.here": "Havuzlar: günde 400 H2O ve 250 gold. Tablo oyun sunucusundaki gerçek oyuncuları sıralar; bu web sürümü onu okuyana kadar boş kalır ve kesimde hiçbir tablo sırasına ödeme yapılmaz. Tablo kozmetikleri burada yok."
       }
     },
-    "manip.board": {
-      "connects.here": "Pools: 400 H2O and 250 gold a day to the top 100, as pool ÷ (H100 × rank); no cosmetics or prestige NFTs yet. The board ranks real players from the game server; until this web build reads it, it stays empty.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Havuzlar: ilk 100'e günde 400 H2O ve 250 gold, havuz ÷ (H100 × sıra) olarak; kozmetik ve prestij NFT'leri henüz yok. Tablo oyun sunucusundaki gerçek oyuncuları sıralar; bu web sürümü onu okuyana kadar boş kalır."
-      }
-    },
     "craft.lanes": {
       "connects.here": "The lanes rank real players from the game server; until this web build reads them, nobody is ranked and your own average and account % show without a rank. Closed trades count.",
       "tr": {
@@ -212,25 +182,11 @@
         "connects.here": "Kulvarlar oyun sunucusundaki gerçek oyuncuları sıralar; bu web sürümü onları okuyana kadar kimse sıralanmaz, kendi ortalaman ve hesap % değerin sırasız görünür. Kapanan işlemler sayılır."
       }
     },
-    "craft.team": {
-      "connects.here": "Teams are real players on the game server; until this web build reads them, no team score shows. A member's performance is their Ranked account % for the day. Fewer than five active members count the rest as zero, and if none of the five is positive, the team's KEYS aren't paid.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Takımlar oyun sunucusundaki gerçek oyunculardır; bu web sürümü onları okuyana kadar takım puanı görünmez. Bir üyenin başarımı o günkü Ranked hesap yüzdesidir. Beşten az etkin üye varsa kalanlar sıfır sayılır; beşin hiçbiri artı değilse takımın KEYS'i ödenmez."
-      }
-    },
     "craft.privacy": {
       "connects.here": "Both switches start off and are saved in this browser. No other player sees this web build yet, so nothing reads them.",
       "tr": {
         "durum": "onayli",
         "connects.here": "İki anahtar da kapalı başlar ve bu tarayıcıda saklanır. Bu web sürümünü henüz başka oyuncu görmüyor, bu yüzden onları hiçbir şey okumaz."
-      }
-    },
-    "craft.ghost": {
-      "connects.here": "The player just above you on the game server's board; shown only once this web build reads it.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Oyun sunucusunun tablosunda senin hemen üstündeki oyuncu; yalnız bu web sürümü tabloyu okuyunca görünür."
       }
     },
     "launch.page": {
@@ -254,53 +210,11 @@
         "connects.here": "Rug, token işlem listesinde RUG olarak görünür. Bir token üzerinde rug'ı yalnız yaratıcısı yapabilir; kendi lansmanında bu sensin."
       }
     },
-    "manip.records": {
-      "connects.here": "Your own orders. The previous day's biggest pushes, with names, are real players' orders published by the game server; this web build doesn't read them yet. Token trades name only you and the creator.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Kendi emirlerin. Önceki günün en büyük itişleri, adlarıyla birlikte, oyun sunucusunun yayımladığı gerçek oyuncu emirleridir; bu web sürümü onları henüz okumaz. Token işlemlerinde yalnız sen ve yaratıcı adıyla görünürsünüz."
-      }
-    },
-    "manip.page": {
-      "connects.here": "This web build doesn't read the game server's market yet, so no instrument is listed. Nothing is generated in its place: no crowd, market maker or whale.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümü oyun sunucusunun piyasasını henüz okumaz, bu yüzden hiçbir enstrüman listelenmez. Onun yerine hiçbir şey üretilmez: kalabalık, piyasa yapıcı ya da balina yok."
-      }
-    },
-    "manip.copies": {
-      "connects.here": "No instrument is listed until this web build reads real players' launches from the game server. The virtual copies (sKEYS and the rest) are not traded.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümü gerçek oyuncuların lansmanlarını oyun sunucusundan okuyana kadar hiçbir enstrüman listelenmez. Sanal kopyalar (sKEYS ve ötekiler) işlem görmez."
-      }
-    },
-    "manip.market": {
-      "connects.here": "No market in this web build yet, so no price moves: nothing but a real order moves one.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümünde henüz piyasa yok, bu yüzden hiçbir fiyat oynamaz: fiyatı yalnız gerçek bir emir oynatır."
-      }
-    },
-    "manip.book": {
-      "connects.here": "Empty in this web build: real players' limit orders come from the game server, and no depth is invented.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümünde boş: gerçek oyuncuların limit emirleri oyun sunucusundan gelir ve derinlik uydurulmaz."
-      }
-    },
     "manip.position": {
       "connects.here": "Liquidations are checked four times a second against the market price. A position left on a virtual copy, which has no market any more, comes back whole: margin and gold.",
       "tr": {
         "durum": "onayli",
         "connects.here": "Likidasyon piyasa fiyatına göre saniyede dört kez denetlenir. Artık piyasası olmayan sanal bir kopyada kalan pozisyon bütünüyle geri gelir: teminat ve gold."
-      }
-    },
-    "manip.whale": {
-      "connects.here": "Empty in this web build: an alarm is another player's big trade from the game server. None is generated, and your own orders never set it off.",
-      "tr": {
-        "durum": "onayli",
-        "connects.here": "Bu web sürümünde boş: alarm, oyun sunucusundan gelen başka bir oyuncunun büyük işlemidir. Hiçbiri üretilmez ve kendi emirlerin onu asla tetiklemez."
       }
     },
     "launch.status": {
@@ -370,8 +284,14 @@
       "connects.here": "In the web build the physics runs in your browser with a seed made in this browser. Runs stay on this device: nothing is sent to the game server and nothing is paid out.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Web sürümünde fizik, bu tarayıcıda üretilen bir tohumla tarayıcında koşar. Koşular bu cihazda kalır: oyun sunucusuna hiçbir şey gönderilmez ve hiçbir ödeme yapılmaz."
-      }
+        "connects.here": "Web sürümünde fizik, bu tarayıcıda üretilen bir tohumla tarayıcında koşar. Koşular bu cihazda kalır: oyun sunucusuna hiçbir şey gönderilmez ve hiçbir ödeme yapılmaz.",
+        "tradeoffs": [
+          "Tarayıcı fiziği birebir yeniden oynatılamaz; sunucu tahtayı değil hamleleri denetler."
+        ]
+      },
+      "tradeoffs": [
+        "Browser physics cannot be replayed exactly, so the server checks the moves, not the board."
+      ]
     },
     "btcfall.tiers": {
       "connects.here": "The order of falling coins comes from the run's seed, made in this browser: the same seed always gives the same order.",
@@ -398,8 +318,22 @@
       "connects.here": "This browser checks your move list with the server's rules and says whether it holds. The run is not submitted, so it pays nothing and does not enter the leaderboard.",
       "tr": {
         "durum": "onayli",
-        "connects.here": "Bu tarayıcı hamle listeni sunucunun kurallarıyla denetler ve geçerli olup olmadığını söyler. Koşu gönderilmez, bu yüzden ödeme almaz ve liderlik tablosuna girmez."
-      }
+        "connects.here": "Bu tarayıcı hamle listeni sunucunun kurallarıyla denetler ve geçerli olup olmadığını söyler. Koşu gönderilmez, bu yüzden ödeme almaz ve liderlik tablosuna girmez.",
+        "what": "Puanını oyun sunucusu hamlelerinden sayar; tarayıcının gönderdiği bir sayıdan asla.",
+        "how": [
+          "Tarayıcın her düşürmeyi, birleşmeyi ve gücü zamanıyla gönderir. Sunucu her kademedeki coin sayısını tutar.",
+          null,
+          null,
+          null
+        ]
+      },
+      "what": "The game server counts your score from your moves, never from a number your browser sends.",
+      "how": [
+        "Your browser sends every drop, merge and power with its time. The server keeps count of the coins in each tier.",
+        null,
+        null,
+        null
+      ]
     }
   }
 }

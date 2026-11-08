@@ -14,12 +14,12 @@ import { voteWeek, voteWeightKey } from '@ch/sk-core/rules/community'
 import { castVoteOnServer, useServerLegend, useServerVote, useServerVoteResults } from '../store/sunucu/topluluk'
 import { i18n, useTranslation } from '../i18n'
 
-function fmtSpan(ms: number): string {
+function fmtSpan(ms: number, t: (key: string, values: Record<string, string | number>) => string): string {
   const s = Math.max(0, Math.floor(ms / 1000))
   const d = Math.floor(s / 86_400)
   const h = Math.floor((s % 86_400) / 3_600)
   const m = Math.floor((s % 3_600) / 60)
-  return `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m`
+  return t('span.dhm', { d, h: String(h).padStart(2, '0'), m: String(m).padStart(2, '0') })
 }
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(i18n.language, { month: 'short', day: 'numeric', timeZone: 'UTC' })
@@ -103,7 +103,7 @@ export function Vote() {
             <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('vote.leadServer')}</p>
           </div>
           <p className="flex items-center gap-1.5 text-sm tabular-nums text-amber-dim">
-            {t('vote.closesIn')} <b className="text-amber">{fmtSpan(endsAt - now)}</b> <Info id="vote.page" />
+            {t('vote.closesIn')} <b className="whitespace-nowrap text-amber">{fmtSpan(endsAt - now, t)}</b> <Info id="vote.page" />
           </p>
         </header>
 

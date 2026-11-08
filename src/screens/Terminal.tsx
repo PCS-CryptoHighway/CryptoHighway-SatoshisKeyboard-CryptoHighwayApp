@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { SymbolStatusBadge } from '../components/layout/StatusBadge'
+import { Badge } from './train/parts'
 import { ChatPanel } from '../components/social/ChatPanel'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { fmtPrice } from '@ch/sk-core/core/format'
@@ -38,6 +39,7 @@ function ChartHeader() {
       </div>
       <div className="flex items-center gap-2">
         <SymbolStatusBadge symbol={market.symbol} />
+        <Badge>{t('account:game.usd')}</Badge>
         <Info id="terminal.chart" />
       </div>
     </div>

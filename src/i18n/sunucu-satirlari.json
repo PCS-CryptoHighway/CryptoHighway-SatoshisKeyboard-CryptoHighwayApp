@@ -1,0 +1,119 @@
+{
+  "not": "X78b: lines true only in a build whose flag opens the server read. The catalogs hold the flag-closed line (true in that build); i18n/sunucuSatirlari.ts swaps these in when the flag is open. crowd = VITE_SK_CROWD=server, terminal = VITE_SK_TERMINAL=server, ikisi = both. kaynak server = Server c0aa922c approved bytes; onay-262 = TR read 262.",
+  "satirlar": {
+    "info:arena.page.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "On the game server: duels and battle royales between real players only, on the live price. Only real players fill a queue or a seat.",
+      "tr": "Oyun sunucusunda: düellolar ve Royale maçları yalnız gerçek oyuncular arasında, canlı fiyatla. Kuyruğu ve koltukları yalnız gerçek oyuncular doldurur."
+    },
+    "info:arena.board.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "On the game server: real players ranked by the sum of today's arena points; the top 20 are shown. The daily cutoff doesn't pay this board yet.",
+      "tr": "Oyun sunucusunda: gerçek oyuncular bugünkü arena puanlarının toplamına göre sıralı; ilk 20 gösterilir. Günlük kesim bu tabloya henüz ödemez."
+    },
+    "info:btcfall.powers.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "Your stock is read from your items on the game server, and each use is taken from it when the run is finished. A run that uses more than you own is void.",
+      "tr": "Stoğun oyun sunucusundaki eşyalarından okunur; her kullanım koşu bitince düşülür. Sahip olduğundan fazlasını kullanan koşu geçersizdir."
+    },
+    "info:council.seats.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "No invented owners: the real owners with the longest live Daily Streak sit, and a streak whose last action was before yesterday counts as broken. The council is recorded every day at 00:05 UTC, so a seat change shows on the day it happened.",
+      "tr": "Uydurma sahip yok: en uzun canlı Daily Streak'e sahip gerçek sahipler oturur; son eylemi dünden önce olan Daily Streak kırılmış sayılır. Konsey her gün 00:05 UTC'de kaydedilir; koltuk değişimi olduğu gün görünür."
+    },
+    "info:craft.lanes.connects.here": {
+      "bayrak": "ikisi",
+      "kaynak": "server",
+      "en": "Today the game server reads your own Ranked trades closed since 00:00 UTC for the two individual lanes: your average trade PnL % and your net PnL as a % of the margin you used. Rankings, the team lane and KEYS payouts aren't in the game yet.",
+      "tr": "Bugün oyun sunucusu iki bireysel kulvar için 00:00 UTC'den beri kapanan kendi Ranked işlemlerini okur: işlem başına ortalama PnL yüzdesi ve kullandığın teminata göre net PnL yüzdesi. Sıralama, takım kulvarı ve KEYS ödemeleri henüz oyunda değil."
+    },
+    "info:events.page.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "Lines for BTC, ETH and SOL are listed at 00:00 UTC, one step above the live Binance price; entries close at 12:00 UTC and each line resolves at 00:00 UTC the next day. A symbol without a live price gets no line. Sports and economics events aren't in the game yet: they need a real result source.",
+      "tr": "BTC, ETH ve SOL çizgileri 00:00 UTC'de canlı Binance fiyatının bir adım üstünden açılır; girişler 12:00 UTC'de kapanır, her çizgi ertesi gün 00:00 UTC'de sonuçlanır. Canlı fiyatı olmayan sembole çizgi açılmaz. Spor ve ekonomi olayları henüz oyunda değil: gerçek bir sonuç kaynağı gerekiyor."
+    },
+    "info:lfa.board.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "On the game server: real players ranked by their best run or session today; the top 20 are shown. The daily cutoff doesn't pay this board yet.",
+      "tr": "Oyun sunucusunda: gerçek oyuncular bugünkü en iyi koşu ya da seanslarına göre sıralı; ilk 20 gösterilir. Günlük kesim bu tabloya henüz ödemez."
+    },
+    "info:mf.board.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "On the game server: real players ranked by their best finished game today; the top 20 are shown. The daily cutoff doesn't pay this board yet.",
+      "tr": "Oyun sunucusunda: gerçek oyuncular bugün biten en iyi oyunlarına göre sıralı; ilk 20 gösterilir. Günlük kesim bu tabloya henüz ödemez."
+    },
+    "info:terminal.leaderboard.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "Every player with a Fun trade closed since 00:00 UTC, ranked live on the game server; the top 20 show by username. At the 00:00 UTC cutoff the top 100 are paid once on the 1/rank curve from a pool of 1,000 H2O and 500 gold, whatever the curve leaves unpaid is not minted, and the board starts over.",
+      "tr": "00:00 UTC'den beri Fun işlemi kapanan her oyuncu oyun sunucusunda canlı sıralanır; ilk 20 kullanıcı adıyla görünür. 00:00 UTC kesiminde ilk 100, 1.000 H2O ve 500 gold'luk havuzdan 1/sıra eğrisiyle bir kez ödenir; eğrinin ödemediği kısım basılmaz ve tablo baştan başlar."
+    },
+    "info:transparency.page.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "server",
+      "en": "Figures come only from the game server's ledger; nothing is invented and no address is shown. Today is still filling in; a day is written once it closes at 00:00 UTC.",
+      "tr": "Rakamlar yalnız oyun sunucusunun defterinden gelir; hiçbir şey uydurulmaz ve adres gösterilmez. Bugün hâlâ doluyor; bir gün 00:00 UTC'de kapanınca yazılır."
+    },
+    "info:landing.prototype.how.2": {
+      "bayrak": "ikisi",
+      "kaynak": "server",
+      "en": "Your progress lives on your account on the game server, not on this device.",
+      "tr": "İlerlemen bu cihazda değil, oyun sunucusundaki hesabında durur."
+    },
+    "info:btcfall.page.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "The physics runs in your browser. For each run you play with your account, the game server gives the seed and counts the score when the run ends.",
+      "tr": "Fizik tarayıcında koşar. Hesabınla oynadığın her koşuya oyun sunucusu tohumunu verir, koşu bitince puanı sayar."
+    },
+    "info:btcfall.tiers.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "The order of falling coins comes from the run's seed, so your browser and the server work out the same order.",
+      "tr": "Düşen coin sırası koşunun tohumundan gelir; tarayıcın ve sunucu aynı sırayı bulur."
+    },
+    "info:btcfall.gameover.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "When a run you play with your account ends, your browser sends its move list. It must reach the game server within 10 minutes of your last move.",
+      "tr": "Hesabınla oynadığın koşu bitince tarayıcın hamle listesini gönderir. Liste son hamlenden en geç 10 dk sonra oyun sunucusuna varmalı."
+    },
+    "info:btcfall.score.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "Where each coin lands is physics in your browser and is not checked: the server checks that your moves are possible, not that they happened on your board.",
+      "tr": "Coin düşüş yeri tarayıcındaki fiziktir ve denetlenmez: sunucu hamlelerin mümkün olduğunu denetler, tahtanda olduğunu değil."
+    },
+    "info:craft.privacy.connects.here": {
+      "bayrak": "terminal",
+      "kaynak": "onay-262",
+      "en": "Both switches start off and the game server keeps them with your account.",
+      "tr": "İki anahtar da kapalı başlar ve oyun sunucusu onları hesabınla birlikte tutar."
+    },
+    "info:social.chat.connects.here": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "Real players' messages come from the game server. No player count is shown without the server's.",
+      "tr": "Gerçek oyuncuların mesajları oyun sunucusundan gelir. Sunucunun sayısı olmadan oyuncu sayısı gösterilmez."
+    },
+    "leaderboards:empty": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "No real players on this board yet.",
+      "tr": "Bu tabloda henüz gerçek oyuncu yok."
+    },
+    "terminalScreen:board.empty": {
+      "bayrak": "crowd",
+      "kaynak": "onay-262",
+      "en": "No real players on this board yet.",
+      "tr": "Bu tabloda henüz gerçek oyuncu yok."
+    }
+  }
+}

@@ -40,6 +40,7 @@
   "vote.eyebrow": "OYUNCU OYLAMASI · BAĞLAYICI, DAR",
   "vote.title": "KEYS senin, söz senin",
   "vote.closesIn": "Pazartesi 00:00 UTC'de kapanır · kalan",
+  "span.dhm": "{{d}} gün {{h}} sa {{m}} dk",
   "vote.locked": "KİLİTLİ",
   "vote.lockedSub": "her oylama bitince geri döner",
   "vote.inWallet": "CÜZDANDAKİ KEYS",

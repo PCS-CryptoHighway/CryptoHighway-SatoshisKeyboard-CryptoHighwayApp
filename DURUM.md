@@ -2,6 +2,21 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X78b — dal `sk-x78b` (taban `sk-x78a` aeb4c97) · X76-W A3 · C4 · B4 · TR Onay 262 · orkestra d33a3228 · **main'e orkestra alır**
+
+- **Asıl ölçüm (Onay 262):** okuyan web ekranlarının çoğu `VITE_SK_CROWD=server` / `VITE_SK_TERMINAL=server` arkasında; `scripts/deploy.sh` ikisini de vermiyor. «Web okuyor» yalnız bayrak açıkken doğru. Bayrak açmak üretim kararı, bu dilimde yok.
+- **Bayrağa bağlı satırlar tek yerde:** `src/i18n/sunucu-satirlari.json` + `sunucuSatirlari.ts`. Kataloglar bayrak kapalı satırı tutar (o build'de doğru, aeb4c97 baytı), `i18n/index.ts` bayrak açıksa açık satırı koyar. 19 satır: 11 Server baytı (c0aa922c) + 8 Onay 262.
+- **24 ayna satırı sınıfı:**
+  - **Ayrımsız, Server baytı (13):** `arcade.page/feed/board` (`sunucu/arcade.ts` yalnız oturuma bakar) · `manip.page/copies/market/book/whale/records/board` (`Manipulation.tsx` bayraksız okur) · `craft.team/ghost` (özellik hiçbir build'de yok) · `landing.prototype.connects.here`.
+  - **crowd (9):** `arena.page/board` · `btcfall.powers` · `council.seats` · `events.page` · `lfa.board` · `mf.board` · `terminal.leaderboard` · `transparency.page`.
+  - **ikisi (2):** `craft.lanes` · `landing.prototype.how.2`.
+- **Onay 262 satırları:** `btcfall.page/tiers/gameover/score.connects.here` crowd · `social.chat` crowd · `craft.privacy` terminal · `leaderboards:empty`, `terminalScreen:board.empty` crowd. Ayrımsız: üç «tarayıcı» eki (`btcfall.page.tradeoffs.0`, `btcfall.score.what`, `.how.0`) · `community:span.dhm` «{{d}} gün {{h}} sa {{m}} dk» (KARAR 58 d). Kayıt `karne/web/tr-onay-262/okuma.json`, sha'lar dosyayla eşit, defter boş.
+- **KARAR 93 a:** `crowd.ts` hata sebebini saklıyor. Bayrak açık tablo: 401 → `account:server.signedOut`, 5xx ya da ağ → `account:server.offline`, 404 → `account:server.closed`, cevap verip boş → «henüz gerçek oyuncu yok». Yeni TR yok.
+- **B4:** Terminal fiyat kartında LIVE yanına VIRTUAL $ (`account:game.usd`). Arcade fiyat kartı **kaldı**. **B3 kaldı:** kapı metinleri ekranlara dağınık (Packs, Coins, ServerLine, OrderPanel, Arcade 22 kart), tek bileşen ayrı dilim.
+- **Sayaç:** `span.dhm` Vote ve Hall'da; Vote'ta satır kırılmasın diye `whitespace-nowrap`. Hall sayacı yalnız oturumlu sezonda çizilir: **kare ölçülemedi**.
+- **Kaldı, ölçüldü (TR gerektirir, bayt eklenmedi):** 6 «telefon» satırı web'de yanlış söz: `forge.dice.how.2` · `forge.trial.how.2` · `profile.card.how.2` · `profile.card.connects.here` · `train.page.connects.here` · `train.lesson.connects.here` (Server baytı; web'de tarayıcı). Vote TR ekranında İngilizce kalan onaysız satırlar `tr-pending` kaydında (`community` 11).
+- Kanıt: vitest tam 1812 geçti, kırmızılar yalnız `w-train-518` T4 (taban; X81) ve yorumdaki TR harfi (düzeltildi, odak koşusu yeşil) · build 0 · tsc 0. Kare `../X78-kare/b-kapali/`, `b-acik/` (Vote, Hall, Boards, Terminal × 320/375/390/1440 × EN/TR). **Ölçülemedi:** oturumlu bayrak açık ekran.
+
 ## 2026-11-09 · Web X78a — dal `sk-x78a` (taban `origin/main` 11d871e) · X76-W denetiminin A1 · A2 · B1 · B2'si · orkestra d33a3228 · **main'e orkestra alır**
 
 - **A1 (taşma):** Merge Fall 390 altında sağdan kesiliyordu; ızgaranın tek sütunu içerikle büyüyordu. Aynı rol: kırılma noktasında sütun kazanan her ızgara (49 yer, 27 dosya) tabanda `grid-cols-[minmax(0,1fr)]` aldı; girişli ekranlar da korunur. Nöbet tarıyor.

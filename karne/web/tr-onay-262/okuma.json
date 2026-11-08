@@ -1,0 +1,90 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-262.md",
+  "not": "KOŞULLU rows ship only with their flag open (src/i18n/sunucu-satirlari.json); flag closed keeps the line of web main aeb4c97.",
+  "satirlar": [
+    {
+      "id": "info:btcfall.page.connects.here",
+      "hukum": "DÜZELT",
+      "tr": "Fizik tarayıcında koşar. Hesabınla oynadığın her koşuya oyun sunucusu tohumunu verir, koşu bitince puanı sayar.",
+      "en": "The physics runs in your browser. For each run you play with your account, the game server gives the seed and counts the score when the run ends.",
+      "sha12": "b345e9df0521"
+    },
+    {
+      "id": "info:btcfall.tiers.connects.here",
+      "hukum": "ONAY",
+      "tr": "Düşen coin sırası koşunun tohumundan gelir; tarayıcın ve sunucu aynı sırayı bulur.",
+      "en": "The order of falling coins comes from the run's seed, so your browser and the server work out the same order.",
+      "sha12": "cd04fabdc7a3"
+    },
+    {
+      "id": "info:btcfall.gameover.connects.here",
+      "hukum": "DÜZELT",
+      "tr": "Hesabınla oynadığın koşu bitince tarayıcın hamle listesini gönderir. Liste son hamlenden en geç 10 dk sonra oyun sunucusuna varmalı.",
+      "en": "When a run you play with your account ends, your browser sends its move list. It must reach the game server within 10 minutes of your last move.",
+      "sha12": "4963be63d67c"
+    },
+    {
+      "id": "info:btcfall.score.connects.here",
+      "hukum": "ONAY",
+      "tr": "Coin düşüş yeri tarayıcındaki fiziktir ve denetlenmez: sunucu hamlelerin mümkün olduğunu denetler, tahtanda olduğunu değil.",
+      "en": "Where each coin lands is physics in your browser and is not checked: the server checks that your moves are possible, not that they happened on your board.",
+      "sha12": "9ccfacc31dfb"
+    },
+    {
+      "id": "info:craft.privacy.connects.here",
+      "hukum": "KOŞULLU",
+      "tr": "İki anahtar da kapalı başlar ve oyun sunucusu onları hesabınla birlikte tutar.",
+      "en": "Both switches start off and the game server keeps them with your account.",
+      "sha12": "865f3d8a22d9"
+    },
+    {
+      "id": "info:social.chat.connects.here",
+      "hukum": "KOŞULLU",
+      "tr": "Gerçek oyuncuların mesajları oyun sunucusundan gelir. Sunucunun sayısı olmadan oyuncu sayısı gösterilmez.",
+      "en": "Real players' messages come from the game server. No player count is shown without the server's.",
+      "sha12": "1bc8cbaa1ef7"
+    },
+    {
+      "id": "leaderboards:empty",
+      "hukum": "KOŞULLU",
+      "tr": "Bu tabloda henüz gerçek oyuncu yok.",
+      "en": "No real players on this board yet.",
+      "sha12": "f9e110d7a7b6"
+    },
+    {
+      "id": "terminalScreen:board.empty",
+      "hukum": "KOŞULLU",
+      "tr": "Bu tabloda henüz gerçek oyuncu yok.",
+      "en": "No real players on this board yet.",
+      "sha12": "f9e110d7a7b6"
+    },
+    {
+      "id": "community:span.dhm",
+      "hukum": "DÜZELT",
+      "tr": "{{d}} gün {{h}} sa {{m}} dk",
+      "en": "{{d}}d {{h}}h {{m}}m",
+      "sha12": "fb0b44d8420a"
+    },
+    {
+      "id": "info:btcfall.page.tradeoffs.0",
+      "hukum": "EK",
+      "tr": "Tarayıcı fiziği birebir yeniden oynatılamaz; sunucu tahtayı değil hamleleri denetler.",
+      "en": "Browser physics cannot be replayed exactly, so the server checks the moves, not the board.",
+      "sha12": "5686597797a5"
+    },
+    {
+      "id": "info:btcfall.score.what",
+      "hukum": "EK",
+      "tr": "Puanını oyun sunucusu hamlelerinden sayar; tarayıcının gönderdiği bir sayıdan asla.",
+      "en": "The game server counts your score from your moves, never from a number your browser sends.",
+      "sha12": "32b352253e92"
+    },
+    {
+      "id": "info:btcfall.score.how.0",
+      "hukum": "EK",
+      "tr": "Tarayıcın her düşürmeyi, birleşmeyi ve gücü zamanıyla gönderir. Sunucu her kademedeki coin sayısını tutar.",
+      "en": "Your browser sends every drop, merge and power with its time. The server keeps count of the coins in each tier.",
+      "sha12": "fa2fc6a413a1"
+    }
+  ]
+}
