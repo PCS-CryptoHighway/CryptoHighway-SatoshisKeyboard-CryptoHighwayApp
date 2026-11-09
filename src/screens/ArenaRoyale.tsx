@@ -6,6 +6,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
+import { AccountButton } from '../components/wallet/AccountGate'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
 import { fmtClock, fmtDuration, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
@@ -269,9 +270,13 @@ function LocalArenaRoyale() {
                 </div>
               ) : (
                 <div className="mt-4 flex items-center justify-center gap-1.5">
-                  <button type="button" disabled={!wallet} onPointerDown={join} className="pressable rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-                    {wallet ? t('royale.join', { gold: batteryCost('fun', leverage).gold }) : t('royale.error.noWallet')}
-                  </button>
+                  {wallet ? (
+                    <button type="button" onPointerDown={join} className="pressable rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink">
+                      {t('royale.join', { gold: batteryCost('fun', leverage).gold })}
+                    </button>
+                  ) : (
+                    <AccountButton className="pressable rounded-md bg-amber px-6 py-2.5 font-bold tracking-[0.15em] text-ink">{t('royale.error.noWallet')}</AccountButton>
+                  )}
                   <Info id="arena.page" />
                 </div>
               )}

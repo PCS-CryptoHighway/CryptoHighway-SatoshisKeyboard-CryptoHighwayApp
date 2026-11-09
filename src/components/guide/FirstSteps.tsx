@@ -74,7 +74,7 @@ export function FirstSteps({ onGo, full = false }: { onGo?: () => void; full?: b
         </span>
       </p>
       {!guide?.data ? (
-        <ServerLine answer={guide} />
+        <ServerLine answer={guide} quiet={full} />
       ) : (
         <ol className="space-y-1">
           {rows.map((step, i) => {

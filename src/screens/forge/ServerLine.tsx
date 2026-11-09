@@ -1,3 +1,4 @@
+import { AccountGate, isAccountFailure } from '../../components/wallet/AccountGate'
 import { useTranslation } from '../../i18n'
 import type { Answer } from '../../store/sunucu/ekonomi'
 
@@ -12,10 +13,11 @@ export function ServerLine({ failure, className = '', accountMissing = false }: 
   let offline = false
   if (failure === undefined) text = t('server.asking')
   else if (failure === null) return null
-  else if (failure.code === 'ACCOUNT_REQUIRED') text = t(accountMissing ? 'server.accountMissing' : 'server.accountRequired')
   // No session (or a 401) while the server answers is not OFFLINE: the one thing that fixes it is the Apple/Google
-  // account, so it says the account sentence (DERSLER KARAR 93; `server.signedOut` keeps the key with the same words).
-  else if (failure.reason === 'signed-out') text = t('server.accountRequired')
+  // account, so it says the account sentence (DERSLER KARAR 93; `server.signedOut` keeps the key with the same words),
+  // and the sentence is the door to it (X84).
+  else if (failure.code === 'ACCOUNT_REQUIRED' && accountMissing) text = t('server.accountMissing')
+  else if (isAccountFailure(failure)) return <AccountGate line={t('server.accountRequired')} className={className} />
   else if (failure.reason === 'closed') text = t('server.closed')
   else if (failure.reason === 'offline') {
     text = t('server.offline')

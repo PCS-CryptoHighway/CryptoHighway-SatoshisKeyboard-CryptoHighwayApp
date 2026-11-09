@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Info } from '../../components/info/Info'
 import { AppBar } from '../../components/layout/AppBar'
+import { AccountGate } from '../../components/wallet/AccountGate'
 import { fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
@@ -302,9 +303,7 @@ export function BtcFall() {
             </h1>
             {!signedIn && (
               // Not signed in is the account state, never OFFLINE (DERSLER KARAR 93): a sentence, so a line, not a tag.
-              <p role="status" className="mt-1 text-xs text-amber-dim" title={t('status.offlineNote')}>
-                {t('status.offline')}
-              </p>
+              <AccountGate line={t('status.offline')} title={t('status.offlineNote')} framed={false} className="mt-1 text-xs" />
             )}
           </div>
         </header>

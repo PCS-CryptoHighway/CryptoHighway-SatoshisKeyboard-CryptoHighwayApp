@@ -207,7 +207,7 @@ export function Vote() {
           </p>
           <p className="mt-1 text-amber/85">{t('vote.advisory')}</p>
           {/* KARAR 21 · D8: past results are real players' weights from the game server; none before it. */}
-          {!results && <ServerLine answer={resultsAnswer} className="mt-2" />}
+          {!results && <ServerLine answer={resultsAnswer} className="mt-2" quiet />}
           {results?.length === 0 && <p className="mt-2 text-amber-dim">{t('vote.noResults')}</p>}
           <ul className="mt-2 divide-y divide-line/60">
             {results?.map((r) => <ResultRow key={r.id} r={r} />)}

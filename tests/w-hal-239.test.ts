@@ -54,13 +54,13 @@ describe('Web Blok 239 · KARAR 93 two states of "not connected"', () => {
   })
 
   it('A: the forge ServerLine names the account key on its signed-out branch', () => {
-    expect(read('src/screens/forge/ServerLine.tsx')).toMatch(/failure\.reason === 'signed-out'\) text = t\('server\.accountRequired'\)/)
+    expect(read('src/screens/forge/ServerLine.tsx')).toMatch(/isAccountFailure\(failure\)\) return <AccountGate line=\{t\('server\.accountRequired'\)\}/)
   })
 
   it('B: BTC Fall draws its account badge only while signed out, with the account sentence', () => {
     for (const lang of LANGS) {
       expect(json(`src/i18n/${lang}/btcfall.json`)['status.offline'], lang).toBe(json(`src/i18n/${lang}/account.json`)['server.accountRequired'])
     }
-    expect(read('src/games/btcfall/BtcFall.tsx')).toMatch(/\{!signedIn && \(\s*\/\/[^\n]*\n\s*<p role="status"[^>]*title=\{t\('status\.offlineNote'\)\}>\s*\{t\('status\.offline'\)\}/)
+    expect(read('src/games/btcfall/BtcFall.tsx')).toMatch(/\{!signedIn && \(\s*\/\/[^\n]*\n\s*<AccountGate line=\{t\('status\.offline'\)\} title=\{t\('status\.offlineNote'\)\}/)
   })
 })

@@ -14,6 +14,7 @@ import { useQuote } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { useSession } from '../../api/session'
 import { pushToast } from '../../components/fx/toastStore'
+import { AccountGate } from '../../components/wallet/AccountGate'
 import { TERMINAL_SOURCE, equipKeyboard, holdKeyboardSlots, positionFromServer, useServerTerminal } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
 import { currentLang } from '../../i18n/lang'
@@ -21,6 +22,7 @@ import { currentLang } from '../../i18n/lang'
 // The browser's own engine (prototype): its keyboards, batteries and positions.
 function LocalKeyboardDock() {
   const { t } = useTranslation('terminalScreen')
+  const noWallet = useGame((s) => s.wallet == null)
   const keyboards = useGame((s) => s.keyboards)
   const equippedId = useGame((s) => s.equippedId)
   const positions = useGame((s) => s.positions)
@@ -49,9 +51,13 @@ function LocalKeyboardDock() {
 
   if (!equipped) {
     return (
-      <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
-        {t('dock.noKeyboard')}
-      </section>
+      noWallet ? (
+        <AccountGate line={t('dock.noKeyboard')} className="rounded-md text-xs" />
+      ) : (
+        <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
+          {t('dock.noKeyboard')}
+        </section>
+      )
     )
   }
 

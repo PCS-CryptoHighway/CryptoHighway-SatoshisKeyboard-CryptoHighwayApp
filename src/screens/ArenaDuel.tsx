@@ -5,6 +5,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
+import { AccountButton } from '../components/wallet/AccountGate'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
 import { fmtClock, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
@@ -246,9 +247,13 @@ function LocalArenaDuel() {
                   <dd>{t('duel.batteryValue', { gold: batteryCost('fun', leverage).gold })}</dd>
                 </div>
               </dl>
-              <button type="button" disabled={!wallet} onPointerDown={() => start(market, durationMs)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-                {wallet ? t('duel.find', { market, min: durationMs / 60_000 }) : t('duel.error.noWallet')}
-              </button>
+              {wallet ? (
+                <button type="button" onPointerDown={() => start(market, durationMs)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink">
+                  {t('duel.find', { market, min: durationMs / 60_000 })}
+                </button>
+              ) : (
+                <AccountButton className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink">{t('duel.error.noWallet')}</AccountButton>
+              )}
               <p className="mt-2 text-[11px] text-amber-dim">{t('duel.hint')}</p>
             </section>
             <aside className="space-y-3">

@@ -9,6 +9,8 @@ import { Sparkline } from '../components/fx/Sparkline'
 import { pushToast } from '../components/fx/toastStore'
 import { Info, useLongPressInfo } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
+import { AccountGate, isAccountFailure } from '../components/wallet/AccountGate'
+import { Badge } from './train/parts'
 import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, type ArcadePool } from '@ch/sk-core/config/arcade-markets'
 import { clock } from '../core/clock'
 import { fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
@@ -48,6 +50,13 @@ type Filter = 'all' | 60_000 | 300_000 | 900_000
 
 const WATCH = ARCADE_MARKETS.map((m) => m.symbol)
 const minutes = (t: TFunction, ms: number) => t('arcade:filtre.dk', { p1: Math.round(ms / 60_000) })
+
+// X84 (X76-W B3): the account sentence is one strip above the pools, never one per card. Any other answer is the
+// surface's own line; under the strip the account failure leaves a dash where the panel's rows would be.
+function ArcadeLine({ failure, className }: { failure: Answer<unknown>['failure'] | undefined; className?: string }) {
+  if (isAccountFailure(failure)) return <p className={`text-amber-dim ${className ?? ''}`}>—</p>
+  return <ServerLine failure={failure} className={className} />
+}
 
 function ResultStrip({ results, streak }: { results: readonly ArcadeRoundResult[]; streak: ArcadeResults['streak'] }) {
   const { t } = useTranslation('arcadeScreen')
@@ -126,7 +135,7 @@ function PoolCard({ pool, now, selected, list, mine, onSelect }: { pool: ArcadeP
           </span>
         </>
       ) : (
-        <ServerLine failure={card === 'closed' ? { reason: 'closed' } : list?.failure} className="p-2 text-[11px]" />
+        <ArcadeLine failure={card === 'closed' ? { reason: 'closed' } : list?.failure} className="p-2 text-[11px]" />
       )}
     </button>
   )
@@ -228,9 +237,12 @@ function RoundDesk({ pool, now, list, mine }: { pool: ArcadePool; now: number; l
           {market.thin && <Info id="arcade.thin" />}
           {market.stock && <Info id="arcade.stocks" />}
         </p>
-        <span className="text-[10px] text-amber-faint">
-          {market.source}
-          {status === 'live' ? ` · ${t('terminalScreen:feed.live')}` : status === 'offline' ? ` · ${t('terminalScreen:feed.offline')}` : ''}
+        <span className="flex items-center gap-2 text-[10px] text-amber-faint">
+          <span>
+            {market.source}
+            {status === 'live' ? ` · ${t('terminalScreen:feed.live')}` : status === 'offline' ? ` · ${t('terminalScreen:feed.offline')}` : ''}
+          </span>
+          <Badge>{t('account:game.usd')}</Badge>
         </span>
       </div>
 
@@ -252,7 +264,7 @@ function RoundDesk({ pool, now, list, mine }: { pool: ArcadePool; now: number; l
               {t('desk.runningCloses', { time: '—' })} <Info id="arcade.running" />
             </span>
           </p>
-          <ServerLine failure={card === 'closed' ? { reason: 'closed' } : !card ? list?.failure : roundAnswer?.failure} className="mt-2" />
+          <ArcadeLine failure={card === 'closed' ? { reason: 'closed' } : !card ? list?.failure : roundAnswer?.failure} className="mt-2" />
           <div className="mt-3 grid grid-cols-2 gap-3">
             {(['up', 'down'] as const).map((side) => (
               <SideButton key={side} side={side} multiple={null} onPick={() => undefined} chosen={false} disabled />
@@ -457,6 +469,8 @@ export function Arcade() {
           </span>
         </header>
 
+        {[list, entries, board].some((a) => isAccountFailure(a?.failure)) && <AccountGate line={t('account:server.accountRequired')} className="mb-3" />}
+
         <div className="mb-3 flex flex-wrap items-center gap-1">
           {(['all', 60_000, 300_000, 900_000] as const).map((f) => (
             <button
@@ -495,7 +509,7 @@ export function Arcade() {
                 )}
               </div>
               {!entries?.data ? (
-                <ServerLine failure={entries?.failure} className="mt-1" />
+                <ArcadeLine failure={entries?.failure} className="mt-1" />
               ) : mine.length === 0 ? (
                 <p className="mt-1 text-amber-dim">{t('history.empty')}</p>
               ) : (
@@ -523,7 +537,7 @@ export function Arcade() {
                 {t('arcade:tahta')} <Info id="arcade.board" />
               </p>
               {!day ? (
-                <ServerLine failure={board?.failure} className="mt-1" />
+                <ArcadeLine failure={board?.failure} className="mt-1" />
               ) : (
                 <>
                   <ol className="mt-1 space-y-0.5 tabular-nums">

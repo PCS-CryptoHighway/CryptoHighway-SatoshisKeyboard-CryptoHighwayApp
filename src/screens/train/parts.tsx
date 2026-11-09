@@ -5,6 +5,7 @@ import { INFO, type InfoId } from '../../content/info'
 import { i18n, useTranslation } from '../../i18n'
 import { currentLang } from '../../i18n/lang'
 import type { CampaignState, LessonCard, LessonKind, PlayerState, RoundState, TrainFailure } from '../../api/train'
+import { AccountGate } from '../../components/wallet/AccountGate'
 
 // TRAIN's shared pieces (iOS SKYuzeyKarti · SKRozet · SKTrainPara · SKTrainZaman · SKTrainHatasi's twins). The one
 // conversion here is a unit: whole P1X (1 P1X = 1 cent) → virtual $ (KARAR 52). Nothing is computed.
@@ -53,6 +54,11 @@ export function Badge({ children, tone = 'dim', dot = false }: { children: React
       {children}
     </span>
   )
+}
+
+// A failure's line; the account failure is the door to the account (X84).
+export function FailureLine({ failure, tone, children }: { failure: string; tone?: 'dim' | 'loss'; children: ReactNode }) {
+  return failure === 'account' ? <AccountGate line={children} className="text-xs" /> : <Line tone={tone}>{children}</Line>
 }
 
 // A single honest line (iOS SKYuzeyDurumu).

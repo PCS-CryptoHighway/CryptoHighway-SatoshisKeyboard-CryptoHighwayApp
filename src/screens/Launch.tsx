@@ -6,6 +6,7 @@ import { CandleChart } from '../components/charts/CandleChart'
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
+import { AccountButton } from '../components/wallet/AccountGate'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
 import { fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
@@ -166,9 +167,13 @@ function LaunchForm() {
           : t('form.cost', { gold: DEMO.manipulation.launchFeeGold, cap: fmtUsdShort(marketCap(newCurve(vestPct)), currentLang()) })}{' '}
         <Info id="launch.curve" className="align-middle" />
       </p>
-      <button type="button" disabled={!wallet || usd + 1e-9 < devBuy} onPointerDown={(e) => launch(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold tracking-[0.1em] text-ink disabled:opacity-40">
-        {wallet ? t('form.launch', { ticker: ticker || '…' }) : t('form.connect')}
-      </button>
+      {wallet ? (
+        <button type="button" disabled={usd + 1e-9 < devBuy} onPointerDown={(e) => launch(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold tracking-[0.1em] text-ink disabled:opacity-40">
+          {t('form.launch', { ticker: ticker || '…' })}
+        </button>
+      ) : (
+        <AccountButton className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold tracking-[0.1em] text-ink">{t('form.connect')}</AccountButton>
+      )}
     </section>
   )
 }
@@ -402,9 +407,13 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
           {t('buy.preview', { tokens: fmtCompact(buyPreview.out, currentLang()), pct: fmtPct(buyMove * 100, currentLang(), 1) })}
           {buyPreview.graduatedNow ? ` ${t('buy.graduates')}` : ''} <Info id="launch.curve" className="align-middle" />
         </p>
-        <button type="button" disabled={!wallet || usd + 1e-9 < amount} onPointerDown={(e) => trade({ side: 'buy', quote: amount }, e.currentTarget)} className="pressable mt-2 w-full rounded-md bg-data px-3 py-1.5 font-bold text-ink disabled:opacity-40">
-          {wallet ? t('buy.button', { amount: fmtUsd(amount, currentLang()) }) : t('buy.connect')}
-        </button>
+        {wallet ? (
+          <button type="button" disabled={usd + 1e-9 < amount} onPointerDown={(e) => trade({ side: 'buy', quote: amount }, e.currentTarget)} className="pressable mt-2 w-full rounded-md bg-data px-3 py-1.5 font-bold text-ink disabled:opacity-40">
+            {t('buy.button', { amount: fmtUsd(amount, currentLang()) })}
+          </button>
+        ) : (
+          <AccountButton className="pressable mt-2 w-full rounded-md bg-data px-3 py-1.5 font-bold text-ink">{t('buy.connect')}</AccountButton>
+        )}
       </div>
 
       {bag && (

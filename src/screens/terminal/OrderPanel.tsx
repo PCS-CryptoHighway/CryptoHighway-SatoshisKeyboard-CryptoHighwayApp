@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { useState, type ReactNode } from 'react'
 import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
+import { AccountGate } from '../../components/wallet/AccountGate'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
 import { decimalInputChars, fmtAmount, fmtPercent, fmtPrice, fmtUsd, parseDecimalInput, toInputText } from '@ch/sk-core/core/format'
@@ -70,6 +71,7 @@ export const serverNetworkFee = (battery: Battery | null | undefined): number | 
 // fee: the game server has none to say for it.
 function LocalOrderPanel() {
   const { t } = useTranslation('terminalScreen')
+  const noWallet = useGame((s) => s.wallet == null)
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
   const mode = useGame((s) => s.terminalMode)
@@ -154,9 +156,13 @@ function LocalOrderPanel() {
 
   if (!keyboard || leverage == null) {
     return (
-      <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
-        {t('order.noKeyboard')}
-      </section>
+      noWallet ? (
+        <AccountGate line={t('order.noKeyboard')} className="rounded-md text-xs" />
+      ) : (
+        <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
+          {t('order.noKeyboard')}
+        </section>
+      )
     )
   }
 
@@ -423,9 +429,7 @@ function ServerOrderPanel() {
     return (
       <section className="rounded-md border border-line bg-panel p-3">
         {header}
-        <p className="flex items-start gap-1.5 text-xs text-amber-dim">
-          <span>{t('server.signedOut')}</span> <Info id="terminal.side" />
-        </p>
+        <AccountGate line={t('server.signedOut')} info={<Info id="terminal.side" />} framed={false} className="text-xs" />
       </section>
     )
   }

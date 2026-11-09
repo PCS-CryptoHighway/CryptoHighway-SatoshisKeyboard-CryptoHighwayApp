@@ -5,6 +5,7 @@ import { pushToast } from '../components/fx/toastStore'
 import { ServerLine, refusalMsg } from '../components/community/ServerLine'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
+import { AccountGate } from '../components/wallet/AccountGate'
 import { fmtDuration, fmtInt } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
@@ -134,7 +135,7 @@ export function Invite() {
               {t('invite.section')} <Info id="invite.page" />
             </p>
             {!invite && <ServerLine answer={inviteAnswer} className="mt-3" />}
-            {invite?.linkRequired && <p className="mt-3 text-amber/90">{t('invite.linkRequired')}</p>}
+            {invite?.linkRequired && <AccountGate line={<span className="text-amber/90">{t('invite.linkRequired')}</span>} framed={false} className="mt-3 text-xs" />}
             {invite?.code && invite.link && (
               <div className="mt-3 flex gap-3">
                 <Qr text={invite.link} />
@@ -201,7 +202,7 @@ export function Invite() {
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('gift.sectionItems')} <Info id="gift.page" />
             </p>
-            {!gifts && <ServerLine answer={giftsAnswer} className="mt-2" />}
+            {!gifts && <ServerLine answer={giftsAnswer} className="mt-2" quiet />}
             {gifts && (
               <>
                 <p className="mt-2 text-amber/90">{t('gift.rules', { days: Math.round(gifts.rules.returnAfterMs / 86_400_000) })}</p>

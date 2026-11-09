@@ -7,7 +7,7 @@ import type { OpenSignal, P02Preview, Round, TrainFailure } from '../../../api/t
 import { Info } from '../../../components/info/Info'
 import type { InfoId } from '../../../content/info'
 import { playTrain, useOpenSignals } from '../../../store/sunucu/train'
-import { Badge, Card, Line, Row, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
+import { Badge, Card, FailureLine, Line, Row, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
 import { Countdown } from '../LessonPlayer'
 import type { PatternProps } from '.'
 
@@ -55,7 +55,7 @@ export function SignalCampaign({ lesson, campaign, player }: PatternProps) {
           ) : openTrade ? (
             <OpenTradeStrip round={openTrade} />
           ) : failure ? (
-            <Line>{w.failure(failure)}</Line>
+            <FailureLine failure={failure}>{w.failure(failure)}</FailureLine>
           ) : signals == null ? (
             <Line>{t('account:server.asking')}</Line>
           ) : campaign.state === 'ACIK' ? (
@@ -272,7 +272,7 @@ function DecisionCard({ offer, info, open, busy, decide, reload }: { offer: Open
           <span aria-hidden>{long ? '↑' : '↓'}</span>
           {long ? t('trainScreen:openLong') : t('trainScreen:openShort')}
         </button>
-        {refusal && <Line tone="loss">{w.failure(refusal)}</Line>}
+        {refusal && <FailureLine failure={refusal} tone="loss">{w.failure(refusal)}</FailureLine>}
       </div>
     </Card>
   )

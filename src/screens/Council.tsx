@@ -117,7 +117,7 @@ export function Council() {
                 {t('council.yourSeat')} <Info id="council.seats" />
               </p>
               {!me ? (
-                <ServerLine answer={meAnswer} className="mt-1" />
+                <ServerLine answer={meAnswer} className="mt-1" quiet />
               ) : !me.available ? (
                 <p className="mt-1 text-amber/90">{t('council.noKeyboards')}</p>
               ) : me.eligible ? (
@@ -142,7 +142,7 @@ export function Council() {
                 {t('council.changesWeek')} <Info id="council.seats" />
               </p>
               {!council ? (
-                <ServerLine answer={answer} className="mt-1" />
+                <ServerLine answer={answer} className="mt-1" quiet />
               ) : council.changes.length === 0 ? (
                 <p className="mt-1 text-amber-dim">{council.filled === 0 ? t('council.empty') : t('council.noChangesWeek')}</p>
               ) : (
@@ -169,7 +169,7 @@ export function Council() {
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('council.nextInLine')} <Info id="council.seats" />
               </p>
-              {!council && <ServerLine answer={answer} className="mt-1" />}
+              {!council && <ServerLine answer={answer} className="mt-1" quiet />}
               {council?.waitlist.length === 0 && <p className="mt-1 text-amber-dim">{t('council.noWaitlist')}</p>}
               <ol className="mt-1 space-y-0.5 tabular-nums">
                 {council?.waitlist.map((w, i) => (

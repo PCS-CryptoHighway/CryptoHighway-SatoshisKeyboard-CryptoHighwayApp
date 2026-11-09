@@ -2,6 +2,21 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X84 — dal `sk-x84` (taban `origin/main` cfe7b0e) · X76-W B3 · B4 + kalan bulguların ölçümü · **main'e orkestra alır, push yok** · yeni TR baytı 0
+
+- **B3 · tek kapı:** `src/components/wallet/AccountGate.tsx` (`AccountGate`, `AccountButton`, `isAccountFailure`). Bütün satır dokunulur, üst bar tuşunun açtığı `WalletSheet`i açar, tuş yazısı onaylı `appbar:connect`. Üç `ServerLine` ailesi (forge · guide · community) hesap hatasında bunu çizer; Wallet oturumsuzda da. Düz metin ve gri tuş olan yerler de geçti: Terminal (`server.signedOut`, `order.noKeyboard`, `dock.noKeyboard`, `ranked.signedOut`, `board.connect`, tablo hatası) · Boards · Events · Invite `linkRequired` · BTC Fall · Train hata satırı · Manipulation · Duel · Royale · Launch ×2 · LFK.
+- **Tekrar kalktı:** Arcade tek şerit (22 kart + masa + 2 panel = 25 kutu → 1). Aynı kusur Streak (5 → 1), Council, Vote, Invite, Legend, Boards'ta da vardı: `quiet` ile altındaki kart «—» der. Terminal 3 ayrı cümle kaldı (X76 C5).
+- **B4:** Arcade masasında LIVE yanına `account:game.usd` (Terminal emsali).
+- **Dokunulmadı, kapı sayılmadı:** sohbet kutusu placeholder'ı (`chat.connect`), `profile.connectHint` ve `wallet.connectHint` («üst bardan bağla» ipucu), geçici hata toast'ları.
+- **Ölçüm 1 · `train:kart.guncelle`:** yenileme toast'u var (`NewVersionToast`). Gerçek build'de ölçüldü: paket `aaaaaaa1`, sunucu `bbbbbbb2`, `/fun/train`'de 20–25 sn sonra çıktı, kendiliğinden yenilemez; `/fun/arcade`'de 35 sn çıkmadı (oyun ekranı kuralı). Yeni build yoksa oyuncunun yapacağı güncelleme yok, satır yanlış. **Yan bulgu:** toast dört yazısı `NewVersionToast.tsx`'te sabit İngilizce, TR ekranda da İngilizce çiziliyor.
+- **Ölçüm 2 · 6 telefon satırı:** Verify zarları (`checkRevealedRolls` → `verifyRoll`) ve imzaları (`core/imza.ts`, WebCrypto Ed25519) tarayıcıda hesaplar. Train bayraksız ve sunucudan; `src/screens/train` altında localStorage yok. **Koşul:** `profile.card.*` yalnız `VITE_SK_TERMINAL=server` iken doğru; kapalı build'de kayıt imzasız, Verify kapalı. `forge.trial`: Forge listesi sunucunun, ama üst bar çipi sunucu cevap vermeden tarayıcı saatini okur (`chipTrial` local dalı).
+- **Ölçüm 3 · havuz:** Server `origin/sk` 4498dfc4 kodda **12** (`ARCADE_ROUND_POOLS`, 5 ilan coin: BTC·SOL 1 dk + 5 coin 5/15 dk; `tests/sk/arcade-kapsam` K1). Web «22» `sk-core ARCADE_POOLS` tasarım tablosu: `header.kicker` ve `filter.all` sabit bayt. Ayrı sayı alanı yok; kaynak `GET /sk/arcade/pools` `pools.length`, oturum ister (anonim 401 ölçüldü). **Canlı yanıttaki sayı ölçülemedi.**
+- **Ölçüm 6 · Vote TR:** `tr-pending.community` 11 anahtar, TR kataloğunda 0 bayt, TR ekranda İngilizce. Onay 104 (10-24) TR önermiş, yazılmamış; EN sonra «reforge»a geçmiş, öneriyle uyumlu. `vote.lead` ve `vote.nextSet` kodda çağrılmıyor (grep 0).
+- **Yan bulgu (dokunulmadı):** oturumsuz Arcade'de kapsam dışı 10 kart (Apple, NVIDIA, SpaceX, KEYS, H2O) kırmızı OFFLINE gösteriyor; Server `arcade-yayini.ts` «OFFLINE diye de gösterilmez» diyor.
+- **Onay bekleyen satırlar:** `DENETIM` değil, orkestra raporunda (anahtar · TR · EN · gerekçe); dalda TR baytı yok.
+- Kanıt: nöbet `tests/w-x84-kapi.test.ts` 7 test, mutasyon 4/4 kırmızı (gate → düz metin · Badge sil · karta ServerLine · Events düz metin), geri alındı. `w-hal-239` iki kalıbı yeni kapıya güncellendi. Kare `../X84-kare/kapali` (23 rota) + `acik` (4 rota, iki bayrak açık) × 320/375/390/1440 × EN/TR, `olcum.json`: taşan kapı 0, sayfa yatay taşması 0, düz hesap cümlesi 0. Gerçek tıklama 14 rota × EN/TR: 28/28 sheet açıldı.
+- **Ölçülemedi:** oturumlu her ekran (web Firebase config Reader'da; sheet «bu sürümde kurulu değil» diyor, hesap açılmadı) · gerçek telefon, dokunmatikte 44 pt · LFK kapısı (ilk sekmede görünmüyor, kod + nöbet var, kare yok) · M0 taslağıyla yan yana konmadı.
+
 ## 2026-11-09 · Web X81 — dal `sk-x78b` (X78b abab8f6 üstünde, ayrı commit) · Train kalıp listesi 7 → 13 · RN X66 emsali · orkestra d33a3228 · **main'e orkestra alır**
 
 - **Ölçülen kusur:** web listesi 7 kalıp, Server 13. Tanınmayan kalıp, tür ya da durum bütün cevabı düşürüyordu: Server `SURESI_DOLDU` ya da yeni kalıbı gönderince Train sayfası bozuk cevap sayıyordu. `w-train-518` T4 tabanda bu yüzden kırmızıydı.

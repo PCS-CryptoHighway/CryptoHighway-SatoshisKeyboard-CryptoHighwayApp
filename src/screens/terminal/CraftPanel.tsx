@@ -13,6 +13,7 @@ import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, refreshPrivacy, setServerPrivacy, useServerTerminal } from '../../store/sunucu/terminal'
 import { serverRefusal } from './OrderPanel'
 import { pushToast } from '../../components/fx/toastStore'
+import { AccountGate } from '../../components/wallet/AccountGate'
 import { currentLang } from '../../i18n/lang'
 
 type PrivacyKey = 'hideLive' | 'blockCopy'
@@ -131,7 +132,7 @@ export function CraftPanel() {
         </span>
       </h2>
       {!asked ? (
-        <p className="text-xs text-amber-dim">{t('ranked.signedOut')}</p>
+        <AccountGate line={t('ranked.signedOut')} framed={false} className="text-xs" />
       ) : (
         <>
           <LaneRow label={t('terminal:kulvar.islemOrt')} info="craft.lanes" {...lanes.tradeAvg} />

@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
+import { AccountGate } from '../../components/wallet/AccountGate'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID, MARKETS, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
@@ -268,7 +269,7 @@ export function BoardPanel() {
       {!board ? (
         <p className="text-xs text-amber-dim">{t('terminal:tahta.bekliyor')}</p>
       ) : board.total == null ? (
-        <p className="text-xs text-amber-dim">{t(boardFailureKey(failure) ?? 'board.empty')}</p>
+        failure === 'signed-out' ? <AccountGate line={t('account:server.signedOut')} framed={false} className="text-xs" /> : <p className="text-xs text-amber-dim">{t(boardFailureKey(failure) ?? 'board.empty')}</p>
       ) : (
         <ol className="space-y-px">
           {board.rows.map((row) => {
@@ -348,7 +349,7 @@ export function BoardPanel() {
             <span className={board.you.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(board.you.pnlPct, currentLang())}</span>
           </div>
         ) : (
-          <p className="text-amber-dim">{wallet ? t('board.placing') : t('board.connect')}</p>
+          wallet ? <p className="text-amber-dim">{t('board.placing')}</p> : <AccountGate line={t('board.connect')} framed={false} className="text-xs" />
         )}
       </div>}
     </section>

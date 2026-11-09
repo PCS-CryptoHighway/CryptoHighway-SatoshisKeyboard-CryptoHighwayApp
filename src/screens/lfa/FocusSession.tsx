@@ -6,6 +6,7 @@ import { RARITY_COLOR } from '../../components/cosmetics/CosmeticGlyph'
 import { Ring } from '../../components/fx/Ring'
 import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
+import { AccountButton } from '../../components/wallet/AccountGate'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
 import { fmtClock, fmtInt, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
@@ -247,9 +248,13 @@ export function FocusSession() {
             <dd>{t('focus.batteryValue', { gold: batteryCost('fun', leverage).gold })}</dd>
           </div>
         </dl>
-        <button type="button" disabled={!wallet} onPointerDown={start} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink disabled:opacity-40">
-          {wallet ? t('focus.lockOnButton', { coin, min: durationMs / 60_000 }) : t('focus.connectToStart')}
-        </button>
+        {wallet ? (
+          <button type="button" onPointerDown={start} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink">
+            {t('focus.lockOnButton', { coin, min: durationMs / 60_000 })}
+          </button>
+        ) : (
+          <AccountButton className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2.5 font-bold tracking-[0.15em] text-ink">{t('focus.connectToStart')}</AccountButton>
+        )}
         <p className="mt-2 text-[11px] text-amber-dim">{t('focus.keysHelp')}</p>
       </section>
     )

@@ -7,6 +7,7 @@ import { msg } from '../i18n/msg'
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
+import { AccountGate } from '../components/wallet/AccountGate'
 import { clock } from '../core/clock'
 import { fmtDuration, fmtNum, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
@@ -183,7 +184,7 @@ export function Events() {
                 </article>
               )
             })}
-            {!wallet && <p className="text-xs text-amber-dim">{t('list.connect')}</p>}
+            {!wallet && <AccountGate line={t('list.connect')} className="text-xs" />}
           </section>
 
           <aside className="space-y-3 text-xs">

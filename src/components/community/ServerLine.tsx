@@ -1,6 +1,7 @@
 import type { ApiResult } from '../../api/client'
 import type { Msg } from '@ch/sk-core/content/msg'
 import { useTranslation } from '../../i18n'
+import { AccountGate } from '../wallet/AccountGate'
 
 // The honest line a community card draws when the game server has given it nothing to show: not answered yet, no
 // signed-in player, the surface closed on the server, no answer, a refusal, or an answer that is not the contract.
@@ -13,10 +14,12 @@ export function serverLineKey(answer: ApiResult<unknown> | undefined): string | 
 
 const codeOf = (answer: ApiResult<unknown>) => (answer.ok ? '' : String(answer.code ?? answer.status ?? ''))
 
-export function ServerLine({ answer, className = '' }: { answer: ApiResult<unknown> | undefined; className?: string }) {
+// `quiet`: a card under another card's door on the same screen; the door is said once (X84).
+export function ServerLine({ answer, className = '', quiet = false }: { answer: ApiResult<unknown> | undefined; className?: string; quiet?: boolean }) {
   const { t } = useTranslation('community')
   const key = serverLineKey(answer)
   if (!key) return null
+  if (key === 'server.signed-out') return quiet ? <p className={`text-xs text-amber-dim ${className}`}>—</p> : <AccountGate line={t(key)} framed={false} className={`text-xs ${className}`} />
   const offline = answer !== undefined && !answer.ok && answer.reason === 'offline'
   return (
     <p role="status" className={`text-xs ${offline ? 'text-ember' : 'text-amber-dim'} ${className}`}>

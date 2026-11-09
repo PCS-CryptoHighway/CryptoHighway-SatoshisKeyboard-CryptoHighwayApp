@@ -4,6 +4,7 @@ import { ServerLine } from '../components/guide/ServerLine'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
+import { AccountGate } from '../components/wallet/AccountGate'
 import { fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
@@ -249,9 +250,9 @@ export function Leaderboards() {
                   </div>
                 )}
                 {/* KARAR 21: with no real board, the join hint would promise a place that can't appear. */}
-                {board.ranked == null && !board.you ? <p className="text-amber-dim">{t(boardFailureKey(failure) ?? 'empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{joinHint(lane)}</p>}
+                {board.ranked == null && !board.you ? failure === 'signed-out' ? <AccountGate line={t('account:server.signedOut')} framed={false} className="text-xs" /> : <p className="text-amber-dim">{t(boardFailureKey(failure) ?? 'empty')}</p> : !board.you && <p className="mt-2 text-amber-dim">{joinHint(lane)}</p>}
                 {/* The player's own place is the server's: without its answer, the one honest line instead of a row. */}
-                {serverLane && !mine?.data && <ServerLine answer={mine} className="mt-2 text-amber-faint" />}
+                {serverLane && !mine?.data && <ServerLine answer={mine} className="mt-2 text-amber-faint" quiet={failure === 'signed-out'} />}
               </>
             )}
           </section>

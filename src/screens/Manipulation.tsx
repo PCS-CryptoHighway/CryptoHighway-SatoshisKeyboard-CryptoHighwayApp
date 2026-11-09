@@ -8,6 +8,7 @@ import { Sparkline } from '../components/fx/Sparkline'
 import { pushToast } from '../components/fx/toastStore'
 import { Info } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
+import { AccountButton } from '../components/wallet/AccountGate'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
 import { fmtAmount, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
@@ -363,9 +364,13 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
           <dd className={gold + 1e-9 < cost ? 'text-ember' : ''}>{t('ticket.costValue', { gold: fmtAmount(cost, currentLang(), 1) })}</dd>
         </div>
       </dl>
-      <button type="button" disabled={!wallet || !fits} onPointerDown={(e) => open(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40">
-        {!wallet ? t('ticket.connect') : !fits ? t('ticket.tooBig') : t(side === 'long' ? 'ticket.openLong' : 'ticket.openShort', { amount: fmtUsd(margin, currentLang()) })}
-      </button>
+      {!wallet ? (
+        <AccountButton className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold text-ink">{t('ticket.connect')}</AccountButton>
+      ) : (
+        <button type="button" disabled={!fits} onPointerDown={(e) => open(e.currentTarget)} className="pressable mt-3 w-full rounded-md bg-amber px-3 py-2 font-bold text-ink disabled:opacity-40">
+          {!fits ? t('ticket.tooBig') : t(side === 'long' ? 'ticket.openLong' : 'ticket.openShort', { amount: fmtUsd(margin, currentLang()) })}
+        </button>
+      )}
       <Link to="/inventory" className="mt-2 block text-center text-[11px] text-amber-dim underline decoration-amber-rule underline-offset-2">
         {t('ticket.changeKeyboard')}
       </Link>

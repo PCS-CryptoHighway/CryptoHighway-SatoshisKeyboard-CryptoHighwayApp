@@ -145,7 +145,7 @@ export function Streak() {
               {t('calendar.title')} <Info id="streak.page" />
             </p>
             {calendar.state === 'answer' ? (
-              <ServerLine answer={streakAnswer} className="mt-2 text-amber-dim" />
+              <ServerLine answer={streakAnswer} className="mt-2 text-amber-dim" quiet />
             ) : calendar.state === 'notCounted' ? (
               <p className="mt-2 text-[11px] text-amber-dim">{t('calendar.notCounted')}</p>
             ) : (
@@ -197,7 +197,7 @@ export function Streak() {
               {t('quests.title')} <Info id="quests.page" />
             </p>
             {!quests ? (
-              <ServerLine answer={questsAnswer} className="mt-2 text-amber-dim" />
+              <ServerLine answer={questsAnswer} className="mt-2 text-amber-dim" quiet />
             ) : quests.length === 0 ? (
               <p className="mt-2 text-[11px] text-amber-dim">{t('quests.none')}</p>
             ) : (
@@ -239,7 +239,7 @@ export function Streak() {
                 {t('week.title')} <Info id="week.page" />
               </p>
               {week.state === 'answer' ? (
-                <ServerLine answer={guideAnswer} className="mt-2 text-amber-dim" />
+                <ServerLine answer={guideAnswer} className="mt-2 text-amber-dim" quiet />
               ) : week.state === 'notCounted' ? (
                 <p className="mt-2 text-[11px] text-amber-dim">{t('week.notCounted')}</p>
               ) : (

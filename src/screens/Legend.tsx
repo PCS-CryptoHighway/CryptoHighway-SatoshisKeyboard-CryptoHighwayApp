@@ -266,7 +266,7 @@ export function Legend() {
           <ol className="mt-2 divide-y divide-line/60 rounded-md border border-line bg-panel text-xs">
             {!legend && (
               <li className="px-3 py-2">
-                <ServerLine answer={answer} />
+                <ServerLine answer={answer} quiet />
               </li>
             )}
             {legend?.record.length === 0 && <li className="px-3 py-2 text-amber-dim">{t('record.empty')}</li>}

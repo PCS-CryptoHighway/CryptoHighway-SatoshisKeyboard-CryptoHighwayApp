@@ -6,7 +6,7 @@ import { useTranslation } from '../../i18n'
 import type { Campaign, Fill, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords, playablePattern } from './parts'
+import { Badge, Card, EducationLine, FailureLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords, playablePattern } from './parts'
 import { PatternSlot } from './patterns'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
@@ -78,7 +78,7 @@ function Start({ lesson, player }: { lesson: LessonDetail; player: Player }) {
         {playable ? w.t('eylem.basla') : w.t('kart.guncelle')}
       </button>
       {locked && <Line>{lesson.condition ?? w.t('hata.LESSON_LOCKED')}</Line>}
-      {player.failure && <Line tone={failureTone(player.failure)}>{w.failure(player.failure, player.lockedCondition)}</Line>}
+      {player.failure && <FailureLine failure={player.failure} tone={failureTone(player.failure)}>{w.failure(player.failure, player.lockedCondition)}</FailureLine>}
     </div>
   )
 }
