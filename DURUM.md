@@ -9,6 +9,16 @@
 - **Onay 265 Sıradaki 3 ölçüldü (bayt yazılmadı):** açık build `profile.card.how.0` «Her işlem kapandığı anda oyun sunucusu tarafından imzalanır» (Server baytı). Server K4 (`terminal.imza.ts:103-111`): anahtar yokken kapanış olur, kayıt imzasız kalır, sonradan imzalanmaz. Web aynı kaydı `history.unsigned` «imzasız · sunucunun anahtarı yoktu» diye gösterir (`TradeHistory.tsx:91`, `profil.ts:77`). Aynı sheet'te çelişki. Dört depo dalgası satırı raporda.
 - Kanıt: vitest tam (`SK_SERVER_REF=4eb7a436`, main'in aynaladığı) **1839 geçti · 0 kırmızı** · tsc 0 · build 0 · eslint 0 hata. Kare `../X108-kare/` (Terminal ilk dakika önde ve sonra, Profile × 320/375/390/1440 × EN/TR). **Ölçülemedi:** cüzdanlı ama klavyesiz oyuncu (AccountGate dışı dal), oturumlu Profile adı; gerçek telefon.
 
+## 2026-11-10 · Web X106 — dal `sk-x106` (taban `origin/main` 60b3288) · Reader onaylı ölü anahtar silme (KARAR 132) · **push yok, main'e orkestra alır**
+
+- **Silinen:** `community:vote.lead` · `community:vote.nextSet` (EN; TR'de zaten yoktu) · `liveAccount:signedTrades` · `liveAccount:sessionKey` (EN + TR). `tr-pending.community` → `[]`; taslak `karne/web/tr-taslak/community.json` (yalnız bu iki satır) silindi.
+- **Ölçüm:** `src` + `packages` çağıran 0. Dinamik: `vote.${}` yalnız `vote.topic.*`; `liveAccount` yalnız `account.ts`, şablonları `signIn.*` · `feed.*`. `sessionKeyId` (sk-core imza alanı) ayrı ad.
+- **Silinmeyen:** `ors:adalet.bekliyor` — `ors` Server grubu (`i18n-parite` verbatim), Server `src/content/sk/i18n/en/ors.json:6`'da ve iOS `SKLfkDemirciBlogu.swift:126` `sk.ors.adalet.bekliyor` canlı. Web'de çizilmez ama web'den silmek aynayı kırar; «bu telefonda» sözü Server/iOS dilimi. `info:forge.nft.tradeoffs.0` — Server ⓘ aynası (`info-tr-onay.json` `forge:forge.nft.dengeler[0]`), iOS `forge.icerik.json:120`'de var; web'de çizilmiyor, silinmedi.
+- **Pin:** `w-tr-264` silindiğini (EN + TR + pending boş) kilitler · `w-kesme-330` K3 `DELETED_X106` adıyla tabandan düşer, yokluğu sınanır · `w-tr-taslak` D6 tabanı 50 → 49 satır (15 dosya).
+- **TR dil kapısı:** `community` boş, ama `pendingCount('tr')` hâlâ 106 (coins 56 · agent 12 · terminalScreen 8 · fx 6 · manipulation 5 · account 4 · appbar 4 · arcadeScreen 3 · 8 ad 1'er) → TR listede değil, kapı kapalı.
+- **RN:** `vote.*` · `signedTrades` · `sessionKey` · `adalet.bekliyor` · `forge.nft.tradeoffs` RN'de 0.
+- **Kanıt:** vitest tam 175 dosya · 1834 geçti · 7 atlandı · 0 kırmızı · tsc 0 · build 0 (crowd-guard ok). İlk koşu yük 600–1000'de 4 zaman aşımı + `api-live` verdi; tek başına 7/7 yeşil, ikinci tam koşu temiz.
+
 ## 2026-11-09 · Web X100 — dal `sk-x100` (taban `origin/main` 8241857) · TR Onay 265 yazımı · **push yok, main'e orkestra alır**
 
 - **Baytlar:** kayıt `karne/web/tr-onay-265/okuma.json`, 10 satır, sha'lar Onay dosyasıyla eşit. Kapalı build `web-overrides.json` › `profile.card`: `title` «Kapanmış işlemler», `what`, `how.0/1/3`. Açık build `sunucu-satirlari` bayrak `terminal`, `kaynak: server`: aynı 5 anahtar, Server baytı. `w-gorsel-x78b:55` 11 → 16 aynı commit. Katalog `info-tr-al` ile Server 4eb7a436'dan üretildi; ayna oynatılmadı.

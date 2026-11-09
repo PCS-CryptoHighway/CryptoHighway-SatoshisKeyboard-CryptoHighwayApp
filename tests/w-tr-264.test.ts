@@ -75,9 +75,15 @@ describe('X92', () => {
     expect(read('src/screens/train/LessonList.tsx')).toMatch(/flex flex-wrap items-center gap-x-2/)
   })
 
-  it('vote.lead and vote.nextSet are dead and not written (KARAR 132): delete candidates', () => {
-    const tr = cat('tr', 'community')
-    expect(tr['vote.lead']).toBeUndefined()
-    expect(tr['vote.nextSet']).toBeUndefined()
+  // X106 (Reader 11-10): the two dead keys were deleted (KARAR 132); tr-pending.community is empty, so they cannot
+  // come back as pending rows that hold the TR language gate shut.
+  it('vote.lead and vote.nextSet are dead and deleted (KARAR 132, X106): no catalog and no pending row names them', () => {
+    for (const lang of ['en', 'tr'] as const) {
+      const c = cat(lang, 'community')
+      expect(c['vote.lead']).toBeUndefined()
+      expect(c['vote.nextSet']).toBeUndefined()
+    }
+    const pending = JSON.parse(read('src/i18n/tr-pending.json')) as Record<string, string[]>
+    expect(pending.community).toEqual([])
   })
 })

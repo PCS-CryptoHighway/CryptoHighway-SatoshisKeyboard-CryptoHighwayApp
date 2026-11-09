@@ -11,8 +11,6 @@
   "handle": "Handle",
   "address": "Address",
   "balance": "Balance",
-  "signedTrades": "Signed trades",
-  "sessionKey": "Session key",
   "wonAtCutoffs": "Won at cutoffs",
   "unit.gold": "{{n}} gold",
   "feed.connecting": "CONNECTING",

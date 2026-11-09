@@ -11,8 +11,6 @@
   "handle": "Kullanıcı adı",
   "address": "Adres",
   "balance": "Bakiye",
-  "signedTrades": "İmzalı işlemler",
-  "sessionKey": "Seans anahtarı",
   "wonAtCutoffs": "Kesimlerde kazanılan",
   "unit.gold": "{{n}} gold",
   "feed.connecting": "BAĞLANIYOR",

@@ -91,10 +91,7 @@
     "record.paid",
     "record.received"
   ],
-  "community": [
-    "vote.lead",
-    "vote.nextSet"
-  ],
+  "community": [],
   "eventsScreen": [
     "list.loading"
   ],

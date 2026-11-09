@@ -151,8 +151,17 @@ const ADDED_X73: Readonly<Record<string, readonly string[]>> = Object.fromEntrie
     return [`${lang}/info.json`, Object.keys(json<Record<string, string>>(`src/i18n/${lang}/info.json`)).filter((k) => !(k in was))]
   }),
 )
+// Web X106 (Reader 11-10; KARAR 132, TR reads 264 · 264b): call-less keys deleted from the catalog. Named here; K3 reads
+// them out of the base list and checks they are gone.
+const DELETED_X106: Readonly<Record<string, readonly string[]>> = {
+  'en/community.json': ['vote.lead', 'vote.nextSet'],
+  'en/liveAccount.json': ['signedTrades', 'sessionKey'],
+  'tr/liveAccount.json': ['signedTrades', 'sessionKey'],
+}
 const baseOrder = (lang: string, f: string, keys: string[]): string[] => {
   const k = DEDUPED_349[`${lang}/${f}`]
+  const gone = DELETED_X106[`${lang}/${f}`] ?? []
+  keys = keys.filter((x) => !gone.includes(x))
   const out = k ? [...keys.filter((x) => x !== k), k] : keys
   const split = SPLIT_X73[`${lang}/${f}`]
   return split ? out.flatMap((x) => split[x] ?? [x]) : out
@@ -296,6 +305,10 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
         expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
+          if (DELETED_X106[`${lang}/${f}`]?.includes(k)) {
+            expect(now[k], `${lang}/${f} ${k} (X106 deleted)`).toBeUndefined()
+            continue
+          }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
           if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
