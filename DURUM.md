@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web X108 — dal `sk-x108` (taban `origin/main` 60b3288) · X76-W C5 · C7 · Onay 265 Sıradaki ölçümü · orkestra d33a3228 · **main'e orkestra alır**
+
+- **C5 ölçüldü:** deneme Paragon'u yalnız ilk dakikada verilir (`StrikeStage.tsx` `pick` → `grantTrial`; presenter `jump.ts` ayrı). Terminal klavyesizken iki panel iki söz söylüyordu. Şimdi tek satır sipariş panelinde: ilk dakika önündeyse (`!onboardingDone`) `order.noKeyboard` (deneme teklifiyle), sonra `dock.noKeyboard`. Dock klavyesizken çizilmez. Yeni bayt yok.
+- **C7 kararı:** başlık ve PnL kartı bir **ad** taşır; iOS orada Server'ın kullanıcı adını çizer. Plan §0.3: kapıdan itibaren misafir. Web misafirinin adı yok, bu yüzden kimlik sözü ad gibi durur: ilk harf büyük (`first-letter:uppercase`), katalog baytı aynı («misafir» / «guest»).
+- **Onay 265 Sıradaki 3 ölçüldü (bayt yazılmadı):** açık build `profile.card.how.0` «Her işlem kapandığı anda oyun sunucusu tarafından imzalanır» (Server baytı). Server K4 (`terminal.imza.ts:103-111`): anahtar yokken kapanış olur, kayıt imzasız kalır, sonradan imzalanmaz. Web aynı kaydı `history.unsigned` «imzasız · sunucunun anahtarı yoktu» diye gösterir (`TradeHistory.tsx:91`, `profil.ts:77`). Aynı sheet'te çelişki. Dört depo dalgası satırı raporda.
+- Kanıt: vitest tam (`SK_SERVER_REF=4eb7a436`, main'in aynaladığı) **1839 geçti · 0 kırmızı** · tsc 0 · build 0 · eslint 0 hata. Kare `../X108-kare/` (Terminal ilk dakika önde ve sonra, Profile × 320/375/390/1440 × EN/TR). **Ölçülemedi:** cüzdanlı ama klavyesiz oyuncu (AccountGate dışı dal), oturumlu Profile adı; gerçek telefon.
+
 ## 2026-11-09 · Web X100 — dal `sk-x100` (taban `origin/main` 8241857) · TR Onay 265 yazımı · **push yok, main'e orkestra alır**
 
 - **Baytlar:** kayıt `karne/web/tr-onay-265/okuma.json`, 10 satır, sha'lar Onay dosyasıyla eşit. Kapalı build `web-overrides.json` › `profile.card`: `title` «Kapanmış işlemler», `what`, `how.0/1/3`. Açık build `sunucu-satirlari` bayrak `terminal`, `kaynak: server`: aynı 5 anahtar, Server baytı. `w-gorsel-x78b:55` 11 → 16 aynı commit. Katalog `info-tr-al` ile Server 4eb7a436'dan üretildi; ayna oynatılmadı.

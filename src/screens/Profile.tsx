@@ -163,7 +163,7 @@ export function Profile() {
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
               {t('profile.eyebrow')} <Info id="profile.page" />
             </p>
-            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet?.handle ?? t('profile.guest')}</h1>
+            <h1 className="truncate font-forge text-3xl font-bold text-amber sm:text-4xl">{wallet?.handle ?? <GuestName />}</h1>
             <p className="flex flex-wrap items-center gap-x-3 text-xs text-amber-dim">
               {keyboard && <span>{displayName(keyboard)}</span>}
               {wallet && <span className="font-mono">{shortAddress(wallet.address)}</span>}
@@ -254,7 +254,7 @@ export function Profile() {
               <div className="mt-3 flex items-center gap-3">
                 {keyboard && <KeyboardIcon tier={keyboard.tier} size={40} />}
                 <div className="min-w-0">
-                  <p className="truncate font-bold text-amber">{wallet?.handle ?? t('profile.guest')}</p>
+                  <p className="truncate font-bold text-amber">{wallet?.handle ?? <GuestName />}</p>
                   <p className="text-[10px] text-amber-dim">{t(`card.scope.${filter}`)}</p>
                 </div>
               </div>
@@ -374,4 +374,12 @@ function LegalSection() {
       </ul>
     </section>
   )
+}
+
+// X108 (X76-W C7): the hero and the PnL card hold a name (iOS draws the server's username there). A guest has none on
+// the web, so the identity word stands as a name: first letter capital, the catalog byte unchanged (plan §0.3: a guest
+// from the gate on).
+function GuestName() {
+  const { t } = useTranslation('account')
+  return <span lang={currentLang()} className="inline-block first-letter:uppercase">{t('profile.guest')}</span>
 }

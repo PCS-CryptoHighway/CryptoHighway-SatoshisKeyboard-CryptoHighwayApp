@@ -49,17 +49,8 @@ function LocalKeyboardDock() {
     }
   }, [position, price])
 
-  if (!equipped) {
-    return (
-      noWallet ? (
-        <AccountGate line={t('dock.noKeyboard')} className="rounded-md text-xs" />
-      ) : (
-        <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">
-          {t('dock.noKeyboard')}
-        </section>
-      )
-    )
-  }
+  // X108 (X76-W C5): without a keyboard the order panel says it once; the dock has nothing of its own to show.
+  if (!equipped) return null
 
   return (
     <section className="rounded-lg border border-line bg-panel p-3">

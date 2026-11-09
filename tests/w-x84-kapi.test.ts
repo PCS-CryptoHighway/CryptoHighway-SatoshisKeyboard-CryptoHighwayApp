@@ -73,8 +73,8 @@ describe('X84 · B3 · the account door', () => {
     }
     const sites: [string, string][] = [
       ['src/screens/terminal/OrderPanel.tsx', "line={t('server.signedOut')}"],
-      ['src/screens/terminal/OrderPanel.tsx', "line={t('order.noKeyboard')}"],
-      ['src/screens/terminal/KeyboardDock.tsx', "line={t('dock.noKeyboard')}"],
+      // X108 (C5): one line in the order panel, chosen by whether the first minute's trial is still ahead.
+      ['src/screens/terminal/OrderPanel.tsx', 'line={noKeyboardLine}'],
       ['src/screens/terminal/CraftPanel.tsx', "line={t('ranked.signedOut')}"],
       ['src/screens/terminal/BoardPanel.tsx', "line={t('board.connect')}"],
       ['src/screens/terminal/BoardPanel.tsx', "line={t('account:server.signedOut')}"],

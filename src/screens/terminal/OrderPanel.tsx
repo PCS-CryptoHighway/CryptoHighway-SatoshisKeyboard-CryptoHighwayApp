@@ -72,6 +72,10 @@ export const serverNetworkFee = (battery: Battery | null | undefined): number | 
 function LocalOrderPanel() {
   const { t } = useTranslation('terminalScreen')
   const noWallet = useGame((s) => s.wallet == null)
+  // X108 (X76-W C5): the one "no keyboard" line on the Terminal. The trial Paragon comes only from the first minute
+  // (onboarding StrikeStage `grantTrial`), so its offer is said only while that minute is still ahead.
+  const trialAhead = useGame((s) => !s.onboardingDone)
+  const noKeyboardLine = trialAhead ? t('order.noKeyboard') : t('dock.noKeyboard')
   const marketId = useTerminal((s) => s.marketId)
   const form = useTerminal((s) => s.form)
   const mode = useGame((s) => s.terminalMode)
@@ -157,10 +161,10 @@ function LocalOrderPanel() {
   if (!keyboard || leverage == null) {
     return (
       noWallet ? (
-        <AccountGate line={t('order.noKeyboard')} className="rounded-md text-xs" />
+        <AccountGate line={noKeyboardLine} className="rounded-md text-xs" />
       ) : (
         <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">
-          {t('order.noKeyboard')}
+          {noKeyboardLine}
         </section>
       )
     )
