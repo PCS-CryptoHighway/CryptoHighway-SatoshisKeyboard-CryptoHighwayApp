@@ -47,7 +47,7 @@ function CosmeticShelfTab() {
     <>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {items.map((c) => (
-          <div key={c.userItemId} data-cosmetic={c.cosmeticId ?? 'unknown'} className="flex flex-col items-center rounded-md border border-line bg-panel-2 px-2 py-3 text-center">
+          <div key={c.userItemId} data-cosmetic={c.cosmeticId ?? 'unknown'} className="flex flex-col items-center rounded-lg border border-line bg-panel-2 px-2 py-3 text-center">
             <span className="flex h-14 items-center justify-center">{c.kind && c.rarity ? <CosmeticGlyph kind={c.kind} rarity={c.rarity} size={48} /> : <span aria-hidden="true" className="font-forge text-3xl text-amber-dim before:content-['✦']" />}</span>
             <span className="mt-2 block w-full truncate text-xs font-bold" style={c.rarity ? { color: RARITY_COLOR[c.rarity] } : undefined}>
               {c.name}
@@ -232,7 +232,7 @@ export function Inventory() {
             <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('header.eyebrow')}</p>
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
           </div>
-          <p className="flex max-w-[52ch] items-center gap-2 text-[11px] text-amber-dim">
+          <p className="flex max-w-[52ch] items-center gap-2 text-sm text-amber/85">
             {t('header.noteServer')} <Info id="inventory.slots" />
           </p>
         </header>
@@ -309,7 +309,7 @@ export function Inventory() {
                         ['boost', t('scroll.boost.name'), t('scroll.boost.blurb'), data.scrolls.boost],
                       ] as const
                     ).map(([id, name, blurb, n]) => (
-                      <div key={id} className="rounded-md border border-line bg-panel-2 p-3 text-xs">
+                      <div key={id} className="rounded-lg border border-line bg-panel-2 p-3 text-xs">
                         <div className="flex items-center gap-1.5 font-forge text-base font-bold">
                           {name} {id === 'copy' ? <Info id="forge.copy" /> : <Info id="forge.boost" />}
                         </div>

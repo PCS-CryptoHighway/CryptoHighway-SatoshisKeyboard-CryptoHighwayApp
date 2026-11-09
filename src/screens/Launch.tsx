@@ -119,7 +119,7 @@ function LaunchForm() {
       </p>
       <label className="block">
         <span className="text-amber-dim">{t('form.name')}</span>
-        <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} className="mt-0.5 w-full rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-amber outline-none focus:border-amber" />
+        <input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} className="mt-0.5 w-full rounded-lg border border-line bg-panel-2 px-2 py-1.5 text-amber outline-none focus:border-amber" />
       </label>
       <label className="mt-2 block">
         <span className="text-amber-dim">{t('form.ticker')}</span>
@@ -127,7 +127,7 @@ function LaunchForm() {
           value={ticker}
           maxLength={6}
           onChange={(e) => setTicker(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-          className="mt-0.5 w-full rounded-sm border border-line bg-panel-2 px-2 py-1.5 font-bold tracking-[0.15em] text-amber outline-none focus:border-amber"
+          className="mt-0.5 w-full rounded-lg border border-line bg-panel-2 px-2 py-1.5 font-bold tracking-[0.15em] text-amber outline-none focus:border-amber"
         />
       </label>
       <p className="mt-3 flex items-center gap-1.5 text-amber-dim">
@@ -586,7 +586,7 @@ export function Launch() {
             <p className="mb-1.5 flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
               {t('page.feed')} <Info id="launch.feed" />
             </p>
-            {feed.length === 0 && <p className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">{t('feed.empty')}</p>}
+            {feed.length === 0 && <p className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{t('feed.empty')}</p>}
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
               {feed.map(({ def, state }) => (
                 <FeedCard key={def.id} def={def} state={state} now={now} selected={def.id === selected?.def.id} />

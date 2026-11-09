@@ -95,11 +95,11 @@ function Identity() {
         <Info id="wallet.starter" />
       </p>
       <div className="mt-1 grid grid-cols-[minmax(0,1fr)] w-full gap-3 sm:grid-cols-[1fr_auto]">
-        <p className="flex items-start gap-3 rounded-md border border-line bg-panel/90 px-3 py-2 text-left text-sm text-data">
+        <p className="flex items-start gap-3 rounded-lg border border-line bg-panel/90 px-3 py-2 text-left text-sm text-data">
           <span className="mt-0.5 shrink-0 rounded-sm border border-data-dim px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-data-dim">SK·AI</span>
           <span className="min-h-[1.25rem]">{AI_TRIAL_LINE.slice(0, aiChars)}</span>
         </p>
-        <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel/90 px-3 py-2 text-left text-xs">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-panel/90 px-3 py-2 text-left text-xs">
           <div>
             <div className="font-bold">{keyboardName('standard', 0)}</div>
             <div className="text-amber-dim">{t('wallet:identity.levels', { leverage: fmtLeverage(leverageOf('standard', 0), currentLang()) })}</div>

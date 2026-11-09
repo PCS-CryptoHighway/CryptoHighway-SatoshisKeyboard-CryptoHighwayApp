@@ -54,7 +54,7 @@ function LocalKeyboardDock() {
       noWallet ? (
         <AccountGate line={t('dock.noKeyboard')} className="rounded-md text-xs" />
       ) : (
-        <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
+        <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">
           {t('dock.noKeyboard')}
         </section>
       )
@@ -62,7 +62,7 @@ function LocalKeyboardDock() {
   }
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:klavye.baslik')}</span>
         <Info id="terminal.heat" />
@@ -153,14 +153,14 @@ function ServerKeyboardDock() {
       <Info id="terminal.heat" />
     </h2>
   )
-  if (!uid) return <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">{header}{t('server.notAsked')}</section>
-  if (!slots) return <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">{header}{t('server.asking')}</section>
+  if (!uid) return <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{header}{t('server.notAsked')}</section>
+  if (!slots) return <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">{header}{t('server.asking')}</section>
   if (slots.data === null) {
     // 404: SK_TERMINAL_KLAVYE_ENABLED is off — the server's own answer is the default slot.
     const failure = slots.failure
     const closed = failure.reason === 'closed'
     return (
-      <section className="rounded-md border border-line bg-panel p-3 text-xs" data-server-state={failure.reason}>
+      <section className="rounded-lg border border-line bg-panel p-3 text-xs" data-server-state={failure.reason}>
         {header}
         <p className={closed ? 'text-amber-dim' : 'text-ember'}>{closed ? t('dock.server.defaultSlot') : serverRefusal(failure, { market: '' })}</p>
       </section>
@@ -169,7 +169,7 @@ function ServerKeyboardDock() {
   if (!data) return null
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3" data-server-state="ok">
+    <section className="rounded-lg border border-line bg-panel p-3" data-server-state="ok">
       {header}
       <KeyboardArt ref={kbRef} tier={equipped?.tier ?? DEFAULT_SLOT_TIER} legend={equipped?.legend ?? false} awake={(equipped != null && equipped.tier !== 'standard') || position != null} />
       <div className="mt-2 text-xs font-bold leading-snug">{equipped ? equipped.name : t('dock.server.defaultName')}</div>

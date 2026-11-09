@@ -144,7 +144,7 @@ function ServerBoardCard({ now, board }: { now: number; board: M4Board | null | 
   const windowStart = useGame((s) => s.competition.windowStart)
   return (
     <div className="flex items-start gap-1.5">
-      <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
+      <Link to="/leaderboards" className="block rounded-lg border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
           {board?.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board && board.total > 0 && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} · {t('board.best')}{' '}
@@ -193,7 +193,7 @@ function LocalBoardCard({ now }: { now: number }) {
   )
   return (
     <div className="flex items-start gap-1.5">
-      <Link to="/leaderboards" className="block rounded-md border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
+      <Link to="/leaderboards" className="block rounded-lg border border-line bg-panel px-3 py-2 text-xs hover:border-amber-dim">
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
           {board.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} · {t('board.best')}{' '}

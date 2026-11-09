@@ -28,7 +28,7 @@ export function CandleChart({ candles, seriesKey, lines = [], className = '' }: 
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
         textColor: palette.chart.text,
-        fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+        fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim() || 'monospace',
         fontSize: 11,
         attributionLogo: true,
       },

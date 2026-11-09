@@ -196,7 +196,7 @@ export function Legend() {
             </div>}
 
             {legend && req && !yours && (
-              <div className="mt-4 rounded-md border border-line bg-panel p-3 text-xs">
+              <div className="mt-4 rounded-lg border border-line bg-panel p-3 text-xs">
                 <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                   {t('claim.title')} <Info id="legend.handoff" />
                 </p>
@@ -250,7 +250,7 @@ export function Legend() {
             { id: 'keeper', info: <Info id="legend.keeper" /> },
             { id: 'vault', info: <Info id="legend.vault" /> },
           ].map((c) => (
-            <div key={c.id} className="rounded-md border border-line bg-panel p-3">
+            <div key={c.id} className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 font-bold text-amber">
                 {t(`rule.${c.id}.title`)} {c.info}
               </p>
@@ -263,7 +263,7 @@ export function Legend() {
           <p className="flex items-center gap-1.5 text-[10px] tracking-[0.3em] text-amber-dim">
             {t('record.title')} <Info id="legend.record" />
           </p>
-          <ol className="mt-2 divide-y divide-line/60 rounded-md border border-line bg-panel text-xs">
+          <ol className="mt-2 divide-y divide-line/60 rounded-lg border border-line bg-panel text-xs">
             {!legend && (
               <li className="px-3 py-2">
                 <ServerLine answer={answer} quiet />

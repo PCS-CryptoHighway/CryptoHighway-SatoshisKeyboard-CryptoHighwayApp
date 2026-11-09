@@ -151,7 +151,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           <DropdownMenu.Root modal={false}>
             <DropdownMenu.Trigger className="rounded-sm px-1.5 py-1 text-[11px] 2xl:px-2 tracking-[0.15em] text-amber-dim outline-none hover:text-amber data-[state=open]:text-amber">{t('appbar:nav.more')}</DropdownMenu.Trigger>
             <DropdownMenu.Portal>
-              <DropdownMenu.Content align="start" sideOffset={6} className="z-[62] min-w-[210px] rounded-md border border-line bg-panel p-1 font-mono shadow-2xl">
+              <DropdownMenu.Content align="start" sideOffset={6} className="z-[62] min-w-[210px] rounded-lg border border-line bg-panel p-1 font-mono shadow-2xl">
                 {MORE.map((m) => (
                   <DropdownMenu.Item key={m.to} asChild>
                     <Link to={m.to} className="block rounded-sm px-2.5 py-1.5 text-[11px] tracking-[0.15em] text-amber-dim outline-none data-[highlighted]:bg-amber/10 data-[highlighted]:text-amber" activeProps={{ className: 'text-amber' }}>
@@ -194,7 +194,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
                 )}
               </Popover.Trigger>
               <Popover.Portal>
-                <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-md border border-line bg-panel p-3 shadow-2xl">
+                <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(430px,calc(100vw-24px))] rounded-lg border border-line bg-panel p-3 shadow-2xl">
                   <FirstSteps onGo={() => setPathOpen(false)} />
                 </Popover.Content>
               </Popover.Portal>
@@ -233,7 +233,7 @@ export function AppBar({ onConnected }: { onConnected?: () => void }) {
           )}
           {wallet ? (
             <Stat>
-              <Link to="/wallet" className="rounded-sm border border-line bg-panel px-2 py-0.5 text-amber hover:border-amber-dim">
+              <Link to="/wallet" className="rounded-lg border border-line bg-panel px-2 py-0.5 text-amber hover:border-amber-dim">
                 {wallet.handle}
               </Link>
               <Info id="bar.wallet" />

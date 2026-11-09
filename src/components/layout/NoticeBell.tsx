@@ -25,7 +25,7 @@ export function NoticeBell() {
         {unread > 0 && <span className="absolute -right-0.5 -top-0.5 min-w-[14px] rounded-full bg-ember px-1 text-center text-[9px] font-bold leading-[14px] text-ink">{unread}</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(340px,calc(100vw-24px))] rounded-md border border-line bg-panel p-2 font-mono text-xs text-amber shadow-2xl">
+        <Popover.Content align="end" sideOffset={6} collisionPadding={12} sticky="always" className="z-[62] w-[min(340px,calc(100vw-24px))] rounded-lg border border-line bg-panel p-2 font-mono text-xs text-amber shadow-2xl">
           <p className="flex items-center justify-between gap-2 px-1 pb-1.5 text-[10px] tracking-[0.25em] text-amber-dim">
             {t('growth:notify.bell.title')} <Info id="notify.page" />
           </p>

@@ -97,7 +97,7 @@ export function Hall() {
         </header>
 
         <section className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber bg-amber/5 px-4 py-3 text-xs">
-          <span className="flex flex-wrap items-center gap-x-1.5">
+          <span className={`flex items-center gap-x-1.5 ${hall ? 'flex-wrap' : 'min-w-0 flex-1'}`}>
             {!hall ? (
               <ServerLine answer={answer} />
             ) : live ? (

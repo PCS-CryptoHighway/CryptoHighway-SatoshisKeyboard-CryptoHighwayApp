@@ -28,7 +28,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
         <span className="block text-[10px] text-amber-dim">{market.name}</span>
       </span>
       <span className="text-right">
-        <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? fmtPrice(quote.price, currentLang()) : '—'}</span>
+        <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
         {status === 'offline' && <span className="block text-[9px] tracking-[0.2em] text-ember">{t('feed.offline')}</span>}
       </span>
     </button>

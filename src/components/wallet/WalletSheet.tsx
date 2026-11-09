@@ -87,7 +87,7 @@ function Option({ onPick, title, note, children }: { onPick: () => void; title: 
           onPick()
         }
       }}
-      className="pressable flex w-full items-center justify-between gap-3 rounded-md border border-line bg-panel-2 px-3 py-2.5 text-left hover:border-amber-dim"
+      className="pressable flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-panel-2 px-3 py-2.5 text-left hover:border-amber-dim"
     >
       <span>
         <span className="block text-sm font-bold text-amber">{title}</span>
@@ -271,7 +271,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
           {step === 'choose' && (
             <div className="space-y-4">
               {closedLine && (
-                <p role="status" className="rounded-md border border-line bg-panel-2 px-3 py-2 text-sm text-amber-dim">
+                <p role="status" className="rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm text-amber-dim">
                   {closedLine}
                 </p>
               )}
@@ -336,7 +336,7 @@ export function WalletSheet({ open, onOpenChange, onConnected }: { open: boolean
                         value={birthDate}
                         max={new Date(clock.now()).toISOString().slice(0, 10)}
                         onChange={(e) => setBirthDate(e.target.value)}
-                        className="w-full rounded-md border border-line bg-panel-2 px-3 py-2 font-mono text-amber"
+                        className="w-full rounded-lg border border-line bg-panel-2 px-3 py-2 font-mono text-amber"
                       />
                       <span className="block text-[11px] text-amber-dim">{t('wallet:confirm.birthDate.note')}</span>
                     </label>

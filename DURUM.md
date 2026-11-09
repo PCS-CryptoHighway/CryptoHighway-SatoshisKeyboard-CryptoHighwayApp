@@ -2,6 +2,16 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X91 — dal `sk-x91` (taban `origin/main` 9fb605b) · Arcade kartları yalnız Server listesinden + X76-W C maddeleri · orkestra d33a3228 · **main'e orkestra alır**
+
+- **Kök:** web kartları `sk-core` tasarım tablosundan çiziyordu (22 havuz, 10 piyasa). Server yalnız kapsamdaki 12 havuzu yayınlıyor; kapsam dışı piyasa «listelenmez ve OFFLINE diye de gösterilmez» (`market/arcade-yayini.ts`). Oturumsuz ekranda Apple, NVIDIA, SpaceX, KEYS, H2O kırmızı OFFLINE görünüyordu.
+- **iOS ölçüldü:** `SKArcadeKoku` kartları `servis.havuzlar`dan çizer, filtre «ALL 12» (`../X91-kare/ios/`, yerel Server, oturumlu sim).
+- **Düzeltme:** kartlar ve izlenen semboller `list.data.pools`. Liste yokken kart yok, hesap kapısı + kapalı masa kalır (Blok 472: M0 satırları); masa, kapsamın her zaman listelediği BTC-1m'de. `sk-core` tablosu tasarım olarak durur, ekran okumaz. Süre filtresi yalnız liste varken. ABD borsası çipi yalnız Server hisse havuzu listelerse.
+- **Onay 264 hazırlığı:** `poolCount` (Server listesinin boyu) `header.kicker` ve `filter.all`a `{ n }` olarak gidiyor; baytlar değişmedi, `{{n}}` gelince sayı Server'dan okunur. O dalgaya kadar ekran «22» der.
+- **C maddeleri:** C1 sayfa giriş metni tek biçim (`text-sm text-amber/85`: Packs, Forge, Coins, Inventory) · C2 panel köşesi tek (`rounded-lg`; 61 yer) · C3 grafik yazısı `--font-mono`dan · C6 Hall ⓘ satır sonuna düşmüyor · C8 Terminal pazar çipi `$`. **Kaldı:** C5 (iki panelde klavye haberi: «deneme» sözü ölçülmeden birleştirilmez) · C7 (`guest` büyük harf, rol kararı).
+- X78b'nin B4 rozeti 375'te «1 MIN»i kırıyordu: başlık `whitespace-nowrap`, satır `flex-wrap`.
+- Kanıt: vitest tam **1827 geçti · 0 kırmızı** · tsc 0 · build 0. Kare `../X91-kare/web/` (Arcade, Terminal, Packs, Forge, Inventory, Hall × 320/375/390/1440 × EN/TR). **Ölçülemedi:** oturumlu web Arcade (kartlar, «12» bağı); gerçek telefon.
+
 ## 2026-11-09 · Web X84 — dal `sk-x84` (taban `origin/main` cfe7b0e) · X76-W B3 · B4 + kalan bulguların ölçümü · **main'e orkestra alır, push yok** · yeni TR baytı 0
 
 - **B3 · tek kapı:** `src/components/wallet/AccountGate.tsx` (`AccountGate`, `AccountButton`, `isAccountFailure`). Bütün satır dokunulur, üst bar tuşunun açtığı `WalletSheet`i açar, tuş yazısı onaylı `appbar:connect`. Üç `ServerLine` ailesi (forge · guide · community) hesap hatasında bunu çizer; Wallet oturumsuzda da. Düz metin ve gri tuş olan yerler de geçti: Terminal (`server.signedOut`, `order.noKeyboard`, `dock.noKeyboard`, `ranked.signedOut`, `board.connect`, tablo hatası) · Boards · Events · Invite `linkRequired` · BTC Fall · Train hata satırı · Manipulation · Duel · Royale · Launch ×2 · LFK.

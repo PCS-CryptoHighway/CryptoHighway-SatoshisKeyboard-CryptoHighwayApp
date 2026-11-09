@@ -247,7 +247,7 @@ export function Landing() {
           className={`relative w-full transition-[opacity,max-width] duration-[1400ms] ${compact ? 'max-w-[700px]' : 'max-w-[980px]'} ${keyboardVisible ? 'opacity-100' : 'opacity-0'}`}
         >
           <div
-            className={`mb-3 flex items-center justify-between gap-3 rounded-md border border-line bg-panel px-4 py-2 transition-all duration-700 ${
+            className={`mb-3 flex items-center justify-between gap-3 rounded-lg border border-line bg-panel px-4 py-2 transition-all duration-700 ${
               showPrice ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
             }`}
           >

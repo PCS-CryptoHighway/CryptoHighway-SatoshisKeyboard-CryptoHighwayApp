@@ -127,7 +127,7 @@ export function TrialEndCinematic() {
 
         {phase === 'next' && (
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 text-left sm:grid-cols-2">
-            <section className="rounded-md border border-line bg-panel p-3 sm:col-span-2">
+            <section className="rounded-lg border border-line bg-panel p-3 sm:col-span-2">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('trialEnd.quests')} <Info id="quests.page" />
               </p>
@@ -150,7 +150,7 @@ export function TrialEndCinematic() {
                 })}
               </ul>
             </section>
-            <section className="rounded-md border border-line bg-panel p-3">
+            <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('trialEnd.streak')} <Info id="streak.page" />
               </p>
@@ -161,7 +161,7 @@ export function TrialEndCinematic() {
               )}
               <p className="text-[11px] text-amber-dim">{t('trialEnd.streakHint')}</p>
             </section>
-            <section className="rounded-md border border-line bg-panel p-3">
+            <section className="rounded-lg border border-line bg-panel p-3">
               <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
                 {t('trialEnd.notifications')} <Info id="notify.page" />
               </p>

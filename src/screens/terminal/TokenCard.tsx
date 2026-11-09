@@ -35,7 +35,7 @@ export function TokenCard() {
       ]
     : labels.map((label) => [label, '—', null])
   return (
-    <section className="rounded-md border border-line bg-panel p-3 text-[11px]">
+    <section className="rounded-lg border border-line bg-panel p-3 text-[11px]">
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:jeton.baslik', { p1: MARKET_BY_ID[marketId].id })}</span>
         <span className="flex items-center gap-1.5">

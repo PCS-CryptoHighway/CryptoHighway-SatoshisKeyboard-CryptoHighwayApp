@@ -46,7 +46,7 @@ export function ChatPanel({ tall = false }: { tall?: boolean }) {
   }
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-1.5 flex items-center justify-between gap-2 text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('chat.title')}</span>
         <span className="flex items-center gap-1.5 tracking-normal">

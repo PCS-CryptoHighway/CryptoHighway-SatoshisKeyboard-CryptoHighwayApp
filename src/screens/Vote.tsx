@@ -232,7 +232,7 @@ export function Vote() {
                     inputMode="decimal"
                     value={lock}
                     onChange={(e) => setLock(decimalInputChars(e.target.value))}
-                    className="w-full rounded-sm border border-line bg-panel px-2 py-1.5 tabular-nums text-amber outline-none focus:border-amber"
+                    className="w-full rounded-lg border border-line bg-panel px-2 py-1.5 tabular-nums text-amber outline-none focus:border-amber"
                   />
                   <span className="text-xs text-amber-dim">{t('vote.keysUnit')}</span>
                 </div>

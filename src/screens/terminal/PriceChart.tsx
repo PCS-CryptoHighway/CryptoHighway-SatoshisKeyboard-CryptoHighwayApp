@@ -35,7 +35,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
         textColor: palette.chart.text,
-        fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+        fontFamily: getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim() || 'monospace',
         fontSize: 11,
         attributionLogo: true,
       },
@@ -142,7 +142,7 @@ function OfflineLine({ symbol }: { symbol: string }) {
   if (!offline) return null
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
-      <p className="rounded-sm border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
+      <p className="rounded-lg border border-line bg-panel px-2.5 py-1.5 text-center text-[11px] tabular-nums text-amber-dim">
         <span className="tracking-[0.2em] text-ember">{t('feed.offline')}</span>{' '}
         {quote ? t('chart.offline.lastPrice', { price: fmtPrice(quote.price, currentLang()), age: fmtAgoT(now - quote.ts) }) : t('chart.offline.noPrice')}
       </p>

@@ -11,7 +11,7 @@ import { Info, useLongPressInfo } from '../components/info/Info'
 import { AppBar, Flame } from '../components/layout/AppBar'
 import { AccountGate, isAccountFailure } from '../components/wallet/AccountGate'
 import { Badge } from './train/parts'
-import { ARCADE_MARKETS, ARCADE_MARKET_BY_ID, ARCADE_POOLS, type ArcadePool } from '@ch/sk-core/config/arcade-markets'
+import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
 import { clock } from '../core/clock'
 import { fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
@@ -20,7 +20,7 @@ import { emit } from '../fx/particles'
 import { payoutMultiple, withStake } from '@ch/sk-core/rules/arcade'
 import { nextUsMarketChange, usMarketOpen } from '@ch/sk-core/rules/usMarket'
 import type { ApiFailure } from '../api/client'
-import type { ArcadeEntrySummary, ArcadePoolList, ArcadeResults, ArcadeRoundResult, ArcadeSide, ArcadeStatus } from '../api/arcade'
+import type { ArcadeEntrySummary, ArcadePoolCard, ArcadePoolList, ArcadeResults, ArcadeRoundResult, ArcadeSide, ArcadeStatus } from '../api/arcade'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../store/prices'
 import { useGame } from '../store/store'
 import {
@@ -42,13 +42,19 @@ import { CLOSED_DESK, failedKey, historyCell, keysOpen, marketName, poolMinutes,
 import { currentLang } from '../i18n/lang'
 
 // W-5 (DERSLER KARAR 135 b): the Arcade as the game server keeps it (store/sunucu/arcade.ts). Pools, rounds, entries,
-// results and today's board are /sk/arcade's answers; an entry is one POST of the round on the screen. Every web pool
-// keeps its card; a pool the server does not list says closed (KARAR 93 b), no answer says OFFLINE. The live price on
-// each card and the desk is the price feed's own (store/prices).
+// results and today's board are /sk/arcade's answers; an entry is one POST of the round on the screen. X91: the cards are
+// the server's list, nothing else (Server market/arcade-yayini.ts: a market out of coverage is not listed and not shown
+// OFFLINE; iOS SKArcadeKoku). The design table in sk-core is not a list of what is live, and no count is written here
+// (KARAR 61). No answer: the screen's head and one line, as on iOS. The live price is the price feed's own (store/prices).
 
 type Filter = 'all' | 60_000 | 300_000 | 900_000
+const NO_POOLS: readonly ArcadePoolCard[] = []
+// The desk keeps every M0 row closed while the server has listed nothing (Blok 472). It is drawn on Bitcoin, which the
+// server's coverage always lists; the pool cards wait for the server's list.
+type DeskPool = Pick<ArcadePoolCard, 'id' | 'market' | 'name' | 'symbol' | 'source' | 'roundMs' | 'stock'>
+const BTC = ARCADE_MARKET_BY_ID.BTC
+const DESK_WITHOUT_LIST: DeskPool = { id: 'BTC-1m', market: BTC.id, name: BTC.name, symbol: BTC.symbol, source: BTC.source, roundMs: 60_000, stock: BTC.stock }
 
-const WATCH = ARCADE_MARKETS.map((m) => m.symbol)
 const minutes = (t: TFunction, ms: number) => t('arcade:filtre.dk', { p1: Math.round(ms / 60_000) })
 
 // X84 (X76-W B3): the account sentence is one strip above the pools, never one per card. Any other answer is the
@@ -84,9 +90,9 @@ function PoolBar({ up, down }: { up: number; down: number }) {
   )
 }
 
-function PoolCard({ pool, now, selected, list, mine, onSelect }: { pool: ArcadePool; now: number; selected: boolean; list: Answer<ArcadePoolList> | undefined; mine: readonly ArcadeEntrySummary[]; onSelect: () => void }) {
+function PoolCard({ pool, now, selected, list, mine, onSelect }: { pool: ArcadePoolCard; now: number; selected: boolean; list: Answer<ArcadePoolList> | undefined; mine: readonly ArcadeEntrySummary[]; onSelect: () => void }) {
   const { t } = useTranslation('arcadeScreen')
-  const market = ARCADE_MARKET_BY_ID[pool.market]
+  const market = pool
   const quote = useQuote(market.symbol)
   const status = useFeedStatus(market.symbol)
   const card = serverPool(list, pool.id)
@@ -158,9 +164,9 @@ function SideButton({ side, multiple, onPick, chosen, disabled }: { side: Arcade
   )
 }
 
-function RoundDesk({ pool, now, list, mine }: { pool: ArcadePool; now: number; list: Answer<ArcadePoolList> | undefined; mine: readonly ArcadeEntrySummary[] }) {
+function RoundDesk({ pool, now, list, mine }: { pool: DeskPool; now: number; list: Answer<ArcadePoolList> | undefined; mine: readonly ArcadeEntrySummary[] }) {
   const { t } = useTranslation('arcadeScreen')
-  const market = ARCADE_MARKET_BY_ID[pool.market]
+  const market = pool
   const quote = useQuote(market.symbol)
   const status = useFeedStatus(market.symbol)
   const card = serverPool(list, pool.id)
@@ -234,7 +240,7 @@ function RoundDesk({ pool, now, list, mine }: { pool: ArcadePool; now: number; l
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-[10px] tracking-[0.22em] text-amber-dim">
           {market.name.toUpperCase()} · {minutes(t, pool.roundMs)} <Info id="arcade.round" />
-          {market.thin && <Info id="arcade.thin" />}
+          {ARCADE_MARKET_BY_ID[pool.market as ArcadeMarketId]?.thin && <Info id="arcade.thin" />}
           {market.stock && <Info id="arcade.stocks" />}
         </p>
         <span className="flex items-center gap-2 text-[10px] text-amber-faint">
@@ -412,14 +418,17 @@ export function Arcade() {
   const [filter, setFilter] = useState<Filter>('all')
   const [selectedId, setSelectedId] = useState('BTC-1m')
   const [jackpot, setJackpot] = useState<{ key: string; profit: number } | null>(null)
-  useWatchSymbols(WATCH)
   const list = useArcadePools()
+  const served = list?.data?.pools ?? NO_POOLS
+  useWatchSymbols(served.length > 0 ? served.map((p) => p.symbol) : [DESK_WITHOUT_LIST.symbol])
   const entries = useArcadeEntries()
   const board = useArcadeBoard()
   const mine = entries?.data?.entries ?? []
 
-  const pool = ARCADE_POOLS.find((p) => p.id === selectedId) ?? ARCADE_POOLS[0]!
-  const visible = ARCADE_POOLS.filter((p) => filter === 'all' || p.roundMs === filter)
+  const pool: DeskPool = served.find((p) => p.id === selectedId) ?? served[0] ?? DESK_WITHOUT_LIST
+  const visible = served.filter((p) => filter === 'all' || p.roundMs === filter)
+  // Ready for Onay 264: the kicker and the ALL chip can say `{{n}}`; their bytes don't yet.
+  const poolCount = list?.data ? served.length : undefined
   const exchangeOpen = usMarketOpen(now) || usForced
   const change = nextUsMarketChange(now)
 
@@ -459,27 +468,31 @@ export function Arcade() {
         <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              {t('header.kicker')} <Info id="arcade.page" />
+              {t('header.kicker', { n: poolCount })} <Info id="arcade.page" />
             </p>
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
           </div>
-          <span className={`flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[11px] tabular-nums ${exchangeOpen ? 'border-data text-data' : 'border-line text-amber-dim'}`}>
-            {exchangeOpen ? (usForced && !usMarketOpen(now) ? t('header.usOpenPresenter') : t('header.usOpen', { time: fmtDuration(change.at - now) })) : t('header.usClosed', { time: fmtDuration(change.at - now) })}
-            <Info id="arcade.stocks" />
-          </span>
+          {served.some((p) => p.stock) && (
+            <span className={`flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[11px] tabular-nums ${exchangeOpen ? 'border-data text-data' : 'border-line text-amber-dim'}`}>
+              {exchangeOpen ? (usForced && !usMarketOpen(now) ? t('header.usOpenPresenter') : t('header.usOpen', { time: fmtDuration(change.at - now) })) : t('header.usClosed', { time: fmtDuration(change.at - now) })}
+              <Info id="arcade.stocks" />
+            </span>
+          )}
         </header>
 
         {[list, entries, board].some((a) => isAccountFailure(a?.failure)) && <AccountGate line={t('account:server.accountRequired')} className="mb-3" />}
 
+        {!list?.data && !isAccountFailure(list?.failure) && <ArcadeLine failure={list?.failure} className="mb-3 text-xs" />}
+
         <div className="mb-3 flex flex-wrap items-center gap-1">
-          {(['all', 60_000, 300_000, 900_000] as const).map((f) => (
+          {served.length > 0 && (['all', 60_000, 300_000, 900_000] as const).map((f) => (
             <button
               key={String(f)}
               type="button"
               onPointerDown={() => setFilter(f)}
               className={`rounded-sm border px-2.5 py-1 text-[11px] tracking-[0.15em] ${filter === f ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
             >
-              {f === 'all' ? t('filter.all') : minutes(t, f)}
+              {f === 'all' ? t('filter.all', { n: poolCount }) : minutes(t, f)}
             </button>
           ))}
           <Link to="/events" className="ml-auto rounded-sm border border-data-dim px-2.5 py-1 text-[11px] tracking-[0.15em] text-data hover:border-data">
@@ -487,14 +500,14 @@ export function Arcade() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[1fr_430px]">
+        <div className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${served.length > 0 ? 'lg:grid-cols-[1fr_430px]' : ''}`}>
           <div className="order-2 grid grid-cols-[minmax(0,1fr)] content-start gap-2 sm:grid-cols-2 xl:grid-cols-3 lg:order-1">
             {visible.map((p) => (
               <PoolCard key={p.id} pool={p} now={now} selected={p.id === pool.id} list={list} mine={mine} onSelect={() => setSelectedId(p.id)} />
             ))}
           </div>
 
-          <aside className="order-1 space-y-3 lg:sticky lg:top-16 lg:order-2 lg:self-start">
+          <aside className={`order-1 space-y-3 lg:sticky lg:top-16 lg:order-2 lg:self-start ${served.length > 0 ? '' : 'mx-auto w-full max-w-[430px]'}`}>
             <RoundDesk pool={pool} now={now} list={list} mine={mine} />
 
             <section className="rounded-lg border border-line bg-panel p-3 text-xs">

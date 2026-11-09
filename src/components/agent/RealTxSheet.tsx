@@ -185,7 +185,7 @@ export function RealTxSheet() {
                   </button>
                 </div>
               ) : (
-                <div className="mt-3 rounded-sm border border-line bg-panel p-2 text-[11px]">
+                <div className="mt-3 rounded-lg border border-line bg-panel p-2 text-[11px]">
                   {WALLET_LINES.slice(0, lines).map((line) => (
                     <p key={line} className="text-data">
                       {t(line)}

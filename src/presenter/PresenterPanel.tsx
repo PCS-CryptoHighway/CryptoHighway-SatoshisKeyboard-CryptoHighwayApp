@@ -243,7 +243,7 @@ export function PresenterPanel() {
   return (
     <aside
       data-presenter
-      className="fixed right-3 top-14 z-[70] max-h-[calc(100vh-4rem)] w-[290px] overflow-y-auto rounded-md border border-line bg-panel/95 p-3 font-mono text-[11px] text-amber shadow-2xl backdrop-blur"
+      className="fixed right-3 top-14 z-[70] max-h-[calc(100vh-4rem)] w-[290px] overflow-y-auto rounded-lg border border-line bg-panel/95 p-3 font-mono text-[11px] text-amber shadow-2xl backdrop-blur"
     >
       <div className="mb-2 flex items-center justify-between">
         <span className="tracking-[0.25em] text-amber-dim">PRESENTER</span>
@@ -271,7 +271,7 @@ export function PresenterPanel() {
           onChange={(e) => {
             if (e.target.value) void jump(e.target.value as BeatId)
           }}
-          className="w-full rounded-sm border border-line bg-panel-2 px-2 py-1 text-amber"
+          className="w-full rounded-lg border border-line bg-panel-2 px-2 py-1 text-amber"
         >
           <option value="">Jump to beat…</option>
           {BEATS.map((b) => (
@@ -293,7 +293,7 @@ export function PresenterPanel() {
           onChange={(e) => {
             if (e.target.value) jumpTrial(e.target.value)
           }}
-          className="w-full rounded-sm border border-line bg-panel-2 px-2 py-1 text-amber"
+          className="w-full rounded-lg border border-line bg-panel-2 px-2 py-1 text-amber"
         >
           <option value="">Jump to minute…</option>
           {TRIAL_JUMPS.map((j) => (

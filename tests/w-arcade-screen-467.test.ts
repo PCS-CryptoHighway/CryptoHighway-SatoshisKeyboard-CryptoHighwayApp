@@ -165,9 +165,15 @@ describe('S · Arcade.tsx draws the server, nothing of its own', () => {
     expect(SRC).toMatch(/arcade:fiyatYok/)
   })
 
-  it('S5 · every web pool still has its card (eksiltme yasağı), the closed ones say closed', () => {
-    expect(SRC).toMatch(/ARCADE_POOLS\.filter\(/)
-    expect(SRC).toMatch(/'closed'/)
+  it('S5 · X91: the cards are the server list; the design table draws nothing (Server arcade-yayini.ts, iOS SKArcadeKoku)', () => {
+    expect(SRC).not.toMatch(/ARCADE_POOLS/)
+    expect(SRC).toMatch(/const served = list\?\.data\?\.pools \?\? NO_POOLS/)
+    expect(SRC).toMatch(/const visible = served\.filter\(/)
+    expect(SRC).toMatch(/useWatchSymbols\(served\.length > 0 \? served\.map\(\(p\) => p\.symbol\) : \[DESK_WITHOUT_LIST\.symbol\]\)/)
+    // A stock market out of coverage: the US exchange chip waits for a served stock pool, and no count is written here.
+    expect(SRC).toMatch(/served\.some\(\(p\) => p\.stock\) && \(/)
+    expect(SRC).toMatch(/t\('header\.kicker', \{ n: poolCount \}\)/)
+    expect(SRC).toMatch(/t\('filter\.all', \{ n: poolCount \}\)/)
   })
 
   it('S6 · the board draws the server rows, its "me" and its players; no reward column', () => {

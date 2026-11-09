@@ -168,7 +168,7 @@ export function BoardPanel() {
     const live = row.live!
     const p = live.position
     return (
-      <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
+      <div className="mx-1.5 mb-1 rounded-lg border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
         {live.keyboard && <p className="text-amber-dim">{t('board.equipped', { keyboard: live.keyboard.name, leverage: fmtLeverage(live.keyboard.leverage, currentLang()) })}</p>}
         {live.state === 'hidden' ? (
           <p className="text-amber-dim">{t('board.hiddenLine')}</p>
@@ -216,7 +216,7 @@ export function BoardPanel() {
   const detail = (player: Player, held: Held | null) => {
     const followed = following.some((f) => f.handle === player.handle)
     return (
-      <div className="mx-1.5 mb-1 rounded-sm border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
+      <div className="mx-1.5 mb-1 rounded-lg border border-line bg-panel-2 px-2 py-1.5 text-[10px] tabular-nums">
         <p className="text-amber-dim">
           {tierName(player.tier)} +{player.plus} · {fmtLeverage(leverageOf(player.tier, player.plus), currentLang())}
         </p>
@@ -250,7 +250,7 @@ export function BoardPanel() {
   const offBoard = following.filter((f) => !board?.rows.some((r) => r.handle === f.handle))
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-1 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:tahta.baslik')}</span>
         <Info id="terminal.leaderboard" />

@@ -159,7 +159,7 @@ function LocalOrderPanel() {
       noWallet ? (
         <AccountGate line={t('order.noKeyboard')} className="rounded-md text-xs" />
       ) : (
-        <section className="rounded-md border border-line bg-panel p-3 text-xs text-amber-dim">
+        <section className="rounded-lg border border-line bg-panel p-3 text-xs text-amber-dim">
           {t('order.noKeyboard')}
         </section>
       )
@@ -169,7 +169,7 @@ function LocalOrderPanel() {
   const batteryText = battery ? (craft ? t('order.cost.ranked', { gold: fmtAmount(battery.gold, currentLang(), 1), h2o: fmtAmount(battery.h2o, currentLang(), 1) }) : t('order.cost.fun', { gold: fmtAmount(battery.gold, currentLang(), 1) })) : ''
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>
           {t('terminal:yeniPozisyon', { p1: t(`mode.${mode}`), p2: market.id })}
@@ -427,7 +427,7 @@ function ServerOrderPanel() {
 
   if (!uid) {
     return (
-      <section className="rounded-md border border-line bg-panel p-3">
+      <section className="rounded-lg border border-line bg-panel p-3">
         {header}
         <AccountGate line={t('server.signedOut')} info={<Info id="terminal.side" />} framed={false} className="text-xs" />
       </section>
@@ -439,7 +439,7 @@ function ServerOrderPanel() {
   const batteryText = q ? (q.battery.h2o > 0 ? t('order.cost.ranked', { gold: fmtAmount(q.battery.gold, currentLang(), 1), h2o: fmtAmount(q.battery.h2o, currentLang(), 1) }) : t('order.cost.fun', { gold: fmtAmount(q.battery.gold, currentLang(), 1) })) : ''
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       {header}
       {filledBy && Date.now() - filledAt < 6_000 && (
         <p className="mb-2 flex items-center justify-between gap-2 rounded-sm border border-data-dim bg-data/10 px-2 py-1 text-[11px] text-data">

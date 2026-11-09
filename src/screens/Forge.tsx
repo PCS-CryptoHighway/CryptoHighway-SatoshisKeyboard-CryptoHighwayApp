@@ -61,7 +61,7 @@ export function Forge() {
           <div>
             <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('header.eyebrow')}</p>
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
-            <p className="mt-1 max-w-[62ch] text-xs text-amber-dim">{t('header.lead')}</p>
+            <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('header.lead')}</p>
           </div>
           {data && (
             <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">

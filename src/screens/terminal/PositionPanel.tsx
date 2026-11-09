@@ -60,7 +60,7 @@ function PositionCard({ pos }: { pos: Position }) {
   const paid = pos.waived ? 0 : pos.openFee + pos.impactFee + pos.entrySlippageUsd
 
   return (
-    <div className="rounded-md border border-line bg-panel-2 p-3">
+    <div className="rounded-lg border border-line bg-panel-2 p-3">
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
@@ -159,7 +159,7 @@ function LocalPositionPanel() {
   const { t } = useTranslation('terminalScreen')
   const positions = useGame((s) => s.positions)
   return (
-    <section className="flex flex-col gap-2 rounded-md border border-line bg-panel p-3">
+    <section className="flex flex-col gap-2 rounded-lg border border-line bg-panel p-3">
       <h2 className="flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:poz.baslik')}</span>
         <Info id="terminal.position" />
@@ -242,7 +242,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
   const paid = dto.costsSoFar ? dto.costsSoFar.open + dto.costsSoFar.impact + dto.costsSoFar.slipEntry : 0
 
   return (
-    <div className="rounded-md border border-line bg-panel-2 p-3">
+    <div className="rounded-lg border border-line bg-panel-2 p-3">
       <div className="flex items-start justify-between gap-2">
         <div className="text-xs">
           <div className={`font-bold ${pos.side === 'long' ? 'text-data' : 'text-ember'}`}>
@@ -342,7 +342,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
 function ClassicPositionCard({ dto }: { dto: ServerPosition }) {
   const { t } = useTranslation('terminalScreen')
   return (
-    <div className="rounded-md border border-line bg-panel-2 p-3 text-xs">
+    <div className="rounded-lg border border-line bg-panel-2 p-3 text-xs">
       <div className={`font-bold ${dto.side === 'long' ? 'text-data' : 'text-ember'}`}>
         {dto.side === 'long' ? t('side.long') : t('side.short')} {dto.marketId} · {fmtLeverage(dto.leverage, currentLang())}
       </div>
@@ -369,7 +369,7 @@ function ServerPositionPanel() {
   useEffect(() => onServerClose(closedFeedback), [])
   const list = positions?.data
   return (
-    <section className="flex flex-col gap-2 rounded-md border border-line bg-panel p-3">
+    <section className="flex flex-col gap-2 rounded-lg border border-line bg-panel p-3">
       <h2 className="flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:poz.baslik')}</span>
         <Info id="terminal.position" />

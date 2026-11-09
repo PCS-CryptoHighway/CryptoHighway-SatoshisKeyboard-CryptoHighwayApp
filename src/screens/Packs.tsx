@@ -320,7 +320,7 @@ export function Packs() {
         <header className="mb-4">
           <p className="text-[10px] tracking-[0.35em] text-amber-dim">{t('header.kicker')}</p>
           <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
-          <p className="mt-1 max-w-[62ch] text-xs text-amber-dim">{t('header.blurbServer')}</p>
+          <p className="mt-1 max-w-[62ch] text-sm text-amber/85">{t('header.blurbServer')}</p>
         </header>
         {!packs ? (
           <ServerLine failure={catalog === undefined ? undefined : catalog.failure} />

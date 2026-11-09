@@ -32,9 +32,9 @@ function ChartHeader() {
   const live = useQuote(market.symbol)
   const down = live != null && live.price < live.prev
   return (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-panel px-3 py-2">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-line bg-panel px-3 py-2">
       <div>
-        <div className="text-[10px] tracking-[0.22em] text-amber-dim">{t('terminal:grafik.baslik', { p1: market.id })}</div>
+        <div className="whitespace-nowrap text-[10px] tracking-[0.22em] text-amber-dim">{t('terminal:grafik.baslik', { p1: market.id })}</div>
         <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function Terminal() {
             <MarketList />
           </div>
           <ChartHeader />
-          <div className="h-[320px] rounded-md border border-line bg-panel p-1 sm:h-[420px]">
+          <div className="h-[320px] rounded-lg border border-line bg-panel p-1 sm:h-[420px]">
             <PriceChart marketId={marketId} />
           </div>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">

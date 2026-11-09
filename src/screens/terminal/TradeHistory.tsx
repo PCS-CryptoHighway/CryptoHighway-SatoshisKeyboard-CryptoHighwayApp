@@ -26,7 +26,7 @@ function LocalTradeHistory() {
   const monthCosts = history.filter((t) => t.closedAt >= monthStart).reduce((n, t) => n + t.costs.total, 0)
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('history.title.local')}</span>
         <Info id="terminal.history" />
@@ -121,7 +121,7 @@ function ServerTradeHistory() {
   const page = trades?.data
 
   return (
-    <section className="rounded-md border border-line bg-panel p-3">
+    <section className="rounded-lg border border-line bg-panel p-3">
       <h2 className="mb-2 flex items-center justify-between text-[10px] tracking-[0.22em] text-amber-dim">
         <span>{t('terminal:kayit.baslik')}</span>
         <Info id="terminal.history" />

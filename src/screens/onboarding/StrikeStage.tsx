@@ -237,7 +237,7 @@ export function StrikeLive({ kbRef }: { kbRef: KbRef }) {
       {!open ? (
         <p className="animate-pulse-amber py-6 text-sm tracking-[0.3em]">{t('strike:transforming')}</p>
       ) : (
-        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-md border border-line bg-panel/90 px-3 py-3 sm:px-5">
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-lg border border-line bg-panel/90 px-3 py-3 sm:px-5">
           <div className="text-[11px] leading-relaxed sm:text-xs">
             <div className={`font-bold ${open.side === 'long' ? 'text-data' : 'text-ember'}`}>{t(open.side === 'long' ? 'strike:live.long' : 'strike:live.short', { market: MARKET.id })}</div>
             <div className="text-amber-dim">{t('strike:live.entry', { price: fmtPrice(open.entryPrice, lang()) })}</div>
