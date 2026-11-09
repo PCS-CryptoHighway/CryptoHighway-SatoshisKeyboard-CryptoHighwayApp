@@ -52,7 +52,7 @@ describe('X78b · lines follow the build flag', () => {
     const files = execFileSync('git', ['-C', SERVER, 'ls-tree', '-r', '--name-only', REF, 'src/content/sk/'], { encoding: 'utf8' }).split('\n').filter((f) => f.endsWith('.json') && /\/info(-tr)?\//.test(f))
     const text = files.map(show).join('\n')
     const mirrored = Object.entries(lines()).filter(([, l]) => l.kaynak === 'server')
-    expect(mirrored).toHaveLength(11)
+    expect(mirrored).toHaveLength(16)
     for (const [id, l] of mirrored) {
       expect(text, id).toContain(JSON.stringify(l.en))
       expect(text, id).toContain(JSON.stringify(l.tr))

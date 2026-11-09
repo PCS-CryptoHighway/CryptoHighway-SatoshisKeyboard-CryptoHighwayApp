@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X100 — dal `sk-x100` (taban `origin/main` 8241857) · TR Onay 265 yazımı · **push yok, main'e orkestra alır**
+
+- **Baytlar:** kayıt `karne/web/tr-onay-265/okuma.json`, 10 satır, sha'lar Onay dosyasıyla eşit. Kapalı build `web-overrides.json` › `profile.card`: `title` «Kapanmış işlemler», `what`, `how.0/1/3`. Açık build `sunucu-satirlari` bayrak `terminal`, `kaynak: server`: aynı 5 anahtar, Server baytı. `w-gorsel-x78b:55` 11 → 16 aynı commit. Katalog `info-tr-al` ile Server 4eb7a436'dan üretildi; ayna oynatılmadı.
+- **Dokunulmadı (Onay 265):** `lfa.reflex.tradeoffs.0`, `mf.page.how.4`, `mergeFall:idle.body` ONAY, bayt yok. `forge.trial.how.1` taslağı RED, bugünkü bayt ONAY.
+- **Silme adayı (KARAR 132):** `forge.nft.tradeoffs.0` (ekranda çizilmiyor; kapı açılırsa Onay 265'teki bayt yazılır), `ors:adalet.bekliyor` (çağrısız).
+- **Açık kalan:** Server `profile.card.how.0` «Her işlem», K4 imzasız kaydı karşılamıyor; dört depolu dil dalgasında okunur.
+- Kanıt: vitest tam 0 kırmızı · tsc 0 · build 0 · eslint 0 hata · `info-tr-al --check` eş. Kare `../X100-kare/`: `profile.card` ⓘ açık/kapalı × 375/1440 × EN/TR + `sheet-metinleri.json`; sheet kendisiyle çelişmiyor, kapalı kartın «bu tarayıcı · imzasız» satırıyla da. **Ölçülemedi:** oturumlu kayıt (hesap açılmadı): açık build sheet'i ve kart yalnız misafir, 0 işlemle görüldü; «Canlı değerler» imzalı satırları çizilmedi. Canlı paketin bayrakları.
+
 ## 2026-11-09 · Web X99 — ⓘ aynası Server 4eb7a436 · dal `sk-x99` (main 1a903fc) · **push yok, main'e orkestra alır**
 
 - **Üreteç (`info-tr-al`, yeni bayt yok):** istenen TR `council.power.how.2` «Ranked piyasa takımı» · TR+EN `vote.markets.what`. Ayna c0aa922c'daydı, `--check` için tüm fark geldi: 60 satır `train.ders.p16–p18` EN+TR (Onay 261; iOS aynasıyla bayt bayt eş) + `structure.json` 3 kimlik + TR `packs.odds.connects.here` «Klavye Reforge işlemiyle» (Server X69). 277 sayfa.

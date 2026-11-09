@@ -368,21 +368,25 @@
       }
     },
     "profile.card": {
+      "title": "Closed trades",
+      "what": "Your closed trades; every number comes from this browser's record.",
       "how": [
-        null,
-        null,
+        "Trades on the game server are signed the moment they close.",
+        "The server signs: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.",
         "This web version keeps your record in this browser and doesn't sign it, so “Verify signatures” stays off.",
-        null,
+        "Percent PnL, the Fun or Ranked label, the gifted-costs flag and the cost total are signed in the server record too.",
         null
       ],
       "connects.here": "The game server signs trades with Ed25519; this web version doesn't read them yet, so the records here are kept in this browser and unsigned.",
       "tr": {
         "durum": "onayli",
+        "title": "Kapanmış işlemler",
+        "what": "Kapanmış işlemlerin; her sayı bu tarayıcının kaydından gelir.",
         "how": [
-          null,
-          null,
+          "Oyun sunucusundaki işlemler kapandıkları anda imzalanır.",
+          "Sunucunun imzaladığı alanlar: piyasa, yön, kaldıraç, teminat, büyüklük, giriş ve çıkış fiyatı, açılış ve kapanış zamanı, kapanış nedeni, ödeme ve net PnL.",
           "Bu web sürümü kayıtlarını bu tarayıcıda tutar ve imzalamaz, bu yüzden “İmzaları doğrula” düğmesi kapalıdır.",
-          null,
+          "Yüzde PnL, Fun ya da Ranked etiketi, hediye maliyet işareti ve maliyet toplamı da sunucu kaydında imzalıdır.",
           null
         ],
         "connects.here": "Oyun sunucusu işlemleri Ed25519 ile imzalar; bu web sürümü onları henüz okumaz, bu yüzden buradaki kayıtlar bu tarayıcıda tutulur ve imzasızdır."

@@ -126,6 +126,36 @@
       "kaynak": "onay-264",
       "en": "Signed on the game server with Ed25519; your browser checks each signature itself with the server's public key.",
       "tr": "Oyun sunucusunda Ed25519 ile imzalanır; tarayıcın her imzayı sunucunun açık anahtarıyla kendisi denetler."
+    },
+    "info:profile.card.title": {
+      "bayrak": "terminal",
+      "kaynak": "server",
+      "en": "Signed trades",
+      "tr": "İmzalı işlemler"
+    },
+    "info:profile.card.what": {
+      "bayrak": "terminal",
+      "kaynak": "server",
+      "en": "Your closed trades, where every number can be checked.",
+      "tr": "Kapanmış işlemlerin; her sayı denetlenebilir."
+    },
+    "info:profile.card.how.0": {
+      "bayrak": "terminal",
+      "kaynak": "server",
+      "en": "Each trade is signed by the game server the moment it closes.",
+      "tr": "Her işlem kapandığı anda oyun sunucusu tarafından imzalanır."
+    },
+    "info:profile.card.how.1": {
+      "bayrak": "terminal",
+      "kaynak": "server",
+      "en": "Signed: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.",
+      "tr": "İmzalanan: piyasa, yön, kaldıraç, teminat, büyüklük, giriş ve çıkış fiyatı, açılış ve kapanış zamanı, kapanış nedeni, ödeme ve net PnL."
+    },
+    "info:profile.card.how.3": {
+      "bayrak": "terminal",
+      "kaynak": "server",
+      "en": "Percent PnL, the Fun or Ranked label, the gifted-costs flag and the cost total are signed as well.",
+      "tr": "Yüzde PnL, Fun ya da Ranked etiketi, hediye maliyet işareti ve maliyet toplamı da imzalıdır."
     }
   }
 }

@@ -195,6 +195,8 @@
       "how"
     ],
     "profile.card": [
+      "title",
+      "what",
       "how",
       "connects.here"
     ],

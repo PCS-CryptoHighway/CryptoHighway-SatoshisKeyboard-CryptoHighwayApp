@@ -1,0 +1,70 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-265.md",
+  "satirlar": [
+    {
+      "id": "info:profile.card.title",
+      "tr": "Kapanmış işlemler",
+      "en": "Closed trades",
+      "sha12": "c2282f9e1455"
+    },
+    {
+      "id": "info:profile.card.what",
+      "tr": "Kapanmış işlemlerin; her sayı bu tarayıcının kaydından gelir.",
+      "en": "Your closed trades; every number comes from this browser's record.",
+      "sha12": "8826e4cff609"
+    },
+    {
+      "id": "info:profile.card.how.0",
+      "tr": "Oyun sunucusundaki işlemler kapandıkları anda imzalanır.",
+      "en": "Trades on the game server are signed the moment they close.",
+      "sha12": "d8745fabc59f"
+    },
+    {
+      "id": "info:profile.card.how.1",
+      "tr": "Sunucunun imzaladığı alanlar: piyasa, yön, kaldıraç, teminat, büyüklük, giriş ve çıkış fiyatı, açılış ve kapanış zamanı, kapanış nedeni, ödeme ve net PnL.",
+      "en": "The server signs: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.",
+      "sha12": "7018fb4ad062"
+    },
+    {
+      "id": "info:profile.card.how.3",
+      "tr": "Yüzde PnL, Fun ya da Ranked etiketi, hediye maliyet işareti ve maliyet toplamı da sunucu kaydında imzalıdır.",
+      "en": "Percent PnL, the Fun or Ranked label, the gifted-costs flag and the cost total are signed in the server record too.",
+      "sha12": "2dfd8dbc509a"
+    },
+    {
+      "id": "info:profile.card.title (bayrak açık)",
+      "tr": "İmzalı işlemler",
+      "en": "Signed trades",
+      "sha12": "2eb83a5e8a88",
+      "kaynak": "server"
+    },
+    {
+      "id": "info:profile.card.what (bayrak açık)",
+      "tr": "Kapanmış işlemlerin; her sayı denetlenebilir.",
+      "en": "Your closed trades, where every number can be checked.",
+      "sha12": "17be76a5e62e",
+      "kaynak": "server"
+    },
+    {
+      "id": "info:profile.card.how.0 (bayrak açık)",
+      "tr": "Her işlem kapandığı anda oyun sunucusu tarafından imzalanır.",
+      "en": "Each trade is signed by the game server the moment it closes.",
+      "sha12": "ea3c55fdd855",
+      "kaynak": "server"
+    },
+    {
+      "id": "info:profile.card.how.1 (bayrak açık)",
+      "tr": "İmzalanan: piyasa, yön, kaldıraç, teminat, büyüklük, giriş ve çıkış fiyatı, açılış ve kapanış zamanı, kapanış nedeni, ödeme ve net PnL.",
+      "en": "Signed: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.",
+      "sha12": "f7318bc98a7b",
+      "kaynak": "server"
+    },
+    {
+      "id": "info:profile.card.how.3 (bayrak açık)",
+      "tr": "Yüzde PnL, Fun ya da Ranked etiketi, hediye maliyet işareti ve maliyet toplamı da imzalıdır.",
+      "en": "Percent PnL, the Fun or Ranked label, the gifted-costs flag and the cost total are signed as well.",
+      "sha12": "ff30e4b32647",
+      "kaynak": "server"
+    }
+  ]
+}
