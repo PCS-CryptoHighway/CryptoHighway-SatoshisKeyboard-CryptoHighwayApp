@@ -2,7 +2,8 @@ import { useRouterState } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useInfoSheet } from '../info/infoStore'
-import { BUILD_SHA, VERSION_POLL_MS, VERSION_URL, isBusy, isNewVersion, servedSha } from '../../core/version'
+import { useTranslation } from '../../i18n'
+import { BUILD_SHA, VERSION_POLL_MS, VERSION_URL, isBusy, isNewVersion, offerHeld, servedSha } from '../../core/version'
 import { useRealTx } from '../../store/realTx'
 import { useGame } from '../../store/store'
 
@@ -25,9 +26,11 @@ function typing(): boolean {
 
 // A newer build is on the server: offer a reload, only while the player is idle. Never reloads by itself.
 export function NewVersionToast() {
+  const { t } = useTranslation('fx')
   const screen = useRouterState({ select: (s) => s.location.pathname })
   const [waiting, setWaiting] = useState<string | null>(null) // newer sha found, not shown yet
   const [offered, setOffered] = useState<string | null>(null)
+  const [held, setHeld] = useState(false)
   const dismissed = useRef<string | null>(null)
   const input = useRef({ at: Date.now(), down: false })
   const screenRef = useRef(screen)
@@ -103,6 +106,15 @@ export function NewVersionToast() {
     return () => window.clearInterval(timer)
   }, [waiting, offered])
 
+  // After the offer: a reload mid-game would end the run, so the toast steps aside until the game is over.
+  useEffect(() => {
+    if (!offered) return
+    const check = () => setHeld(offerHeld({ screen: screenRef.current, overlay: overlayOpen(), livePlay: livePlay() }))
+    check()
+    const timer = window.setInterval(check, BUSY_RECHECK_MS)
+    return () => window.clearInterval(timer)
+  }, [offered, screen])
+
   const later = () => {
     dismissed.current = offered
     setWaiting(null)
@@ -112,7 +124,7 @@ export function NewVersionToast() {
   return (
     <div aria-live="polite" className="pointer-events-none fixed bottom-3 right-3 z-[65] w-[min(320px,calc(100vw-24px))]">
       <AnimatePresence>
-        {offered && (
+        {offered && !held && (
           <motion.div
             key={offered}
             initial={{ opacity: 0, x: 24 }}
@@ -121,14 +133,14 @@ export function NewVersionToast() {
             transition={{ type: 'spring', stiffness: 520, damping: 34 }}
             className="pointer-events-auto rounded-md border border-amber-dim bg-panel/95 px-3 py-2 font-mono text-xs text-amber shadow-xl backdrop-blur"
           >
-            <div className="font-bold tracking-wide">New version</div>
-            <div className="mt-0.5 text-amber/80">Reload to update. Your game is saved in this browser.</div>
+            <div className="font-bold tracking-wide">{t('newVersion.title')}</div>
+            <div className="mt-0.5 text-amber/80">{t('newVersion.body')}</div>
             <div className="mt-2 flex justify-end gap-2">
               <button type="button" onClick={later} className="pressable rounded-sm border border-line px-2 py-1.5 text-amber">
-                Later
+                {t('newVersion.later')}
               </button>
               <button type="button" onClick={() => window.location.reload()} className="pressable rounded-sm bg-amber px-3 py-1.5 font-bold text-ink">
-                Reload
+                {t('newVersion.reload')}
               </button>
             </div>
           </motion.div>

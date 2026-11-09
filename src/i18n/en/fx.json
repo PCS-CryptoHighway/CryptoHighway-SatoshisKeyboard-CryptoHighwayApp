@@ -66,5 +66,9 @@
   "trialUnlock.later": "Later",
   "streak.title": "Day {{days}} streak · +{{gold}} gold",
   "streak.milestone": "Day {{day}} milestone: a streak cosmetic and a badge are in your inventory.",
-  "streak.keep": "Open one position tomorrow to keep it."
+  "streak.keep": "Open one position tomorrow to keep it.",
+  "newVersion.title": "New version",
+  "newVersion.body": "Reload to update. Your game carries on where you left it.",
+  "newVersion.later": "Later",
+  "newVersion.reload": "Reload"
 }

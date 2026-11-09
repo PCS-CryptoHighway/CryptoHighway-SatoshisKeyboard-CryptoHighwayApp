@@ -10,6 +10,7 @@ import { TOKEN_ACCOUNT_RENT_SOL, rentInKeys } from '@ch/sk-core/rules/rewards'
 import type { NftInfo, WalletKind } from '../../../store/store'
 import { goldOf, h2oOf, keysOf, keysRow, keyUnitsOf, unit, usdOf } from './balances'
 import { serverTierName, UNKNOWN } from './growth'
+import { TERMINAL_SOURCE, useServerTerminal } from '../../../store/sunucu/terminal'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap, LiveRows } from './types'
 import { fmtAgoT } from '../../../i18n/ago'
@@ -19,6 +20,19 @@ import { fmtAgoT } from '../../../i18n/ago'
 type Game = LiveCtx['game']
 
 const L = liveT('liveAccount')
+const LT = liveT('liveTerminal')
+
+// The game server's signed record, as live/terminal.ts `terminal.history` reads it. The browser's own records are nobody's
+// signature (core/imza.ts): they are not counted as signed trades, and their HMAC key is not a session key shown here.
+const signedRecordRows = (): LiveRows => {
+  if (TERMINAL_SOURCE !== 'server') return []
+  const page = useServerTerminal.getState().trades?.data
+  if (!page) return []
+  return [
+    [LT('history.shown'), fmtInt(page.items.length, lang())],
+    [LT('history.signingKey'), page.items[0]?.signatureKeyId ?? '—'],
+  ]
+}
 
 // Sign-in kinds by catalog key (`liveAccount:signIn.<id>`).
 const SIGN_IN_LABEL: Partial<Record<WalletKind, string>> = {
@@ -130,12 +144,10 @@ export const ACCOUNT_LIVE: LiveMap = {
   'wallet.session': (c) => {
     const w = c.game.wallet
     if (!w) return [[L('session.session'), L('noneUntilConnect')]]
-    const last = c.game.history[0]
     return [
       [L('session.scope'), L('session.tradingOnly')],
       [L('session.timeLeft'), w.sessionExpiresAt > c.now ? fmtDuration(w.sessionExpiresAt - c.now) : L('session.passed')],
-      [L('signedTrades'), fmtInt(c.game.history.length, lang())],
-      [L('sessionKey'), last ? last.sessionKeyId.slice(0, 12) : '—'],
+      ...signedRecordRows(),
     ]
   },
   // KARAR 75 (a): no address row — the game server keeps no wallet address (sk-cuzdan); `address` stays in the catalog.
@@ -310,12 +322,8 @@ export const ACCOUNT_LIVE: LiveMap = {
     ]
   },
   'profile.card': (c) => {
+    if (TERMINAL_SOURCE === 'server') return signedRecordRows()
     const s = tradeStats(c.game)
-    const last = c.game.history[0]
-    return [
-      [L('signedTrades'), fmtInt(s.n, lang())],
-      [L('sessionKey'), last ? last.sessionKeyId.slice(0, 12) : '—'],
-      [L('profile.bestTrade'), s.best != null ? fmtPct(s.best, lang()) : '—'],
-    ]
+    return [[L('profile.bestTrade'), s.best != null ? fmtPct(s.best, lang()) : '—']]
   },
 }

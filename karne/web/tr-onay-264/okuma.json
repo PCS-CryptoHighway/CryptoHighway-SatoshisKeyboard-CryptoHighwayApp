@@ -1,0 +1,155 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-264.md + DENETIM-TR-ONAY-264b.md",
+  "satirlar": [
+    {
+      "id": "info:forge.dice.how.2",
+      "tr": "20 atıştan sonra tohum açıklanır. “Açıklanan atışları yeniden hesapla” düğmesi, defterinde o tohumla yapılan atışları tarayıcında yeniden hesaplar.",
+      "en": "After 20 rolls the seed is revealed. The “Recompute revealed rolls” button recomputes, in your browser, the rolls in your log made with it.",
+      "sha12": "ee8442f62cd8"
+    },
+    {
+      "id": "info:forge.trial.how.2",
+      "tr": "İkisini de sunucu sayar; sunucu henüz bir deneme bildirmediyse deneme klavyesinin süresini bu tarayıcı sayar.",
+      "en": "The server counts both; until it has reported a trial, this browser counts the trial keyboard's time.",
+      "sha12": "8b1c87c962b6"
+    },
+    {
+      "id": "info:profile.card.how.2",
+      "tr": "Bu web sürümü kayıtlarını bu tarayıcıda tutar ve imzalamaz, bu yüzden “İmzaları doğrula” düğmesi kapalıdır.",
+      "en": "This web version keeps your record in this browser and doesn't sign it, so “Verify signatures” stays off.",
+      "sha12": "669a5fbe277a"
+    },
+    {
+      "id": "info:profile.card.connects.here",
+      "tr": "Oyun sunucusu işlemleri Ed25519 ile imzalar; bu web sürümü onları henüz okumaz, bu yüzden buradaki kayıtlar bu tarayıcıda tutulur ve imzasızdır.",
+      "en": "The game server signs trades with Ed25519; this web version doesn't read them yet, so the records here are kept in this browser and unsigned.",
+      "sha12": "14abf42f1fda"
+    },
+    {
+      "id": "info:train.page.connects.here",
+      "tr": "Her turu, ücreti ve sonucu oyun sunucusu yürütür, sen yokken de; tarayıcın yalnız gösterir. Fiyat Binance'ten canlı gelir, hiçbir mum uydurulmaz.",
+      "en": "The game server runs every round, fee and result, even while you are away; your browser only shows them. Prices come live from Binance, and no candle is invented.",
+      "sha12": "b64863018995"
+    },
+    {
+      "id": "info:train.lesson.connects.here",
+      "tr": "Bu dersi oyun sunucusu seferlerinden seçer ve her turu tutar; hiçbir şey yalnız tarayıcında durmaz.",
+      "en": "The game server picks this lesson from your campaigns and keeps every round; nothing lives only in your browser.",
+      "sha12": "42984982499d"
+    },
+    {
+      "id": "info:profile.card.how.2 (bayrak açık)",
+      "tr": "“İmzaları doğrula” düğmesi her imzayı tarayıcında denetler. İmzalı bir sayıyı değiştirirsen imzası tutmaz.",
+      "en": "“Verify signatures” checks every signature in your browser. Change a signed number and its signature fails.",
+      "sha12": "afa410b93085"
+    },
+    {
+      "id": "info:profile.card.connects.here (bayrak açık)",
+      "tr": "Oyun sunucusunda Ed25519 ile imzalanır; tarayıcın her imzayı sunucunun açık anahtarıyla kendisi denetler.",
+      "en": "Signed on the game server with Ed25519; your browser checks each signature itself with the server's public key.",
+      "sha12": "5c9773e693cf"
+    },
+    {
+      "id": "trainScreen:kart.oynanmiyor",
+      "tr": "TARAYICIDA HENÜZ OYNANMIYOR",
+      "en": "NOT PLAYABLE IN THE BROWSER YET",
+      "sha12": "a3c6e371746e"
+    },
+    {
+      "id": "arcadeScreen:header.kicker",
+      "tr": "ARCADE · {{n}} HAVUZ · FUN MODÜLÜ",
+      "en": "ARCADE · {{n}} POOLS · FUN MODULE",
+      "sha12": "8a1293aae7e1"
+    },
+    {
+      "id": "arcadeScreen:header.kickerNoCount",
+      "tr": "ARCADE · FUN MODÜLÜ",
+      "en": "ARCADE · FUN MODULE",
+      "sha12": "b605e9adb6fb"
+    },
+    {
+      "id": "arcadeScreen:filter.all",
+      "tr": "HEPSİ",
+      "en": "ALL",
+      "sha12": "32fc90fb388a"
+    },
+    {
+      "id": "fx:newVersion.title",
+      "tr": "Yeni sürüm",
+      "en": "New version",
+      "sha12": "87206f3489c2"
+    },
+    {
+      "id": "fx:newVersion.body",
+      "tr": "Güncellemek için yenile. Oyunun kaldığı yerden sürer.",
+      "en": "Reload to update. Your game carries on where you left it.",
+      "sha12": "d9847a172d4c"
+    },
+    {
+      "id": "fx:newVersion.later",
+      "tr": "Sonra",
+      "en": "Later",
+      "sha12": "765eb2f15309"
+    },
+    {
+      "id": "fx:newVersion.reload",
+      "tr": "Yenile",
+      "en": "Reload",
+      "sha12": "63cd725787a8"
+    },
+    {
+      "id": "community:council.outScope.def",
+      "tr": "Ekonomi, yeni eşyalar ve kademeler, Ranked piyasa takımı, yeni oyuncu deneyimi.",
+      "en": "The economy, new items and tiers, the Ranked market set, the new-player experience.",
+      "sha12": "c87ab8810cc7"
+    },
+    {
+      "id": "community:vote.forgeKeys",
+      "tr": "REFORGE KEYS",
+      "en": "REFORGE KEYS",
+      "sha12": "5edb28872ffa"
+    },
+    {
+      "id": "community:vote.forgeKeysSub",
+      "tr": "klavyelerin için Quantum Reforge'da harcanan",
+      "en": "spent on your keyboards' reforge",
+      "sha12": "58ea2a8659cc"
+    },
+    {
+      "id": "community:vote.topic.markets",
+      "tr": "RANKED PİYASA TAKIMI",
+      "en": "RANKED MARKET SET",
+      "sha12": "cd5d0cf9dc88"
+    },
+    {
+      "id": "community:vote.dlForge",
+      "tr": "Reforge KEYS",
+      "en": "Reforge KEYS",
+      "sha12": "da5485a4d437"
+    },
+    {
+      "id": "community:vote.noWeight",
+      "tr": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok. Oy vermek için KEYS kilitle.",
+      "en": "No weight yet: your keyboards have no reforge KEYS. Lock KEYS to vote.",
+      "sha12": "980001634d27"
+    },
+    {
+      "id": "community:vote.refused.NO_WEIGHT",
+      "tr": "Henüz ağırlık yok: ağırlık, bir klavyenin Reforge KEYS'i ya da burada kilitlenen KEYS'tir.",
+      "en": "No weight yet: weight is a keyboard's reforge KEYS or KEYS locked here.",
+      "sha12": "4b553b96d4ed"
+    },
+    {
+      "id": "community:vote.noWeightNoKeys",
+      "tr": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok, kilitlenecek KEYS de henüz oyunda yok.",
+      "en": "No weight yet: your keyboards have no reforge KEYS, and KEYS are not in the game to lock.",
+      "sha12": "7a33dd2fa65e"
+    },
+    {
+      "id": "community:vote.lockClosed",
+      "tr": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın, klavyelerinin Reforge KEYS'idir.",
+      "en": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards' reforge KEYS.",
+      "sha12": "7c725d306812"
+    }
+  ]
+}

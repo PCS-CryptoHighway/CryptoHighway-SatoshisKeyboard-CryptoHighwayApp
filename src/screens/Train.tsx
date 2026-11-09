@@ -63,7 +63,7 @@ function Today({ lesson }: { lesson: LessonCard }) {
         {state && <span className="shrink-0">{state}</span>}
       </div>
       {lesson.condition && <Line>{lesson.condition}</Line>}
-      {lesson.playerState !== 'kilitli' && !playablePattern(lesson.pattern) && <Line>{w.t('kart.guncelle')}</Line>}
+      {lesson.playerState !== 'kilitli' && !playablePattern(lesson.pattern) && <Line>{w.t('trainScreen:kart.oynanmiyor')}</Line>}
       {lesson.playerState !== 'kilitli' && playablePattern(lesson.pattern) && (
         // M0 CONTINUE → `train-lessons`: the button opens the lesson list; the card's START opens the player.
         <Link to="/train/lessons" className="mt-1 flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber hover:bg-amber/20">

@@ -111,9 +111,9 @@ describe('D Â· the Turkish drafts wait only for what is pending, against todayâ€
     expect(pending.arcadeScreen ?? []).not.toContain('board.empty')
   })
 
-  it('D6 vacuum floor (Blok 131: 17 draft files, 70 rows waiting)', () => {
+  it('D6 vacuum floor (Blok 131: 17 draft files, 70 rows waiting; X92, TR read 264: nine left, 51 rows)', () => {
     expect(Object.keys(drafts).length).toBeGreaterThanOrEqual(15)
-    expect(Object.values(drafts).reduce((n, r) => n + Object.keys(r).length, 0)).toBeGreaterThanOrEqual(60)
+    expect(Object.values(drafts).reduce((n, r) => n + Object.keys(r).length, 0)).toBeGreaterThanOrEqual(50)
   })
 
   it('D6 the detectors bite on synthetic stale input', () => {

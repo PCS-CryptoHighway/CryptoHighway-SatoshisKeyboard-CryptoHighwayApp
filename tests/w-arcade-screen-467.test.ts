@@ -172,8 +172,8 @@ describe('S · Arcade.tsx draws the server, nothing of its own', () => {
     expect(SRC).toMatch(/useWatchSymbols\(served\.length > 0 \? served\.map\(\(p\) => p\.symbol\) : \[DESK_WITHOUT_LIST\.symbol\]\)/)
     // A stock market out of coverage: the US exchange chip waits for a served stock pool, and no count is written here.
     expect(SRC).toMatch(/served\.some\(\(p\) => p\.stock\) && \(/)
-    expect(SRC).toMatch(/t\('header\.kicker', \{ n: poolCount \}\)/)
-    expect(SRC).toMatch(/t\('filter\.all', \{ n: poolCount \}\)/)
+    expect(SRC).toMatch(/list\?\.data \? t\('header\.kicker', \{ n: served\.length \}\) : t\('header\.kickerNoCount'\)/)
+    expect(SRC).toMatch(/t\('filter\.all'\)/)
   })
 
   it('S6 · the board draws the server rows, its "me" and its players; no reward column', () => {

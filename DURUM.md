@@ -2,6 +2,17 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X92 — dal `sk-x92` (X91 41ac1a1 üstünde) · TR Onay 264 + 264b yazımı · orkestra d33a3228 · **main'e orkestra alır**
+
+- **Baytlar:** kayıt `karne/web/tr-onay-264/okuma.json`, 25 satır, sha'lar Onay dosyasıyla eşit, defter boş. Web override: `forge.dice.how.2` · `forge.trial.how.2` · `train.page` · `train.lesson` (telefon → tarayıcı) · `profile.card.how.2`, `.connects.here` (kapalı build). `sunucu-satirlari` bayrak `terminal`: aynı iki profil satırı, açık bayt. `community` 9 satır `tr-pending`den çıktı (`piyasa takımı`). **`vote.lead`, `vote.nextSet` ölü, yazılmadı: silme adayı** (KARAR 132).
+- **Train:** `trainScreen:kart.oynanmiyor` (5 çağrı); `train:kart.guncelle` Server baytı olarak katalogda, web çizmez. `w-train-518` listesi ve yorumu aynı commit'te.
+- **`account.ts`:** yerel kayıt artık «İmzalı işlemler» + «Seans anahtarı» sayılmıyor (`imza.ts`). Bayrak açık: sunucu kaydı (`liveTerminal` etiketleri). `liveAccount:signedTrades`, `sessionKey` çağrısız kaldı.
+- **Arcade:** kicker `list.data.pools.length`, liste yoksa `kickerNoCount`; `filter.all` sayısız. Sabit 22 kalktı.
+- **`NewVersionToast`:** i18n `fx:newVersion.*`. Teklif çıktıktan sonra 2 sn'de bir ve ekran değişince denetlenir (`offerHeld`): oyun ekranında, overlay'de, canlı oyunda gizli. Dokunuş gizlemez (Yenile bir dokunuş).
+- **Bulunan kusur (önizlemede):** ders kartı süresi ham anahtar `kart.sure` yazıyordu (Server grubu çoğula geçmiş, çağrıda `count` yoktu); düzeldi. 375'te rozet + süre + yeni cümle tek satıra sığmıyordu, satır `flex-wrap`.
+- **Kapsam dışı:** `council.power.how.2`, `vote.markets.what` Server satırları; web tek başına inerse aynı ekranda «piyasa kümesi» + «piyasa takımı» yan yana durur (264b iniş şartı). Açık kalan: `forge.trial.how.1`, `profile.card.how.0/1/3` (264 Sıradaki).
+- Kanıt: vitest tam **0 kırmızı** · tsc 0 · build 0 · `info-tr-al --check` ve `train-sozlesme --check` eş. Kare `../X92-kare/web/` (Arcade, Vote, Council, Profile × 320/375/390/1440 × EN/TR) ve `onizleme/` (geçici sayfa, repoda yok: Train satırları, üç ⓘ sayfası, iki build). **Ölçülemedi:** oturumlu Train, Fairness, Vote diyaloğu gerçek ekranı; toast canlı akışı (dev build'de `BUILD_SHA` sorgulanmıyor); rozetli hâl yalnız önizlemede.
+
 ## 2026-11-09 · Web X91 — dal `sk-x91` (taban `origin/main` 9fb605b) · Arcade kartları yalnız Server listesinden + X76-W C maddeleri · orkestra d33a3228 · **main'e orkestra alır**
 
 - **Kök:** web kartları `sk-core` tasarım tablosundan çiziyordu (22 havuz, 10 piyasa). Server yalnız kapsamdaki 12 havuzu yayınlıyor; kapsam dışı piyasa «listelenmez ve OFFLINE diye de gösterilmez» (`market/arcade-yayini.ts`). Oturumsuz ekranda Apple, NVIDIA, SpaceX, KEYS, H2O kırmızı OFFLINE görünüyordu.

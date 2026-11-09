@@ -15,5 +15,6 @@
   "unit.s": "{{n}}S",
   "unit.m": "{{n}}M",
   "unit.h": "{{n}}H",
-  "unit.d": "{{n}}D"
+  "unit.d": "{{n}}D",
+  "kart.oynanmiyor": "NOT PLAYABLE IN THE BROWSER YET"
 }

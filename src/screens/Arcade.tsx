@@ -427,8 +427,6 @@ export function Arcade() {
 
   const pool: DeskPool = served.find((p) => p.id === selectedId) ?? served[0] ?? DESK_WITHOUT_LIST
   const visible = served.filter((p) => filter === 'all' || p.roundMs === filter)
-  // Ready for Onay 264: the kicker and the ALL chip can say `{{n}}`; their bytes don't yet.
-  const poolCount = list?.data ? served.length : undefined
   const exchangeOpen = usMarketOpen(now) || usForced
   const change = nextUsMarketChange(now)
 
@@ -468,7 +466,7 @@ export function Arcade() {
         <header className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="flex items-center gap-1.5 text-[10px] tracking-[0.35em] text-amber-dim">
-              {t('header.kicker', { n: poolCount })} <Info id="arcade.page" />
+              {list?.data ? t('header.kicker', { n: served.length }) : t('header.kickerNoCount')} <Info id="arcade.page" />
             </p>
             <h1 className="font-forge text-3xl font-bold text-amber sm:text-4xl">{t('header.title')}</h1>
           </div>
@@ -492,7 +490,7 @@ export function Arcade() {
               onPointerDown={() => setFilter(f)}
               className={`rounded-sm border px-2.5 py-1 text-[11px] tracking-[0.15em] ${filter === f ? 'border-amber bg-amber/10 text-amber' : 'border-line text-amber-dim hover:border-amber-dim'}`}
             >
-              {f === 'all' ? t('filter.all', { n: poolCount }) : minutes(t, f)}
+              {f === 'all' ? t('filter.all') : minutes(t, f)}
             </button>
           ))}
           <Link to="/events" className="ml-auto rounded-sm border border-data-dim px-2.5 py-1 text-[11px] tracking-[0.15em] text-data hover:border-data">

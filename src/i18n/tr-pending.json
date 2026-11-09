@@ -92,17 +92,8 @@
     "record.received"
   ],
   "community": [
-    "council.outScope.def",
     "vote.lead",
-    "vote.forgeKeys",
-    "vote.forgeKeysSub",
-    "vote.topic.markets",
-    "vote.nextSet",
-    "vote.dlForge",
-    "vote.noWeight",
-    "vote.refused.NO_WEIGHT",
-    "vote.noWeightNoKeys",
-    "vote.lockClosed"
+    "vote.nextSet"
   ],
   "eventsScreen": [
     "list.loading"

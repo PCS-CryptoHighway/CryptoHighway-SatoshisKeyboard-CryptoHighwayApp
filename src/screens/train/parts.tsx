@@ -93,7 +93,7 @@ export function useTrainWords() {
   return {
     t,
     kind: (k: LessonKind) => (['KARAR', 'ALGI', 'BILGI'].includes(k) ? t(`kart.tur.${k}`) : UNKNOWN_WORD),
-    length: (l: LessonCard['length']) => (l ? t('kart.sure', { p1: intervalLabel(l.interval), p2: l.rounds }) : null),
+    length: (l: LessonCard['length']) => (l ? t('kart.sure', { p1: intervalLabel(l.interval), p2: l.rounds, count: l.rounds }) : null),
     // One word for the player's state; `devam` = an open campaign; `kilitli` speaks through its condition line.
     playerState: (s: PlayerState) => (s === 'acik' ? t('durum.acik') : s === 'bitti' ? t('durum.bitti') : s === 'devam' ? `${t('etiket.sefer')} · ${t('durum.acik')}` : null),
     round: (s: RoundState): string =>

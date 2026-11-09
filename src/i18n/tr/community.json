@@ -105,5 +105,14 @@
   "vote.advisory": "Topluluk oy verir; sonucu uygulamak şirketin kararıdır ve şirket bunu açıkça söyler.",
   "vote.keysUnit": "KEYS",
   "vote.lockNoteServer": "Kilitlenen KEYS oylama bitene kadar (Pazartesi 00:00 UTC) bakiyenden çıkar, sonra geri gelir. Erken çıkış yok.",
-  "vote.leadServer": "Yalnız ekonomiye dokunmayan konular. Her haftanın önerilerini oyunun yapımcıları yazar; cevabı KEYS'in tartar ve sonuç bir tavsiyedir."
+  "vote.leadServer": "Yalnız ekonomiye dokunmayan konular. Her haftanın önerilerini oyunun yapımcıları yazar; cevabı KEYS'in tartar ve sonuç bir tavsiyedir.",
+  "council.outScope.def": "Ekonomi, yeni eşyalar ve kademeler, Ranked piyasa takımı, yeni oyuncu deneyimi.",
+  "vote.forgeKeys": "REFORGE KEYS",
+  "vote.forgeKeysSub": "klavyelerin için Quantum Reforge'da harcanan",
+  "vote.topic.markets": "RANKED PİYASA TAKIMI",
+  "vote.dlForge": "Reforge KEYS",
+  "vote.noWeight": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok. Oy vermek için KEYS kilitle.",
+  "vote.refused.NO_WEIGHT": "Henüz ağırlık yok: ağırlık, bir klavyenin Reforge KEYS'i ya da burada kilitlenen KEYS'tir.",
+  "vote.noWeightNoKeys": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok, kilitlenecek KEYS de henüz oyunda yok.",
+  "vote.lockClosed": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın, klavyelerinin Reforge KEYS'idir."
 }

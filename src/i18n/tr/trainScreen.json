@@ -15,5 +15,6 @@
   "unit.s": "{{n}}SN",
   "unit.m": "{{n}}DK",
   "unit.h": "{{n}}SA",
-  "unit.d": "{{n}}GÜN"
+  "unit.d": "{{n}}GÜN",
+  "kart.oynanmiyor": "TARAYICIDA HENÜZ OYNANMIYOR"
 }

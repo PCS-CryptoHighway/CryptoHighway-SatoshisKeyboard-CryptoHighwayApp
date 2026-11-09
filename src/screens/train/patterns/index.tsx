@@ -31,12 +31,12 @@ export function PatternSlot(props: PatternProps) {
   return View ? <View {...props} /> : <PatternSkeleton />
 }
 
-// iOS SKKalipIskeleti, RN X66: drawn while a campaign is open (opened elsewhere), so it says update, not «no lesson».
+// iOS SKKalipIskeleti, RN X66: drawn while a campaign is open (opened elsewhere), so it says not playable here, not «no lesson».
 export function PatternSkeleton() {
   const w = useTrainWords()
   return (
     <div className="rounded-lg border border-line bg-panel p-3" data-train-pattern-skeleton>
-      <Line>{w.t('kart.guncelle')}</Line>
+      <Line>{w.t('trainScreen:kart.oynanmiyor')}</Line>
     </div>
   )
 }

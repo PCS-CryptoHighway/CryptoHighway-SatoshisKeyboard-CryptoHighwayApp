@@ -187,6 +187,22 @@
       "connects.here",
       "what",
       "how"
+    ],
+    "forge.dice": [
+      "how"
+    ],
+    "forge.trial": [
+      "how"
+    ],
+    "profile.card": [
+      "how",
+      "connects.here"
+    ],
+    "train.page": [
+      "connects.here"
+    ],
+    "train.lesson": [
+      "connects.here"
     ]
   },
   "keys": {

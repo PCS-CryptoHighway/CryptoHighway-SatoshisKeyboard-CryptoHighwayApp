@@ -33,7 +33,7 @@ describe('X81', () => {
     const reg = read('src/screens/train/patterns/index.tsx')
     expect(reg.match(/: SignalCampaign/g)).toHaveLength(1)
     expect(read('src/screens/train/parts.tsx')).toMatch(/PLAYABLE_PATTERNS: readonly string\[\] = \['sinyal-seferi'\]/)
-    expect(reg).toMatch(/w\.t\('kart\.guncelle'\)/)
+    expect(reg).toMatch(/w\.t\('trainScreen:kart\.oynanmiyor'\)/)
     const player = read('src/screens/train/LessonPlayer.tsx')
     expect(player).toMatch(/disabled=\{locked \|\| player\.busy \|\| !playable\}/)
     expect(player).toMatch(/disabled=\{player\.busy \|\| !playablePattern\(lesson\.pattern\)\}/)

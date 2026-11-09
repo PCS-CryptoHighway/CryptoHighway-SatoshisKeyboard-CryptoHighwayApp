@@ -247,7 +247,8 @@ describe('T5 the texts are the server groups, verbatim', () => {
     expect(groups).toContain("'train'")
     for (const g of ['cip', 'm3']) expect(copies).not.toContain(`'${g}'`)
   })
-  // Every trainScreen line except the four unit words is the Server's own byte (cip · m3 · terminal groups).
+  // Every trainScreen line except the four unit words and `kart.oynanmiyor` (the web's own sentence, TR read 264) is the
+  // Server's own byte (cip · m3 · terminal groups).
   const FROM_SERVER: Record<string, [string, string]> = {
     title: ['cip', 'train'], signal: ['cip', 'signal'], openLong: ['m3', 'piyasa.bilet.longAc'], openShort: ['m3', 'piyasa.bilet.shortAc'],
     entry: ['m3', 'piyasa.grafik.giris'], buy: ['m3', 'piyasa.emir.al'], sell: ['m3', 'piyasa.emir.sat'], ledgerEmpty: ['m3', 'durum.bos'],
@@ -256,7 +257,7 @@ describe('T5 the texts are the server groups, verbatim', () => {
   it('trainScreen lines equal the Server bytes (when a Server checkout is next to the web one)', () => {
     for (const lang of ['en', 'tr']) {
       const screen = JSON.parse(read(`src/i18n/${lang}/trainScreen.json`)) as Record<string, string>
-      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
+      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'kart.oynanmiyor', 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
       for (const [k, [g, sk]] of Object.entries(FROM_SERVER)) {
         const f = join(SERVER, 'src/content/sk/i18n', lang, `${g}.json`)
         if (!existsSync(f)) {

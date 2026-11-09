@@ -1,5 +1,5 @@
 {
-  "not": "X78b: lines true only in a build whose flag opens the server read. The catalogs hold the flag-closed line (true in that build); i18n/sunucuSatirlari.ts swaps these in when the flag is open. crowd = VITE_SK_CROWD=server, terminal = VITE_SK_TERMINAL=server, ikisi = both. kaynak server = Server c0aa922c approved bytes; onay-262 = TR read 262.",
+  "not": "X78b: lines true only in a build whose flag opens the server read. The catalogs hold the flag-closed line (true in that build); i18n/sunucuSatirlari.ts swaps these in when the flag is open. crowd = VITE_SK_CROWD=server, terminal = VITE_SK_TERMINAL=server, ikisi = both. kaynak server = Server c0aa922c approved bytes; onay-262 / onay-264 = TR reads 262, 264.",
   "satirlar": {
     "info:arena.page.connects.here": {
       "bayrak": "crowd",
@@ -114,6 +114,18 @@
       "kaynak": "onay-262",
       "en": "No real players on this board yet.",
       "tr": "Bu tabloda henüz gerçek oyuncu yok."
+    },
+    "info:profile.card.how.2": {
+      "bayrak": "terminal",
+      "kaynak": "onay-264",
+      "en": "“Verify signatures” checks every signature in your browser. Change a signed number and its signature fails.",
+      "tr": "“İmzaları doğrula” düğmesi her imzayı tarayıcında denetler. İmzalı bir sayıyı değiştirirsen imzası tutmaz."
+    },
+    "info:profile.card.connects.here": {
+      "bayrak": "terminal",
+      "kaynak": "onay-264",
+      "en": "Signed on the game server with Ed25519; your browser checks each signature itself with the server's public key.",
+      "tr": "Oyun sunucusunda Ed25519 ile imzalanır; tarayıcın her imzayı sunucunun açık anahtarıyla kendisi denetler."
     }
   }
 }

@@ -72,7 +72,7 @@ export function LessonCardView({ lesson }: { lesson: LessonCard }) {
         {lesson.playerState === 'kilitli' ? (
           <Line>{lesson.condition ?? w.t('hata.LESSON_LOCKED')}</Line>
         ) : (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {length && <span className="truncate text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">{length}</span>}
             {lesson.playerState === 'bitti' && <Badge>{w.t('durum.bitti')}</Badge>}
             {lesson.playerState === 'devam' && (
@@ -90,7 +90,7 @@ export function LessonCardView({ lesson }: { lesson: LessonCard }) {
                 {w.t('eylem.basla')}
               </Link>
             ) : (
-              <span className="shrink-0 text-[10px] tracking-[0.15em] text-amber-dim">{w.t('kart.guncelle')}</span>
+              <span className="shrink-0 text-[10px] tracking-[0.15em] text-amber-dim">{w.t('trainScreen:kart.oynanmiyor')}</span>
             )}
           </div>
         )}

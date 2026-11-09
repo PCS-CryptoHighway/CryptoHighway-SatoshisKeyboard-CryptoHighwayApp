@@ -75,7 +75,7 @@ function Start({ lesson, player }: { lesson: LessonDetail; player: Player }) {
         onClick={() => void player.start()}
         className="flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber enabled:hover:bg-amber/20 disabled:border-line disabled:bg-transparent disabled:text-amber-dim"
       >
-        {playable ? w.t('eylem.basla') : w.t('kart.guncelle')}
+        {playable ? w.t('eylem.basla') : w.t('trainScreen:kart.oynanmiyor')}
       </button>
       {locked && <Line>{lesson.condition ?? w.t('hata.LESSON_LOCKED')}</Line>}
       {player.failure && <FailureLine failure={player.failure} tone={failureTone(player.failure)}>{w.failure(player.failure, player.lockedCondition)}</FailureLine>}
@@ -100,7 +100,7 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
           onClick={() => void player.start()}
           className="flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber enabled:hover:bg-amber/20 disabled:opacity-60"
         >
-          {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('kart.guncelle')}
+          {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('trainScreen:kart.oynanmiyor')}
         </button>
       )}
       <Ledger rounds={campaign.rounds} />

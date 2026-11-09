@@ -334,6 +334,73 @@
         null,
         null
       ]
+    },
+    "forge.dice": {
+      "how": [
+        null,
+        null,
+        "After 20 rolls the seed is revealed. The “Recompute revealed rolls” button recomputes, in your browser, the rolls in your log made with it.",
+        null
+      ],
+      "tr": {
+        "durum": "onayli",
+        "how": [
+          null,
+          null,
+          "20 atıştan sonra tohum açıklanır. “Açıklanan atışları yeniden hesapla” düğmesi, defterinde o tohumla yapılan atışları tarayıcında yeniden hesaplar.",
+          null
+        ]
+      }
+    },
+    "forge.trial": {
+      "how": [
+        null,
+        null,
+        "The server counts both; until it has reported a trial, this browser counts the trial keyboard's time."
+      ],
+      "tr": {
+        "durum": "onayli",
+        "how": [
+          null,
+          null,
+          "İkisini de sunucu sayar; sunucu henüz bir deneme bildirmediyse deneme klavyesinin süresini bu tarayıcı sayar."
+        ]
+      }
+    },
+    "profile.card": {
+      "how": [
+        null,
+        null,
+        "This web version keeps your record in this browser and doesn't sign it, so “Verify signatures” stays off.",
+        null,
+        null
+      ],
+      "connects.here": "The game server signs trades with Ed25519; this web version doesn't read them yet, so the records here are kept in this browser and unsigned.",
+      "tr": {
+        "durum": "onayli",
+        "how": [
+          null,
+          null,
+          "Bu web sürümü kayıtlarını bu tarayıcıda tutar ve imzalamaz, bu yüzden “İmzaları doğrula” düğmesi kapalıdır.",
+          null,
+          null
+        ],
+        "connects.here": "Oyun sunucusu işlemleri Ed25519 ile imzalar; bu web sürümü onları henüz okumaz, bu yüzden buradaki kayıtlar bu tarayıcıda tutulur ve imzasızdır."
+      }
+    },
+    "train.page": {
+      "connects.here": "The game server runs every round, fee and result, even while you are away; your browser only shows them. Prices come live from Binance, and no candle is invented.",
+      "tr": {
+        "durum": "onayli",
+        "connects.here": "Her turu, ücreti ve sonucu oyun sunucusu yürütür, sen yokken de; tarayıcın yalnız gösterir. Fiyat Binance'ten canlı gelir, hiçbir mum uydurulmaz."
+      }
+    },
+    "train.lesson": {
+      "connects.here": "The game server picks this lesson from your campaigns and keeps every round; nothing lives only in your browser.",
+      "tr": {
+        "durum": "onayli",
+        "connects.here": "Bu dersi oyun sunucusu seferlerinden seçer ve her turu tutar; hiçbir şey yalnız tarayıcında durmaz."
+      }
     }
   }
 }

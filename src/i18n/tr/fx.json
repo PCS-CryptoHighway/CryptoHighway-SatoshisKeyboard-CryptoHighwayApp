@@ -60,5 +60,9 @@
   "trialUnlock.later": "Sonra",
   "streak.title": "Daily Streak {{days}}. gün · +{{gold}} gold",
   "streak.milestone": "{{day}}. gün kilometre taşı: bir Daily Streak kozmetiği ve bir rozet envanterinde.",
-  "streak.keep": "Seriyi korumak için yarın bir pozisyon aç."
+  "streak.keep": "Seriyi korumak için yarın bir pozisyon aç.",
+  "newVersion.title": "Yeni sürüm",
+  "newVersion.body": "Güncellemek için yenile. Oyunun kaldığı yerden sürer.",
+  "newVersion.later": "Sonra",
+  "newVersion.reload": "Yenile"
 }

@@ -227,8 +227,10 @@ describe('R5 · web-overrides.json says the straight apostrophe (KARAR 91)', () 
     const goneX78 = new Set(['arcade.page', 'arcade.feed', 'arcade.board', 'craft.team', 'craft.ghost', 'manip.page', 'manip.copies', 'manip.market', 'manip.book', 'manip.whale', 'manip.records', 'manip.board'])
     const gone = (p: string) => goneX78.has(p.split('/')[2] ?? '') || /^\/pages\/landing\.prototype\/(tr\/)?connects\.here$/.test(p)
     const addedX78 = (p: string) => /^\/pages\/(btcfall\.page\/(tr\/)?tradeoffs|btcfall\.score\/(tr\/)?(what|how))(\/|$)/.test(p)
+    // Web X92 (TR reads 264, 264b): the «browser» lines of five pages.
+    const addedX92 = (p: string) => /^\/pages\/(forge\.dice|forge\.trial|profile\.card|train\.page|train\.lesson)\//.test(p)
     const cur = now()
-    expect([...cur.keys()].filter((p) => !later(p) && !addedX78(p))).toEqual(base.map(([p]) => p).filter((p) => !gone(p)))
+    expect([...cur.keys()].filter((p) => !later(p) && !addedX78(p) && !addedX92(p))).toEqual(base.map(([p]) => p).filter((p) => !gone(p)))
     for (const [p, v] of base) {
       if (gone(p)) continue
       if (appended.has(p)) expect(cur.get(p)!.startsWith(v.replaceAll('’', "'")), p).toBe(true)

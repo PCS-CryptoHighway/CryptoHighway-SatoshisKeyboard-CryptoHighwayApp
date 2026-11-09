@@ -44,3 +44,9 @@ export function isBusy(s: BusySnapshot): boolean {
   if (s.now - s.lastInputAt < QUIET_MS) return true
   return PLAY_SCREENS.some((p) => s.screen === p || s.screen.startsWith(`${p}/`))
 }
+
+// Once offered, the toast only steps aside while a game is on the screen: the player's own taps and typing don't hide it
+// (the Reload button is a tap), so the input fields of isBusy are left out.
+export function offerHeld(s: Pick<BusySnapshot, 'screen' | 'overlay' | 'livePlay'>): boolean {
+  return isBusy({ ...s, typing: false, pointerDown: false, lastInputAt: Number.NEGATIVE_INFINITY, now: 0 })
+}

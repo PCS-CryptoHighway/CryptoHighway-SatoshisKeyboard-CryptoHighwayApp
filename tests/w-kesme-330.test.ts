@@ -197,7 +197,14 @@ const ADDED_467: Readonly<Record<string, readonly string[]>> = {
 // `trainScreen` the Train screens' lines (w-train-518 T5 pins them to the Server bytes). Neither carried ’.
 const ADDED_FILES_518: readonly string[] = ['train.json', 'trainScreen.json']
 // Web X78b (C4; TR read 262): Vote and Hall share one duration line, with its units in the catalog.
-const ADDED_X78 = (f: string, k: string) => f === 'community.json' && k === 'span.dhm'
+// Web X92 (TR reads 264, 264b): new keys, none carried ’; the Arcade kicker and ALL chip reworded to carry no fixed count.
+const ADDED_X92: Readonly<Record<string, RegExp>> = {
+  'community.json': /^(council\.outScope\.def|vote\.(forgeKeys|forgeKeysSub|topic\.markets|dlForge|noWeight|refused\.NO_WEIGHT|noWeightNoKeys|lockClosed))$/,
+  'arcadeScreen.json': /^header\.kickerNoCount$/,
+  'fx.json': /^newVersion\./,
+}
+const REWORDED_X92: readonly string[] = LANGS.flatMap((lang) => [`${lang}/arcadeScreen.json header.kicker`, `${lang}/arcadeScreen.json filter.all`])
+const ADDED_X78 = (f: string, k: string) => (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k)
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
@@ -287,10 +294,10 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
-        expect(Object.keys(now).filter((k) => !ADDED_X78(f, k) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }
