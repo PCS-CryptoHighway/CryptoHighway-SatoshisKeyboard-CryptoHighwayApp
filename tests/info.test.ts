@@ -70,9 +70,10 @@ describe('info sheets: server catalog parity', () => {
   // Server f7b4404f: 252 pages (Server-3 added the 36 overlay sheets and 12 CH screen sheets, both hand-written).
   // Server fd29bfd7 (`sk` 935f55a2 + `sk-canli-dil`, web canli-dil): 267 — the 15 hand-written Train sheets.
   // Web X73-W: 274 — the mirror moved de3ae23c → c0aa922c: the Server's 7 new Train lesson sheets train.ders.p09–p15.
-  it('has all 274 server pages, each in one group (hand-written ch + overlay + train · btcfall outside the index count)', () => {
+  // Web X99: 277 — the mirror moved c0aa922c → 4eb7a436: the Server's 3 Train lesson sheets train.ders.p16–p18 (Onay 261).
+  it('has all 277 server pages, each in one group (hand-written ch + overlay + train · btcfall outside the index count)', () => {
     expect(ids.length).toBe(source.pages)
-    expect(source.pages).toBe(274)
+    expect(source.pages).toBe(277)
     expect(new Set(ids.map((id) => INFO[id as InfoId].group)).size).toBe(source.groups)
     expect(source.handWrittenGroups).toEqual(['ch', 'overlay', 'train'])
     expect(ids.filter((id) => INFO[id as InfoId].group === 'overlay')).toHaveLength(36)

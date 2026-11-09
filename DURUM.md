@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-09 · Web X99 — ⓘ aynası Server 4eb7a436 · dal `sk-x99` (main 1a903fc) · **push yok, main'e orkestra alır**
+
+- **Üreteç (`info-tr-al`, yeni bayt yok):** istenen TR `council.power.how.2` «Ranked piyasa takımı» · TR+EN `vote.markets.what`. Ayna c0aa922c'daydı, `--check` için tüm fark geldi: 60 satır `train.ders.p16–p18` EN+TR (Onay 261; iOS aynasıyla bayt bayt eş) + `structure.json` 3 kimlik + TR `packs.odds.connects.here` «Klavye Reforge işlemiyle» (Server X69). 277 sayfa.
+- **Testler:** 11 dosyada pin c0aa922c → 4eb7a436, sayfa 274 → 277, `w-kesme-330` listesi p16–p18'i kapsar.
+- **Kanıt:** `info-tr-al --check` 0 stale · Vitest 174 dosya, 1832 yeşil, 7 skip · `npm run build` (tsc + vite + crowd-guard) yeşil · ad taraması 0. Kare alınmadı.
+
 ## 2026-11-09 · Web X92 — dal `sk-x92` (X91 41ac1a1 üstünde) · TR Onay 264 + 264b yazımı · orkestra d33a3228 · **main'e orkestra alır**
 
 - **Baytlar:** kayıt `karne/web/tr-onay-264/okuma.json`, 25 satır, sha'lar Onay dosyasıyla eşit, defter boş. Web override: `forge.dice.how.2` · `forge.trial.how.2` · `train.page` · `train.lesson` (telefon → tarayıcı) · `profile.card.how.2`, `.connects.here` (kapalı build). `sunucu-satirlari` bayrak `terminal`: aynı iki profil satırı, açık bayt. `community` 9 satır `tr-pending`den çıktı (`piyasa takımı`). **`vote.lead`, `vote.nextSet` ölü, yazılmadı: silme adayı** (KARAR 132).

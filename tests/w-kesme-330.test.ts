@@ -303,11 +303,11 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
       }
     })
   }
-  it('X73-W: the info.json keys the mirror added are exactly the seven new Train lesson sheets (train.ders.p09–p15)', () => {
+  it('X73-W: the info.json keys the mirror added are exactly the new Train lesson sheets (train.ders.p09–p15; Web X99 adds p16–p18 at Server 4eb7a436)', () => {
     for (const lang of LANGS) {
       const added = ADDED_X73[`${lang}/info.json`] ?? []
       expect(added.length, lang).toBeGreaterThan(0)
-      expect(added.filter((k) => !/^train\.ders\.p(09|1[0-5])\./.test(k)), lang).toEqual([])
+      expect(added.filter((k) => !/^train\.ders\.p(09|1[0-8])\./.test(k)), lang).toEqual([])
     }
   })
   it('no mark-only line joined the unapproved ledger', () => {
