@@ -33,7 +33,7 @@
   "strike.refused.MASTER_LEVEL": "Master'ın seviyesi {{level}}. Önce Master'ı reforge et: hiçbir eşya onun seviyesini geçemez; önce Master'a vur, sonra eşyaya.",
   "strike.refused.MASTER_TIER": "{{tier}} klavye için önce {{tier}} Master gerekir.",
   "strike.refused.LEGEND_LOST": "Bu Satoshi's Keyboard sonraki koruyucuya kaybedildi. Kaybedilen klavye reforge edilemez.",
-  "mint.needH2o": "Core NFT'yi zincirde basmak {{h2o}} H2O ister.",
+  "mint.needH2o": "Zincirde basım {{h2o}} H2O ister.",
   "strike.offline": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi. Vuruş geçtiyse kayıttadır.",
   "fairness.title": "DOĞRULANABİLİR ZAR",
   "fairness.hash": "Taahhüt edilen sunucu tohumu hash'i",

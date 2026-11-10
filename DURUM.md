@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web X118 — Core NFT tek söz «zincirde basılı eşya» · dal `w-546-x118` (taban `origin/main` 85500f3) · Onay 268 · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **TR baytı (EN değişmedi):** `liveForge:cosmetics.nft` «Zincirde basılı eşyaya dönüştürülen» (katalogda, çizen yer 0 — KARAR 75 a) · `forge:mint.needH2o` «Zincirde basım {{h2o}} H2O ister.» (`forgeRules.ts:70`; «Zincirde basım» onaylı `forge:recipe.mint`). X116 #6 kapandı. Server eşi (margin → teminat, ajan üç satırı) dal `sk-x118-teminat` c8e9bcec.
+- **Onay 268:** bağımsız okuma `../DENETIM-TR-ONAY-268.md` 4–5 ONAY; kayıt `karne/web/tr-onay-268/okuma.json`.
+- **Pin:** `w-sozluk-x116` S1'e «Core NFT» ve «marj» 0 eklendi · `w-kesme-330` `REWORDED_X118`.
+- **Kanıt:** vitest tam 177 dosya · 1839 geçti · 7 atlandı · 0 kırmızı (`--testTimeout 120000`) · tsc 0 · ek_391 ✅.
+
 ## 2026-11-10 · Web X116 — TR sözlüğü + rol çatışması tablosu onaylı yüzeye eşit · dal `w-546-x116` (taban `origin/main` 6134fa0) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **Ölçüm:** üç onaylı yüzeyin EN/TR çiftleri (Server `origin/sk` bd44ee92 `src/content/sk/i18n/{en,tr}` · iOS `origin/sk` 099067d8 `Localizable.strings` + `SKCoin.strings` · web `src/i18n/{en,tr}`; 13.620 TR satırı) her rolün EN deseniyle sayıldı. Yalnız belge ve pin; TR baytı değişmedi.

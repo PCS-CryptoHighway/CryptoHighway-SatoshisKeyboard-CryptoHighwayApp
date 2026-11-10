@@ -38,6 +38,9 @@ describe('X116 · web TR sözlüğü onaylı yüzeyle aynı', () => {
       ["KEYBOARD'LAR", /KEYBOARD'LAR/],
       ['OFFLINE', /\bOFFLINE\b/],
       ['kurucu', /(?<![\p{L}])kurucu/iu],
+      // X118 (Onay 268): Core NFT → «zincirde basılı eşya», margin → «teminat»; ikisinin eski sözü de web TR'de 0.
+      ['Core NFT', /core nft/i],
+      ['marj', /(?<![\p{L}])marj/iu],
     ]
     for (const [ad, re] of eski) expect(Object.entries(tr).filter(([, v]) => re.test(v)).map(([k]) => k), ad).toEqual([])
     expect(Object.keys(tr).length).toBeGreaterThan(5000)

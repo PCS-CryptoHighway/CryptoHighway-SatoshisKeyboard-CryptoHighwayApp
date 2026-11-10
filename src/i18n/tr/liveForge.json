@@ -34,7 +34,7 @@
   "gift.opened": "açıldı",
   "gift.notYet": "henüz açılmadı",
   "cosmetics.owned": "Sahip olunan",
-  "cosmetics.nft": "Core NFT'ye dönüştürülen",
+  "cosmetics.nft": "Zincirde basılı eşyaya dönüştürülen",
   "handoff.price": "Fiyat",
   "handoff.priceValue": "{{key}} key ({{keys}})",
   "handoff.pal": "Primal Ancient Legendary klavyelerin",

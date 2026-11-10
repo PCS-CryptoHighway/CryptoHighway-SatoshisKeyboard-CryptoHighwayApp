@@ -212,6 +212,8 @@ const ADDED_X92: Readonly<Record<string, RegExp>> = {
   'arcadeScreen.json': /^header\.kickerNoCount$/,
   'fx.json': /^newVersion\./,
 }
+// X118 (Onay 268): Core NFT → «zincirde basılı eşya» (plan §0.3 rol kuralı, X116 #6); EN değişmedi.
+const REWORDED_X118: readonly string[] = ['tr/liveForge.json cosmetics.nft', 'tr/forge.json mint.needH2o']
 const REWORDED_X92: readonly string[] = LANGS.flatMap((lang) => [`${lang}/arcadeScreen.json header.kicker`, `${lang}/arcadeScreen.json filter.all`])
 // 546 web TR: onaylı yüzeyden aynalanan 52 TR satırı (scripts/tr-onay.ts eşleşmesi 34 + iOS SKCoin coin.kasa yer tutucu
 // eşlemesi 18) + Onay 267 bağımsız okumasının 51 satırı (ONAY 42 · DÜZELT 9); EN değişmedi, yalnız TR dosyalarına eklendi.
@@ -329,7 +331,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }

@@ -64,11 +64,11 @@ Her rolün onaylı TR'si üç yüzeyde EN deseniyle sayıldı (546, `scripts` yo
 | 3 | TP / SL / trailing | **KÂR AL · ZARAR DURDUR · İZLEYEN STOP** (cümle ve sebep satırında da) | Server `terminal:sebep.tp/sl` · iOS 8/8 · web 17/17 · İngilizce 0 | kapandı |
 | 4 | creator | **yaratıcı** | Server `m3:piyasa.hata.kurucu` «yalnız yaratıcı» · iOS aynı · web 27 · «KURUCU» 0 | kapandı |
 | 5 | VESTED / VESTING | ikisi de **İngilizce** (etiket / süreç) | Server `m3:piyasa.vested` · `form.vesting` · iOS aynı · web `liveGrowth:launch.*` | kapandı |
-| 6 | Core NFT / Metaplex | web'de iki yön: «zincirde basılı eşya» 10 · «Core NFT» 2 (`liveForge:cosmetics.nft`, `forge:mint.needH2o`) | Server/iOS'ta rol yok | **açık** — web içi tek yön okumayla |
+| 6 | Core NFT / Metaplex | web'de iki yön: «zincirde basılı eşya» 10 · «Core NFT» 2 (`liveForge:cosmetics.nft`, `forge:mint.needH2o`) | Server/iOS'ta rol yok | kapandı (X118 · Onay 268: iki satır «zincirde basılı eşya»; RN ⓘ «NFT'ye çevirme» RN dalgasında) |
 | 7 | presenter | **canlı gösterim** | web `liveTerminal:stocks.presenter` · `arcadeScreen:header.usOpenPresenter` (Onay 267); Server/iOS'ta rol yok | kapandı |
 | 8 | 1h | **1sa / 1SA** | Server 5 · iOS 5 · web 6 · «1s» 0 | kapandı |
 | 9 | KEYBOARDS | **klavyeler** | Server 1 · iOS 1 · web 2 · «KEYBOARD'LAR» 0 | kapandı |
-| 10 | margin | etiket/form **TEMİNAT** · ajan cümlesi ve Classic «marj» | Server `m3:piyasa.teminat` · `terminal:marjin` ↔ `ajan:likMesafesi` · `ajan:kopyalandi` · `ajan:sozluk.liquidation` «marj»; iOS `sk.terminal.marjin` ↔ `sk.ajan.*` · `pro.position.marginBurn` «Marj Kaybı»; web 40 teminat | **açık** — Server + iOS ajan sözü «marj», okumayla tek söz |
+| 10 | margin | etiket/form **TEMİNAT** · ajan cümlesi ve Classic «marj» | Server `m3:piyasa.teminat` · `terminal:marjin` ↔ `ajan:likMesafesi` · `ajan:kopyalandi` · `ajan:sozluk.liquidation` «marj»; iOS `sk.terminal.marjin` ↔ `sk.ajan.*` · `pro.position.marginBurn` «Marj Kaybı»; web 40 teminat | kapandı (X118 · Onay 268: Server ajan 3 satır «teminat»; iOS ayna + `marginBurn` + `tpsl.hint.noRoom`, RN `margin` sonraki dalga) |
 | 11 | stake | **yatırılan** · «yatırdığın tutar iade edildi» | Server `arcade:miktar.sabit` · `iade.*` · iOS `clash.match.stake` · «bahis» 0 | kapandı |
 | 12 | forge | ekran **QUANTUM REFORGE**, eylem **reforge** | Server 11/6 · iOS 25/60 · web 69/55 | kapandı |
 | 13 | OFFLINE | **ÇEVRİMDIŞI** | Server 29 · iOS 31 · web 65 · «OFFLINE» TR'de 0 | kapandı |

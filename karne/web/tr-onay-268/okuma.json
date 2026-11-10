@@ -1,0 +1,19 @@
+{
+ "kaynak": "../DENETIM-TR-ONAY-268.md (bağımsız okuma, 546 arka plan ajanı) · öneri ../ONAY-268-ONERI.md",
+ "satirlar": [
+  {
+   "id": "liveForge:cosmetics.nft",
+   "en": "Converted to Core NFTs",
+   "tr": "Zincirde basılı eşyaya dönüştürülen",
+   "hukum": "ONAY",
+   "sha12": "50a559c0fc82"
+  },
+  {
+   "id": "forge:mint.needH2o",
+   "en": "Minting the Core NFT needs {{h2o}} H2O.",
+   "tr": "Zincirde basım {{h2o}} H2O ister.",
+   "hukum": "ONAY",
+   "sha12": "173116be74a1"
+  }
+ ]
+}
