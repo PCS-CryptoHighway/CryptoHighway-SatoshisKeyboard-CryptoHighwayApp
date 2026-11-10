@@ -213,7 +213,16 @@ const ADDED_X92: Readonly<Record<string, RegExp>> = {
   'fx.json': /^newVersion\./,
 }
 const REWORDED_X92: readonly string[] = LANGS.flatMap((lang) => [`${lang}/arcadeScreen.json header.kicker`, `${lang}/arcadeScreen.json filter.all`])
-const ADDED_X78 = (f: string, k: string) => (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k)
+// 546 web TR (Onay 267 öncesi ayna): onaylı yüzeyden aynalanan 52 TR satırı (scripts/tr-onay.ts eşleşmesi 34 + iOS SKCoin
+// coin.kasa yer tutucu eşlemesi 18); EN değişmedi, yalnız TR dosyalarına eklendi.
+const ADDED_546: Readonly<Record<string, readonly string[]>> = {
+  'agent.json': ['glossary.craft'],
+  'appbar.json': ['nav.coins', 'nav.forge'],
+  'btcfall.json': ['server.preview'],
+  'coins.json': ['book', 'book.empty', 'desk.amount', 'desk.atLivePrice', 'desk.closed', 'desk.confirm.sell', 'desk.error.CLIENT_KEY_REUSED', 'desk.error.COIN_AMOUNT_BELOW_MINIMUM', 'desk.error.COIN_AMOUNT_EXCEEDS_ROW', 'desk.error.COIN_AMOUNT_INVALID', 'desk.error.COIN_NOTIONAL_BELOW_MINIMUM', 'desk.error.COIN_PRECISION', 'desk.error.COIN_RAIL_NOT_OPEN', 'desk.error.INSUFFICIENT_QUANTITY', 'desk.error.INSUFFICIENT_USD', 'desk.error.PRICE_OFFLINE', 'desk.error.network', 'desk.filling', 'desk.livePrice', 'desk.name', 'desk.review', 'desk.sell', 'desk.value', 'desk.youPay', 'desk.youReceive', 'header.kicker', 'record.empty', 'record.more', 'record.title', 'book.bid', 'book.ask', 'book.orders', 'desk.buy', 'desk.hint', 'desk.fee', 'desk.balance', 'desk.cancel', 'desk.confirm.titleBuy', 'desk.confirm.titleSell', 'desk.confirm.bodyBuy', 'desk.confirm.bodySell', 'desk.confirm.buy', 'desk.receipt.paid', 'desk.receipt.received', 'record.buy', 'record.sell', 'record.at'],
+  'inventory.json': ['toast.cosmeticMinted'],
+}
+const ADDED_X78 = (f: string, k: string) => (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k)
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
