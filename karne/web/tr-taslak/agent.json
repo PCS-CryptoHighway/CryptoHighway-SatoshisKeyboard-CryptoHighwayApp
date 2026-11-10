@@ -11,10 +11,6 @@
     "en": "Every day at {{hour}}:00 UTC the boards freeze and rewards land in winners' wallets within seconds.",
     "tr": "Her gün {{hour}}:00 UTC'de tablolar donar ve ödüller saniyeler içinde kazananların cüzdanına iner."
   },
-  "glossary.craft": {
-    "en": "Ranked is quiet and private. KEYS come only from its cryptomarket leaderboards. Trial keyboards don't count there: the reforge cost is the defense.",
-    "tr": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası liderlik tablolarından gelir. Deneme klavyeleri orada sayılmaz: reforge bedeli savunmadır."
-  },
   "help.realMoney": {
     "en": "Real money · buy 10 H2O on-chain · your wallet signs",
     "tr": "Gerçek para · buy 10 H2O on-chain · cüzdanın imzalar"

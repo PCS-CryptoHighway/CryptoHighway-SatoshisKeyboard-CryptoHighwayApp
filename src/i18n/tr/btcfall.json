@@ -42,5 +42,6 @@
   "server.counted": "Oyun sunucusu saydı: {{score}} puan.",
   "server.void": "Oyun sunucusu bu koşuyu saymadı ({{reason}}): hiçbir şey ödenmez.",
   "server.notSent": "Oyun sunucusuna gönderilmedi: {{why}}. Koşu bu cihazda kalır.",
-  "server.connecting": "Oyun sunucusuna soruluyor…"
+  "server.connecting": "Oyun sunucusuna soruluyor…",
+  "server.preview": "Oyun sırasındaki sayılar yalnız bir önizleme; sonuç oyun sunucusunun."
 }

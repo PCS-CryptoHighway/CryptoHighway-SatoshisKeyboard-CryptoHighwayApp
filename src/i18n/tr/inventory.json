@@ -55,6 +55,7 @@
   "toast.convertNeeds": "Dönüştürmek {{cost}} H2O ister",
   "toast.scrollMinted": "{{name}} zincirde basıldı",
   "toast.mintPaid": "Basım için {{cost}} H2O ödendi",
+  "toast.cosmeticMinted": "Zincirde basılı eşya olarak basıldı",
   "cosmetics.empty": "Henüz kozmetik yok. Bir paket aç, Daily Streak'ini sürdür ya da Merge Fall ve PvP Arena'da kazan.",
   "cosmetics.unknownKind": "Bu sürümün kataloğunda yok",
   "cosmetics.serial": "No. {{serial}}",

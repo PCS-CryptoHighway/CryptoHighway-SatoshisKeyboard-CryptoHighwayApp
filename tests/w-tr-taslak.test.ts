@@ -112,9 +112,9 @@ describe('D · the Turkish drafts wait only for what is pending, against today�
   })
 
   // X106 (Reader 11-10, KARAR 132): the two dead community rows were deleted with their keys → community.json left.
-  it('D6 vacuum floor (Blok 131: 17 draft files, 70 rows waiting; X92, TR read 264: nine left, 51 rows; X106: 15 files, 49 rows)', () => {
-    expect(Object.keys(drafts).length).toBeGreaterThanOrEqual(15)
-    expect(Object.values(drafts).reduce((n, r) => n + Object.keys(r).length, 0)).toBeGreaterThanOrEqual(49)
+  it('D6 vacuum floor (Blok 131: 17 draft files, 70 rows waiting; X92, TR read 264: nine left, 51 rows; X106: 15 files, 49 rows; 546 web TR: 52 mirrored, coins drafted, 14 files, 54 rows)', () => {
+    expect(Object.keys(drafts).length).toBeGreaterThanOrEqual(14)
+    expect(Object.values(drafts).reduce((n, r) => n + Object.keys(r).length, 0)).toBeGreaterThanOrEqual(54)
   })
 
   it('D6 the detectors bite on synthetic stale input', () => {

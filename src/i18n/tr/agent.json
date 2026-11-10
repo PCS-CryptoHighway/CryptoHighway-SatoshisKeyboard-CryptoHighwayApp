@@ -42,6 +42,7 @@
   "glossary.battery": "Bir batarya bir pozisyon açar, kazan ya da kaybet. Fun: 1x başına 1 gold. Ranked: 1x başına 1 gold ve 1 H2O.",
   "glossary.liquidation": "Likidasyon teminatın bittiği fiyattır. Emir formu onu açmadan önce gösterir; yolun dörtte üçü kapanınca bildirim gelir.",
   "glossary.packs": "Paketler açmadan önce oranlarını gösterir; açıldığı an %85'e geri satabilirsin.",
+  "glossary.craft": "Ranked sessiz ve özeldir. KEYS yalnız onun kripto piyasası tablolarından gelir. Deneme klavyeleri orada sayılmaz: Reforge bedeli savunmadır.",
   "glossary.play": "Fun açık ve gürültülüdür. Modülleri H2O, gold ve kozmetik öder, asla KEYS ödemez.",
   "glossary.royale": "Yirmi oyuncu, tek piyasa. Her dakika en düşük PnL elenir; ayakta kalan son kişi kazanır.",
   "glossary.duel": "Düello aynı piyasa ve aynı yatırılanla 1, 3 ya da 5 dakikadır; her taraf kendi klavyesinin kaldıracıyla. ELO 1.200'den başlar.",

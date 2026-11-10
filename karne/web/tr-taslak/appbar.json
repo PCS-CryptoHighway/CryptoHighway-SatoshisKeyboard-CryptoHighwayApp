@@ -1,8 +1,4 @@
 {
-  "nav.forge": {
-    "en": "QUANTUM REFORGE",
-    "tr": "QUANTUM REFORGE"
-  },
   "guide.step.terminal.body": {
     "en": "Stop-loss, take-profit and an AI command: “long sol 250”.",
     "tr": "Kâr al, zarar durdur ve bir AI komutu: “long sol 250”."
