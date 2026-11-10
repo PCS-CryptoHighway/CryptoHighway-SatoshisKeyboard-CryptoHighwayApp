@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web X121 — ⓘ aynası Server c75346ae (Onay 269) · `activity.minted` ölü (Onay 270 SOR) · dal `w-546-x121` (taban `origin/main` dcf9cb2) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **(a) Ayna:** `SK_SERVER_REF=c75346ae node scripts/info-tr-al.ts` → `src/i18n/tr/info.json` 7 satır (Onay 269: `bar.h2o.how.0/1`, `bar.trial.how.1`, `lfa.page.how.3`, `lfa.items.how.4`, `lfa.items.tradeoffs.0`, `mf.drops.how.3`) + `source.json`. Ayna pinleri 4eb7a436 → c75346ae (9 test, tarihçe notuyla): `w-ayna-213` · `w-kaynak-2` · `w-crowd-325` · `w-ayna-180` · `w-boards-104` · `w-rol-322` · `w-tr-klavye-128` · `w-ayna-146` · `web6-tr`.
+- **(b) Onay 270:** öneri `../ONAY-270-ONERI.md` (`account:activity.minted` «NFT basıldı» → «Zincirde basıldı · {{name}}»), bağımsız okuma `../DENETIM-TR-ONAY-270.md`: **SOR** — anahtar çizilmiyor (tek çizim `Wallet.tsx:97` 3a7fdab'de silindi; Server'da basım etkinlik türü yok, KARAR 75 a). KARAR 132: ölü anahtarın baytı değişmez, Reader siler. Bayt yazılmadı. Koşullu dil hükmü (tutulursa) öneri doğru. Çizilen web TR'de basma rolünde sapma 0.
+- **Silme adayı (KARAR 132, çağrı 0, okuyucu ölçtü):** `account:activity.minted` · `activity.cutoff` · `activity.cutoffRent` · `activity.confirmed` · `activity.empty` · `nfts.title` · `nfts.empty` · `nfts.mint` · `nfts.scrollKind`.
+- **Kanıt:** vitest tam 177 dosya · 1839 geçti · 7 atlandı · 0 kırmızı (`--testTimeout 120000`) · `info-tr-al --check` (origin/sk c75346ae) eş.
+
 ## 2026-11-10 · Web X118 — Core NFT tek söz «zincirde basılı eşya» · dal `w-546-x118` (taban `origin/main` 85500f3) · Onay 268 · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **TR baytı (EN değişmedi):** `liveForge:cosmetics.nft` «Zincirde basılı eşyaya dönüştürülen» (katalogda, çizen yer 0 — KARAR 75 a) · `forge:mint.needH2o` «Zincirde basım {{h2o}} H2O ister.» (`forgeRules.ts:70`; «Zincirde basım» onaylı `forge:recipe.mint`). X116 #6 kapandı. Server eşi (margin → teminat, ajan üç satırı) dal `sk-x118-teminat` c8e9bcec.
