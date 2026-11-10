@@ -1,0 +1,30 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-266.md (Server sk-x110 52710750, X110)",
+  "yerini_aldigi": "karne/web/tr-onay-265 the same four open-build rows",
+  "satirlar": [
+    {
+      "id": "info:profile.card.what (bayrak açık)",
+      "tr": "Kapanmış işlemlerin; imzalı kayıttaki her sayı denetlenebilir.",
+      "en": "Your closed trades, where every number on a signed record can be checked.",
+      "sha12": "4e63ef921117"
+    },
+    {
+      "id": "info:profile.card.how.0 (bayrak açık)",
+      "tr": "Oyun sunucusu işlemi kapandığı anda imzalar; sunucunun imza anahtarı yokken kapanan işlem imzasız kalır ve sonradan da imzalanmaz.",
+      "en": "The game server signs a trade the moment it closes; a trade that closes while the server has no signing key stays unsigned and is never signed later.",
+      "sha12": "cde3b6c71cc7"
+    },
+    {
+      "id": "info:profile.card.how.1 (bayrak açık)",
+      "tr": "İmza şunları kapsar: piyasa, yön, kaldıraç, teminat, büyüklük, giriş ve çıkış fiyatı, açılış ve kapanış zamanı, kapanış nedeni, ödeme ve net PnL.",
+      "en": "A signature covers: market, side, leverage, margin, size, entry and exit price, open and close time, close reason, payout and net PnL.",
+      "sha12": "928c5c83953e"
+    },
+    {
+      "id": "info:profile.card.how.3 (bayrak açık)",
+      "tr": "Yüzde PnL, Fun ya da Ranked etiketi, hediye maliyet işareti ve maliyet toplamı da imzanın kapsamındadır.",
+      "en": "Percent PnL, the Fun or Ranked label, the gifted-costs flag and the cost total are covered by the signature too.",
+      "sha12": "e051ccacddf1"
+    }
+  ]
+}

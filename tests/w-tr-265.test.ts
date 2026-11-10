@@ -8,11 +8,13 @@ const read = (p: string) => readFileSync(p, 'utf8')
 const json = <T>(p: string) => JSON.parse(read(p)) as T
 const cat = (lang: 'en' | 'tr') => json<Record<string, string>>(`src/i18n/${lang}/info.json`)
 const OPEN = ' (bayrak açık)'
-const rows = () => json<{ satirlar: Array<{ id: string; tr: string; en: string; sha12: string }> }>('karne/web/tr-onay-265/okuma.json').satirlar
+// X110: TR read 266 replaced four open-build rows (K4 unsigned record); tests/w-tr-266.test.ts holds them now.
+const LATER_266 = new Set(json<{ satirlar: Array<{ id: string }> }>('karne/web/tr-onay-266/okuma.json').satirlar.map((r) => r.id))
+const rows = () => json<{ satirlar: Array<{ id: string; tr: string; en: string; sha12: string }> }>('karne/web/tr-onay-265/okuma.json').satirlar.filter((r) => !LATER_266.has(r.id))
 
 describe('X100', () => {
   it('the record is what ships in each build, EN and TR, and its hashes hold', () => {
-    expect(rows()).toHaveLength(10)
+    expect(rows()).toHaveLength(6) // 10 rows at TR read 265; four open-build rows moved to 266 (X110)
     for (const r of rows()) {
       expect(createHash('sha256').update(r.tr, 'utf8').digest('hex').slice(0, 12), r.id).toBe(r.sha12)
       if (r.id.endsWith(OPEN)) {

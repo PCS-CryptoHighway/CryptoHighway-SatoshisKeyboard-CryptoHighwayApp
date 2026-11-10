@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web X110 — dal `sk-x110` (taban `origin/main` ae2714a) · `profile.card` dört depo dalgası, TR Onay 266 · orkestra ba8dd763 · **main'e orkestra alır; önce Server `sk-x110` 52710750**
+
+- **Sorun:** Server K4 (`terminal.imza.ts`) anahtarsız kapanan işlemi imzasız bırakır, sonradan imzalamaz; ekran onu «imzasız · sunucunun anahtarı yoktu» der. Sheet «her işlem imzalanır» diyordu.
+- **Onay 266** (bağımsız okuma, `DENETIM-TR-ONAY-266.md`): `how.0` kural, `how.1` + `how.3` imzanın kapsamı, `nedir` «imzalı kayıttaki». Server kaynağı + mühür (`sk-x110` 52710750); web ayna `source.json` → 52710750, açık build satırları (`sunucu-satirlari`, bayrak `terminal`, `kaynak: server`) yeni bayt; kapalı build (Onay 265) dokunulmadı. Kayıt `karne/web/tr-onay-266/okuma.json`; Onay 265'in aynı dört açık satırı ona devredildi.
+- **Pin:** dokuz ayna testi c75346ae → 52710750 (tarihçe yorumda). Bu dal Server `sk-x110` inmeden inmez.
+- Kanıt: vitest tam (`SK_SERVER_DIR=../Server-x110`, ref 52710750) **1843 geçti · 0 kırmızı** · tsc 0 · build 0 · eslint 0 hata. Ekran metni değişmedi (açık build ⓘ satırı), kare yok; açık build oturumlu ⓘ **ölçülemedi**.
+
 ## 2026-11-10 · Web X121 — ⓘ aynası Server c75346ae (Onay 269) · `activity.minted` ölü (Onay 270 SOR) · dal `w-546-x121` (taban `origin/main` dcf9cb2) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **(a) Ayna:** `SK_SERVER_REF=c75346ae node scripts/info-tr-al.ts` → `src/i18n/tr/info.json` 7 satır (Onay 269: `bar.h2o.how.0/1`, `bar.trial.how.1`, `lfa.page.how.3`, `lfa.items.how.4`, `lfa.items.tradeoffs.0`, `mf.drops.how.3`) + `source.json`. Ayna pinleri 4eb7a436 → c75346ae (9 test, tarihçe notuyla): `w-ayna-213` · `w-kaynak-2` · `w-crowd-325` · `w-ayna-180` · `w-boards-104` · `w-rol-322` · `w-tr-klavye-128` · `w-ayna-146` · `web6-tr`.
