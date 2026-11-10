@@ -2,25 +2,5 @@
   "cutoff.kickerPresenter": {
     "en": "CUTOFF · RUN BY THE PRESENTER",
     "tr": "CUTOFF · RUN BY THE PRESENTER"
-  },
-  "cutoff.rent": {
-    "en": "Token account rent · -{{amount}} from your first KEYS reward",
-    "tr": "Token hesabı kirası · ilk KEYS ödülünden -{{amount}}"
-  },
-  "cutoff.shielded": {
-    "en": "Satoshi's Keyboard shield · -{{amount}} · safe until the next cutoff",
-    "tr": "Satoshi's Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende"
-  },
-  "cutoff.landed": {
-    "en": "Landed in your wallet in {{secs}} s · tx {{tx}}",
-    "tr": "{{secs}} sn içinde cüzdanına indi · tx {{tx}}"
-  },
-  "throne.backToForge": {
-    "en": "Back to the Quantum Reforge",
-    "tr": "Quantum Reforge'a dön"
-  },
-  "throne.burned": {
-    "en": "Primal Ancient Legendary burned · -21,000,000 key (0.2100 KEYS) to the for-sale stock",
-    "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,2100 KEYS)"
   }
 }

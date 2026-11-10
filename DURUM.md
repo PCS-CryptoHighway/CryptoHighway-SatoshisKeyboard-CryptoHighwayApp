@@ -2,6 +2,17 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web TR kapısı — bekleyen 106 → 3 · dal `w-546-tr106` (taban `origin/main` e316acf) · Onay 267 · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **Ayna 52 (onaylı karşılığı olan):** `scripts/tr-onay.ts` eşleşmesi 34 (aynı EN satırın web · iOS 2.0 `origin/sk` 099067d8 · Server `origin/sk` fd2323ca'daki tek onaylı TR'si; rol ve bağlam elle bakıldı) + iOS `SKCoin.strings` `coin.kasa.*` 18 (yer tutucu eşlemesi, EN bayt bayt eşit). Kaynakla aynen alınan iki not: `inventory:toast.cosmeticMinted` «basılı … basıldı» tekrarı (LFK onaylısı) · `coins:desk.error.COIN_AMOUNT_INVALID` «0.5» noktalı (iOS onaylısı).
+- **⚠ `tr-onay.ts --write` yıkıcı:** ad alanını yalnız eşleştiriciyle yeniden kurar, okumayla onaylı 933 satırı siler ve pending'e geri koyar. Kullanılmadı; satırlar elle, TR sırası korunarak eklendi. Betiği yalnız rapor kipinde kullan.
+- **Onay 267 (54 taslak · 45 eski taslak + 9 `coins` bu dilimde):** öneri `../ONAY-267-WEB-TR-ONERI.md`, bağımsız okuma `../DENETIM-TR-ONAY-267.md` (546'nın arka plan ajanı, yazmayan): ONAY 42 · DÜZELT 9 (okuyucunun baytı yazıldı; 53 `token.verified` taslağı çift kodlanmış UTF-8 idi) · SOR 3. Kayıt `karne/web/tr-onay-267/okuma.json` (sha12).
+- **KARAR 121 (ek_391):** ONAY'lı beş satır nöbete takıldı («Coin'ler / coin'in» · «Long'da / Short'ta»); eksiz yeniden yazıldı («long için» emsali), aynı okuyucu ek okumada 5/5 ONAY.
+- **Bekleyen 3 (SOR, çizen yer 0, ölü aday):** `account:nfts.empty` · `fx:cutoff.kickerPresenter` · `packs:crate.forced`. TR dil kapısı bunlar yüzünden hâlâ kapalı (`pendingCount('tr')` 3). Okuyucunun öteki ölü adayları (ONAY verildi, çizen yer 0): `wallet.sessionUntil` · `wallet.connectHint` · `fx:cutoff.landed` · `growth:notify.on`.
+- **Dokunulmadı:** `profile.card.how.*` (549 X110).
+- **Pin:** `w-kesme-330` K3 `ADDED_546` (103 satır adıyla) · `w-cift-anahtar` A2 eklenen dört appbar satırı · `w-tr-taslak` D6 tabanı 3 dosya / 3 satır · `w-tr-onay-forge` O2 taslak dosyası yoksa «taslak tutmuyor».
+- **Kanıt:** vitest tam 176 dosya · 1836 geçti · 7 atlandı · 0 kırmızı (`--testTimeout 120000`; yük 500–950'de varsayılan 5 sn'de iki zaman aşımı) · btcfall tek başına 48/48 · tsc 0 · `info-tr-al --check` eş · ek_391 ✅.
+
 ## 2026-11-10 · Web X108 — dal `sk-x108` (taban `origin/main` 60b3288) · X76-W C5 · C7 · Onay 265 Sıradaki ölçümü · orkestra d33a3228 · **main'e orkestra alır**
 
 - **C5 ölçüldü:** deneme Paragon'u yalnız ilk dakikada verilir (`StrikeStage.tsx` `pick` → `grantTrial`; presenter `jump.ts` ayrı). Terminal klavyesizken iki panel iki söz söylüyordu. Şimdi tek satır sipariş panelinde: ilk dakika önündeyse (`!onboardingDone`) `order.noKeyboard` (deneme teklifiyle), sonra `dock.noKeyboard`. Dock klavyesizken çizilmez. Yeni bayt yok.

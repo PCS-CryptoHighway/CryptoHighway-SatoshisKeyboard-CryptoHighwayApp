@@ -13,6 +13,7 @@
   "hall.lead": "Her sezon iki bireysel kulvarın kazananı, kalıcı olarak yazılır. Güç yok, erişim yok: yalnız ad.",
   "hall.season": "SEZON {{season}}",
   "hall.seasonDay": "· {{day}}. gün / {{length}} · bitişe {{left}}",
+  "hall.seeLeaders": "Öndekileri gör",
   "hall.seasonRange": "SEZON {{season}} · {{from}} – {{to}}",
   "hall.plaqueSeason": "SEZON {{season}} · {{lane}}",
   "hall.lane.tradeAvg": "İŞLEM PnL ORTALAMASI",

@@ -1,18 +1,6 @@
 {
-  "wallet.sessionUntil": {
-    "en": "session key until {{time}} UTC",
-    "tr": "oturum anahtarı {{time}} UTC'ye kadar"
-  },
-  "wallet.connectHint": {
-    "en": "Use Connect account in the top bar. It takes three seconds.",
-    "tr": "Üst çubuktaki Hesabı bağla düğmesine bas. Üç saniye sürer."
-  },
   "nfts.empty": {
     "en": "None yet. Transform a keyboard into Paragon in the Quantum Reforge, or convert a cosmetic in your inventory.",
     "tr": "Henüz yok. Quantum Reforge'da bir klavyeyi Paragon'a dönüştür ya da envanterindeki bir kozmetiği çevir."
-  },
-  "card.signed": {
-    "en": "signed · server key {{key}}",
-    "tr": "imzalı · sunucu anahtarı {{key}}"
   }
 }

@@ -62,6 +62,7 @@
   "guide.step.pack.title": "Ücretsiz başlangıç paketi",
   "guide.step.pack.body": "Sandığı salla. Açıldığı an %85'e geri sat.",
   "guide.step.terminal.title": "Deneme Paragon ile işlem yap",
+  "guide.step.terminal.body": "Zarar durdur, kâr al ve bir AI komutu: “long sol 250”.",
   "guide.step.merge-fall.title": "Kısa bir Merge Fall",
   "guide.step.merge-fall.body": "Düşen tuşlar birleşir. İlk kozmetik düşüşü.",
   "guide.step.ancient.title": "Deneme Ancient açılıyor",
@@ -83,5 +84,6 @@
   "guide.step.legend.title": "Satoshi's Keyboard",
   "guide.step.legend.body": "Koruyucu No. 7 bugün savunmasız olabilir. Sonra konsey ve salon.",
   "guide.step.end.title": "Deneme biter",
+  "guide.step.end.body": "Deneme klavyeleri kora döner ve Quantum Reforge'a geri akar.",
   "badge.virtual": "CANLI VERİ · SANAL $"
 }

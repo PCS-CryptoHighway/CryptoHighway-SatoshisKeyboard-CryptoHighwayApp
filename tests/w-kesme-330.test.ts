@@ -213,14 +213,24 @@ const ADDED_X92: Readonly<Record<string, RegExp>> = {
   'fx.json': /^newVersion\./,
 }
 const REWORDED_X92: readonly string[] = LANGS.flatMap((lang) => [`${lang}/arcadeScreen.json header.kicker`, `${lang}/arcadeScreen.json filter.all`])
-// 546 web TR (Onay 267 öncesi ayna): onaylı yüzeyden aynalanan 52 TR satırı (scripts/tr-onay.ts eşleşmesi 34 + iOS SKCoin
-// coin.kasa yer tutucu eşlemesi 18); EN değişmedi, yalnız TR dosyalarına eklendi.
+// 546 web TR: onaylı yüzeyden aynalanan 52 TR satırı (scripts/tr-onay.ts eşleşmesi 34 + iOS SKCoin coin.kasa yer tutucu
+// eşlemesi 18) + Onay 267 bağımsız okumasının 51 satırı (ONAY 42 · DÜZELT 9); EN değişmedi, yalnız TR dosyalarına eklendi.
 const ADDED_546: Readonly<Record<string, readonly string[]>> = {
-  'agent.json': ['glossary.craft'],
-  'appbar.json': ['nav.coins', 'nav.forge'],
+  'agent.json': ['glossary.craft', 'route.forge', 'glossary.forge', 'glossary.cutoff', 'help.realMoney', 'trial.running', 'reply.closeArmed', 'reply.trailingStop', 'realTx.how', 'realTx.gameOrReal', 'order.ready', 'talk.who'],
+  'appbar.json': ['nav.coins', 'nav.forge', 'guide.step.terminal.body', 'guide.step.end.body'],
   'btcfall.json': ['server.preview'],
-  'coins.json': ['book', 'book.empty', 'desk.amount', 'desk.atLivePrice', 'desk.closed', 'desk.confirm.sell', 'desk.error.CLIENT_KEY_REUSED', 'desk.error.COIN_AMOUNT_BELOW_MINIMUM', 'desk.error.COIN_AMOUNT_EXCEEDS_ROW', 'desk.error.COIN_AMOUNT_INVALID', 'desk.error.COIN_NOTIONAL_BELOW_MINIMUM', 'desk.error.COIN_PRECISION', 'desk.error.COIN_RAIL_NOT_OPEN', 'desk.error.INSUFFICIENT_QUANTITY', 'desk.error.INSUFFICIENT_USD', 'desk.error.PRICE_OFFLINE', 'desk.error.network', 'desk.filling', 'desk.livePrice', 'desk.name', 'desk.review', 'desk.sell', 'desk.value', 'desk.youPay', 'desk.youReceive', 'header.kicker', 'record.empty', 'record.more', 'record.title', 'book.bid', 'book.ask', 'book.orders', 'desk.buy', 'desk.hint', 'desk.fee', 'desk.balance', 'desk.cancel', 'desk.confirm.titleBuy', 'desk.confirm.titleSell', 'desk.confirm.bodyBuy', 'desk.confirm.bodySell', 'desk.confirm.buy', 'desk.receipt.paid', 'desk.receipt.received', 'record.buy', 'record.sell', 'record.at'],
+  'coins.json': ['book', 'book.empty', 'desk.amount', 'desk.atLivePrice', 'desk.closed', 'desk.confirm.sell', 'desk.error.CLIENT_KEY_REUSED', 'desk.error.COIN_AMOUNT_BELOW_MINIMUM', 'desk.error.COIN_AMOUNT_EXCEEDS_ROW', 'desk.error.COIN_AMOUNT_INVALID', 'desk.error.COIN_NOTIONAL_BELOW_MINIMUM', 'desk.error.COIN_PRECISION', 'desk.error.COIN_RAIL_NOT_OPEN', 'desk.error.INSUFFICIENT_QUANTITY', 'desk.error.INSUFFICIENT_USD', 'desk.error.PRICE_OFFLINE', 'desk.error.network', 'desk.filling', 'desk.livePrice', 'desk.name', 'desk.review', 'desk.sell', 'desk.value', 'desk.youPay', 'desk.youReceive', 'header.kicker', 'record.empty', 'record.more', 'record.title', 'book.bid', 'book.ask', 'book.orders', 'desk.buy', 'desk.hint', 'desk.fee', 'desk.balance', 'desk.cancel', 'desk.confirm.titleBuy', 'desk.confirm.titleSell', 'desk.confirm.bodyBuy', 'desk.confirm.bodySell', 'desk.confirm.buy', 'desk.receipt.paid', 'desk.receipt.received', 'record.buy', 'record.sell', 'record.at', 'header.title', 'header.lead', 'none', 'holding', 'holdingFree', 'desk.receipt.buy', 'desk.receipt.sell', 'record.paid', 'record.received'],
   'inventory.json': ['toast.cosmeticMinted'],
+  'account.json': ['wallet.sessionUntil', 'wallet.connectHint', 'card.signed'],
+  'arcadeScreen.json': ['toast.refund', 'header.usOpenPresenter', 'history.winStreak'],
+  'eventsScreen.json': ['list.loading'],
+  'fx.json': ['cutoff.rent', 'cutoff.shielded', 'cutoff.landed', 'throne.backToForge', 'throne.burned'],
+  'growth.json': ['notify.on'],
+  'leaderboards.json': ['hall.seeLeaders'],
+  'legend.json': ['claim.forgeLink'],
+  'manipulation.json': ['ticket.levels', 'book.walks', 'book.eatsOne', 'book.eatsMany', 'chart.h1'],
+  'terminalScreen.json': ['ai.chip.brief', 'order.problem.tp.long', 'order.problem.tp.short', 'order.problem.sl.long', 'order.problem.sl.short', 'server.code.trailPct', 'server.code.TRIAL_ENDED', 'token.verified'],
+  'transparency.json': ['figure.stockSub'],
 }
 const ADDED_X78 = (f: string, k: string) => (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k)
 

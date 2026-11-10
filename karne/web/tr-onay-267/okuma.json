@@ -1,0 +1,443 @@
+{
+ "okuma": "../DENETIM-TR-ONAY-267.md (bağımsız okuma, 546 arka plan ajanı)",
+ "oneri": "../ONAY-267-WEB-TR-ONERI.md",
+ "satirlar": [
+  {
+   "n": 1,
+   "ns": "account",
+   "key": "wallet.sessionUntil",
+   "hukum": "ONAY",
+   "tr": "oturum anahtarı {{time}} UTC'ye kadar",
+   "sha12": "4bd11b97d410"
+  },
+  {
+   "n": 2,
+   "ns": "account",
+   "key": "wallet.connectHint",
+   "hukum": "ONAY",
+   "tr": "Üst çubuktaki Hesabı bağla düğmesine bas. Üç saniye sürer.",
+   "sha12": "57d471732f29"
+  },
+  {
+   "n": 3,
+   "ns": "account",
+   "key": "nfts.empty",
+   "hukum": "SOR",
+   "tr": null,
+   "sha12": null
+  },
+  {
+   "n": 4,
+   "ns": "account",
+   "key": "card.signed",
+   "hukum": "ONAY",
+   "tr": "imzalı · sunucu anahtarı {{key}}",
+   "sha12": "a4aad1dc271e"
+  },
+  {
+   "n": 5,
+   "ns": "agent",
+   "key": "route.forge",
+   "hukum": "ONAY",
+   "tr": "Quantum Reforge",
+   "sha12": "fbccda511a17"
+  },
+  {
+   "n": 6,
+   "ns": "agent",
+   "key": "glossary.forge",
+   "hukum": "DÜZELT",
+   "tr": "Quantum Reforge gücümü geri getirir: 2.490 seviye boyunca her + 0,1x ekler. Eşya yanmaz; başarısız vuruş eşyayı korur.",
+   "sha12": "004e252a3f65"
+  },
+  {
+   "n": 7,
+   "ns": "agent",
+   "key": "glossary.cutoff",
+   "hukum": "ONAY",
+   "tr": "Her gün {{hour}}:00 UTC'de tablolar donar ve ödüller saniyeler içinde kazananların cüzdanına iner.",
+   "sha12": "86adda7e88d2"
+  },
+  {
+   "n": 8,
+   "ns": "agent",
+   "key": "help.realMoney",
+   "hukum": "ONAY",
+   "tr": "Gerçek para · buy 10 H2O on-chain · cüzdanın imzalar",
+   "sha12": "abfaa2e21a4f"
+  },
+  {
+   "n": 9,
+   "ns": "agent",
+   "key": "trial.running",
+   "hukum": "DÜZELT",
+   "tr": "Deneme {{tier}} · {{left}} kaldı. Yalnız Fun modülleri; süre bitince kora döner ve Quantum Reforge'a geri akar.",
+   "sha12": "fe85c090b43e"
+  },
+  {
+   "n": 10,
+   "ns": "agent",
+   "key": "reply.closeArmed",
+   "hukum": "ONAY",
+   "tr": "Pozisyonundaki CLOSE tuşu kuruldu. Sonucu almak için bas. Tetiği ben çekmem.",
+   "sha12": "6b5311c56d56"
+  },
+  {
+   "n": 11,
+   "ns": "agent",
+   "key": "reply.trailingStop",
+   "hukum": "ONAY",
+   "tr": "İzleyen stop %{{value}}",
+   "sha12": "42c8a89150f2"
+  },
+  {
+   "n": 12,
+   "ns": "agent",
+   "key": "realTx.how",
+   "hukum": "DÜZELT",
+   "tr": "Miktarı ve token adlarını söyle, \"buy 10 H2O on-chain\" ya da \"swap 0.5 SOL to KEYS on-chain\" gibi.",
+   "sha12": "f4b8a3ba5c36"
+  },
+  {
+   "n": 13,
+   "ns": "agent",
+   "key": "realTx.gameOrReal",
+   "hukum": "ONAY",
+   "tr": "Oyun mu gerçek mi? Oyunda gold bataryayı doldurur ve paket açar. Kendi cüzdanından gerçek bir swap için \"buy 10 H2O on-chain\" de.",
+   "sha12": "3b49a7c47b1f"
+  },
+  {
+   "n": 14,
+   "ns": "agent",
+   "key": "order.ready",
+   "hukum": "ONAY",
+   "tr": "Emir hazır: {{summary}}.{{note}} Açmak için {{key}} tuşuna bas. Tetiği ben çekmem.",
+   "sha12": "8c9ca9d176d0"
+  },
+  {
+   "n": 15,
+   "ns": "agent",
+   "key": "talk.who",
+   "hukum": "ONAY",
+   "tr": "Bu klavyenin içindeki AI'yım. Satoshi 2009'da benimle yazdı, sonra karardım. Quantum Reforge gücümü kademe kademe geri getirir.",
+   "sha12": "128656457b87"
+  },
+  {
+   "n": 16,
+   "ns": "appbar",
+   "key": "guide.step.terminal.body",
+   "hukum": "DÜZELT",
+   "tr": "Zarar durdur, kâr al ve bir AI komutu: “long sol 250”.",
+   "sha12": "e1dcfe1c8269"
+  },
+  {
+   "n": 17,
+   "ns": "appbar",
+   "key": "guide.step.end.body",
+   "hukum": "ONAY",
+   "tr": "Deneme klavyeleri kora döner ve Quantum Reforge'a geri akar.",
+   "sha12": "43565ddb38ef"
+  },
+  {
+   "n": 18,
+   "ns": "arcadeScreen",
+   "key": "toast.refund",
+   "hukum": "DÜZELT",
+   "tr": "{{market}} {{n}} DK: kilitle aynı, yatırdığın tutar iade edildi",
+   "sha12": "10a72a7996b8"
+  },
+  {
+   "n": 19,
+   "ns": "arcadeScreen",
+   "key": "header.usOpenPresenter",
+   "hukum": "DÜZELT",
+   "tr": "ABD BORSASI AÇIK · CANLI GÖSTERİM",
+   "sha12": "4908f2e63922"
+  },
+  {
+   "n": 20,
+   "ns": "arcadeScreen",
+   "key": "history.winStreak",
+   "hukum": "DÜZELT",
+   "tr": "üst üste {{n}} galibiyet",
+   "sha12": "29e7edd49555"
+  },
+  {
+   "n": 21,
+   "ns": "coins",
+   "key": "header.title",
+   "hukum": "ONAY",
+   "tr": "Canlı fiyat masası",
+   "sha12": "38ecc051b354"
+  },
+  {
+   "n": 22,
+   "ns": "coins",
+   "key": "header.lead",
+   "hukum": "ONAY",
+   "tr": "Coin sıradan bir eşyadır. İlk coin canlı fiyat masasından gelir: oyun, emir defterinin dışında, canlı fiyattan %0,1 ücretle alır ya da satar. Defter yalnız gerçek oyuncuların emirlerini gösterir.",
+   "sha12": "0542440d1756",
+   "ek_okuma": "KARAR 121 yeniden yazımı · ONAY"
+  },
+  {
+   "n": 23,
+   "ns": "coins",
+   "key": "none",
+   "hukum": "ONAY",
+   "tr": "Oyun sunucusunda henüz coin piyasası yok.",
+   "sha12": "58efd0cd93ce"
+  },
+  {
+   "n": 24,
+   "ns": "coins",
+   "key": "holding",
+   "hukum": "ONAY",
+   "tr": "Elinde {{amount}} {{coin}} var",
+   "sha12": "273c3b362937"
+  },
+  {
+   "n": 25,
+   "ns": "coins",
+   "key": "holdingFree",
+   "hukum": "ONAY",
+   "tr": "{{amount}} satışa serbest",
+   "sha12": "7ea3fc05dcea"
+  },
+  {
+   "n": 26,
+   "ns": "coins",
+   "key": "desk.receipt.buy",
+   "hukum": "ONAY",
+   "tr": "{{amount}} {{coin}} alındı",
+   "sha12": "dabf86b3c045"
+  },
+  {
+   "n": 27,
+   "ns": "coins",
+   "key": "desk.receipt.sell",
+   "hukum": "ONAY",
+   "tr": "{{amount}} {{coin}} satıldı",
+   "sha12": "6910228632ca"
+  },
+  {
+   "n": 28,
+   "ns": "coins",
+   "key": "record.paid",
+   "hukum": "ONAY",
+   "tr": "ödenen {{net}} · ücret {{fee}}",
+   "sha12": "acca6a6fa999"
+  },
+  {
+   "n": 29,
+   "ns": "coins",
+   "key": "record.received",
+   "hukum": "ONAY",
+   "tr": "alınan {{net}} · ücret {{fee}}",
+   "sha12": "a9505daecefd"
+  },
+  {
+   "n": 30,
+   "ns": "eventsScreen",
+   "key": "list.loading",
+   "hukum": "ONAY",
+   "tr": "Açık hat yok: her biri oyun sunucusundan gelen canlı fiyatla açılır.",
+   "sha12": "e513231d0a2f"
+  },
+  {
+   "n": 31,
+   "ns": "fx",
+   "key": "cutoff.kickerPresenter",
+   "hukum": "SOR",
+   "tr": null,
+   "sha12": null
+  },
+  {
+   "n": 32,
+   "ns": "fx",
+   "key": "cutoff.rent",
+   "hukum": "ONAY",
+   "tr": "Token hesabı kirası · ilk KEYS ödülünden -{{amount}}",
+   "sha12": "6812b218a779"
+  },
+  {
+   "n": 33,
+   "ns": "fx",
+   "key": "cutoff.shielded",
+   "hukum": "ONAY",
+   "tr": "Satoshi's Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende",
+   "sha12": "af21be1229c9"
+  },
+  {
+   "n": 34,
+   "ns": "fx",
+   "key": "cutoff.landed",
+   "hukum": "ONAY",
+   "tr": "{{secs}} sn içinde cüzdanına indi · tx {{tx}}",
+   "sha12": "c366abbc38f8"
+  },
+  {
+   "n": 35,
+   "ns": "fx",
+   "key": "throne.backToForge",
+   "hukum": "ONAY",
+   "tr": "Quantum Reforge'a dön",
+   "sha12": "35fd67313e4a"
+  },
+  {
+   "n": 36,
+   "ns": "fx",
+   "key": "throne.burned",
+   "hukum": "ONAY",
+   "tr": "Primal Ancient Legendary yakıldı · satıştaki stoğa -21.000.000 key (0,2100 KEYS)",
+   "sha12": "0c6ddf4de803"
+  },
+  {
+   "n": 37,
+   "ns": "growth",
+   "key": "notify.on",
+   "hukum": "ONAY",
+   "tr": "Açık · yalnız üç an",
+   "sha12": "dde7f17c1b2f"
+  },
+  {
+   "n": 38,
+   "ns": "leaderboards",
+   "key": "hall.seeLeaders",
+   "hukum": "ONAY",
+   "tr": "Öndekileri gör",
+   "sha12": "f15736a81d28"
+  },
+  {
+   "n": 39,
+   "ns": "legend",
+   "key": "claim.forgeLink",
+   "hukum": "ONAY",
+   "tr": "Quantum Reforge 250x'te biter",
+   "sha12": "95864d6d127b"
+  },
+  {
+   "n": 40,
+   "ns": "manipulation",
+   "key": "ticket.levels",
+   "hukum": "ONAY",
+   "tr": "{{pct}} · {{n}} seviye",
+   "sha12": "de6cab744e29"
+  },
+  {
+   "n": 41,
+   "ns": "manipulation",
+   "key": "book.walks",
+   "hukum": "ONAY",
+   "tr": "{{side}} emrin gösterilenin {{n}} seviye ötesine yürür.",
+   "sha12": "4a0d84cda568"
+  },
+  {
+   "n": 42,
+   "ns": "manipulation",
+   "key": "book.eatsOne",
+   "hukum": "ONAY",
+   "tr": "{{side}} emrin {{n}} seviyeyi yer, çerçeveli.",
+   "sha12": "0f8ed11c8ee9"
+  },
+  {
+   "n": 43,
+   "ns": "manipulation",
+   "key": "book.eatsMany",
+   "hukum": "ONAY",
+   "tr": "{{side}} emrin {{n}} seviye yer, çerçeveli.",
+   "sha12": "d93bc51d1103"
+  },
+  {
+   "n": 44,
+   "ns": "manipulation",
+   "key": "chart.h1",
+   "hukum": "ONAY",
+   "tr": "1sa",
+   "sha12": "5720d24965b3"
+  },
+  {
+   "n": 45,
+   "ns": "packs",
+   "key": "crate.forced",
+   "hukum": "SOR",
+   "tr": null,
+   "sha12": null
+  },
+  {
+   "n": 46,
+   "ns": "terminalScreen",
+   "key": "ai.chip.brief",
+   "hukum": "ONAY",
+   "tr": "Özet",
+   "sha12": "4ccc9faad342"
+  },
+  {
+   "n": 47,
+   "ns": "terminalScreen",
+   "key": "order.problem.tp.long",
+   "hukum": "ONAY",
+   "tr": "Kâr al, long için fiyatın üstünde olmalı.",
+   "sha12": "7e833e1f6cbd",
+   "ek_okuma": "KARAR 121 yeniden yazımı · ONAY"
+  },
+  {
+   "n": 48,
+   "ns": "terminalScreen",
+   "key": "order.problem.tp.short",
+   "hukum": "ONAY",
+   "tr": "Kâr al, short için fiyatın altında olmalı.",
+   "sha12": "417d8f506006",
+   "ek_okuma": "KARAR 121 yeniden yazımı · ONAY"
+  },
+  {
+   "n": 49,
+   "ns": "terminalScreen",
+   "key": "order.problem.sl.long",
+   "hukum": "ONAY",
+   "tr": "Zarar durdur, long için fiyatın altında olmalı.",
+   "sha12": "956b196d05c6",
+   "ek_okuma": "KARAR 121 yeniden yazımı · ONAY"
+  },
+  {
+   "n": 50,
+   "ns": "terminalScreen",
+   "key": "order.problem.sl.short",
+   "hukum": "ONAY",
+   "tr": "Zarar durdur, short için fiyatın üstünde olmalı.",
+   "sha12": "8b0e349d2196",
+   "ek_okuma": "KARAR 121 yeniden yazımı · ONAY"
+  },
+  {
+   "n": 51,
+   "ns": "terminalScreen",
+   "key": "server.code.trailPct",
+   "hukum": "ONAY",
+   "tr": "İzleyen stop mesafesi %0 ile %100 arasında olmalı.",
+   "sha12": "72e84961b05b"
+  },
+  {
+   "n": 52,
+   "ns": "terminalScreen",
+   "key": "server.code.TRIAL_ENDED",
+   "hukum": "ONAY",
+   "tr": "Bu deneme klavyesi Quantum Reforge'a geri döndü.",
+   "sha12": "18ccb9a32526"
+  },
+  {
+   "n": 53,
+   "ns": "terminalScreen",
+   "key": "token.verified",
+   "hukum": "DÜZELT",
+   "tr": "Swap yönlendiricisi doğrulaması",
+   "sha12": "28651363832f"
+  },
+  {
+   "n": 54,
+   "ns": "transparency",
+   "key": "figure.stockSub",
+   "hukum": "DÜZELT",
+   "tr": "geri alım, reforge, paketler, ücretler",
+   "sha12": "34c6dbd287d6"
+  }
+ ]
+}

@@ -86,7 +86,10 @@ describe('O1 · the 9 approved Forge lines are in the TR bundle', () => {
 describe('O2 · arcadeScreen:board.empty: written here, approved by Blok 140 (§E W2), in the TR bundle since Blok 141', () => {
   const pending = json<Record<string, string[]>>('src/i18n/tr-pending.json')
   // Blok 131: the draft file carries its namespace's name (it was the pre-Blok 114 `arcade.json`).
-  const draft = json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/arcadeScreen.json')
+  // 546 web TR (Onay 267): the namespace's last drafts moved, so the file is gone; no file = no proposal held.
+  const draft = existsSync(join(ROOT, 'karne/web/tr-taslak/arcadeScreen.json'))
+    ? json<Record<string, { en: string; tr: string }>>('karne/web/tr-taslak/arcadeScreen.json')
+    : {}
 
   it('moved, not copied: the draft no longer holds the proposal', () => {
     expect(draft['board.empty']).toBeUndefined()

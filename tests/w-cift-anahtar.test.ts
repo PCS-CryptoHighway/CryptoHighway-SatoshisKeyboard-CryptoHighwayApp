@@ -74,9 +74,11 @@ describe('A · D-2: one definition per key in the i18n JSON', () => {
     const was = execFileSync('git', ['-C', ROOT, 'show', `${BEFORE}:src/i18n/tr/appbar.json`], { encoding: 'utf8' })
     const now = read('src/i18n/tr/appbar.json')
     expect(duplicateKeys(was)).toEqual(['$ › badge.virtual']) // the measured duplicate, before
-    // 546 web TR: the two nav lines mirrored from approved surfaces (nav.forge · nav.coins) are additions, not behaviour change.
-    const { 'nav.forge': _forge, 'nav.coins': _coins, ...rest } = JSON.parse(now) as Record<string, string>
+    // 546 web TR: the two nav lines mirrored from approved surfaces (nav.forge · nav.coins) and the two guide lines of Onay 267
+    // are additions, not behaviour change.
+    const { 'nav.forge': _forge, 'nav.coins': _coins, 'guide.step.terminal.body': _g1, 'guide.step.end.body': _g2, ...rest } = JSON.parse(now) as Record<string, string>
     expect([_forge, _coins]).toEqual(['QUANTUM REFORGE', 'COIN'])
+    expect([_g1, _g2].every((v) => typeof v === 'string' && v.length > 0)).toBe(true) // Onay 267 (DENETIM-TR-ONAY-267.md 16 · 17)
     expect(rest).toEqual(JSON.parse(was))
     expect((JSON.parse(now) as Record<string, string>)['badge.virtual']).toBe('CANLI VERİ · SANAL $')
     expect((JSON.parse(read('src/i18n/en/appbar.json')) as Record<string, string>)['badge.virtual']).toBe('LIVE DATA · VIRTUAL $')

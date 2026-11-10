@@ -1,5 +1,10 @@
 {
   "header.kicker": "COIN",
+  "header.title": "Canlı fiyat masası",
+  "header.lead": "Coin sıradan bir eşyadır. İlk coin canlı fiyat masasından gelir: oyun, emir defterinin dışında, canlı fiyattan %0,1 ücretle alır ya da satar. Defter yalnız gerçek oyuncuların emirlerini gösterir.",
+  "none": "Oyun sunucusunda henüz coin piyasası yok.",
+  "holding": "Elinde {{amount}} {{coin}} var",
+  "holdingFree": "{{amount}} satışa serbest",
   "book": "DEFTER",
   "book.empty": "Henüz teklif yok.",
   "book.bid": "alış {{price}}",
@@ -27,6 +32,8 @@
   "desk.confirm.bodySell": "{{fee}} ücret düşülünce yaklaşık {{net}}. Dolum, onayladığın andaki fiyatla yapılır.",
   "desk.confirm.buy": "Al",
   "desk.confirm.sell": "Sat",
+  "desk.receipt.buy": "{{amount}} {{coin}} alındı",
+  "desk.receipt.sell": "{{amount}} {{coin}} satıldı",
   "desk.receipt.paid": "ÖDENEN {{net}} · ÜCRET {{fee}}",
   "desk.receipt.received": "ALINAN {{net}} · ÜCRET {{fee}}",
   "desk.error.PRICE_OFFLINE": "Şu an canlı fiyat yok; işlem yapılmaz.",
@@ -45,5 +52,7 @@
   "record.more": "Önceki işlemler ›",
   "record.buy": "AL {{amount}} {{coin}}",
   "record.sell": "SAT {{amount}} {{coin}}",
-  "record.at": "fiyat {{price}}"
+  "record.at": "fiyat {{price}}",
+  "record.paid": "ödenen {{net}} · ücret {{fee}}",
+  "record.received": "alınan {{net}} · ücret {{fee}}"
 }

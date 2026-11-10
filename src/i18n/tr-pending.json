@@ -1,92 +1,30 @@
 {
   "account": [
-    "wallet.sessionUntil",
-    "wallet.connectHint",
-    "nfts.empty",
-    "card.signed"
+    "nfts.empty"
   ],
-  "agent": [
-    "route.forge",
-    "glossary.forge",
-    "glossary.cutoff",
-    "help.realMoney",
-    "trial.running",
-    "reply.closeArmed",
-    "reply.trailingStop",
-    "realTx.how",
-    "realTx.gameOrReal",
-    "order.ready",
-    "talk.who"
-  ],
-  "appbar": [
-    "guide.step.terminal.body",
-    "guide.step.end.body"
-  ],
-  "arcadeScreen": [
-    "toast.refund",
-    "header.usOpenPresenter",
-    "history.winStreak"
-  ],
+  "agent": [],
+  "appbar": [],
+  "arcadeScreen": [],
   "btcfall": [],
-  "coins": [
-    "header.title",
-    "header.lead",
-    "none",
-    "holding",
-    "holdingFree",
-    "desk.receipt.buy",
-    "desk.receipt.sell",
-    "record.paid",
-    "record.received"
-  ],
+  "coins": [],
   "community": [],
-  "eventsScreen": [
-    "list.loading"
-  ],
+  "eventsScreen": [],
   "forge": [],
   "fx": [
-    "cutoff.kickerPresenter",
-    "cutoff.rent",
-    "cutoff.shielded",
-    "cutoff.landed",
-    "throne.backToForge",
-    "throne.burned"
+    "cutoff.kickerPresenter"
   ],
-  "growth": [
-    "notify.on"
-  ],
+  "growth": [],
   "info": [],
   "inventory": [],
   "launch": [],
-  "leaderboards": [
-    "hall.seeLeaders"
-  ],
-  "legend": [
-    "claim.forgeLink"
-  ],
+  "leaderboards": [],
+  "legend": [],
   "lfk": [],
   "m4": [],
-  "manipulation": [
-    "ticket.levels",
-    "book.walks",
-    "book.eatsOne",
-    "book.eatsMany",
-    "chart.h1"
-  ],
+  "manipulation": [],
   "packs": [
     "crate.forced"
   ],
-  "terminalScreen": [
-    "ai.chip.brief",
-    "order.problem.tp.long",
-    "order.problem.tp.short",
-    "order.problem.sl.long",
-    "order.problem.sl.short",
-    "server.code.trailPct",
-    "server.code.TRIAL_ENDED",
-    "token.verified"
-  ],
-  "transparency": [
-    "figure.stockSub"
-  ]
+  "terminalScreen": [],
+  "transparency": []
 }

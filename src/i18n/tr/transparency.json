@@ -13,6 +13,7 @@
   "figure.reserve": "GERİ ALIM REZERVİ",
   "figure.reserveSub": "hiçbir yere yatırılmadı",
   "figure.stock": "SATIŞTAKİ KEYS",
+  "figure.stockSub": "geri alım, reforge, paketler, ücretler",
   "figure.keysTreasury": "KEYS HAZİNESİ",
   "figure.keysTreasurySub": "sonraki ödeme {{n}} · 00:00 UTC",
   "figure.h2oTreasury": "H2O HAZİNESİ",
