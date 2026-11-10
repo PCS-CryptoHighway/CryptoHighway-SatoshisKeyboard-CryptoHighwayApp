@@ -54,7 +54,29 @@ aynı EN metnin onaylı TR'si, tek aday, `tr-denetim` sayı/yapı/olumsuzluk den
 `terminal:history.source.first-strike` ("FİRST STRİKE", Server'ın onaylısı "İLK STRIKE") · `lfk:items.equipped` ("TAKILI";
 rol kelimesi kuşanmak → KUŞANILI) · `info:btcfall.score.title`, `info:overlay.disclaimer.title` (`info` betikle üretilir).
 
-## Denetçinin karar vermesi gereken rol çatışmaları (taslakta bir yöne yazıldı)
+## Rol çatışmaları — X116 ölçümü (2026-11-10, onaylı yüzey: Server `origin/sk` bd44ee92 · iOS `origin/sk` 099067d8 · web `main` 6134fa0)
+Her rolün onaylı TR'si üç yüzeyde EN deseniyle sayıldı (546, `scripts` yok; ölçüm betiği DURUM'da). Kapanan satırın sözü tek; açık satırda onaylı yüzey iki söz taşıyor, karar okumanın.
+
+| # | Rol | Onaylı söz (bugün) | Kaynak | Durum |
+|---|---|---|---|---|
+| 1 | lane | sıralama kulvarı **kulvar** · pass yolu **şerit** (iki rol) | Server `terminal:kulvar.*` · iOS `pass.unlocked.sub` · web 38 kulvar | kapandı (iki rol) |
+| 2 | token report card | **TOKEN KARNESİ** | Server 3 · iOS 3 · web 2 · «TOKEN RAPORU» 0 | kapandı |
+| 3 | TP / SL / trailing | **KÂR AL · ZARAR DURDUR · İZLEYEN STOP** (cümle ve sebep satırında da) | Server `terminal:sebep.tp/sl` · iOS 8/8 · web 17/17 · İngilizce 0 | kapandı |
+| 4 | creator | **yaratıcı** | Server `m3:piyasa.hata.kurucu` «yalnız yaratıcı» · iOS aynı · web 27 · «KURUCU» 0 | kapandı |
+| 5 | VESTED / VESTING | ikisi de **İngilizce** (etiket / süreç) | Server `m3:piyasa.vested` · `form.vesting` · iOS aynı · web `liveGrowth:launch.*` | kapandı |
+| 6 | Core NFT / Metaplex | web'de iki yön: «zincirde basılı eşya» 10 · «Core NFT» 2 (`liveForge:cosmetics.nft`, `forge:mint.needH2o`) | Server/iOS'ta rol yok | **açık** — web içi tek yön okumayla |
+| 7 | presenter | **canlı gösterim** | web `liveTerminal:stocks.presenter` · `arcadeScreen:header.usOpenPresenter` (Onay 267); Server/iOS'ta rol yok | kapandı |
+| 8 | 1h | **1sa / 1SA** | Server 5 · iOS 5 · web 6 · «1s» 0 | kapandı |
+| 9 | KEYBOARDS | **klavyeler** | Server 1 · iOS 1 · web 2 · «KEYBOARD'LAR» 0 | kapandı |
+| 10 | margin | etiket/form **TEMİNAT** · ajan cümlesi ve Classic «marj» | Server `m3:piyasa.teminat` · `terminal:marjin` ↔ `ajan:likMesafesi` · `ajan:kopyalandi` · `ajan:sozluk.liquidation` «marj»; iOS `sk.terminal.marjin` ↔ `sk.ajan.*` · `pro.position.marginBurn` «Marj Kaybı»; web 40 teminat | **açık** — Server + iOS ajan sözü «marj», okumayla tek söz |
+| 11 | stake | **yatırılan** · «yatırdığın tutar iade edildi» | Server `arcade:miktar.sabit` · `iade.*` · iOS `clash.match.stake` · «bahis» 0 | kapandı |
+| 12 | forge | ekran **QUANTUM REFORGE**, eylem **reforge** | Server 11/6 · iOS 25/60 · web 69/55 | kapandı |
+| 13 | OFFLINE | **ÇEVRİMDIŞI** | Server 29 · iOS 31 · web 65 · «OFFLINE» TR'de 0 | kapandı |
+| + | ondalıklı çarpan | **virgüllü** `0,1x` `1,0x` | Server 2 · iOS 2 · web 28 · noktalı 0 | kapandı (SOZLUK güncellendi) |
+
+Pin: `tests/w-sozluk-x116.test.ts` (web TR'de eski sözler 0; SOZLUK kapanan hükümleri taşır).
+
+## Tarihçe — denetçinin karar vermesi gereken rol çatışmaları (2026-10-02 taslakta bir yöne yazıldı)
 | # | Rol | Taslakta | Öteki onaylı yüzey |
 |---|---|---|---|
 | 1 | lane | kulvar (terminal onaylı "KEYS KULVARLARI") | ⓘ craft.lanes / hall.page "şerit" |

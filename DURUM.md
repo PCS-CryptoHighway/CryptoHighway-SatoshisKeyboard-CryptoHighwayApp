@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-10 · Web X116 — TR sözlüğü + rol çatışması tablosu onaylı yüzeye eşit · dal `w-546-x116` (taban `origin/main` 6134fa0) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **Ölçüm:** üç onaylı yüzeyin EN/TR çiftleri (Server `origin/sk` bd44ee92 `src/content/sk/i18n/{en,tr}` · iOS `origin/sk` 099067d8 `Localizable.strings` + `SKCoin.strings` · web `src/i18n/{en,tr}`; 13.620 TR satırı) her rolün EN deseniyle sayıldı. Yalnız belge ve pin; TR baytı değişmedi.
+- **SOZLUK:** take-profit · stop-loss · trailing stop «İngilizce kalanlar»dan çıktı (cümle ve sebep satırında da kâr al · zarar durdur · izleyen stop: Server `terminal:sebep.tp/sl`, iOS `sk.terminal.sebep.*`, KARAR 58 c) · çarpan hükmü: ondalıklı çarpan virgüllü `0,1x` `1,0x` (onaylı TR'de noktalı 0; eski «`5.0x` yazıldığı gibi kalır» bayattı) · token report → **TOKEN KARNESİ** · presenter → **canlı gösterim** · stake → **yatırılan** · lane iki rol (kulvar / pass şeridi) · 1h → 1sa · VESTED/VESTING İngilizce.
+- **README tablosu:** «Rol çatışmaları — X116 ölçümü» (13 rol + çarpan, her satırda onaylı kaynak); 11 kapandı + çarpan. **Açık 2:** #6 Core NFT (web içi iki yön: «zincirde basılı eşya» 10 · «Core NFT» 2) · #10 margin (etiket TEMİNAT; Server + iOS ajan cümlesi ve Classic «marj»). Eski tablo «Tarihçe» başlığıyla kaldı.
+- **Pin:** `tests/w-sozluk-x116.test.ts` S1 web TR'de eski söz 0 (10 desen) · S2 presenter iki satırı · S3 SOZLUK/README kapanan hükümler. Isırma: TR'ye «take-profit 1.5x» eklenince S1, SOZLUK çarpan hükmü bozulunca S3 kırmızı (geri yazıldı).
+
 ## 2026-11-10 · Web TR kapısı — bekleyen 106 → 3 · dal `w-546-tr106` (taban `origin/main` e316acf) · Onay 267 · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **Ayna 52 (onaylı karşılığı olan):** `scripts/tr-onay.ts` eşleşmesi 34 (aynı EN satırın web · iOS 2.0 `origin/sk` 099067d8 · Server `origin/sk` fd2323ca'daki tek onaylı TR'si; rol ve bağlam elle bakıldı) + iOS `SKCoin.strings` `coin.kasa.*` 18 (yer tutucu eşlemesi, EN bayt bayt eşit). Kaynakla aynen alınan iki not: `inventory:toast.cosmeticMinted` «basılı … basıldı» tekrarı (LFK onaylısı) · `coins:desk.error.COIN_AMOUNT_INVALID` «0.5» noktalı (iOS onaylısı).
