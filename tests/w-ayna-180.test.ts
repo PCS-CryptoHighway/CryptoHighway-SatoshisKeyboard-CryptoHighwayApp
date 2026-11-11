@@ -36,9 +36,9 @@ describe('A · the mirror is the Server 180 catalog', () => {
 
   // Web Blok 322 moved the mirror to Server origin/sk 02904ccb, which holds 220571a1 (the T lines below hold there);
   // Web Blok 376 to origin/sk 16c91987 (Blok 1022-S ⊇ 02904ccb), Web Blok 386 to a79230ba, Web Blok 393 to b0455aec, Web Blok 391 to 3db04970, Web Blok 436-W to ebdff89a (⊇ 1fc47b3d), Web Blok 449-W to 5453afec (⊇ ebdff89a, Blok 426), Web Blok 471 to fee80f77 (⊇ 5453afec, Blok 466) (the T lines hold there too).
-  it('A2 source.json names Server 52710750 (⊇ c75346ae ⊇ 4eb7a436 ⊇ c0aa922c ⊇ de3ae23c ⊇ fa9206fc ⊇ fee80f77 ⊇ 5453afec ⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1)', () => {
+  it('A2 source.json names Server a2c60f4d (⊇ 52710750 ⊇ c75346ae ⊇ 4eb7a436 ⊇ c0aa922c ⊇ de3ae23c ⊇ fa9206fc ⊇ fee80f77 ⊇ 5453afec ⊇ ebdff89a ⊇ 1fc47b3d ⊇ 3db04970 ⊇ b0455aec ⊇ a79230ba ⊇ 16c91987 ⊇ 02904ccb ⊇ 220571a1)', () => {
     const source = JSON.parse(read('src/content/info/source.json')) as { server: { commit: string } }
-    expect(source.server.commit.startsWith('52710750')).toBe(true) // Web X110: Server sk-x110 Onay 266 ⊇ c75346ae · Web X121: Server origin/sk X120 ⊇ 4eb7a436 · Web X99: Server origin/sk X93 ⊇ c0aa922c · Web X73-W: Server origin/sk X73-S ⊇ de3ae23c · Web Blok 509: Server origin/sk (Blok 506) ⊇ fa9206fc (Web Blok 481) ⊇ fee80f77
+    expect(source.server.commit.startsWith('a2c60f4d')).toBe(true) // Web X122: Server origin/sk Onay 271 ⊇ 52710750 · Web X110: Server sk-x110 Onay 266 ⊇ c75346ae · Web X121: Server origin/sk X120 ⊇ 4eb7a436 · Web X99: Server origin/sk X93 ⊇ c0aa922c · Web X73-W: Server origin/sk X73-S ⊇ de3ae23c · Web Blok 509: Server origin/sk (Blok 506) ⊇ fa9206fc (Web Blok 481) ⊇ fee80f77
   })
 })
 

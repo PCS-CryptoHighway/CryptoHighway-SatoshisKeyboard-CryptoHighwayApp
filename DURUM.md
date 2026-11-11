@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-11 · Web X122 — `train:hata.ESZAMANLI` aynası (Server a2c60f4d, Onay 271) · dal `w-546-x122` (taban `origin/main` 46bfdfd) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **Ayna (betikle):** `SK_SERVER_REF=a2c60f4d node scripts/info-tr-al.ts` → `src/i18n/{en,tr}/train.json` yalnız `hata.ESZAMANLI` (EN «The campaign changed in the meantime. Nothing was saved. Try again.» · TR «Sefer bu arada değişti. Hiçbir şey kaydedilmedi. Yeniden dene.») + `source.json`. `train` grubunu da `info-tr-al` yazar; elle ekleme `--check`i kırar (ölçüldü, geri alındı).
+- **Çözücü ölçümü:** Server bu cevabı `turAc`'ta 400 `INVALID_DECISION` + `details.neden ESZAMANLI` ile yalnız P04 · P17 · P18'de verir (`tur.service.ts:1414`). Web Train'de bu üç kalıp yok (`patterns/index.tsx`: `bolge` · `kabul-ret` · `akis` `null`; yalnız P02 `sinyal-seferi`), `trainFailure` `details.neden` okumaz → bağlanacak çözücü yok, yalnız ayna. Kalıplar web'e geldiğinde `trainFailure`'ın `neden ESZAMANLI` dalı o işin parçası.
+- **Pin:** ayna sha'sı 52710750 → a2c60f4d (9 test, tarihçe notuyla; X121 emsali).
+- **Kanıt:** vitest tam 178 dosya · 1840 geçti · 7 atlandı · **0 kırmızı** (`i18n-parite` yeşil) · tsc 0 · `info-tr-al --check` eş.
+- Üç eski dilim mutasyon betiğinin (X117 notu) silinen anahtar çapaları kayıt olarak kalır; dokunulmadı.
+
 ## 2026-11-11 · Web X117 — 15 ölü anahtar silindi, **TR dil kapısı açık** · KARAR 132, Reader 11-11 onayı · dal `w-546-x117` (taban `origin/main` b73e54b) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **Silinen (EN; TR'si olan TR'den de):** 3 SOR `account:nfts.empty` · `fx:cutoff.kickerPresenter` · `packs:crate.forced` (TR'leri yoktu, pending'den çıktı) · 4 aday `account:wallet.sessionUntil` · `account:wallet.connectHint` · `fx:cutoff.landed` · `growth:notify.on` · 8 X121 `account:activity.minted` · `activity.cutoff` · `activity.cutoffRent` · `activity.confirmed` · `activity.empty` · `nfts.title` · `nfts.mint` · `nfts.scrollKind`.
