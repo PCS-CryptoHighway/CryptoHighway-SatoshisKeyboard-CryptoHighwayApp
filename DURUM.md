@@ -2,6 +2,15 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-11 · Web X117 — 15 ölü anahtar silindi, **TR dil kapısı açık** · KARAR 132, Reader 11-11 onayı · dal `w-546-x117` (taban `origin/main` b73e54b) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **Silinen (EN; TR'si olan TR'den de):** 3 SOR `account:nfts.empty` · `fx:cutoff.kickerPresenter` · `packs:crate.forced` (TR'leri yoktu, pending'den çıktı) · 4 aday `account:wallet.sessionUntil` · `account:wallet.connectHint` · `fx:cutoff.landed` · `growth:notify.on` · 8 X121 `account:activity.minted` · `activity.cutoff` · `activity.cutoffRent` · `activity.confirmed` · `activity.empty` · `nfts.title` · `nfts.mint` · `nfts.scrollKind`.
+- **Silmeden önce yeniden ölçüldü (b73e54b):** 15'inde çağıran 0 — düz arama (`src`, `packages`; i18n ve ⓘ içerik hariç), şablon anahtar (`activity.${…}` yalnız `activity.kind.*`), yardımcı (`growth.ts` `L('on')` = `liveGrowth`). Çizilmeye başlayan yok.
+- **Kapı:** `tr-pending.json` 0 · `pendingCount('tr')` 0 · `LISTED_LANGS` `tr`'yi taşır (`dil-kapisi` testi) · taslak klasörü boş.
+- **Pin:** `w-kesme-330` `DELETED_X117` (X106 ile birleşik `silinen()`) · `w-d1-baglama` B2 ölü ipucu satırı çıktı (çizilen eş `profile.connectHint`) · `w-tr-taslak` D6 «taslak 0, pending 0».
+- **Kanıt:** vitest tam 178 dosya · 1839 geçti · 7 atlandı · **1 kırmızı, bu dalın değil:** `i18n-parite` «server group verbatim» — Server `origin/sk` a2c60f4d `train:hata.ESZAMANLI` ekledi, web henüz aynalamadı (EN+TR yalnız bu anahtar; main'de de kırmızı). tsc 0 · ek_391 ✅ · `info-tr-al --check` eş.
+- Kalan tarihçe: `karne/web/w-tr-motor-toast/mutasyon.py`, `w-tr-yatirilan/mutasyon.py` (`nfts.empty` çapası), `w6-ekonomi/mutasyon.py` (`activity.confirmed`) eski dilim mutasyonları; koşulmuyor, kayıt olarak kaldı.
+
 ## 2026-11-10 · Web X110 — dal `sk-x110` (taban `origin/main` ae2714a) · `profile.card` dört depo dalgası, TR Onay 266 · orkestra ba8dd763 · **main'e orkestra alır; önce Server `sk-x110` 52710750**
 
 - **Sorun:** Server K4 (`terminal.imza.ts`) anahtarsız kapanan işlemi imzasız bırakır, sonradan imzalamaz; ekran onu «imzasız · sunucunun anahtarı yoktu» der. Sheet «her işlem imzalanır» diyordu.

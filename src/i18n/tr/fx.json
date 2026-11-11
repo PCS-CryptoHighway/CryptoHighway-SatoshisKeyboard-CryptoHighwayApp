@@ -15,7 +15,6 @@
   "cutoff.rent": "Token hesabı kirası · ilk KEYS ödülünden -{{amount}}",
   "cutoff.shielded": "Satoshi's Keyboard kalkanı · -{{amount}} · sonraki kesime dek güvende",
   "cutoff.vulnerable": "Ranked ödülü yok: Satoshi's Keyboard sonraki kesime dek kalkansız",
-  "cutoff.landed": "{{secs}} sn içinde cüzdanına indi · tx {{tx}}",
   "cutoff.goldCredited": " · gold oyunda işlendi",
   "cutoff.credited": "{{at}} UTC'de işlendi · defter {{ref}}",
   "cutoff.recordsOpen": "Kazananların imzalı işlem kayıtları artık herkese açık.",

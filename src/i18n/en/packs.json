@@ -19,7 +19,6 @@
   "crate.keep": "Keep it",
   "crate.sellBack": "Sell back for {{price}}",
   "crate.sellBackUntil": "Sell back for {{price}} · {{s}} s",
-  "crate.forced": "Presenter override: this result was forced.",
   "toast.soldBack.title": "Sold back for {{price}}",
   "toast.soldBack.body": "85% of the pack price, at the moment of opening.",
   "toast.sellBackClosed": "This item can no longer be sold back",

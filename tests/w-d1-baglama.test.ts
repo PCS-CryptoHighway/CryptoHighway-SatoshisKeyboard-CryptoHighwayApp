@@ -66,7 +66,8 @@ describe('w-d1-baglama · the connect role says "account", EN + TR', () => {
   it('B2 the call to action: top bar = offer card = "Connect account"; the hint names it as shown', () => {
     expect([en('appbar', 'connect'), tr('appbar', 'connect')]).toEqual(CTA)
     expect([en('wallet', 'offer.connect'), tr('wallet', 'offer.connect')]).toEqual(CTA)
-    expect(en('account', 'wallet.connectHint')).toContain(`Use ${CTA[0]} in the top bar`)
+    // X117 (Reader 11-11, KARAR 132): `account:wallet.connectHint` çizilmiyordu (çağıran 0) ve silindi; ipucunun çizilen eşi
+    // `account:profile.connectHint` (Profile.tsx) aynı CTA'yı anar — o satır kendi pininde.
   })
 
   it('B3 the sheet in account mode: title = the ⓘ title, group header = the ⓘ it opens; wallet words only with tiles', async () => {

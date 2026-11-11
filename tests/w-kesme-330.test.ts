@@ -158,9 +158,20 @@ const DELETED_X106: Readonly<Record<string, readonly string[]>> = {
   'en/liveAccount.json': ['signedTrades', 'sessionKey'],
   'tr/liveAccount.json': ['signedTrades', 'sessionKey'],
 }
+// X117 (Reader 11-11 «sil», KARAR 132): 15 ölü web anahtarı (çağıran 0, ölçüldü) EN + TR'den silindi; TR kapısı açıldı.
+const DELETED_X117: Readonly<Record<string, readonly string[]>> = {
+  'en/account.json': ['nfts.empty', 'wallet.sessionUntil', 'wallet.connectHint', 'activity.minted', 'activity.cutoff', 'activity.cutoffRent', 'activity.confirmed', 'activity.empty', 'nfts.title', 'nfts.mint', 'nfts.scrollKind'],
+  'en/fx.json': ['cutoff.kickerPresenter', 'cutoff.landed'],
+  'en/packs.json': ['crate.forced'],
+  'en/growth.json': ['notify.on'],
+  'tr/account.json': ['wallet.sessionUntil', 'wallet.connectHint', 'activity.minted', 'activity.cutoff', 'activity.cutoffRent', 'activity.confirmed', 'activity.empty', 'nfts.title', 'nfts.mint', 'nfts.scrollKind'],
+  'tr/fx.json': ['cutoff.landed'],
+  'tr/growth.json': ['notify.on'],
+}
+const silinen = (lang: string, f: string): readonly string[] => [...(DELETED_X106[`${lang}/${f}`] ?? []), ...(DELETED_X117[`${lang}/${f}`] ?? [])]
 const baseOrder = (lang: string, f: string, keys: string[]): string[] => {
   const k = DEDUPED_349[`${lang}/${f}`]
-  const gone = DELETED_X106[`${lang}/${f}`] ?? []
+  const gone = silinen(lang, f)
   keys = keys.filter((x) => !gone.includes(x))
   const out = k ? [...keys.filter((x) => x !== k), k] : keys
   const split = SPLIT_X73[`${lang}/${f}`]
@@ -326,8 +337,8 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
         expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
-          if (DELETED_X106[`${lang}/${f}`]?.includes(k)) {
-            expect(now[k], `${lang}/${f} ${k} (X106 deleted)`).toBeUndefined()
+          if (silinen(lang, f).includes(k)) {
+            expect(now[k], `${lang}/${f} ${k} (X106/X117 deleted)`).toBeUndefined()
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)

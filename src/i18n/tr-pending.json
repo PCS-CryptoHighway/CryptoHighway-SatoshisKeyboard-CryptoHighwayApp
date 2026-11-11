@@ -1,7 +1,5 @@
 {
-  "account": [
-    "nfts.empty"
-  ],
+  "account": [],
   "agent": [],
   "appbar": [],
   "arcadeScreen": [],
@@ -10,9 +8,7 @@
   "community": [],
   "eventsScreen": [],
   "forge": [],
-  "fx": [
-    "cutoff.kickerPresenter"
-  ],
+  "fx": [],
   "growth": [],
   "info": [],
   "inventory": [],
@@ -22,9 +18,7 @@
   "lfk": [],
   "m4": [],
   "manipulation": [],
-  "packs": [
-    "crate.forced"
-  ],
+  "packs": [],
   "terminalScreen": [],
   "transparency": []
 }
