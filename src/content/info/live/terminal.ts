@@ -29,7 +29,7 @@ const THIN: ArcadeMarketId[] = ['KEYS', 'H2O', 'SPCX']
 // 2 days 4:05:09 past a day, h:mm:ss under it.
 const span = (ms: number) => (ms >= DAY ? `${fmtDaysT(Math.floor(ms / DAY))} ${fmtDuration(ms % DAY)}` : fmtDuration(ms))
 const onOff = (on: boolean) => L(on ? 'on' : 'off')
-const feedLabel = (status: string) => L(status === 'live' ? 'feed.live' : status === 'offline' ? 'feed.offline' : 'feed.connecting')
+const feedLabel = (status: string) => L(status === 'live' ? 'feed.live' : status === 'offline' ? 'feed.offline' : status === 'lastTrade' ? 'feed.lastTrade' : 'feed.connecting')
 const modeName = (ranked: boolean) => L(ranked ? 'mode.craft' : 'mode.play')
 const ago = (ms: number) => L('ago', { time: fmtAgoT(ms) })
 const usd = (price: number) => `$${fmtPrice(price, lang())}`

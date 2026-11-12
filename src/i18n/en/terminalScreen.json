@@ -15,6 +15,7 @@
   "chart.offline.noPrice": "· no price from the game server yet",
   "feed.live": "LIVE",
   "feed.offline": "OFFLINE",
+  "feed.lastTrade": "LAST TRADE",
   "feed.offlineCount": "{{n}} OFFLINE",
   "feed.connecting": "CONNECTING",
   "ai.name": "SK·AI",

@@ -3,6 +3,7 @@ import type { FeedStatus } from '../../sim/prices'
 import { useFeedStatus } from '../../store/prices'
 
 // The one feed badge: LIVE while the game server delivers prices, OFFLINE when it does not.
+// LAST TRADE (X135): prices still flow, this coin has not traded for its threshold. Calm and framed, no alarm colour.
 export function StatusBadge({ status }: { status: FeedStatus }) {
   const { t } = useTranslation()
   if (status === 'live') {
@@ -20,6 +21,9 @@ export function StatusBadge({ status }: { status: FeedStatus }) {
         {t('terminalScreen:feed.offline')}
       </span>
     )
+  }
+  if (status === 'lastTrade') {
+    return <span className="rounded-sm border border-line px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">{t('terminalScreen:feed.lastTrade')}</span>
   }
   return <span className="px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-faint">…</span>
 }

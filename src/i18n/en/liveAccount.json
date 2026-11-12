@@ -16,6 +16,7 @@
   "feed.connecting": "CONNECTING",
   "feed.live": "LIVE",
   "feed.offline": "OFFLINE",
+  "feed.lastTrade": "LAST TRADE",
   "signIn.passkey": "Passkey",
   "signIn.google": "Google sign-in",
   "signIn.x": "X sign-in",

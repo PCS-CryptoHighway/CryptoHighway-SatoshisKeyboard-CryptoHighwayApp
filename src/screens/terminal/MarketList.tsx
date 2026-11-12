@@ -30,6 +30,7 @@ function MarketRow({ market, active }: { market: Market; active: boolean }) {
       <span className="text-right">
         <span className={`block text-xs tabular-nums ${down ? 'text-ember' : 'text-data'}`}>{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
         {status === 'offline' && <span className="block text-[9px] tracking-[0.2em] text-ember">{t('feed.offline')}</span>}
+        {status === 'lastTrade' && <span className="block text-[9px] tracking-[0.2em] text-amber-dim">{t('feed.lastTrade')}</span>}
       </span>
     </button>
   )
@@ -41,7 +42,8 @@ export function MarketList() {
   // Blok 501: below lg the row scrolls sideways; the chosen market stays in view.
   const rowRef = useActiveInView<HTMLDivElement>(marketId)
   useWatchSymbols(SYMBOLS)
-  const live = usePrices((s) => SYMBOLS.filter((symbol) => s.quotes[symbol]?.status === 'live').length)
+  // A quiet coin (LAST TRADE) is on a live feed: the header counts it with LIVE, never as OFFLINE.
+  const live = usePrices((s) => SYMBOLS.filter((symbol) => s.status[symbol] === 'live' || s.status[symbol] === 'lastTrade').length)
   const offline = usePrices((s) => SYMBOLS.filter((symbol) => s.status[symbol] === 'offline').length)
   return (
     <section>

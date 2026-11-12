@@ -15,6 +15,7 @@
   "chart.offline.noPrice": "· oyun sunucusundan henüz fiyat yok",
   "feed.live": "CANLI",
   "feed.offline": "ÇEVRİMDIŞI",
+  "feed.lastTrade": "SON İŞLEM",
   "feed.offlineCount": "{{n}} ÇEVRİMDIŞI",
   "feed.connecting": "BAĞLANIYOR",
   "ai.name": "SK·AI",

@@ -126,19 +126,29 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
 }
 
 // OFFLINE over the chart: the last real price and how old it is. Nothing is drawn in its place.
+// LAST TRADE (X135): the same last price and age in the corner, without the OFFLINE word; the chart stays as it is.
 function OfflineLine({ symbol }: { symbol: string }) {
   const { t } = useTranslation('terminalScreen')
   useWatchSymbols([symbol])
   const status = useFeedStatus(symbol)
   const quote = useQuote(symbol)
   const offline = status === 'offline'
+  const quiet = status === 'lastTrade'
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
-    if (!offline) return
+    if (!offline && !quiet) return
     setNow(Date.now())
     const id = window.setInterval(() => setNow(Date.now()), 1_000)
     return () => window.clearInterval(id)
-  }, [offline])
+  }, [offline, quiet])
+  if (quiet) {
+    if (!quote) return null
+    return (
+      <p className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-line bg-panel/90 px-2 py-1 text-[10px] tabular-nums text-amber-dim">
+        <span className="tracking-[0.2em]">{t('feed.lastTrade')}</span> {t('chart.offline.lastPrice', { price: fmtPrice(quote.price, currentLang()), age: fmtAgoT(now - quote.ts) })}
+      </p>
+    )
+  }
   if (!offline) return null
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">

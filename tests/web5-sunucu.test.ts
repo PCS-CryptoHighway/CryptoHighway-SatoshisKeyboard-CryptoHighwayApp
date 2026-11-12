@@ -155,6 +155,8 @@ describe('3 · OFFLINE per coin, measured by the server', () => {
   beforeEach(() => vi.useFakeTimers())
   afterEach(() => vi.useRealTimers())
 
+  // Blok 576 (X135-w): past its threshold on a live flow a quiet coin is LAST TRADE, not OFFLINE; OFFLINE is the whole
+  // flow quiet (w-son-islem-576).
   it('a socket frame without a quiet coin keeps it LIVE up to its own threshold; BTC 5 s, PAXG 33 s, JUP 39 s', async () => {
     const { subscribeFeedStatus, staleMsOf } = await import('../src/sim/prices')
     const last: Record<string, string> = {}
@@ -166,15 +168,15 @@ describe('3 · OFFLINE per coin, measured by the server', () => {
       push({ BTC: 84_000 + s }, true)
       await vi.advanceTimersByTimeAsync(1_000)
     }
-    expect(last).toEqual({ BTCUSDT: 'live', PAXGUSDT: 'offline', JUPUSDT: 'live' })
+    expect(last).toEqual({ BTCUSDT: 'live', PAXGUSDT: 'lastTrade', JUPUSDT: 'live' })
     for (let s = 0; s < 6; s++) {
       push({ BTC: 84_100 + s }, true)
       await vi.advanceTimersByTimeAsync(1_000)
     }
-    expect(last.JUPUSDT).toBe('offline')
-    // Nothing at all for BTC: 5 s.
+    expect(last.JUPUSDT).toBe('lastTrade')
+    // Nothing at all, from any coin: 5 s, and every coin is OFFLINE.
     await vi.advanceTimersByTimeAsync(staleMsOf('BTC') + 1_100)
-    expect(last.BTCUSDT).toBe('offline')
+    expect(last).toEqual({ BTCUSDT: 'offline', PAXGUSDT: 'offline', JUPUSDT: 'offline' })
     stops.forEach((s) => s())
   })
 

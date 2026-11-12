@@ -586,7 +586,7 @@ export function MergeFall() {
 
             <div className="mx-auto mt-2 flex max-w-[520px] flex-wrap items-center justify-between gap-2 rounded-md border border-line px-2 py-1.5 text-[11px] tabular-nums">
               <span className="flex items-center gap-1.5">
-                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? t('terminalScreen:feed.live') : fall.status === 'offline' ? t('terminalScreen:feed.offline') : '…'}</span>
+                <span className={`rounded-sm border px-1 text-[9px] font-bold tracking-[0.15em] ${fall.status === 'live' ? 'border-data text-data' : 'border-line text-amber-dim'}`}>{fall.status === 'live' ? t('terminalScreen:feed.live') : fall.status === 'offline' ? t('terminalScreen:feed.offline') : fall.status === 'lastTrade' ? t('terminalScreen:feed.lastTrade') : '…'}</span>
                 <span>
                   <Trans t={t} i18nKey="speed.range" values={{ pct: fmtPercent(fall.volPct, currentLang(), { min: 3, max: 3 }) }} components={{ b: <b className="text-amber" /> }} />
                 </span>

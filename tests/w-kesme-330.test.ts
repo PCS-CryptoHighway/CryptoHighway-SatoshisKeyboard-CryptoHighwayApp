@@ -245,7 +245,11 @@ const ADDED_546: Readonly<Record<string, readonly string[]>> = {
   'terminalScreen.json': ['ai.chip.brief', 'order.problem.tp.long', 'order.problem.tp.short', 'order.problem.sl.long', 'order.problem.sl.short', 'server.code.trailPct', 'server.code.TRIAL_ENDED', 'token.verified'],
   'transparency.json': ['figure.stockSub'],
 }
-const ADDED_X78 = (f: string, k: string) => (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k)
+// 576 (X135-w): the quiet-coin feed state, one approved word (iOS terminal.price.lastKnown) in each namespace that names
+// the feed's states (w-son-islem-576 S3 pins its text).
+const ADDED_576: readonly string[] = ['terminalScreen.json', 'liveTerminal.json', 'livePlay.json', 'liveAccount.json']
+const ADDED_X78 = (f: string, k: string) =>
+  (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k) || (k === 'feed.lastTrade' && ADDED_576.includes(f))
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)

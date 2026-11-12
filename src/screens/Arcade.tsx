@@ -117,7 +117,7 @@ function PoolCard({ pool, now, selected, list, mine, onSelect }: { pool: ArcadeP
         <span className="font-bold text-amber">
           {market.name.toUpperCase()} · {minutes(t, pool.roundMs)}
         </span>
-        <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? t('terminalScreen:feed.live') : status === 'offline' ? t('terminalScreen:feed.offline') : '…'}</span>
+        <span className={status === 'live' ? 'text-data' : status === 'offline' ? 'text-ember' : 'text-amber-dim'}>{status === 'live' ? t('terminalScreen:feed.live') : status === 'offline' ? t('terminalScreen:feed.offline') : status === 'lastTrade' ? t('terminalScreen:feed.lastTrade') : '…'}</span>
       </span>
       <span className="flex items-baseline justify-between gap-2 tabular-nums">
         <span className="text-sm font-bold text-amber">{quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</span>
@@ -246,7 +246,7 @@ function RoundDesk({ pool, now, list, mine }: { pool: DeskPool; now: number; lis
         <span className="flex items-center gap-2 text-[10px] text-amber-faint">
           <span>
             {market.source}
-            {status === 'live' ? ` · ${t('terminalScreen:feed.live')}` : status === 'offline' ? ` · ${t('terminalScreen:feed.offline')}` : ''}
+            {status === 'live' ? ` · ${t('terminalScreen:feed.live')}` : status === 'offline' ? ` · ${t('terminalScreen:feed.offline')}` : status === 'lastTrade' ? ` · ${t('terminalScreen:feed.lastTrade')}` : ''}
           </span>
           <Badge>{t('account:game.usd')}</Badge>
         </span>

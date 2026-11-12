@@ -152,7 +152,7 @@ export function RealTxSheet() {
                 <p className="mt-3 text-amber-dim">{t('realTx.loading')}</p>
               )}
               <p className="mt-1.5 text-[10px] tabular-nums text-amber-faint">
-                SOL {sol ? `$${fmtPrice(sol.price, currentLang())} ${sol.status === 'live' ? t('terminalScreen:feed.live') : t('terminalScreen:feed.offline')}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price, currentLang())}` : t('terminalScreen:feed.offline')} · H2O {h2o ? `$${fmtPrice(h2o.price, currentLang())}` : t('terminalScreen:feed.offline')} · KEYS {keys ? `$${fmtPrice(keys.price, currentLang())}` : t('terminalScreen:feed.offline')}
+                SOL {sol ? `$${fmtPrice(sol.price, currentLang())} ${sol.status === 'live' ? t('terminalScreen:feed.live') : sol.status === 'lastTrade' ? t('terminalScreen:feed.lastTrade') : t('terminalScreen:feed.offline')}` : '…'} · JUP {jup ? `$${fmtPrice(jup.price, currentLang())}` : t('terminalScreen:feed.offline')} · H2O {h2o ? `$${fmtPrice(h2o.price, currentLang())}` : t('terminalScreen:feed.offline')} · KEYS {keys ? `$${fmtPrice(keys.price, currentLang())}` : t('terminalScreen:feed.offline')}
               </p>
 
               <p className="mt-3 rounded-sm border border-ember/70 bg-ember/10 px-2 py-1.5 text-[11px] text-ember">{t('realTx.warning')}</p>

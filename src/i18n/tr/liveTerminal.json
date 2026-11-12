@@ -8,6 +8,7 @@
   "ago": "{{time}} önce",
   "feed.live": "CANLI",
   "feed.offline": "ÇEVRİMDIŞI",
+  "feed.lastTrade": "SON İŞLEM",
   "feed.connecting": "bağlanıyor",
   "mode": "Mod",
   "mode.play": "Fun",

@@ -85,8 +85,9 @@ export type CandleSink = {
   loaded: (first: boolean) => void
 }
 
-// History from the server, then candles built from live ticks. When the feed comes back LIVE after OFFLINE,
-// the history is read once more: the minutes missed while offline are on the server's record.
+// History from the server, then candles built from live ticks. When the feed comes back LIVE (or LAST TRADE: the server
+// answers again, this coin is quiet) after OFFLINE, the history is read once more: the minutes missed while offline are
+// on the server's record.
 // One read at a time: a new read aborts the previous one, and a late answer from an old read is dropped.
 export function followCandles(symbol: string, sink: CandleSink, limit = 300): () => void {
   let last: Candle | undefined
@@ -132,7 +133,7 @@ export function followCandles(symbol: string, sink: CandleSink, limit = 300): ()
   load()
   // Status first: on offline → live the read starts before that tick arrives, so the tick waits for the history.
   const stopStatus = subscribeFeedStatus(symbol, (next) => {
-    const back = status === 'offline' && next === 'live'
+    const back = status === 'offline' && (next === 'live' || next === 'lastTrade')
     status = next
     if (back) load()
   })

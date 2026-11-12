@@ -205,7 +205,8 @@ function CoinCard({ pair, deskOpen, onDesk }: { pair: CoinPair; deskOpen: DeskSi
         </div>
         <SymbolStatusBadge symbol={symbolOf(coin)} />
       </div>
-      <p className="mt-1 text-xl font-bold tabular-nums text-amber">{status === 'live' && quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</p>
+      {/* LAST TRADE (X135): the big value is the last trade's price, dimmed; the badge above says so. */}
+      <p className={`mt-1 text-xl font-bold tabular-nums ${status === 'lastTrade' ? 'text-amber-dim' : 'text-amber'}`}>{(status === 'live' || status === 'lastTrade') && quote ? `$${fmtPrice(quote.price, currentLang())}` : '—'}</p>
       {holding && (
         <p className="mt-1 tabular-nums text-amber-dim" data-holding={coin}>
           {t('holding', { amount: e8ToCoin(holding.quantityE8), coin })}

@@ -16,6 +16,7 @@
   "feed.connecting": "BAĞLANIYOR",
   "feed.live": "CANLI",
   "feed.offline": "ÇEVRİMDIŞI",
+  "feed.lastTrade": "SON İŞLEM",
   "signIn.passkey": "Passkey",
   "signIn.google": "Google ile giriş",
   "signIn.x": "X ile giriş",

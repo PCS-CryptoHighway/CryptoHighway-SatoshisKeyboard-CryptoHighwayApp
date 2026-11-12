@@ -8,6 +8,7 @@
   "ago": "{{time}} ago",
   "feed.live": "LIVE",
   "feed.offline": "OFFLINE",
+  "feed.lastTrade": "LAST TRADE",
   "feed.connecting": "connecting",
   "mode": "Mode",
   "mode.play": "Play",

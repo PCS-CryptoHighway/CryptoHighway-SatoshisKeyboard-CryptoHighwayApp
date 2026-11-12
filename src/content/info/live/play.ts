@@ -21,7 +21,7 @@ const today = <T extends { at: number }>(ctx: LiveCtx, list: readonly T[]): T[] 
 const cutoffIn = (ctx: LiveCtx) => fmtDuration(nextCutoffAt(ctx.game.competition.windowStart) - ctx.now)
 const best = (scores: readonly number[], none: string) => (scores.length > 0 ? fmtInt(Math.max(...scores), lang()) : none)
 const arenaToday = (ctx: LiveCtx) => today(ctx, [...ctx.game.arena.duels, ...ctx.game.arena.royales])
-const feed = (status: string) => (status === 'live' ? L('feed.live') : status === 'offline' ? L('feed.offline') : L('feed.connecting'))
+const feed = (status: string) => (status === 'live' ? L('feed.live') : status === 'offline' ? L('feed.offline') : status === 'lastTrade' ? L('feed.lastTrade') : L('feed.connecting'))
 const nOfMax = (n: number, max: number) => L('nOfMax', { n: fmtInt(n, lang()), max: fmtInt(max, lang()) })
 const gold = (n: number, maxDigits?: number) => L('gold', { n: fmtAmount(n, lang(), maxDigits) })
 const timeLeft = (name: string, ms: number) => L('timeLeft', { name, time: fmtClock(ms) })
