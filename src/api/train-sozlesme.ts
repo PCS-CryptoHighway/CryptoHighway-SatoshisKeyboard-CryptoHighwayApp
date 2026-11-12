@@ -4,3 +4,423 @@ export const LESSON_KINDS = ['KARAR', 'ALGI', 'BILGI'] as const
 export const PLAYER_STATES = ['bitti', 'devam', 'acik', 'kilitli'] as const
 export const ROUND_STATES = ['BEKLIYOR', 'ACIK', 'KAPANDI', 'KACIRILDI_GECERLI', 'KACIRILDI_HATA', 'VOID', 'SURESI_DOLDU'] as const
 export const CAMPAIGN_STATES = ['ACIK', 'BITTI', 'IFLAS', 'VOID', 'SURESI_DOLDU'] as const
+export const SERVER_REF = 'a2c60f4d'
+
+// ── the Server's error codes and their HTTP status (kalip.arayuz.ts TRAIN_HATA_HTTP)
+export const TRAIN_ERRORS = { MARKET_OFFLINE: 409, LESSON_LOCKED: 409, WINDOW_CLOSED: 409, ROUND_CLOSED: 409, CAMPAIGN_CLOSED: 409, BOX_CHANGED: 409, PENCERE_ESKI: 409, PENCERE_KULLANILDI: 409, KART_ACIK: 409, INVALID_DECISION: 400 } as const
+export type TrainErrorCode = keyof typeof TRAIN_ERRORS
+
+// ── every exported string list of train.schema.ts, under the Server's name
+export const TRAIN_ROLLERI = ['baslik', 'vaat', 'etiket', 'satir'] as const
+export const SORU_BICIMLERI = ['karar-ani', 'tanima-turu', 'tahmin-turu'] as const
+export const DERS_TURLERI = ['KARAR', 'ALGI', 'BILGI'] as const
+export const DERS_DURUMLARI = ['taslak', 'denetimli', 'yayinda'] as const
+export const TR_DURUMLARI = ['pending', 'onayli'] as const
+export const KART_BITISLERI = ['pozisyon'] as const
+export const YAYMA_ARALIKLARI = ['1m', '1h', '4h', '1d'] as const
+export const ADIM_ARALIKLARI = ['1m', '1h', '1d'] as const
+export const OYUNCU_DERS_DURUMLARI = ['bitti', 'devam', 'acik', 'kilitli'] as const
+export const P03_IZLEME_HALLERI = ['izliyor', 'kirilim', 'puanlaniyor', 'disarida'] as const
+export const AKIS_SINIFLARI = ['on', 'off', 'part'] as const
+export const ITKI_YOLLARI = ['DOGRUDAN', 'GERI_TEST', 'DINLENME', 'BASARISIZ'] as const
+export const ITKI_SONUC_YOLLARI = ['DOGRUDAN', 'GERI_TEST', 'DINLENME', 'BASARISIZ', 'KARARSIZ'] as const
+export const AKIS_OKUMALARI = ['H', 'A', 'D', 'B'] as const
+export const BOLGE_DURUMLARI = ['wait', 'eval', 'held', 'broken', 'flat', 'expired', 'void'] as const
+export const IKI_PLAN = ['now', 'spread'] as const
+export const KOSU_GRAFIGI_ARALIKLARI = ['1m', '5m', '15m', '1h'] as const
+export const PIYASA_KAPALI_NEDENLERI = ['CANLI_BAYAT', 'PERP_EKSIK', 'ATR_YOK', 'FUNDING_ANI_YOK', 'FUNDING_BEKLIYOR', 'MARK_MUMU_YOK', 'MUM_EKSIK', 'GECMIS_COK', 'SAAT_OTURUYOR'] as const
+export const BOLGE_RET_NEDENLERI = ['MAXZ', 'FIYATI_KAPSIYOR', 'FIYATA_YAKIN', 'TUR_DOLU'] as const
+export const KABUL_RET_RET_NEDENLERI = ['MAXZ', 'FIYATI_KAPSIYOR', 'FIYATA_YAKIN', 'TUR_DOLU', 'ZIYARET_YOK'] as const
+export const P14_GOSTERGE_BOLGELERI = ['cheap', 'mid', 'exp'] as const
+export const P14_BASLANGICLARI = ['gentle', 'catch'] as const
+export const P14_ADIM_NOTLARI = ['nogauge', 'nobuy', 'dry', 'void'] as const
+export const P14_PLAN_ANAHTARLARI = ['flat', 'paced'] as const
+export const SIKISMA_SECIMLERI = ['GIT', 'TERS', 'GEC'] as const
+export const SIKISMA_SON_SECIMLERI = ['GIT', 'TERS', 'GEC', 'YOK'] as const
+export const KABUL_RET_OKUMALARI = ['KABUL', 'RET'] as const
+export const KABUL_RET_KILIT_NEDENLERI = ['MAXZ', 'TUR_DOLU', 'HAZIR_DEGIL', 'OFFLINE'] as const
+export const AKIS_KART_DURUMLARI = ['PENCERE', 'KAYIT', 'CAGRI', 'KILITLI', 'SECILMEDI', 'VOID'] as const
+export const AKIS_ETKIN_KART_DURUMLARI = ['PENCERE', 'KAYIT', 'CAGRI'] as const
+export const AKIS_VOID_NEDENLERI = ['nodata', 'offline'] as const
+export const REJIM_KARARLARI = ['TREND', 'YATAY'] as const
+export const REJIM_DURUMLARI = ['run', 'range', 'trend', 'mixed', 'void'] as const
+export const REJIM_KILIT_NEDENLERI = ['MAXO', 'SPACE', 'HAZIR_DEGIL', 'TUR_DOLU', 'OFFLINE'] as const
+export const KUTU_DEGISTI_NEDENLERI = ['KAPANIS', 'OTURUYOR'] as const
+export const IKILI_BOLGELERI = ['BIRLIKTE', 'GEVSEK', 'TERS'] as const
+export const IKILI_DURUMLARI = ['bekliyor', 'olculdu', 'void'] as const
+export const IKILI_EKSIK_SERI = ['a', 'b', 'ikisi'] as const
+export const IKILI_KILIT_NEDENLERI = ['AYNI_COIN', 'BEKLEYEN_VAR', 'TUR_DOLU', 'OFFLINE'] as const
+export const IKILI_RED_NEDENLERI = ['LISTE_DISI', 'AYNI_COIN', 'ADIM', 'BEKLEYEN_VAR', 'TUR_DOLU'] as const
+
+// ── the endpoint schemas (train.schema.ts family (2)), the Server's field names; an enum keeps unknown values
+type Tolerant<T extends string> = T | (string & {})
+export type TrainHataKodu = Tolerant<"MARKET_OFFLINE" | "LESSON_LOCKED" | "WINDOW_CLOSED" | "ROUND_CLOSED" | "CAMPAIGN_CLOSED" | "BOX_CHANGED" | "PENCERE_ESKI" | "PENCERE_KULLANILDI" | "KART_ACIK" | "INVALID_DECISION">
+export type OdulDto = { gold: number | null; rozetId: string | null; sezon: number | null }
+export type AkisKapsam = { tam: boolean; kapsamBas: number | null }
+export type KartAkisKapsam = { olcum: AkisKapsam | null }
+export type DersKartiDto = { id: string; baslik: string; vaat: string; kalip: Tolerant<"tp-sl-tur" | "sinyal-seferi" | "cagri" | "bolge" | "zamana-yayma" | "likidite" | "tasfiye" | "rejim" | "ikili" | "sikisma" | "itki" | "kabul-ret" | "akis">; tur: Tolerant<"KARAR" | "ALGI" | "BILGI">; yol: string | null; sure: { aralik: string; tur: number } | null; yayma: { parca: number; aralik: Tolerant<"1m" | "1h" | "4h" | "1d"> } | null; turSuresi: { yaklasikDk: number } | null; bitis: Tolerant<"pozisyon"> | null; okuma: { sayi: number; pencereSaat: number } | null; bolge: { aralik: string; enCok: number } | null; tahmin: { sayi: number } | null; mumSecimi: { tur: number; araliklar: Array<Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w">> } | null; adim: { sayi: number; aralik: Tolerant<"1m" | "1h" | "1d"> } | null; itki: { sayi: number; sembol: number; aralik: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w"> } | null; akis?: { sayi: number; sembolSayisi: number; aralik: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w"> } | null; aynaYeri?: Tolerant<"ilerleme"> | null; akisKapsam?: KartAkisKapsam | null; kaynakIzleri: Array<string>; oyuncuDurumu: Tolerant<"bitti" | "devam" | "acik" | "kilitli">; kosul: string | null; sunucuAcar: boolean; yeniSeferAcilis: string | null }
+export type DersDetayDto = { id: string; baslik: string; vaat: string; kalip: Tolerant<"tp-sl-tur" | "sinyal-seferi" | "cagri" | "bolge" | "zamana-yayma" | "likidite" | "tasfiye" | "rejim" | "ikili" | "sikisma" | "itki" | "kabul-ret" | "akis">; tur: Tolerant<"KARAR" | "ALGI" | "BILGI">; yol: string | null; sure: { aralik: string; tur: number } | null; yayma: { parca: number; aralik: Tolerant<"1m" | "1h" | "4h" | "1d"> } | null; turSuresi: { yaklasikDk: number } | null; bitis: Tolerant<"pozisyon"> | null; okuma: { sayi: number; pencereSaat: number } | null; bolge: { aralik: string; enCok: number } | null; tahmin: { sayi: number } | null; mumSecimi: { tur: number; araliklar: Array<Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w">> } | null; adim: { sayi: number; aralik: Tolerant<"1m" | "1h" | "1d"> } | null; itki: { sayi: number; sembol: number; aralik: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w"> } | null; akis?: { sayi: number; sembolSayisi: number; aralik: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w"> } | null; aynaYeri?: Tolerant<"ilerleme"> | null; akisKapsam?: KartAkisKapsam | null; kaynakIzleri: Array<string>; oyuncuDurumu: Tolerant<"bitti" | "devam" | "acik" | "kilitli">; kosul: string | null; sunucuAcar: boolean; yeniSeferAcilis: string | null; nasilCalisir: Array<string>; sonucCumleleri: Record<string, string>; sabitler: Record<string, { deger: (number) | (string) | (boolean); kaynakIzi: string }> }
+export type DolumDto = { zaman: string; fiyat: string; adet: string; yon: Tolerant<"BUY" | "SELL">; ucretP1x: number; kaynak: string }
+export type TurDto = { id: string; sira: number; kalip: Tolerant<"tp-sl-tur" | "sinyal-seferi" | "cagri" | "bolge" | "zamana-yayma" | "likidite" | "tasfiye" | "rejim" | "ikili" | "sikisma" | "itki" | "kabul-ret" | "akis">; durum: Tolerant<"BEKLIYOR" | "ACIK" | "KAPANDI" | "KACIRILDI_GECERLI" | "KACIRILDI_HATA" | "VOID" | "SURESI_DOLDU">; sembol: string; aralik: string; acilisMumMs: number | null; kapanisMumMs: number | null; karar: Record<string, unknown>; sonuc: Record<string, unknown> | null; netP1x: number | null; ucretP1x: number; oyuncuKarari: boolean; kararAni: string | null; kapatan: Tolerant<"OYUNCU" | "SUNUCU"> | null; sinyalId: string | null; olusturuldu: string; kapandi: string | null; dolumlar: Array<DolumDto>; gorunurDurum: Record<string, unknown> | null; odul?: OdulDto }
+export type P05OlcerSatiri = { sembol: string; hareketAtr: number; oran: number; yon: Tolerant<"LONG" | "SHORT">; esikteMi: boolean; ust: boolean }
+export type P03IzlemeSatiri = { sembol: string; ust: number; alt: number; fiyat: number; yukariUzaklik: { yuzde: number; fiyat: number }; asagiUzaklik: { yuzde: number; fiyat: number }; hal: Tolerant<"izliyor" | "kirilim" | "puanlaniyor" | "disarida">; disariYon: (1) | (-1) | null; puanlanan: number | null; puanMumu: number; olayMumuMs: number | null }
+export type AkisRozeti = { sinif: Tolerant<"on" | "off" | "part">; sikisan$: number | null; karsi$: number | null; nSikisan: number | null; nKarsi: number | null; kismi: boolean }
+export type P15SonEmir = { sembol: string; taraf: Tolerant<"short" | "long">; usd: number; zamanMs: number }
+export type P15BuMum = { sembol: string; mumMs: number; short$: number | null; long$: number | null; nShort: number | null; nLong: number | null; kismi: boolean; takerPayi: number | null }
+export type P15Izleme = { satirlar: Array<P03IzlemeSatiri>; akisKapsam: AkisKapsam | null; sonEmirler: Array<P15SonEmir>; buMum: Array<P15BuMum>; cagriRozeti: { sembol: string; kirilimMumMs: number; yon: (1) | (-1); akis: AkisRozeti; takerPayi: number | null } | null }
+export type ItkiOlcu = { aralikBirim: number; hacimKati: number; govdeYuzdesi: number }
+export type ItkiSatiri = { sembol: string; mumMs: number; yon: (1) | (-1); yol: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ" | "KARARSIZ"> | null; j: number | null; cagri: boolean }
+export type P16IzlemeSatiri = { sembol: string; aralikBirim: number; fiyat: number; ortHacim: number; buMum: ItkiOlcu | null; sonItkiler: Array<ItkiSatiri> }
+export type P16Izleme = Array<P16IzlemeSatiri>
+export type AkisSeritNoktasi = { dakikaMs: number; birikimli: number | null }
+export type AkisHukmu = { W: number; sym: string; okuma: Tolerant<"H" | "A" | "D" | "B">; dX: number; pX: number }
+export type AkisKesik = { W: number; sym: string; kesik: true }
+export type P18IzlemeSatiri = { sembol: string; atr: number | null; mumlar: Array<{ dakikaMs: number; o: number; h: number; l: number; c: number }>; serit: Array<AkisSeritNoktasi>; olusan: AkisSeritNoktasi | null; hukumler: Array<(AkisHukmu) | (AkisKesik)> }
+export type P18Izleme = Array<P18IzlemeSatiri>
+export type SeferDto = { id: string; dersId: string; durum: Tolerant<"ACIK" | "BITTI" | "IFLAS" | "VOID" | "SURESI_DOLDU">; baslangicP1x: number; bakiyeP1x: number; hedefTur: number | null; bitenTur: number; acildi: string; bitti: string | null; turlar: Array<TurDto>; karne: Record<string, unknown> | null; araKarne: Record<string, unknown> | null; siradakiTur: string | null; p05Olcer: Array<P05OlcerSatiri> | null; p03Izleme: Array<P03IzlemeSatiri> | null; p15Izleme: P15Izleme | null; p16Izleme: P16Izleme | null; p18Izleme: P18Izleme | null; odul?: OdulDto }
+export type SinyalDto = { id: string; dersId: string; sembol: string; aralik: string; mumMs: number; yon: Tolerant<"LONG" | "SHORT">; pencereBitis: string; kural: Record<string, unknown>; olusturuldu: string }
+export type YolDto = { id: string; ad: string; sira: number; dersler: Array<{ id: string; oyuncuDurumu: Tolerant<"bitti" | "devam" | "acik" | "kilitli"> }>; kapanis: string; biten: number; yayindaki: number; kilitli: boolean; kosul: string | null; rozet: { id: string; kazanildi: boolean } | null }
+export type UstalikDto = { acik: boolean; kosul: string | null; yayindakiDers: number }
+export type HomeDto = { bugununDersi: DersKartiDto | null; yollar: Array<YolDto>; sayaclar: { bitenDers: number; karneOrtalamasi: number | null; dailyStreak: number }; ustalik: UstalikDto; nabiz: { bekleyenKarne: number; acikSinyal: number } }
+export type YollarDto = { yollar: Array<YolDto>; ustalik: UstalikDto }
+export type IlerlemeDersDto = { dersId: string; bitenSefer: number; enIyiKarne: Record<string, unknown> | null; sonOynama: string | null }
+export type KisiselSureDto = { olcum: number; ortalamaMs: number; medyanMs: number }
+export type KayipAynasiDto = { n: number; w: number; l: number; hw: number | null; hl: number | null; oran: number | null; h: number; hwTp: number; hwBitti: number; hwIzleniyor: number; hwVoid: number; hlSl: number; hlBitti: number; hlIzleniyor: number; hlVoid: number; netP1x: number; ucretP1x: number; seferId: string }
+export type IlerlemeDto = { seferler: Array<{ id: string; dersId: string; durum: Tolerant<"ACIK" | "BITTI" | "IFLAS" | "VOID" | "SURESI_DOLDU">; bitti: string | null; karne: Record<string, unknown> | null }>; dersler: Array<IlerlemeDersDto>; kisiselSure: KisiselSureDto | null; kayipAynasi: KayipAynasiDto | null }
+export type TurAcGovdesi = { kalip: Tolerant<"tp-sl-tur" | "sinyal-seferi" | "cagri" | "bolge" | "zamana-yayma" | "likidite" | "tasfiye" | "rejim" | "ikili" | "sikisma" | "itki" | "kabul-ret" | "akis">; karar: Record<string, unknown> }
+export type KararGovdesi = { karar: Record<string, unknown> }
+export type DerslerSorgusu = { yol?: string }
+export type CumleSatiri = { anahtar: string; degerler: Record<string, { tur: Tolerant<"sayi" | "para" | "tutar" | "fiyat" | "yuzde" | "yuzdeIsaretli" | "kat" | "r" | "sure" | "metin" | "plan" | "carpan" | "etiket">; deger: (number) | (string) | null; ondalik: number; sinir?: Tolerant<"<" | ">" | "≥">; onEtiket?: string }> }
+export type TpSlGorunurDurum = { ders: Tolerant<"P01" | "P05" | "P11" | "P12">; faz: Tolerant<"isaret" | "pozisyon" | "birak">; sembol: string; yon: Tolerant<"LONG" | "SHORT">; atr: number; giris: number | null; girisMs: number | null; tp: number | null; sl: number | null; bitisMs: number | null; pencereBitisMs: number | null; baslangic: number | null; iz: { originT: number; origin: number; flagT: number; flagP: number; decT: number | null; decP: number | null; enIyiP: number | null } | null; plan: { hedefNetP1x: number; stopNetP1x: number; rrBrut: number; rrNet: number | null; basaBas: { d: number; p: number; x: number | null } } | null; canli: { fiyat: number; zamanMs: number; acik: { brutP1x: number; ucretP1x: number; netP1x: number; R: number | null } | null; simdiGirersen: { delayS: number; delayC: number; pastATR: number; stopATR: number; chase: boolean; pct: number | null; stopIsaretteAtr: number; riskP1x: number; ucretP1x: number } | null; birakSonrasiAtr: number | null } | null; iv: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w"> | null; ucretOrani: number | null; kapatIstegiMs: number | null; olay: CumleSatiri | null }
+export type P02GorunurDurum = { yon: Tolerant<"LONG" | "SHORT">; pencereBitisMs: number | null; giris: { fiyat: number; sl: number; tp: number; adet: number; atr: number; riskYuzde: number; riskP1x: number; girisMs: number; bitisMs: number } | null; canli: { fiyat: number; zamanMs: number; acik: { brutP1x: number; ucretP1x: number; netP1x: number } } | null }
+export type TurYeri = { turNo: number; yer: number }
+export type CagriGorunurDurum = { secim: Tolerant<"GIR" | "BEKLE" | "GEC" | "YOK"> | null; sonKararMs: number; puanlanan: number; puanMumu: number; dogrulandi: boolean | null; turYeri: TurYeri | null }
+export type BolgeGorunurDurum = { bolgeler: Array<{ id: string; n: number; round: number; y0: number; y1: number; side: Tolerant<"S" | "R">; st: Tolerant<"wait" | "eval" | "held" | "broken" | "flat" | "expired" | "void">; turns: number; lockT: number; bitisMs: number | null; touchT: number | null; resT: number | null; closes: number | null; lockP: number; touchP: number | null; atr: number; wAtr: number; dAtr: number; best: number | null; bestAtr: number | null; tutmaEsigi: number; kirilmaKapanisi: number; puanMumu: number; uzaklik: { fiyat: number; atr: number } | null; olay: CumleSatiri | null }>; turYeri: TurYeri | null; canli: { fiyat: number; zamanMs: number } | null }
+export type ZamanaYaymaGorunurDurum = { plan: { sembol: string; tutar: number; parca: number; aralik: string; secim: Tolerant<"now" | "spread"> }; parca: number; toplamParca: number; baslangicMs: number; planBitisMs: number; turBitisMs: number | null; siradakiParcaMs: number | null; dip: number; tepe: number; planlar: { now: { ort: number; adet: number; nakit: number; ucret: number; deger: number | null; net: number | null; enKotu: number }; spread: { ort: number; adet: number; nakit: number; ucret: number; deger: number | null; net: number | null; enKotu: number } }; dolumlar: { now: Array<{ zamanMs: number; fiyat: number; usd: number; adet: number }>; spread: Array<{ zamanMs: number; fiyat: number; usd: number; adet: number }> }; fark: number | null; grafik: { aralik: Tolerant<"1m" | "5m" | "15m" | "1h">; baslangicMs: number }; canli: { fiyat: number; zamanMs: number } | null }
+export type OnizlemeSorgusu = { tpAtr?: number; slAtr?: number }
+export type P01OnizlemeDto = { ders: "P01"; sembol: string; tpAtr: number; slAtr: number; kaydirici: { min: number; max: number; adim: number; varsayilan: number }; canli: { fiyat: number; zaman: string } | null; atr: { deger: number; aralik: string; mumSayisi: number; sonMumMs: number } | null; plan: { giris: number; tp: number; sl: number; adet: number; hedefNetP1x: number; stopNetP1x: number; rrBrut: number; rrNet: number; ucretTpP1x: number; ucretSlP1x: number; basaBas: { d: number; p: number; x: number | null } } | null; secenekler: { tp: Array<{ kat: number; fiyat: number }>; sl: Array<{ kat: number; fiyat: number }> } | null }
+export type P11OnizlemeSorgusu = { iv?: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w">; slAtr?: number }
+export type P11OnizlemeDto = { ders: "P11"; sembol: string; iv: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w">; slAtr: number; kaydirici: { min: number; max: number; adim: number; varsayilan: number }; canli: { fiyat: number; zaman: string } | null; atr: { deger: number; aralik: string; mumSayisi: number; sonMumMs: number } | null; plan: { giris: number; tp: number; sl: number; adet: number; hedefNetP1x: number; stopNetP1x: number; rrBrut: number; rrNet: number; ucretTpP1x: number; ucretSlP1x: number; basaBas: { d: number; p: number; x: number | null }; ucretOrani: number } | null; esik: { d: number; p: number; x: number | null } | null; ayniUcret: Array<{ iv: Tolerant<"1m" | "3m" | "5m" | "15m" | "30m" | "1h" | "2h" | "4h" | "6h" | "8h" | "12h" | "1d" | "3d" | "1w">; slAtr: number; stopYuzde: number; ucretOrani: number; hedefNetP1x: number }> | null; secenekler: { sl: Array<{ kat: number; fiyat: number }> } | null }
+export type P12OnizlemeSorgusu = {  }
+export type P12OnizlemeDto = { ders: "P12"; sembol: string; canli: { fiyat: number; zaman: string } | null; atr: { deger: number; aralik: string; mumSayisi: number; sonMumMs: number } | null; plan: { giris: number; tp: number; sl: number; adet: number; hedefNetP1x: number; stopNetP1x: number; ucretTpP1x: number; ucretSlP1x: number } | null }
+export type ZamanaYaymaOnizlemeSorgusu = { sembol?: string; tutar?: number; parca?: number; aralik?: string }
+export type ZamanaYaymaOnizlemeDto = { kalip: "zamana-yayma"; plan: { sembol: string; tutar: number; parca: number; aralik: string }; varsayilan: { sembol: string; tutar: number; parca: number; aralik: string }; secenekler: { semboller: Array<string>; tutarlar: Array<number>; parcalar: Array<number>; araliklar: Array<string> }; hepsiSimdiUsd: number; parcaUsd: number; ucret: { now: number; spread: number }; ucretOrani: number; aralikMs: number; bitisMs: number; canli: Record<string, { fiyat: number; zamanMs: number } | null> }
+export type P14Gosterge = { puan: number; bolge: Tolerant<"cheap" | "mid" | "exp">; gun: number; pay: { gentle: number; catch: number } }
+export type P14OnizlemeSorgusu = { sembol?: string; tutar?: number; adim?: number; aralik?: string; baslangic?: Tolerant<"gentle" | "catch"> }
+export type P14OnizlemeDto = { kalip: "zamana-yayma"; kip: "p14"; plan: { sembol: string; tutar: number; adim: number; aralik: string; baslangic: Tolerant<"gentle" | "catch"> }; varsayilan: { sembol: string; tutar: number; adim: number; aralik: string; baslangic: Tolerant<"gentle" | "catch"> }; secenekler: { semboller: Array<string>; tutarlar: Array<number>; adimlar: Array<number>; araliklar: Array<string>; baslangiclar: Array<Tolerant<"gentle" | "catch">> }; duzUsd: number; ucret: { duz: number }; ucretOrani: number; aralikMs: number; bitisMs: number; gosterge: P14Gosterge | null; canli: Record<string, { fiyat: number; zamanMs: number } | null> }
+export type P14AdimSatiri = { k: number; planMs: number; zamanMs: number | null; fiyat: number | null; kaynak: string; puan: number | null; gun: number | null; pay: number; aP1x: number; bP1x: number; not: Tolerant<"nogauge" | "nobuy" | "dry" | "void"> | null; kayit: boolean }
+export type P14GorunurDurum = { kip: "p14"; plan: { sembol: string; tutar: number; adim: number; aralik: string; baslangic: Tolerant<"gentle" | "catch">; secim: Tolerant<"flat" | "paced"> }; adim: number; toplamAdim: number; baslangicMs: number; planBitisMs: number; turBitisMs: number | null; siradakiAdimMs: number | null; dip: number; tepe: number; planlar: { flat: { ort: number | null; adet: number; kalanP1x: number; ucretP1x: number; deger: number | null; net: number | null; enKotu: number; enIyi: number; dolumSayisi: number }; paced: { ort: number | null; adet: number; kalanP1x: number; ucretP1x: number; deger: number | null; net: number | null; enKotu: number; enIyi: number; dolumSayisi: number } }; adimlar: Array<P14AdimSatiri>; nakitTukendiAdim: number | null; defterSayaci: { adim: number; void: number }; cevrimdisiSatirMs: number | null; fark: number | null; gosterge: P14Gosterge | null; grafik: { aralik: Tolerant<"1m" | "5m" | "15m" | "1h">; baslangicMs: number }; canli: { fiyat: number; zamanMs: number } | null }
+export type P14Sonuc = { kalip: "zamana-yayma"; kip: "p14"; plan: { sembol: string; tutar: number; adim: number; aralik: string; baslangic: Tolerant<"gentle" | "catch">; secim: Tolerant<"flat" | "paced"> }; baslangicMs: number; planBitisMs: number; bitisMs: number; bitisFiyati: number; bitisKaynagi: string; dip: number; tepe: number; planlar: { flat: { ort: number | null; adet: number; kalanNakit: number; sonDeger: number; brut: number; ucret: number; net: number; enKotu: number; enIyi: number; dolumSayisi: number; brutP1x: number; ucretP1x: number; netP1x: number; dolumlar: Array<{ zamanMs: number; fiyat: number; usd: number; adet: number; ucretP1x: number; kaynak: string }> }; paced: { ort: number | null; adet: number; kalanNakit: number; sonDeger: number; brut: number; ucret: number; net: number; enKotu: number; enIyi: number; dolumSayisi: number; brutP1x: number; ucretP1x: number; netP1x: number; dolumlar: Array<{ zamanMs: number; fiyat: number; usd: number; adet: number; ucretP1x: number; kaynak: string }> } }; fark: number; berabereEsigi: number; onde: Tolerant<"flat" | "paced"> | null; secimOnde: boolean | null; adimSayisi: number; ucuzAdim: number; voidAdim: number; kayittanAdim: number; nakitTukendiAdim: number | null; adimlar: Array<{ k: number; planMs: number; t: number | null; p: number | null; kaynak: string; puan: number | null; gun: number | null; pay: number; aUsd: number; bUsd: number; not: Tolerant<"nogauge" | "nobuy" | "dry" | "void"> | null }>; netP1x: number; ucretP1x: number }
+export type P14Karnesi = { plan: P14Sonuc; netP1x: number; defterFarki: { farkP1x: number; onde: Tolerant<"flat" | "paced"> | null }; ucuzAdim: number; voidAdim: number; cumle: Array<CumleSatiri>; not: Array<CumleSatiri>; puan: null }
+export type LikiditeGorunurDurum = { asama: Tolerant<"tahmin" | "dolum-bekliyor" | "bitti">; sira: Array<string>; tahminler: Record<string, number> | null; kilitMs: number | null; dolumEnErkenMs: number | null; merdiven: Array<number> }
+export type LikiditeOnizlemeDto = { kalip: "likidite"; tutar: number; yenilemeMs: number; olcek: { xMinYuzde: number; xMaxYuzde: number; yMaxUsd: number; tutarY: number; etiketler: Array<{ yuzde: number; x: number }>; basamaklar: Array<{ yuzde: number; x: number }> }; pariteler: Array<{ sembol: string; defter: { orta: number; enIyiAlis: number; enIyiSatis: number; makasYuzde: number; alisKademe: number; satisKademe: number; kademeler: Array<{ mesafeYuzde: number; kumulatifUsd: number }>; cizgi: Array<{ x: number; y: number }>; alindiMs: number } | null; defterYok: Tolerant<"OFFLINE" | "SEMBOL_YOK" | "BOS" | "BOZUK"> | null; hacim: { hacimUsd: number; degisimYuzde: number; alindiMs: number } | null }> }
+export type TasfiyeGorunurDurum = { yon: Tolerant<"long" | "short">; giris: number; adet: number; buyuklukP1x: number; tasfiyeFiyati: number; kaldirac: number; teminatP1x: number; markAcilis: number; uyarildi: boolean; enYakinAtr: number | null; ogrenildi: boolean; funding: { netP1x: number; teminattanP1x: number; satirlar: Array<{ anMs: number; kayitMs: number; oran: number; markPrice: number; tutarP1x: number; teminattanP1x: number; kaynak: string }>; sonrakiMs: number }; atr: { deger: number; kesik: boolean }; olcekAtr: number; esikAtr: { uyari: number; veri: number }; markFiyat: number | null; sonIslem: number | null; mesafe: { yuzde: number; atr: number | null } | null; bant: Tolerant<"veri" | "amber" | "zarar"> | null; uyari: boolean | null; kzNetP1x: number | null; ucretP1x: number | null; tasfiyeBekliyor: boolean | null }
+export type TasfiyeSonuc = { kapanis: Tolerant<"tasfiye" | "oyuncu">; yon: Tolerant<"long" | "short">; kaldirac: number; teminatP1x: number; buyuklukP1x: number; giris: number; cikis: number; tasfiyeFiyati: number; brutP1x: number; acilisUcretiP1x: number; cikisUcretiP1x: number; ucretP1x: number; netP1x: number; funding: { netP1x: number; teminattanP1x: number; satirlar: Array<{ anMs: number; kayitMs: number; oran: number; markPrice: number; tutarP1x: number; teminattanP1x: number; kaynak: string }> }; piyasa: "usdm-perp"; acilisKaynagi: string; cikisKaynagi: string; markAcilis: number; kalanBakimP1x: number; geriOdemeP1x: number; kalanBakiyeP1x: number; basaBas: { fiyat: number; hareket: number; yuzde: number; atr: number | null }; acilisMesafesi: { abs: number; pct: number; atr: number | null }; enYakinAtr: number | null; uyarildi: boolean; erken: boolean; kaldiracDegisti: boolean; atr: { acilis: number; son: number; mumMs: number; aralik: string; n: number; tanim: "wilder"; kesik: boolean }; sureMs: number; kaynakIzleri: { ucret: string; funding: string; piyasa: string; tasfiyeCikisUcreti: string; tasfiyeFormulu: string; bakimOrani: string; tasfiyeDolumu: string; atr: string }; seferSonu: Tolerant<"IFLAS" | "BITTI"> | null }
+export type TasfiyeKarnesi = { pozisyon: number; netP1x: number; bakiyeP1x: number; seferSonu: Tolerant<"IFLAS" | "BITTI"> | null; ogrenildi: boolean; erken: boolean; son: TasfiyeSonuc; cumle: Array<CumleSatiri> | null; puan: null }
+export type SikismaKarari = { secim: Tolerant<"GIT" | "TERS" | "GEC"> }
+export type SikismaIcKarari = { akis: AkisRozeti; takerPayi: number | null }
+export type SikismaGorunurDurum = { secim: Tolerant<"GIT" | "TERS" | "GEC" | "YOK"> | null; sonKararMs: number; puanlanan: number; puanMumu: number; akis: AkisRozeti | null; takerPayi: number | null; turYeri: TurYeri | null }
+export type SikismaOnizlemeDto = { kalip: "sikisma"; akisKapsam: AkisKapsam | null }
+export type SikismaSonuc = { sonucTuru: Tolerant<"tuttu" | "geriDondu">; sayilir: boolean; secim: Tolerant<"GIT" | "TERS" | "GEC" | "YOK">; yon: (1) | (-1); seviye: number; ust: number; alt: number; kirilimFiyati: number; acildiMs: number; sonKararMs: number; secimMs: number | null; giris: number | null; cikis: number; cikisMumMs: number; tuttu: boolean; islem: boolean; brutP1x: number | null; ucretGirisP1x: number; ucretCikisP1x: number; netP1x: number | null; basaBasYuzdesi: number; akis: AkisRozeti | null; takerPayi: number | null; kaynakIzi: string }
+export type SikismaKarnesi = { akis: { on: { n: number; tuttu: number; geriDondu: number }; off: { n: number; tuttu: number; geriDondu: number }; part: { n: number; tuttu: number; geriDondu: number } }; secim: { GIT: { n: number; netP1x: number | null }; TERS: { n: number; netP1x: number | null }; GEC: { n: number; netP1x: number | null }; YOK: { n: number; netP1x: number | null } }; kirilim: number; sayilan: number; tuttu: number; geriDondu: number; brutP1x: number; ucretP1x: number; netP1x: number; void: { n: number; ucretP1x: number }; cumle: Array<CumleSatiri> | null; puan: null }
+export type ItkiKarari = { yol: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ"> }
+export type ItkiGorunurDurum = { sym: string; yon: (1) | (-1); itkiMumMs: number; ol: ItkiOlcu; sonKararMs: number; yol: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ" | "YOK"> | null; mumSayisi: number; kayitBekleniyor: boolean; turYeri: TurYeri | null }
+export type ItkiOnizlemeDto = { kalip: "itki"; sonItki: ItkiSatiri | null; buMum: ItkiOlcu | null; piyasaYollari: { DOGRUDAN: number; GERI_TEST: number; DINLENME: number; BASARISIZ: number; KARARSIZ: number; bekleyen: number } | null; piyasaPayi: { DOGRUDAN: number | null; GERI_TEST: number | null; DINLENME: number | null; BASARISIZ: number | null } | null; piyasaToplam: number | null }
+export type ItkiSonuc = { sonucTuru: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ" | "KARARSIZ">; sayilir: boolean; yol: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ" | "KARARSIZ">; secim: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ" | "YOK">; isabet: boolean | null; j: number | null; yon: (1) | (-1); itkiMumMs: number; ust: number; alt: number; kapanis: number; ol: ItkiOlcu; kaynakIzi: string }
+export type ItkiKarnesi = { puanlanan: number; isabet: number; tembel: { yol: Tolerant<"DOGRUDAN" | "GERI_TEST" | "DINLENME" | "BASARISIZ">; isabet: number } | null; kararsiz: number; kazandi: boolean | null; sayilan: number; secim: { DOGRUDAN: { n: number; isabet: number; iska: number }; GERI_TEST: { n: number; isabet: number; iska: number }; DINLENME: { n: number; isabet: number; iska: number }; BASARISIZ: { n: number; isabet: number; iska: number }; YOK: { n: number; isabet: number; iska: number } }; void: { n: number }; cumle: Array<CumleSatiri> | null; puan: null }
+export type KabulRetKarari = { cizim: { a: number; b: number; dokunus: boolean }; okuma: Tolerant<"KABUL" | "RET"> }
+export type KabulRetOlcu = { fitil: number | null; govde1: number; govde4: number; ziyaret: number }
+export type KabulRetGorunurDurum = { bolgeler: Array<{ id: string; n: number; round: number; y0: number; y1: number; side: Tolerant<"S" | "R">; st: Tolerant<"wait" | "eval" | "held" | "broken" | "flat" | "expired" | "void">; okuma: Tolerant<"KABUL" | "RET">; ol: KabulRetOlcu; lockT: number; bitisMs: number | null; touchT: number | null; resT: number | null; closes: number | null; lockP: number; touchP: number | null; atr: number; wAtr: number; dAtr: number; best: number | null; bestAtr: number | null; tutmaEsigi: number; kirilmaKapanisi: number; puanMumu: number; uzaklik: { fiyat: number; atr: number } | null; dogru: boolean | null; olay: CumleSatiri | null }>; kayitBekleniyor: boolean; sayac: { acik: number; puanlanan: number; dogru: number; serbest: number }; atr: number | null; turYeri: TurYeri | null; canli: { fiyat: number; zamanMs: number } | null }
+export type KabulRetOnizlemeSorgusu = { a?: number; b?: number; dokunus?: Tolerant<"0" | "1"> }
+export type KabulRetOnizlemeDto = { kalip: "kabul-ret"; canli: { fiyat: number; zamanMs: number } | null; atr: number | null; kilitAcik: boolean; neden: Tolerant<"MAXZ" | "TUR_DOLU" | "HAZIR_DEGIL" | "OFFLINE"> | null; kilitMum?: number; serbest: number; taslak: { y0: number; y1: number; side: Tolerant<"S" | "R">; wAtr: number; dAtr: number; ret: Tolerant<"MAXZ" | "FIYATI_KAPSIYOR" | "FIYATA_YAKIN" | "TUR_DOLU" | "ZIYARET_YOK"> | null } | null }
+export type KabulRetTurKarnesi = { okunan: number; ulasti: number; dogru: { a: number; b: number }; retDondu: { a: number; b: number }; kabulDonmedi: { a: number; b: number }; kilitAtrOrt: number | null; void: { n: number }; cumle: Array<CumleSatiri> | null; puan: null; sureSatiri?: CumleSatiri }
+export type KabulRetKarnesi = { okunan: number; puanlanan: number; dogruSayisi: number; dogru: { ok: number; n: number } | null; ortFitil: number | null; ortZiyaret: number | null; hicUlasilmadi: number; kilitAtrOrt: number | null; cumle: Array<CumleSatiri> | null; puan: null }
+export type AkisKarari = ({ islem: "kart"; sym: string }) | ({ islem: "sec"; okuma: Tolerant<"H" | "A" | "D" | "B"> })
+export type AkisOlcu = { dX: number; pX: number; alinan: number; satilan: number; atr: number; okuma: Tolerant<"H" | "A" | "D" | "B"> }
+export type AkisBant = { fiyatAlt: number; fiyatUst: number; farkAlt: number; farkUst: number }
+export type AkisEtkinKart = { sym: string; W: number; durum: Tolerant<"PENCERE" | "KAYIT" | "CAGRI">; sonKararMs: number | null; bant: AkisBant | null; seri: Array<AkisSeritNoktasi>; deneme: { n: number; tavan: number } | null }
+export type AkisDefterSatiri = { W: number; sym: string; durum: Tolerant<"PENCERE" | "KAYIT" | "CAGRI" | "KILITLI" | "SECILMEDI" | "VOID">; okuma: Tolerant<"H" | "A" | "D" | "B"> | null; secim: Tolerant<"H" | "A" | "D" | "B"> | null; isabet: boolean | null; voidNeden: Tolerant<"nodata" | "offline"> | null }
+export type AkisGorunurDurum = { etkinKart: AkisEtkinKart | null; son: { W: number; sym: string; secim: Tolerant<"H" | "A" | "D" | "B">; ol: AkisOlcu; isabet: boolean } | null; kartlar: Array<AkisDefterSatiri>; turYeri: TurYeri | null }
+export type AkisOnizlemeDto = { kalip: "akis"; piyasa: Array<(AkisHukmu) | (AkisKesik)> | null }
+export type AkisTurKarnesi = { sayilan: number; isabet: number; tembel: { okuma: Tolerant<"H" | "A" | "D" | "B">; isabet: number } | null; kazandi: boolean | null; secim: { H: { n: number; isabet: number }; A: { n: number; isabet: number }; D: { n: number; isabet: number }; B: { n: number; isabet: number } }; piyasa: { H: number; A: number; D: number; B: number }; secilmedi: number; void: { n: number; nodata: number; offline: number }; cumle: Array<CumleSatiri> | null; puan: null; rozet?: "SURESI_DOLDU"; sureSatiri?: CumleSatiri }
+export type AkisDersKarnesi = { sayilan: number; isabet: number; tembel: { okuma: Tolerant<"H" | "A" | "D" | "B">; isabet: number } | null; kazandi: boolean | null; secim: { H: { n: number; isabet: number }; A: { n: number; isabet: number }; D: { n: number; isabet: number }; B: { n: number; isabet: number } }; piyasa: { H: number; A: number; D: number; B: number }; secilmedi: number; void: { n: number; nodata: number; offline: number }; cumle: Array<CumleSatiri> | null; puan: null; sefer: number }
+export type AkisKarnesi = { tur: AkisTurKarnesi; ders: AkisDersKarnesi; puan: null }
+export type TasfiyeOnizlemeSorgusu = { yon?: Tolerant<"long" | "short">; kaldirac?: number; teminat?: number }
+export type TasfiyeOnizlemeDto = ({ kalip: "tasfiye"; dal: "acilis"; secim: { yon: Tolerant<"long" | "short">; kaldirac: number; teminat: number }; varsayilan: { yon: Tolerant<"long" | "short">; kaldirac: number; teminat: number }; secenekler: { kaldiracMin: number; kaldiracMax: number; kaldiracAdim: number; teminatlar: Array<number> }; bakiyeP1x: number; buyuklukP1x: number; canli: { sonIslem: number; mark: number } | null; atr: number | null; giris: number | null; adet: number | null; tasfiyeFiyati: number | null; acilisUcretiP1x: number | null; mesafe: { yuzde: number; atr: number | null } | null; bakiyeYeter: boolean | null; red: boolean | null }) | ({ kalip: "tasfiye"; dal: "kaldirac"; mevcut: { kaldirac: number; teminatP1x: number; tasfiyeFiyati: number }; istenen: number; kaldirac: number; kisildi: boolean; teminatP1x: number; ekTeminatP1x: number; tasfiyeFiyati: number; canli: { sonIslem: number; mark: number } | null; mesafe: { yuzde: number; atr: number | null } | null; red: boolean | null })
+export type RejimKilitReddi = ({ neden: "SPACE"; kalanMum: number; sonrakiKilitMs: number }) | ({ neden: "MAXO" | "TUR_DOLU" | "HAZIR_DEGIL" })
+export type RejimGorunurDurum = { okumalar: Array<{ id: string; n: number; rejim: Tolerant<"TREND" | "YATAY">; st: Tolerant<"run" | "range" | "trend" | "mixed" | "void">; lockT: number; lockP: number; ust: number; alt: number; baslangic: { "15m": number; "1h": number }; atr: number; trendUst: number; trendAlt: number; winStart: number; winEnd: number; k: number; pencereMum: number; konum: { yer: Tolerant<"ICERIDE" | "UST" | "ALT">; atr: number } | null; sonKonum: { yer: Tolerant<"ICERIDE" | "UST" | "ALT">; atr: number } | null; sonKapanis: number | null; yukseklikAtr: number; yonPayi: number; sahte: number; resT: number | null; endClose: number | null; olay: CumleSatiri | null }>; sayac: { acik: number; puanlanan: number; dogru: number; serbest: number }; turYeri: TurYeri | null; bekliyor: Tolerant<"PUANLANIYOR" | "KAYIT_BEKLENIYOR"> | null; canli: { fiyat: number; zamanMs: number } | null }
+export type RejimOnizlemeDto = { kalip: "rejim"; kutu: { ust: number; alt: number; ilkMumMs: number; sonMumMs: number; baslangic: { "15m": number; "1h": number } } | null; atr: number | null; kilitAcik: boolean; neden: Tolerant<"MAXO" | "SPACE" | "HAZIR_DEGIL" | "TUR_DOLU" | "OFFLINE"> | null; kalanMum: number | null; sonrakiKilitMs: number | null; sonrakiKapanisMs: number; canli: { fiyat: number; zamanMs: number } | null }
+export type IkiliOlcum = { r15: number; r30: number; r90: number; r120: number; ort: number }
+export type IkiliCanli = { a: { fiyat: number; zamanMs: number } | null; b: { fiyat: number; zamanMs: number } | null }
+export type IkiliOnizlemeSorgusu = { a: string; b: string }
+export type IkiliKararGovdesi = { a: string; b: string; pencereMs: number; tahminAdim: number }
+export type IkiliKilitReddi = { neden: Tolerant<"LISTE_DISI" | "AYNI_COIN" | "ADIM" | "BEKLEYEN_VAR" | "TUR_DOLU"> }
+export type IkiliOnizlemeDto = { kalip: "ikili"; a: string; b: string; pencereMs: number; okunduMs: number; seri: { t: Array<number>; a: Array<number>; b: Array<number> } | null; eksik: Tolerant<"a" | "b" | "ikisi"> | null; kilitAcik: boolean; neden: Tolerant<"AYNI_COIN" | "BEKLEYEN_VAR" | "TUR_DOLU" | "OFFLINE"> | null; canli: IkiliCanli }
+export type IkiliGorunurDurum = { tahminler: Array<{ id: string; n: number; a: string; b: string; pencereMs: number; kilitMs: number; tahminAdim: number; tahmin: number; deneme: number; st: Tolerant<"bekliyor" | "olculdu" | "void">; olcum: IkiliOlcum | null; bolge: Tolerant<"BIRLIKTE" | "GEVSEK" | "TERS"> | null; tahminBolge: Tolerant<"BIRLIKTE" | "GEVSEK" | "TERS">; isabet: boolean | null; fark: number | null; eksikSeri: Tolerant<"a" | "b" | "ikisi"> | null; olay: CumleSatiri | null }>; sayac: { olculen: number; boyu: number; isabet: number; sonCift: { a: string; b: string } | null; sonOlcum: number | null }; turYeri: TurYeri | null; canli: IkiliCanli | null }
+export type TrainSchemas = {
+  TrainHataKodu: TrainHataKodu
+  OdulDto: OdulDto
+  AkisKapsam: AkisKapsam
+  KartAkisKapsam: KartAkisKapsam
+  DersKartiDto: DersKartiDto
+  DersDetayDto: DersDetayDto
+  DolumDto: DolumDto
+  TurDto: TurDto
+  P05OlcerSatiri: P05OlcerSatiri
+  P03IzlemeSatiri: P03IzlemeSatiri
+  AkisRozeti: AkisRozeti
+  P15SonEmir: P15SonEmir
+  P15BuMum: P15BuMum
+  P15Izleme: P15Izleme
+  ItkiOlcu: ItkiOlcu
+  ItkiSatiri: ItkiSatiri
+  P16IzlemeSatiri: P16IzlemeSatiri
+  P16Izleme: P16Izleme
+  AkisSeritNoktasi: AkisSeritNoktasi
+  AkisHukmu: AkisHukmu
+  AkisKesik: AkisKesik
+  P18IzlemeSatiri: P18IzlemeSatiri
+  P18Izleme: P18Izleme
+  SeferDto: SeferDto
+  SinyalDto: SinyalDto
+  YolDto: YolDto
+  UstalikDto: UstalikDto
+  HomeDto: HomeDto
+  YollarDto: YollarDto
+  IlerlemeDersDto: IlerlemeDersDto
+  KisiselSureDto: KisiselSureDto
+  KayipAynasiDto: KayipAynasiDto
+  IlerlemeDto: IlerlemeDto
+  TurAcGovdesi: TurAcGovdesi
+  KararGovdesi: KararGovdesi
+  DerslerSorgusu: DerslerSorgusu
+  CumleSatiri: CumleSatiri
+  TpSlGorunurDurum: TpSlGorunurDurum
+  P02GorunurDurum: P02GorunurDurum
+  TurYeri: TurYeri
+  CagriGorunurDurum: CagriGorunurDurum
+  BolgeGorunurDurum: BolgeGorunurDurum
+  ZamanaYaymaGorunurDurum: ZamanaYaymaGorunurDurum
+  OnizlemeSorgusu: OnizlemeSorgusu
+  P01OnizlemeDto: P01OnizlemeDto
+  P11OnizlemeSorgusu: P11OnizlemeSorgusu
+  P11OnizlemeDto: P11OnizlemeDto
+  P12OnizlemeSorgusu: P12OnizlemeSorgusu
+  P12OnizlemeDto: P12OnizlemeDto
+  ZamanaYaymaOnizlemeSorgusu: ZamanaYaymaOnizlemeSorgusu
+  ZamanaYaymaOnizlemeDto: ZamanaYaymaOnizlemeDto
+  P14Gosterge: P14Gosterge
+  P14OnizlemeSorgusu: P14OnizlemeSorgusu
+  P14OnizlemeDto: P14OnizlemeDto
+  P14AdimSatiri: P14AdimSatiri
+  P14GorunurDurum: P14GorunurDurum
+  P14Sonuc: P14Sonuc
+  P14Karnesi: P14Karnesi
+  LikiditeGorunurDurum: LikiditeGorunurDurum
+  LikiditeOnizlemeDto: LikiditeOnizlemeDto
+  TasfiyeGorunurDurum: TasfiyeGorunurDurum
+  TasfiyeSonuc: TasfiyeSonuc
+  TasfiyeKarnesi: TasfiyeKarnesi
+  SikismaKarari: SikismaKarari
+  SikismaIcKarari: SikismaIcKarari
+  SikismaGorunurDurum: SikismaGorunurDurum
+  SikismaOnizlemeDto: SikismaOnizlemeDto
+  SikismaSonuc: SikismaSonuc
+  SikismaKarnesi: SikismaKarnesi
+  ItkiKarari: ItkiKarari
+  ItkiGorunurDurum: ItkiGorunurDurum
+  ItkiOnizlemeDto: ItkiOnizlemeDto
+  ItkiSonuc: ItkiSonuc
+  ItkiKarnesi: ItkiKarnesi
+  KabulRetKarari: KabulRetKarari
+  KabulRetOlcu: KabulRetOlcu
+  KabulRetGorunurDurum: KabulRetGorunurDurum
+  KabulRetOnizlemeSorgusu: KabulRetOnizlemeSorgusu
+  KabulRetOnizlemeDto: KabulRetOnizlemeDto
+  KabulRetTurKarnesi: KabulRetTurKarnesi
+  KabulRetKarnesi: KabulRetKarnesi
+  AkisKarari: AkisKarari
+  AkisOlcu: AkisOlcu
+  AkisBant: AkisBant
+  AkisEtkinKart: AkisEtkinKart
+  AkisDefterSatiri: AkisDefterSatiri
+  AkisGorunurDurum: AkisGorunurDurum
+  AkisOnizlemeDto: AkisOnizlemeDto
+  AkisTurKarnesi: AkisTurKarnesi
+  AkisDersKarnesi: AkisDersKarnesi
+  AkisKarnesi: AkisKarnesi
+  TasfiyeOnizlemeSorgusu: TasfiyeOnizlemeSorgusu
+  TasfiyeOnizlemeDto: TasfiyeOnizlemeDto
+  RejimKilitReddi: RejimKilitReddi
+  RejimGorunurDurum: RejimGorunurDurum
+  RejimOnizlemeDto: RejimOnizlemeDto
+  IkiliOlcum: IkiliOlcum
+  IkiliCanli: IkiliCanli
+  IkiliOnizlemeSorgusu: IkiliOnizlemeSorgusu
+  IkiliKararGovdesi: IkiliKararGovdesi
+  IkiliKilitReddi: IkiliKilitReddi
+  IkiliOnizlemeDto: IkiliOnizlemeDto
+  IkiliGorunurDurum: IkiliGorunurDurum
+}
+export type SchemaName = keyof TrainSchemas
+const SHAPES: Record<SchemaName, Shape> = {
+  TrainHataKodu: ["e", "MARKET_OFFLINE", "LESSON_LOCKED", "WINDOW_CLOSED", "ROUND_CLOSED", "CAMPAIGN_CLOSED", "BOX_CHANGED", "PENCERE_ESKI", "PENCERE_KULLANILDI", "KART_ACIK", "INVALID_DECISION"],
+  OdulDto: ["o", { gold: ["N", "i"], rozetId: ["N", "s"], sezon: ["N", "i"] }, []],
+  AkisKapsam: ["o", { tam: "b", kapsamBas: ["N", "i"] }, []],
+  KartAkisKapsam: ["o", { olcum: ["N", ["@", "AkisKapsam"]] }, []],
+  DersKartiDto: ["o", { id: "s", baslik: "s", vaat: "s", kalip: ["e", "tp-sl-tur", "sinyal-seferi", "cagri", "bolge", "zamana-yayma", "likidite", "tasfiye", "rejim", "ikili", "sikisma", "itki", "kabul-ret", "akis"], tur: ["e", "KARAR", "ALGI", "BILGI"], yol: ["N", "s"], sure: ["N", ["o", { aralik: "s", tur: "i" }, []]], yayma: ["N", ["o", { parca: "i", aralik: ["e", "1m", "1h", "4h", "1d"] }, []]], turSuresi: ["N", ["o", { yaklasikDk: "i" }, []]], bitis: ["N", ["e", "pozisyon"]], okuma: ["N", ["o", { sayi: "i", pencereSaat: "i" }, []]], bolge: ["N", ["o", { aralik: "s", enCok: "i" }, []]], tahmin: ["N", ["o", { sayi: "i" }, []]], mumSecimi: ["N", ["o", { tur: "i", araliklar: ["a", ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"]] }, []]], adim: ["N", ["o", { sayi: "i", aralik: ["e", "1m", "1h", "1d"] }, []]], itki: ["N", ["o", { sayi: "i", sembol: "i", aralik: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"] }, []]], akis: ["N", ["o", { sayi: "i", sembolSayisi: "i", aralik: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"] }, []]], aynaYeri: ["N", ["e", "ilerleme"]], akisKapsam: ["N", ["@", "KartAkisKapsam"]], kaynakIzleri: ["a", "s"], oyuncuDurumu: ["e", "bitti", "devam", "acik", "kilitli"], kosul: ["N", "s"], sunucuAcar: "b", yeniSeferAcilis: ["N", "s"] }, ["akis", "aynaYeri", "akisKapsam"]],
+  DersDetayDto: ["o", { id: "s", baslik: "s", vaat: "s", kalip: ["e", "tp-sl-tur", "sinyal-seferi", "cagri", "bolge", "zamana-yayma", "likidite", "tasfiye", "rejim", "ikili", "sikisma", "itki", "kabul-ret", "akis"], tur: ["e", "KARAR", "ALGI", "BILGI"], yol: ["N", "s"], sure: ["N", ["o", { aralik: "s", tur: "i" }, []]], yayma: ["N", ["o", { parca: "i", aralik: ["e", "1m", "1h", "4h", "1d"] }, []]], turSuresi: ["N", ["o", { yaklasikDk: "i" }, []]], bitis: ["N", ["e", "pozisyon"]], okuma: ["N", ["o", { sayi: "i", pencereSaat: "i" }, []]], bolge: ["N", ["o", { aralik: "s", enCok: "i" }, []]], tahmin: ["N", ["o", { sayi: "i" }, []]], mumSecimi: ["N", ["o", { tur: "i", araliklar: ["a", ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"]] }, []]], adim: ["N", ["o", { sayi: "i", aralik: ["e", "1m", "1h", "1d"] }, []]], itki: ["N", ["o", { sayi: "i", sembol: "i", aralik: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"] }, []]], akis: ["N", ["o", { sayi: "i", sembolSayisi: "i", aralik: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"] }, []]], aynaYeri: ["N", ["e", "ilerleme"]], akisKapsam: ["N", ["@", "KartAkisKapsam"]], kaynakIzleri: ["a", "s"], oyuncuDurumu: ["e", "bitti", "devam", "acik", "kilitli"], kosul: ["N", "s"], sunucuAcar: "b", yeniSeferAcilis: ["N", "s"], nasilCalisir: ["a", "s"], sonucCumleleri: ["r", "s"], sabitler: ["r", ["o", { deger: ["U", ["n", "s", "b"]], kaynakIzi: "s" }, []]] }, ["akis", "aynaYeri", "akisKapsam"]],
+  DolumDto: ["o", { zaman: "s", fiyat: "s", adet: "s", yon: ["e", "BUY", "SELL"], ucretP1x: "i", kaynak: "s" }, []],
+  TurDto: ["o", { id: "s", sira: "i", kalip: ["e", "tp-sl-tur", "sinyal-seferi", "cagri", "bolge", "zamana-yayma", "likidite", "tasfiye", "rejim", "ikili", "sikisma", "itki", "kabul-ret", "akis"], durum: ["e", "BEKLIYOR", "ACIK", "KAPANDI", "KACIRILDI_GECERLI", "KACIRILDI_HATA", "VOID", "SURESI_DOLDU"], sembol: "s", aralik: "s", acilisMumMs: ["N", "i"], kapanisMumMs: ["N", "i"], karar: ["r", "u"], sonuc: ["N", ["r", "u"]], netP1x: ["N", "i"], ucretP1x: "i", oyuncuKarari: "b", kararAni: ["N", "s"], kapatan: ["N", ["e", "OYUNCU", "SUNUCU"]], sinyalId: ["N", "s"], olusturuldu: "s", kapandi: ["N", "s"], dolumlar: ["a", ["@", "DolumDto"]], gorunurDurum: ["N", ["r", "u"]], odul: ["@", "OdulDto"] }, ["odul"]],
+  P05OlcerSatiri: ["o", { sembol: "s", hareketAtr: "n", oran: "n", yon: ["e", "LONG", "SHORT"], esikteMi: "b", ust: "b" }, []],
+  P03IzlemeSatiri: ["o", { sembol: "s", ust: "n", alt: "n", fiyat: "n", yukariUzaklik: ["o", { yuzde: "n", fiyat: "n" }, []], asagiUzaklik: ["o", { yuzde: "n", fiyat: "n" }, []], hal: ["e", "izliyor", "kirilim", "puanlaniyor", "disarida"], disariYon: ["N", ["U", [["l", 1], ["l", -1]]]], puanlanan: ["N", "i"], puanMumu: "i", olayMumuMs: ["N", "i"] }, []],
+  AkisRozeti: ["o", { sinif: ["e", "on", "off", "part"], sikisan$: ["N", "n"], karsi$: ["N", "n"], nSikisan: ["N", "i"], nKarsi: ["N", "i"], kismi: "b" }, []],
+  P15SonEmir: ["o", { sembol: "s", taraf: ["e", "short", "long"], usd: "n", zamanMs: "i" }, []],
+  P15BuMum: ["o", { sembol: "s", mumMs: "i", short$: ["N", "n"], long$: ["N", "n"], nShort: ["N", "i"], nLong: ["N", "i"], kismi: "b", takerPayi: ["N", "n"] }, []],
+  P15Izleme: ["o", { satirlar: ["a", ["@", "P03IzlemeSatiri"]], akisKapsam: ["N", ["@", "AkisKapsam"]], sonEmirler: ["a", ["@", "P15SonEmir"]], buMum: ["a", ["@", "P15BuMum"]], cagriRozeti: ["N", ["o", { sembol: "s", kirilimMumMs: "i", yon: ["U", [["l", 1], ["l", -1]]], akis: ["@", "AkisRozeti"], takerPayi: ["N", "n"] }, []]] }, []],
+  ItkiOlcu: ["o", { aralikBirim: "n", hacimKati: "n", govdeYuzdesi: "n" }, []],
+  ItkiSatiri: ["o", { sembol: "s", mumMs: "i", yon: ["U", [["l", 1], ["l", -1]]], yol: ["N", ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ", "KARARSIZ"]], j: ["N", "i"], cagri: "b" }, []],
+  P16IzlemeSatiri: ["o", { sembol: "s", aralikBirim: "n", fiyat: "n", ortHacim: "n", buMum: ["N", ["@", "ItkiOlcu"]], sonItkiler: ["a", ["@", "ItkiSatiri"]] }, []],
+  P16Izleme: ["a", ["@", "P16IzlemeSatiri"]],
+  AkisSeritNoktasi: ["o", { dakikaMs: "i", birikimli: ["N", "n"] }, []],
+  AkisHukmu: ["o", { W: "i", sym: "s", okuma: ["e", "H", "A", "D", "B"], dX: "n", pX: "n" }, []],
+  AkisKesik: ["o", { W: "i", sym: "s", kesik: ["l", true] }, []],
+  P18IzlemeSatiri: ["o", { sembol: "s", atr: ["N", "n"], mumlar: ["a", ["o", { dakikaMs: "i", o: "n", h: "n", l: "n", c: "n" }, []]], serit: ["a", ["@", "AkisSeritNoktasi"]], olusan: ["N", ["@", "AkisSeritNoktasi"]], hukumler: ["a", ["U", [["@", "AkisHukmu"], ["@", "AkisKesik"]]]] }, []],
+  P18Izleme: ["a", ["@", "P18IzlemeSatiri"]],
+  SeferDto: ["o", { id: "s", dersId: "s", durum: ["e", "ACIK", "BITTI", "IFLAS", "VOID", "SURESI_DOLDU"], baslangicP1x: "i", bakiyeP1x: "i", hedefTur: ["N", "i"], bitenTur: "i", acildi: "s", bitti: ["N", "s"], turlar: ["a", ["@", "TurDto"]], karne: ["N", ["r", "u"]], araKarne: ["N", ["r", "u"]], siradakiTur: ["N", "s"], p05Olcer: ["N", ["a", ["@", "P05OlcerSatiri"]]], p03Izleme: ["N", ["a", ["@", "P03IzlemeSatiri"]]], p15Izleme: ["N", ["@", "P15Izleme"]], p16Izleme: ["N", ["@", "P16Izleme"]], p18Izleme: ["N", ["@", "P18Izleme"]], odul: ["@", "OdulDto"] }, ["odul"]],
+  SinyalDto: ["o", { id: "s", dersId: "s", sembol: "s", aralik: "s", mumMs: "i", yon: ["e", "LONG", "SHORT"], pencereBitis: "s", kural: ["r", "u"], olusturuldu: "s" }, []],
+  YolDto: ["o", { id: "s", ad: "s", sira: "i", dersler: ["a", ["o", { id: "s", oyuncuDurumu: ["e", "bitti", "devam", "acik", "kilitli"] }, []]], kapanis: "s", biten: "i", yayindaki: "i", kilitli: "b", kosul: ["N", "s"], rozet: ["N", ["o", { id: "s", kazanildi: "b" }, []]] }, []],
+  UstalikDto: ["o", { acik: "b", kosul: ["N", "s"], yayindakiDers: "i" }, []],
+  HomeDto: ["o", { bugununDersi: ["N", ["@", "DersKartiDto"]], yollar: ["a", ["@", "YolDto"]], sayaclar: ["o", { bitenDers: "i", karneOrtalamasi: ["N", "n"], dailyStreak: "i" }, []], ustalik: ["@", "UstalikDto"], nabiz: ["o", { bekleyenKarne: "i", acikSinyal: "i" }, []] }, []],
+  YollarDto: ["o", { yollar: ["a", ["@", "YolDto"]], ustalik: ["@", "UstalikDto"] }, []],
+  IlerlemeDersDto: ["o", { dersId: "s", bitenSefer: "i", enIyiKarne: ["N", ["r", "u"]], sonOynama: ["N", "s"] }, []],
+  KisiselSureDto: ["o", { olcum: "i", ortalamaMs: "n", medyanMs: "n" }, []],
+  KayipAynasiDto: ["o", { n: "i", w: "i", l: "i", hw: ["N", "n"], hl: ["N", "n"], oran: ["N", "n"], h: "i", hwTp: "i", hwBitti: "i", hwIzleniyor: "i", hwVoid: "i", hlSl: "i", hlBitti: "i", hlIzleniyor: "i", hlVoid: "i", netP1x: "i", ucretP1x: "i", seferId: "s" }, []],
+  IlerlemeDto: ["o", { seferler: ["a", ["o", { id: "s", dersId: "s", durum: ["e", "ACIK", "BITTI", "IFLAS", "VOID", "SURESI_DOLDU"], bitti: ["N", "s"], karne: ["N", ["r", "u"]] }, []]], dersler: ["a", ["@", "IlerlemeDersDto"]], kisiselSure: ["N", ["@", "KisiselSureDto"]], kayipAynasi: ["N", ["@", "KayipAynasiDto"]] }, []],
+  TurAcGovdesi: ["o", { kalip: ["e", "tp-sl-tur", "sinyal-seferi", "cagri", "bolge", "zamana-yayma", "likidite", "tasfiye", "rejim", "ikili", "sikisma", "itki", "kabul-ret", "akis"], karar: ["r", "u"] }, []],
+  KararGovdesi: ["o", { karar: ["r", "u"] }, []],
+  DerslerSorgusu: ["o", { yol: "s" }, ["yol"]],
+  CumleSatiri: ["o", { anahtar: "s", degerler: ["r", ["o", { tur: ["e", "sayi", "para", "tutar", "fiyat", "yuzde", "yuzdeIsaretli", "kat", "r", "sure", "metin", "plan", "carpan", "etiket"], deger: ["N", ["U", ["n", "s"]]], ondalik: "i", sinir: ["e", "<", ">", "≥"], onEtiket: "s" }, ["sinir", "onEtiket"]]] }, []],
+  TpSlGorunurDurum: ["o", { ders: ["e", "P01", "P05", "P11", "P12"], faz: ["e", "isaret", "pozisyon", "birak"], sembol: "s", yon: ["e", "LONG", "SHORT"], atr: "n", giris: ["N", "n"], girisMs: ["N", "i"], tp: ["N", "n"], sl: ["N", "n"], bitisMs: ["N", "i"], pencereBitisMs: ["N", "i"], baslangic: ["N", "n"], iz: ["N", ["o", { originT: "i", origin: "n", flagT: "i", flagP: "n", decT: ["N", "i"], decP: ["N", "n"], enIyiP: ["N", "n"] }, []]], plan: ["N", ["o", { hedefNetP1x: "i", stopNetP1x: "i", rrBrut: "n", rrNet: ["N", "n"], basaBas: ["o", { d: "n", p: "n", x: ["N", "n"] }, []] }, []]], canli: ["N", ["o", { fiyat: "n", zamanMs: "i", acik: ["N", ["o", { brutP1x: "i", ucretP1x: "i", netP1x: "i", R: ["N", "n"] }, []]], simdiGirersen: ["N", ["o", { delayS: "n", delayC: "i", pastATR: "n", stopATR: "n", chase: "b", pct: ["N", "n"], stopIsaretteAtr: "n", riskP1x: "i", ucretP1x: "i" }, []]], birakSonrasiAtr: ["N", "n"] }, []]], iv: ["N", ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"]], ucretOrani: ["N", "n"], kapatIstegiMs: ["N", "i"], olay: ["N", ["@", "CumleSatiri"]] }, []],
+  P02GorunurDurum: ["o", { yon: ["e", "LONG", "SHORT"], pencereBitisMs: ["N", "i"], giris: ["N", ["o", { fiyat: "n", sl: "n", tp: "n", adet: "n", atr: "n", riskYuzde: "n", riskP1x: "i", girisMs: "i", bitisMs: "i" }, []]], canli: ["N", ["o", { fiyat: "n", zamanMs: "i", acik: ["o", { brutP1x: "i", ucretP1x: "i", netP1x: "i" }, []] }, []]] }, []],
+  TurYeri: ["o", { turNo: "i", yer: "i" }, []],
+  CagriGorunurDurum: ["o", { secim: ["N", ["e", "GIR", "BEKLE", "GEC", "YOK"]], sonKararMs: "i", puanlanan: "i", puanMumu: "i", dogrulandi: ["N", "b"], turYeri: ["N", ["@", "TurYeri"]] }, []],
+  BolgeGorunurDurum: ["o", { bolgeler: ["a", ["o", { id: "s", n: "i", round: "i", y0: "n", y1: "n", side: ["e", "S", "R"], st: ["e", "wait", "eval", "held", "broken", "flat", "expired", "void"], turns: "i", lockT: "i", bitisMs: ["N", "i"], touchT: ["N", "i"], resT: ["N", "i"], closes: ["N", "i"], lockP: "n", touchP: ["N", "n"], atr: "n", wAtr: "n", dAtr: "n", best: ["N", "n"], bestAtr: ["N", "n"], tutmaEsigi: "n", kirilmaKapanisi: "n", puanMumu: "i", uzaklik: ["N", ["o", { fiyat: "n", atr: "n" }, []]], olay: ["N", ["@", "CumleSatiri"]] }, []]], turYeri: ["N", ["@", "TurYeri"]], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  ZamanaYaymaGorunurDurum: ["o", { plan: ["o", { sembol: "s", tutar: "i", parca: "i", aralik: "s", secim: ["e", "now", "spread"] }, []], parca: "i", toplamParca: "i", baslangicMs: "i", planBitisMs: "i", turBitisMs: ["N", "i"], siradakiParcaMs: ["N", "i"], dip: "n", tepe: "n", planlar: ["o", { now: ["o", { ort: "n", adet: "n", nakit: "n", ucret: "n", deger: ["N", "n"], net: ["N", "n"], enKotu: "n" }, []], spread: ["o", { ort: "n", adet: "n", nakit: "n", ucret: "n", deger: ["N", "n"], net: ["N", "n"], enKotu: "n" }, []] }, []], dolumlar: ["o", { now: ["a", ["o", { zamanMs: "i", fiyat: "n", usd: "n", adet: "n" }, []]], spread: ["a", ["o", { zamanMs: "i", fiyat: "n", usd: "n", adet: "n" }, []]] }, []], fark: ["N", "n"], grafik: ["o", { aralik: ["e", "1m", "5m", "15m", "1h"], baslangicMs: "i" }, []], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  OnizlemeSorgusu: ["o", { tpAtr: "n", slAtr: "n" }, ["tpAtr", "slAtr"]],
+  P01OnizlemeDto: ["o", { ders: ["l", "P01"], sembol: "s", tpAtr: "n", slAtr: "n", kaydirici: ["o", { min: "n", max: "n", adim: "n", varsayilan: "n" }, []], canli: ["N", ["o", { fiyat: "n", zaman: "s" }, []]], atr: ["N", ["o", { deger: "n", aralik: "s", mumSayisi: "i", sonMumMs: "i" }, []]], plan: ["N", ["o", { giris: "n", tp: "n", sl: "n", adet: "n", hedefNetP1x: "i", stopNetP1x: "i", rrBrut: "n", rrNet: "n", ucretTpP1x: "i", ucretSlP1x: "i", basaBas: ["o", { d: "n", p: "n", x: ["N", "n"] }, []] }, []]], secenekler: ["N", ["o", { tp: ["a", ["o", { kat: "n", fiyat: "n" }, []]], sl: ["a", ["o", { kat: "n", fiyat: "n" }, []]] }, []]] }, []],
+  P11OnizlemeSorgusu: ["o", { iv: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"], slAtr: "n" }, ["iv", "slAtr"]],
+  P11OnizlemeDto: ["o", { ders: ["l", "P11"], sembol: "s", iv: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"], slAtr: "n", kaydirici: ["o", { min: "n", max: "n", adim: "n", varsayilan: "n" }, []], canli: ["N", ["o", { fiyat: "n", zaman: "s" }, []]], atr: ["N", ["o", { deger: "n", aralik: "s", mumSayisi: "i", sonMumMs: "i" }, []]], plan: ["N", ["o", { giris: "n", tp: "n", sl: "n", adet: "n", hedefNetP1x: "i", stopNetP1x: "i", rrBrut: "n", rrNet: "n", ucretTpP1x: "i", ucretSlP1x: "i", basaBas: ["o", { d: "n", p: "n", x: ["N", "n"] }, []], ucretOrani: "n" }, []]], esik: ["N", ["o", { d: "n", p: "n", x: ["N", "n"] }, []]], ayniUcret: ["N", ["a", ["o", { iv: ["e", "1m", "3m", "5m", "15m", "30m", "1h", "2h", "4h", "6h", "8h", "12h", "1d", "3d", "1w"], slAtr: "n", stopYuzde: "n", ucretOrani: "n", hedefNetP1x: "i" }, []]]], secenekler: ["N", ["o", { sl: ["a", ["o", { kat: "n", fiyat: "n" }, []]] }, []]] }, []],
+  P12OnizlemeSorgusu: ["o", {  }, []],
+  P12OnizlemeDto: ["o", { ders: ["l", "P12"], sembol: "s", canli: ["N", ["o", { fiyat: "n", zaman: "s" }, []]], atr: ["N", ["o", { deger: "n", aralik: "s", mumSayisi: "i", sonMumMs: "i" }, []]], plan: ["N", ["o", { giris: "n", tp: "n", sl: "n", adet: "n", hedefNetP1x: "i", stopNetP1x: "i", ucretTpP1x: "i", ucretSlP1x: "i" }, []]] }, []],
+  ZamanaYaymaOnizlemeSorgusu: ["o", { sembol: "s", tutar: "i", parca: "i", aralik: "s" }, ["sembol", "tutar", "parca", "aralik"]],
+  ZamanaYaymaOnizlemeDto: ["o", { kalip: ["l", "zamana-yayma"], plan: ["o", { sembol: "s", tutar: "i", parca: "i", aralik: "s" }, []], varsayilan: ["o", { sembol: "s", tutar: "i", parca: "i", aralik: "s" }, []], secenekler: ["o", { semboller: ["a", "s"], tutarlar: ["a", "i"], parcalar: ["a", "i"], araliklar: ["a", "s"] }, []], hepsiSimdiUsd: "n", parcaUsd: "n", ucret: ["o", { now: "n", spread: "n" }, []], ucretOrani: "n", aralikMs: "i", bitisMs: "i", canli: ["r", ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]]] }, []],
+  P14Gosterge: ["o", { puan: "n", bolge: ["e", "cheap", "mid", "exp"], gun: "i", pay: ["o", { gentle: "n", catch: "n" }, []] }, []],
+  P14OnizlemeSorgusu: ["o", { sembol: "s", tutar: "i", adim: "i", aralik: "s", baslangic: ["e", "gentle", "catch"] }, ["sembol", "tutar", "adim", "aralik", "baslangic"]],
+  P14OnizlemeDto: ["o", { kalip: ["l", "zamana-yayma"], kip: ["l", "p14"], plan: ["o", { sembol: "s", tutar: "i", adim: "i", aralik: "s", baslangic: ["e", "gentle", "catch"] }, []], varsayilan: ["o", { sembol: "s", tutar: "i", adim: "i", aralik: "s", baslangic: ["e", "gentle", "catch"] }, []], secenekler: ["o", { semboller: ["a", "s"], tutarlar: ["a", "i"], adimlar: ["a", "i"], araliklar: ["a", "s"], baslangiclar: ["a", ["e", "gentle", "catch"]] }, []], duzUsd: "n", ucret: ["o", { duz: "n" }, []], ucretOrani: "n", aralikMs: "i", bitisMs: "i", gosterge: ["N", ["@", "P14Gosterge"]], canli: ["r", ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]]] }, []],
+  P14AdimSatiri: ["o", { k: "i", planMs: "i", zamanMs: ["N", "i"], fiyat: ["N", "n"], kaynak: "s", puan: ["N", "n"], gun: ["N", "i"], pay: "n", aP1x: "i", bP1x: "i", not: ["N", ["e", "nogauge", "nobuy", "dry", "void"]], kayit: "b" }, []],
+  P14GorunurDurum: ["o", { kip: ["l", "p14"], plan: ["o", { sembol: "s", tutar: "i", adim: "i", aralik: "s", baslangic: ["e", "gentle", "catch"], secim: ["e", "flat", "paced"] }, []], adim: "i", toplamAdim: "i", baslangicMs: "i", planBitisMs: "i", turBitisMs: ["N", "i"], siradakiAdimMs: ["N", "i"], dip: "n", tepe: "n", planlar: ["o", { flat: ["o", { ort: ["N", "n"], adet: "n", kalanP1x: "i", ucretP1x: "i", deger: ["N", "n"], net: ["N", "n"], enKotu: "n", enIyi: "n", dolumSayisi: "i" }, []], paced: ["o", { ort: ["N", "n"], adet: "n", kalanP1x: "i", ucretP1x: "i", deger: ["N", "n"], net: ["N", "n"], enKotu: "n", enIyi: "n", dolumSayisi: "i" }, []] }, []], adimlar: ["a", ["@", "P14AdimSatiri"]], nakitTukendiAdim: ["N", "i"], defterSayaci: ["o", { adim: "i", void: "i" }, []], cevrimdisiSatirMs: ["N", "i"], fark: ["N", "n"], gosterge: ["N", ["@", "P14Gosterge"]], grafik: ["o", { aralik: ["e", "1m", "5m", "15m", "1h"], baslangicMs: "i" }, []], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  P14Sonuc: ["o", { kalip: ["l", "zamana-yayma"], kip: ["l", "p14"], plan: ["o", { sembol: "s", tutar: "i", adim: "i", aralik: "s", baslangic: ["e", "gentle", "catch"], secim: ["e", "flat", "paced"] }, []], baslangicMs: "i", planBitisMs: "i", bitisMs: "i", bitisFiyati: "n", bitisKaynagi: "s", dip: "n", tepe: "n", planlar: ["o", { flat: ["o", { ort: ["N", "n"], adet: "n", kalanNakit: "n", sonDeger: "n", brut: "n", ucret: "n", net: "n", enKotu: "n", enIyi: "n", dolumSayisi: "i", brutP1x: "i", ucretP1x: "i", netP1x: "i", dolumlar: ["a", ["o", { zamanMs: "i", fiyat: "n", usd: "n", adet: "n", ucretP1x: "i", kaynak: "s" }, []]] }, []], paced: ["o", { ort: ["N", "n"], adet: "n", kalanNakit: "n", sonDeger: "n", brut: "n", ucret: "n", net: "n", enKotu: "n", enIyi: "n", dolumSayisi: "i", brutP1x: "i", ucretP1x: "i", netP1x: "i", dolumlar: ["a", ["o", { zamanMs: "i", fiyat: "n", usd: "n", adet: "n", ucretP1x: "i", kaynak: "s" }, []]] }, []] }, []], fark: "n", berabereEsigi: "n", onde: ["N", ["e", "flat", "paced"]], secimOnde: ["N", "b"], adimSayisi: "i", ucuzAdim: "i", voidAdim: "i", kayittanAdim: "i", nakitTukendiAdim: ["N", "i"], adimlar: ["a", ["o", { k: "i", planMs: "i", t: ["N", "i"], p: ["N", "n"], kaynak: "s", puan: ["N", "n"], gun: ["N", "i"], pay: "n", aUsd: "n", bUsd: "n", not: ["N", ["e", "nogauge", "nobuy", "dry", "void"]] }, []]], netP1x: "i", ucretP1x: "i" }, []],
+  P14Karnesi: ["o", { plan: ["@", "P14Sonuc"], netP1x: "i", defterFarki: ["o", { farkP1x: "i", onde: ["N", ["e", "flat", "paced"]] }, []], ucuzAdim: "i", voidAdim: "i", cumle: ["a", ["@", "CumleSatiri"]], not: ["a", ["@", "CumleSatiri"]], puan: "z" }, []],
+  LikiditeGorunurDurum: ["o", { asama: ["e", "tahmin", "dolum-bekliyor", "bitti"], sira: ["a", "s"], tahminler: ["N", ["r", "n"]], kilitMs: ["N", "i"], dolumEnErkenMs: ["N", "i"], merdiven: ["a", "n"] }, []],
+  LikiditeOnizlemeDto: ["o", { kalip: ["l", "likidite"], tutar: "n", yenilemeMs: "i", olcek: ["o", { xMinYuzde: "n", xMaxYuzde: "n", yMaxUsd: "n", tutarY: "n", etiketler: ["a", ["o", { yuzde: "n", x: "n" }, []]], basamaklar: ["a", ["o", { yuzde: "n", x: "n" }, []]] }, []], pariteler: ["a", ["o", { sembol: "s", defter: ["N", ["o", { orta: "n", enIyiAlis: "n", enIyiSatis: "n", makasYuzde: "n", alisKademe: "i", satisKademe: "i", kademeler: ["a", ["o", { mesafeYuzde: "n", kumulatifUsd: "n" }, []]], cizgi: ["a", ["o", { x: "n", y: "n" }, []]], alindiMs: "i" }, []]], defterYok: ["N", ["e", "OFFLINE", "SEMBOL_YOK", "BOS", "BOZUK"]], hacim: ["N", ["o", { hacimUsd: "n", degisimYuzde: "n", alindiMs: "i" }, []]] }, []]] }, []],
+  TasfiyeGorunurDurum: ["o", { yon: ["e", "long", "short"], giris: "n", adet: "n", buyuklukP1x: "i", tasfiyeFiyati: "n", kaldirac: "i", teminatP1x: "i", markAcilis: "n", uyarildi: "b", enYakinAtr: ["N", "n"], ogrenildi: "b", funding: ["o", { netP1x: "i", teminattanP1x: "i", satirlar: ["a", ["o", { anMs: "i", kayitMs: "i", oran: "n", markPrice: "n", tutarP1x: "i", teminattanP1x: "i", kaynak: "s" }, []]], sonrakiMs: "i" }, []], atr: ["o", { deger: "n", kesik: "b" }, []], olcekAtr: "n", esikAtr: ["o", { uyari: "n", veri: "n" }, []], markFiyat: ["N", "n"], sonIslem: ["N", "n"], mesafe: ["N", ["o", { yuzde: "n", atr: ["N", "n"] }, []]], bant: ["N", ["e", "veri", "amber", "zarar"]], uyari: ["N", "b"], kzNetP1x: ["N", "i"], ucretP1x: ["N", "i"], tasfiyeBekliyor: ["N", "b"] }, []],
+  TasfiyeSonuc: ["o", { kapanis: ["e", "tasfiye", "oyuncu"], yon: ["e", "long", "short"], kaldirac: "i", teminatP1x: "i", buyuklukP1x: "i", giris: "n", cikis: "n", tasfiyeFiyati: "n", brutP1x: "i", acilisUcretiP1x: "i", cikisUcretiP1x: "i", ucretP1x: "i", netP1x: "i", funding: ["o", { netP1x: "i", teminattanP1x: "i", satirlar: ["a", ["o", { anMs: "i", kayitMs: "i", oran: "n", markPrice: "n", tutarP1x: "i", teminattanP1x: "i", kaynak: "s" }, []]] }, []], piyasa: ["l", "usdm-perp"], acilisKaynagi: "s", cikisKaynagi: "s", markAcilis: "n", kalanBakimP1x: "i", geriOdemeP1x: "i", kalanBakiyeP1x: "i", basaBas: ["o", { fiyat: "n", hareket: "n", yuzde: "n", atr: ["N", "n"] }, []], acilisMesafesi: ["o", { abs: "n", pct: "n", atr: ["N", "n"] }, []], enYakinAtr: ["N", "n"], uyarildi: "b", erken: "b", kaldiracDegisti: "b", atr: ["o", { acilis: "n", son: "n", mumMs: "i", aralik: "s", n: "i", tanim: ["l", "wilder"], kesik: "b" }, []], sureMs: "i", kaynakIzleri: ["o", { ucret: "s", funding: "s", piyasa: "s", tasfiyeCikisUcreti: "s", tasfiyeFormulu: "s", bakimOrani: "s", tasfiyeDolumu: "s", atr: "s" }, []], seferSonu: ["N", ["e", "IFLAS", "BITTI"]] }, []],
+  TasfiyeKarnesi: ["o", { pozisyon: "i", netP1x: "i", bakiyeP1x: "i", seferSonu: ["N", ["e", "IFLAS", "BITTI"]], ogrenildi: "b", erken: "b", son: ["@", "TasfiyeSonuc"], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z" }, []],
+  SikismaKarari: ["o", { secim: ["e", "GIT", "TERS", "GEC"] }, []],
+  SikismaIcKarari: ["o", { akis: ["@", "AkisRozeti"], takerPayi: ["N", "n"] }, []],
+  SikismaGorunurDurum: ["o", { secim: ["N", ["e", "GIT", "TERS", "GEC", "YOK"]], sonKararMs: "i", puanlanan: "i", puanMumu: "i", akis: ["N", ["@", "AkisRozeti"]], takerPayi: ["N", "n"], turYeri: ["N", ["@", "TurYeri"]] }, []],
+  SikismaOnizlemeDto: ["o", { kalip: ["l", "sikisma"], akisKapsam: ["N", ["@", "AkisKapsam"]] }, []],
+  SikismaSonuc: ["o", { sonucTuru: ["e", "tuttu", "geriDondu"], sayilir: "b", secim: ["e", "GIT", "TERS", "GEC", "YOK"], yon: ["U", [["l", 1], ["l", -1]]], seviye: "n", ust: "n", alt: "n", kirilimFiyati: "n", acildiMs: "i", sonKararMs: "i", secimMs: ["N", "i"], giris: ["N", "n"], cikis: "n", cikisMumMs: "i", tuttu: "b", islem: "b", brutP1x: ["N", "i"], ucretGirisP1x: "i", ucretCikisP1x: "i", netP1x: ["N", "i"], basaBasYuzdesi: "n", akis: ["N", ["@", "AkisRozeti"]], takerPayi: ["N", "n"], kaynakIzi: "s" }, []],
+  SikismaKarnesi: ["o", { akis: ["o", { on: ["o", { n: "i", tuttu: "i", geriDondu: "i" }, []], off: ["o", { n: "i", tuttu: "i", geriDondu: "i" }, []], part: ["o", { n: "i", tuttu: "i", geriDondu: "i" }, []] }, []], secim: ["o", { GIT: ["o", { n: "i", netP1x: ["N", "i"] }, []], TERS: ["o", { n: "i", netP1x: ["N", "i"] }, []], GEC: ["o", { n: "i", netP1x: ["N", "i"] }, []], YOK: ["o", { n: "i", netP1x: ["N", "i"] }, []] }, []], kirilim: "i", sayilan: "i", tuttu: "i", geriDondu: "i", brutP1x: "i", ucretP1x: "i", netP1x: "i", void: ["o", { n: "i", ucretP1x: "i" }, []], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z" }, []],
+  ItkiKarari: ["o", { yol: ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ"] }, []],
+  ItkiGorunurDurum: ["o", { sym: "s", yon: ["U", [["l", 1], ["l", -1]]], itkiMumMs: "i", ol: ["@", "ItkiOlcu"], sonKararMs: "i", yol: ["N", ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ", "YOK"]], mumSayisi: "i", kayitBekleniyor: "b", turYeri: ["N", ["@", "TurYeri"]] }, []],
+  ItkiOnizlemeDto: ["o", { kalip: ["l", "itki"], sonItki: ["N", ["@", "ItkiSatiri"]], buMum: ["N", ["@", "ItkiOlcu"]], piyasaYollari: ["N", ["o", { DOGRUDAN: "i", GERI_TEST: "i", DINLENME: "i", BASARISIZ: "i", KARARSIZ: "i", bekleyen: "i" }, []]], piyasaPayi: ["N", ["o", { DOGRUDAN: ["N", "n"], GERI_TEST: ["N", "n"], DINLENME: ["N", "n"], BASARISIZ: ["N", "n"] }, []]], piyasaToplam: ["N", "i"] }, []],
+  ItkiSonuc: ["o", { sonucTuru: ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ", "KARARSIZ"], sayilir: "b", yol: ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ", "KARARSIZ"], secim: ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ", "YOK"], isabet: ["N", "b"], j: ["N", "i"], yon: ["U", [["l", 1], ["l", -1]]], itkiMumMs: "i", ust: "n", alt: "n", kapanis: "n", ol: ["@", "ItkiOlcu"], kaynakIzi: "s" }, []],
+  ItkiKarnesi: ["o", { puanlanan: "i", isabet: "i", tembel: ["N", ["o", { yol: ["e", "DOGRUDAN", "GERI_TEST", "DINLENME", "BASARISIZ"], isabet: "i" }, []]], kararsiz: "i", kazandi: ["N", "b"], sayilan: "i", secim: ["o", { DOGRUDAN: ["o", { n: "i", isabet: "i", iska: "i" }, []], GERI_TEST: ["o", { n: "i", isabet: "i", iska: "i" }, []], DINLENME: ["o", { n: "i", isabet: "i", iska: "i" }, []], BASARISIZ: ["o", { n: "i", isabet: "i", iska: "i" }, []], YOK: ["o", { n: "i", isabet: "i", iska: "i" }, []] }, []], void: ["o", { n: "i" }, []], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z" }, []],
+  KabulRetKarari: ["o", { cizim: ["o", { a: "n", b: "n", dokunus: "b" }, []], okuma: ["e", "KABUL", "RET"] }, []],
+  KabulRetOlcu: ["o", { fitil: ["N", "n"], govde1: "i", govde4: "i", ziyaret: "i" }, []],
+  KabulRetGorunurDurum: ["o", { bolgeler: ["a", ["o", { id: "s", n: "i", round: "i", y0: "n", y1: "n", side: ["e", "S", "R"], st: ["e", "wait", "eval", "held", "broken", "flat", "expired", "void"], okuma: ["e", "KABUL", "RET"], ol: ["@", "KabulRetOlcu"], lockT: "i", bitisMs: ["N", "i"], touchT: ["N", "i"], resT: ["N", "i"], closes: ["N", "i"], lockP: "n", touchP: ["N", "n"], atr: "n", wAtr: "n", dAtr: "n", best: ["N", "n"], bestAtr: ["N", "n"], tutmaEsigi: "n", kirilmaKapanisi: "n", puanMumu: "i", uzaklik: ["N", ["o", { fiyat: "n", atr: "n" }, []]], dogru: ["N", "b"], olay: ["N", ["@", "CumleSatiri"]] }, []]], kayitBekleniyor: "b", sayac: ["o", { acik: "i", puanlanan: "i", dogru: "i", serbest: "i" }, []], atr: ["N", "n"], turYeri: ["N", ["@", "TurYeri"]], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  KabulRetOnizlemeSorgusu: ["o", { a: "n", b: "n", dokunus: ["e", "0", "1"] }, ["a", "b", "dokunus"]],
+  KabulRetOnizlemeDto: ["o", { kalip: ["l", "kabul-ret"], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]], atr: ["N", "n"], kilitAcik: "b", neden: ["N", ["e", "MAXZ", "TUR_DOLU", "HAZIR_DEGIL", "OFFLINE"]], kilitMum: "i", serbest: "i", taslak: ["N", ["o", { y0: "n", y1: "n", side: ["e", "S", "R"], wAtr: "n", dAtr: "n", ret: ["N", ["e", "MAXZ", "FIYATI_KAPSIYOR", "FIYATA_YAKIN", "TUR_DOLU", "ZIYARET_YOK"]] }, []]] }, ["kilitMum"]],
+  KabulRetTurKarnesi: ["o", { okunan: "i", ulasti: "i", dogru: ["o", { a: "i", b: "i" }, []], retDondu: ["o", { a: "i", b: "i" }, []], kabulDonmedi: ["o", { a: "i", b: "i" }, []], kilitAtrOrt: ["N", "n"], void: ["o", { n: "i" }, []], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z", sureSatiri: ["@", "CumleSatiri"] }, ["sureSatiri"]],
+  KabulRetKarnesi: ["o", { okunan: "i", puanlanan: "i", dogruSayisi: "i", dogru: ["N", ["o", { ok: "i", n: "i" }, []]], ortFitil: ["N", "n"], ortZiyaret: ["N", "n"], hicUlasilmadi: "i", kilitAtrOrt: ["N", "n"], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z" }, []],
+  AkisKarari: ["D", "islem", [["o", { islem: ["l", "kart"], sym: "s" }, []], ["o", { islem: ["l", "sec"], okuma: ["e", "H", "A", "D", "B"] }, []]]],
+  AkisOlcu: ["o", { dX: "n", pX: "n", alinan: "n", satilan: "n", atr: "n", okuma: ["e", "H", "A", "D", "B"] }, []],
+  AkisBant: ["o", { fiyatAlt: "n", fiyatUst: "n", farkAlt: "n", farkUst: "n" }, []],
+  AkisEtkinKart: ["o", { sym: "s", W: "i", durum: ["e", "PENCERE", "KAYIT", "CAGRI"], sonKararMs: ["N", "i"], bant: ["N", ["@", "AkisBant"]], seri: ["a", ["@", "AkisSeritNoktasi"]], deneme: ["N", ["o", { n: "i", tavan: "i" }, []]] }, []],
+  AkisDefterSatiri: ["o", { W: "i", sym: "s", durum: ["e", "PENCERE", "KAYIT", "CAGRI", "KILITLI", "SECILMEDI", "VOID"], okuma: ["N", ["e", "H", "A", "D", "B"]], secim: ["N", ["e", "H", "A", "D", "B"]], isabet: ["N", "b"], voidNeden: ["N", ["e", "nodata", "offline"]] }, []],
+  AkisGorunurDurum: ["o", { etkinKart: ["N", ["@", "AkisEtkinKart"]], son: ["N", ["o", { W: "i", sym: "s", secim: ["e", "H", "A", "D", "B"], ol: ["@", "AkisOlcu"], isabet: "b" }, []]], kartlar: ["a", ["@", "AkisDefterSatiri"]], turYeri: ["N", ["@", "TurYeri"]] }, []],
+  AkisOnizlemeDto: ["o", { kalip: ["l", "akis"], piyasa: ["N", ["a", ["U", [["@", "AkisHukmu"], ["@", "AkisKesik"]]]]] }, []],
+  AkisTurKarnesi: ["o", { sayilan: "i", isabet: "i", tembel: ["N", ["o", { okuma: ["e", "H", "A", "D", "B"], isabet: "i" }, []]], kazandi: ["N", "b"], secim: ["o", { H: ["o", { n: "i", isabet: "i" }, []], A: ["o", { n: "i", isabet: "i" }, []], D: ["o", { n: "i", isabet: "i" }, []], B: ["o", { n: "i", isabet: "i" }, []] }, []], piyasa: ["o", { H: "i", A: "i", D: "i", B: "i" }, []], secilmedi: "i", void: ["o", { n: "i", nodata: "i", offline: "i" }, []], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z", rozet: ["l", "SURESI_DOLDU"], sureSatiri: ["@", "CumleSatiri"] }, ["rozet", "sureSatiri"]],
+  AkisDersKarnesi: ["o", { sayilan: "i", isabet: "i", tembel: ["N", ["o", { okuma: ["e", "H", "A", "D", "B"], isabet: "i" }, []]], kazandi: ["N", "b"], secim: ["o", { H: ["o", { n: "i", isabet: "i" }, []], A: ["o", { n: "i", isabet: "i" }, []], D: ["o", { n: "i", isabet: "i" }, []], B: ["o", { n: "i", isabet: "i" }, []] }, []], piyasa: ["o", { H: "i", A: "i", D: "i", B: "i" }, []], secilmedi: "i", void: ["o", { n: "i", nodata: "i", offline: "i" }, []], cumle: ["N", ["a", ["@", "CumleSatiri"]]], puan: "z", sefer: "i" }, []],
+  AkisKarnesi: ["o", { tur: ["@", "AkisTurKarnesi"], ders: ["@", "AkisDersKarnesi"], puan: "z" }, []],
+  TasfiyeOnizlemeSorgusu: ["o", { yon: ["e", "long", "short"], kaldirac: "i", teminat: "n" }, ["yon", "kaldirac", "teminat"]],
+  TasfiyeOnizlemeDto: ["D", "dal", [["o", { kalip: ["l", "tasfiye"], dal: ["l", "acilis"], secim: ["o", { yon: ["e", "long", "short"], kaldirac: "i", teminat: "n" }, []], varsayilan: ["o", { yon: ["e", "long", "short"], kaldirac: "i", teminat: "n" }, []], secenekler: ["o", { kaldiracMin: "i", kaldiracMax: "i", kaldiracAdim: "i", teminatlar: ["a", "n"] }, []], bakiyeP1x: "i", buyuklukP1x: "i", canli: ["N", ["o", { sonIslem: "n", mark: "n" }, []]], atr: ["N", "n"], giris: ["N", "n"], adet: ["N", "n"], tasfiyeFiyati: ["N", "n"], acilisUcretiP1x: ["N", "i"], mesafe: ["N", ["o", { yuzde: "n", atr: ["N", "n"] }, []]], bakiyeYeter: ["N", "b"], red: ["N", "b"] }, []], ["o", { kalip: ["l", "tasfiye"], dal: ["l", "kaldirac"], mevcut: ["o", { kaldirac: "i", teminatP1x: "i", tasfiyeFiyati: "n" }, []], istenen: "i", kaldirac: "i", kisildi: "b", teminatP1x: "i", ekTeminatP1x: "i", tasfiyeFiyati: "n", canli: ["N", ["o", { sonIslem: "n", mark: "n" }, []]], mesafe: ["N", ["o", { yuzde: "n", atr: ["N", "n"] }, []]], red: ["N", "b"] }, []]]],
+  RejimKilitReddi: ["D", "neden", [["o", { neden: ["l", "SPACE"], kalanMum: "i", sonrakiKilitMs: "i" }, []], ["o", { neden: ["e", "MAXO", "TUR_DOLU", "HAZIR_DEGIL"] }, []]]],
+  RejimGorunurDurum: ["o", { okumalar: ["a", ["o", { id: "s", n: "i", rejim: ["e", "TREND", "YATAY"], st: ["e", "run", "range", "trend", "mixed", "void"], lockT: "i", lockP: "n", ust: "n", alt: "n", baslangic: ["o", { "15m": "i", "1h": "i" }, []], atr: "n", trendUst: "n", trendAlt: "n", winStart: "i", winEnd: "i", k: "i", pencereMum: "i", konum: ["N", ["o", { yer: ["e", "ICERIDE", "UST", "ALT"], atr: "n" }, []]], sonKonum: ["N", ["o", { yer: ["e", "ICERIDE", "UST", "ALT"], atr: "n" }, []]], sonKapanis: ["N", "n"], yukseklikAtr: "n", yonPayi: "n", sahte: "i", resT: ["N", "i"], endClose: ["N", "n"], olay: ["N", ["@", "CumleSatiri"]] }, []]], sayac: ["o", { acik: "i", puanlanan: "i", dogru: "i", serbest: "i" }, []], turYeri: ["N", ["@", "TurYeri"]], bekliyor: ["N", ["e", "PUANLANIYOR", "KAYIT_BEKLENIYOR"]], canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  RejimOnizlemeDto: ["o", { kalip: ["l", "rejim"], kutu: ["N", ["o", { ust: "n", alt: "n", ilkMumMs: "i", sonMumMs: "i", baslangic: ["o", { "15m": "i", "1h": "i" }, []] }, []]], atr: ["N", "n"], kilitAcik: "b", neden: ["N", ["e", "MAXO", "SPACE", "HAZIR_DEGIL", "TUR_DOLU", "OFFLINE"]], kalanMum: ["N", "i"], sonrakiKilitMs: ["N", "i"], sonrakiKapanisMs: "i", canli: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  IkiliOlcum: ["o", { r15: "n", r30: "n", r90: "n", r120: "n", ort: "n" }, []],
+  IkiliCanli: ["o", { a: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]], b: ["N", ["o", { fiyat: "n", zamanMs: "i" }, []]] }, []],
+  IkiliOnizlemeSorgusu: ["o", { a: "s", b: "s" }, []],
+  IkiliKararGovdesi: ["o", { a: "s", b: "s", pencereMs: "i", tahminAdim: "i" }, []],
+  IkiliKilitReddi: ["o", { neden: ["e", "LISTE_DISI", "AYNI_COIN", "ADIM", "BEKLEYEN_VAR", "TUR_DOLU"] }, []],
+  IkiliOnizlemeDto: ["o", { kalip: ["l", "ikili"], a: "s", b: "s", pencereMs: "i", okunduMs: "i", seri: ["N", ["o", { t: ["a", "i"], a: ["a", "n"], b: ["a", "n"] }, []]], eksik: ["N", ["e", "a", "b", "ikisi"]], kilitAcik: "b", neden: ["N", ["e", "AYNI_COIN", "BEKLEYEN_VAR", "TUR_DOLU", "OFFLINE"]], canli: ["@", "IkiliCanli"] }, []],
+  IkiliGorunurDurum: ["o", { tahminler: ["a", ["o", { id: "s", n: "i", a: "s", b: "s", pencereMs: "i", kilitMs: "i", tahminAdim: "i", tahmin: "n", deneme: "i", st: ["e", "bekliyor", "olculdu", "void"], olcum: ["N", ["@", "IkiliOlcum"]], bolge: ["N", ["e", "BIRLIKTE", "GEVSEK", "TERS"]], tahminBolge: ["e", "BIRLIKTE", "GEVSEK", "TERS"], isabet: ["N", "b"], fark: ["N", "n"], eksikSeri: ["N", ["e", "a", "b", "ikisi"]], olay: ["N", ["@", "CumleSatiri"]] }, []]], sayac: ["o", { olculen: "i", boyu: "i", isabet: "i", sonCift: ["N", ["o", { a: "s", b: "s" }, []]], sonOlcum: ["N", "n"] }, []], turYeri: ["N", ["@", "TurYeri"]], canli: ["N", ["@", "IkiliCanli"]] }, []],
+}
+export const SCHEMA_NAMES = Object.keys(SHAPES) as SchemaName[]
+
+// ── the reader (the generator's fixed text): shape check only; the client computes nothing (KARAR 61) ──
+type Shape = string | readonly unknown[]
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+function fits(s: Shape, v: unknown): boolean {
+  if (typeof s === 'string') {
+    if (s === 's') return typeof v === 'string'
+    if (s === 'n') return typeof v === 'number' && Number.isFinite(v)
+    if (s === 'i') return Number.isSafeInteger(v)
+    if (s === 'b') return typeof v === 'boolean'
+    if (s === 'z') return v === null
+    return s === 'u'
+  }
+  const [k, a, b] = s as readonly [string, unknown, unknown]
+  switch (k) {
+    case 'e': return typeof v === 'string' && v !== ''
+    case 'l': return v === a
+    case 'a': return Array.isArray(v) && v.every((x) => fits(a as Shape, x))
+    case 'N': return v === null || fits(a as Shape, v)
+    case 'r': return isObj(v) && Object.values(v).every((x) => fits(a as Shape, x))
+    case 'U': return (a as Shape[]).some((o) => fits(o, v))
+    case 't': return Array.isArray(v) && v.length === (a as Shape[]).length && (a as Shape[]).every((o, i) => fits(o, v[i]))
+    case '@': return fits(SHAPES[a as SchemaName], v)
+    case 'D': return isObj(v) && (b as Shape[]).some((o) => fits(o, v) && tagOf(o, a as string, v[a as string]))
+    case 'o': {
+      if (!isObj(v)) return false
+      const opt = b as string[]
+      return Object.entries(a as Record<string, Shape>).every(([f, x]) => (v[f] === undefined ? opt.includes(f) : fits(x, v[f])))
+    }
+  }
+  return false
+}
+// A tagged union picks its option by the tag's exact value (an unknown tag is a broken answer, not a guess).
+function tagOf(o: Shape, key: string, value: unknown): boolean {
+  const t = (o as readonly [string, Record<string, Shape>])[1][key]
+  if (Array.isArray(t) && t[0] === 'l') return t[1] === value
+  if (Array.isArray(t) && t[0] === 'e') return t.slice(1).includes(value)
+  return false
+}
+/** The Server schema `name` (without «Semasi»), checked: the value itself when it fits, null when it doesn't. */
+export function readShape<K extends SchemaName>(name: K, v: unknown): TrainSchemas[K] | null {
+  return fits(SHAPES[name], v) ? (v as TrainSchemas[K]) : null
+}
+
+// ── a pattern's contract (src/api/train/<kalip>.ts): which Server schema each part of a lesson's answer is.
+// visible = TurDto.gorunurDurum · preview = GET /sefer/:id/onizleme · previewQuery its query · decision = the karar body ·
+// result = TurDto.sonuc · roundScorecard / scorecard = the round's and the campaign's karne · refusal = an error's details ·
+// watch = the SeferDto field the pattern's watch rides on. A part a lesson doesn't have is absent (the honest «—»).
+export type PatternPart = 'visible' | 'preview' | 'previewQuery' | 'decision' | 'result' | 'roundScorecard' | 'scorecard' | 'refusal'
+export type PatternContract = {
+  pattern: (typeof PATTERNS)[number]
+  lessons: Readonly<Record<string, Readonly<Partial<Record<PatternPart, SchemaName>> & { watch?: keyof SeferDto }>>>
+}
+/** A typed reader of one schema: `reader('RejimGorunurDurum')(round.visible)` → RejimGorunurDurum | null. */
+export const reader = <K extends SchemaName>(name: K) => (v: unknown): TrainSchemas[K] | null => readShape(name, v)

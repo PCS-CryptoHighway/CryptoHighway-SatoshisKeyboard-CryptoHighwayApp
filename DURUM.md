@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web Blok 574 — Train ortak bileşenleri W-P · W-C · W-D · W-F (TRAIN-ESLIK dalga 0) · dal `w-574-ortak` (taban `origin/main` 506a027) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **W-P sözleşme:** `scripts/train-sozlesme-uret.mjs` artık Server `train.schema.ts`'i (ve içe aldığı dosyaları) `git show` ile okur, Server'ın kendi esbuild + zod'uyla paketler, Zod ağacından **103 şemanın TS tipini + biçim denetçisini** (`readShape`) ve **40 sayımı** + `TRAIN_ERRORS` (kod → HTTP) üretir; eski 5 satır bayt-aynı. 13 kalıp dosyası `src/api/train/<kalip>.ts`: ders başına hangi parça hangi Server şeması (görünür durum · önizleme · sorgu · karar · sonuç · tur/ders karnesi · ret ayrıntısı · nöbet alanı); elle parser yok. Bilinmeyen sayım değeri ve yeni alan cevabı düşürmez (iOS SKHosgoruluSayim), bilinmeyen etiket düşürür.
+- **Taban:** üretim `source.json` commit'inde (Server **a2c60f4d**). cf94ee4a'ya geçiş = ayna dilimi: `source.json`'ı taşımak a2c60f4d'ye çivili 11 ayna testini kırar (ölçüldü, geri alındı); şemada tek fark P18 `AkisOnizlemeDto.piyasaPayi` (X132).
+- **Kanıt W-P:** `tests/w-train-sozlesme.test.ts` S1–S5 — iOS eeedea9d'nin 9 sözleşme fikstürünün **80 vakası** kalıp sözleşmesinden geçer · alan eksik/yanlış tür → null (P09 her alan) · 13 dosya = 13 kalıp, dersleri Server ders dosyalarıyla eşit · T-hesap (R8) taraması. Mutasyon: P11 önizlemesini P12 şemasına çevirmek S3'ü kırmızıya düşürdü. vitest tam 179 dosya · 1849 geçti · 0 kırmızı · tsc 0 · btcfall parity tek başına 7/7.
+
 ## 2026-11-13 · Web Blok 576 (X135-w) — sessiz sembol OFFLINE değil, «LAST TRADE / SON İŞLEM» · dal `w-576-son-islem` (taban `origin/main` 506a027) · worktree `CryptoHighwayApp-576-sonislem` · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **Kural (iOS `SKTerminalTazelik.hal` ile aynı ilke):** OFFLINE yalnız sunucunun BÜTÜN fiyat akışı (herhangi bir coin; soket karesi ya da yoklama cevabı) 5 sn'den uzun sessizse ya da sunucu coin'i hiç ilan etmiyorsa. Akış canlı ama coin kendi eşiğini (5/5/5/39/33 sn, değişmedi) aştı → yeni `FeedStatus` `'lastTrade'`. Saf karar `src/sim/prices.ts` `feedStatusOf` · `FLOW_STALE_MS` · `flowAlive`; akış nabzı modül düzeyinde, son abone kapanınca sıfırlanır.
