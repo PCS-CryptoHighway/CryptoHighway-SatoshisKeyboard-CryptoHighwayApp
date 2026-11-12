@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { fmtPercent, fmtPrice, fmtDecimalString, fmtInt } from '@ch/sk-core/core/format'
+import { fmtInt } from '@ch/sk-core/core/format'
 import { AppBar } from '../../components/layout/AppBar'
 import { useTranslation } from '../../i18n'
-import type { Campaign, Fill, LessonDetail, Round, TrainFailure } from '../../api/train'
+import type { Campaign, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
 import { Badge, Card, EducationLine, FailureLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords, playablePattern } from './parts'
+import { Ledger } from './ledger/Ledger'
 import { PatternSlot } from './patterns'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
@@ -103,7 +104,7 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
           {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('trainScreen:kart.oynanmiyor')}
         </button>
       )}
-      <Ledger rounds={campaign.rounds} />
+      <Ledger rounds={campaign.rounds} constants={lesson.constants} />
     </>
   )
 }
@@ -184,81 +185,5 @@ function Scorecard({ campaign, round }: { campaign: Campaign; round: Round | nul
         {campaign.reward?.gold != null && <Row label="" value={`+${fmtInt(campaign.reward.gold, lang())} ${t('ors:tarif.gold')}`} valueClass="text-amber" />}
       </div>
     </Card>
-  )
-}
-
-// The ledger (iOS SKDefter): every round, newest first, with its fills and funding lines.
-function Ledger({ rounds }: { rounds: Round[] }) {
-  const w = useTrainWords()
-  const sorted = [...rounds].sort((a, b) => b.seq - a.seq)
-  return (
-    <Card label={w.t('etiket.defter')} info="train.lesson">
-      {sorted.length === 0 ? (
-        <Line>{w.t('trainScreen:ledgerEmpty')}</Line>
-      ) : (
-        <ol className="flex flex-col divide-y divide-line" data-train-ledger>
-          {sorted.map((r) => (
-            <li key={r.id} className="flex flex-col gap-1 py-2 first:pt-0 last:pb-0">
-              <div className="flex items-center gap-2">
-                <span className="text-xs tabular-nums text-amber">
-                  {w.t('etiket.tur')} {r.seq}
-                </span>
-                <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">
-                  {r.symbol} · {intervalLabel(r.interval)}
-                </span>
-                <span className="flex-1" />
-                {r.netP1x != null && <span className={`text-xs tabular-nums ${pnlClass(r.netP1x)}`}>{pnlOf(r.netP1x)}</span>}
-                <Badge tone={roundTone(r.state)}>{w.round(r.state)}</Badge>
-              </div>
-              {r.fills.map((f, i) => (
-                <FillLine key={i} fill={f} />
-              ))}
-              {fundingLines(r).map((f, i) => (
-                <FundingLine key={`f${i}`} line={f} />
-              ))}
-            </li>
-          ))}
-        </ol>
-      )}
-    </Card>
-  )
-}
-
-// Fill: BUY · $81,108.11 × 0.0123 · FEE · $0.10. The amount string never passes through a float.
-function FillLine({ fill }: { fill: Fill }) {
-  const { t } = useTranslation('train')
-  const price = Number(fill.price)
-  return (
-    <div className="flex items-center gap-1.5 text-xs">
-      <span className={fill.side === 'BUY' ? 'text-data' : 'text-ember'}>{fill.side === 'BUY' ? t('trainScreen:buy') : t('trainScreen:sell')}</span>
-      <span className="truncate tabular-nums text-amber">
-        {Number.isFinite(price) ? fmtPrice(price, lang()) : fill.price} × {fmtDecimalString(fill.amount, lang())}
-      </span>
-      <span className="flex-1" />
-      <span className="shrink-0 text-[10px] tabular-nums tracking-[0.1em] text-amber-dim">{t('etiket.ucret', { p1: usdOf(fill.feeP1x) })}</span>
-    </div>
-  )
-}
-
-type FundingRow = { anMs?: unknown; oran?: unknown; tutarP1x?: unknown }
-const fundingLines = (r: Round): FundingRow[] => {
-  const rows = (r.result?.funding as { satirlar?: unknown } | undefined)?.satirlar
-  return Array.isArray(rows) ? rows.filter((x): x is FundingRow => !!x && typeof x === 'object') : []
-}
-
-// P08 funding: not a fee, not a fill (KARAR 41).
-function FundingLine({ line }: { line: FundingRow }) {
-  const { t } = useTranslation('train')
-  const at = typeof line.anMs === 'number' ? new Date(line.anMs).toISOString().slice(11, 16) + ' UTC' : null
-  const rate = typeof line.oran === 'number' ? fmtPercent(line.oran * 100, lang(), { min: 0, max: 4 }) : null
-  const amount = typeof line.tutarP1x === 'number' ? line.tutarP1x : null
-  return (
-    <div className="flex items-center gap-1.5 text-[10px] tracking-[0.1em] text-amber-dim">
-      <span>{t('etiket.funding')}</span>
-      {at && <span className="tabular-nums">{at}</span>}
-      {rate && <span className="tabular-nums">{rate}</span>}
-      <span className="flex-1" />
-      {amount != null && <span className={`text-xs tabular-nums ${pnlClass(amount)}`}>{pnlOf(amount)}</span>}
-    </div>
   )
 }
