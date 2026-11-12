@@ -84,7 +84,8 @@ describe('one time formatter for every chart', () => {
 
   it('every createChart is followed by applyTimeAxis on the same chart', () => {
     const charts = files.filter((f) => /\bcreateChart\(/.test(readFileSync(f, 'utf8')))
-    expect(charts.map(rel).sort()).toEqual(['src/components/charts/CandleChart.tsx', 'src/screens/terminal/PriceChart.tsx'])
+    // Web Blok 572 W-B: the Train chart (screens/train/chart/TrainChart.tsx) is the third wrapper; the same clock rule.
+    expect(charts.map(rel).sort()).toEqual(['src/components/charts/CandleChart.tsx', 'src/screens/terminal/PriceChart.tsx', 'src/screens/train/chart/TrainChart.tsx'])
     for (const f of charts) expect(readFileSync(f, 'utf8'), rel(f)).toMatch(/applyTimeAxis\(chart, currentLang\(\)\)/)
   })
 

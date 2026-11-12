@@ -1,0 +1,228 @@
+[
+  {
+    "name": "fikstur",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "charts": [
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|5m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|||spot",
+        "candles": 0,
+        "line": "No live source yet.",
+        "faded": false
+      }
+    ],
+    "errors": [],
+    "drag": "draft 71550.1 – 71321.6",
+    "perf": {
+      "frames": 901,
+      "p50": 16.7,
+      "p90": 17.9,
+      "p99": 18.6,
+      "max": 18.7,
+      "longTasks": 0,
+      "longTaskMs": []
+    },
+    "chartsAfter": [
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|5m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|||spot",
+        "candles": 0,
+        "line": "No live source yet.",
+        "faded": false
+      }
+    ]
+  },
+  {
+    "name": "fikstur",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "charts": [
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|5m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|||spot",
+        "candles": 0,
+        "line": "Henüz canlı kaynak yok.",
+        "faded": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "fikstur",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "charts": [
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|5m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|||spot",
+        "candles": 0,
+        "line": "No live source yet.",
+        "faded": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "fikstur",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "charts": [
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|5m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|15m||spot",
+        "candles": 40,
+        "line": null,
+        "faded": false
+      },
+      {
+        "key": "BTCUSDT|||spot",
+        "candles": 0,
+        "line": "Henüz canlı kaynak yok.",
+        "faded": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "pilot-p01",
+    "width": 375,
+    "height": 9210,
+    "clicked": "START A NEW CAMPAIGN",
+    "errors": []
+  },
+  {
+    "name": "pilot-p03",
+    "width": 375,
+    "height": 8982,
+    "clicked": "START WATCH",
+    "errors": []
+  },
+  {
+    "name": "pilot-p04",
+    "width": 375,
+    "height": 6200,
+    "clicked": "DRAW ZONES",
+    "errors": []
+  },
+  {
+    "name": "pilot-p05",
+    "width": 375,
+    "height": 8490,
+    "clicked": null,
+    "errors": []
+  }
+]

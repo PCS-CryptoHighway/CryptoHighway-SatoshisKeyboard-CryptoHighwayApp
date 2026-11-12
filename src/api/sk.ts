@@ -66,10 +66,17 @@ export const parseKlines: Parse<Klines> = inData((data) => {
   return symbol && interval && source && candles ? { symbol, interval, source, candles } : null
 })
 
-export type KlineInterval = '1m' | '5m' | '15m' | '1h'
-export function fetchKlines(coin: string, interval: KlineInterval, limit: number, signal?: AbortSignal): Promise<ApiResult<Klines>> {
-  const q = `symbol=${encodeURIComponent(coin)}&interval=${interval}&limit=${Math.max(1, Math.min(1_000, Math.round(limit)))}`
+// The server's interval set (market/klines.schema.ts KLINE_ARALIK_MS); a Train lesson passes its own `IV` constant as a string.
+export type KlineInterval = '1m' | '3m' | '5m' | '15m' | '30m' | '1h' | '2h' | '4h' | '6h' | '8h' | '12h' | '1d' | '3d' | '1w'
+// `startTime` (ms): R3-PLAN (g), the P05 round replay and the P06 run from the server's start moment; omitted = the last `limit`.
+export function fetchKlines(coin: string, interval: KlineInterval | string, limit: number, signal?: AbortSignal, startTime?: number): Promise<ApiResult<Klines>> {
+  const q = `symbol=${encodeURIComponent(coin)}&interval=${encodeURIComponent(interval)}&limit=${Math.max(1, Math.min(1_000, Math.round(limit)))}${startTime != null && Number.isFinite(startTime) ? `&startTime=${Math.max(0, Math.round(startTime))}` : ''}`
   return apiGet(`/market/klines?${q}`, parseKlines, { signal })
+}
+// GET /market/mark-klines?symbol&interval&limit → the perp mark candles (P08 `tasfiye`; Server mark-klines.*). Same shape as klines.
+export function fetchMarkKlines(coin: string, interval: KlineInterval | string, limit: number, signal?: AbortSignal): Promise<ApiResult<Klines>> {
+  const q = `symbol=${encodeURIComponent(coin)}&interval=${encodeURIComponent(interval)}&limit=${Math.max(1, Math.min(1_000, Math.round(limit)))}`
+  return apiGet(`/market/mark-klines?${q}`, parseKlines, { signal })
 }
 
 // GET /sk/kaynak-izi → { surum, kayitlar[] } · features/sk/sk.controller.ts kaynakIziHandler (the source trail, DERSLER KARAR 13)
