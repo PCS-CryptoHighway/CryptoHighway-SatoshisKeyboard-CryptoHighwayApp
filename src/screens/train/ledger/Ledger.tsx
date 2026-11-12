@@ -51,20 +51,22 @@ function LineView({ line }: { line: LedgerLine }) {
   if ('label' in line)
     return (
       <div className="flex items-baseline gap-2">
-        <span className="min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{line.label}</span>
+        <span className="min-w-0 text-[10px] tracking-[0.15em] text-amber-dim">{line.label}</span>
         <span className="flex-1" />
-        <span className={`shrink-0 text-xs tabular-nums ${ROLE_CLASS[line.role]}`}>{line.value}</span>
+        <span className={`shrink-0 text-right text-xs tabular-nums ${ROLE_CLASS[line.role]}`}>{line.value}</span>
       </div>
     )
+  // iOS shrinks a long line to fit (minimumScaleFactor); the web wraps it instead — a piece is never cut short.
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
       {line.left.map((p, i) => (
         <PieceView key={i} piece={p} />
       ))}
-      <span className="flex-1" />
-      {line.right.map((p, i) => (
-        <PieceView key={`r${i}`} piece={p} />
-      ))}
+      <span className="ml-auto flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
+        {line.right.map((p, i) => (
+          <PieceView key={`r${i}`} piece={p} />
+        ))}
+      </span>
     </div>
   )
 }
@@ -74,5 +76,5 @@ function PieceView({ piece }: { piece: LedgerPiece }) {
   const c = ROLE_CLASS[piece.role]
   if (piece.badge) return <span className={`inline-flex shrink-0 items-center rounded-sm border border-current px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] ${c}`}>{piece.text}</span>
   const size = piece.role === 'etiket' ? 'text-[10px] tracking-[0.15em]' : 'text-xs'
-  return <span className={`min-w-0 truncate ${size} ${piece.numeric ? 'tabular-nums' : ''} ${c}`}>{piece.text}</span>
+  return <span className={`whitespace-nowrap ${size} ${piece.numeric ? 'tabular-nums' : ''} ${c}`}>{piece.text}</span>
 }
