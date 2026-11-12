@@ -117,15 +117,22 @@ export const P02_DELAY_MS = 2400
 export const arrivalOf = (pattern: Pattern, campaignId: string, open: boolean) =>
   pattern === 'sinyal-seferi' ? { id: `${campaignId}${open ? '·open' : '·ended'}`, delayMs: open ? 0 : P02_DELAY_MS } : { id: campaignId, delayMs: 0 }
 
+// What the view does (iOS SKKarakterGelisi.karar): no sentence → hide · a new arrival → show (after its delay) · the
+// arrival already shown → keep (a new text in the same arrival is no second reveal).
+export type ArrivalDecision = { kind: 'hide' } | { kind: 'show'; delayMs: number } | { kind: 'keep' }
+export const arrivalDecision = (seen: string | null, arrival: { id: string; delayMs: number }, full: boolean): ArrivalDecision =>
+  !full ? { kind: 'hide' } : seen === arrival.id ? { kind: 'keep' } : { kind: 'show', delayMs: arrival.delayMs }
+
 /** The sentence lines in the `.karakter` role; one reveal per arrival (the same arrival with a new text: no second one). */
 export function TeacherLine({ lines, arrival }: { lines: string[]; arrival: { id: string; delayMs: number } }) {
   const [seen, setSeen] = useState<string | null>(null)
   const full = lines.length > 0
+  const decision = arrivalDecision(seen, arrival, full)
   useEffect(() => {
-    if (!full || seen === arrival.id) return
-    const id = setTimeout(() => setSeen(arrival.id), arrival.delayMs)
+    if (decision.kind !== 'show') return
+    const id = setTimeout(() => setSeen(arrival.id), decision.delayMs)
     return () => clearTimeout(id)
-  }, [full, arrival.id, arrival.delayMs, seen])
+  }, [decision.kind, arrival.id])
   if (!full) return null
   const shown = seen === arrival.id
   return (

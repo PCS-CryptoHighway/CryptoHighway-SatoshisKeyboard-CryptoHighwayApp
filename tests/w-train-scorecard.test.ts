@@ -18,7 +18,7 @@ import type { Campaign, LessonDetail, Round } from '../src/api/train'
 import type { CumleSatiri } from '../src/api/train-sozlesme'
 import { Scorecard } from '../src/screens/train/scorecard/Scorecard'
 import { PatternScorecard, SCORECARD_SECTIONS } from '../src/screens/train/scorecard/byPattern'
-import { P02_DELAY_MS, arrivalOf, sentenceRows, sentenceText, valueText } from '../src/screens/train/scorecard/TeacherLine'
+import { P02_DELAY_MS, arrivalDecision, arrivalOf, sentenceRows, sentenceText, valueText } from '../src/screens/train/scorecard/TeacherLine'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
@@ -131,6 +131,21 @@ describe('K4 which rows, and when', () => {
     expect(arrivalOf('sinyal-seferi', 'c', false)).toEqual({ id: 'c·ended', delayMs: 2400 })
     expect(arrivalOf('sinyal-seferi', 'c', true)).toEqual({ id: 'c·open', delayMs: 0 })
     expect(arrivalOf('tp-sl-tur', 'c', false)).toEqual({ id: 'c', delayMs: 0 })
+    // the iOS shared-roles fixture's arrival and decision tables (Brief 543, sk_ortak_roller_543_fikstur.json)
+    const fx = ios('tools/numbers/sk_ortak_roller_543_fikstur.json')
+    if (fx === null) return notMeasured('no sk_ortak_roller_543_fikstur.json')
+    const f = JSON.parse(fx) as { gelis: Array<{ kalip: string; seferId: string; seferAcik: boolean; kimlik: string; gecikme: number }>; karar: Array<{ ad: string; gorulen: string | null; kimlik: string; gecikme: number; dolu: boolean; beklenen: string }> }
+    expect(f.gelis.length).toBeGreaterThanOrEqual(10)
+    for (const g of f.gelis) {
+      const a = arrivalOf(g.kalip, g.seferId, g.seferAcik)
+      expect([a.id.replace('·open', '·acik').replace('·ended', '·bitti'), a.delayMs], `${g.kalip} ${g.seferAcik}`).toEqual([g.kimlik, Math.round(g.gecikme * 1000)])
+    }
+    for (const k of f.karar) {
+      const id = (x: string | null) => x?.replace('·acik', '·open').replace('·bitti', '·ended') ?? null
+      const d = arrivalDecision(id(k.gorulen), { id: id(k.kimlik)!, delayMs: Math.round(k.gecikme * 1000) }, k.dolu)
+      const want = k.beklenen === 'gizle' ? { kind: 'hide' } : k.beklenen === 'koru' ? { kind: 'keep' } : { kind: 'show', delayMs: Math.round(Number(k.beklenen.split(':')[1]) * 1000) }
+      expect(d, k.ad).toEqual(want)
+    }
     const src = ios('CryptoHighway/SK/Bilesen/SKKarakterSatiri.swift')
     if (src === null) return notMeasured('no SKKarakterSatiri.swift')
     expect(src).toMatch(/static let p02Gecikmesi: Double = 2\.4\b/)
