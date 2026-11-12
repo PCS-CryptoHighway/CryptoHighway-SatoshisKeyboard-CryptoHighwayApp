@@ -134,6 +134,29 @@ describe('S2 · the feed: SOL quiet while BTC flows', () => {
     stop()
   })
 
+  it('the poll path: the server leaves a quiet JUP out of its snapshot → LAST TRADE at once, OFFLINE when answers stop', async () => {
+    // Measured 576 (393 EN, no session): `/market/prices` drops JUP past its 39 s (Server market.service getPrices) and
+    // the market row read OFFLINE for 7 s while the server answered every second in under 30 ms.
+    const { subscribeFeedStatus, subscribePrice } = await import('../src/sim/prices')
+    let s: FeedStatus = 'connecting'
+    const ticks: PriceTick[] = []
+    const stops = [subscribeFeedStatus('JUPUSDT', (x) => (s = x)), subscribePrice('JUPUSDT', (t) => ticks.push(t))]
+    push({ BTC: 84_000, JUP: 0.2641 }, false)
+    expect(s).toBe('live')
+    for (let i = 0; i < 4; i++) {
+      push({ BTC: 84_000 + i }, false)
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(s).toBe('lastTrade')
+    }
+    expect(ticks.at(-1)).toMatchObject({ price: 0.2641, status: 'lastTrade' })
+    // The server stops answering: the flow dies after 5 s, OFFLINE.
+    await vi.advanceTimersByTimeAsync(FLOW_STALE_MS + 1_100)
+    expect(s).toBe('offline')
+    push({ BTC: 84_100, JUP: 0.2645 }, false)
+    expect(s).toBe('live')
+    stops.forEach((x) => x())
+  })
+
   it('the server’s whole snapshot without a coin stays OFFLINE while the flow lives (no source, not quiet)', async () => {
     const { subscribeFeedStatus } = await import('../src/sim/prices')
     let s: FeedStatus = 'connecting'

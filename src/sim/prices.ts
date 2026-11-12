@@ -55,8 +55,10 @@ class SymbolFeed {
   private checkTimer: ReturnType<typeof setInterval> | null = null
   private startedAt = 0
   private lastOk = 0
-  // The server's whole snapshot came without this coin: it has no source for it, OFFLINE whatever the flow does.
+  // The server's whole snapshot came without this coin. Never priced: it has no source for it, OFFLINE whatever the
+  // flow does. Priced before: the server dropped it as quiet (below), LAST TRADE while the flow lives.
   private noSource = false
+  private serverQuiet = false
 
   constructor(symbol: string) {
     this.symbol = symbol
@@ -133,15 +135,23 @@ class SymbolFeed {
     if (prices) lastFlowAt = now
     const price = prices && this.coin ? prices[this.coin] : undefined
     if (price === undefined) {
-      // The server's whole snapshot without this coin: it has no source for it. A socket frame without it only says
-      // the coin did not trade since the last flush; the coin's own threshold decides (check()).
+      // A socket frame without the coin only says it did not trade since the last flush; the coin's own threshold
+      // decides (check()). The server's whole snapshot without it: a coin it priced before was left out because its last
+      // trade is past the server's own threshold (Server market.service getPrices, sk-coin COIN_TAZE_MS) — quiet, the
+      // poll path's LAST TRADE (576, measured: a quiet JUP read OFFLINE). A coin it never priced has no source.
       if (prices && !partial) {
-        this.noSource = true
-        this.setStatus('offline')
+        if (this.lastOk) {
+          this.serverQuiet = true
+          this.setStatus('lastTrade')
+        } else {
+          this.noSource = true
+          this.setStatus('offline')
+        }
       }
       return
     }
     this.noSource = false
+    this.serverQuiet = false
     this.lastOk = now
     const moved = price !== this.price
     this.price = price
@@ -153,6 +163,10 @@ class SymbolFeed {
   private check() {
     if (this.noSource) return
     const now = Date.now()
+    if (this.serverQuiet) {
+      this.setStatus(flowAlive(flowAgeMs(now)) ? 'lastTrade' : 'offline')
+      return
+    }
     this.setStatus(feedStatusOf({ coinAgeMs: this.lastOk ? now - this.lastOk : null, waitedMs: now - this.startedAt, staleMs: staleMsOf(this.coin), flowAgeMs: flowAgeMs(now) }))
   }
 }

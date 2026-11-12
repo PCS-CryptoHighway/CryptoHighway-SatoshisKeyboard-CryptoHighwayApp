@@ -180,15 +180,22 @@ describe('3 · OFFLINE per coin, measured by the server', () => {
     stops.forEach((s) => s())
   })
 
-  it('the server’s whole snapshot without a coin = no source for it, at once (the poll path)', async () => {
+  // Blok 576: the server leaves a priced coin out of its snapshot when its last trade is past the coin's threshold
+  // (market.service getPrices) — quiet, LAST TRADE at once; a coin it never priced has no source, OFFLINE at once.
+  it('the server’s whole snapshot without a coin: LAST TRADE if it priced it before, OFFLINE if never (the poll path)', async () => {
     const { subscribeFeedStatus } = await import('../src/sim/prices')
     let st = ''
     const stop = subscribeFeedStatus('PAXGUSDT', (s) => (st = s))
     push({ PAXG: 2_650 }, false)
     expect(st).toBe('live')
     push({ BTC: 84_000 }, false)
-    expect(st).toBe('offline')
+    expect(st).toBe('lastTrade')
     stop()
+    let never = ''
+    const stopNever = subscribeFeedStatus('AAPLBUSDT', (s) => (never = s))
+    push({ BTC: 84_000 }, false)
+    expect(never).toBe('offline')
+    stopNever()
   })
 
   it('the socket path marks its frames partial; the poll path sends the whole snapshot', () => {
