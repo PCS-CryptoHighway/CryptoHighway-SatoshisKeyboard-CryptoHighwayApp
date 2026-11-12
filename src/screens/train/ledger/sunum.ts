@@ -53,6 +53,9 @@ const MONEY: Readonly<Record<(typeof PATTERNS)[number], boolean>> = {
   akis: false,
 }
 export const moneyPattern = (p: Pattern): boolean => (MONEY as Record<string, boolean>)[p] === true
+// The ledger card is drawn for the money patterns and for P16 itki · P17 kabul-ret (their event lines); P09 rejim, P10
+// ikili and P18 akis keep no ledger (iOS SKDersOynatici: `paraliMi || itki || kabulRet`).
+export const ledgerShown = (p: Pattern): boolean => moneyPattern(p) || p === 'itki' || p === 'kabul-ret'
 
 // The round state's word and role — ONE table (iOS durumRolu): open live, waiting amber, ended dim (a miss and VOID are
 // not the player's error, KARAR 9b).

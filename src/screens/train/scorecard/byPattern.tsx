@@ -1,0 +1,37 @@
+import type { ComponentType } from 'react'
+import type { Campaign, LessonDetail } from '../../../api/train'
+import { Line, playablePattern, useTrainWords } from '../parts'
+
+// TRAIN · the pattern's scorecard section — the key of iOS SKKalipKarnesi: the lesson's own numbers in its pilot's
+// order, drawn from the server's scorecard (`karne ?? araKarne`). One entry per lesson iOS draws a section for (P04's is in
+// the round part, not here); each pattern slice fills its own entry and nothing else (TRAIN-ESLIK K1 · K2). An entry not
+// written yet is the honest line: the lesson is not playable in the browser, so its numbers are not drawn here either.
+export type PatternScorecardProps = { lesson: LessonDetail; campaign: Campaign; scorecard: Record<string, unknown> }
+
+export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternScorecardProps> | null>> = {
+  P17: null,
+  P01: null,
+  P02: null,
+  P03: null,
+  P05: null,
+  P06: null,
+  P07: null,
+  P08: null,
+  P09: null,
+  P10: null,
+  P11: null,
+  P12: null,
+  P14: null,
+  P15: null,
+  P16: null,
+  P18: null,
+}
+export const hasSection = (lessonId: string) => lessonId in SCORECARD_SECTIONS
+
+export function PatternScorecard(props: PatternScorecardProps) {
+  const w = useTrainWords()
+  const Section = SCORECARD_SECTIONS[props.lesson.id]
+  if (Section) return <Section {...props} />
+  // a playable lesson without its section yet (P02 until its own slice) shows the common scorecard only
+  return playablePattern(props.lesson.pattern) ? null : <Line>{w.t('trainScreen:kart.oynanmiyor')}</Line>
+}

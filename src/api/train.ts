@@ -83,13 +83,16 @@ export const parseLessonCard = (v: unknown): LessonCard | null => {
   if (!id || !title || !promise || !pattern || !kind || path === undefined || !playerState || condition === undefined || !traces || length === undefined) return null
   return { id, title, promise, pattern, kind, path, length, traces, playerState, condition }
 }
-export type LessonDetail = LessonCard & { howItWorks: string[]; constants: Record<string, { value: number | string | boolean; trace: string }> }
+// resultSentences: the scorecard sentence TEMPLATES in the request's language (Blok 533 · KARAR 10; key = karne cumle[].anahtar).
+export type LessonDetail = LessonCard & { howItWorks: string[]; constants: Record<string, { value: number | string | boolean; trace: string }>; resultSentences: Record<string, string> }
 export const parseLessonDetail = (v: unknown): LessonDetail | null => {
   const card = parseLessonCard(v)
   const d = obj(v)
   const howItWorks = list(d?.nasilCalisir, str)
   const c = obj(d?.sabitler)
-  if (!card || !howItWorks || !c) return null
+  // absent (an older Server) → no templates, no sentence drawn; present and not text → a broken answer
+  const sentences = d?.sonucCumleleri === undefined ? {} : obj(d?.sonucCumleleri)
+  if (!card || !howItWorks || !c || !sentences || !Object.values(sentences).every((x) => typeof x === 'string')) return null
   const constants: LessonDetail['constants'] = {}
   for (const [k, x] of Object.entries(c)) {
     const o = obj(x)
@@ -98,7 +101,7 @@ export const parseLessonDetail = (v: unknown): LessonDetail | null => {
     if (!(typeof value === 'number' || typeof value === 'string' || typeof value === 'boolean') || !trace) return null
     constants[k] = { value, trace }
   }
-  return { ...card, howItWorks, constants }
+  return { ...card, howItWorks, constants, resultSentences: sentences as Record<string, string> }
 }
 
 // ── OdulDto · DolumDto · TurDto · SeferDto ──────────────────────────────────────────────────────────────────
@@ -173,6 +176,8 @@ export type Campaign = {
   roundsDone: number
   rounds: Round[]
   scorecard: Obj | null
+  // Blok 533: the scorecard as it stands while the campaign runs (araKarne; null once it ends → `scorecard`)
+  interimScorecard: Obj | null
   nextRoundAt: string | null
   reward?: Reward
 }
@@ -187,10 +192,12 @@ export const parseCampaign = (v: unknown): Campaign | null => {
   const roundsDone = int(o?.bitenTur)
   const rounds = list(o?.turlar, parseRound)
   const scorecard = nullable(o?.karne, obj)
+  // an older Server without the field: no interim scorecard (never a broken answer)
+  const interimScorecard = o?.araKarne === undefined ? null : nullable(o?.araKarne, obj)
   const nextRoundAt = nullable(o?.siradakiTur, str)
   const reward = optionalReward(o?.odul)
-  if (!id || !lessonId || !state || startP1x == null || balanceP1x == null || targetRounds === undefined || roundsDone == null || !rounds || scorecard === undefined || nextRoundAt === undefined || reward === null) return null
-  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, nextRoundAt, ...(reward ? { reward } : {}) }
+  if (!id || !lessonId || !state || startP1x == null || balanceP1x == null || targetRounds === undefined || roundsDone == null || !rounds || scorecard === undefined || interimScorecard === undefined || nextRoundAt === undefined || reward === null) return null
+  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, interimScorecard, nextRoundAt, ...(reward ? { reward } : {}) }
 }
 
 // ── YolDto · UstalikDto · HomeDto ───────────────────────────────────────────────────────────────────────────

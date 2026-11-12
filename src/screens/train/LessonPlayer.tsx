@@ -1,13 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
-import { fmtInt } from '@ch/sk-core/core/format'
 import { AppBar } from '../../components/layout/AppBar'
 import { useTranslation } from '../../i18n'
 import type { Campaign, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, FailureLine, Line, Row, campaignTone, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, roundTone, usdOf, useTrainWords, playablePattern } from './parts'
+import { Badge, Card, EducationLine, FailureLine, Line, campaignTone, fmtLeft, intervalLabel, lessonInfoId, roundTone, useTrainWords, playablePattern } from './parts'
 import { Ledger } from './ledger/Ledger'
+import { ledgerShown } from './ledger/sunum'
+import { Scorecard } from './scorecard/Scorecard'
 import { PatternSlot } from './patterns'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
@@ -93,7 +94,7 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
         <RoundStrip campaign={campaign} round={currentRound(campaign)} failure={player.failure} onDue={() => void player.refresh()} />
       </Card>
       {campaign.state === 'ACIK' && <PatternSlot lesson={lesson} campaign={campaign} player={player} />}
-      {(campaign.state !== 'ACIK' || closed) && <Scorecard campaign={campaign} round={closed} />}
+      {(campaign.state !== 'ACIK' || closed || campaign.interimScorecard) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
       {campaign.state !== 'ACIK' && (
         <button
           type="button"
@@ -104,7 +105,7 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
           {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('trainScreen:kart.oynanmiyor')}
         </button>
       )}
-      <Ledger rounds={campaign.rounds} constants={lesson.constants} />
+      {ledgerShown(lesson.pattern) && <Ledger rounds={campaign.rounds} constants={lesson.constants} />}
     </>
   )
 }
@@ -154,36 +155,3 @@ export function Countdown({ until, onDue, className = 'text-xs' }: { until: stri
   return <span className={`shrink-0 tabular-nums ${left > 0 ? 'text-amber' : 'text-amber-dim'} ${className}`}>{fmtLeft(left)}</span>
 }
 
-// The scorecard (iOS SKKarne): the last closed round gross → fee → (funding) → net, then the campaign line.
-function Scorecard({ campaign, round }: { campaign: Campaign; round: Round | null }) {
-  const { t } = useTranslation('train')
-  const gross = typeof round?.result?.brutP1x === 'number' ? round.result.brutP1x : null
-  const funding = round?.result?.funding as { netP1x?: unknown } | undefined
-  const fundingNet = typeof funding?.netP1x === 'number' ? funding.netP1x : null
-  // KARAR 39: a campaign started at 0 shows its NET RESULT, no balance.
-  const fromZero = campaign.startP1x === 0
-  const points = typeof campaign.scorecard?.puan === 'number' ? campaign.scorecard.puan : null
-  return (
-    <Card label={t('etiket.karne')} info="train.lesson" badge={<Badge>{t('account:game.usd')}</Badge>}>
-      <div className="flex flex-col gap-1.5" data-train-scorecard>
-        {round && round.netP1x != null && (
-          <>
-            {gross != null && <Row label={t('etiket.brut')} value={pnlOf(gross)} valueClass={pnlClass(gross)} />}
-            <Row label={t('etiket.ucret', { p1: usdOf(round.feeP1x) })} />
-            {fundingNet != null && <Row label={t('etiket.funding')} value={pnlOf(fundingNet)} valueClass={pnlClass(fundingNet)} />}
-            <Row label={t('etiket.net')} value={pnlOf(round.netP1x)} valueClass={pnlClass(round.netP1x)} big />
-            <div className="h-px bg-line" />
-          </>
-        )}
-        <Row
-          label={fromZero ? `${t('etiket.sefer')} · ${t('etiket.net')}` : t('etiket.sefer')}
-          value={fromZero ? pnlOf(campaign.balanceP1x) : usdOf(campaign.balanceP1x)}
-          valueClass={fromZero ? pnlClass(campaign.balanceP1x) : 'text-amber'}
-          big
-        />
-        {points != null && <Row label={t('etiket.karne')} value={fmtInt(Math.round(points), lang())} />}
-        {campaign.reward?.gold != null && <Row label="" value={`+${fmtInt(campaign.reward.gold, lang())} ${t('ors:tarif.gold')}`} valueClass="text-amber" />}
-      </div>
-    </Card>
-  )
-}
