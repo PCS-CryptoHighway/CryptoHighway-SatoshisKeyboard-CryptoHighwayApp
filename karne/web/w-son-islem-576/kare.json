@@ -1,0 +1,1536 @@
+{
+  "origin": "http://localhost:5476",
+  "at": "2026-11-12T23:21:13.112Z",
+  "sampleS": 60,
+  "rows": [
+    {
+      "lang": "en",
+      "width": 1440,
+      "tag": "",
+      "quietShot": "terminal-en-1440-sonislem.png",
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "LAST TRADE": 2,
+          "at": [
+            "JUP Jupiter — LAST TRADE",
+            "JUPJupiter—LAST TRADE"
+          ],
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "pricesMaxMs": 6,
+          "prices": 3
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 7,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 6,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 18,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 30,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 16,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 1s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 2s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 3s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 4s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 5s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 6s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 7s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 8s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 9s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 10s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 11s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 12s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 13s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 14s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 15s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 16s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 17s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 18s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 19s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 20s ago"
+          ],
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 21s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUP Jupiter $0.26400 LAST TRADE",
+            "JUPJupiter$0.26400LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN JUP / USDT · 1 MIN $0.26400",
+            " LAST TRADE · last seen $0.26400 · 22s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "width": 1440,
+      "tag": "",
+      "quietShot": "terminal-tr-1440-sonislem.png",
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "SON İŞLEM": 2,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM"
+          ],
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 4,
+          "prices": 3
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 7,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUP Jupiter — SON İŞLEM",
+            "JUPJupiter—SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN JUP / USDT · 1 DK — SON İŞL"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 393,
+      "tag": "",
+      "quietShot": "terminal-en-393-sonislem.png",
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "pricesMaxMs": 8,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 2,
+          "at": [
+            "JUPJupiter$0.26380LAST TRADE",
+            "JUP Jupiter $0.26380 LAST TRADE"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUPJupiter$0.26380LAST TRADE",
+            "JUP Jupiter $0.26380 LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN MARKETS i LIVE i BTC Bitcoi",
+            " LAST TRADE · last seen $0.26380 · 3s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 3
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUPJupiter$0.26380LAST TRADE",
+            "JUP Jupiter $0.26380 LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN MARKETS i LIVE i BTC Bitcoi",
+            " LAST TRADE · last seen $0.26380 · 4s ago"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 7,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 7,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 8,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 7,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "LAST TRADE": 4,
+          "at": [
+            "JUPJupiter$0.26370LAST TRADE",
+            "JUP Jupiter $0.26370 LAST TRADE",
+            "FUN RANKED i OPEN · SOCIAL · FUN MARKETS i LIVE i BTC Bitcoi",
+            " LAST TRADE · last seen $0.26370 · 1s ago"
+          ],
+          "pricesMaxMs": 5,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "width": 393,
+      "tag": "",
+      "quietShot": "terminal-tr-393-sonislem.png",
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "SON İŞLEM": 2,
+          "at": [
+            "JUPJupiter—SON İŞLEM",
+            "JUP Jupiter — SON İŞLEM"
+          ],
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUPJupiter—SON İŞLEM",
+            "JUP Jupiter — SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit"
+          ],
+          "pricesMaxMs": 7,
+          "prices": 2
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUPJupiter—SON İŞLEM",
+            "JUP Jupiter — SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 3,
+          "at": [
+            "JUPJupiter—SON İŞLEM",
+            "JUP Jupiter — SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 8,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 2
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 4,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 5,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 2,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 1 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 2 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 3 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 4 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 5 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 6 sn önce"
+          ],
+          "pricesMaxMs": 2,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 7 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "SON İŞLEM": 4,
+          "at": [
+            "JUPJupiter$0,26380SON İŞLEM",
+            "JUP Jupiter $0,26380 SON İŞLEM",
+            "FUN RANKED i AÇIK · SOSYAL · FUN PİYASALAR i CANLI i BTC Bit",
+            " SON İŞLEM · son görülen $0,26380 · 8 sn önce"
+          ],
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        },
+        {
+          "pricesMaxMs": 3,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "m0": "fun-terminal",
+      "opened": true
+    }
+  ]
+}

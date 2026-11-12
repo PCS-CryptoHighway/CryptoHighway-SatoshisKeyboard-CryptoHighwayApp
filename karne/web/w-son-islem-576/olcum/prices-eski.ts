@@ -1,0 +1,140 @@
+import { coinOf, subscribeServerPrices, type ServerPrices } from '../../../../src/api/priceFeed'
+
+// Live prices from the game server (api/priceFeed.ts). No exchange is called from the browser.
+// OFFLINE is honest: when the server is unreachable, or does not carry the symbol, no price moves.
+// Symbols starting with SIM: have no source and are always OFFLINE.
+
+export type FeedStatus = 'connecting' | 'live' | 'offline'
+export type PriceTick = { symbol: string; price: number; ts: number; status: FeedStatus }
+type Listener = (tick: PriceTick) => void
+type StatusListener = (status: FeedStatus) => void
+
+// No fresh server price for this long means OFFLINE. Per coin since the server measured each coin's real trade gaps
+// (Server `sk-coin` `COIN_TAZE_MS`, `tools/kaynak-izi/coin-tazelik-olcum.json`: threshold = max(5 s, p99 trade gap rounded up to a second)):
+// BTC/ETH/SOL 5 s · JUP 39 s · PAXG 33 s. With 5 s for all, a quiet JUP or PAXG minute showed OFFLINE while the
+// server still priced it. Here the clock is "since the server last carried the coin"; beyond it, OFFLINE (no stand-in).
+export const STALE_MS = 5_000
+export const COIN_STALE_MS: Readonly<Record<string, number>> = { BTC: 5_000, ETH: 5_000, SOL: 5_000, JUP: 39_000, PAXG: 33_000 }
+export const staleMsOf = (coin: string | null): number => (coin ? (COIN_STALE_MS[coin] ?? STALE_MS) : STALE_MS)
+const CHECK_MS = 1_000
+
+class SymbolFeed {
+  readonly symbol: string
+  readonly coin: string | null
+  price = 0
+  ts = 0
+  status: FeedStatus = 'connecting'
+  private listeners = new Set<Listener>()
+  private statusListeners = new Set<StatusListener>()
+  private stopServer: (() => void) | null = null
+  private checkTimer: ReturnType<typeof setInterval> | null = null
+  private startedAt = 0
+  private lastOk = 0
+
+  constructor(symbol: string) {
+    this.symbol = symbol
+    this.coin = coinOf(symbol)
+  }
+
+  subscribe(listener: Listener): () => void {
+    this.listeners.add(listener)
+    if (this.price > 0) listener({ symbol: this.symbol, price: this.price, ts: this.ts, status: this.status })
+    this.retain()
+    return () => {
+      this.listeners.delete(listener)
+      this.release()
+    }
+  }
+
+  subscribeStatus(listener: StatusListener): () => void {
+    // Start first, then report: the listener hears the state once, not the start-up change as well.
+    this.retain(1)
+    this.statusListeners.add(listener)
+    listener(this.status)
+    return () => {
+      this.statusListeners.delete(listener)
+      this.release()
+    }
+  }
+
+  private retain(joining = 0) {
+    if (this.listeners.size + this.statusListeners.size + joining === 1) this.start()
+  }
+
+  private release() {
+    if (this.listeners.size + this.statusListeners.size === 0) this.stop()
+  }
+
+  private setStatus(next: FeedStatus) {
+    if (this.status === next) return
+    this.status = next
+    for (const l of this.statusListeners) l(next)
+    // Price listeners learn the change with the last real price and its own time: nothing new is drawn.
+    if (this.price > 0) this.emit()
+  }
+
+  private emit() {
+    const tick = { symbol: this.symbol, price: this.price, ts: this.ts, status: this.status }
+    for (const l of this.listeners) l(tick)
+  }
+
+  private start() {
+    this.startedAt = Date.now()
+    if (!this.coin) {
+      this.setStatus('offline')
+      return
+    }
+    this.stopServer = subscribeServerPrices((prices, partial) => this.onPrices(prices, partial))
+    this.checkTimer = setInterval(() => this.check(), CHECK_MS)
+  }
+
+  private stop() {
+    this.stopServer?.()
+    this.stopServer = null
+    if (this.checkTimer) clearInterval(this.checkTimer)
+    this.checkTimer = null
+    this.status = 'connecting'
+  }
+
+  private onPrices(prices: ServerPrices | null, partial = false) {
+    const price = prices && this.coin ? prices[this.coin] : undefined
+    if (price === undefined) {
+      // The server's whole snapshot without this coin: it has no source for it. A socket frame without it only says
+      // the coin did not trade since the last flush; the coin's own threshold decides (check()).
+      if (prices && !partial) this.setStatus('offline')
+      return
+    }
+    const now = Date.now()
+    this.lastOk = now
+    const moved = price !== this.price
+    this.price = price
+    this.ts = now
+    if (this.status !== 'live') this.setStatus('live')
+    else if (moved) this.emit()
+  }
+
+  private check() {
+    const since = this.lastOk || this.startedAt
+    if (Date.now() - since > staleMsOf(this.coin)) this.setStatus('offline')
+  }
+}
+
+const feeds = new Map<string, SymbolFeed>()
+
+function feedFor(symbol: string): SymbolFeed {
+  let feed = feeds.get(symbol)
+  if (!feed) {
+    feed = new SymbolFeed(symbol)
+    feeds.set(symbol, feed)
+  }
+  return feed
+}
+
+export function subscribePrice(symbol: string, listener: Listener): () => void {
+  return feedFor(symbol).subscribe(listener)
+}
+
+// Status alone, for symbols that may never get a price (OFFLINE from the start).
+export function subscribeFeedStatus(symbol: string, listener: StatusListener): () => void {
+  return feedFor(symbol).subscribeStatus(listener)
+}

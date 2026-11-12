@@ -1,0 +1,345 @@
+{
+  "origin": "http://localhost:5477",
+  "at": "2026-11-12T23:06:56.413Z",
+  "sampleS": 12,
+  "rows": [
+    {
+      "lang": "en",
+      "width": 1440,
+      "tag": "-kesik",
+      "quietShot": null,
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "OFFLINE": 7,
+          "at": [
+            "BTC Bitcoin — OFFLINE",
+            "ETH Ethereum — OFFLINE",
+            "SOL Solana — OFFLINE",
+            "BTCBitcoin—OFFLINE",
+            "ETHEthereum—OFFLINE",
+            "SOLSolana—OFFLINE",
+            " OFFLINE · no price from the game server yet"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "lang": "tr",
+      "width": 1440,
+      "tag": "-kesik",
+      "quietShot": null,
+      "path": "/fun/terminal",
+      "overflow": 0,
+      "samples": [
+        {
+          "pricesMaxMs": 0,
+          "prices": 0
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 2,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 2,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 2,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        },
+        {
+          "ÇEVRİMDIŞI": 7,
+          "at": [
+            "BTC Bitcoin — ÇEVRİMDIŞI",
+            "ETH Ethereum — ÇEVRİMDIŞI",
+            "SOL Solana — ÇEVRİMDIŞI",
+            "BTCBitcoin—ÇEVRİMDIŞI",
+            "ETHEthereum—ÇEVRİMDIŞI",
+            "SOLSolana—ÇEVRİMDIŞI",
+            " ÇEVRİMDIŞI · oyun sunucusundan henüz fiyat yok"
+          ],
+          "pricesMaxMs": 1,
+          "prices": 1
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
