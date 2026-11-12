@@ -157,10 +157,22 @@ describe('S2 · the feed: SOL quiet while BTC flows', () => {
     stops.forEach((x) => x())
   })
 
-  it('the server’s whole snapshot without a coin stays OFFLINE while the flow lives (no source, not quiet)', async () => {
+  it('a page opened while JUP is quiet: the snapshot never had it, still LAST TRADE (the server announces JUP)', async () => {
+    // Measured 576 (393 EN): opened during JUP's silence, the row read "— OFFLINE" for 20 s, then JUP traded.
     const { subscribeFeedStatus } = await import('../src/sim/prices')
     let s: FeedStatus = 'connecting'
-    const stop = subscribeFeedStatus('PAXGUSDT', (x) => (s = x))
+    const stop = subscribeFeedStatus('ETHUSDT', (x) => (s = x))
+    push({ BTC: 84_000 }, false)
+    expect(s).toBe('lastTrade')
+    push({ ETH: 2_700 }, false)
+    expect(s).toBe('live')
+    stop()
+  })
+
+  it('the server’s whole snapshot without a coin it does not announce stays OFFLINE while the flow lives (no source)', async () => {
+    const { subscribeFeedStatus } = await import('../src/sim/prices')
+    let s: FeedStatus = 'connecting'
+    const stop = subscribeFeedStatus('DOGEUSDT', (x) => (s = x))
     push({ BTC: 84_000 }, false)
     expect(s).toBe('offline')
     for (let i = 0; i < 4; i++) {
@@ -168,7 +180,7 @@ describe('S2 · the feed: SOL quiet while BTC flows', () => {
       await vi.advanceTimersByTimeAsync(1_000)
     }
     expect(s).toBe('offline')
-    push({ PAXG: 2_650 }, true)
+    push({ DOGE: 0.16 }, true)
     expect(s).toBe('live')
     stop()
   })

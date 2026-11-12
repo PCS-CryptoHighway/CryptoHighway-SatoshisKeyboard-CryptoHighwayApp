@@ -55,8 +55,8 @@ class SymbolFeed {
   private checkTimer: ReturnType<typeof setInterval> | null = null
   private startedAt = 0
   private lastOk = 0
-  // The server's whole snapshot came without this coin. Never priced: it has no source for it, OFFLINE whatever the
-  // flow does. Priced before: the server dropped it as quiet (below), LAST TRADE while the flow lives.
+  // The server's whole snapshot came without this coin. A coin the server announces (COIN_STALE_MS) or priced before:
+  // dropped as quiet (below), LAST TRADE while the flow lives. Any other: it has no source, OFFLINE whatever the flow.
   private noSource = false
   private serverQuiet = false
 
@@ -138,9 +138,10 @@ class SymbolFeed {
       // A socket frame without the coin only says it did not trade since the last flush; the coin's own threshold
       // decides (check()). The server's whole snapshot without it: a coin it priced before was left out because its last
       // trade is past the server's own threshold (Server market.service getPrices, sk-coin COIN_TAZE_MS) — quiet, the
-      // poll path's LAST TRADE (576, measured: a quiet JUP read OFFLINE). A coin it never priced has no source.
+      // poll path's LAST TRADE (576, measured: a quiet JUP read OFFLINE, also on a page opened during its silence, so
+      // a coin the server announces counts even before its first price). Any other coin has no source on the server.
       if (prices && !partial) {
-        if (this.lastOk) {
+        if (this.lastOk || (this.coin != null && this.coin in COIN_STALE_MS)) {
           this.serverQuiet = true
           this.setStatus('lastTrade')
         } else {

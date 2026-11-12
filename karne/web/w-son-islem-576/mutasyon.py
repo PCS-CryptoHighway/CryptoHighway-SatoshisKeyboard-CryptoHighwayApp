@@ -6,6 +6,7 @@ S-A the flow's 5 s boundary exclusive. S-B the coin's threshold exclusive. S-C a
 S-D the dead flow no longer makes OFFLINE (the old per-coin-only rule). S-E socket frames do not count as the flow.
 S-F the snapshot without a coin no longer pins OFFLINE. S-G the flow pulse outlives the last feed.
 S-H the poll path: a coin the server dropped as quiet is OFFLINE again. S-I its LAST TRADE outlives a dead flow.
+S-J an announced coin (COIN_STALE_MS) missing from the snapshot before its first price is OFFLINE.
 U-A the market header counts a quiet coin as CONNECTING. U-B the badge has no LAST TRADE. U-C the TR word.
 U-D the Coins desk trades on LAST TRADE. U-E the chart does not reread history on OFFLINE → LAST TRADE.
 Controls (comments) must stay GREEN.
@@ -38,6 +39,7 @@ MUTATIONS = [
     ("S-G", "RED", "the flow pulse outlives the last feed (price-feed)", [(P, "      if (flowFeeds === 0) lastFlowAt = 0\n", "")]),
     ("S-H", "RED", "the poll path: a coin the server dropped as quiet is OFFLINE again (S2, web5)", [(P, "          this.serverQuiet = true\n          this.setStatus('lastTrade')", "          this.serverQuiet = true\n          this.setStatus('offline')")]),
     ("S-I", "RED", "the poll path: the dropped coin's LAST TRADE outlives a dead flow (S2)", [(P, "      this.setStatus(flowAlive(flowAgeMs(now)) ? 'lastTrade' : 'offline')", "      this.setStatus('lastTrade')")]),
+    ("S-J", "RED", "the poll path: an announced coin never priced is OFFLINE (S2)", [(P, "if (this.lastOk || (this.coin != null && this.coin in COIN_STALE_MS)) {", "if (this.lastOk) {")]),
     ("U-A", "RED", "the market header counts a quiet coin as CONNECTING (S3)", [(ML, "s.status[symbol] === 'live' || s.status[symbol] === 'lastTrade'", "s.status[symbol] === 'live'")]),
     ("U-B", "RED", "the feed badge has no LAST TRADE (S3)", [(SB, QUIET_BADGE, "")]),
     ("U-C", "RED", "the TR word is not the approved one (S3)", [("src/i18n/tr/terminalScreen.json", '"feed.lastTrade": "SON İŞLEM"', '"feed.lastTrade": "SON ISLEM"')]),

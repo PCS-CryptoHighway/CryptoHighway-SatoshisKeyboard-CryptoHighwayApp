@@ -110,10 +110,12 @@ describe('OFFLINE is honest', () => {
     stopStatus()
   })
 
+  // Blok 576: JUP is announced by the server (COIN_STALE_MS) since web-6, so its absence from a snapshot is quiet (LAST
+  // TRADE, w-son-islem-576); a coin the server does not announce is the market it does not carry.
   it('a market the server does not carry is OFFLINE without a price', async () => {
     const ticks: PriceTick[] = []
     const statuses: FeedStatus[] = []
-    const stops = [subscribePrice('JUPUSDT', (t) => ticks.push(t)), subscribeFeedStatus('JUPUSDT', (s) => statuses.push(s))]
+    const stops = [subscribePrice('AAPLBUSDT', (t) => ticks.push(t)), subscribeFeedStatus('AAPLBUSDT', (s) => statuses.push(s))]
     await vi.advanceTimersByTimeAsync(1_500)
     expect(statuses.at(-1)).toBe('offline')
     expect(ticks).toEqual([])
