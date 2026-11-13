@@ -14,5 +14,6 @@ export const CONTRACT = {
   },
 } as const satisfies PatternContract
 export const readVisible = reader('TpSlGorunurDurum')
+export const readMeterRow = reader('P05OlcerSatiri')
 export const readPreview = { P01: reader('P01OnizlemeDto'), P11: reader('P11OnizlemeDto'), P12: reader('P12OnizlemeDto') } as const
 export const readPreviewQuery = { P01: reader('OnizlemeSorgusu'), P11: reader('P11OnizlemeSorgusu'), P12: reader('P12OnizlemeSorgusu') } as const

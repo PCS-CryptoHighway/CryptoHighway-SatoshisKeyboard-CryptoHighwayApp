@@ -16,5 +16,8 @@
   "unit.m": "{{n}}DK",
   "unit.h": "{{n}}SA",
   "unit.d": "{{n}}GÜN",
-  "kart.oynanmiyor": "TARAYICIDA HENÜZ OYNANMIYOR"
+  "kart.oynanmiyor": "TARAYICIDA HENÜZ OYNANMIYOR",
+  "rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
+  "replayEmpty": "HENÜZ MUM YOK",
+  "you": "SEN"
 }

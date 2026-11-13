@@ -16,5 +16,8 @@
   "unit.m": "{{n}}M",
   "unit.h": "{{n}}H",
   "unit.d": "{{n}}D",
-  "kart.oynanmiyor": "NOT PLAYABLE IN THE BROWSER YET"
+  "kart.oynanmiyor": "NOT PLAYABLE IN THE BROWSER YET",
+  "rateLimited": "Too many attempts. Give it a minute and try again.",
+  "replayEmpty": "NO CANDLES YET",
+  "you": "YOU"
 }

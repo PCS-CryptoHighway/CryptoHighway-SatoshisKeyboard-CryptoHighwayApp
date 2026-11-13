@@ -179,8 +179,12 @@ export type Campaign = {
   // Blok 533: the scorecard as it stands while the campaign runs (araKarne; null once it ends → `scorecard`)
   interimScorecard: Obj | null
   nextRoundAt: string | null
+  // The server's per-lesson watch fields (SeferDto p05Olcer · p03Izleme · p15Izleme · p16Izleme · p18Izleme), raw: each
+  // pattern view reads its own through its generated reader (src/api/train/<kalip>.ts). Absent on an older Server → none.
+  watch?: Partial<Record<(typeof WATCH_FIELDS)[number], unknown>>
   reward?: Reward
 }
+export const WATCH_FIELDS = ['p05Olcer', 'p03Izleme', 'p15Izleme', 'p16Izleme', 'p18Izleme'] as const
 export const parseCampaign = (v: unknown): Campaign | null => {
   const o = obj(v)
   const id = str(o?.id)
@@ -197,7 +201,8 @@ export const parseCampaign = (v: unknown): Campaign | null => {
   const nextRoundAt = nullable(o?.siradakiTur, str)
   const reward = optionalReward(o?.odul)
   if (!id || !lessonId || !state || startP1x == null || balanceP1x == null || targetRounds === undefined || roundsDone == null || !rounds || scorecard === undefined || interimScorecard === undefined || nextRoundAt === undefined || reward === null) return null
-  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, interimScorecard, nextRoundAt, ...(reward ? { reward } : {}) }
+  const watch = Object.fromEntries(WATCH_FIELDS.filter((k) => o![k] !== undefined).map((k) => [k, o![k]]))
+  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, interimScorecard, nextRoundAt, watch, ...(reward ? { reward } : {}) }
 }
 
 // ── YolDto · UstalikDto · HomeDto ───────────────────────────────────────────────────────────────────────────

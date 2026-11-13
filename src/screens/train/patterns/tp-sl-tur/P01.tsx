@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { fmtDecimalString, fmtNumber } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../../i18n'
-import { upper } from '../../../../i18n/caps'
 import type { ApiResult } from '../../../../api/client'
-import { fetchPreview, roundEnded, trainFailure, type Campaign, type Round, type TrainFailure } from '../../../../api/train'
-import type { CumleSatiri, P01OnizlemeDto, TpSlGorunurDurum } from '../../../../api/train-sozlesme'
-import { readPreview, readVisible } from '../../../../api/train/tp-sl-tur'
-import { useFeedStatus } from '../../../../store/prices'
-import { palette } from '../../../../theme/palette'
+import { fetchPreview, trainFailure, type Campaign, type TrainFailure } from '../../../../api/train'
+import type { CumleSatiri, P01OnizlemeDto } from '../../../../api/train-sozlesme'
+import { readPreview } from '../../../../api/train/tp-sl-tur'
 import { TrainChart, type TrainLine } from '../../chart/TrainChart'
 import { intervalOf, retryAfterMs } from '../../chart/sunum'
-import { Badge, Card, FailureLine, Line, Row, lang, lessonInfoId, pnlOf, usdOf, useTrainWords } from '../../parts'
+import { Badge, Card, FailureLine, Line, Row, lessonInfoId, pnlOf, usdOf, useTrainWords } from '../../parts'
 import { CharacterLine, sentenceRows, sentenceText } from '../../scorecard/TeacherLine'
 import { Stepper } from '../../widgets/Stepper'
 import { TrainToast, type TrainToastContent } from '../../widgets/TrainToast'
 import type { PatternProps } from '..'
 import { sameStep, type Grid } from './kip'
-import { LiveResultRows, P01Key, PlanRows, RoundTrail, TicketBar, p01Button, priceText, roundTrail, ticket, timesAtr, type PreviewState, type Ticket } from './P01Parts'
+import { P01Key, PlanRows, RoundTrail, TicketBar, p01Button, priceText, roundTrail, ticket, timesAtr, type PreviewState, type Ticket } from './P01Parts'
+import { OpenRound, chartLines, count, num, runningRound, tpSlLevels, useOnScreen, visibleOf } from './shared'
 
 // P01 `tp-sl-tur` (kip by the constants `TP_SL_*`, kip.ts) — the web twin of iOS SKKalipTpSlTur's P01 kip (TI-3a · Brif 547;
 // pilot P01-T024). The player OPENS the round: TP and SL as ATR multiples on the server's grid (`TP_SL_MIN…MAX by ADIM`),
@@ -48,19 +45,6 @@ export function previewStep(r: ApiResult<P01OnizlemeDto>): { preview: P01Onizlem
 // Every 5 s (the Server's 20/min is under it); failing on, the chart's back-off, never under 5 s.
 export const previewWaitMs = (tries: number) => (tries === 0 ? PREVIEW_MS : Math.max(PREVIEW_MS, retryAfterMs('error', tries) ?? PREVIEW_MS))
 
-const runningRound = (c: Campaign): Round | null => [...c.rounds].reverse().find((r) => r.pattern === 'tp-sl-tur' && !roundEnded(r.state)) ?? null
-const visibleOf = (r: Round | null): TpSlGorunurDurum | null => (r ? readVisible(r.visible) : null)
-const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
-
-// The level lines (iOS SKTrainRolSunum.tpSlCizgileri · Blok 535-a role table): ENTRY solid data · TP dashed gold · SL dotted loss.
-type Level = 'entry' | 'tp' | 'sl'
-// The label is the Terminal chart's own line key (`terminalScreen:chart.line.<id>`, KARAR 122: one byte, no fixed EN title).
-const LEVEL: Readonly<Record<Level, { color: string; style: TrainLine['style']; lineKey: 'ENTRY' | 'TP' | 'SL' }>> = {
-  entry: { color: palette.data, style: 'solid', lineKey: 'ENTRY' },
-  tp: { color: palette.gold, style: 'dashed', lineKey: 'TP' },
-  sl: { color: palette.ember, style: 'dotted', lineKey: 'SL' },
-}
-
 // The server's tp-sl event trail (X56, `gorunurDurum.olay`): round id + its sentence row (none → null).
 type Trail = { id: string; event: CumleSatiri | null }
 const eventTrail = (c: Campaign): Trail[] => c.rounds.filter((r) => r.pattern === 'tp-sl-tur').map((r) => ({ id: r.id, event: visibleOf(r)?.olay ?? null }))
@@ -70,27 +54,6 @@ export function freshEvent(before: readonly Trail[] | null, after: readonly Trai
   if (!before) return null
   const had = new Map(before.map((x) => [x.id, x.event != null]))
   return [...after].reverse().find((x) => x.event != null && had.get(x.id) !== true) ?? null
-}
-
-// On screen + the tab in front (iOS `gorunur && onde`): the preview is asked only then.
-function useOnScreen(ref: React.RefObject<HTMLElement | null>): boolean {
-  const [seen, setSeen] = useState(false)
-  const [front, setFront] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
-  useEffect(() => {
-    const el = ref.current
-    const onVis = () => setFront(document.visibilityState === 'visible')
-    document.addEventListener('visibilitychange', onVis)
-    let io: IntersectionObserver | null = null
-    if (el && typeof IntersectionObserver !== 'undefined') {
-      io = new IntersectionObserver((es) => setSeen(es.some((e) => e.isIntersecting)), { threshold: 0.05 })
-      io.observe(el)
-    } else setSeen(true)
-    return () => {
-      io?.disconnect()
-      document.removeEventListener('visibilitychange', onVis)
-    }
-  }, [])
-  return seen && front
 }
 
 export function P01({ lesson, campaign, player, grid }: PatternProps & { grid: Grid }) {
@@ -185,17 +148,16 @@ export function P01({ lesson, campaign, player, grid }: PatternProps & { grid: G
   })()
 
   // Only the server's prices (T14): running → `gorunurDurum` (an older server: the entry fill) · before → the preview.
-  const lines: TrainLine[] = (() => {
-    const line = (lv: Level, price: number | null | undefined): TrainLine[] =>
-      price == null || !Number.isFinite(price) ? [] : [{ id: `train.${lv}`, price, color: LEVEL[lv].color, style: LEVEL[lv].style, title: t(`terminalScreen:chart.line.${LEVEL[lv].lineKey}`) }]
-    if (running) {
-      if (g) return [...line('entry', g.giris), ...line('tp', g.tp), ...line('sl', g.sl)]
-      const f = running.fills[0] ? Number(running.fills[0].price) : null
-      return line('entry', f)
-    }
-    if (!open || !preview) return []
-    return [...line('entry', preview.canli?.fiyat), ...line('tp', option('tp', tpKat)), ...line('sl', option('sl', slKat))]
-  })()
+  const lines: TrainLine[] = chartLines(
+    running
+      ? g
+        ? tpSlLevels({ faz: g.faz, giris: g.giris, tp: g.tp, sl: g.sl, birak: g.iz?.decP ?? null, flag: null, start: g.baslangic })
+        : tpSlLevels({ faz: null, giris: running.fills[0] ? Number(running.fills[0].price) : null, tp: null, sl: null, birak: null, flag: null, start: null })
+      : open && preview
+        ? tpSlLevels({ faz: null, giris: preview.canli?.fiyat ?? null, tp: option('tp', tpKat), sl: option('sl', slKat), birak: null, flag: null, start: null })
+        : [],
+    t,
+  )
 
   // 1.4 · the big live price (pilot `.big.ekran` :85): the server's last fresh price; none → a dim «—» (no made-up number).
   const big = running ? (g?.canli?.fiyat ?? null) : (preview?.canli?.fiyat ?? null)
@@ -244,7 +206,7 @@ export function P01({ lesson, campaign, player, grid }: PatternProps & { grid: G
             <>
               <Stepper label={t('trainScreen:tp')} values={grid.values.map(timesAtr)} index={tpIdx ?? grid.defaultIndex} onIndex={step(setTpIdx)} valueClass="text-gold" open={!player.busy} />
               <Stepper label={t('trainScreen:sl')} values={grid.values.map(timesAtr)} index={slIdx ?? grid.defaultIndex} onIndex={step(setSlIdx)} valueClass="text-ember" open={!player.busy} />
-              <PreviewRows preview={preview} failure={previewFailure?.failure ?? null} tpKat={tpKat} slKat={slKat} step={grid.step} atrN={atrN} />
+              <PreviewRows preview={preview} failure={previewFailure?.failure ?? null} limited={previewFailure?.state === 'sinirli'} tpKat={tpKat} slKat={slKat} step={grid.step} atrN={atrN} />
               {bar && <TicketBar ticket={bar} />}
             </>
           )}
@@ -260,16 +222,16 @@ export function P01({ lesson, campaign, player, grid }: PatternProps & { grid: G
   )
 }
 
-const count = (n: number) => fmtNumber(n, lang(), { min: 0, max: 0 })
 // 1.1 · the closed rounds' server nets in order (only KAPANDI; VOID is not on the trail).
 const closedNets = (c: Campaign) => c.rounds.filter((r) => r.pattern === 'tp-sl-tur' && r.state === 'KAPANDI' && r.netP1x != null).sort((a, b) => a.seq - b.seq).map((r) => r.netP1x!)
 
 // The preview's server numbers: stop · target (price + net) · the two exits' fees · the plan · ATR. The plan only when the
 // answer's steps are the choice (after − / + it comes on the next tick). `canli`/`atr` null → the one OFFLINE line.
-export function PreviewRows({ preview: o, failure, tpKat, slKat, step, atrN }: { preview: P01OnizlemeDto | null; failure: TrainFailure | null; tpKat: number; slKat: number; step: number; atrN: number | null }) {
+export function PreviewRows({ preview: o, failure, limited = false, tpKat, slKat, step, atrN }: { preview: P01OnizlemeDto | null; failure: TrainFailure | null; limited?: boolean; tpKat: number; slKat: number; step: number; atrN: number | null }) {
   const { t } = useTranslation('train')
   const w = useTrainWords()
-  if (!o) return failure ? <FailureLine failure={failure}>{w.failure(failure)}</FailureLine> : null
+  // 429 (20/min): its own line, the iOS approved words (errors.backend.rateLimited); the key still starts (iOS `.sinirli`).
+  if (!o) return limited ? <Line>{t('trainScreen:rateLimited')}</Line> : failure ? <FailureLine failure={failure}>{w.failure(failure)}</FailureLine> : null
   const p = o.plan
   return (
     <div className="flex flex-col gap-1" data-p01-preview>
@@ -289,50 +251,5 @@ export function PreviewRows({ preview: o, failure, tpKat, slKat, step, atrN }: {
       )}
       {o.atr && atrN != null && <Row label={t('p02.kural.atr', { p1: count(atrN) })} value={priceText(o.atr.deger)} valueClass="text-data" />}
     </div>
-  )
-}
-
-// The running round: side · symbol · the chosen steps (`karar`) · ATR · the entry fill (price · size · fee) · the locked plan
-// · the LIVE RESULT — every number the server wrote.
-export function OpenRound({ round, visible: g, atrN }: { round: Round; visible: TpSlGorunurDurum | null; atrN: number | null }) {
-  const { t } = useTranslation('train')
-  const fill = round.fills[0] ?? null
-  const [tp, sl, atr] = [num(round.decision.tpAtr), num(round.decision.slAtr), num(round.decision.atr)]
-  const long = g ? g.yon !== 'SHORT' : true
-  return (
-    <div className="flex flex-col gap-1.5" data-p01-open>
-      <div className="flex items-center gap-2">
-        <span className={`rounded-sm px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-ink ${long ? 'bg-data' : 'bg-ember'}`}>{long ? t('trainScreen:long') : t('trainScreen:short')}</span>
-        <span className="truncate text-xs text-fg">{round.symbol}</span>
-      </div>
-      {tp != null && <Row label={t('trainScreen:tp')} value={timesAtr(tp)} valueClass="text-gold" />}
-      {sl != null && <Row label={t('trainScreen:sl')} value={timesAtr(sl)} valueClass="text-ember" />}
-      {atr != null && atrN != null && <Row label={t('p02.kural.atr', { p1: count(atrN) })} value={priceText(atr)} />}
-      {fill && (
-        <>
-          <Row label={t('trainScreen:entry')} value={Number.isFinite(Number(fill.price)) ? priceText(Number(fill.price)) : fill.price} valueClass="text-data" />
-          <Row label={upper(t('trainScreen:size'))} value={fmtDecimalString(fill.amount, lang())} />
-          <Row label={t('etiket.ucret', { p1: usdOf(fill.feeP1x) })} />
-        </>
-      )}
-      {g?.plan && <PlanRows plan={g.plan} />}
-      {g && <LiveResult visible={g} symbol={round.symbol} />}
-    </div>
-  )
-}
-
-// The running round's LIVE RESULT (P11-PLAN §6 condition 2, «one role one word»): the server's `canli` → its numbers; none → this
-// client's own feed tells which: live → «missed trades are being read from the record» (no number); not live → OFFLINE +
-// «the round waits».
-function LiveResult({ visible: g, symbol }: { visible: TpSlGorunurDurum; symbol: string }) {
-  const { t } = useTranslation('train')
-  const feed = useFeedStatus(symbol)
-  if (g.canli) return g.canli.acik ? <LiveResultRows open={g.canli.acik} /> : null
-  if (feed === 'live' || feed === 'lastTrade') return <Line>{t('p11.kayitOkunuyor')}</Line>
-  return (
-    <>
-      <LiveResultRows open={null} />
-      <Line>{t('p11.turBekler')}</Line>
-    </>
   )
 }

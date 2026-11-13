@@ -20,7 +20,8 @@ import type { P01OnizlemeDto, TpSlGorunurDurum } from '../src/api/train-sozlesme
 import { readPreview, readVisible } from '../src/api/train/tp-sl-tur'
 import { P12_FORBIDDEN, grid, tpSlKip, tpSlPlayable } from '../src/screens/train/patterns/tp-sl-tur/kip'
 import { OPEN_FILL, PULSE_LOW, PULSE_MS, elapsedSeconds, p01Button, pressable, roundTrail, ticket, trailLook, type P01Button, type PreviewState } from '../src/screens/train/patterns/tp-sl-tur/P01Parts'
-import { OpenRound, PreviewRows, freshEvent, previewStep, previewWaitMs } from '../src/screens/train/patterns/tp-sl-tur/P01'
+import { PreviewRows, freshEvent, previewStep, previewWaitMs } from '../src/screens/train/patterns/tp-sl-tur/P01'
+import { OpenRound } from '../src/screens/train/patterns/tp-sl-tur/shared'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))

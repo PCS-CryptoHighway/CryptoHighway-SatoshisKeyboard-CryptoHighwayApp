@@ -158,12 +158,14 @@ describe('S5 T-hesap: the client computes no money', () => {
   const FILES = ['src/api/train', 'src/screens/train/patterns', 'src/screens/train/ledger', 'src/screens/train/scorecard', 'src/screens/train/widgets'].flatMap((d) => walk(join(ROOT, d)))
   // the one ×100 allowed: a funding RATE into its percent unit (iOS SKFundingSatiri `oran * 100`), never money
   const UNIT = 'const ratePercent = (rate: number) => rate * 100'
+  // and its mirror: the server's percent into a 0…1 place on the P05 trail (iOS statikIz `pct / 100`), never money (Blok 580)
+  const SHARE = 'const share = (percent: number) => percent / 100'
   it('no ×100 · ÷100 · P1x arithmetic', () => {
     expect(FILES.length).toBeGreaterThanOrEqual(15)
     const hits = FILES.flatMap((f) =>
       readFileSync(f, 'utf8')
         .split('\n')
-        .flatMap((l, i) => (/\* ?100\b|\/ ?100\b|P1x ?[-+*/] ?[a-zA-Z0-9]/.test(l) && !/^\s*(\*|\/\/)/.test(l) && l.trim() !== UNIT ? [`${f.slice(ROOT.length + 1)}:${i + 1}`] : [])),
+        .flatMap((l, i) => (/\* ?100\b|\/ ?100\b|P1x ?[-+*/] ?[a-zA-Z0-9]/.test(l) && !/^\s*(\*|\/\/)/.test(l) && l.trim() !== UNIT && l.trim() !== SHARE ? [`${f.slice(ROOT.length + 1)}:${i + 1}`] : [])),
     )
     expect(hits).toEqual([])
   })
