@@ -11,6 +11,7 @@ import { P05Scorecard } from '../patterns/tp-sl-tur/P05Parts'
 import { P11Scorecard } from '../patterns/tp-sl-tur/P11Parts'
 import { P12Scorecard } from '../patterns/tp-sl-tur/P12Parts'
 import { P06Scorecard } from '../patterns/zamana-yayma/IkiPlanTablosu'
+import { P14Scorecard } from '../patterns/zamana-yayma/P14'
 
 // TRAIN · the pattern's scorecard section — the key of iOS SKKalipKarnesi: the lesson's own numbers in its pilot's
 // order, drawn from the server's scorecard (`karne ?? araKarne`). One entry per lesson iOS draws a section for (P04's is in
@@ -31,7 +32,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P10: null,
   P11: P11Scorecard,
   P12: P12Scorecard,
-  P14: null,
+  P14: P14Scorecard,
   P15: null,
   P16: null,
   P18: P18Scorecard,

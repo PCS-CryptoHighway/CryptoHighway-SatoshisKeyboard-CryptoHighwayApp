@@ -1,0 +1,2498 @@
+{
+ "kaynak": {
+  "vektor": "Server tests/sk/train/vektorler/p14.json (C-P14)",
+  "sefer": "sol-ucuz-yetis-60x1d",
+  "kare3Adim": 21,
+  "sabitler": "Server src/content/sk/train/dersler/p14.json"
+ },
+ "sabitler": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "TUTARLAR": {
+   "deger": "1000,5000,10000",
+   "kaynakIzi": "BK69CW0G"
+  },
+  "ADIMLAR": {
+   "deger": "7,14,30,60",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "ARALIKLAR": {
+   "deger": "1m,1h,1d",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "SEMBOLLER": {
+   "deger": "BTCUSDT,ETHUSDT,SOLUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  },
+  "BERABERE": {
+   "deger": 0.001,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "CFG_SYM": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "CFG_AMOUNT": {
+   "deger": 5000,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "CFG_N": {
+   "deger": 30,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "CFG_IV": {
+   "deger": "1d",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "GOSTERGE_PENCERE": {
+   "deger": "60,1000",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "ALIM_BOLGESI": {
+   "deger": 25,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "HIZ_EGRISI": {
+   "deger": "0:10,10:5,25:1",
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "YETIS_KAT": {
+   "deger": 2,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "MIN_DOLUM": {
+   "deger": 1,
+   "kaynakIzi": "EPG8RZZC"
+  },
+  "BASLANGICLAR": {
+   "deger": "gentle,catch",
+   "kaynakIzi": "EPG8RZZC"
+  }
+ },
+ "sentences": {
+  "en": {
+   "hicUcuzDemedi": "The gauge never read cheap this campaign.",
+   "hizliHicAlmadi": "Paced bought nothing; {{cB}} waited in cash.",
+   "duzHerAdim": "Flat bought every step, average {{aA}}.",
+   "beklemekSecim": "Waiting is a choice with a result too.",
+   "hizliOnde": "Paced finished {{gap}} ahead.",
+   "hizliAldi": "It bought on {{m}} of {{n}} steps.",
+   "enAgirUcuzda": "Its heaviest buys came at the cheapest readings.",
+   "ortalamalar": "Average {{aB}} paced vs {{aA}} flat.",
+   "halaNakitte": "{{cB}} is still in cash.",
+   "piyasaVerdi": "The market gave that, not the method.",
+   "duzYukseliste": "In a steady climb the same plan trails.",
+   "duzOnde": "Flat finished {{gap}} ahead.",
+   "hizliBekledi": "Paced waited for cheap readings.",
+   "fiyatBeklemedi": "The price moved on without it.",
+   "kalanNakit": "{{cB}} was left in cash.",
+   "tekBasinaKarYok": "Pacing alone adds no profit.",
+   "berabere": "Almost a tie: {{gap}} apart on {{amt}}.",
+   "enKotu": "Worst moment: {{wB}} paced vs {{wA}} flat.",
+   "yumusatti": "Cash on the side softened the ride.",
+   "yumusatmadi": "Cash on the side did not soften it this time.",
+   "ucretler": "Fees: {{fA}} flat, {{fB}} paced.",
+   "dolumlar": "Fills: {{nA}} flat, {{nB}} paced.",
+   "ucretAdim": "Each fill paid 0.1%; no buy, no fee.",
+   "ucretSonrasi": "Every number above is after fees.",
+   "secimin": "You picked {{pick}}.",
+   "netOndeYok": "There is no clear winner.",
+   "dersYol": "Here the lesson is the path, not the finish.",
+   "secimOnde": "It finished ahead.",
+   "tekSefer": "That is one campaign; another can flip it.",
+   "piyasaLehine": "This campaign favored {{fav}}.",
+   "hukumDegil": "One campaign is one result, not a verdict.",
+   "voidAdim": "VOID steps: {{v}}. Neither plan bought there.",
+   "voidNakit": "The cash stayed; the rest were measured."
+  },
+  "tr": {
+   "hicUcuzDemedi": "Bu seferde gösterge hiç ucuz demedi.",
+   "hizliHicAlmadi": "Hızlı plan hiç almadı; {{cB}} nakitte bekledi.",
+   "duzHerAdim": "Düz plan her adımda aldı, ortalama {{aA}}.",
+   "beklemekSecim": "Beklemek de sonucu olan bir seçimdir.",
+   "hizliOnde": "Hızlı plan {{gap}} önde bitti.",
+   "hizliAldi": "{{n}} adımın {{m}} adımında aldı.",
+   "enAgirUcuzda": "En ağır alımı gösterge en ucuz dediğinde yaptı.",
+   "ortalamalar": "Ortalama: hızlıda {{aB}}, düzde {{aA}}.",
+   "halaNakitte": "{{cB}} hâlâ nakitte.",
+   "piyasaVerdi": "Bunu yöntem değil piyasa verdi.",
+   "duzYukseliste": "Düz bir yükselişte aynı plan geride kalır.",
+   "duzOnde": "Düz plan {{gap}} önde bitti.",
+   "hizliBekledi": "Hızlı plan ucuz okuma bekledi.",
+   "fiyatBeklemedi": "Fiyat onu beklemedi.",
+   "kalanNakit": "{{cB}} nakitte kaldı.",
+   "tekBasinaKarYok": "Yöntem tek başına kâr eklemez.",
+   "berabere": "Neredeyse berabere: {{amt}}'da {{gap}} fark.",
+   "enKotu": "En kötü an: hızlıda {{wB}}, düzde {{wA}}.",
+   "yumusatti": "Kenarda bekleyen nakit yolculuğu yumuşattı.",
+   "yumusatmadi": "Kenardaki nakit bu kez yolculuğu yumuşatmadı.",
+   "ucretler": "Ücret: düzde {{fA}}, hızlıda {{fB}}.",
+   "dolumlar": "Dolum: düzde {{nA}}, hızlıda {{nB}}.",
+   "ucretAdim": "Her dolum %0,1 ödedi; alım yoksa ücret yok.",
+   "ucretSonrasi": "Yukarıdaki her sayı ücret sonrası.",
+   "secimin": "Seçimin {{pick}} idi.",
+   "netOndeYok": "Net bir önde olan yok.",
+   "dersYol": "Burada ders bitiş değil, yol.",
+   "secimOnde": "Önde bitti.",
+   "tekSefer": "Bu tek bir sefer; bir başkası tersini verebilir.",
+   "piyasaLehine": "Bu seferde piyasa {{fav}} lehineydi.",
+   "hukumDegil": "Bir sefer tek bir sonuçtur, hüküm değil.",
+   "voidAdim": "VOID adım: {{v}}. Orada iki plan da almadı.",
+   "voidNakit": "Nakit kaldı; kalan adımlar ölçüldü."
+  }
+ },
+ "simdiMs": {
+  "onizleme": 1784980800000,
+  "gorunur": 1786708800251
+ },
+ "onizleme": {
+  "kalip": "zamana-yayma",
+  "kip": "p14",
+  "plan": {
+   "sembol": "SOLUSDT",
+   "tutar": 5000,
+   "adim": 60,
+   "aralik": "1d",
+   "baslangic": "catch"
+  },
+  "varsayilan": {
+   "sembol": "BTCUSDT",
+   "tutar": 5000,
+   "adim": 30,
+   "aralik": "1d",
+   "baslangic": "gentle"
+  },
+  "secenekler": {
+   "semboller": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+   ],
+   "tutarlar": [
+    1000,
+    5000,
+    10000
+   ],
+   "adimlar": [
+    7,
+    14,
+    30,
+    60
+   ],
+   "araliklar": [
+    "1m",
+    "1h",
+    "1d"
+   ],
+   "baslangiclar": [
+    "gentle",
+    "catch"
+   ]
+  },
+  "duzUsd": 83.33333333333333,
+  "ucret": {
+   "duz": 4.8
+  },
+  "ucretOrani": 0.001,
+  "aralikMs": 86400000,
+  "bitisMs": 1790164800000,
+  "gosterge": {
+   "puan": 6.275268418418883,
+   "bolge": "cheap",
+   "gun": 1000,
+   "pay": {
+    "gentle": 6.862365790790559,
+    "catch": 13.724731581581118
+   }
+  },
+  "canli": {
+   "BTCUSDT": null,
+   "ETHUSDT": null,
+   "SOLUSDT": {
+    "fiyat": 73.92,
+    "zamanMs": 1784980800000
+   }
+  }
+ },
+ "gorunur": {
+  "kip": "p14",
+  "plan": {
+   "sembol": "SOLUSDT",
+   "tutar": 5000,
+   "adim": 60,
+   "aralik": "1d",
+   "baslangic": "catch",
+   "secim": "flat"
+  },
+  "adim": 21,
+  "toplamAdim": 60,
+  "baslangicMs": 1784980800000,
+  "planBitisMs": 1790164800000,
+  "turBitisMs": null,
+  "siradakiAdimMs": 1786795200000,
+  "dip": 71.95,
+  "tepe": 77.05,
+  "planlar": {
+   "flat": {
+    "ort": 74.6624783225797,
+    "adet": 23.462253589166338,
+    "kalanP1x": 325000,
+    "ucretP1x": 168,
+    "deger": 5022.338636125625,
+    "net": 20.58863612562527,
+    "enKotu": -20.335938557506477,
+    "enIyi": 52.02923227405275,
+    "dolumSayisi": 21
+   },
+   "paced": {
+    "ort": 74.28925482083531,
+    "adet": 64.71688624839264,
+    "kalanP1x": 19703,
+    "ucretP1x": 481,
+    "deger": 5085.7472997731575,
+    "net": 80.94433348572704,
+    "enKotu": -112.43357460044872,
+    "enIyi": 176.7948787463526,
+    "dolumSayisi": 21
+   }
+  },
+  "adimlar": [
+   {
+    "k": 0,
+    "planMs": 1784980800000,
+    "zamanMs": 1784980800000,
+    "fiyat": 73.92,
+    "kaynak": "canli-1s",
+    "puan": 6.275268418418883,
+    "gun": 1000,
+    "pay": 13.724731581581118,
+    "aP1x": 8333,
+    "bP1x": 68624,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 1,
+    "planMs": 1785067200000,
+    "zamanMs": 1785067200069,
+    "fiyat": 74.95,
+    "kaynak": "canli",
+    "puan": 6.599627857083906,
+    "gun": 1000,
+    "pay": 13.400372142916094,
+    "aP1x": 8333,
+    "bP1x": 57806,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 2,
+    "planMs": 1785153600000,
+    "zamanMs": 1785153600531,
+    "fiyat": 76.51,
+    "kaynak": "canli",
+    "puan": 7.193689415854841,
+    "gun": 1000,
+    "pay": 12.806310584145159,
+    "aP1x": 8333,
+    "bP1x": 47841,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 3,
+    "planMs": 1785240000000,
+    "zamanMs": 1785240000495,
+    "fiyat": 73.2,
+    "kaynak": "canli",
+    "puan": 5.620664616860797,
+    "gun": 1000,
+    "pay": 14.379335383139203,
+    "aP1x": 8333,
+    "bP1x": 46838,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 4,
+    "planMs": 1785326400000,
+    "zamanMs": 1785326401834,
+    "fiyat": 73.96,
+    "kaynak": "canli",
+    "puan": 5.853503157530355,
+    "gun": 1000,
+    "pay": 14.146496842469645,
+    "aP1x": 8333,
+    "bP1x": 39453,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 5,
+    "planMs": 1785412800000,
+    "zamanMs": 1785412801201,
+    "fiyat": 74.22,
+    "kaynak": "canli",
+    "puan": 5.873468923335209,
+    "gun": 1000,
+    "pay": 14.12653107666479,
+    "aP1x": 8333,
+    "bP1x": 33824,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 6,
+    "planMs": 1785499200000,
+    "zamanMs": 1785499200085,
+    "fiyat": 73.57,
+    "kaynak": "canli",
+    "puan": 5.508588875137646,
+    "gun": 1000,
+    "pay": 14.491411124862353,
+    "aP1x": 8333,
+    "bP1x": 29796,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 7,
+    "planMs": 1785585600000,
+    "zamanMs": 1785585600585,
+    "fiyat": 72.89,
+    "kaynak": "canli",
+    "puan": 5.1598352712948525,
+    "gun": 1000,
+    "pay": 14.840164728705147,
+    "aP1x": 8333,
+    "bP1x": 26092,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 8,
+    "planMs": 1785672000000,
+    "zamanMs": 1785672001683,
+    "fiyat": 72.99,
+    "kaynak": "canli",
+    "puan": 5.119814228669862,
+    "gun": 1000,
+    "pay": 14.880185771330138,
+    "aP1x": 8333,
+    "bP1x": 22280,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 9,
+    "planMs": 1785758400000,
+    "zamanMs": 1785758400476,
+    "fiyat": 72.45,
+    "kaynak": "canli",
+    "puan": 4.835562078027466,
+    "gun": 1000,
+    "pay": 15.164437921972535,
+    "aP1x": 8333,
+    "bP1x": 19327,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 10,
+    "planMs": 1785844800000,
+    "zamanMs": 1785844800276,
+    "fiyat": 73.95,
+    "kaynak": "canli",
+    "puan": 5.346185259247227,
+    "gun": 1000,
+    "pay": 14.653814740752772,
+    "aP1x": 8333,
+    "bP1x": 15844,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 11,
+    "planMs": 1785931200000,
+    "zamanMs": 1785931201410,
+    "fiyat": 73.77,
+    "kaynak": "canli",
+    "puan": 5.19808207514327,
+    "gun": 1000,
+    "pay": 14.801917924856731,
+    "aP1x": 8333,
+    "bP1x": 13659,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 12,
+    "planMs": 1786017600000,
+    "zamanMs": 1786017601363,
+    "fiyat": 73.46,
+    "kaynak": "canli",
+    "puan": 5.009312672271412,
+    "gun": 1000,
+    "pay": 14.990687327728587,
+    "aP1x": 8333,
+    "bP1x": 11785,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 13,
+    "planMs": 1786104000000,
+    "zamanMs": 1786104002160,
+    "fiyat": 73.63,
+    "kaynak": "canli",
+    "puan": 5.044637215363563,
+    "gun": 1000,
+    "pay": 14.955362784636437,
+    "aP1x": 8333,
+    "bP1x": 9995,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 14,
+    "planMs": 1786190400000,
+    "zamanMs": 1786190400728,
+    "fiyat": 75.61,
+    "kaynak": "canli",
+    "puan": 5.8159579006797495,
+    "gun": 1000,
+    "pay": 14.184042099320251,
+    "aP1x": 8333,
+    "bP1x": 8062,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 15,
+    "planMs": 1786276800000,
+    "zamanMs": 1786276800659,
+    "fiyat": 76.5,
+    "kaynak": "canli",
+    "puan": 6.160513603802635,
+    "gun": 1000,
+    "pay": 13.839486396197366,
+    "aP1x": 8333,
+    "bP1x": 6750,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 16,
+    "planMs": 1786363200000,
+    "zamanMs": 1786363201307,
+    "fiyat": 77.05,
+    "kaynak": "canli",
+    "puan": 6.3486322467121505,
+    "gun": 1000,
+    "pay": 13.65136775328785,
+    "aP1x": 8333,
+    "bP1x": 5737,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 17,
+    "planMs": 1786449600000,
+    "zamanMs": 1786449600362,
+    "fiyat": 76.24,
+    "kaynak": "canli",
+    "puan": 5.95283260348785,
+    "gun": 1000,
+    "pay": 14.047167396512151,
+    "aP1x": 8333,
+    "bP1x": 5097,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 18,
+    "planMs": 1786536000000,
+    "zamanMs": 1786536000556,
+    "fiyat": 76.83,
+    "kaynak": "canli",
+    "puan": 6.191182181218662,
+    "gun": 1000,
+    "pay": 13.808817818781339,
+    "aP1x": 8333,
+    "bP1x": 4307,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 19,
+    "planMs": 1786622400000,
+    "zamanMs": 1786622401760,
+    "fiyat": 75.66,
+    "kaynak": "canli",
+    "puan": 5.652300229018913,
+    "gun": 1000,
+    "pay": 14.347699770981087,
+    "aP1x": 8333,
+    "bP1x": 3857,
+    "not": null,
+    "kayit": false
+   },
+   {
+    "k": 20,
+    "planMs": 1786708800000,
+    "zamanMs": 1786708800251,
+    "fiyat": 75.54,
+    "kaynak": "canli",
+    "puan": 5.56834369436505,
+    "gun": 1000,
+    "pay": 14.431656305634949,
+    "aP1x": 8333,
+    "bP1x": 3323,
+    "not": null,
+    "kayit": false
+   }
+  ],
+  "nakitTukendiAdim": null,
+  "defterSayaci": {
+   "adim": 21,
+   "void": 0
+  },
+  "cevrimdisiSatirMs": 1786795260000,
+  "fark": 60.35569736010177,
+  "gosterge": {
+   "puan": 5.56834369436505,
+   "bolge": "cheap",
+   "gun": 1000,
+   "pay": {
+    "gentle": 7.215828152817474,
+    "catch": 14.431656305634949
+   }
+  },
+  "grafik": {
+   "aralik": "1h",
+   "baslangicMs": 1784980800000
+  },
+  "canli": {
+   "fiyat": 75.54,
+   "zamanMs": 1786708800251
+  }
+ },
+ "karne": {
+  "plan": {
+   "kalip": "zamana-yayma",
+   "kip": "p14",
+   "plan": {
+    "sembol": "SOLUSDT",
+    "tutar": 5000,
+    "adim": 60,
+    "aralik": "1d",
+    "baslangic": "catch",
+    "secim": "flat"
+   },
+   "baslangicMs": 1784980800000,
+   "planBitisMs": 1790164800000,
+   "bitisMs": 1790164800636,
+   "bitisFiyati": 117.09,
+   "bitisKaynagi": "aggTrade",
+   "dip": 71.95,
+   "tepe": 118.9,
+   "planlar": {
+    "flat": {
+     "ort": 88.08033565692759,
+     "adet": 56.82312587334415,
+     "kalanNakit": 0,
+     "sonDeger": 6653.419808509867,
+     "brut": 1653.419808509867,
+     "ucret": 4.999999999999999,
+     "net": 1648.419808509867,
+     "enKotu": -20.335938557506477,
+     "enIyi": 1750.2451080768853,
+     "dolumSayisi": 60,
+     "brutP1x": 165342,
+     "ucretP1x": 480,
+     "netP1x": 164862,
+     "dolumlar": [
+      {
+       "zamanMs": 1784980800000,
+       "fiyat": 73.92,
+       "usd": 83.33333333333333,
+       "adet": 1.1273448773448773,
+       "ucretP1x": 8,
+       "kaynak": "canli-1s"
+      },
+      {
+       "zamanMs": 1785067200069,
+       "fiyat": 74.95,
+       "usd": 83.33333333333333,
+       "adet": 1.11185234600845,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785153600531,
+       "fiyat": 76.51,
+       "usd": 83.33333333333333,
+       "adet": 1.0891822419727268,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785240000495,
+       "fiyat": 73.2,
+       "usd": 83.33333333333333,
+       "adet": 1.1384335154826957,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785326401834,
+       "fiyat": 73.96,
+       "usd": 83.33333333333333,
+       "adet": 1.1267351721651344,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785412801201,
+       "fiyat": 74.22,
+       "usd": 83.33333333333333,
+       "adet": 1.122788107428366,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785499200085,
+       "fiyat": 73.57,
+       "usd": 83.33333333333333,
+       "adet": 1.1327080784740158,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785585600585,
+       "fiyat": 72.89,
+       "usd": 83.33333333333333,
+       "adet": 1.1432752549503817,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785672001683,
+       "fiyat": 72.99,
+       "usd": 83.33333333333333,
+       "adet": 1.141708909896333,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785758400476,
+       "fiyat": 72.45,
+       "usd": 83.33333333333333,
+       "adet": 1.1502185415228892,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785844800276,
+       "fiyat": 73.95,
+       "usd": 83.33333333333333,
+       "adet": 1.1268875366238449,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785931201410,
+       "fiyat": 73.77,
+       "usd": 83.33333333333333,
+       "adet": 1.1296371605440332,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786017601363,
+       "fiyat": 73.46,
+       "usd": 83.33333333333333,
+       "adet": 1.134404210908431,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786104002160,
+       "fiyat": 73.63,
+       "usd": 83.33333333333333,
+       "adet": 1.1317850513830414,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786190400728,
+       "fiyat": 75.61,
+       "usd": 83.33333333333333,
+       "adet": 1.1021469823215624,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786276800659,
+       "fiyat": 76.5,
+       "usd": 83.33333333333333,
+       "adet": 1.0893246187363834,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786363201307,
+       "fiyat": 77.05,
+       "usd": 83.33333333333333,
+       "adet": 1.081548777849881,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786449600362,
+       "fiyat": 76.24,
+       "usd": 83.33333333333333,
+       "adet": 1.093039524309199,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786536000556,
+       "fiyat": 76.83,
+       "usd": 83.33333333333333,
+       "adet": 1.084645754696516,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786622401760,
+       "fiyat": 75.66,
+       "usd": 83.33333333333333,
+       "adet": 1.1014186271918232,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786708800251,
+       "fiyat": 75.54,
+       "usd": 83.33333333333333,
+       "adet": 1.1031682993557494,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786795200321,
+       "fiyat": 75.25,
+       "usd": 83.33333333333333,
+       "adet": 1.1074197120708749,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786881601571,
+       "fiyat": 75.29,
+       "usd": 83.33333333333333,
+       "adet": 1.1068313631735067,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786968001410,
+       "fiyat": 75.7,
+       "usd": 83.33333333333333,
+       "adet": 1.1008366358432407,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787054400586,
+       "fiyat": 76.32,
+       "usd": 83.33333333333333,
+       "adet": 1.091893780573026,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787140800745,
+       "fiyat": 77.54,
+       "usd": 83.33333333333333,
+       "adet": 1.0747141260424726,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787227200069,
+       "fiyat": 87.22,
+       "usd": 83.33333333333333,
+       "adet": 0.9554383551173278,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787313600227,
+       "fiyat": 90.3,
+       "usd": 83.33333333333333,
+       "adet": 0.9228497600590624,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787400000277,
+       "fiyat": 93.29,
+       "usd": 83.33333333333333,
+       "adet": 0.8932718762282488,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787486400135,
+       "fiyat": 94.62,
+       "usd": 83.33333333333333,
+       "adet": 0.8807158458394982,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787572800578,
+       "fiyat": 95.84,
+       "usd": 83.33333333333333,
+       "adet": 0.8695047301057317,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787659200527,
+       "fiyat": 98.61,
+       "usd": 83.33333333333333,
+       "adet": 0.8450799445627556,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787745600311,
+       "fiyat": 97.04,
+       "usd": 83.33333333333333,
+       "adet": 0.8587524045067325,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787832000101,
+       "fiyat": 103.95,
+       "usd": 83.33333333333333,
+       "adet": 0.8016674683341349,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787918400133,
+       "fiyat": 105.84,
+       "usd": 83.33333333333333,
+       "adet": 0.7873519778281682,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788004801669,
+       "fiyat": 103.51,
+       "usd": 83.33333333333333,
+       "adet": 0.8050751940231217,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788091200961,
+       "fiyat": 105.11,
+       "usd": 83.33333333333333,
+       "adet": 0.792820220086893,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788177600740,
+       "fiyat": 103.4,
+       "usd": 83.33333333333333,
+       "adet": 0.8059316569954867,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788264000320,
+       "fiyat": 102.28,
+       "usd": 83.33333333333333,
+       "adet": 0.814756876548038,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788350400631,
+       "fiyat": 98.11,
+       "usd": 83.33333333333333,
+       "adet": 0.8493867427717188,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788436800205,
+       "fiyat": 100.8,
+       "usd": 83.33333333333333,
+       "adet": 0.8267195767195767,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788523200554,
+       "fiyat": 104.09,
+       "usd": 83.33333333333333,
+       "adet": 0.8005892336759854,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788609600109,
+       "fiyat": 102.34,
+       "usd": 83.33333333333333,
+       "adet": 0.8142792000521138,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788696000710,
+       "fiyat": 106.46,
+       "usd": 83.33333333333333,
+       "adet": 0.7827666103074707,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788782400013,
+       "fiyat": 104.93,
+       "usd": 83.33333333333333,
+       "adet": 0.7941802471488928,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788868800540,
+       "fiyat": 102.88,
+       "usd": 83.33333333333333,
+       "adet": 0.8100051840331778,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788955200520,
+       "fiyat": 104.25,
+       "usd": 83.33333333333333,
+       "adet": 0.7993605115907274,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789041600028,
+       "fiyat": 101,
+       "usd": 83.33333333333333,
+       "adet": 0.8250825082508251,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789128000876,
+       "fiyat": 99.49,
+       "usd": 83.33333333333333,
+       "adet": 0.83760511944249,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789214400405,
+       "fiyat": 102.14,
+       "usd": 83.33333333333333,
+       "adet": 0.8158736374910254,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789300800592,
+       "fiyat": 99.83,
+       "usd": 83.33333333333333,
+       "adet": 0.834752412434472,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789387200303,
+       "fiyat": 101.38,
+       "usd": 83.33333333333333,
+       "adet": 0.8219898730847636,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789473600280,
+       "fiyat": 100.86,
+       "usd": 83.33333333333333,
+       "adet": 0.8262277744728667,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789560000093,
+       "fiyat": 98.02,
+       "usd": 83.33333333333333,
+       "adet": 0.8501666326600014,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789646400298,
+       "fiyat": 100.13,
+       "usd": 83.33333333333333,
+       "adet": 0.832251406504877,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789732800102,
+       "fiyat": 105.74,
+       "usd": 83.33333333333333,
+       "adet": 0.7880965891179623,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789819200220,
+       "fiyat": 111.89,
+       "usd": 83.33333333333333,
+       "adet": 0.7447790985193791,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789905600732,
+       "fiyat": 108.48,
+       "usd": 83.33333333333333,
+       "adet": 0.7681907571288101,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789992000445,
+       "fiyat": 116.8,
+       "usd": 83.33333333333333,
+       "adet": 0.7134703196347032,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1790078400528,
+       "fiyat": 117.34,
+       "usd": 83.33333333333303,
+       "adet": 0.7101869211976566,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      }
+     ]
+    },
+    "paced": {
+     "ort": 74.56317069565168,
+     "adet": 66.83018747114197,
+     "kalanNakit": 21.907416550288872,
+     "sonDeger": 7847.054067546303,
+     "brut": 2847.0540675463026,
+     "ucret": 4.978092583449711,
+     "net": 2842.075974962853,
+     "enKotu": -112.43357460044872,
+     "enIyi": 2963.038614285619,
+     "dolumSayisi": 54,
+     "brutP1x": 284705,
+     "ucretP1x": 494,
+     "netP1x": 284211,
+     "dolumlar": [
+      {
+       "zamanMs": 1784980800000,
+       "fiyat": 73.92,
+       "usd": 686.2365790790559,
+       "adet": 9.283503504857357,
+       "ucretP1x": 69,
+       "kaynak": "canli-1s"
+      },
+      {
+       "zamanMs": 1785067200069,
+       "fiyat": 74.95,
+       "usd": 578.0603517683946,
+       "adet": 7.712613098977913,
+       "ucretP1x": 58,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785153600531,
+       "fiyat": 76.51,
+       "usd": 478.40573753711845,
+       "adet": 6.252852405399535,
+       "ucretP1x": 48,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785240000495,
+       "fiyat": 73.2,
+       "usd": 468.3777077390268,
+       "adet": 6.398602564740803,
+       "ucretP1x": 47,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785326401834,
+       "fiyat": 73.96,
+       "usd": 394.53442653069186,
+       "adet": 5.33442978002558,
+       "ucretP1x": 39,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785412801201,
+       "fiyat": 74.22,
+       "usd": 338.2435689981037,
+       "adet": 4.557310280222362,
+       "ucretP1x": 34,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785499200085,
+       "fiyat": 73.57,
+       "usd": 297.96393667329136,
+       "adet": 4.0500738979650865,
+       "ucretP1x": 30,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785585600585,
+       "fiyat": 72.89,
+       "usd": 260.91646566781446,
+       "adet": 3.5795920656854774,
+       "ucretP1x": 26,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785672001683,
+       "fiyat": 72.99,
+       "usd": 222.79525191186292,
+       "adet": 3.0524078902844627,
+       "ucretP1x": 22,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785758400476,
+       "fiyat": 72.45,
+       "usd": 193.26560147824432,
+       "adet": 2.6675721391062015,
+       "ucretP1x": 19,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785844800276,
+       "fiyat": 73.95,
+       "usd": 158.43709957953536,
+       "adet": 2.142489514260113,
+       "ucretP1x": 16,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1785931201410,
+       "fiyat": 73.77,
+       "usd": 136.5866623156378,
+       "adet": 1.8515204326370855,
+       "ucretP1x": 14,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786017601363,
+       "fiyat": 73.46,
+       "usd": 117.85327755695252,
+       "adet": 1.6043190519596042,
+       "ucretP1x": 12,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786104002160,
+       "fiyat": 73.63,
+       "usd": 99.95017904909109,
+       "adet": 1.357465422369837,
+       "ucretP1x": 10,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786190400728,
+       "fiyat": 75.61,
+       "usd": 80.6182874609314,
+       "adet": 1.0662384269399736,
+       "ucretP1x": 8,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786276800659,
+       "fiyat": 76.5,
+       "usd": 67.50276841740525,
+       "adet": 0.8823891296392843,
+       "ucretP1x": 7,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786363201307,
+       "fiyat": 77.05,
+       "usd": 57.37015942121988,
+       "adet": 0.7445835096848784,
+       "ucretP1x": 6,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786449600362,
+       "fiyat": 76.24,
+       "usd": 50.97463339713931,
+       "adet": 0.6686074684829395,
+       "ucretP1x": 5,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786536000556,
+       "fiyat": 76.83,
+       "usd": 43.07071156870831,
+       "adet": 0.5605975734570912,
+       "ucretP1x": 4,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786622401760,
+       "fiyat": 75.66,
+       "usd": 38.57186736009759,
+       "adet": 0.5098052783518053,
+       "ucretP1x": 4,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786708800251,
+       "fiyat": 75.54,
+       "usd": 33.231013920100644,
+       "adet": 0.43991281334525606,
+       "ucretP1x": 3,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786795200321,
+       "fiyat": 75.25,
+       "usd": 28.733797097421462,
+       "adet": 0.381844479699953,
+       "ucretP1x": 3,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786881601571,
+       "fiyat": 75.29,
+       "usd": 24.559841535859153,
+       "adet": 0.3262032346375236,
+       "ucretP1x": 2,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1786968001410,
+       "fiyat": 75.7,
+       "usd": 20.786107316677217,
+       "adet": 0.2745853014092103,
+       "ucretP1x": 2,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787054400586,
+       "fiyat": 76.32,
+       "usd": 17.52733342550768,
+       "adet": 0.22965583628809857,
+       "ucretP1x": 2,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787140800745,
+       "fiyat": 77.54,
+       "usd": 14.512047308728489,
+       "adet": 0.18715562688584586,
+       "ucretP1x": 1,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787227200069,
+       "fiyat": 87.22,
+       "usd": 8.440206829446591,
+       "adet": 0.09676916795971785,
+       "ucretP1x": 1,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787313600227,
+       "fiyat": 90.3,
+       "usd": 6.815638078308251,
+       "adet": 0.07547771958259415,
+       "ucretP1x": 1,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787400000277,
+       "fiyat": 93.29,
+       "usd": 5.449911805874932,
+       "adet": 0.05841903532934861,
+       "ucretP1x": 1,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787486400135,
+       "fiyat": 94.62,
+       "usd": 4.730718746115708,
+       "adet": 0.0499970275429688,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787572800578,
+       "fiyat": 95.84,
+       "usd": 4.133070613519945,
+       "adet": 0.043124693379799094,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787659200527,
+       "fiyat": 98.61,
+       "usd": 3.2103548525777375,
+       "adet": 0.03255607801011801,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787745600311,
+       "fiyat": 97.04,
+       "usd": 3.4468947468430025,
+       "adet": 0.03552034982319664,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787832000101,
+       "fiyat": 103.95,
+       "usd": 1.6543108108079772,
+       "adet": 0.015914485914458654,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1787918400133,
+       "fiyat": 105.84,
+       "usd": 1.1827757234728498,
+       "adet": 0.01117512966244189,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788004801669,
+       "fiyat": 103.51,
+       "usd": 1.7249135945590124,
+       "adet": 0.016664221761752605,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788091200961,
+       "fiyat": 105.11,
+       "usd": 1.3327479745317328,
+       "adet": 0.012679554509863312,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788177600740,
+       "fiyat": 103.4,
+       "usd": 1.6956768728390088,
+       "adet": 0.016399196062272813,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788264000320,
+       "fiyat": 102.28,
+       "usd": 1.8939286420781882,
+       "adet": 0.0185170966178939,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788350400631,
+       "fiyat": 98.11,
+       "usd": 2.6404485167884797,
+       "adet": 0.026913143581576596,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788436800205,
+       "fiyat": 100.8,
+       "usd": 2.0211476535538426,
+       "adet": 0.02005106799160558,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788523200554,
+       "fiyat": 104.09,
+       "usd": 1.3525135003068478,
+       "adet": 0.012993692960965008,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788609600109,
+       "fiyat": 102.34,
+       "usd": 1.6233162067519111,
+       "adet": 0.015861991467186937,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788782400013,
+       "fiyat": 104.93,
+       "usd": 1.1489320889313246,
+       "adet": 0.010949510044137278,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788868800540,
+       "fiyat": 102.88,
+       "usd": 1.4609912005531596,
+       "adet": 0.014200925355298986,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1788955200520,
+       "fiyat": 104.25,
+       "usd": 1.202341277418873,
+       "adet": 0.01153324966349039,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789041600028,
+       "fiyat": 101,
+       "usd": 1.650829916014054,
+       "adet": 0.016344850653604494,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789128000876,
+       "fiyat": 99.49,
+       "usd": 1.7845603556977676,
+       "adet": 0.017937082678638736,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789214400405,
+       "fiyat": 102.14,
+       "usd": 1.3516038005903948,
+       "adet": 0.01323285491081256,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789300800592,
+       "fiyat": 99.83,
+       "usd": 1.5873911007616255,
+       "adet": 0.015900942610053346,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789387200303,
+       "fiyat": 101.38,
+       "usd": 1.327380840202212,
+       "adet": 0.013093123300475558,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789473600280,
+       "fiyat": 100.86,
+       "usd": 1.3292407104255304,
+       "adet": 0.013179067126963418,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789560000093,
+       "fiyat": 98.02,
+       "usd": 1.5573728714628186,
+       "adet": 0.01588831739913098,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      },
+      {
+       "zamanMs": 1789646400298,
+       "fiyat": 100.13,
+       "usd": 1.257950004660592,
+       "adet": 0.012563167928299132,
+       "ucretP1x": 0,
+       "kaynak": "canli"
+      }
+     ]
+    }
+   },
+   "fark": 1193.6561664529859,
+   "berabereEsigi": 5,
+   "onde": "paced",
+   "secimOnde": false,
+   "adimSayisi": 60,
+   "ucuzAdim": 56,
+   "voidAdim": 0,
+   "kayittanAdim": 0,
+   "nakitTukendiAdim": 43,
+   "adimlar": [
+    {
+     "k": 0,
+     "planMs": 1784980800000,
+     "t": 1784980800000,
+     "p": 73.92,
+     "kaynak": "canli-1s",
+     "puan": 6.275268418418883,
+     "gun": 1000,
+     "pay": 13.724731581581118,
+     "aUsd": 83.33333333333333,
+     "bUsd": 686.2365790790559,
+     "not": null
+    },
+    {
+     "k": 1,
+     "planMs": 1785067200000,
+     "t": 1785067200069,
+     "p": 74.95,
+     "kaynak": "canli",
+     "puan": 6.599627857083906,
+     "gun": 1000,
+     "pay": 13.400372142916094,
+     "aUsd": 83.33333333333333,
+     "bUsd": 578.0603517683946,
+     "not": null
+    },
+    {
+     "k": 2,
+     "planMs": 1785153600000,
+     "t": 1785153600531,
+     "p": 76.51,
+     "kaynak": "canli",
+     "puan": 7.193689415854841,
+     "gun": 1000,
+     "pay": 12.806310584145159,
+     "aUsd": 83.33333333333333,
+     "bUsd": 478.40573753711845,
+     "not": null
+    },
+    {
+     "k": 3,
+     "planMs": 1785240000000,
+     "t": 1785240000495,
+     "p": 73.2,
+     "kaynak": "canli",
+     "puan": 5.620664616860797,
+     "gun": 1000,
+     "pay": 14.379335383139203,
+     "aUsd": 83.33333333333333,
+     "bUsd": 468.3777077390268,
+     "not": null
+    },
+    {
+     "k": 4,
+     "planMs": 1785326400000,
+     "t": 1785326401834,
+     "p": 73.96,
+     "kaynak": "canli",
+     "puan": 5.853503157530355,
+     "gun": 1000,
+     "pay": 14.146496842469645,
+     "aUsd": 83.33333333333333,
+     "bUsd": 394.53442653069186,
+     "not": null
+    },
+    {
+     "k": 5,
+     "planMs": 1785412800000,
+     "t": 1785412801201,
+     "p": 74.22,
+     "kaynak": "canli",
+     "puan": 5.873468923335209,
+     "gun": 1000,
+     "pay": 14.12653107666479,
+     "aUsd": 83.33333333333333,
+     "bUsd": 338.2435689981037,
+     "not": null
+    },
+    {
+     "k": 6,
+     "planMs": 1785499200000,
+     "t": 1785499200085,
+     "p": 73.57,
+     "kaynak": "canli",
+     "puan": 5.508588875137646,
+     "gun": 1000,
+     "pay": 14.491411124862353,
+     "aUsd": 83.33333333333333,
+     "bUsd": 297.96393667329136,
+     "not": null
+    },
+    {
+     "k": 7,
+     "planMs": 1785585600000,
+     "t": 1785585600585,
+     "p": 72.89,
+     "kaynak": "canli",
+     "puan": 5.1598352712948525,
+     "gun": 1000,
+     "pay": 14.840164728705147,
+     "aUsd": 83.33333333333333,
+     "bUsd": 260.91646566781446,
+     "not": null
+    },
+    {
+     "k": 8,
+     "planMs": 1785672000000,
+     "t": 1785672001683,
+     "p": 72.99,
+     "kaynak": "canli",
+     "puan": 5.119814228669862,
+     "gun": 1000,
+     "pay": 14.880185771330138,
+     "aUsd": 83.33333333333333,
+     "bUsd": 222.79525191186292,
+     "not": null
+    },
+    {
+     "k": 9,
+     "planMs": 1785758400000,
+     "t": 1785758400476,
+     "p": 72.45,
+     "kaynak": "canli",
+     "puan": 4.835562078027466,
+     "gun": 1000,
+     "pay": 15.164437921972535,
+     "aUsd": 83.33333333333333,
+     "bUsd": 193.26560147824432,
+     "not": null
+    },
+    {
+     "k": 10,
+     "planMs": 1785844800000,
+     "t": 1785844800276,
+     "p": 73.95,
+     "kaynak": "canli",
+     "puan": 5.346185259247227,
+     "gun": 1000,
+     "pay": 14.653814740752772,
+     "aUsd": 83.33333333333333,
+     "bUsd": 158.43709957953536,
+     "not": null
+    },
+    {
+     "k": 11,
+     "planMs": 1785931200000,
+     "t": 1785931201410,
+     "p": 73.77,
+     "kaynak": "canli",
+     "puan": 5.19808207514327,
+     "gun": 1000,
+     "pay": 14.801917924856731,
+     "aUsd": 83.33333333333333,
+     "bUsd": 136.5866623156378,
+     "not": null
+    },
+    {
+     "k": 12,
+     "planMs": 1786017600000,
+     "t": 1786017601363,
+     "p": 73.46,
+     "kaynak": "canli",
+     "puan": 5.009312672271412,
+     "gun": 1000,
+     "pay": 14.990687327728587,
+     "aUsd": 83.33333333333333,
+     "bUsd": 117.85327755695252,
+     "not": null
+    },
+    {
+     "k": 13,
+     "planMs": 1786104000000,
+     "t": 1786104002160,
+     "p": 73.63,
+     "kaynak": "canli",
+     "puan": 5.044637215363563,
+     "gun": 1000,
+     "pay": 14.955362784636437,
+     "aUsd": 83.33333333333333,
+     "bUsd": 99.95017904909109,
+     "not": null
+    },
+    {
+     "k": 14,
+     "planMs": 1786190400000,
+     "t": 1786190400728,
+     "p": 75.61,
+     "kaynak": "canli",
+     "puan": 5.8159579006797495,
+     "gun": 1000,
+     "pay": 14.184042099320251,
+     "aUsd": 83.33333333333333,
+     "bUsd": 80.6182874609314,
+     "not": null
+    },
+    {
+     "k": 15,
+     "planMs": 1786276800000,
+     "t": 1786276800659,
+     "p": 76.5,
+     "kaynak": "canli",
+     "puan": 6.160513603802635,
+     "gun": 1000,
+     "pay": 13.839486396197366,
+     "aUsd": 83.33333333333333,
+     "bUsd": 67.50276841740525,
+     "not": null
+    },
+    {
+     "k": 16,
+     "planMs": 1786363200000,
+     "t": 1786363201307,
+     "p": 77.05,
+     "kaynak": "canli",
+     "puan": 6.3486322467121505,
+     "gun": 1000,
+     "pay": 13.65136775328785,
+     "aUsd": 83.33333333333333,
+     "bUsd": 57.37015942121988,
+     "not": null
+    },
+    {
+     "k": 17,
+     "planMs": 1786449600000,
+     "t": 1786449600362,
+     "p": 76.24,
+     "kaynak": "canli",
+     "puan": 5.95283260348785,
+     "gun": 1000,
+     "pay": 14.047167396512151,
+     "aUsd": 83.33333333333333,
+     "bUsd": 50.97463339713931,
+     "not": null
+    },
+    {
+     "k": 18,
+     "planMs": 1786536000000,
+     "t": 1786536000556,
+     "p": 76.83,
+     "kaynak": "canli",
+     "puan": 6.191182181218662,
+     "gun": 1000,
+     "pay": 13.808817818781339,
+     "aUsd": 83.33333333333333,
+     "bUsd": 43.07071156870831,
+     "not": null
+    },
+    {
+     "k": 19,
+     "planMs": 1786622400000,
+     "t": 1786622401760,
+     "p": 75.66,
+     "kaynak": "canli",
+     "puan": 5.652300229018913,
+     "gun": 1000,
+     "pay": 14.347699770981087,
+     "aUsd": 83.33333333333333,
+     "bUsd": 38.57186736009759,
+     "not": null
+    },
+    {
+     "k": 20,
+     "planMs": 1786708800000,
+     "t": 1786708800251,
+     "p": 75.54,
+     "kaynak": "canli",
+     "puan": 5.56834369436505,
+     "gun": 1000,
+     "pay": 14.431656305634949,
+     "aUsd": 83.33333333333333,
+     "bUsd": 33.231013920100644,
+     "not": null
+    },
+    {
+     "k": 21,
+     "planMs": 1786795200000,
+     "t": 1786795200321,
+     "p": 75.25,
+     "kaynak": "canli",
+     "puan": 5.416811812204506,
+     "gun": 1000,
+     "pay": 14.583188187795493,
+     "aUsd": 83.33333333333333,
+     "bUsd": 28.733797097421462,
+     "not": null
+    },
+    {
+     "k": 22,
+     "planMs": 1786881600000,
+     "t": 1786881601571,
+     "p": 75.29,
+     "kaynak": "canli",
+     "puan": 5.407098115909357,
+     "gun": 1000,
+     "pay": 14.592901884090644,
+     "aUsd": 83.33333333333333,
+     "bUsd": 24.559841535859153,
+     "not": null
+    },
+    {
+     "k": 23,
+     "planMs": 1786968000000,
+     "t": 1786968001410,
+     "p": 75.7,
+     "kaynak": "canli",
+     "puan": 5.539100720172644,
+     "gun": 1000,
+     "pay": 14.460899279827355,
+     "aUsd": 83.33333333333333,
+     "bUsd": 20.786107316677217,
+     "not": null
+    },
+    {
+     "k": 24,
+     "planMs": 1787054400000,
+     "t": 1787054400586,
+     "p": 76.32,
+     "kaynak": "canli",
+     "puan": 5.7448003448870795,
+     "gun": 1000,
+     "pay": 14.255199655112921,
+     "aUsd": 83.33333333333333,
+     "bUsd": 17.52733342550768,
+     "not": null
+    },
+    {
+     "k": 25,
+     "planMs": 1787140800000,
+     "t": 1787140800745,
+     "p": 77.54,
+     "kaynak": "canli",
+     "puan": 6.2349324178750125,
+     "gun": 1000,
+     "pay": 13.765067582124988,
+     "aUsd": 83.33333333333333,
+     "bUsd": 14.512047308728489,
+     "not": null
+    },
+    {
+     "k": 26,
+     "planMs": 1787227200000,
+     "t": 1787227200069,
+     "p": 87.22,
+     "kaynak": "canli",
+     "puan": 11.343125568252047,
+     "gun": 1000,
+     "pay": 9.283666363598908,
+     "aUsd": 83.33333333333333,
+     "bUsd": 8.440206829446591,
+     "not": null
+    },
+    {
+     "k": 27,
+     "planMs": 1787313600000,
+     "t": 1787313600227,
+     "p": 90.3,
+     "kaynak": "canli",
+     "puan": 13.255101410753745,
+     "gun": 1000,
+     "pay": 8.263945914264669,
+     "aUsd": 83.33333333333333,
+     "bUsd": 6.815638078308251,
+     "not": null
+    },
+    {
+     "k": 28,
+     "planMs": 1787400000000,
+     "t": 1787400000277,
+     "p": 93.29,
+     "kaynak": "canli",
+     "puan": 15.243847896521256,
+     "gun": 1000,
+     "pay": 7.20328112185533,
+     "aUsd": 83.33333333333333,
+     "bUsd": 5.449911805874932,
+     "not": null
+    },
+    {
+     "k": 29,
+     "planMs": 1787486400000,
+     "t": 1787486400135,
+     "p": 94.62,
+     "kaynak": "canli",
+     "puan": 16.116122247576865,
+     "gun": 1000,
+     "pay": 6.738068134625673,
+     "aUsd": 83.33333333333333,
+     "bUsd": 4.730718746115708,
+     "not": null
+    },
+    {
+     "k": 30,
+     "planMs": 1787572800000,
+     "t": 1787572800578,
+     "p": 95.84,
+     "kaynak": "canli",
+     "puan": 16.914735741495125,
+     "gun": 1000,
+     "pay": 6.312140937869266,
+     "aUsd": 83.33333333333333,
+     "bUsd": 4.133070613519945,
+     "not": null
+    },
+    {
+     "k": 31,
+     "planMs": 1787659200000,
+     "t": 1787659200527,
+     "p": 98.61,
+     "kaynak": "canli",
+     "puan": 18.93760870150395,
+     "gun": 1000,
+     "pay": 5.233275359197893,
+     "aUsd": 83.33333333333333,
+     "bUsd": 3.2103548525777375,
+     "not": null
+    },
+    {
+     "k": 32,
+     "planMs": 1787745600000,
+     "t": 1787745600311,
+     "p": 97.04,
+     "kaynak": "canli",
+     "puan": 17.63283706219702,
+     "gun": 1000,
+     "pay": 5.929153566828257,
+     "aUsd": 83.33333333333333,
+     "bUsd": 3.4468947468430025,
+     "not": null
+    },
+    {
+     "k": 33,
+     "planMs": 1787832000000,
+     "t": 1787832000101,
+     "p": 103.95,
+     "kaynak": "canli",
+     "puan": 23.07810731938344,
+     "gun": 1000,
+     "pay": 3.0250094296621644,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.6543108108079772,
+     "not": null
+    },
+    {
+     "k": 34,
+     "planMs": 1787918400000,
+     "t": 1787918400133,
+     "p": 105.84,
+     "kaynak": "canli",
+     "puan": 24.568293450622512,
+     "gun": 1000,
+     "pay": 2.2302434930013266,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.1827757234728498,
+     "not": null
+    },
+    {
+     "k": 35,
+     "planMs": 1788004800000,
+     "t": 1788004801669,
+     "p": 103.51,
+     "kaynak": "canli",
+     "puan": 22.512451113764893,
+     "gun": 1000,
+     "pay": 3.3266927393253907,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.7249135945590124,
+     "not": null
+    },
+    {
+     "k": 36,
+     "planMs": 1788091200000,
+     "t": 1788091200961,
+     "p": 105.11,
+     "kaynak": "canli",
+     "puan": 23.76473702845084,
+     "gun": 1000,
+     "pay": 2.658806918159553,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.3327479745317328,
+     "not": null
+    },
+    {
+     "k": 37,
+     "planMs": 1788177600000,
+     "t": 1788177600740,
+     "p": 103.4,
+     "kaynak": "canli",
+     "puan": 22.233919019745834,
+     "gun": 1000,
+     "pay": 3.4752431894688884,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.6956768728390088,
+     "not": null
+    },
+    {
+     "k": 38,
+     "planMs": 1788264000000,
+     "t": 1788264000320,
+     "p": 102.28,
+     "kaynak": "canli",
+     "puan": 21.210053368026742,
+     "gun": 1000,
+     "pay": 4.0213048703857375,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.8939286420781882,
+     "not": null
+    },
+    {
+     "k": 39,
+     "planMs": 1788350400000,
+     "t": 1788350400631,
+     "p": 98.11,
+     "kaynak": "canli",
+     "puan": 17.79764473241216,
+     "gun": 1000,
+     "pay": 5.841256142713515,
+     "aUsd": 83.33333333333333,
+     "bUsd": 2.6404485167884797,
+     "not": null
+    },
+    {
+     "k": 40,
+     "planMs": 1788436800000,
+     "t": 1788436800205,
+     "p": 100.8,
+     "kaynak": "canli",
+     "puan": 19.84636794413378,
+     "gun": 1000,
+     "pay": 4.74860376312865,
+     "aUsd": 83.33333333333333,
+     "bUsd": 2.0211476535538426,
+     "not": null
+    },
+    {
+     "k": 41,
+     "planMs": 1788523200000,
+     "t": 1788523200554,
+     "p": 104.09,
+     "kaynak": "canli",
+     "puan": 22.494825625700983,
+     "gun": 1000,
+     "pay": 3.3360929996261426,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.3525135003068478,
+     "not": null
+    },
+    {
+     "k": 42,
+     "planMs": 1788609600000,
+     "t": 1788609600109,
+     "p": 102.34,
+     "kaynak": "canli",
+     "puan": 20.983298893902287,
+     "gun": 1000,
+     "pay": 4.142240589918781,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.6233162067519111,
+     "not": null
+    },
+    {
+     "k": 43,
+     "planMs": 1788696000000,
+     "t": 1788696000710,
+     "p": 106.46,
+     "kaynak": "canli",
+     "puan": 24.392977811519458,
+     "gun": 1000,
+     "pay": 2.3237451671896228,
+     "aUsd": 83.33333333333333,
+     "bUsd": 0,
+     "not": "dry"
+    },
+    {
+     "k": 44,
+     "planMs": 1788782400000,
+     "t": 1788782400013,
+     "p": 104.93,
+     "kaynak": "canli",
+     "puan": 23.015434030313585,
+     "gun": 1000,
+     "pay": 3.0584351838327546,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.1489320889313246,
+     "not": null
+    },
+    {
+     "k": 45,
+     "planMs": 1788868800000,
+     "t": 1788868800540,
+     "p": 102.88,
+     "kaynak": "canli",
+     "puan": 21.227819187491676,
+     "gun": 1000,
+     "pay": 4.011829766671107,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.4609912005531596,
+     "not": null
+    },
+    {
+     "k": 46,
+     "planMs": 1788955200000,
+     "t": 1788955200520,
+     "p": 104.25,
+     "kaynak": "canli",
+     "puan": 22.300794550921538,
+     "gun": 1000,
+     "pay": 3.439576239508513,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.202341277418873,
+     "not": null
+    },
+    {
+     "k": 47,
+     "planMs": 1789041600000,
+     "t": 1789041600028,
+     "p": 101,
+     "kaynak": "canli",
+     "puan": 19.579740560465535,
+     "gun": 1000,
+     "pay": 4.890805034418381,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.650829916014054,
+     "not": null
+    },
+    {
+     "k": 48,
+     "planMs": 1789128000000,
+     "t": 1789128000876,
+     "p": 99.49,
+     "kaynak": "canli",
+     "puan": 18.327113049373892,
+     "gun": 1000,
+     "pay": 5.558873040333924,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.7845603556977676,
+     "not": null
+    },
+    {
+     "k": 49,
+     "planMs": 1789214400000,
+     "t": 1789214400405,
+     "p": 102.14,
+     "kaynak": "canli",
+     "puan": 20.3911789073522,
+     "gun": 1000,
+     "pay": 4.458037916078827,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.3516038005903948,
+     "not": null
+    },
+    {
+     "k": 50,
+     "planMs": 1789300800000,
+     "t": 1789300800592,
+     "p": 99.83,
+     "kaynak": "canli",
+     "puan": 18.47491528931545,
+     "gun": 1000,
+     "pay": 5.48004517903176,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.5873911007616255,
+     "not": null
+    },
+    {
+     "k": 51,
+     "planMs": 1789387200000,
+     "t": 1789387200303,
+     "p": 101.38,
+     "kaynak": "canli",
+     "puan": 19.659798525004526,
+     "gun": 1000,
+     "pay": 4.84810745333092,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.327380840202212,
+     "not": null
+    },
+    {
+     "k": 52,
+     "planMs": 1789473600000,
+     "t": 1789473600280,
+     "p": 100.86,
+     "kaynak": "canli",
+     "puan": 19.18325567209481,
+     "gun": 1000,
+     "pay": 5.102263641549436,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.3292407104255304,
+     "not": null
+    },
+    {
+     "k": 53,
+     "planMs": 1789560000000,
+     "t": 1789560000093,
+     "p": 98.02,
+     "kaynak": "canli",
+     "puan": 16.93871127657802,
+     "gun": 1000,
+     "pay": 6.299353985825057,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.5573728714628186,
+     "not": null
+    },
+    {
+     "k": 54,
+     "planMs": 1789646400000,
+     "t": 1789646400298,
+     "p": 100.13,
+     "kaynak": "canli",
+     "puan": 18.568178559170338,
+     "gun": 1000,
+     "pay": 5.430304768442486,
+     "aUsd": 83.33333333333333,
+     "bUsd": 1.257950004660592,
+     "not": null
+    },
+    {
+     "k": 55,
+     "planMs": 1789732800000,
+     "t": 1789732800102,
+     "p": 105.74,
+     "kaynak": "canli",
+     "puan": 23.179274018086584,
+     "gun": 1000,
+     "pay": 2.9710538570204887,
+     "aUsd": 83.33333333333333,
+     "bUsd": 0,
+     "not": "dry"
+    },
+    {
+     "k": 56,
+     "planMs": 1789819200000,
+     "t": 1789819200220,
+     "p": 111.89,
+     "kaynak": "canli",
+     "puan": 28.56990645946021,
+     "gun": 1000,
+     "pay": 0,
+     "aUsd": 83.33333333333333,
+     "bUsd": 0,
+     "not": "nobuy"
+    },
+    {
+     "k": 57,
+     "planMs": 1789905600000,
+     "t": 1789905600732,
+     "p": 108.48,
+     "kaynak": "canli",
+     "puan": 25.544470066568927,
+     "gun": 1000,
+     "pay": 0,
+     "aUsd": 83.33333333333333,
+     "bUsd": 0,
+     "not": "nobuy"
+    },
+    {
+     "k": 58,
+     "planMs": 1789992000000,
+     "t": 1789992000445,
+     "p": 116.8,
+     "kaynak": "canli",
+     "puan": 33.045061594205336,
+     "gun": 1000,
+     "pay": 0,
+     "aUsd": 83.33333333333333,
+     "bUsd": 0,
+     "not": "nobuy"
+    },
+    {
+     "k": 59,
+     "planMs": 1790078400000,
+     "t": 1790078400528,
+     "p": 117.34,
+     "kaynak": "canli",
+     "puan": 33.53347133738025,
+     "gun": 1000,
+     "pay": 0,
+     "aUsd": 83.33333333333303,
+     "bUsd": 0,
+     "not": "nobuy"
+    }
+   ],
+   "netP1x": 164862,
+   "ucretP1x": 480
+  },
+  "netP1x": 164862,
+  "defterFarki": {
+   "farkP1x": 119349,
+   "onde": "paced"
+  },
+  "ucuzAdim": 56,
+  "voidAdim": 0,
+  "cumle": [
+   {
+    "anahtar": "hizliOnde",
+    "degerler": {
+     "gap": {
+      "tur": "tutar",
+      "deger": 119349,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "hizliAldi",
+    "degerler": {
+     "m": {
+      "tur": "sayi",
+      "deger": 54,
+      "ondalik": 0
+     },
+     "n": {
+      "tur": "sayi",
+      "deger": 60,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "enAgirUcuzda",
+    "degerler": {}
+   },
+   {
+    "anahtar": "ortalamalar",
+    "degerler": {
+     "aB": {
+      "tur": "fiyat",
+      "deger": 74.56317069565168,
+      "ondalik": 2
+     },
+     "aA": {
+      "tur": "fiyat",
+      "deger": 88.08033565692759,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "halaNakitte",
+    "degerler": {
+     "cB": {
+      "tur": "tutar",
+      "deger": 2191,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "piyasaVerdi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "duzYukseliste",
+    "degerler": {}
+   },
+   {
+    "anahtar": "enKotu",
+    "degerler": {
+     "wB": {
+      "tur": "para",
+      "deger": -11243,
+      "ondalik": 2
+     },
+     "wA": {
+      "tur": "para",
+      "deger": -2034,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "yumusatmadi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "ucretler",
+    "degerler": {
+     "fA": {
+      "tur": "para",
+      "deger": -480,
+      "ondalik": 2
+     },
+     "fB": {
+      "tur": "para",
+      "deger": -494,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "dolumlar",
+    "degerler": {
+     "nA": {
+      "tur": "sayi",
+      "deger": 60,
+      "ondalik": 0
+     },
+     "nB": {
+      "tur": "sayi",
+      "deger": 54,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "ucretAdim",
+    "degerler": {}
+   },
+   {
+    "anahtar": "ucretSonrasi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "secimin",
+    "degerler": {
+     "pick": {
+      "tur": "plan",
+      "deger": "flat",
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "piyasaLehine",
+    "degerler": {
+     "fav": {
+      "tur": "plan",
+      "deger": "paced",
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "hukumDegil",
+    "degerler": {}
+   }
+  ],
+  "not": [],
+  "puan": null
+ }
+}

@@ -309,9 +309,13 @@ describe('Y4 the drawn states', () => {
     setLang('en')
     expect(renderToStaticMarkup(createElement(P06Scorecard, { lesson: lesson(), campaign: c, scorecard: { netP1x: 0 } }))).toBe('')
   })
-  it('P14 constants on the same pattern → the honest skeleton; unreadable constants too', () => {
+  it('P14 constants on the same pattern → the P14 view (W-14), never the P06 setup; unreadable constants → the honest skeleton', () => {
     const f = lessonFile('p14')
-    if (f) expect(html('en', sefer(), player(), lesson(constantsOf(f)))).toContain('NOT PLAYABLE IN THE BROWSER YET')
+    if (f) {
+      const h = html('en', sefer(), player(), lesson(constantsOf(f)))
+      expect(h).toContain('data-p14-setup')
+      expect(h).not.toContain('data-p06-setup')
+    }
     expect(html('en', sefer(), player(), lesson({}))).toContain('NOT PLAYABLE IN THE BROWSER YET')
   })
 })
