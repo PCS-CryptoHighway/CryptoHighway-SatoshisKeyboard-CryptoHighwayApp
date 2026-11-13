@@ -23,10 +23,10 @@ import { i18n, setLang } from '../src/i18n'
 import { parseCampaign, parseLessonDetail, type Campaign, type LessonDetail } from '../src/api/train'
 import { readPreview, readVisible } from '../src/api/train/kabul-ret'
 import type { Player } from '../src/store/sunucu/train'
-import { PLAYABLE_PATTERNS } from '../src/screens/train/parts'
+import { PLAYABLE_PATTERNS, useTrainWords } from '../src/screens/train/parts'
 import { PATTERN_VIEWS } from '../src/screens/train/patterns'
 import { SCORECARD_SECTIONS } from '../src/screens/train/scorecard/byPattern'
-import { AcceptReject, DraftCard, FocusCard, PanelBody, ZoneRows, allRawZones, allZones } from '../src/screens/train/patterns/AcceptReject'
+import { AcceptReject, CallFailure, DraftCard, FocusCard, PanelBody, ZoneRows, allRawZones, allZones } from '../src/screens/train/patterns/AcceptReject'
 import { sentenceText } from '../src/screens/train/scorecard/TeacherLine'
 import { P17Scorecard, scorecardZones } from '../src/screens/train/patterns/AcceptRejectParts'
 import { FILL_DRAFT, FILL_ENDED, FILL_WATCHED } from '../src/screens/train/patterns/zones/sunum'
@@ -458,6 +458,17 @@ describe('T5 drawn EN + TR (iOS vitrin states)', () => {
       const rec = (done.rounds[0]!.result as Record<string, unknown>).bolgeKayitlari as unknown[]
       expect(rec.length).toBeGreaterThan(0)
       expect(scorecardZones(done)).toEqual(rec)
+      // The zone row's RIGHT / WRONG tail from the server's `dogru` (d2 Q5).
+      const W = words(l)
+      const right = allZones(campaignOf('karne-bitti')).find((z) => z.dogru === true)
+      expect(right).toBeDefined()
+      const rowOf = (z: S.Zone) => html(createElement(ZoneRows, { zone: z, raw: null, far: 4, away: 1, sentences: lesson.resultSentences }))
+      expect(rowOf(right!)).toContain(W.t('p17.olay.dogru').replace(/'/g, '&#x27;'))
+      expect(rowOf({ ...right!, dogru: false })).toContain(W.t('p17.olay.yanlis').replace(/'/g, '&#x27;'))
+      expect(rowOf({ ...right!, dogru: null })).not.toContain(W.t('p17.olay.dogru').replace(/'/g, '&#x27;'))
+      // A refused call says P17's own reason (FIYATA_YAKIN carries MINGAP), not the general line.
+      const refused = html(createElement(() => createElement(CallFailure, { failure: 'INVALID_DECISION', reason: 'FIYATA_YAKIN', minGap: 0.25, words: useTrainWords() })))
+      expect(refused).toContain(W.t(S.refusalKey('FIYATA_YAKIN')!, { p1: l === 'en' ? '0.25' : '0,25' }).replace(/'/g, '&#x27;'))
     })
   }
 })
