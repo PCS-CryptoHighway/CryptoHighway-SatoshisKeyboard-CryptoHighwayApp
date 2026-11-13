@@ -1,0 +1,154 @@
+[
+ {
+  "lang": "en",
+  "width": 375,
+  "labels": {
+   "npm": 68,
+   "font": 2,
+   "css": 1
+  },
+  "fonts": [
+   {
+    "name": "@fontsource/cinzel",
+    "label": "font",
+    "lang": null,
+    "shownLang": "en",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   },
+   {
+    "name": "@fontsource/jetbrains-mono",
+    "label": "font",
+    "lang": null,
+    "shownLang": "en",
+    "lines": 1,
+    "dropped": true,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   }
+  ],
+  "labelOnTwoLines": [],
+  "droppedBelowName": 7,
+  "outsideList": [],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 375,
+  "labels": {
+   "npm": 68,
+   "yazı tipi@tr": 2,
+   "css": 1
+  },
+  "fonts": [
+   {
+    "name": "@fontsource/cinzel",
+    "label": "yazı tipi",
+    "lang": "tr",
+    "shownLang": "tr",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   },
+   {
+    "name": "@fontsource/jetbrains-mono",
+    "label": "yazı tipi",
+    "lang": "tr",
+    "shownLang": "tr",
+    "lines": 1,
+    "dropped": true,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   }
+  ],
+  "labelOnTwoLines": [],
+  "droppedBelowName": 7,
+  "outsideList": [],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1440,
+  "labels": {
+   "npm": 68,
+   "font": 2,
+   "css": 1
+  },
+  "fonts": [
+   {
+    "name": "@fontsource/cinzel",
+    "label": "font",
+    "lang": null,
+    "shownLang": "en",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   },
+   {
+    "name": "@fontsource/jetbrains-mono",
+    "label": "font",
+    "lang": null,
+    "shownLang": "en",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   }
+  ],
+  "labelOnTwoLines": [],
+  "droppedBelowName": 0,
+  "outsideList": [],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 1440,
+  "labels": {
+   "npm": 68,
+   "yazı tipi@tr": 2,
+   "css": 1
+  },
+  "fonts": [
+   {
+    "name": "@fontsource/cinzel",
+    "label": "yazı tipi",
+    "lang": "tr",
+    "shownLang": "tr",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   },
+   {
+    "name": "@fontsource/jetbrains-mono",
+    "label": "yazı tipi",
+    "lang": "tr",
+    "shownLang": "tr",
+    "lines": 1,
+    "dropped": false,
+    "inside": true,
+    "h": 13,
+    "lh": 13
+   }
+  ],
+  "labelOnTwoLines": [],
+  "droppedBelowName": 0,
+  "outsideList": [],
+  "overflowX": 0,
+  "errors": []
+ }
+]
