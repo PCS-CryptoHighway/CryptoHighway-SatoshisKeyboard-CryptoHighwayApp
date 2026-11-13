@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { AppBar } from '../../components/layout/AppBar'
+import { SymbolStatusBadge } from '../../components/layout/StatusBadge'
+import { useWatchSymbols } from '../../store/prices'
 import { useTranslation } from '../../i18n'
 import type { Campaign, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
@@ -11,6 +13,8 @@ import { ledgerShown } from './ledger/sunum'
 import { Scorecard } from './scorecard/Scorecard'
 import { PatternSlot } from './patterns'
 import { hasRead } from './patterns/regime/karne'
+import { badgeCoin, readVisible as readBinary, stripCount, stripPair, pairText } from './patterns/BinaryParts'
+import { hasGuess } from './patterns/binary/karne'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
 // know the pattern: 1 the lesson card (title · ⓘ · kind · promise · length · how it works) · 2 the round strip
@@ -30,6 +34,7 @@ export function LessonPlayer({ id }: { id: string }) {
         </Link>
         {lesson ? (
           <>
+            <LiveHead symbol={liveSymbol(p.campaign ? currentRound(p.campaign) : null, lesson)} />
             <LessonHead lesson={lesson} />
             {p.campaign ? <CampaignPart lesson={lesson} player={p} campaign={p.campaign} /> : <Start lesson={lesson} player={p} />}
           </>
@@ -40,6 +45,32 @@ export function LessonPlayer({ id }: { id: string }) {
         )}
         <EducationLine />
       </main>
+    </div>
+  )
+}
+
+// iOS SKDersOynatici `canliSembol` (P10 KUYRUK K14): the live badge follows the running round's symbol; in a P10 `ikili`
+// round the round's symbol is the server's placeholder (BTCUSDT) → the played pair's FIRST leg (`badgeCoin`, the strip pair's
+// one source); no pair → the lesson's SEMBOL / SYM constant → BTC. A choice, not math. The feed key is the USDT pair.
+export function liveSymbol(round: Pick<Round, 'pattern' | 'symbol' | 'visible'> | null, lesson: Pick<LessonDetail, 'constants'> | null): string {
+  const usdt = (s: string) => (s.endsWith('USDT') ? s : `${s}USDT`)
+  if (round && round.pattern === 'ikili') {
+    const a = badgeCoin(readBinary(round.visible))
+    if (a) return usdt(a)
+  } else if (round) return usdt(round.symbol)
+  for (const k of ['SEMBOL', 'SYM']) {
+    const v = lesson?.constants[k]?.value
+    if (typeof v === 'string' && v !== '') return usdt(v)
+  }
+  return 'BTCUSDT'
+}
+
+// iOS SKOynaticiCanliBasligi: the feed's live badge for the player's symbol, on top of the player.
+function LiveHead({ symbol }: { symbol: string }) {
+  useWatchSymbols([symbol])
+  return (
+    <div className="flex items-center gap-1.5" data-train-live={symbol}>
+      <SymbolStatusBadge symbol={symbol} />
     </div>
   )
 }
@@ -92,11 +123,11 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
   return (
     <>
       <Card dense>
-        <RoundStrip campaign={campaign} round={currentRound(campaign)} failure={player.failure} onDue={() => void player.refresh()} />
+        <RoundStrip campaign={campaign} round={currentRound(campaign)} roundSize={roundSizeOf(lesson)} failure={player.failure} onDue={() => void player.refresh()} />
       </Card>
       {campaign.state === 'ACIK' && <PatternSlot lesson={lesson} campaign={campaign} player={player} />}
-      {/* P09 (iOS SKDersOynatici Z1): while the campaign runs, the scorecard only once a read exists. */}
-      {(campaign.state !== 'ACIK' || closed || (campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard)))) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
+      {/* P09 / P10 (iOS SKDersOynatici Z1 · I-P10b): while the campaign runs, the scorecard only once a read / a guess exists. */}
+      {(campaign.state !== 'ACIK' || closed || (campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard)) && (lesson.pattern !== 'ikili' || hasGuess(campaign.interimScorecard)))) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
       {campaign.state !== 'ACIK' && (
         <button
           type="button"
@@ -112,11 +143,28 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
   )
 }
 
+/** The lesson's `ROUND` constant (P10: measured guesses per round; only the ikili strip reads it, «0 / ROUND» before a round). */
+const roundSizeOf = (lesson: LessonDetail): number | null => {
+  const v = lesson.constants.ROUND?.value
+  return typeof v === 'number' && Number.isInteger(v) ? v : null
+}
+
+/** iOS SKTurDurumu `turEtiketi` + `sayac` for a P10 `ikili` campaign (TF 2015 T1 · P10 KUYRUK K2): the strip's counter is the
+ *  counter card's (`stripCount`: the server's `sayac.olculen / boyu`; no round → 0 / ROUND; unreadable → «—»), its label the
+ *  played pair (`stripPair`, «BTC/PAXG»; none → no label — the round's symbol / interval are the server's placeholders). */
+export function binaryStrip(round: Pick<Round, 'pattern' | 'visible'> | null, roundSize: number | null): { n: string; of: string; label: string | null } {
+  const g = round && round.pattern === 'ikili' ? readBinary(round.visible) : null
+  const s = stripCount(g, round != null, roundSize)
+  const pair = stripPair(g)
+  return { n: s ? String(s.n) : '—', of: s ? String(s.of) : '—', label: pair ? pairText(pair.a, pair.b) : null }
+}
+
 // The round strip (iOS SKTurDurumu): ROUND n / target · symbol · interval · countdown · badge · one line.
-function RoundStrip({ campaign, round, failure, onDue }: { campaign: Campaign; round: Round | null; failure: TrainFailure | null; onDue: () => void }) {
+function RoundStrip({ campaign, round, roundSize, failure, onDue }: { campaign: Campaign; round: Round | null; roundSize: number | null; failure: TrainFailure | null; onDue: () => void }) {
   const w = useTrainWords()
   const n = round?.seq ?? campaign.roundsDone
-  const counter = campaign.targetRounds != null ? w.t('durum.turSayaci', { p1: n, p2: campaign.targetRounds }) : `${w.t('etiket.tur')} ${n}`
+  const binary = isBinaryCampaign(campaign, round) ? binaryStrip(round, roundSize) : null
+  const counter = binary ? w.t('durum.turSayaci', { p1: binary.n, p2: binary.of }) : campaign.targetRounds != null ? w.t('durum.turSayaci', { p1: n, p2: campaign.targetRounds }) : `${w.t('etiket.tur')} ${n}`
   const ended = campaign.state !== 'ACIK'
   const badge = ended || !round ? w.campaign(campaign.state) : w.round(round.state)
   const tone = ended || !round ? campaignTone(campaign.state) : roundTone(round.state)
@@ -125,11 +173,13 @@ function RoundStrip({ campaign, round, failure, onDue }: { campaign: Campaign; r
     <div className="flex flex-col gap-1" data-train-strip>
       <div className="flex items-center gap-2">
         <span className="truncate text-xs tabular-nums text-amber">{counter}</span>
-        {round && (
-          <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">
-            {round.symbol} · {intervalLabel(round.interval)}
-          </span>
-        )}
+        {binary
+          ? binary.label && <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{binary.label}</span>
+          : round && (
+              <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">
+                {round.symbol} · {intervalLabel(round.interval)}
+              </span>
+            )}
         <span className="flex-1" />
         {!ended && campaign.nextRoundAt && <Countdown until={campaign.nextRoundAt} onDue={onDue} />}
         <Badge tone={tone}>{badge}</Badge>
@@ -138,6 +188,9 @@ function RoundStrip({ campaign, round, failure, onDue }: { campaign: Campaign; r
     </div>
   )
 }
+
+// A P10 campaign: its round is `ikili` (or no round yet in the ikili lesson — the strip then reads «0 / ROUND»).
+const isBinaryCampaign = (c: Campaign, r: Round | null) => (r ? r.pattern === 'ikili' : c.lessonId === 'P10')
 
 // The clock ticks only in this line; at zero the player asks the server once.
 export function Countdown({ until, onDue, className = 'text-xs' }: { until: string; onDue?: () => void; className?: string }) {

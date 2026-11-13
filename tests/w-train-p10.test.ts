@@ -424,7 +424,7 @@ describe(`T2 the Server (${SREF})`, () => {
     const vector = server('tests/sk/train/vektorler/p10.json')
     expect(JSON.parse(vector).kalip).toBe('ikili')
     expect(playablePattern('ikili')).toBe(lesson.durum === 'yayinda')
-    expect(SCORECARD_SECTIONS.P10).toBeNull()
+    expect(SCORECARD_SECTIONS.P10).not.toBeNull() // X183: frames 4–5 written (tests/w-x183-p10-karne.test.ts)
   })
   it('the names = the Server lists', () => {
     expect(listOf('IKILI_BOLGELERI')).toEqual([...ZONES])
