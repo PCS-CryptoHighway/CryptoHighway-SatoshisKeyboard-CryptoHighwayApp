@@ -1,0 +1,574 @@
+{
+ "kaynak": {
+  "vektor": "tests/sk/train/vektorler/p12.json › p12-elle-0 · p01.json atrMumlari",
+  "akis": "iOS sk_p12a_fikstur_uret.test.ts"
+ },
+ "durum": "denetimli",
+ "constants": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "RISK": {
+   "deger": 100,
+   "kaynakIzi": "BK69CW0G"
+  },
+  "N": {
+   "deger": 10,
+   "kaynakIzi": "EP6642J8"
+  },
+  "IV": {
+   "deger": "15m",
+   "kaynakIzi": "MAVJMJWV"
+  },
+  "ATRN": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "SL_ATR": {
+   "deger": 1,
+   "kaynakIzi": "EP6642J8"
+  },
+  "TP_KAT": {
+   "deger": 2,
+   "kaynakIzi": "EP6642J8"
+  },
+  "ELLE_KAPANIS": {
+   "deger": 1,
+   "kaynakIzi": "EP6642J8"
+  },
+  "YON": {
+   "deger": "LONG",
+   "kaynakIzi": "EP6642J8"
+  },
+  "SEMBOL": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  }
+ },
+ "sentences": {
+  "en": {
+   "oran": "You held losing rounds {{k}}x as long as wins.",
+   "oranSureler": "{{hl}} in losses, {{hw}} in wins.",
+   "hepsiKazanc": "All {{n}} rounds closed with a gain.",
+   "kazancTutma": "They were held {{hw}} on average.",
+   "kayipYok": "There is no losing side to compare yet.",
+   "hepsiKayip": "All {{n}} rounds closed with a loss.",
+   "kayipTutma": "They were held {{hl}} on average.",
+   "kazancYok": "There is no winning side to compare yet.",
+   "elleYok": "You never closed by hand.",
+   "fiyatKapatti": "Price closed every round at TP or SL.",
+   "elleKazancTp": "{{tp}} of {{n}} hand-closed wins went on to TP.",
+   "elleKayipSl": "{{sl}} of {{n}} hand-closed losses went on to SL.",
+   "izleniyor": "{{n}} are still on watch."
+  },
+  "tr": {
+   "oran": "Kayıp turlarını kazançların {{k}} katı tuttun.",
+   "oranSureler": "Kayıpta {{hl}}, kazançta {{hw}}.",
+   "hepsiKazanc": "{{n}} turun hepsi kazançla kapandı.",
+   "kazancTutma": "Ortalama {{hw}} tutuldu.",
+   "kayipYok": "Karşılaştıracak kayıp tarafı henüz yok.",
+   "hepsiKayip": "{{n}} turun hepsi kayıpla kapandı.",
+   "kayipTutma": "Ortalama {{hl}} tutuldu.",
+   "kazancYok": "Karşılaştıracak kazanç tarafı henüz yok.",
+   "elleYok": "Hiç elle kapatmadın.",
+   "fiyatKapatti": "Her turu fiyat TP ya da SL'de kapattı.",
+   "elleKazancTp": "{{n}} elle kazancın {{tp}} tanesi TP'ye vardı.",
+   "elleKayipSl": "{{n}} elle kaybın {{sl}} tanesi SL'ye vardı.",
+   "izleniyor": "{{n}} tanesi hâlâ izleniyor."
+  }
+ },
+ "onizleme": {
+  "dolu": {
+   "ders": "P12",
+   "sembol": "BTCUSDT",
+   "canli": {
+    "fiyat": 86230.01,
+    "zaman": "2026-10-02T09:15:01.899Z"
+   },
+   "atr": {
+    "deger": 236.51496710357816,
+    "aralik": "15m",
+    "mumSayisi": 500,
+    "sonMumMs": 1790931600000
+   },
+   "plan": {
+    "giris": 86230.01,
+    "tp": 86703.03993420715,
+    "sl": 85993.49503289642,
+    "adet": 0.24465521798645687,
+    "hedefNetP1x": 7342,
+    "stopNetP1x": -10000,
+    "ucretTpP1x": 4231,
+    "ucretSlP1x": 4214
+   }
+  },
+  "offline": {
+   "ders": "P12",
+   "sembol": "BTCUSDT",
+   "canli": null,
+   "atr": {
+    "deger": 236.51496710357816,
+    "aralik": "15m",
+    "mumSayisi": 500,
+    "sonMumMs": 1790931600000
+   },
+   "plan": null
+  },
+  "atrYok": {
+   "ders": "P12",
+   "sembol": "BTCUSDT",
+   "canli": {
+    "fiyat": 86230.01,
+    "zaman": "2026-10-02T09:15:01.899Z"
+   },
+   "atr": null,
+   "plan": null
+  }
+ },
+ "gorunur": {
+  "acik": {
+   "ders": "P12",
+   "faz": "pozisyon",
+   "sembol": "BTCUSDT",
+   "yon": "LONG",
+   "atr": 160.23830817414046,
+   "giris": 77455.77,
+   "girisMs": 1793750400999,
+   "tp": 77776.24661634829,
+   "sl": 77295.53169182586,
+   "bitisMs": null,
+   "pencereBitisMs": null,
+   "baslangic": null,
+   "iz": null,
+   "plan": {
+    "hedefNetP1x": 5246,
+    "stopNetP1x": -10000,
+    "rrBrut": 2,
+    "rrNet": 0.5246033347012635,
+    "basaBas": {
+     "d": 155.0666066066066,
+     "p": 0.20020020020020018,
+     "x": 0.9677249365244579
+    }
+   },
+   "canli": {
+    "fiyat": 77455.77,
+    "zamanMs": 1793750700699,
+    "acik": {
+     "brutP1x": 0,
+     "ucretP1x": 4918,
+     "netP1x": -4918,
+     "R": null
+    },
+    "simdiGirersen": null,
+    "birakSonrasiAtr": null
+   },
+   "iv": null,
+   "ucretOrani": null,
+   "kapatIstegiMs": null,
+   "olay": null
+  },
+  "kapatIstegi": {
+   "ders": "P12",
+   "faz": "pozisyon",
+   "sembol": "BTCUSDT",
+   "yon": "LONG",
+   "atr": 160.23830817414046,
+   "giris": 77455.77,
+   "girisMs": 1793750400999,
+   "tp": 77776.24661634829,
+   "sl": 77295.53169182586,
+   "bitisMs": null,
+   "pencereBitisMs": null,
+   "baslangic": null,
+   "iz": null,
+   "plan": {
+    "hedefNetP1x": 5246,
+    "stopNetP1x": -10000,
+    "rrBrut": 2,
+    "rrNet": 0.5246033347012635,
+    "basaBas": {
+     "d": 155.0666066066066,
+     "p": 0.20020020020020018,
+     "x": 0.9677249365244579
+    }
+   },
+   "canli": {
+    "fiyat": 77455.77,
+    "zamanMs": 1793750700699,
+    "acik": {
+     "brutP1x": 0,
+     "ucretP1x": 4918,
+     "netP1x": -4918,
+     "R": null
+    },
+    "simdiGirersen": null,
+    "birakSonrasiAtr": null
+   },
+   "iv": null,
+   "ucretOrani": null,
+   "kapatIstegiMs": 1793750700999,
+   "olay": null
+  },
+  "offline": {
+   "ders": "P12",
+   "faz": "pozisyon",
+   "sembol": "BTCUSDT",
+   "yon": "LONG",
+   "atr": 160.23830817414046,
+   "giris": 77455.77,
+   "girisMs": 1793750400999,
+   "tp": 77776.24661634829,
+   "sl": 77295.53169182586,
+   "bitisMs": null,
+   "pencereBitisMs": null,
+   "baslangic": null,
+   "iz": null,
+   "plan": {
+    "hedefNetP1x": 5246,
+    "stopNetP1x": -10000,
+    "rrBrut": 2,
+    "rrNet": 0.5246033347012635,
+    "basaBas": {
+     "d": 155.0666066066066,
+     "p": 0.20020020020020018,
+     "x": 0.9677249365244579
+    }
+   },
+   "canli": null,
+   "iv": null,
+   "ucretOrani": null,
+   "kapatIstegiMs": null,
+   "olay": null
+  }
+ },
+ "girisDolumu": {
+  "zaman": "2026-11-04T00:00:00.999Z",
+  "fiyat": "77455.77",
+  "adet": "0.317471",
+  "yon": "BUY",
+  "ucretP1x": 2459,
+  "kaynak": "canli-1s"
+ },
+ "kapanan": {
+  "sonraCozuldu": {
+   "tur": {
+    "durum": "KAPANDI",
+    "netP1x": -4340,
+    "ucretP1x": 4919,
+    "sonuc": {
+     "cikis": 77474.01,
+     "cikisNedeni": "HAND",
+     "cikisKaynagi": "gecmis-aggTrades:4105743812",
+     "cikisFiyatiKurali": "ornek",
+     "yaklasik": false,
+     "cikisMs": 1793750701100,
+     "ders": "P12",
+     "res": "HAND",
+     "entry": 77455.77,
+     "atr": 160.23830817414046,
+     "a": 2,
+     "b": 1,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "qty": 0.3174707890922214,
+     "brutP1x": 579,
+     "ucretP1x": 4919,
+     "nTpP1x": 5246,
+     "nSlP1x": -10000,
+     "rrG": 2,
+     "rrN": 0.5246033347012635,
+     "basaBas": {
+      "d": 155.0666066066066,
+      "p": 0.20020020020020018,
+      "x": 0.9677249365244579
+     },
+     "t0": 1793750400999,
+     "t1": 1793750701100,
+     "sureS": 300.101,
+     "kapatIstegiMs": 1793750700999,
+     "izleme": {
+      "tp": 77776.24661634829,
+      "sl": 77295.53169182586
+     }
+    },
+    "dolumlar": [
+     {
+      "zaman": "2026-11-04T00:00:00.999Z",
+      "fiyat": "77455.77",
+      "adet": "0.317471",
+      "yon": "BUY",
+      "ucretP1x": 2459,
+      "kaynak": "canli-1s"
+     },
+     {
+      "zaman": "2026-11-04T00:05:01.100Z",
+      "fiyat": "77474.01",
+      "adet": "0.317471",
+      "yon": "SELL",
+      "ucretP1x": 2460,
+      "kaynak": "gecmis-aggTrades:4105743812"
+     }
+    ]
+   },
+   "karne": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "hw": null,
+    "hl": 300101,
+    "oran": null,
+    "h": 1,
+    "hwN": 0,
+    "hlN": 1,
+    "hwTp": 0,
+    "hwBitti": 0,
+    "hwIzleniyor": 0,
+    "hwVoid": 0,
+    "hlSl": 1,
+    "hlBitti": 1,
+    "hlIzleniyor": 0,
+    "hlVoid": 0,
+    "izleniyor": 0,
+    "brutP1x": 579,
+    "ucretP1x": 4919,
+    "netP1x": -4340,
+    "void": 0,
+    "kalan": 9,
+    "turlar": [
+     {
+      "i": 1,
+      "res": "HAND",
+      "sureS": 300.101,
+      "netP1x": -4340,
+      "sonra": "SL",
+      "sonraMs": 1793751474006
+     }
+    ],
+    "sonTur": {
+     "i": 1,
+     "res": "HAND",
+     "cikis": 77474.01,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "sonra": "SL",
+     "sonraMs": 1793751474006
+    },
+    "cumle": null
+   }
+  },
+  "izleniyor": {
+   "tur": {
+    "durum": "KAPANDI",
+    "netP1x": -4340,
+    "ucretP1x": 4919,
+    "sonuc": {
+     "cikis": 77474.01,
+     "cikisNedeni": "HAND",
+     "cikisKaynagi": "gecmis-aggTrades:4105743812",
+     "cikisFiyatiKurali": "ornek",
+     "yaklasik": false,
+     "cikisMs": 1793750701100,
+     "ders": "P12",
+     "res": "HAND",
+     "entry": 77455.77,
+     "atr": 160.23830817414046,
+     "a": 2,
+     "b": 1,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "qty": 0.3174707890922214,
+     "brutP1x": 579,
+     "ucretP1x": 4919,
+     "nTpP1x": 5246,
+     "nSlP1x": -10000,
+     "rrG": 2,
+     "rrN": 0.5246033347012635,
+     "basaBas": {
+      "d": 155.0666066066066,
+      "p": 0.20020020020020018,
+      "x": 0.9677249365244579
+     },
+     "t0": 1793750400999,
+     "t1": 1793750701100,
+     "sureS": 300.101,
+     "kapatIstegiMs": 1793750700999,
+     "izleme": {
+      "tp": 77776.24661634829,
+      "sl": 77295.53169182586
+     }
+    },
+    "dolumlar": [
+     {
+      "zaman": "2026-11-04T00:00:00.999Z",
+      "fiyat": "77455.77",
+      "adet": "0.317471",
+      "yon": "BUY",
+      "ucretP1x": 2459,
+      "kaynak": "canli-1s"
+     },
+     {
+      "zaman": "2026-11-04T00:05:01.100Z",
+      "fiyat": "77474.01",
+      "adet": "0.317471",
+      "yon": "SELL",
+      "ucretP1x": 2460,
+      "kaynak": "gecmis-aggTrades:4105743812"
+     }
+    ]
+   },
+   "karne": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "hw": null,
+    "hl": 300101,
+    "oran": null,
+    "h": 1,
+    "hwN": 0,
+    "hlN": 1,
+    "hwTp": 0,
+    "hwBitti": 0,
+    "hwIzleniyor": 0,
+    "hwVoid": 0,
+    "hlSl": 0,
+    "hlBitti": 0,
+    "hlIzleniyor": 1,
+    "hlVoid": 0,
+    "izleniyor": 1,
+    "brutP1x": 579,
+    "ucretP1x": 4919,
+    "netP1x": -4340,
+    "void": 0,
+    "kalan": 9,
+    "turlar": [
+     {
+      "i": 1,
+      "res": "HAND",
+      "sureS": 300.101,
+      "netP1x": -4340,
+      "sonra": null,
+      "sonraMs": null
+     }
+    ],
+    "sonTur": {
+     "i": 1,
+     "res": "HAND",
+     "cikis": 77474.01,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "sonra": null,
+     "sonraMs": null
+    },
+    "cumle": null
+   }
+  },
+  "sonraVoid": {
+   "tur": {
+    "durum": "KAPANDI",
+    "netP1x": -4340,
+    "ucretP1x": 4919,
+    "sonuc": {
+     "cikis": 77474.01,
+     "cikisNedeni": "HAND",
+     "cikisKaynagi": "gecmis-aggTrades:4105743812",
+     "cikisFiyatiKurali": "ornek",
+     "yaklasik": false,
+     "cikisMs": 1793750701100,
+     "ders": "P12",
+     "res": "HAND",
+     "entry": 77455.77,
+     "atr": 160.23830817414046,
+     "a": 2,
+     "b": 1,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "qty": 0.3174707890922214,
+     "brutP1x": 579,
+     "ucretP1x": 4919,
+     "nTpP1x": 5246,
+     "nSlP1x": -10000,
+     "rrG": 2,
+     "rrN": 0.5246033347012635,
+     "basaBas": {
+      "d": 155.0666066066066,
+      "p": 0.20020020020020018,
+      "x": 0.9677249365244579
+     },
+     "t0": 1793750400999,
+     "t1": 1793750701100,
+     "sureS": 300.101,
+     "kapatIstegiMs": 1793750700999,
+     "izleme": {
+      "tp": 77776.24661634829,
+      "sl": 77295.53169182586
+     }
+    },
+    "dolumlar": [
+     {
+      "zaman": "2026-11-04T00:00:00.999Z",
+      "fiyat": "77455.77",
+      "adet": "0.317471",
+      "yon": "BUY",
+      "ucretP1x": 2459,
+      "kaynak": "canli-1s"
+     },
+     {
+      "zaman": "2026-11-04T00:05:01.100Z",
+      "fiyat": "77474.01",
+      "adet": "0.317471",
+      "yon": "SELL",
+      "ucretP1x": 2460,
+      "kaynak": "gecmis-aggTrades:4105743812"
+     }
+    ]
+   },
+   "karne": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "hw": null,
+    "hl": 300101,
+    "oran": null,
+    "h": 1,
+    "hwN": 0,
+    "hlN": 1,
+    "hwTp": 0,
+    "hwBitti": 0,
+    "hwIzleniyor": 0,
+    "hwVoid": 0,
+    "hlSl": 0,
+    "hlBitti": 0,
+    "hlIzleniyor": 0,
+    "hlVoid": 1,
+    "izleniyor": 0,
+    "brutP1x": 579,
+    "ucretP1x": 4919,
+    "netP1x": -4340,
+    "void": 0,
+    "kalan": 9,
+    "turlar": [
+     {
+      "i": 1,
+      "res": "HAND",
+      "sureS": 300.101,
+      "netP1x": -4340,
+      "sonra": "VOID",
+      "sonraMs": 1793750706100
+     }
+    ],
+    "sonTur": {
+     "i": 1,
+     "res": "HAND",
+     "cikis": 77474.01,
+     "tp": 77776.24661634829,
+     "sl": 77295.53169182586,
+     "sonra": "VOID",
+     "sonraMs": 1793750706100
+    },
+    "cumle": null
+   }
+  }
+ }
+}
