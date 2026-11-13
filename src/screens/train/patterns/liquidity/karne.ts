@@ -18,10 +18,10 @@ export type BookRow = { label: string; parts: Part[] }
 export type Trace = { guess: number; fill: number }
 export type PairCard = { symbol: string; spread: string | null; score: Part; rows: BookRow[]; trace: Trace | null }
 export type ScaleTick = { text: string; at: number }
-export type RoundBook = { title: string; filled: string; pairs: PairCard[]; summary: BookRow[]; lock: string; done: string; scale: ScaleTick[] }
+export type RoundBook = { title: string; filled: string; pairs: PairCard[]; overview: BookRow[]; lock: string; done: string; scale: ScaleTick[] }
 // The words: `t` reads a catalog key with i18next options (train namespace by default), `lang` the money language.
 export type Words = { lang: MoneyLang; t: (key: string, opts?: Record<string, unknown>) => string }
-export type RoundInput = { seq: number; symbol: string; targetRounds: number | null; campaignScores: readonly number[]; slipFloor: number | null; lockSec: number | null; ladder: readonly number[]; timeZone?: string }
+export type RoundInput = { seq: number; symbol: string; targetRounds: number | null; campaignScores: readonly number[]; slipFloor: number | null; lockSec: number | null; steps: readonly number[]; timeZone?: string }
 
 type Obj = Record<string, unknown>
 const obj = (v: unknown): Obj | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : null)
@@ -76,7 +76,7 @@ export const ladderOf = (v: unknown): number[] =>
         .filter((n) => Number.isFinite(n))
     : []
 
-// The closed round's book. Null when the result carries no pair.
+// The closed round's book (the summary rows are `overview`). Null when the result carries no pair.
 export function roundBook(result: unknown, input: RoundInput, w: Words): RoundBook | null {
   const s = obj(result)
   const raw = Array.isArray(s?.semboller) ? s!.semboller : null
@@ -97,7 +97,7 @@ export function roundBook(result: unknown, input: RoundInput, w: Words): RoundBo
   const same = shown.length === serverOrder.length && new Set(shown).size === new Set(serverOrder).size && shown.every((x) => bySym.has(x))
   const order = same ? shown : serverOrder
   const floor = input.slipFloor ?? 0.001
-  const ends = input.ladder.filter((x) => x > 0)
+  const ends = input.steps.filter((x) => x > 0)
   const lo = ends.length ? Math.log10(Math.min(...ends)) : null
   const hi = ends.length ? Math.log10(Math.max(...ends)) : null
   const at = (d: number): number | null => {
@@ -142,15 +142,15 @@ export function roundBook(result: unknown, input: RoundInput, w: Words): RoundBo
   const score = num(s.puan)
   const cap = num(s.puanTavani)
   const right = bool(s.sira)
-  const summary: BookRow[] = [
+  const overview: BookRow[] = [
     { label: w.t('p07.karne.turPuani'), parts: [{ text: `${score == null ? '—' : whole(score, l)}/${cap == null ? '—' : whole(cap, l)}`, role: 'metin' }] },
     { label: w.t('p07.karne.sira'), parts: [right == null ? { text: '—', role: 'soluk' } : right ? { text: w.t('p07.karne.dogru'), role: 'veri' } : { text: w.t('p07.karne.yanlis'), role: 'zarar' }] },
   ]
-  if (input.campaignScores.length) summary.push({ label: w.t('etiket.sefer'), parts: [{ text: input.campaignScores.map((n) => whole(n, l)).join(' · '), role: 'metin' }] })
+  if (input.campaignScores.length) overview.push({ label: w.t('etiket.sefer'), parts: [{ text: input.campaignScores.map((n) => whole(n, l)).join(' · '), role: 'metin' }] })
   const n = String(input.seq)
   const target = input.targetRounds == null ? '—' : String(input.targetRounds)
   // W4: the trace axis is frame 2's axis in one form (sunum.ts `axisLabel`): EN `.01 · .1 · 1%` · TR `%0,01 · %0,1 · %1`.
-  const marks = input.ladder.filter((d) => d === 0.01 || d === 0.1 || d === 1)
+  const marks = input.steps.filter((d) => d === 0.01 || d === 0.1 || d === 1)
   const scale = marks.flatMap((d) => {
     const a = at(d)
     return a == null ? [] : [{ text: axisLabel(d, d === marks[marks.length - 1], l), at: a }]
@@ -159,7 +159,7 @@ export function roundBook(result: unknown, input: RoundInput, w: Words): RoundBo
     title: w.t('p07.karne.baslik', { p1: n }),
     filled: w.t('p07.karne.dolum', { p1: clock(num(s.dolumMs), input.timeZone) }),
     pairs,
-    summary,
+    overview,
     lock: w.t('p07.karne.kilit', { p1: clock(num(s.kilitMs), input.timeZone), p2: input.lockSec == null ? '—' : whole(input.lockSec, l) }),
     done: w.t('p07.karne.tamam', { p1: n, p2: target }),
     scale,

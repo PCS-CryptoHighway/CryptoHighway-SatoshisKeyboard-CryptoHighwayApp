@@ -26,10 +26,10 @@ export function Scorecard({ lesson, campaign, round }: { lesson: LessonDetail; c
       <div className="flex flex-col gap-1.5" data-train-scorecard>
         {money && round && round.netP1x != null && (
           <>
-            {/* P04: the closed round's zones above its gross → fee → net (iOS SKKarne › SKBolgeKarnesi, pilot K4). */}
-            {round.pattern === 'bolge' && <ZoneRoundTable round={round} />}
             {/* P07: the closed round's book + guess-vs-book trace (iOS SKKarne › SKP07TurDefteri, pilot frames 3 · 4). */}
             {round.pattern === 'likidite' && <P07RoundBook round={round} campaign={campaign} lesson={lesson} />}
+            {/* P04: the closed round's zones above its gross → fee → net (iOS SKKarne › SKBolgeKarnesi, pilot K4). */}
+            {round.pattern === 'bolge' && <ZoneRoundTable round={round} />}
             <RoundResult round={round} net={round.netP1x} />
             <div className="h-px bg-line" />
           </>

@@ -30,7 +30,7 @@ export function bookOf(round: Round, campaign: Campaign, lesson: LessonDetail | 
       const p = num(r.result?.puan)
       return p == null ? [] : [p]
     })
-  return roundBook(round.result, { seq: round.seq, symbol: round.symbol, targetRounds: campaign.targetRounds, campaignScores: scores, slipFloor: constNum(lesson?.constants, 'KAYMA_TABAN'), lockSec: constNum(lesson?.constants, 'KILIT_SN'), ladder: ladderOf(lesson?.constants?.MERDIVEN?.value), timeZone }, w)
+  return roundBook(round.result, { seq: round.seq, symbol: round.symbol, targetRounds: campaign.targetRounds, campaignScores: scores, slipFloor: constNum(lesson?.constants, 'KAYMA_TABAN'), lockSec: constNum(lesson?.constants, 'KILIT_SN'), steps: ladderOf(lesson?.constants?.MERDIVEN?.value), timeZone }, w)
 }
 
 function Parts({ parts }: { parts: BookRow['parts'] }) {
@@ -91,8 +91,8 @@ function TraceBar({ trace, scale }: { trace: Trace; scale: readonly ScaleTick[] 
   return (
     <div ref={host} aria-hidden className="relative h-[22px] w-full" data-p07-trace>
       <div className="absolute inset-x-0 top-[6px] h-px bg-line" />
-      <div className="absolute top-0 h-[11px] w-0.5 bg-amber" style={{ left: `calc(${trace.guess * 100}% - 1px)` }} data-p07-trace-guess />
-      <div className="absolute top-0 h-[11px] w-0.5 bg-ember" style={{ left: `calc(${trace.fill * 100}% - 1px)` }} data-p07-trace-fill />
+      <div className="absolute top-0 h-[11px] w-0.5 bg-amber" style={{ left: Math.max(0, trace.guess * w - 1) }} data-p07-trace-guess />
+      <div className="absolute top-0 h-[11px] w-0.5 bg-ember" style={{ left: Math.max(0, trace.fill * w - 1) }} data-p07-trace-fill />
       {w > 0 &&
         shown.map((o) => (
           <span key={o.text} className="absolute top-[12px] -translate-x-1/2 whitespace-nowrap text-[9px] tabular-nums text-amber-dim" style={{ left: Math.min(w - 2, Math.max(2, o.at * w)) }}>
@@ -108,7 +108,7 @@ export function P07RoundBook({ round, campaign, lesson }: { round: Round; campai
   const w = useWords()
   const d = bookOf(round, campaign, lesson, w)
   if (!d) return null
-  const score = d.summary[0]?.parts[0]?.text
+  const score = d.overview[0]?.parts[0]?.text
   return <RoundBookView d={d} score={score ?? null} />
 }
 
@@ -125,7 +125,7 @@ export function RoundBookView({ d, score }: { d: RoundBook; score: string | null
         <PairBox key={p.symbol} p={p} />
       ))}
       <div className="flex flex-col gap-1">
-        {d.summary.map((r, i) => (
+        {d.overview.map((r, i) => (
           <BookLine key={i} row={r} />
         ))}
       </div>

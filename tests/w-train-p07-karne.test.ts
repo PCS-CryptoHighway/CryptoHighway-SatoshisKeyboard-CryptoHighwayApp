@@ -58,7 +58,7 @@ const words = (l: 'en' | 'tr'): Words => {
 }
 const S = FIX.sabitler
 const book = (turn: Turn, l: 'en' | 'tr'): RoundBook =>
-  roundBook(turn.sonuc, { seq: turn.sira, symbol: turn.sembol, targetRounds: S.TUR as number, campaignScores: [turn.sonuc.puan as number], slipFloor: S.KAYMA_TABAN as number, lockSec: S.KILIT_SN as number, ladder: ladderOf(S.MERDIVEN), timeZone: 'UTC' }, words(l))!
+  roundBook(turn.sonuc, { seq: turn.sira, symbol: turn.sembol, targetRounds: S.TUR as number, campaignScores: [turn.sonuc.puan as number], slipFloor: S.KAYMA_TABAN as number, lockSec: S.KILIT_SN as number, steps: ladderOf(S.MERDIVEN), timeZone: 'UTC' }, words(l))!
 const text = (r: { parts: { text: string }[] }) => r.parts.map((p) => p.text).join('')
 
 describe(`K1 the pilot's own screen, EN (iOS fixture @ ${REF}: Server S-P07 on real Binance books)`, () => {
@@ -86,8 +86,8 @@ describe(`K1 the pilot's own screen, EN (iOS fixture @ ${REF}: Server S-P07 on r
           eq(`${p.symbol} ${label}`, pilot(e[label]!), p.rows[i] && text(p.rows[i]!))
         })
       }
-      eq('ROUND SCORE', b.puanMetni, text(d.summary[0]!))
-      eq('ORDER', b.sira ? 'right' : 'wrong', text(d.summary[1]!))
+      eq('ROUND SCORE', b.puanMetni, text(d.overview[0]!))
+      eq('ORDER', b.sira ? 'right' : 'wrong', text(d.overview[1]!))
       expect(got).toEqual(want)
     })
   }
@@ -107,7 +107,7 @@ describe('K2 the iOS guard TR expectations and its inline cases', () => {
   it('K2b TR round 1: cards (TR_TUR1) and summary (TR_OZET1), read from the guard', () => {
     const d = tr1()
     for (const p of d.pairs.filter((x) => x.symbol in guardData.tr)) expect([p.spread, p.score.text, ...p.rows.map(text)], p.symbol).toEqual(guardData.tr[p.symbol])
-    expect(d.summary.map((r) => [r.label, text(r)])).toEqual(guardData.trSummary)
+    expect(d.overview.map((r) => [r.label, text(r)])).toEqual(guardData.trSummary)
   })
   it('K2c title · filled · lock · done, EN + TR (UTC)', () => {
     const e = en1()
