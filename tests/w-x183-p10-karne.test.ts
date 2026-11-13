@@ -232,6 +232,9 @@ describe('K4 drawn EN + TR', () => {
       for (const key of ['p10.tablo.baslik', 'p10.defter.baslik', 'p10.karne.baslik', 'p10.karne.kazandi', 'p10.karne.evet']) expect(ended).toContain(w.t(key).replace(/'/g, '&#x27;'))
       expect(ended).toContain('data-p10-karne-row="defter"')
       expect(ended).toContain('+12')
+      // 375 px frame (X183 kare): the pair is never cut — no `truncate` on a table / ledger row; the ledger row wraps.
+      for (const row of ended.match(/data-p10-karne-row="(tablo|defter)"[\s\S]*?<\/div>/g) ?? []) expect(row).not.toContain('truncate')
+      expect(ended).toMatch(/flex-wrap[^"]*" data-p10-karne-row="defter"/)
       const ara = FIX.durumlar.find((d) => d.ad === 'ara')!.karne
       const running = renderToStaticMarkup(createElement(P10Scorecard, { lesson, campaign: campaign(ara, 'ACIK'), scorecard: ara }))
       expect(running).not.toContain('data-p10-karne-row="defter"') // Z1: the play surface owns the ledger

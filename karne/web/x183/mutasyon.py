@@ -37,6 +37,7 @@ MUTATIONS = [
     ("X-O", "RED", "VOID in the text role", None, None, [(K, "void: { text: num(d.void) != null ? whole(num(d.void)!, w) : '—', role: 'soluk' }", "void: { text: num(d.void) != null ? whole(num(d.void)!, w) : '—', role: 'metin' }")]),
     ("X-P", "RED", "the running section shown with no guess", None, None, [(V, "if (!p10ScorecardShown(open, scorecard)) return null", "if (false) return null")]),
     ("X-Q", "RED", "the section's ledger ignores Z1", None, None, [(V, "{ledgerShown(open) && (", "{true && (")]),
+    ("X-Y", "RED", "the ledger pair cut at 375 px", None, None, [(V, '<span className="shrink-0 whitespace-nowrap text-xs text-fg">{r.pair}', '<span className="min-w-0 flex-1 truncate text-xs text-fg">{r.pair}')]),
     ("X-R", "RED", "the badge follows the placeholder symbol", None, None, [(L, "const a = badgeCoin(readBinary(round.visible))", "const a = null as string | null")]),
     ("X-S", "RED", "the strip counter counts with no round", None, None, [(L, "const s = stripCount(g, round != null, roundSize)", "const s = stripCount(g, false, roundSize)")]),
     ("X-T", "RED", "the strip label without the pair", None, None, [(L, "label: pair ? pairText(pair.a, pair.b) : null", "label: null")]),

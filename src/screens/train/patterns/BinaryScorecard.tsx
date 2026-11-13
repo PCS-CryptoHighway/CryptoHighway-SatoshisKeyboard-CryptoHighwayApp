@@ -56,19 +56,20 @@ export function P10Scorecard({ campaign, scorecard }: PatternScorecardProps) {
     <div className="flex flex-col gap-2" data-p10-scorecard>
       <div className="flex flex-col gap-1" data-p10-karne="tablo">
         <span className="truncate text-xs text-fg">{w.t('p10.tablo.baslik')}</span>
-        <div className="flex items-center gap-1.5">
+        {/* 375 px: the pair is never cut — 40 px number columns (wide enough for «+0,94») leave it room. */}
+        <div className="flex items-center gap-1">
           <span className={`min-w-0 flex-1 ${LABEL}`}>{w.t('p10.tablo.cift')}</span>
           {cols.map((c) => (
-            <span key={c} className="w-11 shrink-0 text-right text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">
+            <span key={c} className="w-10 shrink-0 text-right text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">
               {c}
             </span>
           ))}
         </div>
         {k4.table.map((r, i) => (
-          <div key={i} className="flex items-center gap-1.5" data-p10-karne-row="tablo">
-            <span className="min-w-0 flex-1 truncate text-xs text-fg">{r.pair}</span>
+          <div key={i} className="flex items-center gap-1" data-p10-karne-row="tablo">
+            <span className="min-w-0 flex-1 whitespace-nowrap text-xs text-fg">{r.pair}</span>
             {r.cells.map((c, j) => (
-              <span key={j} className={`w-11 shrink-0 text-right text-xs tabular-nums ${ROLE[c.role]} ${c.role === 'veri' ? 'font-bold' : ''}`}>
+              <span key={j} className={`w-10 shrink-0 text-right text-xs tabular-nums ${ROLE[c.role]} ${c.role === 'veri' ? 'font-bold' : ''}`}>
                 {c.text}
               </span>
             ))}
@@ -86,11 +87,14 @@ export function P10Scorecard({ campaign, scorecard }: PatternScorecardProps) {
               <Chip cell={{ text: k4.roundBadge, role: 'soluk' }} />
             </div>
             {k4.ledger.map((r, i) => (
-              <div key={i} className="flex items-baseline gap-2 py-0.5" data-p10-karne-row="defter">
+              // 375 px: time + pair stay whole; when the row is too narrow the value and the mark wrap to a second line.
+              <div key={i} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5" data-p10-karne-row="defter">
                 <span className="shrink-0 text-xs tabular-nums text-amber-dim">{r.time}</span>
-                <span className="min-w-0 flex-1 truncate text-xs text-fg">{r.pair}</span>
-                <span className={`shrink-0 text-xs tabular-nums ${ROLE[r.value.role]}`}>{r.value.text}</span>
-                {r.result.text === '—' ? <span className="shrink-0 text-xs text-amber-dim">—</span> : <Chip cell={r.result} />}
+                <span className="shrink-0 whitespace-nowrap text-xs text-fg">{r.pair}</span>
+                <span className="ml-auto flex shrink-0 items-baseline gap-2">
+                  <span className={`shrink-0 text-xs tabular-nums ${ROLE[r.value.role]}`}>{r.value.text}</span>
+                  {r.result.text === '—' ? <span className="shrink-0 text-xs text-amber-dim">—</span> : <Chip cell={r.result} />}
+                </span>
               </div>
             ))}
             {k4.ledgerEmpty && <p className="text-xs text-amber-dim">{k4.ledgerEmpty}</p>}
