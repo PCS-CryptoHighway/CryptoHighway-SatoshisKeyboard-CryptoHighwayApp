@@ -268,6 +268,17 @@ export function LiveResultRows({ open }: { open: OpenResult | null }) {
   )
 }
 
+// The break-even row carries three parts ($ · % · ATR): at 375 px the row wraps instead of cutting its label (the 574
+// ledger precedent: iOS shrinks, the web wraps; no piece is cut).
+function WrapRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+      <span className="text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
+      <span className="ml-auto text-right text-xs tabular-nums text-data">{value}</span>
+    </div>
+  )
+}
+
 /** The locked plan: RISK : REWARD «1 : x» (gross) · R:R · NET · BREAK-EVEN MOVE. */
 export function PlanRows({ plan }: { plan: Plan }) {
   const { t } = useTranslation('train')
@@ -275,7 +286,7 @@ export function PlanRows({ plan }: { plan: Plan }) {
     <div className="flex flex-col gap-1" data-plan>
       <Row label={t('p01.rr')} value={rrText(plan.rrBrut)} />
       <Row label={t('p01.rrNet')} value={plan.rrNet == null ? '—' : rrText(plan.rrNet)} />
-      <Row label={upper(t('terminal:karne.basaBas'))} value={breakEven(plan.basaBas.d, plan.basaBas.p, plan.basaBas.x)} valueClass="text-data" />
+      <WrapRow label={upper(t('terminal:karne.basaBas'))} value={breakEven(plan.basaBas.d, plan.basaBas.p, plan.basaBas.x)} />
     </div>
   )
 }
