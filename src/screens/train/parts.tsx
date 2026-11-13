@@ -4,7 +4,7 @@ import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
 import { i18n, useTranslation } from '../../i18n'
 import { currentLang } from '../../i18n/lang'
-import type { CampaignState, LessonCard, LessonDetail, LessonKind, PlayerState, RoundState, TrainFailure } from '../../api/train'
+import { isHata409, type CampaignState, type LessonCard, type LessonDetail, type LessonKind, type PlayerState, type RoundState, type TrainFailure } from '../../api/train'
 import { tpSlPlayable } from './patterns/tp-sl-tur/kip'
 import { zamanaYaymaPlayable } from './patterns/zamana-yayma/kip'
 import { AccountGate } from '../../components/wallet/AccountGate'
@@ -119,17 +119,10 @@ export function useTrainWords() {
       (({ BEKLIYOR: t('durum.bekliyor'), ACIK: t('durum.acik'), KAPANDI: t('durum.bitti'), KACIRILDI_GECERLI: t('durum.kacirildiGecerli'), KACIRILDI_HATA: t('durum.kacirildiHata'), VOID: t('durum.void') , SURESI_DOLDU: t('durum.suresiDoldu') } as Record<string, string>)[s] ?? UNKNOWN_WORD),
     campaign: (s: CampaignState): string => ({ ACIK: t('durum.acik'), BITTI: t('durum.bitti'), IFLAS: t('durum.iflas'), VOID: t('durum.void'), SURESI_DOLDU: t('durum.suresiDoldu') } as Record<string, string>)[s] ?? UNKNOWN_WORD,
     failure: (f: TrainFailure, lockedCondition: string | null = null) => {
+      if (f === 'LESSON_LOCKED') return lockedCondition ?? t('hata.LESSON_LOCKED')
+      // X175: every named 409 (api/train.ts HATA_409) and the 400 INVALID_DECISION say their own catalogue line.
+      if (isHata409(f) || f === 'INVALID_DECISION') return t(`hata.${f}`)
       switch (f) {
-        case 'LESSON_LOCKED':
-          return lockedCondition ?? t('hata.LESSON_LOCKED')
-        case 'MARKET_OFFLINE':
-        case 'WINDOW_CLOSED':
-        case 'ROUND_CLOSED':
-        case 'CAMPAIGN_CLOSED':
-        case 'INVALID_DECISION':
-        case 'BOX_CHANGED':
-        case 'PENCERE_ESKI':
-          return t(`hata.${f}`)
         case 'notReady':
         case 'notFound':
           return t('kok.kapali')

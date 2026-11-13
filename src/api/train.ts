@@ -384,17 +384,17 @@ export const fetchPreview = <T>(campaignId: string, query: Readonly<Record<strin
 export const newRoundKey = () => globalThis.crypto.randomUUID().replace(/-/g, '')
 
 // ── the one line a failure says (iOS SKTrainHatasi.sinifla) ─────────────────────────────────────────────────
+// X175: the 409 answers the server names, one table — each says its own catalogue line `train:hata.<KOD>` (EN + TR, pinned
+// in tests/w-x175-istek-reddi.test.ts). An answer, never a lost request: no retry, the idempotency key is released.
+//   MARKET_OFFLINE · LESSON_LOCKED (its condition first, parts.tsx) · WINDOW_CLOSED · ROUND_CLOSED · CAMPAIGN_CLOSED
+//   BOX_CHANGED (P09, iOS .kutuDegisti) · PENCERE_ESKI (P10, iOS .pencereEski) · KART_ACIK · PENCERE_KULLANILDI (P18, iOS
+//   .kartAcik · .pencereKullanildi). A 409 whose code is not here (and not one of the own-line codes below) → 'refused'.
+export const HATA_409 = ['MARKET_OFFLINE', 'LESSON_LOCKED', 'WINDOW_CLOSED', 'ROUND_CLOSED', 'CAMPAIGN_CLOSED', 'BOX_CHANGED', 'PENCERE_ESKI', 'KART_ACIK', 'PENCERE_KULLANILDI'] as const
+export type Hata409 = (typeof HATA_409)[number]
+export const isHata409 = (c: string | null | undefined): c is Hata409 => c != null && (HATA_409 as readonly string[]).includes(c)
 export type TrainFailure =
-  | 'MARKET_OFFLINE'
-  | 'LESSON_LOCKED'
-  | 'WINDOW_CLOSED'
-  | 'ROUND_CLOSED'
-  | 'CAMPAIGN_CLOSED'
+  | Hata409
   | 'INVALID_DECISION'
-  // P09 (iOS SKTrainHatasi.kutuDegisti): the box on screen is not the box the server would lock — an answer, not a lost request.
-  | 'BOX_CHANGED'
-  // P10 (iOS SKTrainHatasi.pencereEski): the lock's window is not today's any more — an answer, the preview is read again.
-  | 'PENCERE_ESKI'
   | 'notReady'
   | 'notFound'
   | 'closed'
@@ -408,10 +408,8 @@ export type TrainFailure =
   | 'offline'
 export function trainFailure(r: Extract<ApiResult<unknown>, { ok: false }>): TrainFailure {
   const c = r.code
-  if (r.status === 409 && (c === 'MARKET_OFFLINE' || c === 'LESSON_LOCKED' || c === 'WINDOW_CLOSED' || c === 'ROUND_CLOSED' || c === 'CAMPAIGN_CLOSED')) return c
+  if (r.status === 409 && isHata409(c)) return c
   if (r.status === 400 && c === 'INVALID_DECISION') return c
-  if (r.status === 409 && c === 'BOX_CHANGED') return c
-  if (r.status === 409 && c === 'PENCERE_ESKI') return c
   if (r.status === 409 && c === 'LESSON_NOT_READY') return 'notReady'
   if (r.status === 404 && (c === 'LESSON_NOT_FOUND' || c === 'CAMPAIGN_NOT_FOUND' || c === 'ROUND_NOT_FOUND' || c === 'PREVIEW_NOT_FOUND')) return 'notFound'
   if (r.status === 404 && !c) return 'closed'

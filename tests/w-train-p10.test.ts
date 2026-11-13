@@ -372,7 +372,9 @@ describe('T1e 409 PENCERE_ESKI = iOS SKTrainHatasi.pencereEski (api/train.ts · 
     expect(refusalOf(r as never)).toBeNull()
     const a = FIX.hata.find((x) => x.govde.code === 'PENCERE_ESKI')!
     expect(refusalText(trainFailure({ ok: false, reason: 'refused', status: a.status, code: a.govde.code } as never), null, TR)).toEqual({ text: TR.t('hata.PENCERE_ESKI'), loss: false })
-    expect(read('src/screens/train/parts.tsx')).toMatch(/case 'BOX_CHANGED':\n\s*case 'PENCERE_ESKI':\n\s*return t\(`hata\.\$\{f\}`\)/)
+    // X175: the named 409s are one table (api/train.ts HATA_409), each its own `hata.<KOD>` line.
+    expect(read('src/api/train.ts')).toMatch(/export const HATA_409 = \[[^\]]*'PENCERE_ESKI'/)
+    expect(read('src/screens/train/parts.tsx')).toContain('if (isHata409(f) || f === \'INVALID_DECISION\') return t(`hata.${f}`)')
   })
   it('the idempotency key is released (only a lost request keeps it); only the 409 answer is PENCERE_ESKI', () => {
     expect(read('src/store/sunucu/train.ts')).toMatch(/const f = trainFailure\(r\)\n[^\n]*\n\s*if \(f !== 'offline'\) pendingKey\.current = null/)

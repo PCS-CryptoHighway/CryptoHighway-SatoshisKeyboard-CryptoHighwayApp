@@ -17,7 +17,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
 import i18n from 'i18next'
-import { trainFailure, type TrainFailure } from '../src/api/train'
+import { HATA_409, trainFailure, type TrainFailure } from '../src/api/train'
 import type { ApiResult } from '../src/api/client'
 import { FailureLine, useTrainWords } from '../src/screens/train/parts'
 
@@ -72,8 +72,9 @@ describe('C3 the status table = iOS sinifla', () => {
   const T: [Fail, TrainFailure][] = [
     [refused(409, 'SOMETHING_NEW'), 'refused'],
     [refused(409), 'refused'],
-    [refused(409, 'PENCERE_KULLANILDI'), 'refused'],
-    [refused(409, 'KART_ACIK'), 'refused'],
+    [refused(409, 'PENCERE_KULLANILDI'), 'PENCERE_KULLANILDI'],
+    [refused(409, 'KART_ACIK'), 'KART_ACIK'],
+    [refused(400, 'KART_ACIK'), 'refused'],
     [refused(400, 'PENCERE_ESKI'), 'refused'],
     [refused(400, 'VALIDATION_ERROR'), 'refused'],
     [refused(403, 'FORBIDDEN'), 'refused'],
@@ -152,4 +153,43 @@ describe('C6 the line wraps (iOS SKYuzeyDurumu): a failure the player cannot rea
     expect(h).not.toContain('truncate')
     expect(h).toContain('Give it a minute and try again.')
   })
+})
+
+describe('C7 the named 409s are one table (api/train.ts HATA_409): each its own catalogue line, an answer', () => {
+  const NAMED = ['BOX_CHANGED', 'PENCERE_ESKI', 'KART_ACIK', 'PENCERE_KULLANILDI'] as const
+  const SERVIS = show('CryptoHighway/SK/Train/SKTrainServisi.swift')
+  const say = (f: TrainFailure) => {
+    function L() {
+      return createElement('span', null, useTrainWords().failure(f))
+    }
+    return renderToStaticMarkup(createElement(L)).replace(/^<span>|<\/span>$/g, '')
+  }
+  it('iOS names the four (sinifla) and retries none of them (yinelenir: ulasilamadi · istemde · sinirli · eszamanli)', () => {
+    for (const [code, ios] of [['BOX_CHANGED', 'kutuDegisti'], ['PENCERE_ESKI', 'pencereEski'], ['KART_ACIK', 'kartAcik'], ['PENCERE_KULLANILDI', 'pencereKullanildi']]) {
+      expect(SERVIS).toMatch(new RegExp(`case \\(409, "${code}"\\): return \\.${ios}`))
+    }
+    expect(SERVIS).toContain('var yinelenir: Bool { self == .ulasilamadi || self == .istemde || self == .sinirli || self == .eszamanli }')
+  })
+  it('the table holds the four, and every entry has its line in EN + TR', () => {
+    for (const c of NAMED) expect(HATA_409).toContain(c)
+    for (const lang of ['en', 'tr'] as const) {
+      const cat = JSON.parse(read(`src/i18n/${lang}/train.json`)) as Record<string, unknown>
+      const hata = (cat.hata ?? {}) as Record<string, unknown>
+      for (const c of HATA_409) expect(typeof (hata[c] ?? cat[`hata.${c}`]), `${lang} hata.${c}`).toBe('string')
+    }
+  })
+  for (const code of [...NAMED, 'SOMETHING_NEW']) {
+    it(`409 ${code}: ${code === 'SOMETHING_NEW' ? 'refused' : 'its own failure'}, not OFFLINE, key released, its line EN + TR`, () => {
+      const f = trainFailure(refused(409, code))
+      expect(f).toBe(code === 'SOMETHING_NEW' ? 'refused' : code)
+      expect(f).not.toBe('offline')
+      for (const lang of ['en', 'tr'] as const) {
+        setLang(lang)
+        const want = code === 'SOMETHING_NEW' ? i18n.t('trainScreen:requestRefused', { lng: lang }) : i18n.t(`train:hata.${code}`, { lng: lang })
+        expect(want).not.toMatch(/^(train:)?hata\./)
+        expect(say(f)).toBe(want.replace(/'/g, '&#x27;').replace(/"/g, '&quot;'))
+        expect(say(f)).not.toBe(i18n.t('account:server.offline', { lng: lang }))
+      }
+    })
+  }
 })
