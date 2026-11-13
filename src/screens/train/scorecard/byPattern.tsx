@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { Campaign, LessonDetail } from '../../../api/train'
 import { Line, playableLesson, useTrainWords } from '../parts'
 import { P03Scorecard } from '../patterns/BreakoutParts'
+import { P07Scorecard } from '../patterns/LiquidityScorecard'
 import { P01Scorecard } from '../patterns/tp-sl-tur/P01Parts'
 import { P05Scorecard } from '../patterns/tp-sl-tur/P05Parts'
 import { P06Scorecard } from '../patterns/zamana-yayma/IkiPlanTablosu'
@@ -19,7 +20,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P03: P03Scorecard,
   P05: P05Scorecard,
   P06: P06Scorecard,
-  P07: null,
+  P07: P07Scorecard,
   P08: null,
   P09: null,
   P10: null,

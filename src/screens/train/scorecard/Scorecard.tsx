@@ -4,6 +4,7 @@ import { useTranslation } from '../../../i18n'
 import { moneyPattern } from '../ledger/sunum'
 import { Badge, Card, Row, lang, pnlClass, pnlOf, usdOf } from '../parts'
 import { ZoneRoundTable } from '../patterns/Zones'
+import { P07RoundBook } from '../patterns/LiquidityScorecard'
 import { PatternScorecard, hasSection } from './byPattern'
 import { TeacherLine, arrivalOf, sentenceRows, sentenceText } from './TeacherLine'
 
@@ -27,6 +28,8 @@ export function Scorecard({ lesson, campaign, round }: { lesson: LessonDetail; c
           <>
             {/* P04: the closed round's zones above its gross → fee → net (iOS SKKarne › SKBolgeKarnesi, pilot K4). */}
             {round.pattern === 'bolge' && <ZoneRoundTable round={round} />}
+            {/* P07: the closed round's book + guess-vs-book trace (iOS SKKarne › SKP07TurDefteri, pilot frames 3 · 4). */}
+            {round.pattern === 'likidite' && <P07RoundBook round={round} campaign={campaign} lesson={lesson} />}
             <RoundResult round={round} net={round.netP1x} />
             <div className="h-px bg-line" />
           </>
