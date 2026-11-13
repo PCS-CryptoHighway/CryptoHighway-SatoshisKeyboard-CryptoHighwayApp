@@ -18,6 +18,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerButX151 } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -87,6 +88,6 @@ describe('G · the agent glossary', () => {
 
 describe('L · no new local Turkish', () => {
   it('L1 the web TR ledger is empty', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
   })
 })

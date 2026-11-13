@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useMemo, useRef, useState } from 'react'
 import { Info } from '../components/info/Info'
@@ -346,6 +347,7 @@ export function Profile() {
 
 // The first-launch notice again, and the published Terms of Use and Privacy Policy (iOS settings, RN `SettingsScreen`
 // "Privacy and Policies"). The notice's name is the server's own title; the pages are the server's (`legal.route.ts`).
+// X151-web: then the in-app Open Source Licenses page (RN SettingsScreen › legal.licenses).
 const LEGAL_PAGES = ['terms', 'privacy'] as const
 
 function LegalSection() {
@@ -371,6 +373,12 @@ function LegalSection() {
             </a>
           </li>
         ))}
+        <li>
+          <Link className={row} to="/licenses">
+            <span className="min-w-0 truncate">{t('legal.licenses')}</span>
+            <span aria-hidden="true" className="text-amber-dim">›</span>
+          </Link>
+        </li>
       </ul>
     </section>
   )

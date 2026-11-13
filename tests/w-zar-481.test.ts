@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { listedOrRead } from './helpers/tr-onay'
+import { listedOrRead, ledgerButX151 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T
@@ -67,7 +67,7 @@ describe('Web Blok 481 · Packs: the roll is «atış»', () => {
       const [ns, k] = x.id.split(':') as [string, string]
       expect(listedOrRead(ns, k), x.id).toBe(true)
     }
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
     expect(readFileSync(join(ROOT, 'tests/helpers/tr-onay.ts'), 'utf8')).not.toMatch(/BLOK_481_ROWS|ledgerBut481/)
   })
 })

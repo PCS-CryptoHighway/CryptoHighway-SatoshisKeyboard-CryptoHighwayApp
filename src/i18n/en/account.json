@@ -167,6 +167,8 @@
   "legal.title": "PRIVACY AND POLICIES",
   "legal.terms": "Terms of Use",
   "legal.privacy": "Privacy Policy",
+  "legal.licenses": "Open Source Licenses",
+  "legal.licensesIntro": "This app includes open-source software. Each component's license and copyright notice is listed below.",
   "lfa.laser.yieldTitle": "Laser Yield",
   "lfa.laser.claim": "CLAIM LASER YIELD",
   "lfa.laser.rate": "{{rate}} / HOUR",

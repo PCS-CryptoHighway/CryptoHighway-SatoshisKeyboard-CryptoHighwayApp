@@ -1,0 +1,17 @@
+{
+  "_not": "X151-web açık kaynak lisansları — üretecin elle tutulan TEK girdisi. Paket listesi buradan değil, `vite build --sourcemap --manifest` çıktısından (JS kaynak haritasındaki node_modules paketleri + manifest'teki node_modules varlıkları, ör. fontlar) ve src CSS'inin @import ettiği paketlerden üretilir. Burada yalnız (1) lisans metni paketinde gelmeyenlerin upstream metni, (2) paketinde gelmeyen NOTICE (Apache-2.0 §4(d)), (3) standart metin durur. Metinler upstream'den bayt bayt indirildi (kaynak alanı); `surum` kurulu sürümden saparsa üreteç durur (metni yeni etiketten yenile).",
+  "standartMetin": {
+    "Apache-2.0": { "metin": "metin/Apache-2.0.txt", "kaynak": "https://www.apache.org/licenses/LICENSE-2.0.txt (2026-11-13 bayt bayt karşılaştırıldı)" }
+  },
+  "npm": {
+    "firebase": { "surum": "13.0.0", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/firebase@13.0.0/LICENSE" },
+    "@firebase/app": { "surum": "0.16.3", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/@firebase/app@0.16.3/LICENSE (depo kökü; firebase@13.0.0 ile aynı bayt)" },
+    "@firebase/auth": { "surum": "1.13.7", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/@firebase/auth@1.13.7/LICENSE (depo kökü; firebase@13.0.0 ile aynı bayt)" },
+    "@firebase/component": { "surum": "0.7.5", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/@firebase/component@0.7.5/LICENSE (depo kökü; firebase@13.0.0 ile aynı bayt)" },
+    "@firebase/logger": { "surum": "0.5.2", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/@firebase/logger@0.5.2/LICENSE (depo kökü; firebase@13.0.0 ile aynı bayt)" },
+    "@firebase/util": { "surum": "1.15.3", "metin": "metin/firebase-js-sdk-LICENSE.txt", "kaynak": "https://github.com/firebase/firebase-js-sdk/blob/@firebase/util@1.15.3/LICENSE (depo kökü; firebase@13.0.0 ile aynı bayt)" },
+    "fancy-canvas": { "surum": "2.1.0", "metin": "metin/fancy-canvas-LICENSE.txt", "kaynak": "https://github.com/tradingview/fancy-canvas/blob/2.1.0/LICENSE" },
+    "react-remove-scroll-bar": { "surum": "2.3.8", "metin": "metin/react-remove-scroll-bar-LICENSE.txt", "kaynak": "https://github.com/theKashey/react-remove-scroll-bar/blob/7301c160fda44cb8cf2b9fdfde61efad35736196/LICENSE (v2.3.8 etiketi yok; LICENSE 2025-05-21 commit'inde eklendi, master ile aynı bayt)" },
+    "lightweight-charts": { "surum": "5.2.1", "ek": ["metin/lightweight-charts-NOTICE.txt"], "kaynak": "https://github.com/tradingview/lightweight-charts/blob/v5.2.1/NOTICE (paket LICENSE taşır, NOTICE taşımaz; Apache-2.0 §4(d))" }
+  }
+}

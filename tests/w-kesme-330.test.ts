@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerButX151 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -248,8 +249,10 @@ const ADDED_546: Readonly<Record<string, readonly string[]>> = {
 // 576 (X135-w): the quiet-coin feed state, one approved word (iOS terminal.price.lastKnown) in each namespace that names
 // the feed's states (w-son-islem-576 S3 pins its text).
 const ADDED_576: readonly string[] = ['terminalScreen.json', 'liveTerminal.json', 'livePlay.json', 'liveAccount.json']
+// X151-web: the Open Source Licenses page title and intro (account; the EN intro carries a straight ').
+const ADDED_X151: readonly string[] = ['legal.licenses', 'legal.licensesIntro']
 const ADDED_X78 = (f: string, k: string) =>
-  (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k) || (k === 'feed.lastTrade' && ADDED_576.includes(f))
+  (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k) || (k === 'feed.lastTrade' && ADDED_576.includes(f)) || (f === 'account.json' && ADDED_X151.includes(k))
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
@@ -360,7 +363,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
     }
   })
   it('no mark-only line joined the unapproved ledger', () => {
-    expect(Object.values(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).flat()).toEqual([])
+    expect(Object.values(ledgerButX151()).flat()).toEqual([]) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
   })
 })
 

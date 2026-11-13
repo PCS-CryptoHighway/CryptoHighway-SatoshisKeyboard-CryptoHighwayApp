@@ -62,6 +62,13 @@ const transparencyRoute = createRoute({
   component: lazyRouteComponent(() => import('./screens/Transparency'), 'Transparency'),
 })
 
+// X151-web: the open-source licenses page (Profile › legal, next to Terms of Use and Privacy Policy).
+const licensesRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/licenses',
+  component: lazyRouteComponent(() => import('./screens/Licenses'), 'Licenses'),
+})
+
 const legendRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/legend',
@@ -195,6 +202,7 @@ const routeTree = rootRoute.addChildren([
   walletRoute,
   profileRoute,
   transparencyRoute,
+  licensesRoute,
   legendRoute,
   councilRoute,
   voteRoute,

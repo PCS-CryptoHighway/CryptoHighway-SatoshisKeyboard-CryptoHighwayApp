@@ -15,7 +15,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
-import { listedOrRead } from './helpers/tr-onay'
+import { listedOrRead, ledgerButX151 } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
@@ -47,7 +47,7 @@ describe('A · the LFK loadout card says TEÇHİZAT', () => {
     expect(r.satirlar).toEqual([{ id: 'lfk:items.loadout', hukum: 'ONAY', en: A1.en, tr: A1.tr, sha256: 'bbf992245896' }])
     expect(createHash('sha256').update(A1.tr).digest('hex').slice(0, 12)).toBe('bbf992245896')
     expect(listedOrRead('lfk', 'items.loadout')).toBe(true)
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_401_ROWS|ledgerBut401|ledgerOf401/)
   })
 })

@@ -1,0 +1,601 @@
+{
+  "_not": "tools/lisans/uret.mjs üretir; elle düzenlenmez. `--dogrula` nöbeti bununla karşılaştırır.",
+  "izi": {
+    "kilit": "b26692d80cd82addeaea59d152b379837b634cea9e968f655052f037f4f2b96a",
+    "kilitPaketSayisi": 214,
+    "yapi": "186d5127a51b66e1399443cf2e80682c78b46f43ac13b13f29bfedccc8986683",
+    "iceAktarim": "2f01c009e3916c925f88339e3c20a898e1206478d24d8b0572779f3354d7b959",
+    "sabit": "c5505180cf0cf7c4ea2fa0e68c5995228c279497387118226a20eb071f8de1e2",
+    "uretec": "f794c1cad6de59057bb2f2c7ff575024489907595fda1d9ae0f9315c9973659f"
+  },
+  "cikti": {
+    "yol": "src/content/lisanslar/lisanslar.json",
+    "sha256": "dd9e411d2b66c60b484031c52e6a3f89851da7dcb8c32faf39946de12ea65e4c",
+    "bayt": 115714
+  },
+  "sayim": {
+    "bilesen": 71,
+    "tur": {
+      "npm": 68,
+      "font": 2,
+      "css": 1
+    },
+    "lisans": {
+      "Apache-2.0": 7,
+      "MIT": 60,
+      "OFL-1.1": 2,
+      "ISC": 1,
+      "0BSD": 1
+    }
+  },
+  "bilesenler": [
+    {
+      "ad": "@firebase/app",
+      "surum": "0.16.3",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/@firebase/app",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@firebase/auth",
+      "surum": "1.13.7",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/@firebase/auth",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@firebase/component",
+      "surum": "0.7.5",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/@firebase/component",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@firebase/logger",
+      "surum": "0.5.2",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/@firebase/logger",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@firebase/util",
+      "surum": "1.15.3",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/@firebase/util",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "@floating-ui/core",
+      "surum": "1.8.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@floating-ui/core",
+      "metinSha": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "ad": "@floating-ui/dom",
+      "surum": "1.8.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@floating-ui/dom",
+      "metinSha": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "ad": "@floating-ui/react-dom",
+      "surum": "2.1.9",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@floating-ui/react-dom",
+      "metinSha": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "ad": "@floating-ui/utils",
+      "surum": "0.2.12",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@floating-ui/utils",
+      "metinSha": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "ad": "@fontsource/cinzel",
+      "surum": "5.3.0",
+      "lisans": "OFL-1.1",
+      "tur": "font",
+      "dizin": "node_modules/@fontsource/cinzel",
+      "metinSha": "f5a242cf68ad6ebd0603b3359a74c593ca080318a681035be5296ba2c6b04ae6"
+    },
+    {
+      "ad": "@fontsource/jetbrains-mono",
+      "surum": "5.3.0",
+      "lisans": "OFL-1.1",
+      "tur": "font",
+      "dizin": "node_modules/@fontsource/jetbrains-mono",
+      "metinSha": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "ad": "@radix-ui/primitive",
+      "surum": "1.1.7",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/primitive",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-collection",
+      "surum": "1.1.15",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-collection",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-compose-refs",
+      "surum": "1.1.5",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-compose-refs",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-context",
+      "surum": "1.2.2",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-context",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-dialog",
+      "surum": "1.1.23",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-dialog",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-direction",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-direction",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-dismissable-layer",
+      "surum": "1.1.19",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-dismissable-layer",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-dropdown-menu",
+      "surum": "2.1.24",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-dropdown-menu",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-focus-guards",
+      "surum": "1.1.6",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-focus-guards",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-focus-scope",
+      "surum": "1.1.16",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-focus-scope",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-id",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-id",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-menu",
+      "surum": "2.1.24",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-menu",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-popover",
+      "surum": "1.1.23",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-popover",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-popper",
+      "surum": "1.3.7",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-popper",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-portal",
+      "surum": "1.1.17",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-portal",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-presence",
+      "surum": "1.1.10",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-presence",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-primitive",
+      "surum": "2.1.10",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-primitive",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-roving-focus",
+      "surum": "1.1.19",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-roving-focus",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-slot",
+      "surum": "1.3.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-slot",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-callback-ref",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-callback-ref",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-controllable-state",
+      "surum": "1.2.6",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-controllable-state",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-effect-event",
+      "surum": "0.0.5",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-effect-event",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-is-hydrated",
+      "surum": "0.1.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-is-hydrated",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-layout-effect",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-layout-effect",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@radix-ui/react-use-size",
+      "surum": "1.1.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@radix-ui/react-use-size",
+      "metinSha": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "ad": "@tanstack/history",
+      "surum": "1.162.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/history",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/query-core",
+      "surum": "5.102.8",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/query-core",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/react-query",
+      "surum": "5.102.8",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/react-query",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/react-router",
+      "surum": "1.170.36",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/react-router",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/react-store",
+      "surum": "0.11.1",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/react-store",
+      "metinSha": "cb4a7917af22bd56340e877f10a5c5aa4fded7af2459162630ff7fcb48bb45c7"
+    },
+    {
+      "ad": "@tanstack/router-core",
+      "surum": "1.171.30",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/router-core",
+      "metinSha": "a405ee70c632bb938acb7ac5f210e814409b3760ea9d2329d8ed8ffcfd11a0e7"
+    },
+    {
+      "ad": "@tanstack/store",
+      "surum": "0.11.1",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/@tanstack/store",
+      "metinSha": "cb4a7917af22bd56340e877f10a5c5aa4fded7af2459162630ff7fcb48bb45c7"
+    },
+    {
+      "ad": "aria-hidden",
+      "surum": "1.2.6",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/aria-hidden",
+      "metinSha": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "ad": "dijkstrajs",
+      "surum": "1.0.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/dijkstrajs",
+      "metinSha": "c46324e45a005413535a6fb7a97e9eacd3cc6bf30335b7d5c10b8ee3af9e60c2"
+    },
+    {
+      "ad": "fancy-canvas",
+      "surum": "2.1.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/fancy-canvas",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "firebase",
+      "surum": "13.0.0",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/firebase",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "framer-motion",
+      "surum": "13.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/framer-motion",
+      "metinSha": "5ff46083b88563822b0560dd6221ab89d2f74bc97a52d4c97a75020fd62c6f32"
+    },
+    {
+      "ad": "get-nonce",
+      "surum": "1.0.1",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/get-nonce",
+      "metinSha": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05"
+    },
+    {
+      "ad": "html-parse-stringify",
+      "surum": "3.1.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/html-parse-stringify",
+      "metinSha": "f51aa7a410f3d3ff9352a5422b76c072588ac76b63861f59447502caeacacc16"
+    },
+    {
+      "ad": "i18next",
+      "surum": "25.10.10",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/i18next",
+      "metinSha": "def56080ea8d5d30d11771d221d1c9e98f3942afb8c61dd6136be5e806c926d6"
+    },
+    {
+      "ad": "idb",
+      "surum": "7.1.1",
+      "lisans": "ISC",
+      "tur": "npm",
+      "dizin": "node_modules/idb",
+      "metinSha": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708"
+    },
+    {
+      "ad": "lightweight-charts",
+      "surum": "5.2.1",
+      "lisans": "Apache-2.0",
+      "tur": "npm",
+      "dizin": "node_modules/lightweight-charts",
+      "metinSha": "70c9d5382506dd184465425c08a99ad9bd6d9ac1313c252968ba0b585e5ef823"
+    },
+    {
+      "ad": "motion",
+      "surum": "13.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/motion",
+      "metinSha": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "ad": "motion-dom",
+      "surum": "13.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/motion-dom",
+      "metinSha": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "ad": "motion-utils",
+      "surum": "13.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/motion-utils",
+      "metinSha": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+    },
+    {
+      "ad": "qrcode",
+      "surum": "1.5.4",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/qrcode",
+      "metinSha": "8df47c6ad9ac2c41eb9b2a72def9908959da0ede8dadd56c7b249c1bdb0c5ce6"
+    },
+    {
+      "ad": "react",
+      "surum": "19.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "react-dom",
+      "surum": "19.3.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react-dom",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "react-i18next",
+      "surum": "16.6.6",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react-i18next",
+      "metinSha": "29b8ae456ef442e53a98df183ad088cf98c2ece73aa84c462330c43e665b8ab2"
+    },
+    {
+      "ad": "react-remove-scroll",
+      "surum": "2.7.2",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react-remove-scroll",
+      "metinSha": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "ad": "react-remove-scroll-bar",
+      "surum": "2.3.8",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react-remove-scroll-bar",
+      "metinSha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "ad": "react-style-singleton",
+      "surum": "2.2.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/react-style-singleton",
+      "metinSha": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "ad": "scheduler",
+      "surum": "0.28.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/scheduler",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "tailwindcss",
+      "surum": "4.3.3",
+      "lisans": "MIT",
+      "tur": "css",
+      "dizin": "node_modules/tailwindcss",
+      "metinSha": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "ad": "tslib",
+      "surum": "2.8.1",
+      "lisans": "0BSD",
+      "tur": "npm",
+      "dizin": "node_modules/tslib",
+      "metinSha": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    },
+    {
+      "ad": "use-callback-ref",
+      "surum": "1.3.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/use-callback-ref",
+      "metinSha": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "ad": "use-sidecar",
+      "surum": "1.1.3",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/use-sidecar",
+      "metinSha": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "ad": "use-sync-external-store",
+      "surum": "1.7.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/use-sync-external-store",
+      "metinSha": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "ad": "void-elements",
+      "surum": "3.1.0",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/void-elements",
+      "metinSha": "405a272eaef556691ad7dda96db3237c9544afe18725842a1a5b3ec308960222"
+    },
+    {
+      "ad": "zustand",
+      "surum": "5.0.15",
+      "lisans": "MIT",
+      "tur": "npm",
+      "dizin": "node_modules/zustand",
+      "metinSha": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+    }
+  ]
+}

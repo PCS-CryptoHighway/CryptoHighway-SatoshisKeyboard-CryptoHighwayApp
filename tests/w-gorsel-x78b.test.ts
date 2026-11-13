@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerButX151 } from './helpers/tr-onay'
 import { applyServerLines, SERVER_LINES } from '../src/i18n/sunucuSatirlari'
 import { boardFailureKey } from '../src/store/crowd'
 
@@ -97,6 +98,6 @@ describe('X78b · what ships in every build', () => {
       expect(line?.tr ?? cat('tr', ns)[key], x.id).toBe(x.tr)
       expect(line?.en ?? cat('en', ns)[key], x.id).toBe(x.en)
     }
-    expect(json('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
   })
 })

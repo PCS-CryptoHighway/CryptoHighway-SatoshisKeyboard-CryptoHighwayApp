@@ -42,7 +42,7 @@ const KNOWN_LEAKS = [
   'src/components/fx/TransformCinematic.tsx:78 rgba(255,90,31,0.14)',
   'src/components/fx/TrialEndCinematic.tsx:208 rgba(255,90,31,0.75)',
   'src/screens/Legend.tsx:139 rgba(255,194,51,0.28)',
-  'src/screens/Profile.tsx:249 rgba(255,176,0,0.45)', // 239 until Blok 112 (one import line), 240 until Blok 457 (server record)
+  'src/screens/Profile.tsx:250 rgba(255,176,0,0.45)', // 239 until Blok 112 (one import line), 240 until Blok 457 (server record), 249 until X151-web (the Link import)
 ]
 
 function cssBlock(css: string, opener: string): Record<string, string> {

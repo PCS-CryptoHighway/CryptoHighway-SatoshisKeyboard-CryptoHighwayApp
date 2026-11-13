@@ -94,3 +94,18 @@ export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
   return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }
+
+// X151-web (2026-11-13, orkestra ba8dd763 «ilerle»; RN Onay 278 words): the Open Source Licenses page title and its one
+// intro sentence (account:legal.licenses, account:legal.licensesIntro). New TR bytes, listed unapproved for the
+// independent read (KARAR 81: the writer does not approve); the empty-ledger pins count them out by name.
+export const BLOK_X151_ROWS: readonly string[] = ['account:legal.licenses', 'account:legal.licensesIntro']
+
+/** The unapproved ledger without the X151-web rows. */
+export function ledgerButX151(): Record<string, string[]> {
+  const out: Record<string, string[]> = {}
+  for (const [ns, ks] of Object.entries(current)) {
+    const rest = ks.filter((k) => !BLOK_X151_ROWS.includes(`${ns}:${k}`))
+    if (rest.length) out[ns] = rest
+  }
+  return out
+}

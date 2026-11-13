@@ -15,6 +15,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { ledgerButX151 } from './helpers/tr-onay'
 import { serverPresent } from './helpers/server'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -47,7 +48,7 @@ describe(`A · the web mirrors Server Blok 206 (${SHA})`, () => {
 
 describe('L · DENETIM-TR-ONAY-4 §L WEB', () => {
   it('L1 the ledger is empty (W1–W5 out here; the three §G-5 lines out after DENETIM-TR-ONAY-6 §C)', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
+    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
   })
   it('L2 order.optional is the iOS E1 Turkish, not pending', () => {
     expect(cat('tr', 'terminalScreen')['order.optional']).toBe('Zarar durdur, kâr al ve izleyen stop isteğe bağlıdır')
