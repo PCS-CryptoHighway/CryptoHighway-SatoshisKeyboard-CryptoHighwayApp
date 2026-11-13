@@ -10,8 +10,7 @@ compared. G-D a vendored text change is not compared. G-E the output byte is not
 is not checked. G-G the installed license file is not checked. G-H no node_modules counts green.
 K-A the lock closure ignores nested node_modules. K-B workspace links are not followed. K-C a required missing
 package is silent. B-A a CSS @import is not CSS. B-B a dynamic import is not read.
-P-A the list loses lang="en". P-B the intro shows the title key. P-C Profile has no licenses row. P-D the route is not
-in the tree. P-E the two TR rows are not listed unapproved.
+P-A the list loses lang="en". P-B the intro shows the title key. P-C Profile has no licenses row. P-D the route opens another screen. P-E the two TR rows are not listed unapproved.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first. Run it on a committed tree (the last check is
 `git status` clean).

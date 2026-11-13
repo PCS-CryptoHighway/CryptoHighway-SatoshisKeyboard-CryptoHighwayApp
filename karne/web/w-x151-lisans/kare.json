@@ -1,0 +1,150 @@
+[
+ {
+  "page": "licenses",
+  "lang": "en",
+  "width": 1440,
+  "h1": "Open Source Licenses",
+  "intro": "This app includes open-source software. Each component's license and copyright notice is listed below.",
+  "listLang": "en",
+  "components": 71,
+  "recorded": 71,
+  "missing": [],
+  "apacheJump": {
+   "top": 64,
+   "scrollY": 3417
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "profile-legal",
+  "lang": "en",
+  "width": 1440,
+  "found": true,
+  "rows": [
+   "Live Data · Virtual $ ›",
+   "Terms of Use ↗",
+   "Privacy Policy ↗",
+   "Open Source Licenses ›"
+  ],
+  "clickTo": {
+   "path": "/fun/licenses",
+   "h1": "Open Source Licenses"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "licenses",
+  "lang": "tr",
+  "width": 1440,
+  "h1": "Açık Kaynak Lisansları",
+  "intro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır.",
+  "listLang": "en",
+  "components": 71,
+  "recorded": 71,
+  "missing": [],
+  "apacheJump": {
+   "top": 64,
+   "scrollY": 3417
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "profile-legal",
+  "lang": "tr",
+  "width": 1440,
+  "found": true,
+  "rows": [
+   "Canlı veri · Sanal $ ›",
+   "Kullanım Koşulları ↗",
+   "Gizlilik Politikası ↗",
+   "Açık Kaynak Lisansları ›"
+  ],
+  "clickTo": {
+   "path": "/fun/licenses",
+   "h1": "Açık Kaynak Lisansları"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "licenses",
+  "lang": "en",
+  "width": 375,
+  "h1": "Open Source Licenses",
+  "intro": "This app includes open-source software. Each component's license and copyright notice is listed below.",
+  "listLang": "en",
+  "components": 71,
+  "recorded": 71,
+  "missing": [],
+  "apacheJump": {
+   "top": 64,
+   "scrollY": 3533
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "profile-legal",
+  "lang": "en",
+  "width": 375,
+  "found": true,
+  "rows": [
+   "Live Data · Virtual $ ›",
+   "Terms of Use ↗",
+   "Privacy Policy ↗",
+   "Open Source Licenses ›"
+  ],
+  "clickTo": {
+   "path": "/fun/licenses",
+   "h1": "Open Source Licenses"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "licenses",
+  "lang": "tr",
+  "width": 375,
+  "h1": "Açık Kaynak Lisansları",
+  "intro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır.",
+  "listLang": "en",
+  "components": 71,
+  "recorded": 71,
+  "missing": [],
+  "apacheJump": {
+   "top": 64,
+   "scrollY": 3533
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "profile-legal",
+  "lang": "tr",
+  "width": 375,
+  "found": true,
+  "rows": [
+   "Canlı veri · Sanal $ ›",
+   "Kullanım Koşulları ↗",
+   "Gizlilik Politikası ↗",
+   "Açık Kaynak Lisansları ›"
+  ],
+  "clickTo": {
+   "path": "/fun/licenses",
+   "h1": "Açık Kaynak Lisansları"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "m0": "ch-settings",
+  "opened": true
+ },
+ {
+  "m0": "ch-privacy",
+  "opened": true
+ }
+]
