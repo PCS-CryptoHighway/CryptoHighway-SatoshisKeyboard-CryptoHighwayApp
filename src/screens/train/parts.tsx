@@ -120,6 +120,7 @@ export function useTrainWords() {
         case 'ROUND_CLOSED':
         case 'CAMPAIGN_CLOSED':
         case 'INVALID_DECISION':
+        case 'BOX_CHANGED':
           return t(`hata.${f}`)
         case 'notReady':
         case 'notFound':

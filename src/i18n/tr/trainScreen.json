@@ -18,6 +18,8 @@
   "unit.d": "{{n}}GÜN",
   "kart.oynanmiyor": "TARAYICIDA HENÜZ OYNANMIYOR",
   "rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
+  "requestRefused": "Geçersiz istek",
+  "serverError": "Sunucu hatası oluştu",
   "replayEmpty": "HENÜZ MUM YOK",
   "you": "SEN",
   "p07.tahminGir_one": "{{count}} TAHMİN GİR",

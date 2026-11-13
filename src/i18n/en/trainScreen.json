@@ -18,6 +18,8 @@
   "unit.d": "{{n}}D",
   "kart.oynanmiyor": "NOT PLAYABLE IN THE BROWSER YET",
   "rateLimited": "Too many attempts. Give it a minute and try again.",
+  "requestRefused": "Invalid request",
+  "serverError": "An internal server error occurred",
   "replayEmpty": "NO CANDLES YET",
   "you": "YOU",
   "p07.tahminGir_one": "SET {{count}} GUESS",

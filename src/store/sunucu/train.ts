@@ -70,6 +70,9 @@ export type Player = {
   // The server's reason on a 409 MARKET_OFFLINE (details.neden: SAAT_OTURUYOR · FUNDING_BEKLIYOR · CANLI_BAYAT …), when it
   // sent one — iOS SKTrainHatasi.saatOturuyor / .fundingBekliyor (P08 says them in its own lines). Optional as `refusal`.
   marketReason?: string | null
+  // The refusal's details (400 INVALID_DECISION · 409 BOX_CHANGED), when sent — P09's SPACE carries `kalanMum` (iOS
+  // SKTrainHatasi.rejimReddi(kalanMum:)). Optional as `refusal`.
+  refusalDetails?: Record<string, unknown> | null
   busy: boolean
   start: () => Promise<void>
   openRound: (pattern: Pattern, decision: Record<string, unknown>) => Promise<TrainFailure | null>
@@ -102,8 +105,10 @@ export function playTrain(s: 'action' | 'open' | 'win' | 'loss' | 'dismiss' | 'e
 }
 
 const lockedSentence = (r: Extract<ApiResult<unknown>, { ok: false }>) => (typeof r.details?.kosul === 'string' ? r.details.kosul : null)
-// 400 INVALID_DECISION's machine reason (details.neden), only on that refusal.
-export const refusalOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 400 && r.code === 'INVALID_DECISION' && typeof r.details?.neden === 'string' ? r.details.neden : null)
+// 400 INVALID_DECISION's (and P09's 409 BOX_CHANGED's) machine reason (details.neden), only on those answers.
+const refused = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 400 && r.code === 'INVALID_DECISION') || (r.status === 409 && r.code === 'BOX_CHANGED')
+export const refusalOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (refused(r) && typeof r.details?.neden === 'string' ? r.details.neden : null)
+export const refusalDetailsOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (refused(r) && r.details ? r.details : null)
 // 409 MARKET_OFFLINE's machine reason (details.neden), only on that answer.
 export const marketReasonOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 409 && r.code === 'MARKET_OFFLINE' && typeof r.details?.neden === 'string' ? r.details.neden : null)
 
@@ -113,6 +118,7 @@ export function useLessonPlayer(lessonId: string): Player {
   const [failure, setFailure] = useState<TrainFailure | null>(null)
   const [refusal, setRefusal] = useState<string | null>(null)
   const [marketReason, setMarketReason] = useState<string | null>(null)
+  const [refusalDetails, setRefusalDetails] = useState<Record<string, unknown> | null>(null)
   const [lockedCondition, setLocked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const ref = useRef<Campaign | null>(null)
@@ -191,6 +197,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setFailure(null)
       setRefusal(null)
       setMarketReason(null)
+      setRefusalDetails(null)
       playTrain('action')
       const key = pendingKey.current ?? newRoundKey()
       pendingKey.current = key
@@ -210,6 +217,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setFailure(f)
       setRefusal(refusalOf(r))
       setMarketReason(marketReasonOf(r))
+      setRefusalDetails(refusalDetailsOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       return f
     },
@@ -222,6 +230,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setFailure(null)
       setRefusal(null)
       setMarketReason(null)
+      setRefusalDetails(null)
       playTrain('action')
       const g = gen.current
       const r = await postDecision(roundId, decision)
@@ -231,6 +240,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setFailure(f)
       setRefusal(r.ok ? null : refusalOf(r))
       setMarketReason(r.ok ? null : marketReasonOf(r))
+      setRefusalDetails(r.ok ? null : refusalDetailsOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       await refresh()
       return f
@@ -272,7 +282,7 @@ export function useLessonPlayer(lessonId: string): Player {
     }
   }, [campaignId, front, refresh])
 
-  return { lesson, campaign, failure, lockedCondition, refusal, marketReason, busy, start, openRound, decide, refresh }
+  return { lesson, campaign, failure, lockedCondition, refusal, marketReason, refusalDetails, busy, start, openRound, decide, refresh }
 }
 
 // ── P02 open signals (iOS SKKalipSinyal.dongu) ──────────────────────────────────────────────────────────────
