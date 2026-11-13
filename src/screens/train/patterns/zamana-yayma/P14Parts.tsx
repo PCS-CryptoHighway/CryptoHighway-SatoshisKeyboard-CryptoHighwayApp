@@ -22,7 +22,7 @@ export const P14_PICKS: readonly P14Pick[] = ['flat', 'paced']
 export const P14_PLAN_ROLE: Readonly<Record<P14Pick, CellRole>> = { flat: 'simdi', paced: 'parcali' }
 export const sameP14Plan = (a: P14Plan, b: P14Plan) => a.sembol === b.sembol && a.tutar === b.tutar && a.adim === b.adim && a.aralik === b.aralik && a.baslangic === b.baslangic
 export const pickName = (p: string | null | undefined, w: Words): string | null => (p === 'flat' ? w.t('p14.plan.duz') : p === 'paced' ? w.t('p14.plan.hizli') : null)
-// The paced start's role word (Onay 132): gentle GENTLE/YUMUŞAK · catch CATCH-UP/YETİŞ; unknown «—».
+// The paced start's role word (Onay 132): gentle GENTLE (TR yumusak) · catch CATCH-UP (TR yetis), the catalog's words; unknown «—».
 export const startName = (raw: string, w: Words) => (raw === 'gentle' ? w.t('p14.baslangic.yumusak') : raw === 'catch' ? w.t('p14.baslangic.yetis') : DASH)
 
 // ── the gauge (iOS SKP14Sunum · SKP14GostergeSeridi) ─────────────────────────────────────────────────────────────────────
