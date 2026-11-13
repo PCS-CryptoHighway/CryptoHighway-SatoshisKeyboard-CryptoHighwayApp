@@ -106,6 +106,7 @@ describe('Q2 the Server', () => {
     const l = JSON.parse(t) as { durum: string; sabitler: Record<string, { deger: number | string; kaynakIzi: string }> }
     const c = Object.fromEntries(Object.entries(l.sabitler).map(([k, v]) => [k, { value: v.deger, trace: v.kaynakIzi }]))
     expect(tpSlKip(c)?.kind).toBe('p05')
+    expect(tpSlPlayable(c)).toBe(true)
     expect(l.durum).toBe('yayinda')
     expect(src).toMatch(/P05OyuncuKarariSemasi = z\.object\(\{ secim: z\.enum\(\['gir', 'birak'\]\) \}\)\.strict\(\)/)
     const view = read('src/screens/train/patterns/tp-sl-tur/P05.tsx')

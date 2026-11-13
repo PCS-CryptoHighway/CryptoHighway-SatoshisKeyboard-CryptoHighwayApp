@@ -70,7 +70,7 @@ export function tpSlKip(c: Constants): TpSlKip | null {
 
 // The kips this build plays (one line per kip slice, written at its landing; TRAIN-ESLIK R7). parts.tsx `playableLesson`
 // reads it: START opens a tp-sl-tur campaign only for these, so a P05 · P11 · P12 campaign is never opened unplayable.
-export const PLAYABLE_KIPS: ReadonlyArray<TpSlKip['kind']> = ['p01']
+export const PLAYABLE_KIPS: ReadonlyArray<TpSlKip['kind']> = ['p01', 'p05']
 export const tpSlPlayable = (c: Constants): boolean => {
   const k = tpSlKip(c)
   return k != null && PLAYABLE_KIPS.includes(k.kind)

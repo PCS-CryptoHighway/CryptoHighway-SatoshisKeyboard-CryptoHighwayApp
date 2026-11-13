@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { Campaign, LessonDetail } from '../../../api/train'
 import { Line, playableLesson, useTrainWords } from '../parts'
 import { P01Scorecard } from '../patterns/tp-sl-tur/P01Parts'
+import { P05Scorecard } from '../patterns/tp-sl-tur/P05Parts'
 
 // TRAIN · the pattern's scorecard section — the key of iOS SKKalipKarnesi: the lesson's own numbers in its pilot's
 // order, drawn from the server's scorecard (`karne ?? araKarne`). One entry per lesson iOS draws a section for (P04's is in
@@ -14,7 +15,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P01: P01Scorecard,
   P02: null,
   P03: null,
-  P05: null,
+  P05: P05Scorecard,
   P06: null,
   P07: null,
   P08: null,

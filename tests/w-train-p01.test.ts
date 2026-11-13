@@ -123,14 +123,14 @@ const serverLesson = (id: string): ServerLesson | null => {
 }
 const constantsOf = (l: ServerLesson): LessonDetail['constants'] => Object.fromEntries(Object.entries(l.sabitler).map(([k, v]) => [k, { value: v.deger, trace: v.kaynakIzi }]))
 describe('P3 the Server', () => {
-  it(`the four tp-sl-tur lessons pick their kips; only P01 plays (Server ${SOURCE.server.commit.slice(0, 8)})`, () => {
+  it(`the four tp-sl-tur lessons pick their kips; P01 and P05 play (Server ${SOURCE.server.commit.slice(0, 8)})`, () => {
     const want: Record<string, string> = { p01: 'p01', p05: 'p05', p11: 'p11', p12: 'p12' }
     for (const [id, kip] of Object.entries(want)) {
       const l = serverLesson(id)
       if (!l) return notMeasured(`no ${id}.json at ${SERVER}`)
       expect(l.kalip, id).toBe('tp-sl-tur')
       expect(tpSlKip(constantsOf(l))?.kind, id).toBe(kip)
-      expect(tpSlPlayable(constantsOf(l)), id).toBe(id === 'p01')
+      expect(tpSlPlayable(constantsOf(l)), id).toBe(id === 'p01' || id === 'p05') // P05 since Blok 580
     }
     expect(serverLesson('p01')!.durum).toBe('yayinda')
   })
