@@ -1,0 +1,183 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "before": {
+      "lock": true,
+      "text": "SERVER · REAL BOOKS · Binance 2026-10-01T23:01:09.577Z · Server cf94ee4a likiditeOnizlemesi | Sell 10,000 in each | Read the books. Guess the slippage. | BTC/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | QUICK/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | ATOM/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | LOCK & SELL"
+    },
+    "columns": [
+      "BTCUSDT",
+      "QUICKUSDT",
+      "ATOMUSDT"
+    ],
+    "after": {
+      "lock": false,
+      "guesses": [
+        "-0.2%",
+        "-0.1%",
+        "-0.1%"
+      ],
+      "stairs": 3,
+      "guessLines": 3
+    },
+    "offline": "iOS FIXTURE · sk_p07_tanima_fikstur.json · one pair without a book | Sell 10,000 in each | Read the books. Guess the slippage. | QUICK/USDT | 24H VOL | — | OFFLINE | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | BTC/USDT | 24H VOL | $1.8B | .01 | 1% | GUESS | ▲ | -0.001% | ▼ | FILL | — | ATOM/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | -0.05% | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | LOCK & SELL | OFFLINE: no live book, LOCK & SELL waits.",
+    "counter": "SELLING INTO THE BOOK IN | 3 | The fill uses the book after your lock.",
+    "reading": "iOS FIXTURE · after the lock: the server guesses, the fill moment passed | Sell 10,000 in each | Read the books. Guess the slippage. | ATOM/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.05% | ▼ | FILL | — | QUICK/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.5% | ▼ | FILL | — | BTC/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.001% | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | SELLING… | READING THE BOOK… | The fill uses the book after your lock.",
+    "head": "HEAD · the real Liquidity view: no round · a VOID round | Sell 10,000 in each | Read the books. Guess the slippage. | PLAY ROUND | Sell 10,000 in each | Read the books. Guess the slippage. | OFFLINE at the fill · round not scored | NEXT ROUND",
+    "longTasks": []
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "before": {
+      "lock": true,
+      "text": "SERVER · REAL BOOKS · Binance 2026-10-01T23:01:09.577Z · Server cf94ee4a likiditeOnizlemesi | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | BTC/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | QUICK/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | ATOM/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | KİLİTLE VE SAT"
+    },
+    "columns": [
+      "BTCUSDT",
+      "QUICKUSDT",
+      "ATOMUSDT"
+    ],
+    "after": {
+      "lock": false,
+      "guesses": [
+        "-%0,2",
+        "-%0,1",
+        "-%0,1"
+      ],
+      "stairs": 3,
+      "guessLines": 3
+    },
+    "offline": "iOS FIXTURE · sk_p07_tanima_fikstur.json · one pair without a book | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | QUICK/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | BTC/USDT | 24SA HACİM | $1,8 Mr | %0,01 | %1 | TAHMİN | ▲ | -%0,001 | ▼ | GERÇEK | — | ATOM/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | -%0,05 | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | KİLİTLE VE SAT | ÇEVRİMDIŞI: canlı emir defteri yok, KİLİTLE VE SAT bekliyor.",
+    "counter": "EMİR DEFTERİNE SATIŞ | 3 | Dolum, kilitten sonraki emir defteriyle hesaplanır.",
+    "reading": "iOS FIXTURE · after the lock: the server guesses, the fill moment passed | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | ATOM/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,05 | ▼ | GERÇEK | — | QUICK/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,5 | ▼ | GERÇEK | — | BTC/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,001 | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | SATILIYOR… | EMİR DEFTERİ OKUNUYOR… | Dolum, kilitten sonraki emir defteriyle hesaplanır.",
+    "head": "HEAD · the real Liquidity view: no round · a VOID round | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | TURU OYNA | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | Dolumda ÇEVRİMDIŞI · tur puanlanmadı | SONRAKİ TUR",
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "before": {
+      "lock": true,
+      "text": "SERVER · REAL BOOKS · Binance 2026-10-01T23:01:09.577Z · Server cf94ee4a likiditeOnizlemesi | Sell 10,000 in each | Read the books. Guess the slippage. | BTC/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | QUICK/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | ATOM/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | LOCK & SELL"
+    },
+    "columns": [
+      "BTCUSDT",
+      "QUICKUSDT",
+      "ATOMUSDT"
+    ],
+    "after": {
+      "lock": false,
+      "guesses": [
+        "-0.2%",
+        "-0.1%",
+        "-0.1%"
+      ],
+      "stairs": 3,
+      "guessLines": 3
+    },
+    "offline": "iOS FIXTURE · sk_p07_tanima_fikstur.json · one pair without a book | Sell 10,000 in each | Read the books. Guess the slippage. | QUICK/USDT | 24H VOL | — | OFFLINE | .01 | 1% | GUESS | ▲ | ? | ▼ | FILL | — | BTC/USDT | 24H VOL | $1.8B | .01 | 1% | GUESS | ▲ | -0.001% | ▼ | FILL | — | ATOM/USDT | 24H VOL | — | .01 | 1% | GUESS | ▲ | -0.05% | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | LOCK & SELL | OFFLINE: no live book, LOCK & SELL waits.",
+    "counter": "SELLING INTO THE BOOK IN | 3 | The fill uses the book after your lock.",
+    "reading": "iOS FIXTURE · after the lock: the server guesses, the fill moment passed | Sell 10,000 in each | Read the books. Guess the slippage. | ATOM/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.05% | ▼ | FILL | — | QUICK/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.5% | ▼ | FILL | — | BTC/USDT | 24H VOL | — | OFFLINE | GUESS | ▲ | -0.001% | ▼ | FILL | — | Stair: bids below mid · dashed: 10,000 | Tap a chart or use ▲▼ to set a guess. | SELLING… | READING THE BOOK… | The fill uses the book after your lock.",
+    "head": "HEAD · the real Liquidity view: no round · a VOID round | Sell 10,000 in each | Read the books. Guess the slippage. | PLAY ROUND | Sell 10,000 in each | Read the books. Guess the slippage. | OFFLINE at the fill · round not scored | NEXT ROUND",
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "before": {
+      "lock": true,
+      "text": "SERVER · REAL BOOKS · Binance 2026-10-01T23:01:09.577Z · Server cf94ee4a likiditeOnizlemesi | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | BTC/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | QUICK/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | ATOM/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | KİLİTLE VE SAT"
+    },
+    "columns": [
+      "BTCUSDT",
+      "QUICKUSDT",
+      "ATOMUSDT"
+    ],
+    "after": {
+      "lock": false,
+      "guesses": [
+        "-%0,2",
+        "-%0,1",
+        "-%0,1"
+      ],
+      "stairs": 3,
+      "guessLines": 3
+    },
+    "offline": "iOS FIXTURE · sk_p07_tanima_fikstur.json · one pair without a book | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | QUICK/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | %0,01 | %1 | TAHMİN | ▲ | ? | ▼ | GERÇEK | — | BTC/USDT | 24SA HACİM | $1,8 Mr | %0,01 | %1 | TAHMİN | ▲ | -%0,001 | ▼ | GERÇEK | — | ATOM/USDT | 24SA HACİM | — | %0,01 | %1 | TAHMİN | ▲ | -%0,05 | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | KİLİTLE VE SAT | ÇEVRİMDIŞI: canlı emir defteri yok, KİLİTLE VE SAT bekliyor.",
+    "counter": "EMİR DEFTERİNE SATIŞ | 3 | Dolum, kilitten sonraki emir defteriyle hesaplanır.",
+    "reading": "iOS FIXTURE · after the lock: the server guesses, the fill moment passed | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | ATOM/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,05 | ▼ | GERÇEK | — | QUICK/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,5 | ▼ | GERÇEK | — | BTC/USDT | 24SA HACİM | — | ÇEVRİMDIŞI | TAHMİN | ▲ | -%0,001 | ▼ | GERÇEK | — | Merdiven: ortanın altındaki alışlar · kesik: 10.000 | Tahmin için grafiğe dokun ya da ▲▼ kullan. | SATILIYOR… | EMİR DEFTERİ OKUNUYOR… | Dolum, kilitten sonraki emir defteriyle hesaplanır.",
+    "head": "HEAD · the real Liquidity view: no round · a VOID round | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | TURU OYNA | Her birinde 10.000 sat | Emir defterlerini oku. Kaymayı tahmin et. | Dolumda ÇEVRİMDIŞI · tur puanlanmadı | SONRAKİ TUR",
+    "longTasks": [
+      53
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "svgs": 12,
+    "charts": 0
+  },
+  {
+    "name": "pilot-p07-kare2",
+    "lang": "en",
+    "width": 375,
+    "lockButton": {
+      "text": "SET 3 GUESSES",
+      "visible": true
+    },
+    "columns": 3
+  },
+  {
+    "name": "pilot-p07-kare2",
+    "lang": "tr",
+    "width": 375,
+    "lockButton": {
+      "text": "3 TAHMİN GİR",
+      "visible": true
+    },
+    "columns": 3
+  },
+  {
+    "name": "pilot-p07-kare2",
+    "lang": "en",
+    "width": 1500,
+    "lockButton": {
+      "text": "SET 3 GUESSES",
+      "visible": true
+    },
+    "columns": 3
+  },
+  {
+    "name": "pilot-p07-kare2",
+    "lang": "tr",
+    "width": 1500,
+    "lockButton": {
+      "text": "3 TAHMİN GİR",
+      "visible": true
+    },
+    "columns": 3
+  }
+]

@@ -105,8 +105,6 @@ function RoundHead({ k, round, open, player }: { k: Setup; round: Round | null; 
 
 // Frame 2 · the recognition round.
 function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; round: Round; g: NonNullable<ReturnType<typeof readVisible>>; campaignId: string; open: boolean; player: PatternProps['player'] }) {
-  const { t } = useTranslation('train')
-  const w = useTrainWords()
   const front = useInFront()
   const [guesses, setGuesses] = useState<Record<string, number>>(() => guessMemory.read(round.id))
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -192,12 +190,21 @@ function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; roun
   }
 
   const target = lockAt != null ? localTargetMs(lockAt, k.lockSec) : !guessStage ? g.dolumEnErkenMs : null
+  return <RoundView k={k} g={g} preview={preview} guesses={shown} pickOn={guessStage && !busy} onPick={pick} failure={failure} lockShown={guessStage && lockAt == null} lockOn={wait == null && !busy && !player.busy} busy={busy} onLock={() => void lock()} targetMs={target} />
+}
+
+// Frame 2 as drawn: what the round's state says, nothing fetched here (the vitrin draws it from the iOS fixture).
+export function RoundView({ k, g, preview, guesses, pickOn, onPick, failure, lockShown, lockOn, busy, onLock, targetMs }: { k: Setup; g: NonNullable<ReturnType<typeof readVisible>>; preview: Preview | null; guesses: Readonly<Record<string, number>>; pickOn: boolean; onPick: (symbol: string, step: number) => void; failure: TrainFailure | null; lockShown: boolean; lockOn: boolean; busy: boolean; onLock: () => void; targetMs: number | null }) {
+  const { t } = useTranslation('train')
+  const w = useTrainWords()
+  const withBook = new Set((preview?.pariteler ?? []).filter((p) => p.defter != null).map((p) => p.sembol))
+  const wait = waitReason(g.sira, guesses, withBook, g.merdiven)
   return (
     <div className="relative flex flex-col gap-2 rounded-lg border border-line bg-panel p-3" data-train-p07="round" data-p07-book={bookLive(withBook, g.sira) ? 'all' : 'missing'}>
       <Title k={k} />
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${g.sira.length}, minmax(0, 1fr))` }}>
         {g.sira.map((s) => (
-          <GuessColumn key={s} symbol={s} pair={preview?.pariteler.find((p) => p.sembol === s) ?? null} scale={preview?.olcek ?? null} ladder={g.merdiven} guess={shown[s] ?? null} on={guessStage && !busy} pick={(b) => pick(s, b)} />
+          <GuessColumn key={s} symbol={s} pair={preview?.pariteler.find((p) => p.sembol === s) ?? null} scale={preview?.olcek ?? null} ladder={g.merdiven} guess={guesses[s] ?? null} on={pickOn} pick={(b) => onPick(s, b)} />
         ))}
       </div>
       <p className="text-xs text-amber-dim">{t('p07.merdivenNotu', { p1: fmtNumber(k.amount, lang(), { min: 0, max: 0 }) })}</p>
@@ -207,9 +214,9 @@ function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; roun
           {w.failure(failure)}
         </FailureLine>
       )}
-      {guessStage && lockAt == null ? (
+      {lockShown ? (
         <>
-          <Primary on={wait == null && !busy && !player.busy} busy={busy} onClick={() => void lock()} testId="lock">
+          <Primary on={lockOn} busy={busy} onClick={onLock} testId="lock">
             {t('p07.kilitle')}
           </Primary>
           {wait === 'offline' && <p className="text-xs text-gold" data-p07-reason>{t('p07.cevrimdisi')}</p>}
@@ -219,7 +226,7 @@ function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; roun
           {t('p07.satiliyor')}
         </Primary>
       )}
-      {target != null && <Counter targetMs={target} />}
+      {targetMs != null && <Counter targetMs={targetMs} />}
     </div>
   )
 }

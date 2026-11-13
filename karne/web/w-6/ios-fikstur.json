@@ -1,0 +1,484 @@
+{
+ "not": "I-P07a fikstürü — Server S-P07 5b2d1cd0 `LikiditeOnizlemeDtoSemasi` / `LikiditeGorunurDurumSemasi` biçimi (notlar `S-P07-cevap-ornegi.md`; ölçek bayt bayt örnekten, defter/hacim değerleri elle). Beklenenler probe'da elle yazılı. Sıra grup sırası DEĞİL.",
+ "tahmin": {
+  "asama": "tahmin",
+  "sira": [
+   "QUICKUSDT",
+   "BTCUSDT",
+   "ATOMUSDT"
+  ],
+  "merdiven": [
+   0.001,
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.5,
+   1,
+   2,
+   5,
+   10
+  ]
+ },
+ "dolum": {
+  "asama": "dolum-bekliyor",
+  "sira": [
+   "ATOMUSDT",
+   "QUICKUSDT",
+   "BTCUSDT"
+  ],
+  "merdiven": [
+   0.001,
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.5,
+   1,
+   2,
+   5,
+   10
+  ],
+  "tahminler": {
+   "ATOMUSDT": 0.05,
+   "QUICKUSDT": 0.5,
+   "BTCUSDT": 0.001
+  },
+  "kilitMs": 1761800000000,
+  "dolumEnErkenMs": 1761800003000
+ },
+ "bozuk_cift": {
+  "asama": "tahmin",
+  "sira": [
+   "BTCUSDT",
+   "BTCUSDT"
+  ],
+  "merdiven": [
+   0.1
+  ]
+ },
+ "bozuk_asama": {
+  "asama": "ACIK",
+  "sira": [
+   "BTCUSDT"
+  ],
+  "merdiven": [
+   0.1
+  ]
+ },
+ "bozuk_merdiven": {
+  "asama": "tahmin",
+  "sira": [
+   "BTCUSDT"
+  ]
+ },
+ "bozuk_tahmin": {
+  "asama": "dolum-bekliyor",
+  "sira": [
+   "BTCUSDT"
+  ],
+  "merdiven": [
+   0.1
+  ],
+  "tahminler": {
+   "BTCUSDT": "0.1"
+  }
+ },
+ "onizleme": {
+  "kalip": "likidite",
+  "tutar": 10000,
+  "yenilemeMs": 3000,
+  "olcek": {
+   "xMinYuzde": 0.001,
+   "xMaxYuzde": 10,
+   "yMaxUsd": 20000,
+   "tutarY": 0.5,
+   "etiketler": [
+    {
+     "yuzde": 0.01,
+     "x": 0.25
+    },
+    {
+     "yuzde": 0.1,
+     "x": 0.5
+    },
+    {
+     "yuzde": 1,
+     "x": 0.75
+    }
+   ],
+   "basamaklar": [
+    {
+     "yuzde": 0.001,
+     "x": 0
+    },
+    {
+     "yuzde": 0.002,
+     "x": 0.07525749891599531
+    },
+    {
+     "yuzde": 0.005,
+     "x": 0.1747425010840047
+    },
+    {
+     "yuzde": 0.01,
+     "x": 0.25
+    },
+    {
+     "yuzde": 0.02,
+     "x": 0.3252574989159953
+    },
+    {
+     "yuzde": 0.05,
+     "x": 0.4247425010840047
+    },
+    {
+     "yuzde": 0.1,
+     "x": 0.5
+    },
+    {
+     "yuzde": 0.2,
+     "x": 0.5752574989159953
+    },
+    {
+     "yuzde": 0.5,
+     "x": 0.6747425010840047
+    },
+    {
+     "yuzde": 1,
+     "x": 0.75
+    },
+    {
+     "yuzde": 2,
+     "x": 0.8252574989159953
+    },
+    {
+     "yuzde": 5,
+     "x": 0.9247425010840047
+    },
+    {
+     "yuzde": 10,
+     "x": 1
+    }
+   ]
+  },
+  "pariteler": [
+   {
+    "sembol": "BTCUSDT",
+    "defter": {
+     "orta": 84680.885,
+     "enIyiAlis": 84680.88,
+     "enIyiSatis": 84680.89,
+     "makasYuzde": 1.18e-05,
+     "alisKademe": 100,
+     "satisKademe": 100,
+     "kademeler": [
+      {
+       "mesafeYuzde": 5.9e-06,
+       "kumulatifUsd": 42298.95
+      }
+     ],
+     "cizgi": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 1
+      },
+      {
+       "x": 0.31,
+       "y": 1
+      },
+      {
+       "x": 0.31,
+       "y": 1
+      },
+      {
+       "x": 1,
+       "y": 1
+      }
+     ],
+     "alindiMs": 1790895663381
+    },
+    "defterYok": null,
+    "hacim": {
+     "hacimUsd": 1843000000,
+     "degisimYuzde": -1.2,
+     "alindiMs": 1790895660000
+    }
+   },
+   {
+    "sembol": "QUICKUSDT",
+    "defter": null,
+    "defterYok": "OFFLINE",
+    "hacim": null
+   },
+   {
+    "sembol": "ATOMUSDT",
+    "defter": {
+     "orta": 4.215,
+     "enIyiAlis": 4.214,
+     "enIyiSatis": 4.216,
+     "makasYuzde": 0.047,
+     "alisKademe": 100,
+     "satisKademe": 100,
+     "kademeler": [
+      {
+       "mesafeYuzde": 0.024,
+       "kumulatifUsd": 9800
+      },
+      {
+       "mesafeYuzde": 0.047,
+       "kumulatifUsd": 21500
+      }
+     ],
+     "cizgi": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0.345,
+       "y": 0
+      },
+      {
+       "x": 0.345,
+       "y": 0.49
+      },
+      {
+       "x": 0.416,
+       "y": 0.49
+      },
+      {
+       "x": 0.416,
+       "y": 1
+      }
+     ],
+     "alindiMs": 1790895663500
+    },
+    "defterYok": null,
+    "hacim": null
+   }
+  ]
+ },
+ "tahmin_null": {
+  "asama": "tahmin",
+  "sira": [
+   "BTCUSDT",
+   "QUICKUSDT",
+   "ATOMUSDT"
+  ],
+  "merdiven": [
+   0.001,
+   0.002,
+   0.005,
+   0.01,
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.5,
+   1,
+   2,
+   5,
+   10
+  ],
+  "tahminler": null,
+  "kilitMs": null,
+  "dolumEnErkenMs": null
+ },
+ "onizleme_bozuk": {
+  "kalip": "likidite",
+  "tutar": 10000,
+  "yenilemeMs": 3000,
+  "olcek": {
+   "xMinYuzde": 0.001,
+   "xMaxYuzde": 10,
+   "yMaxUsd": 20000,
+   "etiketler": [
+    {
+     "yuzde": 0.01,
+     "x": 0.25
+    },
+    {
+     "yuzde": 0.1,
+     "x": 0.5
+    },
+    {
+     "yuzde": 1,
+     "x": 0.75
+    }
+   ],
+   "basamaklar": [
+    {
+     "yuzde": 0.001,
+     "x": 0
+    },
+    {
+     "yuzde": 0.002,
+     "x": 0.07525749891599531
+    },
+    {
+     "yuzde": 0.005,
+     "x": 0.1747425010840047
+    },
+    {
+     "yuzde": 0.01,
+     "x": 0.25
+    },
+    {
+     "yuzde": 0.02,
+     "x": 0.3252574989159953
+    },
+    {
+     "yuzde": 0.05,
+     "x": 0.4247425010840047
+    },
+    {
+     "yuzde": 0.1,
+     "x": 0.5
+    },
+    {
+     "yuzde": 0.2,
+     "x": 0.5752574989159953
+    },
+    {
+     "yuzde": 0.5,
+     "x": 0.6747425010840047
+    },
+    {
+     "yuzde": 1,
+     "x": 0.75
+    },
+    {
+     "yuzde": 2,
+     "x": 0.8252574989159953
+    },
+    {
+     "yuzde": 5,
+     "x": 0.9247425010840047
+    },
+    {
+     "yuzde": 10,
+     "x": 1
+    }
+   ]
+  },
+  "pariteler": [
+   {
+    "sembol": "BTCUSDT",
+    "defter": {
+     "orta": 84680.885,
+     "enIyiAlis": 84680.88,
+     "enIyiSatis": 84680.89,
+     "makasYuzde": 1.18e-05,
+     "alisKademe": 100,
+     "satisKademe": 100,
+     "kademeler": [
+      {
+       "mesafeYuzde": 5.9e-06,
+       "kumulatifUsd": 42298.95
+      }
+     ],
+     "cizgi": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0,
+       "y": 1
+      },
+      {
+       "x": 0.31,
+       "y": 1
+      },
+      {
+       "x": 0.31,
+       "y": 1
+      },
+      {
+       "x": 1,
+       "y": 1
+      }
+     ],
+     "alindiMs": 1790895663381
+    },
+    "defterYok": null,
+    "hacim": {
+     "hacimUsd": 1843000000,
+     "degisimYuzde": -1.2,
+     "alindiMs": 1790895660000
+    }
+   },
+   {
+    "sembol": "QUICKUSDT",
+    "defter": null,
+    "defterYok": "OFFLINE",
+    "hacim": null
+   },
+   {
+    "sembol": "ATOMUSDT",
+    "defter": {
+     "orta": 4.215,
+     "enIyiAlis": 4.214,
+     "enIyiSatis": 4.216,
+     "makasYuzde": 0.047,
+     "alisKademe": 100,
+     "satisKademe": 100,
+     "kademeler": [
+      {
+       "mesafeYuzde": 0.024,
+       "kumulatifUsd": 9800
+      },
+      {
+       "mesafeYuzde": 0.047,
+       "kumulatifUsd": 21500
+      }
+     ],
+     "cizgi": [
+      {
+       "x": 0,
+       "y": 0
+      },
+      {
+       "x": 0.345,
+       "y": 0
+      },
+      {
+       "x": 0.345,
+       "y": 0.49
+      },
+      {
+       "x": 0.416,
+       "y": 0.49
+      },
+      {
+       "x": 0.416,
+       "y": 1
+      }
+     ],
+     "alindiMs": 1790895663500
+    },
+    "defterYok": null,
+    "hacim": null
+   }
+  ]
+ }
+}
