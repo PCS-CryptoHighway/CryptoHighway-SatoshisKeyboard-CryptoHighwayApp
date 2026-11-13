@@ -95,6 +95,15 @@ describe('G1 · X208 the axis hides what falls behind a label (the live price la
       expect({ name, measure: /measureHide\(/.test(src) }).toEqual({ name, measure: true })
       expect({ name, gate: /liveRewrite\(/.test(src) }).toEqual({ name, gate: true })
     }
+    // the centres: every axis-labelled price line + the live close (iOS `eksenEtiketi` lines + `canli`)
+    expect(TRAIN).toContain('measureHide(main, [...linesRef.current.map((l) => l.options().price), last.close])')
+    expect(TERMINAL).toContain('measureHide(series, [...linesRef.current.map((l) => l.options().price), live])')
+    // measured after the data (setData) and after the lines change, one frame later
+    expect(TRAIN).toMatch(/chart\.timeScale\(\)\.fitContent\(\)\n\s+measureAxis\(\)/)
+    expect(TRAIN).toMatch(/axisLabelVisible: true, title: l\.title \}\)\)\n\s+layersRef\.current\?\.set\(layers\)\n\s+measureAxis\(\)/)
+    expect(TERMINAL).toMatch(/series\.setData\(candles\.map\(toBar\)\)\n\s+if \(candles\.length\) measureAxis\(\)/)
+    expect(TERMINAL).toMatch(/'TRAIL', LineStyle\.Dotted\)\n\s+measureAxis\(\)/)
+    for (const src of [TRAIN, TERMINAL]) expect(src).toContain('hideFrameRef.current = requestAnimationFrame(')
     const axis = read('src/components/charts/axis.ts')
     expect(axis).toContain('series.coordinateToPrice(y - LABEL_PAD)')
     expect(axis).toContain("priceFormatter: recorded(series, hideFormatter(axisPriceFormatter(digits, lang), hide))")
