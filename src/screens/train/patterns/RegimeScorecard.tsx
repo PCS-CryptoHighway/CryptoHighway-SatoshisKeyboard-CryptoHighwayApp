@@ -40,8 +40,9 @@ function TableRow({ cells, head = false }: { cells: readonly Cell[]; head?: bool
 }
 function Quote({ line }: { line: Line }) {
   return (
-    <div className="flex items-baseline gap-2">
-      <span className="min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{line.label}</span>
+    // A long value wraps under its label instead of cutting the label at 375 px (W-4 rule).
+    <div className="flex flex-wrap items-baseline gap-x-2">
+      <span className="text-[10px] tracking-[0.15em] text-amber-dim">{line.label}</span>
       <span className="flex-1" />
       <span className={`shrink-0 text-xs tabular-nums ${line.value === '—' ? 'text-amber-dim' : ROLE[line.role]}`}>{line.value}</span>
     </div>
