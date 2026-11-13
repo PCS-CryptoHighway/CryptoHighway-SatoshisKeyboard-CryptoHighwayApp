@@ -309,7 +309,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>): number {
 
 type ReplayCandle = { openMs: number; open: number; high: number; low: number; close: number }
 /** 5.7 · the replay chart (iOS SKP05TekrarGrafigi): up data · down loss (KARAR 142), the role lines with their titles (START /
- *  ENTRY left, TP / PASS right), the flag vertical gold dashed · the decision vertical data dashed + point, the exit point. */
+ *  ENTRY left, TP / PASS right; a panel-coloured halo keeps a title readable over a candle), the flag vertical gold dashed · the decision vertical data dashed + point, the exit point. */
 export function ReplayChart({ candles, intervalMs, lines, flagT, decT, decP, exitT, exitP, exit }: { candles: readonly ReplayCandle[]; intervalMs: number; lines: readonly ReplayLine[]; flagT: number | null; decT: number | null; decP: number | null; exitT: number | null; exitP: number | null; exit: P05Role }) {
   const { t } = useTranslation('train')
   const ref = useRef<HTMLDivElement>(null)
@@ -353,7 +353,7 @@ export function ReplayChart({ candles, intervalMs, lines, flagT, decT, decP, exi
             return (
               <g key={l.title}>
                 <line x1={0} x2={w} y1={yl} y2={yl} stroke={PAINT[l.role]} strokeWidth={1} strokeDasharray={dash(l.style)} />
-                <text x={right ? w - 4 : 4} y={near ? yl + 11 : yl - 3} textAnchor={right ? 'end' : 'start'} fill={PAINT[l.role]} fontSize={9} fontWeight={700}>
+                <text x={right ? w - 4 : 4} y={near ? yl + 11 : yl - 3} textAnchor={right ? 'end' : 'start'} fill={PAINT[l.role]} fontSize={9} fontWeight={700} stroke={palette.panel} strokeWidth={3} paintOrder="stroke">
                   {title[l.title]}
                 </text>
               </g>
