@@ -19,6 +19,7 @@ import { join, resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
+import { fmtNumber, fmtPrice, priceDigits } from '@ch/sk-core/core/format'
 import { setLang } from '../src/i18n'
 import { parseCampaign, type Round } from '../src/api/train'
 import { readPreview, readVisible } from '../src/api/train/itki'
@@ -565,12 +566,15 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(tabWord({ kind: 'kayit', counter: '3/12' }, EN)).toBe(EN.t('p15.sekme.kayit', { p1: '3/12' }))
     expect(tabWord({ kind: 'yok' }, EN)).toBe(DASH)
     expect([pathShort('KARARSIZ', EN), pathShort('YOK', EN), pathShort('X', EN), pathShort(null, EN)]).toEqual(['UNDECIDED', 'NO CHOICE', DASH, DASH])
-    expect(callLine(0, 1, 100, 90, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: '$100.000', p3: '$90.000', p4: '$110.000' }))
-    expect(callLine(0, -1, 100, 90, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: '$100.000', p3: '$110.000', p4: '$90.000' }))
-    expect(callLine(0, 1, null, null, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: DASH, p3: DASH, p4: '$110.000' }))
+    // landing X192 (KARAR 154 a): the expected prices come from the digits table (`fmtPrice` / `priceDigits`), never a literal.
+    const usd = (n: number) => `$${fmtPrice(n, 'en')}`
+    expect(callLine(0, 1, 100, 90, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: usd(100), p3: usd(90), p4: usd(110) }))
+    expect(callLine(0, -1, 100, 90, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: usd(100), p3: usd(110), p4: usd(90) }))
+    expect(callLine(0, 1, null, null, 110, EN, 'UTC')).toBe(EN.t('p16.cagri.satir', { p1: '00:00', p2: DASH, p3: DASH, p4: usd(110) }))
     expect(gapText(312.7, 69172, 'en')).toBe('$312.70')
     expect(gapText(312.7, 69172, 'tr')).toBe('$312,70')
-    expect(gapText(0.512, 150.2, 'en')).toBe('$0.512')
+    expect(gapText(0.512, 150.2, 'en')).toBe(`$${fmtNumber(0.512, 'en', { min: priceDigits(150.2), max: priceDigits(150.2) })}`) // the reference's digits
+    expect(gapText(0.512, 150.2, 'en')).not.toBe(`$${fmtNumber(0.512, 'en', { min: priceDigits(0.512), max: priceDigits(0.512) })}`) // not its own
     expect(gapText(1, null, 'en')).toBe('$1.00')
     expect(tripleText(null, 'en')).toEqual({ unit: null, price: null, volume: null })
     expect(kapText({ kind: 'void', reason: 'nodata' }, 12, EN)).toBe(EN.t('p16.void.nodata'))

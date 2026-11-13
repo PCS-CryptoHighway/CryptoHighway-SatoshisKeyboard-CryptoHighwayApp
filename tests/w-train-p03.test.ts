@@ -24,7 +24,7 @@ import { P03Scorecard, TRIPLE_ROLES, chartSymbol, countdownRatio, decisionPendin
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? '816a09ff' // iOS sk-x192 (KARAR 154 a: the P03 distance vector at referans 96.13 → $0.53); was 730bf32d at W-3
+const IOS_REF = process.env.SK_IOS_REF ?? '2fdeb520' // iOS origin/sk 2fdeb520 = X192 landed (KARAR 154 a: the P03 distance vector at referans 96.13 → $0.53; P03 files equal to the branch sha 816a09ff); was 730bf32d at W-3
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const SOURCE = JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')) as { server: { commit: string } }
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
