@@ -1,0 +1,277 @@
+{
+ "source": {
+  "server": "cf94ee4a",
+  "ios": "17ca8332",
+  "lesson": "src/content/sk/train/dersler/p04.json",
+  "table": "tests/sk/train/vektorler/p04.json tur.beklenen.izler[-1]",
+  "zones": "545 w2 · e1 · h1 · v1",
+  "events": "536i ornekler[0] olay rows"
+ },
+ "constants": {
+  "SYM": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "FKM9T2E7"
+  },
+  "IV": {
+   "deger": "5m",
+   "kaynakIzi": "EP02R34Y"
+  },
+  "IVMS": {
+   "deger": 300000,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "NK": {
+   "deger": 120,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "K": {
+   "deger": 6,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "AWAY": {
+   "deger": 1,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "MAXZ": {
+   "deger": 3,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "EXPIRE": {
+   "deger": 86400000,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "MINGAP": {
+   "deger": 0.25,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "MINH": {
+   "deger": 0.1,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "MAXH": {
+   "deger": 2,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "TAPH": {
+   "deger": 0.25,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "THIN": {
+   "deger": 0.35,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "FAR": {
+   "deger": 4,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "WIDE": {
+   "deger": 1.2,
+   "kaynakIzi": "EP02R34Y"
+  },
+  "CATCH_MAX": {
+   "deger": 93600000,
+   "kaynakIzi": "FK5W04H5"
+  },
+  "ATRN": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "ROZET_SEFER": {
+   "deger": 5,
+   "kaynakIzi": "EOXH6TD0"
+  },
+  "IDLE_BELL_MS": {
+   "deger": 604800000,
+   "kaynakIzi": "SZGMA4E6"
+  },
+  "IDLE_CLOSE_MS": {
+   "deger": 1209600000,
+   "kaynakIzi": "SZGMA4E6"
+  }
+ },
+ "sentences": {
+  "en": {
+   "tuttu": "{{zone}} held.",
+   "kirildi": "{{zone}} broke.",
+   "tepkisiz": "{{zone}} did not react.",
+   "sinanmadi": "{{zone}} was not tested."
+  },
+  "tr": {
+   "tuttu": "{{zone}} tuttu.",
+   "kirildi": "{{zone}} kırıldı.",
+   "tepkisiz": "{{zone}} tepkisiz.",
+   "sinanmadi": "{{zone}} sınanmadı."
+  }
+ },
+ "zones": [
+  {
+   "id": "w2",
+   "n": 2,
+   "round": 1,
+   "y0": 65500,
+   "y1": 65600,
+   "side": "R",
+   "st": "wait",
+   "turns": 1,
+   "lockT": 1761800070000,
+   "bitisMs": 1761886470000,
+   "touchT": null,
+   "resT": null,
+   "closes": null,
+   "lockP": 64600,
+   "touchP": null,
+   "atr": 120,
+   "wAtr": 0.83,
+   "dAtr": 7.5,
+   "best": null,
+   "bestAtr": null,
+   "tutmaEsigi": 65380,
+   "kirilmaKapanisi": 65600,
+   "puanMumu": 6,
+   "uzaklik": {
+    "fiyat": 900,
+    "atr": 1.5
+   },
+   "olay": null
+  },
+  {
+   "id": "e1",
+   "n": 3,
+   "round": 1,
+   "y0": 65000,
+   "y1": 65150,
+   "side": "R",
+   "st": "eval",
+   "turns": 1,
+   "lockT": 1761800030000,
+   "bitisMs": null,
+   "touchT": 1761800300000,
+   "resT": null,
+   "closes": 2,
+   "lockP": 64600,
+   "touchP": 64987.5,
+   "atr": 120,
+   "wAtr": 1.25,
+   "dAtr": 3.4,
+   "best": 30,
+   "bestAtr": 0.25,
+   "tutmaEsigi": 64880,
+   "kirilmaKapanisi": 65150,
+   "puanMumu": 6,
+   "uzaklik": null,
+   "olay": null
+  },
+  {
+   "id": "h1",
+   "n": 5,
+   "round": 1,
+   "y0": 62000,
+   "y1": 62100,
+   "side": "S",
+   "st": "held",
+   "turns": 2,
+   "lockT": 1761790000000,
+   "bitisMs": null,
+   "touchT": 1761791000000,
+   "resT": 1761795000000,
+   "closes": 3,
+   "lockP": 63000,
+   "touchP": 62099,
+   "atr": 120,
+   "wAtr": 0.83,
+   "dAtr": 7.5,
+   "best": 120,
+   "bestAtr": 1,
+   "tutmaEsigi": 62220,
+   "kirilmaKapanisi": 62000,
+   "puanMumu": 6,
+   "uzaklik": null,
+   "olay": null
+  },
+  {
+   "id": "v1",
+   "n": 7,
+   "round": 2,
+   "y0": 61000,
+   "y1": 61100,
+   "side": "S",
+   "st": "void",
+   "turns": 0,
+   "lockT": 1761799000000,
+   "bitisMs": null,
+   "touchT": null,
+   "resT": 1761800119999,
+   "closes": null,
+   "lockP": 63000,
+   "touchP": null,
+   "atr": 120,
+   "wAtr": 0.83,
+   "dAtr": 15,
+   "best": null,
+   "bestAtr": null,
+   "tutmaEsigi": 61220,
+   "kirilmaKapanisi": 61000,
+   "puanMumu": 6,
+   "uzaklik": null,
+   "olay": null
+  }
+ ],
+ "events": [
+  {
+   "anahtar": "train:p04.olay.void",
+   "degerler": {
+    "p1": {
+     "tur": "metin",
+     "deger": "S1",
+     "ondalik": 0
+    }
+   }
+  },
+  {
+   "anahtar": "train:p04.olay.degdi",
+   "degerler": {
+    "p1": {
+     "tur": "metin",
+     "deger": "R2",
+     "ondalik": 0
+    },
+    "p2": {
+     "tur": "fiyat",
+     "deger": 64987.5,
+     "ondalik": 0
+    },
+    "p3": {
+     "tur": "sayi",
+     "deger": 6,
+     "ondalik": 0
+    }
+   }
+  }
+ ],
+ "table": [
+  {
+   "ad": "S1",
+   "side": "S",
+   "st": "held",
+   "turns": 4,
+   "wAtr": 1.949999999999953,
+   "dAtr": 0.4999999999998957
+  },
+  {
+   "ad": "R2",
+   "side": "R",
+   "st": "wait",
+   "turns": 0,
+   "wAtr": 0.12000000000001507,
+   "dAtr": 1.6000000000000507
+  },
+  {
+   "ad": "R3",
+   "side": "R",
+   "st": "flat",
+   "turns": 3,
+   "wAtr": 0.9999999999999643,
+   "dAtr": 0.26000000000002327
+  }
+ ]
+}

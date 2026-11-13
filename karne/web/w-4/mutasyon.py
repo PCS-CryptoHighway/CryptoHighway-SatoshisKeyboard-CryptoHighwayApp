@@ -17,6 +17,7 @@ M = [
     ('M10 refusal: P04 reason read as the generic line', V, "  if (failure === 'INVALID_DECISION' && reason && (P04_REASONS as readonly string[]).includes(reason))", "  if (false)"),
     ('M11 refusal reason from any answer', T, "(r.status === 400 && r.code === 'INVALID_DECISION' && typeof r.details?.neden === 'string'", "(typeof r.details?.neden === 'string'"),
     ('M12 table: a broken row kept', V, "(o.side !== 'S' && o.side !== 'R') || ", ''),
+    ('M13 distance digits from the difference (TR $900,000)', V, 'min: priceDigits(reference), max: priceDigits(reference)', 'min: priceDigits(d), max: priceDigits(d)'),
 ]
 env = {**os.environ, 'SK_SERVER_DIR': '../Server', 'SK_IOS_DIR': '../IOS'}
 held = 0

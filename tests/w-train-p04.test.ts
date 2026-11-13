@@ -247,14 +247,14 @@ describe('Z4 the drawn states', () => {
     expect(runningZoneRound(c)?.id).toBe('t')
     expect(tracesOf(c).map((x) => x.st)).toEqual(['wait', 'eval', 'held'])
     const en = (setLang('en'), renderToStaticMarkup(createElement(Zones, { lesson, campaign: c, player: player() })))
-    for (const s of ['WATCHING YOUR ZONES', 'R2', 'RESISTANCE', 'WAITING', 'ZONE R2', '$65,500.00 – $65,600.00', 'EARLIER TURNS · 1', 'DISTANCE TO FIRST TOUCH', '$900.000 · 1.5x ATR', 'TIME LEFT · 1:02:0', 'R3', 'SCORING', 'TOUCHED', '$64,987.50', 'MOVE AWAY FROM THE EDGE', '0.25 / 1.00 ATR', 'HELD IF IT REACHES', '$64,880.00', 'BROKEN IF A CLOSE PASSES', 'SCORING · 2/6 CANDLES', 'S5', 'HELD', 'The sentence comes after 3 tested zones', 'Tested so far: 1.', 'Drag up or down on the chart to draw a zone.', 'A single tap draws a 0.25 ATR zone.', 'OPEN']) expect(en, s).toContain(s)
+    for (const s of ['WATCHING YOUR ZONES', 'R2', 'RESISTANCE', 'WAITING', 'ZONE R2', '$65,500.00 – $65,600.00', 'EARLIER TURNS · 1', 'DISTANCE TO FIRST TOUCH', '$900.00 · 1.5x ATR', 'TIME LEFT · 1:02:0', 'R3', 'SCORING', 'TOUCHED', '$64,987.50', 'MOVE AWAY FROM THE EDGE', '0.25 / 1.00 ATR', 'HELD IF IT REACHES', '$64,880.00', 'BROKEN IF A CLOSE PASSES', 'SCORING · 2/6 CANDLES', 'S5', 'HELD', 'The sentence comes after 3 tested zones', 'Tested so far: 1.', 'Drag up or down on the chart to draw a zone.', 'A single tap draws a 0.25 ATR zone.', 'OPEN']) expect(en, s).toContain(s)
     const tr = (setLang('tr'), renderToStaticMarkup(createElement(Zones, { lesson, campaign: c, player: player() })))
-    for (const s of ['BÖLGELERİN İZLENİYOR', 'DİRENÇ', 'BÖLGE R2', '$65.500,00 – $65.600,00', 'ÖNCEKİ DÖNÜŞ · 1', 'İLK DEĞMEYE UZAKLIK', 'KALAN SÜRE', 'PUANLANIYOR', 'DEĞDİ', 'KENARDAN UZAKLAŞMA', '0,25 / 1,00 ATR', 'TUTMA EŞİĞİ', 'KIRILMA KAPANIŞI', 'PUANLANIYOR · 2/6 MUM', 'TUTTU', 'Şimdiye dek sınanan: 1.']) expect(tr, s).toContain(s)
+    for (const s of ['BÖLGELERİN İZLENİYOR', 'DİRENÇ', 'BÖLGE R2', '$65.500,00 – $65.600,00', 'ÖNCEKİ DÖNÜŞ · 1', 'İLK DEĞMEYE UZAKLIK', '$900,00 · 1,5x ATR', 'KALAN SÜRE', 'PUANLANIYOR', 'DEĞDİ', 'KENARDAN UZAKLAŞMA', '0,25 / 1,00 ATR', 'TUTMA EŞİĞİ', 'KIRILMA KAPANIŞI', 'PUANLANIYOR · 2/6 MUM', 'TUTTU', 'Şimdiye dek sınanan: 1.']) expect(tr, s).toContain(s)
     // the focus card = the scored zone (e1 is the only eval here), big value + big bar
     expect(en).toMatch(/data-p04-focus/)
     setLang('en')
     const wait = renderToStaticMarkup(createElement(FocusCard, { zone: readVisible(g)!.bolgeler[0]!, far: 4, away: 1 }))
-    expect(wait).toContain('1.50 ATR · $900.000')
+    expect(wait).toContain('1.50 ATR · $900.00')
   })
   it('the empty list; waiting without a distance and no fresh price → the one NO LIVE PRICE line; the OFFLINE veil', () => {
     setLang('en')

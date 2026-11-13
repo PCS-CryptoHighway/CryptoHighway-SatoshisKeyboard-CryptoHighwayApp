@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { fmtNumber, fmtMultiplier } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtMultiplier, priceDigits } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../i18n'
 import { roundEnded, type Campaign, type Round, type TrainFailure } from '../../../api/train'
 import { readVisible } from '../../../api/train/bolge'
@@ -9,7 +9,7 @@ import { palette } from '../../../theme/palette'
 import { TrainChart, type Band, type DragEvent, type Point, type TrainChartApi, type TrainLine } from '../chart/TrainChart'
 import { EMPTY_LAYERS } from '../chart/layers'
 import { CANDLE_COUNT, intervalOf, intervalSeconds } from '../chart/sunum'
-import { Badge, Card, FailureLine, Line, Row, lang, lessonInfoId, useTrainWords } from '../parts'
+import { Badge, Card, FailureLine, Row, lang, lessonInfoId, useTrainWords } from '../parts'
 import { CharacterLine, sentenceRows, sentenceText } from '../scorecard/TeacherLine'
 import { Gauge } from '../widgets/Gauge'
 import { TrainToast, type TrainToastContent } from '../widgets/TrainToast'
@@ -35,6 +35,9 @@ const P04_REASONS = ['MAXZ', 'FIYATI_KAPSIYOR', 'FIYATA_YAKIN', 'TUR_DOLU'] as c
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const constNum = (c: PatternProps['lesson']['constants'], k: string) => num(c[k]?.value)
 const two = (n: number) => fmtNumber(n, lang(), { min: 2, max: 2 })
+// A distance in dollars carries the ZONE's price digits (the W-3 / iOS P03 rule `fiyatBasamagi(referans)`): BTC's $900 is
+// «$900.00» · TR «$900,00» — its own size would give TR «$900,000», read as nine hundred thousand.
+const distanceText = (d: number, reference: number) => `$${fmtNumber(Math.abs(d), lang(), { min: priceDigits(reference), max: priceDigits(reference) })}`
 
 // The campaign's running P04 round (zones not full or being scored), and every P04 round's zones (bands, events).
 export const runningZoneRound = (c: Campaign): Round | null => [...c.rounds].reverse().find((r) => r.pattern === 'bolge' && !roundEnded(r.state)) ?? null
@@ -224,9 +227,15 @@ const webSound = (s: 'tradeOpen' | 'win' | 'loss' | 'dismiss') => (s === 'tradeO
 // The refusal (iOS SKTrainHatasi): P04's four reasons in its own words (FIYATA_YAKIN carries the lesson's MINGAP) — a
 // refused decision is the loss tone; the simultaneous write (ESZAMANLI) is not the player's error → muted; else the one line.
 export function DrawFailure({ failure, reason, minGap, words }: { failure: TrainFailure; reason: string | null; minGap: number | null; words: ReturnType<typeof useTrainWords> }) {
+  // A whole sentence: it wraps (the one-line `Line` cut it at 375 px).
+  const say = (text: string, loss: boolean) => (
+    <p role="status" className={`text-xs ${loss ? 'text-ember' : 'text-amber-dim'}`}>
+      {text}
+    </p>
+  )
   if (failure === 'INVALID_DECISION' && reason && (P04_REASONS as readonly string[]).includes(reason))
-    return <Line tone="loss">{words.t(`p04.ret.${reason}`, { p1: minGap == null ? '—' : fmtNumber(minGap, lang(), { min: 0, max: 2 }) })}</Line>
-  if (failure === 'INVALID_DECISION' && reason === 'ESZAMANLI') return <Line>{words.t('hata.ESZAMANLI')}</Line>
+    return say(words.t(`p04.ret.${reason}`, { p1: minGap == null ? '—' : fmtNumber(minGap, lang(), { min: 0, max: 2 }) }), true)
+  if (failure === 'INVALID_DECISION' && reason === 'ESZAMANLI') return say(words.t('hata.ESZAMANLI'), false)
   return (
     <FailureLine failure={failure} tone={failure === 'INVALID_DECISION' ? 'loss' : 'dim'}>
       {words.failure(failure)}
@@ -337,7 +346,12 @@ export function ZoneRows({ zone: z, live, far, away, closesOf, sentences }: { zo
       {st === 'wait' &&
         (z.uzaklik ? (
           <>
-            <Row label={t('p04.uzaklik')} value={`${priceText(z.uzaklik.fiyat)} · ${fmtMultiplier(z.uzaklik.atr, l)} ATR`} valueClass="text-data" />
+            {/* the longest label of the row set: it wraps instead of cutting at 375 px */}
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[10px] tracking-[0.15em] text-amber-dim">{t('p04.uzaklik')}</span>
+              <span className="flex-1" />
+              <span className="shrink-0 text-xs tabular-nums text-data">{`${distanceText(z.uzaklik.fiyat, z.y0)} · ${fmtMultiplier(z.uzaklik.atr, l)} ATR`}</span>
+            </div>
             <Gauge ratio={closeness(z.uzaklik.atr, far)} role="veri" size="orta" />
           </>
         ) : live == null ? (
@@ -388,7 +402,7 @@ export function FocusCard({ zone: z, far, away }: { zone: Zone; far: number | nu
         {st === 'wait' ? (
           <>
             <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{t('p04.uzaklik')}</span>
-            <span className="truncate text-lg font-bold tabular-nums text-data">{z.uzaklik ? `${two(z.uzaklik.atr)} ATR · ${priceText(z.uzaklik.fiyat)}` : '—'}</span>
+            <span className="truncate text-lg font-bold tabular-nums text-data">{z.uzaklik ? `${two(z.uzaklik.atr)} ATR · ${distanceText(z.uzaklik.fiyat, z.y0)}` : '—'}</span>
             <Gauge ratio={closeness(z.uzaklik?.atr ?? null, far)} role="veri" size="buyuk" />
           </>
         ) : (

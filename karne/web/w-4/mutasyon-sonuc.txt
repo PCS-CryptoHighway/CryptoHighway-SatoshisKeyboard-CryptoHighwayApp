@@ -10,4 +10,5 @@ M9 view: the OFFLINE veil not drawn: HELD (red)
 M10 refusal: P04 reason read as the generic line: HELD (red)
 M11 refusal reason from any answer: HELD (red)
 M12 table: a broken row kept: HELD (red)
-12/12 held
+M13 distance digits from the difference (TR $900,000): HELD (red)
+13/13 held

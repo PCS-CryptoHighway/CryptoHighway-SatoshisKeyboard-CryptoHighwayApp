@@ -1,0 +1,136 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | i | WAITING | NO ZONES YET | Your locked zones and their distance to price show here. | The sentence comes after 3 tested zones, from your own zones. Tested so far: 0. | Drag up or down on the chart to draw a zone. | A single tap draws a 0.25 ATR zone.",
+    "chart": "40",
+    "drawSurface": true,
+    "lockVeil": false,
+    "zones": "R2 | RESISTANCE | WAITING | ZONE R2 | $65,500.00 – $65,600.00 | EARLIER TURNS · 1 | DISTANCE TO FIRST TOUCH | $900.00 · 1.5x ATR | HELD IF IT REACHES | $65,380.00 | BROKEN IF A CLOSE PASSES | $65,600.00 | TIME LEFT · 23:59:54 | R3 | RESISTANCE | SCORING | ZONE R3 | $65,000.00 – $65,150.00 | EARLIER TURNS · 1 | TOUCHED | $64,987.50 | MOVE AWAY FROM THE EDGE | 0.25 / 1.00 ATR | HELD IF IT REACHES | $64,880.00 | BROKEN IF A CLOSE PASSES | $65,150.00 | SCORING · 2/6 CANDLES | S5 | SUPPORT | HELD | Z",
+    "toast": "S1: no price record for one minute. VOID, no points. | R2 touched at $64,988. Scoring over the next 6 candles.",
+    "refusals": "Too close to the live price. Leave at least 0.25 ATR. | The zone covers the live price. Draw it above or below. | The open-zone limit is reached. One must be scored first. | This round is already full. Draw again. | The campaign changed in the meantime. Nothing was saved. Try again.",
+    "canvases": 7,
+    "longTasks": [
+      54
+    ],
+    "drag": {
+      "surface": true,
+      "draft": {
+        "text": "",
+        "h": 50
+      },
+      "afterRelease": "\t | \t | \t | \t | i | WAITING | NO ZONES YET | Your locked zones and their distance to price show here. | The sentence comes after 3 tested zones, from your own zones. Tested so far: 0. | Drag up or down on the chart to draw a zone. | A single tap draws a 0.25 ATR zone. | Connect your account with Apple or Google first. | Connect account"
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | i | BEKLİYOR | HENÜZ BÖLGE YOK | Kilitli bölgelerin ve fiyata uzaklıkları burada görünür. | Cümle 3 sınanmış bölgeden sonra, senin bölgelerinle gelir. Şimdiye dek sınanan: 0. | Bölge çizmek için grafikte yukarı ya da aşağı sürükle. | Tek dokunuş 0,25 ATR'lik bölge çizer.",
+    "chart": "40",
+    "drawSurface": true,
+    "lockVeil": false,
+    "zones": "R2 | DİRENÇ | BEKLİYOR | BÖLGE R2 | $65.500,00 – $65.600,00 | ÖNCEKİ DÖNÜŞ · 1 | İLK DEĞMEYE UZAKLIK | $900,00 · 1,5x ATR | TUTMA EŞİĞİ | $65.380,00 | KIRILMA KAPANIŞI | $65.600,00 | KALAN SÜRE · 23:59:54 | R3 | DİRENÇ | PUANLANIYOR | BÖLGE R3 | $65.000,00 – $65.150,00 | ÖNCEKİ DÖNÜŞ · 1 | DEĞDİ | $64.987,50 | KENARDAN UZAKLAŞMA | 0,25 / 1,00 ATR | TUTMA EŞİĞİ | $64.880,00 | KIRILMA KAPANIŞI | $65.150,00 | PUANLANIYOR · 2/6 MUM | S5 | DESTEK | TUTTU | BÖLGE S5 | $62.000,00 – $62.100,00 | ÖNCEKİ ",
+    "toast": "S1: bir dakikanın fiyat kaydı yok. VOID, puan yok. | R2 $64.988 seviyesinde değdi. Sonraki 6 mumda puanlanıyor.",
+    "refusals": "Canlı fiyata çok yakın. En az 0,25 ATR boşluk bırak. | Bölge canlı fiyatı içine alıyor. Fiyatın üstüne ya da altına çiz. | Açık bölge sınırı doldu. Önce biri puanlanmalı. | Bu tur zaten dolu. Yeniden çiz. | Sefer bu arada değişti. Hiçbir şey kaydedilmedi. Yeniden dene.",
+    "canvases": 7,
+    "longTasks": [
+      55
+    ],
+    "drag": {
+      "surface": true,
+      "draft": {
+        "text": "",
+        "h": 50
+      },
+      "afterRelease": "\t | \t | \t | \t | i | BEKLİYOR | HENÜZ BÖLGE YOK | Kilitli bölgelerin ve fiyata uzaklıkları burada görünür. | Cümle 3 sınanmış bölgeden sonra, senin bölgelerinle gelir. Şimdiye dek sınanan: 0. | Bölge çizmek için grafikte yukarı ya da aşağı sürükle. | Tek dokunuş 0,25 ATR'lik bölge çizer. | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla"
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | i | WAITING | NO ZONES YET | Your locked zones and their distance to price show here. | The sentence comes after 3 tested zones, from your own zones. Tested so far: 0. | Drag up or down on the chart to draw a zone. | A single tap draws a 0.25 ATR zone.",
+    "chart": "40",
+    "drawSurface": true,
+    "lockVeil": false,
+    "zones": "R2 | RESISTANCE | WAITING | ZONE R2 | $65,500.00 – $65,600.00 | EARLIER TURNS · 1 | DISTANCE TO FIRST TOUCH | $900.00 · 1.5x ATR | HELD IF IT REACHES | $65,380.00 | BROKEN IF A CLOSE PASSES | $65,600.00 | TIME LEFT · 23:59:54 | R3 | RESISTANCE | SCORING | ZONE R3 | $65,000.00 – $65,150.00 | EARLIER TURNS · 1 | TOUCHED | $64,987.50 | MOVE AWAY FROM THE EDGE | 0.25 / 1.00 ATR | HELD IF IT REACHES | $64,880.00 | BROKEN IF A CLOSE PASSES | $65,150.00 | SCORING · 2/6 CANDLES | S5 | SUPPORT | HELD | Z",
+    "toast": "S1: no price record for one minute. VOID, no points. | R2 touched at $64,988. Scoring over the next 6 candles.",
+    "refusals": "Too close to the live price. Leave at least 0.25 ATR. | The zone covers the live price. Draw it above or below. | The open-zone limit is reached. One must be scored first. | This round is already full. Draw again. | The campaign changed in the meantime. Nothing was saved. Try again.",
+    "canvases": 7,
+    "longTasks": [
+      51
+    ],
+    "drag": {
+      "surface": true,
+      "draft": {
+        "text": "",
+        "h": 50
+      },
+      "afterRelease": "\t | \t | \t | \t | i | WAITING | NO ZONES YET | Your locked zones and their distance to price show here. | The sentence comes after 3 tested zones, from your own zones. Tested so far: 0. | Drag up or down on the chart to draw a zone. | A single tap draws a 0.25 ATR zone. | Connect your account with Apple or Google first. | Connect account"
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | i | BEKLİYOR | HENÜZ BÖLGE YOK | Kilitli bölgelerin ve fiyata uzaklıkları burada görünür. | Cümle 3 sınanmış bölgeden sonra, senin bölgelerinle gelir. Şimdiye dek sınanan: 0. | Bölge çizmek için grafikte yukarı ya da aşağı sürükle. | Tek dokunuş 0,25 ATR'lik bölge çizer.",
+    "chart": "40",
+    "drawSurface": true,
+    "lockVeil": false,
+    "zones": "R2 | DİRENÇ | BEKLİYOR | BÖLGE R2 | $65.500,00 – $65.600,00 | ÖNCEKİ DÖNÜŞ · 1 | İLK DEĞMEYE UZAKLIK | $900,00 · 1,5x ATR | TUTMA EŞİĞİ | $65.380,00 | KIRILMA KAPANIŞI | $65.600,00 | KALAN SÜRE · 23:59:54 | R3 | DİRENÇ | PUANLANIYOR | BÖLGE R3 | $65.000,00 – $65.150,00 | ÖNCEKİ DÖNÜŞ · 1 | DEĞDİ | $64.987,50 | KENARDAN UZAKLAŞMA | 0,25 / 1,00 ATR | TUTMA EŞİĞİ | $64.880,00 | KIRILMA KAPANIŞI | $65.150,00 | PUANLANIYOR · 2/6 MUM | S5 | DESTEK | TUTTU | BÖLGE S5 | $62.000,00 – $62.100,00 | ÖNCEKİ ",
+    "toast": "S1: bir dakikanın fiyat kaydı yok. VOID, puan yok. | R2 $64.988 seviyesinde değdi. Sonraki 6 mumda puanlanıyor.",
+    "refusals": "Canlı fiyata çok yakın. En az 0,25 ATR boşluk bırak. | Bölge canlı fiyatı içine alıyor. Fiyatın üstüne ya da altına çiz. | Açık bölge sınırı doldu. Önce biri puanlanmalı. | Bu tur zaten dolu. Yeniden çiz. | Sefer bu arada değişti. Hiçbir şey kaydedilmedi. Yeniden dene.",
+    "canvases": 7,
+    "longTasks": [
+      50
+    ],
+    "drag": {
+      "surface": true,
+      "draft": {
+        "text": "",
+        "h": 50
+      },
+      "afterRelease": "\t | \t | \t | \t | i | BEKLİYOR | HENÜZ BÖLGE YOK | Kilitli bölgelerin ve fiyata uzaklıkları burada görünür. | Cümle 3 sınanmış bölgeden sonra, senin bölgelerinle gelir. Şimdiye dek sınanan: 0. | Bölge çizmek için grafikte yukarı ya da aşağı sürükle. | Tek dokunuş 0,25 ATR'lik bölge çizer. | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla"
+    }
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 1
+  },
+  {
+    "name": "pilot-p04",
+    "width": 375,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p04",
+    "width": 375,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p04",
+    "width": 1500,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p04",
+    "width": 1500,
+    "waitS": 13
+  }
+]
