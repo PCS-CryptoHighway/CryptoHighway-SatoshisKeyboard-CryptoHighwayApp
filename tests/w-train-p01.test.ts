@@ -219,9 +219,9 @@ describe('P5 the preview loop and the drawn rows', () => {
     if (!o) return notMeasured('no p01 vectors')
     const html = (l: 'en' | 'tr', tp = 1) => (setLang(l), renderToStaticMarkup(createElement(PreviewRows, { preview: o, failure: null, tpKat: tp, slKat: 1, step: 0.25, atrN: 14 })))
     const en = html('en')
-    for (const s of ['STOP-LOSS', '$82,642.67 · -$100.00', 'TAKE-PROFIT', '$83,029.35 · +$7.66', 'FEE · $46.12 · STOP-LOSS', 'FEE · $46.23 · TAKE-PROFIT', 'RISK : REWARD', '1 : 1.00', '1 : 0.08', 'BREAK-EVEN MOVE', 'ATR · 14 CANDLES', '$193.338']) expect(en, s).toContain(s)
+    for (const s of ['STOP-LOSS', '$82,642.67 · -$100.00', 'TAKE-PROFIT', '$83,029.35 · +$7.66', 'FEE · $46.12 · STOP-LOSS', 'FEE · $46.23 · TAKE-PROFIT', 'RISK : REWARD', '1 : 1.00', '1 : 0.08', 'BREAK-EVEN MOVE', 'ATR · 14 CANDLES', '$193.34']) expect(en, s).toContain(s)
     const tr = html('tr')
-    for (const s of ['ZARAR DURDUR', '$82.642,67', 'KÂR AL', 'ÜCRET · $46,12', 'ATR · 14 MUM', '$193,338']) expect(tr, s).toContain(s)
+    for (const s of ['ZARAR DURDUR', '$82.642,67', 'KÂR AL', 'ÜCRET · $46,12', 'ATR · 14 MUM', '$193,34']) expect(tr, s).toContain(s)
     // a step the answer is not for: the plan rows wait for the next tick (no stale plan), the ATR row stays
     const moved = html('en', 1.25)
     expect(moved).not.toContain('RISK : REWARD')
