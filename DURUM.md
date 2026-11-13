@@ -2,6 +2,16 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web toplu iniş 11-13 — X192 · W-17 · X183/X184 · W-16 · X191/X181/X188 · X197 tek dalda, `origin/main` d2a1495 (p18-web-birlesik İNDİ) üstüne · dal `web-toplu-1113` · worktree `CryptoHighwayApp-toplu` · orkestra bf459be8 · **push yok, main'e orkestra alır**
+
+- **Kiraz sırası** (hepsinin tabanı f651f5c; her dalın commit'leri ayrı, mesajları aynen): `x192-fiyat-hanesi` c67099d (3; ana `Server/` X192'ye geçtiği için İLK) → `w-17-p17` 0fe8c08 (5) → `x183-p10-kalan` 28ed571 (5) → `w-16-p16` 9c00e65 (7) → `x191-tpsl-kucukler` 0951ef9 (4) → `x197-lisans-tr` be43300 (2; bloğu «✅ hazır») → 2 `landing:` commit'i. İlk kurulum (X192'siz) yedek dalda: `web-toplu-1113-v1` e2dac75.
+- **Kirazda çözülen çakışmalar** (yalnız kayıt satırları, iki tarafın birleşimi): `scorecard/byPattern.tsx` P17 + P10 importları · `patterns/index.tsx` `itki: Impulse` + `'kabul-ret': AcceptReject` · `w-train-518` T4 iki `toMatch` · `w-train-scorecard` K5 iOS `varMi` sırasıyla P17 · P01 · P02 · P03 · P05 · P06 · P07 · P09 · P10 · P11 · P12 · P14 · P16 · P18 · DURUM her dalda iki blok.
+- **landing:** (1) `w-train-518` T4 `: null,` 2 → 1 (yalnız `sikisma` P15 yazılmamış). (2) X192 × W-16: `w-train-p16` T5 1–1000 bandını sabit «$100.000» yazıyordu → beklenen hane tablosundan (`fmtPrice` / `priceDigits`), fark referansın hanesiyle (kendi hanesiyle değil, ters iddia eklendi); `w-train-p03` iOS iğnesi 816a09ff (dal) → **2fdeb520** (iOS `origin/sk`'de inen X192; P03 dosyaları aynı).
+- **Ayna:** Server `origin/sk` 0e3352f2 (X192) sözlüğe dokunmadı; `info-tr-al --check` yalnız `source.json`'u bayat sayar (bayt farkı 0), ayna 98d4b2ef'te bırakıldı — nöbetler yeşil; zincir bir sonraki sözlük değişikliğinde ilerler. Sözleşme üreticisi `--check` eşit.
+- **Kare notu (X192):** W-16/W-17/X183/X191 karelerinde 1–1000 bandındaki fiyatlar (SOL vb.) 3 hane çekildi; X192 sonrası 2 hane. Kareler yeniden çekilmedi (orkestra kararı).
+- **Kanıt** (`SK_SERVER_DIR=../Server` = 0e3352f2 X192, `SK_IOS_DIR=../IOS` origin/sk fcee86f8, `--maxWorkers=4`): tam vitest **217 dosya · 2676 geçti · 1 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · `npm run build` 0 + crowd-guard 0 · ad taraması 0. Dalların mutasyon/kareleri kendi bloklarında (yeniden koşulmadı: dallar arası kod çakışması yok).
+- **İmleç:** web toplu hazır; iniş orkestrada.
+
 ## 2026-11-13 · Web X197 — lisans sayfasında köken etiketi uygulamanın dilinde (Onay 279: `font` → «yazı tipi») · dal `x197-lisans-tr` (taban `origin/main` f651f5c) · worktree `CryptoHighwayApp-x197` · orkestra bf459be8 · **push yok** · ✅ hazır
 
 - **Söz (Onay 279, `ONAY-279-ONERI-2026-11-13.md` öneri + bağımsız TR okuması; orkestra 17:5x, KARAR 16):** web'de köken etiketi `npm` 68 · `css` 1 · `font` 2. `npm` · `css` aracın kendi adı, aynen (KARAR 121 a·d). `font` cins isim → TR «yazı tipi» (KARAR 121 b). EN «font» (verinin baytı).
