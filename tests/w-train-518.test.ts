@@ -263,7 +263,8 @@ describe('T5 the texts are the server groups, verbatim', () => {
     for (const lang of ['en', 'tr']) {
       const screen = JSON.parse(read(`src/i18n/${lang}/trainScreen.json`)) as Record<string, string>
       // rateLimited: iOS errors.backend.rateLimited (no Server copy; byte-pinned to iOS in w-train-p05 Q4, Blok 580)
-      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'kart.oynanmiyor', 'rateLimited', 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
+      // p07.tahminGir_one/_other: iOS stringsdict sk.train.p07.tahminGir (no Server copy; byte-pinned in w-train-p07 L3b, W-6)
+      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'kart.oynanmiyor', 'p07.tahminGir_one', 'p07.tahminGir_other', 'rateLimited', 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
       for (const [k, [g, sk]] of Object.entries(FROM_SERVER)) {
         const f = join(SERVER, 'src/content/sk/i18n', lang, `${g}.json`)
         if (!existsSync(f)) {
