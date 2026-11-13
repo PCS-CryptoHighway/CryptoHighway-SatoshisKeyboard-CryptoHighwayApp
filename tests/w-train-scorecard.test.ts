@@ -171,13 +171,13 @@ const round: Round = { id: 'r', seq: 2, pattern: 'tp-sl-tur', state: 'KAPANDI', 
 const campaign = (scorecard: Record<string, unknown> | null): Campaign => ({ id: 'c', lessonId: 'P01', state: 'BITTI', startP1x: 0, balanceP1x: 350, targetRounds: 10, roundsDone: 10, rounds: [round], scorecard, interimScorecard: null, nextRoundAt: null })
 
 describe('K5 the pattern key (iOS SKKalipKarnesi)', () => {
-  it('the lessons iOS draws a section for, none written yet', () => {
+  it('the lessons iOS draws a section for; P01 written (Blok 579), the rest not yet', () => {
     const src = ios('CryptoHighway/SK/Train/SKKalipKarnesi.swift')
     if (src === null) return notMeasured('no SKKalipKarnesi.swift')
     const list = /static func varMi\(_ dersId: String\) -> Bool \{ \[([^\]]+)\]/.exec(src)?.[1]
     expect(list).toBeTruthy()
     expect(Object.keys(SCORECARD_SECTIONS)).toEqual([...list!.matchAll(/"(P\d\d)"/g)].map((m) => m[1]))
-    expect(Object.values(SCORECARD_SECTIONS).every((x) => x === null)).toBe(true)
+    expect(Object.entries(SCORECARD_SECTIONS).filter(([, x]) => x !== null).map(([k]) => k)).toEqual(['P01'])
   })
   it('an unwritten entry: the honest line for a lesson the browser cannot play; nothing for a playable one', () => {
     setLang('en')
@@ -190,11 +190,12 @@ describe('K5 the pattern key (iOS SKKalipKarnesi)', () => {
 describe('K6 money', () => {
   it('a pattern that buys: gross → fee → net, the campaign net and the sentence; one that reads the market: none', () => {
     setLang('en')
-    const card = (pattern: string) => renderToStaticMarkup(createElement(Scorecard, { lesson: lesson('P01', pattern), campaign: campaign({ cumle: [{ anahtar: 's', degerler: { pnl: { tur: 'para', deger: 350, ondalik: 2 } } }], puan: 7 }), round }))
+    const card = (pattern: string, id = 'P01') => renderToStaticMarkup(createElement(Scorecard, { lesson: lesson(id, pattern), campaign: campaign({ cumle: [{ anahtar: 's', degerler: { pnl: { tur: 'para', deger: 350, ondalik: 2 } } }], puan: 7 }), round }))
     const buys = card('tp-sl-tur')
     for (const s of ['GROSS RESULT', '+$4.20', 'FEE · $0.70', 'NET RESULT', '+$3.50', 'CAMPAIGN · NET RESULT', 'VIRTUAL $', 'Closed at +$3.50.']) expect(buys, s).toContain(s)
     expect(buys).toMatch(/SCORECARD<\/span>.*>7</)
-    const reads = card('rejim')
+    // P09 (a lesson that reads the market); P01's own section is a money pattern's (it would write GROSS)
+    const reads = card('rejim', 'P09')
     for (const s of ['GROSS RESULT', 'FEE', 'NET RESULT', 'CAMPAIGN', '$']) expect(reads.replace('Closed at +$3.50.', ''), s).not.toContain(s)
     expect(reads).toContain('Closed at +$3.50.')
   })

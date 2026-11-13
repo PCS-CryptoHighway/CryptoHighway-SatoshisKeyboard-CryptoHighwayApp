@@ -5,7 +5,7 @@ import { useTranslation } from '../../i18n'
 import type { Campaign, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, FailureLine, Line, campaignTone, fmtLeft, intervalLabel, lessonInfoId, roundTone, useTrainWords, playablePattern } from './parts'
+import { Badge, Card, EducationLine, FailureLine, Line, campaignTone, fmtLeft, intervalLabel, lessonInfoId, roundTone, useTrainWords, playableLesson } from './parts'
 import { Ledger } from './ledger/Ledger'
 import { ledgerShown } from './ledger/sunum'
 import { Scorecard } from './scorecard/Scorecard'
@@ -68,7 +68,7 @@ function failureTone(f: TrainFailure | null) {
 function Start({ lesson, player }: { lesson: LessonDetail; player: Player }) {
   const w = useTrainWords()
   const locked = lesson.playerState === 'kilitli'
-  const playable = playablePattern(lesson.pattern)
+  const playable = playableLesson(lesson)
   return (
     <div className="flex flex-col gap-1.5">
       <button
@@ -98,11 +98,11 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
       {campaign.state !== 'ACIK' && (
         <button
           type="button"
-          disabled={player.busy || !playablePattern(lesson.pattern)}
+          disabled={player.busy || !playableLesson(lesson)}
           onClick={() => void player.start()}
           className="flex min-h-11 items-center justify-center rounded-md border border-amber bg-amber/10 text-xs font-bold tracking-[0.2em] text-amber enabled:hover:bg-amber/20 disabled:opacity-60"
         >
-          {playablePattern(lesson.pattern) ? w.t('eylem.yeniSefer') : w.t('trainScreen:kart.oynanmiyor')}
+          {playableLesson(lesson) ? w.t('eylem.yeniSefer') : w.t('trainScreen:kart.oynanmiyor')}
         </button>
       )}
       {ledgerShown(lesson.pattern) && <Ledger rounds={campaign.rounds} constants={lesson.constants} />}

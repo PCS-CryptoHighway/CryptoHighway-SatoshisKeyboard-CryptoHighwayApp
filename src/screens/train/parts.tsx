@@ -4,7 +4,8 @@ import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
 import { i18n, useTranslation } from '../../i18n'
 import { currentLang } from '../../i18n/lang'
-import type { CampaignState, LessonCard, LessonKind, PlayerState, RoundState, TrainFailure } from '../../api/train'
+import type { CampaignState, LessonCard, LessonDetail, LessonKind, PlayerState, RoundState, TrainFailure } from '../../api/train'
+import { tpSlPlayable } from './patterns/tp-sl-tur/kip'
 import { AccountGate } from '../../components/wallet/AccountGate'
 
 // TRAIN's shared pieces (iOS SKYuzeyKarti · SKRozet · SKTrainPara · SKTrainZaman · SKTrainHatasi's twins). The one
@@ -85,8 +86,12 @@ export function Row({ label, value, valueClass = 'text-amber', big = false }: { 
 export const UNKNOWN_WORD = '—'
 // The patterns this build can play (patterns/index.tsx PATTERN_VIEWS; w-train-x81 holds them equal). Without a view every
 // START is closed: a campaign the player cannot play is not opened on the server.
-export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi']
+export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi', 'tp-sl-tur']
 export const playablePattern = (p: string) => PLAYABLE_PATTERNS.includes(p)
+// The player's START (it has the lesson's constants): `tp-sl-tur` carries four lessons and plays only the kips written
+// (tp-sl-tur/kip.ts PLAYABLE_KIPS), read from the constants, never the name (KARAR 149). A list card has no constants: it
+// goes by the pattern, and the player says the rest.
+export const playableLesson = (l: Pick<LessonDetail, 'pattern' | 'constants'>) => playablePattern(l.pattern) && (l.pattern !== 'tp-sl-tur' || tpSlPlayable(l.constants))
 
 export function useTrainWords() {
   const { t } = useTranslation('train')

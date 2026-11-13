@@ -265,4 +265,7 @@ describe('P6 doctrine', () => {
     for (const [f, s] of files) expect(s, f).not.toMatch(/apiGet|apiPost|\/sk\/train|\/onizleme|createChart|#[0-9a-fA-F]{3,8}\b|rgba?\(/)
     expect(read('src/api/train.ts').match(/\/onizleme/g)).toHaveLength(1)
   })
+  it('a P05 · P11 · P12 lesson does not START here; P01 does', () => {
+    expect(read('src/screens/train/LessonPlayer.tsx').match(/playableLesson\(lesson\)/g)).toHaveLength(3)
+  })
 })
