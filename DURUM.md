@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web X197b — çevrilen köken etiketi bölünmez (`whitespace-nowrap`; RN ölçümünden aynı rol) · dal `x197b-lisans-nowrap` (taban `origin/main` 5529406; X197 web 77e3ada + b6187ef inmiş) · worktree `CryptoHighwayApp-x197b` · orkestra bf459be8 · **push yok** · ✅ hazır
+
+- **Neden:** RN emülatörde (411 px) «TELİF BİLDİRİMİ» 108 satırın 2'sinde satır sonunda ikiye bölündü («TELİF» | «BİLDİRİMİ», X177'nin taraklı satır türü). Aynı rol web'de iki sözcüklü «yazı tipi». Web'de bugün bölünen 0 (375 · 1440), kural yine de aynı roldeki her yerde.
+- **Onarım:** `Licenses.tsx` çevrilen etiket (`lang` alan) `whitespace-nowrap` alır; EN işaretlemesi aynen (sınıf değişmez). Yorum ASCII (`tests/info.test.ts` «kaynakta TR karakter yok» kuralı).
+- **Kanıt:** `tests/w-x197-lisans-etiket.test.ts` 4/4 (E3: TR `… whitespace-nowrap" lang="tr">yazı tipi` ×2; EN sınıf ve `lang` yok) · tam vitest `--maxWorkers=4` **217 dosya · 2676 geçti · 1 atlandı · 0 kırmızı** · tsc 0 · eslint 0 · mutasyon **14/14 HELD** (yeni X-L «nowrap düşer»; `karne/web/x197-onay-279/mutasyon-sonuc.txt`).
+- **Kare** (`karne/web/x197-onay-279/`, `vite preview` üretim derlemesi, başsız Chrome): `licenses-{en,tr}-{375,1440}.png` yeniden; `kare.json`: TR «yazı tipi»@tr ×2 tek satır, etiketin kendi içinde bölünmesi 0, 375'te ada göre alta inen EN 7 · TR 7, yatay taşma 0, konsol hatası 0.
+- **Deneyim:** animasyon/efekt — yok · ses/haptik — yok · anatomi — etiket bütün kalır · oynanış — yok.
 ## 2026-11-13 · Web X201 — lisans sayfasında köken etiketi büyük harf (iOS/RN `.t{text-transform:uppercase}` eşi) · dal `x201-koken-buyuk-harf` (taban `origin/main` 5529406) · worktree `CryptoHighwayApp-x201` · orkestra (karar: iOS kaynak, büyük harf) · **push yok, main'e orkestra alır**
 
 - **Neden:** rol kuralı — iOS `Resources/Lisanslar/lisanslar.html` ve RN `assets/lisanslar/lisanslar.html` etiketin baytını tutar («SPM», «bundled», «npm», «notice», «Maven») ve `.t{text-transform:uppercase;letter-spacing:.04em}` ile büyük harf çizer; iOS X197 (`sk-x197`) çevrilen etikete `lang` yazar ki büyük harf o dilin kuralıyla olsun. Web küçük harf çiziyordu.
