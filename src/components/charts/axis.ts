@@ -117,7 +117,7 @@ export function applyTimeAxis(chart: IChartApi, lang: MoneyLang): void {
 
 // Measurement only (the dev server; `import.meta.env.DEV` is false in a build, so this is dead code there): each chart's
 // axis is registered with the numbers its formatter printed, so the karne probe can read which axis numbers were painted
-// and where the labels sit (X208 «önce ölç» — iOS measured with its DEBUG-only bridge counter).
+// and where the labels sit (X208 "measure first" — iOS measured with its DEBUG-only bridge counter).
 type AxisProbe = { chart: IChartApi; series: ISeriesApi<SeriesType>; painted: Map<number, string> }
 const probes = (): AxisProbe[] | null => {
   if (!import.meta.env.DEV || typeof window === 'undefined') return null

@@ -283,7 +283,7 @@ export function choiceRecordCleared(record: string | null, runId: string, runOpe
   const k = splitRecord(record)
   return k == null ? true : !runOpen && k.run === runId
 }
-/** X211 (iOS sk-x211 `SKP18Kapi.farkHanesi`; pilot P18-T095 `pcS(dX*100,0)`): DELTA · SHARE at a FIXED 0 digits — the old
+/** X211 (iOS sk-x211 `SKP18Kapi.farkHanesi`; pilot P18-T095 prints every delta share with 0 digits): DELTA · SHARE at a FIXED 0 digits — the old
  *  0…1 put «−13%» beside «−10.6%» in one role. */
 export const DELTA_DIGITS = 0
 /** iOS `SKSayi.yuzde(p, hane: DELTA_DIGITS)`: signed, a zero body unsigned; EN +11% · TR +%11. */
