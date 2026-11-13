@@ -52,7 +52,9 @@ MUTATIONS = [
     ("P-A", "RED", "the list loses lang=\"en\"", "title and one intro", [(PG, '<div lang="en" className="rounded-lg', '<div className="rounded-lg')]),
     ("P-B", "RED", "the intro shows the title key", "title and one intro", [(PG, "{t('legal.licensesIntro')}", "{t('legal.licenses')}")]),
     ("P-C", "RED", "Profile has no licenses row", "Profile links it", [(PR, LINK, "")]),
-    ("P-D", "RED", "the route is not in the tree", "Profile links it", [(RT, "  transparencyRoute,\n  licensesRoute,\n", "  transparencyRoute,\n")]),
+    # Dropping licensesRoute from the tree does not compile (an unused const: tsc stops it before any test), so the
+    # mutant keeps the route and points it at another screen.
+    ("P-D", "RED", "the /licenses route opens another screen", "Profile links it", [(RT, "import('./screens/Licenses'), 'Licenses'", "import('./screens/Legend'), 'Legend'")]),
     ("P-E", "RED", "the two TR rows are not listed unapproved", "listed unapproved", [("src/i18n/tr-onaysiz.json", '"legal.licenses",\n    "legal.licensesIntro"', '"legal.licenses"')]),
     ("C1", "GREEN", "control: a comment in the guard (whole file)", None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the page (whole file)", None, [(PG, "export function Licenses()", "// control\nexport function Licenses()")]),
