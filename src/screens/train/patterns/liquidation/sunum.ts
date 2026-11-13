@@ -262,6 +262,9 @@ export function secondLayerOpen(o: OpenPreview, k: Setup, w: Words): InfoRow[] {
   if (o.acilisUcretiP1x != null) s.push([feeLabelOf(k, w), feeFormula(o.buyuklukP1x, k.fee, o.acilisUcretiP1x, w.lang)])
   return s
 }
+// The box's ⓘ live title (iOS SKP08Sunum.simdiAcarsan, Onay 213): «IF YOU OPEN NOW» only while there are rows (iOS
+// `canliBasligi: bilgiCanli.isEmpty ? nil : …`); the position head's ⓘ keeps the sheet's own «Live values».
+export const openLiveTitle = (rows: readonly InfoRow[], w: Words): string | undefined => (rows.length ? w.t('p08.simdiAcarsan') : undefined)
 // The position head's ⓘ rows (live values). Without live, no section (KARAR 97: «LIVE VALUES» would lie OFFLINE).
 export function secondLayerPosition(g: Visible, live: boolean, k: Setup, w: Words): InfoRow[] {
   if (!live) return []

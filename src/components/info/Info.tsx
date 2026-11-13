@@ -4,11 +4,13 @@ import { useTranslation } from '../../i18n'
 import { useGame } from '../../store/store'
 import { useInfoSheet, type LiveValues } from './infoStore'
 
-type InfoProps = { id: InfoId; live?: LiveValues; className?: string }
+// `liveTitle` (optional): the live section's own title (iOS SKBilgiDugmesi.canliBasligi); also the button's description,
+// so two ⓘ on one screen are told apart by assistive tech (iOS P08 d1 Z2). Without it: the sheet's «Live values».
+type InfoProps = { id: InfoId; live?: LiveValues; liveTitle?: string; className?: string }
 
 // Small "i" next to any value or control. A mouse opens it on press for instant response. A finger opens it on
 // release: its touch area is 44 pt (styles/app.css), and on press a scroll that starts over it would open the sheet.
-export function Info({ id, live, className = '' }: InfoProps) {
+export function Info({ id, live, liveTitle, className = '' }: InfoProps) {
   const infoMode = useGame((s) => s.infoMode)
   const open = useInfoSheet((s) => s.open)
   const { t } = useTranslation()
@@ -18,22 +20,23 @@ export function Info({ id, live, className = '' }: InfoProps) {
     <button
       type="button"
       aria-label={t('info:sheet.open')}
+      aria-description={liveTitle}
       data-info-id={id}
       onPointerDown={(e) => {
         e.stopPropagation()
         pointer.current = e.pointerType
-        if (e.pointerType === 'mouse') open(id, live)
+        if (e.pointerType === 'mouse') open(id, live, liveTitle)
       }}
       onClick={(e) => {
         e.stopPropagation()
         // e.detail 0 is a click the keyboard made; onKeyDown already answered it.
-        if (e.detail !== 0 && pointer.current !== 'mouse') open(id, live)
+        if (e.detail !== 0 && pointer.current !== 'mouse') open(id, live, liveTitle)
       }}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           e.stopPropagation()
-          open(id, live)
+          open(id, live, liveTitle)
         }
       }}
       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-amber-dim font-mono text-[10px] leading-none text-amber transition-opacity ${

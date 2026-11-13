@@ -48,7 +48,7 @@ function Lines({ lines, className }: { lines: string[]; className: string }) {
 }
 
 // The sheet's body, as drawn. Pure: what it shows comes from its arguments (the guard renders it for every sheet).
-export function InfoSheetBody({ id, entry, values, onDone }: { id: InfoId; entry: InfoEntry; values: Array<[string, string]>; onDone: () => void }) {
+export function InfoSheetBody({ id, entry, values, liveTitle = null, onDone }: { id: InfoId; entry: InfoEntry; values: Array<[string, string]>; liveTitle?: string | null; onDone: () => void }) {
   const { t } = useTranslation('info')
   // KAYNAK IZI (DERSLER KARAR 13): the trace codes of the real-world numbers and game rules this sheet explains,
   // generated from the server register (table.ts). A sheet with no code draws no section.
@@ -77,7 +77,7 @@ export function InfoSheetBody({ id, entry, values, onDone }: { id: InfoId; entry
       )}
 
       {values.length > 0 && (
-        <Section title={t('sheet.live')}>
+        <Section title={liveTitle ?? t('sheet.live')}>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
             {values.map(([name, value]) => (
               <Fragment key={name}>
@@ -107,6 +107,7 @@ export function InfoSheetBody({ id, entry, values, onDone }: { id: InfoId; entry
 export function InfoSheetHost() {
   const openId = useInfoSheet((s) => s.openId)
   const live = useInfoSheet((s) => s.live)
+  const liveTitle = useInfoSheet((s) => s.liveTitle)
   const closeSheet = useInfoSheet((s) => s.close)
   const [values, setValues] = useState<Array<[string, string]>>([])
   const content = useRef<HTMLDivElement>(null)
@@ -171,7 +172,7 @@ export function InfoSheetHost() {
                     ✕
                   </Dialog.Close>
                 </div>
-                <InfoSheetBody id={openId} entry={entry} values={values} onDone={close} />
+                <InfoSheetBody id={openId} entry={entry} values={values} liveTitle={liveTitle} onDone={close} />
                 <TraceLayer scene={INFO_SCENE} bounds={content} />
               </TracePage.Provider>
             </TraceScene.Provider>

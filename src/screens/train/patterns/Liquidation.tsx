@@ -57,6 +57,7 @@ import {
   offlineReasonOf,
   offlineText,
   openBody,
+  openLiveTitle,
   openWait,
   openWaitText,
   pct,
@@ -388,7 +389,7 @@ function PositionBox({ k, s, busy, failure, w }: { k: Setup; s: BoxState; busy: 
     <div className="flex flex-col gap-2 rounded-lg border border-line bg-panel p-3" data-p08-box>
       <div className="flex items-center gap-2">
         <p className="truncate text-sm font-bold text-fg">{w.t('p08.yeniPozisyon')}</p>
-        <Info id={INFO} live={rows.length ? () => rows : undefined} />
+        <Info id={INFO} live={rows.length ? () => rows : undefined} liveTitle={openLiveTitle(rows, w)} />
         <span className="ml-auto truncate text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p08.izole')}</span>
       </div>
       <Segments items={SIDES.map((v) => ({ value: v, label: sideText(v, w) }))} selected={s.side} onSelect={s.onSide} open={!busy} />
