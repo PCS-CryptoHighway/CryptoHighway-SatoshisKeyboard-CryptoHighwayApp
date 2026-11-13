@@ -1,0 +1,76 @@
+[
+  {
+    "page": "web",
+    "lang": "en",
+    "width": 375,
+    "labels": {
+      "CSS [uppercase · en]": 1,
+      "FONT [uppercase · en]": 2,
+      "NPM [uppercase · en]": 68
+    },
+    "dotlessTIPI": 0,
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "page": "web",
+    "lang": "tr",
+    "width": 375,
+    "labels": {
+      "CSS [uppercase · en]": 1,
+      "NPM [uppercase · en]": 68,
+      "YAZI TİPİ [uppercase · tr]": 2
+    },
+    "dotlessTIPI": 0,
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "page": "iOS lisanslar.html (origin/sk)",
+    "lang": "en",
+    "width": 375,
+    "labels": {
+      "BUNDLED [uppercase · en]": 2,
+      "SPM [uppercase · en]": 14
+    },
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "page": "web",
+    "lang": "en",
+    "width": 1500,
+    "labels": {
+      "CSS [uppercase · en]": 1,
+      "FONT [uppercase · en]": 2,
+      "NPM [uppercase · en]": 68
+    },
+    "dotlessTIPI": 0,
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "page": "web",
+    "lang": "tr",
+    "width": 1500,
+    "labels": {
+      "CSS [uppercase · en]": 1,
+      "NPM [uppercase · en]": 68,
+      "YAZI TİPİ [uppercase · tr]": 2
+    },
+    "dotlessTIPI": 0,
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "page": "iOS lisanslar.html (origin/sk)",
+    "lang": "en",
+    "width": 1500,
+    "labels": {
+      "BUNDLED [uppercase · en]": 2,
+      "SPM [uppercase · en]": 14
+    },
+    "overflowX": 0,
+    "errors": []
+  }
+]
