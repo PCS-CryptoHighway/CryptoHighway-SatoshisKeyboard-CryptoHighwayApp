@@ -99,11 +99,12 @@ export function fmtPercent(n: number, lang: MoneyLang, digits: Digits = { min: 0
   return text.startsWith('-') ? `-%${text.slice(1)}` : `%${text}`
 }
 
-// fiyatBasamagi: ≥ 1000 → 2 · ≥ 1 → 3 · ≥ 0.01 → 5 · below 8.
+// fiyatBasamagi: ≥ 1 → 2 · ≥ 0.01 → 5 · below 8. KARAR 154 (a): the 1–1000 band went 3 → 2 digits
+// (`$80.770` read like a thousands group; SOL's tick is 0.01).
 export function priceDigits(price: number): number {
   const p = Math.abs(price)
   if (p >= 1000) return 2
-  if (p >= 1) return 3
+  if (p >= 1) return 2
   if (p >= 0.01) return 5
   return 8
 }

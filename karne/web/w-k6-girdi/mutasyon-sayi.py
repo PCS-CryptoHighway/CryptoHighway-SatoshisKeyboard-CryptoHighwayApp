@@ -21,6 +21,7 @@ M = [
  ('N14 toLocaleString back in format.ts', F, "export function fmtInt(n: number, lang: MoneyLang): string {\n  return fmtNumber(n, lang, { min: 0, max: 0 })", "export function fmtInt(n: number, lang: MoneyLang): string {\n  return lang === 'en' ? Math.round(n).toLocaleString('en-US') : fmtNumber(n, lang, { min: 0, max: 0 })", T),
  ('N15 TR compact keeps EN units', F, "tr: ['\\u00a0B', '\\u00a0Mn', '\\u00a0Mr']", "tr: ['K', 'M', 'B']", T),
  ('N16 Intl-like rounding (shortest decimal form, half-expand: 1.005 -> 1.01)', F, "  const [whole, rawFrac = ''] = Math.abs(n).toFixed(max).split('.') as [string, string?]", "  const [whole, rawFrac = ''] = new Intl.NumberFormat('en-US', { minimumFractionDigits: max, maximumFractionDigits: max, useGrouping: false }).format(Math.abs(n)).split('.') as [string, string?]", T),
+ ('N17 KARAR 154 (a): the 1–1000 price band back to 3 digits', F, "  if (p >= 1) return 2\n", "  if (p >= 1) return 3\n", T),
  ('K0 control: comment only', F, "// The chart's price formatter", "// control\n// The chart's price formatter", T),
 ]
 for name, f, a, b, test in M:

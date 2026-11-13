@@ -406,8 +406,8 @@ describe.skipIf(!PRESENT118)(`Q1 · events:soru is the Server's question (${SHA1
     expect(eventQuestion(btc, 'en')).toBe('Bitcoin above $81,750.00 at 00:00 UTC?')
     expect(eventQuestion(btc, 'tr')).toBe("Bitcoin, 00:00 UTC'de $81.750,00 üstünde mi?")
     const sol = cryptoMarket('SOLUSDT', 141.2, at, { openAt: at, lockAt: at + 3_600_000, resolvesAt: at + 2 * 3_600_000 + 50 * 60_000 })
-    expect(eventQuestion(sol, 'en')).toBe('Solana above $142.000 at 00:00 UTC?')
-    expect(eventQuestion(sol, 'tr')).toBe("Solana, 00:00 UTC'de $142,000 üstünde mi?")
+    expect(eventQuestion(sol, 'en')).toBe('Solana above $142.00 at 00:00 UTC?')
+    expect(eventQuestion(sol, 'tr')).toBe("Solana, 00:00 UTC'de $142,00 üstünde mi?")
     const other: EventMarket = { ...btc, line: null, title: 'Generated rate decision: rates held?' }
     expect(eventQuestion(other, 'tr')).toBe(other.title)
   })

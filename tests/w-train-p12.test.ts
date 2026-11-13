@@ -306,10 +306,10 @@ describe('Y4 kare 2 on the Server’s preview (real candles)', () => {
       'FEE · 0.1%',
       { text: 'TP -$42.31 · SL -$42.14', role: 'zarar' },
       'ATR · 14 CANDLES',
-      { text: '$236.515', role: 'metin' }, // fiyatBasamagi: 1…1000 → three digits (iOS SKSanalDolar.fiyat)
+      { text: '$236.51', role: 'metin' }, // fiyatBasamagi: 1…1000 → two digits (KARAR 154 a; iOS SKSanalDolar.fiyat)
     ])
     const t = previewLines(full, 0.001, 14, tr)
-    expect([t.stop.text, t.feeLabel, t.fee.text, t.atr.text]).toEqual(['$85.993,50', 'ÜCRET · %0,1', 'TP -$42,31 · SL -$42,14', '$236,515'])
+    expect([t.stop.text, t.feeLabel, t.fee.text, t.atr.text]).toEqual(['$85.993,50', 'ÜCRET · %0,1', 'TP -$42,31 · SL -$42,14', '$236,51'])
   })
   it('no live price → OFFLINE (plan «—», the ATR stays) · no candles → LOADING · the note under the rows', () => {
     const off = readPreview.P12(FIX.onizleme.offline)!
@@ -317,7 +317,7 @@ describe('Y4 kare 2 on the Server’s preview (real candles)', () => {
     expect([previewState(full, null), previewState(off, null), previewState(noAtr, null), previewState(null, 'kalici'), previewState(null, null)]).toEqual(['canli', 'fiyatYok', 'bekleniyor', 'kalici', 'bekleniyor'])
     expect([previewNote(full), previewNote(off), previewNote(noAtr), previewNote(null)]).toEqual(['start', 'fiyatYok', null, null])
     const o = previewLines(off, 0.001, 14, en)
-    expect([o.stop.text, o.risk.text, o.fee.text, o.atr.text]).toEqual(['—', '—', '—', '$236.515'])
+    expect([o.stop.text, o.risk.text, o.fee.text, o.atr.text]).toEqual(['—', '—', '—', '$236.51'])
     expect(previewLines(noAtr, 0.001, 14, en).atr).toEqual({ text: '—', role: 'soluk' })
     // a live price and an ATR but no plan: still LOADING (START waits for the server's plan)
     expect(previewState({ ...full, plan: null }, null)).toBe('bekleniyor')

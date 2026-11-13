@@ -174,7 +174,7 @@ describe('Y3 kare 3 on the Server’s gorunurDurum (vector S3 halfway)', () => {
   it('rows EN + TR (the pilot rule: avg at the price digits, quantity at the coin digits, the fee label from FEE)', () => {
     const en = appWords('en')
     expect(cells(liveRows(g, true, feeLabel(0.001, en), en))).toEqual([
-      ['AVG + FEE', '$119.089', 'metin', '$118.936', 'metin'],
+      ['AVG + FEE', '$119.09', 'metin', '$118.94', 'metin'],
       ['SOL', '84.055', 'metin', '48.093', 'metin'],
       ['CASH', '$0.00', 'metin', '$4,285.71', 'metin'],
       ['VALUE', '$9,973.94', 'metin', '$9,992.43', 'metin'],
@@ -185,7 +185,7 @@ describe('Y3 kare 3 on the Server’s gorunurDurum (vector S3 halfway)', () => {
     expect(spreadGap(g, true, 'en')).toEqual({ text: '+$22.77', role: 'veri' })
     const tr = appWords('tr')
     expect(cells(liveRows(g, true, feeLabel(0.001, tr), tr)).map((r) => r.slice(0, 2))).toEqual([
-      ['ORT. + ÜCRET', '$119,089'],
+      ['ORT. + ÜCRET', '$119,09'],
       ['SOL', '84,055'],
       ['NAKİT', '$0,00'],
       ['DEĞER', '$9.973,94'],
