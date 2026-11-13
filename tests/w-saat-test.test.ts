@@ -29,6 +29,7 @@ export const REAL_CLOCK: Record<string, [number, string]> = {
   'tests/ilerleme-sunucu.test.ts': [3, `serverNow derived from the test's now, not a fixed day; ${SHIFT_OK}`],
   'tests/w-beat-247.test.ts': [1, 'Blok 247 stub: GET /sk/path answers serverNow = the test\'s own now (offset 0, relative); trial is null'],
   'tests/w-info-101.test.ts': [1, `trialEndsAt = now + 1e6 ms (relative); ${SHIFT_OK}`],
+  'tests/w-x164-canli-oncelik.test.ts': [2, 'X164: both reads run under vi.useFakeTimers with Date faked at the iOS probe T0 (the fetch stub stamps a poll, the listener its offset from T0); no wall clock, no fixed day'],
   'tests/w-strike-sunucu.test.ts': [3, `First Strike under vi.useFakeTimers: endsAtMs − now and two quote stamps (relative); ${SHIFT_OK}`],
 }
 export const FIXED_DAY: Record<string, [number, string]> = {

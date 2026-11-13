@@ -1,0 +1,18 @@
+Y-A  the 2 s gate is gone                                 expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  3 failed | 9 passed (12)
+Y-B  the iOS 5 s window on the poll start                 expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  4 failed | 8 passed (12)
+Y-C  the iOS refusal on the answer                        expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  1 failed | 11 passed (12)
+Y-D  a frame does not mark the socket as delivering       expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  3 failed | 9 passed (12)
+Y-E  the gate waits at exactly 2.0 s                      expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  1 failed | 11 passed (12)
+C1   control: a comment in the guard                      expect=GREEN result=GREEN  HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  12 passed (12)
+C2   control: a comment in the feed                       expect=GREEN result=GREEN  HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  12 passed (12)
+M0   base (whole file)                                    expect=GREEN result=GREEN  Tests  12 passed (12)
+Y-A  the 2 s gate is gone                                 expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  3 failed | 9 passed (12)
+Y-B  the iOS 5 s window on the poll start                 expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  4 failed | 8 passed (12)
+Y-C  the iOS refusal on the answer                        expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  1 failed | 11 passed (12)
+Y-D  a frame does not mark the socket as delivering       expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  3 failed | 9 passed (12)
+Y-E  the gate waits at exactly 2.0 s                      expect=RED   result=RED    HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  1 failed | 11 passed (12)
+C1   control: a comment in the guard                      expect=GREEN result=GREEN  HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  12 passed (12)
+C2   control: a comment in the feed                       expect=GREEN result=GREEN  HELD  tests/w-x164-canli-oncelik.test.ts -t (whole file)  Tests  12 passed (12)
+M0'  restored (whole file)                                expect=GREEN result=GREEN  Tests  12 passed (12)
+tree after run: clean
+HELD 7/7 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
