@@ -1,0 +1,9 @@
+M1 meter: the threshold not gold: HELD (red)
+M2 badge: OFFLINE no longer first: HELD (red)
+M3 trail: the scale ignores the top: HELD (red)
+M4 replay: no lead candles: HELD (red)
+M5 note: 429 read as unreachable: HELD (red)
+M6 flag window: keys drawn while locked: HELD (red)
+M7 meters: absent field read as present: HELD (red)
+M8 429 line: P01 draws nothing: HELD (red)
+8/8 held

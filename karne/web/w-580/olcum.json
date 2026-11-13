@@ -1,0 +1,164 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "i | OFFLINE | WAITING | 8:54 | MOST MOVING · 15M | LAST CLOSE | BTC | — | ETH | — | SOL | — | OFFLINE · PAUSED | The sentence comes after 3 entries, from your own entries. | ROUND REPLAY | EMPTY · NO ENTRIES YET",
+    "keys": [
+      "cevrimdisi:OFFLINE · PAUSED",
+      "hareketBekleniyor:WAITING FOR A MOVE",
+      "bitis:ENDS IN 1:36:54",
+      "cevrimdisi:OFFLINE · PAUSED",
+      "geriGosterim:REPLAY IN 41:54"
+    ],
+    "meters": [
+      "BTC —",
+      "ETH —",
+      "SOL —",
+      "BTC 2.1x",
+      "ETH 3.0x",
+      "SOL 0.5x"
+    ],
+    "trails": [
+      "bas,isaret,simdi",
+      "bas,isaret,sen",
+      "bas,isaret,sen,zirve"
+    ],
+    "replayCandles": 15,
+    "replay": "ROUND REPLAY | BTC ▼ | START | ENTRY | TAKE-PROFIT | WHERE YOU GOT IN | START | FLAG | YOU 57% | PEAK",
+    "longTasks": [
+      61
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "i | ÇEVRİMDIŞI | BEKLİYOR | 8:54 | EN HAREKETLİ · 15DK | SON KAPANIŞ | BTC | — | ETH | — | SOL | — | ÇEVRİMDIŞI · DURAKLADI | Cümle 3 girişten sonra, senin girişlerinle gelir. | TUR GERİ GÖSTERİMİ | BOŞ · HENÜZ KAYIT YOK",
+    "keys": [
+      "cevrimdisi:ÇEVRİMDIŞI · DURAKLADI",
+      "hareketBekleniyor:HAREKET BEKLENİYOR",
+      "bitis:BİTİŞ 1:36:54",
+      "cevrimdisi:ÇEVRİMDIŞI · DURAKLADI",
+      "geriGosterim:GERİ GÖSTERİM 41:54"
+    ],
+    "meters": [
+      "BTC —",
+      "ETH —",
+      "SOL —",
+      "BTC 2,1x",
+      "ETH 3,0x",
+      "SOL 0,5x"
+    ],
+    "trails": [
+      "bas,isaret,simdi",
+      "bas,isaret,sen",
+      "bas,isaret,sen,zirve"
+    ],
+    "replayCandles": 15,
+    "replay": "TUR GERİ GÖSTERİMİ | BTC ▼ | BAŞ | GİRİŞ | KÂR AL | NEREDEN GİRDİN | BAŞ | İŞARET | SEN %57 | ZİRVE",
+    "longTasks": [
+      62
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "i | OFFLINE | WAITING | 8:54 | MOST MOVING · 15M | LAST CLOSE | BTC | — | ETH | — | SOL | — | OFFLINE · PAUSED | The sentence comes after 3 entries, from your own entries. | ROUND REPLAY | EMPTY · NO ENTRIES YET",
+    "keys": [
+      "cevrimdisi:OFFLINE · PAUSED",
+      "hareketBekleniyor:WAITING FOR A MOVE",
+      "bitis:ENDS IN 1:36:54",
+      "cevrimdisi:OFFLINE · PAUSED",
+      "geriGosterim:REPLAY IN 41:54"
+    ],
+    "meters": [
+      "BTC —",
+      "ETH —",
+      "SOL —",
+      "BTC 2.1x",
+      "ETH 3.0x",
+      "SOL 0.5x"
+    ],
+    "trails": [
+      "bas,isaret,simdi",
+      "bas,isaret,sen",
+      "bas,isaret,sen,zirve"
+    ],
+    "replayCandles": 15,
+    "replay": "ROUND REPLAY | BTC ▼ | START | ENTRY | TAKE-PROFIT | WHERE YOU GOT IN | START | FLAG | YOU 57% | PEAK",
+    "longTasks": [
+      60
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "i | ÇEVRİMDIŞI | BEKLİYOR | 8:54 | EN HAREKETLİ · 15DK | SON KAPANIŞ | BTC | — | ETH | — | SOL | — | ÇEVRİMDIŞI · DURAKLADI | Cümle 3 girişten sonra, senin girişlerinle gelir. | TUR GERİ GÖSTERİMİ | BOŞ · HENÜZ KAYIT YOK",
+    "keys": [
+      "cevrimdisi:ÇEVRİMDIŞI · DURAKLADI",
+      "hareketBekleniyor:HAREKET BEKLENİYOR",
+      "bitis:BİTİŞ 1:36:54",
+      "cevrimdisi:ÇEVRİMDIŞI · DURAKLADI",
+      "geriGosterim:GERİ GÖSTERİM 41:54"
+    ],
+    "meters": [
+      "BTC —",
+      "ETH —",
+      "SOL —",
+      "BTC 2,1x",
+      "ETH 3,0x",
+      "SOL 0,5x"
+    ],
+    "trails": [
+      "bas,isaret,simdi",
+      "bas,isaret,sen",
+      "bas,isaret,sen,zirve"
+    ],
+    "replayCandles": 15,
+    "replay": "TUR GERİ GÖSTERİMİ | BTC ▼ | BAŞ | GİRİŞ | KÂR AL | NEREDEN GİRDİN | BAŞ | İŞARET | SEN %57 | ZİRVE",
+    "longTasks": [
+      63
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 0
+  },
+  {
+    "name": "pilot-p05",
+    "width": 375,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p05",
+    "width": 375,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p05",
+    "width": 1500,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p05",
+    "width": 1500,
+    "waitS": 13
+  }
+]

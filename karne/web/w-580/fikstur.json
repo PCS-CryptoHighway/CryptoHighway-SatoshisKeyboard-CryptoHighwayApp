@@ -1,0 +1,177 @@
+{
+ "source": {
+  "server": "cf94ee4a",
+  "ios": "f6cc6510",
+  "lesson": "src/content/sk/train/dersler/p05.json",
+  "vector": "tests/sk/train/vektorler/p05.json p05-time",
+  "meters": "sk_p05_sunum_546_guard GIRDI.olcer[0]"
+ },
+ "constants": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "SYMS": {
+   "deger": "BTCUSDT,ETHUSDT,SOLUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  },
+  "IV": {
+   "deger": "15m",
+   "kaynakIzi": "MAVJMJWV"
+  },
+  "WIN": {
+   "deger": 3,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "ATRN": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "TH": {
+   "deger": 2.5,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "YENIDEN_KURMA": {
+   "deger": 0.75,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "FLAG_MS": {
+   "deger": 900000,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "ROUND_MS": {
+   "deger": 7200000,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "COOL": {
+   "deger": 900000,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "CHASE": {
+   "deger": 0.5,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "SERIES": {
+   "deger": 5,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "NEED": {
+   "deger": 3,
+   "kaynakIzi": "EP5KAEQE"
+  },
+  "SIZE": {
+   "deger": 1000,
+   "kaynakIzi": "BK69CW0G"
+  },
+  "START_BAL": {
+   "deger": 10000,
+   "kaynakIzi": "BK69CW0G"
+  },
+  "IV_MS": {
+   "deger": 900000,
+   "kaynakIzi": "MAVJMJWV"
+  },
+  "HEDEF_ORAN": {
+   "deger": 1,
+   "kaynakIzi": "EP5KAEQE"
+  }
+ },
+ "meters": [
+  {
+   "sembol": "BTCUSDT",
+   "hareketAtr": 2.1,
+   "oran": 0.84,
+   "yon": "LONG",
+   "esikteMi": false,
+   "ust": false
+  },
+  {
+   "sembol": "ETHUSDT",
+   "hareketAtr": 3,
+   "oran": 1.2,
+   "yon": "LONG",
+   "esikteMi": true,
+   "ust": true
+  },
+  {
+   "sembol": "SOLUSDT",
+   "hareketAtr": 0.5,
+   "oran": 0.2,
+   "yon": "LONG",
+   "esikteMi": false,
+   "ust": false
+  }
+ ],
+ "flag": {
+  "sembol": "BTCUSDT",
+  "dir": -1,
+  "atr": 173.66370955062084,
+  "th": 2.5,
+  "origin": 83620.01,
+  "originT": 1790641800000,
+  "flagT": 1790643600000,
+  "flagP": 83185.69
+ },
+ "decision": {
+  "secim": "gir",
+  "decT": 1790643620999,
+  "decP": 83141.34,
+  "fiyatKaynagi": "1s örnek (karar saniyesinin son işlemi)"
+ },
+ "record": {
+  "id": 1790650820999,
+  "day": "2026-9-29",
+  "sym": "BTCUSDT",
+  "dir": -1,
+  "th": 2.5,
+  "atr": 173.66370955062084,
+  "origin": 83620.01,
+  "originT": 1790641800000,
+  "flagT": 1790643600000,
+  "flagP": 83185.69,
+  "mode": "enter",
+  "reason": "time",
+  "exitP": 82966.49,
+  "exitT": 1790650820999,
+  "peak": 82775.94,
+  "flagPct": 51.45544800786621,
+  "decT": 1790643620999,
+  "decP": 83141.34,
+  "delayS": 20.999,
+  "delayC": 0,
+  "pct": 56.7097515608898,
+  "stopATR": 2.7563041307744944,
+  "pastATR": 0.25630413077449443,
+  "sl": 83620.01,
+  "tp": 82662.67,
+  "qty": 0.01202771088365908,
+  "risk": 7.763061673049752,
+  "riskGross": 5.757304368681071,
+  "gross": 2.1030452480076853,
+  "fee": 1.9978969547519925,
+  "pnl": 0.10514829325569286,
+  "R": 0.013544693792750058
+ },
+ "karne": {
+  "n": 4,
+  "past": 1.3215353319850902,
+  "delay": 167.74900000000002,
+  "stop": 3.82153533198509,
+  "brutP1x": -438,
+  "ucretP1x": 799,
+  "netP1x": -1237,
+  "basaBas": null,
+  "early": {
+   "n": 2,
+   "win": 2,
+   "R": 0.2543564458377448,
+   "stop": 2.7483998064080954
+  },
+  "late": {
+   "n": 2,
+   "win": 0,
+   "R": -0.5455415626492731,
+   "stop": 4.894670857562085
+  }
+ }
+}
