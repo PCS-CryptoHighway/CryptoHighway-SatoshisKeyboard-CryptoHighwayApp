@@ -1,0 +1,168 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "0",
+      "0",
+      "60",
+      "60",
+      "60"
+    ],
+    "chips": "BTC | ETH | SOL",
+    "watch": "DELTA WATCH | 0 WINDOWS · 3 COINS",
+    "watchMode": "noCall",
+    "market": "Market readings | 2,016 WINDOWS · 3 COINS | READING | N | SHARE | HARMONY | 615 | 31% | ABSORPTION | 528 | 26% | DIVERGENCE | 194 | 10% | BALANCE | 679 | 34%",
+    "window": "WINDOW 15:30 · BTC | 1:47 | Measured on the forming window; the call opens when it closes.",
+    "last": "WINDOW 14:45 · BTC | Your reads | HARMONY | READING | BALANCE | PRICE · UNITS | -0.07 | DELTA · SHARE | -8.6% | BOUGHT / SOLD | 74.83 / 89 | ATR(14) $260.78",
+    "record": "WINDOW 15:15 · SOL | try 3 of 10",
+    "call": "READING CALL | 0:40 | WINDOW 15:15 · ETH | The window closed. Price on top, cumulative delta below, one step a minute. What do you read? | Bands: flat < 0.3 units · no push < 10% | HARMONY | ABSORPTION | DIVERGENCE | BALANCE | Pick one. Numbers open after you lock; no positions, no fees.",
+    "book": "LAST WINDOWS | WINDOW 15:15 · ETH | CALL OPEN | WINDOW 15:00 · BTC | BALANCE · HIT | WINDOW 14:45 · ETH | NO CHOICE | WINDOW 14:30 · SOL | VOID · NO DATA | WINDOW 14:15 · BTC | ABSORPTION · MISS | VOID: the exchange record for its trades never came; the strip stays broken. No score.",
+    "offline": "No live trades, so no reading calls. The watch resumes when data returns; missed trades fill from the exchange record.",
+    "karne": "SCORECARD · Server karne (the CALL scene) | Delta round | Counted so far: 2 | HIT RATE | 1 / 2 | LAZY PICK | BALANCE · 2 | ROUND WON | NO · not above the lazy pick | Your reads | HARMONY | 0 · 0 HIT | ABSORPTION | 1 · 0 HIT | DIVERGENCE | 0 · 0 HIT | BALANCE | 1 · 1 HIT | Market readings | HARMONY | 0 | ABSORPTION | 0 | DIVERGENCE | 0 | BALANCE | 2 | NO CHOICE | 1 | VOID | 1 | VOID: the exchange record for its trades never came; the strip stays broken. No score. | SCORECARD · iOS fixture bitti (SURESI_DOLDU) | Delta round | EXPIRED | HIT RATE | 0 / 0 | LAZY PICK | — | Your reads | HARMONY | 0 · 0 HIT | ABSORPTION | 0 · 0 HIT | DIVERGENCE | 0 · 0 HIT | BALANCE | 0 · 0 HIT | Market readings | ",
+    "stripBefore": "on",
+    "longTasks": [
+      69
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60",
+      "60",
+      "60"
+    ],
+    "chips": "BTC | ETH | SOL",
+    "watch": "FARK NÖBETİ | 0 PENCERE · 3 COIN",
+    "watchMode": "noCall",
+    "market": "Piyasanın okumaları | 2.016 PENCERE · 3 COIN | OKUMA | N | PAY | UYUM | 615 | %31 | EMİLİM | 528 | %26 | AYRIŞMA | 194 | %10 | DENGE | 679 | %34",
+    "window": "PENCERE 15:30 · BTC | 1:47 | Oluşan pencerede ölçülür; çağrı pencere kapanınca açılır.",
+    "last": "PENCERE 14:45 · BTC | Okumaların | UYUM | OKUMA | DENGE | FİYAT · BİRİM | -0,07 | FARK · PAY | -%8,6 | ALINAN / SATILAN | 74,83 / 89 | ATR(14) $260,78",
+    "record": "PENCERE 15:15 · SOL | deneme 3 / 10",
+    "call": "OKUMA ÇAĞRISI | 0:40 | PENCERE 15:15 · ETH | Pencere kapandı. Üstte fiyat, altta birikimli fark, dakikada bir adım. Ne okuyorsun? | Bantlar: yatay < 0,3 birim · itiş yok < %10 | UYUM | EMİLİM | AYRIŞMA | DENGE | Birini seç. Sayılar seçimden sonra açılır; pozisyon yok, ücret yok.",
+    "book": "SON PENCERELER | PENCERE 15:15 · ETH | ÇAĞRI AÇIK | PENCERE 15:00 · BTC | DENGE · İSABET | PENCERE 14:45 · ETH | SEÇİLMEDİ | PENCERE 14:30 · SOL | VOID · VERİ YOK | PENCERE 14:15 · BTC | EMİLİM · ISKA | VOID: işlemlerinin borsa kaydı gelmedi; şerit kesik kalır. Puan yok.",
+    "offline": "Canlı işlem yok; okuma çağrısı açılmaz. Veri gelince nöbet sürer; kaçan işlemler borsa kaydından dolar.",
+    "karne": "SCORECARD · Server karne (the CALL scene) | Fark turu | Şimdiye dek sayılan: 2 | İSABET | 1 / 2 | TEMBEL SEÇİM | DENGE · 2 | TUR KAZANILDI | HAYIR · tembel seçimin üstünde değil | Okumaların | UYUM | 0 · 0 İSABET | EMİLİM | 1 · 0 İSABET | AYRIŞMA | 0 · 0 İSABET | DENGE | 1 · 1 İSABET | Piyasanın okumaları | UYUM | 0 | EMİLİM | 0 | AYRIŞMA | 0 | DENGE | 2 | SEÇİLMEDİ | 1 | VOID | 1 | VOID: işlemlerinin borsa kaydı gelmedi; şerit kesik kalır. Puan yok. | SCORECARD · iOS fixture bitti (SURESI_DOLDU) | Fark turu | SÜRESİ DOLDU | İSABET | 0 / 0 | TEMBEL SEÇİM | — | Okumaların | UYUM | 0 · 0 İSABET | EMİLİM | 0 · 0 İSABET | AYRIŞMA | 0 · 0 İSABET | DENGE | 0 · 0 İSABET | Piyasanın okumaları | UYUM",
+    "stripBefore": "on",
+    "longTasks": [
+      64
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60",
+      "60",
+      "60"
+    ],
+    "chips": "BTC | ETH | SOL",
+    "watch": "DELTA WATCH | 0 WINDOWS · 3 COINS",
+    "watchMode": "noCall",
+    "market": "Market readings | 2,016 WINDOWS · 3 COINS | READING | N | SHARE | HARMONY | 615 | 31% | ABSORPTION | 528 | 26% | DIVERGENCE | 194 | 10% | BALANCE | 679 | 34%",
+    "window": "WINDOW 15:30 · BTC | 1:47 | Measured on the forming window; the call opens when it closes.",
+    "last": "WINDOW 14:45 · BTC | Your reads | HARMONY | READING | BALANCE | PRICE · UNITS | -0.07 | DELTA · SHARE | -8.6% | BOUGHT / SOLD | 74.83 / 89 | ATR(14) $260.78",
+    "record": "WINDOW 15:15 · SOL | try 3 of 10",
+    "call": "READING CALL | 0:40 | WINDOW 15:15 · ETH | The window closed. Price on top, cumulative delta below, one step a minute. What do you read? | Bands: flat < 0.3 units · no push < 10% | HARMONY | ABSORPTION | DIVERGENCE | BALANCE | Pick one. Numbers open after you lock; no positions, no fees.",
+    "book": "LAST WINDOWS | WINDOW 15:15 · ETH | CALL OPEN | WINDOW 15:00 · BTC | BALANCE · HIT | WINDOW 14:45 · ETH | NO CHOICE | WINDOW 14:30 · SOL | VOID · NO DATA | WINDOW 14:15 · BTC | ABSORPTION · MISS | VOID: the exchange record for its trades never came; the strip stays broken. No score.",
+    "offline": "No live trades, so no reading calls. The watch resumes when data returns; missed trades fill from the exchange record.",
+    "karne": "SCORECARD · Server karne (the CALL scene) | Delta round | Counted so far: 2 | HIT RATE | 1 / 2 | LAZY PICK | BALANCE · 2 | ROUND WON | NO · not above the lazy pick | Your reads | HARMONY | 0 · 0 HIT | ABSORPTION | 1 · 0 HIT | DIVERGENCE | 0 · 0 HIT | BALANCE | 1 · 1 HIT | Market readings | HARMONY | 0 | ABSORPTION | 0 | DIVERGENCE | 0 | BALANCE | 2 | NO CHOICE | 1 | VOID | 1 | VOID: the exchange record for its trades never came; the strip stays broken. No score. | SCORECARD · iOS fixture bitti (SURESI_DOLDU) | Delta round | EXPIRED | HIT RATE | 0 / 0 | LAZY PICK | — | Your reads | HARMONY | 0 · 0 HIT | ABSORPTION | 0 · 0 HIT | DIVERGENCE | 0 · 0 HIT | BALANCE | 0 · 0 HIT | Market readings | ",
+    "stripBefore": "on",
+    "longTasks": [
+      63
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60",
+      "0",
+      "0"
+    ],
+    "chips": "BTC | ETH | SOL",
+    "watch": "FARK NÖBETİ | 0 PENCERE · 3 COIN",
+    "watchMode": "noCall",
+    "market": "Piyasanın okumaları | 2.016 PENCERE · 3 COIN | OKUMA | N | PAY | UYUM | 615 | %31 | EMİLİM | 528 | %26 | AYRIŞMA | 194 | %10 | DENGE | 679 | %34",
+    "window": "PENCERE 15:30 · BTC | 1:47 | Oluşan pencerede ölçülür; çağrı pencere kapanınca açılır.",
+    "last": "PENCERE 14:45 · BTC | Okumaların | UYUM | OKUMA | DENGE | FİYAT · BİRİM | -0,07 | FARK · PAY | -%8,6 | ALINAN / SATILAN | 74,83 / 89 | ATR(14) $260,78",
+    "record": "PENCERE 15:15 · SOL | deneme 3 / 10",
+    "call": "OKUMA ÇAĞRISI | 0:40 | PENCERE 15:15 · ETH | Pencere kapandı. Üstte fiyat, altta birikimli fark, dakikada bir adım. Ne okuyorsun? | Bantlar: yatay < 0,3 birim · itiş yok < %10 | UYUM | EMİLİM | AYRIŞMA | DENGE | Birini seç. Sayılar seçimden sonra açılır; pozisyon yok, ücret yok.",
+    "book": "SON PENCERELER | PENCERE 15:15 · ETH | ÇAĞRI AÇIK | PENCERE 15:00 · BTC | DENGE · İSABET | PENCERE 14:45 · ETH | SEÇİLMEDİ | PENCERE 14:30 · SOL | VOID · VERİ YOK | PENCERE 14:15 · BTC | EMİLİM · ISKA | VOID: işlemlerinin borsa kaydı gelmedi; şerit kesik kalır. Puan yok.",
+    "offline": "Canlı işlem yok; okuma çağrısı açılmaz. Veri gelince nöbet sürer; kaçan işlemler borsa kaydından dolar.",
+    "karne": "SCORECARD · Server karne (the CALL scene) | Fark turu | Şimdiye dek sayılan: 2 | İSABET | 1 / 2 | TEMBEL SEÇİM | DENGE · 2 | TUR KAZANILDI | HAYIR · tembel seçimin üstünde değil | Okumaların | UYUM | 0 · 0 İSABET | EMİLİM | 1 · 0 İSABET | AYRIŞMA | 0 · 0 İSABET | DENGE | 1 · 1 İSABET | Piyasanın okumaları | UYUM | 0 | EMİLİM | 0 | AYRIŞMA | 0 | DENGE | 2 | SEÇİLMEDİ | 1 | VOID | 1 | VOID: işlemlerinin borsa kaydı gelmedi; şerit kesik kalır. Puan yok. | SCORECARD · iOS fixture bitti (SURESI_DOLDU) | Fark turu | SÜRESİ DOLDU | İSABET | 0 / 0 | TEMBEL SEÇİM | — | Okumaların | UYUM | 0 · 0 İSABET | EMİLİM | 0 · 0 İSABET | AYRIŞMA | 0 · 0 İSABET | DENGE | 0 · 0 İSABET | Piyasanın okumaları | UYUM",
+    "stripBefore": "on",
+    "longTasks": [
+      64
+    ]
+  },
+  {
+    "name": "perf-375-en-15s-scroll",
+    "candles": [
+      "60",
+      "60",
+      "60",
+      "60",
+      "60"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 5,
+    "strips": 5
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "k2": "2 · Canlı oyun · gerçekten çalışır | 15:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | DELTA WATCH | BTCUSDT · 15M | i | BTC | +44% | ETH | +32% | SOL | +21% | RANGE UNIT | 245.99 | PRICE | 69,297.25 | WINDOW VOL. | 45.10 | This window | 08:41 | PRICE · UNITS | -0.02 | DELTA · SHARE | +44% | BOUGHT / SOLD | 32.49 / 12.61 | Measured on the forming window; the call opens when it closes. | LAST WINDOWS | READING | DELTA | No full window seen yet. | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "k4": "4 · Sonuç / defter · oyuncunun gerçek kayıtları + piyasanın gerçek dağılımı | 15:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Your reads | ROUND 1 · 0/6 | YOUR PICK | N | HIT | MISS | HARMONY | — | — | — | ABSORPTION | — | — | — | DIVERGENCE | — | — | — | BALANCE | — | — | — | HIT RATE | — | VOID · NO DATA | — | Market readings | 0 WINDOWS · 3 COINS | READING | N | SHARE | HARMONY | 0 | — | ABSO"
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "k2": "2 · Canlı oyun · gerçekten çalışır | 15:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | FARK NÖBETİ | BTCUSDT · 15DK | i | BTC | +%41 | ETH | -%14 | SOL | +%19 | ARALIK BİRİMİ | 245,99 | FİYAT | 69.268,20 | PENCERE HACMİ | 46,19 | Bu pencere | 08:28 | FİYAT · BİRİM | -0,14 | FARK · PAY | +%41 | ALINAN / SATILAN | 32,53 / 13,66 | Oluşan pencerede ölçülür; çağrı pencere kapanınca açılır. | SON PENCERELER | OKUMA | FARK | Henüz tam pencere görülmedi. | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "k4": "4 · Sonuç / defter · oyuncunun gerçek kayıtları + piyasanın gerçek dağılımı | 15:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Okumaların | TUR 1 · 0/6 | SEÇİMİN | N | İSABET | ISKA | UYUM | — | — | — | EMİLİM | — | — | — | AYRIŞMA | — | — | — | DENGE | — | — | — | İSABET | — | VOID · VERİ YOK | — | Piyasanın okumaları | 0 PENCERE · 3 COIN | OKUMA | N | PAY | UYUM | 0 | — | EMİLİM | 0 | — | AYRIŞMA "
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "k2": "2 · Canlı oyun · gerçekten çalışır | 15:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | DELTA WATCH | BTCUSDT · 15M | i | BTC | +38% | ETH | -13% | SOL | +18% | RANGE UNIT | 245.99 | PRICE | 69,252.01 | WINDOW VOL. | 47.13 | This window | 08:15 | PRICE · UNITS | -0.20 | DELTA · SHARE | +38% | BOUGHT / SOLD | 32.63 / 14.49 | Measured on the forming window; the call opens when it closes. | LAST WINDOWS | READING | DELTA | No full window seen yet. | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "k4": "4 · Sonuç / defter · oyuncunun gerçek kayıtları + piyasanın gerçek dağılımı | 15:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Your reads | ROUND 1 · 0/6 | YOUR PICK | N | HIT | MISS | HARMONY | — | — | — | ABSORPTION | — | — | — | DIVERGENCE | — | — | — | BALANCE | — | — | — | HIT RATE | — | VOID · NO DATA | — | Market readings | 0 WINDOWS · 3 COINS | READING | N | SHARE | HARMONY | 0 | — | ABSO"
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "k2": "2 · Canlı oyun · gerçekten çalışır | 15:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | FARK NÖBETİ | BTCUSDT · 15DK | i | BTC | +%35 | ETH | -%12 | SOL | +%18 | ARALIK BİRİMİ | 245,99 | FİYAT | 69.220,67 | PENCERE HACMİ | 50,54 | Bu pencere | 08:01 | FİYAT · BİRİM | -0,33 | FARK · PAY | +%35 | ALINAN / SATILAN | 34,00 / 16,54 | Oluşan pencerede ölçülür; çağrı pencere kapanınca açılır. | SON PENCERELER | OKUMA | FARK | Henüz tam pencere görülmedi. | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "k4": "4 · Sonuç / defter · oyuncunun gerçek kayıtları + piyasanın gerçek dağılımı | 15:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 0/6 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Okumaların | TUR 1 · 0/6 | SEÇİMİN | N | İSABET | ISKA | UYUM | — | — | — | EMİLİM | — | — | — | AYRIŞMA | — | — | — | DENGE | — | — | — | İSABET | — | VOID · VERİ YOK | — | Piyasanın okumaları | 0 PENCERE · 3 COIN | OKUMA | N | PAY | UYUM | 0 | — | EMİLİM | 0 | — | AYRIŞMA "
+  }
+]

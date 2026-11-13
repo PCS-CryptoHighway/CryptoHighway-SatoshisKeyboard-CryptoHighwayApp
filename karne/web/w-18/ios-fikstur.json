@@ -1,0 +1,485 @@
+{
+ "_not": "I-P18a-1 · P18 sözleşme fikstürü — Server S-P18-1m (27ef9b23) şemalarının biçiminde elle yazıldı (Zod'dan geçtiği sk_p18_sozlesme_zod.ts ile kanıtlanır). Sayılar şemanın sınırlarını sınar, piyasa iddiası değildir. · S-P18-2 e55c7669: karne {tur, ders, puan} (tur SURESI_DOLDU rozet + sureSatiri; ders sefer). · X132 (Server 9f11538f): önizleme `piyasaPayi` (okuma ÷ hükümlü pencere, KESİK paydada değil; dolu: B 1 + D 1 → H 0 · A 0 · D 0,5 · B 0,5).",
+ "kart": [
+  {
+   "ad": "dolu",
+   "yanit": {
+    "sayi": 6,
+    "sembolSayisi": 3,
+    "aralik": "15m"
+   }
+  },
+  {
+   "ad": "null",
+   "yanit": null
+  }
+ ],
+ "izleme": [
+  {
+   "ad": "dolu",
+   "yanit": [
+    {
+     "sembol": "BTCUSDT",
+     "atr": 412.75,
+     "mumlar": [
+      {
+       "dakikaMs": 1762470000000,
+       "o": 98250.1,
+       "h": 98300.5,
+       "l": 98200.0,
+       "c": 98280.25
+      },
+      {
+       "dakikaMs": 1762470060000,
+       "o": 98280.25,
+       "h": 98310.0,
+       "l": 98260.5,
+       "c": 98301.75
+      }
+     ],
+     "serit": [
+      {
+       "dakikaMs": 1762470000000,
+       "birikimli": 0
+      },
+      {
+       "dakikaMs": 1762470060000,
+       "birikimli": 35.5
+      },
+      {
+       "dakikaMs": 1762470120000,
+       "birikimli": null
+      }
+     ],
+     "olusan": {
+      "dakikaMs": 1762470180000,
+      "birikimli": -12.25
+     },
+     "hukumler": [
+      {
+       "W": 1762469100000,
+       "sym": "BTCUSDT",
+       "okuma": "A",
+       "dX": -0.31,
+       "pX": 0.12
+      },
+      {
+       "W": 1762468200000,
+       "sym": "BTCUSDT",
+       "kesik": true
+      }
+     ]
+    },
+    {
+     "sembol": "ETHUSDT",
+     "atr": null,
+     "mumlar": [],
+     "serit": [],
+     "olusan": null,
+     "hukumler": []
+    }
+   ]
+  },
+  {
+   "ad": "bos",
+   "yanit": []
+  }
+ ],
+ "gorunurDurum": [
+  {
+   "ad": "pencere",
+   "yanit": {
+    "etkinKart": {
+     "sym": "BTCUSDT",
+     "W": 1762470000000,
+     "durum": "PENCERE",
+     "sonKararMs": null,
+     "bant": null,
+     "seri": [
+      {
+       "dakikaMs": 1762470000000,
+       "birikimli": 0
+      },
+      {
+       "dakikaMs": 1762470060000,
+       "birikimli": 35.5
+      },
+      {
+       "dakikaMs": 1762470120000,
+       "birikimli": null
+      }
+     ],
+     "deneme": null
+    },
+    "son": null,
+    "kartlar": [],
+    "turYeri": null
+   }
+  },
+  {
+   "ad": "kayit",
+   "yanit": {
+    "etkinKart": {
+     "sym": "BTCUSDT",
+     "W": 1762470000000,
+     "durum": "KAYIT",
+     "sonKararMs": null,
+     "bant": null,
+     "seri": [
+      {
+       "dakikaMs": 1762470000000,
+       "birikimli": 0
+      },
+      {
+       "dakikaMs": 1762470060000,
+       "birikimli": 35.5
+      },
+      {
+       "dakikaMs": 1762470120000,
+       "birikimli": null
+      }
+     ],
+     "deneme": {
+      "n": 3,
+      "tavan": 10
+     }
+    },
+    "son": null,
+    "kartlar": [],
+    "turYeri": null
+   }
+  },
+  {
+   "ad": "cagri",
+   "yanit": {
+    "etkinKart": {
+     "sym": "BTCUSDT",
+     "W": 1762470000000,
+     "durum": "CAGRI",
+     "sonKararMs": 1762471020000,
+     "bant": {
+      "fiyatAlt": 98100.5,
+      "fiyatUst": 98400.25,
+      "farkAlt": -120.5,
+      "farkUst": 120.5
+     },
+     "seri": [
+      {
+       "dakikaMs": 1762470000000,
+       "birikimli": 0
+      },
+      {
+       "dakikaMs": 1762470060000,
+       "birikimli": 35.5
+      },
+      {
+       "dakikaMs": 1762470120000,
+       "birikimli": null
+      }
+     ],
+     "deneme": null
+    },
+    "son": {
+     "W": 1762469100000,
+     "sym": "BTCUSDT",
+     "secim": "A",
+     "ol": {
+      "dX": 0.42,
+      "pX": 1.35,
+      "alinan": 812.5,
+      "satilan": 331.25,
+      "atr": 412.75,
+      "okuma": "H"
+     },
+     "isabet": false
+    },
+    "kartlar": [
+     {
+      "W": 1762469100000,
+      "sym": "BTCUSDT",
+      "durum": "KILITLI",
+      "okuma": "A",
+      "secim": "A",
+      "isabet": true,
+      "voidNeden": null
+     },
+     {
+      "W": 1762468200000,
+      "sym": "ETHUSDT",
+      "durum": "SECILMEDI",
+      "okuma": "D",
+      "secim": null,
+      "isabet": null,
+      "voidNeden": null
+     },
+     {
+      "W": 1762467300000,
+      "sym": "SOLUSDT",
+      "durum": "VOID",
+      "okuma": null,
+      "secim": null,
+      "isabet": null,
+      "voidNeden": "nodata"
+     }
+    ],
+    "turYeri": {
+     "turNo": 2,
+     "yer": 4
+    }
+   }
+  },
+  {
+   "ad": "bos",
+   "yanit": {
+    "etkinKart": null,
+    "son": null,
+    "kartlar": [],
+    "turYeri": null
+   }
+  }
+ ],
+ "karne": [
+  {
+   "ad": "ara",
+   "yanit": {
+    "tur": {
+     "sayilan": 3,
+     "isabet": 2,
+     "tembel": {
+      "okuma": "H",
+      "isabet": 2
+     },
+     "kazandi": null,
+     "secim": {
+      "H": {
+       "n": 1,
+       "isabet": 1
+      },
+      "A": {
+       "n": 2,
+       "isabet": 1
+      },
+      "D": {
+       "n": 0,
+       "isabet": 0
+      },
+      "B": {
+       "n": 0,
+       "isabet": 0
+      }
+     },
+     "piyasa": {
+      "H": 2,
+      "A": 1,
+      "D": 0,
+      "B": 0
+     },
+     "secilmedi": 1,
+     "void": {
+      "n": 2,
+      "nodata": 1,
+      "offline": 1
+     },
+     "cumle": null,
+     "puan": null
+    },
+    "ders": {
+     "sayilan": 9,
+     "isabet": 5,
+     "tembel": {
+      "okuma": "H",
+      "isabet": 4
+     },
+     "kazandi": null,
+     "secim": {
+      "H": {
+       "n": 3,
+       "isabet": 2
+      },
+      "A": {
+       "n": 4,
+       "isabet": 2
+      },
+      "D": {
+       "n": 2,
+       "isabet": 1
+      },
+      "B": {
+       "n": 0,
+       "isabet": 0
+      }
+     },
+     "piyasa": {
+      "H": 4,
+      "A": 3,
+      "D": 2,
+      "B": 0
+     },
+     "secilmedi": 1,
+     "void": {
+      "n": 2,
+      "nodata": 1,
+      "offline": 1
+     },
+     "cumle": [
+      {
+       "anahtar": "train:p18.karne.baslik",
+       "degerler": {
+        "n": {
+         "tur": "sayi",
+         "deger": 9,
+         "ondalik": 0
+        }
+       }
+      }
+     ],
+     "puan": null,
+     "sefer": 2
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "bitti",
+   "yanit": {
+    "tur": {
+     "sayilan": 0,
+     "isabet": 0,
+     "tembel": null,
+     "kazandi": null,
+     "secim": {
+      "H": {
+       "n": 0,
+       "isabet": 0
+      },
+      "A": {
+       "n": 0,
+       "isabet": 0
+      },
+      "D": {
+       "n": 0,
+       "isabet": 0
+      },
+      "B": {
+       "n": 0,
+       "isabet": 0
+      }
+     },
+     "piyasa": {
+      "H": 0,
+      "A": 0,
+      "D": 0,
+      "B": 0
+     },
+     "secilmedi": 0,
+     "void": {
+      "n": 0,
+      "nodata": 0,
+      "offline": 0
+     },
+     "cumle": null,
+     "puan": null,
+     "rozet": "SURESI_DOLDU",
+     "sureSatiri": {
+      "anahtar": "train:p18.sure.kapandi",
+      "degerler": {
+       "p1": {
+        "tur": "sayi",
+        "deger": 0,
+        "ondalik": 0
+       },
+       "p2": {
+        "tur": "sayi",
+        "deger": 14,
+        "ondalik": 0
+       }
+      }
+     }
+    },
+    "ders": {
+     "sayilan": 0,
+     "isabet": 0,
+     "tembel": null,
+     "kazandi": null,
+     "secim": {
+      "H": {
+       "n": 0,
+       "isabet": 0
+      },
+      "A": {
+       "n": 0,
+       "isabet": 0
+      },
+      "D": {
+       "n": 0,
+       "isabet": 0
+      },
+      "B": {
+       "n": 0,
+       "isabet": 0
+      }
+     },
+     "piyasa": {
+      "H": 0,
+      "A": 0,
+      "D": 0,
+      "B": 0
+     },
+     "secilmedi": 0,
+     "void": {
+      "n": 0,
+      "nodata": 0,
+      "offline": 0
+     },
+     "cumle": null,
+     "puan": null,
+     "sefer": 0
+    },
+    "puan": null
+   }
+  }
+ ],
+ "onizleme": [
+  {
+   "ad": "dolu",
+   "yanit": {
+    "kalip": "akis",
+    "piyasa": [
+     {
+      "W": 1762469100000,
+      "sym": "BTCUSDT",
+      "okuma": "B",
+      "dX": 0.05,
+      "pX": -0.08
+     },
+     {
+      "W": 1762469100000,
+      "sym": "ETHUSDT",
+      "kesik": true
+     },
+     {
+      "W": 1762469100000,
+      "sym": "SOLUSDT",
+      "okuma": "D",
+      "dX": -1,
+      "pX": 2.4
+     }
+    ],
+    "piyasaPayi": {
+     "H": 0,
+     "A": 0,
+     "D": 0.5,
+     "B": 0.5
+    }
+   }
+  },
+  {
+   "ad": "bos",
+   "yanit": {
+    "kalip": "akis",
+    "piyasa": null,
+    "piyasaPayi": null
+   }
+  }
+ ]
+}
