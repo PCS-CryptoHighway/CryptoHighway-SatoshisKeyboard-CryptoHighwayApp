@@ -33,6 +33,7 @@ import {
   leverageNote,
   leverageSends,
   liveBadge,
+  lineText,
   liveOf,
   margins,
   matches,
@@ -155,6 +156,8 @@ describe(`T1 the pure layer = iOS probe D1-D13 on the iOS fixture (iOS ${REF})`,
     expect([openWait(ar, false), openWait(ar, true)]).toEqual(['refused', 'refused'])
     expect([openWait(a, true), openWait(ay, true), openWait(ay, false)]).toEqual(['hourSettling', 'hourSettling', 'notEnough'])
     expect([openWait(a, false), openWait(a1, false)]).toEqual([null, null])
+    // iOS `o.bakiyeYeter != true`: a live preview whose balance answer is missing (null) waits too - no fixture case, the rule's own edge.
+    expect(openWait({ ...a, bakiyeYeter: null }, false)).toBe('notEnough')
     expect([matches(a, 'long', 25, 100), matches(a, 'short', 25, 100), matches(a, 'long', 26, 100), matches(a, 'long', 25, 250)]).toEqual([true, false, false, false])
   })
   it('D7 in-between states (§3 lesson 4)', () => {
@@ -181,6 +184,8 @@ describe(`T1 the pure layer = iOS probe D1-D13 on the iOS fixture (iOS ${REF})`,
     expect([horizontalFirst(3, 12), horizontalFirst(2, -40), horizontalFirst(8, 8), horizontalFirst(NaN, 0)]).toEqual([false, false, false, false])
     expect(margins('250, 50,100')).toEqual([50, 100, 250])
     expect([margins('50,x,100'), margins(''), margins('50,-1')]).toEqual([null, null, null])
+    // iOS `Int("2.5")` / `Int("1e2")` are nil: a non-whole margin refuses the list.
+    expect([margins('50,2.5'), margins('1e2,50')]).toEqual([null, null])
   })
   it('D10 the leverage note + the decision gate', () => {
     const [ks, kr, km, rk] = [lev('kisildi'), lev('red'), lev('markYok'), lev('redKisildi')]
@@ -347,5 +352,10 @@ describe('T5 drawn states', () => {
     const tr = secondLayerPosition(vis('tasfiye')!, true, k, appWords('tr'))
     expect(tr.find((x) => x[0] === 'SENİNKİ')?.[1]).toMatch(/× \(1 \+ 1\/\d+\) ÷ \(1 \+ %0,4\) = \$/)
     expect(secondLayerPosition(vis('canli')!, false, k, w)).toEqual([])
+  })
+  it('the line 0 (1x LONG) is NONE, never a price (iOS SKP08Sunum.cizgi)', () => {
+    expect(lineText(0, appWords('en'))).toBe('NONE')
+    expect(lineText(0, appWords('tr'))).toBe('YOK')
+    expect(html({ preview: open('acilisBir') })).toMatch(/data-p08-cell="liq"[\s\S]*?NONE/)
   })
 })
