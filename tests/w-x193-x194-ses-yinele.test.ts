@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest'
 import { HATA_409, trainFailure, type TrainFailure } from '../src/api/train'
 import { CARD_TRY_CAP, cardBackoff } from '../src/screens/train/patterns/flow/sunum'
 import { refusalOf, retryable, silentOpen } from '../src/store/sunucu/train'
+import { transient } from '../src/screens/train/patterns/Flow'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
@@ -28,6 +29,7 @@ const OYNATICI = git('CryptoHighway/SK/Train/SKDersOynatici.swift')
 const SERVIS = git('CryptoHighway/SK/Train/SKTrainServisi.swift')
 const P18 = git('CryptoHighway/SK/Train/SKP18Parcalari.swift')
 const STORE = readFileSync(join(ROOT, 'src/store/sunucu/train.ts'), 'utf8')
+const FLOW = readFileSync(join(ROOT, 'src/screens/train/patterns/Flow.tsx'), 'utf8')
 
 describe('S1 · X193 the self-opened P18 card is silent', () => {
   it('iOS: `akisKarti` = akis + islem kart; it skips the press and the accept sound, not the error sound', () => {
@@ -80,6 +82,13 @@ describe('S2 · X194 the retryable set = iOS `yinelenir`', () => {
     // A 409 that happens to carry a reason is still a refusal.
     expect(retryable('MARKET_OFFLINE', 'ESZAMANLI')).toBe(false)
     expect(retryable(null)).toBe(false)
+  })
+  it('the P18 card uses it: `transient` is the set, the refusal read NOW (the answer just set it), not the render copy', () => {
+    expect([transient('offline'), transient('limited'), transient('INVALID_DECISION', 'ESZAMANLI'), transient('INVALID_DECISION', 'TUR_DOLU'), transient('WINDOW_CLOSED')]).toEqual([true, true, true, false, false])
+    expect(FLOW).toContain('const wait = cardBackoff(transient(f, player.refusalNow?.() ?? null), n)')
+    const open = STORE.slice(STORE.indexOf('const openRound = useCallback('), STORE.indexOf('const decide = useCallback('))
+    expect(open).toMatch(/refusalRef\.current = null/)
+    expect(open).toMatch(/refusalRef\.current = refusalOf\(r\)\n\s+setRefusal\(refusalRef\.current\)/)
   })
   it('the card back-off it feeds = iOS kartGeriCekilme (2 · 4 · 8 s, cap 4 tries; not retryable → never)', () => {
     expect(P18).toContain('static let kartDenemeTavani = 4')

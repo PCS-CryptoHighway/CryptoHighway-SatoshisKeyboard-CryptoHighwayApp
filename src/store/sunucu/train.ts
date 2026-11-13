@@ -73,6 +73,9 @@ export type Player = {
   // The refusal's details (400 INVALID_DECISION · 409 BOX_CHANGED), when sent — P09's SPACE carries `kalanMum` (iOS
   // SKTrainHatasi.rejimReddi(kalanMum:)). Optional as `refusal`.
   refusalDetails?: Record<string, unknown> | null
+  // X194: the last answer's refusal reason read NOW (not the render's copy) — the card's retry asks it right after the
+  // answer (ESZAMANLI is retried, other refusals are not). Optional as `refusal`.
+  refusalNow?: () => string | null
   busy: boolean
   start: () => Promise<void>
   openRound: (pattern: Pattern, decision: Record<string, unknown>) => Promise<TrainFailure | null>
@@ -130,6 +133,8 @@ export function useLessonPlayer(lessonId: string): Player {
   const [refusal, setRefusal] = useState<string | null>(null)
   const [marketReason, setMarketReason] = useState<string | null>(null)
   const [refusalDetails, setRefusalDetails] = useState<Record<string, unknown> | null>(null)
+  const refusalRef = useRef<string | null>(null)
+  const refusalNow = useCallback(() => refusalRef.current, [])
   const [lockedCondition, setLocked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const ref = useRef<Campaign | null>(null)
@@ -207,6 +212,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(true)
       setFailure(null)
       setRefusal(null)
+      refusalRef.current = null
       setMarketReason(null)
       setRefusalDetails(null)
       const silent = silentOpen(pattern, decision)
@@ -227,7 +233,8 @@ export function useLessonPlayer(lessonId: string): Player {
       // The server answered (a refusal is an answer): the attempt is over; only a lost request keeps the key.
       if (f !== 'offline') pendingKey.current = null
       setFailure(f)
-      setRefusal(refusalOf(r))
+      refusalRef.current = refusalOf(r)
+      setRefusal(refusalRef.current)
       setMarketReason(marketReasonOf(r))
       setRefusalDetails(refusalDetailsOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
@@ -294,7 +301,7 @@ export function useLessonPlayer(lessonId: string): Player {
     }
   }, [campaignId, front, refresh])
 
-  return { lesson, campaign, failure, lockedCondition, refusal, marketReason, refusalDetails, busy, start, openRound, decide, refresh }
+  return { lesson, campaign, failure, lockedCondition, refusal, marketReason, refusalDetails, refusalNow, busy, start, openRound, decide, refresh }
 }
 
 // ── P02 open signals (iOS SKKalipSinyal.dongu) ──────────────────────────────────────────────────────────────

@@ -23,6 +23,8 @@ M = [
     ("F", "RED", "ESZAMANLI is not retried", [(S, " || (f === 'INVALID_DECISION' && refusal === 'ESZAMANLI')", "")]),
     ("G", "RED", "every refused decision is retried (flood)", [(S, "(f === 'INVALID_DECISION' && refusal === 'ESZAMANLI')", "f === 'INVALID_DECISION'")]),
     ("H", "RED", "a lost request is not retried", [(S, "  f === 'offline' || f === 'limited'", "  f === 'limited'")]),
+    ("I", "RED", "the card retries only a lost request again (Flow wiring dropped)", [("src/screens/train/patterns/Flow.tsx", "cardBackoff(transient(f, player.refusalNow?.() ?? null), n)", "cardBackoff(transient(f), n)")]),
+    ("J", "RED", "the refusal is read from the render copy (never set now)", [(S, "      refusalRef.current = refusalOf(r)\n      setRefusal(refusalRef.current)", "      setRefusal(refusalOf(r))")]),
     ("C1", "GREEN", "control: a comment", [(S, "export const retryable =", "// control\nexport const retryable =")]),
 ]
 

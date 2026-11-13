@@ -13,7 +13,7 @@
 // one line in place of the keys on that card).
 import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, trainFailure, type Round, type TrainFailure } from '../../../api/train'
-import { currentRound } from '../../../store/sunucu/train'
+import { currentRound, retryable } from '../../../store/sunucu/train'
 import { palette } from '../../../theme/palette'
 import { TrainChart } from '../chart/TrainChart'
 import { EMPTY_LAYERS, type LayerData } from '../chart/layers'
@@ -82,8 +82,8 @@ export type Setup = ReturnType<typeof lessonSetup>
 
 /** The P18 round of the campaign (the engine keeps one ACIK round): the latest. */
 const roundOf = (r: Round | null) => (r && r.pattern === 'akis' ? r : null)
-/** A lost request (the web's `offline`: no answer) is the one transient answer the web can tell (iOS `yinelenir`). */
-export const transient = (f: TrainFailure | null) => f === 'offline'
+/** X194: the transient answers = iOS `SKTrainHatasi.yinelenir` (store `retryable`): no answer · 429 · ESZAMANLI. */
+export const transient = (f: TrainFailure | null, refusal: string | null = null) => retryable(f, refusal)
 
 export function Flow(props: PatternProps) {
   return <Akis key={props.campaign.id} {...props} />
@@ -145,7 +145,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
       if (f === 'CAMPAIGN_CLOSED') void player.refresh()
       const n = (tries.current.get(w0) ?? 0) + 1
       tries.current.set(w0, n)
-      const wait = cardBackoff(transient(f), n)
+      const wait = cardBackoff(transient(f, player.refusalNow?.() ?? null), n)
       if (wait == null) return
       window.setTimeout(() => {
         tried.current.delete(w0)
