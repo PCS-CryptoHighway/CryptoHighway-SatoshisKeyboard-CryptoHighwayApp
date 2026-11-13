@@ -5,7 +5,7 @@ The licenses page's origin label `font` shows «yazı tipi» (lang="tr") in TR; 
 A mutant runs only its target file. X-A TR back to «font». X-B TR dotless capitals. X-C EN off the data byte.
 X-D TR label without lang. X-E KIND_KEYS empty (font stays English). X-F a new kind in the data. X-G EN label gets a
 lang. X-H the record is not in listedOrRead. X-I the record's sha is not the approved byte's. X-J the row is listed
-in the ledger. X-K w-kesme-330 does not name the added key. Controls (whole file) must stay GREEN.
+in the ledger. X-K w-kesme-330 does not name the added key. X-L a translated label may split. Controls (whole file) must stay GREEN.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first. Run it on a committed tree (the last check is
 `git status` clean).
@@ -36,6 +36,7 @@ MUTATIONS = [
     ("X-H", "RED", "the record is not in listedOrRead", None, None, [(H, "...record278.satirlar, ...record279.satirlar]", "...record278.satirlar]")]),
     ("X-I", "RED", "the record's TR sha is not the approved byte's", None, None, [("karne/web/x197-onay-279/okuma.json", '"sha256": "', '"sha256": "0')]),
     ("X-J", "RED", "the row is listed in the ledger", None, None, [("src/i18n/tr-onaysiz.json", "{}\n", '{\n  "account": [\n    "legal.licensesKind.font"\n  ]\n}\n')]),
+    ("X-L", "RED", "a translated label may split (nowrap gone)", None, None, [(P, "${kind(c.tur).lang ? ' whitespace-nowrap' : ''}", "")]),
     ("X-K", "RED", "w-kesme-330 does not name the added key", [K], None, [(K, "const ADDED_X197: readonly string[] = ['legal.licensesKind.font']", "const ADDED_X197: readonly string[] = []")]),
     ("C1", "GREEN", "control: a comment in the test (whole file)", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the page (whole file)", None, None, [(P, "export const KIND_KEYS = ", "// control\nexport const KIND_KEYS = ")]),
