@@ -83,6 +83,13 @@ describe('G1 · X208 the axis hides what falls behind a label (the live price la
     expect(hiddenRounds(100, 0)).toBeNull()
     expect(liveRewrite(null, 68203.17, 0.0005)).toBe(true)
     expect(liveRewrite(68203.17, 68203.17, 0.0005)).toBe(false)
+    // the same price is never rewritten, even where the set cannot be counted (iOS `if y == yeni { return false }` first)
+    expect(hiddenRounds(68203.17, 0.5)).toBeNull()
+    expect(liveRewrite(68203.17, 68203.17, 0.5)).toBe(false)
+    expect(liveRewrite(68203.17, 68203.5, 0.5)).toBe(true)
+    // same size, different members (68170 leaves, 68240 joins) → rewrite
+    expect([hiddenRounds(68203.17, 0.0005)!.length, hiddenRounds(68213.17, 0.0005)!.length]).toEqual([7, 7])
+    expect(liveRewrite(68203.17, 68213.17, 0.0005)).toBe(true)
     expect(liveRewrite(68203.17, 68203.5, 0.0005)).toBe(false)
     // a move that shifts the band's edge past a round number changes the set (68170 leaves) → rewrite
     expect(liveRewrite(68203.17, 68204.5, 0.0005)).toBe(true)
