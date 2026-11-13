@@ -363,6 +363,12 @@ export const postCampaign = (lessonId: string) => apiPost(`${BASE}/dersler/${seg
 export const postRound = (campaignId: string, pattern: Pattern, decision: Obj, key: string) =>
   apiPost(`${BASE}/sefer/${seg(campaignId)}/tur`, { kalip: pattern, karar: decision }, inData(parseRound), { auth: true, headers: { 'Idempotency-Key': key } })
 export const postDecision = (roundId: string, decision: Obj) => apiPost(`${BASE}/tur/${seg(roundId)}/karar`, { karar: decision }, inData(parseRound), { auth: true })
+// The decision's server numbers before a round opens (Blok 528): the pattern's query, read by its pattern file's reader
+// (src/api/train/<kalip>.ts, generated from the Server's Zod). One home for the path; the view only asks.
+export const fetchPreview = <T>(campaignId: string, query: Readonly<Record<string, string | number>>, read: Parse<T>, signal?: AbortSignal) => {
+  const q = new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)])).toString()
+  return apiGet(`${BASE}/sefer/${seg(campaignId)}/onizleme${q ? `?${q}` : ''}`, inData(read), { auth: true, signal })
+}
 // Server pattern `^[A-Za-z0-9_-]{8,64}$`.
 export const newRoundKey = () => globalThis.crypto.randomUUID().replace(/-/g, '')
 

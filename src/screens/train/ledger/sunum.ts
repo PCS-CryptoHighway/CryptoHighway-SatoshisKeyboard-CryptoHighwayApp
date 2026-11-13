@@ -377,7 +377,7 @@ function reasonText(reason: string | null, roundMs: number | null, flagMs: numbe
   }
 }
 // Pilot P05-T030:652 `+$d · p% · x ATR` (no ATR → two parts); P02 the same form. The percent is the move's, not a PnL's.
-function breakEven(d: number, p: number, x: number | null): string {
+export function breakEven(d: number, p: number, x: number | null): string {
   const parts = [pnlUsd(d), percent(p, 2)]
   if (x != null) parts.push(`${fmtMultiplier(x, lang())} ATR`)
   return parts.join(' · ')
