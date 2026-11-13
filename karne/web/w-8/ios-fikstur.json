@@ -1,0 +1,416 @@
+{
+ "kaynak": "Zod-validated against Server S-P09-1 5d371277 (S-P09-1 d1) (RejimGorunurDurumSemasi · RejimOnizlemeDtoSemasi · DersKartiDtoSemasi.okuma); live S-P09-2 samples replace it at binding",
+ "onizleme": [
+  {
+   "ad": "hazir",
+   "yanit": {
+    "kalip": "rejim",
+    "kutu": {
+     "ust": 95420.5,
+     "alt": 94110.2,
+     "ilkMumMs": 1793832300000,
+     "sonMumMs": 1793845800000,
+     "baslangic": {
+      "15m": 1793832300000,
+      "1h": 1793829600000
+     }
+    },
+    "atr": 310.4,
+    "kilitAcik": true,
+    "neden": null,
+    "kalanMum": null,
+    "sonrakiKilitMs": null,
+    "sonrakiKapanisMs": 1793847600000,
+    "canli": {
+     "fiyat": 94980.1,
+     "zamanMs": 1793846712000
+    }
+   }
+  },
+  {
+   "ad": "space",
+   "yanit": {
+    "kalip": "rejim",
+    "kutu": {
+     "ust": 95420.5,
+     "alt": 94110.2,
+     "ilkMumMs": 1793832300000,
+     "sonMumMs": 1793845800000,
+     "baslangic": {
+      "15m": 1793832300000,
+      "1h": 1793829600000
+     }
+    },
+    "atr": 310.4,
+    "kilitAcik": false,
+    "neden": "SPACE",
+    "kalanMum": 3,
+    "sonrakiKilitMs": 1793849400000,
+    "sonrakiKapanisMs": 1793847600000,
+    "canli": {
+     "fiyat": 94980.1,
+     "zamanMs": 1793846712000
+    }
+   }
+  },
+  {
+   "ad": "hazirDegil",
+   "yanit": {
+    "kalip": "rejim",
+    "kutu": null,
+    "atr": null,
+    "kilitAcik": false,
+    "neden": "HAZIR_DEGIL",
+    "kalanMum": null,
+    "sonrakiKilitMs": null,
+    "sonrakiKapanisMs": 1793847600000,
+    "canli": null
+   }
+  },
+  {
+   "ad": "offline",
+   "yanit": {
+    "kalip": "rejim",
+    "kutu": {
+     "ust": 95420.5,
+     "alt": 94110.2,
+     "ilkMumMs": 1793832300000,
+     "sonMumMs": 1793845800000,
+     "baslangic": {
+      "15m": 1793832300000,
+      "1h": 1793829600000
+     }
+    },
+    "atr": 310.4,
+    "kilitAcik": false,
+    "neden": "OFFLINE",
+    "kalanMum": null,
+    "sonrakiKilitMs": null,
+    "sonrakiKapanisMs": 1793847600000,
+    "canli": null
+   }
+  },
+  {
+   "ad": "turDolu",
+   "yanit": {
+    "kalip": "rejim",
+    "kutu": {
+     "ust": 95420.5,
+     "alt": 94110.2,
+     "ilkMumMs": 1793832300000,
+     "sonMumMs": 1793845800000,
+     "baslangic": {
+      "15m": 1793832300000,
+      "1h": 1793829600000
+     }
+    },
+    "atr": 310.4,
+    "kilitAcik": false,
+    "neden": "TUR_DOLU",
+    "kalanMum": null,
+    "sonrakiKilitMs": null,
+    "sonrakiKapanisMs": 1793847600000,
+    "canli": {
+     "fiyat": 94980.1,
+     "zamanMs": 1793846712000
+    }
+   }
+  }
+ ],
+ "gorunurDurum": [
+  {
+   "ad": "bos",
+   "yanit": {
+    "okumalar": [],
+    "sayac": {
+     "acik": 0,
+     "puanlanan": 0,
+     "dogru": 0,
+     "serbest": 3
+    },
+    "turYeri": null,
+    "bekliyor": null,
+    "canli": {
+     "fiyat": 94980.1,
+     "zamanMs": 1793846712000
+    }
+   }
+  },
+  {
+   "ad": "uc",
+   "yanit": {
+    "okumalar": [
+     {
+      "id": "o1",
+      "n": 1,
+      "rejim": "TREND",
+      "st": "run",
+      "lockT": 1793846712000,
+      "lockP": 94980.1,
+      "ust": 95420.5,
+      "alt": 94110.2,
+      "baslangic": {
+       "15m": 1793832300000,
+       "1h": 1793829600000
+      },
+      "atr": 310.4,
+      "trendUst": 95730.9,
+      "trendAlt": 93799.8,
+      "winStart": 1793847600000,
+      "winEnd": 1793862000000,
+      "k": 5,
+      "pencereMum": 16,
+      "konum": {
+       "yer": "ICERIDE",
+       "atr": 0
+      },
+      "sonKonum": null,
+      "sonKapanis": 95010.3,
+      "yukseklikAtr": 4.22,
+      "yonPayi": 0.31,
+      "sahte": 0,
+      "resT": null,
+      "endClose": null,
+      "olay": null
+     },
+     {
+      "id": "o2",
+      "n": 2,
+      "rejim": "YATAY",
+      "st": "mixed",
+      "lockT": 1793850312000,
+      "lockP": 94980.1,
+      "ust": 95420.5,
+      "alt": 94110.2,
+      "baslangic": {
+       "15m": 1793832300000,
+       "1h": 1793829600000
+      },
+      "atr": 310.4,
+      "trendUst": 95730.9,
+      "trendAlt": 93799.8,
+      "winStart": 1793851200000,
+      "winEnd": 1793865600000,
+      "k": 16,
+      "pencereMum": 16,
+      "konum": null,
+      "sonKonum": {
+       "yer": "UST",
+       "atr": 0.42
+      },
+      "sonKapanis": 95550.9,
+      "yukseklikAtr": 4.22,
+      "yonPayi": 0.31,
+      "sahte": 1,
+      "resT": 1793865600000,
+      "endClose": 95550.9,
+      "olay": {
+       "anahtar": "train:p09.olay.mixed",
+       "degerler": {
+        "p1": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        }
+       }
+      }
+     },
+     {
+      "id": "o3",
+      "n": 3,
+      "rejim": "TREND",
+      "st": "void",
+      "lockT": 1793853912000,
+      "lockP": 94980.1,
+      "ust": 95420.5,
+      "alt": 94110.2,
+      "baslangic": {
+       "15m": 1793832300000,
+       "1h": 1793829600000
+      },
+      "atr": 310.4,
+      "trendUst": 95730.9,
+      "trendAlt": 93799.8,
+      "winStart": 1793854800000,
+      "winEnd": 1793869200000,
+      "k": 9,
+      "pencereMum": 16,
+      "konum": null,
+      "sonKonum": null,
+      "sonKapanis": null,
+      "yukseklikAtr": 4.22,
+      "yonPayi": 0.31,
+      "sahte": 0,
+      "resT": 1793869200000,
+      "endClose": null,
+      "olay": {
+       "anahtar": "train:p09.olay.void",
+       "degerler": {
+        "p1": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      }
+     }
+    ],
+    "sayac": {
+     "acik": 1,
+     "puanlanan": 0,
+     "dogru": 0,
+     "serbest": 0
+    },
+    "turYeri": {
+     "turNo": 1,
+     "yer": 3
+    },
+    "bekliyor": "KAYIT_BEKLENIYOR",
+    "canli": null
+   }
+  }
+ ],
+ "kart": [
+  {
+   "ad": "rejim",
+   "okuma": {
+    "sayi": 3,
+    "pencereSaat": 4
+   }
+  },
+  {
+   "ad": "oteki",
+   "okuma": null
+  }
+ ],
+ "hata": [
+  {
+   "ad": "kapanis",
+   "status": 409,
+   "govde": {
+    "code": "BOX_CHANGED",
+    "message": "x",
+    "details": {
+     "neden": "KAPANIS",
+     "kutuSonMumMs": 1793845800000
+    }
+   },
+   "beklenen": "kutuDegisti.KAPANIS"
+  },
+  {
+   "ad": "oturuyor",
+   "status": 409,
+   "govde": {
+    "code": "BOX_CHANGED",
+    "message": "x",
+    "details": {
+     "neden": "OTURUYOR",
+     "kutuSonMumMs": 1793845800000
+    }
+   },
+   "beklenen": "kutuDegisti.OTURUYOR"
+  },
+  {
+   "ad": "kodsuzNeden",
+   "status": 409,
+   "govde": {
+    "code": "BOX_CHANGED",
+    "message": "x"
+   },
+   "beklenen": "kutuDegisti.nil"
+  },
+  {
+   "ad": "maxo",
+   "status": 400,
+   "govde": {
+    "code": "INVALID_DECISION",
+    "message": "x",
+    "details": {
+     "neden": "MAXO"
+    }
+   },
+   "beklenen": "rejimReddi.MAXO"
+  },
+  {
+   "ad": "space",
+   "status": 400,
+   "govde": {
+    "code": "INVALID_DECISION",
+    "message": "x",
+    "details": {
+     "neden": "SPACE",
+     "kalanMum": 3
+    }
+   },
+   "beklenen": "rejimReddi.SPACE.3"
+  },
+  {
+   "ad": "hazirDegil",
+   "status": 400,
+   "govde": {
+    "code": "INVALID_DECISION",
+    "message": "x",
+    "details": {
+     "neden": "HAZIR_DEGIL"
+    }
+   },
+   "beklenen": "rejimReddi.HAZIR_DEGIL"
+  },
+  {
+   "ad": "turDolu",
+   "status": 400,
+   "govde": {
+    "code": "INVALID_DECISION",
+    "message": "x",
+    "details": {
+     "neden": "TUR_DOLU"
+    }
+   },
+   "beklenen": "bolgeReddi.TUR_DOLU",
+   "dersle": {
+    "rejim": "rejimReddi.TUR_DOLU",
+    "bolge": "bolgeReddi.TUR_DOLU"
+   }
+  },
+  {
+   "ad": "p04Maxz",
+   "status": 400,
+   "govde": {
+    "code": "INVALID_DECISION",
+    "message": "x",
+    "details": {
+     "neden": "MAXZ"
+    }
+   },
+   "beklenen": "bolgeReddi.MAXZ"
+  },
+  {
+   "ad": "bilinmeyen409",
+   "status": 409,
+   "govde": {
+    "code": "SOMETHING_NEW",
+    "message": "x"
+   },
+   "beklenen": "istekReddi"
+  },
+  {
+   "ad": "eszamanli",
+   "status": 400,
+   "_kaynak": "X58 N2 · Server tur.service.ts turAc (ANLIK_DENEME tavanı) gövdesi core/middlewares/error.ts biçiminde; Server testi tests/sk/sk-train-k.test.ts:1299 [400, INVALID_DECISION, ESZAMANLI]",
+   "govde": {
+    "status": "error",
+    "message": "The campaign changed while deciding; try again",
+    "code": "INVALID_DECISION",
+    "details": {
+     "neden": "ESZAMANLI"
+    }
+   },
+   "beklenen": "eszamanli",
+   "dersle": {
+    "bolge": "eszamanli",
+    "kabul-ret": "eszamanli",
+    "akis": "eszamanli"
+   }
+  }
+ ]
+}

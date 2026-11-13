@@ -1,0 +1,197 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "chartKeys": [
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|1h||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot"
+    ],
+    "readyLock": "BOX | $67,568 – 70,393 | LAST 4H | ATR $419 | Next 4 hours: will price leave this box or stay in it? | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "readyButtons": "TREND (open) · RANGE (open)",
+    "result": "#1 · LOCKED 03:46 | WRONG | TREND | YOUR READ | RANGE | BOX | $70,688 – 71,636 | BOX HEIGHT | 3.92 ATR | DIRECTION SHARE | 59% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 16 / 16 | LAST CLOSE VS BOX | -8.70 ATR | TREND ABOVE | $71,879 | TREND BELOW | $70,446",
+    "spaceLock": "BOX | $67,568 – 70,393 | 1 OF 3 FREE | LAST 4H | ATR $419 | Next read opens after 3 more closed candles, so each read gets its own box. | 31:27 | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "spaceButtons": "TREND (closed) · RANGE (closed)",
+    "fullList": "Your reads | #2 | $68,528 – 71,422 | TREND | 9/16 · INSIDE | #3 | $67,568 – 70,970 | RANGE | 2/16 · INSIDE | #1 | $70,688 – 71,636 | RANGE | TREND",
+    "fullDetail": "#3 · LOCKED 09:01 | IN WINDOW | YOUR READ | RANGE | BOX | $67,568 – 70,970 | BOX HEIGHT | 8.09 ATR | DIRECTION SHARE | 82% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 2 / 16 | PRICE VS BOX | INSIDE | TREND ABOVE | $71,391 | TREND BELOW | $67,147",
+    "offline": "BOX | — | 0 OF 3 FREE | LAST 4H | ATR — | OFFLINE. Locked reads keep their score: the missed stretch is filled from real candles when data returns. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "ios": "Missed stretch is being filled from the candle record. Reads wait. | BOX | $94,110 – 95,421 | 0 OF 3 FREE | LAST 4H | ATR $310 | All 3 reads of this round are locked. Results come as each window closes. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | A new candle closed and the box moved. Check it and lock again. | TREND | RANGE",
+    "iosDetail": "#1 · LOCKED 05:45 | IN WINDOW | YOUR READ | TREND | BOX | $94,110 – 95,421 | BOX HEIGHT | 4.22 ATR | DIRECTION SHARE | 31% | FAKE-OUTS IN WINDOW | — | WINDOW | — | PRICE VS BOX | INSIDE | TREND ABOVE | $95,731 | TREND BELOW | $93,800",
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "chartKeys": [
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|1h||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot"
+    ],
+    "readyLock": "KUTU | $67.568 – 70.393 | SON 4SA | ATR $419 | Sonraki 4 saat: fiyat bu kutudan çıkacak mı, içinde mi kalacak? | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "readyButtons": "TREND (open) · YATAY (open)",
+    "result": "#1 · KİLİTLİ 03:46 | YANLIŞ | TREND | OKUMAN | YATAY | KUTU | $70.688 – 71.636 | KUTU YÜKSEKLİĞİ | 3,92 ATR | YÖN PAYI | %59 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 16 / 16 | SON KAPANIŞ · KUTU | -8,70 ATR | ÜSTTE TREND | $71.879 | ALTTA TREND | $70.446",
+    "spaceLock": "KUTU | $67.568 – 70.393 | 3 YUVADAN 1 BOŞ | SON 4SA | ATR $419 | Sıradaki okuma 3 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | 31:27 | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "spaceButtons": "TREND (closed) · YATAY (closed)",
+    "fullList": "Okumaların | #2 | $68.528 – 71.422 | TREND | 9/16 · İÇERİDE | #3 | $67.568 – 70.970 | YATAY | 2/16 · İÇERİDE | #1 | $70.688 – 71.636 | YATAY | TREND",
+    "fullDetail": "#3 · KİLİTLİ 09:01 | PENCEREDE | OKUMAN | YATAY | KUTU | $67.568 – 70.970 | KUTU YÜKSEKLİĞİ | 8,09 ATR | YÖN PAYI | %82 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 2 / 16 | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $71.391 | ALTTA TREND | $67.147",
+    "offline": "KUTU | — | 3 YUVADAN 0 BOŞ | SON 4SA | ATR — | ÇEVRİMDIŞI. Kilitli okumalar puanını korur: kaçan aralık veri dönünce gerçek mumlardan doldurulur. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "ios": "Kaçan aralık mum kaydından dolduruluyor. Okumalar bekliyor. | KUTU | $94.110 – 95.421 | 3 YUVADAN 0 BOŞ | SON 4SA | ATR $310 | Bu turun 3 okuması da kilitli. Sonuçlar her pencere kapanınca gelir. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | Yeni mum kapandı, kutu değişti. Bak ve yeniden kilitle. | TREND | YATAY",
+    "iosDetail": "#1 · KİLİTLİ 05:45 | PENCEREDE | OKUMAN | TREND | KUTU | $94.110 – 95.421 | KUTU YÜKSEKLİĞİ | 4,22 ATR | YÖN PAYI | %31 | PENCEREDE SAHTE KIRILIM | — | PENCERE | — | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $95.731 | ALTTA TREND | $93.800",
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "chartKeys": [
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|1h||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot"
+    ],
+    "readyLock": "BOX | $67,568 – 70,393 | LAST 4H | ATR $419 | Next 4 hours: will price leave this box or stay in it? | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "readyButtons": "TREND (open) · RANGE (open)",
+    "result": "#1 · LOCKED 03:46 | WRONG | TREND | YOUR READ | RANGE | BOX | $70,688 – 71,636 | BOX HEIGHT | 3.92 ATR | DIRECTION SHARE | 59% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 16 / 16 | LAST CLOSE VS BOX | -8.70 ATR | TREND ABOVE | $71,879 | TREND BELOW | $70,446",
+    "spaceLock": "BOX | $67,568 – 70,393 | 1 OF 3 FREE | LAST 4H | ATR $419 | Next read opens after 3 more closed candles, so each read gets its own box. | 31:27 | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "spaceButtons": "TREND (closed) · RANGE (closed)",
+    "fullList": "Your reads | #2 | $68,528 – 71,422 | TREND | 9/16 · INSIDE | #3 | $67,568 – 70,970 | RANGE | 2/16 · INSIDE | #1 | $70,688 – 71,636 | RANGE | TREND",
+    "fullDetail": "#3 · LOCKED 09:01 | IN WINDOW | YOUR READ | RANGE | BOX | $67,568 – 70,970 | BOX HEIGHT | 8.09 ATR | DIRECTION SHARE | 82% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 2 / 16 | PRICE VS BOX | INSIDE | TREND ABOVE | $71,391 | TREND BELOW | $67,147",
+    "offline": "BOX | — | 0 OF 3 FREE | LAST 4H | ATR — | OFFLINE. Locked reads keep their score: the missed stretch is filled from real candles when data returns. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | TREND | RANGE",
+    "ios": "Missed stretch is being filled from the candle record. Reads wait. | BOX | $94,110 – 95,421 | 0 OF 3 FREE | LAST 4H | ATR $310 | All 3 reads of this round are locked. Results come as each window closes. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | UNDECIDED | UNDECIDED is not wrong. It gives no score. | A new candle closed and the box moved. Check it and lock again. | TREND | RANGE",
+    "iosDetail": "#1 · LOCKED 05:45 | IN WINDOW | YOUR READ | TREND | BOX | $94,110 – 95,421 | BOX HEIGHT | 4.22 ATR | DIRECTION SHARE | 31% | FAKE-OUTS IN WINDOW | — | WINDOW | — | PRICE VS BOX | INSIDE | TREND ABOVE | $95,731 | TREND BELOW | $93,800",
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "chartKeys": [
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|1h||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot",
+      "BTCUSDT|15m||spot"
+    ],
+    "readyLock": "KUTU | $67.568 – 70.393 | SON 4SA | ATR $419 | Sonraki 4 saat: fiyat bu kutudan çıkacak mı, içinde mi kalacak? | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "readyButtons": "TREND (open) · YATAY (open)",
+    "result": "#1 · KİLİTLİ 03:46 | YANLIŞ | TREND | OKUMAN | YATAY | KUTU | $70.688 – 71.636 | KUTU YÜKSEKLİĞİ | 3,92 ATR | YÖN PAYI | %59 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 16 / 16 | SON KAPANIŞ · KUTU | -8,70 ATR | ÜSTTE TREND | $71.879 | ALTTA TREND | $70.446",
+    "spaceLock": "KUTU | $67.568 – 70.393 | 3 YUVADAN 1 BOŞ | SON 4SA | ATR $419 | Sıradaki okuma 3 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | 31:27 | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "spaceButtons": "TREND (closed) · YATAY (closed)",
+    "fullList": "Okumaların | #2 | $68.528 – 71.422 | TREND | 9/16 · İÇERİDE | #3 | $67.568 – 70.970 | YATAY | 2/16 · İÇERİDE | #1 | $70.688 – 71.636 | YATAY | TREND",
+    "fullDetail": "#3 · KİLİTLİ 09:01 | PENCEREDE | OKUMAN | YATAY | KUTU | $67.568 – 70.970 | KUTU YÜKSEKLİĞİ | 8,09 ATR | YÖN PAYI | %82 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 2 / 16 | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $71.391 | ALTTA TREND | $67.147",
+    "offline": "KUTU | — | 3 YUVADAN 0 BOŞ | SON 4SA | ATR — | ÇEVRİMDIŞI. Kilitli okumalar puanını korur: kaçan aralık veri dönünce gerçek mumlardan doldurulur. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | TREND | YATAY",
+    "ios": "Kaçan aralık mum kaydından dolduruluyor. Okumalar bekliyor. | KUTU | $94.110 – 95.421 | 3 YUVADAN 0 BOŞ | SON 4SA | ATR $310 | Bu turun 3 okuması da kilitli. Sonuçlar her pencere kapanınca gelir. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | KARARSIZ | KARARSIZ yanlış değildir. Puan vermez. | Yeni mum kapandı, kutu değişti. Bak ve yeniden kilitle. | TREND | YATAY",
+    "iosDetail": "#1 · KİLİTLİ 05:45 | PENCEREDE | OKUMAN | TREND | KUTU | $94.110 – 95.421 | KUTU YÜKSEKLİĞİ | 4,22 ATR | YÖN PAYI | %31 | PENCEREDE SAHTE KIRILIM | — | PENCERE | — | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $95.731 | ALTTA TREND | $93.800",
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 6,
+    "canvases": 42
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "BOX | $67,568 – 70,393 | 2 OF 3 FREE | Next call opens after 4 more closed candles, so each call gets its own box. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | NO SCORE | TREND | RANGE",
+    "frame3": "#1 · LOCKED 09:57 | Your read | IN WINDOW | 15M | 1H | YOUR CALL | TREND | BOX HEIGHT | 6.75 ATR | DIRECTION SHARE | 45% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 0 / 16 | PRICE VS BOX | INSIDE | TREND ABOVE | $70,812 | TREND BELOW | $67,149"
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "KUTU | $67.568 – 70.329 | 3 YUVADAN 2 BOŞ | Sıradaki okuma 4 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | PUANSIZ | TREND | YATAY",
+    "frame3": "#1 · KİLİT 09:57 | Okuman | PENCEREDE | 15DK | 1SA | OKUMAN | TREND | KUTU YÜKSEKLİĞİ | 6,75 ATR | YÖN PAYI | %45 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 0 / 16 | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $70.812 | ALTTA TREND | $67.149"
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "BOX | $67,568 – 70,329 | 2 OF 3 FREE | Next call opens after 4 more closed candles, so each call gets its own box. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | NO SCORE | TREND | RANGE",
+    "frame3": "#1 · LOCKED 09:57 | Your read | IN WINDOW | 15M | 1H | YOUR CALL | TREND | BOX HEIGHT | 6.75 ATR | DIRECTION SHARE | 45% | FAKE-OUTS IN WINDOW | 0 | WINDOW | 0 / 16 | PRICE VS BOX | INSIDE | TREND ABOVE | $70,812 | TREND BELOW | $67,149"
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "KUTU | $67.568 – 70.329 | 3 YUVADAN 2 BOŞ | Sıradaki okuma 4 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | PUANSIZ | TREND | YATAY",
+    "frame3": "#1 · KİLİT 09:57 | Okuman | PENCEREDE | 15DK | 1SA | OKUMAN | TREND | KUTU YÜKSEKLİĞİ | 6,75 ATR | YÖN PAYI | %45 | PENCEREDE SAHTE KIRILIM | 0 | PENCERE | 0 / 16 | FİYAT · KUTU | İÇERİDE | ÜSTTE TREND | $70.812 | ALTTA TREND | $67.149"
+  }
+]
