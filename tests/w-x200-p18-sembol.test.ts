@@ -2,11 +2,11 @@
 // Finding (564 live run 11-13): the chips only worked with no active card (`if (active == null) setSelected(s)` +
 // `disabled={active != null}`), and since 566 a card opens by itself at every window start, so there was never a moment
 // without one: `sym = selected ?? symbols[0]` stayed BTC and every card opened on BTC.
-//   X1 the decision: KARAR 155 (a) chip always tapped, the next card opens on the pick · (b) the pick is kept, the call does
+//   X1 the decision (the word's home: the Server catalog train:p18.siradaki, Server sk-x200 98d4b2ef): KARAR 155 (a) chip always tapped, the next card opens on the pick · (b) the pick is kept, the call does
 //      not pull it back · (c) the next chip: a frame + EN «NEXT» / TR «SIRADAKİ» (Onay 280). Pilot P18-T095 :956 (the tab
 //      writes S.sel at any time) and :564 (the window close opens the card on S.sel), pinned by sha.
-//   X1b iOS: the X200 iOS commit (sk-x195, then origin/sk). When it is there, its chip writes unconditionally and the
-//      rozet key is the same bytes; until then the pin is the pilot + KARAR 155 (the test says it skipped).
+//   X1b iOS X200 407f9ae8 (sk-x195, then origin/sk): the rozet bytes, SKP18Kapi.cipHali / the probe's X200 claims / the
+//      chips pinned by sha, and the probe's claims run case by case on the web's own chipState.
 //   X2 the drawn view (SSR, EN + TR, the Server fixture karne/web/w-18): every chip tappable with a card open · the filled
 //      chip is the card's coin · the NEXT chip only when the pick differs from the active card · the chart stays on the card.
 //   X3 the container (source, the state is the component's own): the tap writes `selected` unconditionally, nothing else
@@ -20,9 +20,9 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
-import { FlowView, lessonSetup, type FlowViewProps } from '../src/screens/train/patterns/Flow'
+import { FlowView, chipState, lessonSetup, type FlowViewProps } from '../src/screens/train/patterns/Flow'
 import { cardBody, readPreview, readVisible, readWatch } from '../src/screens/train/patterns/flow/sunum'
-import { Chip, chipClass, nextChipClass } from '../src/screens/train/widgets/Chips'
+import { Chip, chipClass, nextBadgeClass, nextChipClass } from '../src/screens/train/widgets/Chips'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const PROJECT = resolve(ROOT, '..')
@@ -30,6 +30,16 @@ const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const sha12 = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex').slice(0, 12)
 afterAll(() => setLang('en'))
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
+const showIn = (dir: string, ref: string, path: string): string | null => {
+  try {
+    return execFileSync('git', ['-C', dir, 'show', `${ref}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
+  } catch {
+    return null
+  }
+}
+// The word's home is the Server catalog (KARAR 155 c): the first ref that says it — the env pin, origin/sk, then the X200 branch.
+const SERVER_REF = [process.env.SK_SERVER_X200_REF, 'origin/sk', 'sk-x200'].find((r) => r != null && (JSON.parse(showIn(SERVER, r, 'src/content/sk/i18n/en/train.json') ?? '{}') as Record<string, string>)['p18.siradaki'] != null) ?? null
 
 // ── X1 the decision ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const DERSLER = join(PROJECT, 'DERSLER.md')
@@ -50,34 +60,68 @@ describe('X1 KARAR 155 + the pilot', () => {
     expect(lines[563]).toContain('!S.ev.some(e=>e.W===W&&e.sym===S.sel)&&!busy()')
     expect(lines[564]).toContain('const e={id:W+\'-\'+S.sel,sym:S.sel,W,t:now,choice:null,done:false,need:true};')
   })
-  it('the words: EN NEXT · TR SIRADAKİ (capital İ, KARAR 110 e); the reading record (Onay 280)', () => {
-    expect(JSON.parse(read('src/i18n/en/trainScreen.json'))['p18.siradaki']).toBe('NEXT')
-    expect(JSON.parse(read('src/i18n/tr/trainScreen.json'))['p18.siradaki']).toBe('SIRADAKİ')
+  it('the words: the Server catalog bytes (train:p18.siradaki, Server sk-x200 98d4b2ef → origin/sk); EN NEXT · TR SIRADAKİ (capital İ, KARAR 110 e); the reading record (Onay 280)', () => {
+    expect(SERVER_REF, 'no Server ref carries train:p18.siradaki (sk-x200 / origin/sk)').not.toBeNull()
+    for (const l of ['en', 'tr'] as const) {
+      const srv = JSON.parse(showIn(SERVER, SERVER_REF!, `src/content/sk/i18n/${l}/train.json`)!) as Record<string, string>
+      expect(JSON.parse(read(`src/i18n/${l}/train.json`))['p18.siradaki'], l).toBe(srv['p18.siradaki'])
+    }
+    expect(JSON.parse(read('src/i18n/en/train.json'))['p18.siradaki']).toBe('NEXT')
+    expect(JSON.parse(read('src/i18n/tr/train.json'))['p18.siradaki']).toBe('SIRADAKİ')
+    for (const l of ['en', 'tr']) expect(JSON.parse(read(`src/i18n/${l}/trainScreen.json`))['p18.siradaki']).toBeUndefined()
     const rec = JSON.parse(read('karne/web/x200/okuma.json')) as { satirlar: Array<{ id: string; hukum: string; en: string; tr: string }> }
-    expect(rec.satirlar).toEqual([expect.objectContaining({ id: 'trainScreen:p18.siradaki', hukum: 'ONAY', en: 'NEXT', tr: 'SIRADAKİ' })])
+    expect(rec.satirlar).toEqual([expect.objectContaining({ id: 'train:p18.siradaki', hukum: 'ONAY', en: 'NEXT', tr: 'SIRADAKİ' })])
     expect(JSON.parse(read('src/i18n/tr-onaysiz.json'))).toEqual({})
   })
 })
 
-// ── X1b iOS (when the X200 iOS commit is there) ──────────────────────────────────────────────────────────────────────────
-const show = (ref: string, path: string): string | null => {
-  try {
-    return execFileSync('git', ['-C', IOS, 'show', `${ref}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
-  } catch {
-    return null
-  }
-}
+// ── X1b iOS X200 (407f9ae8 on sk-x195, then origin/sk) ──────────────────────────────────────────────────────────────────
+const show = (ref: string, path: string): string | null => showIn(IOS, ref, path)
 const iosLine = (strings: string | null, k: string) => (strings == null ? null : (new RegExp(`^"${k.replace(/\./g, '\\.')}" = "((?:[^"\\\\]|\\\\.)*)";`, 'm').exec(strings)?.[1] ?? null))
 const IOS_REF = [process.env.SK_IOS_X200_REF, 'origin/sk', 'sk-x195'].find((r) => r != null && iosLine(show(r, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), 'sk.train.p18.siradaki') != null) ?? null
+const between = (text: string, from: string, to: string) => {
+  const a = text.indexOf(from)
+  const b = text.indexOf('\n', text.indexOf(to, a)) + 1
+  return a < 0 || b <= a ? '' : text.slice(a, b)
+}
 describe(`X1b iOS X200 (${IOS_REF ?? 'not landed: pinned to the pilot + KARAR 155'})`, () => {
-  it.skipIf(IOS_REF == null)('the rozet = iOS EN + TR bytes; the iOS chip no longer waits for «no active card»', () => {
+  it.skipIf(IOS_REF == null)('the rozet = iOS EN + TR bytes', () => {
     for (const l of ['en', 'tr'] as const) {
-      const web = JSON.parse(read(`src/i18n/${l}/trainScreen.json`)) as Record<string, string>
+      const web = JSON.parse(read(`src/i18n/${l}/train.json`)) as Record<string, string>
       expect(web['p18.siradaki']).toBe(iosLine(show(IOS_REF!, `CryptoHighway/Localization/${l}.lproj/Localizable.strings`), 'sk.train.p18.siradaki'))
     }
+  })
+  it.skipIf(IOS_REF == null)('the iOS rule, the iOS probe claims and the iOS chips are the ones transcribed (sha at the ref)', () => {
+    const parts = show(IOS_REF!, 'CryptoHighway/SK/Train/SKP18Parcalari.swift')!
+    expect(sha12(between(parts, '    enum CipHali', 'static func acmaSembolu'))).toBe('c55f531e0e19')
+    const probe = show(IOS_REF!, 'tools/numbers/sk_p18_akis_probe.swift')!
+    expect(sha12(between(probe, '        // X200 (KARAR 155)', '"cip: çağrı açılınca seçim değişmemeli")'))).toBe('c82f234426df')
     const akis = show(IOS_REF!, 'CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift')!
+    expect(sha12(between(akis, '    private var sembolCipleri', '.padding(.top, normalizeHeight(6))'))).toBe('8f7b608a90e0')
     expect(akis).not.toMatch(/if etkin == nil \{ secili = s \}/)
     expect(akis).not.toMatch(/allowsHitTesting\(etkin == nil\)/)
+  })
+  // The iOS probe's X200 claims (sk_p18_akis_probe D2), case by case, on the web's own rule.
+  it('the probe claims: tap writes the pick · chart on the card · the next card on the pick · chip states · no NEXT without a pick · the call keeps it', () => {
+    const [B, E, Sl] = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT']
+    const C = chipState
+    const chart = (activeSym: string | null, selected: string | null, first: string | null) => activeSym ?? selected ?? first // FlowView chartSym
+    const opens = (selected: string | null, first: string | null) => selected ?? first // Akis sym
+    expect(chart(B, E, B)).toBe(B)
+    expect(opens(E, B)).toBe(E)
+    expect(opens(null, B)).toBe(B)
+    expect(chart(null, E, B)).toBe(E)
+    expect(chart(null, null, B)).toBe(B)
+    expect([C(B, B, E, B), C(E, B, E, B), C(Sl, B, E, B)]).toEqual(['secili', 'siradaki', 'bos'])
+    expect([C(B, B, B, B), C(E, B, B, B), C(Sl, B, B, B)]).toEqual(['secili', 'bos', 'bos'])
+    expect([C(E, null, E, B), C(B, null, E, B)]).toEqual(['secili', 'bos'])
+    expect([C(B, null, null, B), C(E, null, null, B)]).toEqual(['secili', 'bos'])
+    expect([B, E, Sl].some((x) => C(x, B, null, B) === 'siradaki')).toBe(false)
+    expect(opens(E, B) === E && C(E, B, E, B) === 'siradaki').toBe(true)
+    // The view computes the same two: chartSym and the chip from chipState.
+    const src = read('src/screens/train/patterns/Flow.tsx')
+    expect(src).toContain('const chartSym = active?.sym ?? p.selected ?? p.setup.symbols[0] ?? null')
+    expect(src).toContain('const hal = chipState(s, active?.sym ?? null, p.selected, p.setup.symbols[0] ?? null)')
   })
 })
 
@@ -129,6 +173,9 @@ describe('X2 the drawn view: the chips with a card open (KARAR 155 a · c)', () 
     const none = chips(draw('en', { ...fromScene('bos'), selected: 'SOLUSDT' }))
     expect(none.map((x) => [x.pressed, x.next, x.disabled])).toEqual([[false, false, false], [false, false, false], [true, false, false]])
   })
+  it('no pick yet, the ETH card open: ETH filled, no NEXT anywhere, the first coin not filled (iOS: no pick → no NEXT)', () => {
+    expect(chips(draw('en', { ...call, selected: null })).map((x) => [x.label, x.pressed, x.next])).toEqual([['BTC', false, false], ['ETH', true, false], ['SOL', false, false]])
+  })
   it('(b) the call open on ETH, BTC picked: BTC stays NEXT (the view never pulls the pick to the card)', () => {
     const c = chips(draw('tr', { ...call, selected: 'BTCUSDT' }))
     expect(c.map((x) => [x.label, x.pressed, x.next, x.disabled])).toEqual([['BTC', false, true, false], ['ETH', true, false, false], ['SOL', false, false, false]])
@@ -153,7 +200,7 @@ describe('X3 the container: the tap writes the pick, nothing pulls it back, the 
     expect(src).toContain('onSelect={(s) => setSelected(s)}')
     expect(src).not.toMatch(/if \(active == null\) setSelected/)
     expect(src).not.toMatch(/disabled=\{active/)
-    expect(src).toMatch(/note=\{active != null && s === p\.selected && s !== active\.sym \? w\.t\('trainScreen:p18\.siradaki'\) : null\}/)
+    expect(src).toContain("selected={hal === 'secili'} note={hal === 'siradaki' ? w.t('p18.siradaki') : null}")
   })
   it('(b) the only writer of `selected` is the tap (the call, the card answer and the refresh leave it)', () => {
     expect(src.match(/setSelected\(/g)).toHaveLength(1)
@@ -163,7 +210,7 @@ describe('X3 the container: the tap writes the pick, nothing pulls it back, the 
     expect(src).toContain('const body = sym ? cardBody(sym) : null')
     expect(src).toMatch(/const key = \[[^\]]*\bsym\b[^\]]*\]\.join/)
     expect(cardBody('ETHUSDT')).toEqual({ islem: 'kart', sym: 'ETHUSDT' })
-    expect(src).toContain('selected={sym}')
+    expect(src).toContain('selected={selected}') // the raw pick: no pick → no NEXT (iOS cipHali)
   })
 })
 
@@ -178,19 +225,25 @@ describe('X4 the chip: the note is a third state; the old two are unchanged', ()
       expect(h).toMatch(/>X<\/button>$/)
     }
   })
-  it('a note and not selected → 1 px accent edge on the input ground + the note under the label; selected wins over the note', () => {
+  it('a note and not selected → 1.5 px accent edge on the input ground + the filled badge on the top edge (iOS SKSecimCipi siradaki); selected wins over the note', () => {
     const h = html({ label: 'ETH', selected: false, note: 'NEXT', onSelect: () => {} })
     expect(h).toContain(nextChipClass)
-    expect(h).toContain('flex-col')
+    expect(h).toContain('relative flex min-h-11')
+    expect(h).toContain('aria-pressed="false"')
     expect(h).toContain('data-chip-next')
-    expect(h).toMatch(/<span[^>]*>ETH<\/span><span[^>]*text-amber[^>]*>NEXT<\/span>/)
+    expect(h).toMatch(/<span class="min-w-0 truncate">ETH<\/span><span class="([^"]*)">NEXT<\/span><\/button>$/)
+    expect(/<span class="([^"]*)">NEXT</.exec(h)![1]).toBe(nextBadgeClass)
     expect(h).not.toContain(chipClass(false))
     const s = html({ label: 'ETH', selected: true, note: 'NEXT', onSelect: () => {} })
     expect(s).toContain(chipClass(true))
     expect(s).not.toContain('NEXT')
   })
   it('the classes are theme tokens (no literal colour)', () => {
-    expect(nextChipClass).toBe('border border-amber bg-panel-deep text-fg')
+    expect(nextChipClass).toBe('border-[1.5px] border-amber bg-panel-deep text-fg')
+    expect(nextBadgeClass).toContain('absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2')
+    expect(nextBadgeClass).toContain('bg-amber')
+    expect(nextBadgeClass).toContain('text-ink')
+    expect(nextBadgeClass).toContain('text-[10px]')
     expect(read('src/screens/train/widgets/Chips.tsx')).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/)
   })
 })

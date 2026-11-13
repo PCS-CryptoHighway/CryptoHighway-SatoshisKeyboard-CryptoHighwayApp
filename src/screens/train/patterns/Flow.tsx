@@ -229,7 +229,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
       campaignOpen={open}
       g={g}
       watch={watch}
-      selected={sym}
+      selected={selected}
       onSelect={(s) => setSelected(s)}
       readFailed={readFailed}
       openFailure={openFailure}
@@ -266,6 +266,15 @@ export type FlowViewProps = {
   chart?: boolean
 }
 
+/** X200 (KARAR 155) = iOS `SKP18Kapi.cipHali`: with an active card its coin is filled and the player's different pick wears
+ *  NEXT; without one the pick (else the first coin) is filled. No pick → no NEXT. The tap itself always writes the pick. */
+export type ChipState = 'bos' | 'secili' | 'siradaki'
+export function chipState(sym: string, activeSym: string | null, selected: string | null, first: string | null): ChipState {
+  if (activeSym == null) return sym === (selected ?? first) ? 'secili' : 'bos'
+  if (sym === activeSym) return 'secili'
+  return selected === sym ? 'siradaki' : 'bos'
+}
+
 // Frames 1–5 as drawn: what the state says, nothing fetched here.
 export function FlowView(p: FlowViewProps) {
   const w = useWords()
@@ -299,9 +308,10 @@ export function FlowView(p: FlowViewProps) {
       </div>
       {p.campaignOpen && (
         <div className="flex gap-2" data-p18-chips>
-          {p.setup.symbols.map((s) => (
-            <Chip key={s} label={short(s)} selected={s === chartSym} note={active != null && s === p.selected && s !== active.sym ? w.t('trainScreen:p18.siradaki') : null} onSelect={() => p.onSelect(s)} />
-          ))}
+          {p.setup.symbols.map((s) => {
+            const hal = chipState(s, active?.sym ?? null, p.selected, p.setup.symbols[0] ?? null)
+            return <Chip key={s} label={short(s)} selected={hal === 'secili'} note={hal === 'siradaki' ? w.t('p18.siradaki') : null} onSelect={() => p.onSelect(s)} />
+          })}
         </div>
       )}
       {chartSym && (

@@ -26,6 +26,5 @@
   "p07.tahminGir_other": "{{count}} TAHMİN GİR",
   "p07.makas": "MAKAS",
   "p07.karne.puan_one": "{{count}} PUAN",
-  "p07.karne.puan_other": "{{count}} PUAN",
-  "p18.siradaki": "SIRADAKİ"
+  "p07.karne.puan_other": "{{count}} PUAN"
 }

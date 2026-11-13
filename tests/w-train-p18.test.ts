@@ -307,7 +307,8 @@ describe('T3 the words = iOS EN + TR bytes', () => {
     const strings = git(`CryptoHighway/Localization/${l}.lproj/Localizable.strings`)
     const web = JSON.parse(read(`src/i18n/${l}/train.json`)) as Record<string, string>
     it(`${l}: every key the view says (the plural by its forms)`, () => {
-      const keys = said().filter((k) => k !== 'p18.sayac')
+      // X200 (KARAR 155 c, Onay 280): the NEXT rozet waits for the iOS X200 commit on origin/sk; once iOS says the key the exception closes itself (Server bytes: w-x200-p18-sembol X1).
+      const keys = said().filter((k) => k !== 'p18.sayac' && !(k === 'p18.siradaki' && iosLine(strings, 'sk.train.p18.siradaki') == null))
       expect(keys.length).toBeGreaterThan(30)
       expect(keys.filter((k) => web[k] == null || web[k] !== iosLine(strings, `sk.train.${k}`)).map((k) => [k, web[k], iosLine(strings, `sk.train.${k}`)])).toEqual([])
     })

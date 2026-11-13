@@ -6,29 +6,36 @@ export type ChipItem<T> = { value: T; label: string }
 export const chipClass = (selected: boolean) =>
   selected ? 'border-2 border-amber bg-amber/15 text-amber' : 'border border-line bg-panel-deep text-fg'
 
-// The «next» state (KARAR 155 c, P18): a chip that is not the selected one but holds the player's NEXT choice — a 1 px accent
-// edge on the input ground and its note (already written by the caller) under the label. No note → the two states above.
-export const nextChipClass = 'border border-amber bg-panel-deep text-fg'
+// The «next» state (KARAR 155 c, P18; iOS SKSecimCipi `siradaki`, 407f9ae8): a chip that is not the selected one but holds
+// the player's NEXT choice — a 1.5 px accent edge on the input ground, and a filled accent badge (the caller's word) sitting
+// on the middle of the top edge. The layout does not move: same height, the row stays aligned. No note → the two states above.
+export const nextChipClass = 'border-[1.5px] border-amber bg-panel-deep text-fg'
+export const nextBadgeClass = 'pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-amber bg-amber px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-[0.12em] text-ink'
 
 export function Chip({ label, selected, onSelect, disabled = false, note = null }: { label: string; selected: boolean; onSelect: () => void; disabled?: boolean; note?: string | null }) {
-  const next = note != null && !selected
+  if (note != null && !selected)
+    return (
+      <button
+        type="button"
+        aria-pressed={false}
+        disabled={disabled}
+        onClick={onSelect}
+        className={`relative flex min-h-11 min-w-0 flex-1 items-center justify-center rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${nextChipClass}`}
+        data-chip-next=""
+      >
+        <span className="min-w-0 truncate">{label}</span>
+        <span className={nextBadgeClass}>{note}</span>
+      </button>
+    )
   return (
     <button
       type="button"
       aria-pressed={selected}
       disabled={disabled}
       onClick={onSelect}
-      className={`flex min-h-11 min-w-0 flex-1 items-center justify-center truncate rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${next ? `flex-col gap-0.5 ${nextChipClass}` : chipClass(selected)}`}
-      data-chip-next={next ? '' : undefined}
+      className={`flex min-h-11 min-w-0 flex-1 items-center justify-center truncate rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${chipClass(selected)}`}
     >
-      {next ? (
-        <>
-          <span className="max-w-full truncate">{label}</span>
-          <span className="max-w-full truncate text-[9px] tracking-[0.15em] text-amber">{note}</span>
-        </>
-      ) : (
-        label
-      )}
+      {label}
     </button>
   )
 }
