@@ -5,7 +5,7 @@
 //   X1 the decision (the word's home: the Server catalog train:p18.siradaki, Server sk-x200 98d4b2ef): KARAR 155 (a) chip always tapped, the next card opens on the pick · (b) the pick is kept, the call does
 //      not pull it back · (c) the next chip: a frame + EN «NEXT» / TR «SIRADAKİ» (Onay 280). Pilot P18-T095 :956 (the tab
 //      writes S.sel at any time) and :564 (the window close opens the card on S.sel), pinned by sha.
-//   X1b iOS X200 407f9ae8 (sk-x195, then origin/sk): the rozet bytes, SKP18Kapi.cipHali / the probe's X200 claims / the
+//   X1b iOS X200 407f9ae8 + 61cf39fc (sk-x195, then origin/sk): the rozet bytes, SKP18Kapi.cipHali / the probe's X200 claims / the
 //      chips pinned by sha, and the probe's claims run case by case on the web's own chipState.
 //   X2 the drawn view (SSR, EN + TR, the Server fixture karne/web/w-18): every chip tappable with a card open · the filled
 //      chip is the card's coin · the NEXT chip only when the pick differs from the active card · the chart stays on the card.
@@ -75,7 +75,7 @@ describe('X1 KARAR 155 + the pilot', () => {
   })
 })
 
-// ── X1b iOS X200 (407f9ae8 on sk-x195, then origin/sk) ──────────────────────────────────────────────────────────────────
+// ── X1b iOS X200 (407f9ae8 + 61cf39fc on sk-x195, then origin/sk) ──────────────────────────────────────────────────────────────────
 const show = (ref: string, path: string): string | null => showIn(IOS, ref, path)
 const iosLine = (strings: string | null, k: string) => (strings == null ? null : (new RegExp(`^"${k.replace(/\./g, '\\.')}" = "((?:[^"\\\\]|\\\\.)*)";`, 'm').exec(strings)?.[1] ?? null))
 const IOS_REF = [process.env.SK_IOS_X200_REF, 'origin/sk', 'sk-x195'].find((r) => r != null && iosLine(show(r, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), 'sk.train.p18.siradaki') != null) ?? null
@@ -97,7 +97,11 @@ describe(`X1b iOS X200 (${IOS_REF ?? 'not landed: pinned to the pilot + KARAR 15
     const probe = show(IOS_REF!, 'tools/numbers/sk_p18_akis_probe.swift')!
     expect(sha12(between(probe, '        // X200 (KARAR 155)', '"cip: çağrı açılınca seçim değişmemeli")'))).toBe('c82f234426df')
     const akis = show(IOS_REF!, 'CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift')!
-    expect(sha12(between(akis, '    private var sembolCipleri', '.padding(.top, normalizeHeight(6))'))).toBe('8f7b608a90e0')
+    expect(sha12(between(akis, '    private var sembolCipleri', '.padding(.top, normalizeHeight('))).toBe('77052e24a05a')
+    expect(akis).toContain('.padding(.top, normalizeHeight(16)) // SIRADAKİ')
+    const chip = show(IOS_REF!, 'CryptoHighway/SK/Bilesen/SKPiyasaParcalari.swift')!
+    expect(sha12(between(chip, 'struct SKSecimCipi: View {', '.accessibilityValue(siradaki ?? "")'))).toBe('8c0f2af3bec7')
+    expect(chip).toContain('.offset(y: -normalizeHeight(12))')
     expect(akis).not.toMatch(/if etkin == nil \{ secili = s \}/)
     expect(akis).not.toMatch(/allowsHitTesting\(etkin == nil\)/)
   })
@@ -143,7 +147,7 @@ function draw(lng: 'en' | 'tr', over: Partial<FlowViewProps>): string {
 }
 type ChipSeen = { label: string; pressed: boolean; disabled: boolean; next: boolean; text: string }
 function chips(h: string): ChipSeen[] {
-  const box = /<div class="flex gap-2" data-p18-chips="[^"]*">([\s\S]*?)<\/div>/.exec(h)?.[1] ?? ''
+  const box = /<div class="flex gap-2 pt-1" data-p18-chips="[^"]*">([\s\S]*?)<\/div>/.exec(h)?.[1] ?? ''
   return [...box.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)].map((m) => {
     const text = m[2]!.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
     return { label: text.split(' ')[0]!, pressed: m[1]!.includes('aria-pressed="true"'), disabled: /\sdisabled="[^"]*"/.test(m[1]!), next: m[1]!.includes('data-chip-next'), text }
@@ -240,7 +244,9 @@ describe('X4 the chip: the note is a third state; the old two are unchanged', ()
   })
   it('the classes are theme tokens (no literal colour)', () => {
     expect(nextChipClass).toBe('border-[1.5px] border-amber bg-panel-deep text-fg')
-    expect(nextBadgeClass).toContain('absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2')
+    expect(nextBadgeClass).toContain('absolute -top-3 left-1/2 -translate-x-1/2') // iOS offset(y: -12)
+    expect(nextBadgeClass).not.toContain('translate-y')
+    expect(read('src/screens/train/patterns/Flow.tsx')).toContain('<div className="flex gap-2 pt-1" data-p18-chips>') // iOS 16 pt room
     expect(nextBadgeClass).toContain('bg-amber')
     expect(nextBadgeClass).toContain('text-ink')
     expect(nextBadgeClass).toContain('text-[10px]')

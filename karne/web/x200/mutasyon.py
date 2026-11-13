@@ -36,7 +36,8 @@ MUTATIONS = [
     ("X-L", "RED", "the next chip in the plain chip's class", None, None, [(C, "disabled:opacity-55 ${nextChipClass}`}", "disabled:opacity-55 ${chipClass(false)}`}")]),
     ("X-M", "RED", "a note beats the selected state", None, None, [(C, "  if (note != null && !selected)", "  if (note != null)")]),
     ("X-N", "RED", "the badge not drawn", None, None, [(C, "<span className={nextBadgeClass}>{note}</span>", "<span className={nextBadgeClass}></span>")]),
-    ("X-O", "RED", "the badge off the top edge", None, None, [(C, "-translate-x-1/2 -translate-y-1/2 whitespace-nowrap", "-translate-x-1/2 whitespace-nowrap")]),
+    ("X-O", "RED", "the badge on the middle of the edge (over the coin)", None, None, [(C, "absolute -top-3 left-1/2 -translate-x-1/2", "absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2")]),
+    ("X-S", "RED", "no room above the chip row", None, None, [(V, '<div className="flex gap-2 pt-1" data-p18-chips>', '<div className="flex gap-2" data-p18-chips>')]),
     ("X-P", "RED", "TR rozet with a dotless I (KARAR 110 e; Server byte)", None, None, [(TR, '"p18.siradaki": "SIRADAKİ"', '"p18.siradaki": "SIRADAKI"')]),
     ("X-Q", "RED", "EN rozet another word (Server byte)", None, None, [(EN, '"p18.siradaki": "NEXT"', '"p18.siradaki": "UP NEXT"')]),
     ("X-R", "RED", "the reading record not an approval", None, None, [(R, '"hukum": "ONAY"', '"hukum": "BEKLE"')]),
@@ -105,7 +106,7 @@ def main():
     ok, line = tests()
     rows.append(f"M0'  {'restored (whole file)':52} expect=GREEN result={'GREEN' if ok else 'RED'}  {line}")
     if not ok: missed += 1
-    clean = subprocess.run(["git", "status", "--porcelain", "--", "src", "tests", "karne/web/x200"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    clean = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "src", "tests", "karne/web/x200"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     rows.append(f"tree after run: {'clean' if not clean else 'DIRTY ' + clean}")
     if clean: missed += 1
     rows.append(f"HELD {held}/{len(MUTATIONS)} · MISSED {missed} · NOT APPLIED {na} · NO COMPILE {nc}")

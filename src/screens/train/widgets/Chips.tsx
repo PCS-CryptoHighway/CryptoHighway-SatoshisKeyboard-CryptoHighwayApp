@@ -7,10 +7,11 @@ export const chipClass = (selected: boolean) =>
   selected ? 'border-2 border-amber bg-amber/15 text-amber' : 'border border-line bg-panel-deep text-fg'
 
 // The «next» state (KARAR 155 c, P18; iOS SKSecimCipi `siradaki`, 407f9ae8): a chip that is not the selected one but holds
-// the player's NEXT choice — a 1.5 px accent edge on the input ground, and a filled accent badge (the caller's word) sitting
-// on the middle of the top edge. The layout does not move: same height, the row stays aligned. No note → the two states above.
+// the player's NEXT choice — a 1.5 px accent edge on the input ground, and a filled accent badge (the caller's word) on the
+// top edge, raised 12 px so most of it sits above the chip and never covers the coin (iOS 61cf39fc `offset(y: -12)`). The
+// caller keeps room above the row; the chip itself does not move. No note → the two states above.
 export const nextChipClass = 'border-[1.5px] border-amber bg-panel-deep text-fg'
-export const nextBadgeClass = 'pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-amber bg-amber px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-[0.12em] text-ink'
+export const nextBadgeClass = 'pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm border border-amber bg-amber px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-[0.12em] text-ink'
 
 export function Chip({ label, selected, onSelect, disabled = false, note = null }: { label: string; selected: boolean; onSelect: () => void; disabled?: boolean; note?: string | null }) {
   if (note != null && !selected)

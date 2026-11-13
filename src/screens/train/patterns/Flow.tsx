@@ -307,7 +307,8 @@ export function FlowView(p: FlowViewProps) {
         <span className="shrink-0 text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">{w.plural('p18.sayac', counted, { p1: wholeText(counted, w.lang) })}</span>
       </div>
       {p.campaignOpen && (
-        <div className="flex gap-2" data-p18-chips>
+        // pt-1: the NEXT badge's room above the row, always kept (12 + 4 = iOS 16 pt; a tap does not move the layout).
+        <div className="flex gap-2 pt-1" data-p18-chips>
           {p.setup.symbols.map((s) => {
             const hal = chipState(s, active?.sym ?? null, p.selected, p.setup.symbols[0] ?? null)
             return <Chip key={s} label={short(s)} selected={hal === 'secili'} note={hal === 'siradaki' ? w.t('p18.siradaki') : null} onSelect={() => p.onSelect(s)} />
