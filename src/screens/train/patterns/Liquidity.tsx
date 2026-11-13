@@ -204,7 +204,7 @@ export function RoundView({ k, g, preview, guesses, pickOn, onPick, failure, loc
       <Title k={k} />
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${g.sira.length}, minmax(0, 1fr))` }}>
         {g.sira.map((s) => (
-          <GuessColumn key={s} symbol={s} pair={preview?.pariteler.find((p) => p.sembol === s) ?? null} scale={preview?.olcek ?? null} ladder={g.merdiven} guess={guesses[s] ?? null} on={pickOn} pick={(b) => onPick(s, b)} />
+          <GuessColumn key={s} symbol={s} pair={preview?.pariteler.find((p) => p.sembol === s) ?? null} scale={preview?.olcek ?? null} steps={g.merdiven} guess={guesses[s] ?? null} on={pickOn} pick={(b) => onPick(s, b)} />
         ))}
       </div>
       <p className="text-xs text-amber-dim">{t('p07.merdivenNotu', { p1: fmtNumber(k.amount, lang(), { min: 0, max: 0 }) })}</p>
@@ -233,7 +233,7 @@ export function RoundView({ k, g, preview, guesses, pickOn, onPick, failure, loc
 
 // Pilot `.kol`: one pair. No pair / no book → the ladder OFFLINE, ▲▼ and the tap off. `on == false` (after the lock) →
 // the guess stays visible and does not change.
-function GuessColumn({ symbol, pair, scale, ladder, guess, on, pick }: { symbol: string; pair: Pair | null; scale: Preview['olcek'] | null; ladder: readonly number[]; guess: number | null; on: boolean; pick: (b: number) => void }) {
+function GuessColumn({ symbol, pair, scale, steps, guess, on, pick }: { symbol: string; pair: Pair | null; scale: Preview['olcek'] | null; steps: readonly number[]; guess: number | null; on: boolean; pick: (b: number) => void }) {
   const { t } = useTranslation('train')
   const l = lang()
   const book = pair?.defter ?? null
@@ -243,7 +243,7 @@ function GuessColumn({ symbol, pair, scale, ladder, guess, on, pick }: { symbol:
       type="button"
       disabled={!can}
       onClick={() => {
-        const b = step(guess, dir, ladder)
+        const b = step(guess, dir, steps)
         if (b != null) pick(b)
       }}
       aria-label={dir > 0 ? t('p07.daha') : t('p07.dahaAz')}
@@ -261,7 +261,7 @@ function GuessColumn({ symbol, pair, scale, ladder, guess, on, pick }: { symbol:
       </p>
       <p className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{t('p07.hacim')}</p>
       <p className="truncate text-xs tabular-nums text-fg">{pair?.hacim ? fmtUsdShort(pair.hacim.hacimUsd, l) : '—'}</p>
-      <DepthLadder points={book?.cizgi ?? null} scale={scale} guess={guess} onPick={can ? (b) => ladder.includes(b) && pick(b) : undefined} />
+      <DepthLadder points={book?.cizgi ?? null} scale={scale} guess={guess} onPick={can ? (b) => steps.includes(b) && pick(b) : undefined} />
       <p className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{t('p07.tahmin')}</p>
       {stepKey('▲', 1)}
       <p className={`truncate text-center text-lg font-bold tabular-nums ${guess == null ? 'text-amber-dim' : 'text-gold'}`} data-p07-guess-text>
