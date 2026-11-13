@@ -1,0 +1,916 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60"
+    ],
+    "before": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT"
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "ETHUSDT"
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT"
+      }
+    },
+    "after": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH NEXT",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT",
+        "thisWindow": false
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC NEXT",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "ETHUSDT",
+        "thisWindow": false
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "SOLUSDT",
+        "thisWindow": true
+      }
+    },
+    "longTasks": [
+      63
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60"
+    ],
+    "before": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT"
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "ETHUSDT"
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT"
+      }
+    },
+    "after": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH SIRADAKİ",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "BTCUSDT",
+        "thisWindow": false
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC SIRADAKİ",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "ETHUSDT",
+        "thisWindow": false
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 108,
+            "sw": 106,
+            "cw": 106
+          },
+          {
+            "text": "SOL",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 110,
+            "sw": 106,
+            "cw": 106
+          }
+        ],
+        "chart": "SOLUSDT",
+        "thisWindow": true
+      }
+    },
+    "longTasks": [
+      63
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60"
+    ],
+    "before": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT"
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "ETHUSDT"
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT"
+      }
+    },
+    "after": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH NEXT",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT",
+        "thisWindow": false
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC NEXT",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "ETHUSDT",
+        "thisWindow": false
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "SOLUSDT",
+        "thisWindow": true
+      }
+    },
+    "longTasks": [
+      61
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "60",
+      "60",
+      "60"
+    ],
+    "before": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT"
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "ETHUSDT"
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT"
+      }
+    },
+    "after": {
+      "window": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH SIRADAKİ",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "BTCUSDT",
+        "thisWindow": false
+      },
+      "call": {
+        "chips": [
+          {
+            "text": "BTC SIRADAKİ",
+            "filled": false,
+            "next": true,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "ETHUSDT",
+        "thisWindow": false
+      },
+      "watch": {
+        "chips": [
+          {
+            "text": "BTC",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "ETH",
+            "filled": false,
+            "next": false,
+            "disabled": false,
+            "w": 170,
+            "sw": 168,
+            "cw": 168
+          },
+          {
+            "text": "SOL",
+            "filled": true,
+            "next": false,
+            "disabled": false,
+            "w": 172,
+            "sw": 168,
+            "cw": 168
+          }
+        ],
+        "chart": "SOLUSDT",
+        "thisWindow": true
+      }
+    },
+    "longTasks": [
+      65
+    ]
+  },
+  {
+    "name": "perf-375-en-15s-taps",
+    "candles": [
+      "60",
+      "60",
+      "60"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": []
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "tabs": [
+      "BTC +16%",
+      "*ETH —",
+      "SOL —"
+    ]
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "tabs": [
+      "BTC +%15",
+      "*ETH —",
+      "SOL —"
+    ]
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "tabs": [
+      "BTC +16%",
+      "*ETH —",
+      "SOL —"
+    ]
+  },
+  {
+    "name": "pilot-p18",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "tabs": [
+      "BTC +%15",
+      "*ETH —",
+      "SOL —"
+    ]
+  }
+]
