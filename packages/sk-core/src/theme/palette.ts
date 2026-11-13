@@ -21,6 +21,9 @@ export type Palette = {
   ember: string
   fire: string
   gold: string
+  // The comparison role (iOS `rdlMenekse` = brandPurple, SKTema `menekse`): P06's ALL NOW plan, the plan the spread is
+  // measured against (P06-PLAN §4 S3). ch = iOS Default · amber = iOS V (the prototype), byte for byte.
+  compare: string
   line: string
   onAccent: string
   white: string
@@ -69,6 +72,7 @@ export const PALETTES: Record<ThemeId, Palette> = {
     ember: '#ff7a6b',
     fire: '#ff8a3d',
     gold: '#FFC24B',
+    compare: '#A78BFA',
     line: 'rgba(45,212,168,.25)',
     onAccent: '#03231a',
     white: '#ffffff',
@@ -107,6 +111,7 @@ export const PALETTES: Record<ThemeId, Palette> = {
     ember: '#ff5a1f',
     fire: '#ff5a1f',
     gold: '#ffc233',
+    compare: '#c9a0ff',
     line: 'rgb(255 176 0 / 0.14)',
     onAccent: '#0a0806',
     white: '#ffffff',

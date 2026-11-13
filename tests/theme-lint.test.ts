@@ -66,6 +66,7 @@ const CSS_TO_PALETTE: Record<string, keyof Palette> = {
   '--color-ember': 'ember',
   '--color-fire': 'fire',
   '--color-gold': 'gold',
+  '--color-compare': 'compare',
   '--color-line': 'line',
 }
 

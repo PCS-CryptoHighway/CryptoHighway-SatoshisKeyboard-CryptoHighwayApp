@@ -1,0 +1,210 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "SET UP YOUR CAMPAIGN | i | 7 × 1D | COIN | BTC | — | ETH | — | SOL | — | LAST 24H · 1H CANDLES | \t | \t | \t | \t | AMOUNT · VIRTUAL $ | $1,000.00 | $5,000.00 | $10,000.00 | SLICES | 4 | 7 | 10 | 14 | EVERY | 1M | 1H | 4H | 1D | ALL NOW | — | SPREAD | — | FEE · EACH PLAN | — | SCHEDULE | — | CAMPAIGN ENDS | — | YOUR PICK · BOTH STILL GO ON | ALL NOW | SPREAD | START BOTH PLANS | Pick the plan you would commit to.",
+    "run": "i | SLICE 8 / 14 | SOL · $10,000.00 · 14 × 1M | NEXT SLICE IN | WAITING FOR PRICE | LIVE SOL | $118.660 | ALL NOW | SPREAD | YOUR PICK | AVG + FEE | $119.089 | $118.936 | SOL | 84.055 | 48.093 | CASH | $0.00 | $4,285.71 | VALUE | $9,973.94 | $9,992.43 | FEE · 0.1% | $10.00 | $5.71 | NET P/L | -$36.06 | -$13.29 | WORST | -$36.06 | -$13.29 | SPREAD VS ALL NOW | +$22.77 | SINCE START | \t | \t | \t | \t | Ends Wed, Sep 30, 21:34 | LEAVE CAMPAIGN | The sentence comes when your campaign ends, from both plans' real fills.",
+    "scorecard": "AHEAD AT THE FINISH | SOL · 14 × 1M | SPREAD | +$14.39 | on $10,000 · end price $118.58 | ALL NOW | SPREAD | AVG + FEE | $119.09 | $118.92 | SOL | 84.055 | 84.176 | FINAL VALUE | $9,967.22 | $9,981.55 | GROSS P/L | -$32.78 | -$18.45 | FEE · 0.1% | -$10.00 | -$9.94 | NET P/L | -$42.78 | -$28.39 | BREAK-EVEN MOVE | +0.43% | +0.29% | BREAK-EVEN · $ | +$0.51 | +$0.34 | WORST MOMENT | -$42.78 | -$28.45 | BEST MOMENT | $0.00 | $0.00 | RANGE | $42.78 | $28.45 | ABOVE CAMPAIGN LOW | +0.43% | +0.29% | CAMPAIGN LOW–HIGH | $118.58 – $118.97 · 0.33% | YOUR PICK | SPREAD | The result is what the market gave this campaign. | It does not say which plan is better in general.",
+    "charts": [
+      "24",
+      "500"
+    ],
+    "lock": "secimYok",
+    "canvases": 14,
+    "longTasks": [
+      52
+    ],
+    "clicks": {
+      "coin": {
+        "clicked": true,
+        "disabled": false
+      },
+      "pick": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterPick": {
+        "lock": null,
+        "startDisabled": false
+      },
+      "start": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterStart": "SET UP YOUR CAMPAIGN | i | 7 × 1D | COIN | BTC | — | ETH | — | SOL | — | LAST 24H · 1H CANDLES | \t | \t | \t | \t | AMOUNT · VIRTUAL $ | $1,000.00 | $5,000.00 | $10,000.00 | SLICES | 4 | 7 | 10 | 14 | EVERY | 1M | 1H | 4H | 1D | ALL NOW | — | SPREAD | — | FEE · EACH PLAN | — | SCHEDULE | — | CAMPAIGN ENDS | — | YOUR PICK · BOTH STILL GO ON | ALL NOW | SPREAD | START BOTH PLANS | Connect your account with Apple or Google first. | Connect account",
+      "leave1": "TAP AGAIN",
+      "leave2": "i | SLICE 8 / 14 | SOL · $10,000.00 · 14 × 1M | NEXT SLICE IN | WAITING FOR PRICE | LIVE SOL | $118.660 | ALL NOW | SPREAD | YOUR PICK | AVG + FEE | $119.089 | $118.936 | SOL | 84.055 | 48.093 | CASH | $0.00 | $4,285.71 | VALUE | $9,973.94 | $9,992.43 | FEE · 0.1% | $10.00 | $5.71 | NET P/L | -$36.06 | -$13.29 | WORST | -$36.06 | -$13.29 | SPREAD VS ALL NOW | +$22.77 | SINCE START | \t | \t | \t | \t | Connect your account with Apple or Google first. | Connect account | Ends Wed, Sep 30, 21:34 | LEAVE CAMPAIGN | The sentence comes when your campaign ends, from both plans' real fills."
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "SEFERİNİ KUR | i | 7 × 1GÜN | COIN | BTC | — | ETH | — | SOL | — | SON 24 SAAT · 1SA MUM | \t | \t | \t | \t | TUTAR · SANAL $ | $1.000,00 | $5.000,00 | $10.000,00 | PARÇA | 4 | 7 | 10 | 14 | ARALIK | 1DK | 1SA | 4SA | 1GÜN | HEPSİ ŞİMDİ | — | PARÇALI | — | ÜCRET · HER PLANDA | — | TAKVİM | — | SEFER BİTER | — | SEÇİMİN · İKİSİ DE YÜRÜR | HEPSİ ŞİMDİ | PARÇALI | İKİ PLANI BAŞLAT | Gerçekte seçeceğin planı işaretle.",
+    "run": "i | PARÇA 8 / 14 | SOL · $10.000,00 · 14 × 1DK | SIRADAKİ PARÇA | FİYAT BEKLENİYOR | CANLI SOL | $118,660 | HEPSİ ŞİMDİ | PARÇALI | SEÇİMİN | ORT. + ÜCRET | $119,089 | $118,936 | SOL | 84,055 | 48,093 | NAKİT | $0,00 | $4.285,71 | DEĞER | $9.973,94 | $9.992,43 | ÜCRET · %0,1 | $10,00 | $5,71 | NET K/Z | -$36,06 | -$13,29 | EN KÖTÜ | -$36,06 | -$13,29 | PARÇALI - HEPSİ ŞİMDİ | +$22,77 | BAŞTAN BERİ | \t | \t | \t | \t | Biter 30 Eyl Çar 21:34 | SEFERİ BIRAK | Cümle seferin bitince, iki planın gerçek dolumlarıyla gelir.",
+    "scorecard": "BİTİŞTE ÖNDE | SOL · 14 × 1DK | PARÇALI | +$14,39 | tutar $10.000 · bitiş fiyatı $118,58 | HEPSİ ŞİMDİ | PARÇALI | ORT. + ÜCRET | $119,09 | $118,92 | SOL | 84,055 | 84,176 | SON DEĞER | $9.967,22 | $9.981,55 | BRÜT K/Z | -$32,78 | -$18,45 | ÜCRET · %0,1 | -$10,00 | -$9,94 | NET K/Z | -$42,78 | -$28,39 | BAŞA BAŞ HAREKETİ | +%0,43 | +%0,29 | BAŞA BAŞ · $ | +$0,51 | +$0,34 | EN KÖTÜ AN | -$42,78 | -$28,45 | EN İYİ AN | $0,00 | $0,00 | GENİŞLİK | $42,78 | $28,45 | DİPTEN UZAK | +%0,43 | +%0,29 | SEFER DİP–TEPE | $118,58 – $118,97 · %0,33 | SEÇİMİN | PARÇALI | Sonuç, bu seferde piyasanın verdiğidir. | Hangi planın genelde daha iyi olduğunu söylemez.",
+    "charts": [
+      "24",
+      "500"
+    ],
+    "lock": "secimYok",
+    "canvases": 14,
+    "longTasks": [
+      59
+    ],
+    "clicks": {
+      "coin": {
+        "clicked": true,
+        "disabled": false
+      },
+      "pick": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterPick": {
+        "lock": null,
+        "startDisabled": false
+      },
+      "start": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterStart": "SEFERİNİ KUR | i | 7 × 1GÜN | COIN | BTC | — | ETH | — | SOL | — | SON 24 SAAT · 1SA MUM | \t | \t | \t | \t | TUTAR · SANAL $ | $1.000,00 | $5.000,00 | $10.000,00 | PARÇA | 4 | 7 | 10 | 14 | ARALIK | 1DK | 1SA | 4SA | 1GÜN | HEPSİ ŞİMDİ | — | PARÇALI | — | ÜCRET · HER PLANDA | — | TAKVİM | — | SEFER BİTER | — | SEÇİMİN · İKİSİ DE YÜRÜR | HEPSİ ŞİMDİ | PARÇALI | İKİ PLANI BAŞLAT | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla",
+      "leave1": "TEKRAR BAS",
+      "leave2": "i | PARÇA 8 / 14 | SOL · $10.000,00 · 14 × 1DK | SIRADAKİ PARÇA | FİYAT BEKLENİYOR | CANLI SOL | $118,660 | HEPSİ ŞİMDİ | PARÇALI | SEÇİMİN | ORT. + ÜCRET | $119,089 | $118,936 | SOL | 84,055 | 48,093 | NAKİT | $0,00 | $4.285,71 | DEĞER | $9.973,94 | $9.992,43 | ÜCRET · %0,1 | $10,00 | $5,71 | NET K/Z | -$36,06 | -$13,29 | EN KÖTÜ | -$36,06 | -$13,29 | PARÇALI - HEPSİ ŞİMDİ | +$22,77 | BAŞTAN BERİ | \t | \t | \t | \t | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | Biter 30 Eyl Çar 21:34 | SEFERİ BIRAK | Cümle seferin bitince, iki planın gerçek dolumlarıyla gelir."
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "SET UP YOUR CAMPAIGN | i | 7 × 1D | COIN | BTC | — | ETH | — | SOL | — | LAST 24H · 1H CANDLES | \t | \t | \t | \t | AMOUNT · VIRTUAL $ | $1,000.00 | $5,000.00 | $10,000.00 | SLICES | 4 | 7 | 10 | 14 | EVERY | 1M | 1H | 4H | 1D | ALL NOW | — | SPREAD | — | FEE · EACH PLAN | — | SCHEDULE | — | CAMPAIGN ENDS | — | YOUR PICK · BOTH STILL GO ON | ALL NOW | SPREAD | START BOTH PLANS | Pick the plan you would commit to.",
+    "run": "i | SLICE 8 / 14 | SOL · $10,000.00 · 14 × 1M | NEXT SLICE IN | WAITING FOR PRICE | LIVE SOL | $118.660 | ALL NOW | SPREAD | YOUR PICK | AVG + FEE | $119.089 | $118.936 | SOL | 84.055 | 48.093 | CASH | $0.00 | $4,285.71 | VALUE | $9,973.94 | $9,992.43 | FEE · 0.1% | $10.00 | $5.71 | NET P/L | -$36.06 | -$13.29 | WORST | -$36.06 | -$13.29 | SPREAD VS ALL NOW | +$22.77 | SINCE START | \t | \t | \t | \t | Ends Wed, Sep 30, 21:34 | LEAVE CAMPAIGN | The sentence comes when your campaign ends, from both plans' real fills.",
+    "scorecard": "AHEAD AT THE FINISH | SOL · 14 × 1M | SPREAD | +$14.39 | on $10,000 · end price $118.58 | ALL NOW | SPREAD | AVG + FEE | $119.09 | $118.92 | SOL | 84.055 | 84.176 | FINAL VALUE | $9,967.22 | $9,981.55 | GROSS P/L | -$32.78 | -$18.45 | FEE · 0.1% | -$10.00 | -$9.94 | NET P/L | -$42.78 | -$28.39 | BREAK-EVEN MOVE | +0.43% | +0.29% | BREAK-EVEN · $ | +$0.51 | +$0.34 | WORST MOMENT | -$42.78 | -$28.45 | BEST MOMENT | $0.00 | $0.00 | RANGE | $42.78 | $28.45 | ABOVE CAMPAIGN LOW | +0.43% | +0.29% | CAMPAIGN LOW–HIGH | $118.58 – $118.97 · 0.33% | YOUR PICK | SPREAD | The result is what the market gave this campaign. | It does not say which plan is better in general.",
+    "charts": [
+      "24",
+      "500"
+    ],
+    "lock": "secimYok",
+    "canvases": 14,
+    "longTasks": [
+      58
+    ],
+    "clicks": {
+      "coin": {
+        "clicked": true,
+        "disabled": false
+      },
+      "pick": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterPick": {
+        "lock": null,
+        "startDisabled": false
+      },
+      "start": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterStart": "SET UP YOUR CAMPAIGN | i | 7 × 1D | COIN | BTC | — | ETH | — | SOL | — | LAST 24H · 1H CANDLES | \t | \t | \t | \t | AMOUNT · VIRTUAL $ | $1,000.00 | $5,000.00 | $10,000.00 | SLICES | 4 | 7 | 10 | 14 | EVERY | 1M | 1H | 4H | 1D | ALL NOW | — | SPREAD | — | FEE · EACH PLAN | — | SCHEDULE | — | CAMPAIGN ENDS | — | YOUR PICK · BOTH STILL GO ON | ALL NOW | SPREAD | START BOTH PLANS | Connect your account with Apple or Google first. | Connect account",
+      "leave1": "TAP AGAIN",
+      "leave2": "i | SLICE 8 / 14 | SOL · $10,000.00 · 14 × 1M | NEXT SLICE IN | WAITING FOR PRICE | LIVE SOL | $118.660 | ALL NOW | SPREAD | YOUR PICK | AVG + FEE | $119.089 | $118.936 | SOL | 84.055 | 48.093 | CASH | $0.00 | $4,285.71 | VALUE | $9,973.94 | $9,992.43 | FEE · 0.1% | $10.00 | $5.71 | NET P/L | -$36.06 | -$13.29 | WORST | -$36.06 | -$13.29 | SPREAD VS ALL NOW | +$22.77 | SINCE START | \t | \t | \t | \t | Connect your account with Apple or Google first. | Connect account | Ends Wed, Sep 30, 21:34 | LEAVE CAMPAIGN | The sentence comes when your campaign ends, from both plans' real fills."
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "SEFERİNİ KUR | i | 7 × 1GÜN | COIN | BTC | — | ETH | — | SOL | — | SON 24 SAAT · 1SA MUM | \t | \t | \t | \t | TUTAR · SANAL $ | $1.000,00 | $5.000,00 | $10.000,00 | PARÇA | 4 | 7 | 10 | 14 | ARALIK | 1DK | 1SA | 4SA | 1GÜN | HEPSİ ŞİMDİ | — | PARÇALI | — | ÜCRET · HER PLANDA | — | TAKVİM | — | SEFER BİTER | — | SEÇİMİN · İKİSİ DE YÜRÜR | HEPSİ ŞİMDİ | PARÇALI | İKİ PLANI BAŞLAT | Gerçekte seçeceğin planı işaretle.",
+    "run": "i | PARÇA 8 / 14 | SOL · $10.000,00 · 14 × 1DK | SIRADAKİ PARÇA | FİYAT BEKLENİYOR | CANLI SOL | $118,660 | HEPSİ ŞİMDİ | PARÇALI | SEÇİMİN | ORT. + ÜCRET | $119,089 | $118,936 | SOL | 84,055 | 48,093 | NAKİT | $0,00 | $4.285,71 | DEĞER | $9.973,94 | $9.992,43 | ÜCRET · %0,1 | $10,00 | $5,71 | NET K/Z | -$36,06 | -$13,29 | EN KÖTÜ | -$36,06 | -$13,29 | PARÇALI - HEPSİ ŞİMDİ | +$22,77 | BAŞTAN BERİ | \t | \t | \t | \t | Biter 30 Eyl Çar 21:34 | SEFERİ BIRAK | Cümle seferin bitince, iki planın gerçek dolumlarıyla gelir.",
+    "scorecard": "BİTİŞTE ÖNDE | SOL · 14 × 1DK | PARÇALI | +$14,39 | tutar $10.000 · bitiş fiyatı $118,58 | HEPSİ ŞİMDİ | PARÇALI | ORT. + ÜCRET | $119,09 | $118,92 | SOL | 84,055 | 84,176 | SON DEĞER | $9.967,22 | $9.981,55 | BRÜT K/Z | -$32,78 | -$18,45 | ÜCRET · %0,1 | -$10,00 | -$9,94 | NET K/Z | -$42,78 | -$28,39 | BAŞA BAŞ HAREKETİ | +%0,43 | +%0,29 | BAŞA BAŞ · $ | +$0,51 | +$0,34 | EN KÖTÜ AN | -$42,78 | -$28,45 | EN İYİ AN | $0,00 | $0,00 | GENİŞLİK | $42,78 | $28,45 | DİPTEN UZAK | +%0,43 | +%0,29 | SEFER DİP–TEPE | $118,58 – $118,97 · %0,33 | SEÇİMİN | PARÇALI | Sonuç, bu seferde piyasanın verdiğidir. | Hangi planın genelde daha iyi olduğunu söylemez.",
+    "charts": [
+      "24",
+      "500"
+    ],
+    "lock": "secimYok",
+    "canvases": 14,
+    "longTasks": [
+      56
+    ],
+    "clicks": {
+      "coin": {
+        "clicked": true,
+        "disabled": false
+      },
+      "pick": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterPick": {
+        "lock": null,
+        "startDisabled": false
+      },
+      "start": {
+        "clicked": true,
+        "disabled": false
+      },
+      "afterStart": "SEFERİNİ KUR | i | 7 × 1GÜN | COIN | BTC | — | ETH | — | SOL | — | SON 24 SAAT · 1SA MUM | \t | \t | \t | \t | TUTAR · SANAL $ | $1.000,00 | $5.000,00 | $10.000,00 | PARÇA | 4 | 7 | 10 | 14 | ARALIK | 1DK | 1SA | 4SA | 1GÜN | HEPSİ ŞİMDİ | — | PARÇALI | — | ÜCRET · HER PLANDA | — | TAKVİM | — | SEFER BİTER | — | SEÇİMİN · İKİSİ DE YÜRÜR | HEPSİ ŞİMDİ | PARÇALI | İKİ PLANI BAŞLAT | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla",
+      "leave1": "TEKRAR BAS",
+      "leave2": "i | PARÇA 8 / 14 | SOL · $10.000,00 · 14 × 1DK | SIRADAKİ PARÇA | FİYAT BEKLENİYOR | CANLI SOL | $118,660 | HEPSİ ŞİMDİ | PARÇALI | SEÇİMİN | ORT. + ÜCRET | $119,089 | $118,936 | SOL | 84,055 | 48,093 | NAKİT | $0,00 | $4.285,71 | DEĞER | $9.973,94 | $9.992,43 | ÜCRET · %0,1 | $10,00 | $5,71 | NET K/Z | -$36,06 | -$13,29 | EN KÖTÜ | -$36,06 | -$13,29 | PARÇALI - HEPSİ ŞİMDİ | +$22,77 | BAŞTAN BERİ | \t | \t | \t | \t | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | Biter 30 Eyl Çar 21:34 | SEFERİ BIRAK | Cümle seferin bitince, iki planın gerçek dolumlarıyla gelir."
+    }
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 2
+  },
+  {
+    "name": "pilot-p06",
+    "width": 375,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p06",
+    "width": 375,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p06",
+    "width": 1500,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p06",
+    "width": 1500,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p06-kare2",
+    "width": 375,
+    "click": {
+      "clicked": true,
+      "disabled": false
+    },
+    "head": "Zamana yayarak parça parça alım | P06 · Y012 · KARAR | EN | TR | 1 · Giriş yüzeyi · Train › Lessons | 08:40 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | YOUR LESSONS | DECISION | Now or in slices? | ⓘ | Run both plans on live prices. See which one this campaign favors. | 7 DAYS · 1 SLICE A DAY | NOT STARTED | No campaign yet. | SET UP A CAMPAIGN | ON FINISH | Daily Str"
+  },
+  {
+    "name": "pilot-p06-kare2",
+    "width": 1500,
+    "click": {
+      "clicked": true,
+      "disabled": false
+    },
+    "head": "Zamana yayarak parça parça alım | P06 · Y012 · KARAR | EN | TR | 1 · Giriş yüzeyi · Train › Lessons | 08:41 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | YOUR LESSONS | DECISION | Now or in slices? | ⓘ | Run both plans on live prices. See which one this campaign favors. | 7 DAYS · 1 SLICE A DAY | NOT STARTED | No campaign yet. | SET UP A CAMPAIGN | ON FINISH | Daily Str"
+  }
+]

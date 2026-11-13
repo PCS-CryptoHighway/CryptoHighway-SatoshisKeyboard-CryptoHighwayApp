@@ -9,15 +9,14 @@ import { appWords, scorecardOf, type CellRole, type PlanKey, type TableRow } fro
 // are the caller's formatted strings (sunum.ts); the table computes nothing (KARAR 61). Kare 3 draws the running rows with the
 // player's PICK badge; kare 4 (the scorecard) the top rows, a rule, the bottom rows and the CAMPAIGN LOW–HIGH full row in the
 // SAME grid, columns aligned, no PICK badge in the table (pilot :595: only the YOUR PICK line under it).
-// Role → class, one table (plan §0.3 · P06-PLAN §4 S3): the comparison plan ALL NOW · the spread plan data. iOS paints
-// ALL NOW `rdlMenekse`; the web palette has no violet token (sk-core theme, shared with RN) → the comparison role wears
-// `gold` here until the palette carries one (reported, W-5).
+// Role → class, one table (plan §0.3 · P06-PLAN §4 S3): the comparison plan ALL NOW wears the `compare` token (iOS
+// `rdlMenekse`, X167) · the spread plan data.
 export const ROLE_CLASS: Readonly<Record<CellRole, string>> = {
   metin: 'text-fg',
   soluk: 'text-amber-dim',
   veri: 'text-data',
   zarar: 'text-ember',
-  simdi: 'text-gold',
+  simdi: 'text-compare',
   parcali: 'text-data',
   vurgu: 'text-amber',
 }

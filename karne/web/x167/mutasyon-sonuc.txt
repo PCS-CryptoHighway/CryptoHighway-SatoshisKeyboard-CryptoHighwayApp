@@ -1,0 +1,6 @@
+M1 ch compare = gold: HELD (red)
+M2 amber compare = the ch byte: HELD (red)
+M3 css amber token missing: HELD (red)
+M4 table role back to gold: HELD (red)
+M5 chart line back to gold: HELD (red)
+5/5 held

@@ -239,7 +239,7 @@ function LiveCampaign({ lesson, player, round, g }: PatternProps & { round: Roun
     setFailure(await player.decide(round.id, { eylem: 'birak' }))
   }
   const lines: TrainLine[] = [
-    ...(g.planlar.now ? [{ id: 'ikiplan.simdi', price: g.planlar.now.ort, color: palette.gold, title: w.t('ikiplan.simdi'), style: 'solid' as const }] : []),
+    ...(g.planlar.now ? [{ id: 'ikiplan.simdi', price: g.planlar.now.ort, color: palette.compare, title: w.t('ikiplan.simdi'), style: 'solid' as const }] : []),
     ...(g.planlar.spread ? [{ id: 'ikiplan.parcali', price: g.planlar.spread.ort, color: palette.data, title: w.t('ikiplan.parcaliOrt'), style: 'dashed' as const }] : []),
   ]
   const points: Point[] = g.dolumlar.spread.map((d, i) => ({ id: `ikiplan.parca.${i}`, timeSec: d.zamanMs / 1000, price: d.fiyat, color: palette.data }))

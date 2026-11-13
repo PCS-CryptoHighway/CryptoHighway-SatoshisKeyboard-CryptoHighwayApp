@@ -17,6 +17,7 @@
   --color-ember: #ff7a6b;
   --color-fire: #ff8a3d;
   --color-gold: #FFC24B;
+  --color-compare: #A78BFA;
   --color-line: rgba(45,212,168,.25);
   --color-key-shadow: #0c3a34;
   --color-key-shadow-data: #0f3a4a;
@@ -58,6 +59,7 @@
   --color-ember: #ff5a1f;
   --color-fire: #ff5a1f;
   --color-gold: #ffc233;
+  --color-compare: #c9a0ff;
   --color-line: rgb(255 176 0 / 0.14);
   --color-key-shadow: #2a1f0c;
   --color-key-shadow-data: #1d2d33;
