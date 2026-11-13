@@ -2,6 +2,18 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web X201 — lisans sayfasında köken etiketi büyük harf (iOS/RN `.t{text-transform:uppercase}` eşi) · dal `x201-koken-buyuk-harf` (taban `origin/main` 5529406) · worktree `CryptoHighwayApp-x201` · orkestra (karar: iOS kaynak, büyük harf) · **push yok, main'e orkestra alır**
+
+- **Neden:** rol kuralı — iOS `Resources/Lisanslar/lisanslar.html` ve RN `assets/lisanslar/lisanslar.html` etiketin baytını tutar («SPM», «bundled», «npm», «notice», «Maven») ve `.t{text-transform:uppercase;letter-spacing:.04em}` ile büyük harf çizer; iOS X197 (`sk-x197`) çevrilen etikete `lang` yazar ki büyük harf o dilin kuralıyla olsun. Web küçük harf çiziyordu.
+- **Değişiklik:** `src/screens/Licenses.tsx` etiket öğesine yalnız `uppercase`. Söz baytları değişmedi (veri `npm` · `css` · `font`; Onay 279 «yazı tipi»). Büyük harf öğenin diliyle: liste `lang="en"` → NPM · CSS · FONT; TR sözü `lang="tr"` → YAZI TİPİ (noktalı İ, KARAR 110 e). `tr-buyuk-harf` kuralı (uppercase öğede `lang=`) yeşil. `w-x197-lisans-etiket` etiket sınıfı çivisi yeni sınıfa.
+- **Nöbet** `tests/w-x201-koken-buyuk-harf.test.ts` 5 test: K1 iOS + RN `origin/sk` HTML'inde `.t` büyük harf ve küçük harfli bayt; iOS `sk-x197` betiği çevrilen etikete `lang` yazar · K2 öğe `uppercase` + `lang`, JS büyütme yok, baytlar aynı · K3 görünen: EN NPM 68 · CSS 1 · FONT 2; TR NPM 68 · CSS 1 · YAZI TİPİ 2, «TIPI» 0. Kırmızı önce: 5452c3c'de 3/5 kırmızı.
+- **Mutasyon** `karne/web/x201/mutasyon.py` **8/8 HELD** (6 RED + 2 kontrol; ağaç temiz).
+- **Kare** (`karne/web/x201/`, başsız Chrome CDP, vite dev): `licenses-{en,tr}-{375,1500}.png` + `-fontlar.png` (font satırları kadrajda) — tarayıcının kendi çizimi (innerText CSS büyütmesini izler): EN «NPM · CSS · FONT», TR «NPM · CSS · YAZI TİPİ» (noktasız TIPI 0), computed `text-transform: uppercase`; overflowX 0 · konsol hatası 0 dört karede. iOS eşi `ios-lisanslar-en-{375,1500}.png`: iOS'un WKWebView'de açtığı AYNI HTML (`ios-lisanslar-origin-sk.html` = IOS origin/sk fcee86f8), başsız Chrome'da — «SPM · BUNDLED», uppercase.
+- **Kanıt:** tam vitest `SK_SERVER_DIR=../Server SK_IOS_DIR=../IOS --maxWorkers=4` **218 dosya · 2681 geçti · 1 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · ad taraması 0.
+- **Açık fark (bu dilimin dışında):** harf aralığı — iOS/RN `.04em` @12 px, web etiketi web'in etiket rolüyle `tracking-[0.15em]` @10 px; orkestra yalnız harf biçimini istedi.
+- **Ölçülemedi:** iOS simülatör karesi (bu web oturumu; iOS'un lisans karesi depoda yok) — iOS'un kendi HTML'i yerine kondu · iOS TR karesi (`sk-x197` inmedi; origin/sk HTML'inde TR etiket yok).
+- **İmleç:** X201-web hazır, iniş orkestrada.
+
 ## 2026-11-13 · Web toplu iniş 11-13 — X192 · W-17 · X183/X184 · W-16 · X191/X181/X188 · X197 tek dalda, `origin/main` d2a1495 (p18-web-birlesik İNDİ) üstüne · dal `web-toplu-1113` · worktree `CryptoHighwayApp-toplu` · orkestra bf459be8 · **push yok, main'e orkestra alır**
 
 - **Kiraz sırası** (hepsinin tabanı f651f5c; her dalın commit'leri ayrı, mesajları aynen): `x192-fiyat-hanesi` c67099d (3; ana `Server/` X192'ye geçtiği için İLK) → `w-17-p17` 0fe8c08 (5) → `x183-p10-kalan` 28ed571 (5) → `w-16-p16` 9c00e65 (7) → `x191-tpsl-kucukler` 0951ef9 (4) → `x197-lisans-tr` be43300 (2; bloğu «✅ hazır») → 2 `landing:` commit'i. İlk kurulum (X192'siz) yedek dalda: `web-toplu-1113-v1` e2dac75.
