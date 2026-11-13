@@ -1,0 +1,8 @@
+M1 trail: a zero net counts as a win: HELD (red)
+M2 ticket: SL share from the TP side: HELD (red)
+M3 button: 429 shows OFFLINE: HELD (red)
+M4 kip: P12 no longer forbids FLAG_MS: HELD (red)
+M5 loop: a lasting failure keeps asking: HELD (red)
+M6 rows: the plan drawn for another step: HELD (red)
+M7 grid: the default index ignored: HELD (red)
+7/7 held

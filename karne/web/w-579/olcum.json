@@ -1,0 +1,144 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "— | \t | \t | \t | \t | i | TAKE-PROFIT | 1x ATR | STOP-LOSS | 1x ATR | Connect your account with Apple or Google first. | Connect account | START ROUND 1 | The sentence comes after round 10, from your own numbers. | 0 / 10 rounds so far.",
+    "key": [
+      "kapali:START ROUND 1 (closed)",
+      "baslat:START ROUND 4",
+      "acik:ROUND 4 OPEN · 12:39 (closed)",
+      "seferBitti:CAMPAIGN DONE (closed)",
+      "baglaniyor:CONNECTING (closed)",
+      "cevrimdisi:OFFLINE (closed)",
+      "kapali:START ROUND 1 (closed)"
+    ],
+    "trails": [
+      "bbbbbbbbbb",
+      "kkkbbbbbbb",
+      "kkkabbbbbb",
+      "kkkkkkkkkk"
+    ],
+    "tickets": 3,
+    "charts": true,
+    "liveLines": 1,
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "— | \t | \t | \t | \t | i | KÂR AL | 1x ATR | ZARAR DURDUR | 1x ATR | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 1 BAŞLAT | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 0 / 10 tur.",
+    "key": [
+      "kapali:TUR 1 BAŞLAT (closed)",
+      "baslat:TUR 4 BAŞLAT",
+      "acik:TUR 4 AÇIK · 12:39 (closed)",
+      "seferBitti:SEFER BİTTİ (closed)",
+      "baglaniyor:BAĞLANIYOR (closed)",
+      "cevrimdisi:ÇEVRİMDIŞI (closed)",
+      "kapali:TUR 1 BAŞLAT (closed)"
+    ],
+    "trails": [
+      "bbbbbbbbbb",
+      "kkkbbbbbbb",
+      "kkkabbbbbb",
+      "kkkkkkkkkk"
+    ],
+    "tickets": 3,
+    "charts": true,
+    "liveLines": 1,
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "— | \t | \t | \t | \t | i | TAKE-PROFIT | 1x ATR | STOP-LOSS | 1x ATR | Connect your account with Apple or Google first. | Connect account | START ROUND 1 | The sentence comes after round 10, from your own numbers. | 0 / 10 rounds so far.",
+    "key": [
+      "kapali:START ROUND 1 (closed)",
+      "baslat:START ROUND 4",
+      "acik:ROUND 4 OPEN · 12:39 (closed)",
+      "seferBitti:CAMPAIGN DONE (closed)",
+      "baglaniyor:CONNECTING (closed)",
+      "cevrimdisi:OFFLINE (closed)",
+      "kapali:START ROUND 1 (closed)"
+    ],
+    "trails": [
+      "bbbbbbbbbb",
+      "kkkbbbbbbb",
+      "kkkabbbbbb",
+      "kkkkkkkkkk"
+    ],
+    "tickets": 3,
+    "charts": true,
+    "liveLines": 1,
+    "longTasks": []
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "— | \t | \t | \t | \t | i | KÂR AL | 1x ATR | ZARAR DURDUR | 1x ATR | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 1 BAŞLAT | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 0 / 10 tur.",
+    "key": [
+      "kapali:TUR 1 BAŞLAT (closed)",
+      "baslat:TUR 4 BAŞLAT",
+      "acik:TUR 4 AÇIK · 12:39 (closed)",
+      "seferBitti:SEFER BİTTİ (closed)",
+      "baglaniyor:BAĞLANIYOR (closed)",
+      "cevrimdisi:ÇEVRİMDIŞI (closed)",
+      "kapali:TUR 1 BAŞLAT (closed)"
+    ],
+    "trails": [
+      "bbbbbbbbbb",
+      "kkkbbbbbbb",
+      "kkkabbbbbb",
+      "kkkkkkkkkk"
+    ],
+    "tickets": 3,
+    "charts": true,
+    "liveLines": 1,
+    "longTasks": []
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 7
+  },
+  {
+    "name": "pilot-p01",
+    "width": 375,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p01",
+    "width": 375,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p01",
+    "width": 1500,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p01",
+    "width": 1500,
+    "waitS": 13
+  }
+]
