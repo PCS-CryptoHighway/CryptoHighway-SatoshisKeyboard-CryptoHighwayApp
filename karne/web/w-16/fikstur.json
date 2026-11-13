@@ -1,0 +1,1628 @@
+{
+ "_not": "W-16 · the Server's own P16 functions (origin/sk) on today's real Binance 15m candles; see fikstur.ts",
+ "kaynak": {
+  "cekildi": "2026-11-13T14:47:37.574Z",
+  "cekildiMs": 1794581257574,
+  "server": "9b0c717ac162fe5d3017a8779deb4019c4f1925b",
+  "uc": "https://data-api.binance.vision/api/v3/klines"
+ },
+ "sabitler": {
+  "IV": {
+   "deger": "15m",
+   "kaynakIzi": "MAVJMJWV"
+  },
+  "ATR_N": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "ATR_LOOK": {
+   "deger": 100,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "RANGE_K": {
+   "deger": 1.5,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "VOL_N": {
+   "deger": 20,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "VOL_K": {
+   "deger": 1,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "BODY_MIN": {
+   "deger": 0.7,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "M": {
+   "deger": 12,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "CALL_S": {
+   "deger": 60,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "ROUND": {
+   "deger": 6,
+   "kaynakIzi": "EP0VR6DF"
+  },
+  "SYMS": {
+   "deger": "BTCUSDT,ETHUSDT,SOLUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  },
+  "PIYASA_PENCERESI": {
+   "deger": 400,
+   "kaynakIzi": "EP0VR6DF"
+  }
+ },
+ "cagriSonKararMs": 1794578464000,
+ "seferler": {
+  "cagri": {
+   "id": "w16-cagri",
+   "dersId": "P16",
+   "durum": "ACIK",
+   "baslangicP1x": 0,
+   "bakiyeP1x": 0,
+   "hedefTur": null,
+   "bitenTur": 3,
+   "acildi": "2026-11-13T02:44:04.000Z",
+   "bitti": null,
+   "turlar": [
+    {
+     "id": "p16-SOLUSDT-1794537000000",
+     "sira": 1,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "SOLUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "DOGRUDAN",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:45:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "DOGRUDAN",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 1
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794537000000",
+     "sira": 2,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "BASARISIZ",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:45:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "BASARISIZ",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 2
+      }
+     }
+    },
+    {
+     "id": "p16-BTCUSDT-1794538800000",
+     "sira": 3,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "BTCUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794538800000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "DOGRUDAN",
+      "sayilir": true,
+      "yol": "DOGRUDAN",
+      "secim": "GERI_TEST",
+      "isabet": false,
+      "j": 1,
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T03:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T03:15:04.000Z",
+     "kapandi": "2026-11-13T03:30:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "sonKararMs": 1794539764000,
+      "yol": "GERI_TEST",
+      "mumSayisi": 1,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 3
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794564000000",
+     "sira": 4,
+     "kalip": "itki",
+     "durum": "ACIK",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794564000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ust": 1958,
+      "alt": 1941.47,
+      "kapanis": 1954.08,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      }
+     },
+     "sonuc": null,
+     "netP1x": null,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T10:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T10:15:04.000Z",
+     "kapandi": null,
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      },
+      "sonKararMs": 1794564964000,
+      "yol": "GERI_TEST",
+      "mumSayisi": 3,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 4
+      }
+     }
+    },
+    {
+     "id": "p16-SOLUSDT-1794577500000",
+     "sira": 5,
+     "kalip": "itki",
+     "durum": "BEKLIYOR",
+     "sembol": "SOLUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794577500000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794577500000,
+      "ust": 82.16,
+      "alt": 81.46,
+      "kapanis": 81.49,
+      "ol": {
+       "aralikBirim": 1.5645496679614415,
+       "hacimKati": 1.6854554929645569,
+       "govdeYuzdesi": 81.42857142857216
+      }
+     },
+     "sonuc": null,
+     "netP1x": null,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": null,
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T14:00:04.000Z",
+     "kapandi": null,
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794577500000,
+      "ol": {
+       "aralikBirim": 1.5645496679614415,
+       "hacimKati": 1.6854554929645569,
+       "govdeYuzdesi": 81.42857142857216
+      },
+      "sonKararMs": 1794578464000,
+      "yol": null,
+      "mumSayisi": 0,
+      "kayitBekleniyor": false,
+      "turYeri": null
+     }
+    }
+   ],
+   "karne": null,
+   "araKarne": {
+    "puanlanan": 3,
+    "isabet": 0,
+    "tembel": {
+     "yol": "GERI_TEST",
+     "isabet": 2
+    },
+    "kararsiz": 0,
+    "kazandi": false,
+    "sayilan": 3,
+    "secim": {
+     "DOGRUDAN": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "GERI_TEST": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "DINLENME": {
+      "n": 0,
+      "isabet": 0,
+      "iska": 0
+     },
+     "BASARISIZ": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "YOK": {
+      "n": 0,
+      "isabet": 0,
+      "iska": 0
+     }
+    },
+    "void": {
+     "n": 0
+    },
+    "cumle": [
+     {
+      "anahtar": "turBitmedi",
+      "degerler": {
+       "round": {
+        "tur": "sayi",
+        "deger": 6,
+        "ondalik": 0
+       }
+      }
+     }
+    ],
+    "puan": null
+   },
+   "siradakiTur": null,
+   "p05Olcer": null,
+   "p03Izleme": null,
+   "p15Izleme": null,
+   "p16Izleme": [
+    {
+     "sembol": "BTCUSDT",
+     "aralikBirim": 312.7019147703254,
+     "fiyat": 69172,
+     "ortHacim": 259.96941999999996,
+     "buMum": {
+      "aralikBirim": 0.5968623509615653,
+      "hacimKati": 0.2370149150619331,
+      "govdeYuzdesi": 11.530218602659742
+     },
+     "sonItkiler": [
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794538800000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": true
+      },
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794535200000,
+       "yon": -1,
+       "yol": "DINLENME",
+       "j": 2,
+       "cagri": false
+      },
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794492900000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": false
+      }
+     ]
+    },
+    {
+     "sembol": "ETHUSDT",
+     "aralikBirim": 10.273276557104992,
+     "fiyat": 1963.05,
+     "ortHacim": 3510.43149,
+     "buMum": {
+      "aralikBirim": 0.45165726574262727,
+      "hacimKati": 0.21075021748964543,
+      "govdeYuzdesi": 9.482758620691092
+     },
+     "sonItkiler": [
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794564000000,
+       "yon": 1,
+       "yol": "GERI_TEST",
+       "j": 6,
+       "cagri": true
+      },
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794537000000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": true
+      },
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794535200000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": false
+      }
+     ]
+    },
+    {
+     "sembol": "SOLUSDT",
+     "aralikBirim": 0.47288107514160105,
+     "fiyat": 81.15,
+     "ortHacim": 25445.370400000003,
+     "buMum": {
+      "aralikBirim": 0.4229393192360557,
+      "hacimKati": 0.40227471005884824,
+      "govdeYuzdesi": 34.99999999999609
+     },
+     "sonItkiler": [
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794577500000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": true
+      },
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794537000000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": true
+      },
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794485700000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 3,
+       "cagri": false
+      }
+     ]
+    }
+   ],
+   "p18Izleme": null
+  },
+  "bekleme": {
+   "id": "w16-bekleme",
+   "dersId": "P16",
+   "durum": "ACIK",
+   "baslangicP1x": 0,
+   "bakiyeP1x": 0,
+   "hedefTur": null,
+   "bitenTur": 3,
+   "acildi": "2026-11-13T02:44:04.000Z",
+   "bitti": null,
+   "turlar": [
+    {
+     "id": "p16-SOLUSDT-1794537000000",
+     "sira": 1,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "SOLUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "DOGRUDAN",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:45:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "DOGRUDAN",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 1
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794537000000",
+     "sira": 2,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "BASARISIZ",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:45:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "BASARISIZ",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 2
+      }
+     }
+    },
+    {
+     "id": "p16-BTCUSDT-1794538800000",
+     "sira": 3,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "BTCUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794538800000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "DOGRUDAN",
+      "sayilir": true,
+      "yol": "DOGRUDAN",
+      "secim": "GERI_TEST",
+      "isabet": false,
+      "j": 1,
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T03:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T03:15:04.000Z",
+     "kapandi": "2026-11-13T03:30:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "sonKararMs": 1794539764000,
+      "yol": "GERI_TEST",
+      "mumSayisi": 1,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 3
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794564000000",
+     "sira": 4,
+     "kalip": "itki",
+     "durum": "ACIK",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794564000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ust": 1958,
+      "alt": 1941.47,
+      "kapanis": 1954.08,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      }
+     },
+     "sonuc": null,
+     "netP1x": null,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T10:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T10:15:04.000Z",
+     "kapandi": null,
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      },
+      "sonKararMs": 1794564964000,
+      "yol": "GERI_TEST",
+      "mumSayisi": 3,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 4
+      }
+     }
+    }
+   ],
+   "karne": null,
+   "araKarne": {
+    "puanlanan": 3,
+    "isabet": 0,
+    "tembel": {
+     "yol": "GERI_TEST",
+     "isabet": 2
+    },
+    "kararsiz": 0,
+    "kazandi": false,
+    "sayilan": 3,
+    "secim": {
+     "DOGRUDAN": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "GERI_TEST": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "DINLENME": {
+      "n": 0,
+      "isabet": 0,
+      "iska": 0
+     },
+     "BASARISIZ": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "YOK": {
+      "n": 0,
+      "isabet": 0,
+      "iska": 0
+     }
+    },
+    "void": {
+     "n": 0
+    },
+    "cumle": [
+     {
+      "anahtar": "turBitmedi",
+      "degerler": {
+       "round": {
+        "tur": "sayi",
+        "deger": 6,
+        "ondalik": 0
+       }
+      }
+     }
+    ],
+    "puan": null
+   },
+   "siradakiTur": null,
+   "p05Olcer": null,
+   "p03Izleme": null,
+   "p15Izleme": null,
+   "p16Izleme": [
+    {
+     "sembol": "BTCUSDT",
+     "aralikBirim": 312.7019147703254,
+     "fiyat": 69172,
+     "ortHacim": 259.96941999999996,
+     "buMum": {
+      "aralikBirim": 0.5968623509615653,
+      "hacimKati": 0.2370149150619331,
+      "govdeYuzdesi": 11.530218602659742
+     },
+     "sonItkiler": [
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794538800000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": true
+      },
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794535200000,
+       "yon": -1,
+       "yol": "DINLENME",
+       "j": 2,
+       "cagri": false
+      },
+      {
+       "sembol": "BTCUSDT",
+       "mumMs": 1794492900000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": false
+      }
+     ]
+    },
+    {
+     "sembol": "ETHUSDT",
+     "aralikBirim": 10.273276557104992,
+     "fiyat": 1963.05,
+     "ortHacim": 3510.43149,
+     "buMum": {
+      "aralikBirim": 0.45165726574262727,
+      "hacimKati": 0.21075021748964543,
+      "govdeYuzdesi": 9.482758620691092
+     },
+     "sonItkiler": [
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794564000000,
+       "yon": 1,
+       "yol": "GERI_TEST",
+       "j": 6,
+       "cagri": true
+      },
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794537000000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": true
+      },
+      {
+       "sembol": "ETHUSDT",
+       "mumMs": 1794535200000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": false
+      }
+     ]
+    },
+    {
+     "sembol": "SOLUSDT",
+     "aralikBirim": 0.47288107514160105,
+     "fiyat": 81.15,
+     "ortHacim": 25445.370400000003,
+     "buMum": {
+      "aralikBirim": 0.4229393192360557,
+      "hacimKati": 0.40227471005884824,
+      "govdeYuzdesi": 34.99999999999609
+     },
+     "sonItkiler": [
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794577500000,
+       "yon": -1,
+       "yol": "DOGRUDAN",
+       "j": 1,
+       "cagri": false
+      },
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794537000000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 2,
+       "cagri": true
+      },
+      {
+       "sembol": "SOLUSDT",
+       "mumMs": 1794485700000,
+       "yon": -1,
+       "yol": "GERI_TEST",
+       "j": 3,
+       "cagri": false
+      }
+     ]
+    }
+   ],
+   "p18Izleme": null
+  },
+  "biten": {
+   "id": "w16-biten",
+   "dersId": "P16",
+   "durum": "BITTI",
+   "baslangicP1x": 0,
+   "bakiyeP1x": 0,
+   "hedefTur": null,
+   "bitenTur": 7,
+   "acildi": "2026-11-12T14:29:04.000Z",
+   "bitti": "2026-11-13T14:47:37.574Z",
+   "turlar": [
+    {
+     "id": "p16-BTCUSDT-1794492900000",
+     "sira": 1,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "BTCUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794492900000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794492900000,
+      "ust": 72449.92,
+      "alt": 71762,
+      "kapanis": 71862.16,
+      "ol": {
+       "aralikBirim": 2.7623873309518285,
+       "hacimKati": 4.723880372335543,
+       "govdeYuzdesi": 83.13902779392872
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "DOGRUDAN",
+      "sayilir": true,
+      "yol": "DOGRUDAN",
+      "secim": "DOGRUDAN",
+      "isabet": true,
+      "j": 1,
+      "yon": -1,
+      "itkiMumMs": 1794492900000,
+      "ust": 72449.92,
+      "alt": 71762,
+      "kapanis": 71862.16,
+      "ol": {
+       "aralikBirim": 2.7623873309518285,
+       "hacimKati": 4.723880372335543,
+       "govdeYuzdesi": 83.13902779392872
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-12T14:30:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-12T14:30:04.000Z",
+     "kapandi": "2026-11-12T14:45:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794492900000,
+      "ol": {
+       "aralikBirim": 2.7623873309518285,
+       "hacimKati": 4.723880372335543,
+       "govdeYuzdesi": 83.13902779392872
+      },
+      "sonKararMs": 1794493864000,
+      "yol": "DOGRUDAN",
+      "mumSayisi": 1,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 1
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794535200000",
+     "sira": 2,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794535200000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ust": 2012.44,
+      "alt": 1994.71,
+      "kapanis": 1998.11,
+      "ol": {
+       "aralikBirim": 2.3164669151048596,
+       "hacimKati": 1.8795274996522189,
+       "govdeYuzdesi": 77.66497461929043
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "BASARISIZ",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ust": 2012.44,
+      "alt": 1994.71,
+      "kapanis": 1998.11,
+      "ol": {
+       "aralikBirim": 2.3164669151048596,
+       "hacimKati": 1.8795274996522189,
+       "govdeYuzdesi": 77.66497461929043
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:15:04.000Z",
+     "kapandi": "2026-11-13T02:45:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ol": {
+       "aralikBirim": 2.3164669151048596,
+       "hacimKati": 1.8795274996522189,
+       "govdeYuzdesi": 77.66497461929043
+      },
+      "sonKararMs": 1794536164000,
+      "yol": "BASARISIZ",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 2
+      }
+     }
+    },
+    {
+     "id": "p16-BTCUSDT-1794535200000",
+     "sira": 3,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "BTCUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794535200000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ust": 70970.01,
+      "alt": 70503.02,
+      "kapanis": 70609.75,
+      "ol": {
+       "aralikBirim": 1.794262780341835,
+       "hacimKati": 2.372670227221162,
+       "govdeYuzdesi": 72.30347544915328
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "DINLENME",
+      "sayilir": true,
+      "yol": "DINLENME",
+      "secim": "GERI_TEST",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ust": 70970.01,
+      "alt": 70503.02,
+      "kapanis": 70609.75,
+      "ol": {
+       "aralikBirim": 1.794262780341835,
+       "hacimKati": 2.372670227221162,
+       "govdeYuzdesi": 72.30347544915328
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:15:04.000Z",
+     "kapandi": "2026-11-13T02:45:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794535200000,
+      "ol": {
+       "aralikBirim": 1.794262780341835,
+       "hacimKati": 2.372670227221162,
+       "govdeYuzdesi": 72.30347544915328
+      },
+      "sonKararMs": 1794536164000,
+      "yol": "GERI_TEST",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 3
+      }
+     }
+    },
+    {
+     "id": "p16-SOLUSDT-1794537000000",
+     "sira": 4,
+     "kalip": "itki",
+     "durum": "KACIRILDI_GECERLI",
+     "sembol": "SOLUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": false,
+      "yol": "GERI_TEST",
+      "secim": "YOK",
+      "isabet": null,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 80.8,
+      "alt": 80,
+      "kapanis": 80.08,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": null,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": null,
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "SOLUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 2.0730562620732718,
+       "hacimKati": 4.6124776531316805,
+       "govdeYuzdesi": 88.75000000000131
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "YOK",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": null
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794537000000",
+     "sira": 5,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794537000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "DINLENME",
+      "isabet": false,
+      "j": 2,
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ust": 2000.47,
+      "alt": 1985.77,
+      "kapanis": 1986.07,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T02:45:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T02:45:04.000Z",
+     "kapandi": "2026-11-13T03:15:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794537000000,
+      "ol": {
+       "aralikBirim": 1.6651236712507411,
+       "hacimKati": 1.7011563097613636,
+       "govdeYuzdesi": 97.14285714285666
+      },
+      "sonKararMs": 1794537964000,
+      "yol": "DINLENME",
+      "mumSayisi": 2,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 4
+      }
+     }
+    },
+    {
+     "id": "p16-BTCUSDT-1794538800000",
+     "sira": 6,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "BTCUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794538800000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "DOGRUDAN",
+      "sayilir": true,
+      "yol": "DOGRUDAN",
+      "secim": "DOGRUDAN",
+      "isabet": true,
+      "j": 1,
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ust": 70329.14,
+      "alt": 69722.22,
+      "kapanis": 69794.08,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T03:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T03:15:04.000Z",
+     "kapandi": "2026-11-13T03:30:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "BTCUSDT",
+      "yon": -1,
+      "itkiMumMs": 1794538800000,
+      "ol": {
+       "aralikBirim": 2.0073545901727288,
+       "hacimKati": 2.7263494160841164,
+       "govdeYuzdesi": 75.5981018915168
+      },
+      "sonKararMs": 1794539764000,
+      "yol": "DOGRUDAN",
+      "mumSayisi": 1,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 5
+      }
+     }
+    },
+    {
+     "id": "p16-ETHUSDT-1794564000000",
+     "sira": 7,
+     "kalip": "itki",
+     "durum": "KAPANDI",
+     "sembol": "ETHUSDT",
+     "aralik": "15m",
+     "acilisMumMs": 1794564000000,
+     "kapanisMumMs": null,
+     "karar": {
+      "sembol": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ust": 1958,
+      "alt": 1941.47,
+      "kapanis": 1954.08,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      }
+     },
+     "sonuc": {
+      "sonucTuru": "GERI_TEST",
+      "sayilir": true,
+      "yol": "GERI_TEST",
+      "secim": "BASARISIZ",
+      "isabet": false,
+      "j": 6,
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ust": 1958,
+      "alt": 1941.47,
+      "kapanis": 1954.08,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      },
+      "kaynakIzi": "EP0VR6DF"
+     },
+     "netP1x": 0,
+     "ucretP1x": 0,
+     "oyuncuKarari": false,
+     "kararAni": "2026-11-13T10:15:25.000Z",
+     "kapatan": null,
+     "sinyalId": null,
+     "olusturuldu": "2026-11-13T10:15:04.000Z",
+     "kapandi": "2026-11-13T11:45:00.000Z",
+     "dolumlar": [],
+     "gorunurDurum": {
+      "sym": "ETHUSDT",
+      "yon": 1,
+      "itkiMumMs": 1794564000000,
+      "ol": {
+       "aralikBirim": 1.6812788347812198,
+       "hacimKati": 1.1694218402770549,
+       "govdeYuzdesi": 72.83726557773734
+      },
+      "sonKararMs": 1794564964000,
+      "yol": "BASARISIZ",
+      "mumSayisi": 6,
+      "kayitBekleniyor": false,
+      "turYeri": {
+       "turNo": 1,
+       "yer": 6
+      }
+     }
+    }
+   ],
+   "karne": {
+    "puanlanan": 6,
+    "isabet": 2,
+    "tembel": {
+     "yol": "GERI_TEST",
+     "isabet": 3
+    },
+    "kararsiz": 0,
+    "kazandi": false,
+    "sayilan": 6,
+    "secim": {
+     "DOGRUDAN": {
+      "n": 2,
+      "isabet": 2,
+      "iska": 0
+     },
+     "GERI_TEST": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "DINLENME": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 1
+     },
+     "BASARISIZ": {
+      "n": 2,
+      "isabet": 0,
+      "iska": 2
+     },
+     "YOK": {
+      "n": 1,
+      "isabet": 0,
+      "iska": 0
+     }
+    },
+    "void": {
+     "n": 0
+    },
+    "cumle": [
+     {
+      "anahtar": "puanlanan",
+      "degerler": {
+       "scored": {
+        "tur": "sayi",
+        "deger": 6,
+        "ondalik": 0
+       },
+       "n": {
+        "tur": "sayi",
+        "deger": 6,
+        "ondalik": 0
+       }
+      }
+     },
+     {
+      "anahtar": "isabet",
+      "degerler": {
+       "hits": {
+        "tur": "sayi",
+        "deger": 2,
+        "ondalik": 0
+       }
+      }
+     },
+     {
+      "anahtar": "tembel",
+      "degerler": {
+       "path": {
+        "tur": "etiket",
+        "deger": "train:p16.yolKisa.GERI_TEST",
+        "ondalik": 0
+       },
+       "lazy": {
+        "tur": "sayi",
+        "deger": 3,
+        "ondalik": 0
+       }
+      }
+     },
+     {
+      "anahtar": "dagilim",
+      "degerler": {
+       "picked": {
+        "tur": "metin",
+        "deger": "2/1/1/2",
+        "ondalik": 0
+       },
+       "market": {
+        "tur": "metin",
+        "deger": "2/3/1/0",
+        "ondalik": 0
+       }
+      }
+     }
+    ],
+    "puan": null
+   },
+   "araKarne": null,
+   "siradakiTur": null,
+   "p05Olcer": null,
+   "p03Izleme": null,
+   "p15Izleme": null,
+   "p16Izleme": null,
+   "p18Izleme": null
+  }
+ },
+ "onizleme": {
+  "kalip": "itki",
+  "sonItki": {
+   "sembol": "SOLUSDT",
+   "mumMs": 1794577500000,
+   "yon": -1,
+   "yol": "DOGRUDAN",
+   "j": 1,
+   "cagri": false
+  },
+  "buMum": {
+   "aralikBirim": 0.5968623509615653,
+   "hacimKati": 0.2370149150619331,
+   "govdeYuzdesi": 11.530218602659742
+  },
+  "piyasaYollari": {
+   "DOGRUDAN": 10,
+   "GERI_TEST": 14,
+   "DINLENME": 3,
+   "BASARISIZ": 3,
+   "KARARSIZ": 3,
+   "bekleyen": 0
+  },
+  "piyasaPayi": {
+   "DOGRUDAN": 0.3333333333333333,
+   "GERI_TEST": 0.4666666666666667,
+   "DINLENME": 0.1,
+   "BASARISIZ": 0.1
+  },
+  "piyasaToplam": 33
+ }
+}
