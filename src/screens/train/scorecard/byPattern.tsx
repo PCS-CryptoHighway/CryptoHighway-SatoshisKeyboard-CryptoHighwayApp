@@ -7,6 +7,7 @@ import { P09Scorecard } from '../patterns/RegimeScorecard'
 import { P02Scorecard } from '../patterns/SignalParts'
 import { P01Scorecard } from '../patterns/tp-sl-tur/P01Parts'
 import { P05Scorecard } from '../patterns/tp-sl-tur/P05Parts'
+import { P11Scorecard } from '../patterns/tp-sl-tur/P11Parts'
 import { P06Scorecard } from '../patterns/zamana-yayma/IkiPlanTablosu'
 
 // TRAIN · the pattern's scorecard section — the key of iOS SKKalipKarnesi: the lesson's own numbers in its pilot's
@@ -26,7 +27,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P08: null,
   P09: P09Scorecard,
   P10: null,
-  P11: null,
+  P11: P11Scorecard,
   P12: null,
   P14: null,
   P15: null,

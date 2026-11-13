@@ -1,0 +1,683 @@
+{
+ "kaynak": {
+  "vektor": "P11 vektörü — ücretin R içindeki yükü; pilotun kendi hesap fonksiyonları, gerçek BTCUSDT kaydı",
+  "server": "tests/sk/train/vektorler/p11.json · p11-dolum-fikstur.json",
+  "defter": "ücretle eksiye dönen var · iki mum"
+ },
+ "durum": "denetimli",
+ "constants": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "RISK": {
+   "deger": 100,
+   "kaynakIzi": "BK69CW0G"
+  },
+  "N": {
+   "deger": 10,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "IV": {
+   "deger": "15m",
+   "kaynakIzi": "MAVJMJWV"
+  },
+  "IVLER": {
+   "deger": "1m,15m",
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "ATRN": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "STOP_MIN": {
+   "deger": 0.5,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "STOP_MAX": {
+   "deger": 3,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "STOP_ADIM": {
+   "deger": 0.25,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "STOP_VARSAYILAN": {
+   "deger": 1,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "TP_KAT": {
+   "deger": 2,
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "AYNI_UCRET": {
+   "deger": "1m:1,1m:3,15m:1,15m:3",
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "YON": {
+   "deger": "LONG",
+   "kaynakIzi": "EPGP1Q31"
+  },
+  "SEMBOL": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  }
+ },
+ "sentences": {
+  "en": {
+   "tpYok": "None of your {{n}} rounds reached TP.",
+   "ikiUcret": "Every exit paid two fees.",
+   "ucretleEksi": "{{lost}} of {{tp}} TP hits lost money after fees.",
+   "hepsiKarda": "All {{tp}} TP hits kept a profit after fees.",
+   "netToplam": "Net total: {{net}}, fees {{fee}} included.",
+   "ikiMum1m": "Fee share of R on 1-minute rounds: {{f1}}.",
+   "ikiMum15m": "On 15-minute rounds: {{f15}}.",
+   "tekMumOrt": "Fees took {{fr}} of R on average.",
+   "enDar": "Your tightest stop paid {{max}}.",
+   "enGenis": "Your widest paid {{min}}."
+  },
+  "tr": {
+   "tpYok": "{{n}} turun hiçbiri TP'ye varmadı.",
+   "ikiUcret": "Her çıkış iki ücret ödedi.",
+   "ucretleEksi": "{{tp}} TP'den {{lost}} tanesi ücretle zararda.",
+   "hepsiKarda": "{{tp}} TP isabetinin hepsi ücret sonrası kârda.",
+   "netToplam": "Net toplam: {{net}}, {{fee}} ücret dahil.",
+   "ikiMum1m": "Ücretin R payı, 1 dakikalık turlarda: {{f1}}.",
+   "ikiMum15m": "15 dakikalık turlarda: {{f15}}.",
+   "tekMumOrt": "Ücretin R içindeki payı ortalama {{fr}}.",
+   "enDar": "En dar stop: {{max}}.",
+   "enGenis": "En geniş stop: {{min}}."
+  }
+ },
+ "onizleme1m": {
+  "ders": "P11",
+  "sembol": "BTCUSDT",
+  "iv": "1m",
+  "slAtr": 1,
+  "kaydirici": {
+   "min": 0.5,
+   "max": 3,
+   "adim": 0.25,
+   "varsayilan": 1
+  },
+  "canli": {
+   "fiyat": 80358.96,
+   "zaman": "2026-11-05T09:00:59.500Z"
+  },
+  "atr": {
+   "deger": 20.549610124220063,
+   "aralik": "1m",
+   "mumSayisi": 60,
+   "sonMumMs": 1793869200000
+  },
+  "plan": {
+   "giris": 80358.96,
+   "tp": 80400.05922024844,
+   "sl": 80338.41038987579,
+   "adet": 0.5517333293848972,
+   "hedefNetP1x": -6602,
+   "stopNetP1x": -10000,
+   "rrBrut": 2,
+   "rrNet": -0.660202992802467,
+   "ucretTpP1x": 8870,
+   "ucretSlP1x": 8866,
+   "basaBas": {
+    "d": 160.8787987987988,
+    "p": 0.20020020020020018,
+    "x": 7.82880053812723
+   },
+   "ucretOrani": 0.8866209518860415
+  },
+  "esik": {
+   "d": 80.4393993993994,
+   "p": 0.10010010010010009,
+   "x": 3.914400269063615
+  },
+  "ayniUcret": [
+   {
+    "iv": "1m",
+    "slAtr": 1,
+    "stopYuzde": 0.025572269880318257,
+    "ucretOrani": 0.8866209518860415,
+    "hedefNetP1x": -6602
+   },
+   {
+    "iv": "1m",
+    "slAtr": 3,
+    "stopYuzde": 0.07671680964097288,
+    "ucretOrani": 0.7226836903653466,
+    "hedefNetP1x": -1689
+   },
+   {
+    "iv": "15m",
+    "slAtr": 1,
+    "stopYuzde": 0.29432308121406253,
+    "ucretOrani": 0.4042389711756079,
+    "hedefNetP1x": 7855
+   },
+   {
+    "iv": "15m",
+    "slAtr": 3,
+    "stopYuzde": 0.8829692436421877,
+    "ucretOrani": 0.1840121582422185,
+    "hedefNetP1x": 14455
+   }
+  ],
+  "secenekler": {
+   "sl": [
+    {
+     "kat": 0.5,
+     "fiyat": 80348.68519493789
+    },
+    {
+     "kat": 0.75,
+     "fiyat": 80343.54779240684
+    },
+    {
+     "kat": 1,
+     "fiyat": 80338.41038987579
+    },
+    {
+     "kat": 1.25,
+     "fiyat": 80333.27298734472
+    },
+    {
+     "kat": 1.5,
+     "fiyat": 80328.13558481367
+    },
+    {
+     "kat": 1.75,
+     "fiyat": 80322.99818228262
+    },
+    {
+     "kat": 2,
+     "fiyat": 80317.86077975157
+    },
+    {
+     "kat": 2.25,
+     "fiyat": 80312.7233772205
+    },
+    {
+     "kat": 2.5,
+     "fiyat": 80307.58597468946
+    },
+    {
+     "kat": 2.75,
+     "fiyat": 80302.4485721584
+    },
+    {
+     "kat": 3,
+     "fiyat": 80297.31116962734
+    }
+   ]
+  }
+ },
+ "onizleme15m": {
+  "ders": "P11",
+  "sembol": "BTCUSDT",
+  "iv": "15m",
+  "slAtr": 1,
+  "kaydirici": {
+   "min": 0.5,
+   "max": 3,
+   "adim": 0.25,
+   "varsayilan": 1
+  },
+  "canli": {
+   "fiyat": 80358.96,
+   "zaman": "2026-11-05T09:00:59.500Z"
+  },
+  "atr": {
+   "deger": 236.51496710357816,
+   "aralik": "15m",
+   "mumSayisi": 500,
+   "sonMumMs": 1790931600000
+  },
+  "plan": {
+   "giris": 80358.96,
+   "tp": 80831.98993420716,
+   "sl": 80122.44503289643,
+   "adet": 0.2518914705991916,
+   "hedefNetP1x": 7855,
+   "stopNetP1x": -10000,
+   "rrBrut": 2,
+   "rrNet": 0.7854958033867029,
+   "ucretTpP1x": 4060,
+   "ucretSlP1x": 4042,
+   "basaBas": {
+    "d": 160.8787987987988,
+    "p": 0.20020020020020018,
+    "x": 0.6802055733257015
+   },
+   "ucretOrani": 0.4042389711756079
+  },
+  "esik": {
+   "d": 80.4393993993994,
+   "p": 0.10010010010010009,
+   "x": 0.34010278666285076
+  },
+  "ayniUcret": [
+   {
+    "iv": "1m",
+    "slAtr": 1,
+    "stopYuzde": 0.025572269880318257,
+    "ucretOrani": 0.8866209518860415,
+    "hedefNetP1x": -6602
+   },
+   {
+    "iv": "1m",
+    "slAtr": 3,
+    "stopYuzde": 0.07671680964097288,
+    "ucretOrani": 0.7226836903653466,
+    "hedefNetP1x": -1689
+   },
+   {
+    "iv": "15m",
+    "slAtr": 1,
+    "stopYuzde": 0.29432308121406253,
+    "ucretOrani": 0.4042389711756079,
+    "hedefNetP1x": 7855
+   },
+   {
+    "iv": "15m",
+    "slAtr": 3,
+    "stopYuzde": 0.8829692436421877,
+    "ucretOrani": 0.1840121582422185,
+    "hedefNetP1x": 14455
+   }
+  ],
+  "secenekler": {
+   "sl": [
+    {
+     "kat": 0.5,
+     "fiyat": 80240.70251644822
+    },
+    {
+     "kat": 0.75,
+     "fiyat": 80181.57377467232
+    },
+    {
+     "kat": 1,
+     "fiyat": 80122.44503289643
+    },
+    {
+     "kat": 1.25,
+     "fiyat": 80063.31629112053
+    },
+    {
+     "kat": 1.5,
+     "fiyat": 80004.18754934464
+    },
+    {
+     "kat": 1.75,
+     "fiyat": 79945.05880756874
+    },
+    {
+     "kat": 2,
+     "fiyat": 79885.93006579285
+    },
+    {
+     "kat": 2.25,
+     "fiyat": 79826.80132401695
+    },
+    {
+     "kat": 2.5,
+     "fiyat": 79767.67258224107
+    },
+    {
+     "kat": 2.75,
+     "fiyat": 79708.54384046516
+    },
+    {
+     "kat": 3,
+     "fiyat": 79649.41509868928
+    }
+   ]
+  }
+ },
+ "onizlemeCanliYok": {
+  "ders": "P11",
+  "sembol": "BTCUSDT",
+  "iv": "15m",
+  "slAtr": 1,
+  "kaydirici": {
+   "min": 0.5,
+   "max": 3,
+   "adim": 0.25,
+   "varsayilan": 1
+  },
+  "canli": null,
+  "atr": {
+   "deger": 236.51496710357816,
+   "aralik": "15m",
+   "mumSayisi": 500,
+   "sonMumMs": 1790931600000
+  },
+  "plan": null,
+  "esik": null,
+  "ayniUcret": null,
+  "secenekler": null
+ },
+ "onizlemeAtrYok": {
+  "ders": "P11",
+  "sembol": "BTCUSDT",
+  "iv": "15m",
+  "slAtr": 1,
+  "kaydirici": {
+   "min": 0.5,
+   "max": 3,
+   "adim": 0.25,
+   "varsayilan": 1
+  },
+  "canli": {
+   "fiyat": 80358.96,
+   "zaman": "2026-11-05T09:00:59.500Z"
+  },
+  "atr": null,
+  "plan": null,
+  "esik": {
+   "d": 80.4393993993994,
+   "p": 0.10010010010010009,
+   "x": null
+  },
+  "ayniUcret": null,
+  "secenekler": null
+ },
+ "acikTur": {
+  "id": "fikstur-p11-tur",
+  "sira": 1,
+  "kalip": "tp-sl-tur",
+  "durum": "ACIK",
+  "sembol": "BTCUSDT",
+  "aralik": "1s",
+  "acilisMumMs": null,
+  "kapanisMumMs": null,
+  "karar": {
+   "iv": "1m",
+   "slAtr": 0.5
+  },
+  "sonuc": null,
+  "netP1x": null,
+  "ucretP1x": 4519,
+  "oyuncuKarari": true,
+  "kararAni": "2026-11-05T08:00:00.999Z",
+  "kapatan": null,
+  "sinyalId": null,
+  "olusturuldu": "2026-11-05T08:00:00.999Z",
+  "kapandi": null,
+  "dolumlar": [
+   {
+    "zaman": "2026-11-05T08:00:00.999Z",
+    "fiyat": "80358.96",
+    "adet": "0.562306",
+    "yon": "BUY",
+    "ucretP1x": 4519,
+    "kaynak": "canli-1s"
+   }
+  ],
+  "gorunurDurum": {
+   "ders": "P11",
+   "faz": "pozisyon",
+   "sembol": "BTCUSDT",
+   "yon": "LONG",
+   "atr": 34.27669538924833,
+   "giris": 80358.96,
+   "girisMs": 1793865600999,
+   "tp": 80393.23669538925,
+   "sl": 80341.82165230539,
+   "bitisMs": null,
+   "pencereBitisMs": null,
+   "baslangic": null,
+   "iz": null,
+   "plan": {
+    "hedefNetP1x": -7112,
+    "stopNetP1x": -10000,
+    "rrBrut": 2,
+    "rrNet": -0.711179265050381,
+    "basaBas": {
+     "d": 160.8787987987988,
+     "p": 0.20020020020020018,
+     "x": 4.693532937520637
+    }
+   },
+   "canli": null,
+   "iv": "1m",
+   "ucretOrani": 0.9036300517351954,
+   "kapatIstegiMs": null,
+   "olay": null
+  }
+ },
+ "ara": {
+  "n": 4,
+  "tp": 4,
+  "sl": 0,
+  "kayip": 3,
+  "brutP1x": 18214,
+  "ucretP1x": 30922,
+  "netP1x": -12708,
+  "ort": 0.77305,
+  "ort1m": 0.8101666666666666,
+  "n1m": 3,
+  "ort15m": 0.6617,
+  "n15m": 1,
+  "enDar": 0.904,
+  "enGenis": 0.6617,
+  "void": 1,
+  "turlar": [
+   {
+    "i": 1,
+    "iv": "1m",
+    "stopYuzde": 0.02132723929555732,
+    "ucretOrani": 0.904,
+    "res": "TP",
+    "brutP1x": 1928,
+    "netP1x": -7112,
+    "sureS": 20.158
+   },
+   {
+    "i": 2,
+    "iv": "1m",
+    "stopYuzde": 0.04265447859111464,
+    "ucretOrani": 0.8247,
+    "res": "TP",
+    "brutP1x": 3516,
+    "netP1x": -4731,
+    "sureS": 406.664
+   },
+   {
+    "i": 3,
+    "iv": "1m",
+    "stopYuzde": 0.08530895718224739,
+    "ucretOrani": 0.7018,
+    "res": "TP",
+    "brutP1x": 5982,
+    "netP1x": -1036,
+    "sureS": 474.256
+   },
+   {
+    "i": 4,
+    "iv": "15m",
+    "stopYuzde": 0.10268354437586998,
+    "ucretOrani": 0.6617,
+    "res": "TP",
+    "brutP1x": 6788,
+    "netP1x": 171,
+    "sureS": 483.15
+   }
+  ],
+  "cumle": null,
+  "puan": null
+ },
+ "bitti": {
+  "n": 10,
+  "tp": 7,
+  "sl": 3,
+  "kayip": 4,
+  "brutP1x": 28631,
+  "ucretP1x": 76655,
+  "netP1x": -48024,
+  "ort": 0.76655,
+  "ort1m": 0.7927625,
+  "n1m": 8,
+  "ort15m": 0.6617,
+  "n15m": 2,
+  "enDar": 0.904,
+  "enGenis": 0.6108,
+  "void": 1,
+  "turlar": [
+   {
+    "i": 1,
+    "iv": "1m",
+    "stopYuzde": 0.02132723929555732,
+    "ucretOrani": 0.904,
+    "res": "TP",
+    "brutP1x": 1928,
+    "netP1x": -7112,
+    "sureS": 20.158
+   },
+   {
+    "i": 2,
+    "iv": "1m",
+    "stopYuzde": 0.04265447859111464,
+    "ucretOrani": 0.8247,
+    "res": "TP",
+    "brutP1x": 3516,
+    "netP1x": -4731,
+    "sureS": 406.664
+   },
+   {
+    "i": 3,
+    "iv": "1m",
+    "stopYuzde": 0.08530895718224739,
+    "ucretOrani": 0.7018,
+    "res": "TP",
+    "brutP1x": 5982,
+    "netP1x": -1036,
+    "sureS": 474.256
+   },
+   {
+    "i": 4,
+    "iv": "15m",
+    "stopYuzde": 0.10268354437586998,
+    "ucretOrani": 0.6617,
+    "res": "TP",
+    "brutP1x": 6788,
+    "netP1x": 171,
+    "sureS": 483.15
+   },
+   {
+    "i": 5,
+    "iv": "1m",
+    "stopYuzde": 0.022893421565429336,
+    "ucretOrani": 0.8973,
+    "res": "SL",
+    "brutP1x": -1061,
+    "netP1x": -10034,
+    "sureS": 240.216
+   },
+   {
+    "i": 6,
+    "iv": "1m",
+    "stopYuzde": 0.04578684313085867,
+    "ucretOrani": 0.8136,
+    "res": "SL",
+    "brutP1x": -1897,
+    "netP1x": -10033,
+    "sureS": 247.505
+   },
+   {
+    "i": 7,
+    "iv": "1m",
+    "stopYuzde": 0.09157368626171734,
+    "ucretOrani": 0.6859,
+    "res": "SL",
+    "brutP1x": -3147,
+    "netP1x": -10006,
+    "sureS": 3066.557
+   },
+   {
+    "i": 8,
+    "iv": "1m",
+    "stopYuzde": 0.12796343577336203,
+    "ucretOrani": 0.6108,
+    "res": "TP",
+    "brutP1x": 7806,
+    "netP1x": 1698,
+    "sureS": 1148.398
+   },
+   {
+    "i": 9,
+    "iv": "15m",
+    "stopYuzde": 0.10268354437586998,
+    "ucretOrani": 0.6617,
+    "res": "TP",
+    "brutP1x": 6788,
+    "netP1x": 171,
+    "sureS": 483.15
+   },
+   {
+    "i": 10,
+    "iv": "1m",
+    "stopYuzde": 0.02132723929555732,
+    "ucretOrani": 0.904,
+    "res": "TP",
+    "brutP1x": 1928,
+    "netP1x": -7112,
+    "sureS": 20.158
+   }
+  ],
+  "cumle": [
+   {
+    "anahtar": "ucretleEksi",
+    "degerler": {
+     "lost": {
+      "tur": "sayi",
+      "deger": 4,
+      "ondalik": 0
+     },
+     "tp": {
+      "tur": "sayi",
+      "deger": 7,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "netToplam",
+    "degerler": {
+     "net": {
+      "tur": "para",
+      "deger": -48024,
+      "ondalik": 2
+     },
+     "fee": {
+      "tur": "para",
+      "deger": -76655,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "ikiMum1m",
+    "degerler": {
+     "f1": {
+      "tur": "yuzde",
+      "deger": 79.27625,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "ikiMum15m",
+    "degerler": {
+     "f15": {
+      "tur": "yuzde",
+      "deger": 66.17,
+      "ondalik": 0
+     }
+    }
+   }
+  ],
+  "puan": null
+ }
+}
