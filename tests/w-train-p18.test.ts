@@ -95,15 +95,18 @@ const W = 1762470000000
 
 describe(`T1 the pure gate = iOS probe sk_p18_akis_probe (iOS ${REF})`, () => {
   it('T1a the transcribed blocks are the ones at the ref', () => {
-    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('d7c171c9a104')
+    // iOS db99c796 (X195 + X200 landed): the probe's new D2 claims are transcribed in w-x195-x196-p18-serit R1 (strip, This window)
+    // and w-x200-p18-sembol X1b (chips); the P18-SAF block gained seritNoktalari · buPencereGorunur · cipHali · cipDokunusu ·
+    // grafikSembolu · acmaSembolu (web: flow/sunum stripPoints · thisWindowShown, Flow chipState / chartSym / sym).
+    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('cfb62de3b05d')
     expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('f80197080c19')
-    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('739026ac9716')
+    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('b3920c4f78f9')
     const s = PARTS.indexOf('enum SKP18Sunum {')
-    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('7e4c6e154b43')
+    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('7b75f78c563f')
     expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Fark şeridi')))).toBe('43aee019675a')
     const a = MODELS.indexOf('// MARK: - akis (P18)')
     expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('73757ef1a5cc')
-    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('1affb943933d')
+    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('cbf6dc0fe34e')
     expect(sha12(git('CryptoHighway/SK/Train/SKP18PiyasaTablosu.swift'))).toBe('3416d4e396da')
     expect(sha12(git('CryptoHighway/SK/Train/SKP18Karnesi.swift'))).toBe('fcdfa36309aa')
   })
@@ -307,8 +310,7 @@ describe('T3 the words = iOS EN + TR bytes', () => {
     const strings = git(`CryptoHighway/Localization/${l}.lproj/Localizable.strings`)
     const web = JSON.parse(read(`src/i18n/${l}/train.json`)) as Record<string, string>
     it(`${l}: every key the view says (the plural by its forms)`, () => {
-      // X200 (KARAR 155 c, Onay 280): the NEXT rozet waits for the iOS X200 commit on origin/sk; once iOS says the key the exception closes itself (Server bytes: w-x200-p18-sembol X1).
-      const keys = said().filter((k) => k !== 'p18.sayac' && !(k === 'p18.siradaki' && iosLine(strings, 'sk.train.p18.siradaki') == null))
+      const keys = said().filter((k) => k !== 'p18.sayac') // p18.siradaki (X200) included: iOS db99c796 says it
       expect(keys.length).toBeGreaterThan(30)
       expect(keys.filter((k) => web[k] == null || web[k] !== iosLine(strings, `sk.train.${k}`)).map((k) => [k, web[k], iosLine(strings, `sk.train.${k}`)])).toEqual([])
     })

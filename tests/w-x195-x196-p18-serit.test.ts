@@ -1,5 +1,5 @@
 // X195-web + X196-web (P18 `akis`, the publish gate) — the web twin of iOS sk-x195 (pinned with `git show`: the landed
-// origin/sk commit when `SK_IOS_X195_REF` names it, else the branch sha 046485ac):
+// origin/sk commit: db99c796, X195 + X200 landed together; `SK_IOS_X195_REF` overrides; the branch sha was 046485ac):
 //   R1 X195 the strip while the card is in its WINDOW = iOS SKP18Kapi.seritNoktalari: the server sends `seri: []` then, so
 //      the card's symbol's watch strip is filtered to [W, W + WIN_MS); no card → the whole watch strip; a series → it; the
 //      close hands over without a jump. The probe's own vectors (sk_p18_akis_probe.swift D2), case by case.
@@ -14,7 +14,7 @@ import { CARD_STATES, measureRows, stripPoints, thisWindowShown, type StripPoint
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_X195_REF ?? '046485ac'
+const REF = process.env.SK_IOS_X195_REF ?? 'db99c796'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })

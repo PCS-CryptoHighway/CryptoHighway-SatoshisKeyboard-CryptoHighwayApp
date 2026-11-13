@@ -21,7 +21,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
 import { FlowView, chipState, lessonSetup, type FlowViewProps } from '../src/screens/train/patterns/Flow'
-import { cardBody, readPreview, readVisible, readWatch } from '../src/screens/train/patterns/flow/sunum'
+import { cardBody, formingText, readPreview, readVisible, readWatch, stripPoints } from '../src/screens/train/patterns/flow/sunum'
 import { Chip, chipClass, nextBadgeClass, nextChipClass } from '../src/screens/train/widgets/Chips'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -38,8 +38,8 @@ const showIn = (dir: string, ref: string, path: string): string | null => {
     return null
   }
 }
-// The word's home is the Server catalog (KARAR 155 c): the first ref that says it — the env pin, origin/sk, then the X200 branch.
-const SERVER_REF = [process.env.SK_SERVER_X200_REF, 'origin/sk', 'sk-x200'].find((r) => r != null && (JSON.parse(showIn(SERVER, r, 'src/content/sk/i18n/en/train.json') ?? '{}') as Record<string, string>)['p18.siradaki'] != null) ?? null
+// The word's home is the Server catalog (KARAR 155 c): Server origin/sk 98d4b2ef (the web mirror's commit, src/content/info/source.json).
+const SERVER_REF: string | null = process.env.SK_SERVER_X200_REF ?? '98d4b2ef'
 
 // ── X1 the decision ──────────────────────────────────────────────────────────────────────────────────────────────────────
 const DERSLER = join(PROJECT, 'DERSLER.md')
@@ -78,20 +78,21 @@ describe('X1 KARAR 155 + the pilot', () => {
 // ── X1b iOS X200 (407f9ae8 + 61cf39fc on sk-x195, then origin/sk) ──────────────────────────────────────────────────────────────────
 const show = (ref: string, path: string): string | null => showIn(IOS, ref, path)
 const iosLine = (strings: string | null, k: string) => (strings == null ? null : (new RegExp(`^"${k.replace(/\./g, '\\.')}" = "((?:[^"\\\\]|\\\\.)*)";`, 'm').exec(strings)?.[1] ?? null))
-const IOS_REF = [process.env.SK_IOS_X200_REF, 'origin/sk', 'sk-x195'].find((r) => r != null && iosLine(show(r, 'CryptoHighway/Localization/en.lproj/Localizable.strings'), 'sk.train.p18.siradaki') != null) ?? null
+// iOS X200 landed on origin/sk at db99c796 (with X195); `SK_IOS_X200_REF` overrides. An unreadable ref is red, not skipped.
+const IOS_REF: string | null = process.env.SK_IOS_X200_REF ?? 'db99c796'
 const between = (text: string, from: string, to: string) => {
   const a = text.indexOf(from)
   const b = text.indexOf('\n', text.indexOf(to, a)) + 1
   return a < 0 || b <= a ? '' : text.slice(a, b)
 }
-describe(`X1b iOS X200 (${IOS_REF ?? 'not landed: pinned to the pilot + KARAR 155'})`, () => {
-  it.skipIf(IOS_REF == null)('the rozet = iOS EN + TR bytes', () => {
+describe(`X1b iOS X200 (${IOS_REF})`, () => {
+  it('the rozet = iOS EN + TR bytes', () => {
     for (const l of ['en', 'tr'] as const) {
       const web = JSON.parse(read(`src/i18n/${l}/train.json`)) as Record<string, string>
       expect(web['p18.siradaki']).toBe(iosLine(show(IOS_REF!, `CryptoHighway/Localization/${l}.lproj/Localizable.strings`), 'sk.train.p18.siradaki'))
     }
   })
-  it.skipIf(IOS_REF == null)('the iOS rule, the iOS probe claims and the iOS chips are the ones transcribed (sha at the ref)', () => {
+  it('the iOS rule, the iOS probe claims and the iOS chips are the ones transcribed (sha at the ref)', () => {
     const parts = show(IOS_REF!, 'CryptoHighway/SK/Train/SKP18Parcalari.swift')!
     expect(sha12(between(parts, '    enum CipHali', 'static func acmaSembolu'))).toBe('c55f531e0e19')
     const probe = show(IOS_REF!, 'tools/numbers/sk_p18_akis_probe.swift')!
@@ -184,13 +185,27 @@ describe('X2 the drawn view: the chips with a card open (KARAR 155 a · c)', () 
     const c = chips(draw('tr', { ...call, selected: 'BTCUSDT' }))
     expect(c.map((x) => [x.label, x.pressed, x.next, x.disabled])).toEqual([['BTC', false, true, false], ['ETH', true, false, false], ['SOL', false, false, false]])
   })
-  it('the chart, the strip and «This window» stay on the active card (pilot :853)', () => {
+  it('with X195: the chart, the strip and «This window» stay on the active card\'s coin while the pick is another (pilot :853)', () => {
+    // BTC card in its WINDOW, SOL picked: the chart is BTC; the strip is BTC's watch strip from W (stripPoints); «This window»
+    // shows (X195, iOS buPencereGorunur) with BTC's forming minute, never SOL's.
+    const btc = window.watch!.find((r) => r.sembol === 'BTCUSDT')!
+    const sol = window.watch!.find((r) => r.sembol === 'SOLUSDT')!
+    const k = window.g!.etkinKart!
+    expect(k.durum).toBe('PENCERE')
     const h = draw('en', { ...window, selected: 'SOLUSDT', chart: true })
     expect(chartSymbol(h)).toBe('BTCUSDT')
-    expect(h).not.toContain('>This window<') // «This window» only without a card
+    const row = (html: string) => /<span[^>]*>This window<\/span><span class="flex-1"><\/span><span[^>]*>([^<]*)<\/span>/.exec(html)?.[1] ?? null
+    expect(row(h)).toBe(formingText(btc.olusan, 'en'))
+    if (formingText(sol.olusan, 'en') !== formingText(btc.olusan, 'en')) expect(row(h)).not.toBe(formingText(sol.olusan, 'en'))
+    expect(stripPoints({ W: k.W, durum: k.durum, seri: k.seri }, SETUP.winMs, btc.serit, btc.olusan).every((n) => n.dakikaMs >= k.W)).toBe(true)
+    // The call open on ETH, BTC picked: chart ETH, no «This window» (the card's measure speaks).
+    const c = draw('en', { ...call, selected: 'BTCUSDT', chart: true })
+    expect(chartSymbol(c)).toBe('ETHUSDT')
+    expect(row(c)).toBeNull()
+    // No card, SOL picked: chart, strip and «This window» follow the pick.
     const none = draw('en', { ...fromScene('bos'), selected: 'SOLUSDT', chart: true })
     expect(chartSymbol(none)).toBe('SOLUSDT')
-    expect(none).toContain('>This window<')
+    expect(row(none)).toBe(formingText(fromScene('bos').watch!.find((r) => r.sembol === 'SOLUSDT')!.olusan, 'en'))
   })
   it('a closed campaign: no chips (unchanged)', () => {
     expect(draw('en', { ...window, selected: 'ETHUSDT', campaignOpen: false })).not.toContain('data-p18-chips')
