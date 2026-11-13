@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[3]
 T = "tests/w-train-p10.test.ts"
 S = "src/screens/train/patterns/BinaryParts.tsx"
 V = "src/screens/train/patterns/Binary.tsx"
+A = "src/api/train.ts"
+PT = "src/screens/train/parts.tsx"
 
 # (name, expect, rule, test files or None for T, -t pattern or None for the whole file, edits)
 MUTATIONS = [
@@ -59,6 +61,8 @@ MUTATIONS = [
     ("B-AM", "RED", "the book oldest first", None, None, [(V, ".sort((x, y) => y.n - x.n)", ".sort((x, y) => x.n - y.n)")]),
     ("B-AN", "RED", "the guess shown as the raw step", None, None, [(S, "rText(stepValue == null ? null : stepValue * step, w.lang)", "rText(stepValue, w.lang)")]),
     ("B-AO", "RED", "a measure cell computed by the client", None, None, [(S, "[w.t('p10.ort'), rText(o.ort, w.lang)] as const]", "[w.t('p10.ort'), rText((o.r15 + o.r30 + o.r90 + o.r120) / 4, w.lang)] as const]")]),
+    ("B-AP", "RED", "409 PENCERE_ESKI is a lost request", None, None, [(A, "  if (r.status === 409 && c === 'PENCERE_ESKI') return c\n", "")]),
+    ("B-AQ", "RED", "PENCERE_ESKI has no player line", None, None, [(PT, "        case 'PENCERE_ESKI':\n", "")]),
     ("C1", "GREEN", "control: a comment in the guard", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the pure layer", None, None, [(S, "export const DASH = ", "// control\nexport const DASH = ")]),
 ]
