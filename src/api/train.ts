@@ -393,6 +393,8 @@ export type TrainFailure =
   | 'INVALID_DECISION'
   // P09 (iOS SKTrainHatasi.kutuDegisti): the box on screen is not the box the server would lock — an answer, not a lost request.
   | 'BOX_CHANGED'
+  // P10 (iOS SKTrainHatasi.pencereEski): the lock's window is not today's any more — an answer, the preview is read again.
+  | 'PENCERE_ESKI'
   | 'notReady'
   | 'notFound'
   | 'closed'
@@ -403,6 +405,7 @@ export function trainFailure(r: Extract<ApiResult<unknown>, { ok: false }>): Tra
   if (r.status === 409 && (c === 'MARKET_OFFLINE' || c === 'LESSON_LOCKED' || c === 'WINDOW_CLOSED' || c === 'ROUND_CLOSED' || c === 'CAMPAIGN_CLOSED')) return c
   if (r.status === 400 && c === 'INVALID_DECISION') return c
   if (r.status === 409 && c === 'BOX_CHANGED') return c
+  if (r.status === 409 && c === 'PENCERE_ESKI') return c
   if (r.status === 409 && c === 'LESSON_NOT_READY') return 'notReady'
   if (r.status === 404 && (c === 'LESSON_NOT_FOUND' || c === 'CAMPAIGN_NOT_FOUND' || c === 'ROUND_NOT_FOUND')) return 'notFound'
   if (r.status === 404 && !c) return 'closed'
