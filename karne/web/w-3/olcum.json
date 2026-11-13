@@ -1,0 +1,116 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | VOLUME | — | i | Waiting for a break | 3:18 | OFFLINE · no live price, no round opens. | The sentence comes after 5 counted breaks, from your own choices. | Counted so far: 0",
+    "chart": "40",
+    "watch": "BTC | BREAK ↑ | ETH | SCORING 2/5 | SOL | ↑1.76 ↓1.76 | RANGE HIGH | $151.320 | PRICE | $148.700 | RANGE LOW | $146.080 | Waiting for a break | 3:18 | TO HIGH ↑ | 1.762% · $2.620 | TO LOW ↓ | 1.762% · $2.620 | BTC | BREAK ↑ | ETH | scoring ↓ ENTER NOW | 2/5 | SOL | watching | ↑1.76% ↓1.76% | ROUND | next break | 3/5",
+    "call": "LONG | BTC | ENTRY LIMIT | 0:36 | BREAKOUT LEVEL | $86,462.24 | RANGE HIGH | $86,462.24 | RANGE LOW | $85,572.94 | AVG VOLUME · 20 CANDLES | 315.96 | ENTER NOW | WAIT | PASS",
+    "scored": "LONG | BTC | YOUR CHOICE | ENTER NOW | BREAKOUT LEVEL | $86,462.24 | RANGE HIGH | $86,462.24 | RANGE LOW | $85,572.94 | AVG VOLUME · 20 CANDLES | 315.96 | ENTRY | $86,498.61 | SIZE | 0.01156088 | FEE · $1.00 | CLOSE + VOLUME | MET | SCORING · 5/5 CANDLES",
+    "keys": [
+      "ENTER NOW",
+      "WAIT",
+      "PASS"
+    ],
+    "canvases": 7,
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | HACİM | — | i | Kırılım bekleniyor | 3:18 | ÇEVRİMDIŞI · canlı fiyat yok, tur açılmaz. | Cümle 5 sayılan kırılımdan sonra, senin seçimlerinle gelir. | Şimdiye dek sayılan: 0",
+    "chart": "40",
+    "watch": "BTC | KIRILIM ↑ | ETH | PUAN 2/5 | SOL | ↑1,76 ↓1,76 | ARALIK TEPESİ | $151,320 | FİYAT | $148,700 | ARALIK DİBİ | $146,080 | Kırılım bekleniyor | 3:18 | ÜSTE ↑ | %1,762 · $2,620 | ALTA ↓ | %1,762 · $2,620 | BTC | KIRILIM ↑ | ETH | puanlanıyor ↓ HEMEN GİR | 2/5 | SOL | izleniyor | ↑%1,76 ↓%1,76 | TUR | sıradaki kırılım | 3/5",
+    "call": "LONG | BTC | GİRİŞ SINIRI | 0:36 | KIRILIM SEVİYESİ | $86.462,24 | ARALIK TEPESİ | $86.462,24 | ARALIK DİBİ | $85.572,94 | ORT. HACİM · 20 MUM | 315,96 | HEMEN GİR | BEKLE | GEÇ",
+    "scored": "LONG | BTC | SEÇİMİN | HEMEN GİR | KIRILIM SEVİYESİ | $86.462,24 | ARALIK TEPESİ | $86.462,24 | ARALIK DİBİ | $85.572,94 | ORT. HACİM · 20 MUM | 315,96 | GİRİŞ | $86.498,61 | BÜYÜKLÜK | 0,01156088 | ÜCRET · $1,00 | KAPANIŞ + HACİM | SAĞLANDI | PUANLANIYOR · 5/5 MUM",
+    "keys": [
+      "HEMEN GİR",
+      "BEKLE",
+      "GEÇ"
+    ],
+    "canvases": 7,
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | VOLUME | — | i | Waiting for a break | 3:18 | OFFLINE · no live price, no round opens. | The sentence comes after 5 counted breaks, from your own choices. | Counted so far: 0",
+    "chart": "40",
+    "watch": "BTC | BREAK ↑ | ETH | SCORING 2/5 | SOL | ↑1.76 ↓1.76 | RANGE HIGH | $151.320 | PRICE | $148.700 | RANGE LOW | $146.080 | Waiting for a break | 3:18 | TO HIGH ↑ | 1.762% · $2.620 | TO LOW ↓ | 1.762% · $2.620 | BTC | BREAK ↑ | ETH | scoring ↓ ENTER NOW | 2/5 | SOL | watching | ↑1.76% ↓1.76% | ROUND | next break | 3/5",
+    "call": "LONG | BTC | ENTRY LIMIT | 0:36 | BREAKOUT LEVEL | $86,462.24 | RANGE HIGH | $86,462.24 | RANGE LOW | $85,572.94 | AVG VOLUME · 20 CANDLES | 315.96 | ENTER NOW | WAIT | PASS",
+    "scored": "LONG | BTC | YOUR CHOICE | ENTER NOW | BREAKOUT LEVEL | $86,462.24 | RANGE HIGH | $86,462.24 | RANGE LOW | $85,572.94 | AVG VOLUME · 20 CANDLES | 315.96 | ENTRY | $86,498.61 | SIZE | 0.01156088 | FEE · $1.00 | CLOSE + VOLUME | MET | SCORING · 5/5 CANDLES",
+    "keys": [
+      "ENTER NOW",
+      "WAIT",
+      "PASS"
+    ],
+    "canvases": 7,
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "live": "\t | \t | \t | \t | HACİM | — | i | Kırılım bekleniyor | 3:18 | ÇEVRİMDIŞI · canlı fiyat yok, tur açılmaz. | Cümle 5 sayılan kırılımdan sonra, senin seçimlerinle gelir. | Şimdiye dek sayılan: 0",
+    "chart": "40",
+    "watch": "BTC | KIRILIM ↑ | ETH | PUAN 2/5 | SOL | ↑1,76 ↓1,76 | ARALIK TEPESİ | $151,320 | FİYAT | $148,700 | ARALIK DİBİ | $146,080 | Kırılım bekleniyor | 3:18 | ÜSTE ↑ | %1,762 · $2,620 | ALTA ↓ | %1,762 · $2,620 | BTC | KIRILIM ↑ | ETH | puanlanıyor ↓ HEMEN GİR | 2/5 | SOL | izleniyor | ↑%1,76 ↓%1,76 | TUR | sıradaki kırılım | 3/5",
+    "call": "LONG | BTC | GİRİŞ SINIRI | 0:36 | KIRILIM SEVİYESİ | $86.462,24 | ARALIK TEPESİ | $86.462,24 | ARALIK DİBİ | $85.572,94 | ORT. HACİM · 20 MUM | 315,96 | HEMEN GİR | BEKLE | GEÇ",
+    "scored": "LONG | BTC | SEÇİMİN | HEMEN GİR | KIRILIM SEVİYESİ | $86.462,24 | ARALIK TEPESİ | $86.462,24 | ARALIK DİBİ | $85.572,94 | ORT. HACİM · 20 MUM | 315,96 | GİRİŞ | $86.498,61 | BÜYÜKLÜK | 0,01156088 | ÜCRET · $1,00 | KAPANIŞ + HACİM | SAĞLANDI | PUANLANIYOR · 5/5 MUM",
+    "keys": [
+      "HEMEN GİR",
+      "BEKLE",
+      "GEÇ"
+    ],
+    "canvases": 7,
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 1
+  },
+  {
+    "name": "pilot-p03",
+    "width": 375,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p03",
+    "width": 375,
+    "waitS": 13
+  },
+  {
+    "name": "pilot-p03",
+    "width": 1500,
+    "waitS": 3
+  },
+  {
+    "name": "pilot-p03",
+    "width": 1500,
+    "waitS": 13
+  }
+]

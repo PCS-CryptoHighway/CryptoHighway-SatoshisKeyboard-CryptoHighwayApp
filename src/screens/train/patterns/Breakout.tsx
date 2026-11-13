@@ -382,7 +382,7 @@ export function PathsNotTaken({ rounds, info }: { rounds: readonly Round[]; info
           const k = s.karsiOlgu && typeof s.karsiOlgu === 'object' && !Array.isArray(s.karsiOlgu) ? num((s.karsiOlgu as Record<string, unknown>).netP1x) : null
           return (
             <div key={r.id} className="flex items-baseline gap-2 text-xs">
-              <span className="min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{[r.symbol, choice].filter((x) => x != null).join(' · ')}</span>
+              <span className="min-w-0 text-[10px] tracking-[0.15em] text-amber-dim">{[r.symbol, choice].filter((x) => x != null).join(' · ')}</span>
               <span className={`shrink-0 ${held ? 'text-data' : 'text-ember'}`}>{held ? t('p03.tuttu') : t('p03.geriDondu')}</span>
               <span className="flex-1" />
               <span className={`shrink-0 tabular-nums ${k == null ? 'text-amber-dim' : pnlClass(k)}`}>{k == null ? '—' : pnlOf(k)}</span>

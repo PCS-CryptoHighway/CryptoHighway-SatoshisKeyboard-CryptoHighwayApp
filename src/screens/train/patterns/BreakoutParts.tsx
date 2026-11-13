@@ -214,7 +214,7 @@ export function WatchGrid({ rows, calls, counted, round }: { rows: readonly Watc
   }
   const line = (key: string, label: string, word: string, value: string, wordClass: string, valueClass: string) => (
     <div key={key} className="flex items-baseline gap-2.5 text-xs">
-      <span className="w-9 shrink-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
+      <span className="w-12 shrink-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
       <span className={`min-w-0 truncate ${wordClass}`}>{word}</span>
       <span className="flex-1" />
       <span className={`shrink-0 tabular-nums ${valueClass}`}>{value}</span>
