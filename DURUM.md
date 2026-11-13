@@ -2,6 +2,12 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web ayna Server 98d4b2ef (X200 `train:p18.siradaki`, Onay 280) · dal `p18-web-birlesik` İLK commit (taban `origin/main` 00b6f45) · worktree `CryptoHighwayApp-p18b` · orkestra bf459be8 · **tek başına inebilir**
+
+- Neden: ana `Server/` 98d4b2ef'te `train.json` 967 satır; web 966 → bütün web dallarında `i18n-parite` kırmızı. Ayna aracıyla çekildi (elle yazım yok): `SK_SERVER_REF=98d4b2ef node scripts/info-tr-al.ts` → `src/i18n/{en,tr}/train.json` `p18.siradaki` EN «NEXT» / TR «SIRADAKİ» + `source.json` cf94ee4a → 98d4b2ef (277 sayfa · EN 1977 · TR 1977 · pending 0; ikinci koşu 0 dosya). `node scripts/train-sozlesme-uret.mjs` → `src/api/train-sozlesme.ts` yalnız `SERVER_REF` (103 şema, 40 liste; şema farkı 0).
+- Zincir çivileri (47da75f emsali): w-ayna-146 · w-ayna-180 · w-ayna-213 · w-boards-104 · w-crowd-325 · w-kaynak-2 · w-rol-322 · w-tr-klavye-128 · web6-tr sabit 98d4b2ef, yorum «98d4b2ef since Web X200 (… ⊇ cf94ee4a)».
+- Kanıt (`SK_SERVER_DIR=../Server` 98d4b2ef): bu 9 + w-ayna-166/376/386/393 + i18n-parite + i18n-d1 + w-train-sozlesme + w-train-518 + w-tr-onay-168 + w-x158 + canli-dil hedefli yeşil · tsc 0. Tam süit dalın son bloğunda.
+
 ## 2026-11-13 · Web kuyruk süpürmesi X158 · X167 · X176 — üçü de **kapalıydı**, ürün kodu değişmedi · dal `x176-web-kalanlar` (taban `origin/main` f651f5c) · worktree `CryptoHighwayApp-x176` · orkestra bf459be8 · **push yok**
 
 - **Ölçüm yöntemi:** her madde bugünkü `origin/main` (f651f5c) üstünde; iniş commit'i main'in atası mı + maddenin dosyaları inişten sonra değişti mi + maddenin kendi nöbeti tek dosya koşusu (`SK_SERVER_DIR=../Server SK_IOS_DIR=../IOS`, `--maxWorkers=1`).
