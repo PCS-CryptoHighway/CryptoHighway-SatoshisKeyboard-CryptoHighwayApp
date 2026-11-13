@@ -1,0 +1,641 @@
+{
+ "kaynak": {
+  "vektor": "S3 SOL · 10.000 $ · 14 × 1 dk · parçalı · dakika ortasında START",
+  "server": "tests/sk/train/vektorler/p06.json"
+ },
+ "constants": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "TUTARLAR": {
+   "deger": "1000,5000,10000",
+   "kaynakIzi": "BK69CW0G"
+  },
+  "PARCALAR": {
+   "deger": "4,7,10,14",
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "ARALIKLAR": {
+   "deger": "1m,1h,4h,1d",
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "SEMBOLLER": {
+   "deger": "BTCUSDT,ETHUSDT,SOLUSDT",
+   "kaynakIzi": "FKFSJ7D8"
+  },
+  "BERABERE": {
+   "deger": 0.001,
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "CFG_SYM": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "CFG_AMOUNT": {
+   "deger": 5000,
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "CFG_N": {
+   "deger": 7,
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "CFG_IV": {
+   "deger": "1d",
+   "kaynakIzi": "SZ5ZQNBT"
+  },
+  "KUR_MUM_IV": {
+   "deger": "1h",
+   "kaynakIzi": "FKHRHFWR"
+  },
+  "KUR_MUM_N": {
+   "deger": 24,
+   "kaynakIzi": "FKHRHFWR"
+  }
+ },
+ "sentences": {
+  "en": {
+   "parcaliOnde": "Spreading finished {{gap}} ahead.",
+   "fiyatGeriledi": "After your first slice the price sagged.",
+   "sonrakilerUcuz": "So later slices bought cheaper.",
+   "piyasaVerdi": "The market gave that, not the method.",
+   "duzYukseliste": "In a steady climb the same plan trails.",
+   "hepsiOnde": "All now finished {{gap}} ahead.",
+   "fiyatYukseldi": "The price climbed while you were spreading.",
+   "sonrakilerPahali": "So later slices cost more.",
+   "yontemDegil": "Spreading out buys does not add profit.",
+   "ortParcali": "Average with spread: {{aS}}.",
+   "ortHepsi": "Average with all now: {{aA}}.",
+   "yineYumusatti": "It did soften the ride.",
+   "yumusatmadiDa": "It did not soften the ride either.",
+   "berabere": "Almost a tie: {{gap}} apart on {{amt}}.",
+   "yumusatti": "Spreading did soften the ride.",
+   "yumusatmadi": "Spreading did not soften the ride this campaign.",
+   "enKotuParcali": "Worst moment with spread: {{wS}}.",
+   "enKotuHepsi": "Worst moment with all now: {{wA}}.",
+   "ucretHepsi": "Fees: all now {{fA}} in 1 fill.",
+   "ucretParcali": "Spread {{fS}} in {{n}} fills.",
+   "ucretAyni": "A 0.1% fee on the same total costs the same.",
+   "ucretBuyumedi": "So slicing did not add to it.",
+   "ucretSonrasi": "Every number above is after fees.",
+   "secimin": "You picked {{pick}}.",
+   "netOndeYok": "There is no clear winner.",
+   "dersYol": "Here the lesson is the process, not the finish.",
+   "secimOnde": "It finished ahead.",
+   "tekSefer": "That is one campaign; another week can flip it.",
+   "piyasaLehine": "This campaign favored {{fav}}.",
+   "hukumDegil": "One campaign is one result, not a verdict.",
+   "piyasaninVerdigi": "The result is what the market gave this campaign.",
+   "genelHukumYok": "It does not say which plan is better in general."
+  },
+  "tr": {
+   "parcaliOnde": "Parçalı alım {{gap}} önde bitti.",
+   "fiyatGeriledi": "İlk parçadan sonra fiyat geriledi.",
+   "sonrakilerUcuz": "Sonraki parçalar daha ucuza geldi.",
+   "piyasaVerdi": "Bunu yöntem değil piyasa verdi.",
+   "duzYukseliste": "Düz bir yükselişte aynı plan geride kalır.",
+   "hepsiOnde": "Hepsi şimdi {{gap}} önde bitti.",
+   "fiyatYukseldi": "Sen parça parça alırken fiyat yükseldi.",
+   "sonrakilerPahali": "Sonraki parçalar pahalıya geldi.",
+   "yontemDegil": "Parçalı alım daha çok kazanmanın yolu değil.",
+   "ortParcali": "Parçalıda ortalama: {{aS}}.",
+   "ortHepsi": "Hepsi şimdide ortalama: {{aA}}.",
+   "yineYumusatti": "Yine de yolculuğu yumuşattı.",
+   "yumusatmadiDa": "Yolculuğu da yumuşatmadı.",
+   "berabere": "Neredeyse berabere: {{amt}}'da {{gap}} fark.",
+   "yumusatti": "Parçalı alım yolculuğu yumuşattı.",
+   "yumusatmadi": "Parçalı alım bu seferde yolculuğu yumuşatmadı.",
+   "enKotuParcali": "Parçalıda en kötü an: {{wS}}.",
+   "enKotuHepsi": "Hepsi şimdide en kötü an: {{wA}}.",
+   "ucretHepsi": "Ücret: hepsi şimdi 1 dolumda {{fA}}.",
+   "ucretParcali": "Parçalı {{n}} dolumda {{fS}}.",
+   "ucretAyni": "Aynı toplama %0,1 aynı ücreti getirir.",
+   "ucretBuyumedi": "Parçalamak ücreti büyütmedi.",
+   "ucretSonrasi": "Yukarıdaki her sayı ücret sonrası.",
+   "secimin": "Seçimin {{pick}} idi.",
+   "netOndeYok": "Net bir önde olan yok.",
+   "dersYol": "Burada ders bitiş değil, süreç.",
+   "secimOnde": "Önde bitti.",
+   "tekSefer": "Bu tek bir sefer; başka hafta tersini verebilir.",
+   "piyasaLehine": "Bu seferde piyasa {{fav}} lehineydi.",
+   "hukumDegil": "Bir sefer tek bir sonuçtur, hüküm değil.",
+   "piyasaninVerdigi": "Sonuç, bu seferde piyasanın verdiğidir.",
+   "genelHukumYok": "Hangi planın genelde daha iyi olduğunu söylemez."
+  }
+ },
+ "gorunur": {
+  "plan": {
+   "sembol": "SOLUSDT",
+   "tutar": 10000,
+   "parca": 14,
+   "aralik": "1m",
+   "secim": "spread"
+  },
+  "parca": 8,
+  "toplamParca": 14,
+  "baslangicMs": 1790792441687,
+  "planBitisMs": 1790793281687,
+  "turBitisMs": null,
+  "siradakiParcaMs": 1790792921687,
+  "dip": 118.66,
+  "tepe": 118.97,
+  "planlar": {
+   "now": {
+    "ort": 119.08896999999999,
+    "adet": 84.05480373203329,
+    "nakit": 0,
+    "ucret": 10,
+    "deger": 9973.94301084307,
+    "net": -36.056989156930285,
+    "enKotu": -36.056989156930285
+   },
+   "spread": {
+    "ort": 118.93623983494574,
+    "adet": 48.09299510340965,
+    "nakit": 4285.714285714284,
+    "ucret": 5.714285714285714,
+    "deger": 9992.429084684874,
+    "net": -13.285201029411319,
+    "enKotu": -13.285201029411319
+   }
+  },
+  "dolumlar": {
+   "now": [
+    {
+     "zamanMs": 1790792441687,
+     "fiyat": 118.97,
+     "usd": 10000,
+     "adet": 84.05480373203329
+    }
+   ],
+   "spread": [
+    {
+     "zamanMs": 1790792441687,
+     "fiyat": 118.97,
+     "usd": 714.2857142857143,
+     "adet": 6.003914552288093
+    },
+    {
+     "zamanMs": 1790792502749,
+     "fiyat": 118.87,
+     "usd": 714.2857142857143,
+     "adet": 6.008965376341502
+    },
+    {
+     "zamanMs": 1790792562418,
+     "fiyat": 118.91,
+     "usd": 714.2857142857143,
+     "adet": 6.006944027295554
+    },
+    {
+     "zamanMs": 1790792625729,
+     "fiyat": 118.85,
+     "usd": 714.2857142857143,
+     "adet": 6.009976561091412
+    },
+    {
+     "zamanMs": 1790792681751,
+     "fiyat": 118.82,
+     "usd": 714.2857142857143,
+     "adet": 6.011493976483036
+    },
+    {
+     "zamanMs": 1790792742697,
+     "fiyat": 118.71,
+     "usd": 714.2857142857143,
+     "adet": 6.017064394623152
+    },
+    {
+     "zamanMs": 1790792801768,
+     "fiyat": 118.73,
+     "usd": 714.2857142857143,
+     "adet": 6.016050823597358
+    },
+    {
+     "zamanMs": 1790792862132,
+     "fiyat": 118.68,
+     "usd": 714.2857142857143,
+     "adet": 6.0185853916895375
+    }
+   ]
+  },
+  "fark": 22.771788127518448,
+  "grafik": {
+   "aralik": "1m",
+   "baslangicMs": 1790792441687
+  },
+  "canli": {
+   "fiyat": 118.66,
+   "zamanMs": 1790792939999
+  }
+ },
+ "gorunurCanliYok": {
+  "plan": {
+   "sembol": "SOLUSDT",
+   "tutar": 10000,
+   "parca": 14,
+   "aralik": "1m",
+   "secim": "spread"
+  },
+  "parca": 8,
+  "toplamParca": 14,
+  "baslangicMs": 1790792441687,
+  "planBitisMs": 1790793281687,
+  "turBitisMs": null,
+  "siradakiParcaMs": 1790792921687,
+  "dip": 118.68,
+  "tepe": 118.97,
+  "planlar": {
+   "now": {
+    "ort": 119.08896999999999,
+    "adet": 84.05480373203329,
+    "nakit": 0,
+    "ucret": 10,
+    "deger": null,
+    "net": null,
+    "enKotu": -34.3758930822878
+   },
+   "spread": {
+    "ort": 118.93623983494574,
+    "adet": 48.09299510340965,
+    "nakit": 4285.714285714284,
+    "ucret": 5.714285714285714,
+    "deger": null,
+    "net": null,
+    "enKotu": -12.323341127342637
+   }
+  },
+  "dolumlar": {
+   "now": [
+    {
+     "zamanMs": 1790792441687,
+     "fiyat": 118.97,
+     "usd": 10000,
+     "adet": 84.05480373203329
+    }
+   ],
+   "spread": [
+    {
+     "zamanMs": 1790792441687,
+     "fiyat": 118.97,
+     "usd": 714.2857142857143,
+     "adet": 6.003914552288093
+    },
+    {
+     "zamanMs": 1790792502749,
+     "fiyat": 118.87,
+     "usd": 714.2857142857143,
+     "adet": 6.008965376341502
+    },
+    {
+     "zamanMs": 1790792562418,
+     "fiyat": 118.91,
+     "usd": 714.2857142857143,
+     "adet": 6.006944027295554
+    },
+    {
+     "zamanMs": 1790792625729,
+     "fiyat": 118.85,
+     "usd": 714.2857142857143,
+     "adet": 6.009976561091412
+    },
+    {
+     "zamanMs": 1790792681751,
+     "fiyat": 118.82,
+     "usd": 714.2857142857143,
+     "adet": 6.011493976483036
+    },
+    {
+     "zamanMs": 1790792742697,
+     "fiyat": 118.71,
+     "usd": 714.2857142857143,
+     "adet": 6.017064394623152
+    },
+    {
+     "zamanMs": 1790792801768,
+     "fiyat": 118.73,
+     "usd": 714.2857142857143,
+     "adet": 6.016050823597358
+    },
+    {
+     "zamanMs": 1790792862132,
+     "fiyat": 118.68,
+     "usd": 714.2857142857143,
+     "adet": 6.0185853916895375
+    }
+   ]
+  },
+  "fark": null,
+  "grafik": {
+   "aralik": "1m",
+   "baslangicMs": 1790792441687
+  },
+  "canli": null
+ },
+ "karne": {
+  "plan": {
+   "kalip": "zamana-yayma",
+   "plan": {
+    "sembol": "SOLUSDT",
+    "tutar": 10000,
+    "parca": 14,
+    "aralik": "1m",
+    "secim": "spread"
+   },
+   "baslangicMs": 1790792441687,
+   "planBitisMs": 1790793281687,
+   "bitisMs": 1790793282109,
+   "bitisFiyati": 118.58,
+   "bitisKaynagi": "aggTrade:676110398",
+   "dip": 118.58,
+   "tepe": 118.97,
+   "dipTepeYuzde": 0.328891887333449,
+   "planlar": {
+    "now": {
+     "ort": 119.08896999999999,
+     "adet": 84.05480373203329,
+     "sonDeger": 9967.218626544507,
+     "brut": -32.78137345549294,
+     "ucret": 10,
+     "net": -42.78137345549294,
+     "enKotu": -42.78137345549294,
+     "enIyi": 0,
+     "genislik": 42.78137345549294,
+     "diptenUzakYuzde": 0.4292207792207625,
+     "dolumSayisi": 1,
+     "basabas": {
+      "fark": 0.5089699999999908,
+      "yuzde": 0.4292207792207625
+     },
+     "brutP1x": -3278,
+     "ucretP1x": 1000,
+     "netP1x": -4278,
+     "dolumlar": [
+      {
+       "zamanMs": 1790792441687,
+       "fiyat": 118.97,
+       "usd": 10000,
+       "adet": 84.05480373203329,
+       "ucretP1x": 1000,
+       "kaynak": "canli-1s"
+      }
+     ]
+    },
+    "spread": {
+     "ort": 118.91802320989885,
+     "adet": 84.17563401917329,
+     "sonDeger": 9981.546681993568,
+     "brut": -18.4533180064318,
+     "ucret": 9.999999999999996,
+     "net": -28.453318006431797,
+     "enKotu": -28.453318006431797,
+     "enIyi": 0,
+     "genislik": 28.453318006431797,
+     "diptenUzakYuzde": 0.2850592088875503,
+     "dolumSayisi": 14,
+     "basabas": {
+      "fark": 0.33802320989885004,
+      "yuzde": 0.2850592088875503
+     },
+     "brutP1x": -1845,
+     "ucretP1x": 994,
+     "netP1x": -2839,
+     "dolumlar": [
+      {
+       "zamanMs": 1790792441687,
+       "fiyat": 118.97,
+       "usd": 714.2857142857143,
+       "adet": 6.003914552288093,
+       "ucretP1x": 71,
+       "kaynak": "canli-1s"
+      },
+      {
+       "zamanMs": 1790792502749,
+       "fiyat": 118.87,
+       "usd": 714.2857142857143,
+       "adet": 6.008965376341502,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676108769"
+      },
+      {
+       "zamanMs": 1790792562418,
+       "fiyat": 118.91,
+       "usd": 714.2857142857143,
+       "adet": 6.006944027295554,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676108879"
+      },
+      {
+       "zamanMs": 1790792625729,
+       "fiyat": 118.85,
+       "usd": 714.2857142857143,
+       "adet": 6.009976561091412,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676108937"
+      },
+      {
+       "zamanMs": 1790792681751,
+       "fiyat": 118.82,
+       "usd": 714.2857142857143,
+       "adet": 6.011493976483036,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109055"
+      },
+      {
+       "zamanMs": 1790792742697,
+       "fiyat": 118.71,
+       "usd": 714.2857142857143,
+       "adet": 6.017064394623152,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109192"
+      },
+      {
+       "zamanMs": 1790792801768,
+       "fiyat": 118.73,
+       "usd": 714.2857142857143,
+       "adet": 6.016050823597358,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109305"
+      },
+      {
+       "zamanMs": 1790792862132,
+       "fiyat": 118.68,
+       "usd": 714.2857142857143,
+       "adet": 6.0185853916895375,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109433"
+      },
+      {
+       "zamanMs": 1790792924056,
+       "fiyat": 118.71,
+       "usd": 714.2857142857143,
+       "adet": 6.017064394623152,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109527"
+      },
+      {
+       "zamanMs": 1790792982380,
+       "fiyat": 118.73,
+       "usd": 714.2857142857143,
+       "adet": 6.016050823597358,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109609"
+      },
+      {
+       "zamanMs": 1790793041968,
+       "fiyat": 118.87,
+       "usd": 714.2857142857143,
+       "adet": 6.008965376341502,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109769"
+      },
+      {
+       "zamanMs": 1790793102176,
+       "fiyat": 118.85,
+       "usd": 714.2857142857143,
+       "adet": 6.009976561091412,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676109941"
+      },
+      {
+       "zamanMs": 1790793163577,
+       "fiyat": 118.74,
+       "usd": 714.2857142857143,
+       "adet": 6.015544166125268,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676110090"
+      },
+      {
+       "zamanMs": 1790793222243,
+       "fiyat": 118.75,
+       "usd": 714.285714285712,
+       "adet": 6.0150375939849425,
+       "ucretP1x": 71,
+       "kaynak": "aggTrade:676110214"
+      }
+     ]
+    }
+   },
+   "fark": 14.328055449061143,
+   "berabereEsigi": 10,
+   "onde": "spread",
+   "yumusatti": true,
+   "secimOnde": true,
+   "netP1x": -2839,
+   "ucretP1x": 994
+  },
+  "netP1x": -2839,
+  "defterFarki": {
+   "farkP1x": 1439,
+   "onde": "spread"
+  },
+  "cumle": [
+   {
+    "anahtar": "parcaliOnde",
+    "degerler": {
+     "gap": {
+      "tur": "tutar",
+      "deger": 1439,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "fiyatGeriledi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "sonrakilerUcuz",
+    "degerler": {}
+   },
+   {
+    "anahtar": "ortParcali",
+    "degerler": {
+     "aS": {
+      "tur": "fiyat",
+      "deger": 118.91802320989885,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "ortHepsi",
+    "degerler": {
+     "aA": {
+      "tur": "fiyat",
+      "deger": 119.08896999999999,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "piyasaVerdi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "duzYukseliste",
+    "degerler": {}
+   },
+   {
+    "anahtar": "ucretHepsi",
+    "degerler": {
+     "fA": {
+      "tur": "para",
+      "deger": -1000,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "ucretParcali",
+    "degerler": {
+     "fS": {
+      "tur": "para",
+      "deger": -994,
+      "ondalik": 2
+     },
+     "n": {
+      "tur": "sayi",
+      "deger": 14,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "ucretSonrasi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "secimin",
+    "degerler": {
+     "pick": {
+      "tur": "plan",
+      "deger": "spread",
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "secimOnde",
+    "degerler": {}
+   },
+   {
+    "anahtar": "tekSefer",
+    "degerler": {}
+   }
+  ],
+  "not": [
+   {
+    "anahtar": "piyasaninVerdigi",
+    "degerler": {}
+   },
+   {
+    "anahtar": "genelHukumYok",
+    "degerler": {}
+   }
+  ],
+  "puan": null
+ },
+ "netP1x": -2839,
+ "turDurum": "KAPANDI"
+}

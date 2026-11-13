@@ -339,6 +339,8 @@ export function fillLine(f: Fill): LedgerColumns {
 }
 // The funding rate is a ratio; the percent is its unit (iOS `oran * 100` into SKSanalDolar.yuzde), not money.
 const ratePercent = (rate: number) => rate * 100
+// P06's FEE label reads the same unit (zamana-yayma/sunum.ts feeLabel): one home for the rate → percent step.
+export { ratePercent }
 // P08 funding (KARAR 41): not a fee, not a fill — sonuc.funding.satirlar[{anMs, oran, tutarP1x}]; amount and sign are
 // the server's (the client never multiplies a rate by a notional). FUNDING · HH:MM UTC · ±0.01% | ±$x.
 export function fundingLines(result: Record<string, unknown> | null): LedgerColumns[] {

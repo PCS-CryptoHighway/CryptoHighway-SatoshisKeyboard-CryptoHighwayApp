@@ -12,6 +12,8 @@ import { AccountGate } from '../../components/wallet/AccountGate'
 // conversion here is a unit: whole P1X (1 P1X = 1 cent) → virtual $ (KARAR 52). Nothing is computed.
 
 export const lang = (): MoneyLang => currentLang()
+// The unit alone (whole P1X → virtual $), for a pure layer that formats in a given language.
+export const dollarsOf = (p1x: number) => p1x / 100
 export const usdOf = (p1x: number) => fmtUsd(p1x / 100, lang())
 // PnL: +$0.75 · -$0.75 · zero unsigned $0.00 (iOS SKSanalDolar.pnl).
 export const pnlOf = (p1x: number) => (p1x === 0 ? fmtUsd(0, lang()) : fmtSignedUsd(p1x / 100, lang()))
