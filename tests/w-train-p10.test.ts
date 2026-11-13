@@ -339,6 +339,19 @@ describe('T1c the answers = iOS SKTrainHatasi.sinifla + dersle (t9 hata cases, t
     expect(FIX.hata.filter((x) => x.status === 400)).toHaveLength(7)
     expect(FIX.hata.filter((x) => x.status === 409).map((x) => x.govde.code)).toEqual(['PENCERE_ESKI'])
   })
+  it('the reason lines (iOS SKP10Sunum.sebep): OFFLINE is the general offline line, not the lock line; the roles', () => {
+    expect(reasonText({ kind: 'noPair' }, EN)).toBe(EN.t('p10.ciftSec'))
+    expect(reasonText({ kind: 'loading' }, EN)).toBe(EN.t('p10.yukleniyor'))
+    expect(reasonText({ kind: 'untouched' }, TR)).toBe(TR.t('p10.surguyuKaydir'))
+    expect(reasonText({ kind: 'gate', neden: 'OFFLINE' }, TR)).toBe(TR.t('p10.offline'))
+    expect(reasonText({ kind: 'gate', neden: 'TUR_DOLU' }, EN)).toBe(EN.t('p10.kilit.TUR_DOLU'))
+  })
+  it('VOID names the series that never came (the server eksikSeri); absent or both -> the pair', () => {
+    expect(missingText({ a: 'ETH', b: 'JUP', eksikSeri: 'b' })).toBe('JUP')
+    expect(missingText({ a: 'ETH', b: 'JUP', eksikSeri: 'a' })).toBe('ETH')
+    expect(missingText({ a: 'ETH', b: 'JUP', eksikSeri: 'ikisi' })).toBe('ETH/JUP')
+    expect(missingText({ a: 'ETH', b: 'JUP', eksikSeri: null })).toBe('ETH/JUP')
+  })
   it('PENCERE_ESKI: the new window is muted (not a refused decision); a non-P10 failure -> the player line', () => {
     expect(refusalText('PENCERE_ESKI', null, TR)).toEqual({ text: TR.t('hata.PENCERE_ESKI'), loss: false })
     expect(refusalText('MARKET_OFFLINE', null, EN)).toBeNull()
@@ -570,9 +583,16 @@ describe('T5 drawn states', () => {
     expect(h).toContain('data-p10-lock="OFFLINE"')
     expect(textOf(h)).toContain(EN.t('p10.offline'))
     expect(h).toMatch(/role="slider"[^>]*aria-disabled="true"/)
-    const s = draw('en', { a: 'BTC', b: 'JUP', serverFail: 'limited', stepValue: 4 })
+    const s = draw('en', { ...fromScene('hazir', 4), serverFail: 'limited' })
     expect(textOf(s)).not.toContain(EN.t('p10.offline'))
     expect(s).toMatch(KEY_OFF)
+  })
+  it('another pair chosen than the preview: no lines of the old pair, the loading line, the key closed', () => {
+    const h = draw('en', { ...fromScene('hazir', 4), a: 'ETH', b: 'SOL' })
+    expect(h).toContain('data-p10-chart="empty"')
+    expect(h).not.toContain('data-train-two-lines')
+    expect(textOf(h)).toContain(EN.t('p10.yukleniyor'))
+    expect(h).toMatch(KEY_OFF)
   })
   it('a refusal answer ABOVE the key (TR): AYNI_COIN loss role; PENCERE_ESKI muted', () => {
     const h = draw('tr', { ...fromScene('hazir', 2), failure: 'INVALID_DECISION', refusal: 'AYNI_COIN' })

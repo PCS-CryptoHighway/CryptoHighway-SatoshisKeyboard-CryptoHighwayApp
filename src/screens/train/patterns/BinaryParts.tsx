@@ -148,12 +148,12 @@ export function readVisible(v: unknown): Visible | null {
 
 /** `GET /sefer/:id/onizleme?a=&b=` (iOS `SKTrainIkiliOnizlemeDTO`, Decodable): `canli` required; an absent optional key =
  *  null; an unknown `eksik` code → null (the series is not called missing: in-between state 2 stays honest); an unknown lock
- *  reason → 'unknown' (iOS `.bilinmeyen`). A malformed live point fails the whole answer (Decodable throws). */
+ *  reason → 'unknown' (iOS `.bilinmeyen`). A malformed live point fails the whole answer (Decodable throws; the generated
+ *  reader's shape check). */
 export function readPreview(v: unknown): Preview | null {
   const raw = obj(v)
   const c = obj(raw?.canli)
   if (!raw || !c) return null
-  for (const p of [c.a, c.b]) if (!empty(p) && pointOf(p) == null) return null
   const neden = empty(raw.neden) ? null : typeof raw.neden === 'string' ? (known(LOCK_REASONS, raw.neden) ? raw.neden : 'unknown') : undefined
   const eksik = empty(raw.eksik) ? null : typeof raw.eksik === 'string' ? (known(MISSING, raw.eksik) ? raw.eksik : null) : undefined
   if (neden === undefined || eksik === undefined) return null
