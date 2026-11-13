@@ -26,7 +26,7 @@ import type { Player } from '../src/store/sunucu/train'
 import { PatternSlot } from '../src/screens/train/patterns'
 import { playableLesson } from '../src/screens/train/parts'
 import { P06Scorecard } from '../src/screens/train/patterns/zamana-yayma/IkiPlanTablosu'
-import { previewNext } from '../src/screens/train/patterns/zamana-yayma/P06'
+import { leaveStep, previewNext } from '../src/screens/train/patterns/zamana-yayma/P06'
 import {
   appWords,
   baseSymbol,
@@ -203,6 +203,7 @@ describe('Y3 kare 3 on the Server’s gorunurDurum (vector S3 halfway)', () => {
     expect(rows[6]![1]).not.toBe('—')
     // a server live price with a failed read is gated the same (iOS `canliVar = g.canli != nil && okumaHatasi == nil`)
     expect(cells(liveRows(g, false, feeLabel(0.001, en), en))[3]).toEqual(['VALUE', '—', 'soluk', '—', 'soluk'])
+    expect(cells(liveRows(g, false, feeLabel(0.001, en), en))[5]).toEqual(['NET P/L', '—', 'soluk', '—', 'soluk'])
     expect(spreadGap(g, false, 'en')).toEqual({ text: '—', role: 'soluk' })
     expect(spreadGap(off, true, 'en')).toEqual({ text: '—', role: 'soluk' })
   })
@@ -284,6 +285,9 @@ describe('Y4 the drawn states', () => {
     const en = html('en', c)
     for (const s of ['SOL · $10,000.00 · 14 × 1M', 'SLICE 8 / 14', 'NEXT SLICE IN', 'LIVE SOL', 'ALL NOW', 'SPREAD', 'YOUR PICK', 'AVG + FEE', '$4,285.71', 'NET P/L', 'SPREAD VS ALL NOW', '+$22.77', 'SINCE START', 'LEAVE CAMPAIGN', 'Ends ', "The sentence comes when your campaign ends, from both plans&#x27; real fills."]) expect(en, s).toContain(s)
     expect(en).toContain('data-p06-leave="first"')
+    // LEAVE: two taps (the first asks again within 3 s), the view goes through the one step
+    expect([leaveStep(false), leaveStep(true)]).toEqual(['ask', 'send'])
+    expect(read('src/screens/train/patterns/zamana-yayma/P06.tsx')).toMatch(/if \(leaveStep\(confirm\) === 'ask'\) \{\n\s+setConfirm\(true\)\n\s+timer\.current = setTimeout\(\(\) => setConfirm\(false\), LEAVE_CONFIRM_MS\)\n\s+return/)
     expect(en).not.toContain('data-p06-setup')
     // the pick badge sits in the SPREAD column (the third cell of its row)
     expect(/<span class="text-right"><\/span><span class="text-right"><span[^>]*>YOUR PICK/.test(en)).toBe(true)

@@ -67,6 +67,9 @@ export function previewNext(r: ApiResult<ZamanaYaymaOnizlemeDto>): { preview: Za
 }
 export const previewWaitMs = (tries: number) => (tries === 0 ? PREVIEW_S * 1000 : Math.max(PREVIEW_S * 1000, retryAfterMs('error', tries) ?? PREVIEW_S * 1000))
 
+// The pilot's `run-birak` (iOS birak): the first tap asks again, a second within the window sends the leave.
+export const leaveStep = (confirming: boolean): 'ask' | 'send' => (confirming ? 'send' : 'ask')
+
 export function P06(props: PatternProps & { setup: Setup }) {
   const running = runningSpread(props.campaign)
   const g = running ? readVisible.P06(running.visible) : null
@@ -226,7 +229,7 @@ function LiveCampaign({ lesson, player, round, g }: PatternProps & { round: Roun
   // The pilot's `run-birak`: the first tap asks again; a second within 3 s sends the leave (the server VOIDs, the setup returns).
   const leave = async () => {
     if (player.busy) return
-    if (!confirm) {
+    if (leaveStep(confirm) === 'ask') {
       setConfirm(true)
       timer.current = setTimeout(() => setConfirm(false), LEAVE_CONFIRM_MS)
       return
@@ -242,8 +245,12 @@ function LiveCampaign({ lesson, player, round, g }: PatternProps & { round: Roun
   const points: Point[] = g.dolumlar.spread.map((d, i) => ({ id: `ikiplan.parca.${i}`, timeSec: d.zamanMs / 1000, price: d.fiyat, color: palette.data }))
   return (
     <div data-p06-live>
-      <Card info={lessonInfoId(lesson.id)} label={runHead(g, words)} badge={<Badge tone="up">{w.t('ikiplan.parcaNN', { p1: String(g.parca), p2: String(g.toplamParca) })}</Badge>}>
+      <Card info={lessonInfoId(lesson.id)} label={<span aria-hidden />} badge={<Badge tone="up">{w.t('ikiplan.parcaNN', { p1: String(g.parca), p2: String(g.toplamParca) })}</Badge>}>
         <div className="flex flex-col gap-3">
+          {/* the plan line wraps at phone width (iOS shrinks it on one line; the web wraps, nothing is cut) */}
+          <p className="text-[10px] tracking-[0.15em] text-amber-dim" data-p06-head>
+            {runHead(g, words)}
+          </p>
           <div className="flex items-start gap-2">
             <div className="flex min-w-0 flex-col gap-1">
               <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{c.label}</span>
