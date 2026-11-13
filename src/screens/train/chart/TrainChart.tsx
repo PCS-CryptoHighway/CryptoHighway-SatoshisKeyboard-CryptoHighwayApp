@@ -27,7 +27,7 @@ import { getQuote, useFeedStatus, useQuote, useWatchSymbols, type Quote } from '
 import { palette } from '../../../theme/palette'
 import { EMPTY_LAYERS, TrainLayers, type LayerData } from './layers'
 import { loadCandles, retryAfterMs, type LoadNote, type Source } from './klines'
-import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, intervalOf, intervalSeconds, lastSeen, mergeHistory, mix, recordSeen, tick, type Candle, type Seen } from './sunum'
+import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, intervalOf, intervalSeconds, lastSeen, liveTickOpen, mergeHistory, mix, recordSeen, tick, type Candle, type Seen } from './sunum'
 
 export type { Band, LayerData, Marker, Point, Vertical } from './layers'
 
@@ -256,8 +256,10 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     let timer: number | null = null
     const apply = (price: number) => {
       if (loadedKeyRef.current !== key) return
+      const nowSec = Date.now() / 1000
+      if (!liveTickOpen(nowSec, startMs, candleCount, intervalSec)) return
       const last = candlesRef.current[candlesRef.current.length - 1] ?? null
-      const r = tick(last, price, Date.now() / 1000, intervalSec)
+      const r = tick(last, price, nowSec, intervalSec)
       if (r.kind === 'none') return
       if (r.kind === 'update') candlesRef.current[candlesRef.current.length - 1] = r.candle
       else {
@@ -281,13 +283,15 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
       stop()
       if (timer != null) window.clearTimeout(timer)
     }
-  }, [active, key, symbol, intervalSec, perp, candleCount])
+  }, [active, key, symbol, intervalSec, perp, candleCount, startMs])
 
   const perpLive = perp ? source.live : null
   useEffect(() => {
     if (!perp || !active || !intervalSec || perpLive == null || !(perpLive > 0) || loadedKeyRef.current !== key) return
+    const nowSec = Date.now() / 1000
+    if (!liveTickOpen(nowSec, startMs, candleCount, intervalSec)) return
     const last = candlesRef.current[candlesRef.current.length - 1] ?? null
-    const r = tick(last, perpLive, Date.now() / 1000, intervalSec)
+    const r = tick(last, perpLive, nowSec, intervalSec)
     if (r.kind === 'none') return
     if (r.kind === 'update') candlesRef.current[candlesRef.current.length - 1] = r.candle
     else {

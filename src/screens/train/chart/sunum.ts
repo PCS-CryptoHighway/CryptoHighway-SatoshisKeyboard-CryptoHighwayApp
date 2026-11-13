@@ -68,6 +68,18 @@ export function tick(last: Candle | null, price: number, nowSec: number, interva
   return { kind: 'new', candle: { time: start, open: price, high: price, low: price, close: price, volume: 0, closeTime: start + intervalSec - 0.001 } }
 }
 
+// X169: a run chart read from the server's start moment (`startMs`, P06) is the window [startMs, startMs + n × interval).
+// A live tick is written only while now is inside it: a run whose start is in the past (a fixture, a run long over) got
+// today's price appended as a new candle at the right edge — a vertical drop from the run's last close. No `startMs`
+// (the last-n chart, today's market by definition) → always open, the tick rule unchanged. A window that cannot be
+// measured (not finite, no interval, no candles) → closed.
+export function liveTickOpen(nowSec: number, startMs: number | null, n: number, intervalSec: number): boolean {
+  if (startMs == null) return true
+  if (!Number.isFinite(nowSec) || !Number.isFinite(startMs) || !(intervalSec > 0) || !(n > 0)) return false
+  const from = startMs / 1000
+  return nowSec >= from && nowSec < from + n * intervalSec
+}
+
 // X166 (iOS 578 X148 `SKTrainGrafikSunum.gecmisBirlestir` · RN 573 twin, pinned by tests/w-x166-train-grafik-578.test.ts):
 // the re-read history meets what the chart already holds. The server's klines cache lives interval/2 (Server
 // klines.service), so after a candle closes the answer can still end at the closed candle. Replacing the candles with it
