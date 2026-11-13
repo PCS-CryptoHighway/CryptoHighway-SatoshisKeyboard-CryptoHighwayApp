@@ -1,0 +1,186 @@
+[
+ {
+  "lang": "en",
+  "width": 375,
+  "start": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "tapped": {
+   "chips": [
+    "BTC [on]",
+    "ETH NEXT",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "reloaded": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "otherRun": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "finished": {
+   "chips": [],
+   "record": null,
+   "scorecard": true
+  },
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 375,
+  "start": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "tapped": {
+   "chips": [
+    "BTC [on]",
+    "ETH SIRADAKİ",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "reloaded": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "otherRun": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "finished": {
+   "chips": [],
+   "record": null,
+   "scorecard": true
+  },
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1500,
+  "start": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "tapped": {
+   "chips": [
+    "BTC [on]",
+    "ETH NEXT",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "reloaded": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "otherRun": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "finished": {
+   "chips": [],
+   "record": null,
+   "scorecard": true
+  },
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 1500,
+  "start": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "tapped": {
+   "chips": [
+    "BTC [on]",
+    "ETH SIRADAKİ",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "reloaded": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "otherRun": {
+   "chips": [
+    "BTC [on]",
+    "ETH",
+    "SOL"
+   ],
+   "record": null,
+   "scorecard": false
+  },
+  "finished": {
+   "chips": [],
+   "record": null,
+   "scorecard": true
+  },
+  "errors": []
+ }
+]
