@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { Campaign, LessonDetail } from '../../../api/train'
 import { Line, playableLesson, useTrainWords } from '../parts'
 import { P03Scorecard } from '../patterns/BreakoutParts'
+import { P18Scorecard } from '../patterns/FlowParts'
 import { P07Scorecard } from '../patterns/LiquidityScorecard'
 import { P09Scorecard } from '../patterns/RegimeScorecard'
 import { P02Scorecard } from '../patterns/SignalParts'
@@ -33,7 +34,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P14: null,
   P15: null,
   P16: null,
-  P18: null,
+  P18: P18Scorecard,
 }
 export const hasSection = (lessonId: string) => lessonId in SCORECARD_SECTIONS
 

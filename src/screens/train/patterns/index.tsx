@@ -3,6 +3,7 @@ import type { Player } from '../../../store/sunucu/train'
 import { Line, useTrainWords } from '../parts'
 import { Binary } from './Binary'
 import { Breakout } from './Breakout'
+import { Flow } from './Flow'
 import { Zones } from './Zones'
 import { Liquidity } from './Liquidity'
 import { Liquidation } from './Liquidation'
@@ -31,7 +32,7 @@ export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps)
   sikisma: null,
   itki: null,
   'kabul-ret': null,
-  akis: null,
+  akis: Flow,
 }
 
 export function PatternSlot(props: PatternProps) {

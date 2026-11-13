@@ -223,7 +223,8 @@ describe('T4 wiring', () => {
     expect(reg).toMatch(/tasfiye: Liquidation,/)
     expect(reg).toMatch(/rejim: Regime,/)
     expect(reg).toMatch(/ikili: Binary,/)
-    expect(reg.match(/: null,/g)).toHaveLength(4)
+    expect(reg).toMatch(/akis: Flow,/)
+    expect(reg.match(/: null,/g)).toHaveLength(3)
   })
   it('the patterns are the server list (when a Server checkout is next to the web one)', () => {
     const f = join(SERVER, 'src/features/sk-train/kalip.arayuz.ts')
