@@ -2,6 +2,14 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web X192 · KARAR 154 (a) — fiyat hanesi 1–1000 bandı 3 → 2 · dal `x192-fiyat-hanesi` (taban `origin/main` f651f5c) · worktree `CryptoHighwayApp-x192` · orkestra bf459be8 · **push yok, iniş orkestranın** (sıra Server → iOS → RN → bu dal)
+
+- **Ne:** `packages/sk-core/src/core/format.ts` `priceDigits` `≥ 1 → 2` (eskiden 3). Ortak vektör `tests/fixtures/sayi-vektorleri.json` Server v4 baytıyla, `w-k6-sayi` Server sha **4c038495**'e iğneli (v4, fiyat 9 satır). Testler: `w-train-p06` (`$119.09`/`$118.94`), `w-train-p12` (ATR `$236.51`), `w-paket-113` (`$142.00`), **`w-train-p01` ATR satırı `$193.338` → `$193.34`** (iOS aynı satırı `SKSayi.fark` ile canlı fiyatın hanesinde zaten 2 hane yazıyordu — web artık iOS'la aynı), **`w-train-p03` iOS 549 fikstür iğnesi 730bf32d → iOS `sk-x192` 816a09ff** (uzaklık @ 96,13 → `$0.53`).
+- **Kanıt:** tam vitest (`--maxWorkers=4`, `SK_SERVER_DIR=../Server-x192 SK_IOS_DIR=../IOS-x192`, 19:00) **208 dosya: 206 ✓ + 2 ✗** (P01 ATR + P03 iğnesi, ikisi de bu bandın beklenen izi) → düzeltildi, iki dosya yeniden **26/26 ✓**; toplam 2505 ✓ · 1 atlandı · mutasyon `karne/web/w-k6-girdi/mutasyon-sayi.py` N17 (`return 3`) **kırmızı** · ad taraması 0.
+- **⚠ İniş notu:** `w-train-p03` iğnesi iOS dal commit'i 816a09ff; orkestra iOS'u yeniden kurarsa sha'yı inen iOS commit'iyle değiştirmek gerekir (nesne silinmezse 816a09ff de okunur).
+- **Kareler (`<proje>/D4-kare/x192/web/`, vite dev 5192 → yerel API 3000 canlı Binance, başsız Chrome CDP; «önce» = format.ts f651f5c geçici, geri yüklendi):** Terminal SOL `once-terminal-{en,tr}-{1500,375}` `$79.150` / `$79,130` + eksen `81.500` ↔ `sonra-…` `$79.53` / `$79,11` + eksen `81.50` · `web-karsilastir.png`. Arcade yalnız BTC (≥ 1000 bandı, iki hâlde aynı `$68,432.86`). **Ölçülemedi:** Events SOL satırı — `/sk/events` hesap ister (401), hesapsız web bugünün kilitli satırını listelemez («No line open»); satırın iOS karesi var.
+- **Taranıp dokunulmayan:** P07 `priceDigitsP07` (pilot fp) · pilot sabit haneli farklar · binlik gruplar.
+
 ## 2026-11-13 · Web P18 birleşik — X193 + X194 + X195-web + X196-web (dal A `x193-p18-ses-yinele` 6079f8a) + X200-web (dal B `x200-p18-sembol` 9eed333) tek dalda, iOS `origin/sk` db99c796 + Server 98d4b2ef'e karşı · dal `p18-web-birlesik` (taban `origin/main` 00b6f45) · worktree `CryptoHighwayApp-p18b` · orkestra bf459be8 «ilerle» · **push yok, main'e orkestra alır**
 
 - **Sıra:** (1) 9ee56f0 ayna Server 98d4b2ef (aşağıdaki blok; tek başına inebilir) → (2) A'nın 7 commit'i (f651f5c..6079f8a; DURUM çakışmasında iki blok da kaldı) → (3) B'nin 8 commit'i (ce9813c..9eed333; `train.json` satırı aynada zaten vardı, temiz geçti) → (4) ea62ebe uzlaştırma → (5) 24275d5 karne.
