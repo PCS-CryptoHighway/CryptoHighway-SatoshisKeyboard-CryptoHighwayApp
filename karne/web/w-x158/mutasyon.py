@@ -29,7 +29,7 @@ MUTATIONS = [
     ("X-D", "RED", "the guard sees nothing", None, None, [(PL, "    .filter(([key, value]) => next[key] !== value)", "    .filter(() => false)")]),
     ("X-E", "RED", "an orphan line is not a drop", None, None, [(PL, "    if (!enKeys.has(key)) {", "    if (false) {")]),
     ("X-F", "RED", "an emptied namespace loses its [] entry (old delete)", None, None, [(TO, "if (p.pending.length || NS in pending) pendingOut[NS] = p.pending\n", "if (p.pending.length) pendingOut[NS] = p.pending\nelse delete pendingOut[NS]\n")]),
-    ("X-G", "RED", "the default Server ref is the missing origin/sk-i18n", None, None, [(TO, "?? 'origin/sk'\n", "?? 'origin/sk-i18n'\n")]),
+    ("X-G", "RED", "the default Server ref is the missing origin/sk-i18n", None, None, [(TO, "SK_SERVER_I18N_REF ?? 'origin/sk'", "SK_SERVER_I18N_REF ?? 'origin/sk-i18n'")]),
     ("X-H", "RED", "reading records are not loaded", None, None, [(TO, ".filter((d) => existsSync(join(KARNE, d, 'okuma.json')))", ".filter(() => false)")]),
     ("C1", "GREEN", "control: a comment in the guard", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the plan", None, None, [(PL, "export function guard(", "// control\nexport function guard(")]),
