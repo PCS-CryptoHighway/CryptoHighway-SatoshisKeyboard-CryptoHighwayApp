@@ -6,7 +6,8 @@ Z-A the 4xx rule is gone (unknown 409 → OFFLINE again). Z-B the 429 rule is go
 Z-D 399 counted as a 4xx. Z-E the 4xx rule runs first (ACCOUNT_REQUIRED · BOX_CHANGED lose their own line).
 Z-F the 'refused' line falls back to OFFLINE. Z-G 'limited' says the refused line. Z-H PREVIEW_NOT_FOUND dropped.
 Z-I the store keeps the key on 'refused' too.
-Z-J / Z-K a named 409 dropped from HATA_409 (KART_ACIK · PENCERE_KULLANILDI). Z-L the table codes lose their own line.
+Z-J / Z-K the classifier skips a named 409 (KART_ACIK · PENCERE_KULLANILDI); deleting one from HATA_409 is a
+type error already (the guard's typed table names them). Z-L the table codes lose their own line.
 Controls must stay GREEN. Each mutant runs the whole guard file.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first. Run it on a committed tree.
@@ -37,8 +38,8 @@ MUTATIONS = [
     ("Z-G", "RED", "limited says the refused line", None, None, [(PA, "          return t('trainScreen:rateLimited')\n", "          return t('trainScreen:requestRefused')\n")]),
     ("Z-H", "RED", "PREVIEW_NOT_FOUND dropped", None, None, [(TR, " || c === 'PREVIEW_NOT_FOUND'", "")]),
     ("Z-I", "RED", "the store keeps the key on refused too", None, None, [(ST, "      if (f !== 'offline') pendingKey.current = null\n", "      if (f !== 'offline' && f !== 'refused') pendingKey.current = null\n")]),
-    ("Z-J", "RED", "KART_ACIK dropped from the 409 table", None, None, [(TR, "'KART_ACIK', ", "")]),
-    ("Z-K", "RED", "PENCERE_KULLANILDI dropped from the 409 table", None, None, [(TR, ", 'PENCERE_KULLANILDI'] as const", "] as const")]),
+    ("Z-J", "RED", "KART_ACIK dropped from the 409 table", None, None, [(TR, "c != null && (HATA_409 as readonly string[]).includes(c)", "c != null && c !== 'KART_ACIK' && (HATA_409 as readonly string[]).includes(c)")]),
+    ("Z-K", "RED", "PENCERE_KULLANILDI dropped from the 409 table", None, None, [(TR, "c != null && (HATA_409 as readonly string[]).includes(c)", "c != null && c !== 'PENCERE_KULLANILDI' && (HATA_409 as readonly string[]).includes(c)")]),
     ("Z-L", "RED", "the table codes lose their own line", None, None, [(PA, "if (isHata409(f) || f === 'INVALID_DECISION') return", "if (f === 'INVALID_DECISION') return")]),
     ("C1", "GREEN", "control: a comment in the guard", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the classifier", None, None, [(TR, FIRST, "  // control\n" + FIRST)]),
