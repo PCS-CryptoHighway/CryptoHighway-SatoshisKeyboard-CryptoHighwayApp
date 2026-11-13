@@ -40,7 +40,7 @@ MUTATIONS = [
     ("I-S", "RED", "bottom line: VOID after the pick check", None, None, [(S, "  if (isVoid) return { kind: 'void', reason: voidReason(reason) }\n  if (secim == null) return { kind: 'talimat' }", "  if (secim == null) return { kind: 'talimat' }\n  if (isVoid) return { kind: 'void', reason: voidReason(reason) }")]),
     ("I-T", "RED", "an unknown VOID reason passed on", None, None, [(S, "(r === 'offline' || r === 'nodata' ? r : null)", "r")]),
     ("I-U", "RED", "a no-pick card scored", None, None, [(S, "  if (secim === 'YOK') return { kind: 'secimsiz' }\n", "")]),
-    ("I-V", "RED", "UNDECIDED read as a path", None, None, [(S, "resultPath === 'KARARSIZ' ? { kind: 'kararsiz', secim } :", "false ? { kind: 'kararsiz', secim } :")]),
+    ("I-V", "RED", "UNDECIDED read as a path", None, None, [(S, "resultPath === 'KARARSIZ' ? { kind: 'kararsiz', secim } :", "resultPath === 'KARARSIZ_' ? { kind: 'kararsiz', secim } :")]),
     ("I-W", "RED", "the record wait ignored", None, None, [(S, "return recordWait ? { kind: 'kayit', secim } : { kind: 'puan', secim, mum: candles }", "return { kind: 'puan', secim, mum: candles }")]),
     ("I-X", "RED", "a MISS in the data role", None, None, [(S, "(a.isabet ? 'veri' : 'zarar')", "'veri'")]),
     ("I-Y", "RED", "keys: the path shown before the pick", None, None, [(S, "  if (secim == null) return 'secilebilir'\n", "  if (secim == null && resultPath == null) return 'secilebilir'\n")]),

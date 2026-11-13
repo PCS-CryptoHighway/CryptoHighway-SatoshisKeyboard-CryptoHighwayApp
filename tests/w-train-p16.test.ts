@@ -299,6 +299,13 @@ describe('T1b frames 4-5 = iOS probe karneVeDefter (the Server\'s own ara / bitt
     expect(marketOf(readPreview(fx('onizleme', 'bos')))).toBeNull()
     expect(marketOf(null)).toBeNull()
   })
+  it('the watch reader (iOS .bilinmeyen): a path this build does not know → null (no word made up); the symbol in chart form', () => {
+    const row = { ...dolu[0]!, sonItkiler: [{ ...dolu[0]!.sonItkiler[1]!, yol: 'YENI_YOL' }, dolu[0]!.sonItkiler[1]!] }
+    const w = readWatch([row])
+    expect(w?.[0]?.sembol).toBe('BTC')
+    expect(w?.[0]?.sonItkiler.map((i) => i.yol)).toEqual([null, 'GERI_TEST'])
+    expect(pathShort(w![0]!.sonItkiler[0]!.yol, EN)).toBe(DASH)
+  })
 })
 
 describe(`T2 the Server (${SREF})`, () => {
@@ -450,6 +457,8 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     const g = readVisible(fr.visible)!
     const h = draw('tr', f)
     expect(h).toContain('data-p16-call="frozen"')
+    // KARAR 145 two colours: the decision awaited amber ● (the call) · the scored card WAITING muted, no dot
+    expect(h.match(/rounded-full bg-current/g)).toHaveLength(1)
     expect(h).toMatch(/data-p16-key="GERI_TEST" data-p16-key-role="secildi"/)
     expect(textOf(h)).toContain(altText(alt(g.yol!, false, null, null, null, g.mumSayisi, g.kayitBekleniyor), 12, TR))
     expect(textOf(h)).toContain(TR.t('p16.okunuyor', { p1: String(g.mumSayisi + 1), p2: '12' }))
