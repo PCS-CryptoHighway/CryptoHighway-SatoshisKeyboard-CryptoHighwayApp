@@ -89,7 +89,7 @@ export function Row({ label, value, valueClass = 'text-amber', big = false }: { 
 export const UNKNOWN_WORD = '—'
 // The patterns this build can play (patterns/index.tsx PATTERN_VIEWS; w-train-x81 holds them equal). Without a view every
 // START is closed: a campaign the player cannot play is not opened on the server.
-export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi', 'tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye']
+export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi', 'tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim']
 export const playablePattern = (p: string) => PLAYABLE_PATTERNS.includes(p)
 // The player's START (it has the lesson's constants): `tp-sl-tur` carries four lessons and plays only the kips written
 // (tp-sl-tur/kip.ts PLAYABLE_KIPS), read from the constants, never the name (KARAR 149). A list card has no constants: it
