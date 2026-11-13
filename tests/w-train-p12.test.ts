@@ -187,6 +187,9 @@ describe(`Y1 the scorecard = the iOS I-P12b guard (iOS ${IOS_REF})`, () => {
     const free = probeShape({ n: 2, turlar: [{ i: 1 }, { i: 2 }] }, { target: null, open: true, entryMs, nowMs, fee: 0.001 })
     expect([free.defter.length, free.acikSatir, free.rozet]).toEqual([3, 3, '2'])
     expect(ledger({ n: 0 }, { target: 1_000_000, openOn: false, entryMs: null, nowMs }, en).rows.length).toBe(100)
+    // «rounds left» is the server's `kalan`, never target − n (here they differ on purpose)
+    expect(ledger({ n: 3, kalan: 5 }, { target: 10, openOn: false, entryMs: null, nowMs }, en).footer).toBe('5 rounds left. The ledger keeps your rounds across days.')
+    expect(ledger({ n: 3 }, { target: 10, openOn: false, entryMs: null, nowMs }, en).footer).toBeNull()
     expect(probeShape({ n: 0 }, { target: 10, open: true, entryMs: null, nowMs, fee: 0.001 }).defter[0]).toEqual([['1', 'soluk'], ['open', 'veri'], ['—', 'soluk'], ['…', 'soluk'], ['—', 'soluk']])
     const held = (ms: number) => mirror({ n: 1, hw: ms, hl: null }, 10, 0.001, en).heldWin.text
     expect([held(1e300), held(59_999)]).toEqual(['277777:46:40', '0:59'])
@@ -316,6 +319,8 @@ describe('Y4 kare 2 on the Server’s preview (real candles)', () => {
     const o = previewLines(off, 0.001, 14, en)
     expect([o.stop.text, o.risk.text, o.fee.text, o.atr.text]).toEqual(['—', '—', '—', '$236.515'])
     expect(previewLines(noAtr, 0.001, 14, en).atr).toEqual({ text: '—', role: 'soluk' })
+    // a live price and an ATR but no plan: still LOADING (START waits for the server's plan)
+    expect(previewState({ ...full, plan: null }, null)).toBe('bekleniyor')
   })
 })
 
@@ -344,6 +349,9 @@ describe('Y5 kare 3 tickets on the Server’s round (its gorunurDurum, its fill 
     const s = openState({ closeRequestMs: null, live: off.canli != null, feedLive: false, offlineAnswer: false })
     const o = openTicket(off, fill, s, now, en)
     expect([s, o.net.text, o.note]).toEqual(['cevrimdisi', '—', 'No data. The round waits; missed trades are read when data returns.'])
+    // the server's live is there but a 409 OFFLINE answer came: no number either (the gate is the state, not the field)
+    expect(openTicket(vis(FIX.gorunur.acik), fill, 'cevrimdisi', now, en).net.text).toBe('—')
+    expect(openTicket(vis(FIX.gorunur.acik), fill, 'kayitOkunuyor', now, en).net.text).toBe('—')
   })
   it('the last closed hand round: HAND CLOSE, HELD from `sureS`, NET, «Closed at … Gross …, fee …»; EN + TR', () => {
     const c = FIX.kapanan.sonraCozuldu.tur
@@ -387,6 +395,8 @@ describe('Y6 the drawn states', () => {
     const closed = tur({ id: 'a', sira: 1, durum: 'KAPANDI', netP1x: c.netP1x, sonuc: c.sonuc, dolumlar: c.dolumlar })
     const v = sefer([closed, tur({ id: 'b', sira: 2, durum: 'VOID' })], { bitenTur: 1 })
     expect(lastFinished(v)).toEqual({ void: 2 })
+    // two VOIDs in a row: the line's number is closed + 1 (VOID spends no ledger row), not the round's seq
+    expect(lastFinished(sefer([closed, tur({ id: 'b', sira: 2, durum: 'VOID' }), tur({ id: 'c', sira: 3, durum: 'VOID' })], { bitenTur: 1 }))).toEqual({ void: 2 })
     expect(html('en', v)).toContain('Round 2 void: the missed trades could not be read.')
     const k = sefer([closed], { bitenTur: 1 })
     expect(html('en', k)).toContain('Closed at $77,474.01. Gross +$5.79, fee -$49.19.')
@@ -460,6 +470,16 @@ describe('Y8 doctrine', () => {
     const p = read(dir + 'P12Parts.tsx')
     expect(p).toMatch(/import \{[^}]*openRowNo[^}]*waitingLine[^}]*\} from '\.\/P11Parts'/)
     expect(p).not.toMatch(/function (openRowNo|waitingLine|StatusLine)\b|const (MAX_ROWS|MAX_SECONDS) =/)
+  })
+  it('the ledger is ONE grid and HELD is never cut (a round held for hours, 375 px frame 1); the preview failure is P01’s FailureLine', () => {
+    const p = read(dir + 'P12Parts.tsx')
+    expect(p).toContain("const LEDGER_GRID = 'grid grid-cols-[16px_44px_minmax(54px,max-content)_minmax(0,1fr)_44px]")
+    setLang('en')
+    const k = FIX.kapanan.sonraCozuldu
+    const h = renderToStaticMarkup(createElement(P12Scorecard, { lesson: lesson(), campaign: sefer([], { bitenTur: 1, araKarne: k.karne }), scorecard: { ...k.karne, turlar: [{ i: 1, res: 'HAND', sureS: 45_296, netP1x: 1, sonra: null }] } }))
+    expect(h.match(/data-p12-ledger/g)?.length).toBe(1)
+    expect(h).toMatch(/<span class="whitespace-nowrap text-right text-fg">12:34:56<\/span>/)
+    expect(read(dir + 'P12.tsx')).toContain('<FailureLine failure={previewFailure.failure}>{w.failure(previewFailure.failure)}</FailureLine>')
   })
   it('one chart; the mirror and the ledger only in the scorecard section; the registry lines; P12 not in PLAYABLE_KIPS', () => {
     const v = read(dir + 'P12.tsx')

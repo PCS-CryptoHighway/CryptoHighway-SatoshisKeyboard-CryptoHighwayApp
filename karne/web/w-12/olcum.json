@@ -1,0 +1,1306 @@
+[
+ {
+  "name": "vitrin",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "view": "— | \t | \t | \t | \t | i | STOP · 1 ATR | — | TAKE PROFIT · 2R | — | RISK AT SL · NET | — | FEE · 0.1% | — | ATR · 14 CANDLES | — | Connect your account with Apple or Google first. | Connect account | START ROUND 1 | Last round, afterwards | No hand close yet.",
+  "preview": "STOP · 1 ATR | $85,993.50 | TAKE PROFIT · 2R | $86,703.04 | RISK AT SL · NET | -$100.00 | FEE · 0.1% | TP -$42.31 · SL -$42.14 | ATR · 14 CANDLES | $236.515",
+  "run": "$77,455.77 | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:32:56 | FEE · $24.59 | LIVE RESULT · NET | OPEN | -$49.18 | Close now or hold. Both are your call; the ledger only records the time. | ROUND 2 OPEN · 228:32:56 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "closing": "$77,455.77 | \t | \t | \t | \t | i | CLOSING | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:32:56 | FEE · $24.59 | LIVE RESULT · NET | CLOSING | -$49.18 | Closing at the next live trade… | ROUND 2 OPEN · 228:32:56 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "offline": "— | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:32:56 | FEE · $24.59 | LIVE RESULT · NET | OPEN | — | Missed trades are being read from the record. | ROUND 2 OPEN · 228:32:56 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "after": "— | \t | \t | \t | \t | i | STOP · 1 ATR | — | TAKE PROFIT · 2R | — | RISK AT SL · NET | — | FEE · 0.1% | — | ATR · 14 CANDLES | — | Connect your account with Apple or Google first. | Connect account | Round ticket | HAND CLOSE | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 5:00 | LIVE RESULT · NET | HAND | -$43.40 | Closed at $77,474.01. Gross +$5.79, fee -$49.19. | START ROUND 2 | Last round, afterwards | Round 1: closed by hand at $77,474.01. TP $77,776.25 and SL $77,295.53 are on watch.",
+  "scorecard": "Loss mirror | 1 / 10 | HELD · WINS | — | 0 rounds | HELD · LOSSES | 5:00 | 1 round | LOSS ÷ WIN · HOLD | — | CLOSED BY HAND | 1 / 1 | HAND WIN → TP LATER | — | HAND LOSS → SL LATER | 1 / 1 | NET RESULT | -$43.40 | FEE · 0.1% | -$49.19 | Round ledger | # | ⇥ | HELD | NET | AFTER | 1 | HAND | 5:00 | -$43.40 | SL | 2 | open | 228:32:56 | … | — | 3 | — | — | — | — | 4 | — | — | — | — | 5 | — | — | — | — | 6 | — | — | — | — | 7 | — | — | — | — | 8 | — | — | — | — | 9 | — | — | — | — | 10 | — | — | — | — | 9 rounds left. The ledger keeps your rounds across days. | The sentence comes after round 10, from your own numbers. | 1 / 10 rounds so far.",
+  "done": "Loss mirror | 10 / 10 | HELD · WINS | 29:45 | 4 rounds | HELD · LOSSES | 8:56 | 6 rounds | LOSS ÷ WIN · HOLD | 0.3x | CLOSED BY HAND | 4 / 10 | HAND WIN → TP LATER | 1 / 1 | HAND LOSS → SL LATER | 1 / 3 | NET RESULT | -$1.88 | FEE · 0.1% | -$379.89 | Round ledger | # | ⇥ | HELD | NET | AFTER | 1 | TP | 11:42 | +$98.33 | — | 2 | TP | 11:42 | +$98.33 | — | 3 | TP | 50:35 | +$107.21 | — | 4 | SL | 17:53 | -$100.05 | — | 5 | SL | 2:51 | -$100.03 | — | 6 | SL | 2:51 | -$100.03 | — | 7 | HAND | 5:00 | -$43.40 | SL | 8 | HAND | 45:00 | +$49.72 | TP | 9 | HAND | 5:00 | -$3.55 | TP | 10 | HAND | 20:00 | -$8.41 | TP",
+  "charts": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "pairs": {
+   "run": [
+    false,
+    false
+   ],
+   "closing": [
+    true,
+    true
+   ],
+   "offline": [
+    true,
+    true
+   ]
+  },
+  "cut": [],
+  "gate": {
+   "fonts": "loaded",
+   "mono": true,
+   "cut": false,
+   "sw": 168,
+   "cw": 168,
+   "h": 48,
+   "lines": 3,
+   "text": "Connect your account with Apple or Google first."
+  },
+  "longTasks": [
+   64
+  ],
+  "clicks": {
+   "hold": {
+    "clicked": true,
+    "disabled": false
+   },
+   "holdRequests": 0,
+   "closeNow": {
+    "clicked": true,
+    "disabled": false
+   },
+   "afterClose": "$77,455.77 | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:32:59 | FEE · $24.59 | LIVE RESULT · NET | OPEN | -$49.18 | Close now or hold. Both are your call; the ledger only records the time. | Connect your account with Apple or Google first. | Connect account | ROUND 2 OPEN · 228:32:59 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later."
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "view": "— | \t | \t | \t | \t | i | ZARAR DURDUR · 1 ATR | — | KÂR AL · 2R | — | SL'DEKİ RİSK · NET | — | ÜCRET · %0,1 | — | ATR · 14 MUM | — | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 1 BAŞLAT | Son tur, sonrası | Henüz elle kapanış yok.",
+  "preview": "ZARAR DURDUR · 1 ATR | $85.993,50 | KÂR AL · 2R | $86.703,04 | SL'DEKİ RİSK · NET | -$100,00 | ÜCRET · %0,1 | TP -$42,31 · SL -$42,14 | ATR · 14 MUM | $236,515",
+  "run": "$77.455,77 | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:33:19 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | -$49,18 | Şimdi kapat ya da tut. İkisi de senin kararın; defter yalnız süreyi yazar. | TUR 2 AÇIK · 228:33:19 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "closing": "$77.455,77 | \t | \t | \t | \t | i | KAPANIYOR | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:33:19 | ÜCRET · $24,59 | CANLI SONUÇ · NET | KAPANIYOR | -$49,18 | Sonraki canlı işlemden kapanıyor… | TUR 2 AÇIK · 228:33:19 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "offline": "— | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:33:19 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | — | Kaçan işlemler kayıttan okunuyor. | TUR 2 AÇIK · 228:33:19 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "after": "— | \t | \t | \t | \t | i | ZARAR DURDUR · 1 ATR | — | KÂR AL · 2R | — | SL'DEKİ RİSK · NET | — | ÜCRET · %0,1 | — | ATR · 14 MUM | — | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | Tur bileti | ELLE KAPANDI | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 5:00 | CANLI SONUÇ · NET | ELLE | -$43,40 | $77.474,01 fiyatından kapandı. Brüt +$5,79, ücret -$49,19. | TUR 2 BAŞLAT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı. TP $77.776,25 ve SL $77.295,53 izleniyor.",
+  "scorecard": "Kayıp aynası | 1 / 10 | TUTMA · KAZANÇ | — | 0 tur | TUTMA · KAYIP | 5:00 | 1 tur | KAYIP ÷ KAZANÇ · TUTMA | — | ELLE KAPANAN | 1 / 1 | ELLE KAZANÇ → SONRA TP | — | ELLE KAYIP → SONRA SL | 1 / 1 | NET SONUÇ | -$43,40 | ÜCRET · %0,1 | -$49,19 | Tur defteri | # | ⇥ | TUTMA | NET | SONRA | 1 | ELLE | 5:00 | -$43,40 | SL | 2 | açık | 228:33:19 | … | — | 3 | — | — | — | — | 4 | — | — | — | — | 5 | — | — | — | — | 6 | — | — | — | — | 7 | — | — | — | — | 8 | — | — | — | — | 9 | — | — | — | — | 10 | — | — | — | — | 9 tur kaldı. Defter günler arasında saklar. | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 1 / 10 tur.",
+  "done": "Kayıp aynası | 10 / 10 | TUTMA · KAZANÇ | 29:45 | 4 tur | TUTMA · KAYIP | 8:56 | 6 tur | KAYIP ÷ KAZANÇ · TUTMA | 0,3x | ELLE KAPANAN | 4 / 10 | ELLE KAZANÇ → SONRA TP | 1 / 1 | ELLE KAYIP → SONRA SL | 1 / 3 | NET SONUÇ | -$1,88 | ÜCRET · %0,1 | -$379,89 | Tur defteri | # | ⇥ | TUTMA | NET | SONRA | 1 | TP | 11:42 | +$98,33 | — | 2 | TP | 11:42 | +$98,33 | — | 3 | TP | 50:35 | +$107,21 | — | 4 | SL | 17:53 | -$100,05 | — | 5 | SL | 2:51 | -$100,03 | — | 6 | SL | 2:51 | -$100,03 | — | 7 | ELLE | 5:00 | -$43,40 | SL | 8 | ELLE | 45:00 | +$49,72 | TP | 9 | ELLE | 5:00 | -$3,55 | TP | 10 | ELLE | 20:00 | -$8,41 | TP",
+  "charts": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "pairs": {
+   "run": [
+    false,
+    false
+   ],
+   "closing": [
+    true,
+    true
+   ],
+   "offline": [
+    true,
+    true
+   ]
+  },
+  "cut": [],
+  "gate": {
+   "fonts": "loaded",
+   "mono": true,
+   "cut": false,
+   "sw": 188,
+   "cw": 188,
+   "h": 32,
+   "lines": 2,
+   "text": "Önce hesabını Apple ya da Google ile bağla."
+  },
+  "longTasks": [
+   68
+  ],
+  "clicks": {
+   "hold": {
+    "clicked": true,
+    "disabled": false
+   },
+   "holdRequests": 0,
+   "closeNow": {
+    "clicked": true,
+    "disabled": false
+   },
+   "afterClose": "$77.455,77 | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:33:22 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | -$49,18 | Şimdi kapat ya da tut. İkisi de senin kararın; defter yalnız süreyi yazar. | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 2 AÇIK · 228:33:22 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı."
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "view": "— | \t | \t | \t | \t | i | STOP · 1 ATR | — | TAKE PROFIT · 2R | — | RISK AT SL · NET | — | FEE · 0.1% | — | ATR · 14 CANDLES | — | Connect your account with Apple or Google first. | Connect account | START ROUND 1 | Last round, afterwards | No hand close yet.",
+  "preview": "STOP · 1 ATR | $85,993.50 | TAKE PROFIT · 2R | $86,703.04 | RISK AT SL · NET | -$100.00 | FEE · 0.1% | TP -$42.31 · SL -$42.14 | ATR · 14 CANDLES | $236.515",
+  "run": "$77,455.77 | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:33:41 | FEE · $24.59 | LIVE RESULT · NET | OPEN | -$49.18 | Close now or hold. Both are your call; the ledger only records the time. | ROUND 2 OPEN · 228:33:41 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "closing": "$77,455.77 | \t | \t | \t | \t | i | CLOSING | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:33:41 | FEE · $24.59 | LIVE RESULT · NET | CLOSING | -$49.18 | Closing at the next live trade… | ROUND 2 OPEN · 228:33:41 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "offline": "— | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:33:41 | FEE · $24.59 | LIVE RESULT · NET | OPEN | — | Missed trades are being read from the record. | ROUND 2 OPEN · 228:33:41 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later.",
+  "after": "— | \t | \t | \t | \t | i | STOP · 1 ATR | — | TAKE PROFIT · 2R | — | RISK AT SL · NET | — | FEE · 0.1% | — | ATR · 14 CANDLES | — | Connect your account with Apple or Google first. | Connect account | Round ticket | HAND CLOSE | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 5:00 | LIVE RESULT · NET | HAND | -$43.40 | Closed at $77,474.01. Gross +$5.79, fee -$49.19. | START ROUND 2 | Last round, afterwards | Round 1: closed by hand at $77,474.01. TP $77,776.25 and SL $77,295.53 are on watch.",
+  "scorecard": "Loss mirror | 1 / 10 | HELD · WINS | — | 0 rounds | HELD · LOSSES | 5:00 | 1 round | LOSS ÷ WIN · HOLD | — | CLOSED BY HAND | 1 / 1 | HAND WIN → TP LATER | — | HAND LOSS → SL LATER | 1 / 1 | NET RESULT | -$43.40 | FEE · 0.1% | -$49.19 | Round ledger | # | ⇥ | HELD | NET | AFTER | 1 | HAND | 5:00 | -$43.40 | SL | 2 | open | 228:33:41 | … | — | 3 | — | — | — | — | 4 | — | — | — | — | 5 | — | — | — | — | 6 | — | — | — | — | 7 | — | — | — | — | 8 | — | — | — | — | 9 | — | — | — | — | 10 | — | — | — | — | 9 rounds left. The ledger keeps your rounds across days. | The sentence comes after round 10, from your own numbers. | 1 / 10 rounds so far.",
+  "done": "Loss mirror | 10 / 10 | HELD · WINS | 29:45 | 4 rounds | HELD · LOSSES | 8:56 | 6 rounds | LOSS ÷ WIN · HOLD | 0.3x | CLOSED BY HAND | 4 / 10 | HAND WIN → TP LATER | 1 / 1 | HAND LOSS → SL LATER | 1 / 3 | NET RESULT | -$1.88 | FEE · 0.1% | -$379.89 | Round ledger | # | ⇥ | HELD | NET | AFTER | 1 | TP | 11:42 | +$98.33 | — | 2 | TP | 11:42 | +$98.33 | — | 3 | TP | 50:35 | +$107.21 | — | 4 | SL | 17:53 | -$100.05 | — | 5 | SL | 2:51 | -$100.03 | — | 6 | SL | 2:51 | -$100.03 | — | 7 | HAND | 5:00 | -$43.40 | SL | 8 | HAND | 45:00 | +$49.72 | TP | 9 | HAND | 5:00 | -$3.55 | TP | 10 | HAND | 20:00 | -$8.41 | TP",
+  "charts": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "pairs": {
+   "run": [
+    false,
+    false
+   ],
+   "closing": [
+    true,
+    true
+   ],
+   "offline": [
+    true,
+    true
+   ]
+  },
+  "cut": [],
+  "gate": {
+   "fonts": "loaded",
+   "mono": true,
+   "cut": false,
+   "sw": 753,
+   "cw": 753,
+   "h": 16,
+   "lines": 1,
+   "text": "Connect your account with Apple or Google first."
+  },
+  "longTasks": [
+   64
+  ],
+  "clicks": {
+   "hold": {
+    "clicked": true,
+    "disabled": false
+   },
+   "holdRequests": 0,
+   "closeNow": {
+    "clicked": true,
+    "disabled": false
+   },
+   "afterClose": "$77,455.77 | \t | \t | \t | \t | i | OPEN | Round ticket | ENTRY · LONG | $77,455.77 | TAKE PROFIT · 2R | $77,776.25 | STOP LOSS | $77,295.53 | SIZE | 0.317471 | HELD | 228:33:44 | FEE · $24.59 | LIVE RESULT · NET | OPEN | -$49.18 | Close now or hold. Both are your call; the ledger only records the time. | Connect your account with Apple or Google first. | Connect account | ROUND 2 OPEN · 228:33:44 | CLOSE NOW | HOLD | Last round, afterwards | Round 1: closed by hand at $77,474.01; price reached SL 12:52 later."
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "view": "— | \t | \t | \t | \t | i | ZARAR DURDUR · 1 ATR | — | KÂR AL · 2R | — | SL'DEKİ RİSK · NET | — | ÜCRET · %0,1 | — | ATR · 14 MUM | — | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 1 BAŞLAT | Son tur, sonrası | Henüz elle kapanış yok.",
+  "preview": "ZARAR DURDUR · 1 ATR | $85.993,50 | KÂR AL · 2R | $86.703,04 | SL'DEKİ RİSK · NET | -$100,00 | ÜCRET · %0,1 | TP -$42,31 · SL -$42,14 | ATR · 14 MUM | $236,515",
+  "run": "$77.455,77 | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:34:04 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | -$49,18 | Şimdi kapat ya da tut. İkisi de senin kararın; defter yalnız süreyi yazar. | TUR 2 AÇIK · 228:34:04 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "closing": "$77.455,77 | \t | \t | \t | \t | i | KAPANIYOR | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:34:04 | ÜCRET · $24,59 | CANLI SONUÇ · NET | KAPANIYOR | -$49,18 | Sonraki canlı işlemden kapanıyor… | TUR 2 AÇIK · 228:34:04 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "offline": "— | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:34:04 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | — | Kaçan işlemler kayıttan okunuyor. | TUR 2 AÇIK · 228:34:04 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı.",
+  "after": "— | \t | \t | \t | \t | i | ZARAR DURDUR · 1 ATR | — | KÂR AL · 2R | — | SL'DEKİ RİSK · NET | — | ÜCRET · %0,1 | — | ATR · 14 MUM | — | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | Tur bileti | ELLE KAPANDI | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 5:00 | CANLI SONUÇ · NET | ELLE | -$43,40 | $77.474,01 fiyatından kapandı. Brüt +$5,79, ücret -$49,19. | TUR 2 BAŞLAT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı. TP $77.776,25 ve SL $77.295,53 izleniyor.",
+  "scorecard": "Kayıp aynası | 1 / 10 | TUTMA · KAZANÇ | — | 0 tur | TUTMA · KAYIP | 5:00 | 1 tur | KAYIP ÷ KAZANÇ · TUTMA | — | ELLE KAPANAN | 1 / 1 | ELLE KAZANÇ → SONRA TP | — | ELLE KAYIP → SONRA SL | 1 / 1 | NET SONUÇ | -$43,40 | ÜCRET · %0,1 | -$49,19 | Tur defteri | # | ⇥ | TUTMA | NET | SONRA | 1 | ELLE | 5:00 | -$43,40 | SL | 2 | açık | 228:34:04 | … | — | 3 | — | — | — | — | 4 | — | — | — | — | 5 | — | — | — | — | 6 | — | — | — | — | 7 | — | — | — | — | 8 | — | — | — | — | 9 | — | — | — | — | 10 | — | — | — | — | 9 tur kaldı. Defter günler arasında saklar. | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 1 / 10 tur.",
+  "done": "Kayıp aynası | 10 / 10 | TUTMA · KAZANÇ | 29:45 | 4 tur | TUTMA · KAYIP | 8:56 | 6 tur | KAYIP ÷ KAZANÇ · TUTMA | 0,3x | ELLE KAPANAN | 4 / 10 | ELLE KAZANÇ → SONRA TP | 1 / 1 | ELLE KAYIP → SONRA SL | 1 / 3 | NET SONUÇ | -$1,88 | ÜCRET · %0,1 | -$379,89 | Tur defteri | # | ⇥ | TUTMA | NET | SONRA | 1 | TP | 11:42 | +$98,33 | — | 2 | TP | 11:42 | +$98,33 | — | 3 | TP | 50:35 | +$107,21 | — | 4 | SL | 17:53 | -$100,05 | — | 5 | SL | 2:51 | -$100,03 | — | 6 | SL | 2:51 | -$100,03 | — | 7 | ELLE | 5:00 | -$43,40 | SL | 8 | ELLE | 45:00 | +$49,72 | TP | 9 | ELLE | 5:00 | -$3,55 | TP | 10 | ELLE | 20:00 | -$8,41 | TP",
+  "charts": [
+   "40",
+   "40",
+   "40",
+   "40",
+   "40"
+  ],
+  "pairs": {
+   "run": [
+    false,
+    false
+   ],
+   "closing": [
+    true,
+    true
+   ],
+   "offline": [
+    true,
+    true
+   ]
+  },
+  "cut": [],
+  "gate": {
+   "fonts": "loaded",
+   "mono": true,
+   "cut": false,
+   "sw": 773,
+   "cw": 773,
+   "h": 16,
+   "lines": 1,
+   "text": "Önce hesabını Apple ya da Google ile bağla."
+  },
+  "longTasks": [
+   65
+  ],
+  "clicks": {
+   "hold": {
+    "clicked": true,
+    "disabled": false
+   },
+   "holdRequests": 0,
+   "closeNow": {
+    "clicked": true,
+    "disabled": false
+   },
+   "afterClose": "$77.455,77 | \t | \t | \t | \t | i | AÇIK | Tur bileti | GİRİŞ · LONG | $77.455,77 | KÂR AL · 2R | $77.776,25 | ZARAR DURDUR | $77.295,53 | BÜYÜKLÜK | 0,317471 | TUTMA | 228:34:07 | ÜCRET · $24,59 | CANLI SONUÇ · NET | AÇIK | -$49,18 | Şimdi kapat ya da tut. İkisi de senin kararın; defter yalnız süreyi yazar. | Önce hesabını Apple ya da Google ile bağla. | Hesabı bağla | TUR 2 AÇIK · 228:34:07 | ŞİMDİ KAPAT | TUT | Son tur, sonrası | Tur 1: $77.474,01 fiyatından elle kapandı; fiyat 12:52 sonra SL'ye vardı."
+  }
+ },
+ {
+  "name": "A-accountgate",
+  "gate": [
+   {
+    "width": 320,
+    "run": 1,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 320,
+    "run": 2,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 320,
+    "run": 3,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 244,
+       "cw": 244,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 360,
+    "run": 1,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 360,
+    "run": 2,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 360,
+    "run": 3,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 284,
+       "cw": 284,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 375,
+    "run": 1,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 375,
+    "run": 2,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 375,
+    "run": 3,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 168,
+       "cw": 168,
+       "h": 48,
+       "lines": 3,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 390,
+    "run": 1,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 390,
+    "run": 2,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 390,
+    "run": 3,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 183,
+       "cw": 183,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 414,
+    "run": 1,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 414,
+    "run": 2,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   },
+   {
+    "width": 414,
+    "run": 3,
+    "samples": [
+     {
+      "atMs": 1000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": null
+     },
+     {
+      "atMs": 3000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     },
+     {
+      "atMs": 7000,
+      "view": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      },
+      "run": {
+       "fonts": "loaded",
+       "mono": true,
+       "cut": false,
+       "sw": 207,
+       "cw": 207,
+       "h": 32,
+       "lines": 2,
+       "text": "Connect your account with Apple or Google first."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "B-chart-vs-fixture",
+  "lines": {
+   "entry": 77455.77,
+   "tp": 77776.24661634829,
+   "sl": 77295.53169182586,
+   "roundEntry": "2026-11-04T00:00:00.999Z"
+  },
+  "klines": [
+   {
+    "url": "/sk-api/market/klines?symbol=BTC&interval=15m&limit=40",
+    "startParam": null,
+    "candles": 40,
+    "firstOpen": "2026-11-13T02:45:00.000Z",
+    "lastOpen": "2026-11-13T12:30:00.000Z",
+    "low": 67568,
+    "high": 70393.2
+   },
+   {
+    "url": "/sk-api/market/klines?symbol=BTC&interval=15m&limit=40",
+    "startParam": null,
+    "candles": 40,
+    "firstOpen": "2026-11-13T02:45:00.000Z",
+    "lastOpen": "2026-11-13T12:30:00.000Z",
+    "low": 67568,
+    "high": 70393.2
+   }
+  ],
+  "now": "2026-11-13T12:36:06.006Z"
+ },
+ {
+  "name": "perf-375-en-15s",
+  "frames": 901,
+  "p50": 16.7,
+  "p90": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "longTasks": [],
+  "charts": 5,
+  "canvases": 35
+ },
+ {
+  "name": "pilot-p12",
+  "width": 375,
+  "waitS": 3
+ },
+ {
+  "name": "pilot-p12",
+  "width": 375,
+  "waitS": 13
+ },
+ {
+  "name": "pilot-p12",
+  "width": 1500,
+  "waitS": 3
+ },
+ {
+  "name": "pilot-p12",
+  "width": 1500,
+  "waitS": 13
+ }
+]

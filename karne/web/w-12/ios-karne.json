@@ -1,0 +1,284 @@
+{
+ "kaynak": "iOS 1731cd52 tools/numbers/sk_p12_karne_fikstur.json (its own note: Server 02c05f58 · tpSlEki.karne (kalip.kayit.ts → p12Karne + p12Cumleleri) · vektör tests/sk/train/vektorler/p12.json (gerçek BTCUSDT))",
+ "karisik": {
+  "n": 10,
+  "w": 4,
+  "l": 6,
+  "hw": 1785482.75,
+  "hl": 536148.8333333334,
+  "oran": 0.3002822812672558,
+  "h": 4,
+  "hwN": 1,
+  "hlN": 3,
+  "hwTp": 1,
+  "hwBitti": 1,
+  "hwIzleniyor": 0,
+  "hwVoid": 0,
+  "hlSl": 1,
+  "hlBitti": 3,
+  "hlIzleniyor": 0,
+  "hlVoid": 0,
+  "izleniyor": 0,
+  "brutP1x": 37801,
+  "ucretP1x": 37989,
+  "netP1x": -188,
+  "void": 0,
+  "kalan": 0,
+  "turlar": [
+   {
+    "i": 1,
+    "res": "TP",
+    "sureS": 702.949,
+    "netP1x": 9833,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 2,
+    "res": "TP",
+    "sureS": 702.949,
+    "netP1x": 9833,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 3,
+    "res": "TP",
+    "sureS": 3035.757,
+    "netP1x": 10721,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 4,
+    "res": "SL",
+    "sureS": 1073.007,
+    "netP1x": -10005,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 5,
+    "res": "SL",
+    "sureS": 171.637,
+    "netP1x": -10003,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 6,
+    "res": "SL",
+    "sureS": 171.637,
+    "netP1x": -10003,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 7,
+    "res": "HAND",
+    "sureS": 300.101,
+    "netP1x": -4340,
+    "sonra": "SL",
+    "sonraMs": 1793751474006
+   },
+   {
+    "i": 8,
+    "res": "HAND",
+    "sureS": 2700.276,
+    "netP1x": 4972,
+    "sonra": "TP",
+    "sonraMs": 1793771436756
+   },
+   {
+    "i": 9,
+    "res": "HAND",
+    "sureS": 300.135,
+    "netP1x": -355,
+    "sonra": "TP",
+    "sonraMs": 1793779543251
+   },
+   {
+    "i": 10,
+    "res": "HAND",
+    "sureS": 1200.376,
+    "netP1x": -841,
+    "sonra": "TP",
+    "sonraMs": 1793787908028
+   }
+  ],
+  "sonTur": {
+   "i": 10,
+   "res": "HAND",
+   "cikis": 78126,
+   "tp": 78600.90766028057,
+   "sl": 77711.41116985971,
+   "sonra": "TP",
+   "sonraMs": 1793787908028
+  },
+  "cumle": [
+   {
+    "anahtar": "oran",
+    "degerler": {
+     "k": {
+      "tur": "kat",
+      "deger": 0.3002822812672558,
+      "ondalik": 1
+     }
+    }
+   },
+   {
+    "anahtar": "oranSureler",
+    "degerler": {
+     "hl": {
+      "tur": "sure",
+      "deger": 536148.8333333334,
+      "ondalik": 0
+     },
+     "hw": {
+      "tur": "sure",
+      "deger": 1785482.75,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "elleKazancTp",
+    "degerler": {
+     "tp": {
+      "tur": "sayi",
+      "deger": 1,
+      "ondalik": 0
+     },
+     "n": {
+      "tur": "sayi",
+      "deger": 1,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "elleKayipSl",
+    "degerler": {
+     "sl": {
+      "tur": "sayi",
+      "deger": 1,
+      "ondalik": 0
+     },
+     "n": {
+      "tur": "sayi",
+      "deger": 3,
+      "ondalik": 0
+     }
+    }
+   }
+  ]
+ },
+ "void2": {
+  "n": 6,
+  "w": 3,
+  "l": 3,
+  "hw": 1480551.6666666667,
+  "hl": 472093.6666666667,
+  "oran": 0.3188633516110549,
+  "h": 0,
+  "hwN": 0,
+  "hlN": 0,
+  "hwTp": 0,
+  "hwBitti": 0,
+  "hwIzleniyor": 0,
+  "hwVoid": 0,
+  "hlSl": 0,
+  "hlBitti": 0,
+  "hlIzleniyor": 0,
+  "hlVoid": 0,
+  "izleniyor": 0,
+  "brutP1x": 23728,
+  "ucretP1x": 23352,
+  "netP1x": 376,
+  "void": 2,
+  "kalan": 4,
+  "turlar": [
+   {
+    "i": 1,
+    "res": "TP",
+    "sureS": 702.949,
+    "netP1x": 9833,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 2,
+    "res": "TP",
+    "sureS": 702.949,
+    "netP1x": 9833,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 3,
+    "res": "TP",
+    "sureS": 3035.757,
+    "netP1x": 10721,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 4,
+    "res": "SL",
+    "sureS": 1073.007,
+    "netP1x": -10005,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 5,
+    "res": "SL",
+    "sureS": 171.637,
+    "netP1x": -10003,
+    "sonra": null,
+    "sonraMs": null
+   },
+   {
+    "i": 6,
+    "res": "SL",
+    "sureS": 171.637,
+    "netP1x": -10003,
+    "sonra": null,
+    "sonraMs": null
+   }
+  ],
+  "sonTur": null,
+  "cumle": null
+ },
+ "acikGorunur": {
+  "ders": "P12",
+  "faz": "pozisyon",
+  "sembol": "BTCUSDT",
+  "yon": "LONG",
+  "atr": 160.23830817414046,
+  "giris": 77455.77,
+  "girisMs": 1793750400999,
+  "tp": 77776.24661634829,
+  "sl": 77295.53169182586,
+  "bitisMs": null,
+  "pencereBitisMs": null,
+  "baslangic": null,
+  "iz": null,
+  "plan": {
+   "hedefNetP1x": 5246,
+   "stopNetP1x": -10000,
+   "rrBrut": 2,
+   "rrNet": 0.5246033347012635,
+   "basaBas": {
+    "d": 155.0666066066066,
+    "p": 0.20020020020020018,
+    "x": 0.9677249365244579
+   }
+  },
+  "canli": null,
+  "iv": null,
+  "ucretOrani": null,
+  "kapatIstegiMs": null,
+  "olay": null
+ }
+}

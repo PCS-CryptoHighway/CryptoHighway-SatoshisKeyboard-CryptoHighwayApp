@@ -182,7 +182,7 @@ export function P12({ lesson, campaign, player }: PatternProps) {
           ) : (
             <>
               <P12PreviewRows lines={previewLines(preview, fee, atrN, words)} />
-              {note === 'fiyatYok' ? <StatusLine tone="loss">{t('hata.MARKET_OFFLINE')}</StatusLine> : note === 'start' ? <StatusLine>{t('p12.baslatNotu')}</StatusLine> : preview == null && previewFailure?.failure ? <StatusLine>{w.failure(previewFailure.failure)}</StatusLine> : preview == null && previewFailure?.state === 'sinirli' ? <StatusLine>{t('trainScreen:rateLimited')}</StatusLine> : null}
+              {note === 'fiyatYok' ? <StatusLine tone="loss">{t('hata.MARKET_OFFLINE')}</StatusLine> : note === 'start' ? <StatusLine>{t('p12.baslatNotu')}</StatusLine> : preview == null && previewFailure?.failure ? <FailureLine failure={previewFailure.failure}>{w.failure(previewFailure.failure)}</FailureLine> : preview == null && previewFailure?.state === 'sinirli' ? <StatusLine>{t('trainScreen:rateLimited')}</StatusLine> : null}
               {finished && 'void' in finished && <p role="status" className="text-xs text-amber">{t('p12.turVoid', { p1: count(finished.void) })}</p>}
               {finished && 'round' in finished && <P12ClosedTicket ticket={closedTicket(finished.round.result!, finished.round.netP1x!, finished.round.fills[0] ?? null, words)} />}
               {target != null && campaign.roundsDone >= target && <StatusLine>{t('p12.defterDolu')}</StatusLine>}

@@ -406,14 +406,16 @@ export function P12Mirror({ m }: { m: Mirror }) {
   )
 }
 
-// Pilot `.dft` `16px 44px 54px 1fr 44px`, gap 6; HELD · NET · AFTER right.
-const LEDGER_COLS = 'grid grid-cols-[16px_44px_54px_minmax(0,1fr)_44px] gap-x-1.5'
+// Pilot `.dft` `16px 44px 54px 1fr 44px`, gap 6; HELD · NET · AFTER right. ONE grid for the whole ledger (rows are
+// `contents`): HELD is at least 54 px and grows to its longest value — a round held for hours («12:34:56») is never cut
+// (iOS shrinks the text, the web keeps it whole; every row keeps the same columns).
+const LEDGER_GRID = 'grid grid-cols-[16px_44px_minmax(54px,max-content)_minmax(0,1fr)_44px] gap-x-1.5 gap-y-1 tabular-nums'
 const RIGHT = new Set([2, 3, 4])
 function LedgerLine({ cells, head = false }: { cells: P11Cell[]; head?: boolean }) {
   return (
-    <div role="group" aria-label={cells.map((c) => c.text).join(' ')} className={`${LEDGER_COLS} ${head ? 'text-[10px] tracking-[0.1em]' : 'text-xs'} tabular-nums`}>
+    <div role="group" aria-label={cells.map((c) => c.text).join(' ')} className={`contents ${head ? 'text-[10px] tracking-[0.1em]' : 'text-xs'}`}>
       {cells.map((c, i) => (
-        <span key={i} className={`truncate ${RIGHT.has(i) ? 'text-right' : ''} ${ROLE_CLASS[c.role]}`}>
+        <span key={i} className={`${i === 2 ? 'whitespace-nowrap' : 'truncate'} ${RIGHT.has(i) ? 'text-right' : ''} ${ROLE_CLASS[c.role]}`}>
           {c.text}
         </span>
       ))}
@@ -429,10 +431,12 @@ export function P12ScorecardBody({ view: { m, d, head, waiting } }: { view: P12S
       <P12Mirror m={m} />
       <div className="flex flex-col gap-1">
         <span className="truncate text-xs text-fg">{t('p12.defter')}</span>
-        <LedgerLine cells={head.map((x) => ({ text: x, role: 'soluk' }))} head />
-        {d.rows.map((r, i) => (
-          <LedgerLine key={i} cells={r.cells} />
-        ))}
+        <div className={LEDGER_GRID} data-p12-ledger>
+          <LedgerLine cells={head.map((x) => ({ text: x, role: 'soluk' }))} head />
+          {d.rows.map((r, i) => (
+            <LedgerLine key={i} cells={r.cells} />
+          ))}
+        </div>
         {d.footer && <p className="text-xs text-amber-dim">{d.footer}</p>}
       </div>
       {waiting && <CharacterLine>{waiting}</CharacterLine>}
