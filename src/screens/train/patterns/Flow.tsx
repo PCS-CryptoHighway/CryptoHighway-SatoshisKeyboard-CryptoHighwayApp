@@ -47,6 +47,8 @@ import {
   rhythm,
   short,
   stripAxis,
+  stripPoints,
+  thisWindowShown,
   voidNote,
   windowStart,
   wholeText,
@@ -273,10 +275,9 @@ export function FlowView(p: FlowViewProps) {
   const chartSym = active?.sym ?? p.selected ?? p.setup.symbols[0] ?? null
   const row = (s: string | null) => (s == null ? null : (p.watch?.find((r) => r.sembol === s) ?? null))
   const counted = p.g?.kartlar.filter((k) => k.durum === 'KILITLI').length ?? 0
-  const points = active ? active.seri : (() => {
-    const r = row(chartSym)
-    return r ? [...r.serit, ...(r.olusan ? [r.olusan] : [])] : []
-  })()
+  // X195: one rule (iOS SKP18Kapi.seritNoktalari) — the card's series; in its WINDOW (series still empty) its symbol's watch
+  // strip filtered to the window; no card → the watch strip.
+  const points = stripPoints(active ? { W: active.W, durum: active.durum, seri: active.seri } : null, p.setup.winMs, row(chartSym)?.serit ?? [], row(chartSym)?.olusan ?? null)
   const layers: LayerData =
     active && p.setup.winMs != null
       ? {
@@ -316,7 +317,7 @@ export function FlowView(p: FlowViewProps) {
             state={active?.durum === 'PENCERE' ? w.t('p18.doluyor') : null}
             w={w}
           />
-          {active == null && p.campaignOpen && row(chartSym) && <Row label={w.t('p18.buPencere')} value={formingText(row(chartSym)!.olusan, w.lang)} />}
+          {thisWindowShown(active?.durum ?? null) && p.campaignOpen && row(chartSym) && <Row label={w.t('p18.buPencere')} value={formingText(row(chartSym)!.olusan, w.lang)} />}
         </>
       )}
       {p.campaignOpen && (

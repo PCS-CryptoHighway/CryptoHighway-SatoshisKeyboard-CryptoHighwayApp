@@ -185,6 +185,20 @@ export function idemScope(islem: string | null, activeW: number | null, lastW: n
   return islem ?? ''
 }
 /** The active card's strip axis W … W + WIN_MS − 1 min; WIN_MS ≤ 1 min or absent → none. */
+/** X195 (iOS SKP18Kapi.seritNoktalari, sk-x195): the CUM. DELTA strip's points. While the card is in its WINDOW the server
+ *  sends `seri: []` (`akis.ts`: measured only at the close), so the card's symbol's watch strip (`serit` + `olusan`) is
+ *  filtered to the card's window [W, W + WIN_MS) — the same formula (cumulative bought − sold from the window start), so at
+ *  the close it hands over to the card's own `seri` without a jump. No card → the whole watch strip; a card with a series →
+ *  that series (every other state speaks with the card's own measure). */
+export function stripPoints(card: { W: number; durum: CardState; seri: readonly StripPoint[] } | null, winMs: number | null, serit: readonly StripPoint[], olusan: StripPoint | null): StripPoint[] {
+  const watch = [...serit, ...(olusan ? [olusan] : [])]
+  if (!card) return watch
+  if (card.seri.length > 0 || card.durum !== 'PENCERE') return [...card.seri]
+  return watch.filter((n) => n.dakikaMs >= card.W && (winMs == null || n.dakikaMs < card.W + winMs))
+}
+/** X195 (iOS SKP18Kapi.buPencereGorunur): «This window» (the forming minute) shows with no card and while the card is in
+ *  its WINDOW; in record / call / lock the card's own measure speaks. */
+export const thisWindowShown = (state: CardState | null) => state == null || state === 'PENCERE'
 export const stripAxis = (W: number, winMs: number | null): [number, number] | null => (winMs != null && winMs > 60_000 ? [W, W + winMs - 60_000] : null)
 /** 566: tries per window (the first + 3). */
 export const CARD_TRY_CAP = 4
@@ -257,7 +271,8 @@ export function measureRows(o: Measure, lang: MoneyLang) {
   return {
     fiyat: `${o.pX > 0 ? '+' : ''}${fmtNumber(o.pX, lang, { min: 2, max: 2 })}`,
     fark: signedPercent(ratePercent(o.dX), lang),
-    alinanSatilan: `${fmtNumber(o.alinan, lang, { min: 0, max: 2 })} / ${fmtNumber(o.satilan, lang, { min: 0, max: 2 })}`,
+    // X196 (iOS sk-x195 `hane: 2`): both sides fixed at two digits («80.06 / 99.10», never «80.06 / 99.1»).
+    alinanSatilan: `${fmtNumber(o.alinan, lang, { min: 2, max: 2 })} / ${fmtNumber(o.satilan, lang, { min: 2, max: 2 })}`,
     atr: `$${fmtNumber(o.atr, lang, { min: 2, max: 2 })}`,
   }
 }

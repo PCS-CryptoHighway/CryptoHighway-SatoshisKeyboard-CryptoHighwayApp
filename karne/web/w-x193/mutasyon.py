@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""X193 + X194 mutation run: each mutant changes one anchor in src/store/sunucu/train.ts (or Flow wiring when present);
-`tests/w-x193-x194-ses-yinele.test.ts` must turn RED. Control C1 (a comment) must stay GREEN. Backups go to disk
+"""X193 + X194 + X195-web + X196-web mutation run: each mutant changes one anchor (store/sunucu/train.ts · Flow.tsx ·
+flow/sunum.ts); the three tests (w-x193-x194-ses-yinele · w-train-p18 · w-x195-x196-p18-serit) must turn RED. Control C1 (a comment) must stay GREEN. Backups go to disk
 first; the tree is restored and `git status` checked at the end. Usage: python3 karne/web/w-x193/mutasyon.py
 """
 import shutil
@@ -12,6 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 S = "src/store/sunucu/train.ts"
 T = "tests/w-x193-x194-ses-yinele.test.ts"
+T18 = "tests/w-train-p18.test.ts"
+T195 = "tests/w-x195-x196-p18-serit.test.ts"
+FL = "src/screens/train/patterns/Flow.tsx"
+SU = "src/screens/train/patterns/flow/sunum.ts"
 OPEN_ERR = "      if (f === 'INVALID_DECISION') playTrain('error')\n      return f\n    },\n    [refresh],\n  )\n\n  const decide"
 
 M = [
@@ -25,12 +29,19 @@ M = [
     ("H", "RED", "a lost request is not retried", [(S, "  f === 'offline' || f === 'limited'", "  f === 'limited'")]),
     ("I", "RED", "the card retries only a lost request again (Flow wiring dropped)", [("src/screens/train/patterns/Flow.tsx", "cardBackoff(transient(f, player.refusalNow?.() ?? null), n)", "cardBackoff(transient(f), n)")]),
     ("J", "RED", "the refusal is read from the render copy (never set now)", [(S, "      refusalRef.current = refusalOf(r)\n      setRefusal(refusalRef.current)", "      setRefusal(refusalOf(r))")]),
+    ("K", "RED", "X195 the strip back to the card's own (empty) series", [(FL, "const points = stripPoints(active ? { W: active.W, durum: active.durum, seri: active.seri } : null, p.setup.winMs, row(chartSym)?.serit ?? [], row(chartSym)?.olusan ?? null)", "const points = active ? active.seri : [...(row(chartSym)?.serit ?? []), ...(row(chartSym)?.olusan ? [row(chartSym)!.olusan!] : [])]")]),
+    ("L", "RED", "X195 «This window» hidden whenever a card exists", [(FL, "{thisWindowShown(active?.durum ?? null) && p.campaignOpen", "{active == null && p.campaignOpen")]),
+    ("M", "RED", "X195 the WINDOW strip not filtered to the window", [(SU, "  return watch.filter((n) => n.dakikaMs >= card.W && (winMs == null || n.dakikaMs < card.W + winMs))", "  return watch")]),
+    ("N", "RED", "X195 the window end taken in", [(SU, "n.dakikaMs < card.W + winMs))", "n.dakikaMs <= card.W + winMs))")]),
+    ("O", "RED", "X195 every state feeds from the watch", [(SU, "if (card.seri.length > 0 || card.durum !== 'PENCERE') return [...card.seri]", "if (card.seri.length > 0) return [...card.seri]")]),
+    ("P", "RED", "X196 bought back to 0-2 digits", [(SU, "`${fmtNumber(o.alinan, lang, { min: 2, max: 2 })} /", "`${fmtNumber(o.alinan, lang, { min: 0, max: 2 })} /")]),
+    ("Q", "RED", "X196 sold back to 0-2 digits", [(SU, "/ ${fmtNumber(o.satilan, lang, { min: 2, max: 2 })}`", "/ ${fmtNumber(o.satilan, lang, { min: 0, max: 2 })}`")]),
     ("C1", "GREEN", "control: a comment", [(S, "export const retryable =", "// control\nexport const retryable =")]),
 ]
 
 
 def run():
-    r = subprocess.run(["npx", "vitest", "run", "--project", "rules", "--maxWorkers=1", T], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["npx", "vitest", "run", "--project", "rules", "--maxWorkers=1", T, T18, T195], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     line = next((l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith("Tests")), "Tests ?")
     return r.returncode == 0 and ("passed" in line or "failed" in line), line
 

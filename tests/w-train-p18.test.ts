@@ -483,8 +483,13 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(stripGeometry([{ dakikaMs: 840_000, birikimli: 3 }, { dakikaMs: 900_000, birikimli: 4 }], null, null, null).d.match(/[ML]/g)).toEqual(['M', 'L'])
     expect(stripGeometry([{ dakikaMs: 0, birikimli: 0 }, { dakikaMs: 60_000, birikimli: 10 }], null, null, null, 100, 64, 0, 4).d).toBe('M0 32 L100 6.5')
   })
-  it('mutation gaps: the drawn view — no watch line with a card · OFFLINE first · the counter counts locked cards · BREAK row only when one · EXPIRED only when sent', () => {
-    expect(textOf(draw('en', fromScene('pencere')))).not.toContain(EN.t('p18.buPencere'))
+  it('mutation gaps: the drawn view — the watch line with a card only in its WINDOW (X195) · OFFLINE first · the counter counts locked cards · BREAK row only when one · EXPIRED only when sent', () => {
+    // X195 (iOS SKP18Kapi.buPencereGorunur): the forming minute shows while the card is in its WINDOW, not once it is called.
+    expect(textOf(draw('en', fromScene('pencere')))).toContain(EN.t('p18.buPencere'))
+    expect(textOf(draw('en', fromScene('cagri')))).not.toContain(EN.t('p18.buPencere'))
+    // X195: the Server sends the WINDOW card `seri: []` (measured only at the close) — the strip still draws, from the watch.
+    expect(readVisible(scene('pencere').gorunur)!.etkinKart!.seri).toEqual([])
+    expect(draw('en', fromScene('pencere'))).toContain('data-p18-strip="on"')
     const o = draw('en', { ...fromScene('cagri'), readFailed: true })
     expect(o).toContain('data-p18-mode="offline"')
     expect(o).not.toContain('data-p18-active')
@@ -511,7 +516,7 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(bk({ durum: 'unknown' }).text).toBe('—')
     expect([badgeOf('PENCERE', EN)?.dot, badgeOf('KAYIT', EN)?.text, badgeOf('CAGRI', EN)?.role, badgeOf('KILITLI', EN)]).toEqual([true, EN.t('p15.kayitBekleniyor'), 'amber', null])
     expect([voidNote('offline', TR), voidNote(null, TR), voidNote('unknown', TR)]).toEqual([TR.t('p18.void.offline'), TR.t('durum.void'), TR.t('durum.void')])
-    expect(measureRows({ dX: 0.4213, pX: -1.234, alinan: 812.5, satilan: 331.25, atr: 412.75, okuma: 'H' }, 'tr')).toEqual({ fiyat: '-1,23', fark: '+%42,1', alinanSatilan: '812,5 / 331,25', atr: '$412,75' })
+    expect(measureRows({ dX: 0.4213, pX: -1.234, alinan: 812.5, satilan: 331.25, atr: 412.75, okuma: 'H' }, 'tr')).toEqual({ fiyat: '-1,23', fark: '+%42,1', alinanSatilan: '812,50 / 331,25', atr: '$412,75' })
     expect([signedPercent(0, 'en'), signedPercent(-3.04, 'en'), signedPercent(0.04, 'en')]).toEqual(['0%', '-3%', '0%'])
     expect([shareText(0.3, 'en'), shareText(0.3, 'tr'), shareText(1.2, 'en'), shareText(null, 'en')]).toEqual(['30%', '%30', '—', '—'])
     expect([callRatio(30.2, 60), callRatio(-5, 60), callRatio(90, 60), callRatio(null, 60), callRatio(10, 0)]).toEqual([31 / 60, 0, 1, null, null])
