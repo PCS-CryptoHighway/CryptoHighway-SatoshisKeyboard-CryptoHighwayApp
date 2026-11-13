@@ -292,6 +292,8 @@ describe('Z4 the drawn states', () => {
     const tr = (setLang('tr'), renderToStaticMarkup(createElement(ZoneRoundTable, { round })))
     for (const s of ['BÖLGE', 'BOY', 'ARA', 'DÖN.', 'SONUÇ', '0,40', 'TUTTU', 'KIRILDI', 'BOY · ARA KİLİTTE, ATR']) expect(tr, s).toContain(s)
     expect([remainingText(0.4), remainingText(3723), remainingText(-1)]).toEqual(['0:01', '1:02:03', '0:00'])
+    // registered: the scorecard's round part draws it above gross → fee → net for a closed P04 round
+    expect(read('src/screens/train/scorecard/Scorecard.tsx')).toMatch(/\{round\.pattern === 'bolge' && <ZoneRoundTable round=\{round\} \/>\}\n\s*<RoundResult/)
   })
 })
 

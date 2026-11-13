@@ -3,6 +3,7 @@ import type { Campaign, LessonDetail, Round } from '../../../api/train'
 import { useTranslation } from '../../../i18n'
 import { moneyPattern } from '../ledger/sunum'
 import { Badge, Card, Row, lang, pnlClass, pnlOf, usdOf } from '../parts'
+import { ZoneRoundTable } from '../patterns/Zones'
 import { PatternScorecard, hasSection } from './byPattern'
 import { TeacherLine, arrivalOf, sentenceRows, sentenceText } from './TeacherLine'
 
@@ -24,6 +25,8 @@ export function Scorecard({ lesson, campaign, round }: { lesson: LessonDetail; c
       <div className="flex flex-col gap-1.5" data-train-scorecard>
         {money && round && round.netP1x != null && (
           <>
+            {/* P04: the closed round's zones above its gross → fee → net (iOS SKKarne › SKBolgeKarnesi, pilot K4). */}
+            {round.pattern === 'bolge' && <ZoneRoundTable round={round} />}
             <RoundResult round={round} net={round.netP1x} />
             <div className="h-px bg-line" />
           </>
