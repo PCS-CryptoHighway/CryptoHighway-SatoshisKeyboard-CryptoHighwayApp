@@ -8,9 +8,13 @@ import { useTranslation } from '../i18n'
 // `acik_kaynak` guard (tests/w-x151-lisans.test.ts) turns red when it goes stale. The title and the one intro sentence
 // are in the app's language (RN Onay 278 words); the license texts themselves stay English (legal text, not translated).
 
-type Part = { metin: string } | { ortak: string }
+// X177: the generator turns each text into blocks so nothing keeps the source's fixed 72–80 column line breaks on a
+// phone — a paragraph flows (`p`), a numbered/bulleted clause flows with a hanging indent beside its marker (`m`), a
+// table, a centred heading or an address stays as written (`v`), a rule line (`c`) never wraps. Indents are spaces.
+type Block = { t: 'p'; g: number; i: number; x: string } | { t: 'm'; g: number; m: string; x: string } | { t: 'v'; x: string; c?: boolean }
+type Part = { bloklar: Block[] } | { ortak: string }
 type Component = { ad: string; surum: string; lisans: string; tur: string; parcalar: Part[] }
-type Data = { bilesenler: Component[]; ortak: Record<string, string> }
+type Data = { bilesenler: Component[]; ortak: Record<string, Block[]> }
 
 const LICENSES = data as Data
 
@@ -31,7 +35,33 @@ function SharedLink({ name }: { name: string }) {
   )
 }
 
-const pre = 'whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-amber-dim'
+const text = 'font-mono text-[11px] leading-relaxed text-amber-dim'
+const pre = `whitespace-pre-wrap break-words ${text}`
+// Half a character per source space keeps the nesting visible without eating a phone's width.
+const indent = (spaces: number) => (spaces ? `${spaces / 2}ch` : undefined)
+
+function Blocks({ blocks }: { blocks: Block[] }) {
+  return (
+    <div className="space-y-2">
+      {blocks.map((b, i) =>
+        b.t === 'v' ? (
+          <pre key={i} className={b.c ? `overflow-hidden whitespace-pre ${text}` : pre}>
+            {b.x}
+          </pre>
+        ) : b.t === 'm' ? (
+          <div key={i} className={`flex break-words ${text}`} style={{ marginLeft: indent(b.g) }}>
+            <span className="min-w-[2.5ch] flex-none pr-[1ch]">{b.m}</span>
+            <span className="min-w-0">{b.x}</span>
+          </div>
+        ) : (
+          <p key={i} className={`break-words ${text}`} style={{ marginLeft: indent(b.g), textIndent: b.i ? `${b.i / 2}ch` : undefined }}>
+            {b.x}
+          </p>
+        ),
+      )}
+    </div>
+  )
+}
 
 export function Licenses() {
   const { t } = useTranslation('account')
@@ -61,9 +91,7 @@ export function Licenses() {
                           <SharedLink name={p.ortak} />
                         </p>
                       ) : (
-                        <pre key={i} className={pre}>
-                          {p.metin}
-                        </pre>
+                        <Blocks key={i} blocks={p.bloklar} />
                       ),
                     )}
                   </div>
@@ -73,10 +101,10 @@ export function Licenses() {
           </ul>
         </div>
         <div lang="en">
-          {Object.entries(LICENSES.ortak).map(([name, text]) => (
+          {Object.entries(LICENSES.ortak).map(([name, blocks]) => (
             <section key={name} id={sharedId(name)} className="mt-6 scroll-mt-16 rounded-lg border border-line bg-panel p-3">
               <h2 className="mb-2 text-sm font-bold text-amber">{name}</h2>
-              <pre className={pre}>{text}</pre>
+              <Blocks blocks={blocks} />
             </section>
           ))}
         </div>

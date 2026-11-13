@@ -14,6 +14,10 @@
 //      DÜZELT bytes); the list and texts are lang="en"; the route is lazy at /licenses; Profile's legal list links it
 //      after Terms and Privacy; TR read 278 is on record (karne/web/x151-onay-278/okuma.json), what was read ships,
 //      the ledger is empty and the named exception (BLOK_X151_ROWS, ledgerButX151) is gone.
+//   L8 the flow (X177, RN twin sk-x177): a paragraph and a numbered/bulleted clause flow (hanging indent), a table / a
+//      mixed-indent block / a rule line stays as written, CRLF flows, GPL copies without blank lines split, words lost
+//      0 (the generator stops on a loss); the data carries no fixed line break in a flowing block and Apache §2–§9 are
+//      clauses; the page draws a clause as marker + body side by side.
 import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -34,13 +38,17 @@ const L = lisans as {
   kilitKapanisi: (k: unknown) => string[]
   paketBelirtecleri: (t: string) => { ad: string; css: boolean }[]
   parcala: (t: string) => ({ metin: string } | { ortak: string })[]
+  bloklar: (t: string) => Blok[]
+  blokMetni: (b: Blok[]) => string
+  sozcukDenetimi: (t: string, b: Blok[]) => Blok[]
   KOK: string
 }
+type Blok = { t: 'p'; g: number; i: number; x: string } | { t: 'm'; g: number; m: string; x: string } | { t: 'v'; x: string; c?: boolean }
 const ROOT = resolve(import.meta.dirname, '..')
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8')
 const json = <T>(rel: string) => JSON.parse(read(rel)) as T
 type Kayit = { izi: Record<string, string>; bilesenler: { ad: string; surum: string; lisans: string; tur: string; dizin: string }[]; sayim: { bilesen: number; tur: Record<string, number> } }
-type Veri = { bilesenler: { ad: string; surum: string; lisans: string; tur: string; parcalar: ({ metin: string } | { ortak: string })[] }[]; ortak: Record<string, string> }
+type Veri = { bilesenler: { ad: string; surum: string; lisans: string; tur: string; parcalar: ({ bloklar: Blok[] } | { ortak: string })[] }[]; ortak: Record<string, Blok[]> }
 const kayit = json<Kayit>('tools/lisans/kayit.json')
 const veri = json<Veri>('src/content/lisanslar/lisanslar.json')
 
@@ -207,12 +215,13 @@ describe('L6 · the data', () => {
     }
     expect(veri.bilesenler.length).toBe(kayit.bilesenler.length)
   })
-  it('Apache-2.0 shared text = the vendored apache.org text; every Apache component links it', () => {
-    expect(veri.ortak['Apache-2.0']).toBe(read('tools/lisans/sabit/metin/Apache-2.0.txt').trim())
+  it('Apache-2.0 shared text = the vendored apache.org text word for word; every Apache component links it', () => {
+    const words = (t: string) => t.split(/\s+/).filter(Boolean)
+    expect(words(L.blokMetni(veri.ortak['Apache-2.0']!))).toEqual(words(read('tools/lisans/sabit/metin/Apache-2.0.txt')))
     for (const b of veri.bilesenler.filter((x) => x.lisans === 'Apache-2.0')) expect(b.parcalar.some((p) => 'ortak' in p && p.ortak === 'Apache-2.0'), b.ad).toBe(true)
   })
   it('the packages that ship no license file carry their upstream text', () => {
-    const text = (ad: string) => veri.bilesenler.find((b) => b.ad === ad)!.parcalar.map((p) => ('metin' in p ? p.metin : `[${p.ortak}]`)).join('\n')
+    const text = (ad: string) => veri.bilesenler.find((b) => b.ad === ad)!.parcalar.map((p) => ('bloklar' in p ? L.blokMetni(p.bloklar) : `[${p.ortak}]`)).join('\n')
     for (const ad of ['firebase', '@firebase/app', '@firebase/auth', '@firebase/component', '@firebase/logger', '@firebase/util']) {
       expect(text(ad), ad).toMatch(/licensed under Apache-2\.0 apart from the protobuf library/)
       expect(text(ad), ad).toMatch(/\[Apache-2\.0\]/)
@@ -279,5 +288,76 @@ describe('L7 · the page', () => {
     expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').account).toEqual([])
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_X151_ROWS|ledgerButX151/)
+  })
+})
+
+describe('L8 · the flow (X177)', () => {
+  const L_ = ' that is long enough to have been wrapped'
+  it('paragraphs and clauses flow; tables, rule lines and mixed indents stay; words lost 0', () => {
+    const r = [
+      `Para one line${L_}\nwraps here.`,
+      `   same indent${L_}\n   flows too`,
+      '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays',
+      '- item one\n- item two',
+      '   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide license.',
+      '   4. Redistribution. You may reproduce and distribute copies, provided\n      that You meet the following conditions:\n\n      (a) You must give any other recipients a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and',
+      `CRLF line one${L_}\r\nflows on Windows.\r\n\r\nNext para.`,
+      'Above the rule a long line that keeps going on\n----------------------------------------\nLicense for third_party/x:',
+      'Component name for the table   Version   License   Notes\nfoo                             1.0       MIT       none',
+      `  First paragraph of a GPL copy starts indented${L_}\nand wraps to column zero here.\n  Second paragraph starts indented again${L_}\nwith no blank line before it.`,
+      '    b) in the case of each subsequent Contributor:\n        i) changes to the Program, and\n        ii) additions to the Program;',
+      '1.1\t"Applicable Patent Rights" mean:  (a) in the case where Apple is the grantor\nof rights, (i) claims of patents that are now or hereafter acquired.',
+    ].map((t) => L.sozcukDenetimi(t, L.bloklar(t)))
+    expect(r[0]).toEqual([{ t: 'p', g: 0, i: 0, x: `Para one line${L_} wraps here.` }])
+    expect(r[1]).toEqual([{ t: 'p', g: 0, i: 0, x: `same indent${L_} flows too` }])
+    expect(r[2]).toEqual([{ t: 'v', x: '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays' }])
+    expect(r[3]).toEqual([{ t: 'm', g: 0, m: '-', x: 'item one' }, { t: 'm', g: 0, m: '-', x: 'item two' }])
+    expect(r[4]).toEqual([{ t: 'm', g: 0, m: '2.', x: 'Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide license.' }])
+    expect(r[5]).toEqual([
+      { t: 'm', g: 0, m: '4.', x: 'Redistribution. You may reproduce and distribute copies, provided that You meet the following conditions:' },
+      { t: 'm', g: 3, m: '(a)', x: 'You must give any other recipients a copy of this License; and' },
+      { t: 'm', g: 3, m: '(b)', x: 'You must cause any modified files to carry prominent notices stating that You changed the files; and' },
+    ])
+    expect(r[6]).toEqual([{ t: 'p', g: 0, i: 0, x: `CRLF line one${L_} flows on Windows.` }, { t: 'p', g: 0, i: 0, x: 'Next para.' }])
+    expect(r[7]).toEqual([
+      { t: 'p', g: 0, i: 0, x: 'Above the rule a long line that keeps going on' },
+      { t: 'v', c: true, x: '----------------------------------------' },
+      { t: 'p', g: 0, i: 0, x: 'License for third_party/x:' },
+    ])
+    expect(r[8]).toEqual([{ t: 'v', x: 'Component name for the table   Version   License   Notes\nfoo                             1.0       MIT       none' }])
+    expect(r[9]).toEqual([
+      { t: 'p', g: 0, i: 2, x: `First paragraph of a GPL copy starts indented${L_} and wraps to column zero here.` },
+      { t: 'p', g: 0, i: 2, x: `Second paragraph starts indented again${L_} with no blank line before it.` },
+    ])
+    expect(r[10]).toEqual([
+      { t: 'm', g: 0, m: 'b)', x: 'in the case of each subsequent Contributor:' },
+      { t: 'm', g: 4, m: 'i)', x: 'changes to the Program, and' },
+      { t: 'm', g: 4, m: 'ii)', x: 'additions to the Program;' },
+    ])
+    expect(r[11]).toEqual([{ t: 'm', g: 0, m: '1.1', x: '"Applicable Patent Rights" mean:  (a) in the case where Apple is the grantor of rights, (i) claims of patents that are now or hereafter acquired.' }])
+  })
+  it('a lost word stops the generator', () => {
+    const t = 'one two\nthree four'
+    const b = L.bloklar(t)
+    b[0]!.x = b[0]!.x.replace(/\sthree/, '')
+    expect(() => L.sozcukDenetimi(t, b)).toThrow(/^akış sözcük kaybetti \(4 → 3\) ilk sapma #2/)
+  })
+  it('the data flows: no fixed line break in a flowing block; Apache §2–§9 are clauses, (a)–(d) nested', () => {
+    const hepsi = [...veri.bilesenler.flatMap((b) => b.parcalar.flatMap((p) => ('bloklar' in p ? p.bloklar : []))), ...Object.values(veri.ortak).flat()]
+    const akan = hepsi.filter((b) => b.t !== 'v')
+    expect(akan.length).toBeGreaterThan(400)
+    expect(akan.filter((b) => b.x.includes('\n'))).toEqual([])
+    const apache = veri.ortak['Apache-2.0']!
+    expect(apache.filter((b) => b.t === 'm' && b.g === 0).map((b) => (b as { m: string }).m)).toEqual(['1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.'])
+    expect(apache.filter((b) => b.t === 'm' && b.g === 3).map((b) => (b as { m: string }).m)).toEqual(['(a)', '(b)', '(c)', '(d)'])
+    expect(apache.filter((b) => b.t === 'v')).toEqual([{ t: 'v', x: expect.stringMatching(/^ +Apache License\n +Version 2\.0, January 2004\n +http:\/\/www\.apache\.org\/licenses\/$/) }])
+  })
+  it('the page draws a clause as marker + body side by side, the nested one indented', async () => {
+    await i18n.changeLanguage('en')
+    const { Licenses } = await import('../src/screens/Licenses')
+    const html = renderToStaticMarkup(createElement(Licenses))
+    expect(html).toMatch(/<div class="flex break-words [^"]*"><span class="min-w-\[2\.5ch\] flex-none pr-\[1ch\]">2\.<\/span><span class="min-w-0">Grant of Copyright License\. Subject to the terms and conditions of this License, each Contributor/)
+    expect(html).toMatch(/<div class="flex break-words [^"]*" style="margin-left:1\.5ch"><span class="min-w-\[2\.5ch\] flex-none pr-\[1ch\]">\(a\)<\/span>/)
+    expect(html).toMatch(/<pre class="overflow-hidden whitespace-pre [^"]*">-{20,}<\/pre>/)
   })
 })

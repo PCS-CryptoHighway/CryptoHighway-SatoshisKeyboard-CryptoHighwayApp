@@ -10,7 +10,9 @@ compared. G-D a vendored text change is not compared. G-E the output byte is not
 is not checked. G-G the installed license file is not checked. G-H no node_modules counts green.
 K-A the lock closure ignores nested node_modules. K-B workspace links are not followed. K-C a required missing
 package is silent. B-A a CSS @import is not CSS. B-B a dynamic import is not read.
-P-A the list loses lang="en". P-B the intro shows the title key. P-C Profile has no licenses row. P-D the route opens another screen. P-E the two TR rows are not listed unapproved.
+P-A the list loses lang="en". P-B the intro shows the title key. P-C Profile has no licenses row. P-D the route opens another screen. P-E a TR read 278 row is not ONAY.
+X177 (L8): F-A..F-I break the flow rule one condition at a time; D-A puts a fixed line break back into the data;
+P-F/P-G draw a clause without its marker column / without its nesting indent.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first. Run it on a committed tree (the last check is
 `git status` clean).
@@ -54,7 +56,22 @@ MUTATIONS = [
     # Dropping licensesRoute from the tree does not compile (an unused const: tsc stops it before any test), so the
     # mutant keeps the route and points it at another screen.
     ("P-D", "RED", "the /licenses route opens another screen", "Profile links it", [(RT, "import('./screens/Licenses'), 'Licenses'", "import('./screens/Legend'), 'Legend'")]),
-    ("P-E", "RED", "the two TR rows are not listed unapproved", "listed unapproved", [("src/i18n/tr-onaysiz.json", '"legal.licenses",\n    "legal.licensesIntro"', '"legal.licenses"')]),
+    # P-E (X177 rewrite): since TR read 278 the ledger is empty and the test pins the read record, so the old anchor
+    # (the ledger rows) no longer exists; the mutant now turns the first read verdict away from ONAY.
+    ("P-E", "RED", "a TR read 278 row is not ONAY any more", "TR read 278 approved", [("karne/web/x151-onay-278/okuma.json", '"hukum": "ONAY",\n      "en": "Open Source Licenses"', '"hukum": "DÜZELT",\n      "en": "Open Source Licenses"')]),
+    # X177 flow (L8). F-* mutate the generator's flow rule; D-A the generated data; P-F/P-G the page's drawing.
+    ("F-A", "RED", "a clause marker is not recognised (clauses do not flow)", "paragraphs and clauses flow", [(U, "const m = y.trimStart().match(MADDE)\n    const son", "const m = null\n    const son")]),
+    ("F-B", "RED", "CRLF is not normalised", "paragraphs and clauses flow", [(U, "t.replace(/\\r\\n?/g, '\\n').split(", "t.split(")]),
+    ("F-C", "RED", "the lost-word check is blind", "a lost word", [(U, "if (k >= 0 || a.length !== b.length) {", "if (false) {")]),
+    ("F-D", "RED", "an aligned table flows", "paragraphs and clauses flow", [(U, "if (tabloMu(s)) return", "if (false) return")]),
+    ("F-E", "RED", "a rule line does not split its paragraph", "paragraphs and clauses flow", [(U, "if (CIZGI.test(y) && !y.trimStart().match(MADDE)) {", "if (false) {")]),
+    ("F-F", "RED", "a GPL copy without blank lines does not split", "paragraphs and clauses flow", [(U, "&& CUMLE_SONU.test(s[k - 1]) && son.satirlar.length > 1", "&& false")]),
+    ("F-G", "RED", "a nested clause sticks to its parent", "paragraphs and clauses flow", [(U, "(k === 0 || BOLUM_SONU.test(s[k - 1]) || ", "(k === 0 || ")]),
+    ("F-H", "RED", "indents are not relative to the text", "paragraphs and clauses flow", [(U, "  for (const b of akan) b.g -= taban\n", "")]),
+    ("F-I", "RED", "a mixed-indent block flows", "paragraphs and clauses flow", [(U, "if (devam.size !== 1 || ", "if (")]),
+    ("D-A", "RED", "the data keeps a fixed line break in Apache §2", "the data flows", [("src/content/lisanslar/lisanslar.json", '"x": "Grant of Copyright License. Subject to the terms and conditions of this License, each', '"x": "Grant of Copyright License. Subject to the terms and conditions of\\n      this License, each')]),
+    ("P-F", "RED", "the page draws a clause without the marker column", "the page draws", [(PG, "<div key={i} className={`flex break-words ${text}`}", "<div key={i} className={`break-words ${text}`}")]),
+    ("P-G", "RED", "the page drops the nested indent", "the page draws", [(PG, "style={{ marginLeft: indent(b.g) }}>\n            <span", "style={{}}>\n            <span")]),
     ("C1", "GREEN", "control: a comment in the guard (whole file)", None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the page (whole file)", None, [(PG, "export function Licenses()", "// control\nexport function Licenses()")]),
 ]

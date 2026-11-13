@@ -6,12 +6,12 @@
     "yapi": "186d5127a51b66e1399443cf2e80682c78b46f43ac13b13f29bfedccc8986683",
     "iceAktarim": "2f01c009e3916c925f88339e3c20a898e1206478d24d8b0572779f3354d7b959",
     "sabit": "c5505180cf0cf7c4ea2fa0e68c5995228c279497387118226a20eb071f8de1e2",
-    "uretec": "f794c1cad6de59057bb2f2c7ff575024489907595fda1d9ae0f9315c9973659f"
+    "uretec": "40649a0876450db55a2aa05138ee309150cb8d0f5fadcc0f3a276f6bf1a01b74"
   },
   "cikti": {
     "yol": "src/content/lisanslar/lisanslar.json",
-    "sha256": "dd9e411d2b66c60b484031c52e6a3f89851da7dcb8c32faf39946de12ea65e4c",
-    "bayt": 115714
+    "sha256": "a0c6a4a7d7d9b9f49b063c55291a5b5d41d81b9e545d91813bf74c4e69caea08",
+    "bayt": 146563
   },
   "sayim": {
     "bilesen": 71,

@@ -302,6 +302,109 @@ export function parcala(t) {
   return cikti.filter((p) => p.ortak || p.metin.trim())
 }
 
+/**
+ * Okuma için paragraf akışı (X177; RN `bloklar` ile aynı kural): lisans metni blok dizisine döner; sözcük, noktalama
+ * ve sıra aynen kalır — yalnız sabit satır sonları (72–80 sütun) gider, 375 px'te taraklı satır kalmaz.
+ *   { t: 'p', g, i, x }  düz paragraf akar: g devam satırlarının girintisi, i ilk satırın ondan farkı (boşluk).
+ *   { t: 'm', g, m, x }  madde (`2.` · `(a)` · `ii)` · `-` · `*`): işaret + gövde, gövde asılı girintiyle akar; iç
+ *                        içe madde kendi girintisinde (g) ayrı blok.
+ *   { t: 'v', x, c? }    aynen: tablo (iç sütun boşluğu), devamı karışık girintili ya da bütün satırları kısa (başlık,
+ *                        adres) olan madde imsiz paragraf; `c` çizgi satırı (`-----`), kırılmaz, taşanı kırpılır.
+ * Girintiler metnin en sığ akan bloğuna göre görelidir. CRLF → LF; sekme 8 sütuna açılır.
+ */
+const MADDE = /^([-*•+]|\d+(?:\.\d+)*[.)]|\d+(?:\.\d+)+|\(\d+\)|\(?[a-z]{1,4}\)|[IVX]+\.)\s+(?=\S)/
+const CUMLE_SONU = /[.:;!?"')\]]\s*$/
+const CIZGI = /^\s*[-=_*~#]{3,}/
+const BOSLUK = /\S( {3,}|\t+)(?=\S)/g
+const BOLUM_SONU = /([.:;,!?)]|\b(?:and|or))\s*$/i
+const KISA = 50
+const sutun = (x) => {
+  let o = ''
+  for (const c of x) o += c === '\t' ? ' '.repeat(8 - (o.length % 8)) : c
+  return o
+}
+const girintisi = (x) => sutun(x).match(/^ */)[0].length
+
+/** Tablo: bir satırda iki sütun boşluğu ya da iki satırda aynı sütunda biten boşluk (madde işaretinden sonraki sekme sayılmaz). */
+function tabloMu(s) {
+  const bitisler = new Set()
+  for (const y of s) {
+    const m = y.trimStart().match(MADDE)
+    const govde = sutun(y).slice(m ? girintisi(y) + m[0].length : 0)
+    const kayma = sutun(y).length - govde.length
+    const bosluklar = [...govde.matchAll(BOSLUK)]
+    if (bosluklar.length >= 2) return true
+    for (const b of bosluklar) {
+      const sutunu = kayma + b.index + b[0].length
+      if (bitisler.has(sutunu)) return true
+      bitisler.add(sutunu)
+    }
+  }
+  return false
+}
+
+function duzBlok(satirlar) {
+  const g0 = girintisi(satirlar[0])
+  const x = satirlar.map((y) => y.trim()).join(' ')
+  if (satirlar.length === 1) return { t: 'p', g: g0, i: 0, x }
+  const devam = new Set(satirlar.slice(1).map(girintisi))
+  if (devam.size !== 1 || satirlar.every((y) => sutun(y).length <= KISA)) return { t: 'v', x: satirlar.join('\n') }
+  const [g] = [...devam]
+  return { t: 'p', g, i: g0 - g, x }
+}
+
+function paragrafBloklari(s) {
+  if (!s.length) return []
+  if (tabloMu(s)) return [{ t: 'v', x: s.join('\n') }]
+  const gruplar = []
+  s.forEach((y, k) => {
+    const m = y.trimStart().match(MADDE)
+    const son = gruplar[gruplar.length - 1]
+    if (m && (k === 0 || BOLUM_SONU.test(s[k - 1]) || (son && son.m && girintisi(y) <= son.g))) {
+      gruplar.push({ g: girintisi(y), m: m[1], satirlar: [y.trimStart().slice(m[0].length)] })
+    } else if (son && !son.m && girintisi(y) > girintisi(s[k - 1]) && CUMLE_SONU.test(s[k - 1]) && son.satirlar.length > 1) {
+      // Boş satırsız paragraf dizisi (GPL kopyaları): cümle bitip ilk satır içeri girince yeni paragraf.
+      gruplar.push({ satirlar: [y] })
+    } else if (son) son.satirlar.push(y)
+    else gruplar.push({ satirlar: [y] })
+  })
+  return gruplar.map((gr) => (gr.m ? { t: 'm', g: gr.g, m: gr.m, x: gr.satirlar.map((y) => y.trim()).join(' ') } : duzBlok(gr.satirlar)))
+}
+
+export function bloklar(t) {
+  const cikti = []
+  for (const p of t.replace(/\r\n?/g, '\n').split(/\n[ \t]*\n/)) {
+    // Çizgi satırı (`-----`, `=====`) kendi bloğudur: paragrafın kalanını aynen tutmaz, kesip ayırır.
+    const parcalar = [[]]
+    for (const y of p.split('\n').filter((z) => z.trim()).map((z) => z.replace(/\s+$/, ''))) {
+      if (CIZGI.test(y) && !y.trimStart().match(MADDE)) {
+        cikti.push(...paragrafBloklari(parcalar.pop()), { t: 'v', c: true, x: y })
+        parcalar.push([])
+      } else parcalar[parcalar.length - 1].push(y)
+    }
+    cikti.push(...paragrafBloklari(parcalar.pop()))
+  }
+  const akan = cikti.filter((b) => b.t !== 'v')
+  const taban = akan.length ? Math.min(...akan.map((b) => Math.min(b.g, b.g + (b.i || 0)))) : 0
+  for (const b of akan) b.g -= taban
+  return cikti
+}
+
+/** Sözcük kaybı sınavı: blokların sözcük dizisi kaynağınkiyle aynı değilse üretim durur. */
+export const sozcukleri = (t) => t.split(/\s+/).filter(Boolean)
+export const blokMetni = (bl) => bl.map((b) => (b.t === 'm' ? `${b.m} ${b.x}` : b.x)).join('\n\n')
+export function sozcukDenetimi(kaynak, bl) {
+  const a = sozcukleri(kaynak)
+  const b = sozcukleri(blokMetni(bl))
+  const k = a.findIndex((w, j) => w !== b[j])
+  if (k >= 0 || a.length !== b.length) {
+    const j = k >= 0 ? k : Math.min(a.length, b.length)
+    throw new Error(`akış sözcük kaybetti (${a.length} → ${b.length}) ilk sapma #${j}: «${a.slice(j, j + 6).join(' ')}» ≠ «${b.slice(j, j + 6).join(' ')}»`)
+  }
+  return bl
+}
+const akit = (t) => sozcukDenetimi(t, bloklar(t))
+
 /** Sayfanın verisi: bileşenler (adla sıralı) + kullanılan ortak metinler. Metinler İngilizce, çevrilmez. */
 export function ciktiUret(liste, s, kok = KOK) {
   const standart = Object.fromEntries(Object.entries(s.standartMetin).map(([k, v]) => [k, sabitMetin(kok, v.metin)]))
@@ -317,12 +420,12 @@ export function ciktiUret(liste, s, kok = KOK) {
         if (x.ortak) {
           kullanilan.add(x.ortak)
           if (!parcalar.some((y) => y.ortak === x.ortak)) parcalar.push(x)
-        } else parcalar.push({ metin: x.metin.replace(/^\s*\n/, '').trimEnd() })
+        } else parcalar.push({ bloklar: akit(x.metin) })
       }
     }
     return { ad: b.ad, surum: b.surum, lisans: b.lisans, tur: b.tur, parcalar }
   })
-  const ortak = Object.fromEntries([...kullanilan].sort().map((k) => [k, standart[k].trim()]))
+  const ortak = Object.fromEntries([...kullanilan].sort().map((k) => [k, akit(standart[k])]))
   return `${JSON.stringify({ _not: 'tools/lisans/uret.mjs üretir; elle düzenlenmez.', bilesenler: satirlar, ortak }, null, 1)}\n`
 }
 
