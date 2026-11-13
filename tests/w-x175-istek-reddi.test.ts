@@ -12,14 +12,14 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { createElement } from 'react'
+import { Fragment, createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
 import i18n from 'i18next'
 import { trainFailure, type TrainFailure } from '../src/api/train'
 import type { ApiResult } from '../src/api/client'
-import { useTrainWords } from '../src/screens/train/parts'
+import { FailureLine, useTrainWords } from '../src/screens/train/parts'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
@@ -138,5 +138,18 @@ describe('C5 the idempotency key: only a lost request keeps it', () => {
   it('an unknown 409 / 4xx / 429 is not offline → the key is released (iOS: only ulasilamadi keeps it)', () => {
     for (const r of [refused(409, 'SOMETHING_NEW'), refused(422), refused(429)]) expect(trainFailure(r)).not.toBe('offline')
     expect(trainFailure(refused(502))).toBe('offline')
+  })
+})
+
+describe('C6 the line wraps (iOS SKYuzeyDurumu): a failure the player cannot read is not said', () => {
+  it('Line carries no truncate; the 429 sentence is drawn whole', () => {
+    expect(read('src/screens/train/parts.tsx')).toMatch(/export function Line\([^\n]*\n\s*return \(\n\s*<p role="status" className=\{`text-xs break-words /)
+    function L() {
+      return createElement(Fragment, null, createElement(FailureLine, { failure: 'limited', tone: 'dim', children: useTrainWords().failure('limited') }))
+    }
+    setLang('en')
+    const h = renderToStaticMarkup(createElement(L))
+    expect(h).not.toContain('truncate')
+    expect(h).toContain('Give it a minute and try again.')
   })
 })

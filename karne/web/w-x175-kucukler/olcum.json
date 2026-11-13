@@ -1,0 +1,226 @@
+[
+ {
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "cut": [],
+  "errors": [],
+  "atLoad": {
+   "x175": [
+    {
+     "failure": "refused",
+     "line": "Invalid request",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "limited",
+     "line": "Too many attempts. Give it a minute and try again.",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "offline",
+     "line": "OFFLINE · NOT CONNECTED",
+     "cls": "text-xs break-words text-amber-dim"
+    }
+   ],
+   "x174": [
+    {
+     "text": "$0.00",
+     "cls": "shrink-0 tabular-nums text-lg font-bold text-amber-dim"
+    }
+   ],
+   "charts": [
+    {
+     "run": "x169-past",
+     "candles": "500",
+     "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+    },
+    {
+     "run": "x169-today",
+     "candles": "11",
+     "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+    }
+   ]
+  },
+  "after20s": [
+   {
+    "run": "x169-past",
+    "candles": "500",
+    "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+   },
+   {
+    "run": "x169-today",
+    "candles": "12",
+    "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+   }
+  ]
+ },
+ {
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "cut": [],
+  "errors": [],
+  "atLoad": {
+   "x175": [
+    {
+     "failure": "refused",
+     "line": "Geçersiz istek",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "limited",
+     "line": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "offline",
+     "line": "ÇEVRİMDIŞI · BAĞLI DEĞİL",
+     "cls": "text-xs break-words text-amber-dim"
+    }
+   ],
+   "x174": [
+    {
+     "text": "$0,00",
+     "cls": "shrink-0 tabular-nums text-lg font-bold text-amber-dim"
+    }
+   ],
+   "charts": [
+    {
+     "run": "x169-past",
+     "candles": "500",
+     "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+    },
+    {
+     "run": "x169-today",
+     "candles": "11",
+     "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+    }
+   ]
+  },
+  "after20s": [
+   {
+    "run": "x169-past",
+    "candles": "500",
+    "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+   },
+   {
+    "run": "x169-today",
+    "candles": "11",
+    "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+   }
+  ]
+ },
+ {
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "cut": [],
+  "errors": [],
+  "atLoad": {
+   "x175": [
+    {
+     "failure": "refused",
+     "line": "Invalid request",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "limited",
+     "line": "Too many attempts. Give it a minute and try again.",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "offline",
+     "line": "OFFLINE · NOT CONNECTED",
+     "cls": "text-xs break-words text-amber-dim"
+    }
+   ],
+   "x174": [
+    {
+     "text": "$0.00",
+     "cls": "shrink-0 tabular-nums text-lg font-bold text-amber-dim"
+    }
+   ],
+   "charts": [
+    {
+     "run": "x169-past",
+     "candles": "500",
+     "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+    },
+    {
+     "run": "x169-today",
+     "candles": "11",
+     "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+    }
+   ]
+  },
+  "after20s": [
+   {
+    "run": "x169-past",
+    "candles": "500",
+    "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+   },
+   {
+    "run": "x169-today",
+    "candles": "12",
+    "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+   }
+  ]
+ },
+ {
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "cut": [],
+  "errors": [],
+  "atLoad": {
+   "x175": [
+    {
+     "failure": "refused",
+     "line": "Geçersiz istek",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "limited",
+     "line": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
+     "cls": "text-xs break-words text-amber-dim"
+    },
+    {
+     "failure": "offline",
+     "line": "ÇEVRİMDIŞI · BAĞLI DEĞİL",
+     "cls": "text-xs break-words text-amber-dim"
+    }
+   ],
+   "x174": [
+    {
+     "text": "$0,00",
+     "cls": "shrink-0 tabular-nums text-lg font-bold text-amber-dim"
+    }
+   ],
+   "charts": [
+    {
+     "run": "x169-past",
+     "candles": "500",
+     "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+    },
+    {
+     "run": "x169-today",
+     "candles": "11",
+     "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+    }
+   ]
+  },
+  "after20s": [
+   {
+    "run": "x169-past",
+    "candles": "500",
+    "note": "X169 · P06 RUN · START 3 DAYS AGO | BTC · 1M | \t | \t | \t | \t"
+   },
+   {
+    "run": "x169-today",
+    "candles": "11",
+    "note": "X169 · P06 RUN · START 10 MIN AGO | BTC · 1M | \t | \t | \t | \t"
+   }
+  ]
+ }
+]

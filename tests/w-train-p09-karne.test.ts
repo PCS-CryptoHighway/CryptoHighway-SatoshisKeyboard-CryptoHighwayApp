@@ -229,7 +229,11 @@ describe('K5 the «LAST 4H» label (pilot plot :465) on the chart scale', () => 
     expect(v).toContain('onApi={(a) => (api.current = a)}')
     expect(v).toContain('window.setInterval(read, TICK_MS)')
     expect(v).toContain('data-p09-band-label')
-    const base = execFileSync('git', ['-C', ROOT, 'merge-base', 'HEAD', 'origin/main'], { encoding: 'utf8' }).trim()
-    expect(execFileSync('git', ['-C', ROOT, 'diff', '--name-only', base, '--', 'src/screens/train/chart'], { encoding: 'utf8' }).trim()).toBe('')
+    // X169: the chart is edited by its own slices (the live-tick window); the doctrine is that it carries nothing of P09's
+    // label — not that no branch may touch it (a diff against origin/main held only while the P09 slice was open).
+    for (const f of ['TrainChart.tsx', 'layers.ts', 'sunum.ts', 'TwoLines.tsx', 'klines.ts']) {
+      const c = read(`src/screens/train/chart/${f}`)
+      expect(c, f).not.toMatch(/data-p09-band-label|labelSpot|LABEL_PAD|'p09\./)
+    }
   })
 })

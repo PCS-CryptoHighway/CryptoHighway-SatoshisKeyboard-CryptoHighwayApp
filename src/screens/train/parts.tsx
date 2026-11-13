@@ -71,10 +71,11 @@ export function FailureLine({ failure, tone, children }: { failure: string; tone
   return failure === 'account' ? <AccountGate line={children} className="text-xs" /> : <Line tone={tone}>{children}</Line>
 }
 
-// A single honest line (iOS SKYuzeyDurumu).
+// A single honest line (iOS SKYuzeyDurumu): it WRAPS, as iOS breaks long sentences. X175: the 429 line («Too many
+// attempts. Give it a minute and try again.») was cut at 375 px — a failure the player cannot read is not said.
 export function Line({ children, tone = 'dim' }: { children: ReactNode; tone?: 'dim' | 'loss' }) {
   return (
-    <p role="status" className={`truncate text-xs ${tone === 'loss' ? 'text-ember' : 'text-amber-dim'}`}>
+    <p role="status" className={`text-xs break-words ${tone === 'loss' ? 'text-ember' : 'text-amber-dim'}`}>
       {children}
     </p>
   )
