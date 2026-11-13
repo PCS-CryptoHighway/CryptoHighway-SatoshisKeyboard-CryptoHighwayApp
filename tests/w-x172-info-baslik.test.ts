@@ -83,6 +83,11 @@ describe('I3 the sheet', () => {
     expect(sheet()).toContain('>Live values<')
     expect(sheet(null)).toContain('>Live values<')
   })
+  it('the host reads the title from the store and hands it to the body (the sheet the app mounts)', () => {
+    const host = read('src/components/info/InfoSheetHost.tsx').replace(/\/\/[^\n]*/g, '')
+    expect(host).toContain('const liveTitle = useInfoSheet((s) => s.liveTitle)')
+    expect(host).toMatch(/<InfoSheetBody id=\{openId\} entry=\{entry\} values=\{values\} liveTitle=\{liveTitle\} onDone=\{close\} \/>/)
+  })
 })
 
 describe('I4 the store', () => {

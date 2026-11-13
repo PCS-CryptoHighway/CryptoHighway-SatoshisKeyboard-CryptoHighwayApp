@@ -34,7 +34,7 @@ describe('X78a', () => {
     expect(css).toMatch(/@media \(pointer: coarse\)/)
     expect(css).toMatch(/width: max\(100%, 44px\);\s*height: max\(100%, 44px\);/)
     const info = read('src/components/info/Info.tsx')
-    expect(info).toMatch(/if \(e\.pointerType === 'mouse'\) open\(id, live\)/)
+    expect(info).toMatch(/if \(e\.pointerType === 'mouse'\) open\(id, live, liveTitle\)/)
     expect(info).toMatch(/e\.detail !== 0 && pointer\.current !== 'mouse'/)
   })
 
