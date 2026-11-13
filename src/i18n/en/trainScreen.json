@@ -26,5 +26,6 @@
   "p07.tahminGir_other": "SET {{count}} GUESSES",
   "p07.makas": "SPREAD",
   "p07.karne.puan_one": "{{count}} PT",
-  "p07.karne.puan_other": "{{count}} PTS"
+  "p07.karne.puan_other": "{{count}} PTS",
+  "p18.siradaki": "NEXT"
 }

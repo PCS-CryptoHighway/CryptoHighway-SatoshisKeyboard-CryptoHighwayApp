@@ -1,0 +1,16 @@
+{
+  "kaynak": "DERSLER.md KARAR 155 (c) — Onay 280 bu kararla verildi (orkestra bf459be8 2026-11-13 17:5x; Train'de aynı rolün yerleşik sözü sk.train.p03.izle.siradaki «sıradaki kırılım», sk.train.p09.kilit.SPACE «Sıradaki okuma»; KARAR 57 tek rol tek söz; büyük harf TR kuralıyla, KARAR 110 e)",
+  "anlik": "f651f5c",
+  "not": "X200-web: P18 çipinde etkin karttan farklı seçilen coinin rozeti. iOS X200 (sk-x195) aynı anahtarı sk.train.p18.siradaki adıyla taşıdığında web baytı iOS baytına çivilenir (tests/w-x200-p18-sembol.test.ts X1b, w-train-p18 T3). Bağımsız TR okuması uygulayan oturumun raporunda; itiraz çıkarsa mühür geri alınır (KARAR 155 c).",
+  "satirlar": [
+    {
+      "id": "trainScreen:p18.siradaki",
+      "hukum": "ONAY",
+      "en": "NEXT",
+      "tr": "SIRADAKİ",
+      "sha256": "6025a02a847a",
+      "sha256_en": "7a66eabf637f",
+      "okuma": "Onay 280 · KARAR 155"
+    }
+  ]
+}

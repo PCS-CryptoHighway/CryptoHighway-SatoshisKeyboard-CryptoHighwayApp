@@ -270,7 +270,8 @@ describe('T5 the texts are the server groups, verbatim', () => {
       // p07.tahminGir_one/_other: iOS stringsdict sk.train.p07.tahminGir (no Server copy; byte-pinned in w-train-p07 L3b, W-6)
       // p07.karne.puan_one/_other: iOS stringsdict sk.train.p07.karne.puan (no Server copy; byte-pinned in w-train-p07-karne K4, X170)
       // requestRefused · serverError: iOS errors.http.badRequest · errors.backend.internal (no Server copy; byte-pinned in w-train-p09 T3, W-8)
-      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'kart.oynanmiyor', 'p07.karne.puan_one', 'p07.karne.puan_other', 'p07.tahminGir_one', 'p07.tahminGir_other', 'rateLimited', 'requestRefused', 'serverError', 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
+      // p18.siradaki: KARAR 155 c rozet, Onay 280 (no Server copy; iOS sk.train.p18.siradaki when X200 lands; pinned in w-x200-p18-sembol X1 / X1b)
+      expect(Object.keys(screen).sort()).toEqual([...Object.keys(FROM_SERVER), 'kart.oynanmiyor', 'p07.karne.puan_one', 'p07.karne.puan_other', 'p07.tahminGir_one', 'p07.tahminGir_other', 'p18.siradaki', 'rateLimited', 'requestRefused', 'serverError', 'unit.d', 'unit.h', 'unit.m', 'unit.s'].sort())
       for (const [k, [g, sk]] of Object.entries(FROM_SERVER)) {
         const f = join(SERVER, 'src/content/sk/i18n', lang, `${g}.json`)
         if (!existsSync(f)) {
