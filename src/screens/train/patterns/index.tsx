@@ -5,20 +5,21 @@ import { Breakout } from './Breakout'
 import { Zones } from './Zones'
 import { SignalCampaign } from './SignalCampaign'
 import { TpSlTur } from './tp-sl-tur'
+import { ZamanaYayma } from './zamana-yayma'
 
 // The player's decision slot (iOS SKKalipGorunumu · SKKalipKaydi): the lesson's pattern picks the view. Thirteen patterns
 // = Server `TRAIN_KALIPLARI` (generated, api/train-sozlesme.ts). A pattern view computes nothing (§3.11, KARAR 61): it puts the player's decision in the
 // body and calls the player's action; fees, nets, stops and the scorecard come from the server.
 export type PatternProps = { lesson: LessonDetail; campaign: Campaign; player: Player }
 
-// Written today: P02 `sinyal-seferi` (iOS TI-3b) · `tp-sl-tur` (its kips one file each; P01 today, tp-sl-tur/kip.ts) · P03 `cagri` (W-3) · P04 `bolge` (W-4). The other ten, and a pattern this build doesn't know, are the honest
+// Written today: P02 `sinyal-seferi` (iOS TI-3b) · `tp-sl-tur` (its kips one file each; P01 today, tp-sl-tur/kip.ts) · P03 `cagri` (W-3) · P04 `bolge` (W-4) · `zamana-yayma` (its kips one file each; P06 today, zamana-yayma/kip.ts, W-5). The other ten, and a pattern this build doesn't know, are the honest
 // fallback: one line, no sample card, until their own slice fills them.
 export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps) => React.ReactNode) | null> = {
   'tp-sl-tur': TpSlTur,
   'sinyal-seferi': SignalCampaign,
   cagri: Breakout,
   bolge: Zones,
-  'zamana-yayma': null,
+  'zamana-yayma': ZamanaYayma,
   likidite: null,
   tasfiye: null,
   rejim: null,
