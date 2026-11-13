@@ -104,6 +104,17 @@ export function playTrain(s: 'action' | 'open' | 'win' | 'loss' | 'dismiss' | 'e
   else play('hiss', { gain: 0.3, rate: 1.4 })
 }
 
+// X193 (iOS SKDersOynatici.turAc, I-P18b 535-a): the P18 card the screen opens by itself (`islem: 'kart'` — the player
+// pressed nothing) makes no press sound and no accept sound; the player's own pick does. The error sound stays (a
+// refusal of the card is still said).
+export const silentOpen = (pattern: Pattern, decision: Record<string, unknown>) => pattern === 'akis' && decision.islem === 'kart'
+
+// X194 (iOS SKTrainHatasi.yinelenir, 566): the answers worth asking again soon — no answer (`offline`: iOS `ulasilamadi`
+// and `istemde`), 429 (`limited`: `sinirli`), 400 INVALID_DECISION with `neden: 'ESZAMANLI'` (`eszamanli`: the campaign
+// changed in the meantime). A 409 refusal, a refused decision and a closed campaign are not (no flood).
+export const retryable = (f: TrainFailure | null, refusal: string | null = null) =>
+  f === 'offline' || f === 'limited' || (f === 'INVALID_DECISION' && refusal === 'ESZAMANLI')
+
 const lockedSentence = (r: Extract<ApiResult<unknown>, { ok: false }>) => (typeof r.details?.kosul === 'string' ? r.details.kosul : null)
 // 400 INVALID_DECISION's (and P09's 409 BOX_CHANGED's) machine reason (details.neden), only on those answers.
 const refused = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 400 && r.code === 'INVALID_DECISION') || (r.status === 409 && r.code === 'BOX_CHANGED')
@@ -198,7 +209,8 @@ export function useLessonPlayer(lessonId: string): Player {
       setRefusal(null)
       setMarketReason(null)
       setRefusalDetails(null)
-      playTrain('action')
+      const silent = silentOpen(pattern, decision)
+      if (!silent) playTrain('action')
       const key = pendingKey.current ?? newRoundKey()
       pendingKey.current = key
       const g = gen.current
@@ -207,7 +219,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(false)
       if (r.ok) {
         pendingKey.current = null
-        playTrain('open')
+        if (!silent) playTrain('open')
         await refresh()
         return null
       }
