@@ -98,17 +98,21 @@ describe(`T1 the pure gate = iOS probe sk_p18_akis_probe (iOS ${REF})`, () => {
     // iOS db99c796 (X195 + X200 landed): the probe's new D2 claims are transcribed in w-x195-x196-p18-serit R1 (strip, This window)
     // and w-x200-p18-sembol X1b (chips); the P18-SAF block gained seritNoktalari · buPencereGorunur · cipHali · cipDokunusu ·
     // grafikSembolu · acmaSembolu (web: flow/sunum stripPoints · thisWindowShown, Flow chipState / chartSym / sym).
-    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('cfb62de3b05d')
+    // iOS dd9a09f9 (X211 8d6f8541 + X210 f77598fa landed): the probe's X211 / X210 claims and the P18-SAF farkHanesi ·
+    // farkPayi · secimKaydi · kayitliSecim · secimKaydiSilinir, SKP18Sunum's fark row and SKKalipAkis' choice record are
+    // transcribed in w-x208-x211-x212 G2 (flow/sunum DELTA_DIGITS · deltaShare) and w-x210-p18-secim (savedChoice ·
+    // choiceRecordCleared, flow/secim, Flow + P18Scorecard).
+    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('79cc280ea9ad')
     expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('f80197080c19')
-    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('b3920c4f78f9')
+    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('f5d4eaecd613')
     const s = PARTS.indexOf('enum SKP18Sunum {')
-    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('7b75f78c563f')
+    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('b66a8b98cd31')
     expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Fark şeridi')))).toBe('43aee019675a')
     const a = MODELS.indexOf('// MARK: - akis (P18)')
     expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('73757ef1a5cc')
-    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('cbf6dc0fe34e')
+    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('c45c7aa4bc5e')
     expect(sha12(git('CryptoHighway/SK/Train/SKP18PiyasaTablosu.swift'))).toBe('3416d4e396da')
-    expect(sha12(git('CryptoHighway/SK/Train/SKP18Karnesi.swift'))).toBe('fcdfa36309aa')
+    expect(sha12(git('CryptoHighway/SK/Train/SKP18Karnesi.swift'))).toBe('af0811560178')
   })
   const win = 900_000
   const W0 = Math.floor(1_762_000_200_000 / win) * win

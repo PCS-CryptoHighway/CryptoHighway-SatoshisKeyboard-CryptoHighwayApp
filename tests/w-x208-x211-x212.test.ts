@@ -1,5 +1,6 @@
 // X208-web + X211-web + X212-web (web Train / Terminal chart and the P18 measure card) — the web twins of iOS, pinned with
-// `git show` (the iOS branches have not landed yet; once they do, the env names the landed sk sha):
+// `git show`: X211 at the landed sk sha (dd9a09f9 = 8d6f8541 on origin/sk); X208 / X212 at the iOS branch sk-x208 3fae1915
+// (not landed yet; once it is, the env names the landed sk sha):
 //   G1 X208 (iOS sk-x208 TradingChart `SKEksenJS`, X102's rule widened): the axis formatter hides a ROUND axis number
 //      (≤ 4 significant digits) that falls behind a label — a labelled price line's AND the live price's (LWC last-value
 //      label) — within `etiketPayi` 18 px; the centre itself and non-round values print as before; with nothing to hide the
@@ -26,7 +27,7 @@ const show = (ref: string, path: string): string => {
   }
 }
 const X208 = process.env.SK_IOS_X208_REF ?? '3fae1915'
-const X211 = process.env.SK_IOS_X211_REF ?? 'e4eef4a0'
+const X211 = process.env.SK_IOS_X211_REF ?? 'dd9a09f9'
 const TRADING = show(X208, 'CryptoHighway/NewComponents/Crypto/TradingChart.swift')
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const TRAIN = read('src/screens/train/chart/TrainChart.tsx')

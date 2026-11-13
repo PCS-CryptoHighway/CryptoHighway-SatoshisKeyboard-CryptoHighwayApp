@@ -11,7 +11,7 @@ import { clearChoice, readChoice, writeChoice } from '../src/screens/train/patte
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_X210_REF ?? '7ab19c90'
+const REF = process.env.SK_IOS_X210_REF ?? 'dd9a09f9'
 const show = (path: string) => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
