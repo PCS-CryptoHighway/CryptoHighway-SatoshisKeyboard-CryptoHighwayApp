@@ -1,4 +1,5 @@
 import { fmtNumber } from '@ch/sk-core/core/format'
+import { dollarsOf } from '../../parts'
 
 // X191 (iOS: two gates, never a raw sign) — a value's direction role read from the digits it PRINTS:
 //   P1X money → the cents it prints as dollars (iOS SKKarne.renk / renk(ortalama:) → skParaYonRengi(dolar)): an average
@@ -10,7 +11,7 @@ const printsZero = (x: number) => !Number.isFinite(x) || !/[1-9]/.test(fmtNumber
 const role = (x: number): YonRolu => (printsZero(x) ? 'soluk' : x > 0 ? 'veri' : 'zarar')
 const CLASS: Readonly<Record<YonRolu, string>> = { veri: 'text-data', zarar: 'text-ember', soluk: 'text-amber-dim' }
 
-export const moneyRole = (p1x: number): YonRolu => role(p1x / 100)
+export const moneyRole = (p1x: number): YonRolu => role(dollarsOf(p1x))
 export const moneyClass = (p1x: number | null) => (p1x == null ? CLASS.soluk : CLASS[moneyRole(p1x)])
 export const multipleRole = (x: number): YonRolu => role(x)
 export const multipleClass = (x: number | null) => (x == null ? CLASS.soluk : CLASS[multipleRole(x)])

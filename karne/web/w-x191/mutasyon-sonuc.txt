@@ -1,0 +1,15 @@
+A    AFTER YOU LET GO back to a raw sign          expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+B    P01 R through the dollar gate                expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+C    P01 average back to the old gate             expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+D    P05 NET average back to a raw sign           expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+E    P11 money cell back to a raw sign            expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+F    P11 preview side back to a raw sign          expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+G    the dollar gate reads P1X digits (0.3 P1X coloured) expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+H    the multiple gate reads dollars (+0.30R dimmed) expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+I    zero takes the gain colour again             expect=RED   result=RED    HELD  Tests  2 failed | 30 passed (32)
+J    P11 preview failure a bare line again (no AccountGate) expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+K    P12 imports the shared parts from P11Parts again expect=RED   result=RED    HELD  Tests  1 failed | 31 passed (32)
+C1   control: a comment                           expect=GREEN result=GREEN  HELD  Tests  32 passed (32)
+M0'  restored                                     expect=GREEN result=GREEN  Tests  32 passed (32)
+tree after run: clean
+HELD 12/12 · MISSED 0
