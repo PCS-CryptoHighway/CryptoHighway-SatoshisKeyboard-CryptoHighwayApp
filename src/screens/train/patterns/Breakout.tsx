@@ -9,7 +9,7 @@ import { palette } from '../../../theme/palette'
 import { TrainChart, type TrainLine } from '../chart/TrainChart'
 import { EMPTY_LAYERS } from '../chart/layers'
 import { intervalOf } from '../chart/sunum'
-import { Badge, Card, FailureLine, Line, Row, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
+import { Badge, Card, FailureLine, Line, Row, cagriPlayable, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
 import { CharacterLine, sentenceRows } from '../scorecard/TeacherLine'
 import { Gauge } from '../widgets/Gauge'
 import { PatternSkeleton, type PatternProps } from '.'
@@ -38,7 +38,7 @@ const NONE = 'YOK'
 
 // iOS oynanirMi: this screen is P03's only — the keys are P03's fixed choices; another lesson with the `cagri` pattern is the
 // honest skeleton (iOS I-P15a-0, sk_train_guard T7c).
-export const playsHere = (lessonId: string) => lessonId === 'P03'
+export const playsHere = cagriPlayable
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const strConst = (v: unknown): string | null => (typeof v === 'string' ? v : null)

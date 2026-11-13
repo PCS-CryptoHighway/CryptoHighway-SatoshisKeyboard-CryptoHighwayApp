@@ -86,12 +86,15 @@ export function Row({ label, value, valueClass = 'text-amber', big = false }: { 
 export const UNKNOWN_WORD = '—'
 // The patterns this build can play (patterns/index.tsx PATTERN_VIEWS; w-train-x81 holds them equal). Without a view every
 // START is closed: a campaign the player cannot play is not opened on the server.
-export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi', 'tp-sl-tur']
+export const PLAYABLE_PATTERNS: readonly string[] = ['sinyal-seferi', 'tp-sl-tur', 'cagri']
 export const playablePattern = (p: string) => PLAYABLE_PATTERNS.includes(p)
 // The player's START (it has the lesson's constants): `tp-sl-tur` carries four lessons and plays only the kips written
 // (tp-sl-tur/kip.ts PLAYABLE_KIPS), read from the constants, never the name (KARAR 149). A list card has no constants: it
-// goes by the pattern, and the player says the rest.
-export const playableLesson = (l: Pick<LessonDetail, 'pattern' | 'constants'>) => playablePattern(l.pattern) && (l.pattern !== 'tp-sl-tur' || tpSlPlayable(l.constants))
+// goes by the pattern, and the player says the rest. `cagri` plays P03 only (iOS SKKalipCagri.oynanirMi: its keys are P03's
+// fixed choices; another lesson on the pattern is the honest skeleton, sk_train_guard T7c).
+export const cagriPlayable = (lessonId: string) => lessonId === 'P03'
+export const playableLesson = (l: Pick<LessonDetail, 'id' | 'pattern' | 'constants'>) =>
+  playablePattern(l.pattern) && (l.pattern !== 'tp-sl-tur' || tpSlPlayable(l.constants)) && (l.pattern !== 'cagri' || cagriPlayable(l.id))
 
 export function useTrainWords() {
   const { t } = useTranslation('train')

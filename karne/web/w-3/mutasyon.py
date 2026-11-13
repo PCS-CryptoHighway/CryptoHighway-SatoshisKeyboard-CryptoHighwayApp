@@ -16,7 +16,7 @@ M = [
     ('M9 watch rows: absent read as empty (no OFFLINE)', V, '  if (!Array.isArray(raw)) return null', '  if (!Array.isArray(raw)) return []'),
     ('M10 409: keys stay after WINDOW_CLOSED', V, "      {closed ? (\n        <Line>{w.failure('WINDOW_CLOSED')}</Line>", "      {false ? (\n        <Line>{w.failure('WINDOW_CLOSED')}</Line>"),
     ('M11 keys locked by the local clock', V, 'disabled={busy} onClick={() => onDecide(GO)}', 'disabled={busy || left == null || left <= 0} onClick={() => onDecide(GO)}'),
-    ('M12 another cagri lesson plays the P03 screen', V, "export const playsHere = (lessonId: string) => lessonId === 'P03'", "export const playsHere = (lessonId: string) => lessonId.startsWith('P')"),
+    ('M12 another cagri lesson plays the P03 screen', 'src/screens/train/parts.tsx', "export const cagriPlayable = (lessonId: string) => lessonId === 'P03'", "export const cagriPlayable = (lessonId: string) => lessonId.startsWith('P')"),
 ]
 env = {**os.environ, 'SK_SERVER_DIR': '../Server', 'SK_IOS_DIR': '../IOS'}
 held = 0

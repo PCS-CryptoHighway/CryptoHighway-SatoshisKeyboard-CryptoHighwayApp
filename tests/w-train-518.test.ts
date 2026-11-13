@@ -211,12 +211,13 @@ describe('T4 wiring', () => {
     for (const p of ["path: '/train'", "path: '/train/lessons'", "path: '/train/lessons/$id'"]) expect(r).toContain(p)
     expect(read('src/components/layout/AppBar.tsx')).toContain("{ to: '/train', labelKey: 'trainScreen:title' }")
   })
-  it('the registry names every pattern; P02 and tp-sl-tur (P01, Blok 579) are written, the rest is the fallback', () => {
+  it('the registry names every pattern; P02, tp-sl-tur (P01, Blok 579) and cagri (P03, W-3) are written, the rest is the fallback', () => {
     const reg = read('src/screens/train/patterns/index.tsx')
     for (const p of PATTERNS) expect(reg).toContain(p.includes('-') ? `'${p}':` : `${p}:`)
     expect(reg).toMatch(/'sinyal-seferi': SignalCampaign/)
     expect(reg).toMatch(/'tp-sl-tur': TpSlTur/)
-    expect(reg.match(/: null,/g)).toHaveLength(11)
+    expect(reg).toMatch(/cagri: Breakout,/)
+    expect(reg.match(/: null,/g)).toHaveLength(10)
   })
   it('the patterns are the server list (when a Server checkout is next to the web one)', () => {
     const f = join(SERVER, 'src/features/sk-train/kalip.arayuz.ts')
