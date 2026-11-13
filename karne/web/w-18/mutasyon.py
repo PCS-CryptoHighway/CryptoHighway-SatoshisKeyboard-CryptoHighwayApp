@@ -16,6 +16,8 @@ T = "tests/w-train-p18.test.ts"
 S = "src/screens/train/patterns/flow/sunum.ts"
 V = "src/screens/train/patterns/Flow.tsx"
 P = "src/screens/train/patterns/FlowParts.tsx"
+A = "src/api/train.ts"
+PT = "src/screens/train/parts.tsx"
 
 # (name, expect, rule, test files or None for T, -t pattern or None for the whole file, edits)
 MUTATIONS = [
@@ -63,6 +65,8 @@ MUTATIONS = [
     ("F-AO", "RED", "market BREAK row always drawn", None, None, [(P, "{c && c.kesik > 0 && row(", "{c && row(")]),
     ("F-AP", "RED", "scorecard EXPIRED badge always", None, None, [(P, "{t?.rozet === 'SURESI_DOLDU' && <span", "{t && <span")]),
     ("F-AQ", "RED", "a lost request not transient", None, None, [(V, "export const transient = (f: TrainFailure | null) => f === 'offline'", "export const transient = (f: TrainFailure | null) => f === 'INVALID_DECISION'")]),
+    ("F-AR", "RED", "409 KART_ACIK is a lost request", None, None, [(A, "  if (r.status === 409 && c === 'KART_ACIK') return c\n", "")]),
+    ("F-AS", "RED", "409 PENCERE_KULLANILDI is a lost request", None, None, [(A, "  if (r.status === 409 && c === 'PENCERE_KULLANILDI') return c\n", "")]),
     ("C1", "GREEN", "control: a comment in the guard", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the pure layer", None, None, [(S, "export const DASH = ", "// control\nexport const DASH = ")]),
 ]
