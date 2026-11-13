@@ -104,7 +104,7 @@ function Failure({ failure, reason }: { failure: TrainFailure; reason: string | 
   const tone = failureTone(failure, r)
   const text = r != null ? offlineText(r, w) : tw.failure(failure)
   return tone === 'gold' ? (
-    <p role="status" className="truncate text-xs text-gold" data-p08-failure={failure}>
+    <p role="status" className="text-xs text-gold" data-p08-failure={failure}>
       {text}
     </p>
   ) : (
@@ -344,7 +344,7 @@ function Strip({ k, g, preview, w }: { k: Setup; g: Visible | null; preview: Ope
         <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{atrLabel(k, w)}</span>
         <span className="truncate text-xs tabular-nums text-fg">{atr == null ? DASH : usdText(atr, w.lang)}</span>
       </div>
-      {g?.atr.kesik && <p className="truncate text-xs text-gold">{w.t('p08.atrKesik')}</p>}
+      {g?.atr.kesik && <p className="text-xs text-gold">{w.t('p08.atrKesik')}</p>}
     </div>
   )
 }
@@ -372,7 +372,7 @@ function Primary({ children, on, busy, onClick, reason, id }: { children: React.
         {children}
       </button>
       {reason && (
-        <p className="truncate text-xs text-amber-dim" data-p08-reason>
+        <p className="text-xs text-amber-dim" data-p08-reason>
           {reason}
         </p>
       )}
@@ -460,7 +460,7 @@ function PositionRow({ k, g, live, row, busy, failure, nowMs, w }: { k: Setup; g
           {kz == null ? DASH : pnlText(dollarsOf(kz), w.lang)}
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+      <div className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-2">
         <Cell id="entry" label={entryText(w)} value={priceAt(g.giris, w.lang, 2)} />
         <Cell id="liq" label={w.t('p08.liq')} value={lineText(row.previewLine ?? g.tasfiyeFiyati, w)} tone={row.previewLine == null ? 'text-ember' : 'text-gold'} />
         <Cell id="mark" label={w.t('p08.mark')} value={live && g.markFiyat != null ? priceAt(g.markFiyat, w.lang, 2) : DASH} tone={live ? 'text-data' : 'text-amber-dim'} />
@@ -476,7 +476,7 @@ function PositionRow({ k, g, live, row, busy, failure, nowMs, w }: { k: Setup; g
       </div>
       <DistanceGauge distance={m?.atr ?? null} tone={tone} scale={g.olcekAtr} notches={[g.esikAtr.uyari, g.esikAtr.veri]} w={w} />
       {st && (
-        <p role="status" className={`truncate text-xs ${TONE[st.tone]}`} data-p08-state>
+        <p role="status" className={`text-xs ${TONE[st.tone]}`} data-p08-state>
           {st.text}
         </p>
       )}
@@ -499,7 +499,7 @@ function PositionRow({ k, g, live, row, busy, failure, nowMs, w }: { k: Setup; g
         </span>
       </div>
       <Slider value={shownLev} min={k.levMin} max={k.levMax} step={k.levStep} label={w.t('p08.kaldirac')} valueText={levText(shownLev, w.lang)} open={!locked && live} onChange={row.onDrag} onRelease={row.onRelease} />
-      <p role="status" className={`truncate text-xs ${n.tone === 'gold' ? 'text-gold' : 'text-amber-dim'}`} data-p08-note>
+      <p role="status" className={`text-xs ${n.tone === 'gold' ? 'text-gold' : 'text-amber-dim'}`} data-p08-note>
         {n.text}
       </p>
       {failure}
