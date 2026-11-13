@@ -1,0 +1,163 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "chart": "LIVE · BTCUSDT 1h (local API) · 1H / 4H picker · no band: the fixture zones are at $97k, off today's axis | 1H | 4H | \t | \t | \t | \t",
+    "taslak": "iOS VITRIN · taslak · the draft card (the server preview: range · side · height) | SUPPORT | $75,149.11 – $75,358.35 | 0.66 ATR tall | How did price treat this level before? | ACCEPTED | REJECTED | REDRAW",
+    "ret": "iOS VITRIN · ret · the draft refused by the server (buttons off, REDRAW on) | RESISTANCE | $75,149.11 – $75,358.35 | 0.66 ATR tall | Price has not been here in 5 days. Mark a level it visited. | ACCEPTED | REJECTED | REDRAW",
+    "paneller": "iOS VITRIN · bos · hazir-degil · cevrimdisi · kayit · yukleniyor — the panel modes | Drag over a past high or low to mark it, then call it. | 3 OF 3 SLOTS FREE | Waiting for 21 closed candles and ATR. | OFFLINE. Locked zones keep their score: the missed stretch is filled from the real record when data returns. | Missed stretch is being filled from the trade record. Zones wait. | Connecting to live data…",
+    "bekliyor": "iOS VITRIN · bekliyor · the zone list + «Your read» (waiting) | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | Your read | WAITING | S1 · SUPPORT | YOUR CALL | REJECTED | WICK SHARE | 62% | BODY CLOSES 1H · 4H | 3 · 1 | VISITS IN 5 DAYS | 2 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | LOCKED | 03:00 · $76,000.08 | TURNS AT | $75,676.85 | THROUGH IF A CLOSE PASSES | $75,149.11 | Turned: 1 ATR back within 6 candles. Thr",
+    "puanlaniyor": "iOS VITRIN · puanlaniyor · scoring | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | R2 | ACCEPTED | SCORING | ZONE R2 | $76,657.51 – $76,874.10 | SCORING · 3/6 CANDLES | R2 touched at $76,661.76. Scoring over the next 6 candles. | Your read | SCORING | R2 · RESISTANCE | YOUR CALL | ACCEPTED | WICK SHARE | — | BODY CLOSES 1H · 4H | 0 · 0 | VISITS IN 5 DAYS | 1 | MOVE BACK FROM THE EDGE | 0.29 / 1.00 ATR | TOUCHED | 05:0",
+    "void": "iOS VITRIN · void | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | S2 | ACCEPTED | VOID · NO DATA | ZONE S2 | $75,149.11 – $75,358.35 | S2: no trade record for its touch. VOID, no points. | Your read | WAITING | S1 · SUPPORT | YOUR CALL | REJECTED | WICK SHARE | 62% | BODY CLOSES 1H · 4H | 3 · 1 | VISITS IN 5 DAYS | 2 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | LOCKED | 03:00 · $76,000.08 | TURNS AT | $75,676.85 | TH",
+    "karne-ara": "iOS VITRIN · karne-ara · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | WAITING | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 2 | REACHED BY PRICE | 1 | READ RIGHT | 1 / 1 | REJECTED → TURNED | 1 / 1 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | Round close | OPEN | The sentence comes after a 3-zone round. | ALL ROUNDS | 2 called · 1 scored · 1 right | READ RESULTS | READ RI",
+    "karne-bitti": "iOS VITRIN · karne-bitti · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | THROUGH | WRONG | S3 | ACCEPTED | 31% | NO REACTION | RIGHT | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 3 | READ RIGHT | 2 / 3 | REJECTED → TURNED | 1 / 2 | ACCEPTED → NO TURN | 1 / 1 | ATR AT LOCK · AVG | $319.28 | Round close | DAILY STREAK | ALL ROUNDS | 6 called · 5 scored · 3 right | AFT",
+    "karne-az": "iOS VITRIN · karne-az · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | THROUGH | WRONG | S3 | ACCEPTED | 62% | VOID · NO DATA | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 2 | READ RIGHT | 1 / 2 | REJECTED → TURNED | 1 / 2 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | VOID | 1 | S3: no trade record for its touch. VOID, no points. | Round close | DAILY ",
+    "karne-sure": "iOS VITRIN · karne-sure · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | WAITING | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 2 | REACHED BY PRICE | 1 | READ RIGHT | 1 / 1 | REJECTED → TURNED | 1 / 1 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | Round close | EXPIRED | Round closed with 2/3 zones: no new zone for 14 days. No streak. | ALL ROUNDS | 2 called · 1 scored · 1 ri",
+    "karne-void": "iOS VITRIN · karne-void · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | VOID · NO DATA | — | R2 | REJECTED | 62% | VOID · NO DATA | — | S3 | ACCEPTED | 62% | VOID · NO DATA | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 0 | READ RIGHT | — | REJECTED → TURNED | — | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | VOID | 3 | S1: no trade record for its touch. VOID, no points. | R2: no trade record",
+    "cut": [],
+    "longTasks": [
+      67
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "chart": "LIVE · BTCUSDT 1h (local API) · 1H / 4H picker · no band: the fixture zones are at $97k, off today's axis | 1SA | 4SA | \t | \t | \t | \t",
+    "taslak": "iOS VITRIN · taslak · the draft card (the server preview: range · side · height) | DESTEK | $75.149,11 – $75.358,35 | 0,66 ATR yükseklik | Fiyat bu seviyeye daha önce nasıl davrandı? | KABUL | RET | YENİDEN",
+    "ret": "iOS VITRIN · ret · the draft refused by the server (buttons off, REDRAW on) | DİRENÇ | $75.149,11 – $75.358,35 | 0,66 ATR yükseklik | Fiyat 5 gündür buraya gelmedi. Uğradığı bir seviyeyi işaretle. | KABUL | RET | YENİDEN",
+    "paneller": "iOS VITRIN · bos · hazir-degil · cevrimdisi · kayit · yukleniyor — the panel modes | Eski bir tepe ya da dibin üstünde sürükle, sonra okumanı seç. | 3 YUVADAN 3 BOŞ | 21 kapanmış mum ve ATR bekleniyor. | ÇEVRİMDIŞI. Kilitli bölgeler puanını korur: kaçan aralık veri dönünce gerçek kayıttan doldurulur. | Kaçan aralık işlem kaydından dolduruluyor. Bölgeler bekliyor. | Canlı veriye bağlanıyor…",
+    "bekliyor": "iOS VITRIN · bekliyor · the zone list + «Your read» (waiting) | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | Okuman | BEKLİYOR | S1 · DESTEK | OKUMAN | RET | FİTİL PAYI | %62 | GÖVDE KAPANIŞI 1SA · 4SA | 3 · 1 | 5 GÜNDE ZİYARET | 2 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KİLİT | 03:00 · $76.000,08 | DÖNME EŞİĞİ | $75.676,85 | GEÇME KAPANIŞI | $75.149,11 | Döndü: 6 mum içinde 1 ATR geri. Geçti: önce uzak kenarın ötesinde ",
+    "puanlaniyor": "iOS VITRIN · puanlaniyor · scoring | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | R2 | KABUL | PUANLANIYOR | BÖLGE R2 | $76.657,51 – $76.874,10 | PUANLANIYOR · 3/6 MUM | R2 $76.661,76 seviyesinde değdi. Sonraki 6 mumda puanlanıyor. | Okuman | PUANLANIYOR | R2 · DİRENÇ | OKUMAN | KABUL | FİTİL PAYI | — | GÖVDE KAPANIŞI 1SA · 4SA | 0 · 0 | 5 GÜNDE ZİYARET | 1 | KENARDAN GERİ HAREKET | 0,29 / 1,00 ATR | DEĞDİ | 05:00 · $76.66",
+    "void": "iOS VITRIN · void | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | S2 | KABUL | VOID · VERİ YOK | BÖLGE S2 | $75.149,11 – $75.358,35 | S2: değme anının işlem kaydı yok. VOID, puan yok. | Okuman | BEKLİYOR | S1 · DESTEK | OKUMAN | RET | FİTİL PAYI | %62 | GÖVDE KAPANIŞI 1SA · 4SA | 3 · 1 | 5 GÜNDE ZİYARET | 2 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KİLİT | 03:00 · $76.000,08 | DÖNME EŞİĞİ | $75.676,85 | GEÇME KAPANIŞI | $75",
+    "karne-ara": "iOS VITRIN · karne-ara · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | BEKLİYOR | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 2 | FİYAT ULAŞTI | 1 | DOĞRU OKUMA | 1 / 1 | RET → DÖNDÜ | 1 / 1 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | AÇIK | Cümle 3 bölgelik turdan sonra gelir. | TÜM TURLAR | 2 okundu · 1 puanlandı · 1 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | ORT. FİTİL P",
+    "karne-bitti": "iOS VITRIN · karne-bitti · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | GEÇTİ | YANLIŞ | S3 | KABUL | %31 | TEPKİSİZ | DOĞRU | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 3 | DOĞRU OKUMA | 2 / 3 | RET → DÖNDÜ | 1 / 2 | KABUL → DÖNMEDİ | 1 / 1 | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 6 okundu · 5 puanlandı · 3 doğru | 5 PUANLANMIŞ BÖLGEDEN SONRA | DOĞ",
+    "karne-az": "iOS VITRIN · karne-az · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | GEÇTİ | YANLIŞ | S3 | KABUL | %62 | VOID · VERİ YOK | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 2 | DOĞRU OKUMA | 1 / 2 | RET → DÖNDÜ | 1 / 2 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | VOID | 1 | S3: değme anının işlem kaydı yok. VOID, puan yok. | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 3 okundu ",
+    "karne-sure": "iOS VITRIN · karne-sure · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | BEKLİYOR | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 2 | FİYAT ULAŞTI | 1 | DOĞRU OKUMA | 1 / 1 | RET → DÖNDÜ | 1 / 1 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | SÜRESİ DOLDU | Tur 2/3 bölgeyle kapandı: 14 gündür yeni bölge yok. Daily Streak vermez. | TÜM TURLAR | 2 okundu · 1 puanlandı · 1 doğru | OKU",
+    "karne-void": "iOS VITRIN · karne-void · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | VOID · VERİ YOK | — | R2 | RET | %62 | VOID · VERİ YOK | — | S3 | KABUL | %62 | VOID · VERİ YOK | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 0 | DOĞRU OKUMA | — | RET → DÖNDÜ | — | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | VOID | 3 | S1: değme anının işlem kaydı yok. VOID, puan yok. | R2: değme anının işlem kaydı yok. VOID, puan yo",
+    "cut": [],
+    "longTasks": [
+      61
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "chart": "LIVE · BTCUSDT 1h (local API) · 1H / 4H picker · no band: the fixture zones are at $97k, off today's axis | 1H | 4H | \t | \t | \t | \t",
+    "taslak": "iOS VITRIN · taslak · the draft card (the server preview: range · side · height) | SUPPORT | $75,149.11 – $75,358.35 | 0.66 ATR tall | How did price treat this level before? | ACCEPTED | REJECTED | REDRAW",
+    "ret": "iOS VITRIN · ret · the draft refused by the server (buttons off, REDRAW on) | RESISTANCE | $75,149.11 – $75,358.35 | 0.66 ATR tall | Price has not been here in 5 days. Mark a level it visited. | ACCEPTED | REJECTED | REDRAW",
+    "paneller": "iOS VITRIN · bos · hazir-degil · cevrimdisi · kayit · yukleniyor — the panel modes | Drag over a past high or low to mark it, then call it. | 3 OF 3 SLOTS FREE | Waiting for 21 closed candles and ATR. | OFFLINE. Locked zones keep their score: the missed stretch is filled from the real record when data returns. | Missed stretch is being filled from the trade record. Zones wait. | Connecting to live data…",
+    "bekliyor": "iOS VITRIN · bekliyor · the zone list + «Your read» (waiting) | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | Your read | WAITING | S1 · SUPPORT | YOUR CALL | REJECTED | WICK SHARE | 62% | BODY CLOSES 1H · 4H | 3 · 1 | VISITS IN 5 DAYS | 2 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | LOCKED | 03:00 · $76,000.08 | TURNS AT | $75,676.85 | THROUGH IF A CLOSE PASSES | $75,149.11 | Turned: 1 ATR back within 6 candles. Thr",
+    "puanlaniyor": "iOS VITRIN · puanlaniyor · scoring | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | R2 | ACCEPTED | SCORING | ZONE R2 | $76,657.51 – $76,874.10 | SCORING · 3/6 CANDLES | R2 touched at $76,661.76. Scoring over the next 6 candles. | Your read | SCORING | R2 · RESISTANCE | YOUR CALL | ACCEPTED | WICK SHARE | — | BODY CLOSES 1H · 4H | 0 · 0 | VISITS IN 5 DAYS | 1 | MOVE BACK FROM THE EDGE | 0.29 / 1.00 ATR | TOUCHED | 05:0",
+    "void": "iOS VITRIN · void | S1 | REJECTED | WAITING | ZONE S1 | $75,149.11 – $75,358.35 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | TIME LEFT · 0:00 | S2 | ACCEPTED | VOID · NO DATA | ZONE S2 | $75,149.11 – $75,358.35 | S2: no trade record for its touch. VOID, no points. | Your read | WAITING | S1 · SUPPORT | YOUR CALL | REJECTED | WICK SHARE | 62% | BODY CLOSES 1H · 4H | 3 · 1 | VISITS IN 5 DAYS | 2 | DISTANCE TO FIRST TOUCH | 2.01 ATR · $642 | LOCKED | 03:00 · $76,000.08 | TURNS AT | $75,676.85 | TH",
+    "karne-ara": "iOS VITRIN · karne-ara · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | WAITING | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 2 | REACHED BY PRICE | 1 | READ RIGHT | 1 / 1 | REJECTED → TURNED | 1 / 1 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | Round close | OPEN | The sentence comes after a 3-zone round. | ALL ROUNDS | 2 called · 1 scored · 1 right | READ RESULTS | READ RI",
+    "karne-bitti": "iOS VITRIN · karne-bitti · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | THROUGH | WRONG | S3 | ACCEPTED | 31% | NO REACTION | RIGHT | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 3 | READ RIGHT | 2 / 3 | REJECTED → TURNED | 1 / 2 | ACCEPTED → NO TURN | 1 / 1 | ATR AT LOCK · AVG | $319.28 | Round close | DAILY STREAK | ALL ROUNDS | 6 called · 5 scored · 3 right | AFT",
+    "karne-az": "iOS VITRIN · karne-az · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | THROUGH | WRONG | S3 | ACCEPTED | 62% | VOID · NO DATA | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 2 | READ RIGHT | 1 / 2 | REJECTED → TURNED | 1 / 2 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | VOID | 1 | S3: no trade record for its touch. VOID, no points. | Round close | DAILY ",
+    "karne-sure": "iOS VITRIN · karne-sure · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | TURNED | RIGHT | R2 | REJECTED | 62% | WAITING | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 2 | REACHED BY PRICE | 1 | READ RIGHT | 1 / 1 | REJECTED → TURNED | 1 / 1 | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | Round close | EXPIRED | Round closed with 2/3 zones: no new zone for 14 days. No streak. | ALL ROUNDS | 2 called · 1 scored · 1 ri",
+    "karne-void": "iOS VITRIN · karne-void · the scorecard (Server functions) | SCORECARD | i | Your reads | ZONE | CALL | WICK | RESULT | S1 | REJECTED | 62% | VOID · NO DATA | — | R2 | REJECTED | 62% | VOID · NO DATA | — | S3 | ACCEPTED | 62% | VOID · NO DATA | — | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | 3 | REACHED BY PRICE | 0 | READ RIGHT | — | REJECTED → TURNED | — | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | $319.28 | VOID | 3 | S1: no trade record for its touch. VOID, no points. | R2: no trade record",
+    "cut": [],
+    "longTasks": [
+      60
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "chart": "LIVE · BTCUSDT 1h (local API) · 1H / 4H picker · no band: the fixture zones are at $97k, off today's axis | 1SA | 4SA | \t | \t | \t | \t",
+    "taslak": "iOS VITRIN · taslak · the draft card (the server preview: range · side · height) | DESTEK | $75.149,11 – $75.358,35 | 0,66 ATR yükseklik | Fiyat bu seviyeye daha önce nasıl davrandı? | KABUL | RET | YENİDEN",
+    "ret": "iOS VITRIN · ret · the draft refused by the server (buttons off, REDRAW on) | DİRENÇ | $75.149,11 – $75.358,35 | 0,66 ATR yükseklik | Fiyat 5 gündür buraya gelmedi. Uğradığı bir seviyeyi işaretle. | KABUL | RET | YENİDEN",
+    "paneller": "iOS VITRIN · bos · hazir-degil · cevrimdisi · kayit · yukleniyor — the panel modes | Eski bir tepe ya da dibin üstünde sürükle, sonra okumanı seç. | 3 YUVADAN 3 BOŞ | 21 kapanmış mum ve ATR bekleniyor. | ÇEVRİMDIŞI. Kilitli bölgeler puanını korur: kaçan aralık veri dönünce gerçek kayıttan doldurulur. | Kaçan aralık işlem kaydından dolduruluyor. Bölgeler bekliyor. | Canlı veriye bağlanıyor…",
+    "bekliyor": "iOS VITRIN · bekliyor · the zone list + «Your read» (waiting) | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | Okuman | BEKLİYOR | S1 · DESTEK | OKUMAN | RET | FİTİL PAYI | %62 | GÖVDE KAPANIŞI 1SA · 4SA | 3 · 1 | 5 GÜNDE ZİYARET | 2 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KİLİT | 03:00 · $76.000,08 | DÖNME EŞİĞİ | $75.676,85 | GEÇME KAPANIŞI | $75.149,11 | Döndü: 6 mum içinde 1 ATR geri. Geçti: önce uzak kenarın ötesinde ",
+    "puanlaniyor": "iOS VITRIN · puanlaniyor · scoring | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | R2 | KABUL | PUANLANIYOR | BÖLGE R2 | $76.657,51 – $76.874,10 | PUANLANIYOR · 3/6 MUM | R2 $76.661,76 seviyesinde değdi. Sonraki 6 mumda puanlanıyor. | Okuman | PUANLANIYOR | R2 · DİRENÇ | OKUMAN | KABUL | FİTİL PAYI | — | GÖVDE KAPANIŞI 1SA · 4SA | 0 · 0 | 5 GÜNDE ZİYARET | 1 | KENARDAN GERİ HAREKET | 0,29 / 1,00 ATR | DEĞDİ | 05:00 · $76.66",
+    "void": "iOS VITRIN · void | S1 | RET | BEKLİYOR | BÖLGE S1 | $75.149,11 – $75.358,35 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KALAN SÜRE · 0:00 | S2 | KABUL | VOID · VERİ YOK | BÖLGE S2 | $75.149,11 – $75.358,35 | S2: değme anının işlem kaydı yok. VOID, puan yok. | Okuman | BEKLİYOR | S1 · DESTEK | OKUMAN | RET | FİTİL PAYI | %62 | GÖVDE KAPANIŞI 1SA · 4SA | 3 · 1 | 5 GÜNDE ZİYARET | 2 | İLK DEĞMEYE UZAKLIK | 2,01 ATR · $642 | KİLİT | 03:00 · $76.000,08 | DÖNME EŞİĞİ | $75.676,85 | GEÇME KAPANIŞI | $75",
+    "karne-ara": "iOS VITRIN · karne-ara · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | BEKLİYOR | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 2 | FİYAT ULAŞTI | 1 | DOĞRU OKUMA | 1 / 1 | RET → DÖNDÜ | 1 / 1 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | AÇIK | Cümle 3 bölgelik turdan sonra gelir. | TÜM TURLAR | 2 okundu · 1 puanlandı · 1 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | ORT. FİTİL P",
+    "karne-bitti": "iOS VITRIN · karne-bitti · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | GEÇTİ | YANLIŞ | S3 | KABUL | %31 | TEPKİSİZ | DOĞRU | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 3 | DOĞRU OKUMA | 2 / 3 | RET → DÖNDÜ | 1 / 2 | KABUL → DÖNMEDİ | 1 / 1 | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 6 okundu · 5 puanlandı · 3 doğru | 5 PUANLANMIŞ BÖLGEDEN SONRA | DOĞ",
+    "karne-az": "iOS VITRIN · karne-az · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | GEÇTİ | YANLIŞ | S3 | KABUL | %62 | VOID · VERİ YOK | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 2 | DOĞRU OKUMA | 1 / 2 | RET → DÖNDÜ | 1 / 2 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | VOID | 1 | S3: değme anının işlem kaydı yok. VOID, puan yok. | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 3 okundu ",
+    "karne-sure": "iOS VITRIN · karne-sure · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | DÖNDÜ | DOĞRU | R2 | RET | %62 | BEKLİYOR | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 2 | FİYAT ULAŞTI | 1 | DOĞRU OKUMA | 1 / 1 | RET → DÖNDÜ | 1 / 1 | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | Tur kapanışı | SÜRESİ DOLDU | Tur 2/3 bölgeyle kapandı: 14 gündür yeni bölge yok. Daily Streak vermez. | TÜM TURLAR | 2 okundu · 1 puanlandı · 1 doğru | OKU",
+    "karne-void": "iOS VITRIN · karne-void · the scorecard (Server functions) | KARNE | i | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | S1 | RET | %62 | VOID · VERİ YOK | — | R2 | RET | %62 | VOID · VERİ YOK | — | S3 | KABUL | %62 | VOID · VERİ YOK | — | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | 3 | FİYAT ULAŞTI | 0 | DOĞRU OKUMA | — | RET → DÖNDÜ | — | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | $319,28 | VOID | 3 | S1: değme anının işlem kaydı yok. VOID, puan yok. | R2: değme anının işlem kaydı yok. VOID, puan yo",
+    "cut": [],
+    "longTasks": [
+      60
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "candles": [
+      "40"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 1
+  },
+  {
+    "name": "pilot-p17",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "Drag over a past high or low to mark it, then call it. | 3 OF 3 SLOTS FREE",
+    "list": "NO ZONES YET | Your called zones and their distance to price show here.",
+    "f3": "NO ZONE YET | Your read | — | Mark a past level on the live chart and call it. Its history is measured here when you lock. | YOUR CALL | — | WICK SHARE | — | BODY CLOSES 1H · 4H | — | VISITS IN 5 DAYS | — | TOUCHED | — | CANDLE | — | TURNS AT | — | THROUGH IF A CLOSE PASSES | — | Turned: 1 ATR back within 6 candles. Through: a close past the far edge first.",
+    "f4": "NO ROUND YET | Your reads | ZONE | CALL | WICK | RESULT | ✓ | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | — | REACHED BY PRICE | — | READ RIGHT | — | REJECTED → TURNED | — | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | — | Round close | — | Closes when all 3 zones are scored or expire. | ALL ROUNDS | —",
+    "f5": "READ RESULTS | READ RIGHT | — | AVG WICK SHARE | — | AVG VISITS | — | NEVER REACHED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored zones, from your own reads. Scored so far: 0. | READ THE NEXT LEVEL | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "pilot-p17",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "Eski bir tepe ya da dibin üstünde sürükle, sonra okumanı seç. | 3 YUVADAN 3 BOŞ",
+    "list": "HENÜZ BÖLGE YOK | Okuduğun bölgeler ve fiyata uzaklıkları burada görünür.",
+    "f3": "HENÜZ BÖLGE YOK | Okuman | — | Canlı grafikte eski bir seviye işaretle ve oku. Kilitlediğin an geçmişi burada ölçülür. | OKUMAN | — | FİTİL PAYI | — | GÖVDE KAPANIŞI 1SA · 4SA | — | 5 GÜNDE ZİYARET | — | DEĞDİ | — | MUM | — | DÖNME EŞİĞİ | — | GEÇME KAPANIŞI | — | Döndü: 6 mum içinde 1 ATR geri. Geçti: önce uzak kenarın ötesinde kapanış.",
+    "f4": "HENÜZ TUR YOK | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | ✓ | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | — | FİYAT ULAŞTI | — | DOĞRU OKUMA | — | RET → DÖNDÜ | — | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | — | Tur kapanışı | — | 3 bölge de puanlanınca ya da süresi dolunca kapanır. | TÜM TURLAR | —",
+    "f5": "OKUMA SONUÇLARI | DOĞRU OKUMA | — | ORT. FİTİL PAYI | — | ORT. ZİYARET | — | HİÇ ULAŞILMADI | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış bölgeden sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 0. | SIRADAKİ SEVİYEYİ OKU | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  },
+  {
+    "name": "pilot-p17",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "Drag over a past high or low to mark it, then call it. | 3 OF 3 SLOTS FREE",
+    "list": "NO ZONES YET | Your called zones and their distance to price show here.",
+    "f3": "NO ZONE YET | Your read | — | Mark a past level on the live chart and call it. Its history is measured here when you lock. | YOUR CALL | — | WICK SHARE | — | BODY CLOSES 1H · 4H | — | VISITS IN 5 DAYS | — | TOUCHED | — | CANDLE | — | TURNS AT | — | THROUGH IF A CLOSE PASSES | — | Turned: 1 ATR back within 6 candles. Through: a close past the far edge first.",
+    "f4": "NO ROUND YET | Your reads | ZONE | CALL | WICK | RESULT | ✓ | WICK SHARE AT LOCK, 5 DAYS OF 1H | CALLED | — | REACHED BY PRICE | — | READ RIGHT | — | REJECTED → TURNED | — | ACCEPTED → NO TURN | — | ATR AT LOCK · AVG | — | Round close | — | Closes when all 3 zones are scored or expire. | ALL ROUNDS | —",
+    "f5": "READ RESULTS | READ RIGHT | — | AVG WICK SHARE | — | AVG VISITS | — | NEVER REACHED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored zones, from your own reads. Scored so far: 0. | READ THE NEXT LEVEL | Education · VIRTUAL $ · not investment advice"
+  },
+  {
+    "name": "pilot-p17",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "Eski bir tepe ya da dibin üstünde sürükle, sonra okumanı seç. | 3 YUVADAN 3 BOŞ",
+    "list": "HENÜZ BÖLGE YOK | Okuduğun bölgeler ve fiyata uzaklıkları burada görünür.",
+    "f3": "HENÜZ BÖLGE YOK | Okuman | — | Canlı grafikte eski bir seviye işaretle ve oku. Kilitlediğin an geçmişi burada ölçülür. | OKUMAN | — | FİTİL PAYI | — | GÖVDE KAPANIŞI 1SA · 4SA | — | 5 GÜNDE ZİYARET | — | DEĞDİ | — | MUM | — | DÖNME EŞİĞİ | — | GEÇME KAPANIŞI | — | Döndü: 6 mum içinde 1 ATR geri. Geçti: önce uzak kenarın ötesinde kapanış.",
+    "f4": "HENÜZ TUR YOK | Okumaların | BÖLGE | OKUMA | FİTİL | SONUÇ | ✓ | FİTİL PAYI KİLİTTE, 5 GÜN 1SA | OKUNAN | — | FİYAT ULAŞTI | — | DOĞRU OKUMA | — | RET → DÖNDÜ | — | KABUL → DÖNMEDİ | — | KİLİTTE ATR · ORT. | — | Tur kapanışı | — | 3 bölge de puanlanınca ya da süresi dolunca kapanır. | TÜM TURLAR | —",
+    "f5": "OKUMA SONUÇLARI | DOĞRU OKUMA | — | ORT. FİTİL PAYI | — | ORT. ZİYARET | — | HİÇ ULAŞILMADI | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış bölgeden sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 0. | SIRADAKİ SEVİYEYİ OKU | Eğitim · SANAL $ · yatırım tavsiyesi değil"
+  }
+]
