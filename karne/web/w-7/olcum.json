@@ -1,0 +1,252 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "steps": [
+      {
+        "step": "defaults",
+        "text": "OPEN LONG 25x",
+        "disabled": false,
+        "size": "SIZE $2,500.00 · 0.0293 BTC",
+        "liq": "LIQ $82,158.94 · 3.62% · 7.3 ATR"
+      },
+      {
+        "step": "SHORT",
+        "text": "OPEN SHORT 25x",
+        "disabled": true,
+        "size": "SIZE —",
+        "liq": "LIQ —"
+      },
+      {
+        "step": "$250",
+        "text": "OPEN SHORT 25x",
+        "disabled": true,
+        "size": "SIZE —",
+        "liq": "LIQ —"
+      },
+      {
+        "step": "slider right end",
+        "text": "OPEN SHORT 50x",
+        "disabled": false,
+        "size": "SIZE $12,500.00 · 0.1466 BTC",
+        "liq": "LIQ $86,598.30 · 1.59% · 3.2 ATR"
+      }
+    ],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "position": "LONG | BTC 50x | ISOLATED | i | +$55.98 | ENTRY | $85,239.90 | LIQ | $77,024.01 | MARK PRICE | $86,375.30 | MARGIN | $100.00 | FEE · 0.1% | -$10.07 | TO LIQUIDATION | 2.90% | 5.9 ATR | LIQ | 1 | 3 | 6+ ATR | FUNDING | $0.00 · next in 03:34 | LEVERAGE | 10x | Size stays. Margin moves in or out. | CLOSE POSITION",
+    "offline": "LONG | BTC 50x | ISOLATED | i | — | ENTRY | $85,239.90 | LIQ | $83,870.58 | MARK PRICE | — | MARGIN | $100.00 | FEE · 0.1% | — | TO LIQUIDATION | — | LIQ | 1 | 3 | 6+ ATR | Price feed offline. Distance paused. | FUNDING | $0.00 · next in 03:34 | LEVERAGE | 50x | Size stays. Margin moves in or out. | CLOSE POSITION | Price feed offline. Distance paused.",
+    "liquidating": "SHORT | BTC 50x | ISOLATED | i | -$105.00 | ENTRY | $64,000.00 | LIQ | $65,019.92 | MARK PRICE | $65,400.00 | MARGIN | $100.00 | FEE · 0.1% | -$10.11 | TO LIQUIDATION | -0.58% | -1.2 ATR | LIQ | 1 | 3 | 6+ ATR | Mark price crossed your line. The exchange is closing it. | FUNDING | $0.00 · next in 06:40 | LEVERAGE | 50x | Size stays. Margin moves in or out. | LIQUIDATING…",
+    "funding": "iOS FIXTURE · funding rows, an hourly candle missing (ATR cut) | BTC · LAST | $64,641.50 | ATR 14 · 1H | $320.50 | ATR paused: an hourly candle is missing. | \t | \t | \t | \t | LONG | BTC 50x | ISOLATED | i | +$39.95 | ENTRY | $64,000.00 | LIQ | $62,971.89 | MARK PRICE | $64,640.00 | MARGIN | $100.00 | FEE · 0.1% | -$10.05 | TO LIQUIDATION | 2.58% | 5.2 ATR | LIQ | 1 | 3 | 6+ ATR | FUNDING | -$1.25 · next in 08:06 | LEVERAGE | 50x | Size stays. Margin moves in or out. | CLOSE POSITION",
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "steps": [
+      {
+        "step": "defaults",
+        "text": "LONG 25x AÇ",
+        "disabled": false,
+        "size": "BÜYÜKLÜK $2.500,00 · 0,0293 BTC",
+        "liq": "LİK $82.158,94 · %3,62 · 7,3 ATR"
+      },
+      {
+        "step": "SHORT",
+        "text": "SHORT 25x AÇ",
+        "disabled": true,
+        "size": "BÜYÜKLÜK —",
+        "liq": "LİK —"
+      },
+      {
+        "step": "$250",
+        "text": "SHORT 25x AÇ",
+        "disabled": true,
+        "size": "BÜYÜKLÜK —",
+        "liq": "LİK —"
+      },
+      {
+        "step": "slider right end",
+        "text": "SHORT 50x AÇ",
+        "disabled": false,
+        "size": "BÜYÜKLÜK $12.500,00 · 0,1466 BTC",
+        "liq": "LİK $86.598,30 · %1,59 · 3,2 ATR"
+      }
+    ],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "position": "LONG | BTC 50x | İZOLE | i | +$55,98 | GİRİŞ | $85.239,90 | LİK | $77.024,01 | MARK FİYATI | $86.375,30 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,07 | LİKİDASYONA | %2,90 | 5,9 ATR | LİK | 1 | 3 | 6+ ATR | FONLAMA | $0,00 · sıradakine 03:34 | KALDIRAÇ | 10x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT",
+    "offline": "LONG | BTC 50x | İZOLE | i | — | GİRİŞ | $85.239,90 | LİK | $83.870,58 | MARK FİYATI | — | TEMİNAT | $100,00 | ÜCRET · %0,1 | — | LİKİDASYONA | — | LİK | 1 | 3 | 6+ ATR | Fiyat akışı yok. Mesafe durakladı. | FONLAMA | $0,00 · sıradakine 03:34 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT | Fiyat akışı yok. Mesafe durakladı.",
+    "liquidating": "SHORT | BTC 50x | İZOLE | i | -$105,00 | GİRİŞ | $64.000,00 | LİK | $65.019,92 | MARK FİYATI | $65.400,00 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,11 | LİKİDASYONA | -%0,58 | -1,2 ATR | LİK | 1 | 3 | 6+ ATR | Mark fiyatı çizgini geçti. Borsa pozisyonu kapatıyor. | FONLAMA | $0,00 · sıradakine 06:40 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | LİKİDE EDİLİYOR…",
+    "funding": "iOS FIXTURE · funding rows, an hourly candle missing (ATR cut) | BTC · SON | $64.641,50 | ATR 14 · 1SA | $320,50 | ATR durdu: bir saatlik mum eksik. | \t | \t | \t | \t | LONG | BTC 50x | İZOLE | i | +$39,95 | GİRİŞ | $64.000,00 | LİK | $62.971,89 | MARK FİYATI | $64.640,00 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,05 | LİKİDASYONA | %2,58 | 5,2 ATR | LİK | 1 | 3 | 6+ ATR | FONLAMA | -$1,25 · sıradakine 08:06 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT",
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "steps": [
+      {
+        "step": "defaults",
+        "text": "OPEN LONG 25x",
+        "disabled": false,
+        "size": "SIZE $2,500.00 · 0.0293 BTC",
+        "liq": "LIQ $82,158.94 · 3.62% · 7.3 ATR"
+      },
+      {
+        "step": "SHORT",
+        "text": "OPEN SHORT 25x",
+        "disabled": true,
+        "size": "SIZE —",
+        "liq": "LIQ —"
+      },
+      {
+        "step": "$250",
+        "text": "OPEN SHORT 25x",
+        "disabled": true,
+        "size": "SIZE —",
+        "liq": "LIQ —"
+      },
+      {
+        "step": "slider right end",
+        "text": "OPEN SHORT 50x",
+        "disabled": false,
+        "size": "SIZE $12,500.00 · 0.1466 BTC",
+        "liq": "LIQ $86,598.30 · 1.59% · 3.2 ATR"
+      }
+    ],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "position": "LONG | BTC 50x | ISOLATED | i | +$55.98 | ENTRY | $85,239.90 | LIQ | $77,024.01 | MARK PRICE | $86,375.30 | MARGIN | $100.00 | FEE · 0.1% | -$10.07 | TO LIQUIDATION | 2.90% | 5.9 ATR | LIQ | 1 | 3 | 6+ ATR | FUNDING | $0.00 · next in 03:34 | LEVERAGE | 10x | Size stays. Margin moves in or out. | CLOSE POSITION",
+    "offline": "LONG | BTC 50x | ISOLATED | i | — | ENTRY | $85,239.90 | LIQ | $83,870.58 | MARK PRICE | — | MARGIN | $100.00 | FEE · 0.1% | — | TO LIQUIDATION | — | LIQ | 1 | 3 | 6+ ATR | Price feed offline. Distance paused. | FUNDING | $0.00 · next in 03:34 | LEVERAGE | 50x | Size stays. Margin moves in or out. | CLOSE POSITION | Price feed offline. Distance paused.",
+    "liquidating": "SHORT | BTC 50x | ISOLATED | i | -$105.00 | ENTRY | $64,000.00 | LIQ | $65,019.92 | MARK PRICE | $65,400.00 | MARGIN | $100.00 | FEE · 0.1% | -$10.11 | TO LIQUIDATION | -0.58% | -1.2 ATR | LIQ | 1 | 3 | 6+ ATR | Mark price crossed your line. The exchange is closing it. | FUNDING | $0.00 · next in 06:40 | LEVERAGE | 50x | Size stays. Margin moves in or out. | LIQUIDATING…",
+    "funding": "iOS FIXTURE · funding rows, an hourly candle missing (ATR cut) | BTC · LAST | $64,641.50 | ATR 14 · 1H | $320.50 | ATR paused: an hourly candle is missing. | \t | \t | \t | \t | LONG | BTC 50x | ISOLATED | i | +$39.95 | ENTRY | $64,000.00 | LIQ | $62,971.89 | MARK PRICE | $64,640.00 | MARGIN | $100.00 | FEE · 0.1% | -$10.05 | TO LIQUIDATION | 2.58% | 5.2 ATR | LIQ | 1 | 3 | 6+ ATR | FUNDING | -$1.25 · next in 08:06 | LEVERAGE | 50x | Size stays. Margin moves in or out. | CLOSE POSITION",
+    "longTasks": [
+      51
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "steps": [
+      {
+        "step": "defaults",
+        "text": "LONG 25x AÇ",
+        "disabled": false,
+        "size": "BÜYÜKLÜK $2.500,00 · 0,0293 BTC",
+        "liq": "LİK $82.158,94 · %3,62 · 7,3 ATR"
+      },
+      {
+        "step": "SHORT",
+        "text": "SHORT 25x AÇ",
+        "disabled": true,
+        "size": "BÜYÜKLÜK —",
+        "liq": "LİK —"
+      },
+      {
+        "step": "$250",
+        "text": "SHORT 25x AÇ",
+        "disabled": true,
+        "size": "BÜYÜKLÜK —",
+        "liq": "LİK —"
+      },
+      {
+        "step": "slider right end",
+        "text": "SHORT 50x AÇ",
+        "disabled": false,
+        "size": "BÜYÜKLÜK $12.500,00 · 0,1466 BTC",
+        "liq": "LİK $86.598,30 · %1,59 · 3,2 ATR"
+      }
+    ],
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "position": "LONG | BTC 50x | İZOLE | i | +$55,98 | GİRİŞ | $85.239,90 | LİK | $77.024,01 | MARK FİYATI | $86.375,30 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,07 | LİKİDASYONA | %2,90 | 5,9 ATR | LİK | 1 | 3 | 6+ ATR | FONLAMA | $0,00 · sıradakine 03:34 | KALDIRAÇ | 10x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT",
+    "offline": "LONG | BTC 50x | İZOLE | i | — | GİRİŞ | $85.239,90 | LİK | $83.870,58 | MARK FİYATI | — | TEMİNAT | $100,00 | ÜCRET · %0,1 | — | LİKİDASYONA | — | LİK | 1 | 3 | 6+ ATR | Fiyat akışı yok. Mesafe durakladı. | FONLAMA | $0,00 · sıradakine 03:34 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT | Fiyat akışı yok. Mesafe durakladı.",
+    "liquidating": "SHORT | BTC 50x | İZOLE | i | -$105,00 | GİRİŞ | $64.000,00 | LİK | $65.019,92 | MARK FİYATI | $65.400,00 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,11 | LİKİDASYONA | -%0,58 | -1,2 ATR | LİK | 1 | 3 | 6+ ATR | Mark fiyatı çizgini geçti. Borsa pozisyonu kapatıyor. | FONLAMA | $0,00 · sıradakine 06:40 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | LİKİDE EDİLİYOR…",
+    "funding": "iOS FIXTURE · funding rows, an hourly candle missing (ATR cut) | BTC · SON | $64.641,50 | ATR 14 · 1SA | $320,50 | ATR durdu: bir saatlik mum eksik. | \t | \t | \t | \t | LONG | BTC 50x | İZOLE | i | +$39,95 | GİRİŞ | $64.000,00 | LİK | $62.971,89 | MARK FİYATI | $64.640,00 | TEMİNAT | $100,00 | ÜCRET · %0,1 | -$10,05 | LİKİDASYONA | %2,58 | 5,2 ATR | LİK | 1 | 3 | 6+ ATR | FONLAMA | -$1,25 · sıradakine 08:06 | KALDIRAÇ | 50x | Büyüklük sabit. Teminat girer ya da çıkar. | POZİSYONU KAPAT",
+    "longTasks": [
+      53
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "candles": [
+      "40",
+      "40",
+      "40",
+      "40",
+      "40"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 5,
+    "canvases": 35
+  },
+  {
+    "name": "pilot-p08",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "openButton": "OPEN LONG 25X"
+  },
+  {
+    "name": "pilot-p08",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "openButton": "LONG 25X AÇ"
+  },
+  {
+    "name": "pilot-p08",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "openButton": "OPEN LONG 25X"
+  },
+  {
+    "name": "pilot-p08",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "openButton": "LONG 25X AÇ"
+  }
+]

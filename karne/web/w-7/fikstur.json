@@ -1,0 +1,266 @@
+{
+ "kaynak": {
+  "server": "cf94ee4a",
+  "vektor": "tests/sk/train/vektorler/p08.json long-50x-100-tasfiye",
+  "cekildi": "2026-10-03T01:28:08.756Z",
+  "girisMs": 1790910660000,
+  "sonraMs": 1790915100000,
+  "islevler": "kalip.kayit.ts tasfiyeOnizlemesi · tasfiyeGorunurDurum · kalip/tasfiye.ts p08TurAc"
+ },
+ "constants": {
+  "FEE": {
+   "deger": 0.001,
+   "kaynakIzi": "UCT88WB1"
+  },
+  "MMR": {
+   "deger": 0.004,
+   "kaynakIzi": "MJDHV22M"
+  },
+  "BAL0": {
+   "deger": 1000,
+   "kaynakIzi": "EKFC0HVF"
+  },
+  "SYM": {
+   "deger": "BTCUSDT",
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "KALDIRAC_MIN": {
+   "deger": 1,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "KALDIRAC_MAX": {
+   "deger": 50,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "TEMINATLAR": {
+   "deger": "50,100,250",
+   "kaynakIzi": "BK69CW0G"
+  },
+  "UYARI_ATR": {
+   "deger": 1,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "ATR_N": {
+   "deger": 14,
+   "kaynakIzi": "AT5HM347"
+  },
+  "ATR_ARALIK": {
+   "deger": "1h",
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "ATR_LIMIT": {
+   "deger": 60,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "MUM_ARALIK": {
+   "deger": "1m",
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "SCALE": {
+   "deger": 6,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "MARGIN_KIPI": {
+   "deger": "ISOLATED",
+   "kaynakIzi": "LKP727M5"
+  },
+  "KALDIRAC_ADIM": {
+   "deger": 1,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "KALDIRAC_VARSAYILAN": {
+   "deger": 25,
+   "kaynakIzi": "EKAEC0EF"
+  },
+  "TEMINAT_VARSAYILAN": {
+   "deger": 100,
+   "kaynakIzi": "BK69CW0G"
+  },
+  "MINT_ATR": {
+   "deger": 3,
+   "kaynakIzi": "EKAEC0EF"
+  }
+ },
+ "kutu": {
+  "kalip": "tasfiye",
+  "dal": "acilis",
+  "secim": {
+   "yon": "long",
+   "kaldirac": 25,
+   "teminat": 100
+  },
+  "varsayilan": {
+   "yon": "long",
+   "kaldirac": 25,
+   "teminat": 100
+  },
+  "secenekler": {
+   "kaldiracMin": 1,
+   "kaldiracMax": 50,
+   "kaldiracAdim": 1,
+   "teminatlar": [
+    50,
+    100,
+    250
+   ]
+  },
+  "bakiyeP1x": 100000,
+  "buyuklukP1x": 250000,
+  "canli": {
+   "sonIslem": 85239.9,
+   "mark": 85241.8495
+  },
+  "atr": 421.2845813293046,
+  "giris": 85239.9,
+  "adet": 0.029328987950478592,
+  "tasfiyeFiyati": 82158.93975903613,
+  "acilisUcretiP1x": 250,
+  "mesafe": {
+   "yuzde": 3.6166621900476987,
+   "atr": 7.317879356600645
+  },
+  "bakiyeYeter": true,
+  "red": false
+ },
+ "kutuKisa": {
+  "kalip": "tasfiye",
+  "dal": "acilis",
+  "secim": {
+   "yon": "short",
+   "kaldirac": 50,
+   "teminat": 250
+  },
+  "varsayilan": {
+   "yon": "long",
+   "kaldirac": 25,
+   "teminat": 100
+  },
+  "secenekler": {
+   "kaldiracMin": 1,
+   "kaldiracMax": 50,
+   "kaldiracAdim": 1,
+   "teminatlar": [
+    50,
+    100,
+    250
+   ]
+  },
+  "bakiyeP1x": 100000,
+  "buyuklukP1x": 1250000,
+  "canli": {
+   "sonIslem": 85239.9,
+   "mark": 85241.8495
+  },
+  "atr": 421.2845813293046,
+  "giris": 85239.9,
+  "adet": 0.14664493975239296,
+  "tasfiyeFiyati": 86598.30478087648,
+  "acilisUcretiP1x": 1250,
+  "mesafe": {
+   "yuzde": 1.5913020292649631,
+   "atr": 3.219807562375961
+  },
+  "bakiyeYeter": true,
+  "red": false
+ },
+ "gorunur": {
+  "yon": "long",
+  "giris": 85239.9,
+  "adet": 0.058657975900957185,
+  "buyuklukP1x": 500000,
+  "tasfiyeFiyati": 83870.5843373494,
+  "kaldirac": 50,
+  "teminatP1x": 10000,
+  "markAcilis": 85241.8495,
+  "uyarildi": false,
+  "enYakinAtr": 3.2549616658738425,
+  "ogrenildi": false,
+  "funding": {
+   "netP1x": 0,
+   "teminattanP1x": 0,
+   "satirlar": [],
+   "sonrakiMs": 1790928000000
+  },
+  "atr": {
+   "deger": 421.2845813293046,
+   "kesik": false
+  },
+  "olcekAtr": 6,
+  "esikAtr": {
+   "uyari": 1,
+   "veri": 3
+  },
+  "markFiyat": 86375.29621739,
+  "sonIslem": 86366,
+  "mesafe": {
+   "yuzde": 2.8998012044285493,
+   "atr": 5.945415500698682
+  },
+  "bant": "veri",
+  "uyari": false,
+  "kzNetP1x": 5598,
+  "ucretP1x": 1007,
+  "tasfiyeBekliyor": false
+ },
+ "gorunurCanliYok": {
+  "yon": "long",
+  "giris": 85239.9,
+  "adet": 0.058657975900957185,
+  "buyuklukP1x": 500000,
+  "tasfiyeFiyati": 83870.5843373494,
+  "kaldirac": 50,
+  "teminatP1x": 10000,
+  "markAcilis": 85241.8495,
+  "uyarildi": false,
+  "enYakinAtr": 3.2549616658738425,
+  "ogrenildi": false,
+  "funding": {
+   "netP1x": 0,
+   "teminattanP1x": 0,
+   "satirlar": [],
+   "sonrakiMs": 1790928000000
+  },
+  "atr": {
+   "deger": 421.2845813293046,
+   "kesik": false
+  },
+  "olcekAtr": 6,
+  "esikAtr": {
+   "uyari": 1,
+   "veri": 3
+  },
+  "markFiyat": null,
+  "sonIslem": null,
+  "mesafe": null,
+  "bant": null,
+  "uyari": null,
+  "kzNetP1x": null,
+  "ucretP1x": null,
+  "tasfiyeBekliyor": null
+ },
+ "kaldirac": {
+  "kalip": "tasfiye",
+  "dal": "kaldirac",
+  "mevcut": {
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "tasfiyeFiyati": 83870.5843373494
+  },
+  "istenen": 10,
+  "kaldirac": 10,
+  "kisildi": false,
+  "teminatP1x": 50000,
+  "ekTeminatP1x": 40000,
+  "tasfiyeFiyati": 77024.0060240964,
+  "canli": {
+   "sonIslem": 86366,
+   "mark": 86375.29621739
+  },
+  "mesafe": {
+   "yuzde": 10.826348044883353,
+   "atr": 22.19708626360575
+  },
+  "red": false
+ },
+ "turDurum": "ACIK"
+}

@@ -1,0 +1,989 @@
+{
+ "gorunur": {
+  "canli": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "cevrimdisi": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": null,
+   "sonIslem": null,
+   "mesafe": null,
+   "bant": null,
+   "uyari": null,
+   "kzNetP1x": null,
+   "ucretP1x": null,
+   "tasfiyeBekliyor": null
+  },
+  "tasfiye": {
+   "yon": "short",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 65019.9203187251,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 65400,
+   "sonIslem": 65390,
+   "mesafe": {
+    "yuzde": -0.5811615921634604,
+    "atr": -1.1858960414193545
+   },
+   "bant": "zarar",
+   "uyari": true,
+   "kzNetP1x": -10500,
+   "ucretP1x": 1011,
+   "tasfiyeBekliyor": true
+  },
+  "funding": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": -125,
+    "teminattanP1x": 0,
+    "sonrakiMs": 1762099200000,
+    "satirlar": [
+     {
+      "anMs": 1762041600000,
+      "kayitMs": 1762041600012,
+      "oran": 0.0001,
+      "markPrice": 64000,
+      "tutarP1x": -50,
+      "teminattanP1x": 0,
+      "kaynak": "funding:1762041600000"
+     },
+     {
+      "anMs": 1762070400000,
+      "kayitMs": 1762070400009,
+      "oran": 0.00015,
+      "markPrice": 64000,
+      "tutarP1x": -75,
+      "teminattanP1x": 0,
+      "kaynak": "funding:1762070400000"
+     }
+    ]
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": true
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "atrsiz": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 1.6,
+    "atr": null
+   },
+   "bant": null,
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "yarimCanli": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": null,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  }
+ },
+ "bozuk": {
+  "yonYok": {
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "kaldiracKesirli": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 25.5,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "olcekSifir": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 0,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "esikYok": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "fundingSatirBozuk": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [
+     {
+      "anMs": 1
+     }
+    ],
+    "sonrakiMs": 1
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "fundingAniYok": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": null
+   },
+   "atr": {
+    "deger": 320.5,
+    "kesik": false
+   },
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  },
+  "atrYok": {
+   "yon": "long",
+   "giris": 64000,
+   "adet": 0.078125,
+   "buyuklukP1x": 500000,
+   "tasfiyeFiyati": 62971.8875502008,
+   "kaldirac": 50,
+   "teminatP1x": 10000,
+   "markAcilis": 64001.2,
+   "uyarildi": false,
+   "enYakinAtr": 3.1,
+   "ogrenildi": false,
+   "funding": {
+    "netP1x": 0,
+    "teminattanP1x": 0,
+    "satirlar": [],
+    "sonrakiMs": 1762070400000
+   },
+   "atr": null,
+   "olcekAtr": 6,
+   "esikAtr": {
+    "uyari": 1,
+    "veri": 3
+   },
+   "markFiyat": 64640,
+   "sonIslem": 64641.5,
+   "mesafe": {
+    "yuzde": 2.5806195077339087,
+    "atr": 5.204719032134785
+   },
+   "bant": "veri",
+   "uyari": false,
+   "kzNetP1x": 3995,
+   "ucretP1x": 1005,
+   "tasfiyeBekliyor": false
+  }
+ },
+ "onizleme": {
+  "acilis": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "acilisOff": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": null,
+   "atr": null,
+   "giris": null,
+   "adet": null,
+   "tasfiyeFiyati": null,
+   "acilisUcretiP1x": null,
+   "mesafe": null,
+   "bakiyeYeter": null,
+   "red": null
+  },
+  "acilisYetmez": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 50,
+    "teminat": 250
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": false,
+   "red": false
+  },
+  "acilisBir": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 1,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 0,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 100,
+    "atr": 64.2
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "acilisRed": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": false,
+   "red": true
+  },
+  "kisildi": {
+   "kalip": "tasfiye",
+   "dal": "kaldirac",
+   "mevcut": {
+    "kaldirac": 25,
+    "teminatP1x": 10000,
+    "tasfiyeFiyati": 61686.75
+   },
+   "istenen": 1,
+   "kaldirac": 4,
+   "kisildi": true,
+   "teminatP1x": 62500,
+   "ekTeminatP1x": 52500,
+   "tasfiyeFiyati": 48192.77,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "mesafe": {
+    "yuzde": 24.9,
+    "atr": 16.0
+   },
+   "red": false
+  },
+  "red": {
+   "kalip": "tasfiye",
+   "dal": "kaldirac",
+   "mevcut": {
+    "kaldirac": 25,
+    "teminatP1x": 10000,
+    "tasfiyeFiyati": 61686.75
+   },
+   "istenen": 50,
+   "kaldirac": 50,
+   "kisildi": false,
+   "teminatP1x": 5000,
+   "ekTeminatP1x": -5000,
+   "tasfiyeFiyati": 64250,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "mesafe": null,
+   "red": true
+  },
+  "redKisildi": {
+   "kalip": "tasfiye",
+   "dal": "kaldirac",
+   "mevcut": {
+    "kaldirac": 25,
+    "teminatP1x": 10000,
+    "tasfiyeFiyati": 61686.75
+   },
+   "istenen": 1,
+   "kaldirac": 4,
+   "kisildi": true,
+   "teminatP1x": 62500,
+   "ekTeminatP1x": 52500,
+   "tasfiyeFiyati": 48192.77,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "mesafe": {
+    "yuzde": 24.9,
+    "atr": 16.0
+   },
+   "red": true
+  },
+  "markYok": {
+   "kalip": "tasfiye",
+   "dal": "kaldirac",
+   "mevcut": {
+    "kaldirac": 25,
+    "teminatP1x": 10000,
+    "tasfiyeFiyati": 61686.75
+   },
+   "istenen": 1,
+   "kaldirac": 4,
+   "kisildi": true,
+   "teminatP1x": 62500,
+   "ekTeminatP1x": 52500,
+   "tasfiyeFiyati": 48192.77,
+   "canli": null,
+   "mesafe": null,
+   "red": null
+  },
+  "yanlisKalip": {
+   "kalip": "likidite",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "bilinmezDal": {
+   "kalip": "tasfiye",
+   "dal": "x",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     100,
+     250
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "acilisEksik": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "teminatBozuk": {
+   "kalip": "tasfiye",
+   "dal": "acilis",
+   "secim": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "varsayilan": {
+    "yon": "long",
+    "kaldirac": 25,
+    "teminat": 100
+   },
+   "secenekler": {
+    "kaldiracMin": 1,
+    "kaldiracMax": 50,
+    "kaldiracAdim": 1,
+    "teminatlar": [
+     50,
+     "x"
+    ]
+   },
+   "bakiyeP1x": 100000,
+   "buyuklukP1x": 250000,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "atr": 1000,
+   "giris": 64210.5,
+   "adet": 0.0389342,
+   "tasfiyeFiyati": 61889.3,
+   "acilisUcretiP1x": 250,
+   "mesafe": {
+    "yuzde": 3.6,
+    "atr": 2.31
+   },
+   "bakiyeYeter": true,
+   "red": false
+  },
+  "kaldiracEksik": {
+   "kalip": "tasfiye",
+   "dal": "kaldirac",
+   "mevcut": {
+    "kaldirac": 25,
+    "teminatP1x": 10000,
+    "tasfiyeFiyati": 61686.75
+   },
+   "istenen": 1,
+   "kaldirac": 4,
+   "kisildi": true,
+   "teminatP1x": 62500,
+   "tasfiyeFiyati": 48192.77,
+   "canli": {
+    "sonIslem": 64210.5,
+    "mark": 64205.2
+   },
+   "mesafe": {
+    "yuzde": 24.9,
+    "atr": 16.0
+   },
+   "red": false
+  }
+ }
+}
