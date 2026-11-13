@@ -24,7 +24,7 @@ import { parseCampaign, type Round } from '../src/api/train'
 import { readPreview, readVisible } from '../src/api/train/itki'
 import { playablePattern } from '../src/screens/train/parts'
 import { ImpulseView, awaitingCall, cardRefs, frozenCard, lessonSetup, type ImpulseViewProps } from '../src/screens/train/patterns/Impulse'
-import { P16ScorecardView } from '../src/screens/train/patterns/ImpulseParts'
+import { P16ScorecardView, placeOf } from '../src/screens/train/patterns/ImpulseParts'
 import {
   DASH,
   EMPTY,
@@ -380,6 +380,9 @@ describe('T4 doctrine', () => {
     expect(view).toContain("if (f === 'WINDOW_CLOSED') setClosedRound(r.id)")
     expect(view).not.toMatch(/left\s*[<>]=?\s*0[^.]/)
   })
+  it('OFFLINE is a failed read only: the decision\'s own refusal (kept in player.failure) does not turn the screen OFFLINE', () => {
+    expect(view).toContain('readFailed={player.failure != null && player.failure !== decisionFailure}')
+  })
   it('sound: the press is the player\'s action; an accepted pick is `open` once; tabs silent', () => {
     expect(view).toContain("if (f == null) playTrain('open')")
     expect(parts).not.toMatch(/playTrain/)
@@ -509,6 +512,10 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     const unk = iosRound('v', secildi, { state: 'VOID', result: { void: 'closed' } })
     const h = draw('en', { rounds: [unk], watch: readWatch(dolu) })
     expect(h).toMatch(/data-p16-alt="void"[^>]*>VOID</)
+  })
+  it('the round place (iOS SKTrainTurYeri = Server gecerliTurYeri): positive integers only', () => {
+    expect(placeOf({ turNo: 1, yer: 4 })).toEqual({ turNo: 1, yer: 4 })
+    expect([placeOf(null), placeOf({ turNo: 0, yer: 1 }), placeOf({ turNo: 1, yer: 1.5 }), placeOf({ turNo: '1', yer: 1 }), placeOf(7)]).toEqual([null, null, null, null, null])
   })
   it('the cards (iOS kartlar): running only; the frozen card is the scored one, else the latest ended', () => {
     const f = fromCampaign('cagri')

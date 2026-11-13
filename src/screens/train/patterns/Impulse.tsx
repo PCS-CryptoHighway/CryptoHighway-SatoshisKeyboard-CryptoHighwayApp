@@ -119,7 +119,9 @@ export function Impulse({ lesson, campaign, player }: PatternProps) {
       campaignOpen={campaign.state === 'ACIK'}
       rounds={campaign.rounds}
       watch={readWatch(campaign.watch?.p16Izleme)}
-      readFailed={player.failure != null}
+      // iOS `okumaHatasi`: only a failed READ — the player also keeps the decision's refusal in `failure` (a 409 / 400 is an
+      // answer, said above the keys), so that one never turns the screen OFFLINE.
+      readFailed={player.failure != null && player.failure !== decisionFailure}
       selected={selected}
       onSelect={setSelected}
       busy={player.busy}

@@ -124,6 +124,12 @@ export function LastImpulses({ impulses, w, timeZone }: { impulses: readonly Imp
 
 // ═══ frames 4–5 · the scorecard section (iOS SKP16Karnesi) ═══════════════════════════════════════════════════════════
 type Preview = Parameters<typeof marketOf>[0]
+/** A valid round place (positive integers, Server `gecerliTurYeri` · iOS SKTrainTurYeri); else null. */
+export function placeOf(v: unknown): { turNo: number; yer: number } | null {
+  if (v == null || typeof v !== 'object') return null
+  const { turNo, yer } = v as Record<string, unknown>
+  return Number.isSafeInteger(turNo) && Number.isSafeInteger(yer) && (turNo as number) >= 1 && (yer as number) >= 1 ? { turNo: turNo as number, yer: yer as number } : null
+}
 
 /** The scorecard section: the preview's market paths are read once while the campaign is open (Server CAMPAIGN_CLOSED on an
  *  ended one → «—»); unreadable → the table stays «—» (nothing made up). */
@@ -139,11 +145,13 @@ export function P16Scorecard({ lesson, campaign, scorecard }: PatternScorecardPr
     })
     return () => c.abort()
   }, [campaign.id, open])
+  // iOS SKKarne: the latest round place the server wrote (`gorunurDurum.turYeri`, kept on a VOID too) · ROUND (≥ 1) · the
+  // VOID rounds' `sonuc.void` (read, no count; a round without one says no reason).
   const rounds = campaign.rounds.filter((r) => r.pattern === 'itki')
-  const placeRaw = [...rounds].reverse().map((r) => r.visible?.turYeri).find((p) => p != null && typeof p === 'object') as Record<string, unknown> | undefined
-  const place = placeRaw && typeof placeRaw.turNo === 'number' && typeof placeRaw.yer === 'number' ? { turNo: placeRaw.turNo, yer: placeRaw.yer } : null
-  const roundSize = typeof lesson.constants.ROUND?.value === 'number' ? lesson.constants.ROUND.value : null
-  const voidReasons = rounds.filter((r) => r.state === 'VOID').map((r) => (typeof r.result?.void === 'string' ? r.result.void : ''))
+  const place = [...rounds].reverse().map((r) => placeOf(r.visible?.turYeri)).find((p) => p != null) ?? null
+  const size = lesson.constants.ROUND?.value
+  const roundSize = typeof size === 'number' && Number.isFinite(size) && size >= 1 ? Math.trunc(size) : null
+  const voidReasons = rounds.flatMap((r) => (r.state === 'VOID' && typeof r.result?.void === 'string' ? [r.result.void] : []))
   return <P16ScorecardView scorecard={scorecard} open={open} market={open ? marketOf(preview) : null} place={place} roundSize={roundSize} voidReasons={voidReasons} w={w} />
 }
 
