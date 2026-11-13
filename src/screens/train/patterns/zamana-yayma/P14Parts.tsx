@@ -52,7 +52,8 @@ export function GaugeStrip({ title, gauge, buyZone, start, labels = true, w }: {
   return (
     <div className="flex flex-col gap-2 rounded bg-panel2 p-3" data-p14-gauge={z ?? 'none'}>
       <div className="flex items-center gap-2">
-        <span className="min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{title}</span>
+        {/* the title wraps at phone width (iOS shrinks it on one line; the web wraps, nothing is cut — the P06 rule) */}
+        <span className="min-w-0 break-words text-[10px] tracking-[0.15em] text-amber-dim">{title}</span>
         <span className="flex-1" />
         <Badge tone={zoneTone(z)}>{zoneWord(z, w)}</Badge>
       </div>
@@ -203,7 +204,8 @@ export const gapCell = (g: P14GorunurDurum, live: boolean, l: MoneyLang): Cell =
 export const runHead = (g: P14GorunurDurum, w: Words) => [baseSymbol(g.plan.sembol), usdText(g.plan.tutar, w.lang), `${g.plan.adim} × ${intervalLabel(g.plan.aralik, w.lang)}`].join(' · ')
 
 export function P14Table({ rows, pick = null, extra = [], full = [], w }: { rows: readonly P14Row[]; pick?: P14Pick | null; extra?: readonly P14Row[]; full?: readonly { label: string; value: string }[]; w: Words }) {
-  const label = 'min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim'
+  // a row label wraps rather than cut (the TR AVG + FEE label at 375 px)
+  const label = 'min-w-0 break-words text-[10px] tracking-[0.15em] text-amber-dim'
   const c = (x: Cell) => <span className={`whitespace-nowrap text-right text-xs tabular-nums ${ROLE_CLASS[x.role]}`}>{x.text}</span>
   const line = (r: P14Row, i: number) => (
     <div key={`${r.label}·${i}`} className="contents" data-ikiplan-row>

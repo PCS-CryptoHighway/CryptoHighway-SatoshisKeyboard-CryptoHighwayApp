@@ -7,7 +7,7 @@ import { useFeedStatus } from '../../../../store/prices'
 import { palette } from '../../../../theme/palette'
 import { TrainChart, type Point, type TrainLine } from '../../chart/TrainChart'
 import { intervalOf, retryAfterMs } from '../../chart/sunum'
-import { Badge, Card, FailureLine, Row, intervalLabel, lang, lessonInfoId, useTrainWords } from '../../parts'
+import { Badge, Card, FailureLine, intervalLabel, lang, lessonInfoId, useTrainWords } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { CharacterLine } from '../../scorecard/TeacherLine'
 import { Segments } from '../../widgets/Segments'
@@ -127,8 +127,12 @@ export function SetupView(p: SetupViewProps) {
         </div>
         {field(w.t('p14.baslangic'), <Segments items={k.starts.map((x) => ({ value: x, label: startName(x, w) }))} selected={p.plan.baslangic} open={open} onSelect={p.onStart} />)}
         <div className="flex flex-col gap-1 rounded bg-panel2 p-3" data-p14-summary>
+          {/* a summary row wraps at phone width: label and value both stay whole (the TR FEE label + its long value) */}
           {p14Summary(o, w).map((r) => (
-            <Row key={r.label} label={r.label} value={r.value} valueClass={r.value === DASH ? 'text-amber-dim' : 'text-fg'} />
+            <div key={r.label} className="flex flex-wrap items-baseline justify-between gap-x-2">
+              <span className="min-w-0 break-words text-[10px] tracking-[0.15em] text-amber-dim">{r.label}</span>
+              <span className={`min-w-0 break-words text-right text-xs tabular-nums ${r.value === DASH ? 'text-amber-dim' : 'text-fg'}`}>{r.value}</span>
+            </div>
           ))}
         </div>
         {field(w.t('yayma.secim'), <Segments items={P14_PICKS.map((x) => ({ value: x, label: pickName(x, w)! }))} selected={p.pick} open={open} onSelect={p.onPick} />)}
@@ -359,7 +363,7 @@ export function RunView({ g, buyZone, feeRate, live, nowMs, busy, confirm, failu
         </div>
         {failure}
         <div className="flex items-center gap-2">
-          <span className="min-w-0 truncate text-xs text-amber-dim">{`${w.t('ikiplan.biter', { p1: momentText(g.planBitisMs, l) })} · ${startName(g.plan.baslangic, w)}`}</span>
+          <span className="min-w-0 break-words text-xs text-amber-dim">{`${w.t('ikiplan.biter', { p1: momentText(g.planBitisMs, l) })} · ${startName(g.plan.baslangic, w)}`}</span>
           <span className="flex-1" />
           <button
             type="button"
