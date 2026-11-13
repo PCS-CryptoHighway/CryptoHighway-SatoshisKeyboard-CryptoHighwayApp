@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
 import { i18n, useTranslation } from '../../i18n'
@@ -18,7 +18,13 @@ export const dollarsOf = (p1x: number) => p1x / 100
 export const usdOf = (p1x: number) => fmtUsd(p1x / 100, lang())
 // PnL: +$0.75 · -$0.75 · zero unsigned $0.00 (iOS SKSanalDolar.pnl).
 export const pnlOf = (p1x: number) => (p1x === 0 ? fmtUsd(0, lang()) : fmtSignedUsd(p1x / 100, lang()))
-export const pnlClass = (p1x: number) => (p1x > 0 ? 'text-data' : p1x < 0 ? 'text-ember' : 'text-amber')
+// X174 (iOS skParaYonRengi · RN X173): a signed amount's direction role — plus veri (text-data) · minus zarar (text-ember) ·
+// a value that prints zero at two digits soluk (text-amber-dim), never the gain colour. Read from the digits it prints
+// (whole P1X: only 0 is zero; an R multiple: |R| < 0.005), never from a raw sign alone.
+export const pnlClass = (p1x: number) => (!/[1-9]/.test(fmtNumber(Math.abs(p1x), 'en', { min: 2, max: 2 })) ? 'text-amber-dim' : p1x > 0 ? 'text-data' : 'text-ember')
+// X174 (iOS SKTrainRolSunum.seviyeRolu): a price level's role — entry veri · TP amber (text-gold) · SL zarar. A level row
+// (SL / TP with the money it would make) takes the level's colour, not the money's direction.
+export const LEVEL_CLASS = { giris: 'text-data', tp: 'text-gold', sl: 'text-ember' } as const
 
 // The candle interval's label (KARAR 58 d, iOS SKTrainZaman.aralik): "15m" → EN 15M, the unit word from the catalog
 // (trainScreen:unit.*); an unknown form stays as it is (no made-up words).

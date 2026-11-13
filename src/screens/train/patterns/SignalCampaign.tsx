@@ -12,7 +12,7 @@ import { playTrain, useOpenSignals } from '../../../store/sunucu/train'
 import { palette } from '../../../theme/palette'
 import { TrainChart, type TrainLine } from '../chart/TrainChart'
 import { intervalOf } from '../chart/sunum'
-import { Badge, Card, FailureLine, Line, Row, fmtLeft, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
+import { Badge, Card, FailureLine, LEVEL_CLASS, Line, Row, fmtLeft, intervalLabel, lang, lessonInfoId, pnlOf, usdOf, useTrainWords } from '../parts'
 import { Countdown } from '../LessonPlayer'
 import type { PatternProps } from '.'
 import { LiveResultRows } from './tp-sl-tur/P01Parts'
@@ -208,8 +208,8 @@ export function OpenTradeStrip({ round }: { round: Round }) {
       </div>
       {g?.giris && (
         <>
-          <Row label={t('trainScreen:sl')} value={fmtPrice(g.giris.sl, l)} valueClass="text-ember" />
-          <Row label={t('trainScreen:tp')} value={fmtPrice(g.giris.tp, l)} valueClass="text-gold" />
+          <Row label={t('trainScreen:sl')} value={fmtPrice(g.giris.sl, l)} valueClass={LEVEL_CLASS.sl} />
+          <Row label={t('trainScreen:tp')} value={fmtPrice(g.giris.tp, l)} valueClass={LEVEL_CLASS.tp} />
           <Row label={t('p02.risk')} value={`${pct(g.giris.riskYuzde)} · ${usdOf(g.giris.riskP1x)}`} />
         </>
       )}
@@ -300,8 +300,8 @@ function DecisionCard({ offer, info, results, open, busy, decide, reload, refusa
         </div>
         {chosen ? (
           <div className="flex flex-col gap-1">
-            <Row label={t('trainScreen:sl')} value={`${fmtPrice(chosen.sl, l)} · ${pnlOf(chosen.stopNetP1x)}`} valueClass={pnlClass(chosen.stopNetP1x)} />
-            <Row label={t('trainScreen:tp')} value={`${fmtPrice(chosen.tp, l)} · ${pnlOf(chosen.targetNetP1x)}`} valueClass={pnlClass(chosen.targetNetP1x)} />
+            <Row label={t('trainScreen:sl')} value={`${fmtPrice(chosen.sl, l)} · ${pnlOf(chosen.stopNetP1x)}`} valueClass={LEVEL_CLASS.sl} />
+            <Row label={t('trainScreen:tp')} value={`${fmtPrice(chosen.tp, l)} · ${pnlOf(chosen.targetNetP1x)}`} valueClass={LEVEL_CLASS.tp} />
             <Row label={t('etiket.ucret', { p1: usdOf(chosen.stopFeeP1x) })} />
             <Row label={upper(t('trainScreen:size'))} value={`${fmtNumber(chosen.amount, l, { min: 0, max: 5 })} · ${fmtLeverageText(chosen.leverage, l)}`} />
           </div>
