@@ -1,0 +1,667 @@
+{
+ "sunucu": "Server d5302fc7 · rejimEki.karne (kalip.kayit.ts) · vektör tests/sk/train/vektorler/p09.json (gerçek BTCUSDT 15m)",
+ "durumlar": [
+  {
+   "ad": "bos",
+   "karne": {
+    "tur": {
+     "yer": 0,
+     "kapanan": 0,
+     "boyu": 3,
+     "okumalar": [],
+     "okunan": 0,
+     "puanlanan": 0,
+     "dogru": 0,
+     "isabet": {
+      "trend": {
+       "dogru": 0,
+       "toplam": 0
+      },
+      "yatay": {
+       "dogru": 0,
+       "toplam": 0
+      }
+     },
+     "atrOrt": null,
+     "rozet": "ACIK"
+    },
+    "ders": {
+     "hazir": false,
+     "okunan": 0,
+     "puanlanan": 0,
+     "dogru": 0,
+     "bitis": {
+      "yatay": 0,
+      "trend": 0,
+      "kararsiz": 0
+     },
+     "atrOrt": null,
+     "dal": null,
+     "cumle": null,
+     "tum": {
+      "tur": 0,
+      "okunan": 0,
+      "puanlanan": 0,
+      "dogru": 0
+     }
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "tek-sure",
+   "karne": {
+    "tur": {
+     "yer": 1,
+     "kapanan": 0,
+     "boyu": 3,
+     "okumalar": [
+      {
+       "n": 1,
+       "rejim": "TREND",
+       "st": "run",
+       "ust": 80846.01,
+       "alt": 80530.5,
+       "yukseklikAtr": 2.9755298913817834,
+       "dogru": null
+      }
+     ],
+     "okunan": 1,
+     "puanlanan": 0,
+     "dogru": 0,
+     "isabet": {
+      "trend": {
+       "dogru": 0,
+       "toplam": 0
+      },
+      "yatay": {
+       "dogru": 0,
+       "toplam": 0
+      }
+     },
+     "atrOrt": 106.03489513374625,
+     "rozet": "ACIK"
+    },
+    "ders": {
+     "hazir": false,
+     "okunan": 1,
+     "puanlanan": 0,
+     "dogru": 0,
+     "bitis": {
+      "yatay": 0,
+      "trend": 0,
+      "kararsiz": 0
+     },
+     "atrOrt": null,
+     "dal": null,
+     "cumle": null,
+     "tum": {
+      "tur": 1,
+      "okunan": 1,
+      "puanlanan": 0,
+      "dogru": 0
+     }
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "seri",
+   "karne": {
+    "tur": {
+     "yer": 1,
+     "kapanan": 3,
+     "boyu": 3,
+     "okumalar": [
+      {
+       "n": 1,
+       "rejim": "YATAY",
+       "st": "range",
+       "ust": 82060.88,
+       "alt": 81099,
+       "yukseklikAtr": 3.875980873788649,
+       "dogru": true
+      },
+      {
+       "n": 2,
+       "rejim": "TREND",
+       "st": "trend",
+       "ust": 81846.26,
+       "alt": 81250.01,
+       "yukseklikAtr": 3.6327584298823323,
+       "dogru": true
+      },
+      {
+       "n": 3,
+       "rejim": "TREND",
+       "st": "range",
+       "ust": 81916.99,
+       "alt": 81099,
+       "yukseklikAtr": 3.8971761837651195,
+       "dogru": false
+      }
+     ],
+     "okunan": 3,
+     "puanlanan": 3,
+     "dogru": 2,
+     "isabet": {
+      "trend": {
+       "dogru": 1,
+       "toplam": 2
+      },
+      "yatay": {
+       "dogru": 1,
+       "toplam": 1
+      }
+     },
+     "atrOrt": 207.39625141308474,
+     "rozet": "SERI"
+    },
+    "ders": {
+     "hazir": true,
+     "okunan": 3,
+     "puanlanan": 3,
+     "dogru": 2,
+     "bitis": {
+      "yatay": 2,
+      "trend": 1,
+      "kararsiz": 0
+     },
+     "atrOrt": 207.39625141308474,
+     "dal": "sahte",
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "ok": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "scored": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetTrend",
+       "degerler": {
+        "trendOk": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        },
+        "trendN": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetYatay",
+       "degerler": {
+        "rangeOk": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        },
+        "rangeN": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "bitis",
+       "degerler": {
+        "inBox": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "outBox": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "sahteYatay",
+       "degerler": {
+        "fakeIn": {
+         "tur": "sayi",
+         "deger": 0,
+         "ondalik": 1
+        }
+       }
+      },
+      {
+       "anahtar": "sahteTrend",
+       "degerler": {
+        "fakeOut": {
+         "tur": "sayi",
+         "deger": 0,
+         "ondalik": 1
+        }
+       }
+      }
+     ],
+     "tum": {
+      "tur": 1,
+      "okunan": 3,
+      "puanlanan": 3,
+      "dogru": 2
+     }
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "void",
+   "karne": {
+    "tur": {
+     "yer": 1,
+     "kapanan": 3,
+     "boyu": 3,
+     "okumalar": [
+      {
+       "n": 1,
+       "rejim": "TREND",
+       "st": "trend",
+       "ust": 81662.01,
+       "alt": 81250.01,
+       "yukseklikAtr": 3.2017782122266203,
+       "dogru": true
+      },
+      {
+       "n": 2,
+       "rejim": "YATAY",
+       "st": "range",
+       "ust": 81500,
+       "alt": 80513,
+       "yukseklikAtr": 4.963248218903666,
+       "dogru": true
+      },
+      {
+       "n": 3,
+       "rejim": "YATAY",
+       "st": "void",
+       "ust": 81390.01,
+       "alt": 80513,
+       "yukseklikAtr": 4.9509424803274475,
+       "dogru": null
+      }
+     ],
+     "okunan": 3,
+     "puanlanan": 2,
+     "dogru": 2,
+     "isabet": {
+      "trend": {
+       "dogru": 1,
+       "toplam": 1
+      },
+      "yatay": {
+       "dogru": 1,
+       "toplam": 1
+      }
+     },
+     "atrOrt": 168.22673624901068,
+     "rozet": "VOID"
+    },
+    "ders": {
+     "hazir": false,
+     "okunan": 3,
+     "puanlanan": 2,
+     "dogru": 2,
+     "bitis": {
+      "yatay": 1,
+      "trend": 1,
+      "kararsiz": 0
+     },
+     "atrOrt": 163.77009942144974,
+     "dal": null,
+     "cumle": null,
+     "tum": {
+      "tur": 1,
+      "okunan": 3,
+      "puanlanan": 2,
+      "dogru": 2
+     }
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "ikinci-acik",
+   "karne": {
+    "tur": {
+     "yer": 2,
+     "kapanan": 2,
+     "boyu": 3,
+     "okumalar": [
+      {
+       "n": 1,
+       "rejim": "YATAY",
+       "st": "trend",
+       "ust": 80925.98,
+       "alt": 80451.18,
+       "yukseklikAtr": 3.9970013593135914,
+       "dogru": false
+      },
+      {
+       "n": 2,
+       "rejim": "TREND",
+       "st": "mixed",
+       "ust": 81097.47,
+       "alt": 80696,
+       "yukseklikAtr": 3.453185484755635,
+       "dogru": null
+      },
+      {
+       "n": 3,
+       "rejim": "TREND",
+       "st": "run",
+       "ust": 80828.91,
+       "alt": 80451.18,
+       "yukseklikAtr": 3.733295000046171,
+       "dogru": null
+      }
+     ],
+     "okunan": 3,
+     "puanlanan": 1,
+     "dogru": 0,
+     "isabet": {
+      "trend": {
+       "dogru": 0,
+       "toplam": 0
+      },
+      "yatay": {
+       "dogru": 0,
+       "toplam": 1
+      }
+     },
+     "atrOrt": 112.07617929727589,
+     "rozet": "ACIK"
+    },
+    "ders": {
+     "hazir": true,
+     "okunan": 6,
+     "puanlanan": 4,
+     "dogru": 2,
+     "bitis": {
+      "yatay": 2,
+      "trend": 2,
+      "kararsiz": 1
+     },
+     "atrOrt": 185.24445141498185,
+     "dal": "sahte",
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "ok": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "scored": {
+         "tur": "sayi",
+         "deger": 4,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetTrend",
+       "degerler": {
+        "trendOk": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        },
+        "trendN": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetYatay",
+       "degerler": {
+        "rangeOk": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        },
+        "rangeN": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "bitis",
+       "degerler": {
+        "inBox": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "outBox": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "sahteYatay",
+       "degerler": {
+        "fakeIn": {
+         "tur": "sayi",
+         "deger": 0,
+         "ondalik": 1
+        }
+       }
+      },
+      {
+       "anahtar": "sahteTrend",
+       "degerler": {
+        "fakeOut": {
+         "tur": "sayi",
+         "deger": 0,
+         "ondalik": 1
+        }
+       }
+      }
+     ],
+     "tum": {
+      "tur": 2,
+      "okunan": 6,
+      "puanlanan": 4,
+      "dogru": 2
+     }
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "ucuncu-void",
+   "karne": {
+    "tur": {
+     "yer": 3,
+     "kapanan": 3,
+     "boyu": 3,
+     "okumalar": [
+      {
+       "n": 1,
+       "rejim": "TREND",
+       "st": "trend",
+       "ust": 81662.01,
+       "alt": 81250.01,
+       "yukseklikAtr": 3.2017782122266203,
+       "dogru": true
+      },
+      {
+       "n": 2,
+       "rejim": "YATAY",
+       "st": "range",
+       "ust": 81500,
+       "alt": 80513,
+       "yukseklikAtr": 4.963248218903666,
+       "dogru": true
+      },
+      {
+       "n": 3,
+       "rejim": "YATAY",
+       "st": "void",
+       "ust": 81390.01,
+       "alt": 80513,
+       "yukseklikAtr": 4.9509424803274475,
+       "dogru": null
+      }
+     ],
+     "okunan": 3,
+     "puanlanan": 2,
+     "dogru": 2,
+     "isabet": {
+      "trend": {
+       "dogru": 1,
+       "toplam": 1
+      },
+      "yatay": {
+       "dogru": 1,
+       "toplam": 1
+      }
+     },
+     "atrOrt": 168.22673624901068,
+     "rozet": "VOID"
+    },
+    "ders": {
+     "hazir": true,
+     "okunan": 9,
+     "puanlanan": 6,
+     "dogru": 4,
+     "bitis": {
+      "yatay": 3,
+      "trend": 3,
+      "kararsiz": 1
+     },
+     "atrOrt": 178.08633408380447,
+     "dal": "yonlu",
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "ok": {
+         "tur": "sayi",
+         "deger": 4,
+         "ondalik": 0
+        },
+        "scored": {
+         "tur": "sayi",
+         "deger": 6,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetTrend",
+       "degerler": {
+        "trendOk": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "trendN": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "isabetYatay",
+       "degerler": {
+        "rangeOk": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "rangeN": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "bitis",
+       "degerler": {
+        "inBox": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        },
+        "outBox": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "yonlu",
+       "degerler": {
+        "diry": {
+         "tur": "sayi",
+         "deger": 50,
+         "ondalik": 0
+        },
+        "a": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        },
+        "b": {
+         "tur": "sayi",
+         "deger": 1,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "yanal",
+       "degerler": {
+        "c": {
+         "tur": "sayi",
+         "deger": 2,
+         "ondalik": 0
+        },
+        "d": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        }
+       }
+      }
+     ],
+     "tum": {
+      "tur": 3,
+      "okunan": 9,
+      "puanlanan": 6,
+      "dogru": 4
+     }
+    },
+    "puan": null
+   }
+  }
+ ]
+}

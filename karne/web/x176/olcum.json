@@ -1,0 +1,177 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40"
+    ],
+    "label15": {
+      "text": "LAST 4H",
+      "x": 147,
+      "y": 145,
+      "inside": true
+    },
+    "fullCard": "ROUND 1 · 1/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | TREND | WRONG | #2 | TREND | 7.2 | IN WINDOW | — | #3 | RANGE | 7.5 | IN WINDOW | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $350.86 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 3 read · 1 scored · 0 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 1.",
+    "resultCard": "ROUND 1 · 1/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | TREND | WRONG | BOX HEIGHT IN ATR AT LOCK | READ | 1 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $244.31 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 1 read · 1 scored · 0 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 1.",
+    "seri": "ROUND 1 · 3/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | RANGE | RIGHT | #2 | TREND | 3.6 | TREND | RIGHT | #3 | TREND | 3.9 | RANGE | WRONG | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 3 | READ RIGHT | 2 / 3 | TREND → TREND | 1 / 2 | RANGE → RANGE | 1 / 1 | ATR AT LOCK · AVG | $207.40 | Round close | DAILY STREAK | ALL ROUNDS | 3 read · 3 scored · 2 right | AFTER 3 SCORED READS | READ RIGHT | 2 / 3 | ENDED IN THE BOX | 2 | LEFT THE BOX | 1 | UNDECIDED | 0 | ATR AT LOCK · AVG | $207.40",
+    "void": "ROUND 1 · 3/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | TREND | 3.2 | TREND | RIGHT | #2 | RANGE | 5.0 | RANGE | RIGHT | #3 | RANGE | 5.0 | VOID · NO DATA | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 2 | READ RIGHT | 2 / 2 | TREND → TREND | 1 / 1 | RANGE → RANGE | 1 / 1 | ATR AT LOCK · AVG | $168.23 | Round close | VOID · NO DATA | A read had a missing candle record. This round gives no streak. | ALL ROUNDS | 3 read · 2 scored · 2 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 2.",
+    "ikinci": "ROUND 2 · 2/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 4.0 | TREND | WRONG | #2 | TREND | 3.5 | UNDECIDED | — | #3 | TREND | 3.7 | IN WINDOW | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $112.08 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 6 read · 4 scored · 2 right | AFTER 4 SCORED READS | READ RIGHT | 2 / 4 | ENDED IN THE BOX | 2 | LEFT THE BOX | 2 | UNDECIDED | 1 | ATR AT LOCK · AVG | $185.24",
+    "longTasks": [
+      52
+    ],
+    "label1h": {
+      "text": "LAST 4H",
+      "x": 232,
+      "y": 145,
+      "inside": true
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40"
+    ],
+    "label15": {
+      "text": "SON 4SA",
+      "x": 141,
+      "y": 145,
+      "inside": true
+    },
+    "fullCard": "TUR 1 · 1/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | TREND | YANLIŞ | #2 | TREND | 7,2 | PENCEREDE | — | #3 | YATAY | 7,5 | PENCEREDE | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $350,86 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 3 okundu · 1 puanlandı · 0 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 1.",
+    "resultCard": "TUR 1 · 1/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | TREND | YANLIŞ | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 1 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $244,31 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 1 okundu · 1 puanlandı · 0 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 1.",
+    "seri": "TUR 1 · 3/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | YATAY | DOĞRU | #2 | TREND | 3,6 | TREND | DOĞRU | #3 | TREND | 3,9 | YATAY | YANLIŞ | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 3 | DOĞRU OKUMA | 2 / 3 | TREND → TREND | 1 / 2 | YATAY → YATAY | 1 / 1 | KİLİTTE ATR · ORT. | $207,40 | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 3 okundu · 3 puanlandı · 2 doğru | 3 PUANLANMIŞ OKUMADAN SONRA | DOĞRU OKUMA | 2 / 3 | KUTUDA BİTEN | 2 | KUTUDAN ÇIKAN | 1 | KARARSIZ | 0 | KİLİTTE ATR · ORT. | $207,40",
+    "void": "TUR 1 · 3/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | TREND | 3,2 | TREND | DOĞRU | #2 | YATAY | 5,0 | YATAY | DOĞRU | #3 | YATAY | 5,0 | VOID · VERİ YOK | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 2 | DOĞRU OKUMA | 2 / 2 | TREND → TREND | 1 / 1 | YATAY → YATAY | 1 / 1 | KİLİTTE ATR · ORT. | $168,23 | Tur kapanışı | VOID · VERİ YOK | Bir okumanın mum kaydı eksikti. Bu tur Daily Streak vermez. | TÜM TURLAR | 3 okundu · 2 puanlandı · 2 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 2.",
+    "ikinci": "TUR 2 · 2/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 4,0 | TREND | YANLIŞ | #2 | TREND | 3,5 | KARARSIZ | — | #3 | TREND | 3,7 | PENCEREDE | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $112,08 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 6 okundu · 4 puanlandı · 2 doğru | 4 PUANLANMIŞ OKUMADAN SONRA | DOĞRU OKUMA | 2 / 4 | KUTUDA BİTEN | 2 | KUTUDAN ÇIKAN | 2 | KARARSIZ | 1 | KİLİTTE ATR · ORT. | $185,24",
+    "longTasks": [
+      52
+    ],
+    "label1h": {
+      "text": "SON 4SA",
+      "x": 232,
+      "y": 145,
+      "inside": true
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40"
+    ],
+    "label15": {
+      "text": "LAST 4H",
+      "x": 238,
+      "y": 145,
+      "inside": true
+    },
+    "fullCard": "ROUND 1 · 1/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | TREND | WRONG | #2 | TREND | 7.2 | IN WINDOW | — | #3 | RANGE | 7.5 | IN WINDOW | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $350.86 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 3 read · 1 scored · 0 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 1.",
+    "resultCard": "ROUND 1 · 1/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | TREND | WRONG | BOX HEIGHT IN ATR AT LOCK | READ | 1 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $244.31 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 1 read · 1 scored · 0 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 1.",
+    "seri": "ROUND 1 · 3/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 3.9 | RANGE | RIGHT | #2 | TREND | 3.6 | TREND | RIGHT | #3 | TREND | 3.9 | RANGE | WRONG | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 3 | READ RIGHT | 2 / 3 | TREND → TREND | 1 / 2 | RANGE → RANGE | 1 / 1 | ATR AT LOCK · AVG | $207.40 | Round close | DAILY STREAK | ALL ROUNDS | 3 read · 3 scored · 2 right | AFTER 3 SCORED READS | READ RIGHT | 2 / 3 | ENDED IN THE BOX | 2 | LEFT THE BOX | 1 | UNDECIDED | 0 | ATR AT LOCK · AVG | $207.40",
+    "void": "ROUND 1 · 3/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | TREND | 3.2 | TREND | RIGHT | #2 | RANGE | 5.0 | RANGE | RIGHT | #3 | RANGE | 5.0 | VOID · NO DATA | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 2 | READ RIGHT | 2 / 2 | TREND → TREND | 1 / 1 | RANGE → RANGE | 1 / 1 | ATR AT LOCK · AVG | $168.23 | Round close | VOID · NO DATA | A read had a missing candle record. This round gives no streak. | ALL ROUNDS | 3 read · 2 scored · 2 right | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored reads, from your own reads. Scored so far: 2.",
+    "ikinci": "ROUND 2 · 2/3 CLOSED | Your reads | # | READ | BOX | RESULT | #1 | RANGE | 4.0 | TREND | WRONG | #2 | TREND | 3.5 | UNDECIDED | — | #3 | TREND | 3.7 | IN WINDOW | — | BOX HEIGHT IN ATR AT LOCK | READ | 3 | SCORED | 1 | READ RIGHT | 0 / 1 | TREND → TREND | — | RANGE → RANGE | 0 / 1 | ATR AT LOCK · AVG | $112.08 | Round close | OPEN | Closes when all 3 reads have a result. | ALL ROUNDS | 6 read · 4 scored · 2 right | AFTER 4 SCORED READS | READ RIGHT | 2 / 4 | ENDED IN THE BOX | 2 | LEFT THE BOX | 2 | UNDECIDED | 1 | ATR AT LOCK · AVG | $185.24",
+    "longTasks": [
+      52
+    ],
+    "label1h": {
+      "text": "LAST 4H",
+      "x": 395,
+      "y": 145,
+      "inside": true
+    }
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40",
+      "40"
+    ],
+    "label15": {
+      "text": "SON 4SA",
+      "x": 238,
+      "y": 145,
+      "inside": true
+    },
+    "fullCard": "TUR 1 · 1/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | TREND | YANLIŞ | #2 | TREND | 7,2 | PENCEREDE | — | #3 | YATAY | 7,5 | PENCEREDE | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $350,86 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 3 okundu · 1 puanlandı · 0 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 1.",
+    "resultCard": "TUR 1 · 1/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | TREND | YANLIŞ | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 1 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $244,31 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 1 okundu · 1 puanlandı · 0 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 1.",
+    "seri": "TUR 1 · 3/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 3,9 | YATAY | DOĞRU | #2 | TREND | 3,6 | TREND | DOĞRU | #3 | TREND | 3,9 | YATAY | YANLIŞ | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 3 | DOĞRU OKUMA | 2 / 3 | TREND → TREND | 1 / 2 | YATAY → YATAY | 1 / 1 | KİLİTTE ATR · ORT. | $207,40 | Tur kapanışı | DAILY STREAK | TÜM TURLAR | 3 okundu · 3 puanlandı · 2 doğru | 3 PUANLANMIŞ OKUMADAN SONRA | DOĞRU OKUMA | 2 / 3 | KUTUDA BİTEN | 2 | KUTUDAN ÇIKAN | 1 | KARARSIZ | 0 | KİLİTTE ATR · ORT. | $207,40",
+    "void": "TUR 1 · 3/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | TREND | 3,2 | TREND | DOĞRU | #2 | YATAY | 5,0 | YATAY | DOĞRU | #3 | YATAY | 5,0 | VOID · VERİ YOK | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 2 | DOĞRU OKUMA | 2 / 2 | TREND → TREND | 1 / 1 | YATAY → YATAY | 1 / 1 | KİLİTTE ATR · ORT. | $168,23 | Tur kapanışı | VOID · VERİ YOK | Bir okumanın mum kaydı eksikti. Bu tur Daily Streak vermez. | TÜM TURLAR | 3 okundu · 2 puanlandı · 2 doğru | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 2.",
+    "ikinci": "TUR 2 · 2/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | #1 | YATAY | 4,0 | TREND | YANLIŞ | #2 | TREND | 3,5 | KARARSIZ | — | #3 | TREND | 3,7 | PENCEREDE | — | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 3 | PUANLANAN | 1 | DOĞRU OKUMA | 0 / 1 | TREND → TREND | — | YATAY → YATAY | 0 / 1 | KİLİTTE ATR · ORT. | $112,08 | Tur kapanışı | AÇIK | 3 okumanın da sonucu gelince kapanır. | TÜM TURLAR | 6 okundu · 4 puanlandı · 2 doğru | 4 PUANLANMIŞ OKUMADAN SONRA | DOĞRU OKUMA | 2 / 4 | KUTUDA BİTEN | 2 | KUTUDAN ÇIKAN | 2 | KARARSIZ | 1 | KİLİTTE ATR · ORT. | $185,24",
+    "longTasks": [
+      52
+    ],
+    "label1h": {
+      "text": "SON 4SA",
+      "x": 395,
+      "y": 145,
+      "inside": true
+    }
+  },
+  {
+    "name": "perf-375-en-15s",
+    "candles": [
+      "40",
+      "40"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 2,
+    "canvases": 14
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "BOX | $67,568 – 69,474 | 2 OF 3 FREE | Next call opens after 4 more closed candles, so each call gets its own box. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | NO SCORE | TREND | RANGE",
+    "frame4": "4 · Tur karnesi | 10:31 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | ROUND 1 · 0/3 CLOSED | Your reads | # | CALL | BOX | RESULT | ✓ | #1 | TREND | 5.6 | IN WINDOW | · | BOX HEIGHT IN ATR AT LOCK | CALLED | 1 | SCORED | 0 | READ RIGHT | — | TREND → TREND | — | RANGE → RANGE | — | ATR AT LOCK · AVG | $406.66 | Round ",
+    "frame5": "5 · Cümlenin geldiği an | 10:31 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored calls, from your own reads. Scored so far: 0. | READ THE MARKET AGAIN | Education · VIRTUAL "
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "KUTU | $67.568 – 69.474 | 3 YUVADAN 2 BOŞ | Sıradaki okuma 4 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | PUANSIZ | TREND | YATAY",
+    "frame4": "4 · Tur karnesi | 10:31 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | TUR 1 · 0/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | ✓ | #1 | TREND | 5,6 | PENCEREDE | · | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 1 | PUANLANAN | 0 | DOĞRU OKUMA | — | TREND → TREND | — | YATAY → YATAY | — | KİLİTTE ATR · ORT. | $406,66 |",
+    "frame5": "5 · Cümlenin geldiği an | 10:31 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 0. | PİYASAYI YENİDEN OKU | Eğitim · SANAL"
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "BOX | $67,568 – 69,474 | 2 OF 3 FREE | Next call opens after 4 more closed candles, so each call gets its own box. | INSIDE = | RANGE | 1 ATR OUT = | TREND | BETWEEN = | NO SCORE | TREND | RANGE",
+    "frame4": "4 · Tur karnesi | 10:31 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | ROUND 1 · 0/3 CLOSED | Your reads | # | CALL | BOX | RESULT | ✓ | #1 | TREND | 5.6 | IN WINDOW | · | BOX HEIGHT IN ATR AT LOCK | CALLED | 1 | SCORED | 0 | READ RIGHT | — | TREND → TREND | — | RANGE → RANGE | — | ATR AT LOCK · AVG | $406.66 | Round ",
+    "frame5": "5 · Cümlenin geldiği an | 10:31 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | READ RESULTS | READ RIGHT | — | ENDED IN THE BOX | — | LEFT THE BOX | — | UNDECIDED | — | ATR AT LOCK · AVG | — | The sentence comes after 3 scored calls, from your own reads. Scored so far: 0. | READ THE MARKET AGAIN | Education · VIRTUAL "
+  },
+  {
+    "name": "pilot-p09",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "KUTU | $67.568 – 69.474 | 3 YUVADAN 2 BOŞ | Sıradaki okuma 4 kapanmış mum sonra açılır; her okuma kendi kutusunu alır. | İÇERİDE = | YATAY | 1 ATR DIŞARI = | TREND | ARASI = | PUANSIZ | TREND | YATAY",
+    "frame4": "4 · Tur karnesi | 10:31 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | TUR 1 · 0/3 KAPANDI | Okumaların | # | OKUMA | KUTU | SONUÇ | ✓ | #1 | TREND | 5,6 | PENCEREDE | · | KİLİTTE KUTU YÜKSEKLİĞİ, ATR | OKUNAN | 1 | PUANLANAN | 0 | DOĞRU OKUMA | — | TREND → TREND | — | YATAY → YATAY | — | KİLİTTE ATR · ORT. | $406,66 |",
+    "frame5": "5 · Cümlenin geldiği an | 10:31 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | OKUMA SONUÇLARI | DOĞRU OKUMA | — | KUTUDA BİTEN | — | KUTUDAN ÇIKAN | — | KARARSIZ | — | KİLİTTE ATR · ORT. | — | Cümle 3 puanlanmış okumadan sonra, senin okumalarınla gelir. Şimdiye dek puanlanan: 0. | PİYASAYI YENİDEN OKU | Eğitim · SANAL"
+  }
+]
