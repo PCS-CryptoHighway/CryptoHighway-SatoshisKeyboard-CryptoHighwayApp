@@ -67,6 +67,9 @@ export type Player = {
   // ESZAMANLI …), when it sent one — iOS SKTrainHatasi.bolgeReddi; the pattern view says it in its own words. Optional: a
   // stub without it is «no reason».
   refusal?: string | null
+  // The server's reason on a 409 MARKET_OFFLINE (details.neden: SAAT_OTURUYOR · FUNDING_BEKLIYOR · CANLI_BAYAT …), when it
+  // sent one — iOS SKTrainHatasi.saatOturuyor / .fundingBekliyor (P08 says them in its own lines). Optional as `refusal`.
+  marketReason?: string | null
   busy: boolean
   start: () => Promise<void>
   openRound: (pattern: Pattern, decision: Record<string, unknown>) => Promise<TrainFailure | null>
@@ -101,12 +104,15 @@ export function playTrain(s: 'action' | 'open' | 'win' | 'loss' | 'dismiss' | 'e
 const lockedSentence = (r: Extract<ApiResult<unknown>, { ok: false }>) => (typeof r.details?.kosul === 'string' ? r.details.kosul : null)
 // 400 INVALID_DECISION's machine reason (details.neden), only on that refusal.
 export const refusalOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 400 && r.code === 'INVALID_DECISION' && typeof r.details?.neden === 'string' ? r.details.neden : null)
+// 409 MARKET_OFFLINE's machine reason (details.neden), only on that answer.
+export const marketReasonOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 409 && r.code === 'MARKET_OFFLINE' && typeof r.details?.neden === 'string' ? r.details.neden : null)
 
 export function useLessonPlayer(lessonId: string): Player {
   const { answer: lesson } = useTrainRead((s) => fetchLesson(lessonId, s), [lessonId])
   const [campaign, setCampaign] = useState<Campaign | null>(null)
   const [failure, setFailure] = useState<TrainFailure | null>(null)
   const [refusal, setRefusal] = useState<string | null>(null)
+  const [marketReason, setMarketReason] = useState<string | null>(null)
   const [lockedCondition, setLocked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const ref = useRef<Campaign | null>(null)
@@ -184,6 +190,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(true)
       setFailure(null)
       setRefusal(null)
+      setMarketReason(null)
       playTrain('action')
       const key = pendingKey.current ?? newRoundKey()
       pendingKey.current = key
@@ -202,6 +209,7 @@ export function useLessonPlayer(lessonId: string): Player {
       if (f !== 'offline') pendingKey.current = null
       setFailure(f)
       setRefusal(refusalOf(r))
+      setMarketReason(marketReasonOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       return f
     },
@@ -213,6 +221,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(true)
       setFailure(null)
       setRefusal(null)
+      setMarketReason(null)
       playTrain('action')
       const g = gen.current
       const r = await postDecision(roundId, decision)
@@ -221,6 +230,7 @@ export function useLessonPlayer(lessonId: string): Player {
       const f = r.ok ? null : trainFailure(r)
       setFailure(f)
       setRefusal(r.ok ? null : refusalOf(r))
+      setMarketReason(r.ok ? null : marketReasonOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       await refresh()
       return f
@@ -262,7 +272,7 @@ export function useLessonPlayer(lessonId: string): Player {
     }
   }, [campaignId, front, refresh])
 
-  return { lesson, campaign, failure, lockedCondition, refusal, busy, start, openRound, decide, refresh }
+  return { lesson, campaign, failure, lockedCondition, refusal, marketReason, busy, start, openRound, decide, refresh }
 }
 
 // ── P02 open signals (iOS SKKalipSinyal.dongu) ──────────────────────────────────────────────────────────────
