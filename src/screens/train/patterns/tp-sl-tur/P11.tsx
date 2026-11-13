@@ -7,7 +7,7 @@ import { readPreview } from '../../../../api/train/tp-sl-tur'
 import { useFeedStatus } from '../../../../store/prices'
 import { TrainChart, type TrainLine } from '../../chart/TrainChart'
 import { intervalOf } from '../../chart/sunum'
-import { Badge, Card, FailureLine, Line, lang, lessonInfoId, useTrainWords } from '../../parts'
+import { Badge, Card, FailureLine, lang, lessonInfoId, useTrainWords } from '../../parts'
 import { Stepper } from '../../widgets/Stepper'
 import { TrainToast, type TrainToastContent } from '../../widgets/TrainToast'
 import type { PatternProps } from '..'
@@ -15,7 +15,7 @@ import type { Grid } from './kip'
 import { LiveResultRows, P01Key, p01Button, timesAtr, type PreviewState } from './P01Parts'
 import { freshEvent, previewWaitMs } from './P01'
 import { sentenceText } from '../../scorecard/TeacherLine'
-import { CandleRow, P11PreviewRows, P11Ticket, SameFeeTable, currentPreview, p11Words, previewLines, previewState, sameFeeRows, ticketLines, type P11Choice } from './P11Parts'
+import { CandleRow, P11PreviewRows, P11Ticket, SameFeeTable, StatusLine, currentPreview, p11Words, previewLines, previewState, sameFeeRows, ticketLines, type P11Choice } from './P11Parts'
 import { chartLines, count, num, runningRound, tpSlLevels, useOnScreen, visibleOf } from './shared'
 
 // P11 `tp-sl-tur` (kip by the constants `STOP_*` + `IVLER` + `TP_KAT`, kip.ts) — the web twin of iOS SKKalipTpSlTur's P11 kip
@@ -187,7 +187,7 @@ export function P11({ lesson, campaign, player, kip }: PatternProps & { kip: Kip
                 open={!locked}
               />
               <P11PreviewRows lines={previewLines(current, preview, words.lang)} failure={failureText} />
-              {voidNo != null && <Line>{t('p11.turVoid', { p1: count(voidNo) })}</Line>}
+              {voidNo != null && <StatusLine>{t('p11.turVoid', { p1: count(voidNo) })}</StatusLine>}
             </>
           )}
           <SameFeeTable rows={sameFeeRows((running ? preview : current)?.ayniUcret, words)} />
@@ -206,11 +206,11 @@ function LiveResult({ visible: g, symbol }: { visible: TpSlGorunurDurum; symbol:
   const { t } = useTranslation('train')
   const feed = useFeedStatus(symbol)
   if (g.canli) return g.canli.acik ? <LiveResultRows open={g.canli.acik} /> : null
-  if (feed === 'live' || feed === 'lastTrade') return <Line>{t('p11.kayitOkunuyor')}</Line>
+  if (feed === 'live' || feed === 'lastTrade') return <StatusLine>{t('p11.kayitOkunuyor')}</StatusLine>
   return (
     <>
       <LiveResultRows open={null} />
-      <Line>{t('p11.turBekler')}</Line>
+      <StatusLine>{t('p11.turBekler')}</StatusLine>
     </>
   )
 }

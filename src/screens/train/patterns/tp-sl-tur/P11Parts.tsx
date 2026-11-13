@@ -5,7 +5,7 @@ import type { P11OnizlemeDto, TpSlGorunurDurum } from '../../../../api/train-soz
 import type { Round } from '../../../../api/train'
 import { readVisible } from '../../../../api/train/tp-sl-tur'
 import { elapsed, ratePercent } from '../../ledger/sunum'
-import { Badge, Line, Row, dollarsOf, intervalLabel, lang } from '../../parts'
+import { Badge, Row, dollarsOf, intervalLabel, lang } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { CharacterLine } from '../../scorecard/TeacherLine'
 import { Gauge } from '../../widgets/Gauge'
@@ -249,6 +249,16 @@ export const ledgerHead = (w: P11Words) => ['#', w.t('p11.defter.mum'), w.t('p11
 // Role → class (one table, iOS SKP11Karnesi.renk; TP gold, the X167 compare role is P06's and not used here).
 export const ROLE_CLASS: Readonly<Record<P11Role, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', zarar: 'text-ember', vurgu: 'text-amber', amber: 'text-gold' }
 
+/** One honest line that WRAPS (iOS SKYuzeyDurumu breaks long sentences; parts.tsx `Line` is one truncated line): P11's
+ *  sentences («Locked. Only price closes this round. …») are longer than 375 px. */
+export function StatusLine({ children, tone = 'dim' }: { children: React.ReactNode; tone?: 'dim' | 'loss' }) {
+  return (
+    <p role="status" className={`text-xs ${tone === 'loss' ? 'text-ember' : 'text-amber-dim'}`}>
+      {children}
+    </p>
+  )
+}
+
 /** Kare 2 · CANDLE · the server's `IVLER` keys · TP = 2R (iOS `p11MumSatiri`). Locked while a round runs. */
 export function CandleRow({ intervals, selected, open, onSelect }: { intervals: readonly string[]; selected: string; open: boolean; onSelect: (iv: string) => void }) {
   const w = p11Words(lang())
@@ -284,7 +294,7 @@ export function P11PreviewRows({ lines: p, failure }: { lines: PreviewLines; fai
       <Row label={t('p11.slGelirse')} value={p.sl.text} valueClass={ROLE_CLASS[p.sl.role]} />
       {p.fee != null && <Row label={t('etiket.ucret', { p1: p.fee })} />}
       <Row label={t('p11.esik')} value={p.threshold} valueClass={p.threshold === DASH ? 'text-amber-dim' : 'text-amber'} />
-      {p.offline ? <Line tone="loss">{t('p11.cevrimdisi')}</Line> : failure != null && <Line>{failure}</Line>}
+      {p.offline ? <StatusLine tone="loss">{t('p11.cevrimdisi')}</StatusLine> : failure != null && <StatusLine>{failure}</StatusLine>}
     </div>
   )
 }
@@ -304,7 +314,7 @@ export function P11Ticket({ lines: b, children }: { lines: TicketLines; children
       <Row label={t('p11.odulTp')} value={b.reward.text} valueClass={ROLE_CLASS[b.reward.role]} />
       <Row label={t('p11.riskSl')} value={b.risk.text} valueClass={ROLE_CLASS[b.risk.role]} />
       {b.fee != null && <Row label={t('etiket.ucret', { p1: b.fee })} />}
-      <Line>{t('p11.kilitli')}</Line>
+      <StatusLine>{t('p11.kilitli')}</StatusLine>
       {children}
     </div>
   )

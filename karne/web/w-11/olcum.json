@@ -1,0 +1,241 @@
+[
+ {
+  "name": "vitrin",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "view": "\t | \t | \t | \t | i | CANDLE | 1M | 15M | TP = 2R | STOP DISTANCE | 1x ATR | FEE ÷ R | — | IF TP HITS · NET | — | IF SL HITS · NET | — | NET TP NEEDS STOP ≥ | — | Connect your account with Apple or Google first. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | START ROUND 1",
+  "preview": "CANDLE | 1M | 15M | TP = 2R | FEE ÷ R | 89% | IF TP HITS · NET | $80,400.06 · -$66.02 | IF SL HITS · NET | $80,338.41 · -$100.00 | FEE · $88.66 | NET TP NEEDS STOP ≥ | $80.44 · 3.91x ATR | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | 1M · 1x ATR | 0.03% | 89% | -$66.02 | 1M · 3x ATR | 0.08% | 72% | -$16.89 | 15M · 1x ATR | 0.29% | 40% | +$78.55 | 15M · 3x ATR | 0.88% | 18% | +$144.55",
+  "run": "\t | \t | \t | \t | i | OPEN | CANDLE | 1M | 15M | TP = 2R | Round ticket | CANDLE · STOP | 1M · 0.5x ATR | ENTRY · LONG | $80,358.96 | TAKE PROFIT · 2R | $80,393.24 | STOP LOSS | $80,341.82 | SIZE | 0.562306 | FEE ÷ R | 90% | REWARD AT TP · NET | -$71.12 | RISK AT SL · NET | -$100.00 | FEE · $45.19 | Locked. Only price closes this round. Live result is net of both fees. | Missed trades are being read from the record. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | ROUND 5 OPEN · 195:54:03",
+  "scorecard": "Round ledger | 4 / 10 | # | C | STOP | F÷R | ⇥ | GROSS | NET | 1 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | 2 | 1M | 0.04% | 82% | TP | +$35.16 | -$47.31 | 3 | 1M | 0.09% | 70% | TP | +$59.82 | -$10.36 | 4 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 5 | 1M | — | 90% | … | OPEN | 195:54:03 | 6 | — | — | — | — | — | — | 7 | — | — | — | — | — | — | 8 | — | — | — | — | — | — | 9 | — | — | — | — | — | — | 10 | — | — | — | — | — | — | 6 rounds left. The ledger keeps your rounds across days. VOID: 1 | TP HITS | 4 / 4 | TP HITS LOST TO FEES | 3 | GROSS RESULT | +$182.14 | FEE · 0.1% | -$309.22 | NET RESULT | -$127.08 | FEE ÷ R · 1M AVG | 81% · 3 | FEE ÷ R · 15M AVG | 66% · 1 | The sentence comes after round 10, from your own numbers. | 4 / 10 rounds so far.",
+  "done": "Round ledger | 10 / 10 | # | C | STOP | F÷R | ⇥ | GROSS | NET | 1 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | 2 | 1M | 0.04% | 82% | TP | +$35.16 | -$47.31 | 3 | 1M | 0.09% | 70% | TP | +$59.82 | -$10.36 | 4 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 5 | 1M | 0.02% | 90% | SL | -$10.61 | -$100.34 | 6 | 1M | 0.05% | 81% | SL | -$18.97 | -$100.33 | 7 | 1M | 0.09% | 69% | SL | -$31.47 | -$100.06 | 8 | 1M | 0.13% | 61% | TP | +$78.06 | +$16.98 | 9 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 10 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | VOID: 1 | TP HITS | 7 / 10 | TP HITS LOST TO FEES | 4 | GROSS RESULT | +$286.31 | FEE · 0.1% | -$766.55 | NET RESULT | -$480.24 | FEE ÷ R · 1M AVG | 79% · 8 | FEE ÷ R · 15M AVG | 66% · 2",
+  "charts": [
+   "40",
+   "40"
+  ],
+  "key": "kapali",
+  "runRadiosDisabled": [
+   true,
+   true
+  ],
+  "cut": [],
+  "canvases": 14,
+  "longTasks": [
+   52
+  ],
+  "clicks": {
+   "before": [
+    "false",
+    "true"
+   ],
+   "candle": {
+    "clicked": true,
+    "disabled": false
+   },
+   "after": {
+    "checked": [
+     "true",
+     "false"
+    ],
+    "chart": "40",
+    "view": "\t | \t | \t | \t | i | CANDLE | 1M | 15M | TP = 2R | STOP DISTANCE | 1x ATR | FEE ÷ R | — | IF TP HITS · NET | — | IF SL HITS · NET | — | NET TP NEEDS STOP ≥ | — | Connect your account with Apple or Google first. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | START ROUND 1"
+   },
+   "locked": {
+    "clicked": true,
+    "disabled": true
+   },
+   "runAfter": [
+    "true",
+    "false"
+   ]
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "view": "\t | \t | \t | \t | i | MUM | 1DK | 15DK | TP = 2R | STOP MESAFESİ | 1x ATR | ÜCRET ÷ R | — | TP GELİRSE · NET | — | SL GELİRSE · NET | — | NET TP İÇİN STOP ≥ | — | Önce hesabını Apple ya da Google ile bağla. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 1 BAŞLAT",
+  "preview": "MUM | 1DK | 15DK | TP = 2R | ÜCRET ÷ R | %89 | TP GELİRSE · NET | $80.400,06 · -$66,02 | SL GELİRSE · NET | $80.338,41 · -$100,00 | ÜCRET · $88,66 | NET TP İÇİN STOP ≥ | $80,44 · 3,91x ATR | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | 1DK · 1x ATR | %0,03 | %89 | -$66,02 | 1DK · 3x ATR | %0,08 | %72 | -$16,89 | 15DK · 1x ATR | %0,29 | %40 | +$78,55 | 15DK · 3x ATR | %0,88 | %18 | +$144,55",
+  "run": "\t | \t | \t | \t | i | AÇIK | MUM | 1DK | 15DK | TP = 2R | Tur bileti | MUM · STOP | 1DK · 0,5x ATR | GİRİŞ · LONG | $80.358,96 | KÂR AL · 2R | $80.393,24 | ZARAR DURDUR | $80.341,82 | BÜYÜKLÜK | 0,562306 | ÜCRET ÷ R | %90 | TP'DEKİ ÖDÜL · NET | -$71,12 | SL'DEKİ RİSK · NET | -$100,00 | ÜCRET · $45,19 | Kilitlendi. Bu turu yalnız fiyat kapatır. Canlı sonuç iki ücret düşülmüş nettir. | Kaçan işlemler kayıttan okunuyor. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 5 AÇIK · 195:54:20",
+  "scorecard": "Tur defteri | 4 / 10 | # | M | STOP | Ü÷R | ⇥ | BRÜT | NET | 1 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | 2 | 1DK | %0,04 | %82 | TP | +$35,16 | -$47,31 | 3 | 1DK | %0,09 | %70 | TP | +$59,82 | -$10,36 | 4 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 5 | 1DK | — | %90 | … | AÇIK | 195:54:20 | 6 | — | — | — | — | — | — | 7 | — | — | — | — | — | — | 8 | — | — | — | — | — | — | 9 | — | — | — | — | — | — | 10 | — | — | — | — | — | — | 6 tur kaldı. Defter günler arasında saklar. VOID: 1 | TP İSABETİ | 4 / 4 | ÜCRETLE EKSİYE DÖNEN TP | 3 | BRÜT SONUÇ | +$182,14 | ÜCRET · %0,1 | -$309,22 | NET SONUÇ | -$127,08 | ÜCRET ÷ R · 1DK ORT. | %81 · 3 | ÜCRET ÷ R · 15DK ORT. | %66 · 1 | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 4 / 10 tur.",
+  "done": "Tur defteri | 10 / 10 | # | M | STOP | Ü÷R | ⇥ | BRÜT | NET | 1 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | 2 | 1DK | %0,04 | %82 | TP | +$35,16 | -$47,31 | 3 | 1DK | %0,09 | %70 | TP | +$59,82 | -$10,36 | 4 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 5 | 1DK | %0,02 | %90 | SL | -$10,61 | -$100,34 | 6 | 1DK | %0,05 | %81 | SL | -$18,97 | -$100,33 | 7 | 1DK | %0,09 | %69 | SL | -$31,47 | -$100,06 | 8 | 1DK | %0,13 | %61 | TP | +$78,06 | +$16,98 | 9 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 10 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | VOID: 1 | TP İSABETİ | 7 / 10 | ÜCRETLE EKSİYE DÖNEN TP | 4 | BRÜT SONUÇ | +$286,31 | ÜCRET · %0,1 | -$766,55 | NET SONUÇ | -$480,24 | ÜCRET ÷ R · 1DK ORT. | %79 · 8 | ÜCRET ÷ R · 15DK ORT. | %66 · 2",
+  "charts": [
+   "40",
+   "40"
+  ],
+  "key": "kapali",
+  "runRadiosDisabled": [
+   true,
+   true
+  ],
+  "cut": [],
+  "canvases": 14,
+  "longTasks": [
+   52
+  ],
+  "clicks": {
+   "before": [
+    "false",
+    "true"
+   ],
+   "candle": {
+    "clicked": true,
+    "disabled": false
+   },
+   "after": {
+    "checked": [
+     "true",
+     "false"
+    ],
+    "chart": "40",
+    "view": "\t | \t | \t | \t | i | MUM | 1DK | 15DK | TP = 2R | STOP MESAFESİ | 1x ATR | ÜCRET ÷ R | — | TP GELİRSE · NET | — | SL GELİRSE · NET | — | NET TP İÇİN STOP ≥ | — | Önce hesabını Apple ya da Google ile bağla. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 1 BAŞLAT"
+   },
+   "locked": {
+    "clicked": true,
+    "disabled": true
+   },
+   "runAfter": [
+    "true",
+    "false"
+   ]
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "view": "\t | \t | \t | \t | i | CANDLE | 1M | 15M | TP = 2R | STOP DISTANCE | 1x ATR | FEE ÷ R | — | IF TP HITS · NET | — | IF SL HITS · NET | — | NET TP NEEDS STOP ≥ | — | Connect your account with Apple or Google first. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | START ROUND 1",
+  "preview": "CANDLE | 1M | 15M | TP = 2R | FEE ÷ R | 89% | IF TP HITS · NET | $80,400.06 · -$66.02 | IF SL HITS · NET | $80,338.41 · -$100.00 | FEE · $88.66 | NET TP NEEDS STOP ≥ | $80.44 · 3.91x ATR | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | 1M · 1x ATR | 0.03% | 89% | -$66.02 | 1M · 3x ATR | 0.08% | 72% | -$16.89 | 15M · 1x ATR | 0.29% | 40% | +$78.55 | 15M · 3x ATR | 0.88% | 18% | +$144.55",
+  "run": "\t | \t | \t | \t | i | OPEN | CANDLE | 1M | 15M | TP = 2R | Round ticket | CANDLE · STOP | 1M · 0.5x ATR | ENTRY · LONG | $80,358.96 | TAKE PROFIT · 2R | $80,393.24 | STOP LOSS | $80,341.82 | SIZE | 0.562306 | FEE ÷ R | 90% | REWARD AT TP · NET | -$71.12 | RISK AT SL · NET | -$100.00 | FEE · $45.19 | Locked. Only price closes this round. Live result is net of both fees. | Missed trades are being read from the record. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | ROUND 5 OPEN · 195:54:38",
+  "scorecard": "Round ledger | 4 / 10 | # | C | STOP | F÷R | ⇥ | GROSS | NET | 1 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | 2 | 1M | 0.04% | 82% | TP | +$35.16 | -$47.31 | 3 | 1M | 0.09% | 70% | TP | +$59.82 | -$10.36 | 4 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 5 | 1M | — | 90% | … | OPEN | 195:54:38 | 6 | — | — | — | — | — | — | 7 | — | — | — | — | — | — | 8 | — | — | — | — | — | — | 9 | — | — | — | — | — | — | 10 | — | — | — | — | — | — | 6 rounds left. The ledger keeps your rounds across days. VOID: 1 | TP HITS | 4 / 4 | TP HITS LOST TO FEES | 3 | GROSS RESULT | +$182.14 | FEE · 0.1% | -$309.22 | NET RESULT | -$127.08 | FEE ÷ R · 1M AVG | 81% · 3 | FEE ÷ R · 15M AVG | 66% · 1 | The sentence comes after round 10, from your own numbers. | 4 / 10 rounds so far.",
+  "done": "Round ledger | 10 / 10 | # | C | STOP | F÷R | ⇥ | GROSS | NET | 1 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | 2 | 1M | 0.04% | 82% | TP | +$35.16 | -$47.31 | 3 | 1M | 0.09% | 70% | TP | +$59.82 | -$10.36 | 4 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 5 | 1M | 0.02% | 90% | SL | -$10.61 | -$100.34 | 6 | 1M | 0.05% | 81% | SL | -$18.97 | -$100.33 | 7 | 1M | 0.09% | 69% | SL | -$31.47 | -$100.06 | 8 | 1M | 0.13% | 61% | TP | +$78.06 | +$16.98 | 9 | 15M | 0.10% | 66% | TP | +$67.88 | +$1.71 | 10 | 1M | 0.02% | 90% | TP | +$19.28 | -$71.12 | VOID: 1 | TP HITS | 7 / 10 | TP HITS LOST TO FEES | 4 | GROSS RESULT | +$286.31 | FEE · 0.1% | -$766.55 | NET RESULT | -$480.24 | FEE ÷ R · 1M AVG | 79% · 8 | FEE ÷ R · 15M AVG | 66% · 2",
+  "charts": [
+   "40",
+   "40"
+  ],
+  "key": "kapali",
+  "runRadiosDisabled": [
+   true,
+   true
+  ],
+  "cut": [],
+  "canvases": 14,
+  "longTasks": [
+   54
+  ],
+  "clicks": {
+   "before": [
+    "false",
+    "true"
+   ],
+   "candle": {
+    "clicked": true,
+    "disabled": false
+   },
+   "after": {
+    "checked": [
+     "true",
+     "false"
+    ],
+    "chart": "40",
+    "view": "\t | \t | \t | \t | i | CANDLE | 1M | 15M | TP = 2R | STOP DISTANCE | 1x ATR | FEE ÷ R | — | IF TP HITS · NET | — | IF SL HITS · NET | — | NET TP NEEDS STOP ≥ | — | Connect your account with Apple or Google first. | Same fee, other stops | CANDLE | STOP | F÷R | TP · NET | — | START ROUND 1"
+   },
+   "locked": {
+    "clicked": true,
+    "disabled": true
+   },
+   "runAfter": [
+    "true",
+    "false"
+   ]
+  }
+ },
+ {
+  "name": "vitrin",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "view": "\t | \t | \t | \t | i | MUM | 1DK | 15DK | TP = 2R | STOP MESAFESİ | 1x ATR | ÜCRET ÷ R | — | TP GELİRSE · NET | — | SL GELİRSE · NET | — | NET TP İÇİN STOP ≥ | — | Önce hesabını Apple ya da Google ile bağla. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 1 BAŞLAT",
+  "preview": "MUM | 1DK | 15DK | TP = 2R | ÜCRET ÷ R | %89 | TP GELİRSE · NET | $80.400,06 · -$66,02 | SL GELİRSE · NET | $80.338,41 · -$100,00 | ÜCRET · $88,66 | NET TP İÇİN STOP ≥ | $80,44 · 3,91x ATR | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | 1DK · 1x ATR | %0,03 | %89 | -$66,02 | 1DK · 3x ATR | %0,08 | %72 | -$16,89 | 15DK · 1x ATR | %0,29 | %40 | +$78,55 | 15DK · 3x ATR | %0,88 | %18 | +$144,55",
+  "run": "\t | \t | \t | \t | i | AÇIK | MUM | 1DK | 15DK | TP = 2R | Tur bileti | MUM · STOP | 1DK · 0,5x ATR | GİRİŞ · LONG | $80.358,96 | KÂR AL · 2R | $80.393,24 | ZARAR DURDUR | $80.341,82 | BÜYÜKLÜK | 0,562306 | ÜCRET ÷ R | %90 | TP'DEKİ ÖDÜL · NET | -$71,12 | SL'DEKİ RİSK · NET | -$100,00 | ÜCRET · $45,19 | Kilitlendi. Bu turu yalnız fiyat kapatır. Canlı sonuç iki ücret düşülmüş nettir. | Kaçan işlemler kayıttan okunuyor. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 5 AÇIK · 195:54:56",
+  "scorecard": "Tur defteri | 4 / 10 | # | M | STOP | Ü÷R | ⇥ | BRÜT | NET | 1 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | 2 | 1DK | %0,04 | %82 | TP | +$35,16 | -$47,31 | 3 | 1DK | %0,09 | %70 | TP | +$59,82 | -$10,36 | 4 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 5 | 1DK | — | %90 | … | AÇIK | 195:54:56 | 6 | — | — | — | — | — | — | 7 | — | — | — | — | — | — | 8 | — | — | — | — | — | — | 9 | — | — | — | — | — | — | 10 | — | — | — | — | — | — | 6 tur kaldı. Defter günler arasında saklar. VOID: 1 | TP İSABETİ | 4 / 4 | ÜCRETLE EKSİYE DÖNEN TP | 3 | BRÜT SONUÇ | +$182,14 | ÜCRET · %0,1 | -$309,22 | NET SONUÇ | -$127,08 | ÜCRET ÷ R · 1DK ORT. | %81 · 3 | ÜCRET ÷ R · 15DK ORT. | %66 · 1 | Cümle 10. turdan sonra, senin sayılarınla gelir. | Şimdiye dek 4 / 10 tur.",
+  "done": "Tur defteri | 10 / 10 | # | M | STOP | Ü÷R | ⇥ | BRÜT | NET | 1 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | 2 | 1DK | %0,04 | %82 | TP | +$35,16 | -$47,31 | 3 | 1DK | %0,09 | %70 | TP | +$59,82 | -$10,36 | 4 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 5 | 1DK | %0,02 | %90 | SL | -$10,61 | -$100,34 | 6 | 1DK | %0,05 | %81 | SL | -$18,97 | -$100,33 | 7 | 1DK | %0,09 | %69 | SL | -$31,47 | -$100,06 | 8 | 1DK | %0,13 | %61 | TP | +$78,06 | +$16,98 | 9 | 15DK | %0,10 | %66 | TP | +$67,88 | +$1,71 | 10 | 1DK | %0,02 | %90 | TP | +$19,28 | -$71,12 | VOID: 1 | TP İSABETİ | 7 / 10 | ÜCRETLE EKSİYE DÖNEN TP | 4 | BRÜT SONUÇ | +$286,31 | ÜCRET · %0,1 | -$766,55 | NET SONUÇ | -$480,24 | ÜCRET ÷ R · 1DK ORT. | %79 · 8 | ÜCRET ÷ R · 15DK ORT. | %66 · 2",
+  "charts": [
+   "40",
+   "40"
+  ],
+  "key": "kapali",
+  "runRadiosDisabled": [
+   true,
+   true
+  ],
+  "cut": [],
+  "canvases": 14,
+  "longTasks": [
+   61
+  ],
+  "clicks": {
+   "before": [
+    "false",
+    "true"
+   ],
+   "candle": {
+    "clicked": true,
+    "disabled": false
+   },
+   "after": {
+    "checked": [
+     "true",
+     "false"
+    ],
+    "chart": "40",
+    "view": "\t | \t | \t | \t | i | MUM | 1DK | 15DK | TP = 2R | STOP MESAFESİ | 1x ATR | ÜCRET ÷ R | — | TP GELİRSE · NET | — | SL GELİRSE · NET | — | NET TP İÇİN STOP ≥ | — | Önce hesabını Apple ya da Google ile bağla. | Aynı ücret, başka stop mesafeleri | MUM | STOP | Ü÷R | TP · NET | — | TUR 1 BAŞLAT"
+   },
+   "locked": {
+    "clicked": true,
+    "disabled": true
+   },
+   "runAfter": [
+    "true",
+    "false"
+   ]
+  }
+ },
+ {
+  "name": "perf-375-en-15s",
+  "frames": 902,
+  "p50": 16.7,
+  "p90": 16.7,
+  "p99": 16.8,
+  "max": 16.8,
+  "longTasks": [],
+  "charts": 2,
+  "canvases": 14
+ },
+ {
+  "name": "pilot-p11",
+  "width": 375,
+  "waitS": 3
+ },
+ {
+  "name": "pilot-p11",
+  "width": 375,
+  "waitS": 13
+ },
+ {
+  "name": "pilot-p11",
+  "width": 1500,
+  "waitS": 3
+ },
+ {
+  "name": "pilot-p11",
+  "width": 1500,
+  "waitS": 13
+ }
+]

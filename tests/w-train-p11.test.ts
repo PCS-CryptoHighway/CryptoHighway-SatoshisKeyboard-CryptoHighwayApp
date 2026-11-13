@@ -180,6 +180,9 @@ describe(`Y1 the scorecard = the iOS I-P11b guard (iOS ${IOS_REF})`, () => {
     expect(kare4({ n: 0 }, { target: 1_000_000, open: null, feeRate: 0.001, nowMs: now }, en).ledger.length).toBe(100)
     expect([openRowNo(4, 3, 10), openRowNo(null, 3, 10), openRowNo(10, 10, 10), openRowNo(9, 9, 10), openRowNo(1e15, 0, null)]).toEqual([5, 4, null, 10, 1])
     expect([openSeconds(0, 1e300), openSeconds(5_000, 1_000), openSeconds(0, 12_999)]).toEqual([1_000_000_000, 0, 12])
+    // a cent-zero round (gross or net exactly $0.00): unsigned, the muted role (iOS `para`: direction 0 → soluk)
+    const zero = probeShape(kare4({ n: 1, tp: 1, turlar: [{ i: 1, iv: '1m', res: 'TP', brutP1x: 0, netP1x: 0, stopYuzde: 0.1, ucretOrani: 0.5 }], brutP1x: 0, netP1x: 0, ucretP1x: 0 }, { target: 10, open: null, feeRate: 0.001, nowMs: now }, en))
+    expect([zero.defter[0]![5], zero.defter[0]![6], zero.brut, zero.net, zero.ucret]).toEqual([['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'metin']])
   })
   it('the Server’s own scorecard halfway (its functions on its vector, 4 closed + 1 VOID) = the iOS fixture’s `ara` case, drawn the same', () => {
     const ara = fx.durumlar.find((x) => x.ad === 'ara')!.karne
@@ -367,7 +370,10 @@ describe('Y5 the drawn states', () => {
     const en = html('en', sefer([FIX.acikTur]))
     for (const s of ['Round ticket', 'CANDLE · STOP', '1M · 0.5x ATR', 'ENTRY · LONG', '$80,358.96', 'TAKE PROFIT · 2R', 'STOP LOSS', 'SIZE', 'REWARD AT TP · NET', 'RISK AT SL · NET', 'Locked. Only price closes this round.']) expect(en, s).toContain(s)
     expect(en).not.toContain('STOP DISTANCE')
-    expect(en.match(/role="radio"[^>]*disabled|disabled[^>]*role="radio"/g)?.length).toBe(2)
+    const radios = en.match(/<button[^>]*role="radio"[^>]*>/g) ?? []
+    expect([radios.length, radios.filter((b) => / disabled=""/.test(b)).length]).toEqual([2, 2])
+    const before = html('en', sefer()).match(/<button[^>]*role="radio"[^>]*>/g) ?? []
+    expect([before.length, before.filter((b) => / disabled=""/.test(b)).length]).toEqual([2, 0])
   })
   it('ara hal 6: the last finished round VOID → its line; a later closed round clears it', () => {
     const v = sefer([tur({ id: 'a', sira: 1, durum: 'KAPANDI', netP1x: 100 }), tur({ id: 'b', sira: 2, durum: 'VOID' })])
@@ -431,6 +437,13 @@ describe('Y7 doctrine', () => {
       expect({ f, tr: /[çğıöşüÇĞİÖŞÜ]/.test(s) }).toEqual({ f, tr: false })
       expect({ f, math: /\*\s*100\b|\/\s*100\b/.test(code(s)) }).toEqual({ f, math: false })
     }
+  })
+  it('P11’s sentences wrap at 375 px (iOS SKYuzeyDurumu): no one-line truncated `Line` in the P11 files', () => {
+    for (const [f, s] of src) expect({ f, line: /<Line[ >]/.test(s) }).toEqual({ f, line: false })
+    setLang('en')
+    const run = renderToStaticMarkup(createElement(PatternSlot, { lesson: lesson(), campaign: sefer([FIX.acikTur]), player: player() }))
+    const locked = /<p role="status" class="([^"]*)">Locked\./.exec(run)
+    expect(locked?.[1]).not.toMatch(/truncate/)
   })
   it('one chart per state; the round ledger is drawn only by the scorecard (S3)', () => {
     const v = read(dir + 'P11.tsx')
