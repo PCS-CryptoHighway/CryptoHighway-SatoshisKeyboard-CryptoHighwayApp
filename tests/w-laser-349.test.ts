@@ -38,7 +38,6 @@ import { join, resolve } from 'node:path'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ledgerButX151 } from './helpers/tr-onay'
 import { API_BASE } from '../src/api/config'
 import { setSession } from '../src/api/session'
 import { setLang } from '../src/i18n'
@@ -584,7 +583,7 @@ describe('O · TR read 57 approved the seven rows (KARAR 81 c); the ledger is em
     )
   })
   it('O2 the ledger is empty (TR reads 57-60) and no named row set is left in the helper', () => {
-    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/export const BLOK_349_(D2_|B2_|B3_|D1_)?ROWS/)
   })
 })

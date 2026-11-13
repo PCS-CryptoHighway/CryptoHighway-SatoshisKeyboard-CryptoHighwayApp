@@ -10,9 +10,11 @@
 //      ("…as the copyright notice…") does not leak; text outside the body stays byte for byte.
 //   L6 the data: every recorded component is on the page with ≥1 part; Apache-2.0 shared text = the vendored one; the
 //      packages that ship no license file carry their upstream text; fonts and Tailwind CSS are listed.
-//   L7 the page: title + one intro sentence EN and TR (RN Onay 278 words); the list and texts are lang="en"; the
-//      route is lazy at /licenses; Profile's legal list links it after Terms and Privacy; the two TR rows are listed
-//      unapproved (KARAR 81), none pending.
+//   L7 the page: title + one intro sentence EN and TR (TR read 278 bytes: the title ONAY, the intro the reader's
+//      DÜZELT bytes); the list and texts are lang="en"; the route is lazy at /licenses; Profile's legal list links it
+//      after Terms and Privacy; TR read 278 is on record (karne/web/x151-onay-278/okuma.json), what was read ships,
+//      the ledger is empty and the named exception (BLOK_X151_ROWS, ledgerButX151) is gone.
+import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -20,6 +22,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it, vi } from 'vitest'
 import { i18n } from '../src/i18n'
+import { listedOrRead } from './helpers/tr-onay'
 // @ts-expect-error -- plain ESM tool, no types
 import * as lisans from '../tools/lisans/uret.mjs'
 
@@ -234,13 +237,13 @@ describe('L7 · the page', () => {
     return renderToStaticMarkup(createElement(Licenses))
   }
   afterAll(() => void i18n.changeLanguage('en'))
-  it('title and one intro sentence, EN and TR (RN Onay 278 words); the list stays English', async () => {
+  it('title and one intro sentence, EN and TR (TR read 278 bytes); the list stays English', async () => {
     const en = await render('en')
     expect(en).toContain('>Open Source Licenses</h1>')
-    expect(en).toContain('This app includes open-source software. Each component&#x27;s license and copyright notice is listed below.')
+    expect(en).toContain('This app includes open-source software. Each component&#x27;s license and copyright notice are listed below.')
     const tr = await render('tr')
     expect(tr).toContain('>Açık Kaynak Lisansları</h1>')
-    expect(tr).toContain('Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır.')
+    expect(tr).toContain('Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır.')
     expect(tr.match(/<div lang="en"/g)?.length).toBe(2)
     expect(tr).toContain('id="lisans-Apache-2.0"')
     for (const b of kayit.bilesenler) expect(tr).toContain(`>${b.ad.replace(/&/g, '&amp;')}</span>`)
@@ -253,9 +256,28 @@ describe('L7 · the page', () => {
     expect(legal).toMatch(/LEGAL_PAGES\.map[\s\S]*<Link className=\{row\} to="\/licenses">\s*<span className="min-w-0 truncate">\{t\('legal\.licenses'\)\}<\/span>/)
     expect(p).toContain("const LEGAL_PAGES = ['terms', 'privacy'] as const")
   })
-  it('the two TR rows are listed unapproved (KARAR 81), none pending', () => {
-    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({ account: ['legal.licenses', 'legal.licensesIntro'] })
+  it('TR read 278 approved both rows: the record is what ships; the ledger is empty, the exception gone', () => {
+    type Row = { id: string; hukum: string; en: string; tr: string; sha256: string; sha256_en: string }
+    const r = json<{ kaynak: string; anlik: string; satirlar: Row[] }>('karne/web/x151-onay-278/okuma.json')
+    expect(r.kaynak).toMatch(/^DENETIM-TR-ONAY-278\.md /)
+    expect(r.satirlar.map((x) => x.id)).toEqual(['account:legal.licenses', 'account:legal.licensesIntro'])
+    const sha12 = (v: string) => createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)
+    // The reader's sha256[:12] (DENETIM-TR-ONAY-278.md): title EN 2e6abab7cf7b · TR 669722a7e908; intro (DÜZELT
+    // bytes) EN 6c012a2ddb4b · TR bb562de7474e.
+    expect(r.satirlar.map((x) => `${x.sha256_en} ${x.sha256}`)).toEqual(['2e6abab7cf7b 669722a7e908', '6c012a2ddb4b bb562de7474e'])
+    const en = json<Record<string, string>>('src/i18n/en/account.json')
+    const tr = json<Record<string, string>>('src/i18n/tr/account.json')
+    for (const x of r.satirlar) {
+      const k = x.id.split(':')[1]!
+      expect(x.hukum, x.id).toBe('ONAY')
+      expect(en[k], x.id).toBe(x.en)
+      expect(tr[k], x.id).toBe(x.tr)
+      expect(sha12(en[k]!), x.id).toBe(x.sha256_en)
+      expect(sha12(tr[k]!), x.id).toBe(x.sha256)
+      expect(listedOrRead('account', k), x.id).toBe(true)
+    }
+    expect(json<Record<string, string[]>>('src/i18n/tr-onaysiz.json')).toEqual({})
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').account).toEqual([])
-    expect(read('tests/helpers/tr-onay.ts')).toContain("export const BLOK_X151_ROWS: readonly string[] = ['account:legal.licenses', 'account:legal.licensesIntro']")
+    expect(read('tests/helpers/tr-onay.ts')).not.toMatch(/BLOK_X151_ROWS|ledgerButX151/)
   })
 })

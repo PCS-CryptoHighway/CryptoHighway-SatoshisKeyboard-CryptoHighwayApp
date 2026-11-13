@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ledgerButX151 } from './helpers/tr-onay'
 import { offerHeld } from '../src/core/version'
 import { SERVER_LINES, applyServerLines } from '../src/i18n/sunucuSatirlari'
 
@@ -26,7 +25,7 @@ describe('X92', () => {
       expect(cat('tr', ns)[key], r.id).toBe(r.tr)
       expect(cat('en', ns)[key], r.id).toBe(r.en)
     }
-    expect(ledgerButX151()).toEqual({}) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
+    expect(json('src/i18n/tr-onaysiz.json')).toEqual({})
   })
 
   it('profile.card follows the terminal flag: closed says unsigned, open says verified', () => {

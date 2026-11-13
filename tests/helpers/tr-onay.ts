@@ -89,23 +89,14 @@ const record475 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne
 // ledger is empty again and the named exception that held the six rows is gone.
 const record481 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/w-zar-481/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475), or TR read 124 (Blok 481). */
+// X151-web (2026-11-13): TR read 278 (DENETIM-TR-ONAY-278.md, an independent reader; KARAR 81 c) approved the page title
+// and gave the intro sentence's bytes (DÜZELT; the writer applied them byte for byte, Onay 272 emsali → approved):
+// karne/web/x151-onay-278/okuma.json; the ledger is empty again and the named exception that held the two rows is
+// gone.
+const record278 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/x151-onay-278/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475), or TR read 124 (Blok 481), or TR read 278 (X151-web). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
-}
-
-// X151-web (2026-11-13, orkestra ba8dd763 «ilerle»; RN Onay 278 words): the Open Source Licenses page title and its one
-// intro sentence (account:legal.licenses, account:legal.licensesIntro). New TR bytes, listed unapproved for the
-// independent read (KARAR 81: the writer does not approve); the empty-ledger pins count them out by name.
-export const BLOK_X151_ROWS: readonly string[] = ['account:legal.licenses', 'account:legal.licensesIntro']
-
-/** The unapproved ledger without the X151-web rows. */
-export function ledgerButX151(): Record<string, string[]> {
-  const out: Record<string, string[]> = {}
-  for (const [ns, ks] of Object.entries(current)) {
-    const rest = ks.filter((k) => !BLOK_X151_ROWS.includes(`${ns}:${k}`))
-    if (rest.length) out[ns] = rest
-  }
-  return out
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar, ...record278.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }

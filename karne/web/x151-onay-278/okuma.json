@@ -1,0 +1,29 @@
+{
+  "kaynak": "DENETIM-TR-ONAY-278.md (proje kökü; bağımsız okur Fable 5.1, KARAR 81 c; okuyan RN/iOS 577 dilimi)",
+  "anlik": "fc2777e",
+  "not": "Onay 278: başlık ONAY (bayt değişmez; RN settingsScreen.legal.licenses / iOS ile aynı sha); giriş cümlesi DÜZELT, okuyucunun baytı birebir uygulandı (Onay 272 emsali: DÜZELT baytı okuyanın, yazan uygular → onaylı). İki satır web defterinden çıktı ({}); BLOK_X151_ROWS / ledgerButX151 istisnası kaldırıldı.",
+  "satirlar": [
+    {
+      "id": "account:legal.licenses",
+      "hukum": "ONAY",
+      "en": "Open Source Licenses",
+      "tr": "Açık Kaynak Lisansları",
+      "sha256": "669722a7e908",
+      "sha256_en": "2e6abab7cf7b",
+      "okuma": "satır 1/3 ONAY"
+    },
+    {
+      "id": "account:legal.licensesIntro",
+      "hukum": "ONAY",
+      "en": "This app includes open-source software. Each component's license and copyright notice are listed below.",
+      "tr": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır.",
+      "sha256": "bb562de7474e",
+      "sha256_en": "6c012a2ddb4b",
+      "okuma": "satır 2/4 DÜZELT → okuyucunun baytı birebir (TR «telif bildirimi» → «telif hakkı bildirimi», EN «is» → «are»)",
+      "once": {
+        "en": "This app includes open-source software. Each component's license and copyright notice is listed below.",
+        "tr": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif bildirimi aşağıda yer alır."
+      }
+    }
+  ]
+}

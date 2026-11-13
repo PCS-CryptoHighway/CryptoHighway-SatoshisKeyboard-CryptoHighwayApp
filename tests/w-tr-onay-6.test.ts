@@ -7,7 +7,6 @@
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { BLOK_X151_ROWS } from './helpers/tr-onay'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const json = <T>(rel: string) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T
@@ -38,6 +37,6 @@ describe('R · the sixth TR reading (DENETIM-TR-ONAY-6 §C)', () => {
     expect(record.satirlar.filter((r) => r.hukum === 'ONAY' && now.has(r.id)).map((r) => r.id)).toEqual([])
   })
   it('R3 the ledger is empty after the reading', () => {
-    expect(ledger().filter((id) => !BLOK_X151_ROWS.includes(id))).toEqual([]) // X151-web rows (BLOK_X151_ROWS, Onay 278 pending) counted out by name
+    expect(ledger()).toEqual([])
   })
 })
