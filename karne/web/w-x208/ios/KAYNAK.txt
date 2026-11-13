@@ -1,0 +1,1 @@
+iOS frames copied from the iOS X208 session (sk-x208 3fae1915, simulator, 2026-11-13 20:19-20:22): X208-kare/k.png (Terminal after), X208-kare/cift/p18-en-202114-{once,sonra}.png, X208-kare/once-p18-tr-grafik.png. No iOS X212 or TR after frame existed at copy time.

@@ -6,7 +6,7 @@
 //         within LABEL_PAD 18. A crop of the first chart's price axis around its live label per page.
 //   X211: the DELTA · SHARE / FARK · PAY values on the P18 vitrin (decimal or not).
 //   X212: the P18 WATCH section: the network is slowed (CDP, 2.5 s latency), the ETH chip is tapped, and 400 ms later — before
-//         the ETH answer — the chart's key, its drawn series (length, last close) and its line are read; then again after.
+//         the ETH answer — the chart's key, its drawn series (length, last close) and its line are read; then again after (the after frame shows the axis re-formed in the new coin's numbers).
 // The app's routes live under /fun (the vitrins under /game). Usage: node karne/web/w-x208/kare.mjs <cdp-port> <vite-origin> <out-dir> <tag: once|sonra>
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -115,6 +115,7 @@ for (const width of [375, 1500]) {
       await t.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 })
       await sleep(5000)
       r.x212.after = await val(t.send, WATCH)
+      if (h) await shoot(t, `${tag}-x212-cevap-${lang}-${width}.png`, { x: h.x, y: Math.max(0, h.y - 60), width: Math.min(h.w, width), height: h.h + 60 })
     }
     r.p18Errors = t.errors
     await t.close()

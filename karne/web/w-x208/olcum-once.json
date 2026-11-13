@@ -1,0 +1,907 @@
+[
+ {
+  "lang": "en",
+  "width": 375,
+  "p18": [
+   {
+    "section": "watch",
+    "rows": 60,
+    "live": 68915.38,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68915.38,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 5.4
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 22.817224499805064,
+    "rect": {
+     "x": 16,
+     "y": 141,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "window",
+    "rows": 60,
+    "live": 68915.38,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68915.38,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 5.4
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 22.817224499805064,
+    "rect": {
+     "x": 16,
+     "y": 831,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "record",
+    "rows": 60,
+    "live": 80.32,
+    "lines": [],
+    "ticks": 3,
+    "blank": [],
+    "near": [],
+    "binme": 0,
+    "iosBand": 0,
+    "liveY": 27.49264184349593,
+    "rect": {
+     "x": 16,
+     "y": 1883,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "call",
+    "rows": 60,
+    "live": 1939,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1939,
+      "live": true,
+      "tick": "1,940.00",
+      "dy": 8.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 23.5872791423011,
+    "rect": {
+     "x": 16,
+     "y": 2657,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "offline",
+    "rows": 60,
+    "live": 1939,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1939,
+      "live": true,
+      "tick": "1,940.00",
+      "dy": 8.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 23.5872791423011,
+    "rect": {
+     "x": 16,
+     "y": 4124,
+     "w": 343,
+     "h": 240
+    }
+   }
+  ],
+  "p18Crop": "watch",
+  "delta": [
+   {
+    "section": "window",
+    "value": "-8.6%"
+   },
+   {
+    "section": "call",
+    "value": "+3.2%"
+   },
+   {
+    "section": "offline",
+    "value": "+3.2%"
+   }
+  ],
+  "x212": {
+   "before": {
+    "key": "BTCUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68915.38,
+    "line": null
+   },
+   "during": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68915.38,
+    "line": null
+   },
+   "after": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 1939.49,
+    "line": null
+   }
+  },
+  "p18Errors": [],
+  "p01": [
+   {
+    "section": "live",
+    "rows": 40,
+    "live": 68922.76,
+    "lines": [],
+    "ticks": 5,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68922.76,
+      "live": true,
+      "tick": "69,200.00",
+      "dy": 18
+     }
+    ],
+    "binme": 0,
+    "iosBand": 1,
+    "liveY": 104.3874358865009,
+    "rect": {
+     "x": 12,
+     "y": 83,
+     "w": 351,
+     "h": 240
+    }
+   }
+  ],
+  "p01Crop": "live",
+  "p01Errors": [],
+  "terminal": [
+   {
+    "section": "terminal",
+    "rows": 300,
+    "live": 68926.37,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68926.37,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 13
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 57.94963304361323,
+    "rect": {
+     "x": 17,
+     "y": 323,
+     "w": 341,
+     "h": 310
+    }
+   }
+  ],
+  "terminalCrop": "terminal",
+  "terminalOverflowX": 0,
+  "terminalErrors": []
+ },
+ {
+  "lang": "tr",
+  "width": 375,
+  "p18": [
+   {
+    "section": "watch",
+    "rows": 60,
+    "live": 68930,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68930,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 10.2
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 21.19999999999999,
+    "rect": {
+     "x": 16,
+     "y": 141,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "window",
+    "rows": 60,
+    "live": 68930,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68930,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 10.2
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 21.19999999999999,
+    "rect": {
+     "x": 16,
+     "y": 831,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "record",
+    "rows": 60,
+    "live": 80.32,
+    "lines": [],
+    "ticks": 3,
+    "blank": [],
+    "near": [],
+    "binme": 0,
+    "iosBand": 0,
+    "liveY": 27.49264184349593,
+    "rect": {
+     "x": 16,
+     "y": 1883,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "call",
+    "rows": 60,
+    "live": 1939,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1939,
+      "live": true,
+      "tick": "1.940,00",
+      "dy": 8.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 23.5872791423011,
+    "rect": {
+     "x": 16,
+     "y": 2657,
+     "w": 343,
+     "h": 240
+    }
+   },
+   {
+    "section": "offline",
+    "rows": 60,
+    "live": 1939,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1939,
+      "live": true,
+      "tick": "1.940,00",
+      "dy": 8.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 23.5872791423011,
+    "rect": {
+     "x": 16,
+     "y": 4124,
+     "w": 343,
+     "h": 240
+    }
+   }
+  ],
+  "p18Crop": "watch",
+  "delta": [
+   {
+    "section": "window",
+    "value": "-%8,6"
+   },
+   {
+    "section": "call",
+    "value": "+%3,2"
+   },
+   {
+    "section": "offline",
+    "value": "+%3,2"
+   }
+  ],
+  "x212": {
+   "before": {
+    "key": "BTCUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68930,
+    "line": null
+   },
+   "during": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68930,
+    "line": null
+   },
+   "after": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 1938.75,
+    "line": null
+   }
+  },
+  "p18Errors": [],
+  "p01": [
+   {
+    "section": "live",
+    "rows": 40,
+    "live": 68924.47,
+    "lines": [],
+    "ticks": 5,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68924.47,
+      "live": true,
+      "tick": "69.200,00",
+      "dy": 17.9
+     }
+    ],
+    "binme": 0,
+    "iosBand": 1,
+    "liveY": 104.2762691233344,
+    "rect": {
+     "x": 12,
+     "y": 83,
+     "w": 351,
+     "h": 240
+    }
+   }
+  ],
+  "p01Crop": "live",
+  "p01Errors": [],
+  "terminal": [
+   {
+    "section": "terminal",
+    "rows": 301,
+    "live": 68916.95,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68916.95,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 8.3
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 62.58377376449994,
+    "rect": {
+     "x": 17,
+     "y": 298,
+     "w": 341,
+     "h": 310
+    }
+   }
+  ],
+  "terminalCrop": "terminal",
+  "terminalOverflowX": 0,
+  "terminalErrors": []
+ },
+ {
+  "lang": "en",
+  "width": 1500,
+  "p18": [
+   {
+    "section": "watch",
+    "rows": 60,
+    "live": 68921.86,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68921.86,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 7.4
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 25.72345739942591,
+    "rect": {
+     "x": 486,
+     "y": 141,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "window",
+    "rows": 60,
+    "live": 68921.86,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68921.86,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 7.4
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 25.72345739942591,
+    "rect": {
+     "x": 486,
+     "y": 800,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "record",
+    "rows": 60,
+    "live": 80.3,
+    "lines": [],
+    "ticks": 3,
+    "blank": [],
+    "near": [],
+    "binme": 0,
+    "iosBand": 0,
+    "liveY": 30.010795472855534,
+    "rect": {
+     "x": 486,
+     "y": 1836,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "call",
+    "rows": 60,
+    "live": 1938,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1,940.00",
+      "dy": 16.8
+     },
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1,936.00",
+      "dy": 16.8
+     }
+    ],
+    "binme": 0,
+    "iosBand": 2,
+    "liveY": 33.818572685951835,
+    "rect": {
+     "x": 486,
+     "y": 2595,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "offline",
+    "rows": 60,
+    "live": 1938,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1,940.00",
+      "dy": 16.8
+     },
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1,936.00",
+      "dy": 16.8
+     }
+    ],
+    "binme": 0,
+    "iosBand": 2,
+    "liveY": 33.818572685951835,
+    "rect": {
+     "x": 486,
+     "y": 4015,
+     "w": 528,
+     "h": 240
+    }
+   }
+  ],
+  "p18Crop": "watch",
+  "delta": [
+   {
+    "section": "window",
+    "value": "-8.6%"
+   },
+   {
+    "section": "call",
+    "value": "+3.2%"
+   },
+   {
+    "section": "offline",
+    "value": "+3.2%"
+   }
+  ],
+  "x212": {
+   "before": {
+    "key": "BTCUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68921.86,
+    "line": null
+   },
+   "during": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68921.86,
+    "line": null
+   },
+   "after": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 1938.56,
+    "line": null
+   }
+  },
+  "p18Errors": [],
+  "p01": [
+   {
+    "section": "live",
+    "rows": 40,
+    "live": 68926.21,
+    "lines": [],
+    "ticks": 5,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68926.21,
+      "live": true,
+      "tick": "69,200.00",
+      "dy": 17.8
+     }
+    ],
+    "binme": 0,
+    "iosBand": 1,
+    "liveY": 104.16315489705431,
+    "rect": {
+     "x": 282,
+     "y": 83,
+     "w": 936,
+     "h": 240
+    }
+   }
+  ],
+  "p01Crop": "live",
+  "p01Errors": [],
+  "terminal": [
+   {
+    "section": "terminal",
+    "rows": 300,
+    "live": 68916.97,
+    "lines": [],
+    "ticks": 12,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68916.97,
+      "live": true,
+      "tick": "68,900.00",
+      "dy": 5.4
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 84.99283319462751,
+    "rect": {
+     "x": 279,
+     "y": 185.5,
+     "w": 862,
+     "h": 410
+    }
+   }
+  ],
+  "terminalCrop": "terminal",
+  "terminalOverflowX": 0,
+  "terminalErrors": []
+ },
+ {
+  "lang": "tr",
+  "width": 1500,
+  "p18": [
+   {
+    "section": "watch",
+    "rows": 60,
+    "live": 68913.41,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68913.41,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 4.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 28.570016037751657,
+    "rect": {
+     "x": 486,
+     "y": 141,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "window",
+    "rows": 60,
+    "live": 68913.41,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68913.41,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 4.5
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 28.570016037751657,
+    "rect": {
+     "x": 486,
+     "y": 800,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "record",
+    "rows": 60,
+    "live": 80.3,
+    "lines": [],
+    "ticks": 3,
+    "blank": [],
+    "near": [],
+    "binme": 0,
+    "iosBand": 0,
+    "liveY": 30.010795472855534,
+    "rect": {
+     "x": 486,
+     "y": 1836,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "call",
+    "rows": 60,
+    "live": 1938,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1.940,00",
+      "dy": 16.8
+     },
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1.936,00",
+      "dy": 16.8
+     }
+    ],
+    "binme": 0,
+    "iosBand": 2,
+    "liveY": 33.818572685951835,
+    "rect": {
+     "x": 486,
+     "y": 2595,
+     "w": 528,
+     "h": 240
+    }
+   },
+   {
+    "section": "offline",
+    "rows": 60,
+    "live": 1938,
+    "lines": [],
+    "ticks": 6,
+    "blank": [],
+    "near": [
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1.940,00",
+      "dy": 16.8
+     },
+     {
+      "centre": 1938,
+      "live": true,
+      "tick": "1.936,00",
+      "dy": 16.8
+     }
+    ],
+    "binme": 0,
+    "iosBand": 2,
+    "liveY": 33.818572685951835,
+    "rect": {
+     "x": 486,
+     "y": 3999,
+     "w": 528,
+     "h": 240
+    }
+   }
+  ],
+  "p18Crop": "watch",
+  "delta": [
+   {
+    "section": "window",
+    "value": "-%8,6"
+   },
+   {
+    "section": "call",
+    "value": "+%3,2"
+   },
+   {
+    "section": "offline",
+    "value": "+%3,2"
+   }
+  ],
+  "x212": {
+   "before": {
+    "key": "BTCUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68913.41,
+    "line": null
+   },
+   "during": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 68913.41,
+    "line": null
+   },
+   "after": {
+    "key": "ETHUSDT|1m||spot",
+    "candlesAttr": "60",
+    "rows": 60,
+    "lastClose": 1938.6,
+    "line": null
+   }
+  },
+  "p18Errors": [],
+  "p01": [
+   {
+    "section": "live",
+    "rows": 40,
+    "live": 68900.01,
+    "lines": [],
+    "ticks": 5,
+    "blank": [],
+    "near": [],
+    "binme": 0,
+    "iosBand": 0,
+    "liveY": 105.8666713983457,
+    "rect": {
+     "x": 282,
+     "y": 83,
+     "w": 936,
+     "h": 240
+    }
+   }
+  ],
+  "p01Crop": "live",
+  "p01Errors": [],
+  "terminal": [
+   {
+    "section": "terminal",
+    "rows": 301,
+    "live": 68909.84,
+    "lines": [],
+    "ticks": 12,
+    "blank": [],
+    "near": [
+     {
+      "centre": 68909.84,
+      "live": true,
+      "tick": "68.900,00",
+      "dy": 3.1
+     }
+    ],
+    "binme": 1,
+    "iosBand": 1,
+    "liveY": 87.25110450600687,
+    "rect": {
+     "x": 279,
+     "y": 185.5,
+     "w": 862,
+     "h": 410
+    }
+   }
+  ],
+  "terminalCrop": "terminal",
+  "terminalOverflowX": 0,
+  "terminalErrors": []
+ }
+]
