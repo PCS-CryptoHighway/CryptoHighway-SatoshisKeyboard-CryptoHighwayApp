@@ -1,11 +1,15 @@
 // The Train chart (iOS SKTrainGrafigi, R3 Blok 544 · KARAR 142; web Blok 572 W-B): candles in the LESSON'S interval.
 //   · History `GET /market/klines?symbol&interval=IV&limit=40` (39 closed + the forming one, volume included), re-asked when
-//     the forming candle closes so the closed candle settles on the server's exact values.
+//     the forming candle closes so the closed candle settles on the server's exact values. A re-read of the same chart
+//     MERGES (X166 = iOS 578 `gecmisBirlestir`): the server's cache can still end at the closed candle; the candle the
+//     tick opened stays, so one close = one read (no re-read loop, no dropped candle).
 //   · The live tick (the terminal's feed, ≤ 4 Hz) widens the forming candle; a tick in the next interval opens a new candle.
 //     The forming candle's volume is never made up from ticks: it stays the server's last reading.
 //   · Layers (bands · points · verticals · ▲/▼ markers) are chart primitives drawn in the chart's own pass (layers.ts);
 //     the optional volume strip (P03) is a histogram on its own scale with the server's average as its only line.
-//   · OFFLINE (KARAR 97): the last seen candles stay, faded, under one line «OFFLINE · last seen $x · age»; no history →
+//   · OFFLINE (KARAR 97): the last seen candles stay, faded, under one line «OFFLINE · last seen $x · age» — the newest real
+//     observation with a known moment (X166 = iOS 578 `sonGorulen`: the tick, or a surely closed candle of the answer),
+//     kept one-way; no history →
 //     one honest line. No `IV` → no request («no live source yet»). Nothing is drawn in a price's place.
 //   · The chart computes nothing (§3.11, KARAR 61): every price, time, band and colour role is the caller's, from the server.
 //   · The price axis is logarithmic with iOS's margins, its drag-scaling is off in Train, vertical touch drag belongs to the page.
@@ -19,11 +23,11 @@ import { useTranslation } from '../../../i18n'
 import { currentLang, normalizeLang } from '../../../i18n/lang'
 import { coinOf } from '../../../api/priceFeed'
 import { subscribePrice } from '../../../sim/prices'
-import { useFeedStatus, useQuote, useWatchSymbols } from '../../../store/prices'
+import { getQuote, useFeedStatus, useQuote, useWatchSymbols, type Quote } from '../../../store/prices'
 import { palette } from '../../../theme/palette'
 import { EMPTY_LAYERS, TrainLayers, type LayerData } from './layers'
 import { loadCandles, retryAfterMs, type LoadNote, type Source } from './klines'
-import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, intervalOf, intervalSeconds, mix, tick, type Candle } from './sunum'
+import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, intervalOf, intervalSeconds, lastSeen, mergeHistory, mix, recordSeen, tick, type Candle, type Seen } from './sunum'
 
 export type { Band, LayerData, Marker, Point, Vertical } from './layers'
 
@@ -74,6 +78,8 @@ export const IOS_TWIN = {
   height: 240,
 } as const
 
+// The feed's last tick as an observation (its own moment), or nothing.
+const tickOf = (q: Quote | undefined): Seen | null => (q && q.price > 0 && Number.isFinite(q.ts) ? { price: q.price, ts: q.ts } : null)
 const toBar = (c: Candle) => ({ time: c.time as UTCTimestamp, open: c.open, high: c.high, low: c.low, close: c.close })
 const lineStyle = (s: TrainLine['style']) => (s === 'dashed' ? LineStyle.Dashed : s === 'dotted' ? LineStyle.Dotted : LineStyle.Solid)
 
@@ -92,6 +98,8 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   const axisRef = useRef<AxisState>(null)
   const candlesRef = useRef<Candle[]>([])
   const loadedKeyRef = useRef('')
+  // «Last seen» for this key, one-way (iOS SKGrafikSonNokta): written from each history answer, read with the live tick.
+  const seenRef = useRef<{ key: string; seen: Seen | null }>({ key: '', seen: null })
   const [candleCountState, setCandleCountState] = useState(0)
   const [note, setNote] = useState<LoadNote>(null)
   const [loaded, setLoaded] = useState(false)
@@ -217,8 +225,14 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     const run = async () => {
       const r = await loadCandles(coin, interval, candleCount, startMs, perp ? { kind: 'perpMark' } : { kind: 'spot' }, c.signal)
       if (c.signal.aborted) return
-      // An empty answer does not erase the same market's last seen candles (they stay faded).
-      if (r.candles.length || loadedKeyRef.current !== key) candlesRef.current = r.candles
+      // A new key takes the answer; the same key merges a non-empty one (a stale cache never drops the tick's candle),
+      // and an empty answer does not erase the same market's last seen candles (they stay faded).
+      if (loadedKeyRef.current !== key) candlesRef.current = r.candles
+      else if (r.candles.length) candlesRef.current = mergeHistory(candlesRef.current, r.candles, candleCount)
+      if (!perp && r.candles.length) {
+        const prev = seenRef.current.key === key ? seenRef.current.seen : null
+        seenRef.current = { key, seen: recordSeen(prev, lastSeen(tickOf(getQuote(symbol)), r.candles, Date.now())) }
+      }
       loadedKeyRef.current = key
       setNote(r.note)
       setLoaded(true)
@@ -331,12 +345,11 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     return () => window.clearInterval(id)
   }, [offline])
   const hasCandles = candleCountState > 0
-  const last = candlesRef.current[candlesRef.current.length - 1]
-  const lastSeen = quote ?? (last ? { price: last.close, ts: Math.min(last.closeTime * 1000, now) } : null)
+  const shownSeen = recordSeen(seenRef.current.key === key ? seenRef.current.seen : null, tickOf(quote))
   let line: string | null = null
   if (note === 'signed-out') line = t('terminal:hata.hesap')
   // OFFLINE with candles: the terminal chart's own two words (PriceChart.OfflineLine), «OFFLINE · last seen $x · age ago».
-  else if (offline) line = hasCandles && lastSeen ? `${t('terminalScreen:feed.offline')} ${t('terminalScreen:chart.offline.lastPrice', { price: fmtPrice(lastSeen.price, lang), age: fmtAgoT(now - lastSeen.ts) })}` : t('terminal:grafik.canliYok')
+  else if (offline) line = hasCandles && shownSeen ? `${t('terminalScreen:feed.offline')} ${t('terminalScreen:chart.offline.lastPrice', { price: fmtPrice(shownSeen.price, lang), age: fmtAgoT(now - shownSeen.ts) })}` : t('terminal:grafik.canliYok')
   else if (!hasCandles) line = !loaded ? t('terminal:grafik.bekliyor') : note === 'unreachable' ? t('terminal:hata.ag') : t('terminal:hata.kaynak')
 
   // P04 / P17: the drawing layer owns the pointer while `onDrag` is given.

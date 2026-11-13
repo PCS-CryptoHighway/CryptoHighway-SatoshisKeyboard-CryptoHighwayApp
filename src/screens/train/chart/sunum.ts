@@ -68,6 +68,60 @@ export function tick(last: Candle | null, price: number, nowSec: number, interva
   return { kind: 'new', candle: { time: start, open: price, high: price, low: price, close: price, volume: 0, closeTime: start + intervalSec - 0.001 } }
 }
 
+// X166 (iOS 578 X148 `SKTrainGrafikSunum.gecmisBirlestir` · RN 573 twin, pinned by tests/w-x166-train-grafik-578.test.ts):
+// the re-read history meets what the chart already holds. The server's klines cache lives interval/2 (Server
+// klines.service), so after a candle closes the answer can still end at the closed candle. Replacing the candles with it
+// dropped the forming candle the live tick had opened; the next tick opened it again and asked again — 4 · 20 · 22 reads
+// per 1m close and the candle gone for up to 24 s (karne/web/w-x166/olcum/once.json). Rule: local candles NEWER than the
+// answer's last open (only a live tick can have opened them) are appended, window `n`. The answer's last candle was
+// still forming when the cache was filled: it merges with the local candle of the same open — open the answer's, high the
+// largest, low the smallest, close the LOCAL one, volume the larger, close time the answer's. An answer that is current
+// (no newer local candle) is taken as is: the closed candle settles on the server's exact values.
+export function mergeHistory(local: readonly Candle[], fresh: readonly Candle[], n: number): Candle[] {
+  const last = fresh[fresh.length - 1]
+  if (!last) return [...fresh]
+  const extra = local.filter((c) => c.time > last.time)
+  if (!extra.length) return [...fresh]
+  const merged = fresh.slice()
+  for (let i = local.length - 1; i >= 0; i--) {
+    const y = local[i]!
+    if (y.time !== last.time) continue
+    merged[merged.length - 1] = { ...last, high: Math.max(last.high, y.high), low: Math.min(last.low, y.low), close: y.close, volume: Math.max(last.volume, y.volume) }
+    break
+  }
+  merged.push(...extra)
+  return merged.length > n ? merged.slice(merged.length - n) : merged
+}
+
+// A real observation whose moment is KNOWN (KARAR 97 «last seen»): price + ms.
+export type Seen = { price: number; ts: number }
+
+// X166 (iOS 578 X150 `sonGorulen` · RN 573): «last seen» is the newest real observation with a known moment. Two sources
+// only: the live tick, and a candle of the SERVER'S ANSWER that had surely closed (close + closeTime). The answer's LAST
+// candle is never a source: it was forming when the cache was filled, and once the boundary passes its closeTime looks
+// past while its close is still the cache moment's price. Of the rest, the latest with closeTime ≤ now. The newer of the
+// two wins; equal moment → the tick. Neither → null. (The old `Math.min(closeTime, now)` stamped the forming candle «now».)
+export function lastSeen(tick: Seen | null, reply: readonly Candle[], nowMs: number): Seen | null {
+  let candle: Seen | null = null
+  for (let i = reply.length - 2; i >= 0; i--) {
+    if (reply[i]!.closeTime * 1000 <= nowMs) {
+      candle = { price: reply[i]!.close, ts: reply[i]!.closeTime * 1000 }
+      break
+    }
+  }
+  if (!candle) return tick
+  if (!tick) return candle
+  return tick.ts >= candle.ts ? tick : candle
+}
+
+// The «last seen» record is one-way (iOS `SKGrafikSonNokta.yaz`): an older observation never replaces a newer one;
+// an equal moment takes the new one (the tick read after the answer).
+export function recordSeen(prev: Seen | null, next: Seen | null): Seen | null {
+  if (!next) return prev
+  if (prev && next.ts < prev.ts) return prev
+  return next
+}
+
 export type Box = { y: number; height: number }
 
 // Two edge coordinates → top y + height (either order; at least 1 px).
