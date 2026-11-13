@@ -5,6 +5,7 @@ import { AcceptReject } from './AcceptReject'
 import { Binary } from './Binary'
 import { Breakout } from './Breakout'
 import { Flow } from './Flow'
+import { Impulse } from './Impulse'
 import { Zones } from './Zones'
 import { Liquidity } from './Liquidity'
 import { Liquidation } from './Liquidation'
@@ -31,7 +32,7 @@ export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps)
   rejim: Regime,
   ikili: Binary,
   sikisma: null,
-  itki: null,
+  itki: Impulse,
   'kabul-ret': AcceptReject,
   akis: Flow,
 }

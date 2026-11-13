@@ -225,6 +225,7 @@ describe('T4 wiring', () => {
     expect(reg).toMatch(/ikili: Binary,/)
     expect(reg).toMatch(/akis: Flow,/)
     expect(reg).toMatch(/'kabul-ret': AcceptReject,/)
+    expect(reg).toMatch(/itki: Impulse,/)
     expect(reg.match(/: null,/g)).toHaveLength(2)
   })
   it('the patterns are the server list (when a Server checkout is next to the web one)', () => {

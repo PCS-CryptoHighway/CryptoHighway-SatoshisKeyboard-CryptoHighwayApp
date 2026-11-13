@@ -43,6 +43,8 @@ describe('X81', () => {
     expect(reg.match(/ikili: Binary,/g)).toHaveLength(1)
     // W-18 · K3: P18 the same (Server `denetimli`).
     expect(reg.match(/akis: Flow,/g)).toHaveLength(1)
+    // W-16 · K3: P16 the same (Server `denetimli`).
+    expect(reg.match(/itki: Impulse,/g)).toHaveLength(1)
     expect(read('src/screens/train/parts.tsx')).toMatch(/PLAYABLE_PATTERNS: readonly string\[\] = \['sinyal-seferi', 'tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim'\]/)
     expect(reg).toMatch(/w\.t\('trainScreen:kart\.oynanmiyor'\)/)
     const player = read('src/screens/train/LessonPlayer.tsx')

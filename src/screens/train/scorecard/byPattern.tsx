@@ -5,6 +5,7 @@ import { P17Scorecard } from '../patterns/AcceptRejectParts'
 import { P10Scorecard } from '../patterns/BinaryScorecard'
 import { P03Scorecard } from '../patterns/BreakoutParts'
 import { P18Scorecard } from '../patterns/FlowParts'
+import { P16Scorecard } from '../patterns/ImpulseParts'
 import { P07Scorecard } from '../patterns/LiquidityScorecard'
 import { P09Scorecard } from '../patterns/RegimeScorecard'
 import { P02Scorecard } from '../patterns/SignalParts'
@@ -36,7 +37,7 @@ export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternSc
   P12: P12Scorecard,
   P14: P14Scorecard,
   P15: null,
-  P16: null,
+  P16: P16Scorecard,
   P18: P18Scorecard,
 }
 export const hasSection = (lessonId: string) => lessonId in SCORECARD_SECTIONS
