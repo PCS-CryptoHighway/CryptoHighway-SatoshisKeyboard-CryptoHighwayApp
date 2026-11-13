@@ -243,7 +243,11 @@ describe('K4 drawn EN + TR', () => {
   it('the gate: a running campaign shows the section only with a guess; the registry line; the player gate', () => {
     expect([p10ScorecardShown(true, { tur: { tahminler: [] } }), p10ScorecardShown(true, { tur: { tahminler: [{}] } }), p10ScorecardShown(false, {})]).toEqual([false, true, true])
     expect(SCORECARD_SECTIONS.P10).toBe(P10Scorecard)
-    expect(read('src/screens/train/LessonPlayer.tsx')).toMatch(/\(lesson\.pattern !== 'ikili' \|\| hasGuess\(campaign\.interimScorecard\)\)/)
+    const player = read('src/screens/train/LessonPlayer.tsx')
+    expect(player).toMatch(/\(lesson\.pattern !== 'ikili' \|\| hasGuess\(campaign\.interimScorecard\)\)/)
+    // I-P17b (iOS SKDersOynatici: `kabulRet` + `SKP17KarneSunum.okunanVar` = the server's `tur.okunan`, P09's `hasRead` field)
+    expect(player).toContain("((lesson.pattern !== 'rejim' && lesson.pattern !== 'kabul-ret') || hasRead(campaign.interimScorecard))")
+    expect(git('CryptoHighway/SK/Train/SKDersOynatici.swift')).toContain('if ders.kart.kalip == .kabulRet, sefer.durum == .acik, durum.sonKapananTur == nil, SKP17KarneSunum.okunanVar(sefer.araKarne) {')
   })
 })
 

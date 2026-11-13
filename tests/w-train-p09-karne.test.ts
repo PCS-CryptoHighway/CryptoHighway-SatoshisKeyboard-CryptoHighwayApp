@@ -208,7 +208,7 @@ describe('K4 drawn + the player gate', () => {
     expect(html(FIX.durumlar.find((v) => v.ad === 'ikinci-acik')!.karne, 'en', 25)).not.toContain('+25')
   })
   it('player: a running P09 campaign shows the scorecard only once a read exists (iOS SKDersOynatici Z1)', () => {
-    expect(read('src/screens/train/LessonPlayer.tsx')).toContain("(campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard))")
+    expect(read('src/screens/train/LessonPlayer.tsx')).toContain("(campaign.interimScorecard && ((lesson.pattern !== 'rejim' && lesson.pattern !== 'kabul-ret') || hasRead(campaign.interimScorecard))")
   })
 })
 

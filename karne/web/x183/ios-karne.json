@@ -1,0 +1,1865 @@
+{
+ "sunucu": "Server cb093f5e · ikiliEki.karne (kalip.kayit.ts) · vektör tests/sk/train/vektorler/p10.json (gerçek Binance 1d)",
+ "durumlar": [
+  {
+   "ad": "bos",
+   "karne": {
+    "tur": {
+     "olculen": 0,
+     "boyu": 5,
+     "isabet": 0,
+     "tembel": 0,
+     "kazandi": false,
+     "ortFark": null,
+     "kisaUzaklik": null,
+     "void": 0,
+     "tahminler": []
+    },
+    "ders": {
+     "tablo": [],
+     "tahminSayisi": 0,
+     "isabet": 0,
+     "isabetOrani": null,
+     "ortFark": null,
+     "void": 0,
+     "cumle": null
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "ara",
+   "karne": {
+    "tur": {
+     "olculen": 2,
+     "boyu": 5,
+     "isabet": 1,
+     "tembel": 1,
+     "kazandi": false,
+     "ortFark": 0.2573444172159413,
+     "kisaUzaklik": 0.3059437042166302,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "a-1",
+       "n": 1,
+       "a": "ETH",
+       "b": "SOL",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793869620000,
+       "tahminAdim": 12,
+       "tahmin": 0.6,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7675190834105056,
+        "r30": 0.9412348477796556,
+        "r90": 0.9554614916614121,
+        "r120": 0.9709714388257376,
+        "ort": 0.9087967154193277
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.30879671541932774,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "a-2",
+       "n": 2,
+       "a": "BTC",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793873640000,
+       "tahminAdim": 12,
+       "tahmin": 0.6,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8647176574118833,
+        "r30": 0.8642735909986423,
+        "r90": -0.3251736611330784,
+        "r120": 0.17261393667233327,
+        "ort": 0.3941078809874451
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": false,
+       "fark": 0.2058921190125549,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "a-3",
+       "n": 3,
+       "a": "SOL",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793877660000,
+       "tahminAdim": 10,
+       "tahmin": 0.5,
+       "deneme": 1,
+       "st": "bekliyor",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "GEVSEK",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.7675190834105056,
+       "r30": 0.9412348477796556,
+       "r90": 0.9554614916614121,
+       "r120": 0.9709714388257376,
+       "ort": 0.9087967154193277,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8647176574118833,
+       "r30": 0.8642735909986423,
+       "r90": -0.3251736611330784,
+       "r120": 0.17261393667233327,
+       "ort": 0.3941078809874451,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 2,
+     "isabet": 1,
+     "isabetOrani": 0.5,
+     "ortFark": 0.2573444172159413,
+     "void": 0,
+     "cumle": null
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "void",
+   "karne": {
+    "tur": {
+     "olculen": 3,
+     "boyu": 5,
+     "isabet": 3,
+     "tembel": 1,
+     "kazandi": true,
+     "ortFark": 0.22064014142568608,
+     "kisaUzaklik": 0.23676159677230024,
+     "void": 1,
+     "tahminler": [
+      {
+       "id": "v-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793869620000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9426704203665754,
+        "r30": 0.9345061952903982,
+        "r90": 0.9293439296176468,
+        "r120": 0.9669245304197447,
+        "ort": 0.9433612689235913
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.14336126892359125,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "v-2",
+       "n": 2,
+       "a": "ETH",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793873640000,
+       "tahminAdim": 0,
+       "tahmin": 0,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8466567088764505,
+        "r30": 0.8218414609381988,
+        "r90": -0.05748698668532498,
+        "r120": 0.33189035679555606,
+        "ort": 0.4857253849812201
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.4857253849812201,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "v-3",
+       "n": 3,
+       "a": "SOL",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793877660000,
+       "tahminAdim": 8,
+       "tahmin": 0.4,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7158288474924076,
+        "r30": 0.7838538737907437,
+        "r90": -0.23186378762791957,
+        "r120": 0.20084598485578076,
+        "ort": 0.36716622962775314
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.032833770372246884,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "v-4",
+       "n": 4,
+       "a": "BTC",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793881680000,
+       "tahminAdim": 12,
+       "tahmin": 0.6,
+       "deneme": 11,
+       "st": "void",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "BIRLIKTE",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": "b",
+       "olay": {
+        "anahtar": "train:p10.olay.void",
+        "degerler": {
+         "p1": {
+          "tur": "sayi",
+          "deger": 4,
+          "ondalik": 0
+         },
+         "p2": {
+          "tur": "metin",
+          "deger": "BTC · JUP",
+          "ondalik": 0
+         },
+         "p3": {
+          "tur": "metin",
+          "deger": "JUP",
+          "ondalik": 0
+         }
+        }
+       }
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9426704203665754,
+       "r30": 0.9345061952903982,
+       "r90": 0.9293439296176468,
+       "r120": 0.9669245304197447,
+       "ort": 0.9433612689235913,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8647176574118833,
+       "r30": 0.8642735909986423,
+       "r90": -0.3251736611330784,
+       "r120": 0.17261393667233327,
+       "ort": 0.3941078809874451,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "ETH",
+       "b": "PAXG",
+       "r15": 0.8466567088764505,
+       "r30": 0.8218414609381988,
+       "r90": -0.05748698668532498,
+       "r120": 0.33189035679555606,
+       "ort": 0.4857253849812201,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.7675190834105056,
+       "r30": 0.9412348477796556,
+       "r90": 0.9554614916614121,
+       "r120": 0.9709714388257376,
+       "ort": 0.9087967154193277,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.7158288474924076,
+       "r30": 0.7838538737907437,
+       "r90": -0.23186378762791957,
+       "r120": 0.20084598485578076,
+       "ort": 0.36716622962775314,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9197044962966092,
+       "r30": 0.9190537125459647,
+       "r90": 0.9466470005073487,
+       "r120": 0.9716004065563598,
+       "ort": 0.9392514039765706,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 8,
+     "isabet": 8,
+     "isabetOrani": 1,
+     "ortFark": 0.21432549040146825,
+     "void": 1,
+     "cumle": null
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "kazanan",
+   "karne": {
+    "tur": {
+     "olculen": 5,
+     "boyu": 5,
+     "isabet": 5,
+     "tembel": 3,
+     "kazandi": true,
+     "ortFark": 0.21053669978693756,
+     "kisaUzaklik": 0.19615755650697841,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "k-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793869620000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9426704203665754,
+        "r30": 0.9345061952903982,
+        "r90": 0.9293439296176468,
+        "r120": 0.9669245304197447,
+        "ort": 0.9433612689235913
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.14336126892359125,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "k-2",
+       "n": 2,
+       "a": "BTC",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793873640000,
+       "tahminAdim": 0,
+       "tahmin": 0,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8647176574118833,
+        "r30": 0.8642735909986423,
+        "r90": -0.3251736611330784,
+        "r120": 0.17261393667233327,
+        "ort": 0.3941078809874451
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.3941078809874451,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "k-3",
+       "n": 3,
+       "a": "ETH",
+       "b": "SOL",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793877660000,
+       "tahminAdim": 14,
+       "tahmin": 0.7,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7675190834105056,
+        "r30": 0.9412348477796556,
+        "r90": 0.9554614916614121,
+        "r120": 0.9709714388257376,
+        "ort": 0.9087967154193277
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.20879671541932776,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "k-4",
+       "n": 4,
+       "a": "SOL",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793881680000,
+       "tahminAdim": 2,
+       "tahmin": 0.1,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7158288474924076,
+        "r30": 0.7838538737907437,
+        "r90": -0.23186378762791957,
+        "r120": 0.20084598485578076,
+        "ort": 0.36716622962775314
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.26716622962775316,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "k-5",
+       "n": 5,
+       "a": "BTC",
+       "b": "SOL",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793885700000,
+       "tahminAdim": 18,
+       "tahmin": 0.9,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9197044962966092,
+        "r30": 0.9190537125459647,
+        "r90": 0.9466470005073487,
+        "r120": 0.9716004065563598,
+        "ort": 0.9392514039765706
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.039251403976570565,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9426704203665754,
+       "r30": 0.9345061952903982,
+       "r90": 0.9293439296176468,
+       "r120": 0.9669245304197447,
+       "ort": 0.9433612689235913,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8647176574118833,
+       "r30": 0.8642735909986423,
+       "r90": -0.3251736611330784,
+       "r120": 0.17261393667233327,
+       "ort": 0.3941078809874451,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.7675190834105056,
+       "r30": 0.9412348477796556,
+       "r90": 0.9554614916614121,
+       "r120": 0.9709714388257376,
+       "ort": 0.9087967154193277,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.7158288474924076,
+       "r30": 0.7838538737907437,
+       "r90": -0.23186378762791957,
+       "r120": 0.20084598485578076,
+       "ort": 0.36716622962775314,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9197044962966092,
+       "r30": 0.9190537125459647,
+       "r90": 0.9466470005073487,
+       "r120": 0.9716004065563598,
+       "ort": 0.9392514039765706,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 5,
+     "isabet": 5,
+     "isabetOrani": 1,
+     "ortFark": 0.21053669978693756,
+     "void": 0,
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "n": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        },
+        "hits": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "tembel",
+       "degerler": {
+        "lazy": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "fark",
+       "degerler": {
+        "gap": {
+         "tur": "sayi",
+         "deger": 0.21053669978693756,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kisa",
+       "degerler": {
+        "sh": {
+         "tur": "sayi",
+         "deger": 0.19615755650697841,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kazandi",
+       "degerler": {}
+      }
+     ]
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "berabere",
+   "karne": {
+    "tur": {
+     "olculen": 5,
+     "boyu": 5,
+     "isabet": 3,
+     "tembel": 3,
+     "kazandi": false,
+     "ortFark": 0.20032120694595895,
+     "kisaUzaklik": 0.21917418334533406,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "e-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793750400000,
+       "kilitMs": 1793783220000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9811516957470784,
+        "r30": 0.9421590115851098,
+        "r90": 0.9331357173590894,
+        "r120": 0.9674224719808316,
+        "ort": 0.9559672241680274
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.15596722416802733,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "e-2",
+       "n": 2,
+       "a": "ETH",
+       "b": "PAXG",
+       "pencereMs": 1793750400000,
+       "kilitMs": 1793787240000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8705748723875876,
+        "r30": 0.7793742251477159,
+        "r90": -0.05219272026343474,
+        "r120": 0.342054434757993,
+        "ort": 0.48495270300746546
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": false,
+       "fark": 0.3150472969925346,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "e-3",
+       "n": 3,
+       "a": "SOL",
+       "b": "JUP",
+       "pencereMs": 1793750400000,
+       "kilitMs": 1793791260000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9650000579835395,
+        "r30": 0.897038991187654,
+        "r90": 0.8524763633726775,
+        "r120": 0.8680006995727723,
+        "ort": 0.8956290280291608
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.09562902802916073,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "e-4",
+       "n": 4,
+       "a": "BTC",
+       "b": "PAXG",
+       "pencereMs": 1793750400000,
+       "kilitMs": 1793795280000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8918591281389542,
+        "r30": 0.8443536577266598,
+        "r90": -0.31150679352803173,
+        "r120": 0.18506588842617777,
+        "ort": 0.40244297019094
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": false,
+       "fark": 0.39755702980906005,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "e-5",
+       "n": 5,
+       "a": "ETH",
+       "b": "JUP",
+       "pencereMs": 1793750400000,
+       "kilitMs": 1793799300000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9636825435961165,
+        "r30": 0.8881738869530436,
+        "r90": 0.7283484752512162,
+        "r120": 0.7694169171236731,
+        "ort": 0.8374054557310123
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.03740545573101228,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "ETH",
+       "b": "PAXG",
+       "r15": 0.8705748723875876,
+       "r30": 0.7793742251477159,
+       "r90": -0.05219272026343474,
+       "r120": 0.342054434757993,
+       "ort": 0.48495270300746546,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "SOL",
+       "b": "JUP",
+       "r15": 0.9650000579835395,
+       "r30": 0.897038991187654,
+       "r90": 0.8524763633726775,
+       "r120": 0.8680006995727723,
+       "ort": 0.8956290280291608,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "ETH",
+       "b": "JUP",
+       "r15": 0.9636825435961165,
+       "r30": 0.8881738869530436,
+       "r90": 0.7283484752512162,
+       "r120": 0.7694169171236731,
+       "ort": 0.8374054557310123,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9426704203665754,
+       "r30": 0.9345061952903982,
+       "r90": 0.9293439296176468,
+       "r120": 0.9669245304197447,
+       "ort": 0.9433612689235913,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8647176574118833,
+       "r30": 0.8642735909986423,
+       "r90": -0.3251736611330784,
+       "r120": 0.17261393667233327,
+       "ort": 0.3941078809874451,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.7675190834105056,
+       "r30": 0.9412348477796556,
+       "r90": 0.9554614916614121,
+       "r120": 0.9709714388257376,
+       "ort": 0.9087967154193277,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.7158288474924076,
+       "r30": 0.7838538737907437,
+       "r90": -0.23186378762791957,
+       "r120": 0.20084598485578076,
+       "ort": 0.36716622962775314,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9197044962966092,
+       "r30": 0.9190537125459647,
+       "r90": 0.9466470005073487,
+       "r120": 0.9716004065563598,
+       "ort": 0.9392514039765706,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 10,
+     "isabet": 8,
+     "isabetOrani": 0.8,
+     "ortFark": 0.20542895336644826,
+     "void": 0,
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "n": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        },
+        "hits": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "tembel",
+       "degerler": {
+        "lazy": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "fark",
+       "degerler": {
+        "gap": {
+         "tur": "sayi",
+         "deger": 0.20032120694595895,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kisa",
+       "degerler": {
+        "sh": {
+         "tur": "sayi",
+         "deger": 0.21917418334533406,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kazanilmadi",
+       "degerler": {}
+      }
+     ]
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "ters",
+   "karne": {
+    "tur": {
+     "olculen": 5,
+     "boyu": 5,
+     "isabet": 3,
+     "tembel": 3,
+     "kazandi": false,
+     "ortFark": 0.8500702530040407,
+     "kisaUzaklik": 0.2112084516130576,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "t-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "JUP",
+       "pencereMs": 1793664000000,
+       "kilitMs": 1793696820000,
+       "tahminAdim": -14,
+       "tahmin": -0.7,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9513722053942151,
+        "r30": 0.8424294062430683,
+        "r90": 0.8509122786233556,
+        "r120": 0.8463120590694255,
+        "ort": 0.8727564873325161
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "TERS",
+       "isabet": false,
+       "fark": 1.5727564873325162,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "t-2",
+       "n": 2,
+       "a": "SOL",
+       "b": "ETH",
+       "pencereMs": 1793664000000,
+       "kilitMs": 1793700840000,
+       "tahminAdim": -20,
+       "tahmin": -1,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9544569656360339,
+        "r30": 0.9854502393859809,
+        "r90": 0.9607103809029973,
+        "r120": 0.9688261371963793,
+        "ort": 0.9673609307803479
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "TERS",
+       "isabet": false,
+       "fark": 1.967360930780348,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "t-3",
+       "n": 3,
+       "a": "BTC",
+       "b": "PAXG",
+       "pencereMs": 1793664000000,
+       "kilitMs": 1793704860000,
+       "tahminAdim": 6,
+       "tahmin": 0.3,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8792571888498002,
+        "r30": 0.807869241464032,
+        "r90": -0.31161680328381713,
+        "r120": 0.19423301863632284,
+        "ort": 0.3924356614165845
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.09243566141658449,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "t-4",
+       "n": 4,
+       "a": "ETH",
+       "b": "SOL",
+       "pencereMs": 1793664000000,
+       "kilitMs": 1793708880000,
+       "tahminAdim": 20,
+       "tahmin": 1,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9544569656360339,
+        "r30": 0.9854502393859809,
+        "r90": 0.9607103809029973,
+        "r120": 0.9688261371963793,
+        "ort": 0.9673609307803479
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.032639069219652095,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "t-5",
+       "n": 5,
+       "a": "SOL",
+       "b": "PAXG",
+       "pencereMs": 1793664000000,
+       "kilitMs": 1793712900000,
+       "tahminAdim": -4,
+       "tahmin": -0.2,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8499561985528482,
+        "r30": 0.7242799630280956,
+        "r90": -0.24198299682064797,
+        "r120": 0.20838330032411576,
+        "ort": 0.3851591162711029
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.585159116271103,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "BTC",
+       "b": "JUP",
+       "r15": 0.9513722053942151,
+       "r30": 0.8424294062430683,
+       "r90": 0.8509122786233556,
+       "r120": 0.8463120590694255,
+       "ort": 0.8727564873325161,
+       "pencereMs": 1793664000000
+      },
+      {
+       "a": "SOL",
+       "b": "ETH",
+       "r15": 0.9544569656360339,
+       "r30": 0.9854502393859809,
+       "r90": 0.9607103809029973,
+       "r120": 0.9688261371963793,
+       "ort": 0.9673609307803479,
+       "pencereMs": 1793664000000
+      },
+      {
+       "a": "ETH",
+       "b": "PAXG",
+       "r15": 0.8705748723875876,
+       "r30": 0.7793742251477159,
+       "r90": -0.05219272026343474,
+       "r120": 0.342054434757993,
+       "ort": 0.48495270300746546,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "SOL",
+       "b": "JUP",
+       "r15": 0.9650000579835395,
+       "r30": 0.897038991187654,
+       "r90": 0.8524763633726775,
+       "r120": 0.8680006995727723,
+       "ort": 0.8956290280291608,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "ETH",
+       "b": "JUP",
+       "r15": 0.9636825435961165,
+       "r30": 0.8881738869530436,
+       "r90": 0.7283484752512162,
+       "r120": 0.7694169171236731,
+       "ort": 0.8374054557310123,
+       "pencereMs": 1793750400000
+      },
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9426704203665754,
+       "r30": 0.9345061952903982,
+       "r90": 0.9293439296176468,
+       "r120": 0.9669245304197447,
+       "ort": 0.9433612689235913,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8647176574118833,
+       "r30": 0.8642735909986423,
+       "r90": -0.3251736611330784,
+       "r120": 0.17261393667233327,
+       "ort": 0.3941078809874451,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.7675190834105056,
+       "r30": 0.9412348477796556,
+       "r90": 0.9554614916614121,
+       "r120": 0.9709714388257376,
+       "ort": 0.9087967154193277,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.7158288474924076,
+       "r30": 0.7838538737907437,
+       "r90": -0.23186378762791957,
+       "r120": 0.20084598485578076,
+       "ort": 0.36716622962775314,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9197044962966092,
+       "r30": 0.9190537125459647,
+       "r90": 0.9466470005073487,
+       "r120": 0.9716004065563598,
+       "ort": 0.9392514039765706,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 15,
+     "isabet": 11,
+     "isabetOrani": 0.7333333333333333,
+     "ortFark": 0.4203093865789791,
+     "void": 0,
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "n": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        },
+        "hits": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "tembel",
+       "degerler": {
+        "lazy": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "fark",
+       "degerler": {
+        "gap": {
+         "tur": "sayi",
+         "deger": 0.8500702530040407,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kisa",
+       "degerler": {
+        "sh": {
+         "tur": "sayi",
+         "deger": 0.2112084516130576,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kazanilmadi",
+       "degerler": {}
+      }
+     ]
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "sure",
+   "karne": {
+    "tur": {
+     "olculen": 2,
+     "boyu": 5,
+     "isabet": 2,
+     "tembel": 1,
+     "kazandi": true,
+     "ortFark": 0.1967301767488805,
+     "kisaUzaklik": 0.15158620666420128,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "s-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "SOL",
+       "pencereMs": 1793318400000,
+       "kilitMs": 1793351220000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9672695719759358,
+        "r30": 0.9254704800612484,
+        "r90": 0.9664219351864519,
+        "r120": 0.9714451598102956,
+        "ort": 0.9576517867584828
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.1576517867584828,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "s-2",
+       "n": 2,
+       "a": "ETH",
+       "b": "PAXG",
+       "pencereMs": 1793318400000,
+       "kilitMs": 1793355240000,
+       "tahminAdim": 4,
+       "tahmin": 0.2,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7293631948502278,
+        "r30": 0.635099972274427,
+        "r90": 0.006946743783248072,
+        "r120": 0.37182435604921,
+        "ort": 0.4358085667392782
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.2358085667392782,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ],
+     "rozet": "SURESI_DOLDU",
+     "sureSatiri": {
+      "anahtar": "train:p10.sure.kapandi",
+      "degerler": {
+       "p1": {
+        "tur": "sayi",
+        "deger": 2,
+        "ondalik": 0
+       },
+       "p2": {
+        "tur": "sayi",
+        "deger": 14,
+        "ondalik": 0
+       }
+      }
+     }
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9672695719759358,
+       "r30": 0.9254704800612484,
+       "r90": 0.9664219351864519,
+       "r120": 0.9714451598102956,
+       "ort": 0.9576517867584828,
+       "pencereMs": 1793318400000
+      },
+      {
+       "a": "ETH",
+       "b": "PAXG",
+       "r15": 0.7293631948502278,
+       "r30": 0.635099972274427,
+       "r90": 0.006946743783248072,
+       "r120": 0.37182435604921,
+       "ort": 0.4358085667392782,
+       "pencereMs": 1793318400000
+      }
+     ],
+     "tahminSayisi": 2,
+     "isabet": 2,
+     "isabetOrani": 1,
+     "ortFark": 0.1967301767488805,
+     "void": 0,
+     "cumle": null
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "sifir",
+   "karne": {
+    "tur": {
+     "olculen": 5,
+     "boyu": 5,
+     "isabet": 0,
+     "tembel": 3,
+     "kazandi": false,
+     "ortFark": 1.1442531926560937,
+     "kisaUzaklik": 0.19639202339097672,
+     "void": 0,
+     "tahminler": [
+      {
+       "id": "z-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793577600000,
+       "kilitMs": 1793610420000,
+       "tahminAdim": -14,
+       "tahmin": -0.7,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9899453537755505,
+        "r30": 0.9521739952463063,
+        "r90": 0.9406630233440494,
+        "r120": 0.968901164348403,
+        "ort": 0.9629208841785772
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "TERS",
+       "isabet": false,
+       "fark": 1.6629208841785772,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "z-2",
+       "n": 2,
+       "a": "BTC",
+       "b": "PAXG",
+       "pencereMs": 1793577600000,
+       "kilitMs": 1793614440000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8668135883767907,
+        "r30": 0.789468791567674,
+        "r90": -0.28415474423915005,
+        "r120": 0.20110964143118212,
+        "ort": 0.3933093192841242
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": false,
+       "fark": 0.40669068071587583,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "z-3",
+       "n": 3,
+       "a": "ETH",
+       "b": "SOL",
+       "pencereMs": 1793577600000,
+       "kilitMs": 1793618460000,
+       "tahminAdim": -12,
+       "tahmin": -0.6,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9694548554173937,
+        "r30": 0.9894728940988613,
+        "r90": 0.9622838309109902,
+        "r120": 0.9674352347953529,
+        "ort": 0.9721617038056496
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "TERS",
+       "isabet": false,
+       "fark": 1.5721617038056497,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "z-4",
+       "n": 4,
+       "a": "SOL",
+       "b": "PAXG",
+       "pencereMs": 1793577600000,
+       "kilitMs": 1793622480000,
+       "tahminAdim": 14,
+       "tahmin": 0.7,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.8482305669019446,
+        "r30": 0.6896775259582824,
+        "r90": -0.2271388406526049,
+        "r120": 0.20933312591007333,
+        "ort": 0.3800255945294238
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": false,
+       "fark": 0.31997440547057615,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "z-5",
+       "n": 5,
+       "a": "BTC",
+       "b": "SOL",
+       "pencereMs": 1793577600000,
+       "kilitMs": 1793626500000,
+       "tahminAdim": -16,
+       "tahmin": -0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9700378466142571,
+        "r30": 0.9355004372549702,
+        "r90": 0.9593149351947001,
+        "r120": 0.9732199373752328,
+        "ort": 0.95951828910979
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "TERS",
+       "isabet": false,
+       "fark": 1.75951828910979,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9899453537755505,
+       "r30": 0.9521739952463063,
+       "r90": 0.9406630233440494,
+       "r120": 0.968901164348403,
+       "ort": 0.9629208841785772,
+       "pencereMs": 1793577600000
+      },
+      {
+       "a": "BTC",
+       "b": "PAXG",
+       "r15": 0.8668135883767907,
+       "r30": 0.789468791567674,
+       "r90": -0.28415474423915005,
+       "r120": 0.20110964143118212,
+       "ort": 0.3933093192841242,
+       "pencereMs": 1793577600000
+      },
+      {
+       "a": "ETH",
+       "b": "SOL",
+       "r15": 0.9694548554173937,
+       "r30": 0.9894728940988613,
+       "r90": 0.9622838309109902,
+       "r120": 0.9674352347953529,
+       "ort": 0.9721617038056496,
+       "pencereMs": 1793577600000
+      },
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.8482305669019446,
+       "r30": 0.6896775259582824,
+       "r90": -0.2271388406526049,
+       "r120": 0.20933312591007333,
+       "ort": 0.3800255945294238,
+       "pencereMs": 1793577600000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9700378466142571,
+       "r30": 0.9355004372549702,
+       "r90": 0.9593149351947001,
+       "r120": 0.9732199373752328,
+       "ort": 0.95951828910979,
+       "pencereMs": 1793577600000
+      }
+     ],
+     "tahminSayisi": 5,
+     "isabet": 0,
+     "isabetOrani": 0,
+     "ortFark": 1.1442531926560937,
+     "void": 0,
+     "cumle": [
+      {
+       "anahtar": "isabet",
+       "degerler": {
+        "n": {
+         "tur": "sayi",
+         "deger": 5,
+         "ondalik": 0
+        },
+        "hits": {
+         "tur": "sayi",
+         "deger": 0,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "tembel",
+       "degerler": {
+        "lazy": {
+         "tur": "sayi",
+         "deger": 3,
+         "ondalik": 0
+        }
+       }
+      },
+      {
+       "anahtar": "fark",
+       "degerler": {
+        "gap": {
+         "tur": "sayi",
+         "deger": 1.1442531926560937,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kisa",
+       "degerler": {
+        "sh": {
+         "tur": "sayi",
+         "deger": 0.19639202339097672,
+         "ondalik": 2
+        }
+       }
+      },
+      {
+       "anahtar": "kazanilmadi",
+       "degerler": {}
+      }
+     ]
+    },
+    "puan": null
+   }
+  },
+  {
+   "ad": "uzun",
+   "karne": {
+    "tur": {
+     "olculen": 4,
+     "boyu": 5,
+     "isabet": 3,
+     "tembel": 3,
+     "kazandi": false,
+     "ortFark": 0.29828504286287655,
+     "kisaUzaklik": 0.09239780566466188,
+     "void": 4,
+     "tahminler": [
+      {
+       "id": "u-1",
+       "n": 1,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793851620000,
+       "tahminAdim": 16,
+       "tahmin": 0.8,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9426704203665754,
+        "r30": 0.9345061952903982,
+        "r90": 0.9293439296176468,
+        "r120": 0.9669245304197447,
+        "ort": 0.9433612689235913
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.14336126892359125,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "u-2",
+       "n": 2,
+       "a": "ETH",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793855640000,
+       "tahminAdim": 10,
+       "tahmin": 0.5,
+       "deneme": 11,
+       "st": "void",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "GEVSEK",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": "b",
+       "olay": {
+        "anahtar": "train:p10.olay.void",
+        "degerler": {
+         "p1": {
+          "tur": "sayi",
+          "deger": 2,
+          "ondalik": 0
+         },
+         "p2": {
+          "tur": "metin",
+          "deger": "ETH · JUP",
+          "ondalik": 0
+         },
+         "p3": {
+          "tur": "metin",
+          "deger": "JUP",
+          "ondalik": 0
+         }
+        }
+       }
+      },
+      {
+       "id": "u-3",
+       "n": 3,
+       "a": "SOL",
+       "b": "PAXG",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793859660000,
+       "tahminAdim": 4,
+       "tahmin": 0.2,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.7158288474924076,
+        "r30": 0.7838538737907437,
+        "r90": -0.23186378762791957,
+        "r120": 0.20084598485578076,
+        "ort": 0.36716622962775314
+       },
+       "bolge": "GEVSEK",
+       "tahminBolge": "GEVSEK",
+       "isabet": true,
+       "fark": 0.16716622962775313,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "u-4",
+       "n": 4,
+       "a": "BTC",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793863680000,
+       "tahminAdim": 12,
+       "tahmin": 0.6,
+       "deneme": 11,
+       "st": "void",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "BIRLIKTE",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": "b",
+       "olay": {
+        "anahtar": "train:p10.olay.void",
+        "degerler": {
+         "p1": {
+          "tur": "sayi",
+          "deger": 4,
+          "ondalik": 0
+         },
+         "p2": {
+          "tur": "metin",
+          "deger": "BTC · JUP",
+          "ondalik": 0
+         },
+         "p3": {
+          "tur": "metin",
+          "deger": "JUP",
+          "ondalik": 0
+         }
+        }
+       }
+      },
+      {
+       "id": "u-5",
+       "n": 5,
+       "a": "SOL",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793867700000,
+       "tahminAdim": 12,
+       "tahmin": 0.6,
+       "deneme": 11,
+       "st": "void",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "BIRLIKTE",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": "b",
+       "olay": {
+        "anahtar": "train:p10.olay.void",
+        "degerler": {
+         "p1": {
+          "tur": "sayi",
+          "deger": 5,
+          "ondalik": 0
+         },
+         "p2": {
+          "tur": "metin",
+          "deger": "SOL · JUP",
+          "ondalik": 0
+         },
+         "p3": {
+          "tur": "metin",
+          "deger": "JUP",
+          "ondalik": 0
+         }
+        }
+       }
+      },
+      {
+       "id": "u-6",
+       "n": 6,
+       "a": "BTC",
+       "b": "SOL",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793871720000,
+       "tahminAdim": 18,
+       "tahmin": 0.9,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9197044962966092,
+        "r30": 0.9190537125459647,
+        "r90": 0.9466470005073487,
+        "r120": 0.9716004065563598,
+        "ort": 0.9392514039765706
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "BIRLIKTE",
+       "isabet": true,
+       "fark": 0.039251403976570565,
+       "eksikSeri": null,
+       "olay": null
+      },
+      {
+       "id": "u-7",
+       "n": 7,
+       "a": "ETH",
+       "b": "JUP",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793875740000,
+       "tahminAdim": 14,
+       "tahmin": 0.7,
+       "deneme": 11,
+       "st": "void",
+       "olcum": null,
+       "bolge": null,
+       "tahminBolge": "BIRLIKTE",
+       "isabet": null,
+       "fark": null,
+       "eksikSeri": "b",
+       "olay": {
+        "anahtar": "train:p10.olay.void",
+        "degerler": {
+         "p1": {
+          "tur": "sayi",
+          "deger": 7,
+          "ondalik": 0
+         },
+         "p2": {
+          "tur": "metin",
+          "deger": "ETH · JUP",
+          "ondalik": 0
+         },
+         "p3": {
+          "tur": "metin",
+          "deger": "JUP",
+          "ondalik": 0
+         }
+        }
+       }
+      },
+      {
+       "id": "u-8",
+       "n": 8,
+       "a": "BTC",
+       "b": "ETH",
+       "pencereMs": 1793836800000,
+       "kilitMs": 1793879760000,
+       "tahminAdim": 2,
+       "tahmin": 0.1,
+       "deneme": 1,
+       "st": "olculdu",
+       "olcum": {
+        "r15": 0.9426704203665754,
+        "r30": 0.9345061952903982,
+        "r90": 0.9293439296176468,
+        "r120": 0.9669245304197447,
+        "ort": 0.9433612689235913
+       },
+       "bolge": "BIRLIKTE",
+       "tahminBolge": "GEVSEK",
+       "isabet": false,
+       "fark": 0.8433612689235913,
+       "eksikSeri": null,
+       "olay": null
+      }
+     ]
+    },
+    "ders": {
+     "tablo": [
+      {
+       "a": "SOL",
+       "b": "PAXG",
+       "r15": 0.7158288474924076,
+       "r30": 0.7838538737907437,
+       "r90": -0.23186378762791957,
+       "r120": 0.20084598485578076,
+       "ort": 0.36716622962775314,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "SOL",
+       "r15": 0.9197044962966092,
+       "r30": 0.9190537125459647,
+       "r90": 0.9466470005073487,
+       "r120": 0.9716004065563598,
+       "ort": 0.9392514039765706,
+       "pencereMs": 1793836800000
+      },
+      {
+       "a": "BTC",
+       "b": "ETH",
+       "r15": 0.9426704203665754,
+       "r30": 0.9345061952903982,
+       "r90": 0.9293439296176468,
+       "r120": 0.9669245304197447,
+       "ort": 0.9433612689235913,
+       "pencereMs": 1793836800000
+      }
+     ],
+     "tahminSayisi": 4,
+     "isabet": 3,
+     "isabetOrani": 0.75,
+     "ortFark": 0.29828504286287655,
+     "void": 4,
+     "cumle": null
+    },
+    "puan": null
+   }
+  }
+ ]
+}

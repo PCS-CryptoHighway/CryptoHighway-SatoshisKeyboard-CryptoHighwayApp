@@ -66,7 +66,7 @@ export function liveSymbol(round: Pick<Round, 'pattern' | 'symbol' | 'visible'> 
 }
 
 // iOS SKOynaticiCanliBasligi: the feed's live badge for the player's symbol, on top of the player.
-function LiveHead({ symbol }: { symbol: string }) {
+export function LiveHead({ symbol }: { symbol: string }) {
   useWatchSymbols([symbol])
   return (
     <div className="flex items-center gap-1.5" data-train-live={symbol}>
@@ -126,8 +126,8 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
         <RoundStrip campaign={campaign} round={currentRound(campaign)} roundSize={roundSizeOf(lesson)} failure={player.failure} onDue={() => void player.refresh()} />
       </Card>
       {campaign.state === 'ACIK' && <PatternSlot lesson={lesson} campaign={campaign} player={player} />}
-      {/* P09 / P10 (iOS SKDersOynatici Z1 · I-P10b): while the campaign runs, the scorecard only once a read / a guess exists. */}
-      {(campaign.state !== 'ACIK' || closed || (campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard)) && (lesson.pattern !== 'ikili' || hasGuess(campaign.interimScorecard)))) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
+      {/* P09 · P17 / P10 (iOS SKDersOynatici Z1 · I-P10b · I-P17b): while the campaign runs, the scorecard only once a read (the server's tur.okunan) / a guess exists. */}
+      {(campaign.state !== 'ACIK' || closed || (campaign.interimScorecard && ((lesson.pattern !== 'rejim' && lesson.pattern !== 'kabul-ret') || hasRead(campaign.interimScorecard)) && (lesson.pattern !== 'ikili' || hasGuess(campaign.interimScorecard)))) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
       {campaign.state !== 'ACIK' && (
         <button
           type="button"
@@ -160,7 +160,7 @@ export function binaryStrip(round: Pick<Round, 'pattern' | 'visible'> | null, ro
 }
 
 // The round strip (iOS SKTurDurumu): ROUND n / target · symbol · interval · countdown · badge · one line.
-function RoundStrip({ campaign, round, roundSize, failure, onDue }: { campaign: Campaign; round: Round | null; roundSize: number | null; failure: TrainFailure | null; onDue: () => void }) {
+export function RoundStrip({ campaign, round, roundSize, failure, onDue }: { campaign: Campaign; round: Round | null; roundSize: number | null; failure: TrainFailure | null; onDue: () => void }) {
   const w = useTrainWords()
   const n = round?.seq ?? campaign.roundsDone
   const binary = isBinaryCampaign(campaign, round) ? binaryStrip(round, roundSize) : null

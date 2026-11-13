@@ -1,0 +1,152 @@
+{
+ "_kaynak": "iOS CryptoHighway/SK/Train/SKP10GenislikFiksturu.swift @ c8a314fe (gorunur)",
+ "gorunur": {
+  "canli": {
+   "a": {
+    "fiyat": 77425.1,
+    "zamanMs": 1793883600000
+   },
+   "b": {
+    "fiyat": 2.41,
+    "zamanMs": 1793883600000
+   }
+  },
+  "sayac": {
+   "boyu": 5,
+   "isabet": 2,
+   "olculen": 2,
+   "sonCift": {
+    "a": "ETH",
+    "b": "SOL"
+   },
+   "sonOlcum": 0.11
+  },
+  "tahminler": [
+   {
+    "a": "BTC",
+    "b": "ETH",
+    "bolge": "BIRLIKTE",
+    "deneme": 1,
+    "eksikSeri": null,
+    "fark": 0.02,
+    "id": "t1",
+    "isabet": true,
+    "kilitMs": 1793837400000,
+    "n": 1,
+    "olay": null,
+    "olcum": {
+     "ort": 0.82,
+     "r120": 0.79,
+     "r15": 0.87,
+     "r30": 0.79,
+     "r90": 0.83
+    },
+    "pencereMs": 1793750400000,
+    "st": "olculdu",
+    "tahmin": 0.8,
+    "tahminAdim": 16,
+    "tahminBolge": "BIRLIKTE"
+   },
+   {
+    "a": "BTC",
+    "b": "PAXG",
+    "bolge": "GEVSEK",
+    "deneme": 4,
+    "eksikSeri": null,
+    "fark": 0.31,
+    "id": "t2",
+    "isabet": true,
+    "kilitMs": 1793838000000,
+    "n": 2,
+    "olay": {
+     "anahtar": "train:p10.olay.olculdu.isabet",
+     "degerler": {
+      "p1": {
+       "deger": 2,
+       "ondalik": 0,
+       "tur": "sayi"
+      },
+      "p2": {
+       "deger": "BTC/PAXG",
+       "ondalik": 0,
+       "tur": "metin"
+      }
+     }
+    },
+    "olcum": {
+     "ort": 0.11,
+     "r120": 0.08,
+     "r15": 0.16,
+     "r30": 0.08,
+     "r90": 0.12
+    },
+    "pencereMs": 1793750400000,
+    "st": "olculdu",
+    "tahmin": -0.2,
+    "tahminAdim": -4,
+    "tahminBolge": "GEVSEK"
+   },
+   {
+    "a": "SOL",
+    "b": "JUP",
+    "bolge": null,
+    "deneme": 10,
+    "eksikSeri": "b",
+    "fark": null,
+    "id": "t3",
+    "isabet": null,
+    "kilitMs": 1793838600000,
+    "n": 3,
+    "olay": {
+     "anahtar": "train:p10.olay.void",
+     "degerler": {
+      "p1": {
+       "deger": 3,
+       "ondalik": 0,
+       "tur": "sayi"
+      },
+      "p2": {
+       "deger": "SOL/JUP",
+       "ondalik": 0,
+       "tur": "metin"
+      },
+      "p3": {
+       "deger": "JUP",
+       "ondalik": 0,
+       "tur": "metin"
+      }
+     }
+    },
+    "olcum": null,
+    "pencereMs": 1793836800000,
+    "st": "void",
+    "tahmin": 0.3,
+    "tahminAdim": 6,
+    "tahminBolge": "GEVSEK"
+   },
+   {
+    "a": "ETH",
+    "b": "SOL",
+    "bolge": null,
+    "deneme": 3,
+    "eksikSeri": null,
+    "fark": null,
+    "id": "t4",
+    "isabet": null,
+    "kilitMs": 1793839200000,
+    "n": 4,
+    "olay": null,
+    "olcum": null,
+    "pencereMs": 1793836800000,
+    "st": "bekliyor",
+    "tahmin": -0.6,
+    "tahminAdim": -12,
+    "tahminBolge": "TERS"
+   }
+  ],
+  "turYeri": {
+   "turNo": 1,
+   "yer": 4
+  }
+ }
+}
