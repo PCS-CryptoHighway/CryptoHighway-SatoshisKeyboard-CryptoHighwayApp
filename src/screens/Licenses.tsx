@@ -17,6 +17,8 @@ import { useTranslation } from '../i18n'
 // a label with a word in the app's language is shown in it and carries that `lang` (the list around it is `lang="en"`).
 // `npm` and `css` are the tools' own names and stay as written (KARAR 121 a·d); a label not in KIND_KEYS (a new kind)
 // stays as written too, and the X197 test turns red until it is named here. EN shows the data byte for byte.
+// X201: drawn in capitals, as iOS and RN (`.t{text-transform:uppercase}`); the bytes stay, the capitals follow the element's
+// language: the list's lang="en" (npm -> NPM) or the translated word's own lang (Turkish keeps its dotted capital I, KARAR 110 e).
 export const KIND_KEYS = ['font'] as const
 const isKindKey = (tur: string): tur is (typeof KIND_KEYS)[number] => (KIND_KEYS as readonly string[]).includes(tur)
 type Block = { t: 'p'; g: number; i: number; x: string } | { t: 'm'; g: number; m: string; x: string } | { t: 'v'; x: string; c?: boolean }
@@ -97,7 +99,7 @@ export function Licenses() {
                     <span className="min-w-0 break-all font-bold text-amber">{c.ad}</span>
                     <span className="text-amber-dim tabular-nums">{c.surum}</span>
                     <span className="text-amber-dim">{c.lisans}</span>
-                    <span className="text-[10px] tracking-[0.15em] text-amber-dim/70" lang={kind(c.tur).lang}>
+                    <span className="uppercase text-[10px] tracking-[0.15em] text-amber-dim/70" lang={kind(c.tur).lang}>
                       {kind(c.tur).label}
                     </span>
                   </summary>
