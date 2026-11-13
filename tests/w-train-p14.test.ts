@@ -20,7 +20,9 @@ import type { P14GorunurDurum, P14Karnesi, P14OnizlemeDto } from '../src/api/tra
 import { readPreview, readScorecard, readVisible } from '../src/api/train/zamana-yayma'
 import { playableLesson } from '../src/screens/train/parts'
 import { p14Kip, p14SetupOf } from '../src/screens/train/patterns/zamana-yayma/kip'
+import { ZamanaYayma } from '../src/screens/train/patterns/zamana-yayma'
 import { P14Scorecard, RunView, SetupView, p14PreviewNext, type SetupViewProps } from '../src/screens/train/patterns/zamana-yayma/P14'
+import type { Player } from '../src/store/sunucu/train'
 import {
   aheadGap,
   counterWords,
@@ -120,6 +122,14 @@ describe(`T2 the Server (${SREF}) and K3`, () => {
     expect(playableLesson({ id: 'P14', pattern: 'zamana-yayma', constants })).toBe(false)
     expect(p14SetupOf({ ...constants, ALIM_BOLGESI: { value: 101, trace: 'x' } } as LessonDetail['constants'])).toBeNull()
     expect(p14SetupOf({ ...constants, TUTARLAR: { value: '1000,x', trace: 'x' } } as LessonDetail['constants'])).toBeNull()
+  })
+  it('the pattern routes the P14 constants to the P14 view (never the skeleton, never P06)', () => {
+    setLang('en')
+    const player: Player = { lesson: undefined, campaign: null, failure: null, lockedCondition: null, busy: false, start: async () => {}, openRound: async () => null, decide: async () => null, refresh: async () => false }
+    const campaign = { id: 'c', lessonId: 'P14', state: 'ACIK' as const, startP1x: 0, balanceP1x: 0, targetRounds: 1, roundsDone: 0, rounds: [], scorecard: null, interimScorecard: null, nextRoundAt: null }
+    const h = renderToStaticMarkup(createElement(ZamanaYayma, { lesson: lesson(), campaign, player }))
+    expect(h).toContain('data-p14-setup')
+    expect(h).not.toContain('NOT PLAYABLE IN THE BROWSER YET')
   })
   it('the fixture passes the web readers (generated from the Server\'s Zod)', () => {
     expect([O, G, K].every((x) => x != null)).toBe(true)
