@@ -17,7 +17,7 @@
 import { CandlestickSeries, ColorType, HistogramSeries, LineSeries, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { fmtPrice } from '@ch/sk-core/core/format'
-import { applyAxis, applyTimeAxis, type AxisState } from '../../../components/charts/axis'
+import { applyAxis, applyTimeAxis, probeAxis, type AxisState } from '../../../components/charts/axis'
 import { fmtAgoT } from '../../../i18n/ago'
 import { useTranslation } from '../../../i18n'
 import { currentLang, normalizeLang } from '../../../i18n/lang'
@@ -169,12 +169,14 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
       volumeRef.current = v
     }
     applyTimeAxis(chart, currentLang())
+    const unprobe = probeAxis(chart, main)
     chartRef.current = chart
     mainRef.current = main
     layersRef.current = trainLayers
     onApi?.({ priceAt: (y) => trainLayers.priceAt(y), y: (p) => trainLayers.y(p), x: (o) => trainLayers.x(o) })
     return () => {
       onApi?.(null)
+      unprobe()
       chart.remove()
       chartRef.current = null
       mainRef.current = null

@@ -1,4 +1,4 @@
-import { TickMarkType, type IChartApi, type ISeriesApi, type Time } from 'lightweight-charts'
+import { TickMarkType, type IChartApi, type ISeriesApi, type SeriesType, type Time } from 'lightweight-charts'
 import { axisPriceFormatter, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
 
 // The price axis in the app's language (K6-TR-BICIM-MIMARI-NOTU §3.2): one formatter per chart, its digits fixed from the
@@ -40,11 +40,32 @@ export function applyTimeAxis(chart: IChartApi, lang: MoneyLang): void {
   })
 }
 
+// Measurement only (the dev server; `import.meta.env.DEV` is false in a build, so this is dead code there): each chart's
+// axis is registered with the numbers its formatter printed, so the karne probe can read which axis numbers were painted
+// and where the labels sit (X208 «önce ölç» — iOS measured with its DEBUG-only bridge counter).
+type AxisProbe = { chart: IChartApi; series: ISeriesApi<SeriesType>; painted: Map<number, string> }
+const probes = (): AxisProbe[] | null => {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return null
+  const w = window as unknown as { __skAxis?: AxisProbe[] }
+  return (w.__skAxis ??= [])
+}
+export function probeAxis(chart: IChartApi, series: ISeriesApi<SeriesType>): () => void {
+  const all = probes()
+  if (!all) return () => {}
+  const entry: AxisProbe = { chart, series, painted: new Map() }
+  all.push(entry)
+  return () => void all.splice(all.indexOf(entry), 1)
+}
+const recorded = (series: ISeriesApi<SeriesType>, f: (p: number) => string) => {
+  const entry = probes()?.find((e) => e.series === series)
+  return entry ? (p: number) => { const s = f(p); entry.painted.set(p, s); return s } : f
+}
+
 export function applyAxis(chart: IChartApi, series: ISeriesApi<'Candlestick'>, lastClose: number, lang: MoneyLang, drawn: AxisState): AxisState {
   const digits = priceDigits(lastClose)
   if (drawn?.digits === digits && drawn.lang === lang) return drawn
   series.applyOptions({ priceFormat: { type: 'price', precision: digits, minMove: 10 ** -digits } })
-  chart.applyOptions({ localization: { locale: LOCALE[lang], priceFormatter: axisPriceFormatter(digits, lang) } })
+  chart.applyOptions({ localization: { locale: LOCALE[lang], priceFormatter: recorded(series, axisPriceFormatter(digits, lang)) } })
   if (drawn?.lang !== lang) applyTimeAxis(chart, lang)
   return { digits, lang }
 }
