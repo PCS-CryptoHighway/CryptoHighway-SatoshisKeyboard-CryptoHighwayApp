@@ -445,6 +445,35 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(textOf(b)).toContain('EXPIRED')
     expect(renderToStaticMarkup(createElement(P18ScorecardView, { scorecard: {}, open: true, w: EN }))).toContain('data-p18-scorecard="empty"')
   })
+  it('mutation gaps: badge dot · signed price · the count of iOS dolu · unknown VOID reason · lazy words · window-start break · scale', () => {
+    expect(badgeOf('KAYIT', EN)?.dot).toBe(false)
+    expect(measureRows({ dX: 0, pX: 0.57, alinan: 1, satilan: 1, atr: 1, okuma: 'B' }, 'en').fiyat).toBe('+0.57')
+    expect(marketCount(readPreview(fx('onizleme', 'dolu'))!.piyasa)).toEqual({ okuma: { H: 0, A: 0, D: 1, B: 1 }, kesik: 1, tam: 2 })
+    const g = clone(fx('gorunurDurum', 'cagri')) as { kartlar: Record<string, unknown>[] }
+    g.kartlar[2]!.voidNeden = '·yeni·'
+    expect(readVisible(g)!.kartlar[2]!.voidNeden).toBe('unknown')
+    expect(lazyText({ okuma: 'H', isabet: 2 }, EN)).toBe(`${EN.t('p18.okuma.H')} · 2`)
+    expect(lazyText(null, EN)).toBe('—')
+    expect(stripGeometry([{ dakikaMs: 840_000, birikimli: 3 }, { dakikaMs: 900_000, birikimli: 0 }], null, null, 900_000).d.match(/[ML]/g)).toEqual(['M', 'M'])
+    expect(stripGeometry([{ dakikaMs: 840_000, birikimli: 3 }, { dakikaMs: 900_000, birikimli: 4 }], null, null, null).d.match(/[ML]/g)).toEqual(['M', 'L'])
+    expect(stripGeometry([{ dakikaMs: 0, birikimli: 0 }, { dakikaMs: 60_000, birikimli: 10 }], null, null, null, 100, 64, 0, 4).d).toBe('M0 32 L100 6.5')
+  })
+  it('mutation gaps: the drawn view — no watch line with a card · OFFLINE first · the counter counts locked cards · BREAK row only when one · EXPIRED only when sent', () => {
+    expect(textOf(draw('en', fromScene('pencere')))).not.toContain(EN.t('p18.buPencere'))
+    const o = draw('en', { ...fromScene('cagri'), readFailed: true })
+    expect(o).toContain('data-p18-mode="offline"')
+    expect(o).not.toContain('data-p18-active')
+    const locked = readVisible(scene('cagri').gorunur)!.kartlar.filter((k) => k.durum === 'KILITLI').length
+    expect(locked).toBeLessThan(readVisible(scene('cagri').gorunur)!.kartlar.length)
+    expect(textOf(draw('en', fromScene('cagri')))).toContain(EN.plural('p18.sayac', locked, { p1: String(locked) }))
+    setLang('en')
+    const withBreak = renderToStaticMarkup(createElement(MarketTable, { preview: readPreview(fx('onizleme', 'dolu')), w: EN }))
+    expect(withBreak).toContain('data-p18-market-row="kesik"')
+    const noBreak = readPreview(fx('onizleme', 'dolu'))!
+    const clean = renderToStaticMarkup(createElement(MarketTable, { preview: { ...noBreak, piyasa: noBreak.piyasa!.filter((r) => r.kind === 'hukum') }, w: EN }))
+    expect(clean).not.toContain('data-p18-market-row="kesik"')
+    expect(renderToStaticMarkup(createElement(P18ScorecardView, { scorecard: scene('cagri').karne as Record<string, unknown>, open: true, w: EN }))).not.toContain('data-p18-expired')
+  })
   it('the pure words: book roles, badge, VOID footnotes, measure rows, percent, share, ratio, strip geometry', () => {
     const bk = (o: Partial<Parameters<typeof bookText>[0]>) => bookText({ W, sym: 'BTCUSDT', durum: 'KILITLI', okuma: 'H', secim: 'H', isabet: true, voidNeden: null, ...o }, EN)
     expect(bk({})).toEqual({ text: `${EN.t('p18.okuma.H')} · HIT`, role: 'kazanc' })

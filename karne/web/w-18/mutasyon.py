@@ -50,7 +50,8 @@ MUTATIONS = [
     ("F-AC", "RED", "card body without the format gate", None, None, [(S, "(/^[A-Z0-9]{2,20}$/.test(sym) ?", "(sym !== '' ?")]),
     ("F-AD", "RED", "strip not broken at a skipped minute", None, None, [(S, "p.dakikaMs - prev <= 60_000 && !start", "!start")]),
     ("F-AE", "RED", "strip joins across a window start", None, None, [(S, "p.dakikaMs - prev <= 60_000 && !start", "p.dakikaMs - prev <= 60_000")]),
-    ("F-AF", "RED", "strip scale without 0", None, None, [(S, "...(band ? [band.alt, band.ust] : []), 0]", "...(band ? [band.alt, band.ust] : [])]")]),
+    # (0 in the scale values is an equivalent mutant — 0 is never the largest |value| — so the scale factor is tried instead.)
+    ("F-AF", "RED", "strip scale without its 1.1 margin", None, None, [(S, "Number.MIN_VALUE) * 1.1", "Number.MIN_VALUE)")]),
     ("F-AG", "RED", "lazy pick without its hits", None, None, [(S, "`${readingName(t.okuma, w)} · ${whole(t.isabet, w.lang)}`", "readingName(t.okuma, w)")]),
     ("F-AH", "RED", "keys stay after WINDOW_CLOSED", None, None, [(V, "{p.closedW === k.W ? (", "{false ? (")]),
     ("F-AI", "RED", "the last card hidden under its own active window", None, None, [(V, "{son && (active == null || active.W !== son.W) &&", "{son && active == null &&")]),
