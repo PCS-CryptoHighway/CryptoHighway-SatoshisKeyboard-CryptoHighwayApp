@@ -135,6 +135,8 @@ describe('K2 the guard literal cases (davranis block pinned)', () => {
     const t = roundPart(doldu, null, TR)
     expect([cell(e.badge), e.note, roundPart(plain, null, EN).note]).toEqual([['EXPIRED', 'soluk'], 'Round closed with 2/3 reads: no new read for 14 days. No streak.', null])
     expect([cell(t.badge), t.note]).toEqual([['SÜRESİ DOLDU', 'soluk'], 'Tur 2/3 okumayla kapandı: 14 gündür yeni okuma yok. Daily Streak vermez.'])
+    // another key in `sureSatiri` → no line (the line is only the Server's own p09.sure.kapandi)
+    expect(roundPart({ tur: { ...doldu.tur, sureSatiri: { ...sat, anahtar: 'train:p10.sure.kapandi' } } }, null, EN).note).toBeNull()
     const u = roundPart({ tur: { okunan: 2, rozet: 'YENI' } }, null, EN)
     expect([cell(u.badge), u.note]).toEqual([['—', 'soluk'], null])
   })
@@ -202,6 +204,8 @@ describe('K4 drawn + the player gate', () => {
     const seri = FIX.durumlar.find((v) => v.ad === 'seri')!.karne
     expect(html(seri, 'en', 25)).toContain('+25')
     expect(html(seri, 'en', null)).not.toContain('+25')
+    expect(html(FIX.durumlar.find((v) => v.ad === 'void')!.karne, 'en', 25)).not.toContain('+25')
+    expect(html(FIX.durumlar.find((v) => v.ad === 'ikinci-acik')!.karne, 'en', 25)).not.toContain('+25')
   })
   it('player: a running P09 campaign shows the scorecard only once a read exists (iOS SKDersOynatici Z1)', () => {
     expect(read('src/screens/train/LessonPlayer.tsx')).toContain("(campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard)))")
