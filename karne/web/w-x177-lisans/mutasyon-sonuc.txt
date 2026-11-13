@@ -25,6 +25,8 @@ F-F  a GPL copy without blank lines does not split        expect=RED   result=RE
 F-G  a nested clause sticks to its parent                 expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
 F-H  indents are not relative to the text                 expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
 F-I  a mixed-indent block flows                           expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
+F-J  an as-written block keeps its common indent          expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
+P-H  the page re-wraps an as-written block (the comb again) expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
 D-A  the data keeps a fixed line break in Apache §2       expect=RED   result=RED    HELD  -t the data flows  Tests  1 failed | 23 skipped (24)
 P-F  the page draws a clause without the marker column    expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
 P-G  the page drops the nested indent                     expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
@@ -58,6 +60,8 @@ F-F  a GPL copy without blank lines does not split        expect=RED   result=RE
 F-G  a nested clause sticks to its parent                 expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
 F-H  indents are not relative to the text                 expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
 F-I  a mixed-indent block flows                           expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
+F-J  an as-written block keeps its common indent          expect=RED   result=RED    HELD  -t paragraphs and clauses flow  Tests  1 failed | 23 skipped (24)
+P-H  the page re-wraps an as-written block (the comb again) expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
 D-A  the data keeps a fixed line break in Apache §2       expect=RED   result=RED    HELD  -t the data flows  Tests  1 failed | 23 skipped (24)
 P-F  the page draws a clause without the marker column    expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
 P-G  the page drops the nested indent                     expect=RED   result=RED    HELD  -t the page draws  Tests  1 failed | 23 skipped (24)
@@ -65,4 +69,4 @@ C1   control: a comment in the guard (whole file)         expect=GREEN result=GR
 C2   control: a comment in the page (whole file)          expect=GREEN result=GREEN  HELD  -t (whole file)  Tests  24 passed (24)
 M0'  restored (whole file)                                expect=GREEN result=GREEN  Tests  24 passed (24)
 tree after run: clean
-HELD 32/32 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
+HELD 34/34 · MISSED 0 · NOT APPLIED 0 · NO COMPILE 0
