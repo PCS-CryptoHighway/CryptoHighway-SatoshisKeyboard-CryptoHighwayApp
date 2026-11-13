@@ -39,6 +39,8 @@ describe('X81', () => {
     expect(reg.match(/likidite: Liquidity,/g)).toHaveLength(1)
     expect(reg.match(/tasfiye: Liquidation,/g)).toHaveLength(1)
     expect(reg.match(/rejim: Regime,/g)).toHaveLength(1)
+    // W-10 · K3: P10 has a view but the Server keeps the lesson `denetimli` (not in GET /dersler) → not in the START list.
+    expect(reg.match(/ikili: Binary,/g)).toHaveLength(1)
     expect(read('src/screens/train/parts.tsx')).toMatch(/PLAYABLE_PATTERNS: readonly string\[\] = \['sinyal-seferi', 'tp-sl-tur', 'cagri', 'bolge', 'zamana-yayma', 'likidite', 'tasfiye', 'rejim'\]/)
     expect(reg).toMatch(/w\.t\('trainScreen:kart\.oynanmiyor'\)/)
     const player = read('src/screens/train/LessonPlayer.tsx')
