@@ -1,0 +1,2102 @@
+[
+ {
+  "page": "p01",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "before",
+    "text": "$193.338",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "$193.338",
+    "role": null
+   },
+   {
+    "section": "open",
+    "text": "$82,836.01",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$53.88",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$7.66",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$205.04",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "$188.596",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$5.86",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "-$102.65",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p01",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "before",
+    "text": "$193,338",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "$193,338",
+    "role": null
+   },
+   {
+    "section": "open",
+    "text": "$82.836,01",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$53,88",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$7,66",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$205,04",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "$188,596",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$5,86",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "-$102,65",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p01",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "before",
+    "text": "$193.338",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "$193.338",
+    "role": null
+   },
+   {
+    "section": "open",
+    "text": "$82,836.01",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$53.88",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$7.66",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$205.04",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "$188.596",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$5.86",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "-$102.65",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p01",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "before",
+    "text": "$193,338",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "$193,338",
+    "role": null
+   },
+   {
+    "section": "open",
+    "text": "$82.836,01",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$53,88",
+    "role": "veri"
+   },
+   {
+    "section": "open",
+    "text": "+$7,66",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$205,04",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "$188,596",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "+$5,86",
+    "role": "veri"
+   },
+   {
+    "section": "end",
+    "text": "-$102,65",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p05",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "flag",
+    "text": "$83,185.69",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$173.664",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$7.76",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$173.664",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$83,141.34",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$2.10",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$0.11",
+    "role": "veri"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p05",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "flag",
+    "text": "$83.185,69",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$173,664",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$7,76",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$173,664",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$83.141,34",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$2,10",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$0,11",
+    "role": "veri"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p05",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "flag",
+    "text": "$83,185.69",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$173.664",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$7.76",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$173.664",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$83,141.34",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$2.10",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$0.11",
+    "role": "veri"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p05",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "flag",
+    "text": "$83.185,69",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$173,664",
+    "role": null
+   },
+   {
+    "section": "flag",
+    "text": "$7,76",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$173,664",
+    "role": null
+   },
+   {
+    "section": "position",
+    "text": "$83.141,34",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$2,10",
+    "role": "veri"
+   },
+   {
+    "section": "position",
+    "text": "+$0,11",
+    "role": "veri"
+   }
+  ],
+  "wrong": [],
+  "viewText": null
+ },
+ {
+  "page": "p11",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "-$66.02",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "-$16.89",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "+$78.55",
+    "role": "veri"
+   },
+   {
+    "section": "preview",
+    "text": "+$144.55",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80,358.96",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80,393.24",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$80,341.82",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$100.00",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$35.16",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$47.31",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$59.82",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$10.36",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$182.14",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$309.22",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$127.08",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$35.16",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$47.31",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$59.82",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10.36",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10.61",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.34",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$18.97",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.33",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$31.47",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.06",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$78.06",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$16.98",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$286.31",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$766.55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$480.24",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Connect your account with Apple or Google first.",
+   "Connect account"
+  ]
+ },
+ {
+  "page": "p11",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "-$66,02",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "-$16,89",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "+$78,55",
+    "role": "veri"
+   },
+   {
+    "section": "preview",
+    "text": "+$144,55",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80.358,96",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80.393,24",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$80.341,82",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$100,00",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$35,16",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$47,31",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$59,82",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$10,36",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$182,14",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$309,22",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$127,08",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$35,16",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$47,31",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$59,82",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10,36",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10,61",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,34",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$18,97",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,33",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$31,47",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,06",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$78,06",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$16,98",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$286,31",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$766,55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$480,24",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Önce hesabını Apple ya da Google ile bağla.",
+   "Hesabı bağla"
+  ]
+ },
+ {
+  "page": "p11",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "-$66.02",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "-$16.89",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "+$78.55",
+    "role": "veri"
+   },
+   {
+    "section": "preview",
+    "text": "+$144.55",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80,358.96",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80,393.24",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$80,341.82",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$100.00",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$35.16",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$47.31",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$59.82",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$10.36",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$182.14",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$309.22",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$127.08",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$35.16",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$47.31",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$59.82",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10.36",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10.61",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.34",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$18.97",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.33",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$31.47",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.06",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$78.06",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$16.98",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$67.88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1.71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$19.28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71.12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$286.31",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$766.55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$480.24",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Connect your account with Apple or Google first.",
+   "Connect account"
+  ]
+ },
+ {
+  "page": "p11",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "-$66,02",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "-$16,89",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "+$78,55",
+    "role": "veri"
+   },
+   {
+    "section": "preview",
+    "text": "+$144,55",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80.358,96",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$80.393,24",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$80.341,82",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$100,00",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$35,16",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$47,31",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$59,82",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$10,36",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "+$182,14",
+    "role": "veri"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$309,22",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$127,08",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$35,16",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$47,31",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$59,82",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10,36",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$10,61",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,34",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$18,97",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,33",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$31,47",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,06",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$78,06",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$16,98",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$67,88",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$1,71",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$19,28",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$71,12",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$286,31",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$766,55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$480,24",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Önce hesabını Apple ya da Google ile bağla.",
+   "Hesabı bağla"
+  ]
+ },
+ {
+  "page": "p12",
+  "lang": "en",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "$85,993.50",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$86,703.04",
+    "role": null
+   },
+   {
+    "section": "preview",
+    "text": "-$100.00",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$236.515",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,455.77",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$49.18",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "$77,455.77",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "closing",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "-$49.18",
+    "role": "zarar"
+   },
+   {
+    "section": "offline",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "offline",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "offline",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "after",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "after",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$49.19",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$1.88",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$379.89",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$98.33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$98.33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$107.21",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$100.05",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$49.72",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$3.55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$8.41",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Connect your account with Apple or Google first.",
+   "Connect account"
+  ]
+ },
+ {
+  "page": "p12",
+  "lang": "tr",
+  "width": 375,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "$85.993,50",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$86.703,04",
+    "role": null
+   },
+   {
+    "section": "preview",
+    "text": "-$100,00",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$236,515",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.455,77",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$49,18",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "$77.455,77",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "closing",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "-$49,18",
+    "role": "zarar"
+   },
+   {
+    "section": "offline",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "offline",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "offline",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "after",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "after",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$49,19",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$1,88",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$379,89",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$98,33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$98,33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$107,21",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$100,05",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$49,72",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$3,55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$8,41",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Önce hesabını Apple ya da Google ile bağla.",
+   "Hesabı bağla"
+  ]
+ },
+ {
+  "page": "p12",
+  "lang": "en",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "$85,993.50",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$86,703.04",
+    "role": null
+   },
+   {
+    "section": "preview",
+    "text": "-$100.00",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$236.515",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,455.77",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$49.18",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "$77,455.77",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "closing",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "-$49.18",
+    "role": "zarar"
+   },
+   {
+    "section": "offline",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "offline",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "offline",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "$77,455.77",
+    "role": "veri"
+   },
+   {
+    "section": "after",
+    "text": "$77,776.25",
+    "role": null
+   },
+   {
+    "section": "after",
+    "text": "$77,295.53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$49.19",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$1.88",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$379.89",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$98.33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$98.33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$107.21",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$100.05",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100.03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$43.40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$49.72",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$3.55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$8.41",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Connect your account with Apple or Google first.",
+   "Connect account"
+  ]
+ },
+ {
+  "page": "p12",
+  "lang": "tr",
+  "width": 1500,
+  "overflowX": 0,
+  "errors": [],
+  "cells": [
+   {
+    "section": "preview",
+    "text": "$85.993,50",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$86.703,04",
+    "role": null
+   },
+   {
+    "section": "preview",
+    "text": "-$100,00",
+    "role": "zarar"
+   },
+   {
+    "section": "preview",
+    "text": "$236,515",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.455,77",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "run",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "run",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "run",
+    "text": "-$49,18",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "$77.455,77",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "closing",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "closing",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "closing",
+    "text": "-$49,18",
+    "role": "zarar"
+   },
+   {
+    "section": "offline",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "offline",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "offline",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "$77.455,77",
+    "role": "veri"
+   },
+   {
+    "section": "after",
+    "text": "$77.776,25",
+    "role": null
+   },
+   {
+    "section": "after",
+    "text": "$77.295,53",
+    "role": "zarar"
+   },
+   {
+    "section": "after",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$49,19",
+    "role": "zarar"
+   },
+   {
+    "section": "scorecard",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$1,88",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$379,89",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$98,33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$98,33",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "+$107,21",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$100,05",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$100,03",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$43,40",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "+$49,72",
+    "role": "veri"
+   },
+   {
+    "section": "done",
+    "text": "-$3,55",
+    "role": "zarar"
+   },
+   {
+    "section": "done",
+    "text": "-$8,41",
+    "role": "zarar"
+   }
+  ],
+  "wrong": [],
+  "viewText": [
+   "Önce hesabını Apple ya da Google ile bağla.",
+   "Hesabı bağla"
+  ]
+ }
+]
