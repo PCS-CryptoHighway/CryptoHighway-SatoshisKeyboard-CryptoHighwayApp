@@ -28,6 +28,10 @@ export function hideFormatter(base: (p: number) => string, hide: Hide): (p: numb
   return (p) => (isRound(p) && G.some((c) => p !== c && Math.abs(p - c) < c * r) ? '' : base(p))
 }
 
+// X212: a chart whose series was just cleared for a new key prints no axis number — the old coin's prices must not stand
+// under «Loading the chart…»; the new key's first answer re-forms the axis (`applyAxis` from a null state).
+export const blankAxis = (_p: number) => ''
+
 // iOS `gizle`: the ratio measured at the lowest centre `c` (its y, then the price LABEL_PAD px above it, `p2`), rounded UP
 // to 4 significant digits so a trembling scale does not rewrite the formatter; centres sorted.
 export function hideOf(centres: readonly number[], c: number, p2: number): Hide {

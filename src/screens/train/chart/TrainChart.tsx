@@ -17,7 +17,7 @@
 import { CandlestickSeries, ColorType, HistogramSeries, LineSeries, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { fmtPrice } from '@ch/sk-core/core/format'
-import { applyAxis, applyTimeAxis, liveRewrite, measureHide, probeAxis, type AxisState } from '../../../components/charts/axis'
+import { applyAxis, applyTimeAxis, blankAxis, liveRewrite, measureHide, probeAxis, type AxisState } from '../../../components/charts/axis'
 import { fmtAgoT } from '../../../i18n/ago'
 import { useTranslation } from '../../../i18n'
 import { currentLang, normalizeLang } from '../../../i18n/lang'
@@ -236,11 +236,15 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   }
 
   // X212 (iOS sk-x208 TradingChart, X212): a new key (symbol · interval) clears the old series at once — no other coin's
-  // candles or price under «Loading the chart…»; the line says loading (not an error) until the new answer.
+  // candles, last price or axis numbers under «Loading the chart…»; the line says loading (not an error) until the new answer.
+  // (The axis blank is the web's measured addition: the cleared LWC series keeps its old price range on the axis.)
   useEffect(() => {
     if (!clearsOnKey(loadedKeyRef.current, key, candleCountState)) return
     setLoaded(false)
     setNote(null)
+    // the old coin's axis numbers go too; the new key's first answer re-forms the axis
+    chartRef.current?.applyOptions({ localization: { priceFormatter: blankAxis } })
+    axisRef.current = null
     draw(true)
   }, [key])
 

@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { LABEL_PAD, NO_HIDE, hideFormatter, hideOf, hiddenRounds, isRound, liveRewrite, sameHide } from '../src/components/charts/axis'
+import { LABEL_PAD, NO_HIDE, blankAxis, hideFormatter, hideOf, hiddenRounds, isRound, liveRewrite, sameHide } from '../src/components/charts/axis'
 import { clearsOnKey } from '../src/screens/train/chart/sunum'
 import { DELTA_DIGITS, deltaShare, measureRows } from '../src/screens/train/patterns/flow/sunum'
 
@@ -140,6 +140,7 @@ describe('G3 · X212 a new key clears the old series at once', () => {
     expect(TRADING).toMatch(/guard !candles\.isEmpty else \{\n\s+if coordinator\.yaziliSonMum != nil \{\n\s+coordinator\.setData\(candles: \[\]\)/)
   })
   it('the rule: something drawn for another key → clear', () => {
+    expect([blankAxis(68100), blankAxis(1.5)]).toEqual(['', ''])
     expect([clearsOnKey('BTC|1m', 'ETH|1m', 40), clearsOnKey('ETH|1m', 'ETH|1m', 40), clearsOnKey('BTC|1m', 'ETH|1m', 0), clearsOnKey('', 'ETH|1m', 0)]).toEqual([true, false, false, false])
   })
   it('TrainChart clears on a key change: empty series, no candle count, the loading line (not an error)', () => {
@@ -148,6 +149,9 @@ describe('G3 · X212 a new key clears the old series at once', () => {
     expect(effect).toContain('setLoaded(false)')
     expect(effect).toContain('setNote(null)')
     expect(effect).toContain('draw(true)')
+    // the old coin's axis numbers go too (measured: a cleared LWC series keeps the old range on the axis)
+    expect(effect).toContain('chartRef.current?.applyOptions({ localization: { priceFormatter: blankAxis } })')
+    expect(effect).toContain('axisRef.current = null')
     expect(effect).toContain('}, [key])')
     // the Terminal chart already clears on a market switch (eksiltme yok: unchanged)
     expect(TERMINAL).toMatch(/series\.setData\(\[\]\)\n\s+const axis =/)

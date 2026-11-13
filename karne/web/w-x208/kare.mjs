@@ -7,7 +7,7 @@
 //   X211: the DELTA · SHARE / FARK · PAY values on the P18 vitrin (decimal or not).
 //   X212: the P18 WATCH section: the network is slowed (CDP, 2.5 s latency), the ETH chip is tapped, and 400 ms later — before
 //         the ETH answer — the chart's key, its drawn series (length, last close) and its line are read; then again after.
-// Usage: node karne/web/w-x208/kare.mjs <cdp-port> <vite-origin> <out-dir> <tag: once|sonra>
+// The app's routes live under /fun (the vitrins under /game). Usage: node karne/web/w-x208/kare.mjs <cdp-port> <vite-origin> <out-dir> <tag: once|sonra>
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -48,6 +48,8 @@ const AXIS = `(async () => {
     const host = e.chart.chartElement()
     if (!host.isConnected) continue
     host.scrollIntoView({ block: 'center' })
+    // TrainChart loads on sight: wait for its rows (≤ 6 s)
+    for (let i = 0; i < 60 && e.series.data().length === 0; i++) await new Promise((r) => setTimeout(r, 100))
     await frames(3)
     e.painted.clear()
     e.chart.applyOptions({ layout: { fontSize: 11 } })
@@ -69,7 +71,7 @@ const AXIS = `(async () => {
   }
   return out
 })()`
-const DELTA = `(() => [...document.querySelectorAll('[data-section]')].flatMap((s) => [...s.querySelectorAll('span,dt,div')].filter((e) => e.childElementCount === 0 && /^(DELTA · SHARE|FARK · PAY)$/.test(e.textContent.trim())).map((e) => ({ section: s.dataset.section, value: e.nextElementSibling?.textContent?.trim() ?? e.parentElement?.lastElementChild?.textContent?.trim() }))))()`
+const DELTA = `(() => [...document.querySelectorAll('[data-section]')].flatMap((s) => [...s.querySelectorAll('span,dt,div')].filter((e) => e.childElementCount === 0 && /^(DELTA · SHARE|FARK · PAY)$/.test(e.textContent.trim())).map((e) => ({ section: s.dataset.section, value: e.parentElement?.lastElementChild?.textContent?.trim() }))))()`
 // The chart in the WATCH section: its key, drawn rows, last close, line.
 const WATCH = `(() => { const h = document.querySelector('[data-section=watch] [data-train-chart]'); if (!h) return null; const e = (window.__skAxis ?? []).find((x) => h.contains(x.chart.chartElement())); const d = e?.series.data() ?? []; return { key: h.getAttribute('data-train-chart'), candlesAttr: h.getAttribute('data-train-chart-candles'), rows: d.length, lastClose: d.at(-1)?.close ?? null, line: h.querySelector('[data-train-chart-line]')?.textContent ?? null } })()`
 
@@ -125,7 +127,7 @@ for (const width of [375, 1500]) {
     await t.close()
     // Terminal
     t = await tab()
-    await open(t, `${origin}/terminal?lang=${lang}`, width)
+    await open(t, `${origin.replace(/\/game$/, '/fun')}/terminal?lang=${lang}`, width)
     r.terminal = await val(t.send, AXIS)
     r.terminalCrop = await axisCrop(t, r.terminal ?? [], `${tag}-terminal-eksen-${lang}-${width}.png`)
     const [sw] = (await val(t.send, '[document.documentElement.scrollWidth]')) ?? [0]

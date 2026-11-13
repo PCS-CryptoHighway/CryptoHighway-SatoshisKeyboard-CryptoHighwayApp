@@ -37,6 +37,8 @@ M = [
     ("S", "RED", "X212 clears with nothing drawn", [(CS, "drawn > 0 && loadedKey !== key", "loadedKey !== key")]),
     ("U", "RED", "X212 keeps the error line", [(TC, "    setLoaded(false)\n    setNote(null)\n    draw(true)\n  }, [key])", "    setNote(null)\n    draw(true)\n  }, [key])")]),
     ("V", "RED", "X212 not on a key change", [(TC, "    draw(true)\n  }, [key])", "    draw(true)\n  }, [])")]),
+    ("W", "RED", "X212 old axis numbers stay", [(TC, "    chartRef.current?.applyOptions({ localization: { priceFormatter: blankAxis } })\n", "")]),
+    ("X", "RED", "X212 axis not re-formed", [(TC, "    axisRef.current = null\n    draw(true)\n  }, [key])", "    draw(true)\n  }, [key])")]),
     ("C1", "GREEN", "control: a comment", [(AX, "export const LABEL_PAD = 18", "// control\nexport const LABEL_PAD = 18")]),
 ]
 
