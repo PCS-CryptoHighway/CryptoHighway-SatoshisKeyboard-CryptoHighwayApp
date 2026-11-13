@@ -1,6 +1,7 @@
 import { type Campaign, type LessonDetail, type PATTERNS, knownPattern } from '../../../api/train'
 import type { Player } from '../../../store/sunucu/train'
 import { Line, useTrainWords } from '../parts'
+import { AcceptReject } from './AcceptReject'
 import { Binary } from './Binary'
 import { Breakout } from './Breakout'
 import { Flow } from './Flow'
@@ -31,7 +32,7 @@ export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps)
   ikili: Binary,
   sikisma: null,
   itki: null,
-  'kabul-ret': null,
+  'kabul-ret': AcceptReject,
   akis: Flow,
 }
 

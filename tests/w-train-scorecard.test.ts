@@ -171,13 +171,13 @@ const round: Round = { id: 'r', seq: 2, pattern: 'tp-sl-tur', state: 'KAPANDI', 
 const campaign = (scorecard: Record<string, unknown> | null): Campaign => ({ id: 'c', lessonId: 'P01', state: 'BITTI', startP1x: 0, balanceP1x: 350, targetRounds: 10, roundsDone: 10, rounds: [round], scorecard, interimScorecard: null, nextRoundAt: null })
 
 describe('K5 the pattern key (iOS SKKalipKarnesi)', () => {
-  it('the lessons iOS draws a section for; P01 (Blok 579), P02 (W-9), P03 (W-3), P05 (Blok 580), P06 (W-5), P07 (X170), P09 (X176), P11 (W-11), P12 (W-12), P14 (W-14) and P18 (W-18) written, the rest not yet', () => {
+  it('the lessons iOS draws a section for; P01 (Blok 579), P02 (W-9), P03 (W-3), P05 (Blok 580), P06 (W-5), P07 (X170), P09 (X176), P11 (W-11), P12 (W-12), P14 (W-14), P17 (W-17) and P18 (W-18) written, the rest not yet', () => {
     const src = ios('CryptoHighway/SK/Train/SKKalipKarnesi.swift')
     if (src === null) return notMeasured('no SKKalipKarnesi.swift')
     const list = /static func varMi\(_ dersId: String\) -> Bool \{ \[([^\]]+)\]/.exec(src)?.[1]
     expect(list).toBeTruthy()
     expect(Object.keys(SCORECARD_SECTIONS)).toEqual([...list!.matchAll(/"(P\d\d)"/g)].map((m) => m[1]))
-    expect(Object.entries(SCORECARD_SECTIONS).filter(([, x]) => x !== null).map(([k]) => k)).toEqual(['P01', 'P02', 'P03', 'P05', 'P06', 'P07', 'P09', 'P11', 'P12', 'P14', 'P18'])
+    expect(Object.entries(SCORECARD_SECTIONS).filter(([, x]) => x !== null).map(([k]) => k)).toEqual(['P17', 'P01', 'P02', 'P03', 'P05', 'P06', 'P07', 'P09', 'P11', 'P12', 'P14', 'P18'])
   })
   it('an unwritten entry: the honest line for a lesson the browser cannot play; nothing for a playable one', () => {
     setLang('en')

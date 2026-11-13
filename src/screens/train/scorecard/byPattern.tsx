@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import type { Campaign, LessonDetail } from '../../../api/train'
 import { Line, playableLesson, useTrainWords } from '../parts'
+import { P17Scorecard } from '../patterns/AcceptRejectParts'
 import { P03Scorecard } from '../patterns/BreakoutParts'
 import { P18Scorecard } from '../patterns/FlowParts'
 import { P07Scorecard } from '../patterns/LiquidityScorecard'
@@ -20,7 +21,7 @@ import { P14Scorecard } from '../patterns/zamana-yayma/P14'
 export type PatternScorecardProps = { lesson: LessonDetail; campaign: Campaign; scorecard: Record<string, unknown> }
 
 export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternScorecardProps> | null>> = {
-  P17: null,
+  P17: P17Scorecard,
   P01: P01Scorecard,
   P02: P02Scorecard,
   P03: P03Scorecard,
