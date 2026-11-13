@@ -10,6 +10,7 @@ import { Ledger } from './ledger/Ledger'
 import { ledgerShown } from './ledger/sunum'
 import { Scorecard } from './scorecard/Scorecard'
 import { PatternSlot } from './patterns'
+import { hasRead } from './patterns/regime/karne'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
 // know the pattern: 1 the lesson card (title · ⓘ · kind · promise · length · how it works) · 2 the round strip
@@ -94,7 +95,8 @@ function CampaignPart({ lesson, player, campaign }: { lesson: LessonDetail; play
         <RoundStrip campaign={campaign} round={currentRound(campaign)} failure={player.failure} onDue={() => void player.refresh()} />
       </Card>
       {campaign.state === 'ACIK' && <PatternSlot lesson={lesson} campaign={campaign} player={player} />}
-      {(campaign.state !== 'ACIK' || closed || campaign.interimScorecard) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
+      {/* P09 (iOS SKDersOynatici Z1): while the campaign runs, the scorecard only once a read exists. */}
+      {(campaign.state !== 'ACIK' || closed || (campaign.interimScorecard && (lesson.pattern !== 'rejim' || hasRead(campaign.interimScorecard)))) && <Scorecard lesson={lesson} campaign={campaign} round={closed} />}
       {campaign.state !== 'ACIK' && (
         <button
           type="button"

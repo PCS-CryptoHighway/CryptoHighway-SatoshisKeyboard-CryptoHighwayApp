@@ -15,9 +15,9 @@ import { fetchPreview, roundEnded, trainFailure, type Round, type TrainFailure }
 import { useTranslation } from '../../../i18n'
 import { currentRound, playTrain } from '../../../store/sunucu/train'
 import { palette } from '../../../theme/palette'
-import { TrainChart, type Band as ChartBand, type TrainLine } from '../chart/TrainChart'
+import { TrainChart, type Band as ChartBand, type TrainChartApi, type TrainLine } from '../chart/TrainChart'
 import { EMPTY_LAYERS } from '../chart/layers'
-import { retryAfterMs } from '../chart/sunum'
+import { TICK_MS, intervalSeconds, retryAfterMs } from '../chart/sunum'
 import { Card, FailureLine, lang, lessonInfoId, useTrainWords } from '../parts'
 import { sentenceText } from '../scorecard/TeacherLine'
 import { Segments } from '../widgets/Segments'
@@ -63,6 +63,8 @@ import {
   trace,
   windowShare,
   clockText,
+  labelSpot,
+  type Band,
   countText,
   left,
   type Decision,
@@ -277,7 +279,11 @@ export function RegimeView(p: RegimeViewProps) {
           { id: 'train.p09.trendAlt', price: f.trendAlt, color: palette.accentDim, style: 'dashed', title: w.t('p09.trendAlt') },
         ]
       : []
-  const chartBands: ChartBand[] = bands(p.preview, zs, p.interval, offline).map((b) => ({
+  const api = useRef<TrainChartApi | null>(null)
+  const chartBox = useRef<HTMLDivElement | null>(null)
+  const all = bands(p.preview, zs, p.interval, offline)
+  const draft = all.find((b) => b.draft) ?? null
+  const chartBands: ChartBand[] = all.map((b) => ({
     id: b.id,
     top: b.top,
     bottom: b.bottom,
@@ -299,8 +305,9 @@ export function RegimeView(p: RegimeViewProps) {
         selected={p.interval}
         onSelect={p.onInterval}
       />
-      <div className="relative">
-        <TrainChart symbol={p.symbol} interval={p.interval} lines={lines} layers={chartBands.length ? { ...EMPTY_LAYERS, bands: chartBands } : EMPTY_LAYERS} />
+      <div className="relative" ref={chartBox}>
+        <TrainChart symbol={p.symbol} interval={p.interval} lines={lines} layers={chartBands.length ? { ...EMPTY_LAYERS, bands: chartBands } : EMPTY_LAYERS} onApi={(a) => (api.current = a)} />
+        {draft && <DraftLabel band={draft} interval={p.interval} api={api} box={chartBox} text={w.t('p09.kutuEtiketi')} />}
         <div className="pointer-events-none absolute inset-x-0 top-3 z-40">
           <TrainToast content={p.toast} onDone={p.onToastDone} />
         </div>
@@ -310,6 +317,30 @@ export function RegimeView(p: RegimeViewProps) {
       {f ? <ReadDetail read={f} waiting={p.g?.bekliyor ?? null} w={w} /> : <p className="text-xs text-amber-dim">{w.t('p09.ipucu')}</p>}
       <p className="text-xs text-amber-dim">{w.t('p09.kuralOzet')}</p>
     </div>
+  )
+}
+
+// The draft box's «LAST 4H» label inside the band (pilot `plot` :465) — drawn by the lesson over the chart, from the chart's
+// own scale (`onApi`), read again at the chart's tick rate; TrainChart's inside is not touched (its layer keeps the off-screen
+// «↑/↓» edge label, iOS SKTrainGrafigi). The band off the price area → no label here.
+function DraftLabel({ band, interval, api, box, text }: { band: Band; interval: Interval; api: React.RefObject<TrainChartApi | null>; box: React.RefObject<HTMLDivElement | null>; text: string }) {
+  const [spot, setSpot] = useState<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    const read = () => {
+      const a = api.current
+      const iv = intervalSeconds(interval)
+      const s = a && band.startSec != null && iv ? labelSpot(a.x(band.startSec), a.x(band.startSec - iv), a.y(band.top), a.y(band.bottom), box.current?.clientHeight ?? 0) : a ? labelSpot(null, null, a.y(band.top), a.y(band.bottom), box.current?.clientHeight ?? 0) : null
+      setSpot((o) => (o?.x === s?.x && o?.y === s?.y ? o : s))
+    }
+    read()
+    const id = window.setInterval(read, TICK_MS)
+    return () => window.clearInterval(id)
+  }, [band.top, band.bottom, band.startSec, interval])
+  if (!spot) return null
+  return (
+    <span className="pointer-events-none absolute z-20 -translate-y-full text-[9px] font-bold leading-none text-data" style={{ left: spot.x, top: spot.y }} data-p09-band-label>
+      {text}
+    </span>
   )
 }
 

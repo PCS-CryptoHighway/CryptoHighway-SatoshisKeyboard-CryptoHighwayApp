@@ -185,6 +185,19 @@ export function bands(o: Preview | null, zs: readonly Read[], interval: string, 
   if (!offline && k) b.push({ id: DRAFT_BAND, top: k.ust, bottom: k.alt, startSec: sec(barOf(k.baslangic, interval)), draft: true })
   return b
 }
+/** The draft box's «LAST 4H» label INSIDE the band (pilot `plot` :465, `b.draft`: 4 px right of the band start, baseline
+ *  `max(top + 11, bottom - 4)`). Inputs are the chart's own scale (TrainChart `onApi`: the bar's x and the previous candle's
+ *  x, the edges' y); the band start is the midpoint of the two candles (the layer's own rule), none → the left edge. The
+ *  band entirely off the price area → null (the chart's edge label «↑/↓» speaks then). Display arithmetic only. */
+export const LABEL_PAD = 4
+export function labelSpot(xBar: number | null, xPrev: number | null, yTop: number | null, yBottom: number | null, height: number): { x: number; y: number } | null {
+  if (yTop == null || yBottom == null || !(height > 0)) return null
+  const top = Math.min(yTop, yBottom)
+  const bottom = Math.max(yTop, yBottom)
+  if (bottom < 0 || top > height) return null
+  const x0 = xBar != null && xPrev != null ? Math.max(0, (xBar + xPrev) / 2) : 0
+  return { x: x0 + LABEL_PAD, y: Math.min(height - 2, Math.max(11, top + 11, bottom - 4)) }
+}
 /** iOS `bant(_:)`: the draft .09, a locked read .16 (the data role). */
 export const bandOpacity = (b: Pick<Band, 'draft'>) => (b.draft ? 0.09 : 0.16)
 
