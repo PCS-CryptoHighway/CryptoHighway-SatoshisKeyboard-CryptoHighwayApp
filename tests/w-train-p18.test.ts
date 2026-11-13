@@ -19,7 +19,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
-import { trainFailure } from '../src/api/train'
+import { HATA_409, trainFailure } from '../src/api/train'
 import { readDecision } from '../src/api/train/akis'
 import { FlowView, lessonSetup, transient, type FlowViewProps } from '../src/screens/train/patterns/Flow'
 import { MarketTable, P18ScorecardView } from '../src/screens/train/patterns/FlowParts'
@@ -259,7 +259,9 @@ describe('T1d 409 KART_ACIK · PENCERE_KULLANILDI = iOS SKTrainHatasi.kartAcik /
       expect(f).toBe(code)
       expect(transient(f)).toBe(false)
       expect(cardBackoff(transient(f), 1)).toBeNull()
-      expect(read('src/screens/train/parts.tsx')).toMatch(new RegExp(`case '${code}':[\\s\\S]*?return t\\(\`hata\\.\\$\\{f\\}\`\\)`))
+      // X175: the named 409s are one table (api/train.ts HATA_409); parts.tsx says each one's own catalogue line.
+      expect(HATA_409).toContain(code)
+      expect(read('src/screens/train/parts.tsx')).toMatch(/if \(isHata409\(f\) \|\| f === 'INVALID_DECISION'\) return t\(`hata\.\$\{f\}`\)/)
       expect(EN.t(`hata.${code}`)).not.toBe(`hata.${code}`)
       expect(trainFailure({ ok: false, reason: 'refused', status: 400, code } as never)).not.toBe(code)
     })
