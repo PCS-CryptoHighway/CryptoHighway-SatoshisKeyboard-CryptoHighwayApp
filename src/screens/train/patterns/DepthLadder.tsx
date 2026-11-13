@@ -43,7 +43,7 @@ export function DepthLadder({ points, scale, guess = null, onPick }: { points: r
     if (b != null) onPick(b)
   }
   return (
-    <div ref={host} aria-hidden className={`relative w-full ${onPick && points ? 'cursor-pointer' : ''}`} style={{ height: LADDER_HEIGHT }} onClick={(e) => pick(e.clientX)} data-p07-ladder={points ? 'book' : 'offline'}>
+    <div ref={host} aria-hidden className={`relative w-full ${onPick && points ? 'cursor-pointer' : ''}`} style={{ height: LADDER_HEIGHT }} onClick={(e) => pick(e.clientX)} data-p07-ladder={points ? 'book' : 'none'}>
       {w > 0 && (
         <svg width={w} height={h} className="absolute left-0 top-0 overflow-visible">
           {scale && labels.map((e) => {

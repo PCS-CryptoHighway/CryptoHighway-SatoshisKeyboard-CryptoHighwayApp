@@ -193,7 +193,7 @@ function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; roun
 
   const target = lockAt != null ? localTargetMs(lockAt, k.lockSec) : !guessStage ? g.dolumEnErkenMs : null
   return (
-    <div className="relative flex flex-col gap-2 rounded-lg border border-line bg-panel p-3" data-train-p07="round" data-p07-live={bookLive(withBook, g.sira) ? 'live' : 'offline'}>
+    <div className="relative flex flex-col gap-2 rounded-lg border border-line bg-panel p-3" data-train-p07="round" data-p07-book={bookLive(withBook, g.sira) ? 'all' : 'missing'}>
       <Title k={k} />
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${g.sira.length}, minmax(0, 1fr))` }}>
         {g.sira.map((s) => (

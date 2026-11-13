@@ -239,10 +239,10 @@ describe('L5 drawn states', () => {
   it('recognition: three columns in the server order; no preview yet → OFFLINE ladders, LOCK waits with the reason line', () => {
     const h = html([round('BEKLIYOR', FIX.tahmin)])
     expect([...h.matchAll(/data-p07-column="([A-Z]+)"/g)].map((m) => m[1])).toEqual(['QUICKUSDT', 'BTCUSDT', 'ATOMUSDT'])
-    expect((h.match(/data-p07-ladder="offline"/g) ?? []).length).toBe(3)
+    expect((h.match(/data-p07-ladder="none"/g) ?? []).length).toBe(3)
     expect(h).toMatch(/<button[^>]*disabled=""[^>]*data-p07-primary="lock"[^>]*>LOCK &amp; SELL/)
     expect(h).toContain('OFFLINE: no live book, LOCK &amp; SELL waits.')
-    expect(h).toContain('data-p07-live="offline"')
+    expect(h).toContain('data-p07-book="missing"')
     expect(h).toContain('Stair: bids below mid · dashed: 10,000')
   })
   it('after the lock: the SERVER guesses, SELLING…, the counter to the server fill moment (TR)', () => {
