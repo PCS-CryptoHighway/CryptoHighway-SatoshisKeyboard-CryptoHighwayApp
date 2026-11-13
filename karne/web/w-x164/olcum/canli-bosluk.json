@@ -1,0 +1,446 @@
+{
+ "sure_sn": 300,
+ "basladi": "2026-11-13T04:27:28.245Z",
+ "kare": 466,
+ "yoklamaIstegi": 36,
+ "yoklamaYayini": 36,
+ "yoklamaTazeyeYazdi": 117,
+ "bosluk": {
+  "her": 15,
+  "sn": 3,
+  "yutulanKare": 118
+ },
+ "ezme": 91,
+ "sinif": {
+  "ayni": 26,
+  "yeni": 91,
+  "eski": 0,
+  "belirsiz": 0
+ },
+ "eskiOrnek": [],
+ "ucustaKareGelenYoklama": 0,
+ "ezmeOrnek": [
+  {
+   "t": "14.06",
+   "coin": "BTC",
+   "yoklama": 68909.99,
+   "kare": 68922.9,
+   "kareYasMs": 2483,
+   "fark": -12.91
+  },
+  {
+   "t": "14.06",
+   "coin": "ETH",
+   "yoklama": 1930.91,
+   "kare": 1931.28,
+   "kareYasMs": 2483,
+   "fark": -0.37
+  },
+  {
+   "t": "14.06",
+   "coin": "SOL",
+   "yoklama": 78.33,
+   "kare": 78.36,
+   "kareYasMs": 2483,
+   "fark": -0.03
+  },
+  {
+   "t": "15.06",
+   "coin": "BTC",
+   "yoklama": 68900.01,
+   "kare": 68922.9,
+   "kareYasMs": 3484,
+   "fark": -22.89
+  },
+  {
+   "t": "15.06",
+   "coin": "ETH",
+   "yoklama": 1930.65,
+   "kare": 1931.28,
+   "kareYasMs": 3484,
+   "fark": -0.63
+  },
+  {
+   "t": "15.06",
+   "coin": "SOL",
+   "yoklama": 78.31,
+   "kare": 78.36,
+   "kareYasMs": 3484,
+   "fark": -0.05
+  },
+  {
+   "t": "29.08",
+   "coin": "BTC",
+   "yoklama": 68908.21,
+   "kare": 68893.53,
+   "kareYasMs": 2476,
+   "fark": 14.68
+  },
+  {
+   "t": "29.08",
+   "coin": "ETH",
+   "yoklama": 1931.31,
+   "kare": 1931.03,
+   "kareYasMs": 2476,
+   "fark": 0.28
+  },
+  {
+   "t": "29.08",
+   "coin": "SOL",
+   "yoklama": 78.33,
+   "kare": 78.31,
+   "kareYasMs": 3479,
+   "fark": 0.02
+  },
+  {
+   "t": "30.08",
+   "coin": "BTC",
+   "yoklama": 68922.01,
+   "kare": 68893.53,
+   "kareYasMs": 3480,
+   "fark": 28.48
+  },
+  {
+   "t": "30.08",
+   "coin": "ETH",
+   "yoklama": 1931.68,
+   "kare": 1931.03,
+   "kareYasMs": 3480,
+   "fark": 0.65
+  },
+  {
+   "t": "30.08",
+   "coin": "SOL",
+   "yoklama": 78.34,
+   "kare": 78.31,
+   "kareYasMs": 4483,
+   "fark": 0.03
+  },
+  {
+   "t": "30.08",
+   "coin": "JUP",
+   "yoklama": 0.2529,
+   "kare": 0.2528,
+   "kareYasMs": 4483,
+   "fark": 0.0001
+  },
+  {
+   "t": "44.09",
+   "coin": "BTC",
+   "yoklama": 68913.7,
+   "kare": 68918.02,
+   "kareYasMs": 2465,
+   "fark": -4.32
+  },
+  {
+   "t": "44.09",
+   "coin": "ETH",
+   "yoklama": 1932.06,
+   "kare": 1932.21,
+   "kareYasMs": 2465,
+   "fark": -0.15
+  },
+  {
+   "t": "45.09",
+   "coin": "BTC",
+   "yoklama": 68909.77,
+   "kare": 68918.02,
+   "kareYasMs": 3465,
+   "fark": -8.25
+  },
+  {
+   "t": "45.09",
+   "coin": "ETH",
+   "yoklama": 1932,
+   "kare": 1932.21,
+   "kareYasMs": 3465,
+   "fark": -0.21
+  },
+  {
+   "t": "59.11",
+   "coin": "BTC",
+   "yoklama": 68914.01,
+   "kare": 68911.67,
+   "kareYasMs": 2462,
+   "fark": 2.34
+  },
+  {
+   "t": "59.11",
+   "coin": "SOL",
+   "yoklama": 78.36,
+   "kare": 78.34,
+   "kareYasMs": 2462,
+   "fark": 0.02
+  },
+  {
+   "t": "60.11",
+   "coin": "BTC",
+   "yoklama": 68916.01,
+   "kare": 68911.67,
+   "kareYasMs": 3466,
+   "fark": 4.34
+  },
+  {
+   "t": "60.11",
+   "coin": "ETH",
+   "yoklama": 1932.35,
+   "kare": 1932.11,
+   "kareYasMs": 3466,
+   "fark": 0.24
+  },
+  {
+   "t": "60.11",
+   "coin": "SOL",
+   "yoklama": 78.37,
+   "kare": 78.34,
+   "kareYasMs": 3466,
+   "fark": 0.03
+  },
+  {
+   "t": "74.12",
+   "coin": "BTC",
+   "yoklama": 68940.02,
+   "kare": 68939.96,
+   "kareYasMs": 2450,
+   "fark": 0.06
+  },
+  {
+   "t": "74.12",
+   "coin": "ETH",
+   "yoklama": 1932.66,
+   "kare": 1932.54,
+   "kareYasMs": 2450,
+   "fark": 0.12
+  },
+  {
+   "t": "74.12",
+   "coin": "SOL",
+   "yoklama": 78.41,
+   "kare": 78.4,
+   "kareYasMs": 2450,
+   "fark": 0.01
+  },
+  {
+   "t": "75.12",
+   "coin": "BTC",
+   "yoklama": 68944.01,
+   "kare": 68939.96,
+   "kareYasMs": 3450,
+   "fark": 4.05
+  },
+  {
+   "t": "75.12",
+   "coin": "ETH",
+   "yoklama": 1932.66,
+   "kare": 1932.54,
+   "kareYasMs": 3450,
+   "fark": 0.12
+  },
+  {
+   "t": "89.14",
+   "coin": "BTC",
+   "yoklama": 68922.01,
+   "kare": 68922.1,
+   "kareYasMs": 2435,
+   "fark": -0.09
+  },
+  {
+   "t": "89.14",
+   "coin": "ETH",
+   "yoklama": 1931.38,
+   "kare": 1931.65,
+   "kareYasMs": 2435,
+   "fark": -0.27
+  },
+  {
+   "t": "89.14",
+   "coin": "SOL",
+   "yoklama": 78.36,
+   "kare": 78.37,
+   "kareYasMs": 2435,
+   "fark": -0.01
+  },
+  {
+   "t": "90.14",
+   "coin": "BTC",
+   "yoklama": 68932.71,
+   "kare": 68922.1,
+   "kareYasMs": 3435,
+   "fark": 10.61
+  },
+  {
+   "t": "90.14",
+   "coin": "ETH",
+   "yoklama": 1931.71,
+   "kare": 1931.65,
+   "kareYasMs": 3435,
+   "fark": 0.06
+  },
+  {
+   "t": "104.15",
+   "coin": "BTC",
+   "yoklama": 68915.02,
+   "kare": 68912.81,
+   "kareYasMs": 2426,
+   "fark": 2.21
+  },
+  {
+   "t": "104.15",
+   "coin": "ETH",
+   "yoklama": 1931.02,
+   "kare": 1931.01,
+   "kareYasMs": 2926,
+   "fark": 0.01
+  },
+  {
+   "t": "105.15",
+   "coin": "BTC",
+   "yoklama": 68916.12,
+   "kare": 68912.81,
+   "kareYasMs": 3427,
+   "fark": 3.31
+  },
+  {
+   "t": "105.15",
+   "coin": "ETH",
+   "yoklama": 1931.13,
+   "kare": 1931.01,
+   "kareYasMs": 3927,
+   "fark": 0.12
+  },
+  {
+   "t": "119.17",
+   "coin": "ETH",
+   "yoklama": 1930.67,
+   "kare": 1930.41,
+   "kareYasMs": 2911,
+   "fark": 0.26
+  },
+  {
+   "t": "120.17",
+   "coin": "BTC",
+   "yoklama": 68904.32,
+   "kare": 68900.01,
+   "kareYasMs": 3413,
+   "fark": 4.31
+  },
+  {
+   "t": "120.17",
+   "coin": "ETH",
+   "yoklama": 1931.12,
+   "kare": 1930.41,
+   "kareYasMs": 3911,
+   "fark": 0.71
+  },
+  {
+   "t": "134.18",
+   "coin": "BTC",
+   "yoklama": 68915.08,
+   "kare": 68924,
+   "kareYasMs": 2391,
+   "fark": -8.92
+  }
+ ],
+ "istekOrnek": [
+  {
+   "t": "0.00",
+   "sureMs": 33,
+   "kareUcusta": 0
+  },
+  {
+   "t": "14.05",
+   "sureMs": 6,
+   "kareUcusta": 0
+  },
+  {
+   "t": "15.05",
+   "sureMs": 3,
+   "kareUcusta": 0
+  },
+  {
+   "t": "29.07",
+   "sureMs": 4,
+   "kareUcusta": 0
+  },
+  {
+   "t": "30.07",
+   "sureMs": 7,
+   "kareUcusta": 0
+  },
+  {
+   "t": "44.09",
+   "sureMs": 2,
+   "kareUcusta": 0
+  },
+  {
+   "t": "45.09",
+   "sureMs": 1,
+   "kareUcusta": 0
+  },
+  {
+   "t": "59.10",
+   "sureMs": 6,
+   "kareUcusta": 0
+  },
+  {
+   "t": "60.10",
+   "sureMs": 9,
+   "kareUcusta": 0
+  },
+  {
+   "t": "74.12",
+   "sureMs": 2,
+   "kareUcusta": 0
+  },
+  {
+   "t": "75.12",
+   "sureMs": 1,
+   "kareUcusta": 0
+  },
+  {
+   "t": "89.13",
+   "sureMs": 4,
+   "kareUcusta": 0
+  },
+  {
+   "t": "90.13",
+   "sureMs": 4,
+   "kareUcusta": 0
+  },
+  {
+   "t": "104.15",
+   "sureMs": 2,
+   "kareUcusta": 0
+  },
+  {
+   "t": "105.15",
+   "sureMs": 1,
+   "kareUcusta": 0
+  },
+  {
+   "t": "119.16",
+   "sureMs": 6,
+   "kareUcusta": 0
+  },
+  {
+   "t": "120.16",
+   "sureMs": 5,
+   "kareUcusta": 0
+  },
+  {
+   "t": "134.18",
+   "sureMs": 3,
+   "kareUcusta": 0
+  },
+  {
+   "t": "135.18",
+   "sureMs": 5,
+   "kareUcusta": 0
+  },
+  {
+   "t": "149.20",
+   "sureMs": 11,
+   "kareUcusta": 0
+  }
+ ]
+}

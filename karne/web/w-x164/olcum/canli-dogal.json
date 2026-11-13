@@ -1,0 +1,30 @@
+{
+ "sure_sn": 300,
+ "basladi": "2026-11-13T04:27:28.406Z",
+ "kare": 585,
+ "yoklamaIstegi": 1,
+ "yoklamaYayini": 1,
+ "yoklamaTazeyeYazdi": 0,
+ "bosluk": {
+  "her": 0,
+  "sn": 0,
+  "yutulanKare": 0
+ },
+ "ezme": 0,
+ "sinif": {
+  "ayni": 0,
+  "yeni": 0,
+  "eski": 0,
+  "belirsiz": 0
+ },
+ "eskiOrnek": [],
+ "ucustaKareGelenYoklama": 0,
+ "ezmeOrnek": [],
+ "istekOrnek": [
+  {
+   "t": "0.00",
+   "sureMs": 23,
+   "kareUcusta": 0
+  }
+ ]
+}
