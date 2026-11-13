@@ -2,6 +2,10 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web Blok 579 — X145 ayna + W-1 P01 (TRAIN-ESLIK dalga 1) · dal `w-579-p01` (taban `origin/main` c616fb3) · worktree `CryptoHighwayApp-579-w1` · orkestra ba8dd763 · **push yok, main'e orkestra alır**
+
+- **X145 ayna (ayrı commit):** `SK_SERVER_REF=cf94ee4a node scripts/info-tr-al.ts` + `node scripts/train-sozlesme-uret.mjs` → `source.json` (a2c60f4d → cf94ee4a) ve `src/api/train-sozlesme.ts` (`SERVER_REF` + tek şema farkı P18 `AkisOnizlemeDto.piyasaPayi`). Katalog baytı değişmedi (EN 1977 · TR 1977 · 0 bekleyen). Ayna pin'leri 9 test dosyasında taşındı (tarihçe notuyla). `info-tr-al --check` 0 stale · `train-sozlesme --check` eşit · 10 dosya 136 geçti.
+
 ## 2026-11-13 · Web Blok 574 — Train ortak bileşenleri W-P · W-C · W-D · W-F (TRAIN-ESLIK dalga 0) · dal `w-574-ortak` (taban `origin/main` 506a027) · orkestra ba8dd763 · **push yok, main'e orkestra alır**
 
 - **W-P sözleşme:** `scripts/train-sozlesme-uret.mjs` artık Server `train.schema.ts`'i (ve içe aldığı dosyaları) `git show` ile okur, Server'ın kendi esbuild + zod'uyla paketler, Zod ağacından **103 şemanın TS tipini + biçim denetçisini** (`readShape`) ve **40 sayımı** + `TRAIN_ERRORS` (kod → HTTP) üretir; eski 5 satır bayt-aynı. 13 kalıp dosyası `src/api/train/<kalip>.ts`: ders başına hangi parça hangi Server şeması (görünür durum · önizleme · sorgu · karar · sonuç · tur/ders karnesi · ret ayrıntısı · nöbet alanı); elle parser yok. Bilinmeyen sayım değeri ve yeni alan cevabı düşürmez (iOS SKHosgoruluSayim), bilinmeyen etiket düşürür.
