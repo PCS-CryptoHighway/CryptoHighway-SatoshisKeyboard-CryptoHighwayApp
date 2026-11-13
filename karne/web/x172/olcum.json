@@ -1,0 +1,190 @@
+[
+  {
+    "which": "box",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": "IF YOU OPEN NOW",
+    "sheet": {
+      "heads": [
+        "HOW IT WORKS",
+        "IN THIS GAME",
+        "IF YOU OPEN NOW"
+      ],
+      "live": [
+        "MARGIN",
+        "SIZE",
+        "LIQ",
+        "TO LIQUIDATION",
+        "OPEN FEE",
+        "YOURS",
+        "FEE · 0.1%"
+      ]
+    }
+  },
+  {
+    "which": "position",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": null,
+    "sheet": {
+      "heads": [
+        "HOW IT WORKS",
+        "IN THIS GAME",
+        "LIVE VALUES"
+      ],
+      "live": [
+        "MARGIN",
+        "SIZE",
+        "LIQ",
+        "TO LIQUIDATION",
+        "FEE · 0.1%",
+        "YOURS"
+      ]
+    }
+  },
+  {
+    "which": "box",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": "ŞİMDİ AÇARSAN",
+    "sheet": {
+      "heads": [
+        "NASIL ÇALIŞIR",
+        "BU OYUNDA",
+        "ŞİMDİ AÇARSAN"
+      ],
+      "live": [
+        "TEMİNAT",
+        "BÜYÜKLÜK",
+        "LİK",
+        "LİKİDASYONA",
+        "AÇILIŞ ÜCRETİ",
+        "SENİNKİ",
+        "ÜCRET · %0,1"
+      ]
+    }
+  },
+  {
+    "which": "position",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": null,
+    "sheet": {
+      "heads": [
+        "NASIL ÇALIŞIR",
+        "BU OYUNDA",
+        "CANLI DEĞERLER"
+      ],
+      "live": [
+        "TEMİNAT",
+        "BÜYÜKLÜK",
+        "LİK",
+        "LİKİDASYONA",
+        "ÜCRET · %0,1",
+        "SENİNKİ"
+      ]
+    }
+  },
+  {
+    "which": "box",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": "IF YOU OPEN NOW",
+    "sheet": {
+      "heads": [
+        "HOW IT WORKS",
+        "IN THIS GAME",
+        "IF YOU OPEN NOW"
+      ],
+      "live": [
+        "MARGIN",
+        "SIZE",
+        "LIQ",
+        "TO LIQUIDATION",
+        "OPEN FEE",
+        "YOURS",
+        "FEE · 0.1%"
+      ]
+    }
+  },
+  {
+    "which": "position",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": null,
+    "sheet": {
+      "heads": [
+        "HOW IT WORKS",
+        "IN THIS GAME",
+        "LIVE VALUES"
+      ],
+      "live": [
+        "MARGIN",
+        "SIZE",
+        "LIQ",
+        "TO LIQUIDATION",
+        "FEE · 0.1%",
+        "YOURS"
+      ]
+    }
+  },
+  {
+    "which": "box",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": "ŞİMDİ AÇARSAN",
+    "sheet": {
+      "heads": [
+        "NASIL ÇALIŞIR",
+        "BU OYUNDA",
+        "ŞİMDİ AÇARSAN"
+      ],
+      "live": [
+        "TEMİNAT",
+        "BÜYÜKLÜK",
+        "LİK",
+        "LİKİDASYONA",
+        "AÇILIŞ ÜCRETİ",
+        "SENİNKİ",
+        "ÜCRET · %0,1"
+      ]
+    }
+  },
+  {
+    "which": "position",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "buttonDescription": null,
+    "sheet": {
+      "heads": [
+        "NASIL ÇALIŞIR",
+        "BU OYUNDA",
+        "CANLI DEĞERLER"
+      ],
+      "live": [
+        "TEMİNAT",
+        "BÜYÜKLÜK",
+        "LİK",
+        "LİKİDASYONA",
+        "ÜCRET · %0,1",
+        "SENİNKİ"
+      ]
+    }
+  }
+]
