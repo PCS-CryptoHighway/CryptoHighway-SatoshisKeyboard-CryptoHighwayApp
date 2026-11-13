@@ -309,7 +309,8 @@ export function parcala(t) {
  *   { t: 'm', g, m, x }  madde (`2.` · `(a)` · `ii)` · `-` · `*`): işaret + gövde, gövde asılı girintiyle akar; iç
  *                        içe madde kendi girintisinde (g) ayrı blok.
  *   { t: 'v', x, c? }    aynen: tablo (iç sütun boşluğu), devamı karışık girintili ya da bütün satırları kısa (başlık,
- *                        adres) olan madde imsiz paragraf; `c` çizgi satırı (`-----`), kırılmaz, taşanı kırpılır.
+ *                        adres) olan madde imsiz paragraf — satırları yeniden kırılmaz, gerekirse blok kendi içinde
+ *                        yana kayar; ortak girintisi sökülür. `c` çizgi satırı (`-----`), taşanı kırpılır.
  * Girintiler metnin en sığ akan bloğuna göre görelidir. CRLF → LF; sekme 8 sütuna açılır.
  */
 const MADDE = /^([-*•+]|\d+(?:\.\d+)*[.)]|\d+(?:\.\d+)+|\(\d+\)|\(?[a-z]{1,4}\)|[IVX]+\.)\s+(?=\S)/
@@ -324,6 +325,12 @@ const sutun = (x) => {
   return o
 }
 const girintisi = (x) => sutun(x).match(/^ */)[0].length
+/** Aynen blok: satırlar yeniden kırılmaz; ortak girinti sökülür (ortalanmış başlık telefona sığar), hizalar kalır. */
+const aynen = (satirlar) => {
+  const s = satirlar.map(sutun)
+  const g = Math.min(...s.map((y) => y.match(/^ */)[0].length))
+  return { t: 'v', x: s.map((y) => y.slice(g)).join('\n') }
+}
 
 /** Tablo: bir satırda iki sütun boşluğu ya da iki satırda aynı sütunda biten boşluk (madde işaretinden sonraki sekme sayılmaz). */
 function tabloMu(s) {
@@ -348,14 +355,14 @@ function duzBlok(satirlar) {
   const x = satirlar.map((y) => y.trim()).join(' ')
   if (satirlar.length === 1) return { t: 'p', g: g0, i: 0, x }
   const devam = new Set(satirlar.slice(1).map(girintisi))
-  if (devam.size !== 1 || satirlar.every((y) => sutun(y).length <= KISA)) return { t: 'v', x: satirlar.join('\n') }
+  if (devam.size !== 1 || satirlar.every((y) => sutun(y).length <= KISA)) return aynen(satirlar)
   const [g] = [...devam]
   return { t: 'p', g, i: g0 - g, x }
 }
 
 function paragrafBloklari(s) {
   if (!s.length) return []
-  if (tabloMu(s)) return [{ t: 'v', x: s.join('\n') }]
+  if (tabloMu(s)) return [aynen(s)]
   const gruplar = []
   s.forEach((y, k) => {
     const m = y.trimStart().match(MADDE)
@@ -378,7 +385,7 @@ export function bloklar(t) {
     const parcalar = [[]]
     for (const y of p.split('\n').filter((z) => z.trim()).map((z) => z.replace(/\s+$/, ''))) {
       if (CIZGI.test(y) && !y.trimStart().match(MADDE)) {
-        cikti.push(...paragrafBloklari(parcalar.pop()), { t: 'v', c: true, x: y })
+        cikti.push(...paragrafBloklari(parcalar.pop()), { t: 'v', c: true, x: y.trim() })
         parcalar.push([])
       } else parcalar[parcalar.length - 1].push(y)
     }

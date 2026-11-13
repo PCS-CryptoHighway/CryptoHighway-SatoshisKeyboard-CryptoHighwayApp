@@ -10,7 +10,8 @@ import { useTranslation } from '../i18n'
 
 // X177: the generator turns each text into blocks so nothing keeps the source's fixed 72–80 column line breaks on a
 // phone — a paragraph flows (`p`), a numbered/bulleted clause flows with a hanging indent beside its marker (`m`), a
-// table, a centred heading or an address stays as written (`v`), a rule line (`c`) never wraps. Indents are spaces.
+// table, a centred heading or an address stays as written (`v`, its common indent removed), a rule line (`c`) is
+// clipped. Indents are spaces.
 type Block = { t: 'p'; g: number; i: number; x: string } | { t: 'm'; g: number; m: string; x: string } | { t: 'v'; x: string; c?: boolean }
 type Part = { bloklar: Block[] } | { ortak: string }
 type Component = { ad: string; surum: string; lisans: string; tur: string; parcalar: Part[] }
@@ -36,7 +37,9 @@ function SharedLink({ name }: { name: string }) {
 }
 
 const text = 'font-mono text-[11px] leading-relaxed text-amber-dim'
-const pre = `whitespace-pre-wrap break-words ${text}`
+// As written: never re-wrapped (a wrapped table or comment block is the comb this page had); it scrolls sideways
+// inside itself when wider than the phone, the page never does.
+const pre = `overflow-x-auto whitespace-pre ${text}`
 // Half a character per source space keeps the nesting visible without eating a phone's width.
 const indent = (spaces: number) => (spaces ? `${spaces / 2}ch` : undefined)
 

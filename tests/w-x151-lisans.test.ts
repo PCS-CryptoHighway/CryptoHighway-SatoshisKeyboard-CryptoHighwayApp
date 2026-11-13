@@ -310,7 +310,7 @@ describe('L8 · the flow (X177)', () => {
     ].map((t) => L.sozcukDenetimi(t, L.bloklar(t)))
     expect(r[0]).toEqual([{ t: 'p', g: 0, i: 0, x: `Para one line${L_} wraps here.` }])
     expect(r[1]).toEqual([{ t: 'p', g: 0, i: 0, x: `same indent${L_} flows too` }])
-    expect(r[2]).toEqual([{ t: 'v', x: '  mixed indent first line that is long enough to have been wrapped\n      indent\n    stays' }])
+    expect(r[2]).toEqual([{ t: 'v', x: 'mixed indent first line that is long enough to have been wrapped\n    indent\n  stays' }])
     expect(r[3]).toEqual([{ t: 'm', g: 0, m: '-', x: 'item one' }, { t: 'm', g: 0, m: '-', x: 'item two' }])
     expect(r[4]).toEqual([{ t: 'm', g: 0, m: '2.', x: 'Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide license.' }])
     expect(r[5]).toEqual([
@@ -350,7 +350,7 @@ describe('L8 · the flow (X177)', () => {
     const apache = veri.ortak['Apache-2.0']!
     expect(apache.filter((b) => b.t === 'm' && b.g === 0).map((b) => (b as { m: string }).m)).toEqual(['1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.'])
     expect(apache.filter((b) => b.t === 'm' && b.g === 3).map((b) => (b as { m: string }).m)).toEqual(['(a)', '(b)', '(c)', '(d)'])
-    expect(apache.filter((b) => b.t === 'v')).toEqual([{ t: 'v', x: expect.stringMatching(/^ +Apache License\n +Version 2\.0, January 2004\n +http:\/\/www\.apache\.org\/licenses\/$/) }])
+    expect(apache.filter((b) => b.t === 'v')).toEqual([{ t: 'v', x: expect.stringMatching(/^ *Apache License\n *Version 2\.0, January 2004\nhttp:\/\/www\.apache\.org\/licenses\/$/) }])
   })
   it('the page draws a clause as marker + body side by side, the nested one indented', async () => {
     await i18n.changeLanguage('en')
@@ -359,5 +359,7 @@ describe('L8 · the flow (X177)', () => {
     expect(html).toMatch(/<div class="flex break-words [^"]*"><span class="min-w-\[2\.5ch\] flex-none pr-\[1ch\]">2\.<\/span><span class="min-w-0">Grant of Copyright License\. Subject to the terms and conditions of this License, each Contributor/)
     expect(html).toMatch(/<div class="flex break-words [^"]*" style="margin-left:1\.5ch"><span class="min-w-\[2\.5ch\] flex-none pr-\[1ch\]">\(a\)<\/span>/)
     expect(html).toMatch(/<pre class="overflow-hidden whitespace-pre [^"]*">-{20,}<\/pre>/)
+    // As written is never re-wrapped (that was the comb): it scrolls sideways inside itself.
+    expect(html).toMatch(/<pre class="overflow-x-auto whitespace-pre font-mono [^"]*"> *Apache License\n/)
   })
 })

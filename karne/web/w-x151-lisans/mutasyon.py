@@ -12,7 +12,8 @@ K-A the lock closure ignores nested node_modules. K-B workspace links are not fo
 package is silent. B-A a CSS @import is not CSS. B-B a dynamic import is not read.
 P-A the list loses lang="en". P-B the intro shows the title key. P-C Profile has no licenses row. P-D the route opens another screen. P-E a TR read 278 row is not ONAY.
 X177 (L8): F-A..F-I break the flow rule one condition at a time; D-A puts a fixed line break back into the data;
-P-F/P-G draw a clause without its marker column / without its nesting indent.
+P-F/P-G draw a clause without its marker column / without its nesting indent. F-J keeps an as-written block's
+common indent; P-H re-wraps an as-written block.
 An edit is (file, old, new): old must match exactly once (else NOT APPLIED). Every mutated tree is type-checked first
 (`tsc --noEmit`): NO COMPILE fails the run. Backups go to disk first. Run it on a committed tree (the last check is
 `git status` clean).
@@ -69,6 +70,8 @@ MUTATIONS = [
     ("F-G", "RED", "a nested clause sticks to its parent", "paragraphs and clauses flow", [(U, "(k === 0 || BOLUM_SONU.test(s[k - 1]) || ", "(k === 0 || ")]),
     ("F-H", "RED", "indents are not relative to the text", "paragraphs and clauses flow", [(U, "  for (const b of akan) b.g -= taban\n", "")]),
     ("F-I", "RED", "a mixed-indent block flows", "paragraphs and clauses flow", [(U, "if (devam.size !== 1 || ", "if (")]),
+    ("F-J", "RED", "an as-written block keeps its common indent", "paragraphs and clauses flow", [(U, "x: s.map((y) => y.slice(g)).join('\\n')", "x: s.join('\\n')")]),
+    ("P-H", "RED", "the page re-wraps an as-written block (the comb again)", "the page draws", [(PG, "const pre = `overflow-x-auto whitespace-pre ${text}`", "const pre = `whitespace-pre-wrap break-words ${text}`")]),
     ("D-A", "RED", "the data keeps a fixed line break in Apache §2", "the data flows", [("src/content/lisanslar/lisanslar.json", '"x": "Grant of Copyright License. Subject to the terms and conditions of this License, each', '"x": "Grant of Copyright License. Subject to the terms and conditions of\\n      this License, each')]),
     ("P-F", "RED", "the page draws a clause without the marker column", "the page draws", [(PG, "<div key={i} className={`flex break-words ${text}`}", "<div key={i} className={`break-words ${text}`}")]),
     ("P-G", "RED", "the page drops the nested indent", "the page draws", [(PG, "style={{ marginLeft: indent(b.g) }}>\n            <span", "style={{}}>\n            <span")]),
