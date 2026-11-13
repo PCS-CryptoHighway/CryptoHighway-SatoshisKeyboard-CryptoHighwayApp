@@ -130,6 +130,11 @@ export function useTrainWords() {
           return t('account:server.closed')
         case 'account':
           return t('account:server.accountRequired')
+        // X175: the iOS catalog lines (errors.backend.rateLimited · errors.http.badRequest), byte-pinned in w-train-p09 T3.
+        case 'limited':
+          return t('trainScreen:rateLimited')
+        case 'refused':
+          return t('trainScreen:requestRefused')
         default:
           return t('account:server.offline')
       }

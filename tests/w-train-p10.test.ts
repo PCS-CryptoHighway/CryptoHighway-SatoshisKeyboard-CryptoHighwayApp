@@ -359,7 +359,7 @@ describe('T1c the answers = iOS SKTrainHatasi.sinifla + dersle (t9 hata cases, t
   })
 })
 
-// W-10 · dosya sınırı dışı, orkestra izni 11-13: only 409 PENCERE_ESKI (the other unknown 409s stay with X175).
+// W-10 · dosya sınırı dışı, orkestra izni 11-13: only 409 PENCERE_ESKI (X175: every other unknown 4xx → 'refused').
 describe('T1e 409 PENCERE_ESKI = iOS SKTrainHatasi.pencereEski (api/train.ts · parts.tsx)', () => {
   const SERVIS = git('CryptoHighway/SK/Train/SKTrainServisi.swift')
   it('the iOS lines are the ones at the ref (sinifla 409 case · metinAnahtari · kararReddi false)', () => {
@@ -377,7 +377,7 @@ describe('T1e 409 PENCERE_ESKI = iOS SKTrainHatasi.pencereEski (api/train.ts · 
   it('the idempotency key is released (only a lost request keeps it); only the 409 answer is PENCERE_ESKI', () => {
     expect(read('src/store/sunucu/train.ts')).toMatch(/const f = trainFailure\(r\)\n[^\n]*\n\s*if \(f !== 'offline'\) pendingKey\.current = null/)
     expect(trainFailure({ ok: false, reason: 'refused', status: 409, code: 'PENCERE_ESKI' } as never)).not.toBe('offline')
-    expect(trainFailure({ ok: false, reason: 'refused', status: 400, code: 'PENCERE_ESKI' } as never)).toBe('offline')
+    expect(trainFailure({ ok: false, reason: 'refused', status: 400, code: 'PENCERE_ESKI' } as never)).toBe('refused')
   })
 })
 

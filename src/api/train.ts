@@ -399,6 +399,12 @@ export type TrainFailure =
   | 'notFound'
   | 'closed'
   | 'account'
+  // X175 (iOS SKTrainHatasi.sinirli): 429 — the server limited the player; the request was not taken.
+  | 'limited'
+  // X175 (iOS SKTrainHatasi.istekReddi, KARAR 97): any other 4xx whose code is not named above (an unknown 409 too): the
+  // server was REACHED and said no — an answer, never OFFLINE; the attempt is over (the idempotency key is released).
+  | 'refused'
+  // No answer · a timeout · 5xx · an answer that is not the contract (iOS `.ulasilamadi`): the only lost request.
   | 'offline'
 export function trainFailure(r: Extract<ApiResult<unknown>, { ok: false }>): TrainFailure {
   const c = r.code
@@ -407,8 +413,10 @@ export function trainFailure(r: Extract<ApiResult<unknown>, { ok: false }>): Tra
   if (r.status === 409 && c === 'BOX_CHANGED') return c
   if (r.status === 409 && c === 'PENCERE_ESKI') return c
   if (r.status === 409 && c === 'LESSON_NOT_READY') return 'notReady'
-  if (r.status === 404 && (c === 'LESSON_NOT_FOUND' || c === 'CAMPAIGN_NOT_FOUND' || c === 'ROUND_NOT_FOUND')) return 'notFound'
+  if (r.status === 404 && (c === 'LESSON_NOT_FOUND' || c === 'CAMPAIGN_NOT_FOUND' || c === 'ROUND_NOT_FOUND' || c === 'PREVIEW_NOT_FOUND')) return 'notFound'
   if (r.status === 404 && !c) return 'closed'
   if (r.reason === 'signed-out' || (r.status === 409 && c === 'ACCOUNT_REQUIRED') || (r.status === 403 && c === 'ACCOUNT_LINK_REQUIRED')) return 'account'
+  if (r.status === 429) return 'limited'
+  if (r.status != null && r.status >= 400 && r.status <= 499) return 'refused'
   return 'offline'
 }
