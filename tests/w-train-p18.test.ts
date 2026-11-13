@@ -19,6 +19,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
+import { trainFailure } from '../src/api/train'
 import { readDecision } from '../src/api/train/akis'
 import { FlowView, lessonSetup, transient, type FlowViewProps } from '../src/screens/train/patterns/Flow'
 import { MarketTable, P18ScorecardView } from '../src/screens/train/patterns/FlowParts'
@@ -243,6 +244,28 @@ describe('T1c the bodies = iOS SKTrainAkisIstek (the generated Server reader, Ak
     expect(readDecision(cardBody('BTCUSDT'))).not.toBeNull()
     expect([pickBody('unknown'), cardBody('btcusdt'), cardBody('B'), cardBody('BTC-USDT'), cardBody('A'.repeat(21))]).toEqual([null, null, null, null, null])
     expect(cardBody('AB')).not.toBeNull()
+  })
+})
+
+// W-18 · dosya sınırı dışı, orkestra izni 11-13: only 409 KART_ACIK and PENCERE_KULLANILDI (the general unknown 409 is X175's).
+describe('T1d 409 KART_ACIK · PENCERE_KULLANILDI = iOS SKTrainHatasi.kartAcik / .pencereKullanildi (api/train.ts · parts.tsx)', () => {
+  const SERVIS = git('CryptoHighway/SK/Train/SKTrainServisi.swift')
+  it('the iOS lines are the ones at the ref (sinifla 409 cases · metinAnahtari)', () => {
+    expect(sha12(SERVIS.split('\n').filter((l) => /pencereKullanildi|PENCERE_KULLANILDI|kartAcik|KART_ACIK/.test(l)).map((l) => `${l}\n`).join(''))).toBe('fe14ae34f2cc')
+  })
+  for (const code of ['KART_ACIK', 'PENCERE_KULLANILDI'] as const) {
+    it(`${code}: its own failure and catalog line; not transient (no retry, 0 more tries); the key is released`, () => {
+      const f = trainFailure({ ok: false, reason: 'refused', status: 409, code } as never)
+      expect(f).toBe(code)
+      expect(transient(f)).toBe(false)
+      expect(cardBackoff(transient(f), 1)).toBeNull()
+      expect(read('src/screens/train/parts.tsx')).toMatch(new RegExp(`case '${code}':[\\s\\S]*?return t\\(\`hata\\.\\$\\{f\\}\`\\)`))
+      expect(EN.t(`hata.${code}`)).not.toBe(`hata.${code}`)
+      expect(trainFailure({ ok: false, reason: 'refused', status: 400, code } as never)).not.toBe(code)
+    })
+  }
+  it('the idempotency key: only a lost request keeps it (store openRound)', () => {
+    expect(read('src/store/sunucu/train.ts')).toMatch(/const f = trainFailure\(r\)\n[^\n]*\n\s*if \(f !== 'offline'\) pendingKey\.current = null/)
   })
 })
 
