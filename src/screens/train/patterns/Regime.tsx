@@ -492,7 +492,7 @@ function ReadRow({ read: z, recordPending, nowMs, w }: { read: Read; recordPendi
       <span className="flex-1" />
       {running(z) ? (
         <div className="flex shrink-0 flex-col items-end gap-1">
-          {recordPending ? <span className="text-[10px] tracking-[0.15em] text-amber-dim">—</span> : <RunningCell read={z} nowMs={nowMs} w={w} />}
+          {recordPending ? <span className="text-[10px] tracking-[0.15em] text-amber-dim" data-p09-pending>—</span> : <RunningCell read={z} nowMs={nowMs} w={w} />}
           <WindowBar k={z.k} of={z.pencereMum} className="w-[72px]" />
         </div>
       ) : (

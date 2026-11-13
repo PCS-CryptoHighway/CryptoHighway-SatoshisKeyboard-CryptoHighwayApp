@@ -354,7 +354,7 @@ describe('T4 doctrine', () => {
   })
   it('O5: the preview only with an open campaign in front; the next read at the server moment; lock / BOX_CHANGED re-read', () => {
     expect(view).toContain('const previewOn = open && front')
-    expect(view).toContain('refreshWait(r.data.sonrakiKapanisMs, Date.now(), 0)')
+    expect(view).toMatch(/refreshWait\(r\.data\.sonrakiKapanisMs, Date\.now\(\), 0\)/)
     expect(view).toContain('setTick((n) => n + 1)')
     expect(READ_REFRESH_SEC).toBe(15)
   })
@@ -371,6 +371,8 @@ describe('T5 drawn states', () => {
     }
     return renderToStaticMarkup(createElement(RegimeView, props))
   }
+  // A detail row's value by its label (label span … value span).
+  const value = (h: string, label: string) => new RegExp(`>${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</span><span class="flex-1"></span><span[^>]*>([^<]*)</span>`).exec(h)?.[1] ?? null
   const enabled = (h: string) => [...h.matchAll(/<button[^>]*data-p09-decision="(\w+)"[^>]*>/g)].map((m) => [m[1], !/\bdisabled=""/.test(m[0])])
   it('frame 2 ready (EN): BOX · 3 OF 3 FREE · the question · the rule key · TREND / RANGE open; counter 0 / 3', () => {
     const h = html({ preview: pre('hazir'), g: vis('bos'), hasRound: true })
@@ -405,6 +407,10 @@ describe('T5 drawn states', () => {
     expect(h.indexOf('data-p09-read="run"')).toBeLessThan(h.indexOf('data-p09-read="mixed"'))
     expect(h).toContain('data-p09-detail="run"')
     expect(h).toContain(TR.t('p09.fiyatKutu'))
+    expect(value(h, TR.t('p09.fiyatKutu'))).toBe(TR.t('p09.konum.ICERIDE'))
+    expect(h.match(/data-p09-pending="true">\u2014</g)?.length).toBe(1)
+    const free = html({ preview: pre('hazir'), g: { ...g, sayac: { ...g.sayac, serbest: null } }, hasRound: true })
+    expect(free).not.toContain(EN.t('p09.yuva', { p1: '0', p2: '3' }))
     expect(h).toContain(shareText(0.31, TR))
     expect(h).toContain(counterCells(g.sayac, 3, TR)[0])
     expect(h).not.toContain(slotsText(0, 3, TR) + 'x')
@@ -416,8 +422,9 @@ describe('T5 drawn states', () => {
     expect(h).toContain('data-p09-detail="void"')
     const m = html({ g: { ...done, okumalar: done.okumalar.filter((z) => z.st === 'mixed') }, hasRound: true })
     expect(m).toContain(EN.t('p09.mixedAciklama'))
-    expect(m).toContain(EN.t('p09.sonKapanisKutu'))
-    expect(m).toContain(positionText({ yer: 'UST', atr: 0.42 }, EN))
+    expect(value(m, EN.t('p09.sonKapanisKutu'))).toBe(positionText({ yer: 'UST', atr: 0.42 }, EN))
+    expect(value(m, EN.t('p09.yonPayi'))).toBe('31%')
+    expect(value(m, EN.t('p09.kutuYuksekligi'))).toBe('4.22 ATR')
     expect(h).toContain(EN.t('p09.kutuDegisti.KAPANIS'))
     expect(h.indexOf('data-p09-answer')).toBeLessThan(h.indexOf('data-p09-decision'))
   })
