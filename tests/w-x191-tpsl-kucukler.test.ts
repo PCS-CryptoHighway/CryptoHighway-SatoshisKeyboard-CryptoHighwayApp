@@ -12,7 +12,7 @@ import { moneyClass, moneyRole, multipleClass, multipleRole } from '../src/scree
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_REF ?? 'origin/sk'
+const REF = process.env.SK_IOS_REF ?? 'ad621233' // iOS sk with X198 (be8f5cad)
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
@@ -49,16 +49,16 @@ describe('Y1 · X191 money and multiple: two gates, read from the printed digits
     expect(p11).toContain('role: moneyRole(net) })')
     expect(read('shared.tsx')).toContain('role: moneyRole(p1x) }')
     for (const f of ['shared.tsx', 'P01Parts.tsx', 'P05Parts.tsx', 'P11Parts.tsx', 'P12Parts.tsx', 'P01.tsx', 'P05.tsx', 'P11.tsx', 'P12.tsx']) {
-      // P05's exit MARKER role (not a money direction) is iOS SKP05Sunum.cikisRolu verbatim — pinned below, excluded here.
-      // P11's FEE cell is a cost, not a direction: iOS SKP11Karnesi `rol: $0 > 0 ? .zarar : .metin` verbatim — pinned below.
-      const s = read(f).replace(/^export const exitRole = .*$/m, '').replace(/role: fee > 0 \? 'zarar' : 'metin'/, '')
-      expect({ f, raw: /[<>] 0 \? '(veri|zarar|text-data|text-ember)'/.test(s) }).toEqual({ f, raw: false })
+      // X198 (iOS be8f5cad): the two places iOS itself read from a raw sign (P05 exit dot, P11 fee) go through the gate too —
+      // no exception left (w-x198-basilan-renk pins them).
+      const s = read(f)
+      expect({ f, raw: /[<>]=? 0 \? '(veri|zarar|text-data|text-ember|up|loss)'/.test(s) }).toEqual({ f, raw: false })
       expect({ f, pnlClassOnMultiple: /pnlClass\((open\.R|after)\)/.test(s) }).toEqual({ f, pnlClassOnMultiple: false })
     }
-    expect(git('CryptoHighway/SK/Train/SKP05Parcalari.swift')).toContain('mode == "enter" && (netP1x ?? 0) < 0 ? .zarar : .veri')
-    expect(read('P05Parts.tsx')).toContain("(mode === 'enter' && (netP1x ?? 0) < 0 ? 'zarar' : 'veri')")
-    expect(git('CryptoHighway/SK/Train/SKP11Karnesi.swift')).toContain('rol: $0 > 0 ? .zarar : .metin)')
-    expect(read('P11Parts.tsx')).toContain("role: fee > 0 ? 'zarar' : 'metin' }")
+    expect(git('CryptoHighway/SK/Train/SKP05Parcalari.swift')).toContain('return netYon < 0 ? .zarar : (netYon == 0 ? .soluk : .veri)')
+    expect(read('P05Parts.tsx')).toContain("const EXIT_BY_DIR = ['zarar', 'soluk', 'veri'] as const")
+    expect(git('CryptoHighway/SK/Train/SKP11Karnesi.swift')).toContain('ucret: oynandi ? para(sayi(k["ucretP1x"]).map { -$0 }, dil) : bos,')
+    expect(read('P11Parts.tsx')).toContain('fee: played && fee != null ? money(-fee, l) : EMPTY,')
   })
 })
 

@@ -196,7 +196,8 @@ export function kare4(k: Obj, o: { target: number | null; open: OpenRound | null
     lost: played && lost != null ? { text: whole(lost, l), role: 'vurgu' } : EMPTY,
     gross: played ? money(num(k.brutP1x), l) : EMPTY,
     feeLabel: w.t('etiket.ucret', { p1: o.feeRate == null ? DASH : fmtPercent(ratePercent(o.feeRate), l, { min: 0, max: 2 }) }),
-    fee: played && fee != null ? { text: pnlAt(-fee, l), role: fee > 0 ? 'zarar' : 'metin' } : EMPTY,
+    // X198 (iOS SKP11Karnesi `para(… { -$0 })`): the fee's colour from the PRINTED −$ value («$0.00» soluk, not a raw `> 0`).
+    fee: played && fee != null ? money(-fee, l) : EMPTY,
     net: played ? money(num(k.netP1x), l) : EMPTY,
     avg1m: avg(num(k.ort1m), num(k.n1m)),
     avg15m: avg(num(k.ort15m), num(k.n15m)),

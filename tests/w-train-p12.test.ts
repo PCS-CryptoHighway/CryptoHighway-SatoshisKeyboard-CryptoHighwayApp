@@ -46,7 +46,7 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? '1731cd52' // iOS origin/sk at W-12 (Train files = 8c359da5)
+const IOS_REF = process.env.SK_IOS_REF ?? 'ad621233' // iOS origin/sk with X198 (W-12 was 1731cd52)
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const serverFile = (p: string): string | null => {

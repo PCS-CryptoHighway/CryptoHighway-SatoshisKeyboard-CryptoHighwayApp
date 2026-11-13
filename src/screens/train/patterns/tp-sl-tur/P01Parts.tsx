@@ -322,7 +322,7 @@ export function P01Scorecard({ scorecard: k }: PatternScorecardProps) {
       <Row label={t('p01.basaBasAtr')} value={bx == null ? '—' : `${fmtMultiplier(bx, lang(), { min: 2, max: 2 })} ATR`} valueClass="text-data" />
       <Row label={t('p01.girisAtrOrt')} value={rounds > 0 && n(k, 'atrAvg') != null ? priceText(n(k, 'atrAvg')!) : '—'} valueClass="text-data" />
       <Row label={t('p01.tpOrt')} value={avgPnl(n(k, 'aw'))} valueClass={avgClass(n(k, 'aw'))} />
-      <Row label={t('p01.slOrt')} value={avgPnl(al)} valueClass={al == null ? 'text-amber-dim' : 'text-ember'} />
+      <Row label={t('p01.slOrt')} value={avgPnl(al)} valueClass={avgClass(al)} />
       <Row label={t('p01.rrOrt')} value={rr == null ? '—' : `${rrText(rr)} · NET ${rrN == null ? '—' : rrText(rrN)}`} />
     </div>
   )

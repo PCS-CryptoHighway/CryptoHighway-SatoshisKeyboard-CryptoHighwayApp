@@ -1,0 +1,14 @@
+     × the direction of what prints: −1 · 0 · +1 at the cent 1ms
+     × P11 and P12 fee: «$0.00» soluk, a cent or more zarar (a rebate veri), not a raw `> 0` 4ms
+     × P12 closed ticket badge: the printed net (iOS SKTrainPara.renk) 1ms
+     × P05 exit dot = the 546 guard’s new vector (a direction: −1 zarar · 0 soluk · +1 veri; not entered → veri) 0ms
+     × P05 GREEN / RED badge from the printed net (−0.4 P1X prints «$0.00» → GREEN, as iOS) 0ms
+     × P01 AVERAGE AT SL through the dollar gate (never the loss colour on «$0.00») 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+TypeError: undefined is not a function
+AssertionError: expected [ 'zarar', 'zarar', 'zarar', 'metin' ] to deeply equal [ 'soluk', 'zarar', 'zarar', 'soluk' ]
+AssertionError: expected 'import { useEffect, useState } from \…' not to match /badgeTone: netP1x > 0/
+AssertionError: expected [ 'zarar', 'veri', 'veri', …(3) ] to deeply equal [ 'zarar', 'veri', 'soluk', …(3) ]
+AssertionError: expected [ 'veri', 'veri', 'zarar', …(2) ] to deeply equal [ 'veri', 'veri', 'veri', …(2) ]
+AssertionError: expected 'import { useEffect, useRef, useState …' to contain '<Row label={t(\'p01.slOrt\')} value={…'
+      Tests  6 failed | 1 passed (7)

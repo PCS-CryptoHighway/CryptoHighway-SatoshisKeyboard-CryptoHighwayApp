@@ -49,7 +49,7 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? '8c359da5' // iOS origin/sk at W-11
+const IOS_REF = process.env.SK_IOS_REF ?? 'ad621233' // iOS origin/sk with X198 (W-11 was 8c359da5)
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
 const serverFile = (p: string): string | null => {
@@ -180,9 +180,10 @@ describe(`Y1 the scorecard = the iOS I-P11b guard (iOS ${IOS_REF})`, () => {
     expect(kare4({ n: 0 }, { target: 1_000_000, open: null, feeRate: 0.001, nowMs: now }, en).ledger.length).toBe(100)
     expect([openRowNo(4, 3, 10), openRowNo(null, 3, 10), openRowNo(10, 10, 10), openRowNo(9, 9, 10), openRowNo(1e15, 0, null)]).toEqual([5, 4, null, 10, 1])
     expect([openSeconds(0, 1e300), openSeconds(5_000, 1_000), openSeconds(0, 12_999)]).toEqual([1_000_000_000, 0, 12])
-    // a cent-zero round (gross or net exactly $0.00): unsigned, the muted role (iOS `para`: direction 0 → soluk)
+    // a cent-zero round (gross or net exactly $0.00): unsigned, the muted role (iOS `para`: direction 0 → soluk); the fee
+    // too since X198 (iOS `para(… { -$0 })`, was `.metin`)
     const zero = probeShape(kare4({ n: 1, tp: 1, turlar: [{ i: 1, iv: '1m', res: 'TP', brutP1x: 0, netP1x: 0, stopYuzde: 0.1, ucretOrani: 0.5 }], brutP1x: 0, netP1x: 0, ucretP1x: 0 }, { target: 10, open: null, feeRate: 0.001, nowMs: now }, en))
-    expect([zero.defter[0]![5], zero.defter[0]![6], zero.brut, zero.net, zero.ucret]).toEqual([['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'metin']])
+    expect([zero.defter[0]![5], zero.defter[0]![6], zero.brut, zero.net, zero.ucret]).toEqual([['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk'], ['$0.00', 'soluk']])
   })
   it('the Server’s own scorecard halfway (its functions on its vector, 4 closed + 1 VOID) = the iOS fixture’s `ara` case, drawn the same', () => {
     const ara = fx.durumlar.find((x) => x.ad === 'ara')!.karne

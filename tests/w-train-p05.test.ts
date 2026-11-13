@@ -24,7 +24,7 @@ import { PreviewRows } from '../src/screens/train/patterns/tp-sl-tur/P01'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? 'f6cc6510' // iOS origin/sk at Blok 580
+const IOS_REF = process.env.SK_IOS_REF ?? 'ad621233' // iOS origin/sk with X198 (Blok 580 was f6cc6510)
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const SOURCE = JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')) as { server: { commit: string } }
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')

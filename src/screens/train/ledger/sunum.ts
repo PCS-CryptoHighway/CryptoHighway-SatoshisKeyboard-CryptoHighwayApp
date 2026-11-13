@@ -4,6 +4,7 @@ import { upper } from '../../../i18n/caps'
 import { PATTERNS } from '../../../api/train-sozlesme'
 import type { Fill, Pattern, Round, RoundState } from '../../../api/train'
 import { intervalLabel, lang, pnlOf, usdOf, UNKNOWN_WORD } from '../parts'
+import { moneyDir } from '../patterns/tp-sl-tur/yon'
 
 // TRAIN · the ledger's PURE presenter — the web twin of iOS `SKDefterSunum` (Blok 534-d6 S). Every text, number and
 // role of a round's ledger lines is made here, without React; `Ledger.tsx` only draws the pieces (no text, number or
@@ -154,7 +155,8 @@ export function headBadge(g: LedgerRoundInput): { piece: LedgerPiece; miss: Ledg
   const mode = text(r?.mode)
   if (lesson === 'P05' && mode) {
     if (mode === 'enter' && g.state === 'KAPANDI' && g.netP1x != null)
-      return { piece: g.netP1x >= 0 ? badge(t('p05.yesil'), 'veri') : badge(t('p05.kirmizi'), 'zarar'), miss: null }
+      // X198 (iOS SKDefterSunum): GREEN / RED from the PRINTED net's direction («$0.00» GREEN, a raw −0.4 P1X not RED).
+      return { piece: moneyDir(g.netP1x) >= 0 ? badge(t('p05.yesil'), 'veri') : badge(t('p05.kirmizi'), 'zarar'), miss: null }
     if (mode === 'pass' && g.state === 'KAPANDI') return { piece: badge(upper(t('p05.biraktin')), 'soluk'), miss: null }
     if (mode === 'missed' && (g.state === 'KACIRILDI_HATA' || g.state === 'KACIRILDI_GECERLI')) return { piece: badge(t('p05.kararYok'), 'soluk'), miss: stateBadge }
   }

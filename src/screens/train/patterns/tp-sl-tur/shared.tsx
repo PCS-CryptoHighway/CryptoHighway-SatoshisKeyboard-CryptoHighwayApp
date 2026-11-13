@@ -156,7 +156,9 @@ export const whole = (x: number, l: MoneyLang) => fmtNumber(x, l, { min: 0, max:
 export const money = (p1x: number | null, l: MoneyLang = lang()): P11Cell =>
   p1x == null ? EMPTY : { text: pnlAt(p1x, l), role: moneyRole(p1x) }
 
-export const pnlAt = (p1x: number, l: MoneyLang) => (p1x === 0 ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
+// X198 (iOS SKSanalDolar.pnl): a value that prints zero at the cent is the unsigned «$0.00» (a fractional average: −0.4 P1X
+// is not «+$0.00»).
+export const pnlAt = (p1x: number, l: MoneyLang) => (moneyRole(p1x) === 'soluk' ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
 
 /** The ledger never draws more rows than this (a huge target from the server makes no loop). */
 export const MAX_ROWS = 100

@@ -12,7 +12,7 @@ import { Badge, Card, Line, Row, fmtLeft, intervalLabel, lang, pnlOf, usdOf } fr
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { Gauge } from '../../widgets/Gauge'
 import { NoLivePrice } from './P01Parts'
-import { moneyClass } from './yon'
+import { moneyClass, moneyDir } from './yon'
 
 // TRAIN · P05's visual core — the web twin of iOS `SKP05Parcalari.swift` (R3 I4 · Brif 546; pilot P05-T030):
 //  · the meters (5.1, :16-23 · :548-552): three symbols, the gauge. The ratio is the SERVER's (`SeferDto.p05Olcer.oran` =
@@ -160,7 +160,10 @@ export function replayLines(mode: string, origin: number, decP: number | null, t
   return c
 }
 /** The exit point: entered with net < 0 → loss; otherwise data (gain is cyan in SK). */
-export const exitRole = (mode: string, netP1x: number | null): P05Role => (mode === 'enter' && (netP1x ?? 0) < 0 ? 'zarar' : 'veri')
+// X198 (iOS SKP05Sunum.cikisRolu(mode:netYon:)): the exit dot's colour from the PRINTED net's direction (`moneyDir`, at the
+// cent): entered −1 → zarar · 0 («$0.00») → soluk · +1 → veri; not entered, or no net → veri.
+const EXIT_BY_DIR = ['zarar', 'soluk', 'veri'] as const
+export const exitRole = (mode: string, netDir: number | null): P05Role => (mode !== 'enter' || netDir == null ? 'veri' : EXIT_BY_DIR[Math.sign(netDir) + 1]!)
 /** The pilot's `xAt`: a time's place in candle units (0…n). No candles → null; before the first 0, after the last n. */
 export function candlePlace(t: number, opens: readonly number[], intervalMs: number): number | null {
   if (!opens.length || !(intervalMs > 0)) return null
@@ -414,7 +417,7 @@ export function P05Replay({ round, interval }: { round: Round; interval: string 
           {coinOf(round.symbol) ?? round.symbol} {up ? '▲' : '▼'}
         </p>
         {candles.length > 0 && intervalMs != null ? (
-          <ReplayChart candles={candles} intervalMs={intervalMs} lines={replayLines(mode, n(s, 'origin') ?? 0, n(s, 'decP'), n(s, 'tp'))} flagT={n(s, 'flagT')} decT={n(s, 'decT')} decP={n(s, 'decP')} exitT={exitT} exitP={n(s, 'exitP')} exit={exitRole(mode, round.netP1x)} />
+          <ReplayChart candles={candles} intervalMs={intervalMs} lines={replayLines(mode, n(s, 'origin') ?? 0, n(s, 'decP'), n(s, 'tp'))} flagT={n(s, 'flagT')} decT={n(s, 'decT')} decP={n(s, 'decP')} exitT={exitT} exitP={n(s, 'exitP')} exit={exitRole(mode, round.netP1x == null ? null : moneyDir(round.netP1x))} />
         ) : note ? (
           <Line>{noteWord[note]}</Line>
         ) : (

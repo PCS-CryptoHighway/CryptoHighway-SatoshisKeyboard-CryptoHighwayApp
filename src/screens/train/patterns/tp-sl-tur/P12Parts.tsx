@@ -9,6 +9,7 @@ import { Badge, Row, dollarsOf, lang } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { CharacterLine } from '../../scorecard/TeacherLine'
 import { elapsedSeconds } from './P01Parts'
+import { moneyRole } from './yon'
 import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Words } from './shared'
 
 // TRAIN · P12 «Loss mirror» — the web twin of iOS SKP12Parcalari (P12A-SAF: kare 2–3) and SKP12Karnesi (P12-SAF: the mirror and
@@ -101,7 +102,8 @@ export function closedTicket(sonuc: Record<string, unknown>, netP1x: number, fil
   const fee = num(sonuc.ucretP1x)
   return {
     badge: res === 'HAND' ? w.t('p12.elleKapandi') : route(res, w),
-    badgeTone: netP1x > 0 ? 'up' : netP1x < 0 ? 'loss' : 'amber',
+    // X198 (iOS `SKTrainPara.renk(netP1x)`): the tone from the printed net, not its raw sign.
+    badgeTone: ({ veri: 'up', zarar: 'loss', soluk: 'amber' } as const)[moneyRole(netP1x)],
     entry: priceAt(num(sonuc.entry), l),
     tp: priceAt(num(sonuc.tp), l),
     sl: priceAt(num(sonuc.sl), l),
@@ -207,7 +209,8 @@ export function mirror(k: Record<string, unknown> | null, target: number | null,
     handLossSl: played ? afterCount(num(z.hlN), num(z.hlSl), num(z.hlBitti), num(z.hlIzleniyor), num(z.hlVoid), w) : EMPTY,
     net: played ? money(num(z.netP1x), l) : EMPTY,
     feeLabel: w.t('p12.ucretYuzde', { p1: feeRate == null ? DASH : fmtPercent(ratePercent(feeRate), l, { min: 0, max: 2 }) }),
-    fee: played && fee != null ? { text: pnlAt(-fee, l), role: fee > 0 ? 'zarar' : 'metin' } : EMPTY,
+    // X198 (iOS SKP12Karnesi `para(… { -$0 })`): the fee's colour from the PRINTED −$ value («$0.00» soluk).
+    fee: played && fee != null ? money(-fee, l) : EMPTY,
   }
 }
 

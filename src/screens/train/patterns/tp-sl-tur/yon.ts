@@ -12,6 +12,8 @@ const role = (x: number): YonRolu => (printsZero(x) ? 'soluk' : x > 0 ? 'veri' :
 const CLASS: Readonly<Record<YonRolu, string>> = { veri: 'text-data', zarar: 'text-ember', soluk: 'text-amber-dim' }
 
 export const moneyRole = (p1x: number): YonRolu => role(dollarsOf(p1x))
+/** X198 (iOS `SKSanalDolar.yon`): the PRINTED value's direction at the cent: −1 · 0 («$0.00») · +1. */
+export const moneyDir = (p1x: number): -1 | 0 | 1 => { const r = moneyRole(p1x); return r === 'zarar' ? -1 : r === 'soluk' ? 0 : 1 }
 export const moneyClass = (p1x: number | null) => (p1x == null ? CLASS.soluk : CLASS[moneyRole(p1x)])
 export const multipleRole = (x: number): YonRolu => role(x)
 export const multipleClass = (x: number | null) => (x == null ? CLASS.soluk : CLASS[multipleRole(x)])
