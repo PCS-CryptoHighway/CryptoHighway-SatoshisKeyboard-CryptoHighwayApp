@@ -15,9 +15,8 @@ import type { PatternProps } from '..'
 import { freshEvent, previewWaitMs } from './P01'
 import { P01Key, RoundTrail, p01Button, priceText, roundTrail } from './P01Parts'
 import { p11PreviewStep } from './P11'
-import { StatusLine, p11Words } from './P11Parts'
 import { P12ClosedTicket, P12DecisionPair, P12LastRound, P12OpenTicket, P12PreviewRows, closedTicket, decisionAnswer, lastRound, lastRoundLine, openState, openTicket, pairOpen, previewLines, previewNote, previewState, type OpenState } from './P12Parts'
-import { chartLines, count, num, runningRound, tpSlLevels, useOnScreen, visibleOf } from './shared'
+import { StatusLine, chartLines, count, num, p11Words, runningRound, tpSlLevels, useOnScreen, visibleOf } from './shared'
 
 // P12 `tp-sl-tur` (kip by the constants `SL_ATR` ∧ `TP_KAT` ∧ `ELLE_KAPANIS` = 1, the others' names absent; kip.ts) — the web
 // twin of iOS SKKalipTpSlTur's P12 kip (I-P12a; pilot P12-T067 «Loss mirror»). The player OPENS the round with no choice (`{}`;

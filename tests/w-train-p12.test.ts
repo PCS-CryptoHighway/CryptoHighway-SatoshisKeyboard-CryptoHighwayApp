@@ -466,10 +466,15 @@ describe('Y8 doctrine', () => {
       expect({ f, line: /<Line[ >]/.test(s) }).toEqual({ f, line: false })
     }
   })
-  it('the rules P12 shares with P11 come FROM P11Parts (one home, no copy)', () => {
+  it('the rules P12 shares with P11 come from ONE home, tp-sl-tur/shared (X181; no copy)', () => {
     const p = read(dir + 'P12Parts.tsx')
-    expect(p).toMatch(/import \{[^}]*openRowNo[^}]*waitingLine[^}]*\} from '\.\/P11Parts'/)
+    expect(p).toMatch(/import \{[^}]*openRowNo[^}]*waitingLine[^}]*\} from '\.\/shared'/)
     expect(p).not.toMatch(/function (openRowNo|waitingLine|StatusLine)\b|const (MAX_ROWS|MAX_SECONDS) =/)
+    // X181: P12 takes nothing from P11Parts; P11Parts holds none of the shared definitions (it re-exports them).
+    expect(p + read(dir + 'P12.tsx')).not.toMatch(/from '\.\/P11Parts'/)
+    const p11 = read(dir + 'P11Parts.tsx')
+    expect(p11).not.toMatch(/function (openRowNo|waitingLine|StatusLine)\b|const (MAX_ROWS|MAX_SECONDS|DASH|EMPTY|ROLE_CLASS|money|p11Words) =/)
+    expect(read(dir + 'shared.tsx')).toMatch(/export function openRowNo[\s\S]*export function waitingLine[\s\S]*export function StatusLine/)
   })
   it('the ledger is ONE grid and HELD is never cut (a round held for hours, 375 px frame 1); the preview failure is P01’s FailureLine', () => {
     const p = read(dir + 'P12Parts.tsx')

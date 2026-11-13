@@ -148,7 +148,13 @@ export function P11({ lesson, campaign, player, kip }: PatternProps & { kip: Kip
     setDecisionFailure(null)
     setDecisionFailure(await player.openRound('tp-sl-tur', { iv: choice.iv, slAtr: choice.slAtr }))
   }
-  const failureText = preview == null && previewFailure?.failure ? w.failure(previewFailure.failure) : preview == null && previewFailure?.state === 'sinirli' ? t('trainScreen:rateLimited') : null
+  // X188: the same drawing as P01/P12 — a failure through `FailureLine` (no account → `AccountGate`), 429 its own line.
+  const failureLine =
+    preview == null && previewFailure?.failure ? (
+      <FailureLine failure={previewFailure.failure}>{w.failure(previewFailure.failure)}</FailureLine>
+    ) : preview == null && previewFailure?.state === 'sinirli' ? (
+      <StatusLine>{t('trainScreen:rateLimited')}</StatusLine>
+    ) : null
 
   return (
     <div ref={root} className="flex flex-col gap-3" data-train-p11>
@@ -186,7 +192,7 @@ export function P11({ lesson, campaign, player, kip }: PatternProps & { kip: Kip
                 valueClass="text-ember"
                 open={!locked}
               />
-              <P11PreviewRows lines={previewLines(current, preview, words.lang)} failure={failureText} />
+              <P11PreviewRows lines={previewLines(current, preview, words.lang)} failure={failureLine} />
               {voidNo != null && <StatusLine>{t('p11.turVoid', { p1: count(voidNo) })}</StatusLine>}
             </>
           )}

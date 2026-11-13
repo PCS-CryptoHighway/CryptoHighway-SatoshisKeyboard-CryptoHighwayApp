@@ -9,7 +9,7 @@ import { Badge, Row, dollarsOf, lang } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { CharacterLine } from '../../scorecard/TeacherLine'
 import { elapsedSeconds } from './P01Parts'
-import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Words } from './P11Parts'
+import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Words } from './shared'
 
 // TRAIN · P12 «Loss mirror» — the web twin of iOS SKP12Parcalari (P12A-SAF: kare 2–3) and SKP12Karnesi (P12-SAF: the mirror and
 // the round ledger, kare 4–5). Pilot P12-T067.

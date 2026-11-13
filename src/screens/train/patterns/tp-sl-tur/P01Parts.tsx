@@ -6,6 +6,7 @@ import { upper } from '../../../../i18n/caps'
 import { breakEven, elapsed } from '../../ledger/sunum'
 import { lang, pnlClass, pnlOf, Row, usdOf } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
+import { moneyClass, multipleClass } from './yon'
 
 // TRAIN · P01's visual core — the web twin of iOS `SKP01Parcalari.swift` (R3 I5 · Brif 547; pilot P01-T024):
 //  · the round trail (1.1, :23-27 · :612-615): one 14 px dot per round of the server's `hedefTur`; a win (net > 0) data
@@ -259,7 +260,7 @@ export function LiveResultRows({ open }: { open: OpenResult | null }) {
           <Row label={t('etiket.brut')} value={pnlOf(open.brutP1x)} valueClass={pnlClass(open.brutP1x)} />
           <Row label={t('etiket.ucret', { p1: usdOf(open.ucretP1x) })} />
           <Row label={t('etiket.net')} value={pnlOf(open.netP1x)} valueClass={pnlClass(open.netP1x)} />
-          {open.R != null && <Row label="R" value={fmtNumber(open.R, lang(), { min: 2, max: 2 }, true)} valueClass={pnlClass(open.R)} />}
+          {open.R != null && <Row label="R" value={fmtNumber(open.R, lang(), { min: 2, max: 2 }, true)} valueClass={multipleClass(open.R)} />}
         </>
       ) : (
         <NoLivePrice />
@@ -301,7 +302,7 @@ const n = (o: Record<string, unknown> | null | undefined, k: string): number | n
 const objOf = (v: unknown): Record<string, unknown> | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null)
 const count = (x: number | null) => (x == null ? '—' : fmtNumber(x, lang(), { min: 0, max: 0 }))
 const avgPnl = (x: number | null) => (x == null ? '—' : pnlOf(x))
-const avgClass = (x: number | null) => (x == null ? 'text-amber-dim' : pnlClass(x))
+const avgClass = (x: number | null) => moneyClass(x)
 
 export function P01Scorecard({ scorecard: k }: PatternScorecardProps) {
   const { t } = useTranslation('train')

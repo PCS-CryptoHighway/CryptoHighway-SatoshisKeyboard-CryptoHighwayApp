@@ -8,10 +8,11 @@ import type { TpSlGorunurDurum } from '../../../../api/train-sozlesme'
 import { palette } from '../../../../theme/palette'
 import { intervalSeconds } from '../../chart/sunum'
 import { elapsed } from '../../ledger/sunum'
-import { Badge, Card, Line, Row, fmtLeft, intervalLabel, lang, pnlClass, pnlOf, usdOf } from '../../parts'
+import { Badge, Card, Line, Row, fmtLeft, intervalLabel, lang, pnlOf, usdOf } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { Gauge } from '../../widgets/Gauge'
 import { NoLivePrice } from './P01Parts'
+import { moneyClass } from './yon'
 
 // TRAIN · P05's visual core — the web twin of iOS `SKP05Parcalari.swift` (R3 I4 · Brif 546; pilot P05-T030):
 //  · the meters (5.1, :16-23 · :548-552): three symbols, the gauge. The ratio is the SERVER's (`SeferDto.p05Olcer.oran` =
@@ -468,9 +469,9 @@ export function P05Scorecard({ scorecard: k }: PatternScorecardProps) {
       <Row label={t('p05.isaretOtesiOrt')} value={count > 0 ? atr1(n(k, 'past')) : '—'} valueClass="text-data" />
       <Row label={t('p05.gecikmeOrt')} value={count > 0 && n(k, 'delay') != null ? elapsed(n(k, 'delay')!) : '—'} />
       <Row label={t('p05.stopOrt')} value={count > 0 ? atr1(n(k, 'stop')) : '—'} />
-      <Row label={t('etiket.brutKisa')} value={count > 0 ? avgPnl(n(k, 'brutP1x')) : '—'} valueClass={n(k, 'brutP1x') == null ? 'text-amber-dim' : pnlClass(n(k, 'brutP1x')!)} />
+      <Row label={t('etiket.brutKisa')} value={count > 0 ? avgPnl(n(k, 'brutP1x')) : '—'} valueClass={moneyClass(n(k, 'brutP1x'))} />
       <Row label={t('etiket.ucret', { p1: count > 0 && n(k, 'ucretP1x') != null ? usdOf(n(k, 'ucretP1x')!) : '—' })} />
-      <Row label={t('etiket.netKisa')} value={count > 0 ? avgPnl(n(k, 'netP1x')) : '—'} valueClass={n(k, 'netP1x') == null ? 'text-amber-dim' : pnlClass(n(k, 'netP1x')!)} />
+      <Row label={t('etiket.netKisa')} value={count > 0 ? avgPnl(n(k, 'netP1x')) : '—'} valueClass={moneyClass(n(k, 'netP1x'))} />
       <Row label={t('etiket.basaBasOrt')} value={b && n(b, 'p') != null ? `${fmtPercent(n(b, 'p')!, lang(), { min: 2, max: 2 })} · ${atr1(n(b, 'x'))}` : '—'} />
       <div className="mt-1 flex flex-col gap-1">
         {row('', t('p05.yakin'), t('p05.kovalama'), '', true)}

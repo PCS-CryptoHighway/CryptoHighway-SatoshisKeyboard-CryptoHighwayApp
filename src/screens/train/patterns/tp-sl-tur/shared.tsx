@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { fmtDecimalString, fmtMultiplier, fmtNumber } from '@ch/sk-core/core/format'
-import { useTranslation } from '../../../../i18n'
+import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { i18n, useTranslation } from '../../../../i18n'
 import { upper } from '../../../../i18n/caps'
 import { roundEnded, type Campaign, type Round } from '../../../../api/train'
 import type { TpSlGorunurDurum } from '../../../../api/train-sozlesme'
@@ -9,8 +9,9 @@ import { useFeedStatus } from '../../../../store/prices'
 import { palette } from '../../../../theme/palette'
 import type { TrainLine } from '../../chart/TrainChart'
 import { Countdown } from '../../LessonPlayer'
-import { Line, Row, lang, usdOf } from '../../parts'
-import { LiveResultRows, PlanRows, priceText, timesAtr } from './P01Parts'
+import { Line, Row, dollarsOf, lang, usdOf } from '../../parts'
+import { LiveResultRows, PlanRows, elapsedSeconds, priceText, timesAtr } from './P01Parts'
+import { moneyRole, multipleClass } from './yon'
 
 // TRAIN · what the tp-sl-tur kips share (iOS SKKalipTpSlTur «Ortak»): the running round, its lines, its rows. P01 and P05
 // draw them; each kip's own decision lives in its file (P01.tsx · P05.tsx).
@@ -116,7 +117,7 @@ export function OpenRound({ round, visible: g, atrN }: { round: Round; visible: 
       )}
       {g?.plan && <PlanRows plan={g.plan} />}
       {g && (g.ders === 'P05' ? (g.canli == null || g.canli.acik != null) && <LiveResultRows open={g.canli?.acik ?? null} /> : <LiveResult visible={g} symbol={round.symbol} />)}
-      {after != null && <Row label={t('p05.birakSonrasi')} value={`${fmtMultiplier(after, lang(), { min: 2, max: 2 })} ATR`} valueClass={after > 0 ? 'text-data' : after < 0 ? 'text-ember' : 'text-amber'} />}
+      {after != null && <Row label={t('p05.birakSonrasi')} value={`${fmtMultiplier(after, lang(), { min: 2, max: 2 })} ATR`} valueClass={multipleClass(after)} />}
     </div>
   )
 }
@@ -134,5 +135,60 @@ function LiveResult({ visible: g, symbol }: { visible: TpSlGorunurDurum; symbol:
       <LiveResultRows open={null} />
       <Line>{t('p11.turBekler')}</Line>
     </>
+  )
+}
+
+type Obj = Record<string, unknown>
+
+// ── X181: the parts P11 and P12 share (moved from P11Parts; P12 imported them from there, W-12 «no copy») ──────────────
+export const DASH = '—'
+
+export type P11Words = { lang: MoneyLang; t: (key: string, values?: Record<string, string | number>) => string }
+export const p11Words = (l: MoneyLang): P11Words => ({ lang: l, t: (key, values) => i18n.t(`train:${key}`, { ...values, lng: l }) })
+
+export type P11Role = 'metin' | 'soluk' | 'veri' | 'zarar' | 'vurgu' | 'amber'
+export type P11Cell = { text: string; role: P11Role }
+export const EMPTY: P11Cell = { text: DASH, role: 'soluk' }
+
+export const whole = (x: number, l: MoneyLang) => fmtNumber(x, l, { min: 0, max: 0 })
+
+/** Signed $ of a P1X (pilot `sg`) and its role from the direction (the Train ledger's one rule). */
+export const money = (p1x: number | null, l: MoneyLang = lang()): P11Cell =>
+  p1x == null ? EMPTY : { text: pnlAt(p1x, l), role: moneyRole(p1x) }
+
+export const pnlAt = (p1x: number, l: MoneyLang) => (p1x === 0 ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
+
+/** The ledger never draws more rows than this (a huge target from the server makes no loop). */
+export const MAX_ROWS = 100
+/** iOS `azamiSure`: the elapsed seconds stop here (a far entry moment from the server makes no trap; about 31 years). */
+export const MAX_SECONDS = 1_000_000_000
+export const openSeconds = (entryMs: number, nowMs: number) => Math.min(elapsedSeconds(entryMs, nowMs), MAX_SECONDS)
+
+/** The running round's ledger row: the server's closed count `n` + 1 (not `tur.sira`: VOID spends a seq); beyond the target none. */
+export function openRowNo(n: number | null, closed: number, target: number | null): number | null {
+  const k = n != null && n >= 0 && Number.isInteger(n) && n < MAX_ROWS ? n : closed
+  const row = k + 1
+  if (target != null && row > Math.min(target, MAX_ROWS)) return null
+  return row <= MAX_ROWS ? row : null
+}
+
+/** S2 · the waiting line (KARAR 141 `.karakter`): only while the campaign runs and the server wrote no sentence yet. */
+export function waitingLine(o: { campaignOpen: boolean; scorecard: Obj | null; roundsDone: number; target: number | null }, w: P11Words): string | null {
+  const said = Array.isArray(o.scorecard?.cumle) && (o.scorecard.cumle as unknown[]).length > 0
+  if (!o.campaignOpen || said || o.target == null) return null
+  const h = whole(o.target, w.lang)
+  return `${w.t('p01.karakter.bekliyor', { p1: h })}\n${w.t('p01.karakter.sayac', { p1: whole(o.roundsDone, w.lang), p2: h })}`
+}
+
+// Role → class (one table, iOS SKP11Karnesi.renk; TP gold, the X167 compare role is P06's and not used here).
+export const ROLE_CLASS: Readonly<Record<P11Role, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', zarar: 'text-ember', vurgu: 'text-amber', amber: 'text-gold' }
+
+/** One honest line that WRAPS (iOS SKYuzeyDurumu breaks long sentences; parts.tsx `Line` is one truncated line): P11's
+ *  sentences («Locked. Only price closes this round. …») are longer than 375 px. */
+export function StatusLine({ children, tone = 'dim' }: { children: React.ReactNode; tone?: 'dim' | 'loss' }) {
+  return (
+    <p role="status" className={`text-xs ${tone === 'loss' ? 'text-ember' : 'text-amber-dim'}`}>
+      {children}
+    </p>
   )
 }

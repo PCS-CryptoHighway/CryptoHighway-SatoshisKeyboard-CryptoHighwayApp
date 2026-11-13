@@ -12,6 +12,10 @@ import { Gauge } from '../../widgets/Gauge'
 import { Segments } from '../../widgets/Segments'
 import { elapsedSeconds, type PreviewState } from './P01Parts'
 import { sameStep } from './kip'
+import { moneyRole } from './yon'
+// X181: the parts P11 and P12 share live in ./shared (P12 imports them from there); re-exported here unchanged.
+import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, pnlAt, waitingLine, whole, type P11Cell, type P11Role, type P11Words } from './shared'
+export { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Role, type P11Words }
 
 // TRAIN · P11 «Fees inside R» — the web twin of iOS SKKalipTpSlTur's P11 parts (`p11MumSatiri` · `p11OnizlemeSatirlari` ·
 // `p11UcretR` · `p11Bileti` · `p11AyniUcret` · `p11VoidSatiri`) and SKP11Karnesi (P11-SAF: the round ledger, kare 4, and
@@ -23,29 +27,18 @@ import { sameStep } from './kip'
 // round's elapsed time (the server's entry moment against the device clock, the P01 key's rule).
 
 // ── the pure layer (no React; the language is a parameter so EN and TR run in one test) ────────────────────────────
-export const DASH = '—'
 type Obj = Record<string, unknown>
 const obj = (v: unknown): Obj => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Obj) : {})
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const text = (v: unknown): string | null => (typeof v === 'string' ? v : null)
 
-export type P11Words = { lang: MoneyLang; t: (key: string, values?: Record<string, string | number>) => string }
-export const p11Words = (l: MoneyLang): P11Words => ({ lang: l, t: (key, values) => i18n.t(`train:${key}`, { ...values, lng: l }) })
 
-export type P11Role = 'metin' | 'soluk' | 'veri' | 'zarar' | 'vurgu' | 'amber'
-export type P11Cell = { text: string; role: P11Role }
-export const EMPTY: P11Cell = { text: DASH, role: 'soluk' }
 
-const whole = (x: number, l: MoneyLang) => fmtNumber(x, l, { min: 0, max: 0 })
 /** A 0…1 rate as a whole percent (pilot `pr`, iOS `oranMetni` / `SKP11KarneSunum.oran`): EN 90% · TR %90. */
 export const rateText = (r: number, l: MoneyLang) => fmtPercent(ratePercent(r), l)
 /** The stop distance the server wrote in percent units (iOS `yuzdeIsaretsiz` two digits): EN 0.02% · TR %0,02. */
 export const stopPercent = (p: number, l: MoneyLang) => fmtPercent(p, l, { min: 2, max: 2 })
-/** Signed $ of a P1X (pilot `sg`) and its role from the direction (the Train ledger's one rule). */
-export const money = (p1x: number | null, l: MoneyLang = lang()): P11Cell =>
-  p1x == null ? EMPTY : { text: pnlAt(p1x, l), role: p1x > 0 ? 'veri' : p1x < 0 ? 'zarar' : 'soluk' }
 // Units only, the language a parameter (sk-core; the same rules as parts.tsx pnlOf / usdOf and P01Parts priceText / timesAtr).
-const pnlAt = (p1x: number, l: MoneyLang) => (p1x === 0 ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
 const usdAt = (p1x: number, l: MoneyLang) => fmtUsd(dollarsOf(p1x), l)
 const priceAt = (p: number, l: MoneyLang) => `$${fmtPrice(p, l)}`
 const timesAtrAt = (k: number, l: MoneyLang) => `${fmtMultiplier(k, l)} ATR`
@@ -78,7 +71,7 @@ export type PreviewLines = {
  *  stop exit's fee · NET TP NEEDS STOP ≥ ($ distance · ATR). `o` = the current answer, `raw` = the last one (OFFLINE). */
 export function previewLines(o: P11OnizlemeDto | null, raw: P11OnizlemeDto | null, l: MoneyLang): PreviewLines {
   const p = o?.plan ?? null
-  const side = (price: number, net: number): P11Cell => ({ text: `${priceAt(price, l)} · ${pnlAt(net, l)}`, role: net > 0 ? 'veri' : net < 0 ? 'zarar' : 'soluk' })
+  const side = (price: number, net: number): P11Cell => ({ text: `${priceAt(price, l)} · ${pnlAt(net, l)}`, role: moneyRole(net) })
   const e = o?.esik ?? null
   return {
     feeR: p ? { text: rateText(p.ucretOrani, l), role: 'amber' } : { text: DASH, role: 'amber' },
@@ -135,19 +128,6 @@ export type Kare4 = {
   net: P11Cell
   avg1m: P11Cell
   avg15m: P11Cell
-}
-/** The ledger never draws more rows than this (a huge target from the server makes no loop). */
-export const MAX_ROWS = 100
-/** iOS `azamiSure`: the elapsed seconds stop here (a far entry moment from the server makes no trap; about 31 years). */
-export const MAX_SECONDS = 1_000_000_000
-export const openSeconds = (entryMs: number, nowMs: number) => Math.min(elapsedSeconds(entryMs, nowMs), MAX_SECONDS)
-
-/** The running round's ledger row: the server's closed count `n` + 1 (not `tur.sira`: VOID spends a seq); beyond the target none. */
-export function openRowNo(n: number | null, closed: number, target: number | null): number | null {
-  const k = n != null && n >= 0 && Number.isInteger(n) && n < MAX_ROWS ? n : closed
-  const row = k + 1
-  if (target != null && row > Math.min(target, MAX_ROWS)) return null
-  return row <= MAX_ROWS ? row : null
 }
 
 const levelRole = (res: string): P11Role | null => (res === 'TP' ? 'amber' : res === 'SL' ? 'zarar' : null)
@@ -234,30 +214,12 @@ function footer(n: number | null, target: number | null, voids: number | null, w
   return parts.length ? parts.join(' ') : null
 }
 
-/** S2 · the waiting line (KARAR 141 `.karakter`): only while the campaign runs and the server wrote no sentence yet. */
-export function waitingLine(o: { campaignOpen: boolean; scorecard: Obj | null; roundsDone: number; target: number | null }, w: P11Words): string | null {
-  const said = Array.isArray(o.scorecard?.cumle) && (o.scorecard.cumle as unknown[]).length > 0
-  if (!o.campaignOpen || said || o.target == null) return null
-  const h = whole(o.target, w.lang)
-  return `${w.t('p01.karakter.bekliyor', { p1: h })}\n${w.t('p01.karakter.sayac', { p1: whole(o.roundsDone, w.lang), p2: h })}`
-}
 
 /** The ledger's head (pilot `.dft`): # · C · STOP · F÷R · ⇥ · GROSS · NET. */
 export const ledgerHead = (w: P11Words) => ['#', w.t('p11.defter.mum'), w.t('p11.sutun.stop'), w.t('p11.ucretRKisa'), '⇥', w.t('etiket.brutKisa'), w.t('etiket.netKisa')]
 
 // ── views ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Role → class (one table, iOS SKP11Karnesi.renk; TP gold, the X167 compare role is P06's and not used here).
-export const ROLE_CLASS: Readonly<Record<P11Role, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', zarar: 'text-ember', vurgu: 'text-amber', amber: 'text-gold' }
 
-/** One honest line that WRAPS (iOS SKYuzeyDurumu breaks long sentences; parts.tsx `Line` is one truncated line): P11's
- *  sentences («Locked. Only price closes this round. …») are longer than 375 px. */
-export function StatusLine({ children, tone = 'dim' }: { children: React.ReactNode; tone?: 'dim' | 'loss' }) {
-  return (
-    <p role="status" className={`text-xs ${tone === 'loss' ? 'text-ember' : 'text-amber-dim'}`}>
-      {children}
-    </p>
-  )
-}
 
 /** Kare 2 · CANDLE · the server's `IVLER` keys · TP = 2R (iOS `p11MumSatiri`). Locked while a round runs. */
 export function CandleRow({ intervals, selected, open, onSelect }: { intervals: readonly string[]; selected: string; open: boolean; onSelect: (iv: string) => void }) {
@@ -285,7 +247,8 @@ function FeeR({ cell, ratio }: { cell: P11Cell; ratio: number | null }) {
 }
 
 /** Kare 2 rows before a round (iOS `p11OnizlemeSatirlari`) + the one OFFLINE line or the failure line. */
-export function P11PreviewRows({ lines: p, failure }: { lines: PreviewLines; failure: string | null }) {
+// X188: `failure` is the caller's drawn line (P01/P12 role: `FailureLine` — no account → `AccountGate`), not a bare string.
+export function P11PreviewRows({ lines: p, failure }: { lines: PreviewLines; failure: React.ReactNode }) {
   const { t } = useTranslation('train')
   return (
     <div className="flex flex-col gap-1" data-p11-preview>
@@ -294,7 +257,7 @@ export function P11PreviewRows({ lines: p, failure }: { lines: PreviewLines; fai
       <Row label={t('p11.slGelirse')} value={p.sl.text} valueClass={ROLE_CLASS[p.sl.role]} />
       {p.fee != null && <Row label={t('etiket.ucret', { p1: p.fee })} />}
       <Row label={t('p11.esik')} value={p.threshold} valueClass={p.threshold === DASH ? 'text-amber-dim' : 'text-amber'} />
-      {p.offline ? <StatusLine tone="loss">{t('p11.cevrimdisi')}</StatusLine> : failure != null && <StatusLine>{failure}</StatusLine>}
+      {p.offline ? <StatusLine tone="loss">{t('p11.cevrimdisi')}</StatusLine> : failure}
     </div>
   )
 }
