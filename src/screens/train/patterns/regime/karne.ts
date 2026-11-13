@@ -38,7 +38,7 @@ export const STREAK_LINE_KEY = 'p09.seriSatiri'
 export const streakLine = (gold: number | null, w: Words): string | null => (gold == null ? null : fromCatalog(w, STREAK_LINE_KEY))
 
 /** The result cell: the word is the result's NAME (pilot `stTxt`), the colour only rightness (frame 3's one rule, I-P09a d1
- *  D2; P09 closing AÇIK-2: a TREND name on a wrong read was green). */
+ *  D2; P09 closing ACIK-2: a TREND name on a wrong read was green). */
 const STATE_KEY: Readonly<Record<string, string>> = { run: 'p09.durum.run', trend: 'p09.durum.trend', range: 'p09.durum.range', mixed: 'p09.durum.mixed', void: 'p09.durum.void' }
 export function resultRole(st: string, right: unknown): Role {
   if (right === true) return 'kazanc'
@@ -55,7 +55,7 @@ export function markCell(right: unknown, w: Words): Cell {
   if (right === false) return { text: w.t('p09.yanlis'), role: 'zarar' }
   return { text: DASH, role: 'soluk' }
 }
-/** READ RIGHT in the gain colour only with at least one right read («0 / 1» is not green, AÇIK-2). */
+/** READ RIGHT in the gain colour only with at least one right read («0 / 1» is not green, ACIK-2). */
 export const rightRole = (right: number | null): Role => (right != null && right > 0 ? 'kazanc' : 'metin')
 
 /** I-P09c: the EXPIRED round's line (`tur.sureSatiri` = `{anahtar: train:p09.sure.kapandi, degerler: {p1 read, p2 days}}`):

@@ -195,8 +195,8 @@ export function labelSpot(xBar: number | null, xPrev: number | null, yTop: numbe
   const top = Math.min(yTop, yBottom)
   const bottom = Math.max(yTop, yBottom)
   if (bottom < 0 || top > height) return null
-  const x0 = xBar != null && xPrev != null ? Math.max(0, (xBar + xPrev) / 2) : 0
-  return { x: x0 + LABEL_PAD, y: Math.min(height - 2, Math.max(11, top + 11, bottom - 4)) }
+  const start = xBar != null && xPrev != null ? Math.max(0, (xBar + xPrev) / 2) : 0
+  return { x: start + LABEL_PAD, y: Math.min(height - 2, Math.max(11, top + 11, bottom - 4)) }
 }
 /** iOS `bant(_:)`: the draft .09, a locked read .16 (the data role). */
 export const bandOpacity = (b: Pick<Band, 'draft'>) => (b.draft ? 0.09 : 0.16)

@@ -22,7 +22,7 @@ const useWords = (): Words => {
 
 /** iOS SKRozet: a framed word in its role's colour (upper case by the view, as iOS `buyukHarf`). */
 function Chip({ cell }: { cell: Cell }) {
-  return <span className={`inline-flex shrink-0 items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] ${ROLE_BORDER[cell.role]}`}>{cell.text}</span>
+  return <span lang={lang()} className={`inline-flex shrink-0 items-center rounded-sm border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] ${ROLE_BORDER[cell.role]}`}>{cell.text}</span>
 }
 // The table's cells: #, read and result are chips (pilot :588), box and mark plain; a «—» is plain.
 const CHIPPED = new Set([0, 1, 3])
