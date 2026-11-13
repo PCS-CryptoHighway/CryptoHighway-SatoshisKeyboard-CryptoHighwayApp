@@ -17,7 +17,7 @@
 import { CandlestickSeries, ColorType, HistogramSeries, LineSeries, LineStyle, createChart, type IChartApi, type IPriceLine, type ISeriesApi, type UTCTimestamp } from 'lightweight-charts'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { fmtPrice } from '@ch/sk-core/core/format'
-import { applyAxis, applyTimeAxis, probeAxis, type AxisState } from '../../../components/charts/axis'
+import { applyAxis, applyTimeAxis, liveRewrite, measureHide, probeAxis, type AxisState } from '../../../components/charts/axis'
 import { fmtAgoT } from '../../../i18n/ago'
 import { useTranslation } from '../../../i18n'
 import { currentLang, normalizeLang } from '../../../i18n/lang'
@@ -27,7 +27,7 @@ import { getQuote, useFeedStatus, useQuote, useWatchSymbols, type Quote } from '
 import { palette } from '../../../theme/palette'
 import { EMPTY_LAYERS, TrainLayers, type LayerData } from './layers'
 import { loadCandles, retryAfterMs, type LoadNote, type Source } from './klines'
-import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, intervalOf, intervalSeconds, lastSeen, liveTickOpen, mergeHistory, mix, recordSeen, tick, type Candle, type Seen } from './sunum'
+import { CANDLE_COUNT, FADED_OPACITY, PRICE_SCALE_MARGINS, TICK_MS, VOLUME_SCALE_MARGINS, candleColors, candlesForKey, clearsOnKey, intervalOf, intervalSeconds, lastSeen, liveTickOpen, mergeHistory, mix, recordSeen, tick, type Candle, type Seen } from './sunum'
 
 export type { Band, LayerData, Marker, Point, Vertical } from './layers'
 
@@ -107,6 +107,9 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   const [inFront, setInFront] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
   const reloadRef = useRef(0)
   const [reloadTick, setReloadTick] = useState(0)
+  // X208: the live close last written as a centre, and the pending measurement frame.
+  const writtenLiveRef = useRef<number | null>(null)
+  const hideFrameRef = useRef<number | null>(null)
 
   const interval = intervalOf(rawInterval)
   const intervalSec = interval ? intervalSeconds(interval) : null
@@ -177,6 +180,8 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     return () => {
       onApi?.(null)
       unprobe()
+      if (hideFrameRef.current != null) cancelAnimationFrame(hideFrameRef.current)
+      hideFrameRef.current = null
       chart.remove()
       chartRef.current = null
       mainRef.current = null
@@ -188,6 +193,22 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     }
     // The chart is built once per series kind / volume strip; everything else is applied below.
   }, [series, volume])
+
+  // X208 (iOS sk-x208 `eksenGizlemeyiOlc`): the price line labels and the live price label (last value) are the centres
+  // the axis hides its round numbers behind; measured on the chart's own scale one frame after the data / lines settle.
+  const measureAxis = () => {
+    if (hideFrameRef.current != null) return
+    hideFrameRef.current = requestAnimationFrame(() => {
+      hideFrameRef.current = null
+      const main = mainRef.current
+      const chart = chartRef.current
+      const last = candlesForKey(candlesRef.current, loadedKeyRef.current, key).at(-1)
+      if (!main || !chart || !last) return
+      writtenLiveRef.current = last.close
+      const hide = measureHide(main, [...linesRef.current.map((l) => l.options().price), last.close])
+      axisRef.current = applyAxis(chart, main as ISeriesApi<'Candlestick'>, last.close, lang, axisRef.current, hide)
+    })
+  }
 
   // Draws what is loaded for the current key (an old symbol's candles never show under the new one).
   const draw = (all: boolean) => {
@@ -202,13 +223,26 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
       else (main as ISeriesApi<'Candlestick'>).setData(shown.map(toBar))
       volumeRef.current?.setData(shown.map((c) => ({ time: c.time as UTCTimestamp, value: c.volume, color: c.close >= c.open ? colors.up : palette.chart.text })))
       chart.timeScale().fitContent()
+      measureAxis()
     } else {
       if (series === 'line') (main as ISeriesApi<'Line'>).update({ time: last.time as UTCTimestamp, value: last.close })
       else (main as ISeriesApi<'Candlestick'>).update(toBar(last))
       volumeRef.current?.update({ time: last.time as UTCTimestamp, value: last.volume, color: last.close >= last.open ? colors.up : palette.chart.text })
+      // X208: a live tick re-measures only when the hidden round set changes (never per tick).
+      const ratio = axisRef.current?.hide.ratio ?? 0
+      if (ratio > 0 && liveRewrite(writtenLiveRef.current, last.close, ratio)) measureAxis()
     }
     setCandleCountState(shown.length)
   }
+
+  // X212 (iOS sk-x208 TradingChart, X212): a new key (symbol · interval) clears the old series at once — no other coin's
+  // candles or price under «Loading the chart…»; the line says loading (not an error) until the new answer.
+  useEffect(() => {
+    if (!clearsOnKey(loadedKeyRef.current, key, candleCountState)) return
+    setLoaded(false)
+    setNote(null)
+    draw(true)
+  }, [key])
 
   // History, with the retry schedule, only while active; again when the key changes or a candle closes.
   useEffect(() => {
@@ -322,6 +356,7 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     for (const l of linesRef.current) main.removePriceLine(l)
     linesRef.current = lines.filter((l) => l.price > 0).map((l) => main.createPriceLine({ price: l.price, color: l.color, lineWidth: 1, lineStyle: lineStyle(l.style), axisLabelVisible: true, title: l.title }))
     layersRef.current?.set(layers)
+    measureAxis()
   }, [linesKey])
   useEffect(() => {
     const v = volumeRef.current

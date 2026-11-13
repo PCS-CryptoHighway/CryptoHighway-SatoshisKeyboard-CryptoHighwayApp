@@ -11,7 +11,7 @@ import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
 import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
 import { currentLang, normalizeLang } from '../../i18n/lang'
-import { applyAxis, applyTimeAxis, probeAxis, type AxisState } from '../../components/charts/axis'
+import { applyAxis, applyTimeAxis, liveRewrite, measureHide, probeAxis, type AxisState } from '../../components/charts/axis'
 import { fmtAgoT } from '../../i18n/ago'
 
 const toBar = (c: Candle) => ({ ...c, time: c.time as UTCTimestamp })
@@ -23,6 +23,24 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
   const linesRef = useRef<IPriceLine[]>([])
   const axisRef = useRef<AxisState>(null)
   const lastCloseRef = useRef<number | null>(null)
+  // X208: the live close last written as a centre, and the pending measurement frame.
+  const writtenLiveRef = useRef<number | null>(null)
+  const hideFrameRef = useRef<number | null>(null)
+  // X208 (iOS sk-x208 `eksenGizlemeyiOlc`, the shared TradingChart): the position's line labels and the live price label are
+  // the centres the axis hides its round numbers behind; measured one frame after the data / lines settle.
+  const measureAxis = () => {
+    if (hideFrameRef.current != null) return
+    hideFrameRef.current = requestAnimationFrame(() => {
+      hideFrameRef.current = null
+      const series = seriesRef.current
+      const chart = chartRef.current
+      const live = lastCloseRef.current
+      if (!series || !chart || live == null) return
+      writtenLiveRef.current = live
+      const hide = measureHide(series, [...linesRef.current.map((l) => l.options().price), live])
+      axisRef.current = applyAxis(chart, series, live, currentLang(), axisRef.current, hide)
+    })
+  }
   const stored = useGame((s) => s.positions.find((p) => p.marketId === marketId))
   // A focus session passes its own position; the terminal's lives in the store.
   const position = override !== undefined ? override : stored
@@ -59,6 +77,8 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     seriesRef.current = series
     return () => {
       unprobe()
+      if (hideFrameRef.current != null) cancelAnimationFrame(hideFrameRef.current)
+      hideFrameRef.current = null
       chart.remove()
       chartRef.current = null
       seriesRef.current = null
@@ -80,10 +100,14 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       set: (candles) => {
         if (candles.length) axis(candles[candles.length - 1]!.close)
         series.setData(candles.map(toBar))
+        if (candles.length) measureAxis()
       },
       update: (candle) => {
         axis(candle.close)
         series.update(toBar(candle))
+        // X208: a live tick re-measures only when the hidden round set changes (never per tick).
+        const ratio = axisRef.current?.hide.ratio ?? 0
+        if (ratio > 0 && liveRewrite(writtenLiveRef.current, candle.close, ratio)) measureAxis()
       },
       loaded: (first) => {
         if (first) chartRef.current?.timeScale().scrollToRealTime()
@@ -106,7 +130,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     if (!series) return
     for (const line of linesRef.current) series.removePriceLine(line)
     linesRef.current = []
-    if (!position) return
+    if (!position) return measureAxis()
     const add = (price: number | null, color: string, title: string, lineStyle: LineStyle) => {
       if (price == null || !(price > 0)) return
       // The title passed in is the line's id; its label is `terminalScreen:chart.line.<id>`.
@@ -117,6 +141,7 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
     add(position.tp, palette.chart.up, 'TP', LineStyle.Dashed)
     add(position.sl, palette.chart.down, 'SL', LineStyle.Dotted)
     add(trailStopPrice(position), palette.chart.trail, 'TRAIL', LineStyle.Dotted)
+    measureAxis()
   }, [lineKey])
 
   return (

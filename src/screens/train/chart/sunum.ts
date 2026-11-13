@@ -261,3 +261,6 @@ export function retryAfterMs(outcome: LoadOutcome, failures: number): number | n
       return Math.min(30_000, 2_000 * 2 ** Math.min(failures, 4))
   }
 }
+
+/** X212 (iOS sk-x208 TradingChart, X212): something is drawn for another key → the series is cleared at once. */
+export const clearsOnKey = (loadedKey: string, key: string, drawn: number) => drawn > 0 && loadedKey !== key

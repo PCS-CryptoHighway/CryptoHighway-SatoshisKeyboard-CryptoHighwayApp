@@ -1,0 +1,10 @@
+     × the formatter: a round number behind a centre is blank; the centre, a non-round value and a far one print 3ms
+     × the ratio: measured on the lowest centre, rounded UP to 4 significant digits, centres sorted (iOS `gizle`) 0ms
+     × the hidden round set = an independent finer grid; the live rewrite only when that set changes 0ms
+     × Train and Terminal feed it: price lines + the live close as centres, measured on their scale, the tick behind the gate 1ms
+     × the web prints the same vectors; no value carries a decimal; the measure row uses it 1ms
+     × the rule: something drawn for another key → clear 0ms
+     × TrainChart clears on a key change: empty series, no candle count, the loading line (not an error) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)

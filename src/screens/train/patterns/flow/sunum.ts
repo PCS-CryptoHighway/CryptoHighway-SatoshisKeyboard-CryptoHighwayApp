@@ -260,17 +260,23 @@ export function bandText(pFlat: number | null, dFlat: number | null, w: Words): 
 }
 /** The watch's forming minute's cumulative delta; null (or a hole) «—». */
 export const formingText = (n: StripPoint | null | undefined, lang: MoneyLang) => (n?.birikimli == null ? DASH : `${n.birikimli > 0 ? '+' : ''}${fmtNumber(n.birikimli, lang, { min: 0, max: 2 })}`)
-/** iOS `SKSayi.yuzde(p, hane: 0...1)`: signed, a zero body unsigned; EN +6.3% · TR +%6,3. */
+/** X211 (iOS sk-x211 `SKP18Kapi.farkHanesi`; pilot P18-T095 `pcS(dX*100,0)`): DELTA · SHARE at a FIXED 0 digits — the old
+ *  0…1 put «−13%» beside «−10.6%» in one role. */
+export const DELTA_DIGITS = 0
+/** iOS `SKSayi.yuzde(p, hane: DELTA_DIGITS)`: signed, a zero body unsigned; EN +11% · TR +%11. */
 export function signedPercent(p: number, lang: MoneyLang): string {
   if (!Number.isFinite(p)) return DASH
-  const sign = /[1-9]/.test(fmtNumber(Math.abs(p), lang, { min: 0, max: 1 })) ? (p < 0 ? '-' : '+') : ''
-  return sign + fmtPercent(Math.abs(p), lang, { min: 0, max: 1 })
+  const d = { min: DELTA_DIGITS, max: DELTA_DIGITS }
+  const sign = /[1-9]/.test(fmtNumber(Math.abs(p), lang, d)) ? (p < 0 ? '-' : '+') : ''
+  return sign + fmtPercent(Math.abs(p), lang, d)
 }
+/** iOS `SKP18Kapi.farkPayi`: the delta share (`dX`, a 0…1 fraction) as a signed percent at DELTA_DIGITS. */
+export const deltaShare = (dX: number, lang: MoneyLang) => signedPercent(ratePercent(dX), lang)
 /** The measure rows after the lock (the server's `ol`). */
 export function measureRows(o: Measure, lang: MoneyLang) {
   return {
     fiyat: `${o.pX > 0 ? '+' : ''}${fmtNumber(o.pX, lang, { min: 2, max: 2 })}`,
-    fark: signedPercent(ratePercent(o.dX), lang),
+    fark: deltaShare(o.dX, lang),
     // X196 (iOS sk-x195 `hane: 2`): both sides fixed at two digits («80.06 / 99.10», never «80.06 / 99.1»).
     alinanSatilan: `${fmtNumber(o.alinan, lang, { min: 2, max: 2 })} / ${fmtNumber(o.satilan, lang, { min: 2, max: 2 })}`,
     atr: `$${fmtNumber(o.atr, lang, { min: 2, max: 2 })}`,
