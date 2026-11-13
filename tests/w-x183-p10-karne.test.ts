@@ -26,7 +26,7 @@ import { COLUMNS, expiredLine, frame4, frame5, hasGuess, ledgerShown, rText, dec
 import { lockClock } from '../src/screens/train/patterns/BinaryParts'
 import { appWords, type Words } from '../src/screens/train/patterns/regime/sunum'
 import { SCORECARD_SECTIONS } from '../src/screens/train/scorecard/byPattern'
-import { binaryStrip, liveSymbol } from '../src/screens/train/LessonPlayer'
+import { RoundStrip, binaryStrip, liveSymbol } from '../src/screens/train/LessonPlayer'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
@@ -239,6 +239,9 @@ describe('K4 drawn EN + TR', () => {
       const running = renderToStaticMarkup(createElement(P10Scorecard, { lesson, campaign: campaign(ara, 'ACIK'), scorecard: ara }))
       expect(running).not.toContain('data-p10-karne-row="defter"') // Z1: the play surface owns the ledger
       expect(running).toContain(w.t('p10.isabetOrani'))
+      // Z1 + the gate: a running campaign with no guess draws no section at all (iOS `tahminVar`).
+      const none = { ...ara, tur: { ...(ara.tur as object), tahminler: [] } }
+      expect(renderToStaticMarkup(createElement(P10Scorecard, { lesson, campaign: campaign(none, 'ACIK'), scorecard: none }))).toBe('')
       const sure = FIX.durumlar.find((d) => d.ad === 'sure')!.karne
       const exp = renderToStaticMarkup(createElement(P10Scorecard, { lesson, campaign: campaign(sure, 'SURESI_DOLDU'), scorecard: sure }))
       expect(exp).toContain(w.t('durum.suresiDoldu'))
@@ -281,5 +284,13 @@ describe('K5 X184 the player strip (iOS SKTurDurumu · SKDersOynatici canliSembo
     expect(src).toMatch(/binary\.label && <span/)
     expect(src).toMatch(/\{round\.symbol\} · \{intervalLabel\(round\.interval\)\}/)
     expect(src).toMatch(/<LiveHead symbol=\{liveSymbol\(/)
+  })
+  it('drawn: another pattern\'s round keeps ROUND n / target + symbol · interval (the P10 strip only for ikili)', () => {
+    setLang('en')
+    const c = { id: 'c', lessonId: 'P09', state: 'ACIK', targetRounds: 4, roundsDone: 1, rounds: [], nextRoundAt: null } as unknown as Campaign
+    const r = { id: 'r', seq: 2, pattern: 'rejim', state: 'ACIK', symbol: 'ETHUSDT', interval: '1h', visible: {} } as unknown as Round
+    const out = renderToStaticMarkup(createElement(RoundStrip, { campaign: c, round: r, roundSize: 5, failure: null, onDue: () => undefined }))
+    expect(out).toContain('ETHUSDT')
+    expect(out).toContain(appWords('en').t('durum.turSayaci', { p1: '2', p2: '4' }))
   })
 })

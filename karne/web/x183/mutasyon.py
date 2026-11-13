@@ -25,7 +25,7 @@ MUTATIONS = [
     ("X-C", "RED", "the ledger not cut at 6", None, None, [(K, ".slice(0, MAX_ROWS)", ".slice(0, 99)")]),
     ("X-D", "RED", "AVG in the text role", None, None, [(K, "cellOf(num(z[c]), c === 'ort' ? 'veri' : 'metin'", "cellOf(num(z[c]), 'metin'")]),
     ("X-E", "RED", "r without its sign", None, None, [(K, "fmtNumber(x, w.lang, { min: 2, max: 2 }, true)", "fmtNumber(x, w.lang, { min: 2, max: 2 })")]),
-    ("X-F", "RED", "HIT RATE drops the server's counts", None, None, [(K, "return hits != null && guessCount != null ?", "return false ?")]),
+    ("X-F", "RED", "HIT RATE drops the server's counts", None, None, [(K, "return hits != null && guessCount != null ?", "return hits != null && guessCount != null && Number.isNaN(0) ?")]),
     ("X-G", "RED", "done before the round is full", None, None, [(K, "measured != null && size != null && size > 0 ? measured >= size : false", "measured != null && size != null && size > 0 ? measured >= size - 1 : false")]),
     ("X-H", "RED", "zero hits in the gain colour", None, None, [(K, "hits: say('isabet', (hits ?? 0) > 0 ? 'kazanc' : 'metin')", "hits: say('isabet', 'kazanc')")]),
     ("X-I", "RED", "LAZY HITS in the text role", None, None, [(K, "lazy: say('tembel', 'vurgu')", "lazy: say('tembel', 'metin')")]),
