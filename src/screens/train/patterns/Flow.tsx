@@ -230,9 +230,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
       g={g}
       watch={watch}
       selected={sym}
-      onSelect={(s) => {
-        if (active == null) setSelected(s)
-      }}
+      onSelect={(s) => setSelected(s)}
       readFailed={readFailed}
       openFailure={openFailure}
       busy={busy}
@@ -302,7 +300,7 @@ export function FlowView(p: FlowViewProps) {
       {p.campaignOpen && (
         <div className="flex gap-2" data-p18-chips>
           {p.setup.symbols.map((s) => (
-            <Chip key={s} label={short(s)} selected={s === chartSym} onSelect={() => p.onSelect(s)} disabled={active != null} />
+            <Chip key={s} label={short(s)} selected={s === chartSym} note={active != null && s === p.selected && s !== active.sym ? w.t('trainScreen:p18.siradaki') : null} onSelect={() => p.onSelect(s)} />
           ))}
         </div>
       )}
