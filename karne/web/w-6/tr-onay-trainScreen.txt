@@ -39,7 +39,13 @@ OK p07.tahminGir_one          "SET {{count}} GUESS"                            �
      from ios2 Localizable.stringsdict:sk.train.p07.tahminGir_one
 OK p07.tahminGir_other        "SET {{count}} GUESSES"                          → {{count}} TAHMİN GİR
      from ios2 Localizable.stringsdict:sk.train.p07.tahminGir_other
-tr-onay trainScreen: 23 EN keys, 15 approved, 8 pending
+-- p07.makas                  "SPREAD"                                         2 candidates: MAKAS | PARÇALI
+     from web manipulation:book.spreadLabel · web train:ikiplan.parcali · ios2 Localizable.strings:sk.m3.piyasa.defter.makas · ios2 Localizable.strings:sk.train.ikiplan.parcali · server m3:piyasa.defter.makas · server train:ikiplan.parcali
+OK p07.karne.puan_one         "{{count}} PT"                                   → {{count}} PUAN
+     from ios2 Localizable.stringsdict:sk.train.p07.karne.puan_one
+OK p07.karne.puan_other       "{{count}} PTS"                                  → {{count}} PUAN
+     from ios2 Localizable.stringsdict:sk.train.p07.karne.puan_other
+tr-onay trainScreen: 26 EN keys, 17 approved, 9 pending
 KEEP title                      "TRAIN"                                          approved in the catalog (no matcher source carries it)
 KEEP buy                        "AL"                                             approved in the catalog (no matcher source carries it)
 KEEP size                       "Büyüklük"                                       approved in the catalog (no matcher source carries it)
@@ -48,4 +54,5 @@ KEEP unit.m                     "{{n}}DK"                                       
 KEEP unit.h                     "{{n}}SA"                                        approved in the catalog (no matcher source carries it)
 KEEP unit.d                     "{{n}}GÜN"                                       approved in the catalog (no matcher source carries it)
 KEEP kart.oynanmiyor            "TARAYICIDA HENÜZ OYNANMIYOR"                    approved by reading tr-onay-264
-tr-onay trainScreen --write would: add 0 · keep 23 (of them 8 not from a matcher source) · remove 0 · change 0 · leave pending 0
+KEEP p07.makas                  "MAKAS"                                          approved in the catalog (no matcher source carries it)
+tr-onay trainScreen --write would: add 0 · keep 26 (of them 9 not from a matcher source) · remove 0 · change 0 · leave pending 0

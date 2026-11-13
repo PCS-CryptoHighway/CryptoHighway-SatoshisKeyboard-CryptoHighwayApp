@@ -21,5 +21,8 @@
   "replayEmpty": "NO CANDLES YET",
   "you": "YOU",
   "p07.tahminGir_one": "SET {{count}} GUESS",
-  "p07.tahminGir_other": "SET {{count}} GUESSES"
+  "p07.tahminGir_other": "SET {{count}} GUESSES",
+  "p07.makas": "SPREAD",
+  "p07.karne.puan_one": "{{count}} PT",
+  "p07.karne.puan_other": "{{count}} PTS"
 }
