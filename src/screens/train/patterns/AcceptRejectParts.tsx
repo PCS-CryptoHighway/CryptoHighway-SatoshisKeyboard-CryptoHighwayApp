@@ -148,13 +148,14 @@ function Quote({ line }: { line: Line }) {
   )
 }
 
-const CELL = ['w-9 shrink-0', 'w-[76px] shrink-0', 'w-11 shrink-0 text-right', 'min-w-0 flex-1', 'w-16 shrink-0 text-right']
+// 375 px: the ZONE head fits its column; a long state word (VOID · NO DATA) wraps in its column instead of being cut.
+const CELL = ['w-12 shrink-0', 'w-16 shrink-0', 'w-11 shrink-0 text-right', 'min-w-0 flex-1', 'w-16 shrink-0 text-right']
 function TableRow({ cells, head = false }: { cells: readonly Cell[]; head?: boolean }) {
   return (
-    <div className="flex items-center gap-1.5" data-p17-karne-row={head ? 'head' : 'zone'}>
+    <div className="flex items-baseline gap-1.5" data-p17-karne-row={head ? 'head' : 'zone'}>
       {cells.map((c, i) => (
         <span key={i} className={`${CELL[i]} ${i === 2 || i === 4 ? 'flex justify-end' : 'flex'} min-w-0`}>
-          <span className={`truncate tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[c.role]}`}>{c.text}</span>
+          <span className={`${!head && i === 3 ? 'break-words' : 'truncate'} tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[c.role]}`}>{c.text}</span>
         </span>
       ))}
     </div>

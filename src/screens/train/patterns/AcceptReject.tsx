@@ -385,11 +385,11 @@ export function DraftCard({ preview, busy, offline, minGap, onRead, onRedraw }: 
   const btn = 'flex min-h-11 w-full items-center justify-center rounded-md border px-3 text-xs font-bold tracking-[0.2em] disabled:opacity-60'
   return (
     <div className="flex flex-col gap-2" data-p17-draft>
-      <div className="flex items-center gap-2">
+      {/* 375 px: the range is never cut — the height wraps to its own line when both do not fit. */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {d && <span className={`shrink-0 rounded-sm px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-ink ${d.side === 'S' ? 'bg-data' : 'bg-ember'}`}>{t(sideKey(String(d.side)))}</span>}
-        <span className="min-w-0 truncate text-xs tabular-nums text-fg">{d ? rangeText(d.y0, d.y1, l) : '—'}</span>
-        <span className="flex-1" />
-        <span className="shrink-0 truncate text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">{t('p17.yukseklik', { p1: d ? tallText(d.wAtr, l) : '—' })}</span>
+        <span className="shrink-0 text-xs tabular-nums text-fg">{d ? rangeText(d.y0, d.y1, l) : '—'}</span>
+        <span className="ml-auto shrink-0 text-[10px] tabular-nums tracking-[0.15em] text-amber-dim">{t('p17.yukseklik', { p1: d ? tallText(d.wAtr, l) : '—' })}</span>
       </div>
       <p className={`text-xs ${ret == null ? 'text-fg' : 'text-ember'}`}>{refusalLine()}</p>
       {BUTTONS.map((b) =>

@@ -26,7 +26,8 @@ import type { Player } from '../src/store/sunucu/train'
 import { PLAYABLE_PATTERNS } from '../src/screens/train/parts'
 import { PATTERN_VIEWS } from '../src/screens/train/patterns'
 import { SCORECARD_SECTIONS } from '../src/screens/train/scorecard/byPattern'
-import { AcceptReject, DraftCard, FocusCard, PanelBody, ZoneRows, allZones } from '../src/screens/train/patterns/AcceptReject'
+import { AcceptReject, DraftCard, FocusCard, PanelBody, ZoneRows, allRawZones, allZones } from '../src/screens/train/patterns/AcceptReject'
+import { sentenceText } from '../src/screens/train/scorecard/TeacherLine'
 import { P17Scorecard, scorecardZones } from '../src/screens/train/patterns/AcceptRejectParts'
 import { FILL_DRAFT, FILL_ENDED, FILL_WATCHED } from '../src/screens/train/patterns/zones/sunum'
 import * as S from '../src/screens/train/patterns/accept-reject/sunum'
@@ -370,6 +371,10 @@ describe('T5 drawn EN + TR (iOS vitrin states)', () => {
       expect(draft.match(/<button[^>]*disabled=""/g)).toBeNull()
       const t = V.haller.taslak!.onizleme!.taslak!
       expect(draft).toContain(S.rangeText(t.y0, t.y1, l))
+      // 375 px frame (W-17 kare): the range is never cut — its span carries no `truncate`, the head row wraps.
+      const at = draft.indexOf(`>${S.rangeText(t.y0, t.y1, l)}<`)
+      expect(draft.slice(draft.lastIndexOf('class="', at), at)).not.toContain('truncate')
+      expect(draft).toMatch(/flex flex-wrap items-center gap-x-2/)
       const ret = html(createElement(DraftCard, { preview: V.haller.ret!.onizleme, busy: false, offline: false, minGap: 0.25, onRead: noop, onRedraw: noop }))
       const r = String(V.haller.ret!.onizleme!.taslak!.ret)
       expect(ret).toContain(W.t(S.refusalKey(r)!, { p1: l === 'en' ? '0.25' : '0,25' }).replace(/'/g, '&#x27;'))
@@ -417,12 +422,42 @@ describe('T5 drawn EN + TR (iOS vitrin states)', () => {
         expect(out, h).toContain(W.t('p17.okumalarin'))
         expect(out, h).toContain(W.t('p09.turKapanisi'))
         expect(scorecardZones(c).length, h).toBeGreaterThan(0)
+        // 375 px frame: a long state word (VOID · NO DATA) wraps in its column, never cut.
+        expect(out, h).toMatch(/break-words tabular-nums/)
       }
       expect(html(createElement(P17Scorecard, { lesson, campaign: campaignOf('karne-az'), scorecard: campaignOf('karne-az').scorecard as Record<string, unknown> }))).toContain(W.t('p17.okumaSonuclari'))
       const view = html(createElement(AcceptReject, { lesson, campaign: campaignOf('bekliyor'), player }))
       expect(view).toContain('data-train-p17')
       expect(view).toContain('data-p17-panel="offline"') // no live feed in the test → OFFLINE, never a made-up price
       expect(view).toContain(W.t('p17.kilit.OFFLINE'))
+    })
+    it(`${l}: the server's event sentence in the zone row · a running scorecard waits for a read · a closed round's records`, () => {
+      setLang(l)
+      const lesson = lessonOf(l)
+      // The zone row says the server's `olay` (iOS fixture `puanlaniyor`: train:p04.olay.degdi) in the lesson's own words.
+      const c = campaignOf('puanlaniyor')
+      const raw = allRawZones(c).find((z) => (z as { olay?: unknown }).olay != null) as { olay: Parameters<typeof sentenceText>[0] } | undefined
+      expect(raw).toBeDefined()
+      const said = sentenceText(raw!.olay, lesson.resultSentences)
+      expect(said).toBeTruthy()
+      const zone = S.zoneOf(raw as unknown as Parameters<typeof S.zoneOf>[0])
+      // An unknown read (a newer server word) gets no word: only KABUL / RET are said.
+      expect(S.zoneOf({ ...(raw as object), okuma: 'YENI' } as unknown as Parameters<typeof S.zoneOf>[0]).okuma).toBeNull()
+      expect(S.zoneOf({ ...(raw as object), okuma: 'RET' } as unknown as Parameters<typeof S.zoneOf>[0]).okuma).toBe('RET')
+      const row = html(createElement(ZoneRows, { zone, raw: { bitisMs: null, olay: raw!.olay }, far: 4, away: 1, sentences: lesson.resultSentences }))
+      expect(row).toContain(said!.replace(/'/g, '&#x27;'))
+      // I-P17b: while the campaign runs the scorecard waits for the server's `tur.okunan > 0`.
+      const ara = campaignOf('karne-ara')
+      const k = ara.interimScorecard as Record<string, unknown>
+      expect(ara.state).toBe('ACIK')
+      const unread = { ...k, tur: { ...(k.tur as object), okunan: 0 } }
+      expect(html(createElement(P17Scorecard, { lesson, campaign: ara, scorecard: unread }))).toBe('')
+      expect(html(createElement(P17Scorecard, { lesson, campaign: ara, scorecard: k }))).toContain('data-p17-scorecard')
+      // A closed round's scorecard reads its records (`sonuc.bolgeKayitlari`), not its live zones.
+      const done = campaignOf('tur-bitti')
+      const rec = (done.rounds[0]!.result as Record<string, unknown>).bolgeKayitlari as unknown[]
+      expect(rec.length).toBeGreaterThan(0)
+      expect(scorecardZones(done)).toEqual(rec)
     })
   }
 })
