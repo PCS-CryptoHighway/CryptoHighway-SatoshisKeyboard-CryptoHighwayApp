@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-13 · Web X151 Onay 278 — lisans sayfası sözleri onaylı, defter boş · dal `w-x151-onay278` (taban `origin/main` fc2777e) · worktree `CryptoHighwayApp-x151-onay278` · orkestra ba8dd763 «ilerle» · **push yok, main'e orkestra alır**
+
+- **Okuma:** `DENETIM-TR-ONAY-278.md` (bağımsız okur, KARAR 81 c; 577 dilimi). `account:legal.licenses` «Open Source Licenses» / «Açık Kaynak Lisansları» **ONAY** (bayt değişmedi). `account:legal.licensesIntro` **DÜZELT** → okuyucunun baytı birebir yazıldı (Onay 272 emsali, `tr-onay --write` kullanılmadı — X158): EN «…license and copyright notice **are** listed below.» (sha 6c012a2ddb4b) · TR «…lisansı ve **telif hakkı** bildirimi aşağıda yer alır.» (sha bb562de7474e). RN ve iOS aynı baytı 577'de aldı.
+- **Defter:** `tr-onaysiz.json` yine `{}`; kayıt `karne/web/x151-onay-278/okuma.json` `listedOrRead`'e girdi; `BLOK_X151_ROWS` / `ledgerButX151` kaldırıldı, 20 boş-defter iğnesi X151 öncesi hâline döndü (277877b'nin iğne yaması ters uygulandı). `w-kesme-330` `ADDED_X151` kalır (anahtarlar duruyor), `theme-lint` 250 kalır (import duruyor).
+- **Kanıt:** vitest tam **187 dosya · 1957 geçti · 7 atlandı · 0 kırmızı** (yük 341–361 altında) · tsc 0 · `--dogrula` 🟢 71 · mutasyon **10/10 HELD** `karne/web/x151-onay-278/mutasyon-sonuc.txt` (eski TR/EN bayt · satır yeniden defterde (L7 + w-ayna-376 + w-kesme-330) · kayıt listedOrRead dışı · sha okuyucunun değil · istisna geri gelir; 2 kontrol yeşil) · ad taraması 0.
+- **Ölçülemedi:** yeni giriş cümlesinin karesi (+6 karakter; 375'te iki → üç satır olabilir) alınmadı — sayfa düzeni değişmedi, metin sarılıyor.
+
 ## 2026-11-13 · Web X151 — Açık kaynak lisansları sayfası · dal `w-x151-lisans` (taban `origin/main` 17c0761) · worktree `CryptoHighwayApp-x151-lisans` · orkestra ba8dd763 «ilerle» · brif 577 (iOS/RN 577'de; RN emsali `sk-x151-lisans` 2f85d50f) · **push yok, main'e orkestra alır**
 
 - **Üreteç** `node tools/lisans/uret.mjs` → `src/content/lisanslar/lisanslar.json` (116 KB, sayfanın verisi) + `tools/lisans/kayit.json`. Liste elle değil: gerçek `vite build --sourcemap --manifest` (geçici klasör) → (1) her JS kaynak haritasının `sources`ındaki node_modules paketleri, (2) manifest'teki node_modules varlıkları (font dosyaları), (3) src'nin CSS olarak içe aldığı paketler (`@import "tailwindcss"`, `@fontsource/*.css`). **71 bileşen: 68 npm (MIT 59 · Apache-2.0 7 · ISC 1 · 0BSD 1; orkestranın ölçümüyle aynı) + 2 font (Cinzel, JetBrains Mono, OFL-1.1) + 1 CSS (Tailwind, MIT; preflight/utility CSS'i dağıtılıyor).** Worker kaynak haritaları yolu köke göreli yazıyor: çözülmeyen yol hata verir (sessiz kaçak yok).
