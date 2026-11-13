@@ -1,0 +1,13 @@
+M1 role: scoring muted: HELD (red)
+M2 event: held reads as touched: HELD (red)
+M3 diff: the round-closing read sounds (double sound): HELD (red)
+M4 band: an ended zone outside the window drawn: HELD (red)
+M5 draft side flipped: HELD (red)
+M6 closeness inverted: HELD (red)
+M7 focus: the scored zone loses priority: HELD (red)
+M8 lock: an OFFLINE chart still draws: HELD (red)
+M9 view: the OFFLINE veil not drawn: HELD (red)
+M10 refusal: P04 reason read as the generic line: HELD (red)
+M11 refusal reason from any answer: HELD (red)
+M12 table: a broken row kept: HELD (red)
+12/12 held

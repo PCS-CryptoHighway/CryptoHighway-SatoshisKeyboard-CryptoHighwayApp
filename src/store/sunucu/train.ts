@@ -63,6 +63,10 @@ export type Player = {
   failure: TrainFailure | null
   // The server's condition sentence for 409 LESSON_LOCKED (details.kosul), when it sent one.
   lockedCondition: string | null
+  // The server's machine reason on a 400 INVALID_DECISION (details.neden: P04 MAXZ · FIYATI_KAPSIYOR · FIYATA_YAKIN · TUR_DOLU,
+  // ESZAMANLI …), when it sent one — iOS SKTrainHatasi.bolgeReddi; the pattern view says it in its own words. Optional: a
+  // stub without it is «no reason».
+  refusal?: string | null
   busy: boolean
   start: () => Promise<void>
   openRound: (pattern: Pattern, decision: Record<string, unknown>) => Promise<TrainFailure | null>
@@ -95,11 +99,14 @@ export function playTrain(s: 'action' | 'open' | 'win' | 'loss' | 'dismiss' | 'e
 }
 
 const lockedSentence = (r: Extract<ApiResult<unknown>, { ok: false }>) => (typeof r.details?.kosul === 'string' ? r.details.kosul : null)
+// 400 INVALID_DECISION's machine reason (details.neden), only on that refusal.
+export const refusalOf = (r: Extract<ApiResult<unknown>, { ok: false }>) => (r.status === 400 && r.code === 'INVALID_DECISION' && typeof r.details?.neden === 'string' ? r.details.neden : null)
 
 export function useLessonPlayer(lessonId: string): Player {
   const { answer: lesson } = useTrainRead((s) => fetchLesson(lessonId, s), [lessonId])
   const [campaign, setCampaign] = useState<Campaign | null>(null)
   const [failure, setFailure] = useState<TrainFailure | null>(null)
+  const [refusal, setRefusal] = useState<string | null>(null)
   const [lockedCondition, setLocked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const ref = useRef<Campaign | null>(null)
@@ -176,6 +183,7 @@ export function useLessonPlayer(lessonId: string): Player {
       if (!c) return 'notFound' as const
       setBusy(true)
       setFailure(null)
+      setRefusal(null)
       playTrain('action')
       const key = pendingKey.current ?? newRoundKey()
       pendingKey.current = key
@@ -193,6 +201,7 @@ export function useLessonPlayer(lessonId: string): Player {
       // The server answered (a refusal is an answer): the attempt is over; only a lost request keeps the key.
       if (f !== 'offline') pendingKey.current = null
       setFailure(f)
+      setRefusal(refusalOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       return f
     },
@@ -203,6 +212,7 @@ export function useLessonPlayer(lessonId: string): Player {
     async (roundId: string, decision: Record<string, unknown>) => {
       setBusy(true)
       setFailure(null)
+      setRefusal(null)
       playTrain('action')
       const g = gen.current
       const r = await postDecision(roundId, decision)
@@ -210,6 +220,7 @@ export function useLessonPlayer(lessonId: string): Player {
       setBusy(false)
       const f = r.ok ? null : trainFailure(r)
       setFailure(f)
+      setRefusal(r.ok ? null : refusalOf(r))
       if (f === 'INVALID_DECISION') playTrain('error')
       await refresh()
       return f
@@ -251,7 +262,7 @@ export function useLessonPlayer(lessonId: string): Player {
     }
   }, [campaignId, front, refresh])
 
-  return { lesson, campaign, failure, lockedCondition, busy, start, openRound, decide, refresh }
+  return { lesson, campaign, failure, lockedCondition, refusal, busy, start, openRound, decide, refresh }
 }
 
 // ── P02 open signals (iOS SKKalipSinyal.dongu) ──────────────────────────────────────────────────────────────

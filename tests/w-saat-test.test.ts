@@ -23,6 +23,7 @@ export const FIXED = new RegExp(`\\b(${FIELDS})\\s*:\\s*(new Date\\(\\s*['"\\d][
 const SHIFT_OK = 'measured Blok 135: green at the 5 shifted instants'
 // file → [count, why]
 export const REAL_CLOCK: Record<string, [number, string]> = {
+  'tests/w-train-p04.test.ts': [1, 'W-4: a waiting zone\'s end (bitisMs) and the campaign opening are the test\'s now + an offset; the view\'s 1 s clock reads the same real clock (relative only)'],
   'tests/w-train-p03.test.ts': [1, 'W-3: the call window\'s end is the test\'s now + 42 s and the view\'s own 1 s clock reads the same real clock (relative only, no fixed day)'],
   'tests/api-live.test.ts': [4, 'live server: polling deadline + the two-real-clocks offset (skips under SK_TEST_NOW, C4)'],
   'tests/ilerleme-sunucu.test.ts': [3, `serverNow derived from the test's now, not a fixed day; ${SHIFT_OK}`],
