@@ -444,6 +444,7 @@ describe('T4 doctrine', () => {
   })
   it('KARAR 61: no client correlation, average, zone or hit; the only number made is the guess = step x STEP', () => {
     expect(view + pure).not.toMatch(/pearson|Math\.sqrt|\.reduce\(\(s, x\) => s \+|\/ 100\b|\* 100\b(?!\))|BAND\b/)
+    expect(view + pure, 'the average of four is the server ort').not.toMatch(/\.r(15|30|90|120)\s*[+\-*/]|\/\s*4\b/)
     expect(pure).toContain('stepValue * step')
     expect((view + pure).match(/\* step\b/g)?.length).toBe(1)
     expect(view + pure).not.toMatch(/isabet\s*=\s*[^=]|bolgeOf|tahminBolge\s*=/)
