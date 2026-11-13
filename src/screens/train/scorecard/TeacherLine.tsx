@@ -146,6 +146,12 @@ export function TeacherLine({ lines, arrival }: { lines: string[]; arrival: { id
 
 // The `.karakter` role (pilot _zemin.css:70-71): 2 px gold rule on the left · gold 6% ground · corners 0-6-6-0 ·
 // inside 6/10 · body text; a line break in the text is kept (P01's waiting line is two lines). The same role, the same look: nowhere else is this ground laid by hand.
-export function CharacterLine({ children }: { children: string }) {
-  return <p className="whitespace-pre-line rounded-r-md border-l-2 border-gold bg-gold/6 px-2.5 py-1.5 text-xs text-fg">{children}</p>
+// `second`: the pilot's muted second line (iOS SKKarakterSatiri.ikinci, P03 «Counted so far: n»); none → one line, as before.
+export function CharacterLine({ children, second }: { children: string; second?: string }) {
+  return (
+    <p className="whitespace-pre-line rounded-r-md border-l-2 border-gold bg-gold/6 px-2.5 py-1.5 text-xs text-fg">
+      {children}
+      {second != null && <span className="block text-amber-dim">{second}</span>}
+    </p>
+  )
 }

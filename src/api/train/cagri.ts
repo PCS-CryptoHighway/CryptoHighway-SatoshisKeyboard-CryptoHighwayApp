@@ -11,3 +11,5 @@ export const CONTRACT = {
   },
 } as const satisfies PatternContract
 export const readVisible = reader('CagriGorunurDurum')
+// The campaign's watch row (SeferDto.p03Izleme[i], Server 542 · KARAR 146).
+export const readWatchRow = reader('P03IzlemeSatiri')

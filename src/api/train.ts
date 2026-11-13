@@ -141,6 +141,8 @@ export type Round = {
   feeP1x: number
   createdAt: string
   closedAt: string | null
+  // The player's decision moment (TurDto.kararAni); null = none yet, absent on an older Server → null (P03 waiting time).
+  decidedAt?: string | null
   fills: Fill[]
   visible: Obj | null
   reward?: Reward
@@ -159,11 +161,12 @@ export const parseRound = (v: unknown): Round | null => {
   const feeP1x = int(o?.ucretP1x)
   const createdAt = str(o?.olusturuldu)
   const closedAt = nullable(o?.kapandi, str)
+  const decidedAt = str(o?.kararAni) ?? null
   const fills = list(o?.dolumlar, parseFill)
   const visible = o?.gorunurDurum === undefined ? null : nullable(o?.gorunurDurum, obj)
   const reward = optionalReward(o?.odul)
   if (!id || seq == null || !pattern || !state || !symbol || !interval || !decision || result === undefined || netP1x === undefined || feeP1x == null || !createdAt || closedAt === undefined || !fills || visible === undefined || reward === null) return null
-  return { id, seq, pattern, state, symbol, interval, decision, result, netP1x, feeP1x, createdAt, closedAt, fills, visible, ...(reward ? { reward } : {}) }
+  return { id, seq, pattern, state, symbol, interval, decision, result, netP1x, feeP1x, createdAt, closedAt, decidedAt, fills, visible, ...(reward ? { reward } : {}) }
 }
 
 export type Campaign = {
@@ -179,6 +182,8 @@ export type Campaign = {
   // Blok 533: the scorecard as it stands while the campaign runs (araKarne; null once it ends → `scorecard`)
   interimScorecard: Obj | null
   nextRoundAt: string | null
+  // The campaign's opening moment (SeferDto.acildi); absent on an older answer → null (P03 waiting time, never a made-up start).
+  openedAt?: string | null
   // The server's per-lesson watch fields (SeferDto p05Olcer · p03Izleme · p15Izleme · p16Izleme · p18Izleme), raw: each
   // pattern view reads its own through its generated reader (src/api/train/<kalip>.ts). Absent on an older Server → none.
   watch?: Partial<Record<(typeof WATCH_FIELDS)[number], unknown>>
@@ -199,10 +204,11 @@ export const parseCampaign = (v: unknown): Campaign | null => {
   // an older Server without the field: no interim scorecard (never a broken answer)
   const interimScorecard = o?.araKarne === undefined ? null : nullable(o?.araKarne, obj)
   const nextRoundAt = nullable(o?.siradakiTur, str)
+  const openedAt = str(o?.acildi) ?? null
   const reward = optionalReward(o?.odul)
   if (!id || !lessonId || !state || startP1x == null || balanceP1x == null || targetRounds === undefined || roundsDone == null || !rounds || scorecard === undefined || interimScorecard === undefined || nextRoundAt === undefined || reward === null) return null
   const watch = Object.fromEntries(WATCH_FIELDS.filter((k) => o![k] !== undefined).map((k) => [k, o![k]]))
-  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, interimScorecard, nextRoundAt, watch, ...(reward ? { reward } : {}) }
+  return { id, lessonId, state, startP1x, balanceP1x, targetRounds, roundsDone, rounds: [...rounds].sort((a, b) => a.seq - b.seq), scorecard, interimScorecard, nextRoundAt, openedAt, watch, ...(reward ? { reward } : {}) }
 }
 
 // ── YolDto · UstalikDto · HomeDto ───────────────────────────────────────────────────────────────────────────
