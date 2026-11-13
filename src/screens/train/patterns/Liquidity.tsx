@@ -216,8 +216,9 @@ export function RoundView({ k, g, preview, guesses, pickOn, onPick, failure, loc
       )}
       {lockShown ? (
         <>
+          {/* iOS: a missing guess says how many to set (the plural iOS line, trainScreen mirror of sk.train.p07.tahminGir). */}
           <Primary on={lockOn} busy={busy} onClick={onLock} testId="lock">
-            {t('p07.kilitle')}
+            {wait === 'missingGuess' ? t('trainScreen:p07.tahminGir', { count: g.sira.length }) : t('p07.kilitle')}
           </Primary>
           {wait === 'offline' && <p className="text-xs text-gold" data-p07-reason>{t('p07.cevrimdisi')}</p>}
         </>

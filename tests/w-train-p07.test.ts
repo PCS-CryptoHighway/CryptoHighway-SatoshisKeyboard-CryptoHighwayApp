@@ -21,7 +21,7 @@ import { setLang } from '../src/i18n'
 import { parseCampaign, type LessonDetail } from '../src/api/train'
 import { readPreview } from '../src/api/train/likidite'
 import type { Player } from '../src/store/sunucu/train'
-import { Liquidity } from '../src/screens/train/patterns/Liquidity'
+import { Liquidity, RoundView } from '../src/screens/train/patterns/Liquidity'
 import { FILL_POLL_LIMIT, axisLabel, axisLabelPick, bookLive, counterPhase, guessDigits, lockBody, localTargetMs, nearestStep, place, readVisible, setupOf, step, stepX, waitReason, type Step } from '../src/screens/train/patterns/liquidity/sunum'
 
 const ROOT = resolve(import.meta.dirname, '..')
@@ -186,6 +186,43 @@ describe('L3 the words = iOS EN + TR bytes', () => {
     const src = read('src/screens/train/patterns/Liquidity.tsx') + read('src/screens/train/patterns/DepthLadder.tsx')
     const said = [...new Set([...src.matchAll(/t\('p07\.([A-Za-z]+)'/g)].map((m) => m[1]!))].sort()
     expect(said).toEqual([...USED].sort())
+  })
+})
+
+describe('L3b the plural LOCK line = the iOS stringsdict bytes (EN Onay 199; trainScreen mirror, tr-onay «OK ios2»)', () => {
+  // iOS `sk.train.p07.tahminGir` in Localizable.stringsdict: the forms one / other, `%1$@` → `{{count}}`, nothing else.
+  const forms = (l: 'en' | 'tr') => {
+    const dict = git(`CryptoHighway/Localization/${l}.lproj/Localizable.stringsdict`)
+    const i = dict.indexOf('<key>sk.train.p07.tahminGir</key>')
+    expect(i, `${l} stringsdict sk.train.p07.tahminGir`).toBeGreaterThanOrEqual(0)
+    const body = dict.slice(i, dict.indexOf('</dict>\n\t</dict>', i))
+    const form = (c: string) => new RegExp(`<key>${c}</key>\\s*<string>([^<]*)</string>`).exec(body)?.[1]?.replace(/%(?:\d+\$)?@/g, '{{count}}') ?? null
+    return { one: form('one'), other: form('other') }
+  }
+  for (const l of ['en', 'tr'] as const) {
+    it(`${l}: p07.tahminGir_one / _other = iOS forms byte for byte`, () => {
+      const web = JSON.parse(read(`src/i18n/${l}/trainScreen.json`)) as Record<string, string>
+      const f = forms(l)
+      expect(f.one && f.other).toBeTruthy()
+      expect({ one: web['p07.tahminGir_one'], other: web['p07.tahminGir_other'] }).toEqual(f)
+    })
+  }
+  it('drawn: books for all three, guesses missing → SET 3 GUESSES (closed) · TR 3 TAHMİN GİR; three guesses → LOCK & SELL (open)', () => {
+    const real = JSON.parse(read('karne/web/w-6/onizleme.json')) as { snapshots: { order: string[]; preview: unknown }[] }
+    const s0 = real.snapshots[0]!
+    const preview = readPreview(s0.preview)!
+    const g = readVisible({ asama: 'tahmin', sira: s0.order, merdiven: M })!
+    const k = setupOf({ TUTAR: { value: 10_000 }, YENILEME_TUR_MS: { value: 3_000 }, KILIT_SN: { value: 3 } })!
+    const draw = (guesses: Record<string, number>, l: 'en' | 'tr') => {
+      setLang(l)
+      const wait = waitReason(g.sira, guesses, new Set(s0.order), g.merdiven)
+      return renderToStaticMarkup(createElement(RoundView, { k, g, preview, guesses, pickOn: true, onPick: () => {}, failure: null, lockShown: true, lockOn: wait == null, busy: false, onLock: () => {}, targetMs: null }))
+    }
+    expect(draw({}, 'en')).toMatch(/<button[^>]*disabled=""[^>]*data-p07-primary="lock"[^>]*>SET 3 GUESSES</)
+    expect(draw({ BTCUSDT: 0.1 }, 'tr')).toMatch(/data-p07-primary="lock"[^>]*>3 TAHMİN GİR</)
+    const full = draw({ BTCUSDT: 0.1, QUICKUSDT: 0.5, ATOMUSDT: 0.05 }, 'en')
+    expect(full).toMatch(/<button(?![^>]*disabled="")[^>]*data-p07-primary="lock"[^>]*>LOCK &amp; SELL</)
+    expect(full).not.toContain('data-p07-reason')
   })
 })
 

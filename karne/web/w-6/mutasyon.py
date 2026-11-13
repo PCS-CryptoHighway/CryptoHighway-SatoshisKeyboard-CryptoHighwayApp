@@ -34,6 +34,8 @@ MUTATIONS = [
     ("L-N", "RED", "the round opens with a symbol", None, None, [(V, "player.openRound('likidite', {})", "player.openRound('likidite', { sembol: 'BTCUSDT' })")]),
     ("L-O", "RED", "after the lock the local guesses are shown", None, None, [(V, "const shown = guessStage ? guesses : (g.tahminler ?? {})", "const shown = guesses")]),
     ("L-P", "RED", "the OFFLINE reason line is gone", None, None, [(V, "          {wait === 'offline' && <p className=\"text-xs text-gold\" data-p07-reason>{t('p07.cevrimdisi')}</p>}\n", "")]),
+    ("L-Q", "RED", "a missing guess still says LOCK & SELL", None, None, [(V, "{wait === 'missingGuess' ? t('trainScreen:p07.tahminGir', { count: g.sira.length }) : t('p07.kilitle')}", "{t('p07.kilitle')}")]),
+    ("L-R", "RED", "the TR plural byte drifts from iOS", None, None, [("src/i18n/tr/trainScreen.json", '"p07.tahminGir_other": "{{count}} TAHMİN GİR"', '"p07.tahminGir_other": "{{count}} TAHMİN GIR"')]),
     ("C1", "GREEN", "control: a comment in the guard", None, None, [(T, "const ROOT = ", "// control\nconst ROOT = ")]),
     ("C2", "GREEN", "control: a comment in the pure layer", None, None, [(S, "export type Step = ", "// control\nexport type Step = ")]),
 ]

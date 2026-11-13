@@ -19,5 +19,7 @@
   "kart.oynanmiyor": "TARAYICIDA HENÜZ OYNANMIYOR",
   "rateLimited": "Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.",
   "replayEmpty": "HENÜZ MUM YOK",
-  "you": "SEN"
+  "you": "SEN",
+  "p07.tahminGir_one": "{{count}} TAHMİN GİR",
+  "p07.tahminGir_other": "{{count}} TAHMİN GİR"
 }

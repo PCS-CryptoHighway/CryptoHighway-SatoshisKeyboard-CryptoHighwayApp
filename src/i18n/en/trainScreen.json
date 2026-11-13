@@ -19,5 +19,7 @@
   "kart.oynanmiyor": "NOT PLAYABLE IN THE BROWSER YET",
   "rateLimited": "Too many attempts. Give it a minute and try again.",
   "replayEmpty": "NO CANDLES YET",
-  "you": "YOU"
+  "you": "YOU",
+  "p07.tahminGir_one": "SET {{count}} GUESS",
+  "p07.tahminGir_other": "SET {{count}} GUESSES"
 }

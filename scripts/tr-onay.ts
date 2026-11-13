@@ -6,6 +6,8 @@
 // Approved sources, all read-only (git show, no checkout, no fetch):
 //   web     this repo's own src/i18n/tr/*.json (other namespaces, keys not pending)
 //   ios2    the 2.0 iOS app, CryptoHighway/Localization/{en,tr}.lproj/*.strings   (SK_IOS_DIR ../IOS, SK_IOS_REF origin/sk)
+//           and its *.stringsdict plural forms: each form `<key>_<category>` (one · other …), the only change being the
+//           count placeholder `%@` / `%1$@` → i18next `{{count}}` (W-6: `p07.tahminGir`, EN Onay 199)
 //   ios13   the shipped 1.3 iOS app, Localizable.strings    (SK_IOS13_DIR ~/Desktop/ch-repos/CryptoHighwayIOS, HEAD)
 //   server  the Server SK UI catalog, src/content/sk/i18n    (SK_SERVER_DIR ../Server, SK_SERVER_I18N_REF origin/sk)
 // Match: the same English text, or an all-capitals English line that is the capitals of an
@@ -76,6 +78,45 @@ function strings(text: string): Catalog {
   return out
 }
 
+// A .stringsdict plist → its plural forms as a flat catalog `<key>_<category>`, `%@` / `%N$@` → `{{count}}` (nothing else
+// changes). A key whose format carries more than one plural variable is skipped (its forms do not map to one i18next key).
+const PLURAL_CATEGORIES = ['zero', 'one', 'two', 'few', 'many', 'other']
+type Plist = string | { [k: string]: Plist }
+function plist(text: string): Plist {
+  const tokens = [...text.matchAll(/<key>([\s\S]*?)<\/key>|<string>([\s\S]*?)<\/string>|<string\/>|<dict>|<\/dict>/g)]
+  let i = 0
+  const unxml = (v: string) => v.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+  const dict = (): { [k: string]: Plist } => {
+    const out: { [k: string]: Plist } = {}
+    while (i < tokens.length) {
+      const t = tokens[i++]!
+      if (t[0] === '</dict>') return out
+      if (t[1] === undefined) continue
+      const v = tokens[i++]!
+      out[unxml(t[1])] = v[0] === '<dict>' ? dict() : unxml(v[2] ?? '')
+    }
+    return out
+  }
+  while (i < tokens.length && tokens[i]![0] !== '<dict>') i++
+  i++
+  return dict()
+}
+function stringsdict(text: string): Catalog {
+  const out: Catalog = {}
+  const root = plist(text)
+  if (typeof root === 'string') return out
+  for (const [key, entry] of Object.entries(root)) {
+    if (typeof entry === 'string') continue
+    const vars = Object.values(entry).filter((v): v is { [k: string]: Plist } => typeof v !== 'string' && v.NSStringFormatSpecTypeKey === 'NSStringPluralRuleType')
+    if (vars.length !== 1) continue
+    for (const c of PLURAL_CATEGORIES) {
+      const form = vars[0]![c]
+      if (typeof form === 'string') out[`${key}_${c}`] = form.replace(/%(?:\d+\$)?@/g, '{{count}}')
+    }
+  }
+  return out
+}
+
 function flat(value: unknown, prefix = '', out: Catalog = {}): Catalog {
   if (typeof value === 'string') out[prefix] = value
   else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) flat(v, prefix ? `${prefix}.${k}` : k, out)
@@ -102,6 +143,11 @@ function sources(pending: Record<string, string[]>): Pair[] {
     if (!path.endsWith('.strings')) continue
     const name = path.split('/').pop()!
     out.push(...pairsOf(strings(show(IOS_DIR, IOS_REF, path)), strings(show(IOS_DIR, IOS_REF, path.replace('en.lproj', 'tr.lproj'))), `ios2 ${name}`))
+  }
+  for (const path of lsTree(IOS_DIR, IOS_REF, 'CryptoHighway/Localization/en.lproj/')) {
+    if (!path.endsWith('.stringsdict')) continue
+    const name = path.split('/').pop()!
+    out.push(...pairsOf(stringsdict(show(IOS_DIR, IOS_REF, path)), stringsdict(show(IOS_DIR, IOS_REF, path.replace('en.lproj', 'tr.lproj'))), `ios2 ${name}`))
   }
   const ios13 = 'CryptoHighway/Localization/%s.lproj/Localizable.strings'
   out.push(...pairsOf(strings(show(IOS13_DIR, 'HEAD', ios13.replace('%s', 'en'))), strings(show(IOS13_DIR, 'HEAD', ios13.replace('%s', 'tr'))), 'ios13'))
