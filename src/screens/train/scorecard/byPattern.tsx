@@ -4,6 +4,7 @@ import { Line, playableLesson, useTrainWords } from '../parts'
 import { P03Scorecard } from '../patterns/BreakoutParts'
 import { P07Scorecard } from '../patterns/LiquidityScorecard'
 import { P09Scorecard } from '../patterns/RegimeScorecard'
+import { P02Scorecard } from '../patterns/SignalParts'
 import { P01Scorecard } from '../patterns/tp-sl-tur/P01Parts'
 import { P05Scorecard } from '../patterns/tp-sl-tur/P05Parts'
 import { P06Scorecard } from '../patterns/zamana-yayma/IkiPlanTablosu'
@@ -17,7 +18,7 @@ export type PatternScorecardProps = { lesson: LessonDetail; campaign: Campaign; 
 export const SCORECARD_SECTIONS: Readonly<Record<string, ComponentType<PatternScorecardProps> | null>> = {
   P17: null,
   P01: P01Scorecard,
-  P02: null,
+  P02: P02Scorecard,
   P03: P03Scorecard,
   P05: P05Scorecard,
   P06: P06Scorecard,
@@ -38,6 +39,6 @@ export function PatternScorecard(props: PatternScorecardProps) {
   const w = useTrainWords()
   const Section = SCORECARD_SECTIONS[props.lesson.id]
   if (Section) return <Section {...props} />
-  // a playable lesson without its section yet (P02 until its own slice) shows the common scorecard only
+  // a playable lesson without its section yet shows the common scorecard only
   return playableLesson(props.lesson) ? null : <Line>{w.t('trainScreen:kart.oynanmiyor')}</Line>
 }

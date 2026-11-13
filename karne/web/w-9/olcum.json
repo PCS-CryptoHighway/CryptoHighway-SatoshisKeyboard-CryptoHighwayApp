@@ -1,0 +1,417 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "today": "SERVER · TODAY · Binance BTC 15m 2026-11-13T09:41:28.671Z · Server cf94ee4a · signal 05:59Z SHORT · riskYuzde 2 at the signal close | \t | \t | \t | \t | SIGNAL | SHORT | BTCUSDT | TIME LEFT · 0:00 | STOP-LOSS | 68,564.52 | TAKE-PROFIT | 67,512.52 | RISK · % OF BALANCE | 2% · $200.00 | ENTRY | 68,143.72 | SIZE | 0.3587387138789299 | FEE · $24.45 | LIVE RESULT | GROSS RESULT | -$329.43 | FEE · $49.22 | NET RESULT | -$378.65 | LAST RESULTS | ✕ | ✓ | ✕ | ✕ | ✓",
+    "mini": "iOS FIXTURE · acik-3 · mini campaign card + waiting (no day limit yet) | CAMPAIGN | i | $9,800.00 | -2.00% | SIGNAL | DAY DONE · 5/5",
+    "open": "CAMPAIGN | START | ½ END | +3.0% ↑ | 5 / 30 | The sentence comes when your campaign ends, from your own trades.",
+    "bust": "CAMPAIGN | CAMPAIGN OVER | START | ½ END | +108.2% ↑ | 7 / 30",
+    "up": "CAMPAIGN | START | ½ END | 30 / 30",
+    "curves": [
+      {
+        "kind": "mini",
+        "w": 317,
+        "h": 40,
+        "labels": []
+      },
+      {
+        "kind": "96",
+        "w": 317,
+        "h": 96,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "+3.0% ↑",
+            "inside": true
+          },
+          {
+            "t": "5 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 317,
+        "h": 140,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "+108.2% ↑",
+            "inside": true
+          },
+          {
+            "t": "7 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 317,
+        "h": 140,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "30 / 30",
+            "inside": false
+          }
+        ]
+      }
+    ],
+    "longTasks": []
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "today": "SERVER · TODAY · Binance BTC 15m 2026-11-13T09:41:28.671Z · Server cf94ee4a · signal 05:59Z SHORT · riskYuzde 2 at the signal close | \t | \t | \t | \t | SIGNAL | SHORT | BTCUSDT | KALAN SÜRE · 0:00 | ZARAR DURDUR | 68.564,52 | KÂR AL | 67.512,52 | RİSK · BAKİYE YÜZDESİ | %2 · $200,00 | GİRİŞ | 68.143,72 | BÜYÜKLÜK | 0,3587387138789299 | ÜCRET · $24,45 | CANLI SONUÇ | BRÜT SONUÇ | -$329,43 | ÜCRET · $49,22 | NET SONUÇ | -$378,65 | SON SONUÇLAR | ✕ | ✓ | ✕ | ✕ | ✓",
+    "mini": "iOS FIXTURE · acik-3 · mini campaign card + waiting (no day limit yet) | SEFER | i | $9.800,00 | -%2,00 | SIGNAL | GÜN TAMAM · 5/5",
+    "open": "SEFER | BAŞ | ½ SON | +%3,0 ↑ | 5 / 30 | Cümle seferin bitince, senin işlemlerinle gelir.",
+    "bust": "SEFER | SEFER BİTTİ | BAŞ | ½ SON | +%108,2 ↑ | 7 / 30",
+    "up": "SEFER | BAŞ | ½ SON | 30 / 30",
+    "curves": [
+      {
+        "kind": "mini",
+        "w": 317,
+        "h": 40,
+        "labels": []
+      },
+      {
+        "kind": "96",
+        "w": 317,
+        "h": 96,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "+%3,0 ↑",
+            "inside": true
+          },
+          {
+            "t": "5 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 317,
+        "h": 140,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "+%108,2 ↑",
+            "inside": true
+          },
+          {
+            "t": "7 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 317,
+        "h": 140,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "30 / 30",
+            "inside": false
+          }
+        ]
+      }
+    ],
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "today": "SERVER · TODAY · Binance BTC 15m 2026-11-13T09:41:28.671Z · Server cf94ee4a · signal 05:59Z SHORT · riskYuzde 2 at the signal close | \t | \t | \t | \t | SIGNAL | SHORT | BTCUSDT | TIME LEFT · 0:00 | STOP-LOSS | 68,564.52 | TAKE-PROFIT | 67,512.52 | RISK · % OF BALANCE | 2% · $200.00 | ENTRY | 68,143.72 | SIZE | 0.3587387138789299 | FEE · $24.45 | LIVE RESULT | GROSS RESULT | -$329.43 | FEE · $49.22 | NET RESULT | -$378.65 | LAST RESULTS | ✕ | ✓ | ✕ | ✕ | ✓",
+    "mini": "iOS FIXTURE · acik-3 · mini campaign card + waiting (no day limit yet) | CAMPAIGN | i | $9,800.00 | -2.00% | SIGNAL | DAY DONE · 5/5",
+    "open": "CAMPAIGN | START | ½ END | +3.0% ↑ | 5 / 30 | The sentence comes when your campaign ends, from your own trades.",
+    "bust": "CAMPAIGN | CAMPAIGN OVER | START | ½ END | +108.2% ↑ | 7 / 30",
+    "up": "CAMPAIGN | START | ½ END | 30 / 30",
+    "curves": [
+      {
+        "kind": "mini",
+        "w": 502,
+        "h": 40,
+        "labels": []
+      },
+      {
+        "kind": "96",
+        "w": 502,
+        "h": 96,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "+3.0% ↑",
+            "inside": true
+          },
+          {
+            "t": "5 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 502,
+        "h": 140,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "+108.2% ↑",
+            "inside": true
+          },
+          {
+            "t": "7 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 502,
+        "h": 140,
+        "labels": [
+          {
+            "t": "START",
+            "inside": true
+          },
+          {
+            "t": "½ END",
+            "inside": true
+          },
+          {
+            "t": "30 / 30",
+            "inside": false
+          }
+        ]
+      }
+    ],
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "candles": [
+      "40"
+    ],
+    "today": "SERVER · TODAY · Binance BTC 15m 2026-11-13T09:41:28.671Z · Server cf94ee4a · signal 05:59Z SHORT · riskYuzde 2 at the signal close | \t | \t | \t | \t | SIGNAL | SHORT | BTCUSDT | KALAN SÜRE · 0:00 | ZARAR DURDUR | 68.564,52 | KÂR AL | 67.512,52 | RİSK · BAKİYE YÜZDESİ | %2 · $200,00 | GİRİŞ | 68.143,72 | BÜYÜKLÜK | 0,3587387138789299 | ÜCRET · $24,45 | CANLI SONUÇ | BRÜT SONUÇ | -$329,43 | ÜCRET · $49,22 | NET SONUÇ | -$378,65 | SON SONUÇLAR | ✕ | ✓ | ✕ | ✕ | ✓",
+    "mini": "iOS FIXTURE · acik-3 · mini campaign card + waiting (no day limit yet) | SEFER | i | $9.800,00 | -%2,00 | SIGNAL | GÜN TAMAM · 5/5",
+    "open": "SEFER | BAŞ | ½ SON | +%3,0 ↑ | 5 / 30 | Cümle seferin bitince, senin işlemlerinle gelir.",
+    "bust": "SEFER | SEFER BİTTİ | BAŞ | ½ SON | +%108,2 ↑ | 7 / 30",
+    "up": "SEFER | BAŞ | ½ SON | 30 / 30",
+    "curves": [
+      {
+        "kind": "mini",
+        "w": 502,
+        "h": 40,
+        "labels": []
+      },
+      {
+        "kind": "96",
+        "w": 502,
+        "h": 96,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "+%3,0 ↑",
+            "inside": true
+          },
+          {
+            "t": "5 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 502,
+        "h": 140,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "+%108,2 ↑",
+            "inside": true
+          },
+          {
+            "t": "7 / 30",
+            "inside": false
+          }
+        ]
+      },
+      {
+        "kind": "140",
+        "w": 502,
+        "h": 140,
+        "labels": [
+          {
+            "t": "BAŞ",
+            "inside": true
+          },
+          {
+            "t": "½ SON",
+            "inside": true
+          },
+          {
+            "t": "30 / 30",
+            "inside": false
+          }
+        ]
+      }
+    ],
+    "longTasks": [
+      50
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "candles": [
+      "40"
+    ],
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "charts": 1
+  },
+  {
+    "name": "pilot-p02",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "mini": "CAMPAIGN · DAY — | TODAY 0/5 · 0/30 | $10,000.00 | —",
+    "seq": "—",
+    "k4": "cv4 96",
+    "k5": "cv5 140"
+  },
+  {
+    "name": "pilot-p02",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "mini": "SEFER · GÜN — | BUGÜN 0/5 · 0/30 | $10.000,00 | —",
+    "seq": "—",
+    "k4": "cv4 96",
+    "k5": "cv5 140"
+  },
+  {
+    "name": "pilot-p02",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "mini": "CAMPAIGN · DAY — | TODAY 0/5 · 0/30 | $10,000.00 | —",
+    "seq": "—",
+    "k4": "cv4 96",
+    "k5": "cv5 140"
+  },
+  {
+    "name": "pilot-p02",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "mini": "SEFER · GÜN — | BUGÜN 0/5 · 0/30 | $10.000,00 | —",
+    "seq": "—",
+    "k4": "cv4 96",
+    "k5": "cv5 140"
+  }
+]

@@ -1,0 +1,1489 @@
+{
+ "kaynak": "Server-542 sinyal-seferi.ts p02Karnesi + P02_SABITLERI (tsx çıktısı; 542-b iflasEsigiP1x/bugun dahil). null-yok/null-deger/esik-yok/bugun-bozuk acik-3ten türetildi (alan silindi / null / bozuk). kesirli-esik/kesirli-bakiye (K4) acik-3ten türetildi.",
+ "karneler": {
+  "acik-0": {
+   "durum": "ACIK",
+   "n": 0,
+   "bakiyeP1x": 1000000,
+   "degisimYuzde": 0,
+   "tepeP1x": 1000000,
+   "iflasEsigiP1x": 500000,
+   "bugun": null,
+   "kazanc": 0,
+   "kayip": 0,
+   "enDerinDususYuzde": 0,
+   "dususTepeP1x": 1000000,
+   "dususDipP1x": 1000000,
+   "dususIslem": 0,
+   "tepeIslem": 0,
+   "geriCikisYuzde": 0,
+   "simdiGeriCikisYuzde": 0,
+   "riskMin": null,
+   "riskMax": null,
+   "riskOrt": null,
+   "riskSd": null,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": null,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 0,
+   "kayipSerisiBaslangicP1x": 1000000,
+   "sabitRisk": false,
+   "ucretP1x": 0,
+   "brutP1x": 0,
+   "hedefSayisi": 0,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    }
+   ]
+  },
+  "acik-3": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 5.102040816326525,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "acik-5-gun": {
+   "durum": "ACIK",
+   "n": 5,
+   "bakiyeP1x": 1005000,
+   "degisimYuzde": 0.49999999999998934,
+   "tepeP1x": 1020000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 5,
+    "sinir": 5
+   },
+   "kazanc": 3,
+   "kayip": 2,
+   "enDerinDususYuzde": 2.941176470588235,
+   "dususTepeP1x": 1020000,
+   "dususDipP1x": 990000,
+   "dususIslem": 4,
+   "tepeIslem": 2,
+   "geriCikisYuzde": 3.0303030303030276,
+   "simdiGeriCikisYuzde": 1.4925373134328401,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": 2,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 1,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1020000,
+   "sabitRisk": true,
+   "ucretP1x": 500,
+   "brutP1x": 5500,
+   "hedefSayisi": 3,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1020000,
+     "zamanMs": 1793265000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 1000000,
+     "zamanMs": 1793265600000
+    },
+    {
+     "islem": 4,
+     "bakiyeP1x": 990000,
+     "zamanMs": 1793266200000
+    },
+    {
+     "islem": 5,
+     "bakiyeP1x": 1005000,
+     "zamanMs": 1793266800000
+    }
+   ]
+  },
+  "acik-5-dun": {
+   "durum": "ACIK",
+   "n": 5,
+   "bakiyeP1x": 1005000,
+   "degisimYuzde": 0.49999999999998934,
+   "tepeP1x": 1020000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 0,
+    "sinir": 5
+   },
+   "kazanc": 3,
+   "kayip": 2,
+   "enDerinDususYuzde": 2.941176470588235,
+   "dususTepeP1x": 1020000,
+   "dususDipP1x": 990000,
+   "dususIslem": 4,
+   "tepeIslem": 2,
+   "geriCikisYuzde": 3.0303030303030276,
+   "simdiGeriCikisYuzde": 1.4925373134328401,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": 2,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 1,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1020000,
+   "sabitRisk": true,
+   "ucretP1x": 500,
+   "brutP1x": 5500,
+   "hedefSayisi": 3,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1020000,
+     "zamanMs": 1793265000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 1000000,
+     "zamanMs": 1793265600000
+    },
+    {
+     "islem": 4,
+     "bakiyeP1x": 990000,
+     "zamanMs": 1793266200000
+    },
+    {
+     "islem": 5,
+     "bakiyeP1x": 1005000,
+     "zamanMs": 1793266800000
+    }
+   ]
+  },
+  "iflas-7": {
+   "durum": "IFLAS",
+   "n": 7,
+   "bakiyeP1x": 490000,
+   "degisimYuzde": -51,
+   "tepeP1x": 1020000,
+   "iflasEsigiP1x": 500000,
+   "bugun": null,
+   "kazanc": 2,
+   "kayip": 5,
+   "enDerinDususYuzde": 51.9607843137255,
+   "dususTepeP1x": 1020000,
+   "dususDipP1x": 490000,
+   "dususIslem": 7,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 108.16326530612245,
+   "simdiGeriCikisYuzde": 108.16326530612245,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": 2,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 2,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 760000,
+   "sabitRisk": true,
+   "ucretP1x": 700,
+   "brutP1x": -509300,
+   "hedefSayisi": 2,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1020000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 900000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 800000,
+     "zamanMs": 1793350800000
+    },
+    {
+     "islem": 4,
+     "bakiyeP1x": 700000,
+     "zamanMs": 1793351400000
+    },
+    {
+     "islem": 5,
+     "bakiyeP1x": 760000,
+     "zamanMs": 1793437200000
+    },
+    {
+     "islem": 6,
+     "bakiyeP1x": 600000,
+     "zamanMs": 1793437260000
+    },
+    {
+     "islem": 7,
+     "bakiyeP1x": 490000,
+     "zamanMs": 1793523600000
+    }
+   ]
+  },
+  "bitti-yukari": {
+   "durum": "BITTI",
+   "n": 30,
+   "bakiyeP1x": 1150000,
+   "degisimYuzde": 14.999999999999991,
+   "tepeP1x": 1150000,
+   "iflasEsigiP1x": 500000,
+   "bugun": null,
+   "kazanc": 30,
+   "kayip": 0,
+   "enDerinDususYuzde": 0,
+   "dususTepeP1x": 1000000,
+   "dususDipP1x": 1000000,
+   "dususIslem": 0,
+   "tepeIslem": 0,
+   "geriCikisYuzde": 0,
+   "simdiGeriCikisYuzde": 0,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 0,
+   "kayipSerisiBaslangicP1x": 1000000,
+   "sabitRisk": true,
+   "ucretP1x": 3000,
+   "brutP1x": 153000,
+   "hedefSayisi": 30,
+   "dusukDusus": true,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1005000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793265000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 1015000,
+     "zamanMs": 1793265600000
+    },
+    {
+     "islem": 4,
+     "bakiyeP1x": 1020000,
+     "zamanMs": 1793266200000
+    },
+    {
+     "islem": 5,
+     "bakiyeP1x": 1025000,
+     "zamanMs": 1793266800000
+    },
+    {
+     "islem": 6,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793350800000
+    },
+    {
+     "islem": 7,
+     "bakiyeP1x": 1035000,
+     "zamanMs": 1793351400000
+    },
+    {
+     "islem": 8,
+     "bakiyeP1x": 1040000,
+     "zamanMs": 1793352000000
+    },
+    {
+     "islem": 9,
+     "bakiyeP1x": 1045000,
+     "zamanMs": 1793352600000
+    },
+    {
+     "islem": 10,
+     "bakiyeP1x": 1050000,
+     "zamanMs": 1793353200000
+    },
+    {
+     "islem": 11,
+     "bakiyeP1x": 1055000,
+     "zamanMs": 1793437200000
+    },
+    {
+     "islem": 12,
+     "bakiyeP1x": 1060000,
+     "zamanMs": 1793437800000
+    },
+    {
+     "islem": 13,
+     "bakiyeP1x": 1065000,
+     "zamanMs": 1793438400000
+    },
+    {
+     "islem": 14,
+     "bakiyeP1x": 1070000,
+     "zamanMs": 1793439000000
+    },
+    {
+     "islem": 15,
+     "bakiyeP1x": 1075000,
+     "zamanMs": 1793439600000
+    },
+    {
+     "islem": 16,
+     "bakiyeP1x": 1080000,
+     "zamanMs": 1793523600000
+    },
+    {
+     "islem": 17,
+     "bakiyeP1x": 1085000,
+     "zamanMs": 1793524200000
+    },
+    {
+     "islem": 18,
+     "bakiyeP1x": 1090000,
+     "zamanMs": 1793524800000
+    },
+    {
+     "islem": 19,
+     "bakiyeP1x": 1095000,
+     "zamanMs": 1793525400000
+    },
+    {
+     "islem": 20,
+     "bakiyeP1x": 1100000,
+     "zamanMs": 1793526000000
+    },
+    {
+     "islem": 21,
+     "bakiyeP1x": 1105000,
+     "zamanMs": 1793610000000
+    },
+    {
+     "islem": 22,
+     "bakiyeP1x": 1110000,
+     "zamanMs": 1793610600000
+    },
+    {
+     "islem": 23,
+     "bakiyeP1x": 1115000,
+     "zamanMs": 1793611200000
+    },
+    {
+     "islem": 24,
+     "bakiyeP1x": 1120000,
+     "zamanMs": 1793611800000
+    },
+    {
+     "islem": 25,
+     "bakiyeP1x": 1125000,
+     "zamanMs": 1793612400000
+    },
+    {
+     "islem": 26,
+     "bakiyeP1x": 1130000,
+     "zamanMs": 1793696400000
+    },
+    {
+     "islem": 27,
+     "bakiyeP1x": 1135000,
+     "zamanMs": 1793697000000
+    },
+    {
+     "islem": 28,
+     "bakiyeP1x": 1140000,
+     "zamanMs": 1793697600000
+    },
+    {
+     "islem": 29,
+     "bakiyeP1x": 1145000,
+     "zamanMs": 1793698200000
+    },
+    {
+     "islem": 30,
+     "bakiyeP1x": 1150000,
+     "zamanMs": 1793698800000
+    }
+   ]
+  },
+  "eski-kayit": {
+   "durum": "ACIK",
+   "n": 2,
+   "bakiyeP1x": 950000,
+   "degisimYuzde": -5.000000000000004,
+   "tepeP1x": 1050000,
+   "iflasEsigiP1x": 500000,
+   "bugun": null,
+   "kazanc": 1,
+   "kayip": 1,
+   "enDerinDususYuzde": 9.523809523809524,
+   "dususTepeP1x": 1050000,
+   "dususDipP1x": 950000,
+   "dususIslem": 2,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 10.526315789473696,
+   "simdiGeriCikisYuzde": 10.526315789473696,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 1,
+   "kayipSerisiBaslangicP1x": 1050000,
+   "sabitRisk": true,
+   "ucretP1x": 200,
+   "brutP1x": -49800,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1050000,
+     "zamanMs": null
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 950000,
+     "zamanMs": null
+    }
+   ]
+  },
+  "null-yok": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "null-deger": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": null,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "esik-yok": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 5.102040816326525,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "bugun-bozuk": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 5,
+    "sinir": 0
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 5.102040816326525,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "kesirli-esik": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000.5,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 5.102040816326525,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  },
+  "kesirli-bakiye": {
+   "durum": "ACIK",
+   "n": 3,
+   "bakiyeP1x": 980000,
+   "degisimYuzde": -2.0000000000000018,
+   "tepeP1x": 1030000,
+   "iflasEsigiP1x": 500000,
+   "bugun": {
+    "girilen": 3,
+    "sinir": 5
+   },
+   "kazanc": 1,
+   "kayip": 2,
+   "enDerinDususYuzde": 4.854368932038835,
+   "dususTepeP1x": 1030000,
+   "dususDipP1x": 980000,
+   "dususIslem": 3,
+   "tepeIslem": 1,
+   "geriCikisYuzde": 5.102040816326525,
+   "simdiGeriCikisYuzde": 5.102040816326525,
+   "riskMin": 2,
+   "riskMax": 2,
+   "riskOrt": 2,
+   "riskSd": 0,
+   "ikiKayipSonrasiRisk": null,
+   "digerRisk": 2,
+   "ikiKayipSonrasiN": 0,
+   "kayipSerisi": 2,
+   "kayipSerisiBaslangicP1x": 1030000,
+   "sabitRisk": true,
+   "ucretP1x": 300,
+   "brutP1x": -19700,
+   "hedefSayisi": 1,
+   "dusukDusus": false,
+   "kacirma": {
+    "gecerli": 0,
+    "hata": 0
+   },
+   "gecikme": null,
+   "egri": [
+    {
+     "islem": 0,
+     "bakiyeP1x": 1000000,
+     "zamanMs": null
+    },
+    {
+     "islem": 1,
+     "bakiyeP1x": 1030000,
+     "zamanMs": 1793264400000
+    },
+    {
+     "islem": 2,
+     "bakiyeP1x": 1010000.5,
+     "zamanMs": 1793268000000
+    },
+    {
+     "islem": 3,
+     "bakiyeP1x": 980000,
+     "zamanMs": 1793271600000
+    }
+   ]
+  }
+ },
+ "egri": [
+  {
+   "ad": "acik-0",
+   "karne": "acik-0",
+   "toplam": 30,
+   "en": null,
+   "tr": null,
+   "dusus": null,
+   "gun": [],
+   "rol": "veri",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "0 / 30",
+   "uzunluk": 30,
+   "pilot": "P02:476 bals.length<2 → yalnız START/½ çizgisi"
+  },
+  {
+   "ad": "acik-3",
+   "karne": "acik-3",
+   "toplam": 30,
+   "en": "+5.1% ↑",
+   "tr": "+%5,1 ↑",
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "3 / 30",
+   "uzunluk": 30,
+   "pilot": "P02:480-489 dip amber + pf(need,1,+)"
+  },
+  {
+   "ad": "acik-5-gun",
+   "karne": "acik-5-gun",
+   "toplam": 30,
+   "en": "+3.0% ↑",
+   "tr": "+%3,0 ↑",
+   "dusus": [
+    2,
+    4,
+    1020000,
+    990000
+   ],
+   "gun": [],
+   "rol": "veri",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "5 / 30",
+   "uzunluk": 30,
+   "pilot": "P02:477 s.bal>=start → mint"
+  },
+  {
+   "ad": "iflas-7",
+   "karne": "iflas-7",
+   "toplam": 30,
+   "en": "+108.2% ↑",
+   "tr": "+%108,2 ↑",
+   "dusus": [
+    1,
+    7,
+    1020000,
+    490000
+   ],
+   "gun": [
+    2,
+    4,
+    6
+   ],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "7 / 30",
+   "uzunluk": 30,
+   "pilot": "P02:467 gün ayracı x(i+.5)"
+  },
+  {
+   "ad": "bitti-yukari",
+   "karne": "bitti-yukari",
+   "toplam": 30,
+   "en": null,
+   "tr": null,
+   "dusus": null,
+   "gun": [
+    5,
+    10,
+    15,
+    20,
+    25
+   ],
+   "rol": "veri",
+   "alt": 450000,
+   "ust": 1150000,
+   "esik": 500000,
+   "sayac": "30 / 30",
+   "uzunluk": 30,
+   "pilot": "P02:479 maxDD 0 → alan/dip yok"
+  },
+  {
+   "ad": "eski-kayit",
+   "karne": "eski-kayit",
+   "toplam": 30,
+   "en": "+10.5% ↑",
+   "tr": "+%10,5 ↑",
+   "dusus": [
+    1,
+    2,
+    1050000,
+    950000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "2 / 30",
+   "uzunluk": 30,
+   "pilot": "Server kapanisMs null → ayraç yok"
+  },
+  {
+   "ad": "toplam-yok",
+   "karne": "acik-3",
+   "toplam": null,
+   "en": "+5.1% ↑",
+   "tr": "+%5,1 ↑",
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "3 / 3",
+   "uzunluk": 3,
+   "pilot": "TOTAL okunamazsa eksen nokta sayısı"
+  },
+  {
+   "ad": "dip-null-yok",
+   "karne": "null-yok",
+   "toplam": 30,
+   "en": null,
+   "tr": null,
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "3 / 30",
+   "uzunluk": 30,
+   "pilot": "Brif: n sunucunun; yoksa etiket çizilmez"
+  },
+  {
+   "ad": "dip-null",
+   "karne": "null-deger",
+   "toplam": 30,
+   "en": null,
+   "tr": null,
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 450000,
+   "ust": 1050000,
+   "esik": 500000,
+   "sayac": "3 / 30",
+   "uzunluk": 30,
+   "pilot": "geriCikisYuzde null → etiket yok"
+  },
+  {
+   "ad": "esik-yok",
+   "karne": "esik-yok",
+   "toplam": 30,
+   "en": "+5.1% ↑",
+   "tr": "+%5,1 ↑",
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 980000,
+   "ust": 1050000,
+   "esik": null,
+   "sayac": "3 / 30",
+   "uzunluk": 30,
+   "pilot": "iflasEsigiP1x yok → ½ END çizilmez (istemci çarpmaz)"
+  },
+  {
+   "ad": "kesirli-esik",
+   "karne": "kesirli-esik",
+   "toplam": 30,
+   "en": "+5.1% ↑",
+   "tr": "+%5,1 ↑",
+   "dusus": [
+    1,
+    3,
+    1030000,
+    980000
+   ],
+   "gun": [],
+   "rol": "zarar",
+   "alt": 980000,
+   "ust": 1050000,
+   "esik": null,
+   "sayac": "3 / 30",
+   "uzunluk": 30,
+   "pilot": "K4: P1X tamsayı cent sözleşmesi; kesirli eşik çizilmez (yuvarlanmış konum uydurma olur)"
+  }
+ ],
+ "mini": [
+  {
+   "ad": "acik-3",
+   "karne": "acik-3",
+   "bas": 1000000,
+   "bak": 980000,
+   "en": [
+    "$9,800.00",
+    "-2.00%"
+   ],
+   "tr": [
+    "$9.800,00",
+    "-%2,00"
+   ],
+   "pilot": "P02:629 CK.usd + pct(chg)"
+  },
+  {
+   "ad": "iflas-7",
+   "karne": "iflas-7",
+   "bas": 1000000,
+   "bak": 490000,
+   "en": [
+    "$4,900.00",
+    "-51.00%"
+   ],
+   "tr": [
+    "$4.900,00",
+    "-%51,00"
+   ],
+   "pilot": "P02:629"
+  },
+  {
+   "ad": "bitti-yukari",
+   "karne": "bitti-yukari",
+   "bas": 1000000,
+   "bak": 1150000,
+   "en": [
+    "$11,500.00",
+    "+15.00%"
+   ],
+   "tr": [
+    "$11.500,00",
+    "+%15,00"
+   ],
+   "pilot": "P02:629"
+  },
+  {
+   "ad": "acik-0",
+   "karne": "acik-0",
+   "bas": 1000000,
+   "bak": 1000000,
+   "en": [
+    "$10,000.00",
+    "—"
+   ],
+   "tr": [
+    "$10.000,00",
+    "—"
+   ],
+   "pilot": "P02:629 trades.length?pct:'—'"
+  },
+  {
+   "ad": "baslangic-0",
+   "karne": "acik-3",
+   "bas": 0,
+   "bak": -20000,
+   "en": [
+    null,
+    "—"
+   ],
+   "tr": [
+    null,
+    "—"
+   ],
+   "pilot": "KARAR 39 başlangıç 0 → bakiye/yüzde yok"
+  },
+  {
+   "ad": "karne-yok",
+   "karne": null,
+   "bas": 1000000,
+   "bak": 1000000,
+   "en": [
+    "$10,000.00",
+    "—"
+   ],
+   "tr": [
+    "$10.000,00",
+    "—"
+   ],
+   "pilot": "karne gelmedi → yüzde yok"
+  }
+ ],
+ "gun": [
+  {
+   "ad": "uc-bes",
+   "karne": "acik-3",
+   "beklenen": null
+  },
+  {
+   "ad": "bes-bes",
+   "karne": "acik-5-gun",
+   "beklenen": "5/5"
+  },
+  {
+   "ad": "ertesi-gun",
+   "karne": "acik-5-dun",
+   "beklenen": null
+  },
+  {
+   "ad": "biten",
+   "karne": "iflas-7",
+   "beklenen": null
+  },
+  {
+   "ad": "karne-yok",
+   "karne": null,
+   "beklenen": null
+  },
+  {
+   "ad": "sinir-0",
+   "karne": "bugun-bozuk",
+   "beklenen": null
+  }
+ ],
+ "dizi": [
+  {
+   "ad": "bos",
+   "kapanan": [],
+   "beklenen": []
+  },
+  {
+   "ad": "uc",
+   "kapanan": [
+    [
+     1,
+     500
+    ],
+    [
+     2,
+     -300
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "beklenen": [
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "ad": "yedi-karisik",
+   "kapanan": [
+    [
+     7,
+     100
+    ],
+    [
+     1,
+     100
+    ],
+    [
+     3,
+     -1
+    ],
+    [
+     2,
+     -1
+    ],
+    [
+     6,
+     -50
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     4,
+     9
+    ]
+   ],
+   "beklenen": [
+    false,
+    true,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "ad": "bes",
+   "kapanan": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     -1
+    ]
+   ],
+   "beklenen": [
+    true,
+    true,
+    true,
+    true,
+    false
+   ]
+  }
+ ],
+ "sonSinyal": [
+  {
+   "ad": "bos",
+   "turlar": [],
+   "beklenen": null
+  },
+  {
+   "ad": "son-hata",
+   "turlar": [
+    [
+     1,
+     "KAPANDI"
+    ],
+    [
+     3,
+     "KACIRILDI_HATA"
+    ],
+    [
+     2,
+     "KACIRILDI_GECERLI"
+    ]
+   ],
+   "beklenen": "hata"
+  },
+  {
+   "ad": "son-gecerli",
+   "turlar": [
+    [
+     2,
+     "KACIRILDI_GECERLI"
+    ],
+    [
+     1,
+     "KAPANDI"
+    ]
+   ],
+   "beklenen": "gecerli"
+  },
+  {
+   "ad": "son-kapandi",
+   "turlar": [
+    [
+     1,
+     "KACIRILDI_HATA"
+    ],
+    [
+     2,
+     "KAPANDI"
+    ]
+   ],
+   "beklenen": null
+  },
+  {
+   "ad": "son-acik",
+   "turlar": [
+    [
+     1,
+     "KACIRILDI_HATA"
+    ],
+    [
+     2,
+     "ACIK"
+    ]
+   ],
+   "beklenen": null
+  }
+ ],
+ "egriYok": [
+  {
+   "ad": "kesirli-bakiye",
+   "karne": "kesirli-bakiye",
+   "pilot": "K4: egri[] öğesi tamsayı değil → eğri çizilmez"
+  },
+  {
+   "ad": "egri-yok",
+   "karne": null,
+   "pilot": "karne egri taşımıyor"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+-- title                      "TRAIN"                                          2 candidates: ÇALIŞ | TRAIN
+     from ios2 Localizable.strings:lfa.tutorial.train · ios2 Localizable.strings:sk.cip.train · ios2 Localizable.strings:sk.cekmece.train · server cekmece:train · server cip:train
+OK signal                     "SIGNAL"                                         → SIGNAL
+     from ios2 Localizable.strings:sk.cip.signal · ios2 Localizable.strings:sk.cekmece.signal · server cekmece:signal · server cip:signal
+OK openLong                   "OPEN LONG"                                      → LONG AÇ
+     from ios2 Localizable.strings:sk.m3.piyasa.bilet.longAc · server m3:piyasa.bilet.longAc
+OK openShort                  "OPEN SHORT"                                     → SHORT AÇ
+     from ios2 Localizable.strings:sk.m3.piyasa.bilet.shortAc · server m3:piyasa.bilet.shortAc
+OK entry                      "ENTRY"                                          → GİRİŞ
+     from web terminalScreen:chart.line.ENTRY · ios2 Localizable.strings:subs.basic.badge · ios2 Localizable.strings:sk.m3.piyasa.grafik.giris · ios2 Localizable.strings:sk.m3.piyasa.pozisyon.giris · ios2 RecordHall.strings:recordhall.file.entry · server m3:piyasa.grafik.giris · +1
+-- buy                        "BUY"                                            2 candidates: AL | SATIN AL
+     from web coins:desk.buy · ios2 Localizable.strings:BUY · ios2 Localizable.strings:sk.m3.piyasa.al · ios2 Localizable.strings:sk.m3.piyasa.al.tus · ios2 Localizable.strings:sk.m3.piyasa.emir.al · ios2 Localizable.strings:sk.caravan.official.al · +6
+OK sell                       "SELL"                                           → SAT
+     from web coins:desk.sell · ios2 Localizable.strings:SELL · ios2 Localizable.strings:sk.m3.piyasa.canta.sat · ios2 Localizable.strings:sk.m3.piyasa.emir.sat · ios2 SKCoin.strings:coin.kasa.sat · ios13:SELL · +2
+OK ledgerEmpty                "EMPTY · NO ENTRIES YET"                         → BOŞ · HENÜZ KAYIT YOK
+     from ios2 Localizable.strings:sk.m3.durum.bos · server m3:durum.bos
+OK sl                         "STOP-LOSS"                                      → ZARAR DURDUR
+     from web terminal:sl · ios2 Localizable.strings:sk.terminal.sl · server terminal:sl
+OK tp                         "TAKE-PROFIT"                                    → KÂR AL
+     from web terminal:tp · ios2 Localizable.strings:sk.terminal.tp · server terminal:tp
+-- size                       "Size"                                           2 candidates: Boyut | Büyüklük
+     from web manipulation:ticket.size · web terminal:k.size · ios2 Localizable.strings:Size · ios2 Localizable.strings:sk.terminal.k.size · ios13:Size · server terminal:k.size
+OK long                       "LONG"                                           → LONG
+     from web arena:side.long · web lfk:focus.side.long · web manipulation:side.long · web strike:key.long · web terminal:long · ios2 Localizable.strings:pro.zone.long · +5
+OK short                      "SHORT"                                          → SHORT
+     from web arena:side.short · web lfk:focus.side.short · web manipulation:side.short · web strike:key.short · web terminal:short · ios2 Localizable.strings:pro.zone.short · +5
+-- unit.s                     "{{n}}S"                                         no approved source
+-- unit.m                     "{{n}}M"                                         no approved source
+-- unit.h                     "{{n}}H"                                         no approved source
+-- unit.d                     "{{n}}D"                                         no approved source
+-- kart.oynanmiyor            "NOT PLAYABLE IN THE BROWSER YET"                no approved source
+OK rateLimited                "Too many attempts. Give it a minute and try aga → Çok fazla deneme oldu. Bir dakika bekle, tekrar dene.
+     from ios2 Localizable.strings:errors.backend.rateLimited
+-- requestRefused             "Invalid request"                                audit: negation added in TR
+     from ios2 Localizable.strings:errors.http.badRequest · ios13:errors.http.badRequest
+OK serverError                "An internal server error occurred"              → Sunucu hatası oluştu
+     from ios2 Localizable.strings:errors.backend.internal · ios13:errors.backend.internal
+OK replayEmpty                "NO CANDLES YET"                                 → HENÜZ MUM YOK
+     from ios2 Localizable.strings:sk.m3.piyasa.grafik.bos · server m3:piyasa.grafik.bos
+OK you                        "YOU"                                            → SEN
+     from web arcade:sen · web launch:kind.you · web manipulation:kind.you · web strike:board.you · ios2 Localizable.strings:dm.you · ios2 Localizable.strings:clash.match.you · +9
+OK p07.tahminGir_one          "SET {{count}} GUESS"                            → {{count}} TAHMİN GİR
+     from ios2 Localizable.stringsdict:sk.train.p07.tahminGir_one
+OK p07.tahminGir_other        "SET {{count}} GUESSES"                          → {{count}} TAHMİN GİR
+     from ios2 Localizable.stringsdict:sk.train.p07.tahminGir_other
+-- p07.makas                  "SPREAD"                                         2 candidates: MAKAS | PARÇALI
+     from web manipulation:book.spreadLabel · web train:ikiplan.parcali · ios2 Localizable.strings:sk.m3.piyasa.defter.makas · ios2 Localizable.strings:sk.train.ikiplan.parcali · server m3:piyasa.defter.makas · server train:ikiplan.parcali
+OK p07.karne.puan_one         "{{count}} PT"                                   → {{count}} PUAN
+     from ios2 Localizable.stringsdict:sk.train.p07.karne.puan_one
+OK p07.karne.puan_other       "{{count}} PTS"                                  → {{count}} PUAN
+     from ios2 Localizable.stringsdict:sk.train.p07.karne.puan_other
+tr-onay trainScreen: 28 EN keys, 18 approved, 10 pending
+KEEP title                      "TRAIN"                                          approved in the catalog (no matcher source carries it)
+KEEP buy                        "AL"                                             approved in the catalog (no matcher source carries it)
+KEEP size                       "Büyüklük"                                       approved in the catalog (no matcher source carries it)
+KEEP unit.s                     "{{n}}SN"                                        approved in the catalog (no matcher source carries it)
+KEEP unit.m                     "{{n}}DK"                                        approved in the catalog (no matcher source carries it)
+KEEP unit.h                     "{{n}}SA"                                        approved in the catalog (no matcher source carries it)
+KEEP unit.d                     "{{n}}GÜN"                                       approved in the catalog (no matcher source carries it)
+KEEP kart.oynanmiyor            "TARAYICIDA HENÜZ OYNANMIYOR"                    approved by reading tr-onay-264
+KEEP requestRefused             "Geçersiz istek"                                 approved in the catalog (no matcher source carries it)
+KEEP p07.makas                  "MAKAS"                                          approved in the catalog (no matcher source carries it)
+tr-onay trainScreen --write would: add 0 · keep 28 (of them 10 not from a matcher source) · remove 0 · change 0 · leave pending 0
