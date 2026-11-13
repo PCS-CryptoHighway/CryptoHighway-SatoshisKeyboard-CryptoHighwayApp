@@ -1,0 +1,99 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "book": "Round 1 · fill | FILLED 02:01:09 | BTC | SPREAD <0.001% | 100 PTS | GUESS → FILL | -0.001% → <0.001% | OFF BY | 1.0x more | LEVELS EATEN | 1 | SLIP · FEE · TOTAL | $0.00 · $10.00 · $10.00 | GROSS → NET | $10,000.00 → $9,990.00 | BREAK-EVEN MOVE | +0.10% · +$84.7718 | QUICK | SPREAD 0.191% | 86 PTS | GUESS → FILL | -0.05% → -0.095% | OFF BY | 1.9x more | LEVELS EATEN | 1 | SLIP · FEE · TOTAL | $9.53 · $9.99 · $19.52 | GROSS → NET | $9,990.47 → $9,980.48 | BREAK-EVEN MOVE | +0.20% · +$0.0000205 | ATOM | SPREAD 0.059% | 95 PTS | GUESS → FILL | -0.1% → -0.13% | OFF BY | 1.3x more | LEVELS EATEN | 3 | SLIP · FEE · TOTAL | $12.69 · $9.99 · $22.68 | GROSS → NET | $9,987.31 → $9,977.32 | BREAK-EVEN ",
+    "section": "TOTAL SCORE | 506/900",
+    "bookout": "iOS FIXTURE · defter-bitti-tutar-2000000 · the real A1 book, a large amount | Round 9 · fill | FILLED 02:01:09 | BTC | SPREAD <0.001% | 93 PTS | GUESS → FILL | -0.01% → -0.014% | OFF BY | 1.4x more | LEVELS EATEN | 163 | SLIP · FEE · TOTAL | $279 · $2,000 · $2,278 | GROSS → NET | $1,999,721.36 → $1,997,721.64 | BREAK-EVEN MOVE | +0.11% · +$96.5780 | QUICK | SPREAD 0.191% | 67 PTS | GUESS → FILL | -5% → ≥-23.14% | OFF BY | 4.6x more | LEVELS EATEN | 118 · BOOK OUT | SLIP · FEE · TOTAL | $66,379 · $221 · $66,599 | GROSS → NET | $220,505.96 → $220,285.45 | BREAK-EVEN MOVE | — | ATOM | SPREAD 0.059% | 34 PTS | GUESS → FILL | -1% → ≥-20.42% | OFF BY | 20x more | LEVELS EATEN | 500 · BOOK OUT | SL",
+    "traces": 6,
+    "longTasks": [
+      54
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "book": "Tur 1 · dolum | DOLUM 02:01:09 | BTC | MAKAS <%0,001 | 100 PUAN | TAHMİN → GERÇEK | -%0,001 → <%0,001 | SAPMA | 1,0x fazla | YENEN KADEME | 1 | KAYMA·ÜCRET·TOPLAM | $0,00 · $10,00 · $10,00 | BRÜT → NET | $10.000,00 → $9.990,00 | BAŞA BAŞ HAREKETİ | +%0,10 · +$84,7718 | QUICK | MAKAS %0,191 | 86 PUAN | TAHMİN → GERÇEK | -%0,05 → -%0,095 | SAPMA | 1,9x fazla | YENEN KADEME | 1 | KAYMA·ÜCRET·TOPLAM | $9,53 · $9,99 · $19,52 | BRÜT → NET | $9.990,47 → $9.980,48 | BAŞA BAŞ HAREKETİ | +%0,20 · +$0,0000205 | ATOM | MAKAS %0,059 | 95 PUAN | TAHMİN → GERÇEK | -%0,1 → -%0,13 | SAPMA | 1,3x fazla | YENEN KADEME | 3 | KAYMA·ÜCRET·TOPLAM | $12,69 · $9,99 · $22,68 | BRÜT → NET | $9.987,31 → $9.977,32 | BAŞ",
+    "section": "TOPLAM PUAN | 506/900",
+    "bookout": "iOS FIXTURE · defter-bitti-tutar-2000000 · the real A1 book, a large amount | Tur 9 · dolum | DOLUM 02:01:09 | BTC | MAKAS <%0,001 | 93 PUAN | TAHMİN → GERÇEK | -%0,01 → -%0,014 | SAPMA | 1,4x fazla | YENEN KADEME | 163 | KAYMA·ÜCRET·TOPLAM | $279 · $2.000 · $2.278 | BRÜT → NET | $1.999.721,36 → $1.997.721,64 | BAŞA BAŞ HAREKETİ | +%0,11 · +$96,5780 | QUICK | MAKAS %0,191 | 67 PUAN | TAHMİN → GERÇEK | -%5 → ≥-%23,14 | SAPMA | 4,6x fazla | YENEN KADEME | 118 · EMİR DEFTERİ BİTTİ | KAYMA·ÜCRET·TOPLAM | $66.379 · $221 · $66.599 | BRÜT → NET | $220.505,96 → $220.285,45 | BAŞA BAŞ HAREKETİ | — | ATOM | MAKAS %0,059 | 34 PUAN | TAHMİN → GERÇEK | -%1 → ≥-%20,42 | SAPMA | 20x fazla | YENEN KADEME | ",
+    "traces": 6,
+    "longTasks": [
+      55
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "book": "Round 1 · fill | FILLED 02:01:09 | BTC | SPREAD <0.001% | 100 PTS | GUESS → FILL | -0.001% → <0.001% | OFF BY | 1.0x more | LEVELS EATEN | 1 | SLIP · FEE · TOTAL | $0.00 · $10.00 · $10.00 | GROSS → NET | $10,000.00 → $9,990.00 | BREAK-EVEN MOVE | +0.10% · +$84.7718 | QUICK | SPREAD 0.191% | 86 PTS | GUESS → FILL | -0.05% → -0.095% | OFF BY | 1.9x more | LEVELS EATEN | 1 | SLIP · FEE · TOTAL | $9.53 · $9.99 · $19.52 | GROSS → NET | $9,990.47 → $9,980.48 | BREAK-EVEN MOVE | +0.20% · +$0.0000205 | ATOM | SPREAD 0.059% | 95 PTS | GUESS → FILL | -0.1% → -0.13% | OFF BY | 1.3x more | LEVELS EATEN | 3 | SLIP · FEE · TOTAL | $12.69 · $9.99 · $22.68 | GROSS → NET | $9,987.31 → $9,977.32 | BREAK-EVEN ",
+    "section": "TOTAL SCORE | 506/900",
+    "bookout": "iOS FIXTURE · defter-bitti-tutar-2000000 · the real A1 book, a large amount | Round 9 · fill | FILLED 02:01:09 | BTC | SPREAD <0.001% | 93 PTS | GUESS → FILL | -0.01% → -0.014% | OFF BY | 1.4x more | LEVELS EATEN | 163 | SLIP · FEE · TOTAL | $279 · $2,000 · $2,278 | GROSS → NET | $1,999,721.36 → $1,997,721.64 | BREAK-EVEN MOVE | +0.11% · +$96.5780 | QUICK | SPREAD 0.191% | 67 PTS | GUESS → FILL | -5% → ≥-23.14% | OFF BY | 4.6x more | LEVELS EATEN | 118 · BOOK OUT | SLIP · FEE · TOTAL | $66,379 · $221 · $66,599 | GROSS → NET | $220,505.96 → $220,285.45 | BREAK-EVEN MOVE | — | ATOM | SPREAD 0.059% | 34 PTS | GUESS → FILL | -1% → ≥-20.42% | OFF BY | 20x more | LEVELS EATEN | 500 · BOOK OUT | SL",
+    "traces": 6,
+    "longTasks": [
+      55
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "book": "Tur 1 · dolum | DOLUM 02:01:09 | BTC | MAKAS <%0,001 | 100 PUAN | TAHMİN → GERÇEK | -%0,001 → <%0,001 | SAPMA | 1,0x fazla | YENEN KADEME | 1 | KAYMA·ÜCRET·TOPLAM | $0,00 · $10,00 · $10,00 | BRÜT → NET | $10.000,00 → $9.990,00 | BAŞA BAŞ HAREKETİ | +%0,10 · +$84,7718 | QUICK | MAKAS %0,191 | 86 PUAN | TAHMİN → GERÇEK | -%0,05 → -%0,095 | SAPMA | 1,9x fazla | YENEN KADEME | 1 | KAYMA·ÜCRET·TOPLAM | $9,53 · $9,99 · $19,52 | BRÜT → NET | $9.990,47 → $9.980,48 | BAŞA BAŞ HAREKETİ | +%0,20 · +$0,0000205 | ATOM | MAKAS %0,059 | 95 PUAN | TAHMİN → GERÇEK | -%0,1 → -%0,13 | SAPMA | 1,3x fazla | YENEN KADEME | 3 | KAYMA·ÜCRET·TOPLAM | $12,69 · $9,99 · $22,68 | BRÜT → NET | $9.987,31 → $9.977,32 | BAŞ",
+    "section": "TOPLAM PUAN | 506/900",
+    "bookout": "iOS FIXTURE · defter-bitti-tutar-2000000 · the real A1 book, a large amount | Tur 9 · dolum | DOLUM 02:01:09 | BTC | MAKAS <%0,001 | 93 PUAN | TAHMİN → GERÇEK | -%0,01 → -%0,014 | SAPMA | 1,4x fazla | YENEN KADEME | 163 | KAYMA·ÜCRET·TOPLAM | $279 · $2.000 · $2.278 | BRÜT → NET | $1.999.721,36 → $1.997.721,64 | BAŞA BAŞ HAREKETİ | +%0,11 · +$96,5780 | QUICK | MAKAS %0,191 | 67 PUAN | TAHMİN → GERÇEK | -%5 → ≥-%23,14 | SAPMA | 4,6x fazla | YENEN KADEME | 118 · EMİR DEFTERİ BİTTİ | KAYMA·ÜCRET·TOPLAM | $66.379 · $221 · $66.599 | BRÜT → NET | $220.505,96 → $220.285,45 | BAŞA BAŞ HAREKETİ | — | ATOM | MAKAS %0,059 | 34 PUAN | TAHMİN → GERÇEK | -%1 → ≥-%20,42 | SAPMA | 20x fazla | YENEN KADEME | ",
+    "traces": 6,
+    "longTasks": [
+      55
+    ]
+  },
+  {
+    "name": "perf-375-en-15s",
+    "frames": 902,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": []
+  },
+  {
+    "name": "pilot-p07-kare3-4",
+    "lang": "en",
+    "width": 375,
+    "lockText": "LOCK & SELL",
+    "k3": "3 · Sonuç · tur defteri | 09:16 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Round 1 · fill | FILLED 09:16:03 | BTCUSDT | SPREAD <0.001% | 0 PTS | GUESS → FILL | -0.1% → <0.001% | OFF BY | >100x less | LEVELS EATEN | ",
+    "k4": "4 · Cümlenin geldiği an | 09:16 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Guess vs book | BTCUSDT | -0.1% → <0.001% | 0.01% | 0.1% | 1% | ATOMUSDT | -0.1% → -0.085% | 0.01% | 0.1% | 1% | GTCUSDT | -0.1% → -0.082% |"
+  },
+  {
+    "name": "pilot-p07-kare3-4",
+    "lang": "tr",
+    "width": 375,
+    "lockText": "KİLİTLE VE SAT",
+    "k3": "3 · Sonuç · tur defteri | 09:16 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Tur 1 · dolum | DOLUM 09:16:26 | BTCUSDT | MAKAS <%0,001 | 0 PUAN | TAHMİN → GERÇEK | -%0,1 → <%0,001 | SAPMA | >100x az | YENEN KADEME | 1 |",
+    "k4": "4 · Cümlenin geldiği an | 09:16 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Tahmin ve defter | BTCUSDT | -%0,1 → <%0,001 | %0,01 | %0,1 | %1 | ATOMUSDT | -%0,1 → -%0,081 | %0,01 | %0,1 | %1 | GTCUSDT | -%0,1 → -%0,12 "
+  },
+  {
+    "name": "pilot-p07-kare3-4",
+    "lang": "en",
+    "width": 1500,
+    "lockText": "LOCK & SELL",
+    "k3": "3 · Sonuç · tur defteri | 09:16 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Round 1 · fill | FILLED 09:16:48 | BTCUSDT | SPREAD <0.001% | 0 PTS | GUESS → FILL | -0.1% → <0.001% | OFF BY | >100x less | LEVELS EATEN | ",
+    "k4": "4 · Cümlenin geldiği an | 09:16 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Guess vs book | BTCUSDT | -0.1% → <0.001% | 0.01% | 0.1% | 1% | ATOMUSDT | -0.1% → -0.13% | 0.01% | 0.1% | 1% | GTCUSDT | -0.1% → -0.14% | 0"
+  },
+  {
+    "name": "pilot-p07-kare3-4",
+    "lang": "tr",
+    "width": 1500,
+    "lockText": "KİLİTLE VE SAT",
+    "k3": "3 · Sonuç · tur defteri | 09:17 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Tur 1 · dolum | DOLUM 09:17:11 | BTCUSDT | MAKAS <%0,001 | 0 PUAN | TAHMİN → GERÇEK | -%0,1 → <%0,001 | SAPMA | >100x az | YENEN KADEME | 1 |",
+    "k4": "4 · Cümlenin geldiği an | 09:17 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | Tahmin ve defter | BTCUSDT | -%0,1 → <%0,001 | %0,01 | %0,1 | %1 | ATOMUSDT | -%0,1 → -%0,096 | %0,01 | %0,1 | %1 | GTCUSDT | -%0,1 → -%0,11 "
+  }
+]

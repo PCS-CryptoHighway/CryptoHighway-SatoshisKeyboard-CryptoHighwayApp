@@ -46,8 +46,9 @@ function Parts({ parts }: { parts: BookRow['parts'] }) {
 }
 function BookLine({ row }: { row: BookRow }) {
   return (
-    <div className="flex items-baseline gap-2">
-      <span className="min-w-0 truncate text-[10px] tracking-[0.15em] text-amber-dim">{row.label}</span>
+    // A long value wraps under its label instead of cutting the label at 375 px (W-4 rule).
+    <div className="flex flex-wrap items-baseline gap-x-2">
+      <span className="text-[10px] tracking-[0.15em] text-amber-dim">{row.label}</span>
       <span className="flex-1" />
       <Parts parts={row.parts} />
     </div>

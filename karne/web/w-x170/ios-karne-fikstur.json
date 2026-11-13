@@ -1,0 +1,2091 @@
+{
+ "ad": "sk_p07_karne_guard fikstürü — Server S-P07 (sk-p07 5b2d1cd0) kalıbının KENDİ çıktısı (defterYuru · turuPuanla · likiditeCumleleri · likiditeEki.karne), girdi tests/sk/train/vektorler/p07.json gerçek Binance defterleri; `beklenen` pilotun kendi ekranı (vektör dosyasından). Son tur (`defter-bitti-…`) aynı gerçek A1 defteri, yalnız TUTAR büyük: ≥ dalı.",
+ "sabitler": {
+  "KILIT_SN": 3,
+  "FEE": 0.001,
+  "TUR": 3,
+  "KAYMA_TABAN": 0.001,
+  "MERDIVEN": "0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10"
+ },
+ "sonucCumleleri": {
+  "en": {
+   "ikiKatIcinde": "All three within 2x of the book.",
+   "ikiKatIcinde-2": "{{ince}} gave {{kayma}} for 10,000.",
+   "ikiKatIcinde-3": "Same money, {{oran}} the push.",
+   "kaymaFazla": "You expected {{tahmin}} on {{kotu}}.",
+   "kaymaFazla-2": "The book gave {{kayma}}, {{kat}} more.",
+   "kaymaFazla-3": "{{toplam}} of your 10,000 lost on the way out.",
+   "kaymaFazla-4": "Fee included.",
+   "kaymaAz": "You expected {{tahmin}} on {{kotu}}.",
+   "kaymaAz-2": "The book gave only {{kayma}}.",
+   "kaymaAz-3": "It held {{kat}} more than you read.",
+   "kalinKipirdamadi": "{{kalin}} barely moved: under 0.001%.",
+   "kalinKayma": "The same 10,000 on {{kalin}}: {{kalinKayma}}.",
+   "ucret": "Its exit still cost {{cikis}}.",
+   "ucret-2": "{{ucret}} of it the fee."
+  },
+  "tr": {
+   "ikiKatIcinde": "Üçü de emir defterinin 2 katı içinde.",
+   "ikiKatIcinde-2": "{{ince}} 10.000 için {{kayma}} verdi.",
+   "ikiKatIcinde-3": "Aynı para, {{oran}} itiş.",
+   "kaymaFazla": "{{kotu}}'de {{tahmin}} bekledin.",
+   "kaymaFazla-2": "Emir defteri {{kayma}} verdi, {{kat}} fazla.",
+   "kaymaFazla-3": "10.000'inin {{toplam}}'ı çıkarken gitti.",
+   "kaymaFazla-4": "Ücret dahil.",
+   "kaymaAz": "{{kotu}}'de {{tahmin}} bekledin.",
+   "kaymaAz-2": "Emir defteri yalnız {{kayma}} verdi.",
+   "kaymaAz-3": "Okuduğundan {{kat}} daha çok taşıdı.",
+   "kalinKipirdamadi": "{{kalin}} neredeyse kıpırdamadı: %0,001 altı.",
+   "kalinKayma": "Aynı 10.000 {{kalin}}'de: {{kalinKayma}}.",
+   "ucret": "Oradan çıkış yine de {{cikis}} tuttu.",
+   "ucret-2": "Bunun {{ucret}}'ı ücret."
+  }
+ },
+ "turlar": [
+  {
+   "ad": "iki-kat-icinde-dogru-sira",
+   "sira": 1,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.001,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 1,
+      "p": 100,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.1,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 1.2690327930223733,
+      "p": 95,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.05,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 1.9065776930409228,
+      "p": 86,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 281,
+    "puanTavani": 300,
+    "sira": true,
+    "cumle": {
+     "anahtar": "ikiKatIcinde",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "QUICKUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 1.9065776930409228,
+     "katAltSinir": false,
+     "kalinAyri": true
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "ikiKatIcinde",
+     "degerler": {}
+    },
+    {
+     "anahtar": "ikiKatIcinde-2",
+     "degerler": {
+      "ince": {
+       "tur": "metin",
+       "deger": "ATOMUSDT",
+       "ondalik": 0
+      },
+      "kayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.12690327930223733,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ikiKatIcinde-3",
+     "degerler": {
+      "oran": {
+       "tur": "carpan",
+       "deger": 126.90327930223732,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "kalinKipirdamadi",
+     "degerler": {
+      "kalin": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 100,
+     "ATOMUSDT": 95,
+     "QUICKUSDT": 86
+    },
+    "puan": 281,
+    "puanMetni": "281/300",
+    "sira": true,
+    "ucretToplami": "−$29.98",
+    "cumle": "All three within 2× of the book. ATOMUSDT gave −0.13% for 10,000. Same money, >127× the push. BTCUSDT barely moved: under 0.001%. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.001% → <0.001%",
+      "OFF BY": "1.0× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.1% → −0.13%",
+      "OFF BY": "1.3× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.05% → −0.095%",
+      "OFF BY": "1.9× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "derinde-fazla-bekledin-kat-alti",
+   "sira": 2,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.1,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 0.01,
+      "p": 0,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.2,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 0.6345163965111866,
+      "p": 90,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 2,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 0.04766444232602307,
+      "p": 34,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 124,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaAz",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "BTCUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 100,
+     "katAltSinir": true,
+     "kalinAyri": false
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaAz",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.1,
+       "ondalik": 1
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzde",
+       "deger": 0.001,
+       "ondalik": 3,
+       "sinir": "<"
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-3",
+     "degerler": {
+      "kat": {
+       "tur": "carpan",
+       "deger": 100,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 0,
+     "ATOMUSDT": 90,
+     "QUICKUSDT": 34
+    },
+    "puan": 124,
+    "puanMetni": "124/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −0.1% on BTCUSDT. The book gave only <0.001%. It held >100× more than you read. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.1% → <0.001%",
+      "OFF BY": ">100× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.2% → −0.13%",
+      "OFF BY": "1.6× less",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−2% → −0.095%",
+      "OFF BY": "21× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "ortada-az-bekledin-kat-ustu",
+   "sira": 3,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.01,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 0.1,
+      "p": 50,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.001,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 126.90327930223732,
+      "p": 0,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.01,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 9.532888465204614,
+      "p": 51,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 101,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaFazla",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "ATOMUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 126.90327930223732,
+     "katAltSinir": false,
+     "kalinAyri": true
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaFazla",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.001,
+       "ondalik": 3
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "ATOMUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.12690327930223733,
+       "ondalik": 2
+      },
+      "kat": {
+       "tur": "carpan",
+       "deger": 126.90327930223732,
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-3",
+     "degerler": {
+      "toplam": {
+       "tur": "tutar",
+       "deger": 2268,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-4",
+     "degerler": {}
+    },
+    {
+     "anahtar": "kalinKipirdamadi",
+     "degerler": {
+      "kalin": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 50,
+     "ATOMUSDT": 0,
+     "QUICKUSDT": 51
+    },
+    "puan": 101,
+    "puanMetni": "101/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −0.001% on ATOMUSDT. The book gave −0.13%, 127× more: $22.68 of your 10,000 lost on the way out, fee included. BTCUSDT barely moved: under 0.001%. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.01% → <0.001%",
+      "OFF BY": ">10× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.001% → −0.13%",
+      "OFF BY": "127× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.01% → −0.095%",
+      "OFF BY": "9.5× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "puan-sifira-kirpilir",
+   "sira": 4,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 10,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 0.0001,
+      "p": 0,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.002,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 63.45163965111866,
+      "p": 10,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.001,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 95.32888465204614,
+      "p": 1,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 11,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaAz",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "BTCUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 10000,
+     "katAltSinir": true,
+     "kalinAyri": false
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaAz",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -10,
+       "ondalik": 0
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzde",
+       "deger": 0.001,
+       "ondalik": 3,
+       "sinir": "<"
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-3",
+     "degerler": {
+      "kat": {
+       "tur": "carpan",
+       "deger": 10000,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 0,
+     "ATOMUSDT": 10,
+     "QUICKUSDT": 1
+    },
+    "puan": 11,
+    "puanMetni": "11/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −10% on BTCUSDT. The book gave only <0.001%. It held >10000× more than you read. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−10% → <0.001%",
+      "OFF BY": ">10000× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.002% → −0.13%",
+      "OFF BY": "63× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.001% → −0.095%",
+      "OFF BY": "95× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "esit-tahmin-kararli-siralama",
+   "sira": 5,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.001,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 1,
+      "p": 100,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.1,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 1.2690327930223733,
+      "p": 95,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.1,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 0.9532888465204614,
+      "p": 99,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 294,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "ikiKatIcinde",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "ATOMUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 1.2690327930223733,
+     "katAltSinir": false,
+     "kalinAyri": true
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "ikiKatIcinde",
+     "degerler": {}
+    },
+    {
+     "anahtar": "ikiKatIcinde-2",
+     "degerler": {
+      "ince": {
+       "tur": "metin",
+       "deger": "ATOMUSDT",
+       "ondalik": 0
+      },
+      "kayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.12690327930223733,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ikiKatIcinde-3",
+     "degerler": {
+      "oran": {
+       "tur": "carpan",
+       "deger": 126.90327930223732,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "kalinKipirdamadi",
+     "degerler": {
+      "kalin": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 100,
+     "ATOMUSDT": 95,
+     "QUICKUSDT": 99
+    },
+    "puan": 294,
+    "puanMetni": "294/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "All three within 2× of the book. ATOMUSDT gave −0.13% for 10,000. Same money, >127× the push. BTCUSDT barely moved: under 0.001%. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.001% → <0.001%",
+      "OFF BY": "1.0× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.1% → −0.13%",
+      "OFF BY": "1.3× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.1% → −0.095%",
+      "OFF BY": "1.0× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "uc-esit-tahmin",
+   "sira": 6,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5220,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.1,
+      "slip": 5.904442157422807e-06,
+      "push": 5.904442157422807e-06,
+      "lv": 1,
+      "part": 0.02306846238924536,
+      "cost": 0.0005904442150495015,
+      "fee": 9.999999409555786,
+      "net": 9989.999410146229,
+      "tot": 10.000589853770835,
+      "out": false,
+      "kat": 0.01,
+      "p": 0,
+      "got": 9999.999409555785,
+      "sold": 0.11808884307829036,
+      "avg": 84682,
+      "last": 84682,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010601045296053,
+       "d": 84.77177677707655
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.1,
+      "slip": 0.12690327930223733,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.41567864902611096,
+      "cost": 12.690327930224157,
+      "fee": 9.987309672069776,
+      "net": 9977.322362397706,
+      "tot": 22.677637602293935,
+      "out": false,
+      "kat": 1.2690327930223733,
+      "p": 95,
+      "got": 9987.309672069776,
+      "sold": 5863.383172090296,
+      "avg": 1.7033356645715003,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.22729182017573457,
+       "d": 0.003876461993097153
+      },
+      "kaymaP1x": 1269,
+      "ucretP1x": 999,
+      "toplamP1x": 2268
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.1,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9381397655858159,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 0.9532888465204614,
+      "p": 99,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 194,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaAz",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "BTCUSDT",
+     "oran": 126.90327930223732,
+     "kalinKipirdamadi": true,
+     "kat": 100,
+     "katAltSinir": true,
+     "kalinAyri": false
+    },
+    "kaymaP1x": 2222,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaAz",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.1,
+       "ondalik": 1
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzde",
+       "deger": 0.001,
+       "ondalik": 3,
+       "sinir": "<"
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-3",
+     "degerler": {
+      "kat": {
+       "tur": "carpan",
+       "deger": 100,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 0,
+     "ATOMUSDT": 95,
+     "QUICKUSDT": 99
+    },
+    "puan": 194,
+    "puanMetni": "194/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −0.1% on BTCUSDT. The book gave only <0.001%. It held >100× more than you read. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.1% → <0.001%",
+      "OFF BY": ">100× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7718"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.1% → −0.13%",
+      "OFF BY": "1.3× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.69 · $9.99 · $22.68",
+      "GROSS → NET": "$9,987.31 → $9,977.32",
+      "BREAK-EVEN MOVE": "+0.23% · +$0.0038765"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.1% → −0.095%",
+      "OFF BY": "1.0× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "ikinci-defter-orta-tahmin",
+   "sira": 7,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5165,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895787572,
+    "dolumMs": 1790895794223,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.002,
+      "slip": 5.9029086285633525e-06,
+      "push": 5.902908606358892e-06,
+      "lv": 1,
+      "part": 0.016630558398981754,
+      "cost": 0.0005902908615098568,
+      "fee": 9.999999409709138,
+      "net": 9989.99941029943,
+      "tot": 10.000589700570648,
+      "out": false,
+      "kat": 0.5,
+      "p": 85,
+      "got": 9999.999409709138,
+      "sold": 0.1180581721017796,
+      "avg": 84703.99999999999,
+      "last": 84704,
+      "mid": 84704.005,
+      "spread": 1.180581790105606e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010600891787735,
+       "d": 84.79379879909928
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.05,
+      "slip": 0.12141187930225783,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.5350686535422561,
+      "cost": 12.141187930224987,
+      "fee": 9.987858812069776,
+      "net": 9977.870953257705,
+      "tot": 22.12904674229476,
+      "out": false,
+      "kat": 2.4282375860451566,
+      "p": 81,
+      "got": 9987.858812069775,
+      "sold": 5863.383172090296,
+      "avg": 1.7034293203985,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.2217812481837056,
+       "d": 0.0037824791877730988
+      },
+      "kaymaP1x": 1214,
+      "ucretP1x": 999,
+      "toplamP1x": 2213
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.5,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9722288364840413,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 0.19065776930409228,
+      "p": 64,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 230,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaAz",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "QUICKUSDT",
+     "oran": 121.41187930225783,
+     "kalinKipirdamadi": true,
+     "kat": 5.245000000000188,
+     "katAltSinir": false,
+     "kalinAyri": true
+    },
+    "kaymaP1x": 2167,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaAz",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.5,
+       "ondalik": 1
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "QUICKUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.09532888465204614,
+       "ondalik": 3
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-3",
+     "degerler": {
+      "kat": {
+       "tur": "carpan",
+       "deger": 5.245000000000188,
+       "ondalik": 1
+      }
+     }
+    },
+    {
+     "anahtar": "kalinKipirdamadi",
+     "degerler": {
+      "kalin": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 85,
+     "ATOMUSDT": 81,
+     "QUICKUSDT": 64
+    },
+    "puan": 230,
+    "puanMetni": "230/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −0.5% on QUICKUSDT. The book gave only −0.095%. It held 5.2× more than you read. BTCUSDT barely moved: under 0.001%. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−0.002% → <0.001%",
+      "OFF BY": ">2.0× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7938"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.05% → −0.12%",
+      "OFF BY": "2.4× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.14 · $9.99 · $22.13",
+      "GROSS → NET": "$9,987.86 → $9,977.87",
+      "BREAK-EVEN MOVE": "+0.22% · +$0.0037825"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.5% → −0.095%",
+      "OFF BY": "5.2× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "ikinci-defter-ters-sira",
+   "sira": 8,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -5165,
+   "ucretP1x": 2998,
+   "sonuc": {
+    "tutar": 10000,
+    "kilitMs": 1790895787572,
+    "dolumMs": 1790895794223,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 1,
+      "slip": 5.9029086285633525e-06,
+      "push": 5.902908606358892e-06,
+      "lv": 1,
+      "part": 0.016630558398981754,
+      "cost": 0.0005902908615098568,
+      "fee": 9.999999409709138,
+      "net": 9989.99941029943,
+      "tot": 10.000589700570648,
+      "out": false,
+      "kat": 0.001,
+      "p": 0,
+      "got": 9999.999409709138,
+      "sold": 0.1180581721017796,
+      "avg": 84703.99999999999,
+      "last": 84704,
+      "mid": 84704.005,
+      "spread": 1.180581790105606e-05,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.10010600891787735,
+       "d": 84.79379879909928
+      },
+      "kaymaP1x": 0,
+      "ucretP1x": 1000,
+      "toplamP1x": 1000
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 0.01,
+      "slip": 0.12141187930225783,
+      "push": 0.14658457930225577,
+      "lv": 3,
+      "part": 0.5350686535422561,
+      "cost": 12.141187930224987,
+      "fee": 9.987858812069776,
+      "net": 9977.870953257705,
+      "tot": 22.12904674229476,
+      "out": false,
+      "kat": 12.141187930225783,
+      "p": 46,
+      "got": 9987.858812069775,
+      "sold": 5863.383172090296,
+      "avg": 1.7034293203985,
+      "last": 1.703,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.2217812481837056,
+       "d": 0.0037824791877730988
+      },
+      "kaymaP1x": 1214,
+      "ucretP1x": 999,
+      "toplamP1x": 2213
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 0.005,
+      "slip": 0.09532888465204614,
+      "push": 0.09532888465204614,
+      "lv": 1,
+      "part": 0.9722288364840413,
+      "cost": 9.53288846520445,
+      "fee": 9.990467111534796,
+      "net": 9980.476644423261,
+      "tot": 19.52335557673925,
+      "out": false,
+      "kat": 19.06577693040923,
+      "p": 36,
+      "got": 9990.467111534796,
+      "sold": 953288.8465204957,
+      "avg": 0.01048,
+      "last": 0.01048,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 10000,
+      "basabas": {
+       "p": 0.19561546279103226,
+       "d": 2.052006204677928e-05
+      },
+      "kaymaP1x": 953,
+      "ucretP1x": 999,
+      "toplamP1x": 1952
+     }
+    ],
+    "puan": 82,
+    "puanTavani": 300,
+    "sira": false,
+    "cumle": {
+     "anahtar": "kaymaAz",
+     "ince": "ATOMUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "BTCUSDT",
+     "oran": 121.41187930225783,
+     "kalinKipirdamadi": true,
+     "kat": 1000,
+     "katAltSinir": true,
+     "kalinAyri": false
+    },
+    "kaymaP1x": 2167,
+    "ucretP1x": 2998
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaAz",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -1,
+       "ondalik": 0
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzde",
+       "deger": 0.001,
+       "ondalik": 3,
+       "sinir": "<"
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaAz-3",
+     "degerler": {
+      "kat": {
+       "tur": "carpan",
+       "deger": 1000,
+       "ondalik": 0,
+       "sinir": ">"
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 1000,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": {
+    "puanlar": {
+     "BTCUSDT": 0,
+     "ATOMUSDT": 46,
+     "QUICKUSDT": 36
+    },
+    "puan": 82,
+    "puanMetni": "82/300",
+    "sira": false,
+    "ucretToplami": "−$29.98",
+    "cumle": "You expected −1% on BTCUSDT. The book gave only <0.001%. It held >1000× more than you read. Its exit still cost $10.00: $10.00 of it the fee.",
+    "ekran": {
+     "BTCUSDT": {
+      "makas": "SPREAD <0.001%",
+      "GUESS → FILL": "−1% → <0.001%",
+      "OFF BY": ">1000× less",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$0.00 · $10.00 · $10.00",
+      "GROSS → NET": "$10,000.00 → $9,990.00",
+      "BREAK-EVEN MOVE": "+0.10% · +$84.7938"
+     },
+     "ATOMUSDT": {
+      "makas": "SPREAD 0.059%",
+      "GUESS → FILL": "−0.01% → −0.12%",
+      "OFF BY": "12× more",
+      "LEVELS EATEN": "3",
+      "SLIP · FEE · TOTAL": "$12.14 · $9.99 · $22.13",
+      "GROSS → NET": "$9,987.86 → $9,977.87",
+      "BREAK-EVEN MOVE": "+0.22% · +$0.0037825"
+     },
+     "QUICKUSDT": {
+      "makas": "SPREAD 0.191%",
+      "GUESS → FILL": "−0.005% → −0.095%",
+      "OFF BY": "19× more",
+      "LEVELS EATEN": "1",
+      "SLIP · FEE · TOTAL": "$9.53 · $9.99 · $19.52",
+      "GROSS → NET": "$9,990.47 → $9,980.48",
+      "BREAK-EVEN MOVE": "+0.20% · +$0.0000205"
+     }
+    }
+   }
+  },
+  {
+   "ad": "defter-bitti-tutar-2000000",
+   "not": "GERÇEK A1 dolum defterleri + Server defterYuru/turuPuanla; yalnız TUTAR büyütüldü (≥ «defter bitti» dalı gerçek vektörde yok). Pilot ekranı yok.",
+   "sira": 9,
+   "sembol": "BTCUSDT,QUICKUSDT,ATOMUSDT",
+   "netP1x": -17893861,
+   "ucretP1x": 264739,
+   "sonuc": {
+    "tutar": 2000000,
+    "kilitMs": 1790895664094,
+    "dolumMs": 1790895669577,
+    "semboller": [
+     {
+      "sym": "BTCUSDT",
+      "g": 0.01,
+      "slip": 0.013931896567487279,
+      "push": 0.030709003642515054,
+      "lv": 163,
+      "part": 0.8807159868494845,
+      "cost": 278.6379313489888,
+      "fee": 1999.7213620686512,
+      "net": 1997721.6407065825,
+      "tot": 2278.35929341764,
+      "out": false,
+      "kat": 1.3931896567487279,
+      "p": 93,
+      "got": 1999721.362068651,
+      "sold": 23.61776861565808,
+      "avg": 84670.20719065213,
+      "last": 84656,
+      "mid": 84682.005,
+      "spread": 1.1808885003183889e-05,
+      "filledUsd": 2000000.0000000007,
+      "basabas": {
+       "p": 0.11404788570101854,
+       "d": 96.57803627173081
+      },
+      "kaymaP1x": 27864,
+      "ucretP1x": 199972,
+      "toplamP1x": 227836
+     },
+     {
+      "sym": "ATOMUSDT",
+      "g": 1,
+      "slip": 20.42381913786212,
+      "push": 58.135444151275294,
+      "lv": 500,
+      "part": 1,
+      "cost": 109633.7588449989,
+      "fee": 427.15986483999956,
+      "net": 426732.70497515955,
+      "tot": 110060.9187098389,
+      "out": true,
+      "kat": 20.42381913786212,
+      "p": 34,
+      "got": 427159.8648399995,
+      "sold": 314742.6700000001,
+      "avg": 1.3571717646037615,
+      "last": 0.714,
+      "mid": 1.7055,
+      "spread": 0.05865102639295294,
+      "filledUsd": 536793.6236850002,
+      "basabas": null,
+      "kaymaP1x": 10963376,
+      "ucretP1x": 42716,
+      "toplamP1x": 11006092
+     },
+     {
+      "sym": "QUICKUSDT",
+      "g": 5,
+      "slip": 23.13779851801848,
+      "push": 80.26692087702574,
+      "lv": 118,
+      "part": 1,
+      "cost": 66378.82212999999,
+      "fee": 220.50595681000004,
+      "net": 220285.45085319004,
+      "tot": 66599.32808680998,
+      "out": true,
+      "kat": 4.627559703603696,
+      "p": 67,
+      "got": 220505.95681000003,
+      "sold": 27348406,
+      "avg": 0.00806284493545986,
+      "last": 0.00207,
+      "mid": 0.01049,
+      "spread": 0.1908396946564972,
+      "filledUsd": 286884.77894,
+      "basabas": null,
+      "kaymaP1x": 6637882,
+      "ucretP1x": 22051,
+      "toplamP1x": 6659933
+     }
+    ],
+    "puan": 194,
+    "puanTavani": 300,
+    "sira": true,
+    "cumle": {
+     "anahtar": "kaymaFazla",
+     "ince": "QUICKUSDT",
+     "kalin": "BTCUSDT",
+     "kotu": "ATOMUSDT",
+     "oran": 1660.7788039436728,
+     "kalinKipirdamadi": false,
+     "kat": 20.42381913786212,
+     "katAltSinir": false,
+     "kalinAyri": true
+    },
+    "kaymaP1x": 17629122,
+    "ucretP1x": 264739
+   },
+   "cumle": [
+    {
+     "anahtar": "kaymaFazla",
+     "degerler": {
+      "tahmin": {
+       "tur": "yuzdeIsaretli",
+       "deger": -1,
+       "ondalik": 0
+      },
+      "kotu": {
+       "tur": "metin",
+       "deger": "ATOMUSDT",
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-2",
+     "degerler": {
+      "kayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -20.42381913786212,
+       "ondalik": 2,
+       "sinir": "≥"
+      },
+      "kat": {
+       "tur": "carpan",
+       "deger": 20.42381913786212,
+       "ondalik": 0
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-3",
+     "degerler": {
+      "toplam": {
+       "tur": "tutar",
+       "deger": 11006092,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "kaymaFazla-4",
+     "degerler": {}
+    },
+    {
+     "anahtar": "kalinKayma",
+     "degerler": {
+      "kalin": {
+       "tur": "metin",
+       "deger": "BTCUSDT",
+       "ondalik": 0
+      },
+      "kalinKayma": {
+       "tur": "yuzdeIsaretli",
+       "deger": -0.013931896567487279,
+       "ondalik": 3
+      }
+     }
+    },
+    {
+     "anahtar": "ucret",
+     "degerler": {
+      "cikis": {
+       "tur": "tutar",
+       "deger": 227836,
+       "ondalik": 2
+      }
+     }
+    },
+    {
+     "anahtar": "ucret-2",
+     "degerler": {
+      "ucret": {
+       "tur": "tutar",
+       "deger": 199972,
+       "ondalik": 2
+      }
+     }
+    }
+   ],
+   "beklenen": null
+  }
+ ],
+ "karne": {
+  "tur": 3,
+  "puanToplam": 506,
+  "puanTavani": 900,
+  "netP1x": -15660,
+  "puan": 56.22222222222222,
+  "cumle": [
+   {
+    "anahtar": "kaymaFazla",
+    "degerler": {
+     "tahmin": {
+      "tur": "yuzdeIsaretli",
+      "deger": -0.001,
+      "ondalik": 3
+     },
+     "kotu": {
+      "tur": "metin",
+      "deger": "ATOMUSDT",
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "kaymaFazla-2",
+    "degerler": {
+     "kayma": {
+      "tur": "yuzdeIsaretli",
+      "deger": -0.12690327930223733,
+      "ondalik": 2
+     },
+     "kat": {
+      "tur": "carpan",
+      "deger": 126.90327930223732,
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "kaymaFazla-3",
+    "degerler": {
+     "toplam": {
+      "tur": "tutar",
+      "deger": 2268,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "kaymaFazla-4",
+    "degerler": {}
+   },
+   {
+    "anahtar": "kalinKipirdamadi",
+    "degerler": {
+     "kalin": {
+      "tur": "metin",
+      "deger": "BTCUSDT",
+      "ondalik": 0
+     }
+    }
+   },
+   {
+    "anahtar": "ucret",
+    "degerler": {
+     "cikis": {
+      "tur": "tutar",
+      "deger": 1000,
+      "ondalik": 2
+     }
+    }
+   },
+   {
+    "anahtar": "ucret-2",
+    "degerler": {
+     "ucret": {
+      "tur": "tutar",
+      "deger": 1000,
+      "ondalik": 2
+     }
+    }
+   }
+  ]
+ }
+}
