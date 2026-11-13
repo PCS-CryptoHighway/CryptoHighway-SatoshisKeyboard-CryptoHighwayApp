@@ -1,0 +1,4 @@
+# X158 taban (2026-11-13, ec4a5ed, eski araç): her namespace için geçici kopyada `node scripts/tr-onay.ts <ns> --write` (SK_SERVER_I18N_REF=origin/sk) sonrası «ns:silinen/değişen»; varsayılan origin/sk-i18n artık yok (araç varsayılanla koşmuyordu).
+account:76/0 agent:113/2 appbar:45/1 arcade:4/0 arcadeScreen:35/2 arena:82/4 boards:0/0 brands:23/0 btcfall:30/0 coins:27/0 common:43/1 community:106/0 events:4/0 eventsScreen:18/0 forge:78/0 fx:54/0 growth:107/9 info:1914/5 inventory:47/0 iz:3/0 kesimKayit:0/0 landing:2/0 launch:76/0 leaderboards:29/0 legend:51/0 lfk:61/1 liveAccount:65/1 liveAgent:21/0 liveForge:36/4 liveGrowth:133/5 livePlay:74/2 liveTerminal:81/1 m4:103/0 manipulation:78/0 mergeFall:17/0 ors:5/0 packs:26/0 paket:5/0 social:10/0 strike:31/5 terminal:8/0 terminalScreen:179/1 train:89/0 trainScreen:8/0 transparency:68/0 wallet:38/1
+TOPLAM silinir 4103 değişir 45
+pending sonra 4103

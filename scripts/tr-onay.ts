@@ -7,21 +7,26 @@
 //   web     this repo's own src/i18n/tr/*.json (other namespaces, keys not pending)
 //   ios2    the 2.0 iOS app, CryptoHighway/Localization/{en,tr}.lproj/*.strings   (SK_IOS_DIR ../IOS, SK_IOS_REF origin/sk)
 //   ios13   the shipped 1.3 iOS app, Localizable.strings    (SK_IOS13_DIR ~/Desktop/ch-repos/CryptoHighwayIOS, HEAD)
-//   server  the Server SK UI catalog, src/content/sk/i18n    (SK_SERVER_DIR ../Server, SK_SERVER_I18N_REF origin/sk-i18n)
+//   server  the Server SK UI catalog, src/content/sk/i18n    (SK_SERVER_DIR ../Server, SK_SERVER_I18N_REF origin/sk)
 // Match: the same English text, or an all-capitals English line that is the capitals of an
 // approved line (its Turkish then takes Turkish capitals, İ). Context rejects are listed below
 // with their reason, so a reader sees every refusal.
 //
-// Usage:  node scripts/tr-onay.ts <namespace>           report only
-//         node scripts/tr-onay.ts <namespace> --write   write tr/<ns>.json and the ns entry of tr-pending.json
+// X158: a line already in tr/<ns>.json is never removed or rewritten — the catalog is the record of approval (many
+// readings approved lines no source carries; scripts/lib/tr-onay-plan.ts). --write only adds Turkish for keys that
+// have none and moves keys out of pending; a line it would remove or change is listed and nothing is written.
+//
+// Usage:  node scripts/tr-onay.ts <namespace>           report only (a dry run: what --write would add, keep, refuse)
+//         node scripts/tr-onay.ts <namespace> --write   add the new lines to tr/<ns>.json, update the ns entry of tr-pending.json
 //         node scripts/tr-onay.ts <namespace> --check   write nothing, exit 1 if the files differ from the result
-// Exit:   0 ok · 1 stale (--check) · 2 not measured (a source is unreadable)
+// Exit:   0 ok · 1 stale (--check) or refused (--write would remove/change a line) · 2 not measured (a source is unreadable)
 
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { audit } from './lib/tr-denetim.ts'
+import { plan, readingRecords } from './lib/tr-onay-plan.ts'
 
 type Catalog = Record<string, string>
 type Pair = { en: string; tr: string; source: string }
@@ -36,7 +41,8 @@ const IOS_DIR = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const IOS_REF = process.env.SK_IOS_REF ?? 'origin/sk'
 const IOS13_DIR = resolve(process.env.SK_IOS13_DIR ?? join(homedir(), 'Desktop/ch-repos/CryptoHighwayIOS'))
 const SERVER_DIR = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const SERVER_REF = process.env.SK_SERVER_I18N_REF ?? 'origin/sk-i18n'
+// origin/sk-i18n is gone (the UI catalog lives on the Server's sk branch); X158 points the default at origin/sk.
+const SERVER_REF = process.env.SK_SERVER_I18N_REF ?? 'origin/sk'
 
 // Candidates a reader turned down because the source line plays a different role here.
 const CONTEXT_REJECT: Record<string, Record<string, string>> = {}
@@ -153,24 +159,44 @@ for (const r of rows) {
 const approved = rows.filter((r) => r.tr)
 console.log(`tr-onay ${NS}: ${rows.length} EN keys, ${approved.length} approved, ${rows.length - approved.length} pending`)
 
-const trOut: Catalog = Object.fromEntries(approved.map((r) => [r.key, r.tr!]))
-const pendingOut = { ...pending }
-const still = rows.filter((r) => !r.tr).map((r) => r.key)
-if (still.length) pendingOut[NS] = still
-else delete pendingOut[NS]
-
-const trText = `${JSON.stringify(trOut, null, 2)}\n`
-const pendingText = `${JSON.stringify(pendingOut, null, 2)}\n`
 const trPath = join(I18N, 'tr', `${NS}.json`)
+const existing = existsSync(trPath) ? readJson<Catalog>(trPath) : {}
+const KARNE = join(ROOT, 'karne/web')
+const records = readingRecords(
+  (existsSync(KARNE) ? readdirSync(KARNE) : [])
+    .filter((d) => existsSync(join(KARNE, d, 'okuma.json')))
+    .map((d) => ({ name: d, text: readFileSync(join(KARNE, d, 'okuma.json'), 'utf8') })),
+)
+const ledgerPath = join(I18N, 'tr-onaysiz.json')
+const ledger = existsSync(ledgerPath) ? (readJson<Record<string, string[]>>(ledgerPath)[NS] ?? []) : []
+const p = plan(existing, rows, records, NS, ledger)
+
+for (const k of p.kept) console.log(`KEEP ${k.key.padEnd(26)} ${JSON.stringify(k.tr).slice(0, 48).padEnd(48)} ${k.note}`)
+for (const a of p.added) console.log(`ADD  ${a.key.padEnd(26)} → ${a.tr}`)
+for (const d of p.drops) console.log(`DROP ${d.key.padEnd(26)} ${JSON.stringify(d.tr).slice(0, 48).padEnd(48)} ${d.why}`)
+for (const c of p.changes) console.log(`CHANGE ${c.key.padEnd(24)} ${JSON.stringify(c.from)} → ${JSON.stringify(c.to)}`)
+console.log(`tr-onay ${NS} --write would: add ${p.added.length} · keep ${Object.keys(existing).length - p.drops.length} (of them ${p.kept.length} not from a matcher source) · remove ${p.drops.length} · change ${p.changes.length} · leave pending ${p.pending.length}`)
+
+// An emptied namespace keeps its `[]` entry (tr-pending.json lists every namespace that ever waited; tests read it).
+const pendingOut = { ...pending }
+if (p.pending.length || NS in pending) pendingOut[NS] = p.pending
+
+// Unchanged lines keep their file byte for byte (some catalogs keep a hand-made order or layout).
+const trText = p.added.length || !existsSync(trPath) ? `${JSON.stringify(p.tr, null, 2)}\n` : readFileSync(trPath, 'utf8')
+const pendingText = `${JSON.stringify(pendingOut, null, 2)}\n`
 
 if (CHECK) {
-  const stale = [trPath, pendingPath].filter((p, i) => (existsSync(p) ? readFileSync(p, 'utf8') : '') !== [trText, pendingText][i])
+  const stale = [trPath, pendingPath].filter((f, i) => (existsSync(f) ? readFileSync(f, 'utf8') : '') !== [trText, pendingText][i])
   if (stale.length) {
     console.error(`tr-onay: stale ${stale.join(', ')}`)
     process.exit(1)
   }
 } else if (WRITE) {
-  writeFileSync(trPath, trText)
-  writeFileSync(pendingPath, pendingText)
-  console.log(`wrote ${trPath} and ${pendingPath}`)
+  if (p.drops.length || p.changes.length) {
+    console.error(`tr-onay: REFUSED - --write would remove ${p.drops.length} and change ${p.changes.length} approved line(s) in tr/${NS}.json (listed above as DROP / CHANGE). Nothing written; edit those lines by hand.`)
+    process.exit(1)
+  }
+  if (trText !== (existsSync(trPath) ? readFileSync(trPath, 'utf8') : '')) writeFileSync(trPath, trText)
+  if (pendingText !== readFileSync(pendingPath, 'utf8')) writeFileSync(pendingPath, pendingText)
+  console.log(`wrote ${trPath} (+${p.added.length}) and ${pendingPath}`)
 }
