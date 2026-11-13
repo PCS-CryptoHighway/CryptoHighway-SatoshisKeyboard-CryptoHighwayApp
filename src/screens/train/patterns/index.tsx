@@ -3,6 +3,7 @@ import type { Player } from '../../../store/sunucu/train'
 import { Line, useTrainWords } from '../parts'
 import { Breakout } from './Breakout'
 import { Zones } from './Zones'
+import { Liquidity } from './Liquidity'
 import { SignalCampaign } from './SignalCampaign'
 import { TpSlTur } from './tp-sl-tur'
 import { ZamanaYayma } from './zamana-yayma'
@@ -12,7 +13,7 @@ import { ZamanaYayma } from './zamana-yayma'
 // body and calls the player's action; fees, nets, stops and the scorecard come from the server.
 export type PatternProps = { lesson: LessonDetail; campaign: Campaign; player: Player }
 
-// Written today: P02 `sinyal-seferi` (iOS TI-3b) · `tp-sl-tur` (its kips one file each; P01 today, tp-sl-tur/kip.ts) · P03 `cagri` (W-3) · P04 `bolge` (W-4) · `zamana-yayma` (its kips one file each; P06 today, zamana-yayma/kip.ts, W-5). The other ten, and a pattern this build doesn't know, are the honest
+// Written today: P02 `sinyal-seferi` (iOS TI-3b) · `tp-sl-tur` (its kips one file each; P01 today, tp-sl-tur/kip.ts) · P03 `cagri` (W-3) · P04 `bolge` (W-4) · `zamana-yayma` (its kips one file each; P06 today, zamana-yayma/kip.ts, W-5) · P07 `likidite` (W-6, recognition round). The other nine, and a pattern this build doesn't know, are the honest
 // fallback: one line, no sample card, until their own slice fills them.
 export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps) => React.ReactNode) | null> = {
   'tp-sl-tur': TpSlTur,
@@ -20,7 +21,7 @@ export const PATTERN_VIEWS: Record<(typeof PATTERNS)[number], ((p: PatternProps)
   cagri: Breakout,
   bolge: Zones,
   'zamana-yayma': ZamanaYayma,
-  likidite: null,
+  likidite: Liquidity,
   tasfiye: null,
   rejim: null,
   ikili: null,

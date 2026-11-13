@@ -211,7 +211,7 @@ describe('T4 wiring', () => {
     for (const p of ["path: '/train'", "path: '/train/lessons'", "path: '/train/lessons/$id'"]) expect(r).toContain(p)
     expect(read('src/components/layout/AppBar.tsx')).toContain("{ to: '/train', labelKey: 'trainScreen:title' }")
   })
-  it('the registry names every pattern; P02, tp-sl-tur (P01, Blok 579), cagri (P03, W-3), bolge (P04, W-4) and zamana-yayma (P06, W-5) are written, the rest is the fallback', () => {
+  it('the registry names every pattern; P02, tp-sl-tur (P01, Blok 579), cagri (P03, W-3), bolge (P04, W-4) zamana-yayma (P06, W-5) and likidite (P07, W-6) are written, the rest is the fallback', () => {
     const reg = read('src/screens/train/patterns/index.tsx')
     for (const p of PATTERNS) expect(reg).toContain(p.includes('-') ? `'${p}':` : `${p}:`)
     expect(reg).toMatch(/'sinyal-seferi': SignalCampaign/)
@@ -219,7 +219,8 @@ describe('T4 wiring', () => {
     expect(reg).toMatch(/cagri: Breakout,/)
     expect(reg).toMatch(/bolge: Zones,/)
     expect(reg).toMatch(/'zamana-yayma': ZamanaYayma,/)
-    expect(reg.match(/: null,/g)).toHaveLength(8)
+    expect(reg).toMatch(/likidite: Liquidity,/)
+    expect(reg.match(/: null,/g)).toHaveLength(7)
   })
   it('the patterns are the server list (when a Server checkout is next to the web one)', () => {
     const f = join(SERVER, 'src/features/sk-train/kalip.arayuz.ts')
