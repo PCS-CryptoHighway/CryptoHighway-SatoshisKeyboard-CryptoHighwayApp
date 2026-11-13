@@ -1,0 +1,197 @@
+[
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "r5": {
+      "before": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterVertical": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterHorizontal": {
+        "slider": "8",
+        "lock": "open",
+        "scrollY": 163
+      }
+    },
+    "readyKey": "LOCK GUESS (open)",
+    "readyLock": "YOUR GUESS · -1 … +1 | +0.40 | LOCK GUESS",
+    "measured": "15 DAYS | +0.02 | 30 DAYS | +0.56 | 90 DAYS | -0.16 | 120 DAYS | +0.11 | AVG | +0.13 | AVERAGE OF FOUR | +0.13 | ZONE | LOOSE | YOUR GUESS | +0.60 · TOGETHER | GAP | 0.47 | MISS | 2026-07-16 → 2026-11-12 · 120 closed days | BTC/PAXG · locked 14:24 | Zones: TOGETHER > +0.5 · OPPOSITE < -0.5 · LOOSE in between. One series alone gives no measure and no score.",
+    "measuredBook": "Your guesses | #2 · BTC/PAXG | +0.60 | MISS | AVG +0.13 · LOOSE | 14:24 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "waitingLock": "YOUR GUESS · -1 … +1 | +0.20 | Waiting for the previous guess's record. | LOCK GUESS",
+    "waitingBook": "Your guesses | #2 · SOL/JUP | +0.30 | Waiting for the SOL/JUP record · try 3 of 10 | 14:40 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "void": "Your guesses | #3 · SOL/PAXG | -0.50 | HIT | AVG +0.12 · LOOSE | 14:38 | #2 · ETH/JUP | +0.10 | VOID · NO DATA | no series for JUP | 14:04 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "offline": "YOUR GUESS · -1 … +1 | +0.20 | No live data, so no chart and no lock. Your open guess waits and goes on with the same window when data returns. | LOCK GUESS",
+    "offlineChart": "120 DAYS · START = 100 | No live data, so no chart and no lock. Your open guess waits and goes on with the same window when data returns.",
+    "ios": "YOUR GUESS · -1 … +1 | +0.50 | Waiting for the previous guess's record. | Pick two different coins. | LOCK GUESS",
+    "twoLines": 5,
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "errors": [],
+    "r5": {
+      "before": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterVertical": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterHorizontal": {
+        "slider": "8",
+        "lock": "open",
+        "scrollY": 163
+      }
+    },
+    "readyKey": "TAHMİNİ KİLİTLE (open)",
+    "readyLock": "TAHMİNİN · -1 … +1 | +0,40 | TAHMİNİ KİLİTLE",
+    "measured": "15 GÜN | +0,02 | 30 GÜN | +0,56 | 90 GÜN | -0,16 | 120 GÜN | +0,11 | ORT. | +0,13 | DÖRDÜNÜN ORTALAMASI | +0,13 | BÖLGE | GEVŞEK | TAHMİNİN | +0,60 · BİRLİKTE | FARK | 0,47 | ISKA | 2026-07-16 → 2026-11-12 · kapanmış 120 gün | BTC/PAXG · kilitlendi 14:24 | Bölgeler: BİRLİKTE > +0,5 · TERS < -0,5 · arası GEVŞEK. Tek seriyle ölçüm de puan da olmaz.",
+    "measuredBook": "Tahminlerin | #2 · BTC/PAXG | +0,60 | ISKA | ORT. +0,13 · GEVŞEK | 14:24 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "waitingLock": "TAHMİNİN · -1 … +1 | +0,20 | Önceki tahminin kaydı bekleniyor. | TAHMİNİ KİLİTLE",
+    "waitingBook": "Tahminlerin | #2 · SOL/JUP | +0,30 | SOL/JUP kaydı bekleniyor · deneme 3 / 10 | 14:40 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "void": "Tahminlerin | #3 · SOL/PAXG | -0,50 | İSABET | ORT. +0,12 · GEVŞEK | 14:38 | #2 · ETH/JUP | +0,10 | VOID · VERİ YOK | seri gelmedi: JUP | 14:04 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "offline": "TAHMİNİN · -1 … +1 | +0,20 | Canlı veri yok; grafik ve kilit kapalı. Açık tahminin bekler; veri gelince aynı pencereyle sürer. | TAHMİNİ KİLİTLE",
+    "offlineChart": "120 GÜN · BAŞLANGIÇ = 100 | Canlı veri yok; grafik ve kilit kapalı. Açık tahminin bekler; veri gelince aynı pencereyle sürer.",
+    "ios": "TAHMİNİN · -1 … +1 | +0,50 | Önceki tahminin kaydı bekleniyor. | İki farklı coin seç. | TAHMİNİ KİLİTLE",
+    "twoLines": 5,
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "r5": {
+      "before": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterVertical": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterHorizontal": {
+        "slider": "8",
+        "lock": "open",
+        "scrollY": 163
+      }
+    },
+    "readyKey": "LOCK GUESS (open)",
+    "readyLock": "YOUR GUESS · -1 … +1 | +0.40 | LOCK GUESS",
+    "measured": "15 DAYS | +0.02 | 30 DAYS | +0.56 | 90 DAYS | -0.16 | 120 DAYS | +0.11 | AVG | +0.13 | AVERAGE OF FOUR | +0.13 | ZONE | LOOSE | YOUR GUESS | +0.60 · TOGETHER | GAP | 0.47 | MISS | 2026-07-16 → 2026-11-12 · 120 closed days | BTC/PAXG · locked 14:24 | Zones: TOGETHER > +0.5 · OPPOSITE < -0.5 · LOOSE in between. One series alone gives no measure and no score.",
+    "measuredBook": "Your guesses | #2 · BTC/PAXG | +0.60 | MISS | AVG +0.13 · LOOSE | 14:24 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "waitingLock": "YOUR GUESS · -1 … +1 | +0.20 | Waiting for the previous guess's record. | LOCK GUESS",
+    "waitingBook": "Your guesses | #2 · SOL/JUP | +0.30 | Waiting for the SOL/JUP record · try 3 of 10 | 14:40 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "void": "Your guesses | #3 · SOL/PAXG | -0.50 | HIT | AVG +0.12 · LOOSE | 14:38 | #2 · ETH/JUP | +0.10 | VOID · NO DATA | no series for JUP | 14:04 | #1 · BTC/ETH | +0.80 | HIT | AVG +0.94 · TOGETHER | 13:09",
+    "offline": "YOUR GUESS · -1 … +1 | +0.20 | No live data, so no chart and no lock. Your open guess waits and goes on with the same window when data returns. | LOCK GUESS",
+    "offlineChart": "120 DAYS · START = 100 | No live data, so no chart and no lock. Your open guess waits and goes on with the same window when data returns.",
+    "ios": "YOUR GUESS · -1 … +1 | +0.50 | Waiting for the previous guess's record. | Pick two different coins. | LOCK GUESS",
+    "twoLines": 5,
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "vitrin",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "errors": [],
+    "r5": {
+      "before": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterVertical": {
+        "slider": "untouched",
+        "lock": "untouched",
+        "scrollY": 163
+      },
+      "afterHorizontal": {
+        "slider": "8",
+        "lock": "open",
+        "scrollY": 163
+      }
+    },
+    "readyKey": "TAHMİNİ KİLİTLE (open)",
+    "readyLock": "TAHMİNİN · -1 … +1 | +0,40 | TAHMİNİ KİLİTLE",
+    "measured": "15 GÜN | +0,02 | 30 GÜN | +0,56 | 90 GÜN | -0,16 | 120 GÜN | +0,11 | ORT. | +0,13 | DÖRDÜNÜN ORTALAMASI | +0,13 | BÖLGE | GEVŞEK | TAHMİNİN | +0,60 · BİRLİKTE | FARK | 0,47 | ISKA | 2026-07-16 → 2026-11-12 · kapanmış 120 gün | BTC/PAXG · kilitlendi 14:24 | Bölgeler: BİRLİKTE > +0,5 · TERS < -0,5 · arası GEVŞEK. Tek seriyle ölçüm de puan da olmaz.",
+    "measuredBook": "Tahminlerin | #2 · BTC/PAXG | +0,60 | ISKA | ORT. +0,13 · GEVŞEK | 14:24 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "waitingLock": "TAHMİNİN · -1 … +1 | +0,20 | Önceki tahminin kaydı bekleniyor. | TAHMİNİ KİLİTLE",
+    "waitingBook": "Tahminlerin | #2 · SOL/JUP | +0,30 | SOL/JUP kaydı bekleniyor · deneme 3 / 10 | 14:40 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "void": "Tahminlerin | #3 · SOL/PAXG | -0,50 | İSABET | ORT. +0,12 · GEVŞEK | 14:38 | #2 · ETH/JUP | +0,10 | VOID · VERİ YOK | seri gelmedi: JUP | 14:04 | #1 · BTC/ETH | +0,80 | İSABET | ORT. +0,94 · BİRLİKTE | 13:09",
+    "offline": "TAHMİNİN · -1 … +1 | +0,20 | Canlı veri yok; grafik ve kilit kapalı. Açık tahminin bekler; veri gelince aynı pencereyle sürer. | TAHMİNİ KİLİTLE",
+    "offlineChart": "120 GÜN · BAŞLANGIÇ = 100 | Canlı veri yok; grafik ve kilit kapalı. Açık tahminin bekler; veri gelince aynı pencereyle sürer.",
+    "ios": "TAHMİNİN · -1 … +1 | +0,50 | Önceki tahminin kaydı bekleniyor. | İki farklı coin seç. | TAHMİNİ KİLİTLE",
+    "twoLines": 5,
+    "longTasks": [
+      52
+    ]
+  },
+  {
+    "name": "perf-375-en-15s-drag",
+    "frames": 901,
+    "p50": 16.7,
+    "p90": 16.7,
+    "p99": 16.8,
+    "max": 16.8,
+    "longTasks": [],
+    "svgs": 5,
+    "canvases": 0
+  },
+  {
+    "name": "pilot-p10",
+    "lang": "en",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "2 · Canlı oyun · gerçekten çalışır | 14:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 0/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | FIRST COIN | i | BTC | ETH | SOL | SECOND COIN | ETH | SOL | XRP | DOGE | BNB | PAXG | BTC $69,355.55 · PAXG $3,881.79 | — BTC | — PAXG | 120 DAYS · START = 100 | YOUR GUESS · -1 … +1 | +0.40 | LOOSE | LOCK GUESS | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "frame3": "3 · Karar anı · Train › Lessons · ölçüm açık | 14:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 1/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BTC · PAXG | HIT | -1 | -0.5 | 0 | +0.5 | +1 | you | measured | 15 DAYS | +0.02 | 30 DAYS | +0.56 | 90 DAYS | -0.16 | 120 DAYS | +0.11 | AVERAGE OF FOUR | +0.13 | ZONE | LOOSE | YOUR GUESS | +0.40 · LOOSE | GAP | 0.27 | 2026-07-16 → 2026-11-12 · 120 closed days | BTC · PAXG · locked 14:51 | FUN | TRAIN"
+  },
+  {
+    "name": "pilot-p10",
+    "lang": "tr",
+    "width": 375,
+    "overflowX": 0,
+    "panel": "2 · Canlı oyun · gerçekten çalışır | 14:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 1/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BİRİNCİ COIN | i | BTC | ETH | SOL | İKİNCİ COIN | ETH | SOL | XRP | DOGE | BNB | PAXG | BTC — · PAXG — | — BTC | — PAXG | 120 GÜN · BAŞLANGIÇ = 100 | TAHMİNİN · -1 … +1 | +0,40 | GEVŞEK | TAHMİNİ KİLİTLE | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "frame3": "3 · Karar anı · Train › Lessons · ölçüm açık | 14:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 2/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BTC · PAXG | İSABET | -1 | -0,5 | 0 | +0,5 | +1 | sen | ölçülen | 15 GÜN | +0,02 | 30 GÜN | +0,56 | 90 GÜN | -0,16 | 120 GÜN | +0,11 | DÖRDÜNÜN ORTALAMASI | +0,13 | BÖLGE | GEVŞEK | TAHMİNİN | +0,40 · GEVŞEK | FARK | 0,27 | 2026-07-16 → 2026-11-12 · kapanmış 120 gün | BTC · PAXG · kilitlendi 14:51 | FUN |"
+  },
+  {
+    "name": "pilot-p10",
+    "lang": "en",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "2 · Canlı oyun · gerçekten çalışır | 14:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 2/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | FIRST COIN | i | BTC | ETH | SOL | SECOND COIN | ETH | SOL | XRP | DOGE | BNB | PAXG | BTC — · PAXG — | — BTC | — PAXG | 120 DAYS · START = 100 | YOUR GUESS · -1 … +1 | +0.40 | LOOSE | LOCK GUESS | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "frame3": "3 · Karar anı · Train › Lessons · ölçüm açık | 14:51 | ●●● ▲ ▮ | LIVE DATA · VIRTUAL $ | ROUND 1 · 3/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BTC · PAXG | HIT | -1 | -0.5 | 0 | +0.5 | +1 | you | measured | 15 DAYS | +0.02 | 30 DAYS | +0.56 | 90 DAYS | -0.16 | 120 DAYS | +0.11 | AVERAGE OF FOUR | +0.13 | ZONE | LOOSE | YOUR GUESS | +0.40 · LOOSE | GAP | 0.27 | 2026-07-16 → 2026-11-12 · 120 closed days | BTC · PAXG · locked 14:51 | FUN | TRAIN"
+  },
+  {
+    "name": "pilot-p10",
+    "lang": "tr",
+    "width": 1500,
+    "overflowX": 0,
+    "panel": "2 · Canlı oyun · gerçekten çalışır | 14:51 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 3/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BİRİNCİ COIN | i | BTC | ETH | SOL | İKİNCİ COIN | ETH | SOL | XRP | DOGE | BNB | PAXG | BTC $69.337,94 · PAXG $3.881,79 | — BTC | — PAXG | 120 GÜN · BAŞLANGIÇ = 100 | TAHMİNİN · -1 … +1 | +0,40 | GEVŞEK | TAHMİNİ KİLİTLE | FUN | TRAIN | KEYBOARD | SIGNAL | PRO",
+    "frame3": "3 · Karar anı · Train › Lessons · ölçüm açık | 14:52 | ●●● ▲ ▮ | CANLI VERİ · SANAL $ | TUR 1 · 4/5 | LESSONS | DŌJŌ | TRAIN | LESSONS | PATHS | MASTERCLASS | TRUE MIND | TUTORIALS | PROGRESS | BTC · PAXG | İSABET | -1 | -0,5 | 0 | +0,5 | +1 | sen | ölçülen | 15 GÜN | +0,02 | 30 GÜN | +0,56 | 90 GÜN | -0,16 | 120 GÜN | +0,11 | DÖRDÜNÜN ORTALAMASI | +0,13 | BÖLGE | GEVŞEK | TAHMİNİN | +0,40 · GEVŞEK | FARK | 0,27 | 2026-07-16 → 2026-11-12 · kapanmış 120 gün | BTC · PAXG · kilitlendi 14:51 | FUN |"
+  }
+]
