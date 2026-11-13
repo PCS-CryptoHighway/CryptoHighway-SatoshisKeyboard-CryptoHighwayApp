@@ -276,7 +276,7 @@ export function CallBody(p: ImpulseViewProps & { round: Round; live: boolean; w:
   const k = kap(secim, isVoid, reason, resultPath, num(t.result?.j), candles, recordWait, p.setup.m)
   const tw = useTrainWords()
   return (
-    <div className="flex flex-col gap-2" data-p16-call={live ? 'live' : 'frozen'}>
+    <div className="flex flex-col gap-2" data-p16-call={live ? 'open' : 'frozen'}>
       <div className="flex items-center gap-2">
         <span className="min-w-0 truncate text-sm text-fg">{g ? callTitle(g.yon, g.sym, w) : '—'}</span>
         <span className="flex-1" />

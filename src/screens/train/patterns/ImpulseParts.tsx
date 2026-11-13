@@ -193,7 +193,7 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
         {head(k4.callsTitle, k4.roundBadge)}
         {grid(asHead(k4.pickColumns), true)}
         {k4.pickRows.map((r, i) => grid(r, false, `pick${i}`))}
-        {k4.summary.map((r, i) => row(r, `sum${i}`))}
+        {k4.totals.map((r, i) => row(r, `sum${i}`))}
         {k4.notes.map((n) => (
           <p key={n} className="text-xs text-amber-dim" data-p16-note>
             {n}
@@ -220,7 +220,7 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
         <span className="truncate text-xs text-fg">{k5.cardTitle}</span>
         {k5.card.map((s, i) =>
           s.wide ? (
-            // Pilot `.genis` (:828): the value under its label, full line — TR «HAYIR · tembel seçimin üstünde değil» does not fit one line.
+            // Pilot `.genis` (:828): the value under its label, full line — the TR «NO · …» line does not fit one line.
             <div key={`card${i}`} className="flex flex-col gap-0.5" data-p16-wide>
               <span className={LABEL}>{s.label}</span>
               <span className={`text-xs ${KROLE_TEXT[s.value.role]}`}>{s.value.text}</span>

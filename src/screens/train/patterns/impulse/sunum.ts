@@ -7,7 +7,7 @@
 // the server's `karne` / `onizleme`. Here: format, order (the three symbols' last impulses newest first) and the role.
 // THE ONE DISPLAY EXCEPTION (pilot :713-715 «✓», the same as iOS): a ✓ on «this candle»'s row = the server's measure ≥ the
 // lesson's threshold constant (`RANGE_K` · `VOL_K` strictly > · `BODY_MIN`). Display only — the server opens the call.
-import { fmtNumber, fmtPercent, fmtPrice, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
 import { reader, type ItkiOlcu, type ItkiSatiri } from '../../../../api/train-sozlesme'
 import { ratePercent } from '../../ledger/sunum'
 import { appWords, clock, type Words } from '../flow/sunum'
@@ -32,7 +32,7 @@ export const short = (s: string) => (s.endsWith('USDT') && s.length > 4 ? s.slic
 /** The side arrow (pilot `dirL`): + ↑ · − ↓ · 0 "". */
 export const arrow = (yon: number) => (yon > 0 ? '↑' : yon < 0 ? '↓' : '')
 /** A multiple (pilot `xK`, KARAR 62 c): two digits + ASCII x — EN 1.53x · TR 1,53x. */
-export const times = (x: number, lang: MoneyLang) => (Number.isFinite(x) ? `${fmtNumber(x, lang, { min: 2, max: 2 })}x` : DASH)
+export const times = (x: number, lang: MoneyLang) => (Number.isFinite(x) ? fmtMultiplier(x, lang, { min: 2, max: 2 }) : DASH)
 /** The body percent (pilot `pc0`; the server gives 0–100): EN 71% · TR %71. */
 export const bodyText = (p: number, lang: MoneyLang) => (Number.isFinite(p) ? fmtPercent(p, lang, { min: 0, max: 0 }) : DASH)
 /** «n/m» (pilot `after+'/'+M`). */
@@ -77,7 +77,7 @@ export function measureRows(o: Measure | null, rangeK: number | null, volK: numb
     govde: bodyText(o.govdeYuzdesi, lang),
     aralikTik: rangeK != null && o.aralikBirim >= rangeK,
     hacimTik: volK != null && o.hacimKati > volK,
-    govdeTik: bodyMin != null && o.govdeYuzdesi >= bodyMin * 100,
+    govdeTik: bodyMin != null && o.govdeYuzdesi >= ratePercent(bodyMin),
   }
 }
 /** The call card's three measures (no ✓, pilot :672). */
@@ -269,7 +269,7 @@ export type Frame4 = {
   roundBadge: string
   pickColumns: string[]
   pickRows: Cell[][]
-  summary: KRow[]
+  totals: KRow[]
   notes: string[]
   marketTitle: string
   marketBadge: string
@@ -330,7 +330,7 @@ export function frame4(k: Raw, market: Raw | null, place: { turNo: number; yer: 
     roundBadge,
     pickColumns: [w.t('ikiplan.secimin'), 'N', w.t('p10.isabet'), w.t('p10.iska')],
     pickRows,
-    summary: [
+    totals: [
       { label: w.t('p10.isabetOrani'), value: hitRate(k, l) },
       { label: w.t('durum.void'), value: voidN != null && voidN > 0 ? { text: whole(voidN, l), role: 'soluk' } : EMPTY },
     ],
@@ -361,7 +361,7 @@ export function frame5(k: Raw, w: Words): Frame5 {
     title: w.t('p16.karne.baslik'),
     triple: [
       { label: w.t('p10.karne.puanlanan'), value: say(scored, 'metin') },
-      // colour = correctness (P09 AÇIK-2 · P10): no hits, no gain colour
+      // colour = correctness (P09 ACIK-2 · P10): no hits, no gain colour
       { label: w.t('p10.karne.isabetin'), value: say(hits, (hits ?? 0) > 0 ? 'kazanc' : 'metin') },
       { label: w.t('p10.karne.tembel'), value: say(lazyHits, 'vurgu') },
     ],
@@ -377,8 +377,8 @@ export function frame5(k: Raw, w: Words): Frame5 {
   }
 }
 
-/** SHARE: the server's 0–1 ratio → % (pilot `pc0`, 0 digits; EN 30% · TR %30). None / out of range → «—». The one unit
- *  conversion is here (P10 `isabetOrani` precedent). */
+/** SHARE: the server's 0–1 ratio → % (pilot `pc0`, 0 digits; EN 30% · TR %30). None / out of range → «—». The unit
+ *  conversion is the shared `ratePercent` (P10 `isabetOrani` precedent; the ✓'s BODY_MIN ratio is the other one). */
 export function shareCell(v: unknown, lang: MoneyLang): Cell {
   if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1) return EMPTY
   return { text: fmtPercent(ratePercent(v), lang, { min: 0, max: 0 }), role: 'soluk' }

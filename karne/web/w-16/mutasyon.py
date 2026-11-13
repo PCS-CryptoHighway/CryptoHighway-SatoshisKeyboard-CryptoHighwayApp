@@ -21,7 +21,7 @@ P = "src/screens/train/patterns/ImpulseParts.tsx"
 MUTATIONS = [
     ("I-A", "RED", "short drops a lone USDT", None, None, [(S, "s.endsWith('USDT') && s.length > 4 ?", "s.endsWith('USDT') ?")]),
     ("I-B", "RED", "arrow of 0 is up", None, None, [(S, "(yon > 0 ? '↑' : yon < 0 ? '↓' : '')", "(yon >= 0 ? '↑' : '↓')")]),
-    ("I-C", "RED", "multiple with free digits", None, None, [(S, "fmtNumber(x, lang, { min: 2, max: 2 })}x", "fmtNumber(x, lang, { min: 0, max: 2 })}x")]),
+    ("I-C", "RED", "multiple with free digits", None, None, [(S, "fmtMultiplier(x, lang, { min: 2, max: 2 })", "fmtMultiplier(x, lang, { min: 0, max: 2 })")]),
     ("I-D", "RED", "body with one digit", None, None, [(S, "fmtPercent(p, lang, { min: 0, max: 0 }) : DASH)", "fmtPercent(p, lang, { min: 1, max: 1 }) : DASH)")]),
     ("I-E", "RED", "mode: call before a failed read", None, None, [(S, "  if (readFailed) return 'cevrimdisi'\n  if (callOn) return 'cagri'\n", "  if (callOn) return 'cagri'\n  if (readFailed) return 'cevrimdisi'\n")]),
     ("I-F", "RED", "mode: no watch = warming up", None, None, [(S, "  if (!watchOn) return 'cevrimdisi'\n", "  if (!watchOn) return 'isinma'\n")]),
@@ -30,7 +30,7 @@ MUTATIONS = [
     ("I-I", "RED", "tab: measure role amber", None, None, [(S, "(t.kind === 'olcu' ? 'veri' : t.kind === 'yok' ? 'soluk' : 'amber')", "(t.kind === 'yok' ? 'soluk' : 'amber')")]),
     ("I-J", "RED", "✓ volume at equality", None, None, [(S, "volK != null && o.hacimKati > volK", "volK != null && o.hacimKati >= volK")]),
     ("I-K", "RED", "✓ range strict", None, None, [(S, "rangeK != null && o.aralikBirim >= rangeK", "rangeK != null && o.aralikBirim > rangeK")]),
-    ("I-L", "RED", "✓ body: the ratio not in percent", None, None, [(S, "o.govdeYuzdesi >= bodyMin * 100", "o.govdeYuzdesi >= bodyMin")]),
+    ("I-L", "RED", "✓ body: the ratio not in percent", None, None, [(S, "o.govdeYuzdesi >= ratePercent(bodyMin)", "o.govdeYuzdesi >= bodyMin")]),
     ("I-M", "RED", "✓ without a constant (made-up threshold)", None, None, [(S, "aralikTik: rangeK != null && o.aralikBirim >= rangeK", "aralikTik: o.aralikBirim >= (rangeK ?? 1.5)")]),
     ("I-N", "RED", "last impulses oldest first", None, None, [(S, "rows.flat().sort((a, b) => b.mumMs - a.mumMs).slice(0, 3)", "rows.flat().sort((a, b) => a.mumMs - b.mumMs).slice(0, 3)")]),
     ("I-O", "RED", "last impulses not cut at 3", None, None, [(S, "rows.flat().sort((a, b) => b.mumMs - a.mumMs).slice(0, 3)", "rows.flat().sort((a, b) => b.mumMs - a.mumMs).slice(0, 4)")]),

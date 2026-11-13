@@ -231,8 +231,8 @@ describe('T1b frames 4-5 = iOS probe karneVeDefter (the Server\'s own ara / bitt
     expect(k4.pickRows[3]).toEqual([h('FAILS', 'metin'), h('1', 'metin'), h('0', 'veri'), h('1', 'zarar')])
     expect(k4.pickRows[4]).toEqual([h('NO CHOICE', 'soluk'), h('1', 'soluk'), EMPTY, EMPTY])
     expect(k4.pickRows).toHaveLength(5)
-    expect(k4.summary[0]).toEqual({ label: 'HIT RATE', value: h('2/4', 'metin') })
-    expect(k4.summary[1]).toEqual({ label: 'VOID · NO DATA', value: h('1', 'soluk') })
+    expect(k4.totals[0]).toEqual({ label: 'HIT RATE', value: h('2/4', 'metin') })
+    expect(k4.totals[1]).toEqual({ label: 'VOID · NO DATA', value: h('1', 'soluk') })
     expect(k4.notes).toHaveLength(3)
     expect(k4.notes[0]).toBe('VOID: the exchange record for its candles never came. No score.')
     expect(k4.notes.at(-1)).toBe('Grey rows: time ran out. Not counted toward the round.')
@@ -287,7 +287,7 @@ describe('T1b frames 4-5 = iOS probe karneVeDefter (the Server\'s own ara / bitt
     const broken = { puanlanan: '6', kazandi: true, secim: [] }
     expect(frame5(broken, EN).done).toBe(false)
     expect(frame4(broken, null, null, null, null, EN).pickRows[0]![1]).toEqual(EMPTY)
-    expect(frame4(broken, null, null, null, null, EN).summary[0]!.value).toEqual(EMPTY)
+    expect(frame4(broken, null, null, null, null, EN).totals[0]!.value).toEqual(EMPTY)
   })
   it('the orders = pilot PATHS + none / + U; the preview\'s market part flat (iOS piyasaOku)', () => {
     expect([...PICK_ORDER]).toEqual(['DOGRUDAN', 'GERI_TEST', 'DINLENME', 'BASARISIZ', 'YOK'])
@@ -372,8 +372,9 @@ describe('T4 doctrine', () => {
     // The ✓ is the one display exception (iOS + pilot): a comparison against the lesson's constants only.
     expect(/export function measureRows[\s\S]*?\n\}/.exec(pure)![0]).toMatch(/rangeK != null && o\.aralikBirim >= rangeK/)
     expect(/export function measureRows[\s\S]*?\n\}/.exec(pure)![0]).toMatch(/volK != null && o\.hacimKati > volK/)
-    // The one unit conversion: the server's 0-1 share → percent, in shareCell only.
-    expect(pure.match(/ratePercent\(/g)).toHaveLength(1)
+    // The unit conversions: the server's 0-1 share → percent (shareCell) and the ✓'s BODY_MIN ratio, both the shared ratePercent.
+    expect(pure.match(/ratePercent\(/g)).toHaveLength(2)
+    expect(pure).toContain('o.govdeYuzdesi >= ratePercent(bodyMin)')
   })
   it('the countdown is display only; the keys are never locked by the local clock; WINDOW_CLOSED from the server', () => {
     expect(view).toMatch(/const open = live && !p\.busy && g\?\.yol == null/)
@@ -428,7 +429,7 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     const h = draw('en', f)
     const t = textOf(h)
     expect(h).toContain('data-p16-mode="cagri"')
-    expect(h).toContain('data-p16-call="live"')
+    expect(h).toContain('data-p16-call="open"')
     expect(h).toContain('!border-gold')
     expect(t).toContain(`IMPULSE ${arrow(g.yon)} ${short(g.sym)}`)
     expect(h).toMatch(/data-p16-left="true"[^>]*>0:37</)
