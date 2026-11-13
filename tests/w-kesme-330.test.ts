@@ -250,8 +250,10 @@ const ADDED_546: Readonly<Record<string, readonly string[]>> = {
 const ADDED_576: readonly string[] = ['terminalScreen.json', 'liveTerminal.json', 'livePlay.json', 'liveAccount.json']
 // X151-web: the Open Source Licenses page title and intro (account; the EN intro carries a straight ').
 const ADDED_X151: readonly string[] = ['legal.licenses', 'legal.licensesIntro']
+// X197-web (Onay 279): the licenses page's origin label `font` (account; «yazı tipi» in TR).
+const ADDED_X197: readonly string[] = ['legal.licensesKind.font']
 const ADDED_X78 = (f: string, k: string) =>
-  (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k) || (k === 'feed.lastTrade' && ADDED_576.includes(f)) || (f === 'account.json' && ADDED_X151.includes(k))
+  (f === 'community.json' && k === 'span.dhm') || !!ADDED_X92[f]?.test(k) || !!ADDED_546[f]?.includes(k) || (k === 'feed.lastTrade' && ADDED_576.includes(f)) || (f === 'account.json' && (ADDED_X151.includes(k) || ADDED_X197.includes(k)))
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)

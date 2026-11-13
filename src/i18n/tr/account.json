@@ -169,6 +169,7 @@
   "legal.privacy": "Gizlilik Politikası",
   "legal.licenses": "Açık Kaynak Lisansları",
   "legal.licensesIntro": "Bu uygulama açık kaynak yazılım içerir. Her bileşenin lisansı ve telif hakkı bildirimi aşağıda yer alır.",
+  "legal.licensesKind.font": "yazı tipi",
   "lfa.laser.yieldTitle": "Laser Verimi",
   "lfa.laser.claim": "LASER VERİMİNİ TOPLA",
   "lfa.laser.rate": "SAATTE {{rate}}",

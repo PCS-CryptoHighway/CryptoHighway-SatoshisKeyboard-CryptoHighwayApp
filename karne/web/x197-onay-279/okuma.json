@@ -1,0 +1,16 @@
+{
+  "kaynak": "ONAY-279-ONERI-2026-11-13.md (proje kökü; öneri + bağımsız TR okuması, Fable alt ajan) + orkestra bf459be8 2026-11-13 17:5x «Onay 279: …» (KARAR 16)",
+  "anlik": "f651f5c",
+  "not": "Onay 279: lisans sayfası köken etiketleri. bundled → GÖMÜLÜ (iOS + RN) · notice → TELİF BİLDİRİMİ (RN; okuma DÜZELT: çıplak «bildirim» üründe push rolünde) · font → yazı tipi (web; büyük harfli yüzeyde YAZI TİPİ). npm · css · SPM · Maven teknik ad, kalır (KARAR 121 a·d). Web yalnız font'u gösterir; EN değer üretecin baytı (EN sayfa bayt bayt aynı). Onay önceden verildi → satır web defterine hiç girmedi ({}).",
+  "satirlar": [
+    {
+      "id": "account:legal.licensesKind.font",
+      "hukum": "ONAY",
+      "en": "font",
+      "tr": "yazı tipi",
+      "sha256": "47b493352c9a",
+      "sha256_en": "795ea3efa43d",
+      "okuma": "madde 3 UYGUN (bağımsız okuma); orkestra Onay 279"
+    }
+  ]
+}

@@ -95,8 +95,13 @@ const record481 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne
 // gone.
 const record278 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/x151-onay-278/okuma.json'), 'utf8')) as { satirlar: Row[] }
 
-/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475), or TR read 124 (Blok 481), or TR read 278 (X151-web). */
+// X197-web (2026-11-13): Onay 279 (ONAY-279-ONERI-2026-11-13.md: the proposal + an independent TR read; the orchestra's
+// «Onay 279» message) approved the licenses page's origin label `font` → «yazı tipi» before it was written:
+// karne/web/x197-onay-279/okuma.json; the row never entered the ledger.
+const record279 = JSON.parse(readFileSync(join(import.meta.dirname, '../../karne/web/x197-onay-279/okuma.json'), 'utf8')) as { satirlar: Row[] }
+
+/** Listed now, or listed by its writer and approved by the Blok 168 reading or TR reads 28/29/41/45/55/57/58/59/60/61/65, or its iOS/Server twin's read (Blok 401, 435-W, 436-W, 471), or TR read 120 (Blok 475), or TR read 124 (Blok 481), or TR read 278 (X151-web), or Onay 279 (X197-web). */
 export function listedOrRead(ns: string, k: string): boolean {
   const id = `${ns}:${k}`
-  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar, ...record278.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
+  return (current[ns] ?? []).includes(k) || [...record.satirlar, ...record29.satirlar, ...record41.satirlar, ...record45.satirlar, ...record55.satirlar, ...record57.satirlar, ...record58.satirlar, ...record59.satirlar, ...record60.satirlar, ...record61.satirlar, ...record65.satirlar, ...record401.satirlar, ...record435.satirlar, ...record436.satirlar, ...record471.satirlar, ...record475.satirlar, ...record481.satirlar, ...record278.satirlar, ...record279.satirlar].some((r) => r.id === id && r.hukum === 'ONAY')
 }

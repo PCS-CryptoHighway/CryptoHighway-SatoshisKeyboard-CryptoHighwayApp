@@ -12,6 +12,13 @@ import { useTranslation } from '../i18n'
 // phone — a paragraph flows (`p`), a numbered/bulleted clause flows with a hanging indent beside its marker (`m`), a
 // table, a centred heading or an address stays as written (`v`, its common indent removed), a rule line (`c`) is
 // clipped. Indents are spaces.
+
+// X197 (Onay 279): the origin label beside each name. The data keeps the generator's bytes (`npm` · `css` · `font`);
+// a label with a word in the app's language is shown in it and carries that `lang` (the list around it is `lang="en"`).
+// `npm` and `css` are the tools' own names and stay as written (KARAR 121 a·d); a label not in KIND_KEYS (a new kind)
+// stays as written too, and the X197 test turns red until it is named here. EN shows the data byte for byte.
+export const KIND_KEYS = ['font'] as const
+const isKindKey = (tur: string): tur is (typeof KIND_KEYS)[number] => (KIND_KEYS as readonly string[]).includes(tur)
 type Block = { t: 'p'; g: number; i: number; x: string } | { t: 'm'; g: number; m: string; x: string } | { t: 'v'; x: string; c?: boolean }
 type Part = { bloklar: Block[] } | { ortak: string }
 type Component = { ad: string; surum: string; lisans: string; tur: string; parcalar: Part[] }
@@ -67,7 +74,12 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 }
 
 export function Licenses() {
-  const { t } = useTranslation('account')
+  const { t, i18n } = useTranslation('account')
+  const kind = (tur: string): { label: string; lang?: string } => {
+    if (!isKindKey(tur)) return { label: tur }
+    const label = t(`legal.licensesKind.${tur}`)
+    return label === tur ? { label } : { label, lang: i18n.language }
+  }
   return (
     <div className="min-h-dvh">
       <AppBar />
@@ -85,7 +97,9 @@ export function Licenses() {
                     <span className="min-w-0 break-all font-bold text-amber">{c.ad}</span>
                     <span className="text-amber-dim tabular-nums">{c.surum}</span>
                     <span className="text-amber-dim">{c.lisans}</span>
-                    <span className="text-[10px] tracking-[0.15em] text-amber-dim/70">{c.tur}</span>
+                    <span className="text-[10px] tracking-[0.15em] text-amber-dim/70" lang={kind(c.tur).lang}>
+                      {kind(c.tur).label}
+                    </span>
                   </summary>
                   <div className="space-y-2 pb-3">
                     {c.parcalar.map((p, i) =>
