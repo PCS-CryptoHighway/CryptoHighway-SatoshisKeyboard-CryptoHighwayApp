@@ -61,6 +61,7 @@ import {
   type WatchRow,
   type Words,
 } from './flow/sunum'
+import { clearChoice, readChoice, writeChoice } from './flow/secim'
 
 function useInFront(): boolean {
   const [f, setF] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
@@ -99,7 +100,8 @@ function Akis({ lesson, campaign, player }: PatternProps) {
   const watch = readWatch(campaign.watch?.p18Izleme)
   const open = campaign.state === 'ACIK'
   const active = g?.etkinKart ?? null
-  const [selected, setSelected] = useState<string | null>(null)
+  // X210: the NEXT choice comes back from this run's local record on a reload (before the first card by itself).
+  const [selected, setSelected] = useState<string | null>(() => readChoice(campaign.id, open, setup.symbols))
   const [busy, setBusy] = useState(false)
   const [openFailure, setOpenFailure] = useState<TrainFailure | null>(null)
   const [pickFailure, setPickFailure] = useState<TrainFailure | null>(null)
@@ -111,6 +113,12 @@ function Akis({ lesson, campaign, player }: PatternProps) {
   const tried = useRef(new Set<number>())
   const tries = useRef(new Map<number, number>())
   const busyRef = useRef(false)
+
+  // X210: written as the choice changes while the run is open; removed once this run is no longer open.
+  useEffect(() => {
+    if (selected != null && open) writeChoice(campaign.id, selected)
+  }, [selected, open, campaign.id])
+  useEffect(() => clearChoice(campaign.id, open), [campaign.id, open])
 
   // The window clock: `win` turns at each window start (sleeps to the next one, at most 60 s).
   useEffect(() => {

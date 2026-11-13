@@ -1,6 +1,7 @@
 // TRAIN · P18 `akis` parts — the web twins of iOS SKP18FarkSeridi (the cumulative delta strip, SVG), SKP18PiyasaTablosu
 // (frame 4 «Market readings», drawn from the server's preview) and SKP18Karnesi (frame 5, the round section of the
 // scorecard). Every number is the server's (flow/sunum.ts); these only draw.
+import { useEffect } from 'react'
 import { useTranslation } from '../../../i18n'
 import { lang } from '../parts'
 import type { PatternScorecardProps } from '../scorecard/byPattern'
@@ -24,6 +25,7 @@ import {
   type StripPoint,
   type Words,
 } from './flow/sunum'
+import { clearChoice } from './flow/secim'
 
 export const ROLE_TEXT: Readonly<Record<Role, string>> = { vurgu: 'text-amber', amber: 'text-gold', veri: 'text-data', zarar: 'text-ember', soluk: 'text-amber-dim', metin: 'text-fg', kazanc: 'text-amber' }
 const LABEL = 'truncate text-[10px] tracking-[0.15em] text-amber-dim'
@@ -100,6 +102,8 @@ export function MarketTable({ preview, w }: { preview: Preview | null; w: Words 
  *  period line. The lesson part shows only through its sentence (its title word is not in the catalog). */
 export function P18Scorecard({ campaign, scorecard }: PatternScorecardProps) {
   const w = useWords()
+  // X210: a finished run shows this scorecard, not the pattern — its NEXT choice record goes here too.
+  useEffect(() => clearChoice(campaign.id, campaign.state === 'ACIK'), [campaign.id, campaign.state])
   return <P18ScorecardView scorecard={scorecard} open={campaign.state === 'ACIK'} w={w} />
 }
 export function P18ScorecardView({ scorecard, open, w }: { scorecard: Record<string, unknown>; open: boolean; w: Words }) {

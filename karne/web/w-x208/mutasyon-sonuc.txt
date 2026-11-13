@@ -18,9 +18,11 @@ P    X211 one digit                               expect=RED   result=RED    HEL
 Q    X211 measure row back to 0...1               expect=RED   result=RED    HELD  Tests  2 failed | 51 passed (53)
 R    X211 zero body signed                        expect=RED   result=RED    HELD  Tests  2 failed | 51 passed (53)
 S    X212 clears with nothing drawn               expect=RED   result=RED    HELD  Tests  1 failed | 52 passed (53)
-U    X212 keeps the error line                    expect=RED   result=RED    HELD  Tests  1 failed | 52 passed (53)
+U    X212 keeps the error line                    NOT APPLIED
 V    X212 not on a key change                     expect=RED   result=RED    HELD  Tests  1 failed | 52 passed (53)
+W    X212 old axis numbers stay                   expect=RED   result=RED    HELD  Tests  1 failed | 52 passed (53)
+X    X212 axis not re-formed                      expect=RED   result=RED    HELD  Tests  1 failed | 52 passed (53)
 C1   control: a comment                           expect=GREEN result=GREEN  HELD  Tests  53 passed (53)
 M0'  restored                                     expect=GREEN result=GREEN  Tests  53 passed (53)
 tree after run: clean
-HELD 22/22 · MISSED 0
+HELD 23/24 · MISSED 1

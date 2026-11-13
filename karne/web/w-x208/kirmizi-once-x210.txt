@@ -1,0 +1,3 @@
+Error: Cannot find module '../src/screens/train/patterns/flow/secim' imported from ./tests/w-x210-p18-secim.test.ts
+ Test Files  1 failed (1)
+      Tests  no tests

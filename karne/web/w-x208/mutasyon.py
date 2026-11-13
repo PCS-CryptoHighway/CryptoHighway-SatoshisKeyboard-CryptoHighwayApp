@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# X208-web + X211-web + X212-web mutation run: each mutant breaks one rule in src; the targeted tests must turn RED (C1 is a
+# X208-web + X211-web + X212-web + X210-web mutation run: each mutant breaks one rule in src; the targeted tests must turn RED (C1 is a
 # comment, must stay GREEN). The tree must be clean before and after. Usage: python3 karne/web/w-x208/mutasyon.py
 import shutil
 import subprocess
@@ -9,6 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 T = "tests/w-x208-x211-x212.test.ts"
 T18 = "tests/w-train-p18.test.ts"
+T210 = "tests/w-x210-p18-secim.test.ts"
+FL = "src/screens/train/patterns/Flow.tsx"
+FP = "src/screens/train/patterns/FlowParts.tsx"
+SC = "src/screens/train/patterns/flow/secim.ts"
 AX = "src/components/charts/axis.ts"
 TC = "src/screens/train/chart/TrainChart.tsx"
 PC = "src/screens/terminal/PriceChart.tsx"
@@ -35,16 +39,29 @@ M = [
     ("Q", "RED", "X211 measure row back to 0...1", [(FS, "    fark: deltaShare(o.dX, lang),", "    fark: fmtPercent(ratePercent(o.dX), lang, { min: 0, max: 1 }),")]),
     ("R", "RED", "X211 zero body signed", [(FS, "const sign = /[1-9]/.test(fmtNumber(Math.abs(p), lang, d)) ? (p < 0 ? '-' : '+') : ''", "const sign = p !== 0 ? (p < 0 ? '-' : '+') : ''")]),
     ("S", "RED", "X212 clears with nothing drawn", [(CS, "drawn > 0 && loadedKey !== key", "loadedKey !== key")]),
-    ("U", "RED", "X212 keeps the error line", [(TC, "    setLoaded(false)\n    setNote(null)\n    draw(true)\n  }, [key])", "    setNote(null)\n    draw(true)\n  }, [key])")]),
+    ("U", "RED", "X212 keeps the error line", [(TC, "    setLoaded(false)\n    setNote(null)\n    // the old coin's", "    setNote(null)\n    // the old coin's")]),
     ("V", "RED", "X212 not on a key change", [(TC, "    draw(true)\n  }, [key])", "    draw(true)\n  }, [])")]),
     ("W", "RED", "X212 old axis numbers stay", [(TC, "    chartRef.current?.applyOptions({ localization: { priceFormatter: blankAxis } })\n", "")]),
     ("X", "RED", "X212 axis not re-formed", [(TC, "    axisRef.current = null\n    draw(true)\n  }, [key])", "    draw(true)\n  }, [key])")]),
+    ("Y1", "RED", "X210 another run's choice read", [(FS, "return k && k.run === runId && symbols.includes(k.sym) ? k.sym : null", "return k && symbols.includes(k.sym) ? k.sym : null")]),
+    ("Y2", "RED", "X210 read on a closed run", [(FS, "const k = runOpen && record != null ? splitRecord(record) : null", "const k = record != null ? splitRecord(record) : null")]),
+    ("Y3", "RED", "X210 symbol outside SYMS", [(FS, "return k && k.run === runId && symbols.includes(k.sym) ? k.sym : null", "return k && k.run === runId ? k.sym : null")]),
+    ("Y4", "RED", "X210 split at the first bar", [(FS, "const i = r.lastIndexOf('|')", "const i = r.indexOf('|')")]),
+    ("Y5", "RED", "X210 removes another run's record", [(FS, "return k == null ? true : !runOpen && k.run === runId", "return k == null ? true : !runOpen")]),
+    ("Y6", "RED", "X210 unreadable record kept", [(FS, "return k == null ? true : !runOpen && k.run === runId", "return k == null ? false : !runOpen && k.run === runId")]),
+    ("Y7", "RED", "X210 removed while the run is open", [(FS, "return k == null ? true : !runOpen && k.run === runId", "return k == null ? true : k.run === runId")]),
+    ("Y8", "RED", "X210 screen starts empty", [(FL, "useState<string | null>(() => readChoice(campaign.id, open, setup.symbols))", "useState<string | null>(null)")]),
+    ("Y9", "RED", "X210 written on a closed run", [(FL, "if (selected != null && open) writeChoice(campaign.id, selected)", "if (selected != null) writeChoice(campaign.id, selected)")]),
+    ("Y10", "RED", "X210 screen never removes it", [(FL, "  useEffect(() => clearChoice(campaign.id, open), [campaign.id, open])\n", "")]),
+    ("Y11", "RED", "X210 scorecard never removes it", [(FP, "  useEffect(() => clearChoice(campaign.id, campaign.state === 'ACIK'), [campaign.id, campaign.state])\n", "")]),
+    ("Y12", "RED", "X210 record without the run", [(SC, "localStorage.setItem(CHOICE_KEY, choiceRecord(runId, symbol))", "localStorage.setItem(CHOICE_KEY, symbol)")]),
+    ("Y13", "RED", "X210 throwing storage crashes", [(SC, "    return localStorage.getItem(CHOICE_KEY)\n  } catch {\n    return null\n  }", "    return localStorage.getItem(CHOICE_KEY)\n  } finally {\n  }")]),
     ("C1", "GREEN", "control: a comment", [(AX, "export const LABEL_PAD = 18", "// control\nexport const LABEL_PAD = 18")]),
 ]
 
 
 def run():
-    r = subprocess.run(["node", "node_modules/.bin/vitest", "run", "--project", "rules", "--maxWorkers=1", T, T18], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    r = subprocess.run(["node", "node_modules/.bin/vitest", "run", "--project", "rules", "--maxWorkers=1", T, T18, T210], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     line = next((l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip().startswith("Tests")), "Tests ?")
     return r.returncode == 0, line
 

@@ -260,6 +260,29 @@ export function bandText(pFlat: number | null, dFlat: number | null, w: Words): 
 }
 /** The watch's forming minute's cumulative delta; null (or a hole) «—». */
 export const formingText = (n: StripPoint | null | undefined, lang: MoneyLang) => (n?.birikimli == null ? DASH : `${n.birikimli > 0 ? '+' : ''}${fmtNumber(n.birikimli, lang, { min: 0, max: 2 })}`)
+/** X210 (iOS sk-x211 `SKP18Kapi.kayitliSecim` / `secimKaydiSilinir`, KARAR 155 b spirit: the player's choice is not wiped
+ *  silently): the NEXT choice survives a page reload while the run lasts — one slot local record "<runId>|<symbol>"
+ *  (the iOS key `SKKalipAkis.siradakiSecim`; the web keeps its `sk:` prefix so the demo reset clears it). */
+export const CHOICE_KEY = 'sk:p18.siradakiSecim'
+export const choiceRecord = (runId: string, symbol: string) => `${runId}|${symbol}`
+const splitRecord = (r: string): { run: string; sym: string } | null => {
+  const i = r.lastIndexOf('|')
+  if (i < 0) return null
+  const run = r.slice(0, i)
+  const sym = r.slice(i + 1)
+  return run && sym ? { run, sym } : null
+}
+/** Read back only for the SAME open run and a symbol of the lesson's `SYMS`; otherwise null (today's behaviour). */
+export function savedChoice(record: string | null, runId: string, runOpen: boolean, symbols: readonly string[]): string | null {
+  const k = runOpen && record != null ? splitRecord(record) : null
+  return k && k.run === runId && symbols.includes(k.sym) ? k.sym : null
+}
+/** Removed when it is this run's record and the run is no longer open; an unreadable record too; another run's never. */
+export function choiceRecordCleared(record: string | null, runId: string, runOpen: boolean): boolean {
+  if (record == null) return false
+  const k = splitRecord(record)
+  return k == null ? true : !runOpen && k.run === runId
+}
 /** X211 (iOS sk-x211 `SKP18Kapi.farkHanesi`; pilot P18-T095 `pcS(dX*100,0)`): DELTA · SHARE at a FIXED 0 digits — the old
  *  0…1 put «−13%» beside «−10.6%» in one role. */
 export const DELTA_DIGITS = 0
