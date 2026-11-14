@@ -58,7 +58,8 @@ describe('K1 · iOS and RN draw the origin label in capitals', () => {
 describe('K2 · the web label', () => {
   it('the element is CSS `uppercase` and keeps `lang` for a translated word; the bytes are unchanged', () => {
     const page = readFileSync(join(ROOT, 'src/screens/Licenses.tsx'), 'utf8')
-    expect(page).toContain(`<span className="${LABEL}" lang={kind(c.tur).lang}>`)
+    // X197b: a translated label also never splits (`whitespace-nowrap`), the capitals class stays on every label.
+    expect(page).toContain(`<span className={\`${LABEL}\${kind(c.tur).lang ? ' whitespace-nowrap' : ''}\`} lang={kind(c.tur).lang}>`)
     expect(page).not.toMatch(/toLocaleUpperCase|toUpperCase/)
     expect([...new Set(veri.bilesenler.map((b) => b.tur))].sort()).toEqual(['css', 'font', 'npm'])
     const en = JSON.parse(readFileSync(join(ROOT, 'src/i18n/en/account.json'), 'utf8')) as Record<string, string>
@@ -77,7 +78,8 @@ describe('K3 · what the reader sees', () => {
   // A CSS `uppercase` element is capitalised by its own language: its `lang`, else the nearest one (the list's "en").
   const seen = (h: string) =>
     [...h.matchAll(/<span class="([^"]*)"( lang="([a-z]+)")?>([^<]*)<\/span>/g)]
-      .filter((m) => m[1] === LABEL)
+      // X197b: a translated label (it has a lang) carries whitespace-nowrap too; every other one is LABEL exactly.
+      .filter((m) => m[1] === (m[3] ? `${LABEL} whitespace-nowrap` : LABEL))
       .map((m) => m[4]!.toLocaleUpperCase(m[3] ?? 'en'))
   const tally = (xs: string[]) => Object.fromEntries([...new Set(xs)].sort().map((x) => [x, xs.filter((y) => y === x).length]))
   const n = (tur: string) => veri.bilesenler.filter((b) => b.tur === tur).length

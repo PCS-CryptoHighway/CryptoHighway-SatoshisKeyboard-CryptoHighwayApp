@@ -6,7 +6,7 @@
 //      kind does not stay English silently.
 //   E2 KIND_KEYS' EN word is the data's byte (EN page byte for byte); TR is the Onay 279 byte, on record
 //      (karne/web/x197-onay-279/okuma.json), the ledger empty.
-//   E3 the page: TR shows «yazı tipi» with lang="tr" on every font row, npm/css as written without lang, «font» 0; EN
+//   E3 the page: TR shows «yazı tipi» with lang="tr" and whitespace-nowrap on every font row, npm/css as written without lang, «font» 0; EN
 //      shows every label exactly as before (no lang attribute); the list stays lang="en".
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -73,7 +73,8 @@ describe('E3 · the page', () => {
   it('TR: «yazı tipi» lang="tr" on every font row; npm and css as written, without lang; «font» 0', async () => {
     const h = await render('tr')
     expect(n('font')).toBeGreaterThan(0)
-    expect(count(h, `<span class="${LABEL}" lang="tr">yazı tipi</span>`)).toBe(n('font'))
+    // A translated label never splits (whitespace-nowrap); EN keeps the class as before.
+    expect(count(h, `<span class="${LABEL} whitespace-nowrap" lang="tr">yazı tipi</span>`)).toBe(n('font'))
     for (const k of TOOL_NAMES) expect(count(h, `<span class="${LABEL}">${k}</span>`), k).toBe(n(k))
     expect(count(h, `>font</span>`)).toBe(0)
     expect(h.match(/<div lang="en"/g)?.length).toBe(2)

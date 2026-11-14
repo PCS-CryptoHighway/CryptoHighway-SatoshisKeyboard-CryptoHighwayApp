@@ -18,6 +18,15 @@
 - **Ölçülemedi:** iOS'ta X212 eksen durumu (iOS karesi yok) · canlı P18 seferi (ders `denetimli`; kareler fikstür + canlı mum) · 120 Hz (başsız Chrome 60 Hz tavan; ölçüm ölçek değişiminde kare başına tek biçimleyici yazımı).
 - **İmleç:** hazır, iniş orkestrada. Bu ağaçta yeni iş yok.
 
+## 2026-11-13 · Web X197b — çevrilen köken etiketi bölünmez (`whitespace-nowrap`; RN ölçümünden aynı rol), X201 büyük harfiyle birlikte · dal `x197b-lisans-nowrap` (taban `origin/main` **8336561**, X201 üstüne yeniden kuruldu) · worktree `CryptoHighwayApp-x197b` · orkestra bf459be8 → 206fb836 → 196adbbb · **push yok** · ✅ hazır
+
+- **Neden:** RN emülatörde (411 px) «TELİF BİLDİRİMİ» 108 satırın 2'sinde satır sonunda ikiye bölündü («TELİF» | «BİLDİRİMİ», X177'nin taraklı satır türü). Aynı rol web'de iki sözcüklü «yazı tipi» (X201 sonrası ekranda «YAZI TİPİ»). Web'de bugün bölünen 0 (375 · 1440), kural yine de aynı roldeki her yerde.
+- **Onarım:** `Licenses.tsx` etiket sınıfı şablon: X201'in `uppercase …` dizisi her etikette aynen, çevrilen etiket (`lang` alan) ayrıca `whitespace-nowrap` alır; EN işaretlemesi X201'deki gibi. Yorum ASCII (`tests/info.test.ts` kuralı).
+- **X201 çakışması (rebase):** X201 aynı `<span>`'e `uppercase` ekledi → `src/screens/Licenses.tsx` iki taraflı birleştirildi (yorum + sınıf). X201 nöbeti (`tests/w-x201-koken-buyuk-harf.test.ts` K2/K3) ve mutasyon çapası (`karne/web/x201/mutasyon.py` SPAN) sınıf şablonuna uyarlandı: K2 şablonu birebir ister; K3 çevrilen etikette `LABEL whitespace-nowrap`, ötekinde yalnız `LABEL` ister.
+- **Kanıt:** `w-x201` + `w-x197` + `w-x151` + `info` 4 dosya **46/46** · tsc 0 · eslint 0 · mutasyon X201 **8/8 HELD** · X197 **14/14 HELD** (X-L «nowrap düşer») · tam vitest `--maxWorkers=4` **218 dosya · 2679 geçti · 1 atlandı · 2 kırmızı, ikisi de dal dışı:** (1) `w-x191-tpsl-kucukler` Y1 (orkestranın bildirdiği main kırmızısı; web oturumu 7a26b165 kapatıyor) · (2) `w-train-p18` T1a — iOS `origin/sk` bc9dd41d'deki `sk_p18_akis_probe.swift`'in sha'sı web çivisinden farklı (iOS X210 f77598fa / X211 8d6f8541 o dosyayı değiştirdi); bu dalın farkı yalnız lisans dosyaları (7 dosya).
+- **Kare** (`karne/web/x197-onay-279/`, X201 öncesi tabanda alındı): TR «yazı tipi»@tr ×2 tek satır, bölünme 0, taşma 0. X201 büyük harf kareleri `karne/web/x201/`.
+- **Deneyim:** animasyon/efekt — yok · ses/haptik — yok · anatomi — etiket bütün kalır · oynanış — yok.
+
 ## 2026-11-13 · Web X201 — lisans sayfasında köken etiketi büyük harf (iOS/RN `.t{text-transform:uppercase}` eşi) · dal `x201-koken-buyuk-harf` (taban `origin/main` 5529406) · worktree `CryptoHighwayApp-x201` · orkestra (karar: iOS kaynak, büyük harf) · **push yok, main'e orkestra alır**
 
 - **Neden:** rol kuralı — iOS `Resources/Lisanslar/lisanslar.html` ve RN `assets/lisanslar/lisanslar.html` etiketin baytını tutar («SPM», «bundled», «npm», «notice», «Maven») ve `.t{text-transform:uppercase;letter-spacing:.04em}` ile büyük harf çizer; iOS X197 (`sk-x197`) çevrilen etikete `lang` yazar ki büyük harf o dilin kuralıyla olsun. Web küçük harf çiziyordu.
