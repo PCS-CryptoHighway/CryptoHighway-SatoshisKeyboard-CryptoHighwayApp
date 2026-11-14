@@ -259,7 +259,16 @@ export function bandText(pFlat: number | null, dFlat: number | null, w: Words): 
   return w.t('p18.bant', { p1: fmtNumber(pFlat, w.lang, { min: 0, max: 2 }), p2: fmtNumber(ratePercent(dFlat), w.lang, { min: 0, max: 1 }) })
 }
 /** The watch's forming minute's cumulative delta; null (or a hole) «—». */
-export const formingText = (n: StripPoint | null | undefined, lang: MoneyLang) => (n?.birikimli == null ? DASH : `${n.birikimli > 0 ? '+' : ''}${fmtNumber(n.birikimli, lang, { min: 0, max: 2 })}`)
+/** X216 (iOS d2439be4 `SKP18Kapi.olusanHanesi` / `olusanMetni`): «This window» at a FIXED 2 digits (the role of BOUGHT / SOLD,
+ *  X196); signed as iOS `(v > 0 ? "+" : "") + SKSayi.sayi(v, hane: 2)` — a zero body is unsigned («0.00», never «-0.00»). */
+export const FORMING_DIGITS = 2
+export function formingText(n: StripPoint | null | undefined, lang: MoneyLang): string {
+  const v = n?.birikimli
+  if (v == null) return DASH
+  const d = { min: FORMING_DIGITS, max: FORMING_DIGITS }
+  const body = fmtNumber(Math.abs(v), lang, d)
+  return (v > 0 ? '+' : v < 0 && /[1-9]/.test(body) ? '-' : '') + body
+}
 /** X210 (iOS sk-x211 `SKP18Kapi.kayitliSecim` / `secimKaydiSilinir`, KARAR 155 b spirit: the player's choice is not wiped
  *  silently): the NEXT choice survives a page reload while the run lasts — one slot local record "<runId>|<symbol>"
  *  (the iOS key `SKKalipAkis.siradakiSecim`; the web keeps its `sk:` prefix so the demo reset clears it). */

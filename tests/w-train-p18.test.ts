@@ -67,8 +67,8 @@ const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 // a landed sk sha, not the moving origin/sk (an iOS landing turned this red on every web branch, 11-13: X200, X211/X210,
-// X216). bc9dd41d = X208 + X212 on top of X211 + X210 (the P18 files equal dd9a09f9). The next P18 web twin moves it.
-const REF = process.env.SK_IOS_P18_REF ?? 'bc9dd41d'
+// X216). 3870710f = X216 landed (web twin: w-x216-p18-hane). The next P18 web twin moves it.
+const REF = process.env.SK_IOS_P18_REF ?? '3870710f'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
@@ -104,11 +104,13 @@ describe(`T1 the pure gate = iOS probe sk_p18_akis_probe (iOS ${REF})`, () => {
     // farkPayi · secimKaydi · kayitliSecim · secimKaydiSilinir, SKP18Sunum's fark row and SKKalipAkis' choice record are
     // transcribed in w-x208-x211-x212 G2 (flow/sunum DELTA_DIGITS · deltaShare) and w-x210-p18-secim (savedChoice ·
     // choiceRecordCleared, flow/secim, Flow + P18Scorecard).
-    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('79cc280ea9ad')
+    // iOS 3870710f (X216 d2439be4): the probe's olusanMetni vectors, the P18-SAF olusanHanesi · olusanMetni and SKP18Sunum's
+    // «This window» value are transcribed in w-x216-p18-hane (flow/sunum FORMING_DIGITS · formingText).
+    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('ca2d366f63e9')
     expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('f80197080c19')
-    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('f5d4eaecd613')
+    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('a54dd7f3006c')
     const s = PARTS.indexOf('enum SKP18Sunum {')
-    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('b66a8b98cd31')
+    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('4b68ea92304a')
     expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Fark şeridi')))).toBe('43aee019675a')
     const a = MODELS.indexOf('// MARK: - akis (P18)')
     expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('73757ef1a5cc')
@@ -529,7 +531,7 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect([signedPercent(0, 'en'), signedPercent(-3.04, 'en'), signedPercent(0.04, 'en')]).toEqual(['0%', '-3%', '0%'])
     expect([shareText(0.3, 'en'), shareText(0.3, 'tr'), shareText(1.2, 'en'), shareText(null, 'en')]).toEqual(['30%', '%30', '—', '—'])
     expect([callRatio(30.2, 60), callRatio(-5, 60), callRatio(90, 60), callRatio(null, 60), callRatio(10, 0)]).toEqual([31 / 60, 0, 1, null, null])
-    expect([formingText({ dakikaMs: 1, birikimli: 5.5 }, 'en'), formingText({ dakikaMs: 1, birikimli: null }, 'en'), formingText(null, 'en')]).toEqual(['+5.5', '—', '—'])
+    expect([formingText({ dakikaMs: 1, birikimli: 5.5 }, 'en'), formingText({ dakikaMs: 1, birikimli: null }, 'en'), formingText(null, 'en')]).toEqual(['+5.50', '—', '—'])
     expect([short('BTCUSDT'), short('JUP')]).toEqual(['BTC', 'JUP'])
     expect(clock(W, 'Europe/Istanbul')).toBe('02:00')
     const g = stripGeometry([{ dakikaMs: 0, birikimli: 0 }, { dakikaMs: 60_000, birikimli: 10 }, { dakikaMs: 120_000, birikimli: null }, { dakikaMs: 180_000, birikimli: -5 }, { dakikaMs: 300_000, birikimli: -6 }], { alt: -2, ust: 2 }, null, 900_000, 100, 64, 0, 4)
