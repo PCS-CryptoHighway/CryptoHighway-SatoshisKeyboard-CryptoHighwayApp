@@ -390,13 +390,14 @@ function WindowCellsRow({ cells: v, w }: { cells: ReturnType<typeof windowCells>
   )
 }
 
-/** X224 (KARAR 158 d · pilot `:127-133` · iOS `buPencereBolumu`): «This window» and its three rows in pilot order; no current
+/** X224 (KARAR 158 d · pilot `:127-133` · iOS `buPencereBolumu`, a plain block under the strip, no frame): «This window» and
+ *  its three rows in pilot order; no current
  *  measure → «—» each. X216's raw cumulative value left with the single row (iOS d2cb76cb: the forming minute stays on the
  *  strip; the pilot writes no raw cumulative number). */
 function WindowCard({ p, w }: { p: WindowMeasure | null; w: Words }) {
   const r = windowRows(p, w.lang)
   return (
-    <div className="flex flex-col gap-1.5 rounded border border-line bg-panel px-3 py-2.5" data-p18-window-card={p ? 'on' : 'empty'}>
+    <div className="flex flex-col gap-1" data-p18-window-card={p ? 'on' : 'empty'}>
       <span className="truncate text-xs text-fg">{w.t('p18.buPencere')}</span>
       <Row label={w.t('p18.olcu.fiyat')} value={r.fiyat} />
       <Row label={w.t('p18.olcu.fark')} value={r.fark} />
