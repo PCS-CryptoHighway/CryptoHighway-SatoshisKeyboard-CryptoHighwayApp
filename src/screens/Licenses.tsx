@@ -19,6 +19,8 @@ import { useTranslation } from '../i18n'
 // stays as written too, and the X197 test turns red until it is named here. EN shows the data byte for byte.
 // X201: drawn in capitals, as iOS and RN (`.t{text-transform:uppercase}`); the bytes stay, the capitals follow the element's
 // language: the list's lang="en" (npm -> NPM) or the translated word's own lang (Turkish keeps its dotted capital I, KARAR 110 e).
+// X215: the label looks as iOS / RN `.t` (12 px, the version line's colour, .04em; `lisanslar.html` `.s,.t{…}`), not the
+// web's small-caps role (10 px, .15em, 70 % dim).
 // X197b: a translated label never splits (`whitespace-nowrap`: RN measured its two-word TR notice label split at a line
 // end; the TR font label is two words too), so it drops below the name whole.
 export const KIND_KEYS = ['font'] as const
@@ -101,7 +103,7 @@ export function Licenses() {
                     <span className="min-w-0 break-all font-bold text-amber">{c.ad}</span>
                     <span className="text-amber-dim tabular-nums">{c.surum}</span>
                     <span className="text-amber-dim">{c.lisans}</span>
-                    <span className={`uppercase text-[10px] tracking-[0.15em] text-amber-dim/70${kind(c.tur).lang ? ' whitespace-nowrap' : ''}`} lang={kind(c.tur).lang}>
+                    <span className={`uppercase text-[12px] tracking-[0.04em] text-amber-dim${kind(c.tur).lang ? ' whitespace-nowrap' : ''}`} lang={kind(c.tur).lang}>
                       {kind(c.tur).label}
                     </span>
                   </summary>

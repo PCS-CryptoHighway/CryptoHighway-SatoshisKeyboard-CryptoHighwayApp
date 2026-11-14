@@ -16,7 +16,7 @@ T197 = "tests/w-x197-lisans-etiket.test.ts"
 L = "src/screens/Licenses.tsx"
 TR = "src/i18n/tr/account.json"
 # X197b: the class is a template (a translated label also gets whitespace-nowrap); the capitals class stays first.
-SPAN = "<span className={`uppercase text-[10px] tracking-[0.15em] text-amber-dim/70${kind(c.tur).lang ? ' whitespace-nowrap' : ''}`} lang={kind(c.tur).lang}>"
+SPAN = "<span className={`uppercase text-[12px] tracking-[0.04em] text-amber-dim${kind(c.tur).lang ? ' whitespace-nowrap' : ''}`} lang={kind(c.tur).lang}>"
 
 # (name, expect, rule, test files or None for T, -t pattern or None for the whole file, edits)
 MUTATIONS = [

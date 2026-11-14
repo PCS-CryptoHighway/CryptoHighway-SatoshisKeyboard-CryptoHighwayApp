@@ -27,7 +27,7 @@ const en = json<Record<string, string>>('src/i18n/en/account.json')
 const tr = json<Record<string, string>>('src/i18n/tr/account.json')
 const TOOL_NAMES = ['npm', 'css']
 const ONAY_279: Record<string, string> = { font: 'yazı tipi' }
-const LABEL = 'uppercase text-[10px] tracking-[0.15em] text-amber-dim/70' // X201: capitals as iOS / RN, the bytes unchanged
+const LABEL = 'uppercase text-[12px] tracking-[0.04em] text-amber-dim' // X201: capitals as iOS / RN, the bytes unchanged
 const sha12 = (v: string) => createHash('sha256').update(v, 'utf8').digest('hex').slice(0, 12)
 const count = (s: string, x: string) => s.split(x).length - 1
 

@@ -66,7 +66,9 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const REF = process.env.SK_IOS_P18_REF ?? 'origin/sk'
+// a landed sk sha, not the moving origin/sk (an iOS landing turned this red on every web branch, 11-13: X200, X211/X210,
+// X216). bc9dd41d = X208 + X212 on top of X211 + X210 (the P18 files equal dd9a09f9). The next P18 web twin moves it.
+const REF = process.env.SK_IOS_P18_REF ?? 'bc9dd41d'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {

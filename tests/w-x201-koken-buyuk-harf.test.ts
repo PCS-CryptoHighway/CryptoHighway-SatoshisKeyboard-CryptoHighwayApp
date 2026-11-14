@@ -31,7 +31,7 @@ const show = (dir: string, ref: string, path: string): string => {
 const IOS_REF = process.env.SK_IOS_REF ?? 'origin/sk'
 const RN_REF = process.env.SK_RN_REF ?? 'origin/sk'
 const veri = JSON.parse(readFileSync(join(ROOT, 'src/content/lisanslar/lisanslar.json'), 'utf8')) as { bilesenler: { tur: string }[] }
-const LABEL = 'uppercase text-[10px] tracking-[0.15em] text-amber-dim/70'
+const LABEL = 'uppercase text-[12px] tracking-[0.04em] text-amber-dim'
 
 describe('K1 · iOS and RN draw the origin label in capitals', () => {
   it('iOS lisanslar.html and RN lisanslar.html: `.t` is uppercase, the bytes stay lower case in the page', () => {
