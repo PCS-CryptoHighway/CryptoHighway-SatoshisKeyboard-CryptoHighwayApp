@@ -4,7 +4,7 @@ export const LESSON_KINDS = ['KARAR', 'ALGI', 'BILGI'] as const
 export const PLAYER_STATES = ['bitti', 'devam', 'acik', 'kilitli'] as const
 export const ROUND_STATES = ['BEKLIYOR', 'ACIK', 'KAPANDI', 'KACIRILDI_GECERLI', 'KACIRILDI_HATA', 'VOID', 'SURESI_DOLDU'] as const
 export const CAMPAIGN_STATES = ['ACIK', 'BITTI', 'IFLAS', 'VOID', 'SURESI_DOLDU'] as const
-export const SERVER_REF = '98d4b2ef'
+export const SERVER_REF = 'c5d9cf2f'
 
 // ── the Server's error codes and their HTTP status (kalip.arayuz.ts TRAIN_HATA_HTTP)
 export const TRAIN_ERRORS = { MARKET_OFFLINE: 409, LESSON_LOCKED: 409, WINDOW_CLOSED: 409, ROUND_CLOSED: 409, CAMPAIGN_CLOSED: 409, BOX_CHANGED: 409, PENCERE_ESKI: 409, PENCERE_KULLANILDI: 409, KART_ACIK: 409, INVALID_DECISION: 400 } as const
@@ -75,7 +75,8 @@ export type P16Izleme = Array<P16IzlemeSatiri>
 export type AkisSeritNoktasi = { dakikaMs: number; birikimli: number | null }
 export type AkisHukmu = { W: number; sym: string; okuma: Tolerant<"H" | "A" | "D" | "B">; dX: number; pX: number }
 export type AkisKesik = { W: number; sym: string; kesik: true }
-export type P18IzlemeSatiri = { sembol: string; atr: number | null; mumlar: Array<{ dakikaMs: number; o: number; h: number; l: number; c: number }>; serit: Array<AkisSeritNoktasi>; olusan: AkisSeritNoktasi | null; hukumler: Array<(AkisHukmu) | (AkisKesik)> }
+export type AkisOlusanPenceresi = { W: number; dX: number; pX: number | null; alinan: number; satilan: number; hacim: number }
+export type P18IzlemeSatiri = { sembol: string; atr: number | null; mumlar: Array<{ dakikaMs: number; o: number; h: number; l: number; c: number }>; serit: Array<AkisSeritNoktasi>; olusan: AkisSeritNoktasi | null; hukumler: Array<(AkisHukmu) | (AkisKesik)>; pencere: AkisOlusanPenceresi | null }
 export type P18Izleme = Array<P18IzlemeSatiri>
 export type SeferDto = { id: string; dersId: string; durum: Tolerant<"ACIK" | "BITTI" | "IFLAS" | "VOID" | "SURESI_DOLDU">; baslangicP1x: number; bakiyeP1x: number; hedefTur: number | null; bitenTur: number; acildi: string; bitti: string | null; turlar: Array<TurDto>; karne: Record<string, unknown> | null; araKarne: Record<string, unknown> | null; siradakiTur: string | null; p05Olcer: Array<P05OlcerSatiri> | null; p03Izleme: Array<P03IzlemeSatiri> | null; p15Izleme: P15Izleme | null; p16Izleme: P16Izleme | null; p18Izleme: P18Izleme | null; odul?: OdulDto }
 export type SinyalDto = { id: string; dersId: string; sembol: string; aralik: string; mumMs: number; yon: Tolerant<"LONG" | "SHORT">; pencereBitis: string; kural: Record<string, unknown>; olusturuldu: string }
@@ -179,6 +180,7 @@ export type TrainSchemas = {
   AkisSeritNoktasi: AkisSeritNoktasi
   AkisHukmu: AkisHukmu
   AkisKesik: AkisKesik
+  AkisOlusanPenceresi: AkisOlusanPenceresi
   P18IzlemeSatiri: P18IzlemeSatiri
   P18Izleme: P18Izleme
   SeferDto: SeferDto
@@ -285,7 +287,8 @@ const SHAPES: Record<SchemaName, Shape> = {
   AkisSeritNoktasi: ["o", { dakikaMs: "i", birikimli: ["N", "n"] }, []],
   AkisHukmu: ["o", { W: "i", sym: "s", okuma: ["e", "H", "A", "D", "B"], dX: "n", pX: "n" }, []],
   AkisKesik: ["o", { W: "i", sym: "s", kesik: ["l", true] }, []],
-  P18IzlemeSatiri: ["o", { sembol: "s", atr: ["N", "n"], mumlar: ["a", ["o", { dakikaMs: "i", o: "n", h: "n", l: "n", c: "n" }, []]], serit: ["a", ["@", "AkisSeritNoktasi"]], olusan: ["N", ["@", "AkisSeritNoktasi"]], hukumler: ["a", ["U", [["@", "AkisHukmu"], ["@", "AkisKesik"]]]] }, []],
+  AkisOlusanPenceresi: ["o", { W: "i", dX: "n", pX: ["N", "n"], alinan: "n", satilan: "n", hacim: "n" }, []],
+  P18IzlemeSatiri: ["o", { sembol: "s", atr: ["N", "n"], mumlar: ["a", ["o", { dakikaMs: "i", o: "n", h: "n", l: "n", c: "n" }, []]], serit: ["a", ["@", "AkisSeritNoktasi"]], olusan: ["N", ["@", "AkisSeritNoktasi"]], hukumler: ["a", ["U", [["@", "AkisHukmu"], ["@", "AkisKesik"]]]], pencere: ["N", ["@", "AkisOlusanPenceresi"]] }, []],
   P18Izleme: ["a", ["@", "P18IzlemeSatiri"]],
   SeferDto: ["o", { id: "s", dersId: "s", durum: ["e", "ACIK", "BITTI", "IFLAS", "VOID", "SURESI_DOLDU"], baslangicP1x: "i", bakiyeP1x: "i", hedefTur: ["N", "i"], bitenTur: "i", acildi: "s", bitti: ["N", "s"], turlar: ["a", ["@", "TurDto"]], karne: ["N", ["r", "u"]], araKarne: ["N", ["r", "u"]], siradakiTur: ["N", "s"], p05Olcer: ["N", ["a", ["@", "P05OlcerSatiri"]]], p03Izleme: ["N", ["a", ["@", "P03IzlemeSatiri"]]], p15Izleme: ["N", ["@", "P15Izleme"]], p16Izleme: ["N", ["@", "P16Izleme"]], p18Izleme: ["N", ["@", "P18Izleme"]], odul: ["@", "OdulDto"] }, ["odul"]],
   SinyalDto: ["o", { id: "s", dersId: "s", sembol: "s", aralik: "s", mumMs: "i", yon: ["e", "LONG", "SHORT"], pencereBitis: "s", kural: ["r", "u"], olusturuldu: "s" }, []],

@@ -26,7 +26,7 @@ import { CONTRACT as zamanaYayma } from '../src/api/train/zamana-yayma'
 const ROOT = resolve(import.meta.dirname, '..')
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? 'eeedea9d' // iOS sk (Blok 574 brief)
+const IOS_REF = process.env.SK_IOS_REF ?? '39a00438' // iOS sk with the X223 mirror (P18 fixture carries pencere; Blok 574 was eeedea9d)
 const SOURCE = JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')) as { server: { commit: string } }
 const git = (dir: string, ref: string, path: string): string | null => {
   try {

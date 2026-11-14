@@ -100,7 +100,8 @@ export function readVisible(v: unknown): Visible | null {
 /** `SeferDto.p18Izleme` (iOS `[SKTrainP18IzlemeSatiri]`, Decodable): `atr` · `olusan` absent → null; a broken row fails all. */
 export function readWatch(v: unknown): WatchRow[] | null {
   if (!Array.isArray(v)) return null
-  const rows = v.map((r) => (obj(r) ? nulls(obj(r)!, ['atr', 'olusan']) : r))
+  // X224: `pencere` (Server X223, add-only) absent on an older answer → null («—»), as iOS's mirror reads it optional
+  const rows = v.map((r) => (obj(r) ? nulls(obj(r)!, ['atr', 'olusan', 'pencere']) : r))
   const w = readWatchShape(rows)
   if (!w) return null
   return w.map((r) => ({ ...r, mumlar: r.mumlar.map((m) => ({ ...m })), serit: r.serit.map((p) => ({ ...p })), hukumler: r.hukumler.map((h) => verdictOf(h as Obj)) }))
