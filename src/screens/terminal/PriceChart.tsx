@@ -8,6 +8,7 @@ import type { Candle } from '@ch/sk-core/rules/candles'
 import { markPosition, trailStopPrice, type Position } from '@ch/sk-core/rules/perps'
 import { useTranslation } from '../../i18n'
 import { useFeedStatus, useQuote, useWatchSymbols } from '../../store/prices'
+import { closedMinuteSeen, newerSeen, useChartSeen, writeChartSeen } from '../../store/chartSeen'
 import { useGame } from '../../store/store'
 import { palette } from '../../theme/palette'
 import { currentLang, normalizeLang } from '../../i18n/lang'
@@ -96,8 +97,11 @@ export function PriceChart({ marketId, position: override }: { marketId: MarketI
       if (chartRef.current) axisRef.current = applyAxis(chartRef.current, series, close, currentLang(), axisRef.current)
     }
     // History from the server, read again when the feed comes back LIVE; without it the chart starts from the live ticks alone.
-    return followCandles(MARKET_BY_ID[marketId].symbol, {
+    const symbol = MARKET_BY_ID[marketId].symbol
+    return followCandles(symbol, {
       set: (candles) => {
+        // X144: the history's last closed minute is the chart's last real point (iOS SKGrafikSonNokta).
+        writeChartSeen(symbol, closedMinuteSeen(candles, Date.now()))
         if (candles.length) axis(candles[candles.length - 1]!.close)
         series.setData(candles.map(toBar))
         if (candles.length) measureAxis()
@@ -158,7 +162,10 @@ function OfflineLine({ symbol }: { symbol: string }) {
   const { t } = useTranslation('terminalScreen')
   useWatchSymbols([symbol])
   const status = useFeedStatus(symbol)
-  const quote = useQuote(symbol)
+  const tick = useQuote(symbol)
+  // X144: no tick yet (a page opened while the coin is quiet) → the chart's own last real point and its age.
+  const point = useChartSeen((s) => s[symbol])
+  const quote = newerSeen(point, tick)
   const offline = status === 'offline'
   const quiet = status === 'lastTrade'
   const [now, setNow] = useState(() => Date.now())

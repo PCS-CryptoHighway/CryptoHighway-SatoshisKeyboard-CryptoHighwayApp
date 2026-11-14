@@ -7,7 +7,8 @@ import { ChatPanel } from '../components/social/ChatPanel'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { fmtPrice } from '@ch/sk-core/core/format'
 import { useTranslation } from '../i18n'
-import { useQuote } from '../store/prices'
+import { useFeedStatus, useQuote } from '../store/prices'
+import { newerSeen, useChartSeen } from '../store/chartSeen'
 import { useGame } from '../store/store'
 import { startServerTerminal } from '../store/sunucu/terminal'
 import { AiPanel } from './terminal/AiPanel'
@@ -29,13 +30,19 @@ function ChartHeader() {
   const { t } = useTranslation('terminalScreen')
   const marketId = useTerminal((s) => s.marketId)
   const market = MARKET_BY_ID[marketId]
-  const live = useQuote(market.symbol)
-  const down = live != null && live.price < live.prev
+  const tick = useQuote(market.symbol)
+  const status = useFeedStatus(market.symbol)
+  // X144 (iOS SKGrafikBasligi · X135): LAST TRADE → the big value is the last trade's price, dimmed (its age is in the
+  // chart's corner line). A page opened while the coin is quiet has no tick: the chart's own last real point, not «—».
+  const point = useChartSeen((s) => s[market.symbol])
+  const quiet = status === 'lastTrade'
+  const live = quiet ? newerSeen(point, tick) : tick
+  const down = !quiet && tick != null && tick.price < tick.prev
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-line bg-panel px-3 py-2">
       <div>
         <div className="whitespace-nowrap text-[10px] tracking-[0.22em] text-amber-dim">{t('terminal:grafik.baslik', { p1: market.id })}</div>
-        <div className={`text-xl font-bold tabular-nums sm:text-2xl ${down ? 'text-ember' : 'text-data'}`}>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</div>
+        <div className={`text-xl font-bold tabular-nums sm:text-2xl ${quiet ? 'text-amber-dim' : down ? 'text-ember' : 'text-data'}`} data-chart-header-price>{live ? `$${fmtPrice(live.price, currentLang())}` : '—'}</div>
       </div>
       <div className="flex items-center gap-2">
         <SymbolStatusBadge symbol={market.symbol} />

@@ -24,6 +24,7 @@ import { currentLang, normalizeLang } from '../../../i18n/lang'
 import { coinOf } from '../../../api/priceFeed'
 import { subscribePrice } from '../../../sim/prices'
 import { getQuote, useFeedStatus, useQuote, useWatchSymbols, type Quote } from '../../../store/prices'
+import { writeChartSeen } from '../../../store/chartSeen'
 import { palette } from '../../../theme/palette'
 import { EMPTY_LAYERS, TrainLayers, type LayerData } from './layers'
 import { loadCandles, retryAfterMs, type LoadNote, type Source } from './klines'
@@ -122,6 +123,9 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   const feed = useFeedStatus(symbol)
   const quote = useQuote(symbol)
   const offline = !perp && feed === 'offline'
+  // X144 (= terminal PriceChart · iOS SKGrafikCanlilikKatmani `.sonIslem`): the feed lives, this coin is quiet → not
+  // OFFLINE, the chart does not fade; the corner says LAST TRADE with the last real price and its age.
+  const quiet = !perp && feed === 'lastTrade'
 
   const fadedColor = mix(palette.ink, palette.chart.up, FADED_OPACITY)
   const colors = candleColors(offline, palette.chart.up, palette.chart.down, fadedColor)
@@ -272,6 +276,8 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
       if (!perp && r.candles.length) {
         const prev = seenRef.current.key === key ? seenRef.current.seen : null
         seenRef.current = { key, seen: recordSeen(prev, lastSeen(tickOf(getQuote(symbol)), r.candles, Date.now())) }
+        // X144: shared with the terminal header (iOS SKGrafikSonNokta.ortak), spot only (a perp chart is the mark).
+        writeChartSeen(symbol, seenRef.current.seen)
       }
       loadedKeyRef.current = key
       setNote(r.note)
@@ -384,17 +390,19 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   // The honest line (iOS SKGrafikCanlilikKatmani.satir): the terminal's Server-copied words, read with their namespace (w-ns-ayrim N1).
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
-    if (!offline) return
+    if (!offline && !quiet) return
     setNow(Date.now())
     const id = window.setInterval(() => setNow(Date.now()), 1_000)
     return () => window.clearInterval(id)
-  }, [offline])
+  }, [offline, quiet])
   const hasCandles = candleCountState > 0
   const shownSeen = recordSeen(seenRef.current.key === key ? seenRef.current.seen : null, tickOf(quote))
   let line: string | null = null
   if (note === 'signed-out') line = t('terminal:hata.hesap')
   // OFFLINE with candles: the terminal chart's own two words (PriceChart.OfflineLine), «OFFLINE · last seen $x · age ago».
   else if (offline) line = hasCandles && shownSeen ? `${t('terminalScreen:feed.offline')} ${t('terminalScreen:chart.offline.lastPrice', { price: fmtPrice(shownSeen.price, lang), age: fmtAgoT(now - shownSeen.ts) })}` : t('terminal:grafik.canliYok')
+  // LAST TRADE with candles: the terminal chart's quiet corner, «LAST TRADE · last seen $x · age ago»; no candles → nothing.
+  else if (quiet && hasCandles) line = shownSeen ? `${t('terminalScreen:feed.lastTrade')} ${t('terminalScreen:chart.offline.lastPrice', { price: fmtPrice(shownSeen.price, lang), age: fmtAgoT(now - shownSeen.ts) })}` : null
   else if (!hasCandles) line = !loaded ? t('terminal:grafik.bekliyor') : note === 'unreachable' ? t('terminal:hata.ag') : t('terminal:hata.kaynak')
 
   // P04 / P17: the drawing layer owns the pointer while `onDrag` is given.

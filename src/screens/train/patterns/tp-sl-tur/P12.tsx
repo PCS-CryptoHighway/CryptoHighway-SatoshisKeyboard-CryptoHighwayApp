@@ -198,12 +198,12 @@ export function P12({ lesson, campaign, player }: PatternProps) {
   )
 }
 
-// The open round (iOS p12AcikHalOkuyucu): the server's live → its state directly; none → this client's feed tells which.
+// The open round (iOS p12AcikHalOkuyucu): the server's live → its state directly; none → this client's feed tells which (LIVE or LAST TRADE: the feed lives, X144 = P11 LiveResult).
 function OpenRound({ round, offlineAnswer, nowMs, busy, onClose, children }: { round: Round; offlineAnswer: boolean; nowMs: number; busy: boolean; onClose: () => void; children: React.ReactNode }) {
   const g = visibleOf(round)
   const feed = useFeedStatus(round.symbol)
   const live = g?.canli != null
-  const s: OpenState = openState({ closeRequestMs: g?.kapatIstegiMs ?? null, live, feedLive: !live && !offlineAnswer && feed === 'live', offlineAnswer })
+  const s: OpenState = openState({ closeRequestMs: g?.kapatIstegiMs ?? null, live, feedLive: !live && !offlineAnswer && (feed === 'live' || feed === 'lastTrade'), offlineAnswer })
   return (
     <>
       <P12OpenTicket ticket={openTicket(g, round.fills[0] ?? null, s, nowMs, p11Words(lang()))} />
