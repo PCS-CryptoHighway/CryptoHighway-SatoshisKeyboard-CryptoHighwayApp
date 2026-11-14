@@ -1,0 +1,10 @@
+M0   base                                         expect=GREEN result=GREEN  Tests  11 passed (11)
+A    10 px again                                  expect=RED   result=RED    HELD  Tests  6 failed | 5 passed (11)
+B    .15em again                                  expect=RED   result=RED    HELD  Tests  6 failed | 5 passed (11)
+C    70 % dim again                               expect=RED   result=RED    HELD  Tests  6 failed | 5 passed (11)
+D    no capitals (X201)                           expect=RED   result=RED    HELD  Tests  6 failed | 5 passed (11)
+E    a translated label splits (X197b)            expect=RED   result=RED    HELD  Tests  4 failed | 7 passed (11)
+C1   control: a comment                           expect=GREEN result=GREEN  HELD  Tests  11 passed (11)
+M0'  restored                                     expect=GREEN result=GREEN  Tests  11 passed (11)
+tree after run: clean
+HELD 6/6 · MISSED 0

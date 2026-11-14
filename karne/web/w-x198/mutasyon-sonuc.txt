@@ -1,0 +1,14 @@
+M0   base                                         expect=GREEN result=GREEN  Tests  73 passed (73)
+A    direction from the raw sign                  expect=RED   result=RED    HELD  Tests  2 failed | 71 passed (73)
+B    P11 fee back to raw > 0                      expect=RED   result=RED    HELD  Tests  3 failed | 70 passed (73)
+C    P12 fee back to raw > 0                      expect=RED   result=RED    HELD  Tests  2 failed | 71 passed (73)
+D    P12 badge tone raw sign                      expect=RED   result=RED    HELD  Tests  2 failed | 71 passed (73)
+E    P05 exit: zero not soluk                     expect=RED   result=RED    HELD  Tests  3 failed | 70 passed (73)
+F    P05 exit fed the raw net                     expect=RED   result=RED    HELD  Tests  1 failed | 72 passed (73)
+G    P05 badge raw net >= 0                       expect=RED   result=RED    HELD  Tests  1 failed | 72 passed (73)
+H    P01 AVERAGE AT SL always ember               expect=RED   result=RED    HELD  Tests  1 failed | 72 passed (73)
+I    pnlAt signs a cent-zero value                expect=RED   result=RED    HELD  Tests  1 failed | 72 passed (73)
+C1   control: a comment                           expect=GREEN result=GREEN  HELD  Tests  73 passed (73)
+M0'  restored                                     expect=GREEN result=GREEN  Tests  73 passed (73)
+tree after run: clean
+HELD 10/10 · MISSED 0

@@ -1,0 +1,192 @@
+[
+ {
+  "page": "web",
+  "lang": "en",
+  "width": 375,
+  "n": 71,
+  "first": {
+   "text": "NPM",
+   "fontSize": 10,
+   "letterSpacingPx": 1.5,
+   "letterSpacingEm": 0.15,
+   "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "translated": [],
+  "version": {
+   "text": "0.16.3",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(125, 149, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "web",
+  "lang": "tr",
+  "width": 375,
+  "n": 71,
+  "first": {
+   "text": "NPM",
+   "fontSize": 10,
+   "letterSpacingPx": 1.5,
+   "letterSpacingEm": 0.15,
+   "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "translated": [
+   {
+    "text": "YAZI TİPİ",
+    "fontSize": 10,
+    "letterSpacingPx": 1.5,
+    "letterSpacingEm": 0.15,
+    "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+    "transform": "uppercase",
+    "whiteSpace": "nowrap",
+    "lang": "tr"
+   }
+  ],
+  "version": {
+   "text": "0.16.3",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(125, 149, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "ios",
+  "width": 375,
+  "first": {
+   "text": "SPM",
+   "fontSize": 12,
+   "letterSpacingPx": 0.48,
+   "letterSpacingEm": 0.04,
+   "color": "rgb(144, 150, 163)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "version": {
+   "text": "11.3.2",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(144, 150, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "web",
+  "lang": "en",
+  "width": 1500,
+  "n": 71,
+  "first": {
+   "text": "NPM",
+   "fontSize": 10,
+   "letterSpacingPx": 1.5,
+   "letterSpacingEm": 0.15,
+   "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "translated": [],
+  "version": {
+   "text": "0.16.3",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(125, 149, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "web",
+  "lang": "tr",
+  "width": 1500,
+  "n": 71,
+  "first": {
+   "text": "NPM",
+   "fontSize": 10,
+   "letterSpacingPx": 1.5,
+   "letterSpacingEm": 0.15,
+   "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "translated": [
+   {
+    "text": "YAZI TİPİ",
+    "fontSize": 10,
+    "letterSpacingPx": 1.5,
+    "letterSpacingEm": 0.15,
+    "color": "oklab(0.655987 -0.0203158 -0.0276054 / 0.7)",
+    "transform": "uppercase",
+    "whiteSpace": "nowrap",
+    "lang": "tr"
+   }
+  ],
+  "version": {
+   "text": "0.16.3",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(125, 149, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "page": "ios",
+  "width": 1500,
+  "first": {
+   "text": "SPM",
+   "fontSize": 12,
+   "letterSpacingPx": 0.48,
+   "letterSpacingEm": 0.04,
+   "color": "rgb(144, 150, 163)",
+   "transform": "uppercase",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "version": {
+   "text": "11.3.2",
+   "fontSize": 12,
+   "letterSpacingPx": 0,
+   "letterSpacingEm": 0,
+   "color": "rgb(144, 150, 163)",
+   "transform": "none",
+   "whiteSpace": "normal",
+   "lang": "en"
+  },
+  "overflowX": 0,
+  "errors": []
+ }
+]
