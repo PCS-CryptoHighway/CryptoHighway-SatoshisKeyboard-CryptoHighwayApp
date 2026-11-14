@@ -31,6 +31,8 @@ export const REAL_CLOCK: Record<string, [number, string]> = {
   'tests/w-info-101.test.ts': [1, `trialEndsAt = now + 1e6 ms (relative); ${SHIFT_OK}`],
   'tests/w-x164-canli-oncelik.test.ts': [2, 'X164: both reads run under vi.useFakeTimers with Date faked at the iOS probe T0 (the fetch stub stamps a poll, the listener its offset from T0); no wall clock, no fixed day'],
   'tests/w-strike-sunucu.test.ts': [3, `First Strike under vi.useFakeTimers: endsAtMs − now and two quote stamps (relative); ${SHIFT_OK}`],
+  'tests/w-x144-son-islem-grafik.test.ts': [1, 'X144: the text «closedMinuteSeen(candles, Date.now())» is a source-scan string of PriceChart.tsx; the test reads no clock (its moments are fixed numbers, relative only)'],
+  'tests/w-x165-pnl-yas.test.ts': [3, 'X165: «pnlAge(asOf, Date.now())» and sim/prices «const now = Date.now()» are source-scan strings (and one comment); pnlAge is driven with fixed T0 offsets, no clock read'],
 }
 export const FIXED_DAY: Record<string, [number, string]> = {
   'packages/sk-core/tests/field.test.ts': [1, SHIFT_OK],

@@ -36,7 +36,7 @@ describe('Y9 · glued suffix (web X36)', () => {
 
   it('outside: a word that is itself another word (ticker = tick + er), TR’s own bonus, token/coin (Y1’s), an apostrophe (Y3’s)', () => {
     expect(y9('ticker satırı')).toEqual([])
-    expect(y9('bonus kazandın')).toEqual([])
+    expect(y9('bonusu kazandın')).toEqual([])
     expect(y9('tokenlar')).toEqual([])
     expect(y9("stop'un yeri")).toEqual([])
   })
