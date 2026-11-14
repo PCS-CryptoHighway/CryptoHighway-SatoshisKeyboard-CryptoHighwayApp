@@ -2,6 +2,17 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-14 · Web X216 — P18 «This window» değeri sabit 2 hane (iOS `olusanMetni`) · dal `x216-web-hane` (taban `origin/main` 5a263e7) · orkestra 196adbbb · **push yok** · ✅ hazır
+
+- **Kural (iOS d2439be4, sk 3870710f `SKP18Kapi.olusanHanesi` = 2):** «This window» (oluşan dakikanın birikimli alınan − satılan, taban birim) ALINAN / SATILAN ile aynı rol → sabit 2 hane (X196); eski 0…2 aynı satırda «−26.91» ile «−26.9»u yan yana getiriyordu. İşaret iOS gibi `(v > 0 ? "+" : "") + SKSayi.sayi(v, hane: 2)`: sıfır gövde işaretsiz («0.00», «-0.00» değil); ham küçük pozitif «+0.00» (iOS aynı). `flow/sunum.ts` `FORMING_DIGITS` · `formingText`.
+- **Nöbet:** `tests/w-x216-p18-hane.test.ts` (iOS çivisi + probe vektörleri tek tek + 2 hane taraması + satır bağlantısı); `w-train-p18` `+5.5` → `+5.50`, T1a çivisi bc9dd41d → **3870710f** (probe · P18-SAF · SKP18Sunum özetleri). Kırmızı-önce `karne/web/x216/kirmizi-once.txt` (1 kırmızı, 2 yeşil).
+- **Mutasyon** `karne/web/x216/mutasyon.py` (her vitest çağrısı 300 sn sınırlı; aşarsa ZAMAN AŞIMI, kırmızı sayılmaz): **6/6 tuttu**, ağaç temiz.
+- **Kanıt:** tam vitest `--maxWorkers=4` (03:4x) **223 dosya · 2707 ✓ · 1 atlandı · 0 kırmızı** · tsc 0 · eslint 0 hata · ad taraması 0.
+- **Kare** (`karne/web/x216/`, W-18 vitrini, Server sahneleri, EN+TR · 375+1500): önce (5a263e7) «-11.1» / «-11,1» (1 hane) · sonra «-11.10» / «-11,10» (NÖBET + PENCERE bölümü) · taşma 0 · hata 0 (`olcum-{once,sonra}.json`).
+- **Deneyim:** animasyon/efekt — yok · ses/haptik — yok · anatomi — «This window» değeri ölçü kartının ALINAN / SATILAN'ıyla aynı hanede · oynanış — yok.
+- **Sıradaki (orkestra):** X224 web (KARAR 158; Server X223 `p18Izleme.pencere` inince) — not okundu, başlanmadı.
+- **İmleç:** hazır, iniş orkestrada.
+
 ## 2026-11-14 · Web X198 + X215 + çiviler + x197b birleşimi — aynı dal `x208-web-grafik-kucukler` (taban `origin/main` 8336561) · orkestra 196adbbb · **push yok** · ✅ hazır, tam süit 0 kırmızı
 
 - **Neden (iniş engeli):** web main'de iki taban kırmızısı vardı — `w-x191-tpsl-kucukler` Y1 (iOS X198 be8f5cad indi) ve `w-train-p18` T1a (hareketli `origin/sk`). İkisi de bu dalla kapandı.

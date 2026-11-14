@@ -1,0 +1,74 @@
+[
+ {
+  "lang": "en",
+  "width": 375,
+  "rows": [
+   {
+    "section": "watch",
+    "value": "-11.10",
+    "decimals": 2
+   },
+   {
+    "section": "window",
+    "value": "-11.10",
+    "decimals": 2
+   }
+  ],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 375,
+  "rows": [
+   {
+    "section": "watch",
+    "value": "-11,10",
+    "decimals": 2
+   },
+   {
+    "section": "window",
+    "value": "-11,10",
+    "decimals": 2
+   }
+  ],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "en",
+  "width": 1500,
+  "rows": [
+   {
+    "section": "watch",
+    "value": "-11.10",
+    "decimals": 2
+   },
+   {
+    "section": "window",
+    "value": "-11.10",
+    "decimals": 2
+   }
+  ],
+  "overflowX": 0,
+  "errors": []
+ },
+ {
+  "lang": "tr",
+  "width": 1500,
+  "rows": [
+   {
+    "section": "watch",
+    "value": "-11,10",
+    "decimals": 2
+   },
+   {
+    "section": "window",
+    "value": "-11,10",
+    "decimals": 2
+   }
+  ],
+  "overflowX": 0,
+  "errors": []
+ }
+]
