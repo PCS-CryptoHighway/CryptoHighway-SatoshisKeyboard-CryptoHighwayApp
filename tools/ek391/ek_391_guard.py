@@ -21,6 +21,10 @@ EK 391 NÖBETİ — İngilizce söze TR ek · DERSLER KARAR 121 dalga 1 (+ 57 d 
      kademesinin ADIDIR (LEGENDARY · PRIMAL · ABSOLUTE ailesi), cins isim değil; tabana geri yazılırsa 🔴.
   Y6 KÜME KARARI (KARAR 123 d, Blok 406) — `KUME_KARARI`'ndaki her söz kendi kümesinde, öbüründe değil: COMBO ·
      Dash → OZEL; Restore · küçük master → CINS. Söz yanlış kümeye dönerse ya da kümesiz kalırsa 🔴.
+  Y9 YAPIŞIK EK (Onay 237 bulgusu, Server X34 07cd2cbd aynası · iOS X36 · web X36) — İngilizce cins isme (CINS) yapışık
+     TR eki 0: «stopsuz», «stopun» Y3'ün kesme kalıbından kaçıyordu (Y1 yalnız token/coin'in yapışık hâlini görüyordu).
+     Dışarıda: TR'de de kullanılan söz (`Y9_TR_SOZU`: bonus) ve eşleşmenin kendisi başka bir söz olduğunda (ticker =
+     tick + er; eşleşen bütün söz CINS ya da OZEL'deyse). Kalıp Server / iOS ile bayt bayt aynı. Deneme: `--y9-dene "metin"`.
   Y4 ÇAPA — bu deponun dalga 1 satırları yeni bayta bayt bayt eşit (`ek391_capa.json`). Aynı alan sonraki bir blokta
      yeniden yazıldıysa çapalar zincir olur (Server Blok 466, web 471 aynası): canlı bayta yalnız son halka eşit, her
      halkanın «yeni»si sonrakinin «eski»sine eşit (zincir kopamaz, ara bayt kaybolmaz).
@@ -66,7 +70,7 @@ DISARI = re.compile(r"(^|/)(\.git|node_modules|build|DerivedData|Pods|Yedek|Arsi
 TR_HARF = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 SATIR = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;', re.M)
 LIT = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
-TR_ALAN = re.compile(r"(^|\.)(tr|TR|trMetin|[A-Za-z]+_TR)(\.|\[|$)")
+TR_ALAN = re.compile(r"(^|\.)(tr|TR|trMetin|[A-Za-z][A-Za-z_]*_TR)(\.|\[|$)")  # X36: çok alt çizgili alan (oda_satiri_TR) da TR
 
 
 def json_degerleri(o, k=""):
@@ -134,7 +138,7 @@ VANGUARD Vanguard Founder FOUNDER ETERNITY LEGENDARY COMBO
 Master Omegatsu Scroll SCROLL Keyboard KEYBOARD CREST Onegetsu Mugetsu Dash
 Streak STREAK Ranked Fun Reforge REFORGE Terminal TERMINAL Arcade Arena Strike Pass PASS Train Wallet Order ORDER Royale
 ROYALE OFFICIAL Dōjō dōjō DŌJŌ Barbell Strategy Signal Activity Showcase Market MARKET HIGHWAY Again AGAIN Classic
-CLASSIC Merge Caravan CARAVAN Silkroad Highway Legacy Fall Clash Focus Laser LASER Launch Store
+CLASSIC Merge Caravan CARAVAN Silkroad Highway Legacy Fall Clash Focus Laser LASER Launch Store Pumping PUMPING
 gold Gold GOLD KEYS KEY H2O
 Satoshi SATOSHI Binance Jupiter Solana Bitcoin Hyperliquid TradingView Charts CryptoHighway CRYPTOHIGHWAY
 CryptoTerminal CryptoMarket iOS ProMotion Web Ethereum Commander BTC ETH SOL USDC JUP PAXG Taleb Dalio Buffett Play
@@ -155,6 +159,8 @@ KUME_KARARI = {
     "Dash": ("OZEL", "Dōjō hamlesinin adı, büyük harfle (Onegetsu / Omegatsu ailesi); cins isim değil"),
     "Restore": ("CINS", "satın alımı geri yükleme düğmesinin EN adı, ürün adı değil; TR ikizi «geri yükleme» (123 a)"),
     "master": ("CINS", "küçük harfli kullanım cins isimdir (121 c); özel ad yalnız büyük harfli Master"),
+    # web X36 (Y9 ilk koşusu): ⓘ liveGrowth `status.pumping` «Pumping» Y9'a «Pump + i» diye düştü; Türkçe ek değil.
+    "Pumping": ("OZEL", "Launchpad durumunun adı (launch:status.pumping «PUMPING», Server m3 piyasa.durum.pumping; TR onaylı EN ile aynı); ek değil"),
 }
 
 # BIRIM — sayıdan sonra gelen birim ve imge: ek bilerek kesmeyle yazılır (sayı-biçim, 121 d).
@@ -172,6 +178,16 @@ DALGA1 = [
     ("küçük harf streak + ek", re.compile(r"(?<![\w.])streak['’][a-zçğıöşü]")),
     ("küçük harf forge + ek", re.compile(r"(?<![\w.])forge['’][a-zçğıöşü]")),
 ]
+# Y9 · yapışık ek (Server ek_391_guard X34 ile bayt bayt aynı): token / coin Y1'de (DALGA1); bonus TR sözlüğünde de var.
+Y9_TR_SOZU = kume("bonus")
+Y9_EK = (r"(?:suz|süz|sız|siz|lu|lü|lı|li|un|ün|ın|in|nun|nün|u|ü|ı|i|a|e|ya|ye|da|de|ta|te|dan|den|tan|ten|"
+         r"lar|ler|la|le|cu|cü|cı|ci|çu|çü|çı|çi|luk|lük|lık|lik)[a-zçğıöşü]*")
+_Y9_SOZ = sorted(CINS - Y9_TR_SOZU - kume("coin token Coin Token COIN TOKEN"), key=len, reverse=True)
+Y9_KALIP = re.compile(rf"(?<![\w.'’-])({'|'.join(map(re.escape, _Y9_SOZ))})({Y9_EK})(?![\w'’])")
+
+
+def y9_eslesme(v: str) -> list[str]:
+    return [m.group(0) for m in Y9_KALIP.finditer(v) if m.group(0) not in CINS | OZEL and m.group(0).lower() not in {c.lower() for c in CINS | OZEL}]
 META = re.compile(r"KARAR \d|Blok \d|onay \d|20\d\d-\d\d-\d\d|\.swift|icerik\.json|denetleyen|\['’\]|\\[bdw]|\(\?:")
 
 
@@ -213,6 +229,8 @@ def main() -> int:
                 bulgu.append(f"Y1 {ad}: {f} {k} «{m.group(0)}» — {v[:90]}")
         if "’" in v:
             bulgu.append(f"Y2 kıvrık ’: {f} {k} — {v[:90]}")
+        for e in y9_eslesme(v):
+            bulgu.append(f"Y9 cins isme yapışık ek «{e}» (KARAR 121 b): {f} {k} — {v[:90]}")
         for m in KALIP.finditer(v):
             kok, _, ek = m.groups()
             s = sinif(kok, ek)
@@ -290,4 +308,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--y9-dene":
+        print(json.dumps(y9_eslesme(sys.argv[2]), ensure_ascii=False))
+        sys.exit(0)
     sys.exit(main())
