@@ -1,0 +1,16 @@
+     × one count: ≥ 1000 short 1 digit · 100–999 0 · < 100 2 · floored 2ms
+     × a pair: the digits of its larger number (the note’s vectors) — never two looks in one pair 0ms
+     × three cells: RANGE UNIT (the P16 way) · PRICE · WINDOW VOL.; nothing → «—» 0ms
+     × the card’s three rows in pilot order; no window → «—» 0ms
+     × the chip’s second line: the forming dX at 0 digits; the coin whose call is open says CALL 0ms
+     × drawn (the Server’s WATCH scene + a window): cells above, chip lines, the card in pilot order, EN and TR 8ms
+     × < 100 two digits (X196 unchanged) · 100–999 none · ≥ 1000 short 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+TypeError: fmtCount is not a function
+TypeError: fmtCountPair is not a function
+TypeError: windowCells is not a function
+TypeError: windowRows is not a function
+TypeError: chipLine is not a function
+AssertionError: expected '<div class="flex flex-col gap-3" data…' to contain 'data-p18-cells'
+AssertionError: expected '812,50 / 331,25' to be '812 / 331' // Object.is equality
+      Tests  7 failed | 1 passed (8)
