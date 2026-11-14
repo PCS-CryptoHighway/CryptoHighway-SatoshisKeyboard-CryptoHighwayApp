@@ -43,6 +43,8 @@ describe('P1 · fmtCount (kisaAdet) and the pair rule', () => {
   it('a pair: the digits of its larger number (the note’s vectors) — never two looks in one pair', () => {
     expect([fmtCountPair(25.61, 19.07, 'tr'), fmtCountPair(412.7, 99.1, 'tr'), fmtCountPair(51_234, 48_012, 'tr')]).toEqual(['25,61 / 19,07', '412 / 99', '51,2 B / 48,0 B'])
     expect([fmtCountPair(25.61, 19.07, 'en'), fmtCountPair(412.7, 99.1, 'en'), fmtCountPair(51_234, 480, 'en'), fmtCountPair(80.06, 99.1, 'en')]).toEqual(['25.61 / 19.07', '412 / 99', '51.2K / 0.4K', '80.06 / 99.10'])
+    // the larger number on the right decides too (SOL's real window: 2,168 / 3,436)
+    expect([fmtCountPair(99.1, 412.7, 'en'), fmtCountPair(480, 51_234, 'en'), fmtCountPair(2168.5, 3436, 'tr')]).toEqual(['99 / 412', '0.4K / 51.2K', '2,1\u00a0B / 3,4\u00a0B'])
   })
 })
 
