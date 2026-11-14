@@ -13,6 +13,7 @@ import { i18n } from '../../../i18n'
 import { Slider } from '../widgets/Slider'
 import { Segments } from '../widgets/Segments'
 import { marketPrice } from './zamana-yayma/sunum'
+import { FitValue } from '../../../components/layout/FitValue'
 
 export const DASH = '—'
 const readSentence = reader('CumleSatiri')
@@ -335,7 +336,7 @@ export function CounterRow({ c, w }: { c: Counter | null; w: Words }) {
       {labels.map((l, i) => (
         <div key={l} className="flex min-w-0 flex-col gap-0.5">
           <span className={LABEL}>{l}</span>
-          <span className="truncate text-lg font-bold tabular-nums text-fg">{cells[i]}</span>
+          <FitValue className="text-lg font-bold tabular-nums text-fg">{cells[i]}</FitValue>
         </div>
       ))}
     </div>

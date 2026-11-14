@@ -34,6 +34,7 @@ import {
   type WatchRow,
   type Words,
 } from './impulse/sunum'
+import { FitValue } from '../../../components/layout/FitValue'
 
 export const ROLE_TEXT: Readonly<Record<Role, string>> = { soluk: 'text-amber-dim', amber: 'text-gold', veri: 'text-data', metin: 'text-fg', zarar: 'text-ember' }
 export const KROLE_TEXT: Readonly<Record<KRole, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', kazanc: 'text-amber', zarar: 'text-ember', vurgu: 'text-amber' }
@@ -58,11 +59,11 @@ export function Triple({ row, w }: { row: WatchRow | null; w: Words }) {
   const col = (label: string, value: string | null, cls: string) => (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className={LABEL}>{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? DASH}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? DASH}</FitValue>
     </div>
   )
   return (
-    <div className="flex items-start gap-1.5" data-p16-triple>
+    <div className="flex items-start gap-3" data-p16-triple>
       {col(w.t('p16.aralikBirim'), v.unit, 'text-data')}
       {col(w.t('p15.fiyat'), v.price, 'text-fg')}
       {col(w.t('p16.ortHacim'), v.volume, 'text-data')}
@@ -213,7 +214,7 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
           {k5.triple.map((s) => (
             <div key={s.label} className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className={LABEL}>{s.label}</span>
-              <span className={`truncate text-lg font-bold tabular-nums ${KROLE_TEXT[s.value.role]}`}>{s.value.text}</span>
+              <FitValue className={`text-lg font-bold tabular-nums ${KROLE_TEXT[s.value.role]}`}>{s.value.text}</FitValue>
             </div>
           ))}
         </div>

@@ -68,6 +68,7 @@ import {
   type Words,
 } from './flow/sunum'
 import { clearChoice, readChoice, writeChoice } from './flow/secim'
+import { FitValue } from '../../../components/layout/FitValue'
 
 function useInFront(): boolean {
   const [f, setF] = useState(() => typeof document === 'undefined' || document.visibilityState === 'visible')
@@ -378,11 +379,11 @@ function WindowCellsRow({ cells: v, w }: { cells: ReturnType<typeof windowCells>
   const col = (label: string, value: string | null, cls: string) => (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? '—'}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? '—'}</FitValue>
     </div>
   )
   return (
-    <div className="flex items-start gap-1.5" data-p18-cells>
+    <div className="flex items-start gap-3" data-p18-cells>
       {col(w.t('p16.aralikBirim'), v.unit, 'text-data')}
       {col(w.t('p15.fiyat'), v.price, 'text-fg')}
       {col(w.t('p18.pencereHacmi'), v.volume, 'text-data')}

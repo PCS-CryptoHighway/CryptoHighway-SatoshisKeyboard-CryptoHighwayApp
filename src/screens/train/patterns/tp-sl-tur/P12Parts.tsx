@@ -11,6 +11,7 @@ import { CharacterLine } from '../../scorecard/TeacherLine'
 import { elapsedSeconds } from './P01Parts'
 import { moneyRole } from './yon'
 import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Words } from './shared'
+import { FitValue } from '../../../../components/layout/FitValue'
 
 // TRAIN · P12 «Loss mirror» — the web twin of iOS SKP12Parcalari (P12A-SAF: kare 2–3) and SKP12Karnesi (P12-SAF: the mirror and
 // the round ledger, kare 4–5). Pilot P12-T067.
@@ -374,7 +375,7 @@ function Side({ label, cell, bar, fill, rounds: r }: { label: string; cell: P11C
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1" role="group" aria-label={`${label} ${cell.text} ${r}`}>
       <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${ROLE_CLASS[cell.role]}`}>{cell.text}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${ROLE_CLASS[cell.role]}`}>{cell.text}</FitValue>
       <div aria-hidden className="h-2 w-full overflow-hidden rounded-full bg-line">
         <div className={`h-full rounded-full ${fill}`} style={{ width: `calc(100% * ${bar})` }} />
       </div>

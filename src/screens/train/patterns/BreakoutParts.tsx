@@ -6,6 +6,7 @@ import { elapsed } from '../ledger/sunum'
 import { Badge, Line, Row, lang, pnlClass, pnlOf, usdOf } from '../parts'
 import type { PatternScorecardProps } from '../scorecard/byPattern'
 import { Tabs } from '../widgets/Tabs'
+import { FitValue } from '../../../components/layout/FitValue'
 
 // TRAIN · P03's watch surface — the web twin of iOS `SKP03Parcalari.swift` (R3 I7 · Brif 549; pilot P03-T014 :17-38 CSS ·
 // :701-732 `renderK2` · :843-854 frame 5):
@@ -287,11 +288,11 @@ export function PriceTriple({ row }: { row: WatchRow | null }) {
   const col = (label: string, value: string | null, cls: string) => (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? '—'}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${value == null ? 'text-amber-dim' : cls}`}>{value ?? '—'}</FitValue>
     </div>
   )
   return (
-    <div className="flex items-start gap-1.5" data-p03-triple>
+    <div className="flex items-start gap-3" data-p03-triple>
       {col(t('p03.aralikTepe'), row ? priceOf(row.top) : null, 'text-data')}
       {col(t('p15.fiyat'), row ? priceOf(row.price) : null, 'text-fg')}
       {col(t('p03.aralikDip'), row ? priceOf(row.bottom) : null, 'text-data')}
@@ -320,7 +321,7 @@ export function RoundTriple({ value }: { value: Triple }) {
   const col = (label: string, v: string, role: P03Role) => (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${v === '—' ? 'text-amber-dim' : TEXT[role]}`}>{v}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${v === '—' ? 'text-amber-dim' : TEXT[role]}`}>{v}</FitValue>
     </div>
   )
   return (

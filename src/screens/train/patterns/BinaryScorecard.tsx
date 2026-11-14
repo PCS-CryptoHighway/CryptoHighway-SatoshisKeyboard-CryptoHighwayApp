@@ -10,6 +10,7 @@ import { lang } from '../parts'
 import type { PatternScorecardProps } from '../scorecard/byPattern'
 import { appWords, type Words } from './regime/sunum'
 import { frame4, frame5, hasGuess, ledgerShown, type Cell, type Role } from './binary/karne'
+import { FitValue } from '../../../components/layout/FitValue'
 
 const ROLE: Readonly<Record<Role, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', kazanc: 'text-amber', zarar: 'text-ember', vurgu: 'text-amber' }
 const ROLE_BORDER: Readonly<Record<Role, string>> = { metin: 'border-line text-fg', soluk: 'border-line text-amber-dim', veri: 'border-data text-data', kazanc: 'border-amber text-amber', zarar: 'border-ember text-ember', vurgu: 'border-amber text-amber' }
@@ -36,7 +37,7 @@ function Big({ label, cell }: { label: string; cell: Cell }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className={LABEL}>{label}</span>
-      <span className={`truncate text-lg font-bold tabular-nums ${ROLE[cell.role]}`}>{cell.text}</span>
+      <FitValue className={`text-lg font-bold tabular-nums ${ROLE[cell.role]}`}>{cell.text}</FitValue>
     </div>
   )
 }

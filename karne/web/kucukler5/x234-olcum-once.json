@@ -1,0 +1,1034 @@
+[
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227.19",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67,400.65",
+    "colW": 110.3,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28.67",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 8.3,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "28.67",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100,000.00"
+  ]
+ },
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1,234.56",
+    "colW": 110.3,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999,999.99",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "999.9K",
+    "colW": 110.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 19.1,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$999,999.99"
+  ]
+ },
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51.2K",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 62.3,
+  "gapPriceVol": 40.7,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12.34M",
+    "colW": 110.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 62.3,
+  "gapPriceVol": 40.7,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "en",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "51.2K",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100,000.00"
+  ]
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227,19",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67.427,82",
+    "colW": 110.3,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28,67",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 8.3,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "28,67",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100.000,00"
+  ]
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1.234,56",
+    "colW": 110.3,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999.999,99",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "999,9 B",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 19.1,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$999.999,99"
+  ]
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51,2 B",
+    "colW": 110.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 62.3,
+  "gapPriceVol": 40.7,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 110.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12,34 Mn",
+    "colW": 110.3,
+    "textW": 86.4,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 62.3,
+  "gapPriceVol": 40.7,
+  "truncated": []
+ },
+ {
+  "width": 375,
+  "lang": "tr",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 110.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 110.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "51,2 B",
+    "colW": 110.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 40.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100.000,00"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227.19",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67,374.38",
+    "colW": 116.3,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28.67",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 14.3,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "28.67",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100,000.00"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1,234.56",
+    "colW": 116.3,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999,999.99",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "999.9K",
+    "colW": 116.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 25.1,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$999,999.99"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51.2K",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 68.3,
+  "gapPriceVol": 46.7,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12.34M",
+    "colW": 116.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 68.3,
+  "gapPriceVol": 46.7,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "en",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "51.2K",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100,000.00"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227,19",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67.411,27",
+    "colW": 116.3,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28,67",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 14.3,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "28,67",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100.000,00"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1.234,56",
+    "colW": 116.3,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999.999,99",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "999,9 B",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 25.1,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$999.999,99"
+  ]
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51,2 B",
+    "colW": 116.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 68.3,
+  "gapPriceVol": 46.7,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 116.3,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12,34 Mn",
+    "colW": 116.3,
+    "textW": 86.4,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 68.3,
+  "gapPriceVol": 46.7,
+  "truncated": []
+ },
+ {
+  "width": 393,
+  "lang": "tr",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 116.3,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 116.3,
+    "textW": 118.8,
+    "truncated": true
+   },
+   {
+    "text": "51,2 B",
+    "colW": 116.3,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 46.7,
+  "gapPriceVol": 6,
+  "truncated": [
+   "$100.000,00"
+  ]
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227.19",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67,413.92",
+    "colW": 172,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28.67",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 70,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "28.67",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1,234.56",
+    "colW": 172,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999,999.99",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "999.9K",
+    "colW": 172,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 80.8,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51.2K",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 124,
+  "gapPriceVol": 102.4,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2.31",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140.25",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12.34M",
+    "colW": 172,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 124,
+  "gapPriceVol": 102.4,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "en",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312.45",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100,000.00",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "51.2K",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "today",
+  "cells": [
+   {
+    "text": "$227,19",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$67.387,07",
+    "colW": 172,
+    "textW": 108,
+    "truncated": false
+   },
+   {
+    "text": "28,67",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 70,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "6-digit",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "28,67",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "6-digit max",
+  "cells": [
+   {
+    "text": "$1.234,56",
+    "colW": 172,
+    "textW": 97.2,
+    "truncated": false
+   },
+   {
+    "text": "$999.999,99",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "999,9 B",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 80.8,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "short-letter vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "51,2 B",
+    "colW": 172,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 124,
+  "gapPriceVol": 102.4,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "million vol",
+  "cells": [
+   {
+    "text": "$2,31",
+    "colW": 172,
+    "textW": 54,
+    "truncated": false
+   },
+   {
+    "text": "$140,25",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "12,34 Mn",
+    "colW": 172,
+    "textW": 86.4,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 124,
+  "gapPriceVol": 102.4,
+  "truncated": []
+ },
+ {
+  "width": 1500,
+  "lang": "tr",
+  "name": "both",
+  "cells": [
+   {
+    "text": "$312,45",
+    "colW": 172,
+    "textW": 75.6,
+    "truncated": false
+   },
+   {
+    "text": "$100.000,00",
+    "colW": 172,
+    "textW": 118.8,
+    "truncated": false
+   },
+   {
+    "text": "51,2 B",
+    "colW": 172,
+    "textW": 64.8,
+    "truncated": false
+   }
+  ],
+  "gapUnitPrice": 102.4,
+  "gapPriceVol": 59.2,
+  "truncated": []
+ }
+]
