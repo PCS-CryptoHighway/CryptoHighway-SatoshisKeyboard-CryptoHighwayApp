@@ -1,7 +1,7 @@
 // X224-web frames: the X224 vitrin (the Server's own P18 scenes at c5d9cf2f on today's real trades, `pencere` filled) at 375 and
 // 1500, EN + TR, beside the pilot's frame 2 (pilot-{en,tr}-k2-canli.png, from X216-kare). Per section measured: the three
 // cells (label · value), each chip's second line, the «This window» card's rows, horizontal overflow, console errors; a crop
-// of the section's top (chips · cells · chart · card) per section.
+// of the section's top (chips · cells · chart · card) per section, its chart scrolled in and loaded first.
 // Usage: node karne/web/x224/kare.mjs <cdp-port> <vite-origin> <out-dir>
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -43,6 +43,9 @@ for (const width of [375, 1500]) {
     await sleep(6000)
     const sections = await val(t.send, PROBE)
     for (const s of sections ?? []) {
+      // the chart loads on sight: bring the section in, wait for its candles (≤ 6 s)
+      await val(t.send, `(async () => { const e = document.querySelector('[data-section=${s.section}] [data-train-chart]'); if (!e) return; e.scrollIntoView({ block: 'center' }); for (let i = 0; i < 60 && e.getAttribute('data-train-chart-candles') === '0'; i++) await new Promise((r) => setTimeout(r, 100)) })()`)
+      await sleep(400)
       const shot = await t.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: Math.max(0, s.top), width, height: 760, scale: 1 } })
       if (shot.result?.data) writeFileSync(join(out, `${s.section}-${lang}-${width}.png`), Buffer.from(shot.result.data, 'base64'))
     }

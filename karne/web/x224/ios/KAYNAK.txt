@@ -1,0 +1,1 @@
+iOS frames copied from the iOS X224 session (sk-x224-p18 d2cb76cb, simulator SK-x224, vitrin): X224-kare/sonra-{en,tr}-{pencere,cagri}.png. Pilot frame 2: pilot-{en,tr}-k2-canli.png (X216-kare).
