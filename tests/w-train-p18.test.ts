@@ -352,7 +352,7 @@ describe('T4 doctrine', () => {
   })
   it('KARAR 61 · 146: no client measure — dX, pX, the reading, the hit, ATR and the bands are only read', () => {
     // X224: the window volume is the server's own field (X223 `pencere.hacim`, KARAR 158) — read, never measured here
-    expect((view + parts + pure).replace(/pencere\.hacim|`hacim`/g, '')).not.toMatch(/takerAlis|hacim|akisOkuma|wilder|\/ atr\b|\(alinan - satilan\)/)
+    expect((view + parts + pure).replace(/\b(?:pencere|p)\.hacim\b|`hacim`/g, '')).not.toMatch(/takerAlis|hacim|akisOkuma|wilder|\/ atr\b|\(alinan - satilan\)/)
     expect(view + parts + pure).not.toMatch(/isabet\s*=\s*[^=>]|okuma\s*===\s*.*secim/)
     // The market table only COUNTS the server's verdict rows.
     expect(/export function marketCount[\s\S]*?\n\}/.exec(pure)![0]).not.toMatch(/dX|pX/)
@@ -401,7 +401,9 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(t).toContain(EN.plural('p18.sayac', 0, { p1: '0' }))
     expect(h.match(/data-p18-chips/g)).toHaveLength(1)
     expect(h).toContain('data-p18-strip="on"')
-    expect(t).toContain(`${EN.t('p18.buPencere')} ${formingText(f.watch![0]!.olusan, 'en')}`)
+    // X224 (iOS d2cb76cb): «This window» is the pilot card (W-18's fixture predates X223: no window → «—» rows)
+    expect(h).toContain('data-p18-window-card="empty"')
+    expect(t).toContain(`${EN.t('p18.buPencere')} ${EN.t('p18.olcu.fiyat')} —`)
     expect(h).toContain('data-p18-mode="noCall"')
     expect(h).toContain('data-p18-market="on"')
   })

@@ -8,27 +8,32 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-TESTS = ["tests/w-x224-p18-pencere.test.ts", "tests/w-train-p18.test.ts", "tests/w-x195-x196-p18-serit.test.ts", "tests/w-x216-p18-hane.test.ts"]
+TESTS = ["tests/w-x224-p18-pencere.test.ts", "tests/w-train-p18.test.ts", "tests/w-x195-x196-p18-serit.test.ts", "tests/w-x216-p18-hane.test.ts", "tests/w-x200-p18-sembol.test.ts"]
 FMT = "packages/sk-core/src/core/format.ts"
 FS = "src/screens/train/patterns/flow/sunum.ts"
 FL = "src/screens/train/patterns/Flow.tsx"
 
 M = [
-    ("A", "RED", "short step with 2 digits", [(FMT, "if (a >= div) return { div, suffix, digits: 1 }", "if (a >= div) return { div, suffix, digits: 2 }")]),
+    ("A", "RED", "million step with 1 digit", [(FMT, "return { div, suffix, digits: div === 1e3 ? 1 : 2 }", "return { div, suffix, digits: 1 }")]),
+    ("A2", "RED", "thousand step with 2 digits", [(FMT, "return { div, suffix, digits: div === 1e3 ? 1 : 2 }", "return { div, suffix, digits: 2 }")]),
     ("B", "RED", "the 100 edge moved to 1000", [(FMT, "return { div: 1, suffix: '', digits: a >= 100 ? 0 : 2 }", "return { div: 1, suffix: '', digits: a >= 1000 ? 0 : 2 }")]),
     ("C", "RED", "rounded, not floored", [(FMT, "const v = Math.floor((Math.abs(n) / k.div) * p + 1e-9) / p", "const v = Math.round((Math.abs(n) / k.div) * p) / p")]),
-    ("D", "RED", "the pair from its first number", [(FMT, "const k = countLook(Math.max(Number.isFinite(a) ? Math.abs(a) : 0, Number.isFinite(b) ? Math.abs(b) : 0), lang)", "const k = countLook(Number.isFinite(a) ? Math.abs(a) : 0, lang)")]),
+    ("D", "RED", "the pair from its first number", [(FMT, "const k = countLook(Math.max(Math.abs(a), Math.abs(b)), lang)", "const k = countLook(Math.abs(a), lang)")]),
+    ("D2", "RED", "a non-finite pair not dashed", [(FMT, "  if (!Number.isFinite(a) || !Number.isFinite(b)) return `${NOT_A_NUMBER} / ${NOT_A_NUMBER}`\n", "")]),
     ("E", "RED", "TR thousand without a no-break space", [(FMT, "[1e3, '\\u00a0B']]", "[1e3, ' B']]")]),
     ("F", "RED", "PRICE · UNITS unsigned", [(FS, "fiyat: p.pX == null ? DASH : `${p.pX > 0 ? '+' : ''}${fmtNumber(p.pX, lang, { min: 2, max: 2 })}`", "fiyat: p.pX == null ? DASH : fmtNumber(p.pX, lang, { min: 2, max: 2 })")]),
     ("G", "RED", "DELTA · SHARE one digit", [(FS, "    fark: deltaShare(p.dX, lang),\n    alinanSatilan: fmtCountPair(p.alinan, p.satilan, lang),", "    fark: fmtPercent(ratePercent(p.dX), lang, { min: 0, max: 1 }),\n    alinanSatilan: fmtCountPair(p.alinan, p.satilan, lang),")]),
     ("H", "RED", "no CALL on the open call's coin", [(FS, "if (active && active.sym === sym && active.durum === 'CAGRI') return w.t('p18.cagri.kisa')", "if (active && active.sym === sym && active.durum === 'XX') return w.t('p18.cagri.kisa')")]),
     ("I", "RED", "CALL on every coin", [(FS, "if (active && active.sym === sym && active.durum === 'CAGRI')", "if (active && active.durum === 'CAGRI')")]),
-    ("J", "RED", "WINDOW VOL. = bought only", [(FL, "volume: row?.pencere ? fmtCount(row.pencere.hacim, lang) : null,", "volume: row?.pencere ? fmtCount(row.pencere.alinan, lang) : null,")]),
+    ("Q", "RED", "a chip without a measure stays blank", [(FS, "  return p ? deltaShare(p.dX, w.lang) : DASH\n", "  return p ? deltaShare(p.dX, w.lang) : ''\n")]),
+    ("R", "RED", "an old window's measure shown", [(FS, "export const windowValid = (W: number | null | undefined, nowW: number) => W != null && nowW > 0 && W === nowW", "export const windowValid = (W: number | null | undefined, nowW: number) => W != null")]),
+    ("J", "RED", "WINDOW VOL. = bought only", [(FL, "volume: p ? fmtCount(p.hacim, lang) : null,", "volume: p ? fmtCount(p.alinan, lang) : null,")]),
     ("K", "RED", "no PRICE", [(FL, "price: price != null && price > 0 ? dollars(price, lang) : null,", "price: null,")]),
+    ("K2", "RED", "RANGE UNIT waits for a tick", [(FL, "unit: atr != null ? gapText(atr, price, lang) : null,", "unit: atr != null && price != null ? gapText(atr, price, lang) : null,")]),
     ("L", "RED", "card rows out of pilot order", [(FL, "      <Row label={w.t('p18.olcu.fiyat')} value={r.fiyat} />\n      <Row label={w.t('p18.olcu.fark')} value={r.fark} />", "      <Row label={w.t('p18.olcu.fark')} value={r.fark} />\n      <Row label={w.t('p18.olcu.fiyat')} value={r.fiyat} />")]),
+    ("M", "RED", "the card ignores the current window", [(FL, "<WindowCard p={currentWindow(row(chartSym), nowW)} w={w} />", "<WindowCard p={row(chartSym)!.pencere} w={w} />")]),
     ("N", "RED", "locked card pair back to 2 digits", [(FS, "    alinanSatilan: fmtCountPair(o.alinan, o.satilan, lang),\n    atr:", "    alinanSatilan: `${fmtNumber(o.alinan, lang, { min: 2, max: 2 })} / ${fmtNumber(o.satilan, lang, { min: 2, max: 2 })}`,\n    atr:")]),
     ("O", "RED", "an absent pencere breaks the row", [(FS, "nulls(obj(r)!, ['atr', 'olusan', 'pencere'])", "nulls(obj(r)!, ['atr', 'olusan'])")]),
-    ("P", "RED", "the X216 value leaves the card", [(FL, "      <Row label={w.t('p18.buPencere')} value={formingText(row.olusan, w.lang)} />\n", "")]),
     ("C1", "GREEN", "control: a comment", [(FL, "// Three cells above the chart", "// control\n// Three cells above the chart")]),
 ]
 

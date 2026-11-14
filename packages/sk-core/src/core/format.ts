@@ -206,8 +206,9 @@ export function fmtCompact(n: number, lang: MoneyLang): string {
   return (n < 0 && /[1-9]/.test(body) ? '-' : '') + body + suffix
 }
 
-// kisaAdet (KARAR 52 f+i · KARAR 158 a; pilot `CK.kisaAdet`): a count without "$" — at or above 1000 the short step with 1
-// digit (EN K M B T joined · TR " B Mn Mr Tn" after a no-break space), 100–999 no digits, under 100 two digits; floored
+// kisaAdet (KARAR 52 f+i · KARAR 158 a; pilot `CK.kisaAdet(n, {dM: 2, alt: |n| ≥ 100 ? 0 : 2})` = iOS `SKSayi.kisaAdet`, X224
+// d2cb76cb): a count without "$" — the thousand step with 1 digit, the million / billion / trillion steps with 2 (EN K M B T
+// joined · TR " B Mn Mr Tn" after a no-break space), 100–999 no digits, under 100 two digits; floored
 // toward zero (a count is never rounded up). A PAIR takes the step and digits of its larger number (KARAR 154 b precedent),
 // so the two numbers of one role never differ in look (X196): 25.61 / 19.07 · 412 / 99 · 51.2K / 48.0K.
 const COUNT_STEPS: Record<MoneyLang, ReadonlyArray<readonly [number, string]>> = {
@@ -216,7 +217,7 @@ const COUNT_STEPS: Record<MoneyLang, ReadonlyArray<readonly [number, string]>> =
 }
 type CountLook = { div: number; suffix: string; digits: number }
 const countLook = (a: number, lang: MoneyLang): CountLook => {
-  for (const [div, suffix] of COUNT_STEPS[lang]) if (a >= div) return { div, suffix, digits: 1 }
+  for (const [div, suffix] of COUNT_STEPS[lang]) if (a >= div) return { div, suffix, digits: div === 1e3 ? 1 : 2 }
   return { div: 1, suffix: '', digits: a >= 100 ? 0 : 2 }
 }
 const countIn = (n: number, k: CountLook, lang: MoneyLang): string => {
@@ -230,7 +231,8 @@ export function fmtCount(n: number, lang: MoneyLang): string {
   return Number.isFinite(n) ? countIn(n, countLook(Math.abs(n), lang), lang) : NOT_A_NUMBER
 }
 export function fmtCountPair(a: number, b: number, lang: MoneyLang): string {
-  const k = countLook(Math.max(Number.isFinite(a) ? Math.abs(a) : 0, Number.isFinite(b) ? Math.abs(b) : 0), lang)
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return `${NOT_A_NUMBER} / ${NOT_A_NUMBER}`
+  const k = countLook(Math.max(Math.abs(a), Math.abs(b)), lang)
   return `${countIn(a, k, lang)} / ${countIn(b, k, lang)}`
 }
 

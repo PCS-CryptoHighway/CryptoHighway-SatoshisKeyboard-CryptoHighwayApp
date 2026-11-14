@@ -328,11 +328,15 @@ export function windowRows(p: WindowMeasure | null, lang: MoneyLang): { fiyat: s
     alinanSatilan: fmtCountPair(p.alinan, p.satilan, lang),
   }
 }
-/** X224 (KARAR 158 c · pilot `:811`): a chip's second line — the coin whose call is open says CALL / ÇAĞRI (`cagri.kisa`);
- *  otherwise its forming window's `dX` at 0 digits; no window → none. */
-export function chipLine(sym: string, row: WatchRow | null, active: { sym: string; durum: string } | null, w: Words): string | null {
+/** X224 (iOS d2cb76cb `SKP18Kapi.pencereGecerli`): the window measure is shown only while it is the CURRENT window's (its `W`
+ *  is the window start the clock divides now into; no clock, or the window turned → none → «—»). */
+export const windowValid = (W: number | null | undefined, nowW: number) => W != null && nowW > 0 && W === nowW
+export const currentWindow = (row: WatchRow | null, nowW: number): WindowMeasure | null => (row?.pencere && windowValid(row.pencere.W, nowW) ? row.pencere : null)
+/** X224 (KARAR 158 c · pilot `:811` · iOS `SKP18Kapi.cipAlti`): a chip's second line — the coin whose call is open says CALL
+ *  (`cagri.kisa`); otherwise its current window's `dX` at 0 digits; no measure → «—». */
+export function chipLine(sym: string, p: WindowMeasure | null, active: { sym: string; durum: string } | null, w: Words): string {
   if (active && active.sym === sym && active.durum === 'CAGRI') return w.t('p18.cagri.kisa')
-  return row?.pencere ? deltaShare(row.pencere.dX, w.lang) : null
+  return p ? deltaShare(p.dX, w.lang) : DASH
 }
 /** The call bar's ratio (iOS SKP16Sunum.sayacOrani): seconds left rounded UP over CALL_S, bounded; unknown → null. */
 export const callRatio = (leftS: number | null, callS: number | null) => (leftS == null || callS == null || callS <= 0 || !Number.isFinite(leftS) ? null : Math.min(1, Math.max(0, Math.ceil(leftS)) / callS))

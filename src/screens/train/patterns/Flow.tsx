@@ -41,8 +41,9 @@ import {
   cardBody,
   cardOpens,
   chipLine,
-  formingText,
+  currentWindow,
   windowRows,
+  type WindowMeasure,
   measureRows,
   pickBody,
   readPreview,
@@ -312,10 +313,12 @@ export function FlowView(p: FlowViewProps) {
         ? { ...EMPTY_LAYERS, bands: [{ id: 'train.p18.fiyatBandi', top: Math.max(active.bant.fiyatAlt, active.bant.fiyatUst), bottom: Math.min(active.bant.fiyatAlt, active.bant.fiyatUst), color: palette.accentDim, opacity: 0.1 }] }
         : EMPTY_LAYERS
   const son = p.g?.son ?? null
-  // X224: PRICE = the live price (the chart's last-value label: the feed tick while LIVE), else the server's last 1m close.
+  // X224 (iOS d2cb76cb): PRICE = the live tick (the chart's own source); before a tick «—». The window measure only while it is
+  // the current window's (the clock divides now into windows; iOS `pencereGecerli`).
   const quote = useQuote(chartSym ?? '')
-  const lastClose = row(chartSym)?.mumlar.at(-1)?.c ?? null
-  const livePrice = quote && quote.status === 'live' && quote.price > 0 ? quote.price : lastClose
+  const livePrice = quote && quote.status === 'live' && quote.price > 0 ? quote.price : null
+  const clockNow = useSecondClock()
+  const nowW = p.setup.winMs ? windowStart(p.nowMs ?? clockNow, p.setup.winMs) : 0
   return (
     <div className="flex flex-col gap-3" data-train-p18>
       <div className="flex items-baseline gap-2" data-p18-head>
@@ -328,13 +331,13 @@ export function FlowView(p: FlowViewProps) {
         <div className="flex gap-2 pt-1" data-p18-chips>
           {p.setup.symbols.map((s) => {
             const hal = chipState(s, active?.sym ?? null, p.selected, p.setup.symbols[0] ?? null)
-            return <Chip key={s} label={short(s)} selected={hal === 'secili'} note={hal === 'siradaki' ? w.t('p18.siradaki') : null} line={chipLine(s, row(s), active, w)} onSelect={() => p.onSelect(s)} />
+            return <Chip key={s} label={short(s)} selected={hal === 'secili'} note={hal === 'siradaki' ? w.t('p18.siradaki') : null} line={chipLine(s, currentWindow(row(s), nowW), active, w)} onSelect={() => p.onSelect(s)} />
           })}
         </div>
       )}
       {chartSym && (
         <>
-          <WindowCellsRow cells={windowCells(row(chartSym), livePrice, w.lang)} w={w} />
+          <WindowCellsRow cells={windowCells(row(chartSym)?.atr ?? null, currentWindow(row(chartSym), nowW), livePrice, w.lang)} w={w} />
           {p.chart !== false && <TrainChart symbol={chartSym} interval="1m" candleCount={60} layers={layers} />}
           <DeltaStrip
             points={points}
@@ -344,7 +347,7 @@ export function FlowView(p: FlowViewProps) {
             state={active?.durum === 'PENCERE' ? w.t('p18.doluyor') : null}
             w={w}
           />
-          {thisWindowShown(active?.durum ?? null) && p.campaignOpen && row(chartSym) && <WindowCard row={row(chartSym)!} note={active == null} w={w} />}
+          {thisWindowShown(active?.durum ?? null) && p.campaignOpen && row(chartSym) && <WindowCard p={currentWindow(row(chartSym), nowW)} w={w} />}
         </>
       )}
       {p.campaignOpen && (
@@ -360,13 +363,13 @@ export function FlowView(p: FlowViewProps) {
   )
 }
 
-/** X224 (KARAR 158 b · pilot `:118-124`): RANGE UNIT = the server's `atr` in its price's digits (the P16 way, `gapText`) ·
- *  PRICE = the live price · WINDOW VOL. = the forming window's `hacim` (the count look); nothing → «—». */
-export function windowCells(row: WatchRow | null, price: number | null, lang: MoneyLang): { unit: string | null; price: string | null; volume: string | null } {
+/** X224 (KARAR 158 b · pilot `:118-124` · iOS `SKP18Uclusu`): RANGE UNIT = the server's `atr` in the price's digits (the P16
+ *  way, `gapText`) · PRICE = the live tick · WINDOW VOL. = the current window's `hacim` (the count look); nothing → «—». */
+export function windowCells(atr: number | null, p: WindowMeasure | null, price: number | null, lang: MoneyLang): { unit: string | null; price: string | null; volume: string | null } {
   return {
-    unit: row?.atr != null && price != null ? gapText(row.atr, price, lang) : null,
+    unit: atr != null ? gapText(atr, price, lang) : null,
     price: price != null && price > 0 ? dollars(price, lang) : null,
-    volume: row?.pencere ? fmtCount(row.pencere.hacim, lang) : null,
+    volume: p ? fmtCount(p.hacim, lang) : null,
   }
 }
 
@@ -387,17 +390,17 @@ function WindowCellsRow({ cells: v, w }: { cells: ReturnType<typeof windowCells>
   )
 }
 
-/** X224 (KARAR 158 d · pilot `:127-134`): «This window» — the title with the forming cumulative value (X216, kept) and the
- *  three rows in pilot order; the pilot's note while no card runs (a running card says it in its own card). */
-function WindowCard({ row, note, w }: { row: WatchRow; note: boolean; w: Words }) {
-  const r = windowRows(row.pencere, w.lang)
+/** X224 (KARAR 158 d · pilot `:127-133` · iOS `buPencereBolumu`): «This window» and its three rows in pilot order; no current
+ *  measure → «—» each. X216's raw cumulative value left with the single row (iOS d2cb76cb: the forming minute stays on the
+ *  strip; the pilot writes no raw cumulative number). */
+function WindowCard({ p, w }: { p: WindowMeasure | null; w: Words }) {
+  const r = windowRows(p, w.lang)
   return (
-    <div className="flex flex-col gap-1.5 rounded border border-line bg-panel px-3 py-2.5" data-p18-window-card={row.pencere ? 'on' : 'empty'}>
-      <Row label={w.t('p18.buPencere')} value={formingText(row.olusan, w.lang)} />
+    <div className="flex flex-col gap-1.5 rounded border border-line bg-panel px-3 py-2.5" data-p18-window-card={p ? 'on' : 'empty'}>
+      <span className="truncate text-xs text-fg">{w.t('p18.buPencere')}</span>
       <Row label={w.t('p18.olcu.fiyat')} value={r.fiyat} />
       <Row label={w.t('p18.olcu.fark')} value={r.fark} />
       <Row label={w.t('p18.olcu.alinanSatilan')} value={r.alinanSatilan} />
-      {note && <p className="text-xs text-amber-dim">{w.t('p18.olcuNotu')}</p>}
     </div>
   )
 }

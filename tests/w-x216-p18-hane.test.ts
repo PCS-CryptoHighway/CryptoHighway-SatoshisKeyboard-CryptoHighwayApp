@@ -30,7 +30,8 @@ describe('X216 · «This window» at a fixed 2 digits', () => {
     // iOS's sign comes from the raw value (`v > 0`): a tiny positive prints «+0.00», as iOS
     expect(formingText(n(0.004), 'en')).toBe('+0.00')
   })
-  it('the «This window» row draws through it', () => {
-    expect(readFileSync(join(ROOT, 'src/screens/train/patterns/Flow.tsx'), 'utf8')).toMatch(/<Row label=\{w\.t\('p18\.buPencere'\)\} value=\{formingText\(row\.olusan, w\.lang\)\}/)
+  it('X224 (iOS d2cb76cb) took the raw single row off the screen: «This window» is the title of the pilot card now', () => {
+    // the forming minute stays on the strip; the pilot writes no raw cumulative number (iOS removed olusanMetni)
+    expect(readFileSync(join(ROOT, 'src/screens/train/patterns/Flow.tsx'), 'utf8')).not.toMatch(/formingText\(row/)
   })
 })
