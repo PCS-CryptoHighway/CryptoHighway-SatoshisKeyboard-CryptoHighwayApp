@@ -10,6 +10,7 @@ import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
 import { displayName, fmtLeverage } from '@ch/sk-core/rules/keyboard'
 import { markPosition, trailStopPrice, type Position } from '@ch/sk-core/rules/perps'
+import { PNL_FADED_OPACITY, pnlAge } from './pnlAge'
 import { useSession } from '../../api/session'
 import type { ServerPosition, ServerTrade, TriggerPatch } from '../../api/terminal'
 import { play } from '../../fx/audio'
@@ -21,6 +22,29 @@ import { optionalNumber, serverRefusal, trailProblem, triggerProblem } from './O
 import { useTerminal } from './terminalStore'
 import { closeReasonKey } from '../serverLabels'
 import { currentLang } from '../../i18n/lang'
+
+// X165 web (KARAR 153 K3 · iOS SKPnlYasiKatmani): the PnL and its % fade when the price they were marked with is older than
+// 5 s, and «last seen · N s» says how old; a fresh price or no price → as before. The wall clock reads the tick's own clock.
+function PnlValue({ m, asOf }: { m: ReturnType<typeof markPosition> | null; asOf: number | undefined }) {
+  const { t } = useTranslation('terminalScreen')
+  const age = m ? pnlAge(asOf, Date.now()) : ({ kind: 'none' } as const)
+  const faded = age.kind === 'faded'
+  return (
+    <>
+      <div style={faded ? { opacity: PNL_FADED_OPACITY } : undefined} data-pnl-faded={faded ? 'on' : undefined}>
+        <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
+        <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
+          {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
+        </div>
+      </div>
+      {faded && (
+        <div className="text-[10px] tabular-nums text-amber-dim" data-pnl-age>
+          {t('terminal:sonGorulenKisa', { p1: age.seconds })}
+        </div>
+      )}
+    </>
+  )
+}
 
 function PositionCard({ pos }: { pos: Position }) {
   const { t } = useTranslation('terminalScreen')
@@ -69,10 +93,7 @@ function PositionCard({ pos }: { pos: Position }) {
           <div className="text-[10px] text-amber-dim">{keyboard ? displayName(keyboard) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
-          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
-          <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
-            {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
-          </div>
+          <PnlValue m={m} asOf={live?.ts} />
         </div>
       </div>
 
@@ -251,10 +272,7 @@ function ServerPositionCard({ dto }: { dto: ServerPosition }) {
           <div className="text-[10px] text-amber-dim">{dto.keyboard ? t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>
         </div>
         <div className="text-right">
-          <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
-          <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
-            {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
-          </div>
+          <PnlValue m={m} asOf={live?.ts} />
         </div>
       </div>
 
