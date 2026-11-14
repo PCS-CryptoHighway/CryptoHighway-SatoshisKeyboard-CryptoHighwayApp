@@ -351,7 +351,8 @@ describe('T4 doctrine', () => {
     expect(view.match(/<TrainChart /g)?.length).toBe(1)
   })
   it('KARAR 61 · 146: no client measure — dX, pX, the reading, the hit, ATR and the bands are only read', () => {
-    expect(view + parts + pure).not.toMatch(/takerAlis|hacim|akisOkuma|wilder|\/ atr\b|\(alinan - satilan\)/)
+    // X224: the window volume is the server's own field (X223 `pencere.hacim`, KARAR 158) — read, never measured here
+    expect((view + parts + pure).replace(/pencere\.hacim|`hacim`/g, '')).not.toMatch(/takerAlis|hacim|akisOkuma|wilder|\/ atr\b|\(alinan - satilan\)/)
     expect(view + parts + pure).not.toMatch(/isabet\s*=\s*[^=>]|okuma\s*===\s*.*secim/)
     // The market table only COUNTS the server's verdict rows.
     expect(/export function marketCount[\s\S]*?\n\}/.exec(pure)![0]).not.toMatch(/dX|pX/)
@@ -527,7 +528,7 @@ describe('T5 drawn states (the Server fixture: its own functions on today\'s rea
     expect(bk({ durum: 'unknown' }).text).toBe('—')
     expect([badgeOf('PENCERE', EN)?.dot, badgeOf('KAYIT', EN)?.text, badgeOf('CAGRI', EN)?.role, badgeOf('KILITLI', EN)]).toEqual([true, EN.t('p15.kayitBekleniyor'), 'amber', null])
     expect([voidNote('offline', TR), voidNote(null, TR), voidNote('unknown', TR)]).toEqual([TR.t('p18.void.offline'), TR.t('durum.void'), TR.t('durum.void')])
-    expect(measureRows({ dX: 0.4213, pX: -1.234, alinan: 812.5, satilan: 331.25, atr: 412.75, okuma: 'H' }, 'tr')).toEqual({ fiyat: '-1,23', fark: '+%42', alinanSatilan: '812,50 / 331,25', atr: '$412,75' })
+    expect(measureRows({ dX: 0.4213, pX: -1.234, alinan: 812.5, satilan: 331.25, atr: 412.75, okuma: 'H' }, 'tr')).toEqual({ fiyat: '-1,23', fark: '+%42', alinanSatilan: '812 / 331', atr: '$412,75' })
     expect([signedPercent(0, 'en'), signedPercent(-3.04, 'en'), signedPercent(0.04, 'en')]).toEqual(['0%', '-3%', '0%'])
     expect([shareText(0.3, 'en'), shareText(0.3, 'tr'), shareText(1.2, 'en'), shareText(null, 'en')]).toEqual(['30%', '%30', '—', '—'])
     expect([callRatio(30.2, 60), callRatio(-5, 60), callRatio(90, 60), callRatio(null, 60), callRatio(10, 0)]).toEqual([31 / 60, 0, 1, null, null])

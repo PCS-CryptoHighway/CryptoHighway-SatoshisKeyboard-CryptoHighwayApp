@@ -215,7 +215,7 @@ export function kapText(k: Kap, m: number, w: Words): string {
       return w.t('p16.kararMumu', { p1: k.j == null ? DASH : whole(k.j, w.lang) })
   }
 }
-const dollars = (p: number | null, lang: MoneyLang) => (p == null || !Number.isFinite(p) ? DASH : `${p < 0 ? '-' : ''}$${fmtPrice(Math.abs(p), lang)}`)
+export const dollars = (p: number | null, lang: MoneyLang) => (p == null || !Number.isFinite(p) ? DASH : `${p < 0 ? '-' : ''}$${fmtPrice(Math.abs(p), lang)}`)
 /** `c-satir` — `p16.cagri.satir`: p1 the impulse candle's time (HH:mm, the device's clock), p2 the close, p3–p4 the range
  *  (`rangeOrder`; the server's `tur.karar.kapanis/alt/ust`). A missing price «—». */
 export function callLine(candleMs: number, yon: number, close: number | null, low: number | null, high: number | null, w: Words, timeZone?: string): string {

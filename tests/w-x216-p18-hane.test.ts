@@ -31,6 +31,6 @@ describe('X216 · «This window» at a fixed 2 digits', () => {
     expect(formingText(n(0.004), 'en')).toBe('+0.00')
   })
   it('the «This window» row draws through it', () => {
-    expect(readFileSync(join(ROOT, 'src/screens/train/patterns/Flow.tsx'), 'utf8')).toMatch(/<Row label=\{w\.t\('p18\.buPencere'\)\} value=\{formingText\(row\(chartSym\)!\.olusan, w\.lang\)\}/)
+    expect(readFileSync(join(ROOT, 'src/screens/train/patterns/Flow.tsx'), 'utf8')).toMatch(/<Row label=\{w\.t\('p18\.buPencere'\)\} value=\{formingText\(row\.olusan, w\.lang\)\}/)
   })
 })

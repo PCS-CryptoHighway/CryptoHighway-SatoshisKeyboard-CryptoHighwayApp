@@ -6,9 +6,9 @@
 // NO MATH (§3.11 · KARAR 61 · KARAR 146): the reading, dX, pX, bought / sold, ATR, hit, the try count, the bands and the
 // card's W are the server's (`gorunurDurum`, `p18Izleme`, `onizleme`). The client only formats, places and COUNTS the
 // server's verdict rows (the market table). The window start is cut from the device clock only for «has this window a card».
-import { fmtNumber, fmtPercent, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtCountPair, fmtNumber, fmtPercent, type MoneyLang } from '@ch/sk-core/core/format'
 import { readPreview as readPreviewShape, readScorecard as readScorecardShape, readVisible as readVisibleShape } from '../../../../api/train/akis'
-import { reader, type AkisGorunurDurum, type CumleSatiri, type TurYeri } from '../../../../api/train-sozlesme'
+import { reader, type AkisGorunurDurum, type AkisOlusanPenceresi, type CumleSatiri, type TurYeri } from '../../../../api/train-sozlesme'
 import { i18n } from '../../../../i18n'
 import { ratePercent } from '../../ledger/sunum'
 
@@ -52,7 +52,9 @@ export type Measure = { dX: number; pX: number; alinan: number; satilan: number;
 export type Last = { W: number; sym: string; secim: AnyReading; ol: Measure; isabet: boolean }
 export type Visible = { etkinKart: ActiveCard | null; son: Last | null; kartlar: BookRow[]; turYeri: TurYeri | null }
 export type Verdict = { kind: 'hukum'; W: number; sym: string; okuma: AnyReading; dX: number; pX: number } | { kind: 'kesik'; W: number; sym: string }
-export type WatchRow = { sembol: string; atr: number | null; mumlar: { dakikaMs: number; o: number; h: number; l: number; c: number }[]; serit: StripPoint[]; olusan: StripPoint | null; hukumler: Verdict[] }
+export type WatchRow = { sembol: string; atr: number | null; mumlar: { dakikaMs: number; o: number; h: number; l: number; c: number }[]; serit: StripPoint[]; olusan: StripPoint | null; hukumler: Verdict[]; pencere: WindowMeasure | null }
+/** Server X223 `p18Izleme[].pencere`: the forming window's live measure (KARAR 146: the server's numbers); null = none yet. */
+export type WindowMeasure = AkisOlusanPenceresi
 export type Share = { H: number | null; A: number | null; D: number | null; B: number | null }
 export type Preview = { kalip: string; piyasa: Verdict[] | null; piyasaPayi: Share | null }
 
@@ -311,9 +313,26 @@ export function measureRows(o: Measure, lang: MoneyLang) {
     fiyat: `${o.pX > 0 ? '+' : ''}${fmtNumber(o.pX, lang, { min: 2, max: 2 })}`,
     fark: deltaShare(o.dX, lang),
     // X196 (iOS sk-x195 `hane: 2`): both sides fixed at two digits («80.06 / 99.10», never «80.06 / 99.1»).
-    alinanSatilan: `${fmtNumber(o.alinan, lang, { min: 2, max: 2 })} / ${fmtNumber(o.satilan, lang, { min: 2, max: 2 })}`,
+    // X224 (KARAR 158 a): the pair in the count look, its digits from the larger number (< 100 two digits = X196's «80.06 / 99.10»)
+    alinanSatilan: fmtCountPair(o.alinan, o.satilan, lang),
     atr: `$${fmtNumber(o.atr, lang, { min: 2, max: 2 })}`,
   }
+}
+/** X224 (KARAR 158 d · pilot `:127-134`): the «This window» card's three rows in pilot order — PRICE · UNITS (`pX`, signed, 2
+ *  digits as the locked card) · DELTA · SHARE (`dX`, 0 digits, X211) · BOUGHT / SOLD (the count pair); no window → «—». */
+export function windowRows(p: WindowMeasure | null, lang: MoneyLang): { fiyat: string; fark: string; alinanSatilan: string } {
+  if (!p) return { fiyat: DASH, fark: DASH, alinanSatilan: DASH }
+  return {
+    fiyat: p.pX == null ? DASH : `${p.pX > 0 ? '+' : ''}${fmtNumber(p.pX, lang, { min: 2, max: 2 })}`,
+    fark: deltaShare(p.dX, lang),
+    alinanSatilan: fmtCountPair(p.alinan, p.satilan, lang),
+  }
+}
+/** X224 (KARAR 158 c · pilot `:811`): a chip's second line — the coin whose call is open says CALL / ÇAĞRI (`cagri.kisa`);
+ *  otherwise its forming window's `dX` at 0 digits; no window → none. */
+export function chipLine(sym: string, row: WatchRow | null, active: { sym: string; durum: string } | null, w: Words): string | null {
+  if (active && active.sym === sym && active.durum === 'CAGRI') return w.t('p18.cagri.kisa')
+  return row?.pencere ? deltaShare(row.pencere.dX, w.lang) : null
 }
 /** The call bar's ratio (iOS SKP16Sunum.sayacOrani): seconds left rounded UP over CALL_S, bounded; unknown → null. */
 export const callRatio = (leftS: number | null, callS: number | null) => (leftS == null || callS == null || callS <= 0 || !Number.isFinite(leftS) ? null : Math.min(1, Math.max(0, Math.ceil(leftS)) / callS))

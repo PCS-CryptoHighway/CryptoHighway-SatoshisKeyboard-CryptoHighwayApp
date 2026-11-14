@@ -13,7 +13,11 @@ export const chipClass = (selected: boolean) =>
 export const nextChipClass = 'border-[1.5px] border-amber bg-panel-deep text-fg'
 export const nextBadgeClass = 'pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-sm border border-amber bg-amber px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-[0.12em] text-ink'
 
-export function Chip({ label, selected, onSelect, disabled = false, note = null }: { label: string; selected: boolean; onSelect: () => void; disabled?: boolean; note?: string | null }) {
+// X224 (P18, pilot `.sym-tabs .satir`): an optional second line under the label (the caller's word, already written); none →
+// the chip as before.
+const ChipLine = ({ line }: { line: string | null }) => (line == null ? null : <span className="min-w-0 truncate text-[10px] font-normal tracking-normal" data-chip-line>{line}</span>)
+
+export function Chip({ label, selected, onSelect, disabled = false, note = null, line = null }: { label: string; selected: boolean; onSelect: () => void; disabled?: boolean; note?: string | null; line?: string | null }) {
   if (note != null && !selected)
     return (
       <button
@@ -21,10 +25,11 @@ export function Chip({ label, selected, onSelect, disabled = false, note = null 
         aria-pressed={false}
         disabled={disabled}
         onClick={onSelect}
-        className={`relative flex min-h-11 min-w-0 flex-1 items-center justify-center rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${nextChipClass}`}
+        className={`relative flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${nextChipClass}`}
         data-chip-next=""
       >
         <span className="min-w-0 truncate">{label}</span>
+        <ChipLine line={line} />
         <span className={nextBadgeClass}>{note}</span>
       </button>
     )
@@ -34,9 +39,10 @@ export function Chip({ label, selected, onSelect, disabled = false, note = null 
       aria-pressed={selected}
       disabled={disabled}
       onClick={onSelect}
-      className={`flex min-h-11 min-w-0 flex-1 items-center justify-center truncate rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${chipClass(selected)}`}
+      className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center truncate rounded px-2 text-xs font-bold tabular-nums tracking-[0.12em] disabled:opacity-55 ${chipClass(selected)}`}
     >
-      {label}
+      {line == null ? label : <span className="min-w-0 truncate">{label}</span>}
+      <ChipLine line={line} />
     </button>
   )
 }
