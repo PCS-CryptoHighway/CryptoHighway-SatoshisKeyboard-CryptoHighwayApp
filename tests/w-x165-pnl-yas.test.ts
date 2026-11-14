@@ -25,6 +25,7 @@ describe('A1 · the age rule (iOS PnlYas.hal)', () => {
     [T0 + 5_001, 'faded:5'],
     [T0 + 6_000, 'faded:6'],
     [T0 + 36_400, 'faded:36'], // as old as the X159 freeze
+    [T0 + 6_600, 'faded:6'], // whole seconds, never rounded up (iOS Int division)
     [T0 - 2_000, 'fresh'], // a moment ahead (clock skew) is fresh
   ])('asOf T0, now %i → %s', (now, want) => {
     const a = pnlAge(T0, now)

@@ -6,7 +6,8 @@
 //   Y9 (web X36 = Server X34 07cd2cbd · iOS X36 2a9a72b2): no TR suffix GLUED to an English common noun («stopsuz»,
 //   «stopun» slipped past Y3's apostrophe pattern). The pattern is byte for byte the Server's and iOS's.
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -39,6 +40,20 @@ describe('Y9 · glued suffix (web X36)', () => {
     expect(y9('bonusu kazandın')).toEqual([])
     expect(y9('tokenlar')).toEqual([])
     expect(y9("stop'un yeri")).toEqual([])
+  })
+
+  it('the guard runs Y9 on the TR values themselves: a fixture repo with «stopsuz» in a TR file is red with Y9', () => {
+    const kok = mkdtempSync(join(tmpdir(), 'ek391-y9-'))
+    try {
+      mkdirSync(join(kok, 'src/i18n/tr'), { recursive: true })
+      writeFileSync(join(kok, 'src/i18n/tr/fikstur.json'), JSON.stringify({ plan: 'stopsuz plan', ok: 'ticker satırı' }))
+      const r = spawnSync('python3', ['-I', GUARD], { encoding: 'utf8', timeout: 60_000, killSignal: 'SIGKILL', env: { ...process.env, SK_EK391_KOK: kok } })
+      expect(r.stdout).toContain('Y9 cins isme yapışık ek «stopsuz» (KARAR 121 b): src/i18n/tr/fikstur.json plan')
+      expect(r.stdout).not.toContain('«ticker»')
+      expect(r.status).toBe(1)
+    } finally {
+      rmSync(kok, { recursive: true, force: true })
+    }
   })
 
   it('«Pumping» (the Launchpad state’s name, TR = EN approved) is OZEL by name, not a suffix (Y6 küme kararı)', () => {

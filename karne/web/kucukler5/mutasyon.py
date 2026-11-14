@@ -51,7 +51,7 @@ M = [
     ("C2", "RED", "age seconds rounded", [(PA, "seconds: Math.floor(ageMs / 1000)", "seconds: Math.round(ageMs / 1000)")]),
     ("C3", "RED", "faded not OFFLINE's 0.6", [(PA, "export const PNL_FADED_OPACITY = 0.6", "export const PNL_FADED_OPACITY = 0.5")]),
     ("C4", "RED", "no moment treated as fresh", [(PA, "  if (asOfMs == null || !Number.isFinite(asOfMs) || !Number.isFinite(nowMs)) return { kind: 'none' }", "  if (asOfMs == null) return { kind: 'none' }")]),
-    ("C5", "RED", "server card without the age", [(PP, "<PnlValue m={m} asOf={live?.ts} />", "<PnlValue m={m} asOf={undefined} />")]),
+    ("C5", "RED", "server card without the age", [(PP, "t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>\n        </div>\n        <div className=\"text-right\">\n          <PnlValue m={m} asOf={live?.ts} />", "t('position.openedOn', { keyboard: dto.keyboard.name }) : t('position.keyboard')}</div>\n        </div>\n        <div className=\"text-right\">\n          <PnlValue m={m} asOf={undefined} />")]),
     ("C6", "RED", "age on the server-offset clock", [(PP, "const age = m ? pnlAge(asOf, Date.now()) :", "const age = m ? pnlAge(asOf, clock.now()) :")]),
     ("C7", "RED", "no age line", [(PP, "{t('terminal:sonGorulenKisa', { p1: age.seconds })}", "{String(age.seconds)}")]),
     # X36

@@ -60,6 +60,9 @@ describe('G1 · the chart’s last real point', () => {
     expect(closedMinuteSeen(candles, now)).toEqual({ price: 12, ts: m * 1000 })
     expect(closedMinuteSeen([{ time: m, close: 13 }], now)).toBeNull()
     expect(closedMinuteSeen([], now)).toBeNull()
+    // X166 case: the cache ends at a candle that was forming when it was filled; its minute has passed now — still not a
+    // source (its close is the cache moment's price), the one before it is.
+    expect(closedMinuteSeen([{ time: m - 120, close: 11 }, { time: m - 60, close: 12 }], now)).toEqual({ price: 11, ts: (m - 60) * 1000 })
     // A minute not closed yet by this clock is skipped (the cache may run ahead of the device clock).
     expect(closedMinuteSeen([{ time: m - 60, close: 12 }, { time: m, close: 13 }, { time: m + 60, close: 14 }], now)).toEqual({ price: 12, ts: m * 1000 })
   })
