@@ -1,0 +1,4 @@
+iOS frames beside the web frames (copied, not re-shot):
+- x234-ios-{en,tr}-pencere.png  ← karne/web/x224/ios/ios-sonra-{en,tr}-pencere.png (iOS X224 sk-x224-p18 d2cb76cb, SKP18Uclusu)
+- x144-ios-son-islem.png        ← ../X135-kare/2-sonra-sol-sessiz-son-islem.png (iOS X135, SOL quiet: LAST TRADE badge + «son görülen $X · N sn önce»)
+- x165-ios-{en,tr}-6sn.png      ← ../X165-kare/ios/sonra-{en,tr}/4-kes-6sn.png (iOS X165-i 20fd10cc: WS cut, 6th s: faded PnL + «last seen · N s»)

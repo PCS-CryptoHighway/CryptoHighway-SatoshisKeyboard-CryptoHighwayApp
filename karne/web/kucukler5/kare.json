@@ -1,0 +1,146 @@
+{
+ "x234": [
+  {
+   "width": 375,
+   "lang": "en",
+   "six": {
+    "text": "$100,000.00",
+    "cut": false,
+    "fontPx": "16.02px"
+   },
+   "overflowX": 0,
+   "errors": []
+  },
+  {
+   "width": 375,
+   "lang": "tr",
+   "six": {
+    "text": "$100.000,00",
+    "cut": false,
+    "fontPx": "16.02px"
+   },
+   "overflowX": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "en",
+   "six": {
+    "text": "$100,000.00",
+    "cut": false,
+    "fontPx": "18px"
+   },
+   "overflowX": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "tr",
+   "six": {
+    "text": "$100.000,00",
+    "cut": false,
+    "fontPx": "18px"
+   },
+   "overflowX": 0,
+   "errors": []
+  }
+ ],
+ "x144train": [
+  {
+   "width": 375,
+   "lang": "en",
+   "line": "NOT MEASURED: no coin went quiet in 150 s",
+   "feeds": [
+    "JUPUSDT:live",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 375,
+   "lang": "tr",
+   "line": "NOT MEASURED: no coin went quiet in 150 s",
+   "feeds": [
+    "JUPUSDT:live",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "en",
+   "line": "NOT MEASURED: no coin went quiet in 150 s",
+   "feeds": [
+    "JUPUSDT:live",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "tr",
+   "line": "NOT MEASURED: no coin went quiet in 150 s",
+   "feeds": [
+    "JUPUSDT:offline",
+    "SOLUSDT:offline"
+   ],
+   "faded": 2,
+   "errors": []
+  }
+ ],
+ "x144terminal": [
+  {
+   "width": 375,
+   "lang": "en",
+   "header": "NOT MEASURED: JUP not quiet at an opening in 150 s"
+  },
+  {
+   "width": 375,
+   "lang": "tr",
+   "header": "NOT MEASURED: JUP not quiet at an opening in 150 s"
+  },
+  {
+   "width": 1500,
+   "lang": "en",
+   "header": "NOT MEASURED: JUP not quiet at an opening in 150 s"
+  },
+  {
+   "width": 1500,
+   "lang": "tr",
+   "header": "NOT MEASURED: JUP not quiet at an opening in 150 s"
+  }
+ ],
+ "x165": [
+  {
+   "width": 375,
+   "lang": "en",
+   "ageLine": "last seen · 7 s",
+   "faded": 1,
+   "errors": []
+  },
+  {
+   "width": 375,
+   "lang": "tr",
+   "ageLine": "son görülen · 5 sn",
+   "faded": 1,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "en",
+   "ageLine": "last seen · 5 s",
+   "faded": 1,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "tr",
+   "ageLine": "son görülen · 56 sn",
+   "faded": 2,
+   "errors": []
+  }
+ ]
+}

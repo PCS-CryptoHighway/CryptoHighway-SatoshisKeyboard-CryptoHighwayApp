@@ -1,0 +1,55 @@
+{
+ "x234": [],
+ "x144train": [
+  {
+   "width": 375,
+   "lang": "en",
+   "line": "LAST TRADE · last seen $3,868.58 · 1s ago",
+   "feeds": [
+    "JUPUSDT:live",
+    "PAXGUSDT:lastTrade",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 375,
+   "lang": "tr",
+   "line": "SON İŞLEM · son görülen $3.868,58 · 21 sn önce",
+   "feeds": [
+    "JUPUSDT:live",
+    "PAXGUSDT:lastTrade",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "en",
+   "line": "LAST TRADE · last seen $3,868.58 · 22s ago",
+   "feeds": [
+    "JUPUSDT:live",
+    "PAXGUSDT:lastTrade",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  },
+  {
+   "width": 1500,
+   "lang": "tr",
+   "line": "SON İŞLEM · son görülen $3.868,58 · 24 sn önce",
+   "feeds": [
+    "JUPUSDT:live",
+    "PAXGUSDT:lastTrade",
+    "SOLUSDT:live"
+   ],
+   "faded": 0,
+   "errors": []
+  }
+ ],
+ "x144terminal": [],
+ "x165": []
+}
