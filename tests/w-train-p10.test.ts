@@ -78,7 +78,11 @@ import { SCORECARD_SECTIONS } from '../src/screens/train/scorecard/byPattern'
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const REF = process.env.SK_IOS_P10_REF ?? 'origin/sk'
+// X329: the iOS default was the moving origin/sk; iOS X252 30561428 (KARAR 97 Ek 1: SKKalipIkili.rozetDurumu — the pair
+// price on screen → LAST TRADE, OFFLINE first, on its way → connecting, no pair → no word) landed on iOS only, so the
+// SKKalipIkili pin went red on the web base 6148e2ec. The web is the twin of the transcribed iOS commit dc887141; the X252
+// web twin is open parity work (queue X252 «web + RN paritesi açık»). Re-transcribe → move this pin.
+const REF = process.env.SK_IOS_P10_REF ?? 'dc887141'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
