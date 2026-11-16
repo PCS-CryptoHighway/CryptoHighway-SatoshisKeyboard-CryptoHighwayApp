@@ -11,6 +11,12 @@
 //   T4 doctrine: no fetch, no literal colour, no chart library but TrainChart with the perp mark source, no money math.
 //   T5 drawn states (server-rendered markup) EN + TR from the iOS fixture: the box, the position live / OFFLINE /
 //      liquidating / funding pending, the gate's reason lines, the second-layer rows.
+// iOS is read with `git show` (SK_IOS_DIR, SK_IOS_P08_REF, default the transcribed iOS commit dc887141). X329: the default
+// was the moving origin/sk; iOS X252 c1b3ef3f + 30561428 (KARAR 97 Ek 1: SKP08Saf.canli returns a feed state — open
+// position live / offline, a failed GET /sefer offline; no position: matched preview → LAST TRADE, none / unreadable /
+// not requestable → offline, on its way → connecting; probe D12) landed on iOS only, so the probe D1-D13 and P08-SAF pins
+// went red on the web base 6148e2ec. The web is that ref's twin; the X252 web twin is open parity work (queue X252 «web +
+// RN paritesi açık»). Re-transcribe → move this pin.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -56,7 +62,7 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const REF = process.env.SK_IOS_P08_REF ?? 'origin/sk'
+const REF = process.env.SK_IOS_P08_REF ?? 'dc887141'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
