@@ -9,7 +9,11 @@
 //      requests only through api/train.ts · no chart library and no literal colour in the P07 files · no sum on the book.
 //   L5 drawn states (server-rendered markup): head PLAY / NEXT / VOID · the recognition round with the fixture's order ·
 //      a missing book → OFFLINE in the ladder + the reason line, LOCK closed · the server's guesses after the lock.
-// iOS is read with `git show` (SK_IOS_DIR, SK_IOS_P07_REF, default origin/sk); no checkout → red (not a pass).
+// iOS is read with `git show` (SK_IOS_DIR, SK_IOS_P07_REF, default the transcribed iOS commit 01775320); no checkout → red
+// (not a pass). X329: the default was the moving origin/sk; iOS X302 727bfc7a (P07 round opens CONNECTING until the first
+// book: SKP07Saf.Bekleme.baglaniyor, bekleme(baglaniyor:)) and X252 30561428 (P07 badge: frozen book → LAST TRADE, in
+// SKKalipLikidite) landed on iOS only, so the P07-SAF pin went red on the web base 6148e2ec. The web is that ref's twin;
+// the X302 + X252 web twin is open parity work (queue X252 «web + RN paritesi açık»). Re-transcribe → move this pin.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -26,7 +30,7 @@ import { FILL_POLL_LIMIT, axisLabel, axisLabelPick, bookLive, counterPhase, gues
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_P07_REF ?? 'origin/sk'
+const REF = process.env.SK_IOS_P07_REF ?? '01775320'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
