@@ -11,7 +11,11 @@
 //   K3 the words: the p07.karne.* lines = iOS EN + TR; the PTS plural = iOS stringsdict (TR Onay 203), SPREAD = iOS / Server
 //      m3 `piyasa.defter.makas` (Server byte pinned in w-train-518 T5).
 //   K4 drawn: the round book and the trace in the scorecard of a closed P07 round, the TOTAL SCORE section (EN + TR).
-// iOS read with `git show` (SK_IOS_DIR, SK_IOS_P07_REF, default origin/sk); no checkout → red.
+// iOS read with `git show` (SK_IOS_DIR, SK_IOS_P07_REF, default the transcribed iOS commit 55264499); no checkout → red.
+// X329: the default was the moving origin/sk; iOS X275 566bc9b7 (the round strip counts the round the player is in; the P07
+// card number = SKTrainRolSunum.karneTurNo, not tur.sira — VOID spends a sira) landed on iOS only and rewrote the P07-SAF
+// block's `tur` doc line, so the pin went red on the web base 6148e2ec. The web is that ref's twin; the X275 web twin
+// (strip counter + card number) is open parity work. Re-transcribe → move this pin.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -27,7 +31,7 @@ import { Scorecard } from '../src/screens/train/scorecard/Scorecard'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_P07_REF ?? 'origin/sk'
+const REF = process.env.SK_IOS_P07_REF ?? '55264499'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
