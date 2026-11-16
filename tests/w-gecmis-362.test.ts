@@ -44,7 +44,7 @@ export const LABELS: Readonly<Record<string, readonly [string, string]>> = {
   STREAK_DAILY_REWARD: ['Daily Streak reward', 'Daily Streak ödülü'],
   QUEST_REWARD: ['Daily Quests reward', 'Günlük Görevler ödülü'],
   GENERIC_REWARD: ['Reward', 'Ödül'],
-  IAP_GRANT: ['Store purchase', 'Store alımı'],
+  IAP_GRANT: ['Store purchase', 'Mağaza alımı'],
   LFA_HARVEST: ['Laser Yield', 'Laser Verimi'],
   LFA_ULTIMATE_GOLD: ['LFA Gold bonus', 'LFA Gold bonusu'],
   AD_REWARD: ['Ad reward', 'Reklam ödülü'],
