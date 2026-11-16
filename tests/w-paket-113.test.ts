@@ -43,6 +43,8 @@ const SONRA_481: Record<string, string> = {
   alt: 'Açık oranlar, doğrulanabilir atışlar, açılışta %85 geri.',
   defterBos: "Açılışların atışı ve nonce'uyla burada görünür.",
   defterBosKapi: 'Atışlar nasıl doğrulanır ›',
+  // Server Onay 287 (7a, 4d2b6aaf): the TR store bundles heading names the page «Mağaza» (eski «Store paketleri»).
+  magaza: 'Mağaza paketleri',
 }
 const PRESENT = (() => {
   try {

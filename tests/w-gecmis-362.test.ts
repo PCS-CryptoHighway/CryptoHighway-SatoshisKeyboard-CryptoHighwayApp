@@ -243,7 +243,15 @@ const iosSheet = (lang: 'en' | 'tr'): Record<string, string> | null => {
 /** TR Onay 256 (X69, KARAR 121 c): rows the iOS sheet rewrote after the commit this test pins — TR byte now; the pinned
  *  iOS byte must differ from it by the capital R of the name only (iOS 45d34093). */
 const HARF_256: Readonly<Record<string, string>> = { SK_LFK_FORGE_COST: 'LFK + ve Reforge vuruşu' }
+/** TR Onay 289 (4, NOT-11 b): the store purchase row reads Mağaza alımı (iOS sk-onay-287-288-soz 1b9313f0); the pinned
+ *  iOS byte must be the one it replaced. */
+const SONRA_289: Readonly<Record<string, readonly [string, string]>> = { IAP_GRANT: ['Store alımı', 'Mağaza alımı'] }
 const trAfter = (k: string, pinned: string): string => {
+  const o289 = SONRA_289[k]
+  if (o289 != null) {
+    expect(pinned, `pinned ${k}`).toBe(o289[0])
+    return o289[1]
+  }
   const now = HARF_256[k]
   if (now == null) return pinned
   expect(pinned.replace('reforge', 'Reforge'), `pinned ${k}`).toBe(now)

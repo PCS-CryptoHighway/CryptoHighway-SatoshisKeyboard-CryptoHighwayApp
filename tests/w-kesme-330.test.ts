@@ -212,6 +212,22 @@ const ADDED_467: Readonly<Record<string, readonly string[]>> = {
   'en/arcadeScreen.json': ['toast.roundLocked'],
   'tr/arcadeScreen.json': ['toast.roundLocked'],
 }
+// Web Onay 287-289 (mirror c5d9cf2f → Server sk-onay-287-288-icerik fa02f030 ⊇ 94915533): the terminal UI copy gains the
+// Server's margin-first error and quote footnote (Onay 286 NOT-9 · A1); the named rows below are the Server's rewrites
+// (Onay 285 b · 286 · 287 1-2 · 7a · 289 3c) and the web's own terminalScreen / account lines of Onay 287 (2c) and 289 (4).
+const ADDED_287: Readonly<Record<string, readonly string[]>> = {
+  'en/terminal.json': ['hata.teminat', 'k.toplamDipnot'],
+  'tr/terminal.json': ['hata.teminat', 'k.toplamDipnot'],
+}
+const REWORDED_287: readonly string[] = [
+  ...LANGS.flatMap((lang) => [`${lang}/info.json terminal.position.how.3`, `${lang}/terminal.json kapali`, `${lang}/train.json kart.bitis.pozisyon`]),
+  'tr/info.json manip.position.how.0',
+  'tr/paket.json magaza',
+  ...['k.borrow', 'poz.odenen', 'poz.odunc', 'karne.ucret', 'kayit.ayMaliyeti', 'kayit.sutunlar', 'kayit.maliyet'].map((k) => `tr/terminal.json ${k}`),
+  'tr/terminalScreen.json order.jupiterCompare',
+  'tr/terminalScreen.json history.monthPaid.after',
+  'tr/account.json activity.kind.IAP_GRANT',
+]
 
 // Web Blok 518 (Train): two catalogs born after the base — `train` the Server group verbatim (i18n-parite pins it),
 // `trainScreen` the Train screens' lines (w-train-518 T5 pins them to the Server bytes). Neither carried ’.
@@ -343,14 +359,14 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         const now = cat(lang, f)
         // Named later keys: Web Blok 349 adds the Laser Yield card's lines to account.json (w-laser-349 C1 pins them),
         // Web Blok 360 the harvest's activity row (w-hasat-360 H2), Web Blok 362 the ledger kinds' rows (w-gecmis-362).
-        expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
+        expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_287[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (silinen(lang, f).includes(k)) {
             expect(now[k], `${lang}/${f} ${k} (X106/X117 deleted)`).toBeUndefined()
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118, REWORDED_287].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }
