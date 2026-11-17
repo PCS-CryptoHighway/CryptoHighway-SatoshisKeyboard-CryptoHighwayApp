@@ -5,7 +5,7 @@ import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { fmtLeverage } from '@ch/sk-core/rules/keyboard'
 import { useSession } from '../../api/session'
-import type { ServerTrade } from '../../api/terminal'
+import { isUnreadable, type ServerTrade } from '../../api/terminal'
 import type { Verdict } from '../../core/imza'
 import { useGame } from '../../store/store'
 import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../store/sunucu/terminal'
@@ -152,29 +152,40 @@ function ServerTradeHistory() {
               </tr>
             </thead>
             <tbody>
-              {page.items.slice(0, 12).map((trade) => (
-                <tr key={trade.id} className="border-t border-line">
-                  <td className="py-1.5">
-                    <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
-                    <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
-                    {trade.source === 'first-strike' && <span className="ml-1 rounded-sm border border-amber-dim px-1 text-[9px] tracking-wider text-amber">{t('history.source.first-strike')}</span>}
-                    <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
-                  </td>
-                  <td className="py-1.5">{entryExit(trade)}</td>
-                  <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
-                    {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
-                    <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
-                  </td>
-                  {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
-                  <td className="py-1.5 text-right">
-                    {fmtUsd(trade.costs.total, currentLang())}
-                    {trade.costsGifted && <div className="text-[10px] text-amber-dim">{t('history.giftedBy')}</div>}
-                  </td>
-                  <td className="py-1.5">
-                    <SignatureCell trade={trade} />
-                  </td>
-                </tr>
-              ))}
+              {page.rows.slice(0, 12).map((trade, i) =>
+                isUnreadable(trade) ? (
+                  // A card this build cannot read keeps its place: nothing filled in, nothing checked (X408).
+                  <tr key={trade.id ?? `unreadable-${i}`} className="border-t border-line text-amber-dim" data-unreadable="">
+                    <td className="py-1.5">—</td>
+                    <td className="py-1.5">—</td>
+                    <td className="py-1.5 text-right">—</td>
+                    <td className="py-1.5 text-right">—</td>
+                    <td className="py-1.5">—</td>
+                  </tr>
+                ) : (
+                  <tr key={trade.id} className="border-t border-line">
+                    <td className="py-1.5">
+                      <span className={trade.side === 'long' ? 'text-data' : 'text-ember'}>{trade.side.toUpperCase()}</span> {trade.marketId} {fmtLeverage(trade.leverage, currentLang())}{' '}
+                      <span className="rounded-sm border border-line px-1 text-[9px] tracking-wider text-amber-dim">{t(`mode.${trade.mode}`)}</span>
+                      {trade.source === 'first-strike' && <span className="ml-1 rounded-sm border border-amber-dim px-1 text-[9px] tracking-wider text-amber">{t('history.source.first-strike')}</span>}
+                      <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
+                    </td>
+                    <td className="py-1.5">{entryExit(trade)}</td>
+                    <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
+                      {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
+                      <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
+                    </td>
+                    {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
+                    <td className="py-1.5 text-right">
+                      {fmtUsd(trade.costs.total, currentLang())}
+                      {trade.costsGifted && <div className="text-[10px] text-amber-dim">{t('history.giftedBy')}</div>}
+                    </td>
+                    <td className="py-1.5">
+                      <SignatureCell trade={trade} />
+                    </td>
+                  </tr>
+                ),
+              )}
             </tbody>
           </table>
         </div>

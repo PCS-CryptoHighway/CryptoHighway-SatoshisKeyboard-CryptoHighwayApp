@@ -91,7 +91,7 @@ function addTrade(t: ServerTrade): void {
   useServerTerminal.setState((s) => {
     const positions = s.positions?.data ? { data: s.positions.data.filter((p) => p.id !== t.id) } : s.positions
     const page = s.trades?.data
-    const trades = page ? { data: { ...page, items: [t, ...page.items.filter((x) => x.id !== t.id)] } } : s.trades
+    const trades = page ? { data: { ...page, items: [t, ...page.items.filter((x) => x.id !== t.id)], rows: [t, ...page.rows.filter((x) => x.id !== t.id)] } } : s.trades
     return { positions, trades }
   })
 }

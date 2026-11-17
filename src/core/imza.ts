@@ -11,7 +11,8 @@ import type { ServerTrade, SigningKey } from '../api/terminal'
 //   · Canonical text: `trade-log` canonicalTrade (V2) AS IS — the same function the server signs with (byte-for-byte
 //     the same source in @ch/sk-core; tests/terminal-sunucu.test.ts holds the two together).
 //   · The record is rebuilt from the report card's own numbers (terminal.rules.ts imzaliKayit: the DTO carries the
-//     signed numbers unrounded). Only the mode word is the server rules' own: Fun = `play`, Ranked = `craft`.
+//     signed numbers unrounded). Only the mode word is the server rules' own: Fun = `play`, Ranked = `craft`,
+//     Classic = `play` (an SK_1 close opened in Classic, skMode null: skdenMod signs it `play`; X408, iOS X406).
 //   · Version `v2-ed25519`; public key = raw 32 bytes, base64; keyId = sha256(raw key) first 16 hex.
 //
 // Nothing else is ever called "signed": a record the server closed without a key (K4) is unsigned, and the browser's
@@ -26,8 +27,10 @@ export const SIGNATURE_VERSION = 'v2-ed25519'
 //   'unsupported' — this browser cannot check Ed25519, or the record carries a signature version this build doesn't know
 export type Verdict = 'valid' | 'invalid' | 'unsigned' | 'unknown-key' | 'unsupported'
 
-// The server rules' words for the two modes (terminal.adapter.ts skdenMod): the canonical text carries these.
-const RULES_MODE = { fun: 'play', ranked: 'craft' } as const
+// The server rules' words (terminal.adapter.ts skdenMod: RANKED → craft, anything else → play): the canonical text
+// carries these. The card's `classic` (modAdi, skMode null) is signed `play`, like Fun: the signature tells Ranked
+// from the rest, not Fun from Classic (KARAR 2 A — the version and the canonical text stay as they are).
+const RULES_MODE = { fun: 'play', ranked: 'craft', classic: 'play' } as const
 
 // The record the server signed, rebuilt from its report card (terminal.rules.ts imzaliKayit).
 export function signedRecord(t: ServerTrade): ClosedTrade {

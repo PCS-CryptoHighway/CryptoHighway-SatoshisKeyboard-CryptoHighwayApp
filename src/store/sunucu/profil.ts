@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ApiResult } from '../../api/client'
 import { useSession } from '../../api/session'
-import { fetchTrades, type ServerTrade, type SigningKey, type TradePage } from '../../api/terminal'
+import { fetchTrades, isUnreadable, type PositionMode, type ServerTrade, type SigningKey, type TradePage } from '../../api/terminal'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import type { SignedTrade } from '@ch/sk-core/rules/trade-log'
 import { verifyServerTrade, type Verdict } from '../../core/imza'
@@ -18,7 +18,8 @@ export type ProfileTrade = {
   marketId: string
   side: 'long' | 'short'
   leverage: number
-  mode: Mode
+  // A server card may be a Classic SK_1 close (`classic`, X408); the browser's own records are fun/ranked.
+  mode: Mode | PositionMode
   reason: string
   closedAt: number
   pnlNet: number
@@ -78,7 +79,8 @@ export function cardSignatureLine(rows: readonly ProfileTrade[], source: Termina
 }
 
 // The whole record, newest first: `next` is followed to the last page. Any page that fails fails the whole record,
-// so a part is never shown as the whole; a cursor that comes back again ends the walk.
+// so a part is never shown as the whole; a cursor that comes back again ends the walk. A page that holds a card this
+// build cannot read (an unreadable row, X408) is a failed page here too: the stats would leave it out silently.
 export const RECORD_PAGE = 50
 
 type PageFetch = (limit: number, cursor?: string, signal?: AbortSignal) => Promise<ApiResult<TradePage>>
@@ -91,6 +93,7 @@ export async function fetchFullRecord(fetchPage: PageFetch = fetchTrades, signal
   for (;;) {
     const r = await fetchPage(RECORD_PAGE, cursor, signal)
     if (!r.ok) return { data: null, failure: { reason: r.reason, ...(r.code ? { code: r.code } : {}) } }
+    if (r.data.rows.some(isUnreadable)) return { data: null, failure: { reason: 'malformed' } }
     for (const t of r.data.items) {
       if (ids.has(t.id)) continue
       ids.add(t.id)

@@ -219,6 +219,30 @@ describe.skipIf(!serverAvailable)(`the server's own terminal code at ${CONTRACT_
     expect(await verifyServerTrade(trade, pair.key, subtle)).toBe('valid')
   })
 
+  // X408 (iOS X406 twin): a Classic SK_1 close (skMode null, Marketplace) is signed with the play rules' word
+  // (terminal.adapter skdenMod), while its card says `classic` (terminal.service modAdi). Before X408 the parser
+  // refused `classic`, and that one card took the whole record page down with it.
+  it('a Classic close the server signed: the card says classic, the canonical text says play, valid in the browser; its page is read', async () => {
+    const row = openRow(sc, { id: '2a2a2a2a-2a2a-4a2a-8a2a-2a2a2a2a2a2a', marketId: 'BTC', side: 'long', margin: 5, price: 64_388.928249, mode: 'play' })
+    row.skMode = null
+    const closed = closeRow(sc, row, 64_364.602896, NOW + 33_888, 'manual', pair.priv, pair.key)
+    const dto = sc.dto.kapanisDto(closed)
+    expect(dto.mode).toBe('classic')
+    const trade = parseTrade(wire(dto))
+    expect(trade?.mode).toBe('classic')
+    const record = sc.rules.imzaliKayit(sc.adapter.satirdanKapanis(closed).d)
+    expect(canonicalOf(trade!)).toBe(sc.tradeLog.canonicalTrade(record))
+    expect(canonicalOf(trade!)).toContain('|mode=play|waived=false|')
+    expect(await verifyServerTrade(trade!, pair.key, subtle)).toBe('valid')
+    expect(await verifyServerTrade({ ...trade!, pnlNetUsd: trade!.pnlNetUsd + 0.01 }, pair.key, subtle)).toBe('invalid')
+    // Fun and Classic share the play word (KARAR 2 A: the signature does not tell them apart); Ranked does not.
+    expect(await verifyServerTrade({ ...trade!, mode: 'ranked' }, pair.key, subtle)).toBe('invalid')
+    const fun = sc.dto.kapanisDto(closeRow(sc, openRow(sc, { id: '2b2b2b2b-2b2b-4b2b-8b2b-2b2b2b2b2b2b', marketId: 'ETH', side: 'short', margin: 10, price: 2_480.4, mode: 'play' }), 2_470.1, NOW + 60_000, 'manual', pair.priv, pair.key))
+    const page = parseTradePage(wire({ items: [dto, fun], next: null, monthCostsUsd: 0.03 }))
+    expect(page?.items.map((t) => t.mode)).toEqual(['classic', 'fun'])
+    expect(page?.rows.map((r) => ('unreadable' in r ? 'unreadable' : r.mode))).toEqual(['classic', 'fun'])
+  })
+
   it('every signed field, changed, breaks the signature: the record is checked, not the claim', async () => {
     const row = openRow(sc, { id: '33333333-3333-4333-8333-333333333333', marketId: 'ETH', side: 'short', margin: 120, price: 2_480.4, mode: 'play', trailPct: 1.5 })
     const trade = parseTrade(wire(sc.dto.kapanisDto(closeRow(sc, row, 2_455.1, NOW + 7_200_000, 'trailing-stop', pair.priv, pair.key))))!
@@ -691,15 +715,23 @@ describe('terminal parsers', () => {
     expect(parseSigningKey({ keyId: 'a', publicKey: 'b', alg: 'rsa' })).toBeNull()
   })
 
-  it('a trade page with one broken card is malformed as a whole, not shown in part', () => {
-    expect(parseTradePage({ items: [], next: null, monthCostsUsd: 0 })).toEqual({ items: [], next: null, monthCostsUsd: 0 })
-    expect(parseTradePage({ items: [{ id: 'x' }], next: null, monthCostsUsd: 0 })).toBeNull()
+  // X408: one card the web cannot read no longer takes the page down; it keeps its place as an unreadable row
+  // (nothing filled in, «—» on screen). A page whose own shape is not the contract is still malformed as a whole.
+  it('a trade page with one unreadable card keeps the page: that card stays in its place as an unreadable row', () => {
+    const good = { id: 'g', marketId: 'BTC', side: 'long', mode: 'fun', leverage: 1, marginUsd: 1, sizeUsd: 1, entryPrice: 1, exitPrice: 1, openedAt: new Date(0).toISOString(), closedAt: new Date(1).toISOString(), reason: 'manual', payoutUsd: 1, pnlNetUsd: 0, pnlPct: 0, gross: 0, costs: { open: 0, impact: 0, slippage: 0, borrow: 0, close: 0, total: 0 }, breakEvenMovePct: 0, movePct: 0, atr15m: null, signature: null, signatureKeyId: null, signatureVersion: null }
+    expect(parseTradePage({ items: [], next: null, monthCostsUsd: 0 })).toEqual({ items: [], rows: [], next: null, monthCostsUsd: 0 })
+    const page = parseTradePage({ items: [{ ...good, id: 'a' }, { id: 'x' }, { ...good, id: 'p', mode: 'pro' }, 7, { ...good, id: 'b', mode: 'classic' }], next: 'c', monthCostsUsd: 0 })
+    expect(page?.items.map((t) => t.id)).toEqual(['a', 'b'])
+    expect(page?.rows.map((r) => ('unreadable' in r ? `? ${r.id}` : r.id))).toEqual(['a', '? x', '? p', '? null', 'b'])
     expect(parseTradePage({ items: [], monthCostsUsd: 0 })).toBeNull()
+    expect(parseTradePage({ items: {}, next: null, monthCostsUsd: 0 })).toBeNull()
   })
 
-  it('the signed record rebuilt for checking says play/craft and waived=false, as the server signs', () => {
+  it('the signed record rebuilt for checking says play/craft (Classic: play) and waived=false, as the server signs', () => {
     const t = { id: 'i', marketId: 'BTC', side: 'long', mode: 'ranked', leverage: 1, marginUsd: 1, sizeUsd: 1, entryPrice: 1, exitPrice: 1, openedAt: new Date(0).toISOString(), closedAt: new Date(1).toISOString(), reason: 'manual', payoutUsd: 1, pnlNetUsd: 0, pnlPct: 0, gross: 0, costs: { open: 0, impact: 0, slippage: 0, borrow: 0, close: 0, total: 0 }, breakEvenMovePct: 0, movePct: 0, atr15m: null, signature: null, signatureKeyId: null, signatureVersion: null } as ServerTrade
     expect(String(signedRecord(t).mode)).toBe('craft')
+    expect(String(signedRecord({ ...t, mode: 'fun' }).mode)).toBe('play')
+    expect(String(signedRecord({ ...t, mode: 'classic' }).mode)).toBe('play')
     expect(canonicalOf(t)).toBe('id=i|marketId=BTC|side=long|leverage=1.00000000|margin=1.00000000|size=1.00000000|entryPrice=1.00000000|exitPrice=1.00000000|openedAt=0.00000000|closedAt=1.00000000|reason=manual|payout=1.00000000|pnlNet=0.00000000|mode=craft|waived=false|pnlPct=0.00000000|costs=0.00000000')
   })
 })

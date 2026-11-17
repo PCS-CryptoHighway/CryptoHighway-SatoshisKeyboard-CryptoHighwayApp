@@ -253,11 +253,13 @@ export const patchTriggers = (id: string, patch: TriggerPatch) =>
 // ── ClosedTradeDTO · terminal.service.ts kapanisDto (§4.3, KARAR 10 report card) ──────────────────────────────────
 // The numbers are the SIGNED record's numbers, not rounded: the canonical text is rebuilt from them (core/imza.ts).
 // No key on the server when it closed (K4): the three signature fields are null together.
+// `mode`: `fun` · `ranked`, or `classic` for an SK_1 close opened in Classic (skMode null, Marketplace; the server
+// signs it with the play rules' word, core/imza.ts — X408, iOS X406).
 export type ServerTrade = {
   id: string
   marketId: TerminalMarketId
   side: Side
-  mode: TerminalMode
+  mode: PositionMode
   leverage: number
   marginUsd: number
   sizeUsd: number
@@ -292,7 +294,7 @@ export const parseTrade = (v: unknown): ServerTrade | null => {
   const id = str(t?.id)
   const marketId = market(t?.marketId)
   const s = side(t?.side)
-  const mode = t?.mode === 'fun' || t?.mode === 'ranked' ? t.mode : null
+  const mode = positionMode(t?.mode)
   const openedAt = isoTime(t?.openedAt)
   const closedAt = isoTime(t?.closedAt)
   const reason = closeReason(t?.reason)
@@ -323,19 +325,27 @@ export const postClose = (id: string, clientKey: string) =>
   apiPost(`/sk/terminal/positions/${encodeURIComponent(id)}/close`, { clientKey }, parseTrade, { auth: true })
 
 // GET /sk/terminal/trades?cursor&limit≤50 → { items, next, monthCostsUsd } · terminal.service.ts islemler (newest first)
-export type TradePage = { items: ServerTrade[]; next: string | null; monthCostsUsd: number }
+// One card this build cannot read does not take the page down (X408: a single Classic card used to blank the whole
+// record). It keeps its place in `rows` as an unreadable row: nothing is filled in, nothing is checked, the screen
+// draws «—». `items` holds only the cards read whole, for everything that counts or sums. A page whose own shape is
+// not the contract is still malformed as a whole.
+export type UnreadableTrade = { unreadable: true; id: string | null }
+export type TradeRow = ServerTrade | UnreadableTrade
+export const isUnreadable = (r: TradeRow): r is UnreadableTrade => 'unreadable' in r
+export type TradePage = { items: ServerTrade[]; rows: TradeRow[]; next: string | null; monthCostsUsd: number }
 export const parseTradePage: Parse<TradePage> = (body) => {
   const b = obj(body)
   const monthCostsUsd = num(b?.monthCostsUsd)
   const next = strOrNull(b?.next)
   if (!Array.isArray(b?.items) || monthCostsUsd == null || next === undefined) return null
   const items: ServerTrade[] = []
+  const rows: TradeRow[] = []
   for (const x of b.items) {
     const t = parseTrade(x)
-    if (!t) return null
-    items.push(t)
+    if (t) items.push(t)
+    rows.push(t ?? { unreadable: true, id: str(obj(x)?.id) })
   }
-  return { items, next, monthCostsUsd }
+  return { items, rows, next, monthCostsUsd }
 }
 export function fetchTrades(limit = 20, cursor?: string, signal?: AbortSignal): Promise<ApiResult<TradePage>> {
   const q = `limit=${Math.max(1, Math.min(50, Math.round(limit)))}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`

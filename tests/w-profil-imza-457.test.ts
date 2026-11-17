@@ -105,7 +105,7 @@ describe('Profile: the server’s Ed25519 is the only "valid"', () => {
 })
 
 describe('Profile: the whole record from GET /sk/terminal/trades, or an honest refusal', () => {
-  const page = (ids: string[], next: string | null): ApiResult<TradePage> => ({ ok: true, data: { items: ids.map((id) => ({ ...base, id })), next, monthCostsUsd: 0 } })
+  const page = (ids: string[], next: string | null): ApiResult<TradePage> => ({ ok: true, data: { items: ids.map((id) => ({ ...base, id })), rows: ids.map((id) => ({ ...base, id })), next, monthCostsUsd: 0 } })
 
   it('follows `next` to the last page, 50 a page', async () => {
     const asked: Array<[number, string | undefined]> = []
