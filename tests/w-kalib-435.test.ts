@@ -39,9 +39,10 @@ const show = (dir: string, sha: string, path: string): string | null => {
 
 const KIND = 'SEFER_KALIBRASYON'
 const KEY = `activity.kind.${KIND}`
-/** TR read 97 (DENETIM-TR-ONAY-97-KALIB): [EN, TR] and their sha256 prefixes. */
-const LABEL = ['Outbound calibration', 'Sefer kalibrasyonu'] as const
-const SHA = ['6bca84a2f82e', 'f83249979990'] as const
+/** TR read 97 (DENETIM-TR-ONAY-97-KALIB): [EN, TR] and their sha256 prefixes. Onay 293 item 4 (X387, KARAR 44 b; the
+ *  Outbound's shown name): TR «Sefer kalibrasyonu» f83249979990 → «Gidiş kalibrasyonu» 21f87d7074ae; EN unchanged. */
+const LABEL = ['Outbound calibration', 'Gidiş kalibrasyonu'] as const
+const SHA = ['6bca84a2f82e', '21f87d7074ae'] as const
 
 const row = (kind: string) => ({ kind, usdCents: -500000, gold: 0, items: [], createdAt: '2026-10-23T06:00:00.000Z' })
 const WALLET = (kinds: string[]) => ({
@@ -95,7 +96,15 @@ const HARF_256: Readonly<Record<string, string>> = { SK_LFK_FORGE_COST: 'LFK + v
 /** TR Onay 289 (4, NOT-11 b): the store purchase row reads Mağaza alımı (iOS sk-onay-287-288-soz 1b9313f0); the pinned
  *  iOS byte must be the one it replaced. */
 const SONRA_289: Readonly<Record<string, readonly [string, string]>> = { IAP_GRANT: ['Store alımı', 'Mağaza alımı'] }
+/** TR Onay 293 (item 4, X387; KARAR 44 b): the calibration row names the Outbound GİDİŞ (iOS sk-x387-ad-dilimi 97bf6bc8);
+ *  the pinned iOS byte must be the one it replaced. */
+const SONRA_293: Readonly<Record<string, readonly [string, string]>> = { [KIND]: ['Sefer kalibrasyonu', 'Gidiş kalibrasyonu'] }
 const trAfter = (k: string, pinned: string): string => {
+  const o293 = SONRA_293[k]
+  if (o293 != null) {
+    expect(pinned, `pinned ${k}`).toBe(o293[0])
+    return o293[1]
+  }
   const o289 = SONRA_289[k]
   if (o289 != null) {
     expect(pinned, `pinned ${k}`).toBe(o289[0])
@@ -121,7 +130,10 @@ describe('K3 · the iOS 433 bytes', () => {
   })
   describe.skipIf(iosSheet('en') == null)(`iOS ${IOS_REF}`, () => {
     it('K3-2 the iOS sheet carries the same bytes, EN and TR', () => {
-      for (const lang of ['en', 'tr'] as const) expect(cat(lang, 'account')[KEY], lang).toBe(iosSheet(lang)![KIND])
+      for (const lang of ['en', 'tr'] as const) {
+        const pinned = iosSheet(lang)![KIND]!
+        expect(cat(lang, 'account')[KEY], lang).toBe(lang === 'tr' ? trAfter(KIND, pinned) : pinned)
+      }
     })
     it('K3-3 the iOS sheet names the same 65 kinds as ACTIVITY_KINDS, each with the same bytes', async () => {
       const { ACTIVITY_KINDS } = await import('../src/screens/Wallet')

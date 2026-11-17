@@ -27,7 +27,7 @@ ENV = {**os.environ, "SK_SERVER_DIR": SERVER}
 W, ENA, TRA, L, P = "src/screens/Wallet.tsx", "src/i18n/en/account.json", "src/i18n/tr/account.json", "src/i18n/tr-onaysiz.json", "src/i18n/tr-pending.json"
 G, OK = "tests/w-kalib-435.test.ts", "karne/web/w-kalib-435/okuma.json"
 TESTS = [G, "tests/w-gecmis-362.test.ts", "tests/w-kesme-330.test.ts", "tests/w-trial-221.test.ts", "tests/w-tr-onay-168.test.ts", "tests/canli-dil.test.ts"]
-EN_ROW, TR_ROW = '"activity.kind.SEFER_KALIBRASYON": "Outbound calibration"', '"activity.kind.SEFER_KALIBRASYON": "Sefer kalibrasyonu"'
+EN_ROW, TR_ROW = '"activity.kind.SEFER_KALIBRASYON": "Outbound calibration"', '"activity.kind.SEFER_KALIBRASYON": "Gidiş kalibrasyonu"'
 
 MUTATIONS = [
     ("M1", "RED", "the kind not named: the row reads Game activity (K1, K2-1, K3-3, K4-2)", [(W, "  'SEFER_KALIBRASYON',\n", "")]),
