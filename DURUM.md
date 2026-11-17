@@ -2,6 +2,11 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-17 · Web X408 TUR34 şartı C — Profil Classic sözü «classic» · dal `w-x408-imza-kanon` · worktree `CryptoHighwayApp-x408` · **push yok**
+
+- **KARAR (34. denetim § C.3):** `profile.mode.classic` EN = TR «classic» (fun / ranked emsali `account.json:150-151`; SM Design Mini Course 12:15–12:19). `Profile.tsx` classic → «—» dalı kalktı; «—» yalnız tanınmayan değerin sözü (KARAR 149). Aşağıdaki bloğun «KARAR İSTER» satırı bununla kapandı.
+- **Kanıt:** tsc 0 · eslint 0 hata · `w-x408-imza-kanon` K5 + `w-kesme-330` yeni anahtar adlı · tam vitest 2767 geçti / 4 kırmızı = taban 3 (p09 · p16 · x174) + `i18n-parite` server grubu: ana `Server/` 34 dk önce db5b9b7c'ye ilerledi (X404 `terminal:hata.sayi`), bu dal `terminal.json`'a dokunmadı; aynı test Server eec40cce aynasıyla 10/10 🟢 · ad taraması 0.
+
 ## 2026-11-17 · Web X408 — imzalı işlem kaydı: tek Classic satırı sayfanın tamamını düşürüyordu · Classic `play` ile doğrulanır (iOS X406 2a52806d eşi, denetim TUR32 § 6) · dal `w-x408-imza-kanon`, taban origin/main **9417ac33** · worktree `CryptoHighwayApp-x408` · orkestra 1116a9d7 · **push yok**
 
 - **Kök (ölçüldü, onarım öncesi vitest):** Server Classic SK_1 kapanışını (`skMode` null) `skdenMod` ile `mode=play` imzalar, kart `modAdi` ile `classic` der. `src/api/terminal.ts:295` `parseTrade` yalnız fun/ranked kabul ediyordu → Classic kart `null` → `:333-336` `parseTradePage` tek `null`da bütün sayfayı `null` yapıyordu → İMZALI İŞLEM KAYDI (ve Profil kaydı) red satırını gösteriyordu. (a) `core/imza.ts` `RULES_MODE` Classic'i bilmiyordu (`mode=undefined`).
