@@ -2,6 +2,13 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-17 · Web X387 — AD DİLİMİ web yarısı (Onay 293 Kalem 4, KARAR 44 b) · dal `sk-x387-ad-dilimi`, taban origin/main **c283206e** · worktree `CryptoHighwayApp-onay289` · **push yok, Server `sk-x387-ad-dilimi` a7056bd8 + iOS 97bf6bc8 + RN aynı adlı dalla birlikte iner** · ✅ hazır
+
+- **Ne (6db8f9c):** web'in THE OUTBOUND'a ait tek oyuncu yüzeyi `src/i18n/tr/account.json:125` `activity.kind.SEFER_KALIBRASYON` «Sefer kalibrasyonu» → **«Gidiş kalibrasyonu»** (sha256[:12] `21f87d7074ae`, `DENETIM-TR-ONAY-293.md` › Kalem 4; EN «Outbound calibration» aynen). Train'in «sefer»i (Kural 2) ve «tek seferde» deyimi değişmez; web'de Sefer ekranı yok (tarama: `src/i18n` + `tests` + `packages`).
+- **Çiviler:** `tests/w-kalib-435.test.ts` K3-1 yeni bayt + sha · K3-2 / K3-3 iOS d15911bd çivili eski baytı `SONRA_293` ile okur («çivili bayt değiştirdiği bayt olmalı», Onay 289 kalıbı) · `karne/web/w-kalib-435/mutasyon.py` TR çapası yeni bayta. Onay kaydı: satır kimliği `karne/web/w-kalib-435/okuma.json`'da ONAY (tarihçe, değişmedi); yeni bayt Onay 293'ün kendisi (ayrı okuma dosyası açılmadı).
+- **Kanıt:** tsc 0 · eslint 0 hata · `vite build` ✓ + crowd-guard 0 · hedef vitest (kalib-435 · gecmis-362 · kesme-330) 39/39 · tam vitest 2759 geçti / **3 kırmızı = tabanda da aynı 3** (`w-train-p09` T1a · `w-train-p16` T1a · `w-x174-yon-rolu` Y1; iOS origin/sk ilerledi, bu dilimin değil — taban c283206 stash'le aynı env'de ölçüldü) · mutasyon `w-kalib-435` **14/14 HELD** · ad taraması 0.
+- **KARAR 44 (c) (bu işin dışı, dokunulmadı):** `src/i18n/en/info.json:192` `bar.h2o.how.2` «… Rewards Hub campaign.» · `src/i18n/tr/info.json:192` «… Rewards Hub kampanyası.».
+
 ## 2026-11-16 · X329 — tabandaki 4 train kırmızısı · aynı dal `w-onay-287-289` (önceki uç 71e524c) · Ajan W2 (orkestra 4fd91f86) · **push yok** · ✅ hazır
 
 - **Kök (ölçüldü):** dört test (w-train-p07 L1a · p07-karne K2a · p08 T1a · p10 T1a) iOS bloklarını **hareketli `origin/sk`**'den okuyup sha ile çiviliyordu. iOS, 11-15'te bu bloklara yalnız iOS'ta inen dört düzeltme aldı; web aynalamadı: **X302** 727bfc7a (P07 ilk defter gelene dek CONNECTING, `SKP07Saf.Bekleme.baglaniyor`) · **X275** 566bc9b7 (şerit oyuncunun içinde olduğu turu sayar; P07 karne numarası `karneTurNo`, `tur.sira` değil) · **X252** c1b3ef3f + 30561428 (KARAR 97 Ek 1: P07 / P08 / P10 rozeti ekrandaki sayının hâli — SON İŞLEM / bağlanıyor / OFFLINE). Server ile ilgisi yok (Server içeriği / sözleşmesi değil); web kodunda kusur yok (web, aynaladığı iOS commit'inin ikizi). Kırılan commit'ler `scratchpad/pinwalk.mjs` ile iOS geçmişinde blok blok sha yürütülerek bulundu; iOS birleşik uç 79c36e7e bu dosyalara dokunmuyor (origin/sk ile aynı bloklar).
