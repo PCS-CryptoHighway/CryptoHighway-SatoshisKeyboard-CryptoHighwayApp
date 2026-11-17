@@ -2,6 +2,9 @@
 
 > İmleç. Bu repo prototipin klonudur; web ikizi (M6) buradan büyür.
 
+## 2026-11-17 · Web X395 — Onay 294 Kalem 2.j (KARAR 44 c, ⓘ bar H2O satırı) · dal `sk-x395-aktif-odul`, taban origin/main **9417ac33** · worktree `../CryptoHighwayApp-x395` · **push yok, Server `sk-x395-aktif-odul` 1639146b (+ SK app a8fca63) + iOS + RN aynı adlı dallarla birlikte iner**
+- **2.j (söz):** `src/i18n/en/info.json:192` `bar.h2o.how.2` → R3 `241a04ab0128` («… the launch rewards in the Rewards Hub.») · `src/i18n/tr/info.json:192` → R4 `b56680a58708` («… lansmanın Rewards Hub'daki ödülleri.»). Önce elle yazıldı, sonra `SK_SERVER_DIR=../Server-x395 SK_SERVER_REF=1639146b node scripts/info-tr-al.ts` aynı baytı üretti (fark 0); üretecin tek ek yazımı `src/content/info/source.json` kaynak satırı fa02f030 → 1639146b (fa02f030 ↔ eec40cce arası katalog farkı 0, ölçüldü). `--check` rc 0.
+
 ## 2026-11-17 · Web X408 TUR34 şartı C — Profil Classic sözü «classic» · dal `w-x408-imza-kanon` · worktree `CryptoHighwayApp-x408` · **push yok**
 
 - **KARAR (34. denetim § C.3):** `profile.mode.classic` EN = TR «classic» (fun / ranked emsali `account.json:150-151`; SM Design Mini Course 12:15–12:19). `Profile.tsx` classic → «—» dalı kalktı; «—» yalnız tanınmayan değerin sözü (KARAR 149). Aşağıdaki bloğun «KARAR İSTER» satırı bununla kapandı.
