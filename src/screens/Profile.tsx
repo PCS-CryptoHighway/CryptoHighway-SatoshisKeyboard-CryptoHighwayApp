@@ -233,7 +233,7 @@ export function Profile() {
                     <li key={tr.id} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 border-b border-line/60 py-1.5 tabular-nums last:border-b-0">
                       <span className="text-amber-faint">{new Date(tr.closedAt).toISOString().slice(5, 16).replace('T', ' ')}</span>
                       <span className="min-w-0 truncate">
-                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{tr.mode === 'classic' ? '—' : t(`profile.mode.${tr.mode}`)}</span>
+                        {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode}`)}</span>
                         {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
                       <span className={tr.pnlNet >= 0 ? 'text-data' : 'text-ember'}>

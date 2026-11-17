@@ -11,6 +11,8 @@
 //      unknown-value rule), nothing filled in, nothing checked; the Classic card shows the CLASSIC badge.
 //   K3 the Profile's whole record still never shows a part as the whole: a page with an unreadable row fails it.
 //   K4 the CLASSIC badge is iOS's own word for the same role (SKModRozeti → sk.kabuk.classic, EN and TR bytes).
+//   K5 the Profile row names a Classic card «classic» (EN = TR), as its siblings «fun» / «ranked» (TUR34 KARAR, SM Design
+//      Mini Course 12:15–12:19: one form for one role); «—» stays the word of an unknown value only (KARAR 149).
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { createElement } from 'react'
@@ -23,6 +25,10 @@ import { setLang } from '../src/i18n'
 import { fetchFullRecord } from '../src/store/sunucu/profil'
 import en from '../src/i18n/en/terminalScreen.json'
 import tr from '../src/i18n/tr/terminalScreen.json'
+import enAccount from '../src/i18n/en/account.json'
+import trAccount from '../src/i18n/tr/account.json'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 vi.mock('../src/components/info/Info', () => ({ Info: () => null }))
 
@@ -136,5 +142,16 @@ describe('K4 · the CLASSIC badge is iOS’s word for the same role', () => {
     }
     const badge = execFileSync('git', ['-C', ios, 'show', 'HEAD:CryptoHighway/SK/Terminal/SKPozisyonPaneli.swift'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
     expect(badge).toContain('if ham == "classic" { return AppLocale.t("sk.kabuk.classic") }')
+  })
+})
+
+describe('K5 · the Profile row: a Classic card says «classic», like fun / ranked', () => {
+  it('EN = TR «classic»; the row reads the catalogue for every mode (no «—» branch for a known mode)', () => {
+    for (const cat of [enAccount, trAccount] as Array<Record<string, string>>) {
+      expect([cat['profile.mode.fun'], cat['profile.mode.ranked'], cat['profile.mode.classic']]).toEqual(['fun', 'ranked', 'classic'])
+    }
+    const profile = readFileSync(join(import.meta.dirname, '..', 'src/screens/Profile.tsx'), 'utf8')
+    expect(profile).toContain('<span className="text-amber-dim">{t(`profile.mode.${tr.mode}`)}</span>')
+    expect(profile).not.toMatch(/mode === 'classic' \? '—'/)
   })
 })
