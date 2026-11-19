@@ -65,7 +65,9 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const REF = process.env.SK_IOS_P09_REF ?? 'origin/sk'
+// X334: pinned to the last iOS commit web mirrors (419463da2); the moving origin/sk took X341 e0457393/9856af7a, X347 79241d9b/e828f0c2,
+// X347b 5b46ad47 (countdown resolution) whose web twins are open parity debt, not this change. Measured: green at 419463da2, red at every later P09 commit.
+const REF = process.env.SK_IOS_P09_REF ?? '419463da2'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })

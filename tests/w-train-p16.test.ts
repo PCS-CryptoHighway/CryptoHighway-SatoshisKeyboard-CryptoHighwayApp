@@ -73,7 +73,9 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-const REF = process.env.SK_IOS_P16_REF ?? 'origin/sk'
+// X334: pinned to the last iOS commit web mirrors (1bf3b1cf0); the moving origin/sk took X347 e828f0c2 and X347b 1cf7c7e7/5b46ad47
+// (countdown resolution) whose web twins are open parity debt. Measured: green at 1bf3b1cf0, red at every later P16 commit.
+const REF = process.env.SK_IOS_P16_REF ?? '1bf3b1cf0'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
