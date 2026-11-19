@@ -7,6 +7,7 @@
 // every moment are the server's; the client's only number is the player's own input: guess = step × STEP (display).
 // NOTHING MADE UP (KARAR 97): OFFLINE → no chart, no lock, a price is «—». Every word is the Server `train:p10.*` catalog.
 import { fmtNumber, type MoneyLang } from '@ch/sk-core/core/format'
+import type { FeedStatus } from '../../../sim/prices'
 import { readPreview as readPreviewShape, readVisible as readVisibleShape } from '../../../api/train/ikili'
 import { reader, type CumleSatiri, type IkiliGorunurDurum, type IkiliOnizlemeDto, type TurYeri } from '../../../api/train-sozlesme'
 import { i18n } from '../../../i18n'
@@ -236,6 +237,16 @@ export function stripPair(g: Visible | null): { a: string; b: string } | null {
 }
 /** TF 2015 T1: the strip's count = the counter card's (the server's `olculen / boyu`); no round → 0 / ROUND; a round whose
  *  state cannot be read → null. */
+// KARAR 97 Ek 1 · X252 (iOS SKKalipIkili.rozetDurumu): the badge tells the state of the PAIR PRICE ON SCREEN. That price is
+// written only from the preview (re-read once at the window's day boundary — hours of the same number); the spot feed never
+// feeds it → on screen it is LAST TRADE (no pulse), never LIVE. OFFLINE first · a pair chosen and the number on its way →
+// CONNECTING · no pair chosen (no price on screen) → null: the badge reads the feed.
+export function p10Badge(offline: boolean, a: string | null, b: string | null, prices: Readonly<Record<string, number>>): FeedStatus | null {
+  if (offline) return 'offline'
+  if (a == null || b == null || a === b) return null
+  return prices[a] != null || prices[b] != null ? 'lastTrade' : 'connecting'
+}
+
 export function stripCount(g: Visible | null, hasRound: boolean, roundSize: number | null): { n: number; of: number } | null {
   if (g) return { n: g.sayac.olculen, of: g.sayac.boyu }
   if (hasRound || roundSize == null || roundSize < 1) return null

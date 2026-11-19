@@ -1,13 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import type { FeedStatus } from '../../sim/prices'
 import { AppBar } from '../../components/layout/AppBar'
-import { SymbolStatusBadge } from '../../components/layout/StatusBadge'
+import { StatusBadge, SymbolStatusBadge } from '../../components/layout/StatusBadge'
 import { useWatchSymbols } from '../../store/prices'
 import { useTranslation } from '../../i18n'
 import type { Campaign, LessonDetail, Round, TrainFailure } from '../../api/train'
 import { currentRound, lastClosedRound, useLessonPlayer, type Player } from '../../store/sunucu/train'
 import { ServerLine } from '../forge/ServerLine'
-import { Badge, Card, EducationLine, FailureLine, Line, campaignTone, fmtLeft, intervalLabel, lessonInfoId, roundTone, useTrainWords, playableLesson } from './parts'
+import { Badge, Card, EducationLine, FailureLine, Line, campaignTone, fmtLeft, intervalLabel, lessonInfoId, roundTone, turSirasi, useTrainWords, playableLesson, PatternBadgeContext } from './parts'
 import { Ledger } from './ledger/Ledger'
 import { ledgerShown } from './ledger/sunum'
 import { Scorecard } from './scorecard/Scorecard'
@@ -25,6 +26,8 @@ export function LessonPlayer({ id }: { id: string }) {
   const { t } = useTranslation('train')
   const p = useLessonPlayer(id)
   const lesson = p.lesson?.data ?? null
+  // X252: the pattern's on-screen number state (null → the feed's).
+  const [patternBadge, setPatternBadge] = useState<FeedStatus | null>(null)
   return (
     <div className="min-h-dvh">
       <AppBar />
@@ -34,9 +37,11 @@ export function LessonPlayer({ id }: { id: string }) {
         </Link>
         {lesson ? (
           <>
-            <LiveHead symbol={liveSymbol(p.campaign ? currentRound(p.campaign) : null, lesson)} />
+            <LiveHead symbol={liveSymbol(p.campaign ? currentRound(p.campaign) : null, lesson)} status={patternBadge} />
             <LessonHead lesson={lesson} />
-            {p.campaign ? <CampaignPart lesson={lesson} player={p} campaign={p.campaign} /> : <Start lesson={lesson} player={p} />}
+            <PatternBadgeContext.Provider value={setPatternBadge}>
+              {p.campaign ? <CampaignPart lesson={lesson} player={p} campaign={p.campaign} /> : <Start lesson={lesson} player={p} />}
+            </PatternBadgeContext.Provider>
           </>
         ) : (
           <Card label={t('bolum.dersler')} info="train.lesson">
@@ -66,11 +71,12 @@ export function liveSymbol(round: Pick<Round, 'pattern' | 'symbol' | 'visible'> 
 }
 
 // iOS SKOynaticiCanliBasligi: the feed's live badge for the player's symbol, on top of the player.
-export function LiveHead({ symbol }: { symbol: string }) {
+// X252 (KARAR 97 Ek 1): the pattern's state of the number on screen comes first; none → the feed's state for the symbol.
+export function LiveHead({ symbol, status = null }: { symbol: string; status?: FeedStatus | null }) {
   useWatchSymbols([symbol])
   return (
-    <div className="flex items-center gap-1.5" data-train-live={symbol}>
-      <SymbolStatusBadge symbol={symbol} />
+    <div className="flex items-center gap-1.5" data-train-live={symbol} data-train-live-from={status ? 'pattern' : 'feed'}>
+      {status ? <StatusBadge status={status} /> : <SymbolStatusBadge symbol={symbol} />}
     </div>
   )
 }
@@ -162,7 +168,9 @@ export function binaryStrip(round: Pick<Round, 'pattern' | 'visible'> | null, ro
 // The round strip (iOS SKTurDurumu): ROUND n / target · symbol · interval · countdown · badge · one line.
 export function RoundStrip({ campaign, round, roundSize, failure, onDue }: { campaign: Campaign; round: Round | null; roundSize: number | null; failure: TrainFailure | null; onDue: () => void }) {
   const w = useTrainWords()
-  const n = round?.seq ?? campaign.roundsDone
+  // X275: the round the player is in (iOS turSirasi), not `round.seq` — a missed / VOID round spends a seq.
+  const runs = (r: Round | null) => r != null && (r.state === 'ACIK' || r.state === 'BEKLIYOR')
+  const n = turSirasi(campaign.roundsDone, runs(round) || campaign.rounds.some(runs), campaign.targetRounds)
   const binary = isBinaryCampaign(campaign, round) ? binaryStrip(round, roundSize) : null
   const counter = binary ? w.t('durum.turSayaci', { p1: binary.n, p2: binary.of }) : campaign.targetRounds != null ? w.t('durum.turSayaci', { p1: n, p2: campaign.targetRounds }) : `${w.t('etiket.tur')} ${n}`
   const ended = campaign.state !== 'ACIK'

@@ -19,7 +19,7 @@ import { currentRound } from '../../../store/sunucu/train'
 import { palette } from '../../../theme/palette'
 import { TrainChart, type TrainLine } from '../chart/TrainChart'
 import { retryAfterMs } from '../chart/sunum'
-import { FailureLine, dollarsOf, lang, pnlClass, useTrainWords } from '../parts'
+import { FailureLine, dollarsOf, lang, pnlClass, usePatternBadge, useTrainWords } from '../parts'
 import { Segments } from '../widgets/Segments'
 import { Slider } from '../widgets/Slider'
 import type { PatternProps } from '.'
@@ -49,6 +49,7 @@ import {
   levText,
   lineText,
   liveOf,
+  p08Badge,
   matches,
   midState,
   notchShare,
@@ -267,6 +268,8 @@ function Tasfiye({ k, round, campaignId, campaignOpen, player }: { k: Setup; rou
   }, [failure, reason, round])
 
   const matched = preview && matches(preview, side, lev, margin) ? preview : null
+  // X252: the badge tells the state of the number on screen (the strip's source).
+  usePatternBadge(p08Badge({ g, readFailed: player.failure != null && round != null, matched, previewFailed: previewFailure != null, requestable: campaignOpen }))
   const note = dragging ? leverageNote(levPreview, draft) : lastNote
   const previewLine = dragging && levPreview && levPreview.istenen === draft ? levPreview.tasfiyeFiyati : null
   return (
@@ -313,7 +316,7 @@ export function LiquidationView({ k, round, g, campaignOpen, box, row, busy, fai
   const fail = failure && <Failure failure={failure} reason={reason} />
   return (
     <div className="flex flex-col gap-3" data-train-p08={round ? (g ? 'position' : 'unread') : campaignOpen ? 'box' : 'over'}>
-      <Strip k={k} g={g} preview={round ? null : box.preview} w={w} />
+      <Strip k={k} g={g} preview={round ? null : box.preview} readFailed={readFailed} w={w} />
       <TrainChart symbol={k.symbol} interval={k.atrInterval} lines={lines} source={{ kind: 'perpMark', live: g?.markFiyat ?? null }} />
       {round ? g ? <PositionRow k={k} g={g} live={liveOf(g) && !readFailed} row={row} busy={busy} failure={fail} nowMs={nowMs} w={w} /> : (
         <>
@@ -329,8 +332,9 @@ export function LiquidationView({ k, round, g, campaignOpen, box, row, busy, fai
 
 // Pilot `strip`: LAST + ATR 14 · 1H. A position: from the 1 s `gorunurDurum`, data colour when live. No position: only
 // from the preview matching the CURRENT pick, FADED (a snapshot, not live).
-function Strip({ k, g, preview, w }: { k: Setup; g: Visible | null; preview: OpenPreview | null; w: Words }) {
-  const liveLast = g && liveOf(g) ? g.sonIslem : null
+function Strip({ k, g, preview, readFailed = false, w }: { k: Setup; g: Visible | null; preview: OpenPreview | null; readFailed?: boolean; w: Words }) {
+  // X252 (iOS 30561428): a failed read never prints the last value in the live colour (same gate as the row and badge).
+  const liveLast = g && liveOf(g) && !readFailed ? g.sonIslem : null
   const last = g == null ? (preview?.canli?.sonIslem ?? null) : liveLast
   const atr = g?.atr.deger ?? preview?.atr ?? null
   return (

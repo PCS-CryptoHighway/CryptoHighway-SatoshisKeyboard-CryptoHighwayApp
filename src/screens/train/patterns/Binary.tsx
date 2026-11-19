@@ -16,12 +16,13 @@ import { useTranslation } from '../../../i18n'
 import { currentRound, playTrain } from '../../../store/sunucu/train'
 import { retryAfterMs } from '../chart/sunum'
 import { TwoLines } from '../chart/TwoLines'
-import { FailureLine, lang, useTrainWords } from '../parts'
+import { FailureLine, lang, usePatternBadge, useTrainWords } from '../parts'
 import { sentenceText } from '../scorecard/TeacherLine'
 import { TrainToast, type TrainToastContent } from '../widgets/TrainToast'
 import type { PatternProps } from '.'
 import { PatternSkeleton } from '.'
 import {
+  p10Badge,
   CounterRow,
   GuessRow,
   GuessSlider,
@@ -121,6 +122,8 @@ function Ikili({ lesson, campaign, player, setup }: PatternProps & { setup: Setu
   // The server's last live prices (coin → price, the preview's `canli`); an unknown coin «—».
   const [prices, setPrices] = useState<Record<string, number>>({})
   const [toast, setToast] = useState<TrainToastContent | null>(null)
+  // X252: the badge tells the state of the pair price on screen (BinaryView's own OFFLINE rule).
+  usePatternBadge(p10Badge(unreadable || preview?.neden === 'OFFLINE', a, b, prices))
   // The event diff's previous trace (null on opening → no old event plays; KARAR 143).
   const previous = useRef<Record<string, GuessState> | null>(null)
 
