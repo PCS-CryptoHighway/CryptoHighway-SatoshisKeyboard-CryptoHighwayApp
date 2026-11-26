@@ -1,0 +1,67 @@
+{
+  "origin": "http://localhost:5390",
+  "at": "2026-11-26T22:40:05.952Z",
+  "rows": [
+    {
+      "view": "desktop",
+      "lang": "tr",
+      "profile": {
+        "text": "GİZLİLİK VE POLİTİKALAR Canlı veri · Sanal $ › Kullanım Şartları ↗ Gizlilik Politikası ↗ Açık Kaynak Lisansları ›",
+        "links": [
+          "Kullanım Şartları\n↗",
+          "Gizlilik Politikası\n↗",
+          "Açık Kaynak Lisansları\n›"
+        ]
+      },
+      "oldNameOnPage": false,
+      "errors": []
+    },
+    {
+      "view": "desktop",
+      "lang": "en",
+      "profile": {
+        "text": "PRIVACY AND POLICIES Live Data · Virtual $ › Terms of Use ↗ Privacy Policy ↗ Open Source Licenses ›",
+        "links": [
+          "Terms of Use\n↗",
+          "Privacy Policy\n↗",
+          "Open Source Licenses\n›"
+        ]
+      },
+      "oldNameOnPage": false,
+      "errors": []
+    },
+    {
+      "view": "393",
+      "lang": "tr",
+      "profile": {
+        "text": "GİZLİLİK VE POLİTİKALAR Canlı veri · Sanal $ › Kullanım Şartları ↗ Gizlilik Politikası ↗ Açık Kaynak Lisansları ›",
+        "links": [
+          "Kullanım Şartları\n↗",
+          "Gizlilik Politikası\n↗",
+          "Açık Kaynak Lisansları\n›"
+        ]
+      },
+      "oldNameOnPage": false,
+      "errors": []
+    },
+    {
+      "view": "393",
+      "lang": "en",
+      "profile": {
+        "text": "PRIVACY AND POLICIES Live Data · Virtual $ › Terms of Use ↗ Privacy Policy ↗ Open Source Licenses ›",
+        "links": [
+          "Terms of Use\n↗",
+          "Privacy Policy\n↗",
+          "Open Source Licenses\n›"
+        ]
+      },
+      "oldNameOnPage": false,
+      "errors": []
+    },
+    {
+      "m0": [
+        "Password · Privacy · Terms · Delete account ›"
+      ]
+    }
+  ]
+}
