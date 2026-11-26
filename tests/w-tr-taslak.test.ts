@@ -15,7 +15,7 @@
 //      (iOS SKManipulationEkrani) — same words, another role. The web line equals the iOS wake-up line in EN and TR up to
 //      letter case (M0 writes the row upper case, iOS title case).
 import { execFileSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { resources } from '../src/i18n'
@@ -144,7 +144,8 @@ const iosShow = (path: string): string | null => {
 const iosLine = (src: string | null, key: string): string | undefined =>
   src ? new RegExp(`^"${key.replace(/\./g, '\\.')}" = "((?:[^"\\\\]|\\\\.)*)";$`, 'm').exec(src)?.[1] : undefined
 const PRESENT = iosShow('CryptoHighway/Localization/en.lproj/SKUyanis.strings') !== null
-const M0 = resolve(ROOT, '../M0/m0/ch-sk-m0.html')
+const M0 = resolve(process.env.SK_M0_DIR ?? resolve(ROOT, '../M0'), 'm0/ch-sk-m0.html')
+if (!existsSync(M0)) throw new Error(`ölçülemedi: M0 yok (${M0}) — SK_M0_DIR ver`)
 
 describe('B1 · strike:board.you is the First Strike board’s own row', () => {
   it('the web draws it in one place: the onboarding board, when the visitor has no handle', () => {
