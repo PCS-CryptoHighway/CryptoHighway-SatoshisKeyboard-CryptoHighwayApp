@@ -293,8 +293,38 @@ const ADDED_X78 = (f: string, k: string) =>
 
 const files = (lang: Lang) => readdirSync(join(ROOT, `src/i18n/${lang}`)).filter((n) => n.endsWith('.json') && !ADDED_FILES_518.includes(n)).sort()
 const cat = (lang: Lang, f: string) => json<Record<string, string>>(`src/i18n/${lang}/${f}`)
-const baseCat = (lang: Lang, f: string) =>
-  JSON.parse(execFileSync('git', ['-C', ROOT, 'show', `${BASE}:src/i18n/${lang}/${f}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })) as Record<string, string>
+// #522: K3 reads the BASE catalogs ~230 times (tally ×2, brand, per-language compare); one `git show` per read made it
+// ~2.6 s alone and > 5 s under suite load. Every BASE catalog is read once, lazily, in a single `git cat-file --batch`.
+let baseCats: Map<string, Record<string, string>> | undefined
+const loadBaseCats = () => {
+  const paths = LANGS.flatMap((lang) =>
+    execFileSync('git', ['-C', ROOT, 'ls-tree', '--name-only', `${BASE}:src/i18n/${lang}/`], { encoding: 'utf8' })
+      .split('\n')
+      .filter((n) => n.endsWith('.json'))
+      .map((n) => `${lang}/${n}`),
+  )
+  const out = execFileSync('git', ['-C', ROOT, 'cat-file', '--batch'], {
+    input: paths.map((p) => `${BASE}:src/i18n/${p}`).join('\n') + '\n',
+    maxBuffer: 1 << 28,
+  })
+  const m = new Map<string, Record<string, string>>()
+  let at = 0
+  for (const p of paths) {
+    const nl = out.indexOf(10, at)
+    const head = out.subarray(at, nl).toString('utf8').split(' ')
+    if (head[1] !== 'blob') throw new Error(`${BASE}:src/i18n/${p} → ${head.join(' ')}`)
+    const size = Number(head[2])
+    m.set(p, JSON.parse(out.subarray(nl + 1, nl + 1 + size).toString('utf8')) as Record<string, string>)
+    at = nl + 1 + size + 1
+  }
+  return m
+}
+const baseCat = (lang: Lang, f: string): Record<string, string> => {
+  baseCats ??= loadBaseCats()
+  const c = baseCats.get(`${lang}/${f}`)
+  if (!c) throw new Error(`${BASE}:src/i18n/${lang}/${f} missing`)
+  return structuredClone(c)
+}
 const curlyNow = (lang: Lang) =>
   files(lang).flatMap((f) => Object.entries(cat(lang, f)).filter(([, v]) => v.includes(CURLY)).map(([k]) => `${f.replace(/\.json$/, '')}:${k}`))
 
