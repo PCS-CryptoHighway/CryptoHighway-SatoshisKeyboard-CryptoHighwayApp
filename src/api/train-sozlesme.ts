@@ -4,7 +4,7 @@ export const LESSON_KINDS = ['KARAR', 'ALGI', 'BILGI'] as const
 export const PLAYER_STATES = ['bitti', 'devam', 'acik', 'kilitli'] as const
 export const ROUND_STATES = ['BEKLIYOR', 'ACIK', 'KAPANDI', 'KACIRILDI_GECERLI', 'KACIRILDI_HATA', 'VOID', 'SURESI_DOLDU'] as const
 export const CAMPAIGN_STATES = ['ACIK', 'BITTI', 'IFLAS', 'VOID', 'SURESI_DOLDU'] as const
-export const SERVER_REF = '1639146b'
+export const SERVER_REF = 'b58e35ad'
 
 // ── the Server's error codes and their HTTP status (kalip.arayuz.ts TRAIN_HATA_HTTP)
 export const TRAIN_ERRORS = { MARKET_OFFLINE: 409, LESSON_LOCKED: 409, WINDOW_CLOSED: 409, ROUND_CLOSED: 409, CAMPAIGN_CLOSED: 409, BOX_CHANGED: 409, PENCERE_ESKI: 409, PENCERE_KULLANILDI: 409, KART_ACIK: 409, INVALID_DECISION: 400 } as const

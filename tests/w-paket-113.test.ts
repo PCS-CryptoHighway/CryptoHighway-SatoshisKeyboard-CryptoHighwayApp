@@ -45,7 +45,12 @@ const SONRA_481: Record<string, string> = {
   defterBosKapi: 'Atışlar nasıl doğrulanır ›',
   // Server Onay 287 (7a, 4d2b6aaf): the TR store bundles heading names the page «Mağaza» (eski «Store paketleri»).
   magaza: 'Mağaza paketleri',
+  // Server #399 (b58e35ad, Onay 231, KARAR 167): the closed-root words drop «sunucu» and take «şu an».
+  bos: 'Şu an paket yok.',
+  'hata.kapali': 'Paketler şu an kapalı.',
 }
+// Server #399 (b58e35ad, Onay 231, KARAR 167): the same two rows in English.
+const SONRA_399_EN: Record<string, string> = { bos: 'No packs right now.', 'hata.kapali': 'Packs are closed right now.' }
 const PRESENT = (() => {
   try {
     execFileSync('git', ['-C', SERVER, 'cat-file', '-e', `${SHA}^{commit}`])
@@ -90,7 +95,7 @@ describe.skipIf(!PRESENT)(`P1 · the paket group is Server Blok 113 (${SHA})`, (
   it('src/i18n/{en,tr}/paket.json are the Server files verbatim (keys, values, order)', () => {
     // Server Blok 481 (fa9206fc; TR read 120 Y-1) moved three TR rows to «atış»: they are the later Server's, named here
     // (w-info-101 P1 checks the whole group against source.json's commit); every other row is still b59befa4's.
-    const later: Record<string, Record<string, string>> = { en: {}, tr: SONRA_481 }
+    const later: Record<string, Record<string, string>> = { en: SONRA_399_EN, tr: SONRA_481 }
     for (const lang of LANGS)
       expect(Object.entries(resources[lang].paket ?? {}), lang).toEqual(Object.entries(serverGroup(lang, 'paket')).map(([k, v]) => [k, later[lang]?.[k] ?? v]))
   })

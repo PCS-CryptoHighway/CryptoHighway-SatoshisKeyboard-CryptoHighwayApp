@@ -173,7 +173,7 @@
   "ranked.teamFromServer": "Team scores come from the game server.",
   "server.signedOut": "Trades here run on the game server: it quotes, opens, closes and signs them. They need a signed-in account, so nothing is asked and nothing is opened in this browser.",
   "server.asking": "Asking the game server…",
-  "server.closed": "The game server has the terminal closed right now.",
+  "server.closed": "The terminal is closed right now.",
   "server.offline": "The game server does not answer. Nothing was opened, moved or closed.",
   "server.malformed": "The game server answered in a shape this build does not read. Nothing is shown.",
   "server.refused": "The game server said no ({{code}}).",
