@@ -41,7 +41,7 @@
   "week.notCounted": "şu an sayılmıyor",
   "notify.title": "BİLDİRİMLER",
   "notify.off": "Bildirimleri aç",
-  "notify.closed": "Kapalı · web henüz bildirim gönderemiyor",
+  "notify.closed": "Şu an kapalı",
   "server.loading": "Oyun sunucusuna soruluyor…",
   "server.signed-out": "Oyun sunucusu bunu giriş yapmış bir oyuncu için tutar. Bu tarayıcıda hiçbir şey sayılmaz.",
   "server.closed": "Şu an kapalı",

@@ -41,7 +41,7 @@
   "week.notCounted": "not counted right now",
   "notify.title": "NOTIFICATIONS",
   "notify.off": "Turn on notifications",
-  "notify.closed": "Off · the web can't send notifications yet",
+  "notify.closed": "Closed right now",
   "server.loading": "Asking the game server…",
   "server.signed-out": "The game server keeps this for a signed-in player. Nothing is counted in this browser.",
   "server.closed": "Closed right now",
