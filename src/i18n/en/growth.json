@@ -119,7 +119,7 @@
   "gift.refused.NOT_FRIEND": "Gifts pass only between friends: it went back to its sender.",
   "gift.refused.ACCOUNT_REQUIRED": "Create your game account first.",
   "gift.h2oTitle": "GIFT H2O",
-  "gift.h2oClosed": "Gifting H2O is not open on the game server yet.",
+  "gift.h2oClosed": "Closed right now",
   "notify.bell.aria": "Notifications, {{count}} unread",
   "notify.bell.title": "NOTIFICATIONS · WEB PUSH IN THE PRODUCT",
   "notify.bell.empty": "Nothing yet. You'll hear about rewards, close liquidations and your top 100 spot.",
