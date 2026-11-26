@@ -172,7 +172,7 @@
   "ranked.teamFromServer": "Takım puanları oyun sunucusundan gelir.",
   "server.signedOut": "Buradaki işlemler oyun sunucusunda döner: fiyatı o verir, o açar, kapatır ve imzalar. Giriş yapılmış bir hesap gerekir; bu yüzden bu tarayıcıda hiçbir şey sorulmaz, hiçbir şey açılmaz.",
   "server.asking": "Oyun sunucusuna soruluyor…",
-  "server.closed": "Oyun sunucusu terminali şu an kapalı tutuyor.",
+  "server.closed": "Terminal şu an kapalı.",
   "server.offline": "Oyun sunucusu yanıt vermiyor. Hiçbir şey açılmadı, taşınmadı ya da kapanmadı.",
   "server.malformed": "Oyun sunucusu bu sürümün okuyamadığı bir biçimde yanıt verdi. Hiçbir şey gösterilmiyor.",
   "server.refused": "Oyun sunucusu reddetti ({{code}}).",
