@@ -1,3 +1,4 @@
+import { trainNow } from '../../../core/clock'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fmtNumber } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../i18n'
@@ -212,7 +213,7 @@ function KabulRet({ lesson, campaign, player, symbol }: PatternProps & { symbol:
   }, [front])
 
   // The chart: bands (watched .16 · ended .10 in the window · the server's clipped draft .22), edges, TURNS AT, touch points.
-  const start = windowStartMs(Date.now(), ivSec, CANDLE_COUNT)
+  const start = windowStartMs(trainNow(), ivSec, CANDLE_COUNT)
   const zb = bands(zones, start)
   const shownBands = draft && preview?.taslak ? [...zb, draftBand(preview.taslak.y0, preview.taslak.y1)] : zb
   const names = new Map(zones.map((z) => [z.id, nameOf(z.side, z.n)]))

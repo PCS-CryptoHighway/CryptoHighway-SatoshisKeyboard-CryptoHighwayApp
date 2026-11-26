@@ -201,9 +201,11 @@ const LOCKED = 'flex min-h-11 w-full items-center justify-center rounded-md bord
 export function P05LockedKey({ state }: { state: P05Key }) {
   const { t } = useTranslation('train')
   const timed = state.kind === 'bitis' || state.kind === 'geriGosterim' ? state.ms : null
+  // Device clock on purpose (issue 507): iOS SKP05KilitliTus counts the locked key on `an.date` (SKP05Parcalari:379-384), not SKTrainZaman; display only — the server locks the key.
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (timed == null) return
+    // Device clock (issue 507): the same locked-key countdown as above (iOS an.date).
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
   }, [timed])
@@ -395,6 +397,7 @@ export function P05Replay({ round, interval }: { round: Round; interval: string 
     setCandles([])
     setNote(null)
     if (!interval || intervalMs == null || originT == null || exitT == null) return
+    // Device clock on purpose (issue 507): iOS SKP05Parcalari:578 builds the replay klines request on `Date()`; an exchange candle range, no game decision.
     const req = replayRequest(originT, exitT, intervalMs, Date.now())
     if (!req) return
     const c = new AbortController()

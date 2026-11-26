@@ -11,6 +11,7 @@
 //   · Chart: 1h candles (KARAR 142) from the PERP MARK source (`/market/mark-klines`), the live point = `markFiyat` (never
 //     the spot feed). ENTRY data solid + LIQ loss dashed (KARAR 145); in the box the preview's LIQ dotted.
 // The web reads the device clock for the funding countdown (as every web Train view; iOS reads SKTrainZaman).
+import { trainNow } from '../../../core/clock'
 import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, trainFailure, type Round, type TrainFailure } from '../../../api/train'
 import { Info } from '../../../components/info/Info'
@@ -432,10 +433,10 @@ function PreviewNote({ failure }: { failure: TrainFailure }) {
 }
 
 function useNow(on: boolean, pinned?: number): number {
-  const [now, setNow] = useState(() => pinned ?? Date.now())
+  const [now, setNow] = useState(() => pinned ?? trainNow())
   useEffect(() => {
     if (!on || pinned != null) return
-    const id = window.setInterval(() => setNow(Date.now()), 1_000)
+    const id = window.setInterval(() => setNow(trainNow()), 1_000)
     return () => window.clearInterval(id)
   }, [on, pinned])
   return pinned ?? now

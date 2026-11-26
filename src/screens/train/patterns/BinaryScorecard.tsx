@@ -4,6 +4,7 @@
 // SCORED · YOUR HITS · LAZY HITS (big) · AVERAGE GAP · 15 DAYS VS AVERAGE · ROUND WON (full line under its label) · the gold
 // chip (KARAR 148: the server's real gold, won or lost alike) · the line (empty round / expired). The rows come from the pure
 // layer (binary/karne.ts); this only draws them. The teacher's sentence is the Scorecard's own (TeacherLine).
+import { trainNow } from '../../../core/clock'
 import { fmtInt } from '@ch/sk-core/core/format'
 import { i18n, useTranslation } from '../../../i18n'
 import { lang } from '../parts'
@@ -49,7 +50,7 @@ export function P10Scorecard({ campaign, scorecard }: PatternScorecardProps) {
   const w = useWords()
   const open = campaign.state === 'ACIK'
   if (!p10ScorecardShown(open, scorecard)) return null
-  const k4 = frame4(scorecard, w, Date.now())
+  const k4 = frame4(scorecard, w, trainNow())
   const k5 = frame5(scorecard, w)
   const gold = campaign.reward?.gold ?? null
   const cols = ['15', '30', '90', '120', w.t('p10.ort')]

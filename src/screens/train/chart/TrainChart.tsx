@@ -273,6 +273,7 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
       // and an empty answer does not erase the same market's last seen candles (they stay faded).
       if (loadedKeyRef.current !== key) candlesRef.current = r.candles
       else if (r.candles.length) candlesRef.current = mergeHistory(candlesRef.current, r.candles, candleCount)
+      // Device clock on purpose (issue 507): iOS SKTrainGrafigi `Date()` (:420) for the last-seen tick; no game decision.
       if (!perp && r.candles.length) {
         const prev = seenRef.current.key === key ? seenRef.current.seen : null
         seenRef.current = { key, seen: recordSeen(prev, lastSeen(tickOf(getQuote(symbol)), r.candles, Date.now())) }
@@ -302,6 +303,7 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
     let timer: number | null = null
     const apply = (price: number) => {
       if (loadedKeyRef.current !== key) return
+      // Device clock on purpose (issue 507): iOS SKTrainGrafigi:440 `Date()`; the forming candle's edge, no game decision.
       const nowSec = Date.now() / 1000
       if (!liveTickOpen(nowSec, startMs, candleCount, intervalSec)) return
       const last = candlesRef.current[candlesRef.current.length - 1] ?? null
@@ -334,6 +336,7 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   const perpLive = perp ? source.live : null
   useEffect(() => {
     if (!perp || !active || !intervalSec || perpLive == null || !(perpLive > 0) || loadedKeyRef.current !== key) return
+    // Device clock on purpose (issue 507): iOS SKTrainGrafigi:440 `Date()`; the forming candle's edge, no game decision.
     const nowSec = Date.now() / 1000
     if (!liveTickOpen(nowSec, startMs, candleCount, intervalSec)) return
     const last = candlesRef.current[candlesRef.current.length - 1] ?? null
@@ -388,9 +391,11 @@ export function TrainChart({ symbol, interval: rawInterval, lines = [], layers =
   }, [lang])
 
   // The honest line (iOS SKGrafikCanlilikKatmani.satir): the terminal's Server-copied words, read with their namespace (w-ns-ayrim N1).
+  // Device clock on purpose (issue 507): iOS SKTrainGrafigi `Date()` (the honest line's age against the last tick), no game decision.
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     if (!offline && !quiet) return
+    // Device clock (issue 507): the same honest-line age as above.
     setNow(Date.now())
     const id = window.setInterval(() => setNow(Date.now()), 1_000)
     return () => window.clearInterval(id)

@@ -494,7 +494,7 @@ describe('T4 doctrine', () => {
   })
   it('the rhythm: the preview only open + in front + a pair of two coins; again 2 s past the day edge; lock re-reads', () => {
     expect(view).toContain('const previewOn = open && front && a != null && b != null && a !== b')
-    expect(view).toMatch(/refreshWaitSec\(o\.pencereMs, setup\.ivms, Date\.now\(\)\)/)
+    expect(view).toMatch(/refreshWaitSec\(o\.pencereMs, setup\.ivms, trainNow\(\)\)/)
     expect(view).toContain('setTick((n) => n + 1)')
     expect(WAIT_REFRESH_SEC).toBe(15)
   })

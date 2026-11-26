@@ -122,6 +122,7 @@ function Pulse({ children }: { children: React.ReactNode }) {
     const el = ref.current
     if (!el || reduce || typeof el.animate !== 'function') return
     const a = el.animate([{ opacity: 1 }, { opacity: PULSE_LOW }, { opacity: 1 }], { duration: PULSE_MS, iterations: Infinity, easing: 'ease-in-out' })
+    // Device clock on purpose (issue 507): the pulse's animation phase only, no game decision.
     a.currentTime = Date.now() % PULSE_MS
     return () => a.cancel()
   }, [reduce])

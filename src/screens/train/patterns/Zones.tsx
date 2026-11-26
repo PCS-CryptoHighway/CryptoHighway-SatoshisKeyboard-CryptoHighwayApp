@@ -1,3 +1,4 @@
+import { trainNow } from '../../../core/clock'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fmtNumber, fmtMultiplier, priceDigits } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../i18n'
@@ -132,7 +133,7 @@ export function Zones({ lesson, campaign, player }: PatternProps) {
   }, [])
 
   // The chart: bands (watched .16 side colour · ended .10 muted, in the window), edges, the threshold, the touch points.
-  const start = windowStartMs(Date.now(), ivSec, CANDLE_COUNT)
+  const start = windowStartMs(trainNow(), ivSec, CANDLE_COUNT)
   const zb = bands(every, start)
   const names = new Map(every.map((z) => [z.id, zoneName(z)]))
   const lines: TrainLine[] = [

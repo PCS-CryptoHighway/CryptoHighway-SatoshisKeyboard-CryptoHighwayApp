@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import { fmtDecimalString, fmtNumber, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtNumber, fmtPercent, type MoneyLang } from '@ch/sk-core/core/format'
+import { trainNow } from '../../../core/clock'
 import { countdownText, spokenCountdown } from '../../../core/sayac'
 import { useTranslation } from '../../../i18n'
 import { upper } from '../../../i18n/caps'
-import type { Campaign, Round, TrainFailure } from '../../../api/train'
+import { roundEnded, type Campaign, type Round, type TrainFailure } from '../../../api/train'
 import type { CagriGorunurDurum } from '../../../api/train-sozlesme'
 import { readVisible, readWatchRow } from '../../../api/train/cagri'
 import { palette } from '../../../theme/palette'
 import { TrainChart, type TrainLine } from '../chart/TrainChart'
 import { EMPTY_LAYERS } from '../chart/layers'
 import { intervalOf } from '../chart/sunum'
-import { Badge, Card, FailureLine, Line, Row, cagriPlayable, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, usdOf, useTrainWords } from '../parts'
+import { Badge, Card, FailureLine, Line, Row, cagriPlayable, dollarsOf, intervalLabel, lang, lessonInfoId, pnlClass, pnlOf, useTrainWords } from '../parts'
+import { ratePercent } from '../ledger/sunum'
+import { lockClock } from './BinaryParts'
+import { marketPrice, minusText } from './zamana-yayma/sunum'
 import { CharacterLine, sentenceRows } from '../scorecard/TeacherLine'
 import { Gauge } from '../widgets/Gauge'
 import { PatternSkeleton, type PatternProps } from '.'
@@ -75,6 +79,12 @@ export const scoredCall = (c: Campaign): Round | null => [...runningCalls(c)].re
 export const countedCalls = (c: Campaign): number => c.rounds.filter((r) => r.pattern === 'cagri' && visibleOf(r)?.turYeri != null).length
 // Calls with a written result (HELD / FELL BACK), newest first. VOID has no result.
 export const endedCalls = (c: Campaign): Round[] => c.rounds.filter((r) => r.pattern === 'cagri' && typeof r.result?.tuttu === 'boolean').sort((a, b) => b.seq - a.seq)
+// iOS issue 467 · pilot P03-T014 frame 3 (`renderK3` :744-748 · `fillCall` :674-694): with no running call the card of the
+// newest scored call (HELD / FELL BACK; a lapsed one included, VOID excluded — `endedCalls`) stays FROZEN until the next
+// call opens; a running scored call comes first (iOS `puanlanan ?? donmus`).
+export const frozenCall = (c: Campaign): Round | null => endedCalls(c)[0] ?? null
+/** iOS SKKalipCagri.sonuclandi (issue 467): scoring is over — the server wrote `sonuc.tuttu` (KAPANDI · KACIRILDI_GECERLI; VOID has no result). */
+export const settled = (r: Round) => roundEnded(r.state) && typeof r.result?.tuttu === 'boolean'
 
 export function Breakout(props: PatternProps) {
   return playsHere(props.lesson.id) ? <P03 {...props} /> : <PatternSkeleton />
@@ -102,7 +112,7 @@ function P03({ lesson, campaign, player }: PatternProps) {
   const rows = watchRows(campaign)
   const running = runningCalls(campaign)
   const awaiting = awaitingCall(campaign)
-  const scored = awaiting ? null : scoredCall(campaign)
+  const scored = awaiting ? null : (scoredCall(campaign) ?? frozenCall(campaign))
   const calls: CallRef[] = running.map((r) => ({ symbol: cleanSymbol(r.symbol), dir: sideOf(r), choice: visibleOf(r)?.secim ?? null }))
   const shown = chartSymbol(awaiting ? cleanSymbol(awaiting.symbol) : null, chosen, rows ?? [], symbols)
   const callOf = (sym: string) => [...running].reverse().find((r) => cleanSymbol(r.symbol) === sym) ?? null
@@ -187,7 +197,7 @@ function P03({ lesson, campaign, player }: PatternProps) {
       )}
       {awaiting ? (
         <Card info={info} badge={<CallBadge open={open} round={awaiting} shut={shut} />} label={<span aria-hidden />} className="!border-gold">
-          <CallWindow round={awaiting} callSec={num(k.CALL_S?.value)} candlesN={candlesN} closed={shut} busy={player.busy} failureLine={failureLine} nowMs={now} onDecide={(c) => void decide(awaiting, c)} />
+          <CallWindow round={awaiting} callSec={num(k.CALL_S?.value)} candlesN={candlesN} rate={num(k.FEE?.value)} size={num(k.SIZE?.value)} closed={shut} busy={player.busy} failureLine={failureLine} nowMs={now} onDecide={(c) => void decide(awaiting, c)} />
         </Card>
       ) : (
         <>
@@ -203,7 +213,7 @@ function P03({ lesson, campaign, player }: PatternProps) {
           </Card>
           {scored && (
             <Card info={info} badge={<CallBadge open={open} round={scored} />} label={<span aria-hidden />}>
-              <ChoiceRows round={scored} candlesN={candlesN} />
+              <ChoiceRows round={scored} candlesN={candlesN} rate={num(k.FEE?.value)} size={num(k.SIZE?.value)} exitCandle={num(k.M?.value)} />
             </Card>
           )}
         </>
@@ -230,6 +240,11 @@ export function CallBadge({ open, round, shut = false }: { open: boolean; round:
   const { t } = useTranslation('train')
   if (!open) return null
   if (!round) return <Badge tone="dim">{t('durum.bekliyor')}</Badge>
+  // issue 467 · the frozen card (pilot frame 3 `resL`): a call with a written result wears HELD / FELL BACK, its own colour.
+  if (settled(round)) {
+    const held = round.result?.tuttu === true
+    return <Badge tone={held ? 'up' : 'loss'}>{held ? t('p03.tuttu') : t('p03.geriDondu')}</Badge>
+  }
   if (round.state !== 'BEKLIYOR')
     return (
       <Badge tone="up" dot>
@@ -287,7 +302,7 @@ function RangeRows({ round, candlesN }: { round: Round; candlesN: number | null 
 // 0:00) · the amber thin bar (left ÷ CALL_S) · the range rows · the decision's answer above the keys · ENTER NOW / WAIT / PASS
 // stacked, full width (pilot P03-T014:26 `.cagri{flex-direction:column}`). issue 432 decision A: the Train clock at `sonKararMs`
 // (`windowShut`) or the server's 409 WINDOW_CLOSED (`closed`) → one line in the keys' place.
-export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine, nowMs, onDecide }: { round: Round; callSec: number | null; candlesN: number | null; closed: boolean; busy: boolean; failureLine: React.ReactNode; nowMs?: number; onDecide: (choice: string) => void }) {
+export function CallWindow({ round, callSec, candlesN, rate = null, size = null, closed, busy, failureLine, nowMs, onDecide }: { round: Round; callSec: number | null; candlesN: number | null; rate?: number | null; size?: number | null; closed: boolean; busy: boolean; failureLine: React.ReactNode; nowMs?: number; onDecide: (choice: string) => void }) {
   const { t } = useTranslation('train')
   const w = useTrainWords()
   const clockNow = useSecondClock()
@@ -312,6 +327,7 @@ export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine
       </div>
       <Gauge ratio={countdownRatio(left, callSec)} role="amber" size="ince" />
       <RangeRows round={round} candlesN={candlesN} />
+      <DecisionRows round={round} rate={rate} size={size} shut={shut} />
       {shut ? (
         <Line>{w.failure('WINDOW_CLOSED')}</Line>
       ) : (
@@ -352,18 +368,87 @@ export const p03Shut = (r: Round, closedRound: string | null, nowMs: number) => 
 export const COUNTDOWN_THRESHOLD_S = 60
 export const countdownClass = (left: number | null) => (left != null && left <= COUNTDOWN_THRESHOLD_S ? 'text-gold' : 'text-fg')
 
+// iOS issue 422 · pilot P03-T014 (:366-368, sentences :682-686): at the decision moment WAIT's condition + the fee estimate
+// (KARAR 10 · 7 a · 27: the fee shows at the player's decision). No cut — level / high / low / volume rows stay; the two lines
+// go under them, ABOVE the keys. Rate and size are the lesson's constants (`FEE` · `SIZE`), never a literal; absent → no line.
+// iOS issue 438: the window shut with no choice (the one gate `windowShut` · 409) → no entry can happen; the fee line is not
+// the estimate but issue 427's «no fill · $0.00» state (`choiceFee`, choice YOK, no fill).
+function DecisionRows({ round, rate, size, shut }: { round: Round; rate: number | null; size: number | null; shut: boolean }) {
+  const { t } = useTranslation('train')
+  const l = lang()
+  const cond = conditionLine(num(round.decision.seviye), num(round.decision.ortHacim), sideOf(round), round.symbol, l, t)
+  const fee = shut ? choiceFee(NONE, null, [], rate, size, null, l, t) : null
+  const est = shut ? null : feeEstimate(rate, size, l, t)
+  return (
+    <>
+      {cond != null && (
+        <p className="text-xs break-words tabular-nums text-amber-dim" data-p03-condition>
+          {cond}
+        </p>
+      )}
+      {fee && <Row label={feeLabelOf(rate, l, t)} value={fee.text} valueClass="text-amber-dim" />}
+      {est && <Row label={est.label} value={est.value} valueClass="text-amber-dim" />}
+    </>
+  )
+}
+type T = (k: string, o?: Record<string, string>) => string
+/** iOS SKKalipCagri.sartSatiri (issue 422 · Server `train:p03.sartSatiri.ust|alt`, issue 423): level · avg volume · coin; any absent → null. */
+export function conditionLine(level: number | null, avgVolume: number | null, dir: number | null, symbol: string, l: MoneyLang, t: T): string | null {
+  if (level == null || avgVolume == null || dir == null) return null
+  return t(dir > 0 ? 'p03.sartSatiri.ust' : 'p03.sartSatiri.alt', { p1: marketPrice(level, l), p2: fmtNumber(avgVolume, l, { min: 0, max: 2 }), p3: short(symbol) })
+}
+/** iOS SKUcretSatiri.etiket: the rate in the label («FEE · 0.1%», SKSayi.bps 0…2 digits); no rate → «FEE» (`p12.ucret`). */
+export const feeLabelOf = (rate: number | null, l: MoneyLang, t: T) => (rate == null ? t('p12.ucret') : t('etiket.ucret', { p1: fmtPercent(ratePercent(rate), l, { min: 0, max: 2 }) }))
+/** iOS SKKalipCagri.ucretTahmini (issue 422): label `etiket.ucret` · value `etiket.ucretTahmin` — entry −(SIZE × FEE), exit ≈ the same. */
+export function feeEstimate(rate: number | null, size: number | null, l: MoneyLang, t: T): { label: string; value: string } | null {
+  if (rate == null || size == null || !(rate > 0) || !(size > 0)) return null
+  const amount = minusText(size * rate, l)
+  return { label: feeLabelOf(rate, l, t), value: t('etiket.ucretTahmin', { p1: amount, p2: amount }) }
+}
+/** iOS SKKalipCagri.secimUcreti (issue 427 · pilot P03-T014:684-690), the fee line after the choice in four states: no fill +
+ *  WAIT + condition not yet known → «−(SIZE×FEE) in if confirmed» · no fill (otherwise) → «no fill · $0.00» · one fill (entry) →
+ *  «entry fee in, out at candle M» · two fills → the real fees «in, out». A needed constant absent → null (no made-up number). */
+export function choiceFee(choice: string, confirmed: boolean | null, feesP1x: readonly number[], rate: number | null, size: number | null, exitCandle: number | null, l: MoneyLang, t: T): { text: string; filled: boolean } | null {
+  if (feesP1x.length === 0) {
+    if (choice === WAIT && confirmed == null) {
+      if (rate == null || size == null || !(rate > 0) || !(size > 0)) return null
+      return { text: t('etiket.ucretDogrulanirsa', { p1: minusText(size * rate, l) }), filled: false }
+    }
+    return { text: t('etiket.ucretDolumYok', { p1: minusText(0, l) }), filled: false }
+  }
+  if (feesP1x.length === 1) {
+    if (exitCandle == null) return null
+    return { text: t('etiket.ucretCikisBekliyor', { p1: feeValue(feesP1x[0]!, l), p2: fmtNumber(exitCandle, l, { min: 0, max: 0 }) }), filled: true }
+  }
+  return { text: t('etiket.ucretGercek', { p1: feeValue(feesP1x[0]!, l), p2: feeValue(feesP1x[1]!, l) }), filled: true }
+}
+/** iOS SKUcretSatiri.deger (SKP08KarneSunum.eksi): the fee with its minus sign, zero unsigned. */
+const feeValue = (p1x: number, l: MoneyLang) => minusText(dollarsOf(p1x), l)
+/** iOS SKUcretSatiri.renk (SKP08KarneSunum.kayipRolu): a printed non-zero fee → loss, else muted. */
+const feeClass = (p1x: number, l: MoneyLang) => (feeValue(p1x, l).startsWith('-') ? 'text-ember' : 'text-amber-dim')
+
 // After the choice (iOS secimSatirlari): side · symbol · YOUR CHOICE · the range rows · the entry fill (price · size · fee) ·
 // CLOSE + VOLUME MET / NOT MET · SCORING n/m CANDLES — `gorunurDurum` + the fill.
-export function ChoiceRows({ round, candlesN }: { round: Round; candlesN: number | null }) {
+export function ChoiceRows({ round, candlesN, rate = null, size = null, exitCandle = null }: { round: Round; candlesN: number | null; rate?: number | null; size?: number | null; exitCandle?: number | null }) {
   const { t } = useTranslation('train')
   const g = visibleOf(round)
   const fill = round.fills[0] ?? null
   const l = lang()
+  const done = settled(round)
+  const openedMs = done ? num(round.result?.acildiMs) : null
+  const fee = g?.secim != null ? choiceFee(g.secim, g.dogrulandi ?? null, round.fills.map((f) => f.feeP1x), rate, size, exitCandle, l, t) : null
   return (
     <div className="flex flex-col gap-1.5" data-p03-scored>
       <div className="flex items-center gap-2">
         <SideBadge dir={sideOf(round)} />
         <span className="truncate text-xs text-fg">{short(round.symbol)}</span>
+        <span className="flex-1" />
+        {/* issue 467 · pilot frame 3 `hhmm(last.t)`: on the frozen card the break moment (the server's `sonuc.acildiMs`). */}
+        {openedMs != null && (
+          <span className="shrink-0 truncate text-[10px] tracking-[0.15em] tabular-nums text-amber-dim" data-p03-opened>
+            {lockClock(openedMs, l, trainNow())}
+          </span>
+        )}
       </div>
       {g?.secim != null && <Row label={t('p03.secim')} value={choiceText(g.secim, t)} valueClass={g.secim === NONE ? 'text-amber-dim' : 'text-fg'} />}
       <RangeRows round={round} candlesN={candlesN} />
@@ -371,11 +456,13 @@ export function ChoiceRows({ round, candlesN }: { round: Round; candlesN: number
         <>
           <Row label={t('trainScreen:entry')} value={Number.isFinite(Number(fill.price)) ? priceText(Number(fill.price)) : fill.price} valueClass="text-data" />
           <Row label={upper(t('trainScreen:size'))} value={fmtDecimalString(fill.amount, l)} />
-          <Row label={t('etiket.ucret', { p1: usdOf(fill.feeP1x) })} />
         </>
       )}
+      {/* issue 427 · pilot P03-T014:684-690: after the choice the fee line in four states (was only the entry fee with a fill). */}
+      {fee && <Row label={feeLabelOf(rate, l, t)} value={fee.text} valueClass={fee.filled ? feeClass(round.fills[0]?.feeP1x ?? 0, l) : 'text-amber-dim'} />}
       {g?.dogrulandi != null && <Row label={t('p03.sart')} value={g.dogrulandi ? t('p03.sart.evet') : t('p03.sart.hayir')} valueClass={g.dogrulandi ? 'text-data' : 'text-amber-dim'} />}
-      {g && <span className="truncate text-[10px] tracking-[0.15em] tabular-nums text-amber-dim">{t('p03.puan', { p1: fmtNumber(g.puanlanan, l, { min: 0, max: 0 }), p2: fmtNumber(g.puanMumu, l, { min: 0, max: 0 }) })}</span>}
+      {/* issue 467: a settled (frozen) card does not say «SCORING 5/5»; the result is in the badge. */}
+      {g && !done && <span className="truncate text-[10px] tracking-[0.15em] tabular-nums text-amber-dim">{t('p03.puan', { p1: fmtNumber(g.puanlanan, l, { min: 0, max: 0 }), p2: fmtNumber(g.puanMumu, l, { min: 0, max: 0 }) })}</span>}
     </div>
   )
 }

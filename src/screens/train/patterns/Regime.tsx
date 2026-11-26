@@ -10,6 +10,7 @@
 // `sonrakiKapanisMs`, after a lock and after BOX_CHANGED. `GET /sefer` every 15 s while a read runs (iOS the player's
 // `tazelemeRitmi`). Coming back to the tab reads both again. Countdowns are drawn from the device clock (as every web Train
 // view; iOS reads SKTrainZaman), they send no request.
+import { trainNow } from '../../../core/clock'
 import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, roundEnded, trainFailure, type Round, type TrainFailure } from '../../../api/train'
 import { useTranslation } from '../../../i18n'
@@ -140,7 +141,7 @@ function Rejim({ lesson, campaign, player, symbol }: PatternProps & { symbol: st
         setUnreadable(false)
         setServerFail(null)
         tries = 0
-        wait = refreshWait(r.data.sonrakiKapanisMs, Date.now(), 0) * 1_000
+        wait = refreshWait(r.data.sonrakiKapanisMs, trainNow(), 0) * 1_000
       } else {
         const f = trainFailure(r)
         if (f === 'account' || f === 'notFound' || f === 'closed' || f === 'CAMPAIGN_CLOSED' || f === 'notReady') return
