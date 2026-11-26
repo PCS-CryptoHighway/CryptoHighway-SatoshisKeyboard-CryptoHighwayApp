@@ -5,7 +5,7 @@ import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar } from '../components/layout/AppBar'
 import { AccountGate } from '../components/wallet/AccountGate'
-import { fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtKeys, fmtPct, fmtPercent, fmtPnlUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import type { TeamBoard } from '@ch/sk-core/rules/craft-field'
 import { laneReward } from '@ch/sk-core/rules/rewards'
@@ -80,7 +80,7 @@ const NO_TEAMS: TeamBoard = { rows: [], you: null, ranked: null, topFive: [], yo
 
 function formatValue(lane: Lane, v: number) {
   if (lane === 'volume') return fmtUsd(v, currentLang())
-  if (lane === 'arcade') return fmtSignedUsd(v, currentLang())
+  if (lane === 'arcade') return fmtPnlUsd(v, currentLang())
   if (lane === 'lfa' || lane === 'mergeFall' || lane === 'arena') return pointsText(v)
   if (lane === 'winRate') return fmtPercent(v, currentLang())
   return fmtPct(v, currentLang())

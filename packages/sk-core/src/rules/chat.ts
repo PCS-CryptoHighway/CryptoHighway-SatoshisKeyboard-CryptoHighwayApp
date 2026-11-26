@@ -1,5 +1,5 @@
 import type { MarketId } from '../config/markets'
-import { fmtPct, fmtSignedUsd, fmtUsdShort } from '../core/format'
+import { fmtPct, fmtPnlUsd, fmtUsdShort } from '../core/format'
 import { createRng, type Rng } from '../core/rng'
 import { makeHandle } from './handles'
 import type { Tier } from './keyboard'
@@ -168,7 +168,7 @@ export function reactTo(world: ChatWorld, event: ChatEvent, you: string | null, 
     case 'your-close': {
       if (!you) return []
       const pool = event.liquidated ? ON_YOUR_LIQ : event.pnl >= 0 ? ON_YOUR_WIN : ON_YOUR_LOSS
-      return [say(fill(rng.pick(pool), { you, pnl: fmtSignedUsd(event.pnl, 'en') }), 1.2)]
+      return [say(fill(rng.pick(pool), { you, pnl: fmtPnlUsd(event.pnl, 'en') }), 1.2)]
     }
     case 'you-said':
       if (!you) return []

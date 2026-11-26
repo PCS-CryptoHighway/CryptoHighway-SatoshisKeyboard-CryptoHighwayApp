@@ -13,7 +13,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, describe, expect, it } from 'vitest'
 import { setLang } from '../src/i18n'
-import { fmtPct, fmtSignedUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtPct, fmtPnlUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { DepthLadder } from '../src/screens/train/patterns/DepthLadder'
 import { PnlBar } from '../src/screens/arena/ArenaShared'
 import { dirTone, printedDir, printedTone } from '../src/theme/yon'
@@ -96,7 +96,7 @@ describe('Y the printed-direction colour (iOS X381 · X364)', () => {
     for (const l of ['en', 'tr'] as const) {
       for (const x of [0, -0, 0.004, -0.004]) {
         expect(printedTone(fmtPct(x, l))).toBe('text-amber-dim')
-        expect(printedTone(fmtSignedUsd(x, l))).toBe('text-amber-dim')
+        expect(printedTone(fmtPnlUsd(x, l))).toBe('text-amber-dim')
       }
       expect(printedTone(fmtUsdShort(-0.4, l))).toBe('text-ember') // short amount floors toward −∞: «-$1» prints a loss
       expect(printedTone(fmtUsdShort(0.4, l))).toBe('text-amber-dim') // «$0»
@@ -129,7 +129,7 @@ describe('Y the printed-direction colour (iOS X381 · X364)', () => {
   }
   it('Terminal trade history: the amount and the percent each from their own printed text (iOS CoinValue)', () => {
     const src = read('src/screens/terminal/TradeHistory.tsx')
-    expect(src).toContain("${printedTone(fmtSignedUsd(trade.pnlNet, currentLang()))}")
+    expect(src).toContain("${printedTone(fmtPnlUsd(trade.pnlNet, currentLang()))}")
     expect(src).toContain("<div className={`text-[10px] ${printedTone(fmtPct(trade.pnlPct, currentLang()))}`}>{fmtPct(trade.pnlPct, currentLang())}</div>")
   })
 })

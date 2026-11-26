@@ -9,7 +9,7 @@ import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
 import { AccountGate } from '../components/wallet/AccountGate'
 import { clock } from '../core/clock'
-import { fmtDuration, fmtNum, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtNum, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { play } from '../fx/audio'
@@ -207,8 +207,8 @@ export function Events() {
                           <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
                             {t(eventSideKey(p.side))} · {fmtNum(p.shares, currentLang(), 2)} @ {p.priceCents}¢
                           </span>
-                          <span className={p.payout == null ? 'text-amber-dim' : printedTone(fmtSignedUsd(p.payout - p.cost, currentLang()))}>
-                            {p.payout == null ? t('events:simdi', { p1: fmtUsd(valueNow ?? 0, currentLang()) }) : `${fmtSignedUsd(p.payout - p.cost, currentLang())}`}
+                          <span className={p.payout == null ? 'text-amber-dim' : printedTone(fmtPnlUsd(p.payout - p.cost, currentLang()))}>
+                            {p.payout == null ? t('events:simdi', { p1: fmtUsd(valueNow ?? 0, currentLang()) }) : `${fmtPnlUsd(p.payout - p.cost, currentLang())}`}
                           </span>
                         </p>
                       </li>

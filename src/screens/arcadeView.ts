@@ -1,7 +1,7 @@
 import { ARCADE_MARKET_BY_ID, ARCADE_POOL_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
 import type { ArcadeEntrySummary, ArcadeOutcome, ArcadeResults, ArcadeRound, ArcadeRoundResult, ArcadeStatus } from '../api/arcade'
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { msg, type Msg } from '../i18n/msg'
 import type { Answer } from '../store/sunucu/ekonomi'
@@ -57,7 +57,7 @@ export function settledEffect(s: ArcadeStatus): SettledEffect | null {
   const profit = s.profit ?? 0
   const body = s.winningSide ? msg(s.winningSide === 'up' ? 'arcadeScreen:toast.wentUp' : 'arcadeScreen:toast.wentDown') : undefined
   if (s.outcome === 'refund') return { effect: null, tone: 'good', title: msg('arcadeScreen:toast.refund', label), body, profit }
-  if (s.outcome === 'win') return { effect: s.jackpot ? 'jackpot' : 'win', tone: 'good', title: msg('arcadeScreen:toast.won', { ...label, amount: fmtSignedUsd(profit, currentLang()) }), body, profit }
+  if (s.outcome === 'win') return { effect: s.jackpot ? 'jackpot' : 'win', tone: 'good', title: msg('arcadeScreen:toast.won', { ...label, amount: fmtPnlUsd(profit, currentLang()) }), body, profit }
   return { effect: 'loss', tone: 'risk', title: msg('arcadeScreen:toast.lost', { ...label, amount: fmtUsd(s.stake, currentLang()) }), body, profit }
 }
 

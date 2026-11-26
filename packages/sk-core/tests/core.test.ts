@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fmtClock, fmtInt, fmtKeys, fmtNum, fmtPct, fmtSignedUsd, KEY_PER_KEYS } from '../src/core/format'
+import { fmtClock, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPnlUsd, fmtSignedUsd, KEY_PER_KEYS } from '../src/core/format'
 import { createRng } from '../src/core/rng'
 import { hmacSha256Hex, sha256Hex } from '../src/core/sha256'
 
@@ -50,6 +50,7 @@ describe('format', () => {
     expect(fmtSignedUsd(38.2, 'en')).toBe('+$38.20')
     expect(fmtSignedUsd(-21.4, 'en')).toBe('-$21.40')
     expect(fmtSignedUsd(-21.4, 'tr')).toBe('-$21,40')
+    expect([fmtSignedUsd(0, 'en'), fmtPnlUsd(0, 'en'), fmtPnlUsd(-0.004, 'tr'), fmtPnlUsd(-21.4, 'tr')]).toEqual(['+$0.00', '$0.00', '$0,00', '-$21,40'])
     expect(fmtPct(3.8, 'en', 1)).toBe('+3.8%')
     expect(fmtPct(-3.8, 'tr', 1)).toBe('-%3,8')
     expect(fmtClock(29 * 60_000 + 12_000)).toBe('29:12')

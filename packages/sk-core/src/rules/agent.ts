@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next'
 import { DEMO } from '../config/demo-params'
 import { MARKETS, type MarketId } from '../config/markets'
-import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, type MoneyLang } from '../core/format'
+import { fmtAmount, fmtClock, fmtKeys, fmtPct, fmtPrice, fmtPnlUsd, fmtUsd, type MoneyLang } from '../core/format'
 import i18next from 'i18next'
 import { msg, renderMsg, type Msg } from '../content/msg'
 import type { Candle } from './candles'
@@ -226,7 +226,7 @@ function positionText(ctx: AgentContext): AgentText {
       side: p.side.toUpperCase(),
       market: p.marketId,
       lev: fmtLeverage(p.leverage, ctx.lang),
-      pnl: fmtSignedUsd(p.pnlNet, ctx.lang),
+      pnl: fmtPnlUsd(p.pnlNet, ctx.lang),
       pct: fmtPct(p.pnlPct, ctx.lang),
       liq: fmtPrice(p.liqPrice, ctx.lang),
       away: away.toFixed(2),

@@ -9,7 +9,7 @@ import { AppBar, Flame } from '../components/layout/AppBar'
 import { AccountButton } from '../components/wallet/AccountGate'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtCompact, fmtInt, fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -214,7 +214,7 @@ function YourTokens({ now }: { now: number }) {
                       {def.you ? t('bags.yourLaunch') : t('bags.bag')} · {t(STATUS[tokenStatus(def, state, now)].labelKey).toLowerCase()}
                     </span>
                   </span>
-                  <span className={tokens === 0 ? 'text-amber-dim' : printedTone(fmtSignedUsd(value - cost, currentLang()))}>{tokens > 0 ? `${fmtUsd(value, currentLang())} (${fmtSignedUsd(value - cost, currentLang())})` : t('bags.sold')}</span>
+                  <span className={tokens === 0 ? 'text-amber-dim' : printedTone(fmtPnlUsd(value - cost, currentLang()))}>{tokens > 0 ? `${fmtUsd(value, currentLang())} (${fmtPnlUsd(value - cost, currentLang())})` : t('bags.sold')}</span>
                 </button>
               </li>
             )
@@ -313,7 +313,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
     play(won ? 'chime' : 'hiss', { gain: 0.45 })
     emitAt(target, won ? 'keycap' : 'steam', 16, 0.8)
     if (args.dev) setConfirmRug(false)
-    if (r.pnl != null) pushToast({ tone: won ? 'good' : 'risk', title: msg('launch:toast.sold', { ticker: def.ticker }), body: msg('launch:toast.soldBody', { amount: fmtUsd(r.quote, currentLang()), pnl: fmtSignedUsd(r.pnl, currentLang()) }) })
+    if (r.pnl != null) pushToast({ tone: won ? 'good' : 'risk', title: msg('launch:toast.sold', { ticker: def.ticker }), body: msg('launch:toast.soldBody', { amount: fmtUsd(r.quote, currentLang()), pnl: fmtPnlUsd(r.pnl, currentLang()) }) })
   }
 
   const claim = (target: Element | null) => {
@@ -429,8 +429,8 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
             <span className="flex items-center gap-1 text-amber-dim">
               {t('bag.ifSold')} <Info id="launch.bags" />
             </span>
-            <b className={printedTone(fmtSignedUsd(bagValue - bag.cost, currentLang()))}>
-              {fmtUsd(bagValue, currentLang())} ({fmtSignedUsd(bagValue - bag.cost, currentLang())})
+            <b className={printedTone(fmtPnlUsd(bagValue - bag.cost, currentLang()))}>
+              {fmtUsd(bagValue, currentLang())} ({fmtPnlUsd(bagValue - bag.cost, currentLang())})
             </b>
           </p>
           <div className="mt-1.5 grid grid-cols-3 gap-1">
@@ -462,7 +462,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
               <p className="mt-2 flex justify-between gap-2">
                 <span className="text-amber-dim">{t('own.launchBag')}</span>
                 <span>
-                  {t('own.launchBagValue', { tokens: fmtCompact(launchBag.tokens, currentLang()), value: fmtUsd(launchBagValue, currentLang()), pnl: fmtSignedUsd(launchBagValue - launchBag.cost, currentLang()) })}
+                  {t('own.launchBagValue', { tokens: fmtCompact(launchBag.tokens, currentLang()), value: fmtUsd(launchBagValue, currentLang()), pnl: fmtPnlUsd(launchBagValue - launchBag.cost, currentLang()) })}
                 </span>
               </p>
               <button

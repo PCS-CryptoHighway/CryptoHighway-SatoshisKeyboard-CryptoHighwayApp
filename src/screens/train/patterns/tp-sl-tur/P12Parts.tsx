@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../../i18n'
 import type { P12OnizlemeDto, TpSlGorunurDurum } from '../../../../api/train-sozlesme'
 import type { Fill, TrainFailure } from '../../../../api/train'
@@ -31,7 +31,7 @@ const text = (v: unknown): string | null => (typeof v === 'string' ? v : null)
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {})
 const whole = (x: number, l: MoneyLang) => fmtNumber(x, l, { min: 0, max: 0 })
 const priceAt = (p: number | null | undefined, l: MoneyLang) => (p == null || !Number.isFinite(p) ? DASH : `$${fmtPrice(p, l)}`)
-const pnlAt = (p1x: number, l: MoneyLang) => (p1x === 0 ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
+const pnlAt = (p1x: number, l: MoneyLang) => fmtPnlUsd(dollarsOf(p1x), l)
 /** A fee in the loss direction (pilot `sg(-fee)`): EN -$0.49. */
 const feeAt = (p1x: number, l: MoneyLang) => pnlAt(-p1x, l)
 /** The lesson FEE rate as iOS SKSayi.bps (up to one digit): EN 0.1% · TR %0,1. */

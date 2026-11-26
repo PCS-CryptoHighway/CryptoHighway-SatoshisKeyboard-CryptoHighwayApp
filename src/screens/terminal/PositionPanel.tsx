@@ -4,7 +4,7 @@ import { pushToast } from '../../components/fx/toastStore'
 import { Info } from '../../components/info/Info'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { decimalInputChars, fmtPct, toInputText, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { decimalInputChars, fmtPct, toInputText, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { emit } from '../../fx/particles'
 import { t as tGlobal, useTranslation } from '../../i18n'
@@ -31,7 +31,7 @@ function PnlValue({ m, asOf }: { m: ReturnType<typeof markPosition> | null; asOf
   const age = m ? pnlAge(asOf, Date.now()) : ({ kind: 'none' } as const)
   const faded = age.kind === 'faded'
   // X381: the colour reads the printed text (a PnL that prints «+$0.00» is neutral; «—» too).
-  const pnlText = m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'
+  const pnlText = m ? fmtPnlUsd(m.pnlNet, currentLang()) : '—'
   return (
     <>
       <div style={faded ? { opacity: PNL_FADED_OPACITY } : undefined} data-pnl-faded={faded ? 'on' : undefined}>
@@ -204,7 +204,7 @@ const closedTitle = (tr: ServerTrade) => `${tGlobal(closeReasonKey(tr.reason))} 
 function closedFeedback(tr: ServerTrade) {
   if (tr.reason === 'liquidation') play('clang', { gain: 0.5, rate: 0.8 })
   else play(tr.pnlNetUsd >= 0 ? 'chime' : 'hiss', { gain: 0.45 })
-  pushToast({ tone: tr.reason === 'liquidation' || tr.pnlNetUsd < 0 ? 'risk' : 'good', title: closedTitle(tr), body: fmtSignedUsd(tr.pnlNetUsd, currentLang()) })
+  pushToast({ tone: tr.reason === 'liquidation' || tr.pnlNetUsd < 0 ? 'risk' : 'good', title: closedTitle(tr), body: fmtPnlUsd(tr.pnlNetUsd, currentLang()) })
 }
 
 // A field the player left as it was is not sent; an emptied field is sent as null (the server removes it).

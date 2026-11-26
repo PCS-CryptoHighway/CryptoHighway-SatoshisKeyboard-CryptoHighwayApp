@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPnlUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { i18n, useTranslation } from '../../../../i18n'
 import { upper } from '../../../../i18n/caps'
 import { roundEnded, type Campaign, type Round } from '../../../../api/train'
@@ -158,7 +158,7 @@ export const money = (p1x: number | null, l: MoneyLang = lang()): P11Cell =>
 
 // X198 (iOS SKSanalDolar.pnl): a value that prints zero at the cent is the unsigned «$0.00» (a fractional average: −0.4 P1X
 // is not «+$0.00»).
-export const pnlAt = (p1x: number, l: MoneyLang) => (moneyRole(p1x) === 'soluk' ? fmtUsd(0, l) : fmtSignedUsd(dollarsOf(p1x), l))
+export const pnlAt = (p1x: number, l: MoneyLang) => fmtPnlUsd(dollarsOf(p1x), l)
 
 /** The ledger never draws more rows than this (a huge target from the server makes no loop). */
 export const MAX_ROWS = 100

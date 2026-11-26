@@ -1,6 +1,6 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { WALLET_ROLE, brand } from '../../../i18n/brands'
-import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtClock, fmtDuration, fmtInt, fmtKeys, fmtLeverageText, fmtNum, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd, KEY_PER_KEYS } from '@ch/sk-core/core/format'
 import { fmtDaysT } from '../../../i18n/days'
 import { DAY_MS } from '@ch/sk-core/rules/competition'
 import { streakGold } from '@ch/sk-core/rules/growth'
@@ -299,7 +299,7 @@ export const ACCOUNT_LIVE: LiveMap = {
   'profile.stats': (c) => {
     const s = tradeStats(c.game)
     return [
-      [L('profile.netPnl'), fmtSignedUsd(s.net, lang())],
+      [L('profile.netPnl'), fmtPnlUsd(s.net, lang())],
       [L('profile.averageTrade'), s.n ? fmtPct(s.avgPct, lang()) : '—'],
       [L('profile.volume'), fmtUsd(s.volume, lang())],
       [L('profile.liquidations'), fmtInt(s.liquidations, lang())],
@@ -315,9 +315,9 @@ export const ACCOUNT_LIVE: LiveMap = {
       low = Math.min(low, sum)
     }
     return [
-      [L('chart.cumulative'), fmtSignedUsd(sum, lang())],
-      [L('chart.peak'), fmtSignedUsd(peak, lang())],
-      [L('chart.lowest'), fmtSignedUsd(low, lang())],
+      [L('chart.cumulative'), fmtPnlUsd(sum, lang())],
+      [L('chart.peak'), fmtPnlUsd(peak, lang())],
+      [L('chart.lowest'), fmtPnlUsd(low, lang())],
       [L('chart.steps'), fmtInt(c.game.history.length, lang())],
     ]
   },

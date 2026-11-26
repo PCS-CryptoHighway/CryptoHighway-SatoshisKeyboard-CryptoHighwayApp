@@ -3,7 +3,7 @@ import { useTranslation } from '../i18n'
 import { useMemo, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { AppBar } from '../components/layout/AppBar'
-import { fmtDuration, fmtInt, fmtSignedUsd } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtPnlUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { lfaBoard } from '@ch/sk-core/rules/lfa'
@@ -70,7 +70,7 @@ function RecentRuns({ runs, now }: { runs: readonly LfaRun[]; now: number }) {
             <li key={r.id} className="flex items-center gap-2">
               <b className="w-5 font-forge text-base text-amber">{r.grade}</b>
               <span className="min-w-0 flex-1 truncate text-amber-dim">
-                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtSignedUsd(r.pnl ?? 0, currentLang()) })}
+                {r.kind === 'reflex' ? t('runs.reflex', { combo: r.maxCombo }) : t('runs.focus', { coin: r.coin, pnl: fmtPnlUsd(r.pnl ?? 0, currentLang()) })}
               </span>
               <span className="text-amber">{fmtInt(r.score, currentLang())}</span>
               <span className="w-16 text-right text-amber-dim">

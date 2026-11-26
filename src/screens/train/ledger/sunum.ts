@@ -1,4 +1,4 @@
-import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { i18n } from '../../../i18n'
 import { upper } from '../../../i18n/caps'
 import { PATTERNS } from '../../../api/train-sozlesme'
@@ -90,7 +90,7 @@ const percent = (n: number, d: number) => fmtPercent(n, lang(), { min: d, max: d
 // A signed multiple at 2 digits: +0.67x · -1.20x · a value that prints 0.00 unsigned (iOS `sayi(isaretli:) + "x"`).
 const signedTimes = (n: number) => `${n > 0 && !centZero(n) ? '+' : ''}${fmtMultiplier(n, lang(), { min: 2, max: 2 })}`
 // PnL of a dollar amount: +$12.50 · -$0.75 · a cent-zero unsigned $0.00.
-const pnlUsd = (usd: number) => (centZero(usd) ? fmtUsd(usd, lang()) : fmtSignedUsd(usd, lang()))
+const pnlUsd = (usd: number) => fmtPnlUsd(usd, lang())
 // Elapsed time, floored (pilot `mmss`, P05-T030:355): 12.3 s → 0:12; past an hour h:mm:ss.
 export function elapsed(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds))

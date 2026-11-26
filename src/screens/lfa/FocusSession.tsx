@@ -9,7 +9,7 @@ import { Info } from '../../components/info/Info'
 import { AccountButton } from '../../components/wallet/AccountGate'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtInt, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtMultiplier, fmtNum, fmtPct, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -109,10 +109,10 @@ export function FocusSession() {
       } else if (r.outcome.broke) {
         play('hiss', { gain: 0.45 })
         emitAt(target, 'steam', 16, 1)
-        say(t('focus.banner.comboBroken', { pnl: fmtSignedUsd(r.closed.pnlNet, currentLang()) }), palette.ember)
+        say(t('focus.banner.comboBroken', { pnl: fmtPnlUsd(r.closed.pnlNet, currentLang()) }), palette.ember)
       } else {
         play('stamp', { gain: 0.5 })
-        say(t('focus.banner.comboKept', { pnl: fmtSignedUsd(r.closed.pnlNet, currentLang()), item: 'STEADY SCOPE' }), palette.data)
+        say(t('focus.banner.comboKept', { pnl: fmtPnlUsd(r.closed.pnlNet, currentLang()), item: 'STEADY SCOPE' }), palette.data)
       }
     }
     if (r.grant?.item) {
@@ -207,7 +207,7 @@ export function FocusSession() {
             <div className="space-y-0.5 tabular-nums">
               <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.over', { coin: result.coin })}</p>
               <p className="text-lg font-bold">
-                <span className={printedTone(fmtSignedUsd(result.pnl ?? 0, currentLang()))}>{fmtSignedUsd(result.pnl ?? 0, currentLang())}</span>{' '}
+                <span className={printedTone(fmtPnlUsd(result.pnl ?? 0, currentLang()))}>{fmtPnlUsd(result.pnl ?? 0, currentLang())}</span>{' '}
                 <span className={printedTone(fmtPct(result.pnlPct ?? 0, currentLang()))}>({fmtPct(result.pnlPct ?? 0, currentLang())})</span>
               </p>
               <p className="flex items-center gap-1.5">
@@ -284,7 +284,7 @@ export function FocusSession() {
         <div className="grid grid-cols-3 gap-4 tabular-nums">
           <div>
             <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.session')}</p>
-            <p className={`text-lg font-bold ${printedTone(fmtSignedUsd(sessionPnl, currentLang()))}`}>{fmtSignedUsd(sessionPnl, currentLang())}</p>
+            <p className={`text-lg font-bold ${printedTone(fmtPnlUsd(sessionPnl, currentLang()))}`}>{fmtPnlUsd(sessionPnl, currentLang())}</p>
             <p className="text-amber-dim">{fmtUsd(equity, currentLang())}</p>
           </div>
           <div>
@@ -331,7 +331,7 @@ export function FocusSession() {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 tabular-nums">
         <span className="text-amber-dim">
           {focus.position && mark
-            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size, currentLang()), entry: fmtPrice(focus.position.entryPrice, currentLang()), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
+            ? t('focus.position', { side: t(`focus.side.${focus.position.side}`), size: fmtUsd(focus.position.size, currentLang()), entry: fmtPrice(focus.position.entryPrice, currentLang()), pnl: fmtPnlUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
             : t('focus.flat', { leverage: fmtLeverage(focus.leverage, currentLang()), balance: fmtUsd(focus.balance, currentLang()) })}
         </span>
         <span className="flex items-center gap-2">
@@ -374,8 +374,8 @@ export function FocusSession() {
                 <span className="text-amber-dim">
                   {t(`focus.side.${l.side}`)} {l.win ? t('focus.log.combo', { combo: l.combo }) : l.combo > 0 ? t('focus.log.kept') : t('focus.log.broken')}
                 </span>
-                <span className={printedTone(fmtSignedUsd(l.pnl, currentLang()))}>
-                  {fmtSignedUsd(l.pnl, currentLang())}
+                <span className={printedTone(fmtPnlUsd(l.pnl, currentLang()))}>
+                  {fmtPnlUsd(l.pnl, currentLang())}
                   {l.points > 0 ? ` · +${fmtInt(l.points, currentLang())}` : ''}
                 </span>
               </li>

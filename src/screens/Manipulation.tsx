@@ -11,7 +11,7 @@ import { AppBar, Flame } from '../components/layout/AppBar'
 import { AccountButton } from '../components/wallet/AccountGate'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { clock } from '../core/clock'
-import { fmtAmount, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtNum, fmtPct, fmtPrice, fmtPnlUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
@@ -460,11 +460,11 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
       </span>
       <span className="ml-auto text-right">
         <b>
-          <span className={printedTone(fmtSignedUsd(pnl, currentLang()))}>{fmtSignedUsd(pnl, currentLang())}</span>{' '}
+          <span className={printedTone(fmtPnlUsd(pnl, currentLang()))}>{fmtPnlUsd(pnl, currentLang())}</span>{' '}
           <span className={printedTone(fmtPct((pnl / pos.margin) * 100, currentLang(), 1))}>({fmtPct((pnl / pos.margin) * 100, currentLang(), 1)})</span>
         </b>
         <span className="flex items-center justify-end gap-1 text-[10px] text-amber-dim">
-          {t('position.closingNow', { amount: fmtSignedUsd(closing, currentLang()) })} <Info id="manip.book" />
+          {t('position.closingNow', { amount: fmtPnlUsd(closing, currentLang()) })} <Info id="manip.book" />
         </span>
       </span>
       <button
@@ -506,7 +506,7 @@ function PositionsCard({ seed, now, player }: { seed: string; now: number; playe
               <span className="truncate">
                 {manipCloseLabel(c.reason)} · {t(`side.${c.side}`)} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage, currentLang())}
               </span>
-              <span className={printedTone(fmtSignedUsd(c.pnl, currentLang()))}>{fmtSignedUsd(c.pnl, currentLang())}</span>
+              <span className={printedTone(fmtPnlUsd(c.pnl, currentLang()))}>{fmtPnlUsd(c.pnl, currentLang())}</span>
             </li>
           ))}
         </ul>

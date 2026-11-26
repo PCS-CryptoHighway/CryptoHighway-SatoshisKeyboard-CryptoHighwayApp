@@ -13,7 +13,7 @@ import { AccountGate, isAccountFailure } from '../components/wallet/AccountGate'
 import { Badge } from './train/parts'
 import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
 import { clock } from '../core/clock'
-import { fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtDuration, fmtInt, fmtMultiplier, fmtPrice, fmtPnlUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { emit } from '../fx/particles'
@@ -395,7 +395,7 @@ function JackpotBurst({ shot, onDone }: { shot: { key: string; profit: number } 
           className="pointer-events-none fixed inset-0 z-[71] flex flex-col items-center justify-center bg-black/55"
         >
           <p className="glow font-forge text-6xl font-bold tracking-[0.2em] text-amber sm:text-7xl">{t('arcade:jackpot')}</p>
-          <p className="mt-2 text-2xl font-bold tabular-nums text-data">{fmtSignedUsd(shot.profit, currentLang())}</p>
+          <p className="mt-2 text-2xl font-bold tabular-nums text-data">{fmtPnlUsd(shot.profit, currentLang())}</p>
           <p className="text-sm text-amber">{t('arcade:jackpot.alt')}</p>
         </motion.div>
       )}
@@ -535,7 +535,7 @@ export function Arcade() {
                           {marketName(e.market)} {n != null ? t('arcade:filtre.dk', { p1: n }) : ''} · <span className={e.side === 'up' ? 'text-data' : 'text-ember'}>{t(arcadeSideKey(e.side))}</span> {fmtUsd(e.stake, currentLang())}
                         </button>
                         <span className={cell.kind === 'settled' ? (cell.outcome === 'win' ? 'text-data' : cell.outcome === 'loss' ? 'text-ember' : 'text-amber-dim') : 'text-amber-dim'}>
-                          {cell.kind === 'settled' ? (cell.jackpot && cell.outcome === 'win' ? t('history.jackpot', { profit: fmtSignedUsd(cell.profit, currentLang()) }) : fmtSignedUsd(cell.profit, currentLang())) : cell.kind === 'running' ? t('arcade:kosuyor') : t('arcade:bekliyor')}
+                          {cell.kind === 'settled' ? (cell.jackpot && cell.outcome === 'win' ? t('history.jackpot', { profit: fmtPnlUsd(cell.profit, currentLang()) }) : fmtPnlUsd(cell.profit, currentLang())) : cell.kind === 'running' ? t('arcade:kosuyor') : t('arcade:bekliyor')}
                         </span>
                       </li>
                     )
@@ -558,7 +558,7 @@ export function Arcade() {
                         <span className="min-w-0 truncate">
                           <span className="text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span> {r.handle}
                         </span>
-                        <span className={printedTone(fmtSignedUsd(r.profit, currentLang()))}>{fmtSignedUsd(r.profit, currentLang())}</span>
+                        <span className={printedTone(fmtPnlUsd(r.profit, currentLang()))}>{fmtPnlUsd(r.profit, currentLang())}</span>
                       </li>
                     ))}
                   </ol>
@@ -567,7 +567,7 @@ export function Arcade() {
                       <span>
                         #{fmtInt(day.me.rank, currentLang())} {day.me.handle}
                       </span>
-                      <span>{fmtSignedUsd(day.me.profit, currentLang())}</span>
+                      <span>{fmtPnlUsd(day.me.profit, currentLang())}</span>
                     </p>
                   )}
                   {day.rows.length === 0 ? <p className="mt-1 text-amber-dim">{t('board.empty')}</p> : <p className="mt-1 text-[10px] text-amber-faint">{t('board.footer', { n: fmtInt(day.players, currentLang()) })}</p>}

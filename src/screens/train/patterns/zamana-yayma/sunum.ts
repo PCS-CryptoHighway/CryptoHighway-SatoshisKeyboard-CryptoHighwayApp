@@ -1,4 +1,4 @@
-import { fmtNumber, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtPct, fmtPercent, fmtPnlUsd, fmtUsd, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
 import { i18n } from '../../../../i18n'
 import type { ZamanaYaymaGorunurDurum, ZamanaYaymaOnizlemeDto } from '../../../../api/train-sozlesme'
 import { ratePercent } from '../../ledger/sunum'
@@ -38,7 +38,7 @@ export const planName = (p: string | null | undefined, w: Words): string | null 
 // A cent-rounded direction (SKSanalDolar.yon): -1 · 0 · +1.
 export const direction = (usd: number) => (!Number.isFinite(usd) || fmtNumber(Math.abs(usd), 'en', { min: 2, max: 2 }) === '0.00' ? 0 : usd < 0 ? -1 : 1)
 export const usdText = (usd: number, l: MoneyLang) => fmtUsd(usd, l)
-export const pnlText = (usd: number, l: MoneyLang) => (direction(usd) === 0 ? fmtUsd(usd, l) : fmtSignedUsd(usd, l))
+export const pnlText = (usd: number, l: MoneyLang) => fmtPnlUsd(usd, l)
 // SKSayi.fiyat(_:dil:hane:): `$` first, ASCII minus before it.
 export const priceAt = (f: number, l: MoneyLang, digits: number) => {
   if (!Number.isFinite(f)) return DASH

@@ -2,7 +2,7 @@
 // results), as catalog messages: the toast keeps `{ key, params }` and renders them in the page language. Numbers are
 // formatted in the language the toast was made in, like the duel result toast and the bell's notices (noticeText.ts).
 import type { CloseReason } from '@ch/sk-core/rules/perps'
-import { fmtInt, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtInt, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { currentLang } from '../i18n/lang'
 import { msg, type Msg } from '../i18n/msg'
 import { ordinal } from '../i18n/ordinal'
@@ -13,7 +13,7 @@ type Text = { title: Msg; body: Msg }
 export function closeToast(reason: CloseReason, market: string, side: string, pnlNet: number): Text {
   return {
     title: msg(`terminalScreen:toast.close.${reason}`, { market, side: side.toUpperCase() }),
-    body: reason === 'liquidation' ? msg('terminalScreen:toast.close.liquidatedBody') : msg('terminalScreen:toast.close.pnl', { pnl: fmtSignedUsd(pnlNet, currentLang()) }),
+    body: reason === 'liquidation' ? msg('terminalScreen:toast.close.liquidatedBody') : msg('terminalScreen:toast.close.pnl', { pnl: fmtPnlUsd(pnlNet, currentLang()) }),
   }
 }
 
@@ -25,7 +25,7 @@ export function manipCloseToast(reason: ManipCloseReason, instrument: string, si
         ? msg('manipulation:toast.noMarketBody')
         : reason === 'liquidation'
           ? msg('manipulation:toast.liquidatedBody')
-          : msg('manipulation:toast.pnl', { pnl: fmtSignedUsd(pnl, currentLang()) }),
+          : msg('manipulation:toast.pnl', { pnl: fmtPnlUsd(pnl, currentLang()) }),
   }
 }
 
@@ -51,6 +51,6 @@ export function focusOverToast(grade: string, pnl: number, score: number): Text 
   const lang = currentLang()
   return {
     title: msg('lfk:focus.toast.over', { grade }),
-    body: msg('lfk:focus.toast.result', { pnl: fmtSignedUsd(pnl, lang), score: fmtInt(score, lang) }),
+    body: msg('lfk:focus.toast.result', { pnl: fmtPnlUsd(pnl, lang), score: fmtInt(score, lang) }),
   }
 }

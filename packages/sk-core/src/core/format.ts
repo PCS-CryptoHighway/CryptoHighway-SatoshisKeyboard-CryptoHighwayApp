@@ -17,9 +17,10 @@ const usdFull: Record<MoneyLang, Intl.NumberFormat> = {
   tr: new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }),
 }
 const NOT_A_NUMBER = '—'
-// Rounded to the cent first so a sub-cent negative is $0.00, never -$0.00.
+// Rounded to the cent first so a sub-cent negative is $0.00, never -$0.00. Half a cent rounds away from zero on both
+// sides (-0.5 P1X → -$0.01), as iOS `SKSanalDolar.mutlakSent` (.toNearestOrAwayFromZero) and the Server's Intl do.
 const toCents = (usd: number) => {
-  const c = Math.round(usd * 100) / 100
+  const c = (Math.sign(usd) * Math.round(Math.abs(usd) * 100)) / 100
   return c === 0 ? 0 : c
 }
 
@@ -34,6 +35,14 @@ export function fmtSignedUsd(usd: number, lang: MoneyLang): string {
   if (!Number.isFinite(usd)) return NOT_A_NUMBER
   const c = toCents(usd)
   return c < 0 ? usdFull[lang].format(c) : `+${usdFull[lang].format(c)}`
+}
+
+// pnl (issue 506 · iOS `SKSanalDolar.pnl` · Server `pnlSanalDolarMetni`): the PnL surfaces' amount — isaretli, except an
+// amount that rounds to zero cents (0, ±0.4 P1X) has no sign: "+$0.75" · "-$0.75" · "$0.00". `fmtSignedUsd` keeps the
+// rule file's "+" at zero for the signed amounts that are not a PnL (the Transparency ledger's flows).
+export function fmtPnlUsd(usd: number, lang: MoneyLang): string {
+  if (!Number.isFinite(usd)) return NOT_A_NUMBER
+  return toCents(usd) === 0 ? usdFull[lang].format(0) : fmtSignedUsd(usd, lang)
 }
 
 // kisa: under $1,000 first floored to whole dollars (toward -∞), no decimals ($999 · -$0.75 → -$1 · -$999.49 → -$1K);

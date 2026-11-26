@@ -8,7 +8,7 @@ import { AppBar } from '../components/layout/AppBar'
 import { AccountButton } from '../components/wallet/AccountGate'
 import { MARKETS, MARKET_BY_ID, type MarketId } from '@ch/sk-core/config/markets'
 import { clock } from '../core/clock'
-import { fmtClock, fmtInt, fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtClock, fmtInt, fmtPct, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../core/useTicker'
 import { play } from '../fx/audio'
 import { useTranslation } from '../i18n'
@@ -330,7 +330,7 @@ function LocalArenaDuel() {
             </div>
             <p className="mt-2 tabular-nums text-amber-dim">
               {duel.position && mark
-                ? t('position.open', { side: t(duel.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(duel.position.size, currentLang()), entry: fmtPrice(duel.position.entryPrice, currentLang()), pnl: fmtSignedUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
+                ? t('position.open', { side: t(duel.position.side === 'long' ? 'side.long' : 'side.short'), size: fmtUsd(duel.position.size, currentLang()), entry: fmtPrice(duel.position.entryPrice, currentLang()), pnl: fmtPnlUsd(mark.pnlNet, currentLang()), liq: fmtPrice(mark.liqPrice, currentLang()) })
                 : t(duel.trades === 1 ? 'duel.flatOne' : 'duel.flatMany', { leverage: fmtLeverage(duel.leverage, currentLang()), balance: fmtUsd(duel.balance, currentLang()), trades: duel.trades })}
             </p>
 
