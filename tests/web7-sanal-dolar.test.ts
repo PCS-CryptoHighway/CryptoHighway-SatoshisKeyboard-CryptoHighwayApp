@@ -2,17 +2,18 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { fmtSignedUsd, fmtUsd, fmtUsdShort, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtPnlUsd, fmtSignedUsd, fmtUsd, fmtUsdShort, type MoneyLang } from '@ch/sk-core/core/format'
 
 // KARAR 52 · web W1 — virtual $ through ONE formatter with the language required (SANAL-DOLAR-ISTEMCI-KURALI.md at the
-// project root). The shared vectors are the server's (Server `sk-sanal-dolar` 07a913da, tests/icerik/
-// sanal-dolar-vektorleri.json, not in `sk` yet): the copy is pinned here and checked against the branch when present.
+// project root). The shared vectors are the server's (Server tests/icerik/sanal-dolar-vektorleri.json v2, #506
+// `fix/506-sifir-isaret` c344ff82: the isaretli and pnl tables): the copy is pinned here and checked against the Server
+// checkout (SK_SERVER_DIR, default ../Server) when it holds that commit.
 
 const ROOT = resolve(import.meta.dirname, '..')
-const SERVER = resolve(ROOT, '..', 'Server')
-const SHA = '07a913da'
+const SERVER = resolve(process.env.SK_SERVER_DIR ?? resolve(ROOT, '..', 'Server'))
+const SHA = 'c344ff82'
 type Row = { p1x: number | 'NaN'; en: string; tr: string }
-const V = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/sanal-dolar-vektorleri.json'), 'utf8')) as { metin: Row[]; kisa: Row[] }
+const V = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/sanal-dolar-vektorleri.json'), 'utf8')) as { surum: number; metin: Row[]; isaretli: Row[]; pnl: Row[]; kisa: Row[] }
 const usd = (r: Row) => (r.p1x === 'NaN' ? Number.NaN : r.p1x / 100)
 const LANGS: MoneyLang[] = ['en', 'tr']
 const hasServer = (() => {
@@ -35,13 +36,23 @@ describe('the shared vectors, both languages', () => {
     // The rule's own examples beyond the table: under $1,000 floored, not rounded ($999.99 → $999; -$999.49 → -$1K).
     expect([fmtUsdShort(999.99, 'en'), fmtUsdShort(-999.49, 'en'), fmtUsdShort(-999.49, 'tr')]).toEqual(['$999', '-$1K', '-$1\u00a0B'])
   })
+  it('v2 · isaretli (fmtSignedUsd): 6 rows × 2 languages — + at zero (the rule file)', () => {
+    expect(V.surum).toBe(2)
+    expect(V.isaretli).toHaveLength(6)
+    for (const r of V.isaretli) for (const l of LANGS) expect(fmtSignedUsd(usd(r), l), `${r.p1x} ${l}`).toBe(r[l])
+  })
+  it('v2 · pnl (fmtPnlUsd): 9 rows × 2 languages — a cent-zero amount unsigned, half a cent away from zero', () => {
+    expect(V.pnl).toHaveLength(9)
+    for (const r of V.pnl) for (const l of LANGS) expect(fmtPnlUsd(usd(r), l), `${r.p1x} ${l}`).toBe(r[l])
+    expect([fmtPnlUsd(-0, 'en'), fmtPnlUsd(-0.004, 'tr'), fmtPnlUsd(0.004, 'en')]).toEqual(['$0.00', '$0,00', '$0.00'])
+  })
   it('isaretli (fmtSignedUsd): + at zero and above, ASCII minus, the same separators', () => {
     expect([fmtSignedUsd(0.75, 'en'), fmtSignedUsd(-0.75, 'en'), fmtSignedUsd(0, 'en')]).toEqual(['+$0.75', '-$0.75', '+$0.00'])
     expect([fmtSignedUsd(0.75, 'tr'), fmtSignedUsd(-0.75, 'tr'), fmtSignedUsd(-0.004, 'tr')]).toEqual(['+$0,75', '-$0,75', '+$0,00'])
     expect(fmtSignedUsd(Number.NaN, 'en')).toBe('—')
   })
   it('never U+2212 and never -$0.00 in a virtual $ amount', () => {
-    for (const n of [-0, -0.001, -0.75, -1234.5, -1e9]) for (const l of LANGS) for (const f of [fmtUsd, fmtSignedUsd, fmtUsdShort]) expect(f(n, l)).not.toContain('−')
+    for (const n of [-0, -0.001, -0.75, -1234.5, -1e9]) for (const l of LANGS) for (const f of [fmtUsd, fmtSignedUsd, fmtPnlUsd, fmtUsdShort]) expect(f(n, l)).not.toContain('−')
     expect([fmtUsd(-0, 'en'), fmtUsd(-0.001, 'tr')]).toEqual(['$0.00', '$0,00'])
   })
   it.skipIf(!hasServer)(`the pinned copy is the server's file at ${SHA}, byte for byte`, () => {
@@ -60,7 +71,7 @@ describe('one formatter in the code', () => {
     const one: string[] = []
     for (const { f, text } of SOURCES) {
       if (f.endsWith('core/format.ts')) continue
-      for (const m of text.matchAll(/\b(fmtUsd|fmtSignedUsd|fmtUsdShort|p1xToUsd)\(/g)) {
+      for (const m of text.matchAll(/\b(fmtUsd|fmtSignedUsd|fmtPnlUsd|fmtUsdShort|p1xToUsd)\(/g)) {
         let depth = 1
         let commas = 0
         let k = m.index! + m[0].length
@@ -76,6 +87,11 @@ describe('one formatter in the code', () => {
     }
     expect(one).toEqual([])
   })
+  it('#506 · PnL surfaces print through fmtPnlUsd; fmtSignedUsd only where the signed amount is not a PnL', () => {
+    // Transparency's ledger: the economy's net mint/burn flow and the trace rows (not a player's profit or loss).
+    const signed = SOURCES.filter(({ f, text }) => !f.endsWith('core/format.ts') && /\bfmtSignedUsd\(/.test(text)).map(({ f }) => f)
+    expect(signed).toEqual(['src/screens/Transparency.tsx'])
+  })
   it('no hand-written "$" in front of a compact or whole-number amount (virtual $ goes through the formatter)', () => {
     // `$${fmtCompact(` in a template, or `$` then `{fmtCompact(` in JSX text.
     const hits = SOURCES.filter(({ text }) => /\$\$\{fmt(Compact|Int)\(|(?:^[ \t]*|>)\$\{fmt(Compact|Int)\(/m.test(text)).map(({ f }) => f)
@@ -83,7 +99,7 @@ describe('one formatter in the code', () => {
   })
   it('the formatter itself has no default language and no U+2212', () => {
     const fmt = readFileSync(join(ROOT, 'packages/sk-core/src/core/format.ts'), 'utf8')
-    for (const fn of ['fmtUsd', 'fmtSignedUsd', 'fmtUsdShort']) expect(fmt, fn).toMatch(new RegExp(`export function ${fn}\\(usd: number, lang: MoneyLang\\): string`))
+    for (const fn of ['fmtUsd', 'fmtSignedUsd', 'fmtPnlUsd', 'fmtUsdShort']) expect(fmt, fn).toMatch(new RegExp(`export function ${fn}\\(usd: number, lang: MoneyLang\\): string`))
     const money = fmt.slice(fmt.indexOf('// ── virtual $'), fmt.indexOf('export function fmtNum('))
     expect(money).not.toContain('MINUS')
     expect(money).not.toContain('−')

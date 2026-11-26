@@ -7,7 +7,7 @@ import type { KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { DEMO } from '@ch/sk-core/config/demo-params'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emit, emitAt } from '../../fx/particles'
@@ -244,7 +244,7 @@ export function StrikeLive({ kbRef }: { kbRef: KbRef }) {
             <div className="text-amber-dim">{t('strike:live.size', { size: fmtUsd(open.size, lang()) })}</div>
           </div>
           <div className="text-center">
-            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${marked ? tone(live.pnlNet) : 'text-amber-dim'}`}>{marked ? fmtSignedUsd(live.pnlNet!, lang()) : '—'}</div>
+            <div className={`text-3xl font-bold tabular-nums sm:text-4xl ${marked ? tone(live.pnlNet) : 'text-amber-dim'}`}>{marked ? fmtPnlUsd(live.pnlNet!, lang()) : '—'}</div>
             <div className="flex items-center justify-center gap-2 text-sm tabular-nums">
               {marked ? fmtPct(live.pnlPct!, lang()) : '—'} <Info id="strike.pnl" />
             </div>
@@ -339,16 +339,16 @@ function Breakdown({ r }: { r: StrikeResult }) {
   const costs = r.costs
   return (
     <div className="mx-auto mt-3 flex w-full max-w-[320px] flex-col gap-1 text-[11px]">
-      {r.gross != null && <BreakdownRow label={t('strike:result.gross')} value={fmtSignedUsd(r.gross, lang())} valueClassName={tone(r.gross)} />}
+      {r.gross != null && <BreakdownRow label={t('strike:result.gross')} value={fmtPnlUsd(r.gross, lang())} valueClassName={tone(r.gross)} />}
       {costs && (
         <BreakdownRow
           label={t('strike:result.costs')}
-          value={fmtSignedUsd(-costs.total, lang())}
+          value={fmtPnlUsd(-costs.total, lang())}
           valueClassName={COST_TONE}
           info={<Info id="strike.costs" live={() => [[t('strike:result.costs'), fmtUsd(costs.total, lang())]]} />}
         />
       )}
-      {r.pnlNet != null && <BreakdownRow label={t('strike:result.net')} value={fmtSignedUsd(r.pnlNet, lang())} valueClassName={tone(r.pnlNet)} />}
+      {r.pnlNet != null && <BreakdownRow label={t('strike:result.net')} value={fmtPnlUsd(r.pnlNet, lang())} valueClassName={tone(r.pnlNet)} />}
       {r.movePct != null && <BreakdownRow label={t('strike:result.moved')} value={fmtPct(r.movePct, lang(), 3)} valueClassName={MOVE_TONE} />}
       {r.breakEvenMovePct != null && <BreakdownRow label={t('strike:result.breakEven')} value={fmtPct(r.breakEvenMovePct, lang(), 3).replace(/^\+/, '')} valueClassName={MOVE_TONE} />}
     </div>
@@ -400,7 +400,7 @@ export function ResultCard() {
       {settled ? (
         <>
           <div className={`mt-2 text-4xl font-bold tabular-nums sm:text-5xl ${won ? 'glow text-data' : flat ? 'text-amber' : 'text-ember'}`}>
-            {fmtSignedUsd(outcome.pnlNet!, lang())} <span className="text-2xl sm:text-3xl">({fmtPct(outcome.pnlPct!, lang())})</span>
+            {fmtPnlUsd(outcome.pnlNet!, lang())} <span className="text-2xl sm:text-3xl">({fmtPct(outcome.pnlPct!, lang())})</span>
           </div>
           <p className="mt-2 flex items-center justify-center gap-2 text-sm">
             {standing()}

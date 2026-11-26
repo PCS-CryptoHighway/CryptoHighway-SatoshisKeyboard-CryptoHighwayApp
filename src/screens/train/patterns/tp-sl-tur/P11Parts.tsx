@@ -1,6 +1,6 @@
 import { trainNow } from '../../../../core/clock'
 import { useEffect, useState } from 'react'
-import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { i18n, useTranslation } from '../../../../i18n'
 import type { P11OnizlemeDto, TpSlGorunurDurum } from '../../../../api/train-sozlesme'
 import type { Round } from '../../../../api/train'

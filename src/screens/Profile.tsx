@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Info } from '../components/info/Info'
 import { KeyboardIcon } from '../components/keyboard/KeyboardIcon'
 import { AppBar, Flame } from '../components/layout/AppBar'
-import { fmtAmount, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPercent, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtInt, fmtKeys, fmtNum, fmtPct, fmtPercent, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../fx/audio'
 import { emitAt } from '../fx/particles'
 import { shortAddress } from '@ch/sk-core/rules/handles'
@@ -65,17 +65,17 @@ function EquityCurve({ trades }: { trades: readonly ProfileTrade[] }) {
   const last = points[points.length - 1]!
   const up = last >= 0
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('profile.curveLabel', { value: fmtSignedUsd(last, currentLang()) })}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('profile.curveLabel', { value: fmtPnlUsd(last, currentLang()) })}>
       <path d={`${line}L${x(points.length - 1)},${y(0)}L${x(0)},${y(0)}Z`} className={up ? 'fill-data/10' : 'fill-ember/10'} />
       <line x1={P} x2={W - P} y1={y(0)} y2={y(0)} className="stroke-line" strokeDasharray="4 4" />
       <path d={line} fill="none" className={up ? 'stroke-data' : 'stroke-ember'} strokeWidth={2} strokeLinejoin="round" />
       <circle cx={x(points.length - 1)} cy={y(last)} r={4} className={up ? 'fill-data' : 'fill-ember'} />
       <text x={P + 2} y={y(max) + 11} className="fill-amber-dim text-[10px]">
-        {fmtSignedUsd(max, currentLang())}
+        {fmtPnlUsd(max, currentLang())}
       </text>
       {min < 0 && (
         <text x={P + 2} y={y(min) - 4} className="fill-amber-dim text-[10px]">
-          {fmtSignedUsd(min, currentLang())}
+          {fmtPnlUsd(min, currentLang())}
         </text>
       )}
     </svg>
@@ -149,7 +149,7 @@ export function Profile() {
   const tiles: Array<[string, string, string?]> = [
     ['closed', fmtInt(stats.n, currentLang())],
     ['winRate', fmtPercent(stats.winRate, currentLang()), t('profile.winsOf', { wins: stats.wins, n: stats.n })],
-    ['net', fmtSignedUsd(stats.net, currentLang()), t('profile.afterCosts')],
+    ['net', fmtPnlUsd(stats.net, currentLang()), t('profile.afterCosts')],
     ['average', fmtPct(stats.avgPct, currentLang())],
     ['volume', fmtUsd(stats.volume, currentLang())],
     ['liquidations', fmtInt(stats.liquidations, currentLang())],
@@ -237,8 +237,8 @@ export function Profile() {
                         {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode}`)}</span>
                         {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
-                      <span className={printedTone(fmtSignedUsd(tr.pnlNet, currentLang()))}>
-                        {fmtSignedUsd(tr.pnlNet, currentLang())} <span className={`hidden sm:inline ${printedTone(fmtPct(tr.pnlPct, currentLang()))}`}>· {fmtPct(tr.pnlPct, currentLang())}</span>
+                      <span className={printedTone(fmtPnlUsd(tr.pnlNet, currentLang()))}>
+                        {fmtPnlUsd(tr.pnlNet, currentLang())} <span className={`hidden sm:inline ${printedTone(fmtPct(tr.pnlPct, currentLang()))}`}>· {fmtPct(tr.pnlPct, currentLang())}</span>
                       </span>
                     </li>
                   ))}
@@ -260,7 +260,7 @@ export function Profile() {
                   <p className="text-[10px] text-amber-dim">{t(`card.scope.${filter}`)}</p>
                 </div>
               </div>
-              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${printedTone(fmtSignedUsd(stats.net, currentLang()))}`}>{fmtSignedUsd(stats.net, currentLang())}</p>
+              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${printedTone(fmtPnlUsd(stats.net, currentLang()))}`}>{fmtPnlUsd(stats.net, currentLang())}</p>
               <dl className="mt-2 grid grid-cols-3 gap-2 text-xs tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.trades')}</dt>
@@ -293,7 +293,7 @@ export function Profile() {
               )}
               {tamper && (
                 <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`mt-2 text-xs ${tamper.ok ? 'text-data' : 'text-ember'}`}>
-                  {t('card.tamperResult', { from: fmtSignedUsd(tamper.from, currentLang()), to: fmtSignedUsd(tamper.to, currentLang()) })} {tamper.ok ? t('card.stillValid') : t('card.fails')}
+                  {t('card.tamperResult', { from: fmtPnlUsd(tamper.from, currentLang()), to: fmtPnlUsd(tamper.to, currentLang()) })} {tamper.ok ? t('card.stillValid') : t('card.fails')}
                 </motion.p>
               )}
             </div>

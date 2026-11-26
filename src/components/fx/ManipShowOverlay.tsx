@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from '../../i18n'
 import { useEffect } from 'react'
-import { fmtSignedUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtPnlUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { emit } from '../../fx/particles'
 import { useGame, type ManipShow } from '../../store/store'
@@ -26,7 +26,7 @@ function subtitle(t: TFunction, show: ManipShow): string {
     if (show.role === 'holder') return t('show.holderGraduated')
     return t('show.watcherGraduated')
   }
-  if (show.role === 'rugger') return show.proceeds != null ? t('show.ruggerSoldFor', { proceeds: fmtSignedUsd(show.proceeds, currentLang()) }) : t('show.ruggerSold')
+  if (show.role === 'rugger') return show.proceeds != null ? t('show.ruggerSoldFor', { proceeds: fmtPnlUsd(show.proceeds, currentLang()) }) : t('show.ruggerSold')
   const fell = Math.max(0, Math.round(-show.change * 100))
   if (fell === 0) return t('show.creatorSold')
   return show.role === 'holder' ? t('show.creatorSoldFellHolder', { pct: fell }) : t('show.creatorSoldFell', { pct: fell })

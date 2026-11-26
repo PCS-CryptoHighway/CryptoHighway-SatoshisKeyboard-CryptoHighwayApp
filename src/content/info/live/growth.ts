@@ -1,5 +1,5 @@
 import { DEMO } from '@ch/sk-core/config/demo-params'
-import { KEY_PER_KEYS, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmtLeverageText, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { KEY_PER_KEYS, fmtAmount, fmtClock, fmtCompact, fmtDuration, fmtInt, fmtLeverageText, fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { CURVE, curvePrice, feeBpsAt, graduationProgress, marketCap, sellCurve } from '@ch/sk-core/rules/bonding-curve'
 import { DAY_MS, nextCutoffAt, utcMidnight } from '@ch/sk-core/rules/competition'
 import { streakGold } from '@ch/sk-core/rules/growth'
@@ -195,7 +195,7 @@ export const GROWTH_LIVE: LiveMap = {
     [L('manip.virtualDollars'), fmtUsd(game.balances.usd, lang())],
     [L('yourGold'), gold(game.balances.gold)],
     [L('openPositions'), int(game.manip.positions.length)],
-    [L('manip.realizedToday'), fmtSignedUsd(realizedToday(game).pnl, lang())],
+    [L('manip.realizedToday'), fmtPnlUsd(realizedToday(game).pnl, lang())],
   ],
   'manip.copies': (ctx) => {
     const { inst, mid } = manipNow(ctx)
@@ -244,7 +244,7 @@ export const GROWTH_LIVE: LiveMap = {
       [
         L('manip.oldest'),
         oldest && inst
-          ? L('manip.oldestValue', { side: oldest.side, inst: inst.short, pnl: Number.isFinite(mark) ? fmtSignedUsd(positionPnl(oldest, mark), lang()) : L('manip.noMarketWhole') })
+          ? L('manip.oldestValue', { side: oldest.side, inst: inst.short, pnl: Number.isFinite(mark) ? fmtPnlUsd(positionPnl(oldest, mark), lang()) : L('manip.noMarketWhole') })
           : L('none'),
       ],
     ]
@@ -269,7 +269,7 @@ export const GROWTH_LIVE: LiveMap = {
   'manip.board': ({ game, now }) => {
     const today = realizedToday(game)
     return [
-      [L('manip.profitToday'), fmtSignedUsd(today.pnl, lang())],
+      [L('manip.profitToday'), fmtPnlUsd(today.pnl, lang())],
       [L('manip.boardValue'), fmtPct((today.pnl / Math.max(1, game.competition.startBalance)) * 100, lang())],
       [L('manip.countedItems'), int(today.count)],
       [L('manip.cutoffIn'), fmtDuration(nextCutoffAt(game.competition.windowStart) - now)],
@@ -315,7 +315,7 @@ export const GROWTH_LIVE: LiveMap = {
     return [
       [L('launch.bags'), int(game.manip.bags.length)],
       [L('launch.worthNow'), fmtUsd(value, lang())],
-      [L('launch.againstPaid'), fmtSignedUsd(value - cost, lang())],
+      [L('launch.againstPaid'), fmtPnlUsd(value - cost, lang())],
     ]
   },
   'launch.curve': (ctx) => {

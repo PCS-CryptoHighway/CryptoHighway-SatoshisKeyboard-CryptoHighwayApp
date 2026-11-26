@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 import type { FeedStatus } from '../../sim/prices'
-import { fmtNumber, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
+import { fmtNumber, fmtPnlUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
 import { i18n, useTranslation } from '../../i18n'
@@ -18,7 +18,7 @@ export const lang = (): MoneyLang => currentLang()
 export const dollarsOf = (p1x: number) => p1x / 100
 export const usdOf = (p1x: number) => fmtUsd(p1x / 100, lang())
 // PnL: +$0.75 · -$0.75 · zero unsigned $0.00 (iOS SKSanalDolar.pnl).
-export const pnlOf = (p1x: number) => (p1x === 0 ? fmtUsd(0, lang()) : fmtSignedUsd(p1x / 100, lang()))
+export const pnlOf = (p1x: number) => fmtPnlUsd(p1x / 100, lang())
 // X174 (iOS skParaYonRengi · RN X173): a signed amount's direction role — plus veri (text-data) · minus zarar (text-ember) ·
 // a value that prints zero at two digits soluk (text-amber-dim), never the gain colour. Read from the digits it prints
 // (whole P1X: only 0 is zero; an R multiple: |R| < 0.005), never from a raw sign alone.

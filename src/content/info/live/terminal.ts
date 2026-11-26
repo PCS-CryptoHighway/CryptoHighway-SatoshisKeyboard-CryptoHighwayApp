@@ -1,7 +1,7 @@
 import { ARCADE_MARKET_BY_ID, type ArcadeMarketId } from '@ch/sk-core/config/arcade-markets'
 import type { Mode } from '@ch/sk-core/rules/keyboard'
 import { MARKETS, MARKET_BY_ID } from '@ch/sk-core/config/markets'
-import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtAmount, fmtDuration, fmtInt, fmtKeys, fmtMultiplier, fmtNum, fmtPct, fmtPercent, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { nextCutoffAt } from '@ch/sk-core/rules/competition'
 import { batteryCost, displayName, fmtLeverage, leverageOf } from '@ch/sk-core/rules/keyboard'
 import { MAINTENANCE_RATE, markPosition, trailStopPrice } from '@ch/sk-core/rules/perps'
@@ -128,7 +128,7 @@ const arcadeDay: LiveFn = (ctx) => {
   const line = stateLine(board)
   const me = board?.data?.me ?? null
   return [
-    [L('arcade.profitToday'), line ?? fmtSignedUsd(me?.profit ?? 0, lang())],
+    [L('arcade.profitToday'), line ?? fmtPnlUsd(me?.profit ?? 0, lang())],
     [L('arcade.roundsToday'), line ?? fmtInt(me?.rounds ?? 0, lang())],
     [L('cutoffIn'), cutoffIn(ctx)],
   ]
@@ -202,7 +202,7 @@ export const TERMINAL_LIVE: LiveMap = {
     const x = marked(ctx)
     return x
       ? [
-          [L('netPnl'), `${fmtSignedUsd(x.m.pnlNet, lang())} · ${fmtPct(x.m.pnlPct, lang())}`],
+          [L('netPnl'), `${fmtPnlUsd(x.m.pnlNet, lang())} · ${fmtPct(x.m.pnlPct, lang())}`],
           [L('held'), fmtAgoT(x.m.heldMs)],
           [L('openPositions'), fmtInt(ctx.game.positions.length, lang())],
         ]
@@ -213,7 +213,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return x
       ? [
           [L('close.back'), fmtUsd(Math.max(0, x.m.equity), lang())],
-          [L('netPnl'), fmtSignedUsd(x.m.pnlNet, lang())],
+          [L('netPnl'), fmtPnlUsd(x.m.pnlNet, lang())],
           [L('close.fee'), fmtUsd(x.m.closeFee, lang())],
         ]
       : []
@@ -401,7 +401,7 @@ export const TERMINAL_LIVE: LiveMap = {
     withEntries(L('history.entries'), (entries, winsInARow) => [
       [L('history.entries'), fmtInt(entries.length, lang())],
       [L('history.streak'), fmtInt(winsInARow, lang())],
-      [L('history.profit'), fmtSignedUsd(entries.reduce((n, e) => n + (e.status === 'SETTLED' ? (e.profit ?? 0) : 0), 0), lang())],
+      [L('history.profit'), fmtPnlUsd(entries.reduce((n, e) => n + (e.status === 'SETTLED' ? (e.profit ?? 0) : 0), 0), lang())],
     ]),
   'events.page': (ctx) => {
     const open = ctx.game.eventPositions.filter((p) => p.payout == null)
@@ -409,7 +409,7 @@ export const TERMINAL_LIVE: LiveMap = {
     return [
       [L('openPositions'), fmtInt(open.length, lang())],
       [L('events.dollarsIn'), fmtUsd(open.reduce((n, p) => n + p.cost, 0), lang())],
-      [L('events.settled'), fmtSignedUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0), lang())],
+      [L('events.settled'), fmtPnlUsd(settled.reduce((n, p) => n + (p.payout ?? 0) - p.cost, 0), lang())],
     ]
   },
   'events.contract': (ctx) => {
@@ -419,7 +419,7 @@ export const TERMINAL_LIVE: LiveMap = {
       [L('contract.last'), `${L(`side.${p.side}`)} ${fmtNum(p.shares, lang(), 2)} @ ${fmtInt(p.priceCents, lang())}¢`],
       [L('contract.cost'), fmtUsd(p.cost, lang())],
       [L('contract.pays'), fmtUsd(p.shares, lang())],
-      [L('contract.result'), p.payout == null ? L('open') : fmtSignedUsd(p.payout - p.cost, lang())],
+      [L('contract.result'), p.payout == null ? L('open') : fmtPnlUsd(p.payout - p.cost, lang())],
     ]
   },
 }

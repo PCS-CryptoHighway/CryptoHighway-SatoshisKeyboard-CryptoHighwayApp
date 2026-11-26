@@ -1,6 +1,6 @@
 import { Info } from '../../components/info/Info'
 import { clock } from '../../core/clock'
-import { fmtPct, fmtPrice, fmtSignedUsd, fmtUsd } from '@ch/sk-core/core/format'
+import { fmtPct, fmtPrice, fmtPnlUsd, fmtUsd } from '@ch/sk-core/core/format'
 import { play } from '../../fx/audio'
 import { useTranslation } from '../../i18n'
 import { fmtLeverage } from '@ch/sk-core/rules/keyboard'
@@ -60,8 +60,8 @@ function LocalTradeHistory() {
                   <td className="py-1.5">
                     ${fmtPrice(trade.entryPrice, currentLang())} → ${fmtPrice(trade.exitPrice, currentLang())}
                   </td>
-                  <td className={`py-1.5 text-right ${printedTone(fmtSignedUsd(trade.pnlNet, currentLang()))}`}>
-                    {fmtSignedUsd(trade.pnlNet, currentLang())}
+                  <td className={`py-1.5 text-right ${printedTone(fmtPnlUsd(trade.pnlNet, currentLang()))}`}>
+                    {fmtPnlUsd(trade.pnlNet, currentLang())}
                     <div className={`text-[10px] ${printedTone(fmtPct(trade.pnlPct, currentLang()))}`}>{fmtPct(trade.pnlPct, currentLang())}</div>
                   </td>
                   <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total, currentLang())}</td>
@@ -172,8 +172,8 @@ function ServerTradeHistory() {
                       <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
                     </td>
                     <td className="py-1.5">{entryExit(trade)}</td>
-                    <td className={`py-1.5 text-right ${printedTone(fmtSignedUsd(trade.pnlNetUsd, currentLang()))}`}>
-                      {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
+                    <td className={`py-1.5 text-right ${printedTone(fmtPnlUsd(trade.pnlNetUsd, currentLang()))}`}>
+                      {fmtPnlUsd(trade.pnlNetUsd, currentLang())}
                       <div className={`text-[10px] ${printedTone(fmtPct(trade.pnlPct, currentLang()))}`}>{fmtPct(trade.pnlPct, currentLang())}</div>
                     </td>
                     {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}

@@ -58,7 +58,7 @@ describe('A2 · the position cards', () => {
   it('both cards (server rows and local) show their PnL through PnlValue with the tick’s own moment', () => {
     expect((src.match(/<PnlValue m=\{m\} asOf=\{live\?\.ts\} \/>/g) ?? []).length).toBe(2)
     // No PnL number is written outside PnlValue any more.
-    expect((src.match(/fmtSignedUsd\(m\.pnlNet/g) ?? []).length).toBe(1)
+    expect((src.match(/fmtPnlUsd\(m\.pnlNet/g) ?? []).length).toBe(1)
   })
   it('the age reads the wall clock the tick was stamped with (sim/prices `this.ts = now` = Date.now())', () => {
     expect(src).toContain("const age = m ? pnlAge(asOf, Date.now()) : ({ kind: 'none' } as const)")

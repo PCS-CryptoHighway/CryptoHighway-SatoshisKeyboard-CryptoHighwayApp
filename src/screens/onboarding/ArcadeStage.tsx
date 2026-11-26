@@ -10,7 +10,7 @@ import type { KeyboardApi } from '../../components/keyboard/KeyboardArt'
 import { Flame } from '../../components/layout/AppBar'
 import { MARKET_BY_ID } from '@ch/sk-core/config/markets'
 import { clock } from '../../core/clock'
-import { fmtClock, fmtMultiplier, fmtPrice, fmtSignedUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
+import { fmtClock, fmtMultiplier, fmtPrice, fmtPnlUsd, fmtUsd, fmtUsdShort } from '@ch/sk-core/core/format'
 import { useClockNow } from '../../core/useTicker'
 import { play } from '../../fx/audio'
 import { emitAt } from '../../fx/particles'
@@ -400,7 +400,7 @@ function ArcadeResult({ kbRef }: { kbRef: KbRef }) {
       <div className="text-[10px] tracking-[0.3em] text-amber-dim">{t('strike:arcade.result.title', { market: s.market })}</div>
       {s.outcome === 'win' && s.jackpot && <div className="glow mt-2 text-2xl font-bold tracking-[0.3em] text-amber">{t('arcade:jackpot')}</div>}
       <div className={`mt-2 text-4xl font-bold tabular-nums ${s.outcome === 'win' ? 'text-data' : s.outcome === 'loss' ? 'text-ember' : 'text-amber'}`}>
-        {s.outcome === 'win' ? <CountUp value={profit} format={(n) => fmtSignedUsd(n, currentLang())} durationMs={900} /> : fmtSignedUsd(profit, currentLang())}
+        {s.outcome === 'win' ? <CountUp value={profit} format={(n) => fmtPnlUsd(n, currentLang())} durationMs={900} /> : fmtPnlUsd(profit, currentLang())}
       </div>
       {line && <p className="mt-2 text-sm text-amber/90">{line}</p>}
       {s.lockPrice != null && s.closePrice != null && (
