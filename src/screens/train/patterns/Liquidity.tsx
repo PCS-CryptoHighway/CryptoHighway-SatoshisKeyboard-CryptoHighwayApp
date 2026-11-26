@@ -9,6 +9,7 @@
 // «READING THE BOOK…» (§4 S5). While OPEN the player re-reads `GET /sefer` once a second at most `FILL_POLL_LIMIT` times.
 // CLOSED → frame 3 (I-P07b, its own slice) · VOID → one line + NEXT ROUND. A pair whose book did not come is OFFLINE (no old
 // book). The web reads the device clock (as every web Train view; iOS reads SKTrainZaman, the server's clock).
+import { trainNow } from '../../../core/clock'
 import { useEffect, useState } from 'react'
 import { fmtNumber, fmtPct, fmtUsdShort } from '@ch/sk-core/core/format'
 import { fetchPreview, trainFailure, type Round, type TrainFailure } from '../../../api/train'
@@ -201,7 +202,7 @@ function Recognition({ k, round, g, campaignId, open, player }: { k: Setup; roun
     const body = lockBody(g.sira, guesses, g.merdiven)
     if (busy || !body) return
     setBusy(true)
-    setLockAt(Date.now())
+    setLockAt(trainNow())
     const f = await player.decide(round.id, { tahminler: body })
     setLockAt(null)
     setBusy(false)
@@ -301,9 +302,9 @@ function GuessColumn({ symbol, pair, scale, steps, guess, on, pick, connecting =
 // hanging title, d3 N1); the card is opaque so the columns' words do not bleed into it (d3 W2).
 function Counter({ targetMs }: { targetMs: number }) {
   const { t } = useTranslation('train')
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 250)
+    const id = window.setInterval(() => setNow(trainNow()), 250)
     return () => window.clearInterval(id)
   }, [])
   const p = counterPhase(targetMs - now)

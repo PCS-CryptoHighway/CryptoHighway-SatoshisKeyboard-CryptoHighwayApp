@@ -10,6 +10,7 @@
 // after PENCERE_ESKI, and once past the UTC day edge (`pencereMs + IVMS`). No running event; while a guess waits for its
 // record `GET /sefer` every 15 s (iOS the player's `tazelemeRitmi`). Coming back to the tab reads both again.
 // IN-BETWEEN STATE 5 (K2): the lock sent → the key busy, its word «LOCKING…» (the catalog's `p10.kilitleniyor`).
+import { trainNow } from '../../../core/clock'
 import { useEffect, useRef, useState } from 'react'
 import { fetchPreview, roundEnded, trainFailure, type Round, type TrainFailure } from '../../../api/train'
 import { useTranslation } from '../../../i18n'
@@ -145,7 +146,7 @@ function Ikili({ lesson, campaign, player, setup }: PatternProps & { setup: Setu
         setPrices((p) => ({ ...p, ...(o.canli.a ? { [o.a]: o.canli.a.fiyat } : {}), ...(o.canli.b ? { [o.b]: o.canli.b.fiyat } : {}) }))
         tries = 0
         // The window turns at the day edge: asked once more 2 s after the next edge.
-        wait = refreshWaitSec(o.pencereMs, setup.ivms, Date.now()) * 1_000
+        wait = refreshWaitSec(o.pencereMs, setup.ivms, trainNow()) * 1_000
       } else {
         const f = trainFailure(r)
         if (f === 'account' || f === 'notFound' || f === 'closed' || f === 'CAMPAIGN_CLOSED' || f === 'notReady') return
@@ -294,7 +295,7 @@ export function BinaryView(p: BinaryViewProps) {
   const ts = p.g?.tahminler ?? []
   const offline = p.unreadable || p.preview?.neden === 'OFFLINE'
   const r = reason(p.a, p.b, p.preview, p.unreadable, ts.some((t) => t.st === 'bekliyor'), p.stepValue != null)
-  const now = p.nowMs ?? Date.now()
+  const now = p.nowMs ?? trainNow()
   // An open campaign without a round (before the first lock) → zero is an honest count (pilot 0/5); no campaign «—».
   const counter: Counter | null = p.g?.sayac ?? (p.campaignOpen && !p.hasRound ? { olculen: 0, boyu: p.setup.roundSize, isabet: 0, sonCift: null, sonOlcum: null } : null)
   return (

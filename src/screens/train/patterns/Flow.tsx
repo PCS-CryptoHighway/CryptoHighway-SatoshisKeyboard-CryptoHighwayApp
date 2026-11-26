@@ -13,6 +13,7 @@
 // reading keys leave and «Decision window closed.» takes their place — the server's 409 rule `now ≥ sonKararMs` on the Train
 // clock (`windowShut` · useSecondClock = the server's wall instant, iOS issue 500); the server's 409 WINDOW_CLOSED opens the same
 // line. issue 435: the badge and the book row of a shut call say muted WAITING, not CALL OPEN · issue 437: no «Pick one…».
+import { trainNow } from '../../../core/clock'
 import { useEffect, useRef, useState } from 'react'
 import { fmtCount, type MoneyLang } from '@ch/sk-core/core/format'
 import { fetchPreview, trainFailure, type Round, type TrainFailure } from '../../../api/train'
@@ -134,7 +135,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
     if (winMs == null || winMs <= 0) return
     let t: number | null = null
     const step = () => {
-      const now = Date.now()
+      const now = trainNow()
       const w0 = windowStart(now, winMs)
       setWin(w0)
       t = window.setTimeout(step, Math.min(60, Math.max(1, (w0 + winMs - now) / 1_000 + 0.5)) * 1_000)
@@ -179,7 +180,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
     let t: number | null = null
     let stop = false
     const arm = () => {
-      const s = rhythm(active?.durum ?? null, active?.W ?? null, setup.winMs, Date.now()) ?? LONG_RHYTHM_S
+      const s = rhythm(active?.durum ?? null, active?.W ?? null, setup.winMs, trainNow()) ?? LONG_RHYTHM_S
       t = window.setTimeout(() => {
         void player.refresh().then((ok) => {
           setReadFailed(!ok)
@@ -208,7 +209,7 @@ function Akis({ lesson, campaign, player }: PatternProps) {
         n = 0
         const winMs = setup.winMs
         if (winMs == null || winMs <= 0) return
-        const now = Date.now()
+        const now = trainNow()
         wait = Math.max(5_000, windowStart(now, winMs) + winMs + 20_000 - now)
       } else {
         const f = trainFailure(r)

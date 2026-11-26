@@ -1,3 +1,4 @@
+import { trainNow } from '../../../../core/clock'
 import { useEffect, useState } from 'react'
 import { fmtDecimalString, fmtMultiplier, fmtNumber, fmtPercent, fmtPrice, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { i18n, useTranslation } from '../../../../i18n'
@@ -389,10 +390,10 @@ export function P11Scorecard({ lesson, campaign, scorecard }: PatternScorecardPr
 
 // The running round's elapsed time ticks once a second (the P01 key's cadence); no running round, no timer.
 function Ticking({ on, children }: { on: boolean; children: (nowMs: number) => React.ReactNode }) {
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   useEffect(() => {
     if (!on) return
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [on])
   return <>{children(now)}</>

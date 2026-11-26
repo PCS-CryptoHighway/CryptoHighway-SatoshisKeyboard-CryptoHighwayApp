@@ -354,7 +354,7 @@ describe('T4 doctrine', () => {
   })
   it('O5: the preview only with an open campaign in front; the next read at the server moment; lock / BOX_CHANGED re-read', () => {
     expect(view).toContain('const previewOn = open && front')
-    expect(view).toMatch(/refreshWait\(r\.data\.sonrakiKapanisMs, Date\.now\(\), 0\)/)
+    expect(view).toMatch(/refreshWait\(r\.data\.sonrakiKapanisMs, trainNow\(\), 0\)/)
     expect(view).toContain('setTick((n) => n + 1)')
     expect(READ_REFRESH_SEC).toBe(15)
   })

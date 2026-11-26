@@ -364,7 +364,7 @@ describe('T4 doctrine', () => {
     expect(/export function marketCount[\s\S]*?\n\}/.exec(pure)![0]).not.toMatch(/dX|pX/)
   })
   it('the rhythm: short while PENCERE / KAYIT, else 15 s; only open + in front; the card gate from the effect key', () => {
-    expect(view).toMatch(/rhythm\(active\?\.durum \?\? null, active\?\.W \?\? null, setup\.winMs, Date\.now\(\)\) \?\? LONG_RHYTHM_S/)
+    expect(view).toMatch(/rhythm\(active\?\.durum \?\? null, active\?\.W \?\? null, setup\.winMs, trainNow\(\)\) \?\? LONG_RHYTHM_S/)
     expect(view).toContain('if (!open || !front) return')
     expect(view).toContain('cardOpens(open, readFailed, active != null, cardsW, win, tried.current)')
   })

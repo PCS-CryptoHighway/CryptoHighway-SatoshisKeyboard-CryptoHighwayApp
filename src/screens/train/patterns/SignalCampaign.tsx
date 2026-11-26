@@ -238,6 +238,7 @@ function MissLedger({ misses }: { misses: Round[] }) {
             {r.state === 'KACIRILDI_HATA' ? <Badge tone="loss">{t('durum.kacirildiHata')}</Badge> : <Badge>{t('durum.kacirildiGecerli')}</Badge>}
             {s && <span className="text-amber-dim">{s === 'LONG' ? t('trainScreen:long') : t('trainScreen:short')}</span>}
             <span className="flex-1" />
+            {/* Device clock on purpose (issue 507): iOS SKKalipSinyal:405 `SKPiyasaBicim.once(Date()…)`; an «ago» label, no game decision. */}
             {Number.isFinite(at) && <span className="tabular-nums text-amber-dim">{fmtAgoT(Date.now() - at)}</span>}
           </li>
         )
