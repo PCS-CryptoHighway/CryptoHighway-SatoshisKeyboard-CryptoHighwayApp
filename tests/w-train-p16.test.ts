@@ -73,9 +73,7 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-// X334: pinned to the last iOS commit web mirrors (1bf3b1cf0); the moving origin/sk took X347 e828f0c2 and X347b 1cf7c7e7/5b46ad47
-// (countdown resolution) whose web twins are open parity debt. Measured: green at 1bf3b1cf0, red at every later P16 commit.
-const REF = process.env.SK_IOS_P16_REF ?? '1bf3b1cf0'
+const REF = process.env.SK_IOS_P16_REF ?? 'origin/sk'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
@@ -117,10 +115,10 @@ describe(`T1 the pure layer = iOS probe sk_p16_itki_probe (iOS ${REF})`, () => {
     expect(sha12(PROBE.slice(PROBE.indexOf('static func karneVeDefter'), PROBE.indexOf('static func main()')))).toBe('45d53d39c464')
     expect(sha12(/\/\/ P16-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P16-SAF:SON/.exec(PARTS)![1]!)).toBe('9484b9cab2ac')
     expect(sha12(PARTS.slice(PARTS.indexOf('extension SKP16Sunum {'), PARTS.indexOf('// MARK: - Sembol sekmeleri')))).toBe('d0eadceeb410')
-    expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Sembol sekmeleri')))).toBe('82271a83d520')
+    expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Sembol sekmeleri')))).toBe('64bc3b206a60')
     expect(sha12(/\/\/ P16K-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P16K-SAF:SON/.exec(KARNE)![1]!)).toBe('d7297d278620')
-    expect(sha12(KARNE.slice(KARNE.indexOf('// MARK: - Görünüm')))).toBe('97585080a8cf')
-    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipItki.swift'))).toBe('dd5a471e4570')
+    expect(sha12(KARNE.slice(KARNE.indexOf('// MARK: - Görünüm')))).toBe('275faa37326d')
+    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipItki.swift'))).toBe('56b633f43dc6')
     expect(sha12(git('tools/numbers/sk_p16_t9_fikstur.json'))).toBe('32207495e1cd')
   })
   it('format (pilot base · dirL · xK · pc0)', () => {

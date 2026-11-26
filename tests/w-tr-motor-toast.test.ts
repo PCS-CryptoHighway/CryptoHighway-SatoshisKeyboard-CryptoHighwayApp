@@ -160,7 +160,7 @@ describe('M3 · TR toasts are Turkish', () => {
     expect(tr.terminal!['sebep.sl']).toBe('zarar durdur')
     expect(tr.terminal!['sebep.tp']).toBe('kâr al')
     expect(tr.terminal!['sebep.trail']).toBe('izleyen stop')
-    expect(tr.terminal!['poz.trail']).toBe('izleyen stop')
+    expect(tr.terminal!['poz.trail']).toBe('İzleyen stop') // Server #430 (KARAR 172): position quote labels start with a capital
     expect(tr.liveTerminal!['orders.sl']).toBe('Zarar durdur')
     expect(tr.liveTerminal!['orders.tp']).toBe('Kâr al')
     expect(tr.liveTerminal!['orders.trail']).toBe('İzleyen stop')

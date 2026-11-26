@@ -19,6 +19,7 @@
   "ago.s": "{{s}} sn",
   "ago.m": "{{m}} dk",
   "ago.hm": "{{h}} sa {{m}} dk",
+  "sure.gunSaat": "{{d}} gün {{h}} sa",
   "rarity.common": "Sıradan",
   "rarity.rare": "Nadir",
   "rarity.epic": "Destansı",

@@ -9,8 +9,10 @@
 // candle (three measures + LAST IMPULSES) · the call card (amber edge, countdown, the four paths stacked). With no call awaited
 // the scored or last ended card stays as a frozen call card (pilot frame 3 «the last real call»); none → «no impulse call yet».
 // NO MATH (§3.11 · KARAR 61 · T1): measure, path, hit, candle count, record wait are the server's (`p16Izleme` · `gorunurDurum`
-// · `sonuc`). The countdown reads `sonKararMs`, display only (stays at 0:00); the device clock never locks the keys — the server
-// closes the window (409 WINDOW_CLOSED → one line in that round's keys' place; P03 Blok 530-d1).
+// · `sonuc`). The countdown reads `sonKararMs` (stays at 0:00). issue 433 (iOS issue 432 decision A, the P03 role): when it reaches 0 the
+// path keys leave and «Decision window closed.» takes their place — the server's 409 rule `now ≥ sonKararMs` on the Train
+// clock (`windowShut`); the server's 409 WINDOW_CLOSED opens the same line. issue 435: a shut card's badge does not await a
+// decision (muted WAITING) · issue 437: a shut card does not say «Pick one…».
 // NO REQUEST: this view never asks the server; its one action is `player.decide`. The player's campaign rhythm brings a new call.
 // SOUND (P16-PLAN §4 S8 · 535-a): the four paths are decision keys — the press is the player's `action`; an accepted pick is the
 // guess lock (the P04 role) `open`, once. The tabs are silent.
@@ -27,7 +29,7 @@ import { Badge, Card, FailureLine, Line, lessonInfoId, useTrainWords } from '../
 import type { InfoId } from '../../../content/info'
 import { Gauge } from '../widgets/Gauge'
 import type { PatternProps } from '.'
-import { countdownClass, leftText } from './Breakout'
+import { countdownClass, leftSpoken, leftText, windowShut } from './Breakout'
 import { useSecondClock } from './BreakoutParts'
 import { LABEL, MeasureRow, ROLE_TEXT, SymbolTabs, ThisCandle, Triple, useWords } from './ImpulseParts'
 import {
@@ -232,18 +234,18 @@ function ModeCard(p: ImpulseViewProps & { mode: Mode; awaiting: Round | null; ro
     case 'cagri':
       // Pilot `.cagri` amber edge (the P03 call card's role).
       return p.awaiting ? (
-        <Card info={p.info} badge={<CallBadge open={p.campaignOpen} round={p.awaiting} w={w} />} label={<span aria-hidden />} className="!border-gold">
+        <Card info={p.info} badge={<CallBadge open={p.campaignOpen} round={p.awaiting} shut={callShut(p.awaiting, p.closedRound, p.nowMs)} w={w} />} label={<span aria-hidden />} className="!border-gold">
           <CallBody {...p} round={p.awaiting} live w={w} />
         </Card>
       ) : null
   }
 }
 
-/** The card badge (the P03 role): a decision awaited amber ● · a choice written (being scored) muted WAITING · an ended card
- *  has none (its bottom line says the result). */
-export function CallBadge({ open, round, w }: { open: boolean; round: Round; w: Words }) {
+/** The card badge (the P03 role): a decision awaited amber ● · a choice written (being scored) or a shut window (issue 435, the
+ *  keys' gate) muted WAITING · an ended card has none (its bottom line says the result). */
+export function CallBadge({ open, round, shut = false, w }: { open: boolean; round: Round; shut?: boolean; w: Words }) {
   if (!open || roundEnded(round.state)) return null
-  const deciding = visibleOf(round)?.yol == null
+  const deciding = visibleOf(round)?.yol == null && !shut
   return (
     <Badge tone={deciding ? 'amber' : 'dim'} dot={deciding}>
       {w.t('durum.bekliyor')}
@@ -262,10 +264,14 @@ export const KEY_CLASS: Readonly<Record<KeyRole, string>> = {
 
 /** The call card body (pilot `tpl-cagri` :329-351 · `fillCall` :665-687): «IMPULSE ↑ BTC» · countdown · the call line · the amber
  *  bar · «IMPULSE · 3 OF 3» + UP/DOWN · three measures · the close line · the four paths stacked · the bottom line. */
+/** issue 432 decision A key gate (P03 · P16 · P18 one gate): the server closed it with 409, or the Train clock reached `sonKararMs`. */
+export const callShut = (t: Round, closedRound: string | null, nowMs: number) => closedRound === t.id || windowShut(visibleOf(t)?.sonKararMs ?? null, nowMs)
+
 export function CallBody(p: ImpulseViewProps & { round: Round; live: boolean; w: Words }) {
   const { round: t, live, w } = p
   const g = visibleOf(t)
   const left = live && g ? (g.sonKararMs - p.nowMs) / 1000 : null
+  const shut = live && callShut(t, p.closedRound, p.nowMs)
   const secim = g?.yol ?? str(t.result?.secim)
   const resultPath = str(t.result?.yol)
   const isVoid = t.state === 'VOID'
@@ -282,7 +288,7 @@ export function CallBody(p: ImpulseViewProps & { round: Round; live: boolean; w:
         <span className="flex-1" />
         {/* No `sonKararMs` → «—»; otherwise it stops at 0:00 (535-a countdown role). */}
         {live && (
-          <span className={`shrink-0 text-lg font-bold tabular-nums ${countdownClass(left)}`} data-p16-left>
+          <span className={`shrink-0 text-lg font-bold tabular-nums ${countdownClass(left)}`} data-p16-left aria-label={left == null ? undefined : leftSpoken(left)}>
             {left == null ? '—' : leftText(left)}
           </span>
         )}
@@ -290,7 +296,7 @@ export function CallBody(p: ImpulseViewProps & { round: Round; live: boolean; w:
       {g && <p className="text-xs text-fg">{callLine(g.itkiMumMs, g.yon, priceOf(t, 'kapanis'), priceOf(t, 'alt'), priceOf(t, 'ust'), w)}</p>}
       {live && <Gauge ratio={callRatio(left, p.setup.callS)} role="amber" size="ince" />}
       {g && <MeasureBlock g={g} kapLine={kapText(k, p.setup.m, w)} w={w} />}
-      {live && p.closedRound === t.id ? (
+      {shut ? (
         <Line>{tw.failure('WINDOW_CLOSED')}</Line>
       ) : (
         <>
@@ -313,9 +319,11 @@ export function CallBody(p: ImpulseViewProps & { round: Round; live: boolean; w:
           </div>
         </>
       )}
-      <p className={`text-xs ${ROLE_TEXT[altRole(a)]}`} data-p16-alt={a.kind}>
-        {altText(a, p.setup.m, w)}
-      </p>
+      {!(shut && a.kind === 'talimat') && (
+        <p className={`text-xs ${ROLE_TEXT[altRole(a)]}`} data-p16-alt={a.kind}>
+          {altText(a, p.setup.m, w)}
+        </p>
+      )}
     </div>
   )
 }

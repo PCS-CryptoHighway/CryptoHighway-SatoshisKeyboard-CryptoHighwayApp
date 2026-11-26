@@ -1,10 +1,10 @@
 {
-  "not": "X78b: lines true only in a build whose flag opens the server read. The catalogs hold the flag-closed line (true in that build); i18n/sunucuSatirlari.ts swaps these in when the flag is open. crowd = VITE_SK_CROWD=server, terminal = VITE_SK_TERMINAL=server, ikisi = both. kaynak server = Server c0aa922c approved bytes; onay-262 / onay-264 = TR reads 262, 264.",
+  "not": "X78b: lines true only in a build whose flag opens the server read. The catalogs hold the flag-closed line (true in that build); i18n/sunucuSatirlari.ts swaps these in when the flag is open. crowd = VITE_SK_CROWD=server, terminal = VITE_SK_TERMINAL=server, ikisi = both. kaynak server = Server c0aa922c approved bytes (arena.page, council.seats, transparency.page re-copied from Server 36933f6d, Web #214); onay-262 / onay-264 = TR reads 262, 264.",
   "satirlar": {
     "info:arena.page.connects.here": {
       "bayrak": "crowd",
       "kaynak": "server",
-      "en": "On the game server: duels and battle royales between real players only, on the live price. Only real players fill a queue or a seat.",
+      "en": "On the game server: duels and Battle Royale matches between real players only, on the live price. Only real players fill a queue or a seat.",
       "tr": "Oyun sunucusunda: düellolar ve Royale maçları yalnız gerçek oyuncular arasında, canlı fiyatla. Kuyruğu ve koltukları yalnız gerçek oyuncular doldurur."
     },
     "info:arena.board.connects.here": {
@@ -22,8 +22,8 @@
     "info:council.seats.connects.here": {
       "bayrak": "crowd",
       "kaynak": "server",
-      "en": "No invented owners: the real owners with the longest live Daily Streak sit, and a streak whose last action was before yesterday counts as broken. The council is recorded every day at 00:05 UTC, so a seat change shows on the day it happened.",
-      "tr": "Uydurma sahip yok: en uzun canlı Daily Streak'e sahip gerçek sahipler oturur; son eylemi dünden önce olan Daily Streak kırılmış sayılır. Konsey her gün 00:05 UTC'de kaydedilir; koltuk değişimi olduğu gün görünür."
+      "en": "The real owners with the longest live Daily Streak sit, and a streak whose last action was before yesterday counts as broken. The council is recorded every day at 00:05 UTC, so a seat change shows on the day it happened.",
+      "tr": "En uzun canlı Daily Streak'e sahip gerçek sahipler oturur; son eylemi dünden önce olan Daily Streak kırılmış sayılır. Konsey her gün 00:05 UTC'de kaydedilir; koltuk değişimi olduğu gün görünür."
     },
     "info:craft.lanes.connects.here": {
       "bayrak": "ikisi",
@@ -58,8 +58,8 @@
     "info:transparency.page.connects.here": {
       "bayrak": "crowd",
       "kaynak": "server",
-      "en": "Figures come only from the game server's ledger; nothing is invented and no address is shown. Today is still filling in; a day is written once it closes at 00:00 UTC.",
-      "tr": "Rakamlar yalnız oyun sunucusunun defterinden gelir; hiçbir şey uydurulmaz ve adres gösterilmez. Bugün hâlâ doluyor; bir gün 00:00 UTC'de kapanınca yazılır."
+      "en": "Figures come only from the game server's ledger; no address is shown. Today is still filling in; a day is written once it closes at 00:00 UTC.",
+      "tr": "Rakamlar yalnız oyun sunucusunun defterinden gelir; adres gösterilmez. Bugün hâlâ doluyor; bir gün 00:00 UTC'de kapanınca yazılır."
     },
     "info:landing.prototype.how.2": {
       "bayrak": "ikisi",

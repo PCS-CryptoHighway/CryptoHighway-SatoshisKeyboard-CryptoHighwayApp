@@ -18,9 +18,7 @@ import { LEVEL_CLASS, pnlClass } from '../src/screens/train/parts'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-// X334: pinned to the last iOS commit web mirrors (5b46ad475); the moving origin/sk took X364 01021f73 and X381 9d9b4ef5
-// (zero amount reads neutral) whose web twins are open parity debt. Measured: green at 5b46ad475, red at both later commits.
-const REF = process.env.SK_IOS_X174_REF ?? '5b46ad475'
+const REF = process.env.SK_IOS_X174_REF ?? 'origin/sk'
 const show = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
@@ -42,10 +40,16 @@ describe('Y1 the iOS sources at the ref', () => {
   const PARCA = show('CryptoHighway/SK/Bilesen/SKPiyasaParcalari.swift')
   const ROL = show('CryptoHighway/SK/Train/SKTrainRolSunum.swift')
   const SINYAL = show('CryptoHighway/SK/Train/Kalip/SKKalipSinyal.swift')
+  // X364 01021f73 · X381 9d9b4ef5: the switch moved into the one direction gate skYonRengi (kar rdlVeri · zarar rdlZarar ·
+  // notr rdlSoluk) fed by the same SKSanalDolar.yon (cents rounded; zero = 0). Same table as before: pnlClass stays as is.
   it('skParaYonRengi: 1 veri · -1 zarar · otherwise soluk', () => {
-    const b = block(PARCA, 'func skParaYonRengi(_ usd: Double) -> Color {', 7)
-    expect(b).toContain('case 1: return .rdlVeri\n    case -1: return .rdlZarar\n    default: return .rdlSoluk')
-    expect(sha12(b)).toBe('1944a918ae36')
+    const b = block(PARCA, 'func skParaYonRengi(_ usd: Double) -> Color {', 3)
+    expect(b).toContain('skYonRengi(SKSanalDolar.yon(usd))')
+    expect(sha12(b)).toBe('da8523093194')
+    const g = block(PARCA, 'func skYonRengi(_ yon: Int', 3)
+    expect(g).toContain('kar: Color = .rdlVeri, zarar: Color = .rdlZarar, notr: Color = .rdlSoluk')
+    expect(g).toContain('yon > 0 ? kar : (yon < 0 ? zarar : notr)')
+    expect(sha12(g)).toBe('cdf08eb056ca')
   })
   it('seviyeRolu: giris veri · tp amber · sl zarar', () => {
     const b = block(ROL, 'static func seviyeRolu(_ s: Seviye) -> SKDefterRol {', 7)

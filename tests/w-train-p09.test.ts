@@ -65,9 +65,7 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-// X334: pinned to the last iOS commit web mirrors (419463da2); the moving origin/sk took X341 e0457393/9856af7a, X347 79241d9b/e828f0c2,
-// X347b 5b46ad47 (countdown resolution) whose web twins are open parity debt, not this change. Measured: green at 419463da2, red at every later P09 commit.
-const REF = process.env.SK_IOS_P09_REF ?? '419463da2'
+const REF = process.env.SK_IOS_P09_REF ?? 'origin/sk'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
@@ -101,11 +99,11 @@ describe(`T1 the pure layer = iOS probe sk_p09_okuma_probe on the iOS fixture (i
     expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('3cff8541e279')
     expect(sha12(/\/\/ P09-SAF:BAS\n([\s\S]*?)\/\/ P09-SAF:SON/.exec(PARTS)![1]!)).toBe('92cd5909832d')
     const s = PARTS.indexOf('enum SKP09Sunum {')
-    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Kare 1', s)))).toBe('e47cc028f6ac')
-    expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Kare 1')))).toBe('44aeae76e7da')
+    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Kare 1', s)))).toBe('ba4e15f81cda')
+    expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Kare 1')))).toBe('a83e5d36d70f')
     const a = MODELS.indexOf('// MARK: - rejim (P09)')
     expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('336341b5954f')
-    expect(sha12(KALIP)).toBe('efeb733f0e23')
+    expect(sha12(KALIP)).toBe('9a5b737b56f6')
   })
   const hazir = pre('hazir')!
   const space = pre('space')!

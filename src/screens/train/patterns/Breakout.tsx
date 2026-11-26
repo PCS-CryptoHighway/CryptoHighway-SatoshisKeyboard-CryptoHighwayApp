@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { fmtDecimalString, fmtNumber } from '@ch/sk-core/core/format'
+import { fmtDecimalString, fmtNumber, type MoneyLang } from '@ch/sk-core/core/format'
+import { countdownText, spokenCountdown } from '../../../core/sayac'
 import { useTranslation } from '../../../i18n'
 import { upper } from '../../../i18n/caps'
 import type { Campaign, Round, TrainFailure } from '../../../api/train'
@@ -328,10 +329,12 @@ export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine
   )
 }
 // m:ss of the seconds left, rounded UP (iOS SKM3Bicim.sure: 0.4 s left → 0:01; it ends without showing zero) · stays at 0:00.
-export const leftText = (sec: number) => {
-  const s = Math.max(0, Math.ceil(sec))
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-}
+// The call countdown through the one gate (iOS SKM3Bicim.geriSayim → TimeWindow.sayac, X341 · X347): «m:ss» in the last
+// 5 minutes, before that the far form; the screen reader hears it unabbreviated (geriSayimSesli). Rounded up.
+export const leftText = (sec: number, l: MoneyLang = lang()) => countdownText(Math.max(0, Math.ceil(sec)), l, (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`)
+export const leftSpoken = (sec: number, l: MoneyLang = lang()) => spokenCountdown(Math.max(0, Math.ceil(sec)), l)
+/** iOS SKKalipCagri.pencereKapandi (decision A of issue 432 · the one gate): the server's 409 rule `now ≥ sonKararMs`; no end → not shut. */
+export const windowShut = (endMs: number | null, nowMs: number) => endMs != null && nowMs >= endMs
 // iOS SKTrainRolSunum.geriSayimRolu: ≤ 60 s left → amber (Blok 535-a, one threshold) · more or unknown → body.
 export const COUNTDOWN_THRESHOLD_S = 60
 export const countdownClass = (left: number | null) => (left != null && left <= COUNTDOWN_THRESHOLD_S ? 'text-gold' : 'text-fg')

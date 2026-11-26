@@ -19,6 +19,7 @@
   "ago.s": "{{s}}s",
   "ago.m": "{{m}}m",
   "ago.hm": "{{h}}h {{m}}m",
+  "sure.gunSaat": "{{d}}d {{h}}h",
   "rarity.common": "Common",
   "rarity.rare": "Rare",
   "rarity.epic": "Epic",

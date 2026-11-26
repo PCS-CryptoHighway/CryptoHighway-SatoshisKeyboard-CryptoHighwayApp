@@ -10,6 +10,7 @@ import { readPreview as readPreviewShape, readVisible as readVisibleShape } from
 import type { CumleSatiri, RejimGorunurDurum, RejimOnizlemeDto, TurYeri } from '../../../../api/train-sozlesme'
 import { i18n } from '../../../../i18n'
 import { ratePercent } from '../../ledger/sunum'
+import { countdownText, spokenCountdown } from '../../../../core/sayac'
 
 export const DASH = '—'
 type Obj = Record<string, unknown>
@@ -275,11 +276,15 @@ export function reasonText(s: Reason, w: Words): string | null {
       return null
   }
 }
-/** The countdown «mm:ss» to the server's moment, rounded up, never below 0. */
-export function left(targetMs: number, nowMs: number): string {
-  const s = Math.max(0, Math.ceil((targetMs - nowMs) / 1_000))
-  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+const leftSeconds = (targetMs: number, nowMs: number) => Math.max(0, Math.ceil((targetMs - nowMs) / 1_000))
+const currentLang = (): MoneyLang => (i18n.language === 'tr' ? 'tr' : 'en')
+/** The countdown to the server's moment, rounded up, never below 0 — at the cadence's resolution through the one gate
+ *  (iOS SKP09Sunum.kalan → TimeWindow.sayac, X341 · X347): «mm:ss» in the last 5 minutes, before that the far form. */
+export function left(targetMs: number, nowMs: number, l: MoneyLang = currentLang()): string {
+  return countdownText(leftSeconds(targetMs, nowMs), l, (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`)
 }
+/** `left` for the screen reader (iOS SKP09Sunum.kalanSesli, X347): the same second, unabbreviated. */
+export const leftSpoken = (targetMs: number, nowMs: number, l: MoneyLang = currentLang()) => spokenCountdown(leftSeconds(targetMs, nowMs), l)
 /** The countdown runs only on SPACE with the server's next-lock moment. */
 export const spaceTarget = (s: Reason | null): number | null => (s?.kind === 'gate' && s.neden === 'SPACE' ? s.sonrakiKilitMs : null)
 

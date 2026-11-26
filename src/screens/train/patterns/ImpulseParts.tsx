@@ -38,6 +38,8 @@ import { FitValue } from '../../../components/layout/FitValue'
 
 export const ROLE_TEXT: Readonly<Record<Role, string>> = { soluk: 'text-amber-dim', amber: 'text-gold', veri: 'text-data', metin: 'text-fg', zarar: 'text-ember' }
 export const KROLE_TEXT: Readonly<Record<KRole, string>> = { metin: 'text-fg', soluk: 'text-amber-dim', veri: 'text-data', kazanc: 'text-amber', zarar: 'text-ember', vurgu: 'text-amber' }
+// React keys / row hooks of the two scorecard tables (not text).
+const TABLE_KEY = { pick: 'pick', mkt: 'mkt' } as const
 export const LABEL = 'truncate text-[10px] tracking-[0.15em] text-amber-dim'
 export const useWords = (): Words => {
   useTranslation('train')
@@ -106,19 +108,21 @@ export function ThisCandle({ measure, rangeK, volK, bodyMin, impulses, w }: { me
 export function LastImpulses({ impulses, w, timeZone }: { impulses: readonly Impulse[]; w: Words; timeZone?: string }) {
   return (
     <div className="flex flex-col gap-1" data-p16-last={impulses.length}>
-      <div className="flex items-baseline gap-2">
-        <span className={`${LABEL} min-w-0 flex-1`}>{w.t('p16.sonItkiler')}</span>
-        <span className="shrink-0 text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p16.tablo.yol')}</span>
-        <span className="w-14 shrink-0 text-right text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p16.tablo.mum')}</span>
+      {/* issue 446 (iOS SKDefterIzgarasi): one grid, every column at its natural width (no fixed 56 pt / w-14), the first flexible. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-2 gap-y-1">
+        <span className={LABEL}>{w.t('p16.sonItkiler')}</span>
+        <span className="text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p16.tablo.yol')}</span>
+        <span className="text-right text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p16.tablo.mum')}</span>
+        {impulses.map((i) => (
+          <div key={`${i.sembol}${i.mumMs}`} className="contents text-xs">
+            {/* «hh:mm BTC ↑» one reading unit (time + coin + direction not split). */}
+            <span className="min-w-0 truncate text-xs tabular-nums text-fg">{impulseText(i, timeZone)}</span>
+            <span className={`text-xs ${ROLE_TEXT[impulseRole(i)]}`}>{pathShort(i.yol, w)}</span>
+            <span className="text-right text-xs tabular-nums text-amber-dim">{candleCell(i, w.lang)}</span>
+          </div>
+        ))}
       </div>
       {impulses.length === 0 && <span className={LABEL}>{w.t('p16.itkiYok')}</span>}
-      {impulses.map((i) => (
-        <div key={`${i.sembol}${i.mumMs}`} className="flex items-baseline gap-2 text-xs">
-          <span className="min-w-0 flex-1 truncate tabular-nums text-fg">{impulseText(i, timeZone)}</span>
-          <span className={`shrink-0 ${ROLE_TEXT[impulseRole(i)]}`}>{pathShort(i.yol, w)}</span>
-          <span className="w-14 shrink-0 text-right tabular-nums text-amber-dim">{candleCell(i, w.lang)}</span>
-        </div>
-      ))}
     </div>
   )
 }
@@ -167,13 +171,20 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
       <span className="shrink-0 rounded-sm border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-amber-dim">{badge}</span>
     </div>
   )
-  // Pilot `.defter` grid: the first cell flexible on the left, the rest fixed columns on the right (P15 precedent).
+  // Pilot `.defter` grid → iOS SKDefterIzgarasi (issue 446): one grid per table, every column at its natural width (no fixed
+  // w-12 / w-16), the first cell flexible on the left, the rest right-aligned (P15 / P18 one role).
+  const table = (columns: readonly string[], rows: readonly (readonly Cell[])[], key: string) => (
+    <div className="grid items-baseline gap-x-1.5 gap-y-1" style={{ gridTemplateColumns: `minmax(0,1fr) repeat(${Math.max(0, columns.length - 1)}, auto)` }}>
+      {grid(asHead(columns), true)}
+      {rows.map((r, i) => grid(r, false, `${key}${i}`))}
+    </div>
+  )
   const grid = (cells: readonly Cell[], head = false, key?: string) => (
-    <div key={key} className="flex items-baseline gap-1.5" data-p16-grid-row={key}>
+    <div key={key} className="contents" data-p16-grid-row={key}>
       {cells.map((c, i) => (
         <span
           key={i}
-          className={`${i === 0 ? 'min-w-0 flex-1 truncate text-[10px] tracking-[0.15em]' : `${cells.length > 3 ? 'w-12' : 'w-16'} shrink-0 text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'}`} ${head ? 'text-amber-dim' : KROLE_TEXT[c.role]}`}
+          className={`${i === 0 ? 'min-w-0 truncate text-[10px] tracking-[0.15em]' : `text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'}`} ${head ? 'text-amber-dim' : KROLE_TEXT[c.role]}`}
         >
           {c.text}
         </span>
@@ -192,8 +203,7 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
     <div className="flex flex-col gap-2" data-p16-scorecard={k5.done ? 'done' : 'running'}>
       <section className="flex flex-col gap-1" data-p16-calls>
         {head(k4.callsTitle, k4.roundBadge)}
-        {grid(asHead(k4.pickColumns), true)}
-        {k4.pickRows.map((r, i) => grid(r, false, `pick${i}`))}
+        {table(k4.pickColumns, k4.pickRows, TABLE_KEY.pick)}
         {k4.totals.map((r, i) => row(r, `sum${i}`))}
         {k4.notes.map((n) => (
           <p key={n} className="text-xs text-amber-dim" data-p16-note>
@@ -203,17 +213,17 @@ export function P16ScorecardView({ scorecard, open, market, place, roundSize, vo
       </section>
       <section className="flex flex-col gap-1" data-p16-market={market ? 'on' : 'empty'}>
         {head(k4.marketTitle, k4.marketBadge)}
-        {grid(asHead(k4.marketColumns), true)}
-        {k4.marketRows.map((r, i) => grid(r, false, `mkt${i}`))}
+        {table(k4.marketColumns, k4.marketRows, TABLE_KEY.mkt)}
       </section>
       <div className="h-px bg-line" />
       <section className="flex flex-col gap-1" data-p16-round>
         <span className="truncate text-xs text-fg">{k5.title}</span>
-        {/* Pilot frame 5 `.uc`: three big values, the label on top (P10 precedent). */}
-        <div className="flex items-start gap-1.5 pb-1">
+        {/* Pilot frame 5 `.uc`: three big values, the label on top (P10 precedent). issue 451 (iOS SKBuyukUclu): when the three do
+            not fit side by side they go one under another; a label wraps, never cut («LAZY HI…»). */}
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] items-start gap-1.5 pb-1">
           {k5.triple.map((s) => (
-            <div key={s.label} className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className={LABEL}>{s.label}</span>
+            <div key={s.label} className="flex min-w-0 flex-col gap-0.5">
+              <span className="break-words text-[10px] tracking-[0.15em] text-amber-dim">{s.label}</span>
               <FitValue className={`text-lg font-bold tabular-nums ${KROLE_TEXT[s.value.role]}`}>{s.value.text}</FitValue>
             </div>
           ))}

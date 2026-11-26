@@ -67,6 +67,7 @@ import {
   type Band,
   countText,
   left,
+  leftSpoken,
   type Decision,
   type Interval,
   type Preview,
@@ -452,7 +453,12 @@ function ReasonLine({ s, nowMs, w }: { s: Reason | null; nowMs?: number; w: Word
 }
 function Countdown({ target, nowMs }: { target: number; nowMs?: number }) {
   const clock = useSecondClock()
-  return <span className="text-lg font-bold tabular-nums text-gold" data-p09-countdown>{left(target, nowMs ?? clock)}</span>
+  const now = nowMs ?? clock
+  return (
+    <span className="text-lg font-bold tabular-nums text-gold" aria-label={leftSpoken(target, now)} data-p09-countdown>
+      {left(target, now)}
+    </span>
+  )
 }
 
 // Pilot `.kural`: INSIDE = RANGE · 1 ATR OUT = TREND · BETWEEN = UNDECIDED + «no score» (§4 S3 (b)).
