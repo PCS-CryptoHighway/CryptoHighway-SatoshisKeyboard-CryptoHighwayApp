@@ -52,3 +52,21 @@ export function setServerOffset(ms: number): void {
 }
 
 export const clock = createClock(() => Date.now() + serverOffsetMs)
+
+// The Train clock (iOS issue 500 · SKOyunSaati.trainSaat, Server issue 436 path 1): the server keeps Train on the WALL clock — a
+// decision window is born from exchange tick / candle time — so the Train countdowns and the one window gate read the same
+// GET /sk/time answer's wall instant `epochMs − saatOfsetMs` (the presenter offset, 0 in production; absent on an older
+// server → 0), never the shifted game clock above and never the presenter's speed / jump. Not measured yet → the device
+// clock (0). Surfaces outside Train (streak, day, cutoff, arena) stay on `clock` / `serverOffset`.
+let trainOffsetMs = 0
+
+export function trainOffset(): number {
+  return trainOffsetMs
+}
+
+export function setTrainOffset(ms: number): void {
+  if (Number.isFinite(ms)) trainOffsetMs = Math.round(ms)
+}
+
+/** The Train clock's now: the device clock aligned to the server's wall instant (`epochMs − saatOfsetMs`). */
+export const trainNow = () => Date.now() + trainOffsetMs

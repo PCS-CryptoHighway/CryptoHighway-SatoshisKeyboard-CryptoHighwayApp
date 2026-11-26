@@ -73,26 +73,31 @@ export function DeltaStrip({ points, band, axis, winMs, state, w }: { points: re
  *  `piyasaPayi`. Unreadable (OFFLINE · an older Server) → every value «—». */
 export function MarketTable({ preview, w }: { preview: Preview | null; w: Words }) {
   const c = marketCount(preview?.piyasa)
+  // issue 446 follow-up (iOS SKDefterIzgarasi, the P15 / P16 scorecard role): one grid, every column at its natural width
+  // (no fixed w-16 — «N SHARE» never touch), the first cell flexible on the left, the rest right-aligned.
   const row = (cells: [string, string, string], roles: [Role, Role, Role], head = false, key?: string) => (
-    <div key={key} className="flex items-baseline gap-1.5" data-p18-market-row={key}>
-      <span className={`min-w-0 flex-1 truncate ${head ? 'text-[10px] tracking-[0.15em]' : 'text-[10px] tracking-[0.15em]'} ${ROLE_TEXT[roles[0]]}`}>{cells[0]}</span>
-      <span className={`w-16 shrink-0 text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[roles[1]]}`}>{cells[1]}</span>
-      <span className={`w-16 shrink-0 text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[roles[2]]}`}>{cells[2]}</span>
+    <div key={key} className="contents" data-p18-market-row={key}>
+      <span className={`min-w-0 truncate text-[10px] tracking-[0.15em] ${ROLE_TEXT[roles[0]]}`}>{cells[0]}</span>
+      <span className={`text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[roles[1]]}`}>{cells[1]}</span>
+      <span className={`text-right tabular-nums ${head ? 'text-[10px] tracking-[0.15em]' : 'text-xs'} ${ROLE_TEXT[roles[2]]}`}>{cells[2]}</span>
     </div>
   )
   return (
     <section className="flex flex-col gap-1.5" data-p18-market={c ? 'on' : 'empty'}>
-      <div className="flex items-center gap-2">
-        <span className={LABEL}>{w.t('p18.defter.piyasa')}</span>
+      {/* issue 443: the label is never cut; when label + counter badge do not fit side by side the badge goes under it. */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="whitespace-nowrap text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p18.defter.piyasa')}</span>
         <span className="flex-1" />
         <span className="shrink-0 rounded-sm border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-amber-dim">{c ? w.plural('p18.sayac', c.tam, { p1: wholeText(c.tam, w.lang) }) : DASH}</span>
       </div>
-      {row([w.t('p18.tablo.okuma'), 'N', w.t('p16.tablo.pay')], ['soluk', 'soluk', 'soluk'], true)}
-      {READINGS.map((o) => {
-        const n = c?.okuma[o] ?? null
-        return row([readingName(o, w), n == null ? DASH : wholeText(n, w.lang), shareText(preview?.piyasaPayi?.[o], w.lang)], ['metin', (n ?? 0) > 0 ? 'metin' : 'soluk', 'soluk'], false, o)
-      })}
-      {c && c.kesik > 0 && row([w.t('p18.kesik'), wholeText(c.kesik, w.lang), DASH], ['vurgu', 'metin', 'soluk'], false, 'kesik')}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-1.5 gap-y-1.5">
+        {row([w.t('p18.tablo.okuma'), 'N', w.t('p16.tablo.pay')], ['soluk', 'soluk', 'soluk'], true)}
+        {READINGS.map((o) => {
+          const n = c?.okuma[o] ?? null
+          return row([readingName(o, w), n == null ? DASH : wholeText(n, w.lang), shareText(preview?.piyasaPayi?.[o], w.lang)], ['metin', (n ?? 0) > 0 ? 'metin' : 'soluk', 'soluk'], false, o)
+        })}
+        {c && c.kesik > 0 && row([w.t('p18.kesik'), wholeText(c.kesik, w.lang), DASH], ['vurgu', 'metin', 'soluk'], false, 'kesik')}
+      </div>
     </section>
   )
 }
@@ -112,8 +117,10 @@ export function P18ScorecardView({ scorecard, open, w }: { scorecard: Record<str
   const note = (s: string) => <p className="text-xs text-amber-dim">{s}</p>
   return (
     <div className="flex flex-col gap-1.5" data-p18-scorecard={k ? 'on' : 'empty'}>
-      <div className="flex items-center gap-2">
-        <span className="truncate text-sm font-bold text-fg">{w.t('p18.karne.baslik')}</span>
+      {/* issue 454 (iOS SKKarneBasligi, the P10 / P15 / P16 round-summary heading role): body text, not the bold card title;
+          it wraps, never cut; the badge at its natural width. */}
+      <div className="flex items-baseline gap-2" role="heading" aria-level={3}>
+        <span className="min-w-0 break-words text-xs text-fg">{w.t('p18.karne.baslik')}</span>
         <span className="flex-1" />
         {t?.rozet === 'SURESI_DOLDU' && <span className="shrink-0 rounded-sm border border-line px-1.5 py-0.5 text-[10px] font-bold tracking-[0.12em] text-amber-dim" data-p18-expired>{w.t('durum.suresiDoldu')}</span>}
       </div>
@@ -126,11 +133,12 @@ export function P18ScorecardView({ scorecard, open, w }: { scorecard: Record<str
           <Row label={w.t('p18.isabetOrani')} value={hitText(t.isabet, t.sayilan, w.lang)} />
           <Row label={w.t('p16.karne.tembelSecim')} value={lazyText(t.tembel, w)} />
           {t.kazandi != null && <Row label={w.t('p10.karne.kazandi')} value={w.t(t.kazandi ? 'p10.karne.evet' : 'p10.karne.hayir')} role={t.kazandi ? 'kazanc' : 'soluk'} />}
-          <span className={`${LABEL} pt-1`}>{w.t('p18.defter.okuma')}</span>
+          {/* issue 454: the table headings take the same heading role (not the grey label). */}
+          <span className="break-words pt-1 text-xs text-fg" role="heading" aria-level={4}>{w.t('p18.defter.okuma')}</span>
           {READINGS.map((o) => (
             <Row key={`s${o}`} label={readingName(o, w)} value={pickText(t.secim[o], w)} role={t.secim[o].n > 0 ? 'metin' : 'soluk'} />
           ))}
-          <span className={`${LABEL} pt-1`}>{w.t('p18.defter.piyasa')}</span>
+          <span className="break-words pt-1 text-xs text-fg" role="heading" aria-level={4}>{w.t('p18.defter.piyasa')}</span>
           {READINGS.map((o) => (
             <Row key={`p${o}`} label={readingName(o, w)} value={wholeText(t.piyasa[o], w.lang)} role={t.piyasa[o] > 0 ? 'metin' : 'soluk'} />
           ))}

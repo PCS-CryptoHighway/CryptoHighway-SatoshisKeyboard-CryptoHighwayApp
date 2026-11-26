@@ -224,15 +224,19 @@ export const windowText = (W: number, sym: string, w: Words, timeZone?: string) 
 export const readingName = (o: AnyReading | null | undefined, w: Words) => (o == null || o === 'unknown' ? DASH : w.t(`p18.okuma.${o}`))
 
 export type Role = 'vurgu' | 'amber' | 'veri' | 'zarar' | 'soluk' | 'metin' | 'kazanc'
-/** The active card's badge (in-between states 5–7). */
-export function badgeOf(d: CardState, w: Words): { text: string; role: Role; dot: boolean } | null {
+/** The active card's badge (in-between states 5–7). issue 435 (iOS SKP18Sunum.rozetSozu): a shut call (`callClosed`, the
+ *  keys' gate) is not «CALL OPEN» — muted WAITING, no dot, until the server writes NOT PICKED / VOID. */
+export function badgeOf(d: CardState, w: Words, callClosed = false): { text: string; role: Role; dot: boolean } | null {
+  if (d === 'CAGRI' && callClosed) return { text: w.t('durum.bekliyor'), role: 'soluk', dot: false }
   if (d === 'PENCERE') return { text: w.t('p18.pencereSuruyor'), role: 'soluk', dot: true }
   if (d === 'KAYIT') return { text: w.t('p15.kayitBekleniyor'), role: 'soluk', dot: false }
   if (d === 'CAGRI') return { text: w.t('p18.cagriAcik'), role: 'amber', dot: true }
   return null
 }
-/** The book row's right word and role (pilot frame 4). The reading and the hit come only on a terminal card. */
-export function bookText(k: BookRow, w: Words): { text: string; role: Role } {
+/** The book row's right word and role (pilot frame 4). The reading and the hit come only on a terminal card. issue 435 (iOS
+ *  SKP18Sunum.defterSozu): the shut call's row says the badge's muted WAITING. */
+export function bookText(k: BookRow, w: Words, callClosed = false): { text: string; role: Role } {
+  if (k.durum === 'CAGRI' && callClosed) return { text: w.t('durum.bekliyor'), role: 'soluk' }
   switch (k.durum) {
     case 'PENCERE':
       return { text: w.t('p18.pencereSuruyor'), role: 'soluk' }

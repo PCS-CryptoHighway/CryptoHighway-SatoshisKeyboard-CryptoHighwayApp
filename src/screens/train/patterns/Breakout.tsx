@@ -27,10 +27,13 @@ import { PriceTriple, SymbolTabs, VolumeRow, WaitingBody, chartSymbol, countdown
 //  · 5 candles later the server writes HELD / FELL BACK (`sonuc.tuttu`).
 // NO MATH (§3.11 · KARAR 61): the range, level, average volume, the n/5 scoring, the condition, the result, «had you entered at
 // the break» — every number is the server's (`karar` · `gorunurDurum` · `sonuc.karsiOlgu`). The countdown reads `sonKararMs`.
-// THE SERVER CLOSES THE WINDOW (Blok 530-d1): the countdown is display only (stops at 0:00), the keys are NOT locked by the
-// local clock; only the server says the window closed — `gorunurDurum.secim` (`YOK`) or 409 WINDOW_CLOSED (that round's keys
-// give way to one line). NO REQUEST: this view never asks the server; its one action is `player.decide`. The player's read
-// rhythm brings a new call. Sound: the decision key is the player's action sound (store/sunucu/train.ts, one sound point).
+// THE WINDOW SHUTS AT THE SERVER'S LAST MOMENT (iOS issue 432 decision A, in place of 530-d1): the countdown is the server's
+// `sonKararMs` (stays at 0:00). When it reaches 0 ENTER NOW / WAIT / PASS leave and «Decision window closed.» takes their
+// place — the server's 409 rule `now ≥ sonKararMs` on the Train clock (`windowShut` · useSecondClock = the server's wall
+// instant, iOS issue 500); the server's 409 WINDOW_CLOSED opens the same line. issue 435: a shut call's badge does not await a
+// decision (muted WAITING). No `sonKararMs` → the keys stay («closed» is not made up). NO REQUEST: this view never asks the
+// server; its one action is `player.decide`. The player's read rhythm brings a new call. Sound: the decision key is the
+// player's action sound (store/sunucu/train.ts, one sound point).
 
 const GO = 'GIR'
 const WAIT = 'BEKLE'
@@ -81,8 +84,9 @@ function P03({ lesson, campaign, player }: PatternProps) {
   const { t } = useTranslation('train')
   const [chosen, setChosen] = useState<string | null>(null)
   const [decisionFailure, setDecisionFailure] = useState<TrainFailure | null>(null)
-  // The round the server closed with 409 WINDOW_CLOSED (never the local clock).
+  // The round the server closed with 409 WINDOW_CLOSED (the Train clock's gate `windowShut` shuts it at `sonKararMs` too).
   const [closedRound, setClosedRound] = useState<string | null>(null)
+  const now = useSecondClock()
   useEffect(() => {
     setChosen(null)
     setDecisionFailure(null)
@@ -105,6 +109,8 @@ function P03({ lesson, campaign, player }: PatternProps) {
   const shownCall = shown ? callOf(shown) : null
   const shownRow = rows?.find((r) => r.symbol === shown) ?? null
   const counted = countedCalls(campaign)
+  // issue 432 decision A · the one gate (P03 · P16 · P18): the keys and the badge read the same decision.
+  const shut = awaiting != null && p03Shut(awaiting, closedRound, now)
   const readOk = player.failure == null
   const waitingBody = open && readOk
 
@@ -180,8 +186,8 @@ function P03({ lesson, campaign, player }: PatternProps) {
         </>
       )}
       {awaiting ? (
-        <Card info={info} badge={<CallBadge open={open} round={awaiting} />} label={<span aria-hidden />} className="!border-gold">
-          <CallWindow round={awaiting} callSec={num(k.CALL_S?.value)} candlesN={candlesN} closed={closedRound === awaiting.id} busy={player.busy} failureLine={failureLine} onDecide={(c) => void decide(awaiting, c)} />
+        <Card info={info} badge={<CallBadge open={open} round={awaiting} shut={shut} />} label={<span aria-hidden />} className="!border-gold">
+          <CallWindow round={awaiting} callSec={num(k.CALL_S?.value)} candlesN={candlesN} closed={shut} busy={player.busy} failureLine={failureLine} nowMs={now} onDecide={(c) => void decide(awaiting, c)} />
         </Card>
       ) : (
         <>
@@ -220,7 +226,7 @@ function DecisionFailure({ failure }: { failure: TrainFailure }) {
 
 // The card badge (KARAR 145 two colours): a decision awaited amber ● · a choice written but BEKLIYOR (WAIT's close, a lapsed
 // YOK) waits for the market → WAITING muted · ACIK OPEN data ● · no call (when the waiting body cannot be drawn) WAITING muted.
-export function CallBadge({ open, round }: { open: boolean; round: Round | null }) {
+export function CallBadge({ open, round, shut = false }: { open: boolean; round: Round | null; shut?: boolean }) {
   const { t } = useTranslation('train')
   if (!open) return null
   if (!round) return <Badge tone="dim">{t('durum.bekliyor')}</Badge>
@@ -230,7 +236,8 @@ export function CallBadge({ open, round }: { open: boolean; round: Round | null 
         {t('durum.acik')}
       </Badge>
     )
-  const pending = decisionPending(true, visibleOf(round)?.secim ?? null)
+  // issue 435 (the keys' gate): a shut window does not await a decision — muted WAITING, the server writes the rest.
+  const pending = decisionPending(true, visibleOf(round)?.secim ?? null) && !shut
   return (
     <Badge tone={waitingRole(pending) === 'amber' ? 'amber' : 'dim'} dot={pending}>
       {t('durum.bekliyor')}
@@ -278,13 +285,16 @@ function RangeRows({ round, candlesN }: { round: Round; candlesN: number | null 
 
 // The open call (iOS cagriSatirlari): side · symbol · ENTRY LIMIT and the countdown to `sonKararMs` (display only, stays at
 // 0:00) · the amber thin bar (left ÷ CALL_S) · the range rows · the decision's answer above the keys · ENTER NOW / WAIT / PASS
-// stacked, full width (pilot P03-T014:26 `.cagri{flex-direction:column}`). 409 WINDOW_CLOSED → one line in the keys' place.
-export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine, onDecide }: { round: Round; callSec: number | null; candlesN: number | null; closed: boolean; busy: boolean; failureLine: React.ReactNode; onDecide: (choice: string) => void }) {
+// stacked, full width (pilot P03-T014:26 `.cagri{flex-direction:column}`). issue 432 decision A: the Train clock at `sonKararMs`
+// (`windowShut`) or the server's 409 WINDOW_CLOSED (`closed`) → one line in the keys' place.
+export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine, nowMs, onDecide }: { round: Round; callSec: number | null; candlesN: number | null; closed: boolean; busy: boolean; failureLine: React.ReactNode; nowMs?: number; onDecide: (choice: string) => void }) {
   const { t } = useTranslation('train')
   const w = useTrainWords()
-  const now = useSecondClock()
+  const clockNow = useSecondClock()
+  const now = nowMs ?? clockNow
   const endMs = visibleOf(round)?.sonKararMs ?? null
   const left = endMs == null ? null : (endMs - now) / 1000
+  const shut = closed || windowShut(endMs, now)
   const d = sideOf(round)
   const key = 'flex min-h-11 w-full items-center justify-center gap-2 rounded-md border px-3 text-xs font-bold tracking-[0.2em] shadow-[0_4px_0_var(--color-key-shadow)] disabled:border-line disabled:bg-transparent disabled:text-amber-dim disabled:shadow-none'
   const goTone = d == null ? 'border-amber bg-amber/10 text-amber enabled:hover:bg-amber/20' : d > 0 ? 'border-data bg-data/10 text-data enabled:hover:bg-data/20' : 'border-ember bg-ember/10 text-ember enabled:hover:bg-ember/20'
@@ -302,7 +312,7 @@ export function CallWindow({ round, callSec, candlesN, closed, busy, failureLine
       </div>
       <Gauge ratio={countdownRatio(left, callSec)} role="amber" size="ince" />
       <RangeRows round={round} candlesN={candlesN} />
-      {closed ? (
+      {shut ? (
         <Line>{w.failure('WINDOW_CLOSED')}</Line>
       ) : (
         <>
@@ -335,6 +345,9 @@ export const leftText = (sec: number, l: MoneyLang = lang()) => countdownText(Ma
 export const leftSpoken = (sec: number, l: MoneyLang = lang()) => spokenCountdown(Math.max(0, Math.ceil(sec)), l)
 /** iOS SKKalipCagri.pencereKapandi (decision A of issue 432 · the one gate): the server's 409 rule `now ≥ sonKararMs`; no end → not shut. */
 export const windowShut = (endMs: number | null, nowMs: number) => endMs != null && nowMs >= endMs
+/** P03's key gate (issue 432 decision A, the one gate `windowShut` as P16 `callShut` · P18 `callClosed`): the server closed it
+ *  with 409, or the Train clock reached the call's `sonKararMs`. */
+export const p03Shut = (r: Round, closedRound: string | null, nowMs: number) => closedRound === r.id || windowShut(visibleOf(r)?.sonKararMs ?? null, nowMs)
 // iOS SKTrainRolSunum.geriSayimRolu: ≤ 60 s left → amber (Blok 535-a, one threshold) · more or unknown → body.
 export const COUNTDOWN_THRESHOLD_S = 60
 export const countdownClass = (left: number | null) => (left != null && left <= COUNTDOWN_THRESHOLD_S ? 'text-gold' : 'text-fg')

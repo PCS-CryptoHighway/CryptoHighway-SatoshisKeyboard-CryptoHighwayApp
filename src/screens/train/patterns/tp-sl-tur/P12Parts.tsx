@@ -12,6 +12,7 @@ import { elapsedSeconds } from './P01Parts'
 import { moneyRole } from './yon'
 import { DASH, EMPTY, MAX_ROWS, MAX_SECONDS, ROLE_CLASS, StatusLine, money, openRowNo, openSeconds, p11Words, waitingLine, type P11Cell, type P11Words } from './shared'
 import { FitValue } from '../../../../components/layout/FitValue'
+import { trainNow } from '../../../../core/clock'
 
 // TRAIN · P12 «Loss mirror» — the web twin of iOS SKP12Parcalari (P12A-SAF: kare 2–3) and SKP12Karnesi (P12-SAF: the mirror and
 // the round ledger, kare 4–5). Pilot P12-T067.
@@ -460,11 +461,11 @@ export function P12Scorecard({ lesson, campaign, scorecard }: PatternScorecardPr
   const rate = typeof fee === 'number' && Number.isFinite(fee) ? fee : null
   const target = campaign.targetRounds
   const open = openEntryOf(campaign.rounds)
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   const ticking = open.on && open.entryMs != null
   useEffect(() => {
     if (!ticking) return
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [ticking])
   return (

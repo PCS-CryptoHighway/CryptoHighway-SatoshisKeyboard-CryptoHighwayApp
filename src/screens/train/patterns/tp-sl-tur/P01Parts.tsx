@@ -7,6 +7,7 @@ import { breakEven, elapsed } from '../../ledger/sunum'
 import { lang, pnlClass, pnlOf, Row, usdOf } from '../../parts'
 import type { PatternScorecardProps } from '../../scorecard/byPattern'
 import { moneyClass, multipleClass } from './yon'
+import { trainNow } from '../../../../core/clock'
 
 // TRAIN · P01's visual core — the web twin of iOS `SKP01Parcalari.swift` (R3 I5 · Brif 547; pilot P01-T024):
 //  · the round trail (1.1, :23-27 · :612-615): one 14 px dot per round of the server's `hedefTur`; a win (net > 0) data
@@ -195,10 +196,10 @@ export function TicketBar({ ticket: b }: { ticket: Ticket }) {
 export function P01Key({ state, busy, onPress, waitingText }: { state: P01Button; busy: boolean; onPress: () => void; waitingText?: string }) {
   const { t } = useTranslation('train')
   const ticking = state.kind === 'acik' && state.entryMs != null
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   useEffect(() => {
     if (!ticking) return
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [ticking])
   const word = (() => {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fmtNumber, fmtPercent, priceDigits, type MoneyLang } from '@ch/sk-core/core/format'
 import { useTranslation } from '../../../i18n'
+import { trainNow } from '../../../core/clock'
 import type { P03IzlemeSatiri } from '../../../api/train-sozlesme'
 import { elapsed } from '../ledger/sunum'
 import { Badge, Line, Row, lang, pnlClass, pnlOf, usdOf } from '../parts'
@@ -234,11 +235,13 @@ export function WatchGrid({ rows, calls, counted, round }: { rows: readonly Watc
   )
 }
 
-// A 1 s clock while mounted (the waiting time; display only, never a number that is counted).
+// A 1 s clock while mounted (the waiting time, the countdowns and the one window gate `windowShut`; never a number that is
+// counted). It reads the Train clock (core/clock trainNow · iOS SKTrainZaman.simdi, issue 500): the server's wall instant
+// `epochMs − saatOfsetMs`, so a wrong device clock or a presenter offset never moves the gate away from the server's 409.
 export function useSecondClock(): number {
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [])
   return now

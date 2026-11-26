@@ -25,14 +25,18 @@ function list<T>(v: unknown, item: (x: unknown) => T | null): T[] | null {
 
 // ── public: no session needed ───────────────────────────────────────────────
 
-// GET /sk/time → { iso, epochMs } · features/sk/sk.controller.ts timeHandler
-export type ServerTime = { iso: string; epochMs: number }
+// GET /sk/time → { iso, epochMs, saatOfsetMs } · features/sk/sk.service.ts serverTime (Server issue 436: `epochMs` = wall clock +
+// `saatOfsetMs`, the presenter offset, 0 in production). An older server sends no `saatOfsetMs` → 0 (iOS issue 500 `?? 0`).
+export type ServerTime = { iso: string; epochMs: number; saatOfsetMs: number }
 export const parseServerTime: Parse<ServerTime> = (body) => {
   const b = obj(body)
   const iso = str(b?.iso)
   const epochMs = num(b?.epochMs)
-  return iso != null && epochMs != null ? { iso, epochMs } : null
+  const saatOfsetMs = num(b?.saatOfsetMs) ?? 0
+  return iso != null && epochMs != null ? { iso, epochMs, saatOfsetMs } : null
 }
+/** iOS SKSunucuZamaniDTO.duvarEpochMs (issue 500): the server's wall instant `epochMs − saatOfsetMs` — the Train clock's source. */
+export const wallEpochMs = (t: ServerTime) => t.epochMs - t.saatOfsetMs
 
 // GET /sk/bootstrap → { time, globalFlags, ios } · features/sk/sk.controller.ts bootstrapHandler
 export type Bootstrap = { time: ServerTime; globalFlags: Record<string, boolean> }

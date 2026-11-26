@@ -9,8 +9,10 @@
 // RHYTHM (§3 lesson 8 · d1 K5): while the window runs / its record is awaited `GET /sefer` at the close (1…15 s) and every
 // 2 s for the 30 s after it; else every 15 s (in front). The market table: on opening, then 20 s after each window close.
 // NO MATH (§3.11 · KARAR 61 · KARAR 146): every measure, reading, hit, try and band is the server's. The countdown is drawn
-// from `sonKararMs`, display only; the device clock never locks the keys — the server closes the window (409 WINDOW_CLOSED →
-// one line in place of the keys on that card).
+// from `sonKararMs` (stays at 0:00). issue 433 (iOS issue 432 decision A, the P03 role): when the call's countdown reaches 0 the
+// reading keys leave and «Decision window closed.» takes their place — the server's 409 rule `now ≥ sonKararMs` on the Train
+// clock (`windowShut` · useSecondClock = the server's wall instant, iOS issue 500); the server's 409 WINDOW_CLOSED opens the same
+// line. issue 435: the badge and the book row of a shut call say muted WAITING, not CALL OPEN · issue 437: no «Pick one…».
 import { useEffect, useRef, useState } from 'react'
 import { fmtCount, type MoneyLang } from '@ch/sk-core/core/format'
 import { fetchPreview, trainFailure, type Round, type TrainFailure } from '../../../api/train'
@@ -25,9 +27,8 @@ import { Chip } from '../widgets/Chips'
 import { Gauge } from '../widgets/Gauge'
 import type { PatternProps } from '.'
 import { useSecondClock } from './BreakoutParts'
-import { countdownClass } from './Breakout'
+import { countdownClass, leftSpoken, leftText, windowShut } from './Breakout'
 import { DeltaStrip, MarketTable, ROLE_TEXT, Row, useWords } from './FlowParts'
-import { remainingText } from './Zones'
 import { dollars, gapText } from './impulse/sunum'
 import {
   DASH,
@@ -275,11 +276,15 @@ export type FlowViewProps = {
   closedW: number | null
   preview: Preview | null
   info?: ReturnType<typeof lessonInfoId>
-  // The countdowns' clock (the vitrin pins it); absent → the device clock.
+  // The countdowns' and the window gate's clock (the vitrin pins it); absent → the Train clock (useSecondClock).
   nowMs?: number
   // The chart is the real TrainChart (the vitrin and the app); the SSR test may leave it out.
   chart?: boolean
 }
+
+/** iOS SKKalipAkis.cagriKapandi (issue 433 · 435, the one gate `windowShut`): a CALL card is shut when the server closed it
+ *  with 409 (`closedW`) or the Train clock reached its `sonKararMs`; no `sonKararMs` → not shut. */
+export const callClosed = (k: ActiveCard, closedW: number | null, nowMs: number) => k.durum === 'CAGRI' && (closedW === k.W || windowShut(k.sonKararMs, nowMs))
 
 /** X200 (KARAR 155) = iOS `SKP18Kapi.cipHali`: with an active card its coin is filled and the player's different pick wears
  *  NEXT; without one the pick (else the first coin) is filled. No pick → no NEXT. The tap itself always writes the pick. */
@@ -319,7 +324,10 @@ export function FlowView(p: FlowViewProps) {
   const quote = useQuote(chartSym ?? '')
   const livePrice = quote && quote.status === 'live' && quote.price > 0 ? quote.price : null
   const clockNow = useSecondClock()
-  const nowW = p.setup.winMs ? windowStart(p.nowMs ?? clockNow, p.setup.winMs) : 0
+  const now = p.nowMs ?? clockNow
+  const nowW = p.setup.winMs ? windowStart(now, p.setup.winMs) : 0
+  // issue 435: the keys, the badge and the book row read one decision.
+  const shut = active != null && callClosed(active, p.closedW, now)
   return (
     <div className="flex flex-col gap-3" data-train-p18>
       <div className="flex items-baseline gap-2" data-p18-head>
@@ -353,12 +361,12 @@ export function FlowView(p: FlowViewProps) {
       )}
       {p.campaignOpen && (
         <>
-          <ModeCard {...p} active={active} row={row(chartSym)} w={w} />
+          <ModeCard {...p} nowMs={now} active={active} shut={shut} row={row(chartSym)} w={w} />
           {p.openFailure && <OpenLine failure={p.openFailure} />}
         </>
       )}
       {son && (active == null || active.W !== son.W) && <LastCard son={son} info={p.info} w={w} />}
-      <Book g={p.g} w={w} />
+      <Book g={p.g} shutW={shut ? active!.W : null} w={w} />
       <MarketTable preview={p.preview} w={w} />
     </div>
   )
@@ -419,7 +427,7 @@ function OpenLine({ failure }: { failure: TrainFailure }) {
 const BADGE_TONE = { soluk: 'dim', amber: 'amber', vurgu: 'on', veri: 'up', zarar: 'loss', metin: 'dim', kazanc: 'on' } as const
 
 // The mode card: (2) OFFLINE · (5–7) the active card · (1) loading · (3) no full window · (4) no call yet.
-function ModeCard(p: FlowViewProps & { active: ActiveCard | null; row: WatchRow | null; w: Words }) {
+function ModeCard(p: FlowViewProps & { active: ActiveCard | null; shut: boolean; row: WatchRow | null; w: Words }) {
   const { w, active } = p
   const line = (s: string, k: string) => (
     <p className="text-xs text-amber-dim" data-p18-mode={k}>
@@ -435,7 +443,7 @@ function ModeCard(p: FlowViewProps & { active: ActiveCard | null; row: WatchRow 
       </Card>
     )
   if (active) {
-    const b = badgeOf(active.durum, w)
+    const b = badgeOf(active.durum, w, p.shut)
     return (
       <Card info={p.info} badge={b ? <Badge tone={BADGE_TONE[b.role]} dot={b.dot}>{b.text}</Badge> : undefined} className={active.durum === 'CAGRI' ? 'border-gold' : ''}>
         <ActiveBody {...p} k={active} />
@@ -454,7 +462,7 @@ function ModeCard(p: FlowViewProps & { active: ActiveCard | null; row: WatchRow 
 }
 
 // (5) the window runs · (6) the record awaited · (7) the call open.
-function ActiveBody(p: FlowViewProps & { k: ActiveCard; w: Words }) {
+function ActiveBody(p: FlowViewProps & { k: ActiveCard; shut: boolean; w: Words }) {
   const { w, k } = p
   const clockNow = useSecondClock()
   const now = p.nowMs ?? clockNow
@@ -465,7 +473,13 @@ function ActiveBody(p: FlowViewProps & { k: ActiveCard; w: Words }) {
       <div className="flex items-baseline gap-2">
         <span className="min-w-0 truncate text-xs text-fg">{k.durum === 'CAGRI' ? w.t('p18.cagri.baslik') : windowText(k.W, k.sym, w)}</span>
         <span className="flex-1" />
-        {end != null && <span className={`shrink-0 text-lg font-bold tabular-nums ${countdownClass(left)}`} data-p18-countdown>{remainingText(left ?? 0)}</span>}
+        {/* X347 (iOS SKM3Bicim.kalan → TimeWindow.sayac, the P03 / P16 one gate): «m:ss» in the last 5 minutes, before that
+            the far form; the screen reader hears it unabbreviated (kalanSesli). Stays at 0:00. */}
+        {end != null && (
+          <span className={`shrink-0 text-lg font-bold tabular-nums ${countdownClass(left)}`} data-p18-countdown aria-label={leftSpoken(left ?? 0)}>
+            {leftText(left ?? 0)}
+          </span>
+        )}
       </div>
       {k.durum === 'PENCERE' && <p className="text-xs text-amber-dim">{w.t('p18.olcuNotu')}</p>}
       {k.durum === 'KAYIT' && k.deneme && <p className="text-xs text-amber-dim">{w.t('p18.deneme', { p1: wholeText(k.deneme.n, w.lang), p2: wholeText(k.deneme.tavan, w.lang) })}</p>}
@@ -474,7 +488,7 @@ function ActiveBody(p: FlowViewProps & { k: ActiveCard; w: Words }) {
   )
 }
 
-function Call(p: FlowViewProps & { k: ActiveCard; w: Words; left: number | null }) {
+function Call(p: FlowViewProps & { k: ActiveCard; shut: boolean; w: Words; left: number | null }) {
   const { w, k } = p
   const tw = useTrainWords()
   const band = bandText(p.setup.pFlat, p.setup.dFlat, w)
@@ -484,7 +498,7 @@ function Call(p: FlowViewProps & { k: ActiveCard; w: Words; left: number | null 
       <Gauge ratio={callRatio(p.left, p.setup.callS)} role="amber" size="ince" />
       <p className="text-xs text-fg">{w.t('p18.cagriSoru')}</p>
       {band && <p className="text-xs text-amber-dim">{band}</p>}
-      {p.closedW === k.W ? (
+      {p.shut ? (
         <p role="status" className="text-xs text-amber-dim" data-p18-closed>
           {tw.failure('WINDOW_CLOSED')}
         </p>
@@ -509,9 +523,10 @@ function Call(p: FlowViewProps & { k: ActiveCard; w: Words; left: number | null 
               </button>
             ))}
           </div>
+          {/* issue 437: the pick instruction only while the window is open — a shut call does not say «Pick one». */}
+          <p className="text-xs text-amber-dim">{w.t('p18.secTalimat')}</p>
         </>
       )}
-      <p className="text-xs text-amber-dim">{w.t('p18.secTalimat')}</p>
     </>
   )
 }
@@ -535,23 +550,26 @@ function LastCard({ son, info, w }: { son: Last; info?: ReturnType<typeof lesson
 }
 
 // The book (the last 6 windows, newest first) + one footnote per VOID reason.
-function Book({ g, w }: { g: Visible | null; w: Words }) {
+function Book({ g, shutW, w }: { g: Visible | null; shutW: number | null; w: Words }) {
   const ks = [...(g?.kartlar ?? [])].sort((a, b) => b.W - a.W).slice(0, 6)
   if (ks.length === 0) return null
   const reasons = [...new Set(ks.filter((k) => k.durum === 'VOID').map((k) => k.voidNeden ?? ''))].sort()
   return (
     <section className="flex flex-col gap-1.5" data-p18-book={ks.length}>
       <span className="truncate text-[10px] tracking-[0.15em] text-amber-dim">{w.t('p18.sonPencereler')}</span>
-      {ks.map((k) => {
-        const s = bookText(k, w)
-        return (
-          <div key={k.W} className="flex flex-wrap items-baseline gap-x-2" data-p18-book-row={k.durum}>
-            <span className="text-[10px] tracking-[0.15em] text-amber-dim">{windowText(k.W, k.sym, w)}</span>
-            <span className="flex-1" />
-            <span className={`shrink-0 text-xs ${s.text === DASH ? 'text-amber-dim' : ROLE_TEXT[s.role]}`}>{s.text}</span>
-          </div>
-        )
-      })}
+      {/* issue 445 (iOS SKBirimListesi): «WINDOW 18:00 · ETH» is one reading unit, never split; the list keeps ONE layout —
+          one grid, the unit at its natural width, the word right-aligned and wrapping in its own column. */}
+      <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1.5">
+        {ks.map((k) => {
+          const s = bookText(k, w, k.W === shutW)
+          return (
+            <div key={k.W} className="contents" data-p18-book-row={k.durum}>
+              <span className="whitespace-nowrap text-[10px] tracking-[0.15em] text-amber-dim">{windowText(k.W, k.sym, w)}</span>
+              <span className={`break-words text-right text-xs ${s.text === DASH ? 'text-amber-dim' : ROLE_TEXT[s.role]}`}>{s.text}</span>
+            </div>
+          )
+        })}
+      </div>
       {reasons.map((n) => (
         <p key={n || 'none'} className="text-xs text-amber-dim" data-p18-void-note={n || 'none'}>
           {voidNote(n === 'nodata' || n === 'offline' ? n : n === 'unknown' ? 'unknown' : null, w)}
