@@ -140,7 +140,7 @@ const noBody: Parse<never> = () => null
 // GET /sk/council → KonseyGovdesi · efsane.service.ts konseyiOku: always 21 seats, an empty one is `{seat, empty:true}`.
 export type CouncilSeat = { seat: number; empty: true } | { seat: number; empty: false; handle: string | null; streak: number; you: boolean }
 export type Council = {
-  // false: Primal Ancient Legendary keyboards are not in the game yet, so every seat is empty.
+  // false: Primal Ancient Legendary keyboards are not installed, every seat is empty and `condition` is the closed-state line «Closed right now» / «Şu an kapalı» (Server #531, KARAR 167).
   available: boolean
   condition: string
   seats: CouncilSeat[]
