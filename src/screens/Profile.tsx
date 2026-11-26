@@ -21,6 +21,7 @@ import { useTranslation } from '../i18n'
 import { currentLang } from '../i18n/lang'
 import { legalPageUrl } from '../api/legal'
 import { legal, useLegal } from '../store/legal'
+import { printedTone } from '../theme/yon'
 
 type Filter = 'all' | Mode
 
@@ -204,7 +205,7 @@ export function Profile() {
                   <dt className="flex items-center gap-1 text-[10px] tracking-[0.15em] text-amber-dim">
                     {t(`profile.tile.${label}`)} <Info id="profile.stats" />
                   </dt>
-                  <dd className={`text-lg font-bold tabular-nums ${label === 'net' ? (stats.net >= 0 ? 'text-data' : 'text-ember') : 'text-amber'}`}>{value}</dd>
+                  <dd className={`text-lg font-bold tabular-nums ${label === 'net' ? printedTone(value) : 'text-amber'}`}>{value}</dd>
                   {sub && <dd className="text-[10px] text-amber-faint">{sub}</dd>}
                 </div>
               ))}
@@ -236,8 +237,8 @@ export function Profile() {
                         {tr.marketId} · {t(`profile.side.${tr.side}`)} {fmtLeverage(tr.leverage, currentLang())} · <span className="text-amber-dim">{t(`profile.mode.${tr.mode}`)}</span>
                         {tr.reason === 'liquidation' ? <span className="text-ember">{t('profile.liquidated')}</span> : null}
                       </span>
-                      <span className={tr.pnlNet >= 0 ? 'text-data' : 'text-ember'}>
-                        {fmtSignedUsd(tr.pnlNet, currentLang())} <span className="hidden sm:inline">· {fmtPct(tr.pnlPct, currentLang())}</span>
+                      <span className={printedTone(fmtSignedUsd(tr.pnlNet, currentLang()))}>
+                        {fmtSignedUsd(tr.pnlNet, currentLang())} <span className={`hidden sm:inline ${printedTone(fmtPct(tr.pnlPct, currentLang()))}`}>· {fmtPct(tr.pnlPct, currentLang())}</span>
                       </span>
                     </li>
                   ))}
@@ -259,7 +260,7 @@ export function Profile() {
                   <p className="text-[10px] text-amber-dim">{t(`card.scope.${filter}`)}</p>
                 </div>
               </div>
-              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${stats.net >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(stats.net, currentLang())}</p>
+              <p className={`mt-3 font-forge text-4xl font-bold tabular-nums ${printedTone(fmtSignedUsd(stats.net, currentLang()))}`}>{fmtSignedUsd(stats.net, currentLang())}</p>
               <dl className="mt-2 grid grid-cols-3 gap-2 text-xs tabular-nums">
                 <div>
                   <dt className="text-[9px] tracking-[0.15em] text-amber-dim">{t('card.trades')}</dt>

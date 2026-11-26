@@ -2,7 +2,9 @@
 // not a price chart — SVG, no chart library (KARAR 142's written exception «the liquidity ladder is a depth drawing»; iOS
 // SwiftUI Canvas). Every position is the SERVER'S (S-P07 preview `olcek` + `cizgi`, in [0, 1]); this only places them in its
 // box (liquidity/sunum.ts `place`): the cumulative bid stair (data), the dashed `TUTAR` line (amber), the guess line (amber),
-// the grid at the server's labels. `points == null` → the server sent no book: «OFFLINE», no old book is drawn. A tap →
+// the grid at the server's labels. `points == null` → the server sent no book: «OFFLINE», no old book is drawn; X302: while
+// the round waits for its FIRST preview answer (`connecting`, iOS `SKDefterMerdiveni.baglaniyor`) the missing book is
+// «CONNECTING» (the MARKETS badge's word `sk.rozet.baglaniyor` = terminalScreen `feed.connecting`, muted), not OFFLINE. A tap →
 // the nearest step's percent. Hidden from screen readers: the column's ▲▼ buttons are the accessible path.
 import { useEffect, useRef, useState } from 'react'
 import type { LikiditeOnizlemeDto } from '../../../api/train-sozlesme'
@@ -14,7 +16,7 @@ import { ENDS_ONLY_BELOW, LADDER_AXIS_STRIP, LADDER_HEIGHT, axisLabel, axisLabel
 export type Scale = LikiditeOnizlemeDto['olcek']
 export type LadderPoint = { x: number; y: number }
 
-export function DepthLadder({ points, scale, guess = null, onPick }: { points: readonly LadderPoint[] | null; scale: Scale | null; guess?: number | null; onPick?: (yuzde: number) => void }) {
+export function DepthLadder({ points, scale, guess = null, onPick, connecting = false }: { points: readonly LadderPoint[] | null; scale: Scale | null; guess?: number | null; onPick?: (yuzde: number) => void; connecting?: boolean }) {
   const { t } = useTranslation('train')
   const host = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)
@@ -43,7 +45,7 @@ export function DepthLadder({ points, scale, guess = null, onPick }: { points: r
     if (b != null) onPick(b)
   }
   return (
-    <div ref={host} aria-hidden className={`relative w-full ${onPick && points ? 'cursor-pointer' : ''}`} style={{ height: LADDER_HEIGHT }} onClick={(e) => pick(e.clientX)} data-p07-ladder={points ? 'book' : 'none'}>
+    <div ref={host} aria-hidden className={`relative w-full ${onPick && points ? 'cursor-pointer' : ''}`} style={{ height: LADDER_HEIGHT }} onClick={(e) => pick(e.clientX)} data-p07-ladder={points ? 'book' : connecting ? 'connecting' : 'none'}>
       {w > 0 && (
         <svg width={w} height={h} className="absolute left-0 top-0 overflow-visible">
           {scale && labels.map((e) => {
@@ -55,7 +57,8 @@ export function DepthLadder({ points, scale, guess = null, onPick }: { points: r
           {guessX != null && <line x1={guessX} x2={guessX} y1={0} y2={h} stroke={palette.gold} strokeWidth={2} data-p07-guess />}
         </svg>
       )}
-      {points == null && <span className="absolute left-1 top-1 text-[10px] font-bold tracking-[0.12em] text-gold">{t('p07.cevrimdisiKisa')}</span>}
+      {points == null && connecting && <span className="absolute left-1 top-1 whitespace-nowrap text-[10px] font-bold tracking-[0.12em] text-amber-faint" data-p07-ladder-state="connecting">{t('terminalScreen:feed.connecting')}</span>}
+      {points == null && !connecting && <span className="absolute left-1 top-1 whitespace-nowrap text-[10px] font-bold tracking-[0.12em] text-gold" data-p07-ladder-state="offline">{t('p07.cevrimdisiKisa')}</span>}
       {w > 0 &&
         shown.map((e) => (
           <span key={`l${e.yuzde}`} className="absolute -translate-x-1/2 whitespace-nowrap text-[9px] tabular-nums text-amber-dim" style={{ left: Math.min(w - 2, Math.max(2, place(e.x, 0, w, h).x)), top: h + 1 }}>

@@ -22,6 +22,7 @@ import { eventQuestion } from './eventQuestion'
 import { upper } from '../i18n/caps'
 import { useServerEvents } from '../store/events'
 import { lineToList } from './eventLines'
+import { printedTone } from '../theme/yon'
 
 const WATCH = CRYPTO_LINES.map((c) => c.symbol)
 const AMOUNTS = [10, 50, 100, 250] as const
@@ -206,7 +207,7 @@ export function Events() {
                           <span className={p.side === 'yes' ? 'text-data' : 'text-ember'}>
                             {t(eventSideKey(p.side))} · {fmtNum(p.shares, currentLang(), 2)} @ {p.priceCents}¢
                           </span>
-                          <span className={p.payout == null ? 'text-amber-dim' : p.payout > 0 ? 'text-data' : 'text-ember'}>
+                          <span className={p.payout == null ? 'text-amber-dim' : printedTone(fmtSignedUsd(p.payout - p.cost, currentLang()))}>
                             {p.payout == null ? t('events:simdi', { p1: fmtUsd(valueNow ?? 0, currentLang()) }) : `${fmtSignedUsd(p.payout - p.cost, currentLang())}`}
                           </span>
                         </p>

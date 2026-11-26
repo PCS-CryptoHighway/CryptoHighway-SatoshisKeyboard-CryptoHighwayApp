@@ -20,6 +20,7 @@ import { feedTokens, findTokenDef, tokenStateAt } from '../store/tokens'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
 import { fmtAgoT } from '../i18n/ago'
+import { printedTone } from '../theme/yon'
 
 const STATUS: Record<TokenStatus, { labelKey: string; className: string }> = {
   new: { labelKey: 'status.new', className: 'border-amber text-amber' },
@@ -213,7 +214,7 @@ function YourTokens({ now }: { now: number }) {
                       {def.you ? t('bags.yourLaunch') : t('bags.bag')} · {t(STATUS[tokenStatus(def, state, now)].labelKey).toLowerCase()}
                     </span>
                   </span>
-                  <span className={tokens === 0 ? 'text-amber-dim' : value >= cost ? 'text-data' : 'text-ember'}>{tokens > 0 ? `${fmtUsd(value, currentLang())} (${fmtSignedUsd(value - cost, currentLang())})` : t('bags.sold')}</span>
+                  <span className={tokens === 0 ? 'text-amber-dim' : printedTone(fmtSignedUsd(value - cost, currentLang()))}>{tokens > 0 ? `${fmtUsd(value, currentLang())} (${fmtSignedUsd(value - cost, currentLang())})` : t('bags.sold')}</span>
                 </button>
               </li>
             )
@@ -256,7 +257,7 @@ function FeedCard({ def, state, now, selected }: { def: TokenDef; state: TokenSt
             {t('feed.mcap')} <b className="text-amber">{fmtUsdShort(marketCap(state.curve), currentLang())}</b>
           </span>
           <span className="text-amber-dim">{t('feed.holders', { n: fmtInt(state.holders, currentLang()) })}</span>
-          <span className={change >= 0 ? 'text-data' : 'text-ember'}>{t('feed.change5m', { pct: fmtPct(change * 100, currentLang(), 1) })}</span>
+          <span className={printedTone(fmtPct(change * 100, currentLang(), 1))}>{t('feed.change5m', { pct: fmtPct(change * 100, currentLang(), 1) })}</span>
         </span>
         <span className="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-panel-2">
           <span className={`absolute inset-y-0 left-0 ${status === 'graduated' ? 'bg-data' : status === 'rugged' ? 'bg-ember' : 'bg-amber'}`} style={{ width: `${Math.max(2, progress * 100)}%` }} />
@@ -428,7 +429,7 @@ function TokenDetail({ def, state, now }: { def: TokenDef; state: TokenState; no
             <span className="flex items-center gap-1 text-amber-dim">
               {t('bag.ifSold')} <Info id="launch.bags" />
             </span>
-            <b className={bagValue >= bag.cost ? 'text-data' : 'text-ember'}>
+            <b className={printedTone(fmtSignedUsd(bagValue - bag.cost, currentLang()))}>
               {fmtUsd(bagValue, currentLang())} ({fmtSignedUsd(bagValue - bag.cost, currentLang())})
             </b>
           </p>

@@ -51,6 +51,7 @@ import { manipCloseLabel } from './manipCloseText'
 import { useGame, utcDayKey, type ManipOrderRecord } from '../store/store'
 import { palette } from '../theme/palette'
 import { currentLang } from '../i18n/lang'
+import { printedTone } from '../theme/yon'
 
 const HOUR = 3_600_000
 const ALARM_MS = 30_000
@@ -206,7 +207,7 @@ function InstrumentList({ seed, now, player, selected }: { seed: string; now: nu
                     {push && push.logImpact > 0 && burst > 0.02 && <Flame />}
                     {push && push.logImpact < 0 && burst < -0.02 && <CrackGlyph />}
                   </span>
-                  <span className={`tabular-nums ${hour >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(hour * 100, currentLang(), 1)}</span>
+                  <span className={`tabular-nums ${printedTone(fmtPct(hour * 100, currentLang(), 1))}`}>{fmtPct(hour * 100, currentLang(), 1)}</span>
                 </span>
                 <span className="flex items-center justify-between gap-2">
                   <span className="truncate text-[10px] text-amber-dim">{m.name}</span>
@@ -253,7 +254,7 @@ function BoardChip({ now }: { now: number }) {
         <p className="text-[10px] tracking-[0.22em] text-amber-dim">{t('board.title')}</p>
         <p className="mt-0.5 tabular-nums">
           {board.you ? <b className="text-amber">#{fmtInt(board.you.rank, currentLang())}</b> : <span className="text-amber-dim">{t('board.notRanked')}</span>} {board.total != null && <span className="text-amber-dim">{t('board.of', { total: fmtInt(board.total, currentLang()) })}</span>} ·{' '}
-          <span className={pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pnlPct, currentLang())}</span>
+          <span className={printedTone(fmtPct(pnlPct, currentLang()))}>{fmtPct(pnlPct, currentLang())}</span>
         </p>
         <p className="tabular-nums text-amber-dim">
           {t('board.leaderCutoff', { pct: board.rows[0] ? fmtPct(board.rows[0].pnlPct, currentLang()) : '—', time: fmtDuration(nextCutoffAt(windowStart) - now) })}
@@ -351,7 +352,7 @@ function Ticket(props: { inst: ManipInstrument; side: 'long' | 'short'; setSide:
           <dt className="flex items-center gap-1 text-amber-dim">
             {t('ticket.impact')} <Info id="manip.book" />
           </dt>
-          <dd className={move >= 0 ? 'text-data' : 'text-ember'}>
+          <dd className={printedTone(fmtPct(move, currentLang()))}>
             {t('ticket.levels', { pct: fmtPct(move, currentLang()), n: fmtInt(preview.levels, currentLang()) })}
           </dd>
         </div>
@@ -458,8 +459,9 @@ function PositionRow({ seed, now, player, pos }: { seed: string; now: number; pl
         <Trans t={t} i18nKey="position.prices" values={{ entry: fmtPrice(pos.entry, currentLang()), mark: fmtPrice(mark, currentLang()), liq: fmtPrice(pos.liq, currentLang()) }} components={{ liq: <span className="text-ember" /> }} />
       </span>
       <span className="ml-auto text-right">
-        <b className={pnl >= 0 ? 'text-data' : 'text-ember'}>
-          {fmtSignedUsd(pnl, currentLang())} ({fmtPct((pnl / pos.margin) * 100, currentLang(), 1)})
+        <b>
+          <span className={printedTone(fmtSignedUsd(pnl, currentLang()))}>{fmtSignedUsd(pnl, currentLang())}</span>{' '}
+          <span className={printedTone(fmtPct((pnl / pos.margin) * 100, currentLang(), 1))}>({fmtPct((pnl / pos.margin) * 100, currentLang(), 1)})</span>
         </b>
         <span className="flex items-center justify-end gap-1 text-[10px] text-amber-dim">
           {t('position.closingNow', { amount: fmtSignedUsd(closing, currentLang()) })} <Info id="manip.book" />
@@ -504,7 +506,7 @@ function PositionsCard({ seed, now, player }: { seed: string; now: number; playe
               <span className="truncate">
                 {manipCloseLabel(c.reason)} · {t(`side.${c.side}`)} {MANIP_BY_ID[c.instrumentId].short} {fmtLeverage(c.leverage, currentLang())}
               </span>
-              <span className={c.pnl >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(c.pnl, currentLang())}</span>
+              <span className={printedTone(fmtSignedUsd(c.pnl, currentLang()))}>{fmtSignedUsd(c.pnl, currentLang())}</span>
             </li>
           ))}
         </ul>
@@ -524,7 +526,7 @@ function OrderLine({ order }: { order: ManipOrderRecord }) {
           {t(`orderKind.${order.kind}`)} · {t(`sideLower.${order.side}`)} {MANIP_BY_ID[order.instrumentId].short} {fmtUsd(order.notional, currentLang())}
         </span>
       </span>
-      <span className={move >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(move, currentLang())}</span>
+      <span className={printedTone(fmtPct(move, currentLang()))}>{fmtPct(move, currentLang())}</span>
     </li>
   )
 }
@@ -568,7 +570,7 @@ function RecordsCard({ seed, now }: { seed: string; now: number }) {
                     {t(KIND_KEY[e.kind]).toLowerCase()} {MANIP_BY_ID[e.instrumentId].short}
                   </span>
                 </span>
-                <span className={e.logImpact >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pushPct(e.logImpact), currentLang(), 1)}</span>
+                <span className={printedTone(fmtPct(pushPct(e.logImpact), currentLang(), 1))}>{fmtPct(pushPct(e.logImpact), currentLang(), 1)}</span>
               </li>
             ))}
             {before.map((o) => (
@@ -833,8 +835,8 @@ function MarketManipulation() {
                     {dumping && <CrackGlyph size={16} />}${fmtPrice(mid, currentLang())}
                   </p>
                   <p className="text-[11px] tabular-nums text-amber-dim">
-                    {t('chart.h1')} <span className={change1h >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(change1h * 100, currentLang())}</span> · {t('chart.m5')}{' '}
-                    <span className={change5m >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(change5m * 100, currentLang())}</span>
+                    {t('chart.h1')} <span className={printedTone(fmtPct(change1h * 100, currentLang()))}>{fmtPct(change1h * 100, currentLang())}</span> · {t('chart.m5')}{' '}
+                    <span className={printedTone(fmtPct(change5m * 100, currentLang()))}>{fmtPct(change5m * 100, currentLang())}</span>
                   </p>
                 </div>
               </div>

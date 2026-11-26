@@ -23,6 +23,7 @@ import { itemName } from './LfaItems'
 import { palette } from '../../theme/palette'
 import { currentLang } from '../../i18n/lang'
 import { rarityLabel } from './lfaText'
+import { printedTone } from '../../theme/yon'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const START_ERROR = {
@@ -205,8 +206,9 @@ export function FocusSession() {
             </motion.p>
             <div className="space-y-0.5 tabular-nums">
               <p className="text-[10px] tracking-[0.25em] text-amber-dim">{t('focus.over', { coin: result.coin })}</p>
-              <p className={`text-lg font-bold ${(result.pnl ?? 0) >= 0 ? 'text-data' : 'text-ember'}`}>
-                {fmtSignedUsd(result.pnl ?? 0, currentLang())} ({fmtPct(result.pnlPct ?? 0, currentLang())})
+              <p className="text-lg font-bold">
+                <span className={printedTone(fmtSignedUsd(result.pnl ?? 0, currentLang()))}>{fmtSignedUsd(result.pnl ?? 0, currentLang())}</span>{' '}
+                <span className={printedTone(fmtPct(result.pnlPct ?? 0, currentLang()))}>({fmtPct(result.pnlPct ?? 0, currentLang())})</span>
               </p>
               <p className="flex items-center gap-1.5">
                 {t('focus.resultLine', { score: fmtInt(result.score, currentLang()), trades: result.trades, hits: result.hits, combo: result.maxCombo })} <Info id="lfa.grade" />
@@ -282,7 +284,7 @@ export function FocusSession() {
         <div className="grid grid-cols-3 gap-4 tabular-nums">
           <div>
             <p className="text-[10px] tracking-[0.2em] text-amber-dim">{t('focus.session')}</p>
-            <p className={`text-lg font-bold ${sessionPnl >= 0 ? 'text-data' : 'text-ember'}`}>{fmtSignedUsd(sessionPnl, currentLang())}</p>
+            <p className={`text-lg font-bold ${printedTone(fmtSignedUsd(sessionPnl, currentLang()))}`}>{fmtSignedUsd(sessionPnl, currentLang())}</p>
             <p className="text-amber-dim">{fmtUsd(equity, currentLang())}</p>
           </div>
           <div>
@@ -372,7 +374,7 @@ export function FocusSession() {
                 <span className="text-amber-dim">
                   {t(`focus.side.${l.side}`)} {l.win ? t('focus.log.combo', { combo: l.combo }) : l.combo > 0 ? t('focus.log.kept') : t('focus.log.broken')}
                 </span>
-                <span className={l.pnl >= 0 ? 'text-data' : 'text-ember'}>
+                <span className={printedTone(fmtSignedUsd(l.pnl, currentLang()))}>
                   {fmtSignedUsd(l.pnl, currentLang())}
                   {l.points > 0 ? ` · +${fmtInt(l.points, currentLang())}` : ''}
                 </span>

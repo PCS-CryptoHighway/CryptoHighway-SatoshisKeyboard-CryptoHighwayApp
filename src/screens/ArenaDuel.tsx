@@ -25,6 +25,7 @@ import { ServerDuelPage } from './arena/ServerArena'
 import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from './arena/ArenaShared'
 import { currentLang } from '../i18n/lang'
 import { fmtAgoT } from '../i18n/ago'
+import { printedTone } from '../theme/yon'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const INTRO_MS = 2_400
@@ -191,7 +192,7 @@ function LocalArenaDuel() {
                       t={t}
                       i18nKey="duel.resultPcts"
                       values={{ youPct: fmtPct(result.youPct, currentLang()), them: result.opponent.handle, themPct: fmtPct(result.themPct, currentLang()) }}
-                      components={{ you: <b className={result.youPct >= 0 ? 'text-data' : 'text-ember'} />, them: <b className={result.themPct >= 0 ? 'text-data' : 'text-ember'} /> }}
+                      components={{ you: <b className={printedTone(fmtPct(result.youPct, currentLang()))} />, them: <b className={printedTone(fmtPct(result.themPct, currentLang()))} /> }}
                     />
                   </p>
                   <p className="mt-1 flex items-center justify-center gap-1.5 tabular-nums text-amber">

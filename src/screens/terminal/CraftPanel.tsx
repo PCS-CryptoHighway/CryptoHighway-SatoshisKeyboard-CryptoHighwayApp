@@ -15,6 +15,7 @@ import { serverRefusal } from './OrderPanel'
 import { pushToast } from '../../components/fx/toastStore'
 import { AccountGate } from '../../components/wallet/AccountGate'
 import { currentLang } from '../../i18n/lang'
+import { printedTone } from '../../theme/yon'
 
 type PrivacyKey = 'hideLive' | 'blockCopy'
 
@@ -66,7 +67,7 @@ function LaneRow({ label, info, rank, value, reward, ghost, noBoard, asking }: {
       <div className="mt-1 flex items-end justify-between gap-2">
         <span className="font-forge text-2xl font-bold tabular-nums text-amber">{rank ? `#${fmtInt(rank, currentLang())}` : '—'}</span>
         <span className="text-right text-xs tabular-nums">
-          <span className={value != null && value < 0 ? 'text-ember' : 'text-data'}>{value != null ? fmtPct(value, currentLang()) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('terminal:kulvar.islemYok')}</span>
+          <span className={value != null ? printedTone(fmtPct(value, currentLang())) : 'text-data'}>{value != null ? fmtPct(value, currentLang()) : asking ? '…' : noBoard ? t('ranked.noBoard') : t('terminal:kulvar.islemYok')}</span>
           <span className="block text-[10px] text-amber-dim">{reward === undefined ? '' : reward > 0 ? t('ranked.rewardIfNow', { keys: fmtKeys(Math.round(reward * KEY_PER_KEYS), currentLang()) }) : rank ? t('ranked.outsideTop') : ''}</span>
         </span>
       </div>

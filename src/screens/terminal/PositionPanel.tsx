@@ -22,6 +22,7 @@ import { optionalNumber, serverRefusal, trailProblem, triggerProblem } from './O
 import { useTerminal } from './terminalStore'
 import { closeReasonKey } from '../serverLabels'
 import { currentLang } from '../../i18n/lang'
+import { printedTone } from '../../theme/yon'
 
 // X165 web (KARAR 153 K3 · iOS SKPnlYasiKatmani): the PnL and its % fade when the price they were marked with is older than
 // 5 s, and «last seen · N s» says how old; a fresh price or no price → as before. The wall clock reads the tick's own clock.
@@ -29,10 +30,12 @@ function PnlValue({ m, asOf }: { m: ReturnType<typeof markPosition> | null; asOf
   const { t } = useTranslation('terminalScreen')
   const age = m ? pnlAge(asOf, Date.now()) : ({ kind: 'none' } as const)
   const faded = age.kind === 'faded'
+  // X381: the colour reads the printed text (a PnL that prints «+$0.00» is neutral; «—» too).
+  const pnlText = m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'
   return (
     <>
       <div style={faded ? { opacity: PNL_FADED_OPACITY } : undefined} data-pnl-faded={faded ? 'on' : undefined}>
-        <div className={`text-xl font-bold tabular-nums ${m && m.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>{m ? fmtSignedUsd(m.pnlNet, currentLang()) : '—'}</div>
+        <div className={`text-xl font-bold tabular-nums ${printedTone(pnlText)}`}>{pnlText}</div>
         <div className="flex items-center justify-end gap-1.5 text-[11px] tabular-nums">
           {m ? fmtPct(m.pnlPct, currentLang()) : ''} <Info id="terminal.position" />
         </div>

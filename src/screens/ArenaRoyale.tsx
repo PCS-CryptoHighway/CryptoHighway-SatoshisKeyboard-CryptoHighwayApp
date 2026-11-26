@@ -28,6 +28,7 @@ import { ArenaHeader, TradeKeys, useTradeKeys, type TradeAction } from './arena/
 import { currentLang } from '../i18n/lang'
 import { fmtAgoT } from '../i18n/ago'
 import { ordinal } from '../i18n/ordinal'
+import { printedTone } from '../theme/yon'
 
 const ALL_SYMBOLS = MARKETS.map((m) => m.symbol)
 const BANNER_MS = 4_000
@@ -426,7 +427,7 @@ function LocalArenaRoyale() {
                     {danger && <span className="shrink-0 rounded-sm bg-ember px-1 text-[9px] font-bold tracking-[0.08em] text-ink">{t('royale.danger')}</span>}
                     {r.place === 1 && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.08em] text-ink">{t('royale.winner')}</span>}
                     <span className="w-9 shrink-0 text-right text-[10px] text-amber-faint">{fmtLeverage(r.leverage, currentLang())}</span>
-                    <span className={`w-16 shrink-0 text-right ${r.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(r.pnlPct, currentLang())}</span>
+                    <span className={`w-16 shrink-0 text-right ${printedTone(fmtPct(r.pnlPct, currentLang()))}`}>{fmtPct(r.pnlPct, currentLang())}</span>
                   </motion.li>
                 )
               })}

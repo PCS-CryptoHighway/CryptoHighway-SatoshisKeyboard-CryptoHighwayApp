@@ -19,6 +19,7 @@ import { cutoffMoment, useCutoffHistory, useMyBoards, useNextCutoff } from '../s
 import { useTranslation } from '../i18n'
 import { groupLabel, joinHint, laneLabel, periodLabel, pointsText, rankedCountText, recordsOpenText, type Group, type Lane, type Period } from './leaderboardLabels'
 import { currentLang } from '../i18n/lang'
+import { printedTone } from '../theme/yon'
 
 
 // A server row has no keyboard: no tier is drawn for it (store/crowd.ts laneBoardView).
@@ -177,7 +178,7 @@ export function Leaderboards() {
                       <span className="w-8 text-amber-dim">{tm.rank === 1 ? '♛' : `#${tm.rank}`}</span>
                       <span className="min-w-0 flex-1 truncate font-bold">{tm.name}</span>
                       <span className="text-amber-dim">{t('team.active', { n: tm.members })}</span>
-                      <span className={tm.score >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(tm.score, currentLang())}</span>
+                      <span className={printedTone(fmtPct(tm.score, currentLang()))}>{fmtPct(tm.score, currentLang())}</span>
                       <span className="w-24 text-right text-amber">{laneReward(tm.rank, TEAM_POOL) > 0 ? fmtKeys(Math.round(laneReward(tm.rank, TEAM_POOL) * KEY_PER_KEYS), currentLang()) : ''}</span>
                     </li>
                   ))}
@@ -225,7 +226,7 @@ export function Leaderboards() {
                         <span className="w-8 text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span>
                         {r.tier && <KeyboardIcon tier={r.tier} size={22} />}
                         <span className="min-w-0 flex-1 truncate font-bold">{r.handle}</span>
-                        <span className={r.value >= 0 ? 'text-data' : 'text-ember'}>{formatValue(lane, r.value)}</span>
+                        <span className={printedTone(formatValue(lane, r.value))}>{formatValue(lane, r.value)}</span>
                         <span className="hidden w-44 shrink-0 whitespace-nowrap text-right text-amber sm:inline">{r.reward}</span>
                       </span>
                     </li>

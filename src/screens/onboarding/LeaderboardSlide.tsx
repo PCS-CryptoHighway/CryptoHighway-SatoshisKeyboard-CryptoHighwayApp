@@ -13,6 +13,7 @@ import { getSession, useSession } from '../../api/session'
 import { useGame } from '../../store/store'
 import { useOnboarding } from './onboarding'
 import { currentLang } from '../../i18n/lang'
+import { printedTone } from '../../theme/yon'
 
 // The First Strike board: the game server's field (Server strike.rules `Alan` + `playersLive`) — other real players'
 // best strikes in the last `windowHours`, a handle and a net percent each (no keyboard: the server sends none). Nobody
@@ -92,7 +93,7 @@ export function LeaderboardSlide() {
                   <li key={`${i}:${row.handle}`} className="flex items-center justify-between gap-2 tabular-nums">
                     <span className="w-8 text-amber-dim">#{i + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{row.handle}</span>
-                    <span className={row.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(row.pnlPct, currentLang())}</span>
+                    <span className={printedTone(fmtPct(row.pnlPct, currentLang()))}>{fmtPct(row.pnlPct, currentLang())}</span>
                   </li>
                 ))}
               </ol>
@@ -105,7 +106,7 @@ export function LeaderboardSlide() {
               {field.rankAfter < field.rankAtZero && <span className="text-data">▲</span>}
             </span>
             <span className="min-w-0 flex-1 truncate font-bold">{handle ?? t('strike:board.you')}</span>
-            {pnlPct != null && <span className={pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(pnlPct, currentLang())}</span>}
+            {pnlPct != null && <span className={printedTone(fmtPct(pnlPct, currentLang()))}>{fmtPct(pnlPct, currentLang())}</span>}
           </div>
           <AnimatePresence>
             {chat && (
