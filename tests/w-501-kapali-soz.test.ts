@@ -18,7 +18,7 @@ const git = (path: string): string => {
 }
 const FILES = ['account', 'growth', 'community'] as const
 
-describe('#501 server.closed + gift.h2oClosed = iOS kabuk.kapi.ipucu, byte for byte', () => {
+describe('#501 server.closed + gift.h2oClosed + #521 notify.closed = iOS kabuk.kapi.ipucu, byte for byte', () => {
   for (const l of ['en', 'tr'] as const) {
     it(`${l}: account · growth · community server.closed are the iOS SKKabuk bytes`, () => {
       const strings = git(`CryptoHighway/Localization/${l}.lproj/SKKabuk.strings`)
@@ -31,6 +31,9 @@ describe('#501 server.closed + gift.h2oClosed = iOS kabuk.kapi.ipucu, byte for b
       }
       const gift = (JSON.parse(readFileSync(join(ROOT, `src/i18n/${l}/growth.json`), 'utf8')) as Record<string, string>)['gift.h2oClosed']
       expect(Buffer.from(gift, 'utf8').equals(iosBytes), `${l}/growth.json gift.h2oClosed ${JSON.stringify(gift)} ≠ iOS ${JSON.stringify(ios)}`).toBe(true)
+      // #521 A1: the Streak notifications row is the same closed state (no «yet» promise).
+      const notify = (JSON.parse(readFileSync(join(ROOT, `src/i18n/${l}/growth.json`), 'utf8')) as Record<string, string>)['notify.closed']
+      expect(Buffer.from(notify, 'utf8').equals(iosBytes), `${l}/growth.json notify.closed ${JSON.stringify(notify)} ≠ iOS ${JSON.stringify(ios)}`).toBe(true)
     })
   }
 })
