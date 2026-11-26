@@ -17,7 +17,8 @@ import { parseServerTime, wallEpochMs, type ServerTime } from '../src/api/sk'
 import { OFFSET_NOISE_MS, denoised, offsetFrom, wallOffsetFrom } from '../src/api/sync'
 import { setTrainOffset, trainNow, trainOffset } from '../src/core/clock'
 import { parseCampaign, type Round } from '../src/api/train'
-import { CallBadge, CallWindow, awaitingCall, p03Shut, windowShut } from '../src/screens/train/patterns/Breakout'
+import { CallBadge, CallWindow, awaitingCall, leftSpoken, leftText, p03Shut, windowShut } from '../src/screens/train/patterns/Breakout'
+import { P18ScorecardView } from '../src/screens/train/patterns/FlowParts'
 import { FlowView, callClosed, lessonSetup, type FlowViewProps } from '../src/screens/train/patterns/Flow'
 import { appWords, badgeOf, bookText, readPreview, readVisible, readWatch, type ActiveCard } from '../src/screens/train/patterns/flow/sunum'
 
@@ -89,7 +90,7 @@ describe('K2 P03', () => {
 })
 
 // ── K3 P18 ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-type Scene = { ad: string; gorunur: unknown; izleme: unknown; onizleme: unknown }
+type Scene = { ad: string; gorunur: unknown; izleme: unknown; onizleme: unknown; karne: unknown }
 const SRV = JSON.parse(read('karne/web/w-18/fikstur.json')) as { constants: Record<string, { deger: unknown }>; scenes: Scene[] }
 const SETUP = lessonSetup(Object.fromEntries(Object.entries(SRV.constants).map(([k, v]) => [k, { value: v.deger as number | string | boolean, trace: '' }])))
 const sc = SRV.scenes.find((s) => s.ad === 'cagri')!
@@ -136,6 +137,25 @@ describe('K3 P18', () => {
     const row = { W: CALL.W, sym: CALL.sym, durum: 'CAGRI' as const, okuma: null, secim: null, isabet: null, voidNeden: null }
     expect(bookText(row, EN, true)).toEqual({ text: EN.t('durum.bekliyor'), role: 'soluk' })
     expect(bookText(row, EN, false)).toEqual({ text: EN.t('p18.cagriAcik'), role: 'amber' })
+  })
+})
+
+describe('K3b P18 · X347 spoken countdown · issue 454 heading role', () => {
+  it('X347 (iOS SKM3Bicim.kalanSesli): the call countdown carries the unabbreviated spoken time beside the visible m:ss', () => {
+    const end = CALL.sonKararMs!
+    const h = draw(end - 125_000)
+    const m = /data-p18-countdown="true" aria-label="([^"]+)">([^<]+)</.exec(h)
+    expect(m, 'countdown with aria-label').not.toBeNull()
+    expect(m![1]).toBe(leftSpoken(125, 'en'))
+    expect(m![1]).toBe('2 minutes, 5 seconds')
+    expect(m![2]).toBe(leftText(125, 'en'))
+    expect(m![2]).toBe('2:05')
+  })
+  it('issue 454 (iOS SKKarneBasligi .isHeader): «Delta round» and its two table titles are headings, in body text', () => {
+    setLang('en')
+    const h = renderToStaticMarkup(createElement(P18ScorecardView, { scorecard: SRV.scenes.find((s) => s.ad === 'cagri')!.karne as Record<string, unknown>, open: true, w: EN }))
+    expect(h).toMatch(new RegExp(`role="heading" aria-level="3"><span class="min-w-0 break-words text-xs text-fg">${EN.t('p18.karne.baslik')}</span>`))
+    for (const k of ['p18.defter.okuma', 'p18.defter.piyasa']) expect(h, k).toContain(`<span class="break-words pt-1 text-xs text-fg" role="heading" aria-level="4">${EN.t(k)}</span>`)
   })
 })
 
