@@ -236,6 +236,9 @@ const REWORDED_408: readonly string[] = LANGS.flatMap((lang) =>
   ['boards.json kurulmamis', 'paket.json bos', 'paket.json hata.kapali', 'terminalScreen.json server.closed', 'growth.json week.notCounted', 'growth.json calendar.notCounted'].map((k) => `${lang}/${k}`),
 )
 
+// Web #501 (KARAR 167, Onay 231 line 12): the three generic closed lines take the iOS kabuk.kapi.ipucu bytes.
+const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json', 'growth.json', 'community.json'].map((f) => `${lang}/${f} server.closed`))
+
 // Web #214 (Server main 36933f6d): #332 EN mode names are proper nouns (Battle Royale) · #430 KARAR 172 position quote
 // labels start with a capital, poz.entryCumle keeps the in-sentence form · #136 KARAR 169 last-trade lock line poz.sonIslem.
 // Web #214 (iOS SureBirimi.gun + saat, KARAR 58 d): the far countdown form days + hours, common:sure.gunSaat.
@@ -383,7 +386,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118, REWORDED_287, REWORDED_408, REWORDED_214].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118, REWORDED_287, REWORDED_408, REWORDED_214, REWORDED_501].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }

@@ -24,7 +24,7 @@
   "wallet.provider.google": "Google",
   "server.asking": "Asking the game server…",
   "server.signedOut": "Connect your account with Apple or Google first.",
-  "server.closed": "The game server has this closed right now.",
+  "server.closed": "Closed right now",
   "server.offline": "OFFLINE · NOT CONNECTED",
   "server.malformed": "The game server's answer doesn't match this build. Nothing is shown.",
   "server.refused": "The game server refused: {{code}}.",

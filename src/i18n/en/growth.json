@@ -44,7 +44,7 @@
   "notify.closed": "Off · the web can't send notifications yet",
   "server.loading": "Asking the game server…",
   "server.signed-out": "The game server keeps this for a signed-in player. Nothing is counted in this browser.",
-  "server.closed": "The game server has this closed right now.",
+  "server.closed": "Closed right now",
   "server.offline": "The game server isn't answering. Nothing is shown until it does.",
   "server.malformed": "The game server's answer didn't match what this web build reads. Nothing is shown.",
   "server.refused": "The game server refused this request. Nothing is shown.",
