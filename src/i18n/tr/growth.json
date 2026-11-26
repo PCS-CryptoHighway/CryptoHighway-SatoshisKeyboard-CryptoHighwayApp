@@ -44,7 +44,7 @@
   "notify.closed": "Kapalı · web henüz bildirim gönderemiyor",
   "server.loading": "Oyun sunucusuna soruluyor…",
   "server.signed-out": "Oyun sunucusu bunu giriş yapmış bir oyuncu için tutar. Bu tarayıcıda hiçbir şey sayılmaz.",
-  "server.closed": "Oyun sunucusu bunu şu an kapalı tutuyor.",
+  "server.closed": "Şu an kapalı",
   "server.offline": "Oyun sunucusu yanıt vermiyor. Yanıt verene kadar hiçbir şey gösterilmez.",
   "server.malformed": "Oyun sunucusunun yanıtı bu web sürümünün okuduğuyla eşleşmedi. Hiçbir şey gösterilmiyor.",
   "server.refused": "Oyun sunucusu bu isteği reddetti. Hiçbir şey gösterilmiyor.",

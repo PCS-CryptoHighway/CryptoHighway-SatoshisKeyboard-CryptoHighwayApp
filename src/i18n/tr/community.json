@@ -73,7 +73,7 @@
   "vote.noResults": "Henüz sonuç yok: geçen haftanın oyları oyun sunucusundaki gerçek oyuncuların ağırlıklarıdır.",
   "server.waiting": "Oyun sunucusuna soruluyor…",
   "server.signed-out": "Giriş yapmış bir oyuncu gerekir: oyun sunucusu bunu yalnız bir hesaba gösterir.",
-  "server.closed": "Oyun sunucusunda henüz açık değil.",
+  "server.closed": "Şu an kapalı",
   "server.refused": "Oyun sunucusu reddetti ({{code}}).",
   "server.offline": "ÇEVRİMDIŞI · oyun sunucusu yanıt vermedi.",
   "server.malformed": "Oyun sunucusunun yanıtı okunamadı, bu yüzden hiçbir şey gösterilmiyor.",

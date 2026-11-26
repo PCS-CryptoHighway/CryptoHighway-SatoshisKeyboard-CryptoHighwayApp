@@ -79,7 +79,7 @@
   "vote.noResults": "No result yet: last week's votes are real players' weights from the game server.",
   "server.waiting": "Asking the game server…",
   "server.signed-out": "Needs a signed-in player: the game server shows this only to an account.",
-  "server.closed": "Not open on the game server yet.",
+  "server.closed": "Closed right now",
   "server.refused": "The game server said no ({{code}}).",
   "server.offline": "OFFLINE · the game server did not answer.",
   "server.malformed": "The game server's answer could not be read, so nothing is shown.",
