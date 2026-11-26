@@ -16,6 +16,7 @@ import { PatternSlot } from './patterns'
 import { hasRead } from './patterns/regime/karne'
 import { badgeCoin, readVisible as readBinary, stripCount, stripPair, pairText } from './patterns/BinaryParts'
 import { hasGuess } from './patterns/binary/karne'
+import { trainNow } from '../../core/clock'
 
 // TRAIN · the lesson player — the web twin of iOS `SKDersOynatici` (TI-2). The shell draws four parts and does not
 // know the pattern: 1 the lesson card (title · ⓘ · kind · promise · length · how it works) · 2 the round strip
@@ -203,11 +204,11 @@ const isBinaryCampaign = (c: Campaign, r: Round | null) => (r ? r.pattern === 'i
 // The clock ticks only in this line; at zero the player asks the server once.
 export function Countdown({ until, onDue, className = 'text-xs' }: { until: string; onDue?: () => void; className?: string }) {
   const end = Date.parse(until)
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
   const left = end - now
   useEffect(() => {
     if (!Number.isFinite(end)) return
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [end])
   const due = left <= 0

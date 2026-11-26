@@ -66,9 +66,9 @@ import {
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
-// a landed sk sha, not the moving origin/sk (an iOS landing turned this red on every web branch, 11-13: X200, X211/X210,
-// X216). 3870710f = X216 landed (web twin: w-x216-p18-hane). The next P18 web twin moves it.
-const REF = process.env.SK_IOS_P18_REF ?? '3870710f'
+// issue 502: iOS origin/sk again (the #214 P16 precedent): an iOS P18 landing turns this red until the web is re-transcribed
+// (parity debt stays visible). Was pinned at 3870710f (X216 landed; 11-13: X200, X211/X210, X216 turned the moving ref red).
+const REF = process.env.SK_IOS_P18_REF ?? 'origin/sk'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
@@ -106,17 +106,23 @@ describe(`T1 the pure gate = iOS probe sk_p18_akis_probe (iOS ${REF})`, () => {
     // choiceRecordCleared, flow/secim, Flow + P18Scorecard).
     // iOS 3870710f (X216 d2439be4): the probe's olusanMetni vectors, the P18-SAF olusanHanesi · olusanMetni and SKP18Sunum's
     // «This window» value are transcribed in w-x216-p18-hane (flow/sunum FORMING_DIGITS · formingText).
-    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('ca2d366f63e9')
-    expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('f80197080c19')
-    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('a54dd7f3006c')
+    // iOS origin/sk (issue 502): X224 (probe kisaAdet · alinanSatilan · pencereGecerli · fiyatBirimi · cipAlti, t9 `pencere`, the
+    // model's SKTrainAkisOlusanPenceresi, SKP18Sunum olcuSatirlari, SKP18Uclusu) is in w-x224-p18-pencere; issues 433 · 435 · 437
+    // (SKKalipAkis cagriKapandi, SKP18Sunum rozetSozu / defterSozu `cagriKapandi`) in w-502-saat-kapisi (Flow callClosed,
+    // flow/sunum badgeOf / bookText); X347 / X347b the countdown (leftText · leftSpoken); 443 · 446 SKP18PiyasaTablosu (FlowParts
+    // MarketTable: the badge wraps under, one natural-width grid); 445 the book (one grid, the unit never split); 454
+    // SKP18Karnesi (P18ScorecardView headings in the heading role).
+    expect(sha12(PROBE.slice(PROBE.indexOf('static func main()')))).toBe('ffd9f4bf8c65')
+    expect(sha12(T9.slice(T9.indexOf('static func main()')))).toBe('6f4f69d0bc08')
+    expect(sha12(/\/\/ P18-SAF:BAS[^\n]*\n([\s\S]*?)\/\/ P18-SAF:SON/.exec(PARTS)![1]!)).toBe('63de23efe148')
     const s = PARTS.indexOf('enum SKP18Sunum {')
-    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('4b68ea92304a')
+    expect(sha12(PARTS.slice(s, PARTS.indexOf('// MARK: - Fark şeridi', s)))).toBe('718d73411852')
     expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Fark şeridi')))).toBe('43aee019675a')
     const a = MODELS.indexOf('// MARK: - akis (P18)')
-    expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('73757ef1a5cc')
-    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('c45c7aa4bc5e')
-    expect(sha12(git('CryptoHighway/SK/Train/SKP18PiyasaTablosu.swift'))).toBe('3416d4e396da')
-    expect(sha12(git('CryptoHighway/SK/Train/SKP18Karnesi.swift'))).toBe('af0811560178')
+    expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('afc28af27db7')
+    expect(sha12(git('CryptoHighway/SK/Train/Kalip/SKKalipAkis.swift'))).toBe('5fb7c4bc30db')
+    expect(sha12(git('CryptoHighway/SK/Train/SKP18PiyasaTablosu.swift'))).toBe('d32713a72a4a')
+    expect(sha12(git('CryptoHighway/SK/Train/SKP18Karnesi.swift'))).toBe('f8ed5c74d3e5')
   })
   const win = 900_000
   const W0 = Math.floor(1_762_000_200_000 / win) * win

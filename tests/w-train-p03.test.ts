@@ -8,7 +8,7 @@
 //   B3 the drawn states, EN + TR, from Server-shaped answers: watching (tabs, triple, distance rows, grid, ROUND), OFFLINE
 //      (p03Izleme null), the call window (ENTRY LIMIT, countdown, three keys; 409 → one line), the scored call, PATHS NOT
 //      TAKEN, the character line, the scorecard section; another `cagri` lesson → the honest skeleton
-//   B4 doctrine: no request from the view, no literal colour, one chart, the window not locked by the local clock
+//   B4 doctrine: no request from the view, no literal colour, one chart, the keys shut only by the one gate (issue 502)
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -24,7 +24,7 @@ import { P03Scorecard, TRIPLE_ROLES, chartSymbol, countdownRatio, decisionPendin
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const IOS_REF = process.env.SK_IOS_REF ?? '2fdeb520' // iOS origin/sk 2fdeb520 = X192 landed (KARAR 154 a: the P03 distance vector at referans 96.13 → $0.53; P03 files equal to the branch sha 816a09ff); was 730bf32d at W-3
+const IOS_REF = process.env.SK_IOS_REF ?? 'origin/sk' // issue 502: iOS origin/sk again (P03 window gate, issues 432 · 435 · 500); was pinned at 2fdeb520 (X192), 730bf32d at W-3
 const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 const SOURCE = JSON.parse(readFileSync(join(ROOT, 'src/content/info/source.json'), 'utf8')) as { server: { commit: string } }
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8')
@@ -234,14 +234,14 @@ describe('B3 the drawn states', () => {
     expect(en).toMatch(/data-p03-left="true">0:4[12]</)
     const tr = render('tr', c)
     for (const s of ['GİRİŞ SINIRI', 'KIRILIM SEVİYESİ', '$64.250,50', 'ORT. HACİM · 20 MUM', 'HEMEN GİR', 'BEKLE', 'GEÇ', 'BEKLİYOR']) expect(tr, s).toContain(s)
-    // 409 WINDOW_CLOSED: the keys give way to one line (the server's word, never the local clock)
+    // 409 WINDOW_CLOSED: the keys give way to one line (the server's word)
     setLang('en')
     const closed = renderToStaticMarkup(createElement(CallWindow, { round: call, callSec: 60, candlesN: 20, closed: true, busy: false, failureLine: null, onDecide: () => {} }))
     expect(closed).toContain('The decision window has closed.')
     expect(closed).not.toContain('data-p03-go')
-    // the window is past its end on the local clock: still keys (only the server closes it), countdown at 0:00
+    // issue 502 (iOS issue 432 decision A): past `sonKararMs` on the Train clock the keys leave for the same line, countdown at 0:00
     const late = renderToStaticMarkup(createElement(CallWindow, { round: { ...call, visible: vis({ sonKararMs: NOW - 5000 }) }, callSec: 60, candlesN: 20, closed: false, busy: false, failureLine: null, onDecide: () => {} }))
-    expect(late).toContain('data-p03-go')
+    expect(late).not.toContain('data-p03-go')
     expect(late).toContain('>0:00<')
     expect([leftText(0.4), leftText(-3), leftText(59.01)]).toEqual(['0:01', '0:00', '1:00'])
     expect([countdownClass(30), countdownClass(61), countdownClass(null)]).toEqual(['text-gold', 'text-fg', 'text-fg'])
@@ -297,7 +297,7 @@ describe('B4 doctrine', () => {
     expect(view.match(/<TrainChart /g)).toHaveLength(1)
     // the view never subtracts the server's prices (KARAR 61): no `ust - …`, `price * …`, `/ 100`
     expect(view).not.toMatch(/(\.top|\.bottom|\.price|ust|alt|seviye)\)?\s*[-+*/]\s*[\w(]|\/\s*100\b/)
-    // the window is not locked by the local clock: the keys hang on `busy` and the server's 409 only
+    // the keys are never greyed by the countdown: they hang on `busy`; the window gate removes them (`windowShut`, issue 502)
     expect(view).toMatch(/disabled=\{busy\} onClick=\{\(\) => onDecide\(GO\)\}/)
     expect(view).not.toMatch(/disabled=\{[^}]*left/)
   })

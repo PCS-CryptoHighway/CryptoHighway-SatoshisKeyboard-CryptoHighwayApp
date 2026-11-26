@@ -17,6 +17,7 @@ import { P01Key, RoundTrail, p01Button, priceText, roundTrail } from './P01Parts
 import { p11PreviewStep } from './P11'
 import { P12ClosedTicket, P12DecisionPair, P12LastRound, P12OpenTicket, P12PreviewRows, closedTicket, decisionAnswer, lastRound, lastRoundLine, openState, openTicket, pairOpen, previewLines, previewNote, previewState, type OpenState } from './P12Parts'
 import { StatusLine, chartLines, count, num, p11Words, runningRound, tpSlLevels, useOnScreen, visibleOf } from './shared'
+import { trainNow } from '../../../../core/clock'
 
 // P12 `tp-sl-tur` (kip by the constants `SL_ATR` ∧ `TP_KAT` ∧ `ELLE_KAPANIS` = 1, the others' names absent; kip.ts) — the web
 // twin of iOS SKKalipTpSlTur's P12 kip (I-P12a; pilot P12-T067 «Loss mirror»). The player OPENS the round with no choice (`{}`;
@@ -52,7 +53,7 @@ export function P12({ lesson, campaign, player }: PatternProps) {
   const [decisionFailure, setDecisionFailure] = useState<TrainFailure | null>(null)
   const [offlineAnswer, setOfflineAnswer] = useState(false)
   const [toast, setToast] = useState<TrainToastContent | null>(null)
-  const [now, setNow] = useState(() => Date.now())
+  const [now, setNow] = useState(() => trainNow())
 
   useEffect(() => {
     setPreview(null)
@@ -101,7 +102,7 @@ export function P12({ lesson, campaign, player }: PatternProps) {
   const ticking = running != null && g?.girisMs != null
   useEffect(() => {
     if (!ticking) return
-    const id = setInterval(() => setNow(Date.now()), 1000)
+    const id = setInterval(() => setNow(trainNow()), 1000)
     return () => clearInterval(id)
   }, [ticking])
 

@@ -1,14 +1,14 @@
-import { setServerOffset } from '../core/clock'
+import { setServerOffset, setTrainOffset } from '../core/clock'
 import { startCrowdPresence } from '../store/crowd'
 import { useServer } from '../store/server'
 import { holdPoll } from './poll'
 import { getSession, subscribeSession } from './session'
-import { fetchBootstrap, fetchNotices, fetchServerTime, fetchSourceTrail, fetchUnreadCount, type ServerTime } from './sk'
+import { fetchBootstrap, fetchNotices, fetchServerTime, fetchSourceTrail, fetchUnreadCount, wallEpochMs, type ServerTime } from './sk'
 import { onFrame, wantTopic } from './ws'
 
 // What the game keeps in step with the server for the whole visit (main.tsx). Public answers come at once; what
 // needs a player waits for a session (W3) and starts by itself when one arrives.
-//   GET /sk/time         → the game clock's offset (core/clock.ts), every 10 minutes
+//   GET /sk/time         → the game clock's offset and the Train clock's wall offset (core/clock.ts), every 10 minutes
 //   GET /sk/bootstrap    → which SK surfaces the server has open, every 5 minutes
 //   GET /sk/kaynak-izi   → the source trail, once, and again every hour
 //   WS presence          → the online count (store/crowd.ts), with the server as crowd source
@@ -25,17 +25,26 @@ export const OFFSET_NOISE_MS = 250
 export function offsetFrom(time: ServerTime, sentAt: number, receivedAt: number): number {
   return time.epochMs + (receivedAt - sentAt) / 2 - receivedAt
 }
+// iOS issue 500 (SKOyunSaati.hizala → trainSaat): the same answer's WALL instant `epochMs − saatOfsetMs` against this browser's.
+export function wallOffsetFrom(time: ServerTime, sentAt: number, receivedAt: number): number {
+  return wallEpochMs(time) + (receivedAt - sentAt) / 2 - receivedAt
+}
+// One noise rule for both clocks: an offset under OFFSET_NOISE_MS is the round trip, not a wrong clock.
+export const denoised = (ms: number) => (Math.abs(ms) >= OFFSET_NOISE_MS ? ms : 0)
 
 async function measureTime(signal: AbortSignal) {
   const sentAt = Date.now()
   const r = await fetchServerTime(signal)
   if (!r.ok) return r
-  const offset = offsetFrom(r.data, sentAt, Date.now())
+  const receivedAt = Date.now()
+  const offset = offsetFrom(r.data, sentAt, receivedAt)
   const before = useServer.getState().offsetMs
   if (before == null || Math.abs(offset - before) >= OFFSET_NOISE_MS) {
     useServer.setState({ offsetMs: Math.round(offset) })
-    setServerOffset(Math.abs(offset) >= OFFSET_NOISE_MS ? offset : 0)
+    setServerOffset(denoised(offset))
   }
+  // The Train clock follows every answer (a presenter offset moves `epochMs`, never the wall instant).
+  setTrainOffset(denoised(wallOffsetFrom(r.data, sentAt, receivedAt)))
   return r
 }
 
