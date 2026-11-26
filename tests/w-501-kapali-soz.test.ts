@@ -18,7 +18,7 @@ const git = (path: string): string => {
 }
 const FILES = ['account', 'growth', 'community'] as const
 
-describe('#501 server.closed = iOS kabuk.kapi.ipucu, byte for byte', () => {
+describe('#501 server.closed + gift.h2oClosed = iOS kabuk.kapi.ipucu, byte for byte', () => {
   for (const l of ['en', 'tr'] as const) {
     it(`${l}: account · growth · community server.closed are the iOS SKKabuk bytes`, () => {
       const strings = git(`CryptoHighway/Localization/${l}.lproj/SKKabuk.strings`)
@@ -29,6 +29,8 @@ describe('#501 server.closed = iOS kabuk.kapi.ipucu, byte for byte', () => {
         const web = (JSON.parse(readFileSync(join(ROOT, `src/i18n/${l}/${f}.json`), 'utf8')) as Record<string, string>)['server.closed']
         expect(Buffer.from(web, 'utf8').equals(iosBytes), `${l}/${f}.json server.closed ${JSON.stringify(web)} ≠ iOS ${JSON.stringify(ios)}`).toBe(true)
       }
+      const gift = (JSON.parse(readFileSync(join(ROOT, `src/i18n/${l}/growth.json`), 'utf8')) as Record<string, string>)['gift.h2oClosed']
+      expect(Buffer.from(gift, 'utf8').equals(iosBytes), `${l}/growth.json gift.h2oClosed ${JSON.stringify(gift)} ≠ iOS ${JSON.stringify(ios)}`).toBe(true)
     })
   }
 })

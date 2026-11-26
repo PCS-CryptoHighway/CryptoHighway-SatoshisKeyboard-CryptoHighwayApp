@@ -237,7 +237,7 @@ const REWORDED_408: readonly string[] = LANGS.flatMap((lang) =>
 )
 
 // Web #501 (KARAR 167, Onay 231 line 12): the three generic closed lines take the iOS kabuk.kapi.ipucu bytes.
-const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json', 'growth.json', 'community.json'].map((f) => `${lang}/${f} server.closed`))
+const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json', 'growth.json', 'community.json'].map((f) => `${lang}/${f} server.closed`)).concat(LANGS.map((lang) => `${lang}/growth.json gift.h2oClosed`))
 
 // Web #214 (Server main 36933f6d): #332 EN mode names are proper nouns (Battle Royale) · #430 KARAR 172 position quote
 // labels start with a capital, poz.entryCumle keeps the in-sentence form · #136 KARAR 169 last-trade lock line poz.sonIslem.

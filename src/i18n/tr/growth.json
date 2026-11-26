@@ -119,7 +119,7 @@
   "gift.refused.NOT_FRIEND": "Hediyeler yalnız arkadaşlar arasında geçer: gönderenine döndü.",
   "gift.refused.ACCOUNT_REQUIRED": "Önce oyun hesabını oluştur.",
   "gift.h2oTitle": "H2O HEDİYE ET",
-  "gift.h2oClosed": "H2O hediye etmek oyun sunucusunda henüz açık değil.",
+  "gift.h2oClosed": "Şu an kapalı",
   "notify.bell.aria": "Bildirimler, {{count}} okunmamış",
   "notify.bell.title": "BİLDİRİMLER · ÜRÜNDE WEB PUSH",
   "notify.bell.empty": "Henüz bir şey yok. Ödüller, yaklaşan likidasyonlar ve ilk 100'deki yerin için haber alırsın.",
