@@ -12,6 +12,7 @@ import { TERMINAL_SOURCE, useServerTerminal, verifyServerRecord } from '../../st
 import { serverRefusal } from './OrderPanel'
 import { closeReasonKey } from '../serverLabels'
 import { currentLang } from '../../i18n/lang'
+import { printedTone } from '../../theme/yon'
 
 // Every close reason has its label: the Server's `terminal:sebep.*`, Strike's own timer line (serverLabels.ts).
 
@@ -59,9 +60,9 @@ function LocalTradeHistory() {
                   <td className="py-1.5">
                     ${fmtPrice(trade.entryPrice, currentLang())} → ${fmtPrice(trade.exitPrice, currentLang())}
                   </td>
-                  <td className={`py-1.5 text-right ${trade.pnlNet < 0 ? 'text-ember' : 'text-data'}`}>
+                  <td className={`py-1.5 text-right ${printedTone(fmtSignedUsd(trade.pnlNet, currentLang()))}`}>
                     {fmtSignedUsd(trade.pnlNet, currentLang())}
-                    <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
+                    <div className={`text-[10px] ${printedTone(fmtPct(trade.pnlPct, currentLang()))}`}>{fmtPct(trade.pnlPct, currentLang())}</div>
                   </td>
                   <td className="py-1.5 text-right">{trade.waived ? t('history.gifted') : fmtUsd(trade.costs.total, currentLang())}</td>
                   <td className="py-1.5 text-[10px] text-amber-dim">{t('history.local')}</td>
@@ -171,9 +172,9 @@ function ServerTradeHistory() {
                       <div className="text-[10px] text-amber-dim">{t(closeReasonKey(trade.reason))}</div>
                     </td>
                     <td className="py-1.5">{entryExit(trade)}</td>
-                    <td className={`py-1.5 text-right ${trade.pnlNetUsd < 0 ? 'text-ember' : 'text-data'}`}>
+                    <td className={`py-1.5 text-right ${printedTone(fmtSignedUsd(trade.pnlNetUsd, currentLang()))}`}>
                       {fmtSignedUsd(trade.pnlNetUsd, currentLang())}
-                      <div className="text-[10px]">{fmtPct(trade.pnlPct, currentLang())}</div>
+                      <div className={`text-[10px] ${printedTone(fmtPct(trade.pnlPct, currentLang()))}`}>{fmtPct(trade.pnlPct, currentLang())}</div>
                     </td>
                     {/* A gift paid these costs (First Strike); they were real and are shown (no fee forgiveness, KARAR 3 + 10). */}
                     <td className="py-1.5 text-right">

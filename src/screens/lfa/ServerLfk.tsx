@@ -24,6 +24,7 @@ import { PriceChart } from '../terminal/PriceChart'
 import { currentLang } from '../../i18n/lang'
 import { fmtAgoT } from '../../i18n/ago'
 import { activeDescribe, rarityLabel, serverPassiveText, serverSecondaryText } from './lfaText'
+import { printedTone } from '../../theme/yon'
 
 // The LFK page for a signed-in player: everything here is the game server's (W8). Items, loadout, runs and the
 // board are your game account's; a focus session's bankroll, battery and trades go through the server's terminal.
@@ -445,7 +446,7 @@ export function ServerFocusSession({ me }: { me: LfkMe }) {
                 <p className="text-ember">{t('m4:focus.resultVoid', { reason: res.voidReason ?? '—' })}</p>
               ) : (
                 <>
-                  <p className={`text-lg font-bold ${res.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>
+                  <p className={`text-lg font-bold ${printedTone(fmtPct(res.pnlPct, currentLang()))}`}>
                     {fmtUsd(res.equityEndP1x / 100, currentLang())} ({fmtPct(res.pnlPct, currentLang())})
                   </p>
                   <p className="flex items-center gap-1.5">

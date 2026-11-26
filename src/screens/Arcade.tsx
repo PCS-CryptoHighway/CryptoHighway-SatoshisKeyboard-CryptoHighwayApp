@@ -40,6 +40,7 @@ import type { Answer } from '../store/sunucu/ekonomi'
 import { ServerLine } from './forge/ServerLine'
 import { CLOSED_DESK, failedKey, historyCell, keysOpen, marketName, poolMinutes, runningRound, settledEffect, streakOfAnswer, stripOf } from './arcadeView'
 import { currentLang } from '../i18n/lang'
+import { printedTone } from '../theme/yon'
 
 // W-5 (DERSLER KARAR 135 b): the Arcade as the game server keeps it (store/sunucu/arcade.ts). Pools, rounds, entries,
 // results and today's board are /sk/arcade's answers; an entry is one POST of the round on the screen. X91: the cards are
@@ -557,7 +558,7 @@ export function Arcade() {
                         <span className="min-w-0 truncate">
                           <span className="text-amber-dim">{r.rank === 1 ? '♛' : `#${r.rank}`}</span> {r.handle}
                         </span>
-                        <span className={r.profit >= 0 ? 'text-data' : 'text-ember'}>{fmtSignedUsd(r.profit, currentLang())}</span>
+                        <span className={printedTone(fmtSignedUsd(r.profit, currentLang()))}>{fmtSignedUsd(r.profit, currentLang())}</span>
                       </li>
                     ))}
                   </ol>

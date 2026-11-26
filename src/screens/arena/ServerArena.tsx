@@ -35,6 +35,7 @@ import { ArenaHeader, PnlBar, TradeKeys, useTradeKeys, type TradeAction } from '
 import { currentLang } from '../../i18n/lang'
 import { fmtAgoT } from '../../i18n/ago'
 import { ordinal } from '../../i18n/ordinal'
+import { printedTone } from '../../theme/yon'
 
 // The arena for a signed-in player with the server crowd (W8): real players only. The queue shows the real wait,
 // the real window and the real count of players waiting; with nobody else there it says so and waits (no bot ever
@@ -346,7 +347,7 @@ function LiveRoyale({ royale, now }: { royale: RoyaleView; now: number }) {
               {s.out ? `#${s.place ?? '—'}` : `${i + 1}.`} {s.you ? t('royale.you') : s.handle || t('royale.aPlayer')}
               {s.keyboard && <span className="ml-1 text-[10px] font-normal text-amber-faint">{seatKeyboardText(s.keyboard, t)}</span>}
             </span>
-            <span className={s.out ? '' : (s.pnlPct ?? 0) >= 0 ? 'text-data' : 'text-ember'}>{s.out ? t('m4:royale.server.out', { place: s.place ?? '—' }) : s.pnlPct != null ? fmtPct(s.pnlPct, currentLang()) : '…'}</span>
+            <span className={s.out ? '' : s.pnlPct != null ? printedTone(fmtPct(s.pnlPct, currentLang())) : 'text-data'}>{s.out ? t('m4:royale.server.out', { place: s.place ?? '—' }) : s.pnlPct != null ? fmtPct(s.pnlPct, currentLang()) : '…'}</span>
           </li>
         ))}
       </ul>

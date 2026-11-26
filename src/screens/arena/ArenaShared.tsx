@@ -13,6 +13,7 @@ import type { Position } from '@ch/sk-core/rules/perps'
 import type { ArenaMe, M4Board } from '../../api/m4'
 import { useGame, utcDayKey } from '../../store/store'
 import { currentLang } from '../../i18n/lang'
+import { printedTone } from '../../theme/yon'
 
 export type TradeAction = 'long' | 'short' | 'close'
 
@@ -179,7 +180,7 @@ export function PnlBar({ label, pct, scale, you, leading, tier }: { label: strin
           <span className="truncate">{label}</span>
           {leading && <span className="shrink-0 rounded-sm bg-amber px-1 text-[9px] font-bold tracking-[0.1em] text-ink">{t('pnl.leading')}</span>}
         </span>
-        <b className={`shrink-0 tabular-nums ${pct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(pct, currentLang())}</b>
+        <b className={`shrink-0 tabular-nums ${printedTone(fmtPct(pct, currentLang()))}`}>{fmtPct(pct, currentLang())}</b>
       </div>
       <div className="relative mt-1 h-3 overflow-hidden rounded-full bg-panel-2">
         <div className="absolute inset-y-0 left-1/2 w-px bg-amber-dim" />

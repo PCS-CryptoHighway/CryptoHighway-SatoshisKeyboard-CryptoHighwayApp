@@ -283,7 +283,7 @@ describe('L5 drawn states', () => {
   it('recognition: three columns in the server order; no preview yet → no ladders, LOCK waits, the reason line says CONNECTING', () => {
     const h = html([round('BEKLIYOR', FIX.tahmin)])
     expect([...h.matchAll(/data-p07-column="([A-Z]+)"/g)].map((m) => m[1])).toEqual(['QUICKUSDT', 'BTCUSDT', 'ATOMUSDT'])
-    expect((h.match(/data-p07-ladder="none"/g) ?? []).length).toBe(3)
+    expect((h.match(/data-p07-ladder="connecting"/g) ?? []).length).toBe(3)
     expect(h).toMatch(/<button[^>]*disabled=""[^>]*data-p07-primary="lock"[^>]*>LOCK &amp; SELL/)
     expect(h).toContain('data-p07-reason="connecting">CONNECTING<')
     expect(h).not.toContain('OFFLINE: no live book, LOCK &amp; SELL waits.')

@@ -26,6 +26,7 @@ import { useGame, utcDayKey } from '../../store/store'
 import { useTerminal } from './terminalStore'
 import { currentLang } from '../../i18n/lang'
 import { fmtAgoT } from '../../i18n/ago'
+import { printedTone } from '../../theme/yon'
 
 // A row the generators made carries a keyboard; a row from the game server carries what the server says the player
 // holds now (`live`, S2-b'): live · flat · hidden, the open position, whether it may be copied.
@@ -302,7 +303,7 @@ export function BoardPanel() {
                   {player && <span className={`relative shrink-0 text-[10px] ${held ? (held.side === 'long' ? 'text-data' : 'text-ember') : 'text-amber-faint'}`}>
                     {held ? `${held.side === 'long' ? '↑' : '↓'} ${held.market}` : t('terminal:tahta.flat')}
                   </span>}
-                  <span className={`relative w-14 shrink-0 text-right ${row.pnlPct >= 0 ? 'text-data' : 'text-ember'}`}>{fmtPct(row.pnlPct, currentLang())}</span>
+                  <span className={`relative w-14 shrink-0 text-right ${printedTone(fmtPct(row.pnlPct, currentLang()))}`}>{fmtPct(row.pnlPct, currentLang())}</span>
                 </button>
                 {expanded && player && detail(player, held)}
                 {expanded && !player && row.live?.state && serverDetail(row)}
@@ -346,7 +347,7 @@ export function BoardPanel() {
           <div className="flex items-center gap-2 tabular-nums">
             <span className="w-14 font-bold text-amber">#{fmtInt(board.you.rank, currentLang())}</span>
             <span className="min-w-0 flex-1 truncate font-bold">{board.you.handle}</span>
-            <span className={board.you.pnlPct >= 0 ? 'text-data' : 'text-ember'}>{fmtPct(board.you.pnlPct, currentLang())}</span>
+            <span className={printedTone(fmtPct(board.you.pnlPct, currentLang()))}>{fmtPct(board.you.pnlPct, currentLang())}</span>
           </div>
         ) : (
           wallet ? <p className="text-amber-dim">{t('board.placing')}</p> : <AccountGate line={t('board.connect')} framed={false} className="text-xs" />
