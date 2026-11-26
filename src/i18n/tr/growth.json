@@ -53,7 +53,6 @@
   "invite.title": "Birini klavyeye getir",
   "invite.qr": "QR kodu",
   "invite.section": "DAVET",
-  "invite.yourLink": "BAĞLANTIN · HENÜZ CANLI DEĞİL",
   "invite.linkWhat": "Davet bağlantısı",
   "invite.copyLink": "Bağlantıyı kopyala",
   "invite.rule": "Arkadaşın oynamaya başladığı an ikiniz de {{gold}} gold kazanırsınız. Yalnız kaydolmak bir şey kazandırmaz; hiç oynamayan bir bot da hiçbir şey kazanmaz.",

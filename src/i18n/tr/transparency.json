@@ -43,7 +43,6 @@
   "emission.supplySpan": "~{{years}} yıl ({{days}} gün)",
   "emission.noFloor": "Asla “$1 tabanı garanti” demeyiz. Gelirin yetmediği bir günde fark dolaşımda kalır ve o gün bu sayfada kalır.",
   "eyebrowLive": "ŞEFFAFLIK",
-  "serverOnly": "Bu rakamlar oyun sunucusunun defterinden gelir; bu web sürümü onu henüz okumuyor, bu yüzden sayı gösterilmez.",
   "leadLedger": "Oyunun kendi defteri, gün gün: oyuncuların ne yatırdığı, ne geri döndüğü, ne basılıp ne yakıldığı. Her sayı oyun sunucusunun defter satırlarının toplamıdır.",
   "phase3": "Bu altısı geri alım tasarımına ait (Aşama 3). Oyunun defteri bunları henüz taşımıyor, bu yüzden sayı gösterilmez.",
   "ledger.today": "BUGÜN · HÂLÂ SÜRÜYOR",

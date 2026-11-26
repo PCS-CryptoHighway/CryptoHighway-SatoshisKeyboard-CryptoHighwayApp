@@ -168,7 +168,15 @@ const DELETED_X117: Readonly<Record<string, readonly string[]>> = {
   'tr/fx.json': ['cutoff.landed'],
   'tr/growth.json': ['notify.on'],
 }
-const silinen = (lang: string, f: string): readonly string[] => [...(DELETED_X106[`${lang}/${f}`] ?? []), ...(DELETED_X117[`${lang}/${f}`] ?? [])]
+// #521 Tablo B2 · B6 · A12 (KARAR 167, dayanak S4): three call-less keys (src · tests · iOS · Server use 0, measured) leave EN + TR.
+const DELETED_521: Readonly<Record<string, readonly string[]>> = Object.fromEntries(
+  LANGS.flatMap((lang) => [
+    [`${lang}/inventory.json`, ['cosmetics.notRead']],
+    [`${lang}/transparency.json`, ['serverOnly']],
+    [`${lang}/growth.json`, ['invite.yourLink']],
+  ]),
+)
+const silinen = (lang: string, f: string): readonly string[] => [...(DELETED_X106[`${lang}/${f}`] ?? []), ...(DELETED_X117[`${lang}/${f}`] ?? []), ...(DELETED_521[`${lang}/${f}`] ?? [])]
 const baseOrder = (lang: string, f: string, keys: string[]): string[] => {
   const k = DEDUPED_349[`${lang}/${f}`]
   const gone = silinen(lang, f)
@@ -240,6 +248,8 @@ const REWORDED_408: readonly string[] = LANGS.flatMap((lang) =>
 const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json', 'growth.json', 'community.json'].map((f) => `${lang}/${f} server.closed`)).concat(LANGS.map((lang) => `${lang}/growth.json gift.h2oClosed`))
   // #521 A1 (KARAR 167): the Streak notifications row takes the same bytes; w-501-kapali-soz pins the text.
   .concat(LANGS.map((lang) => `${lang}/growth.json notify.closed`))
+  // #521 Tablo B9 · B10 · B11 (KARAR 57, 167 a e): bound to bytes already in the catalog; w-501-kapali-soz pins them.
+  .concat(LANGS.flatMap((lang) => ['coins.json none', 'community.json council.noKeyboards', 'community.json vote.keysNotInGame'].map((k) => `${lang}/${k}`)))
 
 // Web #214 (Server main 36933f6d): #332 EN mode names are proper nouns (Battle Royale) · #430 KARAR 172 position quote
 // labels start with a capital, poz.entryCumle keeps the in-sentence form · #136 KARAR 169 last-trade lock line poz.sonIslem.
@@ -414,7 +424,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
         expect(Object.keys(now).filter((k) => (k in was || !ADDED_X78(f, k)) && !(f === 'account.json' && (ADDED_349.includes(k) || ADDED_360.includes(k) || ADDED_362.includes(k) || ADDED_435.includes(k))) && !ADDED_252[`${lang}/${f}`]?.includes(k) && !ADDED_386[`${lang}/${f}`]?.includes(k) && !ADDED_467[`${lang}/${f}`]?.includes(k) && !ADDED_287[`${lang}/${f}`]?.includes(k) && !ADDED_408[`${lang}/${f}`]?.includes(k) && !ADDED_214[`${lang}/${f}`]?.includes(k) && !ADDED_X73[`${lang}/${f}`]?.includes(k)), `${lang}/${f}`).toEqual(baseOrder(lang, f, Object.keys(was)))
         for (const [k, v] of Object.entries(was)) {
           if (silinen(lang, f).includes(k)) {
-            expect(now[k], `${lang}/${f} ${k} (X106/X117 deleted)`).toBeUndefined()
+            expect(now[k], `${lang}/${f} ${k} (X106/X117/#521 deleted)`).toBeUndefined()
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)

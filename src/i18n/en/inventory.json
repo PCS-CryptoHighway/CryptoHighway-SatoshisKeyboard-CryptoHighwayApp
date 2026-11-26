@@ -60,7 +60,6 @@
   "cosmetics.unknownKind": "Not in this build's catalogue",
   "cosmetics.serial": "No. {{serial}}",
   "cosmetics.more": "Showing the first 100.",
-  "cosmetics.notRead": "This web build doesn't read your cosmetics from the game server yet. Every pack opening, cosmetics included, is listed on the Packs screen.",
   "cosmetics.toPacks": "Open Packs",
   "action.equip": "Equip",
   "action.forgeIt": "Reforge it",

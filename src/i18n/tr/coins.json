@@ -2,7 +2,7 @@
   "header.kicker": "COIN",
   "header.title": "Canlı fiyat masası",
   "header.lead": "Coin sıradan bir eşyadır. İlk coin canlı fiyat masasından gelir: oyun, emir defterinin dışında, canlı fiyattan %0,1 ücretle alır ya da satar. Defter yalnız gerçek oyuncuların emirlerini gösterir.",
-  "none": "Oyun sunucusunda henüz coin piyasası yok.",
+  "none": "Henüz coin piyasası yok.",
   "holding": "Elinde {{amount}} {{coin}} var",
   "holdingFree": "{{amount}} satışa serbest",
   "book": "DEFTER",

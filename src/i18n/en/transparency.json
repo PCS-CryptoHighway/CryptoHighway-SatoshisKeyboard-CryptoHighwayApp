@@ -43,7 +43,6 @@
   "emission.supplySpan": "~{{years}} years ({{days}} days)",
   "emission.noFloor": "We never say “the $1 floor is guaranteed”. On a day revenue falls short, the difference stays in circulation and the day stays on this page.",
   "eyebrowLive": "TRANSPARENCY",
-  "serverOnly": "These figures come from the game server's ledger; this web build doesn't read it yet, so no number is shown.",
   "leadLedger": "The game's own ledger, day by day: what players staked, what came back, what was minted and burned. Every number is a sum of the game server's ledger rows.",
   "phase3": "These six belong to the buyback design (Phase 3). The game's ledger doesn't carry them yet, so no number is shown.",
   "ledger.today": "TODAY · STILL RUNNING",

@@ -2,7 +2,7 @@
   "header.kicker": "COINS",
   "header.title": "Live price desk",
   "header.lead": "Coins are ordinary items. Your first coin comes from the live price desk: the game buys or sells at the live price, outside the order book, for a 0.1% fee. The book shows real players' orders only.",
-  "none": "The game server has no coin market yet.",
+  "none": "No coin markets yet.",
   "holding": "You hold {{amount}} {{coin}}",
   "holdingFree": "{{amount}} free to sell",
   "book": "BOOK",
