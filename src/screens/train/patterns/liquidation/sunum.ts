@@ -6,6 +6,7 @@
 // server's (S-P08 `gorunurDurum` and preview); the client formats and places them. The gauge ratio is a drawing place
 // (distance over the server's scale), the slider value a stepped touch place.
 import { fmtLeverageText, fmtNumber, fmtPercent, type MoneyLang } from '@ch/sk-core/core/format'
+import type { FeedStatus } from '../../../../sim/prices'
 import { readPreview as readPreviewShape, readVisible as readVisibleShape } from '../../../../api/train/tasfiye'
 import type { TasfiyeGorunurDurum, TasfiyeOnizlemeDto } from '../../../../api/train-sozlesme'
 import { i18n } from '../../../../i18n'
@@ -100,6 +101,18 @@ export const closeBody = () => ({ islem: 'kapat' })
 export const liveOf = (g: Visible) => g.markFiyat != null && g.sonIslem != null && g.mesafe != null && g.uyari != null && g.kzNetP1x != null && g.ucretP1x != null
 // The live badge: an open position's perp fields say it; without a position the preview snapshot says nothing (null).
 export const liveBadge = (g: Visible | null): boolean | null => (g ? liveOf(g) : null)
+
+// KARAR 97 Ek 1 · X252 (iOS SKP08Saf.canli, c1b3ef3f + 30561428): the badge tells the state of the NUMBER ON SCREEN, never
+// null (the spot feed feeds no number here). Open position → the 1 s perp fields: live, offline when a `GET /sefer` read
+// failed (the row dims on the same gate). No position → the strip's «LAST» is the matching open preview's snapshot: on
+// screen → LAST TRADE (no pulse) · preview came without perp data, could not be read, or cannot be asked → OFFLINE · on its
+// way → CONNECTING.
+export function p08Badge(o: { g: Visible | null; readFailed: boolean; matched: { canli: unknown } | null; previewFailed: boolean; requestable: boolean }): FeedStatus {
+  if (o.g) return liveOf(o.g) && !o.readFailed ? 'live' : 'offline'
+  if (o.matched?.canli != null) return 'lastTrade'
+  if (o.matched != null || o.previewFailed || !o.requestable) return 'offline'
+  return 'connecting'
+}
 
 // ── readers (Server S-P08 schemas, generated) + what iOS refuses on top ─────────────────────────────────────────────
 const obj = (v: unknown): Record<string, unknown> | null => (v != null && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null)

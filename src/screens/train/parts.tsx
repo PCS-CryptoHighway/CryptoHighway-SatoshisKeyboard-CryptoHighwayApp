@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import type { FeedStatus } from '../../sim/prices'
 import { fmtNumber, fmtSignedUsd, fmtUsd, type MoneyLang } from '@ch/sk-core/core/format'
 import { Info } from '../../components/info/Info'
 import { INFO, type InfoId } from '../../content/info'
@@ -144,6 +145,32 @@ export function useTrainWords() {
 
 // Round and campaign badge tones: an open round live, a waiting one amber, an ended one dim; misses and VOID are not
 // the player's error (KARAR 9b) → dim, never red. A bust campaign is red.
+// X275 (iOS SKTrainRolSunum.turSirasi, orkestra b194c933): the n of «ROUND n / target» is the round the player is IN —
+// finished rounds (the server's `bitenTur`, KAPANDI only) + 1 while one is running (ACIK or BEKLIYOR alike: a P07 guess
+// round and a P05 signal round open BEKLIYOR); missed / VOID rounds are not counted; never past the target (539 D2 «6 / 5»).
+export function turSirasi(finished: number, running: boolean, target: number | null): number {
+  const n = Math.max(0, finished) + (running ? 1 : 0)
+  return target == null ? n : Math.min(n, target)
+}
+
+// X275 (iOS SKTrainRolSunum.karneTurNo): a closed round's scorecard number from the SAME rule as the strip — the KAPANDI
+// rounds up to and including it. Not `round.seq`: the server's `sira = max + 1`, a VOID round spends a seq too.
+export const karneTurNo = (closedSeqs: readonly number[], seq: number, target: number | null): number =>
+  turSirasi(closedSeqs.filter((s) => s <= seq).length, false, target)
+
+// KARAR 97 Ek 1 · X252 (iOS `preference(key: SKKalipCanliDurumu)`): a pattern tells the player's live badge the state of
+// the NUMBER ON ITS SCREEN (live · lastTrade · connecting · offline); null = the pattern has no number on screen and the
+// badge reads the feed. The player owns the state; a pattern only reports it while it is mounted (unmount → null, so an
+// old round's LIVE is never carried).
+export const PatternBadgeContext = createContext<(s: FeedStatus | null) => void>(() => {})
+export function usePatternBadge(s: FeedStatus | null) {
+  const set = useContext(PatternBadgeContext)
+  useEffect(() => {
+    set(s)
+    return () => set(null)
+  }, [s, set])
+}
+
 export const roundTone = (s: RoundState) => (s === 'ACIK' ? 'on' : s === 'BEKLIYOR' ? 'amber' : 'dim') as 'on' | 'amber' | 'dim'
 export const campaignTone = (s: CampaignState) => (s === 'ACIK' ? 'on' : s === 'IFLAS' ? 'loss' : 'dim') as 'on' | 'loss' | 'dim'
 

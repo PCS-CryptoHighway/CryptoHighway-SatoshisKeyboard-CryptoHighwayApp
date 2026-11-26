@@ -16,6 +16,7 @@
 // card number = SKTrainRolSunum.karneTurNo, not tur.sira — VOID spends a sira) landed on iOS only and rewrote the P07-SAF
 // block's `tur` doc line, so the pin went red on the web base 6148e2ec. The web is that ref's twin; the X275 web twin
 // (strip counter + card number) is open parity work. Re-transcribe → move this pin.
+// X334 twin landed: the web mirrors iOS 727bfc7a (X302 + X252 + X275); the pin moved there.
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -31,7 +32,8 @@ import { Scorecard } from '../src/screens/train/scorecard/Scorecard'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_P07_REF ?? '55264499'
+// X334: iOS 727bfc7a carries X275 566bc9b7 (the card number follows the strip's rule, karneTurNo) — the web twin landed here.
+const REF = process.env.SK_IOS_P07_REF ?? '727bfc7a'
 const git = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })
@@ -104,7 +106,7 @@ describe('K2 the iOS guard TR expectations and its inline cases', () => {
     expect(sha12(GUARD.slice(i, j))).toBe('21e14bef557d')
     const saf = /\/\/ P07-SAF:BAS\n([\s\S]*?)\/\/ P07-SAF:SON/.exec(SAF)
     expect(saf).not.toBeNull()
-    expect(sha12(saf![1]!)).toBe('2de25a5fe117')
+    expect(sha12(saf![1]!)).toBe('e6d0f6c64ce4')
   })
   const en1 = () => book(FIX.turlar[0]!, 'en')
   const tr1 = () => book(FIX.turlar[0]!, 'tr')

@@ -25,6 +25,10 @@ export function StatusBadge({ status }: { status: FeedStatus }) {
   if (status === 'lastTrade') {
     return <span className="rounded-sm border border-line px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-dim">{t('terminalScreen:feed.lastTrade')}</span>
   }
+  // X302 (iOS SKCanliRozeti.baglaniyor, Server rozet.json `baglaniyor`): before the first answer — muted, no pulse.
+  if (status === 'connecting') {
+    return <span className="px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-faint" data-feed-state="connecting">{t('terminalScreen:feed.connecting')}</span>
+  }
   return <span className="px-1.5 py-0.5 text-[10px] tracking-[0.2em] text-amber-faint">…</span>
 }
 

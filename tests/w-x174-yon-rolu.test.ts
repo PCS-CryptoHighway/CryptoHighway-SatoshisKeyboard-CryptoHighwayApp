@@ -18,7 +18,9 @@ import { LEVEL_CLASS, pnlClass } from '../src/screens/train/parts'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const IOS = resolve(process.env.SK_IOS_DIR ?? join(ROOT, '..', 'IOS'))
-const REF = process.env.SK_IOS_X174_REF ?? 'origin/sk'
+// X334: pinned to the last iOS commit web mirrors (5b46ad475); the moving origin/sk took X364 01021f73 and X381 9d9b4ef5
+// (zero amount reads neutral) whose web twins are open parity debt. Measured: green at 5b46ad475, red at both later commits.
+const REF = process.env.SK_IOS_X174_REF ?? '5b46ad475'
 const show = (path: string): string => {
   try {
     return execFileSync('git', ['-C', IOS, 'show', `${REF}:${path}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })

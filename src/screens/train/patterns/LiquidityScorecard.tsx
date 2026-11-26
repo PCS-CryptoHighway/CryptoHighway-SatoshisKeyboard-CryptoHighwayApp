@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Campaign, LessonDetail, Round } from '../../../api/train'
 import { useTranslation } from '../../../i18n'
-import { lang } from '../parts'
+import { karneTurNo, lang } from '../parts'
 import type { PatternScorecardProps } from '../scorecard/byPattern'
 import { ladderOf, roundBook, scorecardRows, type BookRow, type KarneRole, type PairCard, type RoundBook, type ScaleTick, type Trace, type Words } from './liquidity/karne'
 import { ENDS_ONLY_BELOW, axisLabelPick } from './liquidity/sunum'
@@ -30,7 +30,9 @@ export function bookOf(round: Round, campaign: Campaign, lesson: LessonDetail | 
       const p = num(r.result?.puan)
       return p == null ? [] : [p]
     })
-  return roundBook(round.result, { seq: round.seq, symbol: round.symbol, targetRounds: campaign.targetRounds, campaignScores: scores, slipFloor: constNum(lesson?.constants, 'KAYMA_TABAN'), lockSec: constNum(lesson?.constants, 'KILIT_SN'), steps: ladderOf(lesson?.constants?.MERDIVEN?.value), timeZone }, w)
+  // X275: the card number follows the strip's rule (iOS karneTurNo), not `round.seq`.
+  const closed = campaign.rounds.filter((r) => r.state === 'KAPANDI').map((r) => r.seq)
+  return roundBook(round.result, { seq: karneTurNo(closed, round.seq, campaign.targetRounds), symbol: round.symbol, targetRounds: campaign.targetRounds, campaignScores: scores, slipFloor: constNum(lesson?.constants, 'KAYMA_TABAN'), lockSec: constNum(lesson?.constants, 'KILIT_SN'), steps: ladderOf(lesson?.constants?.MERDIVEN?.value), timeZone }, w)
 }
 
 function Parts({ parts }: { parts: BookRow['parts'] }) {

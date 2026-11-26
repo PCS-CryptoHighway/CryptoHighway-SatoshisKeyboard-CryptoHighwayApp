@@ -82,7 +82,9 @@ const SERVER = resolve(process.env.SK_SERVER_DIR ?? join(ROOT, '..', 'Server'))
 // price on screen → LAST TRADE, OFFLINE first, on its way → connecting, no pair → no word) landed on iOS only, so the
 // SKKalipIkili pin went red on the web base 6148e2ec. The web is the twin of the transcribed iOS commit dc887141; the X252
 // web twin is open parity work (queue X252 «web + RN paritesi açık»). Re-transcribe → move this pin.
-const REF = process.env.SK_IOS_P10_REF ?? 'dc887141'
+// X334 twin landed: the web mirrors iOS 727bfc7a (X302 + X252 + X275); the pin moved there.
+// X334: iOS 727bfc7a carries X252 30561428 (P10 badge: OFFLINE first · LAST TRADE over the preview number) — web twin landed.
+const REF = process.env.SK_IOS_P10_REF ?? '727bfc7a'
 const SREF = process.env.SK_SERVER_REF ?? 'origin/sk'
 const show = (dir: string, ref: string, path: string): string => {
   try {
@@ -134,7 +136,7 @@ describe(`T1 the pure layer = iOS probe sk_p10_tahmin_probe (iOS ${REF})`, () =>
     expect(sha12(PARTS.slice(PARTS.indexOf('// MARK: - Kare 1')))).toBe('b31137a86c4f')
     const a = MODELS.indexOf('// MARK: - ikili (P10)')
     expect(sha12(MODELS.slice(a, MODELS.indexOf('// MARK: - ', a + 10)))).toBe('67a2cf941968')
-    expect(sha12(KALIP)).toBe('59092046e0ce')
+    expect(sha12(KALIP)).toBe('d0e9770c1194')
     const k = KARNE.indexOf('static func saatMetni(')
     expect(sha12(KARNE.slice(k, KARNE.indexOf('\n    }\n', k) + 7))).toBe('3a2134e03c90')
   })

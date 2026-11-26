@@ -147,6 +147,7 @@ export function roundBook(result: unknown, input: RoundInput, w: Words): RoundBo
     { label: w.t('p07.karne.sira'), parts: [right == null ? { text: '—', role: 'soluk' } : right ? { text: w.t('p07.karne.dogru'), role: 'veri' } : { text: w.t('p07.karne.yanlis'), role: 'zarar' }] },
   ]
   if (input.campaignScores.length) overview.push({ label: w.t('etiket.sefer'), parts: [{ text: input.campaignScores.map((n) => whole(n, l)).join(' · '), role: 'metin' }] })
+  // X275: `seq` is the card number (karneTurNo — the strip's rule), not the server's `round.seq`.
   const n = String(input.seq)
   const target = input.targetRounds == null ? '—' : String(input.targetRounds)
   // W4: the trace axis is frame 2's axis in one form (sunum.ts `axisLabel`): EN `.01 · .1 · 1%` · TR `%0,01 · %0,1 · %1`.

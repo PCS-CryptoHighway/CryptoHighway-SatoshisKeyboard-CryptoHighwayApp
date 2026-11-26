@@ -6,9 +6,13 @@
 import { fmtPercent, type MoneyLang } from '@ch/sk-core/core/format'
 import { readVisible as readShape } from '../../../../api/train/likidite'
 import type { LikiditeGorunurDurum } from '../../../../api/train-sozlesme'
+import type { FeedStatus } from '../../../../sim/prices'
 
-// Why LOCK waits. The pilot's order: OFFLINE (KARAR 97) first, a missing guess after.
-export type Wait = 'offline' | 'missingGuess'
+// Why LOCK waits. The pilot's order: OFFLINE (KARAR 97) first, a missing guess after. X302: before the round's first preview
+// answer (within the connect limit) a missing book is CONNECTING, not OFFLINE.
+export type Wait = 'offline' | 'connecting' | 'missingGuess'
+// X302 (iOS SKTerminalTazelik.baglanmaMs, the MARKETS connect limit): no first answer within this → the book goes OFFLINE.
+export const CONNECT_MS = 8_000
 // The counter: seconds to the server's fill moment; at 0, until the result comes, «reading» (P06 D1 lesson).
 export type CounterPhase = { kind: 'counting'; n: number } | { kind: 'reading' }
 export type Step = { yuzde: number; x: number }
@@ -60,7 +64,10 @@ export function step(guess: number | null, dir: number, ladder: readonly number[
 export const guessDigits = (g: number) => (g < 0.01 ? 3 : g < 0.1 ? 2 : g < 1 ? 1 : 0)
 
 // LOCK open, or why not. Columns come from `sira`; a pair without a book → OFFLINE (KARAR 97).
-export function waitReason(order: readonly string[], guesses: Readonly<Record<string, number>>, withBook: ReadonlySet<string>, ladder: readonly number[]): Wait | null {
+// X302 (iOS SKP07Saf.bekleme `baglaniyor:`): `connecting` = the first preview answer has not come yet → a missing book waits
+// as CONNECTING; after the answer (or the limit, or a failure) a missing book is OFFLINE.
+export function waitReason(order: readonly string[], guesses: Readonly<Record<string, number>>, withBook: ReadonlySet<string>, ladder: readonly number[], connecting = false): Wait | null {
+  if (connecting && order.length > 0 && order.some((s) => !withBook.has(s))) return 'connecting'
   if (order.length === 0 || order.some((s) => !withBook.has(s))) return 'offline'
   if (order.some((s) => !(s in guesses) || !ladder.includes(guesses[s]!))) return 'missingGuess'
   return null
@@ -91,6 +98,16 @@ export function axisLabelPick(count: number, width: number, threshold: number): 
 
 // d2 B4: the preview's book state → the live badge (KARAR 97). All live → true; one missing → false.
 export const bookLive = (withBook: ReadonlySet<string>, order: readonly string[]) => order.length > 0 && order.every((s) => withBook.has(s))
+
+// KARAR 97 Ek 1 · X252 (iOS SKKalipLikidite.rozetDurumu): the badge tells the state of the BOOK ON SCREEN. `book` = the
+// book's own state from the preview (live / offline; null before the first answer). No running round on screen → null
+// (the badge reads the feed; an old round's LIVE is not carried). Guess stage before the lock → the book's state, CONNECTING
+// before the first answer. From the lock on the book is FROZEN on screen (d2 B1) → a live book reads LAST TRADE.
+export function p07Badge(o: { roundOn: boolean; guessing: boolean; book: FeedStatus | null; previewShown: boolean }): FeedStatus | null {
+  if (!o.roundOn) return null
+  if (o.guessing) return o.book ?? 'connecting'
+  return o.book === 'live' && o.previewShown ? 'lastTrade' : o.book
+}
 
 // Remaining ms → counter phase. > 0 → seconds rounded UP (3 · 2 · 1); ≤ 0 or not finite → reading.
 export function counterPhase(leftMs: number): CounterPhase {
