@@ -254,7 +254,7 @@ const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json',
 // Web #390 (Y-4 single name, #366): the TR legal link takes the iOS and App Store name «Kullanım Şartları»; EN unchanged.
 const REWORDED_390: readonly string[] = ['tr/account.json legal.terms']
 // #521 Paket 3 (Reader 2026-11-27): the closed-state lines, EN and TR
-const REWORDED_521: readonly string[] = ['strike.json offer.closed', 'strike.json guest.closed', 'wallet.json closed.server', 'fx.json cutoff.recordsLater', 'm4.json why.closed', 'terminalScreen.json server.code.RANKED_NOT_OPEN', 'terminalScreen.json dock.server.defaultSlot', 'btcfall.json powers.stockNote', 'leaderboards.json empty', 'community.json vote.noWeightNoKeys', 'community.json vote.lockClosed'].flatMap((x) => ['en', 'tr'].map((l) => `${l}/${x}`))
+const REWORDED_521: readonly string[] = ['strike.json offer.closed', 'strike.json guest.closed', 'wallet.json closed.server', 'fx.json cutoff.recordsLater', 'm4.json why.closed', 'terminalScreen.json server.code.RANKED_NOT_OPEN', 'terminalScreen.json dock.server.defaultSlot', 'btcfall.json powers.stockNote', 'leaderboards.json empty', 'community.json vote.noWeightNoKeys', 'community.json vote.lockClosed', 'terminal.json tahta.takipHenuz', 'terminal.json kulvar.takimHenuz', 'terminal.json kulvar.gizlilikHenuz', 'terminal.json hata.rankedKapali'].flatMap((x) => ['en', 'tr'].map((l) => `${l}/${x}`))
 
 // Web #214 (Server main 36933f6d): #332 EN mode names are proper nouns (Battle Royale) · #430 KARAR 172 position quote
 // labels start with a capital, poz.entryCumle keeps the in-sentence form · #136 KARAR 169 last-trade lock line poz.sonIslem.
