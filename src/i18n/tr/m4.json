@@ -2,7 +2,7 @@
   "source.local": "Bu sayfada henüz oyun hesabı yok: bu koşu yalnız bu tarayıcıda sayılır ve hiçbir tabloya ulaşmaz.",
   "source.server": "Oyun sunucusu tarafından sayıldı.",
   "why.signed-out": "bu sayfada oyun hesabı yok",
-  "why.closed": "bu oyun oyun sunucusunda henüz açık değil",
+  "why.closed": "bu oyun şu an kapalı",
   "why.offline": "oyun sunucusu yanıt vermedi",
   "why.refused": "oyun sunucusu reddetti",
   "why.malformed": "oyun sunucusunun yanıtı okunamadı",

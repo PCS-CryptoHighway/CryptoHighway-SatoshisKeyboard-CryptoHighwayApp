@@ -113,6 +113,6 @@
   "vote.dlForge": "Reforge KEYS",
   "vote.noWeight": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok. Oy vermek için KEYS kilitle.",
   "vote.refused.NO_WEIGHT": "Henüz ağırlık yok: ağırlık, bir klavyenin Reforge KEYS'i ya da burada kilitlenen KEYS'tir.",
-  "vote.noWeightNoKeys": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok, kilitlenecek KEYS de henüz oyunda yok.",
-  "vote.lockClosed": "KEYS henüz oyunda yok, bu yüzden hiçbir şey kilitlenemez: ağırlığın, klavyelerinin Reforge KEYS'idir."
+  "vote.noWeightNoKeys": "Henüz ağırlık yok: klavyelerinde Reforge KEYS yok, KEYS kilitleme de şu an kapalı.",
+  "vote.lockClosed": "KEYS kilitleme şu an kapalı: ağırlığın klavyelerinin Reforge KEYS'idir."
 }

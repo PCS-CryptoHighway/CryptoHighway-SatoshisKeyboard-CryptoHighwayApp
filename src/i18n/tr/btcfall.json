@@ -12,7 +12,7 @@
   "ladder.points": "doğan coin için puan",
   "ladder.top": "zirve - asla birleşmez",
   "powers.title": "GÜÇLER",
-  "powers.stockNote": "Stok hesabında tutulur. Bu sayfa henüz ona bağlı değil; bu yüzden dört güç listelenir ama kullanılamaz.",
+  "powers.stockNote": "Stok hesabında tutulur. Güçler bu sayfada şu an kapalı; bu yüzden dördü listelenir ama kullanılamaz.",
   "powers.TOKEN_BURN": "Token yakma",
   "powers.TOKEN_BURN.what": "bir coin silinir",
   "powers.PUMP_IT": "Pump et",

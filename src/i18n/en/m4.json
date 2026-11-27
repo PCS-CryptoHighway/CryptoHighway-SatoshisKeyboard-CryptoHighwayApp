@@ -2,7 +2,7 @@
   "source.local": "No game account on this page yet: this run counts in this browser only and reaches no board.",
   "source.server": "Counted by the game server.",
   "why.signed-out": "no game account on this page",
-  "why.closed": "this game is not open on the game server yet",
+  "why.closed": "this game is closed right now",
   "why.offline": "the game server did not answer",
   "why.refused": "the game server said no",
   "why.malformed": "the game server's answer could not be read",

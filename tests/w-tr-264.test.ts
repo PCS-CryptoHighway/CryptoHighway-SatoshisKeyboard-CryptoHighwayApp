@@ -10,6 +10,8 @@ const json = <T>(p: string) => JSON.parse(read(p)) as T
 const cat = (lang: 'en' | 'tr', ns: string) => json<Record<string, string>>(`src/i18n/${lang}/${ns}.json`)
 const rows = () => json<{ satirlar: Array<{ id: string; tr: string; en: string; sha12: string }> }>('karne/web/tr-onay-264/okuma.json').satirlar
 
+const SUPERSEDED_521: Record<string, true> = { 'community:vote.noWeightNoKeys': true, 'community:vote.lockClosed': true }
+
 describe('X92', () => {
   it('the record is what ships, EN and TR, and its hashes hold', () => {
     expect(rows().length).toBeGreaterThanOrEqual(25)
@@ -20,6 +22,7 @@ describe('X92', () => {
         expect([line.tr, line.en, line.bayrak], r.id).toEqual([r.tr, r.en, 'terminal'])
         continue
       }
+      if (r.id in SUPERSEDED_521) continue // reworded by #521 Paket 3 (Reader 2026-11-27); the record stays as read
       const at = r.id.indexOf(':')
       const [ns, key] = [r.id.slice(0, at), r.id.slice(at + 1)]
       expect(cat('tr', ns)[key], r.id).toBe(r.tr)

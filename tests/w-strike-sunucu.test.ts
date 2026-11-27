@@ -381,13 +381,13 @@ describe('A · First Strike runs on the server', () => {
     serve({ 'GET /sk/onboarding': refusal(404, 'NOT_FOUND') })
     await loadStrikeGate()
     expect(o().gate).toBe('closed')
-    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain("First strike isn't open yet.")
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('First Strike is closed right now.')
     serve(GATE)
     await loadStrikeGate()
     expect(o().gate).toBe('open')
     const offer = html(createElement(StrikeOffer, { kbRef: KB }))
     expect(offer).not.toMatch(/disabled=""/)
-    expect(unescape(offer)).not.toContain("isn't open yet")
+    expect(unescape(offer)).not.toContain('is closed right now')
   })
 
   it('A2 open → the server’s numbers → one poll a second → the server’s result', async () => {
@@ -505,7 +505,7 @@ describe('A · First Strike runs on the server', () => {
       [refusal(409, 'STRIKE_OPEN'), 'acikStrikeVar', 'A strike is still running; it closes within 15 seconds.'],
       [refusal(409, 'PRICE_OFFLINE'), 'fiyatYok', 'No live price right now — the keys wait.'],
       ['network', 'ulasilamadi', "Couldn't reach the game server."],
-      [refusal(409, 'ACCOUNT_REQUIRED'), 'modulKapali', "First strike isn't open yet."],
+      [refusal(409, 'ACCOUNT_REQUIRED'), 'modulKapali', 'First Strike is closed right now.'],
     ] as const) {
       useOnboarding.getState().reset()
       const calls = await opened({ 'POST /sk/onboarding/strike': reply })
@@ -669,7 +669,7 @@ describe('D · the breakdown is the server’s numbers', () => {
       expect(ledger, k).toContain(k)
     }
     // Exactly Blok 141's four (w-details-125 T5) and this slice's, in the EN order.
-    const blok141 = ['board.title', 'result.beat', 'result.ranking', 'result.noField']
+    const blok141 = ['board.title', 'result.beat', 'result.ranking', 'result.noField', 'offer.closed'] // offer.closed: left the iOS canon at #521 Paket 3 A3, still in the ledger
     expect(ledger).toEqual(Object.keys(en).filter((k) => blok141.includes(k) || NEW_KEYS.includes(k) || GUEST_KEYS.includes(k)))
     expect(json<Record<string, string[]>>('src/i18n/tr-pending.json').strike ?? []).toEqual([])
   })
@@ -678,7 +678,7 @@ describe('D · the breakdown is the server’s numbers', () => {
 // ── I · the iOS canon words ────────────────────────────────────────────────────────────────────────────────────────
 
 const CANON: Record<string, string> = {
-  'offer.closed': 'uyanis.strike.kapali',
+  // 'offer.closed' left the iOS canon: #521 Paket 3 A3 (Reader 2026-11-27) words it «First Strike is closed right now.»
   'error.price': 'uyanis.strike.hata.fiyat',
   'error.open': 'uyanis.strike.hata.acik',
   'error.net': 'uyanis.strike.hata.ag',
@@ -765,7 +765,7 @@ describe('J · the presenter jump builds the Server shape (DEV only), with real 
 const GUEST_LINES: Record<string, [string, string]> = {
   unconfigured: ["Sign-in isn't set up on this build.", 'Giriş bu sürümde kurulu değil.'],
   offline: ["Couldn't reach the game server.", 'Oyun sunucusuna ulaşılamadı.'],
-  closed: ["Guest accounts aren't open on the game server yet.", 'Oyun sunucusunda misafir hesabı henüz açık değil.'],
+  closed: ['Guest accounts are closed right now.', 'Misafir hesapları şu an kapalı.'],
   'signed-out': ["The game server didn't accept this sign-in. Try again.", 'Oyun sunucusu bu girişi kabul etmedi. Yeniden dene.'],
   refused: ["The game server didn't open a guest account.", 'Oyun sunucusu misafir hesabı açmadı.'],
   malformed: ["The game server's answer couldn't be read.", 'Oyun sunucusunun cevabı okunamadı.'],
@@ -781,7 +781,7 @@ describe('G · with sign-in set up, the press makes the guest, then the gate, th
     expect(calls).toHaveLength(0)
     const offer = html(createElement(StrikeOffer, { kbRef: KB }))
     expect(offer).not.toMatch(/disabled=""/)
-    expect(unescape(offer)).not.toMatch(/isn't open yet|isn't set up/)
+    expect(unescape(offer)).not.toMatch(/is closed right now|isn't set up/)
   })
 
   it('G2 the press: one guest, then GET /sk/onboarding, then POST the strike', async () => {
@@ -848,7 +848,7 @@ describe('G · with sign-in set up, the press makes the guest, then the gate, th
     expect(o().beat).toBe('strike-offer')
     expect(o().strikeNote).toBe('modulKapali')
     expect(count(calls, 'POST /sk/onboarding/strike')).toBe(0)
-    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain("First strike isn't open yet.")
+    expect(text(createElement(StrikeOffer, { kbRef: KB }))).toContain('First Strike is closed right now.')
   })
 
   it('G5 one line per role: unconfigured is the wallet’s line, offline the strike’s; the new lines are listed unapproved, live words only', () => {

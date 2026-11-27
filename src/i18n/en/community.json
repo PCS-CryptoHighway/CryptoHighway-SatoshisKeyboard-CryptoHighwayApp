@@ -108,11 +108,11 @@
   "vote.optionBy": "by {{by}}",
   "vote.voters_one": "{{count}} voter",
   "vote.voters_other": "{{count}} voters",
-  "vote.noWeightNoKeys": "No weight yet: your keyboards have no reforge KEYS, and KEYS are not in the game to lock.",
+  "vote.noWeightNoKeys": "No weight yet: your keyboards have no reforge KEYS, and locking KEYS is closed right now.",
   "vote.resultsReal": "RESULTS · REAL WEIGHTS",
   "vote.advisory": "The community votes; applying the result is the company's call, and it says so publicly.",
   "vote.keysUnit": "KEYS",
-  "vote.lockClosed": "KEYS are not in the game yet, so nothing can be locked: your weight is your keyboards' reforge KEYS.",
+  "vote.lockClosed": "Locking KEYS is closed right now: your weight is your keyboards' reforge KEYS.",
   "vote.lockNoteServer": "Locked KEYS leave your balance until the vote ends (Monday 00:00 UTC), then come back. No early exit.",
   "vote.leadServer": "Only topics that don't touch the economy. The game's makers write each week's proposals; your KEYS weigh the answer, and the result is advice."
 }

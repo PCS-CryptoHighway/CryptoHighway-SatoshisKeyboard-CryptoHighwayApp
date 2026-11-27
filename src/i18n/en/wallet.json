@@ -43,7 +43,7 @@
   "confirm.birthDate.note": "Asked once, to link this account.",
   "script.server": "> connecting your account on the game server",
   "closed.build": "Sign-in isn't set up on this build.",
-  "closed.server": "Account linking isn't open yet.",
+  "closed.server": "Account linking is closed right now.",
   "error.cancelled": "Sign-in was cancelled.",
   "error.popup": "Allow pop-ups for this site, then try again.",
   "error.identityTaken": "That Apple or Google identity already belongs to another account.",

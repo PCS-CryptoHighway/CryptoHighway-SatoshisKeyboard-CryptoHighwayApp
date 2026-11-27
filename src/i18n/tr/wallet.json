@@ -43,7 +43,7 @@
   "confirm.birthDate.note": "Bu hesabı bağlamak için bir kez sorulur.",
   "script.server": "> hesabın oyun sunucusuna bağlanıyor",
   "closed.build": "Giriş bu sürümde kurulu değil.",
-  "closed.server": "Hesap bağlama henüz açık değil.",
+  "closed.server": "Hesap bağlama şu an kapalı.",
   "error.cancelled": "Giriş iptal edildi.",
   "error.popup": "Bu site için açılır pencereye izin ver, sonra yeniden dene.",
   "error.identityTaken": "Bu Apple ya da Google kimliği başka bir hesaba ait.",

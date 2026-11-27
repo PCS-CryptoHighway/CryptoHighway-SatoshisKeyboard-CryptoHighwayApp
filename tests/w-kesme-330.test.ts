@@ -253,6 +253,8 @@ const REWORDED_501: readonly string[] = LANGS.flatMap((lang) => ['account.json',
 
 // Web #390 (Y-4 single name, #366): the TR legal link takes the iOS and App Store name «Kullanım Şartları»; EN unchanged.
 const REWORDED_390: readonly string[] = ['tr/account.json legal.terms']
+// #521 Paket 3 (Reader 2026-11-27): the closed-state lines, EN and TR
+const REWORDED_521: readonly string[] = ['strike.json offer.closed', 'strike.json guest.closed', 'wallet.json closed.server', 'fx.json cutoff.recordsLater', 'm4.json why.closed', 'terminalScreen.json server.code.RANKED_NOT_OPEN', 'terminalScreen.json dock.server.defaultSlot', 'btcfall.json powers.stockNote', 'leaderboards.json empty', 'community.json vote.noWeightNoKeys', 'community.json vote.lockClosed'].flatMap((x) => ['en', 'tr'].map((l) => `${l}/${x}`))
 
 // Web #214 (Server main 36933f6d): #332 EN mode names are proper nouns (Battle Royale) · #430 KARAR 172 position quote
 // labels start with a capital, poz.entryCumle keeps the in-sentence form · #136 KARAR 169 last-trade lock line poz.sonIslem.
@@ -431,7 +433,7 @@ describe(`K3 · the strings that carried ’ at ${BASE} changed by the apostroph
             continue
           }
           if (SPLIT_X73[`${lang}/${f}`]?.[k]) continue // the plural split: its keys are in the list above, the text is the Server's (w-ayna-166 A2)
-          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118, REWORDED_287, REWORDED_408, REWORDED_214, REWORDED_501, REWORDED_390].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
+          if ([REWORDED_325, REWORDED_349, REWORDED_252, REWORDED_376, REWORDED_X73, REWORDED_X92, REWORDED_X118, REWORDED_287, REWORDED_408, REWORDED_214, REWORDED_501, REWORDED_390, REWORDED_521].some((r) => r.includes(`${lang}/${f} ${k}`))) expect(now[k], `${lang}/${f} ${k}`).not.toBe(v)
           else expect(now[k], `${lang}/${f} ${k}`).toBe(v.replaceAll(CURLY, "'"))
         }
       }

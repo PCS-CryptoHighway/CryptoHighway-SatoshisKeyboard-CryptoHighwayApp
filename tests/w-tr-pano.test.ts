@@ -65,7 +65,7 @@ export const ROLE: Record<string, 'tablo' | 'pano'> = {
   'tr/arcade:tahta': TABLO, // Blok 114: the Server's line (was the web's arcade board.title)
   'tr/leaderboards:eyebrow': TABLO, // LEADERBOARDS → LİDERLİK TABLOLARI
   'tr/leaderboards:loadingBoard': TABLO,
-  'tr/leaderboards:empty': TABLO,
+  // 'tr/leaderboards:empty' is now the closed TEAM lane («Takım kulvarları şu an kapalı.», #521 Paket 3 B4): no tablo role word
   'tr/terminal:tahta.bekliyor': TABLO, // Blok 114: the Server's line (was board.loading)
   'tr/terminalScreen:board.connect': TABLO,
   'tr/terminalScreen:board.followedOpened': TABLO,

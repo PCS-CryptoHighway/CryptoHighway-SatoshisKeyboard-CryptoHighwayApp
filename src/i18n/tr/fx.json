@@ -18,7 +18,7 @@
   "cutoff.goldCredited": " · gold oyunda işlendi",
   "cutoff.credited": "{{at}} UTC'de işlendi · defter {{ref}}",
   "cutoff.recordsOpen": "Kazananların imzalı işlem kayıtları artık herkese açık.",
-  "cutoff.recordsLater": "Diğer kazananların kayıtları henüz göz atmaya açık değil.",
+  "cutoff.recordsLater": "Diğer kazananların kayıtları şu an göz atmaya açık değil.",
   "throne.lostAria": "Satoshi's Keyboard alındı",
   "throne.shieldWasDown": "KALKANIN KAPALIYDI",
   "throne.claimedIt": "{{name}} onu aldı",

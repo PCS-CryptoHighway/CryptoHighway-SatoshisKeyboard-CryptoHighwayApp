@@ -24,7 +24,7 @@ describe('X78b · lines follow the build flag', () => {
     const r = all()
     applyServerLines(r, { crowd: false, terminal: false })
     expect(r).toEqual(all())
-    expect(r.tr.leaderboards!.empty).toMatch(/bu web sürümü/)
+    expect(r.tr.leaderboards!.empty).toBe('Takım kulvarları şu an kapalı.') // #521 Paket 3 B4: the TEAM lane is closed everywhere
     expect(r.en.info!['craft.privacy.connects.here']).toMatch(/saved in this browser/)
   })
 

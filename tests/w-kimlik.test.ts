@@ -461,7 +461,7 @@ describe('R · surfaces: the sheet, the config, the catalogs, the untouched file
     const FRESH = ['error.birthDate', 'error.underage', 'error.popup', 'linked.switched', 'linked.continue', 'confirm.birthDate', 'confirm.birthDate.note', 'script.server', 'confirm.account.body', 'sheet.description.account']
     const canon: Record<string, [string, string]> = {
       'closed.build': ["Sign-in isn't set up on this build.", 'Giriş bu sürümde kurulu değil.'],
-      'closed.server': ["Account linking isn't open yet.", 'Hesap bağlama henüz açık değil.'],
+      'closed.server': ['Account linking is closed right now.', 'Hesap bağlama şu an kapalı.'],
       'sheet.apple': ['Sign in with Apple', 'Apple ile giriş yap'],
       'sheet.google': ['Continue with Google', 'Google ile devam et'],
       'sheet.account.note': ['Your gold, keyboard and results stay on this account — on every device.', "Gold'un, klavyen ve sonuçların bu hesapta kalır — her cihazda."],
