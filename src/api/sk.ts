@@ -390,6 +390,55 @@ export const parseFlow: Parse<Flow> = (body) => {
 }
 export const fetchFlow = (signal?: AbortSignal) => apiGet('/sk/flow', parseFlow, { auth: true, signal })
 
+// GET /sk/flow/totals → { threshold, open:{count,longs,shorts}, byMarket[], liq10m, windowMs, at } · akis.service.ts akisToplamlari
+// Counts only (never a size): the open big positions on each side.
+export type FlowTotals = { threshold: Flow['threshold']; open: { count: number; longs: number; shorts: number }; byMarket: Array<{ marketId: string; longs: number; shorts: number }>; liq10m: Flow['liq10m']; windowMs: number; at: string }
+const parseFlowThreshold = (v: unknown): Flow['threshold'] | null => {
+  const t = obj(v)
+  const usd = num(t?.usd)
+  const op = str(t?.op)
+  const sourceCode = str(t?.sourceCode)
+  return usd == null || !op || !sourceCode ? null : { usd, op, sourceCode }
+}
+const parseFlowMarketCount = (v: unknown) => {
+  const m = obj(v)
+  const marketId = str(m?.marketId)
+  const longs = num(m?.longs)
+  const shorts = num(m?.shorts)
+  return marketId && longs != null && shorts != null ? { marketId, longs, shorts } : null
+}
+export const parseFlowTotals: Parse<FlowTotals> = (body) => {
+  const b = obj(body)
+  const threshold = parseFlowThreshold(b?.threshold)
+  const o = obj(b?.open)
+  const l = obj(b?.liq10m)
+  const count = num(o?.count)
+  const longs = num(o?.longs)
+  const shorts = num(o?.shorts)
+  const byMarket = list(b?.byMarket, parseFlowMarketCount)
+  const lLongs = num(l?.longs)
+  const lShorts = num(l?.shorts)
+  const lCount = num(l?.count)
+  const windowMs = num(b?.windowMs)
+  const at = str(b?.at)
+  if (!threshold || count == null || longs == null || shorts == null || !byMarket || lLongs == null || lShorts == null || lCount == null || windowMs == null || !at) return null
+  return { threshold, open: { count, longs, shorts }, byMarket, liq10m: { longs: lLongs, shorts: lShorts, count: lCount }, windowMs, at }
+}
+export const fetchFlowTotals = (signal?: AbortSignal) => apiGet('/sk/flow/totals', parseFlowTotals, { auth: true, signal })
+
+// GET /sk/flow/liquidations → { threshold, items[≤20 liquidations, 24 h], sinceMs, at } · akis.service.ts akisLikidasyonlari
+export type FlowLiquidations = { threshold: Flow['threshold']; items: FlowItem[]; sinceMs: number; at: string }
+export const parseFlowLiquidations: Parse<FlowLiquidations> = (body) => {
+  const b = obj(body)
+  const threshold = parseFlowThreshold(b?.threshold)
+  const items = list(b?.items, parseFlowItem)
+  const sinceMs = num(b?.sinceMs)
+  const at = str(b?.at)
+  if (!threshold || !items || sinceMs == null || !at) return null
+  return { threshold, items, sinceMs, at }
+}
+export const fetchFlowLiquidations = (signal?: AbortSignal) => apiGet('/sk/flow/liquidations', parseFlowLiquidations, { auth: true, signal })
+
 // GET /users/:uid/notifications → { data[], cursor, limit } · features/notification/delivery/delivery.service.ts
 // getNotificationsDeliveryList (player view: only the caller's SENT deliveries, newest first).
 export type ServerNotice = { id: string; title: string; body: string; deepLink: string | null; imageUrl: string | null; sentAt: string | null; openedAt: string | null; topic: string | null }

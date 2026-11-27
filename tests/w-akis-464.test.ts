@@ -82,7 +82,7 @@ describe('A1 · the flow is the server’s answer', () => {
     await settle(() => flow.useServerFlow.getState().answer !== undefined)
     stop()
     session.setSession(null)
-    expect(new Set(paths)).toEqual(new Set(['/sk/flow']))
+    expect(new Set(paths)).toEqual(new Set(['/sk/flow', '/sk/flow/totals', '/sk/flow/liquidations'])) // #377 added the two other flow ends
     const view = flow.flowView(flow.useServerFlow.getState().answer)
     expect(view.state).toBe('flow')
     if (view.state !== 'flow') return
@@ -164,8 +164,8 @@ describe('A3 · the socket nudges', () => {
     expect(paths.length).toBe(before)
     ws.onmessage!({ data: JSON.stringify({ type: 'sk:update', payload: { tur: 'sk:flow', kind: 'open', id: 'zz', large: true, marketId: 'ETH', side: 'long', leverage: 5, band: { minUsd: 1000, maxUsd: 5000 }, chat: null, at: new Date(NOW).toISOString() } }) })
     await settle(() => paths.length > before)
-    expect(paths.length).toBe(before + 1)
-    expect(paths.at(-1)).toBe('/sk/flow')
+    expect(paths.length).toBe(before + 3) // #377: /sk/flow and its totals and liquidations
+    expect(paths.slice(before)).toContain('/sk/flow')
     stop()
     session.setSession(null)
   })

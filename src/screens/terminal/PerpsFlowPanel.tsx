@@ -7,7 +7,7 @@ import { currentLang } from '../../i18n/lang'
 import { useClockNow } from '../../core/useTicker'
 import { useTranslation } from '../../i18n'
 import type { FlowBand } from '../../api/sk'
-import { flowBadge, flowView, startFlowWatch, useServerFlow } from '../../store/perpsFlow'
+import { flowBadge, flowView, startFlowWatch, useServerFlow, useServerFlowTotals } from '../../store/perpsFlow'
 import { useGame } from '../../store/store'
 import { fmtAgoT } from '../../i18n/ago'
 import { ServerLine } from '../forge/ServerLine'
@@ -20,6 +20,7 @@ export function PerpsFlowPanel() {
   const { t } = useTranslation('terminalScreen')
   useEffect(() => startFlowWatch(), [])
   const answer = useServerFlow((s) => s.answer)
+  const totals = useServerFlowTotals((s) => s.answer)
   const flashId = useServerFlow((s) => s.flashId)
   const craft = useGame((s) => s.terminalMode === 'ranked')
   const now = useClockNow(1_000)
@@ -42,6 +43,11 @@ export function PerpsFlowPanel() {
           {t('terminal:akis.likidasyon', { p1: fmtUsdShort(view.flow.liq10m.longs, lang), p2: fmtUsdShort(view.flow.liq10m.shorts, lang) })}
         </p>
       )}
+      {totals?.ok && (
+        <p className="mb-2 text-[10px] tabular-nums text-amber-dim" data-flow-totals>
+          <span className="font-bold tracking-[0.1em]">{t('flow.open')}</span> · {t('flow.longs', { value: totals.data.open.longs })} · {t('flow.shorts', { value: totals.data.open.shorts })}
+        </p>
+      )}
       {view.state === 'empty' && <p className="text-[11px] text-amber-dim">{t('terminal:akis.bos')}</p>}
       {view.state === 'flow' && (
         <ul className="max-h-64 space-y-px overflow-y-auto text-[11px] tabular-nums">
@@ -58,8 +64,8 @@ export function PerpsFlowPanel() {
                 >
                   <span className={`w-7 shrink-0 text-[9px] font-bold tracking-[0.1em] ${liquidation ? 'text-ember' : 'text-amber-dim'}`}>{liquidation ? t('flow.liq') : t('flow.open')}</span>
                   <span className="w-8 shrink-0 font-bold">{e.marketId}</span>
-                  <span className={`w-10 shrink-0 ${e.side === 'long' ? 'text-data' : 'text-ember'}`}>
-                    {e.side === 'long' ? '↑' : '↓'} {e.leverage}x
+                  <span className={`w-16 shrink-0 whitespace-nowrap ${e.side === 'long' ? 'text-data' : 'text-ember'}`}>
+                    {t(e.side === 'long' ? 'side.long' : 'side.short')} {e.leverage}x
                   </span>
                   <span className="min-w-0 flex-1 whitespace-nowrap text-right text-[10px] font-bold text-amber">{band(e.band, lang)}</span>
                   <span className="w-9 shrink-0 whitespace-nowrap text-right text-[10px] text-amber-faint">{fmtAgoT(now - Date.parse(e.at))}</span>

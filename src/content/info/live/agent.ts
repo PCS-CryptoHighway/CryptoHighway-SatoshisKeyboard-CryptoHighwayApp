@@ -3,7 +3,7 @@ import { fmtInt, fmtPrice, fmtUsdShort } from '@ch/sk-core/core/format'
 import { scopeOf } from '@ch/sk-core/rules/agent'
 import { tierName } from '@ch/sk-core/rules/keyboard'
 import { useChat } from '../../../store/chatRuntime'
-import { useServerFlow } from '../../../store/perpsFlow'
+import { useServerFlow, useServerFlowLiquidations } from '../../../store/perpsFlow'
 import { t } from '../../../i18n'
 import { lang, liveT } from './lt'
 import type { LiveCtx, LiveMap } from './types'
@@ -65,10 +65,19 @@ export const AGENT_LIVE: LiveMap = {
     const flow = answer.data
     const since = Date.parse(flow.at) - flow.windowMs
     const opens = flow.items.filter((i) => i.kind === 'open' && Date.parse(i.at) >= since).length
+    // The last 24 hours' big liquidations (GET /sk/flow/liquidations, at most 20): market, side, leverage and size band.
+    const liq = useServerFlowLiquidations.getState().answer
+    const rows: Array<[string, string]> = liq?.ok
+      ? liq.data.items.map((i): [string, string] => [
+          `${i.marketId} ${String(t(i.side === 'long' ? 'terminalScreen:side.long' : 'terminalScreen:side.short'))} ${i.leverage}x`,
+          i.band.maxUsd == null ? `${fmtUsdShort(i.band.minUsd, lang())}+` : `${fmtUsdShort(i.band.minUsd, lang())}–${fmtUsdShort(i.band.maxUsd, lang())}`,
+        ])
+      : []
     return [
       [L('flow.longs'), fmtUsdShort(flow.liq10m.longs, lang())],
       [L('flow.shorts'), fmtUsdShort(flow.liq10m.shorts, lang())],
       [L('flow.opens'), fmtInt(opens, lang())],
+      ...rows,
     ]
   },
   'social.chat': () => {

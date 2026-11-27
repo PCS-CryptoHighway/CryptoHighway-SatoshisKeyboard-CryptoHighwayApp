@@ -267,6 +267,8 @@ describe.skipIf(!serverAvailable)(`what each parser reads is what the server at 
     ['parseOnlineCount', () => serverFile('src/sockets/wssOnline.ts')],
     ['parseFlowItem', akis],
     ['parseFlow', akis],
+    ['parseFlowTotals', akis],
+    ['parseFlowLiquidations', akis],
     ['parseNotice', () => block(serverFile('src/features/notification/delivery/delivery.service.ts'), /export const getNotificationsDeliveryList = /)],
     ['parseNoticePage', () => serverFile('src/utils/cursor-helper.ts')],
     ['parseUnreadCount', () => block(serverFile('src/features/notification/delivery/delivery.service.ts'), /export const getUnreadNotificationCount = /)],

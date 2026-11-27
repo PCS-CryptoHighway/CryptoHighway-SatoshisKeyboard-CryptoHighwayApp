@@ -13,7 +13,7 @@ import { useGame } from './store'
 import { currentLang } from '../i18n/lang'
 import type { ApiFailure, ApiResult } from '../api/client'
 import { holdPoll } from '../api/poll'
-import { fetchFlow, type Flow } from '../api/sk'
+import { fetchFlow, fetchFlowLiquidations, fetchFlowTotals, type Flow, type FlowLiquidations, type FlowTotals } from '../api/sk'
 import { onFrame, wantTopic } from '../api/ws'
 import type { FeedStatus } from '../sim/prices'
 
@@ -26,6 +26,13 @@ import type { FeedStatus } from '../sim/prices'
 export const FLOW_POLL_MS = 10_000
 
 export const useServerFlow = create<{ answer: ApiResult<Flow> | undefined; flashId: string | null }>()(() => ({ answer: undefined, flashId: null }))
+
+// The two other flow endpoints (KARAR 181): /sk/flow/totals (open big positions, counts) beside the panel's rows and
+// /sk/flow/liquidations (24 h, at most 20) for the ⓘ live page. Same states: 404 closed, no answer OFFLINE.
+export const useServerFlowTotals = create<{ answer: ApiResult<FlowTotals> | undefined }>()(() => ({ answer: undefined }))
+export const useServerFlowLiquidations = create<{ answer: ApiResult<FlowLiquidations> | undefined }>()(() => ({ answer: undefined }))
+const applyTotals = (answer: ApiResult<FlowTotals>) => useServerFlowTotals.setState({ answer })
+const applyLiquidations = (answer: ApiResult<FlowLiquidations>) => useServerFlowLiquidations.setState({ answer })
 
 export type FlowView =
   | { state: 'asking' }
@@ -56,14 +63,20 @@ function onFlowFrame(payload: unknown) {
     if (useGame.getState().terminalMode !== 'ranked') play('clang', { gain: 0.25, rate: 1.3 })
   }
   void fetchFlow().then(applyFlow)
+  void fetchFlowTotals().then(applyTotals)
+  void fetchFlowLiquidations().then(applyLiquidations)
 }
 
 export function startFlowWatch(): () => void {
   const stopPoll = holdPoll('sk/flow', FLOW_POLL_MS, fetchFlow, applyFlow, true)
+  const stopTotals = holdPoll('sk/flow/totals', FLOW_POLL_MS, fetchFlowTotals, applyTotals, true)
+  const stopLiquidations = holdPoll('sk/flow/liquidations', FLOW_POLL_MS, fetchFlowLiquidations, applyLiquidations, true)
   const stopTopic = wantTopic('sk')
   const stopFrames = onFrame('sk:update', onFlowFrame)
   return () => {
     stopPoll()
+    stopTotals()
+    stopLiquidations()
     stopTopic()
     stopFrames()
   }
